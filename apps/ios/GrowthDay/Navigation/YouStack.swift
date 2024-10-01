@@ -106,6 +106,8 @@ struct YouStack: View {
                     FeedbackScreen()
                 case .privacy:
                     PrivacyScreen()
+                case .paywallScreen:
+                    PaywallScreen()
                 }
             }
         }
@@ -213,6 +215,7 @@ enum YouStackNavigationPath: Hashable {
     case feedback
     case privacy
     case developerOptions
+    case paywallScreen
 }
 
 

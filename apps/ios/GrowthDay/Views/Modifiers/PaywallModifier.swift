@@ -13,7 +13,7 @@ struct PaywallModifier: ViewModifier {
             .onAppear(perform: { getOfferings(for: placement) })
             .onChange(of: isPresenting) { getOfferings(for: placement) }
             .sheet(item: $offering, onDismiss: { isPresenting = false }) { currentOffering in
-                PaywallView(offering: currentOffering)
+                PaywallView(offering: currentOffering, fonts: CustomPaywallFontProvider(fontName: "Inter"))
             }
     }
     

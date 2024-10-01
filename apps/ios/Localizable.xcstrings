@@ -2307,6 +2307,9 @@
     "Cancel Subscription" : {
 
     },
+    "Cancelled" : {
+
+    },
     "Cancelled daily recurrence" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2492,9 +2495,6 @@
           }
         }
       }
-    },
-    "Change" : {
-
     },
     "Change Journal Type" : {
       "localizations" : {
@@ -4855,6 +4855,9 @@
         }
       }
     },
+    "Expired" : {
+
+    },
     "Feedback" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7135,6 +7138,9 @@
         }
       }
     },
+    "Manage" : {
+
+    },
     "My Profile" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8910,6 +8916,9 @@
         }
       }
     },
+    "Renew" : {
+
+    },
     "Repeat Daily" : {
       "localizations" : {
         "de" : {
@@ -10156,6 +10165,9 @@
           }
         }
       }
+    },
+    "Subscribe" : {
+
     },
     "Subscription Plan" : {
 

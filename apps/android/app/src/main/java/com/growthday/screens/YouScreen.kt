@@ -78,6 +78,7 @@ fun YouScreen(
 
         ProfileSettingsState.Initial.Error -> {
             // todo: show error state
+
         }
 
         ProfileSettingsState.Initial.Loading -> {

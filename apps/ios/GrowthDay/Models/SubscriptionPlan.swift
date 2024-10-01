@@ -7,23 +7,23 @@ class SubscriptionPlan {
     var localizedPrice: String? = nil
     var nextPayment: String? = nil
     var customerInfo: CustomerInfo? = nil
+    var currentSubscription: Dictionary<String, EntitlementInfo>.Element? = nil
+    var status: SubscriptionStatus = .none
     
     func get() async {
-        let currentSubscription = currentSubscription()
-        let productId = currentSubscription?.value.productIdentifier
-        
-        if let productId, let product = await RevenueCatService.product(by: productId) {
-            self.name = product.localizedTitle
-            self.localizedPrice = "\(product.localizedPriceString) \(product.currencyCode ?? "")"
-            self.nextPayment = currentSubscription?.value.expirationDate?.toYearMonthDay()
-        }
-      
-        RevenueCatService.setAttributes(["active_sub_plan": name])
+        await refreshSubscription()
+        await refreshStatus()
+        await refreshPlanDetails(currentSubscription?.value.productIdentifier)
+        syncSubscriptionAttributes()
     }
     
-    private func currentSubscription() -> Dictionary<String, EntitlementInfo>.Element? {
+    func isExternallyManaged() -> Bool {
+        customerInfo?.managementURL != nil
+    }
+    
+    /// In the case where the user has multiple active entitlements, we set their active plan to the highest value entitlement.
+    private func refreshSubscription() async {
         let baseSubscriptionsLength = Entitlement.baseSubscription.count - 1
-        var currentSubscription: Dictionary<String, EntitlementInfo>.Element? = nil
         
         for index in 0...baseSubscriptionsLength {
             let subscriptionId = Entitlement.baseSubscription[baseSubscriptionsLength - index].rawValue
@@ -32,8 +32,71 @@ class SubscriptionPlan {
                 break
             }
         }
+    }
+    
+    private func refreshStatus() async {
+        if isActive() {
+            status = .active
+        }
         
-        return currentSubscription
+        if isCancelled() {
+            status = .cancelled
+        }
+        
+        if isExpired() {
+            status = .expired
+        }
+    }
+    
+    private func refreshPlanDetails(_ productId: String?) async {
+        guard let productId else { return }
+        
+        if let product = await RevenueCatService.product(by: productId) {
+            self.name = product.localizedTitle
+            self.localizedPrice = "\(product.localizedPriceString) \(product.currencyCode ?? "")"
+            self.nextPayment = currentSubscription?.value.expirationDate?.toYearMonthDay()
+        }
+    }
+    
+    private func isCancelled() -> Bool {
+        let entitlement = currentSubscription?.value
+        
+        if let entitlement, entitlement.isActive, entitlement.unsubscribeDetectedAt != nil {
+            return true
+        }
+        
+        return false
+    }
+    
+    private func isExpired() -> Bool {
+        if customerInfo?.allPurchasedProductIdentifiers.isEmpty == false,
+           customerInfo?.entitlements.active.isEmpty == true
+        {
+            return true
+        }
+
+        return false
+    }
+    
+    private func isActive() -> Bool {
+        if let activeSubscriptions = customerInfo?.entitlements.active {
+            return !activeSubscriptions.isEmpty
+        }
+        
+        return false
+    }
+    
+    private func syncSubscriptionAttributes() {
+        switch status {
+        case .active:
+            RevenueCatService.setAttributes(["active_sub_plan": name])
+        case .cancelled:
+            RevenueCatService.setAttributes(["sub_status": status.rawValue])
+        case .expired:
+            RevenueCatService.setAttributes(["sub_status": status.rawValue])
+        default:
+            return
+        }
     }
   
     func listen() async {
@@ -42,4 +105,11 @@ class SubscriptionPlan {
             await self.get()
         }
     }
+}
+
+enum SubscriptionStatus: String {
+    case active
+    case cancelled
+    case expired
+    case none
 }

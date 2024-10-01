@@ -1,5 +1,6 @@
 import SwiftUI
 import RevenueCat
+import RevenueCatUI
 
 struct BillingScreen: View {
     @Environment(\.dismiss) private var dismiss
@@ -15,33 +16,64 @@ struct BillingScreen: View {
                     Text("Plan Info")
                         .typography(.heading4)
                         .padding(.vertical, 16)
+                    
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
                             Text("Subscription Plan")
                                 .typography(.subHeading1)
-                            Text(subscriptionPlan.name)
+                            
+                            switch subscriptionPlan.status {
+                            case .active:
+                                Text(subscriptionPlan.name)
+                            case .expired:
+                                Text("Expired")
+                            case .cancelled:
+                                Text("Cancelled")
+                            case .none:
+                                Text(subscriptionPlan.name)
+                            }
                         }
                         .padding(.bottom, 16)
                         
                         Spacer()
                         
-                        Button("Change") {
-                            isShowingPaywall = true
+                        if subscriptionPlan.isExternallyManaged() {
+                            Button("Manage") {
+                                let url = StatsigService.store(for: .webSubscriptionManagementUrl)
+                                openUrl(URL(string: url)!)
+                            }
+                            .buttonStyle(.inline)
+                        } else {
+                            NavigationLink(value: YouStackNavigationPath.paywallScreen) {
+                                switch subscriptionPlan.status {
+                                case .active:
+                                    Text("Manage")
+                                case .expired:
+                                    Text("Renew")
+                                case .cancelled:
+                                    Text("Renew")
+                                case .none:
+                                    Text("Subscribe")
+                                }
+                            }
+                            .buttonStyle(.inline)
                         }
-                        .buttonStyle(.inline)
-                        .paywall([.none], for: .changeSubscription, isPresenting: $isShowingPaywall)
+                        
                     }
                     
-                    if let paymentAmount = subscriptionPlan.localizedPrice {
+                    if subscriptionPlan.status == .active,
+                       let paymentAmount = subscriptionPlan.localizedPrice,
+                       let nextPaymentDate = subscriptionPlan.nextPayment
+                    {
                         Text("Price")
                             .typography(.subHeading1)
+                        
                         Text(paymentAmount)
                             .padding(.bottom, 16)
-                    }
-                    
-                    if let nextPaymentDate = subscriptionPlan.nextPayment {
+                        
                         Text("Next Payment Date")
                             .typography(.subHeading1)
+                        
                         Text(nextPaymentDate)
                             .padding(.bottom, 16)
                     }
@@ -54,30 +86,33 @@ struct BillingScreen: View {
                 Toolbars.basic("Membership and Billing", dismiss: dismiss)
             }
         }
-        Button("Cancel Subscription") {
-            isShowingCancellationModal = true
-        }
-        .sheet(isPresented: $isShowingCancellationModal) {
-            VStack {
-                Text("Sorry to see you go...")
-                
-                Text("placeholder offer to get someone to stay")
-                
-                Spacer()
-                
-                Button("Continue to Cancel") {
-                    Task {
-                        if let customerInfo = await RevenueCatService.customerInfo(),
-                           let url = URL(string: customerInfo.managementURL?.absoluteString ?? "")
-                        {
-                            openUrl(url)
+        
+        if subscriptionPlan.status == .active {
+            Button("Cancel Subscription") {
+                isShowingCancellationModal = true
+            }
+            .sheet(isPresented: $isShowingCancellationModal) {
+                VStack {
+                    Text("Sorry to see you go...")
+                    
+                    Text("placeholder offer to get someone to stay")
+                    
+                    Spacer()
+                    
+                    Button("Continue to Cancel") {
+                        Task {
+                            if let customerInfo = await RevenueCatService.customerInfo(),
+                               let url = URL(string: customerInfo.managementURL?.absoluteString ?? "")
+                            {
+                                openUrl(url)
+                            }
                         }
                     }
                 }
             }
+            .padding(.bottom, 16)
+            .foregroundStyle(.red)
         }
-        .padding(.bottom, 16)
-        .foregroundStyle(.red)
     }
 }
 

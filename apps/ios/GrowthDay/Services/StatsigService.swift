@@ -16,9 +16,9 @@ struct StatsigService {
     }
     
     static func store(for key: ParameterStoreKey) -> String {
-            let store = Statsig.getParameterStore("app_config")
-            return store.getValue(forKey: key.rawValue, defaultValue: "")
-        }
+        let store = Statsig.getParameterStore("app_config")
+        return store.getValue(forKey: key.rawValue, defaultValue: "")
+    }
 }
 
 enum ParameterStoreKey: String {
