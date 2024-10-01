@@ -340,4 +340,13 @@
     <item quantity="one">Desbloquear en %d minuto</item>
     <item quantity="other">Desbloquear en %d minutos</item>
   </plurals>
+  <string name="hosted_by">Organizado por</string>
+  <string name="agenda">Agenda</string>
+  <string name="start">Comenzar</string>
+  <string name="join">Unirse</string>
+  <string name="test_video">Probar video</string>
+  <string name="explore">Explorar</string>
+  <string name="going">Yendo</string>
+  <string name="hosting">Organizando</string>
+  <string name="rsvp_going">%1$d Yendo</string>
 </resources>

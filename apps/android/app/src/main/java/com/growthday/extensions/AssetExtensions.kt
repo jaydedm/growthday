@@ -13,6 +13,7 @@ fun Asset.asMediaItem(): MediaItem? {
     return when (this.assetType) {
         AssetType.AUDIO_URL -> locator
         AssetType.VIDEO_URL -> locator
+        AssetType.LIVE_ROOM_URL -> locator
         AssetType.VIMEO_ID -> null
         AssetType.WISTIA_ID -> "https://fast.wistia.com/embed/medias/${locator}.m3u8"
         AssetType.YOUTUBE_ID -> null

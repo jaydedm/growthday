@@ -2,15 +2,16 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.EntityLiveState
+import com.amplifyframework.api.graphql.model.ModelQuery
+import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.models.MeetupDetailsViewModel.MeetupAction.JOIN
 import com.growthday.models.MeetupDetailsViewModel.MeetupAction.START
 import com.growthday.models.state.JoinOrStartMeetupState
 import com.growthday.models.state.MeetupDetailsState
-import com.growthday.services.api.queries.getEntity
+import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.listUserProfile
 import com.growthday.services.api.requests.startMeetup
@@ -31,17 +32,20 @@ class MeetupDetailsViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
 
-    private val meetupDetailsState = MutableStateFlow<Entity?>(null)
+    private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
     private val userResponse = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val hostResponse = MutableStateFlow<UserProfile?>(null)
-    val joinOrStartMeetup = MutableStateFlow<JoinOrStartMeetupState>(JoinOrStartMeetupState.Initial.Idle)
+    private val rsvpsState = MutableStateFlow<Int?>(0)
+    val joinOrStartMeetup =
+        MutableStateFlow<JoinOrStartMeetupState>(JoinOrStartMeetupState.Initial.Idle)
 
     var state: StateFlow<MeetupDetailsState> =
         combine(
             meetupDetailsState,
             userResponse,
-            hostResponse
-        ) { meetupEvent, currentUserEvent, hostEvent ->
+            hostResponse,
+            rsvpsState
+        ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent ->
             when (currentUserEvent) {
                 is Response.Success -> MeetupDetailsState.Data(
                     meetupTitle = meetupEvent?.title.orEmpty(),
@@ -51,7 +55,9 @@ class MeetupDetailsViewModel @Inject constructor(
                         durationMinutes = meetupEvent?.duration
                     ),
                     meetupCover = meetupEvent?.images?.firstOrNull(),
-                    hasStarted = meetupEvent?.liveState == EntityLiveState.LIVE,
+                    meetupRsvpCount = rsvpsEvent ?: 0,
+                    meetupUrl = meetupEvent?.getLiveRoomUrl(),
+                    hasStarted = meetupEvent?.hasStarted() == true,
                     isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
                     hostName = hostEvent?.displayName.orEmpty(),
                     hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty()
@@ -68,8 +74,11 @@ class MeetupDetailsViewModel @Inject constructor(
 
     fun initialize(slugId: String) {
         viewModelScope.launch {
-            getEntity(slugId)?.let { response ->
+            getMeetup(slugId)?.let { response ->
                 meetupDetailsState.update { response }
+                rsvpsState.update {
+                    getRsvps(response.slugId)
+                }
                 listUserProfile(response.authorPublicProfileId)?.let {
                     hostResponse.value = it.items.firstOrNull()
                 }
@@ -79,6 +88,9 @@ class MeetupDetailsViewModel @Inject constructor(
             }
         }
     }
+
+    private suspend fun getRsvps(id: String): Int? =
+        GrowthDayAPI.query(ModelQuery[SocialProof::class.java, id])?.rsvpCount
 
     fun initMeetup(meetupAction: MeetupAction, slugId: String) {
         when (meetupAction) {

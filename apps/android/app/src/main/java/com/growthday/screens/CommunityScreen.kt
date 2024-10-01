@@ -95,7 +95,6 @@ fun CommunityScreen(
                                 hostingMeetupList = data.hostingMeetupList,
                                 scrollState = scrollState,
                                 topBarVisible = data.tabState.isTopBarVisible,
-                                getNextBatch = viewModel::nextMeetupPage,
                                 navigateToMeetupDetail = { slugId ->
                                     authNavController.navigate("${Screen.MeetupDetails.route}/$slugId")
                                 }

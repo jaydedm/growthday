@@ -13,6 +13,8 @@ sealed interface MeetupDetailsState {
         val meetupDescription: String,
         val meetupTime: String,
         val meetupCover: EntityImage?,
+        val meetupRsvpCount: Int,
+        val meetupUrl: String?,
         val hostAvatar: String,
         val hostName: String,
         val hasStarted: Boolean,

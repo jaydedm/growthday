@@ -156,7 +156,7 @@ fun JournalBottomSheet(
                 .heightIn(max = 190.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            HtmlTextComponent(html = question.orEmpty(), isBold = true)
+            HtmlTextComponent(html = question.orEmpty(), textVariant = TextVariant.SubHeading2)
         }
 
         selectedJournal?.let {

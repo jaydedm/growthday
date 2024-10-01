@@ -13,12 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.EntityImage
@@ -56,7 +58,6 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CoverComponent
 import com.growthday.views.MediaNote
-import com.growthday.views.ProfileImageComponent
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,7 +89,12 @@ fun MeetupDetailsScreen(
                     )
                 },
                 content = { contentPadding ->
-                    Box(modifier = Modifier.padding(top = contentPadding.calculateTopPadding())) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = contentPadding.calculateTopPadding(), bottom = 160.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
                         MeetupDetailsContent(data)
                     }
                 },
@@ -122,9 +128,9 @@ fun MeetupDetailsScreen(
                             }
 
                             val rightButtonText = when (action) {
-                                MeetupAction.START -> "Start"
-                                MeetupAction.JOIN -> "Join"
-                                null -> "Test video"
+                                MeetupAction.START -> stringResource(R.string.start)
+                                MeetupAction.JOIN -> stringResource(R.string.join)
+                                null -> stringResource(R.string.test_video)
                             }
 
                             val isTestVideo = action == null
@@ -160,6 +166,11 @@ fun MeetupDetailsScreen(
 
     when (meetupState) {
         is JoinOrStartMeetupState.Data -> {
+            val joinOrJoinState = meetupState as JoinOrStartMeetupState.Data
+            val data = state as MeetupDetailsState.Data
+
+            val token = joinOrJoinState.token
+            val url = joinOrJoinState.url ?: data.meetupUrl
             // todo: navigate to meetup screen - next task
         }
 
@@ -198,111 +209,6 @@ fun MeetupDetailsScreen(
 }
 
 @Composable
-private fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
-    Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
-        MeetupTitleSection(data.meetupTitle)
-
-        MeetupTimeSection(data.meetupTime)
-
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.padding(vertical = 24.dp)
-        )
-
-        HostSection(data.hostAvatar, data.hostName)
-
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.padding(vertical = 24.dp)
-        )
-
-        AgendaSection(data.meetupDescription)
-    }
-}
-
-@Composable
-private fun AgendaSection(meetupDescription: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(id = R.drawable.ic_agenda),
-            contentDescription = "agenda icon",
-            modifier = Modifier.size(20.dp)
-        )
-        Text(
-            text = "Agenda",
-            style = typography(TextVariant.Heading5),
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(start = 8.dp)
-        )
-    }
-    Text(
-        text = meetupDescription,
-        style = typography(TextVariant.Body),
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier.padding(top = 16.dp)
-    )
-}
-
-@Composable
-private fun HostSection(hostAvatar: String, hostName: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        ProfileImageComponent(profilePath = hostAvatar, dimension = 40)
-        Column(modifier = Modifier.padding(start = 8.dp)) {
-            Text(
-                text = "Hosted by",
-                style = typography(textVariant = TextVariant.Caption),
-                color = MaterialTheme.colorScheme.tertiary,
-            )
-
-            Text(
-                text = hostName,
-                style = typography(textVariant = TextVariant.SubHeading2),
-                modifier = Modifier.padding(top = 2.dp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun MeetupTimeSection(meetupTime: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = meetupTime,
-            style = typography(TextVariant.BodySmall),
-            color = MaterialTheme.colorScheme.tertiary,
-        )
-        Icon(
-            painter = painterResource(id = R.drawable.ic_calendar),
-            contentDescription = "calendar icon",
-            modifier = Modifier.size(24.dp)
-        )
-    }
-}
-
-@Composable
-private fun MeetupTitleSection(meetupTitle: String) {
-    Text(
-        text = meetupTitle,
-        style = typography(TextVariant.Heading2),
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 8.dp)
-    )
-}
-
-@Composable
 private fun MeetupDetailsTopBar(
     cover: EntityImage?,
     navigateBack: () -> Unit,
@@ -312,7 +218,7 @@ private fun MeetupDetailsTopBar(
             .fillMaxWidth()
             .size(200.dp)
     ) {
-        CoverComponent(cover?.url)
+        CoverComponent(url = cover?.url, isS3Path = false)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(
@@ -360,6 +266,7 @@ private fun ActionButton(
             text = text,
             style = typography(textVariant = TextVariant.Caption),
             color = MaterialTheme.colorScheme.tertiary,
+            textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 4.dp)
         )
     }

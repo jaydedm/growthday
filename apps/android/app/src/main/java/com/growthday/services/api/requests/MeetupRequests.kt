@@ -1,60 +1,60 @@
 package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
-import com.amplifyframework.api.aws.SelectionSet
-import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
 import com.google.gson.reflect.TypeToken
-import com.growthday.services.api.CustomQueryOperation
+import com.growthday.models.Meetup
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.ModelSortDirection
 
 suspend fun listMeetups(
-    type: EntityType,
+    nextToken: String? = null,
     limit: Int,
-    sortDirection: ModelSortDirection = ModelSortDirection.DESC,
-): PaginatedResult<Entity>? {
-    val req = GrowthDayAPI.buildBaseCustomListRequest<Entity>().newBuilder()
-        .operation(CustomQueryOperation.LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT)
-        .variable("entityType", "EntityType!", type)
-        .variable("limit", "Int", limit)
-        .variable("sortDirection", "ModelSortDirection", sortDirection.name)
-        .selectionSet(
-            SelectionSet(
-                " ",
-                hashSetOf(
-                    SelectionSet("nextToken"),
-                    SelectionSet(
-                        "items",
-                        hashSetOf(
-                            SelectionSet("title"),
-                            SelectionSet("entityType"),
-                            SelectionSet("description"),
-                            SelectionSet("visibility"),
-                            SelectionSet("slugId"),
-                            SelectionSet("startTime"),
-                            SelectionSet("duration"),
-                            SelectionSet("authorPublicProfileId"),
-                            SelectionSet(
-                                "images",
-                                hashSetOf(
-                                    SelectionSet("width"),
-                                    SelectionSet("height"),
-                                    SelectionSet("imageType"),
-                                    SelectionSet("url"),
-                                )
-                            )
-                        )
-                    )
-                )
-            )
-        )
-        .build<PaginatedResult<Entity>>()
-    return GrowthDayAPI.query(req)
+): List<Meetup>? {
+    val operationName = "listEntityByEntityTypeAndPublishAt"
+    val document = """
+        query ListMeetups(${'$'}entityType: EntityType!, ${'$'}nextToken: String = null) {
+            $operationName(entityType: ${'$'}entityType, sortDirection: DESC, limit: $limit, nextToken: ${'$'}nextToken) {
+                nextToken
+                items {
+                    title
+                    description
+                    slugId
+                    startTime
+                    duration
+                    authorPublicProfileId
+                    liveState
+                    images {
+                        url
+                        imageType
+                    }
+                    assets {
+                        items {
+                            id
+                            assetType
+                            locator
+                        }
+                    }
+                }
+            }
+        }
+    """.trimIndent()
+
+    val variables = mutableMapOf<String, Any?>(
+        "entityType" to EntityType.MEETUP.name,
+        "nextToken" to nextToken
+    )
+
+    val request = SimpleGraphQLRequest<List<Meetup>>(
+        document,
+        variables,
+        object : com.google.common.reflect.TypeToken<List<Meetup>>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)
 }
 
 suspend fun joinMeetup(slugId: String): JoinMeetupResponse? {
@@ -99,9 +99,54 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
 }
 
 data class StartResponse(
-    val getStartMeetupResponse: StartMeetupResponse
+    val getStartMeetupResponse: StartMeetupResponse,
 )
 
 data class JoinResponse(
-    val getJoinMeetupResponse: JoinMeetupResponse
+    val getJoinMeetupResponse: JoinMeetupResponse,
+)
+
+suspend fun getMeetup(slugId: String): Meetup? {
+    val queryDocument = """
+        query GetMeetup {
+            getEntity(slugId: "$slugId") {
+                title
+                description
+                slugId
+                startTime
+                duration
+                liveState
+                authorPublicProfileId
+                images {
+                    height
+                    width
+                    imageType
+                    url
+                }
+                assets {
+                    items {
+                        id
+                        locator
+                        title
+                        description
+                        assetType
+                    }
+                }
+           }
+        }
+    """.trimIndent()
+
+    val responseType = object : TypeToken<GetMeetupResponse>() {}.type
+    val request = SimpleGraphQLRequest<GetMeetupResponse>(
+        queryDocument,
+        emptyMap(),
+        responseType,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.getEntity
+}
+
+data class GetMeetupResponse(
+    val getEntity: Meetup,
 )

@@ -286,7 +286,7 @@ fun TaskItem(
                 )
                 .padding(16.dp)
         ) {
-            HtmlTextComponent(task.description.orEmpty())
+            HtmlTextComponent(html = task.description.orEmpty())
 
             when (task.entityType) {
                 EntityType.CHALLENGE_TASK_ITEM -> {

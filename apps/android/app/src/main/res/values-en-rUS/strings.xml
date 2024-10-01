@@ -319,4 +319,32 @@
   <string name="you_label">You</string>
   <string name="zip_code_changed_successfully">Zip code changed successfully</string>
   <string name="zip_code_label">Zip Code</string>
+  <string name="meetup_detail_label">Meetup Details</string>
+  <plurals name="unlock_in_weeks">
+    <item quantity="one">Unlock in %d week</item>
+    <item quantity="other">Unlock in %d weeks</item>
+  </plurals>
+  <plurals name="unlock_in_days">
+    <item quantity="one">Unlock in %d day</item>
+    <item quantity="other">Unlock in %d days</item>
+  </plurals>
+  <plurals name="unlock_in_hours">
+    <item quantity="one">Unlock in %d hour</item>
+    <item quantity="other">Unlock in %d hours</item>
+  </plurals>
+  <plurals name="unlock_in_minutes">
+    <item quantity="one">Unlock in %d minute</item>
+    <item quantity="other">Unlock in %d minutes</item>
+  </plurals>
+  <string name="take_notes_label">Take notes</string>
+  <string name="tasks_completed">Tasks completed!</string>
+  <string name="hosted_by">Hosted by</string>
+  <string name="agenda">Agenda</string>
+  <string name="start">Start</string>
+  <string name="join">Join</string>
+  <string name="test_video">Test video</string>
+  <string name="explore">Explore</string>
+  <string name="going">Going</string>
+  <string name="hosting">Hosting</string>
+  <string name="rsvp_going">%1$d Going</string>
 </resources>
