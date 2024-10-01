@@ -16,7 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import com.growthday.models.SubscriptionStatus
 import com.growthday.navigation.LocalSubscriptionPlan
+import com.growthday.services.ParameterStoreKey
+import com.growthday.services.StatsigService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.modifiers.Button
@@ -29,6 +32,7 @@ fun BillingScreen() {
     val uriHandler = LocalUriHandler.current
 
     var name = subscriptionPlan.name.collectAsState()
+    var subscriptionStatus = subscriptionPlan.status.collectAsState()
 
     Scaffold { innerPadding ->
         Column(
@@ -48,33 +52,72 @@ fun BillingScreen() {
                         .fillMaxWidth()
                 ) {
                     Text("Plan Name", style = typography(textVariant = TextVariant.Heading5))
-                    Text(name.value, modifier = Modifier.fillMaxWidth()
-                        .wrapContentHeight())
+
+                    when (subscriptionStatus.value) {
+                        SubscriptionStatus.ACTIVE -> {
+                            Text(name.value, modifier = Modifier.fillMaxWidth()
+                                .wrapContentHeight())
+                        }
+                        SubscriptionStatus.CANCELLED -> {
+                            Text("Cancelled", modifier = Modifier.fillMaxWidth()
+                                .wrapContentHeight())
+                        }
+                        SubscriptionStatus.EXPIRED -> {
+                            Text("Expired", modifier = Modifier.fillMaxWidth()
+                                .wrapContentHeight())
+                        }
+                        SubscriptionStatus.NONE -> {
+                            Text(name.value, modifier = Modifier.fillMaxWidth()
+                                .wrapContentHeight())
+                        }
+                    }
                 }
 
                 Spacer(Modifier)
 
+                if (subscriptionPlan.isExternallyManaged() && subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
+                    Button(
+                        modifier = Modifier
+                            .weight(0.3f),
+                        type = ButtonType.Ghost,
+                        onClick = {
+                           // Navigate to the web link
+                            val url = StatsigService.store(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
+                            uriHandler.openUri(url)
+                        }
+                    ) {
+                        Text("Manage", style = typography(textVariant = TextVariant.Button))
+                    }
+                } else {
+                    Button(
+                        modifier = Modifier
+                            .weight(0.3f),
+                        type = ButtonType.Ghost,
+                        onClick = {
+                            navController.navigate("paywall")
+                        }
+                    ) {
+                        when (subscriptionStatus.value) {
+                            SubscriptionStatus.ACTIVE -> Text("Manage", style = typography(textVariant = TextVariant.Button))
+                            SubscriptionStatus.CANCELLED -> Text("Renew", style = typography(textVariant = TextVariant.Button))
+                            SubscriptionStatus.EXPIRED -> Text("Renew", style = typography(textVariant = TextVariant.Button))
+                            SubscriptionStatus.NONE -> Text("Subscribe", style = typography(textVariant = TextVariant.Button))
+                        }
+                    }
+                }
+            }
+
+            if (subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
                 Button(
                     modifier = Modifier
                         .weight(0.3f),
                     type = ButtonType.Ghost,
                     onClick = {
-                        navController.navigate("paywall")
+                        uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
                     }
                 ) {
-                    Text("Change", style = typography(textVariant = TextVariant.Button))
+                    Text("View details on Google Play", style = typography(textVariant = TextVariant.Button))
                 }
-            }
-
-            Button(
-                modifier = Modifier
-                    .weight(0.3f),
-                type = ButtonType.Ghost,
-                onClick = {
-                    uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
-                }
-            ) {
-                Text("View details on Google Play", style = typography(textVariant = TextVariant.Button))
             }
 
             Spacer(Modifier.weight(1f))

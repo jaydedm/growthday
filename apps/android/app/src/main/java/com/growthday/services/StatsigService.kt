@@ -17,4 +17,13 @@ object StatsigService {
             Log.e("StatsigService", "Error initializing Statsig", e)
         }
     }
+
+    fun store(key: ParameterStoreKey): String {
+        val store = Statsig.getParameterStore("app_config")
+        return store.getString(paramName = key.value, "") ?: ""
+    }
+}
+
+enum class ParameterStoreKey(val value: String) {
+    WEB_SUBSCRIPTION_MANAGEMENT_URL("webSubscriptionManagementUrl")
 }

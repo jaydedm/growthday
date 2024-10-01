@@ -85,7 +85,7 @@ datadog {
 
 dependencies {
 
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.1")
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
   val composeBom = platform("androidx.compose:compose-bom:2024.09.02")
   val navVersion = "2.8.1"
   val hiltVersion = "2.52"
