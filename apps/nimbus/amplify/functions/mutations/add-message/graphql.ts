@@ -11,19 +11,17 @@ export const getChatRoom = `
 `;
 
 export const createMessage = `
-mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageType = TEXT, mediaPosition: Int = 0, $metadata: String = "") {
+mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageType = TEXT, $mediaPosition: Int = 0, $metadata: String = "") {
   createMessage(input: {content: $content, roomId: $roomId, type: $type, mediaPosition: $mediaPosition, metadata: $metadata }){
-    mediaPosition
+    id  
     content
-    createdAt
-    id
+    mediaPosition 
     isPinned
     metadata
     owner
     roomId
     type
-    updatedAt
-    authorId {
+    author {
       displayName
       publicProfileId
       profileImage {
@@ -32,4 +30,7 @@ mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageTy
         width
       }
     }
+    createdAt
+    updatedAt
+  }
 }`;
