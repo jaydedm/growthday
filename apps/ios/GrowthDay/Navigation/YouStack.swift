@@ -4,6 +4,7 @@ import Amplify
 struct YouStack: View {
     @Environment(AuthSessionModel.self) private var authSession
     let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+    let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     @Binding var navigationPath: NavigationPath
@@ -69,7 +70,7 @@ struct YouStack: View {
                 
                 if let appVersion = appVersion {
                     VStack {
-                        Text("Growthday version \(appVersion)")
+                        Text("Growthday version \(appVersion).\(buildNumber)")
                             .typography(.bodySmall)
                             .foregroundStyle(.textSecondary)
                     }

@@ -157,7 +157,7 @@ private fun YouScreenContent(avatar: String?, username: String?) {
                 .padding(vertical = 20.dp)
         ) {
             Text(
-                text = "Growthday version $appVersion",
+                text = "Growthday version $appVersion.${BuildConfig.VERSION_CODE}",
                 fontSize = 12.sp,
                 color = Color.Gray
             )

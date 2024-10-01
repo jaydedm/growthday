@@ -5554,6 +5554,7 @@
       }
     },
     "Growthday version %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5595,6 +5596,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão Growthday %@"
+          }
+        }
+      }
+    },
+    "Growthday version %@.%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Growthday version %1$@.%2$@"
           }
         }
       }
@@ -8308,6 +8319,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11009,6 +11021,7 @@
       }
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
