@@ -1,0 +1,6 @@
+{
+  "context": {
+    "@aws-cdk/customresources:installLatestAwsSdk": true,
+    "@aws-cdk/customresources:installLatestAwsSdkDefault": true
+  }
+}

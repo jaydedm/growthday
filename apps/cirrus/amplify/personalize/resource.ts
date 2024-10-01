@@ -11,6 +11,9 @@ import {
 import { EventTracker, Filter } from './types';
 import { createEventTracker } from './event-tracker';
 import { createFilter } from './filter';
+import { createEntityInterationSchema } from './schema/entity-interactions';
+import { createEntityItemsSchema } from './schema/entity-items';
+import { createUserLifeScoresSchema } from './schema/user-life-scores';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -86,39 +89,7 @@ export class PersonalizeStack extends constructs.Construct {
   }
 
   createEntityInteractionsDataSet(): CfnDataset {
-    // Create the Interactions Schema
-    const schema = new personalize.CfnSchema(
-      this.stack,
-      'EntityInteractionsSchema',
-      {
-        name: getResourceName('EntityInteractionsSchema'),
-        domain: 'VIDEO_ON_DEMAND',
-        schema: JSON.stringify({
-          type: 'record',
-          name: 'Interactions',
-          namespace: 'com.amazonaws.personalize.schema',
-          fields: [
-            { name: 'USER_ID', type: 'string' },
-            { name: 'ITEM_ID', type: 'string' },
-            { name: 'CHANNEL', type: 'string', categorical: true },
-            {
-              name: 'ENTITY_TYPE',
-              type: ['string', 'null'],
-              categorical: true
-            },
-            { name: 'PLAN_LEVEL', type: ['string', 'null'], categorical: true },
-            {
-              name: 'EVENT_SOURCE',
-              type: ['string', 'null'],
-              categorical: true
-            },
-            { name: 'EVENT_TYPE', type: 'string' },
-            { name: 'TIMESTAMP', type: 'long' }
-          ],
-          version: '1.0'
-        })
-      }
-    );
+    const schema = createEntityInterationSchema(this.stack);
 
     // Create the Interactions Dataset
     const dataset = new personalize.CfnDataset(
@@ -147,25 +118,7 @@ export class PersonalizeStack extends constructs.Construct {
   }
 
   createEntityItemsDataSet(): CfnDataset {
-    // Create the Items Schema
-    const schema = new personalize.CfnSchema(this.stack, 'EntityItemsSchema', {
-      name: getResourceName('EntityItemsSchema'),
-      domain: 'VIDEO_ON_DEMAND',
-      schema: JSON.stringify({
-        type: 'record',
-        name: 'Items',
-        namespace: 'com.amazonaws.personalize.schema',
-        fields: [
-          { name: 'ITEM_ID', type: 'string' },
-          // GENRES represent entity type, name GENRES is mandatory, cannot be changed
-          { name: 'GENRES', type: ['string'], categorical: true },
-          { name: 'TITLE', type: ['string', 'null'] },
-          { name: 'PUBLISHED', type: 'string', categorical: true },
-          { name: 'CREATION_TIMESTAMP', type: 'long' }
-        ],
-        version: '1.0'
-      })
-    });
+    const schema = createEntityItemsSchema(this.stack);
 
     // Create the Interactions Dataset
     const dataset = new personalize.CfnDataset(
@@ -204,55 +157,7 @@ export class PersonalizeStack extends constructs.Construct {
    * @returns {CfnDataset} The created user lifescores dataset.
    */
   createUserLifescoresDataSet(): CfnDataset {
-    // Create the Users Schema
-    const schema = new personalize.CfnSchema(
-      this.stack,
-      'UsersLifescoreSchema',
-      {
-        name: getResourceName('UsersLifescoreSchema'),
-        domain: 'VIDEO_ON_DEMAND',
-        schema: JSON.stringify({
-          type: 'record',
-          name: 'Users',
-          namespace: 'com.amazonaws.personalize.schema',
-          fields: [
-            { name: 'USER_ID', type: 'string' },
-            { name: 'AVERAGE_SCORE', type: ['int', 'null'], categorical: true },
-            { name: 'CLARITY_SCORE', type: ['int', 'null'], categorical: true },
-            { name: 'COURAGE_SCORE', type: ['int', 'null'], categorical: true },
-            { name: 'ENERGY_SCORE', type: ['int', 'null'], categorical: true },
-            {
-              name: 'INFLUENCE_SCORE',
-              type: ['int', 'null'],
-              categorical: true
-            },
-            { name: 'MOOD_SCORE', type: ['int', 'null'], categorical: true },
-            {
-              name: 'MOVEMENT_SCORE',
-              type: ['int', 'null'],
-              categorical: true
-            },
-            {
-              name: 'NECESSITY_SCORE',
-              type: ['int', 'null'],
-              categorical: true
-            },
-            {
-              name: 'NUTRITION_SCORE',
-              type: ['int', 'null'],
-              categorical: true
-            },
-            {
-              name: 'PRODUCTIVITY_SCORE',
-              type: ['int', 'null'],
-              categorical: true
-            },
-            { name: 'SLEEP_SCORE', type: ['int', 'null'], categorical: true }
-          ],
-          version: '1.0'
-        })
-      }
-    );
+    const schema = createUserLifeScoresSchema(this.stack);
 
     // Create the User Dataset
     const dataset = new personalize.CfnDataset(
