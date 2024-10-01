@@ -3,10 +3,15 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { auth } from '@/auth';
 import { getCredentialsAndIdentityId } from '@/libs/amplify/get-credentials-and-identity-id';
 import type { Schema } from '@/schema';
-import { decodeJWT } from '@aws-amplify/core';
+import {
+  CredentialsAndIdentityId,
+  decodeJWT,
+  GetCredentialsOptions
+} from '@aws-amplify/core';
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
 import { cache } from 'react';
+import { ServerCache } from '@/utils/server-cache';
 
 export async function getServerGraphqlClient() {
   const session = await auth();
@@ -16,6 +21,32 @@ export async function getServerGraphqlClient() {
     authMode: accessToken ? 'userPool' : 'apiKey',
     authToken: accessToken
   });
+}
+
+// This method caches the aws credentials for the user logged in for next 55 minutes
+async function getCachedCredentialsAndIdentityId(
+  options: GetCredentialsOptions
+): Promise<CredentialsAndIdentityId | undefined> {
+  const email = options.tokens?.idToken?.payload?.email;
+  const cacheKey = `credentials-identity-${email ? email : 'guest'}`;
+  const cache = ServerCache.getInstance();
+  return cache.get(
+    cacheKey,
+    async () => {
+      console.log(
+        `[Credentials] Generating Credentials for ${email ? `user: ${email}` : 'guest'}`
+      );
+      try {
+        const credentials = await getCredentialsAndIdentityId(options);
+        console.log(`[Credentials] Credentials generated successfully`);
+        return credentials;
+      } catch (e) {
+        console.log(`[Credentials] Error generating credentials`);
+        throw e;
+      }
+    },
+    55 * 60
+  );
 }
 
 export function configureAmplifyServer() {
@@ -33,7 +64,7 @@ export function configureAmplifyServer() {
         }
       },
       credentialsProvider: {
-        getCredentialsAndIdentityId: cache(getCredentialsAndIdentityId),
+        getCredentialsAndIdentityId: cache(getCachedCredentialsAndIdentityId),
         clearCredentialsAndIdentityId() {}
       }
     }

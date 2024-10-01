@@ -1,0 +1,46 @@
+diff --git a/node_modules/next-auth/lib/env.js b/node_modules/next-auth/lib/env.js
+index 6a68d95..f46f440 100644
+--- a/node_modules/next-auth/lib/env.js
++++ b/node_modules/next-auth/lib/env.js
+@@ -2,12 +2,13 @@ import { NextRequest } from "next/server.js";
+ import { setEnvDefaults as coreSetEnvDefaults } from "@auth/core";
+ /** If `NEXTAUTH_URL` or `AUTH_URL` is defined, override the request's URL. */
+ export function reqWithEnvURL(req) {
+-    const url = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL;
+-    if (!url)
+-        return req;
+-    const { origin: envOrigin } = new URL(url);
+-    const { href, origin } = req.nextUrl;
+-    return new NextRequest(href.replace(origin, envOrigin), req);
++    // const url = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL;
++    // if (!url)
++    //     return req;
++    // const { origin: envOrigin } = new URL(url);
++    // const { href, origin } = req.nextUrl;
++    // return new NextRequest(href.replace(origin, envOrigin), req);
++    return req;
+ }
+ /**
+  * For backwards compatibility, `next-auth` checks for `NEXTAUTH_URL`
+diff --git a/node_modules/next-auth/src/lib/env.ts b/node_modules/next-auth/src/lib/env.ts
+index f82b6f4..7104c61 100644
+--- a/node_modules/next-auth/src/lib/env.ts
++++ b/node_modules/next-auth/src/lib/env.ts
+@@ -4,11 +4,12 @@ import { setEnvDefaults as coreSetEnvDefaults } from "@auth/core"
+ 
+ /** If `NEXTAUTH_URL` or `AUTH_URL` is defined, override the request's URL. */
+ export function reqWithEnvURL(req: NextRequest): NextRequest {
+-  const url = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL
+-  if (!url) return req
+-  const { origin: envOrigin } = new URL(url)
+-  const { href, origin } = req.nextUrl
+-  return new NextRequest(href.replace(origin, envOrigin), req)
++  // const url = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL
++  // if (!url) return req
++  // const { origin: envOrigin } = new URL(url)
++  // const { href, origin } = req.nextUrl
++  // return new NextRequest(href.replace(origin, envOrigin), req)
++  return req;
+ }
+ 
+ /**

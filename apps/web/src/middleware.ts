@@ -6,9 +6,8 @@ import { NextRequest, NextResponse } from 'next/server';
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
 const protectedRoutes = ['/settings', '/profile'];
 
-export default async function middleware(request: NextRequest) {
-  const session = await auth();
-  const isAuth = !!session?.user;
+export default auth(async (request) => {
+  const isAuth = !!request.auth?.user;
 
   const isAuthPage = authRoutes.includes(request.nextUrl.pathname);
   const isProtectedPage = protectedRoutes.includes(request.nextUrl.pathname);
@@ -31,7 +30,7 @@ export default async function middleware(request: NextRequest) {
   nextResponse.headers.set('x-pathname', pathname);
 
   return nextResponse;
-}
+});
 
 export const config = {
   matcher: [

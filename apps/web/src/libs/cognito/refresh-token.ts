@@ -37,8 +37,13 @@ type RefreshTokenInput = {
 export async function refreshToken(
   input: RefreshTokenInput
 ): Promise<CognitoUserSession> {
-  const cacheKey = input.email;
+  const cacheKey = `refresh-token-${input.email}`;
   const cache = ServerCache.getInstance();
+
+  // Invalidate cache for credentials so as it is generated with new access token
+  // once the token is refreshed
+  cache.invalidate(`credentials-identity-${input.email}`);
+
   return cache.get(
     cacheKey,
     async () => {
