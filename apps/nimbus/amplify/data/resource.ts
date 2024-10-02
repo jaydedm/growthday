@@ -3,6 +3,16 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Backend } from '../backend';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import {
+  createMeetupHandler,
+  endMeetupHandler,
+  joinMeetupHandler,
+  startMeetupHandler
+} from '../functions/mutations/meetups/resource';
+import {
+  getCommunityFeedHandler,
+  hasNewFeedItems
+} from '../functions/queries/community/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
@@ -27,13 +37,6 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
-import {
-  createMeetupHandler,
-  endMeetupHandler,
-  joinMeetupHandler,
-  startMeetupHandler
-} from '../functions/mutations/meetups/resource';
-
 
 const schema = a
   .schema({
@@ -68,6 +71,8 @@ const schema = a
     allow.resource(startMeetupHandler),
     allow.resource(joinMeetupHandler),
     allow.resource(endMeetupHandler),
+    allow.resource(getCommunityFeedHandler),
+    allow.resource(hasNewFeedItems)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

@@ -1,0 +1,21 @@
+import { defineFunction } from '@aws-amplify/backend';
+
+export const getCommunityFeedHandler = defineFunction({
+  name: 'get-community-feed',
+  entry: './get-community-feed.ts',
+  runtime: 20,
+  environment: {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`
+  }
+});
+
+export const hasNewFeedItems = defineFunction({
+  name: 'has-new-feed-items',
+  entry: './has-new-feed-items.ts',
+  runtime: 20,
+  environment: {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`
+  }
+});
