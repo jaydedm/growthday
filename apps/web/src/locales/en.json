@@ -161,7 +161,13 @@
     "shareOn": "Share On:"
   },
   "community": {
-    "title": "Community"
+    "title": "Community",
+    "chat": {
+      "title": "Chat",
+      "tabs": { "general": "General", "CHPC": "CHPC", "Ultra": "Ultra" }
+    },
+    "feed": "Feed",
+    "meetups": "Meetups"
   },
   "country-select-element": {
     "no-selection": "Select a country"
@@ -665,7 +671,8 @@
     "learn": "Learn",
     "life-scores": "Life Scores",
     "notes": "Notes",
-    "settings": "Settings"
+    "settings": "Settings",
+    "community": "Community"
   },
   "life-scores": {
     "assessements": {

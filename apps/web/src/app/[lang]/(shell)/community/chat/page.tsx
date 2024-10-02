@@ -1,0 +1,117 @@
+'use client';
+
+import { Trans } from '@lingui/macro';
+import { SyntheticEvent, useCallback, useState } from 'react';
+import Typography from '@mui/material/Typography';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
+import { styled } from '@mui/material/styles';
+import Tab, { tabClasses } from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import { useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+
+enum TabsEnum {
+  General = 'General',
+  CHPC = 'CHPC',
+  Ultra = 'Ultra'
+}
+
+const StyledTab = styled(Tab)(({ theme }) => ({
+  [`&.${tabClasses.root}`]: {
+    minHeight: 24,
+    padding: '0 12px',
+    margin: '12px 0',
+    [theme.breakpoints.up('sm')]: {
+      minWidth: 200,
+    },
+  }
+}));
+
+const StyledChatContainer = styled(Card)(({ theme }) => ({
+  maxWidth: '100%',
+  justifyContent: 'center',
+  [theme.breakpoints.up('sm')]: {
+    maxWidth: 'fit-content'
+  },
+}));
+
+export default function ChatPage({
+
+}) {
+
+  const muiTheme = useTheme();
+  const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.up('sm'));
+
+  const [value, setValue] = useState<TabsEnum>(TabsEnum.General);
+
+  const handleChange = useCallback((_: SyntheticEvent, newValue: TabsEnum) => {
+    if (newValue) {
+      setValue(newValue);
+    }
+  }, []);
+
+  return (
+
+    <TabContext value={value}>
+      <Stack direction={belowLgBreakpoint ? "row" : "column"}>
+        <StyledChatContainer>
+          <TabList
+            textColor="inherit"
+            variant="standard"
+            onChange={handleChange}
+            indicatorColor="secondary"
+            orientation={belowLgBreakpoint ? "vertical" : "horizontal"}
+          >
+            <StyledTab
+
+              disableRipple
+              label={
+                <Typography data-testid="community-feed-title" variant="h6" component="h1">
+                  <Trans id="community.chat.tabs.general">General</Trans>
+                </Typography>
+              }
+              value={TabsEnum.General}
+            />
+            <StyledTab
+              disableRipple
+              label={
+                <Typography data-testid="community-chat-title" variant="h6" component="h1">
+                  <Trans id="community.chat.tabs.CHPC">CHPC</Trans>
+                </Typography>
+
+              }
+              value={TabsEnum.CHPC}
+            />
+            <StyledTab
+              disableRipple
+              label={
+                <Typography data-testid="community-meetup-title" variant="h6" component="h1">
+                  <Trans id="community.chat.tabs.Ultra">Ultra</Trans>
+                </Typography>
+              }
+              value={TabsEnum.Ultra}
+            />
+          </TabList>
+        </StyledChatContainer>
+        <Box sx={{ backgroundColor: 'white', display: 'flex', width: '100%' }}>
+          <TabPanel value={TabsEnum.General}>
+            <>General</>
+
+          </TabPanel>
+          <TabPanel value={TabsEnum.CHPC}>
+            <>CHPC</>
+          </TabPanel>
+          <TabPanel value={TabsEnum.Ultra}>
+            <>Ultra</>
+          </TabPanel>
+        </Box>
+      </Stack>
+    </TabContext >
+  );
+}
+
+

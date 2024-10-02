@@ -126,7 +126,6 @@ export function DashboardEntityWrapper({
           indicatorColor="secondary"
         >
           <StyledTab
-            name="Like"
             disableRipple
             disabled={creatingEntityLike || deletingEntityLike}
             onClick={handleLikeToggle}

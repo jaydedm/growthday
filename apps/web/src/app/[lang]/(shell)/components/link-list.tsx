@@ -4,6 +4,7 @@ import { FeedbackIcon } from '@/assets/icons/menu/feedback-icon';
 import { HomeIcon } from '@/assets/icons/menu/home-icon';
 import { JournalIcon } from '@/assets/icons/menu/journal-icon';
 import { LearnIcon } from '@/assets/icons/menu/learn-icon';
+import { CommunityIcon } from '@/assets/icons/menu/community-icon';
 import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
 import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
@@ -64,7 +65,6 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.journal">Journal</Trans>,
       ariaLabel: i18n.t('left-nav.journal')
     },
-    /* TODO(GD3-799): Unhide when community work begins.
     {
       id: 'nav-community',
       href: '/community',
@@ -72,7 +72,6 @@ export function LinkList(props: ListProps) {
       title: <Trans id="left-nav.community">Community</Trans>,
       ariaLabel: i18n.t('left-nav.community')
     },
-    */
     {
       id: 'nav-life-scores',
       href: '/life-scores',
@@ -130,10 +129,10 @@ export function LinkList(props: ListProps) {
                 borderRadius: 1,
                 px: 1.5,
                 [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
-                  {
-                    backgroundColor:
-                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
-                  }
+                {
+                  backgroundColor:
+                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                }
               }}
               onClick={(event) => {
                 analytics.track('Click', {
