@@ -12,3 +12,15 @@ declare module '@mui/material/Button' {
     neutral: true;
   }
 }
+
+declare module '@mui/material/styles' {
+  interface PaletteColor {
+    lighter?: string;
+    darker?: string;
+  }
+
+  interface SimplePaletteColorOptions {
+    lighter?: string;
+    darker?: string;
+  }
+}

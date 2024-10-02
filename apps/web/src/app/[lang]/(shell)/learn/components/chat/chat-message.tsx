@@ -1,27 +1,50 @@
 'use client';
-import Chance from 'chance';
-import dayjs from 'dayjs';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Chance from 'chance';
+import dayjs from 'dayjs';
 
 const chance = new Chance();
 
 export function ChatMessage({
   first,
-  sentence
+  sentence,
+  gender
 }: {
   first?: string;
   sentence?: string;
+  gender?: string
 }) {
+  const mockMessage = {
+    createdAt: dayjs().format('h:mmA'),
+    author: {
+      displayName: 'Test McGee',
+      profileImage:
+        gender === 'Male'
+          ? 'https://avatar.iran.liara.run/public/boy?username=Ash'
+          : 'https://avatar.iran.liara.run/public/girl?username=Ash'
+    }
+  };
+
   return (
-    <Box>
+    <Box id="chat-message-container">
       <Stack spacing={'10px'}>
         <Box>
-          <Avatar sx={{ width: 28, height: 28 }} />
+          <Avatar
+            sx={{ width: 28, height: 28 }}
+            src={mockMessage.author.profileImage}
+          />
         </Box>
-        <Box display="flex" flexDirection="column" sx={{ width: '100%' }}>
+        <Box
+          display="flex"
+          flexDirection="column"
+          sx={{
+            width: '100%'
+          }}
+          id="message-text-container"
+        >
           <Box
             display="flex"
             flexDirection="row"
@@ -35,7 +58,7 @@ export function ChatMessage({
                 fontWeight: '600'
               }}
             >
-              {first || chance.first()}
+              {mockMessage.author.displayName}
             </Typography>
             <Typography
               sx={{
@@ -44,7 +67,7 @@ export function ChatMessage({
                 color: 'text.secondary'
               }}
             >
-              {dayjs().format('h:mmA')}
+              {mockMessage.createdAt}
             </Typography>
           </Box>
           <Box>
@@ -59,7 +82,6 @@ export function ChatMessage({
           </Box>
         </Box>
       </Stack>
-      {/* <Divider sx={{ my: 2 }} /> */}
     </Box>
   );
 }

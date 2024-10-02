@@ -1,9 +1,11 @@
 import { StyledTextField } from '@/components/search-input';
 import { Box, Button, Stack, useTheme } from '@mui/material';
 import SendIcon from '@mui/icons-material/SendOutlined';
+import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 
 export function ChatInput() {
   const theme = useTheme();
+  const paperBackground = theme.palette.mode === 'light' ? '': '#1E1E1E'
   return (
     <Box
       sx={{
@@ -17,6 +19,11 @@ export function ChatInput() {
           fullWidth
           size="small"
           placeholder="Send a message to all"
+          sx={{
+            [`.${outlinedInputClasses.root}`]: {
+                backgroundColor: paperBackground
+              },
+          }}
         />
         <Button
           variant="contained"

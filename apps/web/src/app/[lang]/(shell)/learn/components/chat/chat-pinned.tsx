@@ -10,7 +10,26 @@ import CardContent from '@mui/material/CardContent';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
-import { ChatMessage } from './chat-message';
+import { PinnedChatMessage } from './chat-pinned-message';
+
+//to be removed and properly lingui supported when real data is implemen
+const mockPinnedChats = [
+  {
+    // eslint-disable-next-line
+    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
+Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
+  },
+  {
+    // eslint-disable-next-line
+    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
+Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
+  },
+  {
+    // eslint-disable-next-line
+    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
+Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
+  }
+];
 
 export function PinnedChatMessages() {
   const [expanded, setExpanded] = useState(false);
@@ -44,7 +63,8 @@ export function PinnedChatMessages() {
             px: 2,
             background: `linear-gradient(90deg, ${theme.palette.secondary.light} 0%, ${theme.palette.secondary.main} 100%)`,
             color: '#FFF',
-            borderRadius: expanded ? '0px' : '6px'
+            borderRadius: expanded ? '0px' : '6px',
+            transition: 'border-radius 0.3s ease'
           }}
         >
           <Box
@@ -101,23 +121,19 @@ export function PinnedChatMessages() {
             sx={{
               backgroundColor: (theme: any) =>
                 theme.palette.mode === 'light'
-                  ? '#FFF7E9'
-                  : theme.palette.background,
-              overflowY: 'scroll',
+                  ? theme.palette.secondary.lighter
+                  : theme.palette.secondary.darker,
+              overflowY: 'scroll'
             }}
           >
-            <ChatMessage
-              first="Test"
-              sentence="This is a demo pinned message. Wow what a feature! And an animation transition? Yeesh"
-            />
-            <ChatMessage
-              first="Test"
-              sentence="This is a demo pinned message. Wow what a feature! And an animation transition? Yeesh"
-            />
-            <ChatMessage
-              first="Test"
-              sentence="This is a demo pinned message. Wow what a feature! And an animation transition? Yeesh"
-            />
+            {mockPinnedChats.map((pinnedChat, idx) => (
+              <PinnedChatMessage
+                sentence={pinnedChat.sentence}
+                length={mockPinnedChats.length}
+                idx={idx}
+                key={`${pinnedChat.sentence.slice(0, 5)}-${idx}`}
+              />
+            ))}
           </CardContent>
         </Collapse>
       </Card>
