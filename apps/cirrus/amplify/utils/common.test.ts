@@ -1,4 +1,4 @@
-import { chunks } from './common';
+import { chunks, joinToString } from './common';
 
 describe('chunks function', () => {
   it('splits an array into chunks', () => {
@@ -26,4 +26,27 @@ describe('chunks function', () => {
       expect(() => [...chunks(input, chunkSize)]).toThrow(Error);
     }
   );
+});
+
+describe('joinToString', () => {
+  it('handles input array smaller than max size', () => {
+    const input = ['a', 'bcd', 'ef'];
+    const maxSize = 10;
+    const res = joinToString(input, maxSize, '|');
+    expect(res).toEqual('a|bcd|ef');
+  });
+
+  it('handles input array larger than max size', () => {
+    const input = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const maxSize = 3;
+    const res = joinToString(input, maxSize, '|');
+    expect(res).toEqual('a');
+  });
+
+  it('joins empty input array', () => {
+    const input: string[] = [];
+    const maxSize = 10;
+    const res = joinToString(input, maxSize, '|');
+    expect(res).toEqual('');
+  });
 });

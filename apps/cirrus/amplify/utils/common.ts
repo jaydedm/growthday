@@ -13,3 +13,28 @@ export function* chunks<T>(arr: T[], size: number): Generator<T[], void> {
     yield arr.slice(i, i + size);
   }
 }
+
+/**
+ * Joins an array of keywords into a single string separated by a delimiter,
+ * '|' by default.
+ *
+ * Keywords are added to the final string only until the joined string doesn't
+ * exceed `maxSize` characters. This is used, e.g. when building categorical
+ * values in the ITEMS dataset, which has a limit of 1000 characters.
+ */
+export function joinToString(
+  array: string[],
+  maxSize: number,
+  delimiter: string = '|'
+): string | null {
+  const delimiterLength = delimiter.length;
+
+  return array
+    .filter((it) => it)
+    .reduce<string>((joinedArray, elem) => {
+      if (joinedArray.length + elem.length + delimiterLength >= maxSize) {
+        return joinedArray;
+      }
+      return joinedArray ? `${joinedArray}|${elem}` : elem;
+    }, '');
+}

@@ -18,6 +18,7 @@ export function createEntityItemsSchema(stack: Stack) {
         // GENRES represent entity type, name GENRES is mandatory, cannot be changed
         { name: 'GENRES', type: ['string'], categorical: true },
         { name: 'TITLE', type: ['string', 'null'] },
+        { name: 'KEYWORDS', type: ['string', 'null'], categorical: true },
         { name: 'PUBLISHED', type: 'string', categorical: true },
         { name: 'CREATION_TIMESTAMP', type: 'long' }
       ],

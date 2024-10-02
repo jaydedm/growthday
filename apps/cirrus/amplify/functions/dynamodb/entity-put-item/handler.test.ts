@@ -15,7 +15,7 @@ const personalizeClientMock = mockClient(PersonalizeEventsClient);
 
 describe('handler', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    personalizeClientMock.resetHistory();
   });
 
   it('handles event with empty records', async () => {
@@ -71,6 +71,7 @@ describe('handler', () => {
         properties: JSON.stringify({
           genres: entityType,
           title: 'Entity Title',
+          keywords: 'communication|confidence|emotion',
           published: eventName !== 'REMOVE' ? 'True' : 'False',
           creationTimestamp: now.getTime()
         })
@@ -100,6 +101,33 @@ describe('handler', () => {
           properties: JSON.stringify({
             genres: 'REPLAY',
             title: 'Entity Title',
+            keywords: 'communication|confidence|emotion',
+            published: 'True',
+            creationTimestamp: now.getTime()
+          })
+        }
+      ]
+    });
+  });
+
+  it('handles entity without keywords', async () => {
+    const now = new Date();
+
+    const event: DynamoDBStreamEvent = {
+      Records: [mockDynamoStreamRecord('INSERT', 'REPLAY', now, false)]
+    };
+
+    await handler(event, {} as Context, jest.fn());
+
+    expect(personalizeClientMock).toHaveReceivedCommandWith(PutItemsCommand, {
+      datasetArn: '',
+      items: [
+        {
+          itemId: 'entity-slug',
+          properties: JSON.stringify({
+            genres: 'REPLAY',
+            title: 'Entity Title',
+            keywords: null,
             published: 'True',
             creationTimestamp: now.getTime()
           })
@@ -141,10 +169,11 @@ function mockDynamoStreamEvent(
 function mockDynamoStreamRecord(
   eventName: DynamoEventName,
   entityType: string,
-  now: Date
+  now: Date,
+  includeKeywords: boolean = true
 ): DynamoDBRecord {
   const nowISO = now.toISOString();
-  const record = {
+  let record: any = {
     slugId: { S: 'entity-slug' },
     entityType: { S: entityType },
     title: { S: 'Entity Title' },
@@ -152,6 +181,28 @@ function mockDynamoStreamRecord(
     updatedAt: { S: nowISO },
     publishAt: { S: nowISO }
   };
+
+  record = includeKeywords
+    ? {
+        ...record,
+        keywords: {
+          L: [
+            {
+              S: 'communication'
+            },
+            {
+              S: 'confidence'
+            },
+            {
+              S: 'emotion'
+            },
+            {
+              S: undefined
+            }
+          ]
+        }
+      }
+    : record;
 
   return {
     eventName,

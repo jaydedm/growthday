@@ -10,3 +10,8 @@ export const PERSONALIZE_DATASETS_BUCKET_PREFIX = 'personalize-datasets';
  * Maximum number of items in a Personalize dataset `PutItems` call is 10.
  */
 export const LIMIT_DATASET_PUT_ITEMS = 10;
+
+/**
+ * Categorical values in datasets can have at most 1000 characters
+ */
+export const LIMIT_CATEGORICAL_DATA = 1000;

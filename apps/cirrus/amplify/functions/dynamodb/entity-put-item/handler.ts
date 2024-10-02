@@ -18,8 +18,11 @@ import type {
   DynamoDBStreamEvent,
   DynamoDBStreamHandler
 } from 'aws-lambda';
-import { chunks } from '../../../utils/common';
-import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
+import { chunks, joinToString } from '../../../utils/common';
+import {
+  LIMIT_CATEGORICAL_DATA,
+  LIMIT_DATASET_PUT_ITEMS
+} from '../../../constants';
 
 const logger = new Logger({
   logLevel: 'INFO',
@@ -49,13 +52,10 @@ export const handler: DynamoDBStreamHandler = async (
   for (const records of recordChunks) {
     logger.info(`Processing chunk of ${records.length} records`);
 
-    const entities = event.Records.map(toEntity).filter((it) => !!it);
+    const entities = records.map(toEntity).filter((it) => it !== null);
 
     if (entities?.length) {
-      await putItemsToDataset(
-        event.Records.map(toEntity).filter((it) => !!it),
-        DATASET_ARN
-      );
+      await putItemsToDataset(entities, DATASET_ARN);
     }
   }
 
@@ -114,6 +114,7 @@ function toEntityFromImage(
     slugId,
     entityType,
     title: dbImage.title?.S,
+    keywords: joinKeywords(dbImage.keywords?.L),
     createdAt: dbImage.createdAt?.S,
     updatedAt: dbImage.updatedAt?.S,
     publishAt: unpublish ? null : dbImage.publishAt?.S
@@ -123,6 +124,16 @@ function toEntityFromImage(
 function logEvent(eventName: string, entity: Entity | null) {
   logger.info(
     `${eventName} entity ${entity?.entityType} slugId: ${entity?.slugId}`
+  );
+}
+
+function joinKeywords(keywords: AttributeValue[] | undefined): string | null {
+  if (!keywords) {
+    return null;
+  }
+  return joinToString(
+    keywords.map((it) => it?.S).filter((it) => it) as string[],
+    LIMIT_CATEGORICAL_DATA
   );
 }
 
@@ -141,6 +152,7 @@ async function putItemsToDataset(
           properties: JSON.stringify({
             genres: entity.entityType,
             title: entity.title,
+            keywords: entity.keywords,
             published: entity.publishAt ? 'True' : 'False',
             creationTimestamp: toTimestamp(entity.createdAt)
           })
