@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,6 +30,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -54,6 +56,7 @@ import com.growthday.models.MeetupDetailsViewModel.MeetupAction
 import com.growthday.models.state.JoinOrStartMeetupState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CoverComponent
@@ -75,6 +78,12 @@ fun MeetupDetailsScreen(
 
     LaunchedEffect(Unit) {
         viewModel.initialize(slugId)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.reset()
+        }
     }
 
     when (state) {
@@ -166,12 +175,10 @@ fun MeetupDetailsScreen(
 
     when (meetupState) {
         is JoinOrStartMeetupState.Data -> {
-            val joinOrJoinState = meetupState as JoinOrStartMeetupState.Data
-            val data = state as MeetupDetailsState.Data
-
-            val token = joinOrJoinState.token
-            val url = joinOrJoinState.url ?: data.meetupUrl
-            // todo: navigate to meetup screen - next task
+            val data = meetupState as JoinOrStartMeetupState.Data
+            authNavController.navigate(
+                route = "${Screen.DailyCall.route}/${Uri.encode(data.url)}/${Uri.encode(data.token)}/$slugId"
+            )
         }
 
         JoinOrStartMeetupState.Initial.Error -> {

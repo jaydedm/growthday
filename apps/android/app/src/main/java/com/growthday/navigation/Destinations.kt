@@ -123,4 +123,9 @@ sealed class Screen(
         "Meetup Details",
         R.string.meetup_detail_label
     )
+
+    data object DailyCall : Screen(
+        "Meetup Call",
+        R.string.meetup_call
+    )
 }

@@ -25,7 +25,7 @@ data class Meetup(
     fun getImageUrl(): String? = images?.firstOrNull()?.url
 
     fun getDateColor() = when {
-        liveState == EntityLiveState.LIVE -> Error400
+        hasStarted() -> Error400
         isToday(startTime) -> DayBreak
         else -> null
     }

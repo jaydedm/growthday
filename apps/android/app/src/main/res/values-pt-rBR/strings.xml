@@ -348,4 +348,5 @@
   <string name="going">Indo</string>
   <string name="hosting">Hospedando</string>
   <string name="rsvp_going">%1$d Indo</string>
+  <string name="meetup_call">Chamada de Encontro</string>
 </resources>

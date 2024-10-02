@@ -349,4 +349,5 @@
   <string name="going">Y aller</string>
   <string name="hosting">Organiser</string>
   <string name="rsvp_going">%1$d Participent</string>
+  <string name="meetup_call">Appel de Rencontre</string>
 </resources>

@@ -74,7 +74,7 @@ suspend fun joinMeetup(slugId: String): JoinMeetupResponse? {
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.getJoinMeetupResponse
+    return GrowthDayAPI.mutate(request)?.joinMeetup
 }
 
 suspend fun startMeetup(slugId: String): StartMeetupResponse? {
@@ -95,15 +95,15 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.getStartMeetupResponse
+    return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
 data class StartResponse(
-    val getStartMeetupResponse: StartMeetupResponse,
+    val startMeetup: StartMeetupResponse
 )
 
 data class JoinResponse(
-    val getJoinMeetupResponse: JoinMeetupResponse,
+    val joinMeetup: JoinMeetupResponse,
 )
 
 suspend fun getMeetup(slugId: String): Meetup? {

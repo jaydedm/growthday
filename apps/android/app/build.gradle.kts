@@ -149,6 +149,7 @@ dependencies {
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")
   implementation("com.googlecode.libphonenumber:libphonenumber:8.13.46")
+  implementation("co.daily:client:0.24.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

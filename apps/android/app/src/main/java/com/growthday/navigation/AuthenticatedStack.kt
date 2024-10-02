@@ -1,6 +1,7 @@
 package com.growthday.navigation
 
 import YouStack
+import android.net.Uri
 import android.os.Bundle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -70,6 +71,7 @@ import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
+import com.growthday.screens.DailyCallScreen
 import com.growthday.screens.MeetupDetailsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
@@ -116,6 +118,7 @@ fun AuthenticatedStack() {
         Screen.Community.route,
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
+        "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -123,6 +126,7 @@ fun AuthenticatedStack() {
         Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
+        "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
@@ -259,8 +263,24 @@ fun AuthenticatedStack() {
                 ) {
                     BrendonAIWebView()
                 }
+                composable(
+                    route = "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+                    arguments = listOf(
+                        navArgument("url") { type = NavType.StringType },
+                        navArgument("token") { type = NavType.StringType },
+                        navArgument("slugId") { type = NavType.StringType },
+                    )
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        val url = it.getString("url")?.let { url -> Uri.decode(url) }
+                        val token = it.getString("token")?.let { token -> Uri.decode(token) }
+                        val slugId = it.getString("slugId")
+                        if (url != null && token != null && slugId != null) {
+                            DailyCallScreen(url, token, slugId)
+                        }
+                    }
+                }
             }
-
             FeedbackModal()
         }
     }

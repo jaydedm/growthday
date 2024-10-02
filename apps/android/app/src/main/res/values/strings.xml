@@ -365,4 +365,5 @@
   <string name="going">Going</string>
   <string name="hosting">Hosting</string>
   <string name="rsvp_going">%1$d Going</string>
+  <string name="meetup_call">Meetup Call</string>
 </resources>

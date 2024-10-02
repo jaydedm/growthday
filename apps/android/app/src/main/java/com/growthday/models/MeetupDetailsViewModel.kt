@@ -56,7 +56,6 @@ class MeetupDetailsViewModel @Inject constructor(
                     ),
                     meetupCover = meetupEvent?.images?.firstOrNull(),
                     meetupRsvpCount = rsvpsEvent ?: 0,
-                    meetupUrl = meetupEvent?.getLiveRoomUrl(),
                     hasStarted = meetupEvent?.hasStarted() == true,
                     isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
                     hostName = hostEvent?.displayName.orEmpty(),
@@ -103,7 +102,10 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Loading
             startMeetup(slugId)?.let {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(it.token, it.url)
+                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(
+                    token = it.token,
+                    url = it.url
+                )
             } ?: kotlin.run {
                 joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Error
             }
@@ -114,11 +116,18 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Loading
             joinMeetup(slugId)?.let {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(it.token)
+                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(
+                    token = it.token,
+                    url = meetupDetailsState.value?.getLiveRoomUrl()
+                )
             } ?: run {
                 joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Error
             }
         }
+    }
+
+    fun reset() {
+        joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Idle
     }
 
     enum class MeetupAction {
