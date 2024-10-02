@@ -150,6 +150,7 @@ dependencies {
   implementation("com.hbb20:ccp:2.7.3")
   implementation("com.googlecode.libphonenumber:libphonenumber:8.13.46")
   implementation("co.daily:client:0.24.0")
+  implementation("com.google.accompanist:accompanist-permissions:0.30.1")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

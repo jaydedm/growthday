@@ -1,7 +1,6 @@
 package com.growthday.screens
 
 import android.net.Uri
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,15 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -60,6 +56,7 @@ import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CoverComponent
+import com.growthday.views.DynamicButton
 import com.growthday.views.MediaNote
 import kotlinx.coroutines.launch
 
@@ -276,43 +273,6 @@ private fun ActionButton(
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 4.dp)
         )
-    }
-}
-
-@Composable
-private fun DynamicButton(
-    text: String,
-    isOutlined: Boolean,
-    onClick: () -> Unit,
-) {
-    if (isOutlined) {
-        OutlinedButton(
-            onClick = onClick,
-            modifier = Modifier
-                .width(180.dp)
-                .padding(vertical = 4.dp)
-                .clip(RoundedCornerShape(10.dp)),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
-        ) {
-            Text(
-                text = text,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-    } else {
-        Button(
-            onClick = onClick,
-            modifier = Modifier
-                .width(180.dp)
-                .padding(vertical = 4.dp)
-                .clip(RoundedCornerShape(10.dp)),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Text(text = text)
-        }
     }
 }
 
