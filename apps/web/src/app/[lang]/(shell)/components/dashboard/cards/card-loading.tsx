@@ -11,9 +11,8 @@ export type DashboardEntityLoaderProps = {
 };
 export function DashboardLoading({ card }: DashboardEntityLoaderProps) {
 
-  const showMore = [DashboardCardItemType.ENTITY, DashboardCardItemType.CHECKLIST, DashboardCardItemType.LIFESCORE].includes(card.type)
-  const showTitle = [DashboardCardItemType.CHECKLIST, DashboardCardItemType.LIFESCORE, DashboardCardItemType.JOURNAL].includes(card.type)
-
+  const showMore = [DashboardCardItemType.ENTITY, DashboardCardItemType.CHECKLIST, DashboardCardItemType.LIFESCORE].includes(card.type as any);
+  const showTitle = [DashboardCardItemType.CHECKLIST, DashboardCardItemType.LIFESCORE, DashboardCardItemType.JOURNAL].includes(card.type as any);
   return (
     <Paper sx={{ padding: 1 }}>
 
