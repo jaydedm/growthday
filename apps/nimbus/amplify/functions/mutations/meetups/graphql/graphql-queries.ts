@@ -71,9 +71,9 @@ export async function getMeetup(slugId: string) {
  * Array of user profile fields to be selected in the GraphQL query. Reusable constant to create typings
  * of the fetched response
  */
-const publicProfileSelectionSet = ['publicProfileId'] as const;
+const publicProfileSelectionSet = ['publicProfileId', 'displayName'] as const;
 
-type CurrentUserPublicProfileSelectedSet = SelectionSet<
+export type CurrentUserPublicProfileSelectedSet = SelectionSet<
   Schema['UserProfile']['type'],
   typeof publicProfileSelectionSet
 >;

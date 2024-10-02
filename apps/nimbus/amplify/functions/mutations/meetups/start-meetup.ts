@@ -90,7 +90,10 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
     }
 
     logger.debug(`Creating host token for meetup`);
-    const hostTokenData = await createHostToken({ slugId }, logger);
+    const hostTokenData = await createHostToken(
+      { slugId, publicProfile: userProfile },
+      logger
+    );
 
     logger.debug(`Creating asset with live room URL`);
     await createAsset({

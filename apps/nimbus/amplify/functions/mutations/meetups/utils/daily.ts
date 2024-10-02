@@ -4,8 +4,12 @@ import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import * as jwt from 'jsonwebtoken';
 import { parametersPathToKey } from '../../../../utils/parameters-path-to-key';
+import { CurrentUserPublicProfileSelectedSet } from '../graphql/graphql-queries';
 
 dayjs.extend(duration);
+
+const roomExpiryHours = 2;
+const tokenExpiryMinutes = 15;
 
 /**
  * Represents the structure of Daily parameters retrieved from AWS Systems Manager Parameter Store.
@@ -66,7 +70,9 @@ export async function createDailyRoom(
 
   // Calculate start and end times
   const startTime = dayjs();
-  const endTime = startTime.add(durationMs, 'millisecond');
+  const endTime = startTime
+    .add(durationMs, 'millisecond')
+    .add(roomExpiryHours, 'hours');
 
   // Prepare room creation input
   const createRoomInput = {
@@ -74,11 +80,14 @@ export async function createDailyRoom(
     privacy: 'private',
     properties: {
       exp: endTime.unix(),
+      eject_at_room_exp: true,
+      enable_people_ui: true,
+      enable_emoji_reactions: true,
       enable_pip_ui: true,
-      enable_hand_raising: true,
+      enable_hand_raising: false,
       enable_live_captions_ui: true,
-      enable_network_ui: true,
-      enable_knocking: true
+      enable_network_ui: false,
+      enable_knocking: false
     }
   };
 
@@ -107,8 +116,9 @@ export async function createDailyRoom(
   return { roomUrl };
 }
 
-export type createHostTokenOptions = {
+export type createTokenOptions = {
   slugId: string;
+  publicProfile: CurrentUserPublicProfileSelectedSet | null | undefined;
 };
 
 /**
@@ -119,7 +129,7 @@ export type createHostTokenOptions = {
  * @throws - If token creation fails
  */
 export async function createHostToken(
-  { slugId }: createHostTokenOptions,
+  { slugId, publicProfile }: createTokenOptions,
   logger: Logger
 ) {
   logger.info(`Creating host token for slugId: ${slugId}`);
@@ -128,11 +138,13 @@ export async function createHostToken(
   const createTokenInput = {
     r: slugId,
     d: domainId,
-    o: true
+    o: true,
+    ud: publicProfile?.publicProfileId,
+    u: publicProfile?.displayName
   };
 
   const token = jwt.sign(createTokenInput, apiKey, {
-    expiresIn: dayjs.duration({ minutes: 15 }).asSeconds()
+    expiresIn: dayjs.duration({ minutes: tokenExpiryMinutes }).asSeconds()
   });
 
   logger.info(`Host token created successfully`);
@@ -147,7 +159,7 @@ export async function createHostToken(
  * @throws - If token participant fails
  */
 export async function createParticipantToken(
-  { slugId }: createHostTokenOptions,
+  { slugId, publicProfile }: createTokenOptions,
   logger: Logger
 ) {
   logger.info(`Creating participant token for slugId: ${slugId}`);
@@ -155,11 +167,13 @@ export async function createParticipantToken(
   // Create a jwt token signed with the api key
   const createTokenInput = {
     r: slugId,
-    d: domainId
+    d: domainId,
+    ud: publicProfile?.publicProfileId,
+    u: publicProfile?.displayName
   };
 
   const token = jwt.sign(createTokenInput, apiKey, {
-    expiresIn: dayjs.duration({ minutes: 15 }).asSeconds()
+    expiresIn: dayjs.duration({ minutes: tokenExpiryMinutes }).asSeconds()
   });
 
   logger.info(`Participant token created successfully`);

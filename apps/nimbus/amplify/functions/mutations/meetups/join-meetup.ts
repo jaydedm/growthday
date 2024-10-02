@@ -52,13 +52,21 @@ export const handler: Schema['joinMeetup']['functionHandler'] = async (
     if (meetup.authorPublicProfileId !== userProfile.publicProfileId) {
       logger.info(`Generating participant token`);
       return {
-        token: (await createParticipantToken({ slugId }, logger)).token
+        token: (
+          await createParticipantToken(
+            { slugId, publicProfile: userProfile },
+            logger
+          )
+        ).token
       };
     }
 
     logger.debug(`Current user is the owner of meetup`);
     logger.debug(`Creating host token for meetup`);
-    const hostTokenData = await createHostToken({ slugId }, logger);
+    const hostTokenData = await createHostToken(
+      { slugId, publicProfile: userProfile },
+      logger
+    );
 
     logger.info(`Host token created`);
     return { token: hostTokenData.token };
