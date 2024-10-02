@@ -237,6 +237,9 @@
         }
       }
     },
+    "%@ going" : {
+
+    },
     "%@ joined" : {
       "localizations" : {
         "de" : {
@@ -6076,6 +6079,9 @@
         }
       }
     },
+    "Hosted by" : {
+
+    },
     "Image" : {
       "localizations" : {
         "de" : {
@@ -7152,6 +7158,9 @@
     "Manage" : {
 
     },
+    "Meetup Details" : {
+
+    },
     "My Profile" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7523,6 +7532,9 @@
           }
         }
       }
+    },
+    "No meetups found" : {
+
     },
     "No notes written yet" : {
       "localizations" : {
@@ -8319,7 +8331,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11021,7 +11032,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

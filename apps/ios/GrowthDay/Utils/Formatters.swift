@@ -2,11 +2,11 @@ import Foundation
 import Amplify
 
 struct Formatters {
-    
+
     /// Useful for displaying how long it's been since a DateTime happened.  i.e. "24 minutes ago"
     static func howLongAgo(_ createdAt: Temporal.DateTime) -> String {
         let timeInterval = fabs(createdAt.foundationDate.timeIntervalSinceNow)
-        
+
         switch timeInterval {
         case 0..<60:
             return "Just now"
@@ -24,24 +24,24 @@ struct Formatters {
             return "\(weeks) week\(weeks > 1 ? "s" : "") ago"
         }
     }
-    
+
     /// Converts Double to format used in payer UIs. i.e `24:36`
     static func toPlaybackTime(seconds: Double) -> String {
         if (seconds.isNaN || seconds.isInfinite) { return "00:00" }
         let hours = floor(seconds / 3600)
         let minutes = floor(seconds / 60).truncatingRemainder(dividingBy: 60)
         let _seconds = seconds.truncatingRemainder(dividingBy: 60)
-        
+
         if (hours > 0) {
             return String(format: "%02d:%02d:%02d", Int(hours), Int(minutes), Int(_seconds))
         }
-        
+
         return String(format: "%02d:%02d", Int(minutes), Int(_seconds))
     }
-    
+
     static func howLongUntil(_ remainingTime: TimeInterval) -> String {
         var timeLeftString = ""
-        
+
         if remainingTime > 86400 * 30 {
             let months = Int(ceil(remainingTime / 86400 / 30))
             timeLeftString = "\(months) month" + (months > 1 ? "s" : "")
@@ -56,8 +56,12 @@ struct Formatters {
             let minutes = (Int(remainingTime) % 3600) / 60
             let seconds = Int(remainingTime) % 60
             if remainingTime <= 3600 {
-                // Show seconds if less than 30 minutes left
-                timeLeftString = String(format: "%02d:%02d:%02d s", hours, minutes, seconds)
+                // Show seconds if less than 1 hour left
+                if hours == 0{
+                    timeLeftString = String(format: "%02d:%02d", minutes, seconds)
+                }else{
+                    timeLeftString = String(format: "%02d:%02d:%02d", hours, minutes, seconds)
+                }
             } else {
                 timeLeftString = String(format: "%02dh : %02dm", hours, minutes)
             }

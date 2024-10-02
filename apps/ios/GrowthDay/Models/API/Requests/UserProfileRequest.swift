@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    
+
     // Request for Fetching User Profile
     static func getUserProfile(owner: String) -> GraphQLRequest<UserProfile> {
         let operationName = "getUserProfile"
@@ -37,7 +37,7 @@ extension GraphQLRequest {
         }
         """
         let variables = ["owner": owner]
-        
+
         return GraphQLRequest<UserProfile>(
             document: document,
             variables: variables,
@@ -46,5 +46,52 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
+    static func getUserProfileByPublicProfileId(publicProfileId: String) -> GraphQLRequest<Items<UserProfile>> {
+         let operationName = "listUserProfileByPublicProfileId"
+         let document = """
+         query ($publicProfileId: String!) {
+           \(operationName)(
+             publicProfileId: $publicProfileId
+             limit: 1
+           ) {
+             items {
+               owner
+               displayName
+               bio
+               profileImage {
+                   height
+                   width
+                   s3Key
+               }
+               cover {
+                   height
+                   width
+                   s3Key
+               }
+               publicProfileId
+               socialMediaLinks {
+                   x
+                   linkedin
+                   facebook
+                   instagram
+                   website
+               }
+               createdAt
+               updatedAt
+             }
+           }
+         }
+         """
+
+
+         return GraphQLRequest<Items<UserProfile>>(
+             document: document,
+             variables: ["publicProfileId": publicProfileId],
+             responseType: Items<UserProfile>.self,
+             decodePath: operationName,
+             authMode: AWSAuthorizationType.amazonCognitoUserPools
+         )
+     }
+
 }

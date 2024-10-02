@@ -43,7 +43,7 @@ struct AuthenticatedStack: View {
                             Label("Journal", systemImage: "book.closed")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.search)
                         }.tag(2)
-                    CommunityStack()
+                    CommunityStack(navigationPath: $navigationPath)
                         .tabItem {
                             Label("Community", systemImage: "person.3")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
