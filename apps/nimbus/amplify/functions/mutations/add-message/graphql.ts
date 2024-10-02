@@ -1,36 +1,53 @@
-export const getChatRoom = `
+export const getChatRoom = /* GraphQL */ `
   query getChatRoom($id: ID!) {
     getChatRoom(id: $id) {
-        bannedUsers
-        entityId
-        id
-        moderators
-        updatedAt
+      bannedUsers
+      entityId
+      id
+      moderators
+      updatedAt
     }
   }
 `;
 
-export const createMessage = `
-mutation CreateMessage($content: String = "", $roomId: ID = "", $type: MessageType = TEXT, $mediaPosition: Int = 0, $metadata: String = "") {
-  createMessage(input: {content: $content, roomId: $roomId, type: $type, mediaPosition: $mediaPosition, metadata: $metadata }){
-    id  
-    content
-    mediaPosition 
-    isPinned
-    metadata
-    owner
-    roomId
-    type
-    author {
-      displayName
-      publicProfileId
-      profileImage {
-        height
-        s3Key
-        width
+export const createMessage = /* GraphQL */ `
+  mutation CreateMessage(
+    $owner: String!
+    $content: String = ""
+    $roomId: ID = ""
+    $type: MessageType = TEXT
+    $mediaPosition: Int = 0
+    $metadata: String = ""
+  ) {
+    createMessage(
+      input: {
+        owner: $owner
+        content: $content
+        roomId: $roomId
+        type: $type
+        mediaPosition: $mediaPosition
+        metadata: $metadata
       }
+    ) {
+      id
+      content
+      mediaPosition
+      isPinned
+      metadata
+      owner
+      roomId
+      type
+      author {
+        displayName
+        publicProfileId
+        profileImage {
+          height
+          s3Key
+          width
+        }
+      }
+      createdAt
+      updatedAt
     }
-    createdAt
-    updatedAt
   }
-}`;
+`;

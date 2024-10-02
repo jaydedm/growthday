@@ -56,6 +56,7 @@ export const handler = async (
 
     // Create and return the new chat message.
     const message: Message = await createChatMessage(
+      sub,
       content,
       mediaPosition,
       roomId,
@@ -101,6 +102,7 @@ async function fetchChatRoom(
 /**
  * Creates a new chat message in the specified chat room using the provided AppSync client.
  *
+ * @param {string} owner - Owner Id of the user calling mutation.
  * @param {string} content - The content of the message.
  * @param {string} roomId - The ID of the chat room.
  * @param {string} type - The type of message.
@@ -111,6 +113,7 @@ async function fetchChatRoom(
  * @throws {Error} - Throws an error if the message creation fails.
  */
 async function createChatMessage(
+  owner: string,
   content: string,
   mediaPosition: number,
   roomId: string,
@@ -121,6 +124,7 @@ async function createChatMessage(
   const result = (await appsyncClient.graphql({
     query: createMessage,
     variables: {
+      owner,
       content,
       roomId,
       type,
