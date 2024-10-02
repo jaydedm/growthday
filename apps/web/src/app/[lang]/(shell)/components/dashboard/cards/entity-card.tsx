@@ -1,9 +1,10 @@
 'use client';
 
+import { useCallback } from 'react';
 import { EntityType } from '@/__generated__/API';
 import { ReadMore } from '@/components/read-more';
 import { RenderHTML } from '@/libs/editor/html';
-import { CardHeader, Skeleton } from '@mui/material';
+import { CardHeader } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -13,11 +14,11 @@ import {
   getEntityQuery,
   getParentEntityQuery
 } from '@/api/entities/get-entity';
-import { EntityPlayback } from '../../../learn/components/playback/entity-playback';
-import { useCallback } from 'react';
-import { isMediaComplete } from '../../../learn/utils/is-media-complete';
+import { EntityPlayback } from '@/app/[lang]/(shell)/learn/components/playback/entity-playback';
+import { isMediaComplete } from '@/app/[lang]/(shell)/learn/utils/is-media-complete';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { DashboardEntityWrapper } from './entity-wrapper';
+import { DashboardLoading } from './card-loading';
 
 // Media play time needed to be played by the user to mark the
 // task as completed
@@ -71,10 +72,8 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
   return (
     <>
       {isLoading ? (
-        <Skeleton
-          sx={{ height: 160, opacity: 0.5 }}
-          animation="wave"
-          variant="rounded"
+        <DashboardLoading
+          card={card}
         />
       ) : (
         entity && (
@@ -92,7 +91,7 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
                   </Typography>
                 }
                 subheader={
-                  <ReadMore>
+                  <ReadMore lines={2}>
                     <RenderHTML>{entity.description}</RenderHTML>
                   </ReadMore>
                 }
@@ -100,7 +99,8 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
             )}
           </DashboardEntityWrapper>
         )
-      )}
+      )
+      }
     </>
   );
 }

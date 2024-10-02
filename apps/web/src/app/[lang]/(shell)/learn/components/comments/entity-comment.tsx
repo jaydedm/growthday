@@ -14,6 +14,7 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { styled, Theme } from '@mui/material/styles';
 import { Plural } from '@lingui/macro';
+import { ReadMore } from '@/components/read-more';
 import { useCreateCommentLike } from '../../api/comment-likes/create';
 import { useDeleteCommentLike } from '../../api/comment-likes/delete';
 import { useGetUserCommentLike } from '../../api/comment-likes/read';
@@ -124,14 +125,16 @@ export function EntityComment({ comment }: EntityCommentProps) {
         <Box>
           <EntityCommentAuthorAvatar comment={comment} />
         </Box>
-        <Box sx={{ width: '100%', padding: '0.2rem', }}>
+        <Box sx={{ width: '100%' }}>
           {!editMode && (
             <>
               <CommentContainer  >
                 <Typography variant="h4" sx={{ fontSize: '1rem', fontWeight: '600' }}>
                   {comment.author?.displayName}
                 </Typography>
-                <RenderHTML>{comment.content}</RenderHTML>
+                <ReadMore lines={4}>
+                  <RenderHTML>{comment.content}</RenderHTML>
+                </ReadMore>
               </CommentContainer>
               <Box sx={{ display: 'flex', alignItems: 'center' }}>
                 <IconButton
@@ -253,12 +256,12 @@ export function EntityComment({ comment }: EntityCommentProps) {
             </>
           )}
           {replyMode && (
-            <Box sx={{ paddingLeft: '40px' }}>
+            <Box >
               <EntityCommentAddReply comment={comment} onCancel={closeReplyMode} />
             </Box>
           )}
           {editMode && (
-            <Box sx={{ paddingLeft: '40px' }}>
+            <Box >
               <EntityCommentUpdate comment={comment} onCancel={closeEditMode} />
             </Box>
           )}
@@ -268,7 +271,7 @@ export function EntityComment({ comment }: EntityCommentProps) {
             comment={comment}
           />
         </Box>
-      </Box>
+      </Box >
     </>
   );
 }

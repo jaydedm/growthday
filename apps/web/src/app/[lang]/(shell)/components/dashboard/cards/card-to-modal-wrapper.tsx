@@ -1,11 +1,11 @@
 'use client';
 
-import { CloseButton } from '@/components/close-button';
+import { useEffect, ReactNode, useRef } from 'react';
 import Modal from '@mui/material/Modal';
 import Paper from '@mui/material/Paper';
-import { useEffect, ReactNode, useRef } from 'react';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import { CloseButton } from '@/components/close-button';
 
 const StyledPaper = styled(Paper, {
   shouldForwardProp: (propName) => propName !== 'isExpanded'

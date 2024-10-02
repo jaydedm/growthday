@@ -11,7 +11,7 @@ import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
-  const onCancel = () => {};
+  const onCancel = () => { };
 
   const { mutate: createComment } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -44,6 +44,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
       <DashboardCardWrapper
         parentId={parentId}
         parentType={CommentParentType.CHECKLIST}
+        disableShowMore={false}
         commentsTitle={
           <CardHeader
             sx={{ paddingBottom: 0 }}

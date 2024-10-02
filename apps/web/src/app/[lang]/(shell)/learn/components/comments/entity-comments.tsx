@@ -20,7 +20,7 @@ import {
 import { useOnUpdateCommentSubscription } from '../../api/comments/update';
 import { EntityComment } from './entity-comment';
 import { EntityCommentsEditor } from './entity-comment-editor';
-import { EntityCommentSkeleton } from './entity-comment-skeleton';
+import EntityCommentSkeleton from './entity-comment-skeleton';
 import { Button } from '@mui/material';
 
 export type EntityCommentsProps = {
@@ -62,7 +62,7 @@ export function EntityComments({
   const src = image?.url.href;
 
   const EditorComponent = (
-    <Box sx={{ display: 'flex', width: "100%" }}>
+    <Box sx={{ display: 'flex', width: "100%", padding: '0 4px' }}>
       {displayFirstComment && (
         <Avatar
           alt={

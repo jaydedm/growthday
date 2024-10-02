@@ -44,7 +44,7 @@ export function EntityCommentReplies({
 
   return (
     <>
-      <Box sx={{ paddingLeft: '30px' }}>
+      <Box sx={{ paddingTop: '8px' }}>
         {/* Waterfall of comment replies */}
         {compact(replies).map((commentReply) => (
           <EntityComment key={commentReply.id} comment={commentReply} />

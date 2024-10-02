@@ -10,7 +10,9 @@ import {
 } from '@re-dev/react-truncate';
 import { useRef } from 'react';
 
-export function ReadMore(props: ShowMoreProps) {
+type ReadMoreProps = ShowMoreProps & { lines: number }
+
+export function ReadMore(props: ReadMoreProps) {
   const ref = useRef<ShowMoreRef>(null);
 
   const toggleLines: ShowMoreToggleLinesFn = (event) => {
@@ -21,7 +23,6 @@ export function ReadMore(props: ShowMoreProps) {
     <ShowMore
       // @ts-ignore
       ref={ref}
-      lines={1}
       more={
         <>
           ...{' '}

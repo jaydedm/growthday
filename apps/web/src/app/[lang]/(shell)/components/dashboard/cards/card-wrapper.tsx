@@ -2,9 +2,9 @@
 
 import { ReactNode, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { CardToModal } from './card-to-modal-wrapper';
-import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import Box from '@mui/material/Box';
+import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { CardToModal } from './card-to-modal-wrapper';
 
 const EntityComments = dynamic(
   () =>

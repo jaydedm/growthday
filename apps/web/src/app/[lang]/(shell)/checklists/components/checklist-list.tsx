@@ -11,10 +11,11 @@ import AddIcon from '@mui/icons-material/Add';
 import { ChecklistNewItem } from './checklist-new-item';
 import { ChecklistListItem } from './checklist-list-item';
 import { checklistStore } from '@/stores/checklist-store';
-import { Typography } from '@mui/material';
 import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
 import { CHECKLIST_ITEM_MIN } from '../constants';
 import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
+import { ShareButton } from '@/components/social-share/share-button';
+import ChecklistSkeleton from './checklist-skeleton';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -26,7 +27,7 @@ type ChecklistListProps = {
 };
 
 /**
- * The wrapper component surrounding checklist items.  
+ * The wrapper component surrounding checklist items.
  */
 export function ChecklistList({
   onComplete = (() => { }),
@@ -107,9 +108,7 @@ export function ChecklistList({
   // just for dev logging
   if (isLoading) {
     return (
-      <Typography sx={{ mt: 1, ml: 1 }}>
-        <Trans id="checklist.loading">Loading Checklist...</Trans>
-      </Typography>
+      <ChecklistSkeleton />
     );
   }
 
@@ -135,6 +134,7 @@ export function ChecklistList({
           >
             <Trans id="checklist.add">Add New</Trans>
           </Button>
+          {showShareButton && <ShareButton isTextButton onClick={onShare} />}
         </Box>
 
         {/* dialogs */}

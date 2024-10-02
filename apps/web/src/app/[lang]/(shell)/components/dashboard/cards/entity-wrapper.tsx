@@ -126,6 +126,7 @@ export function DashboardEntityWrapper({
           indicatorColor="secondary"
         >
           <StyledTab
+            name="Like"
             disableRipple
             disabled={creatingEntityLike || deletingEntityLike}
             onClick={handleLikeToggle}
@@ -171,7 +172,7 @@ export function DashboardEntityWrapper({
         <TabPanel sx={{ p: 2, maxHeight: '40vh' }} value={TabsEnum.Notes}>
           <EntityNote entity={entity} fill />
         </TabPanel>
-        <TabPanel sx={{ p: 2 }} value={TabsEnum.Comments}>
+        <TabPanel sx={{ p: { sm: 1, xs: 0.5 } }} value={TabsEnum.Comments}>
           <EntityComments
             parentType={CommentParentType.ENTITY}
             parentId={entity.slugId}
