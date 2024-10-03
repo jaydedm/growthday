@@ -89,9 +89,9 @@ export async function getLatestFeed(
             parentId: comment?.parentId,
             parentType: comment?.parentType,
             isPinned: comment?.isPinned,
-            createdAt: new Date(comment?.createdAt),
-            likeCount: 0, // Modify after moving social proof into comments.
-            commentCount: 0 // Modify after moving social proof into comments.
+            createdAt: comment?.createdAt,
+            likesCount: comment?.likesCount || 0,
+            commentsCount: comment?.commentsCount || 0
           };
         } catch (entityError) {
           logger.error('Error fetching entity for comment:', {
@@ -160,6 +160,8 @@ query ListCommentByType ($nextToken: String = null, $limit: Int = 10) {
       id
       createdAt
       content
+      commentsCount
+      likesCount
       isPinned
       author {
         owner

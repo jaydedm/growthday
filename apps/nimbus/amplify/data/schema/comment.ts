@@ -90,8 +90,8 @@ export const commentSchema = {
     createdAt: a.datetime().required(),
     // Social Proof
     socialProofId: a.id(),
-    likeCount: a.integer(),
-    commentCount: a.integer()
+    likesCount: a.integer(),
+    commentsCount: a.integer()
   }),
 
   /**
