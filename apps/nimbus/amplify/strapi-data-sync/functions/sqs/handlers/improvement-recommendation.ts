@@ -12,6 +12,7 @@ import { CreateEntityInput, EntityImageInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { Stats, WistiaResponse } from '../utils/wistia-types';
 import { AssetHandler } from './asset';
+import { flattenKeywords } from '../utils/flatten-keywords';
 
 interface ExtractedData {
   description?: string;
@@ -256,6 +257,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
       shareContent: null,
       visibility: 'PUBLIC',
       duration: entry.duration,
+      keywords: flattenKeywords(entry.keywordGroups),
       images,
       publishAt:
         entry.publishedAt === null

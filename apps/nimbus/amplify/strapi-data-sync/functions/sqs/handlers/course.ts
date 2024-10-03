@@ -7,6 +7,7 @@ import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { CourseRelationshipsHandler } from './course-relations';
 import { TagHandler } from './tag';
+import { flattenKeywords } from '../utils/flatten-keywords';
 
 export class CourseHandler extends SyncHandler {
   constructor() {
@@ -68,10 +69,15 @@ export class CourseHandler extends SyncHandler {
           }
           chapters[chapter.id].lessons[lesson.id] = {
             rootSlugId,
+            rootKeywordGroups: course.keywordGroups,
             ...lesson
           };
         } else {
-          lessons[lesson.id] = { rootSlugId, ...lesson };
+          lessons[lesson.id] = {
+            rootSlugId,
+            rootKeywordGroups: course.keywordGroups,
+            ...lesson
+          };
         }
       }
     });
@@ -112,6 +118,7 @@ export class CourseHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
+      keywords: flattenKeywords(entry.keywordGroups),
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]

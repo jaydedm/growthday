@@ -5,6 +5,7 @@ import { toHTML } from '../../../../utils/html';
 import { toEntityImage } from '../custom-types/entity-image';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
+import { flattenKeywords } from '../utils/flatten-keywords';
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
@@ -132,6 +133,10 @@ export class CourseLessonHandler extends SyncHandler {
       entityType: 'COURSE_LESSON',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
+      keywords: flattenKeywords([
+        ...(entry.rootKeywordGroups || []),
+        ...(entry.keywordGroups || [])
+      ]),
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,

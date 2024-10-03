@@ -4,6 +4,7 @@ import {IContentTags} from './content-tags';
 import {ICourseChapters} from './course-chapters';
 import {ICourseLessons} from './course-lessons';
 import {IFile} from './file';
+import {IKeywordGroup} from './keyword-groups';
 import {IRecommendedResources} from './recommended-resources';
 
 /**
@@ -29,6 +30,7 @@ export interface ICourses {
   isFree?: boolean;
   shareContent?: ICommonShare;
   banner?: IBanner;
+  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;

@@ -1,6 +1,7 @@
 import {IAssessmentCategories} from './assessment-categories';
 import {ICourseLessons} from './course-lessons';
 import {IFile} from './file';
+import {IKeywordGroup} from './keyword-groups';
 
 /**
  * Model definition for improvement-recommendation
@@ -16,6 +17,7 @@ export interface IImprovementRecommendations {
   wistiaLink?: string;
   wistiaThumbnail?: IFile;
   assessment_categories?: IAssessmentCategories[];
+  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
@@ -24,5 +26,5 @@ export interface IImprovementRecommendations {
 export enum EnumImprovementRecommendationsImprovementType {
   Video = 'Video',
   Audio = 'Audio',
-  Text = 'Text',
+  Text = 'Text'
 }

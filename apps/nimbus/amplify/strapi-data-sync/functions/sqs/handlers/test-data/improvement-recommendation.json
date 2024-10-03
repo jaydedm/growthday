@@ -107,5 +107,30 @@
       "updatedAt": "2021-03-20T03:59:06.050Z",
       "assessmentQuestions": []
     }
+  ],
+  "keywordGroups": [
+    {
+      "id": 1,
+      "name": "Health Keywords",
+      "keywords": [
+        "mental health",
+        "stress",
+        "well-being"
+      ],
+      "createdAt": "2024-10-02T08:09:57.879Z",
+      "updatedAt": "2024-10-02T08:10:08.932Z"
+    },
+    {
+      "id": 2,
+      "name": "Confidence Keywords",
+      "keywords": [
+        "clarity",
+        "confidence",
+        "energy",
+        "growth mindset"
+      ],
+      "createdAt": "2024-10-02T08:10:45.665Z",
+      "updatedAt": "2024-10-02T08:11:06.092Z"
+    }
   ]
 }

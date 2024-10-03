@@ -7,6 +7,7 @@ import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
 import { TagHandler } from './tag';
+import { flattenKeywords } from '../utils/flatten-keywords';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
@@ -132,6 +133,7 @@ export class ReplayHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
+      keywords: flattenKeywords(entry.keywordGroups),
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]
