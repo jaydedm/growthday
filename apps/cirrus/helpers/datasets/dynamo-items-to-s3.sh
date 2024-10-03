@@ -34,13 +34,20 @@ aws dynamodb scan \
   --expression-attribute-values '{
       ":course":{"S":"COURSE"},
       ":lesson":{"S":"COURSE_LESSON"},
-      ":growRec":{"S":"GROW_REC"},
+      ":growRec":{"S":"GROWTH_REC"},
       ":replay":{"S":"REPLAY"},
       ":publishAt":{"S":""}
     }' \
-  --projection-expression "slugId, entityType, title, createdAt" \
+  --projection-expression "slugId, entityType, title, keywords, createdAt" \
   --no-paginate \
-  | jq -r '.Items[] | [.slugId.S, .entityType.S, .title.S, "True", (.createdAt.S | sub("\\.[0-9]+Z$"; "Z") | fromdate )] | @csv' >> temp/items.csv
+  | jq -r '.Items[] | [
+    .slugId.S,
+    .entityType.S,
+    .title.S,
+    (reduce .keywords.L[] as $k (""; if ((. + $k.S) | length) < 999 then . + (if length > 0 then "|" else "" end) + $k.S else . end)),
+    "True",
+    (.createdAt.S | sub("\\.[0-9]+Z$"; "Z") | fromdate )
+  ] | @csv' >> temp/items.csv
 
 echo ""
 echo "⏩ Uploading ITEMS dataset to S3"
