@@ -1,5 +1,5 @@
 // Query to get the social proof for an entity ID
-export const getSocialProofQuery = `
+export const getSocialProofQuery = /* GraphQL */ `
   query GetSocialProof($parentId: ID!) {
     getSocialProof(parentId: $parentId) {
       parentId
@@ -17,7 +17,7 @@ export const getSocialProofQuery = `
 `;
 
 // Query to create a social proof with given likes count for an entity
-export const createSocialProofMutation = `
+export const createSocialProofMutation = /* GraphQL */ `
   mutation CreateSocialProof($input: CreateSocialProofInput!) {
     createSocialProof(input: $input) {
       parentId
@@ -35,8 +35,11 @@ export const createSocialProofMutation = `
 `;
 
 // Query to update a social proof with given likes count for an entity
-export const updateSocialProofMutation = `
-  mutation UpdateSocialProof($condition: ModelSocialProofConditionInput!, $input: UpdateSocialProofInput!) {
+export const updateSocialProofMutation = /* GraphQL */ `
+  mutation UpdateSocialProof(
+    $condition: ModelSocialProofConditionInput!
+    $input: UpdateSocialProofInput!
+  ) {
     updateSocialProof(condition: $condition, input: $input) {
       parentId
       likesCount
@@ -53,9 +56,12 @@ export const updateSocialProofMutation = `
 `;
 
 // Query to list active view sessions updated before a specific time
-export const listActiveViewSessions = `
+export const listActiveViewSessions = /* GraphQL */ `
   query ListActiveViewSessions($before: String!, $nextToken: String) {
-    listActiveViewSessions(filter: { updatedAt: { lt: $before } }, nextToken: $nextToken) {
+    listActiveViewSessions(
+      filter: { updatedAt: { lt: $before } }
+      nextToken: $nextToken
+    ) {
       nextToken
       items {
         updatedAt
@@ -66,7 +72,7 @@ export const listActiveViewSessions = `
 `;
 
 // Query to list the next active session
-export const listNextActiveSession = `
+export const listNextActiveSession = /* GraphQL */ `
   query ListNextActiveSession {
     listActiveViewSessions(limit: 1) {
       nextToken
@@ -78,7 +84,7 @@ export const listNextActiveSession = `
 `;
 
 // Mutation to delete an active session by ID
-export const deleteActiveViewSession = `
+export const deleteActiveViewSession = /* GraphQL */ `
   mutation DeleteActiveViewSession($id: ID!) {
     deleteActiveViewSession(input: { id: $id }) {
       id

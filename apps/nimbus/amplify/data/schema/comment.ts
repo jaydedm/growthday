@@ -27,6 +27,22 @@ export const commentSchema = {
       visibility: a.ref('CommentVisibility'),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
+      likesCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.owner().to(['create', 'read', 'delete']),
+          allow.authenticated().to(['read']),
+          allow.group('content')
+        ]),
+      commentsCount: a
+        .integer()
+        .default(0)
+        .authorization((allow) => [
+          allow.owner().to(['create', 'read', 'delete']),
+          allow.authenticated().to(['read']),
+          allow.group('content')
+        ]),
       createdAt: a.datetime().required()
     })
     .secondaryIndexes((index) => [

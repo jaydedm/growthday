@@ -1,10 +1,10 @@
-import * as constructs from 'constructs';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as cdk from 'aws-cdk-lib';
-import { getResourceName } from '../../utils/get-resource-name';
 import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as constructs from 'constructs';
+import { getResourceName } from '../../utils/get-resource-name';
 
 /**
  * Properties for the SocialProofHandler construct.
@@ -93,8 +93,13 @@ export class SocialProofHandler extends constructs.Construct {
     );
 
     // Grant permissions for GraphQL queries and mutations
-    graphqlApi.grantQuery(role, 'getSocialProof');
-    graphqlApi.grantMutation(role, 'createSocialProof', 'updateSocialProof');
+    graphqlApi.grantQuery(role, 'getSocialProof', 'getComment');
+    graphqlApi.grantMutation(
+      role,
+      'createSocialProof',
+      'updateSocialProof',
+      'updateComment'
+    );
 
     // Define the Lambda function
     return new nodeJsLambda.NodejsFunction(this, this.id, {

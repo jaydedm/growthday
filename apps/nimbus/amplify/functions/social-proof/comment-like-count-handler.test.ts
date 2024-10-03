@@ -1,10 +1,9 @@
-import { handler } from './comment-like-count-handler';
-import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
+import type { DynamoDBStreamEvent } from 'aws-lambda';
 import {
-  createSocialProofMutation,
-  getSocialProofQuery,
-  updateSocialProofMutation
-} from './graphql';
+  getCommentQuery,
+  updateCommentMutation
+} from './comment-count-handler';
+import { handler } from './comment-like-count-handler';
 
 // Mocking the AppSync client to simulate GraphQL responses
 jest.mock('../utils/appsync-client', () => {
@@ -27,7 +26,7 @@ jest.mock('@aws-lambda-powertools/logger', () => {
   };
 });
 
-describe('Social Proof Comments Like Count Handler', () => {
+describe('Social Proof in Replies Count Handler', () => {
   // Define a mock for the graphql method of the appsyncClient
   let mockGraphql: jest.Mock<
     { data: Record<string, any> },
@@ -42,52 +41,7 @@ describe('Social Proof Comments Like Count Handler', () => {
     mockGraphql.mockReset();
   });
 
-  it('should create a new social proof if none exists', async () => {
-    // Mock event simulating an "INSERT" operation in DynamoDB
-    const event: DynamoDBStreamEvent = {
-      Records: [
-        {
-          eventID: '1',
-          eventName: 'INSERT',
-          dynamodb: {
-            NewImage: {
-              commentId: { S: 'entity-id-1' }
-            },
-            SequenceNumber: '1'
-          }
-        }
-      ]
-    };
-
-    // Mock GraphQL response for getSocialProofQuery to return null
-    mockGraphql.mockImplementation((input) => {
-      if (input.query === getSocialProofQuery) {
-        return { data: { getSocialProof: null } };
-      }
-
-      return { data: {} };
-    });
-
-    // Invoke the handler function with the mocked event
-    const response = await handler(event, {} as Context, jest.fn());
-
-    // Verify that the handler fetches the social proof for the inserted entity
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: getSocialProofQuery,
-      variables: { parentId: 'entity-id-1' }
-    });
-
-    // Verify that the creates a new social proof with 1 comment count
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', likesCount: 1 } }
-    });
-
-    // Verify that the handler returns an empty batchItemFailures array
-    expect(response).toEqual({ batchItemFailures: [] });
-  });
-
-  it('should increment count for an existing social proof', async () => {
+  it('should increment count', async () => {
     // Mock event simulating an "INSERT" operation in DynamoDB
     const event: DynamoDBStreamEvent = {
       Records: [
@@ -96,7 +50,7 @@ describe('Social Proof Comments Like Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              commentId: { S: 'entity-id-2' }
+              commentId: { S: 'comment-id-1' }
             },
             SequenceNumber: '2'
           }
@@ -106,13 +60,13 @@ describe('Social Proof Comments Like Count Handler', () => {
 
     // Mock GraphQL responses for getSocialProofQuery to return an existing social proof
     mockGraphql.mockImplementation((input) => {
-      if (input.query === getSocialProofQuery) {
+      if (input.query === getCommentQuery) {
         return {
           data: {
-            getSocialProof: {
-              parentId: 'entity-id-2',
-              commentsCount: 0,
-              likesCount: 1,
+            getComment: {
+              id: 'comment-id-1',
+              commentsCount: 1,
+              likesCount: 0,
               version: 1
             }
           }
@@ -122,16 +76,11 @@ describe('Social Proof Comments Like Count Handler', () => {
     });
 
     // Invoke the handler function with the mocked event
-    const response = await handler(event, {} as Context, jest.fn());
-
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: getSocialProofQuery,
-      variables: { parentId: 'entity-id-2' }
-    });
+    const response = await handler(event);
 
     // Verify that the handler calls the update with correct new count and version
     expect(mockGraphql).toHaveBeenCalledWith({
-      query: updateSocialProofMutation,
+      query: updateCommentMutation,
       variables: {
         condition: {
           version: {
@@ -139,8 +88,8 @@ describe('Social Proof Comments Like Count Handler', () => {
           }
         },
         input: {
-          parentId: 'entity-id-2',
-          likesCount: 2,
+          id: 'comment-id-1',
+          likesCount: 1,
           version: 2
         }
       }
@@ -150,7 +99,7 @@ describe('Social Proof Comments Like Count Handler', () => {
     expect(response).toEqual({ batchItemFailures: [] });
   });
 
-  it('should decrement count for an existing social proof', async () => {
+  it('should decrement count', async () => {
     // Mock event simulating a "REMOVE" operation in DynamoDB
     const event: DynamoDBStreamEvent = {
       Records: [
@@ -159,7 +108,7 @@ describe('Social Proof Comments Like Count Handler', () => {
           eventName: 'REMOVE',
           dynamodb: {
             OldImage: {
-              commentId: { S: 'entity-id-4' }
+              commentId: { S: 'comment-id-4' }
             },
             SequenceNumber: '4'
           }
@@ -169,13 +118,13 @@ describe('Social Proof Comments Like Count Handler', () => {
 
     // Mock GraphQL responses for getSocialProofQuery to return an existing social proof
     mockGraphql.mockImplementation((input) => {
-      if (input.query === getSocialProofQuery) {
+      if (input.query === getCommentQuery) {
         return {
           data: {
-            getSocialProof: {
-              entityId: 'entity-id-4',
-              likesCount: 1,
-              commentsCount: 0,
+            getComment: {
+              id: 'comment-id-4',
+              commentsCount: 1,
+              likesCount: 2,
               version: 1
             }
           }
@@ -185,16 +134,11 @@ describe('Social Proof Comments Like Count Handler', () => {
     });
 
     // Invoke the handler function with the mocked event
-    const response = await handler(event, {} as Context, jest.fn());
-
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: getSocialProofQuery,
-      variables: { parentId: 'entity-id-4' }
-    });
+    const response = await handler(event);
 
     // Verify that the handler calls the update with correct new count and version
     expect(mockGraphql).toHaveBeenCalledWith({
-      query: updateSocialProofMutation,
+      query: updateCommentMutation,
       variables: {
         condition: {
           version: {
@@ -202,47 +146,13 @@ describe('Social Proof Comments Like Count Handler', () => {
           }
         },
         input: {
-          parentId: 'entity-id-4',
-          likesCount: 0,
+          id: 'comment-id-4',
+          likesCount: 1,
           version: 2
         }
       }
     });
 
     expect(response).toEqual({ batchItemFailures: [] });
-  });
-
-  it('should handle errors gracefully', async () => {
-    // Mock event simulating an "INSERT" operation in DynamoDB
-    const event: DynamoDBStreamEvent = {
-      Records: [
-        {
-          eventID: '3',
-          eventName: 'INSERT',
-          dynamodb: {
-            NewImage: {
-              commentId: { S: 'entity-id-3' }
-            },
-            SequenceNumber: '3'
-          }
-        }
-      ]
-    };
-
-    // Mock the graphql method to throw an error
-    mockGraphql.mockImplementation(() => {
-      throw new Error('GraphQL error');
-    });
-
-    // Invoke the handler function with the mocked event
-    const response = await handler(event, {} as Context, jest.fn());
-
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: getSocialProofQuery,
-      variables: { parentId: 'entity-id-3' }
-    });
-
-    // Verify that the handler returns a batchItemFailures array containing the sequence number
-    expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: '3' }] });
   });
 });

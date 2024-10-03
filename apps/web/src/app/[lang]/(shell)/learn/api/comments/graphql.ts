@@ -18,6 +18,8 @@ export const commentCreateSubscription = `
       parentId
       parentType
       type
+      likesCount
+      commentsCount
     }
   }
 ` as GeneratedSubscription<
