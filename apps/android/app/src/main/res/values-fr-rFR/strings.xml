@@ -350,4 +350,8 @@
   <string name="hosting">Organiser</string>
   <string name="rsvp_going">%1$d Participent</string>
   <string name="meetup_call">Appel de Rencontre</string>
+  <string name="daily_permission_rationale_title">Les autorisations de caméra et/ou d’audio ont été refusées. Le Meetup ne peut pas fonctionner sans elles.</string>
+  <string name="daily_permission_title">Les autorisations de caméra et d’audio sont importantes. Veuillez accorder toutes les autorisations pour que le Meetup fonctionne correctement.</string>
+  <string name="open_settings">Ouvrir les paramètres</string>
+  <string name="grant_permissions">Accorder les autorisations</string>
 </resources>

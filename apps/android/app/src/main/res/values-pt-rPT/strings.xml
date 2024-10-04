@@ -349,4 +349,8 @@
   <string name="hosting">Hospedando</string>
   <string name="rsvp_going">%1$d Indo</string>
   <string name="meetup_call">Chamada de Encontro</string>
+  <string name="daily_permission_rationale_title">As permissões de Câmara e/ou Áudio foram negadas. O Meetup não pode funcionar sem elas.</string>
+  <string name="daily_permission_title">As permissões de Câmara e Áudio são importantes. Por favor, conceda todas para que o Meetup funcione corretamente.</string>
+  <string name="open_settings">Abrir Definições</string>
+  <string name="grant_permissions">Conceder Permissões</string>
 </resources>

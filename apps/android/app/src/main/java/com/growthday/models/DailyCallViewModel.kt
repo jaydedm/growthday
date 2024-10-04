@@ -2,8 +2,11 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import co.daily.model.Participant
+import co.daily.settings.InputSettings
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.models.state.OnCallState
 import com.growthday.models.state.DailyCallState
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.response.Response
@@ -24,16 +27,24 @@ class DailyCallViewModel @Inject constructor(
 
     private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
     private val userState = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
+    private val onCallState = MutableStateFlow(
+        OnCallState(
+            currentParticipant = ParticipantDetails.defaultLocal,
+            visibleParticipants = emptyList(),
+        )
+    )
 
     val state: StateFlow<DailyCallState> =
         combine(
             meetupDetailsState,
-            userState
-        ) { meetupEvent, userEvent ->
+            userState,
+            onCallState
+        ) { meetupEvent, userEvent, callEvent ->
             when (userEvent) {
                 is Response.Success -> DailyCallState.Data(
                     meetup = meetupEvent,
-                    displayName = userEvent.data?.displayName.orEmpty()
+                    displayName = userEvent.data?.displayName.orEmpty(),
+                    onCallState = callEvent
                 )
 
                 Response.Loading -> DailyCallState.Initial.Loading
@@ -53,6 +64,60 @@ class DailyCallViewModel @Inject constructor(
                     meetupDetailsState.update { entityResponse }
                 }
             }
+        }
+    }
+
+    fun addParticipant(participant: Participant) {
+        val participantDetails = ParticipantDetails.from(participant)
+        updateCallStateWithParticipants { currentList ->
+            currentList + participantDetails
+        }
+    }
+
+    fun removeParticipant(participant: Participant) {
+        updateCallStateWithParticipants { currentList ->
+            currentList.filter { it.id != ParticipantDetails.Id.Remote(participant.id) }
+        }
+    }
+
+    fun updateRemoteParticipant(participant: Participant) {
+        val participantDetails = ParticipantDetails.from(participant)
+        updateCallStateWithParticipants { currentList ->
+            currentList.map {
+                if (it.id == ParticipantDetails.Id.Remote(participant.id)) {
+                    participantDetails.copy(videoTrack = participant.media?.camera?.track)
+                } else {
+                    it
+                }
+            }
+        }
+    }
+
+    fun updateLocalParticipant(participant: Participant) {
+        val participantDetails = ParticipantDetails.from(participant)
+        onCallState.update { state ->
+            state.copy(
+                currentParticipant = participantDetails.copy(
+                    videoTrack = participant.media?.camera?.track
+                )
+            )
+        }
+    }
+
+    fun updateLocalParticipantSettings(inputSettings: InputSettings) {
+        onCallState.update { state ->
+            state.copy(
+                currentParticipant = state.currentParticipant.copy(
+                    camEnabled = inputSettings.camera.isEnabled,
+                    micEnabled = inputSettings.microphone.isEnabled
+                )
+            )
+        }
+    }
+
+    private fun updateCallStateWithParticipants(update: (List<ParticipantDetails>) -> List<ParticipantDetails>) {
+        onCallState.update { state ->
+            state.copy(visibleParticipants = update(state.visibleParticipants))
         }
     }
 }

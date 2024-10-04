@@ -1,11 +1,8 @@
 package com.growthday.screens
 
 import android.Manifest
-import android.content.Context
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,46 +26,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import co.daily.CallClient
-import co.daily.CallClientListener
-import co.daily.model.AvailableDevices
-import co.daily.model.CallState
-import co.daily.model.MeetingToken
 import co.daily.model.Participant
-import co.daily.model.ParticipantCounts
-import co.daily.model.ParticipantLeftReason
-import co.daily.settings.BitRate
-import co.daily.settings.CameraPublishingSettingsUpdate
-import co.daily.settings.ClientSettingsUpdate
-import co.daily.settings.FrameRate
 import co.daily.settings.InputSettings
-import co.daily.settings.PublishingSettingsUpdate
-import co.daily.settings.Scale
-import co.daily.settings.VideoEncodingSettingsUpdate
-import co.daily.settings.VideoEncodingsSettingsUpdate
-import co.daily.settings.VideoMaxQualityUpdate
-import co.daily.settings.VideoSendSettingsUpdate
-import co.daily.settings.subscription.Subscribed
-import co.daily.settings.subscription.SubscriptionProfile
-import co.daily.settings.subscription.SubscriptionProfileSettingsUpdate
-import co.daily.settings.subscription.Unsubscribed
-import co.daily.settings.subscription.VideoReceiveSettingsUpdate
-import co.daily.settings.subscription.VideoSubscriptionSettingsUpdate
-import co.daily.settings.subscription.base
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
 import com.growthday.models.DailyCallViewModel
 import com.growthday.models.state.DailyCallState
+import com.growthday.services.InitializeCallClient
+import com.growthday.services.callClient
+import com.growthday.services.updateRemoteVideoSubscriptions
 import com.growthday.utils.openAppSettings
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
+import com.growthday.views.daily.ParticipantList
 import kotlinx.coroutines.launch
-
-private var callClient: CallClient? = null
-private val profileActiveCamera = SubscriptionProfile("activeCamera")
-private val profileActiveScreenShare = SubscriptionProfile("activeScreenShare")
-private const val TAG: String = "DAILY_CALL"
+import com.growthday.models.state.OnCallState as StateCallState
 
 @Composable
 fun DailyCallScreen(
@@ -122,14 +94,28 @@ fun DailyCallScreen(
                 }
 
                 is DailyCallState.Data -> {
+                    val data = state as DailyCallState.Data
+                    val callState = data.onCallState
+
+                    LaunchedEffect(data.onCallState.visibleParticipants) {
+                        callClient?.let {
+                            updateRemoteVideoSubscriptions(it, callState)
+                        }
+                    }
+
                     MeetupCallContent(
-                        slugId = slugId,
+                        callState = data.onCallState,
                         token = token,
                         url = url,
-                        displayName = (state as DailyCallState.Data).displayName,
+                        displayName = data.displayName,
                         openAppSettings = {
                             openAppSettings(context)
-                        }
+                        },
+                        addParticipant = viewModel::addParticipant,
+                        removeParticipant = viewModel::removeParticipant,
+                        updateRemoteParticipant = viewModel::updateRemoteParticipant,
+                        updateLocalParticipant = viewModel::updateLocalParticipant,
+                        updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
                     )
                 }
 
@@ -152,11 +138,16 @@ fun DailyCallScreen(
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 private fun MeetupCallContent(
-    slugId: String,
     token: String,
     url: String,
     displayName: String,
     openAppSettings: () -> Unit,
+    callState: StateCallState,
+    addParticipant: (Participant) -> Unit,
+    removeParticipant: (Participant) -> Unit,
+    updateRemoteParticipant: (Participant) -> Unit,
+    updateLocalParticipant: (Participant) -> Unit,
+    updateLocalParticipantSettings: (InputSettings) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -170,11 +161,10 @@ private fun MeetupCallContent(
                 .fillMaxSize()
                 .padding(horizontal = 12.dp)
         ) {
-            Column(modifier = Modifier.align(Alignment.Center)) {
-                Text(text = "Meetup: $slugId")
-                Text(text = "Token: $token")
-                Text(text = "URL: $url")
-            }
+            ParticipantList(
+                participants = callState.visibleParticipants,
+                currentParticipant = callState.currentParticipant
+            )
         }
 
         if (!isCallClientInitialized.value) {
@@ -183,7 +173,12 @@ private fun MeetupCallContent(
                 token = token,
                 url = url,
                 displayName = displayName,
-                isCallClientInitialized = isCallClientInitialized
+                isCallClientInitialized = isCallClientInitialized,
+                addParticipant = addParticipant,
+                removeParticipant = removeParticipant,
+                updateRemoteParticipant = updateRemoteParticipant,
+                updateLocalParticipant = updateLocalParticipant,
+                updateLocalParticipantSettings = updateLocalParticipantSettings,
             )
         }
     } else {
@@ -191,18 +186,18 @@ private fun MeetupCallContent(
             title = "Permissions",
             body = AnnotatedString(
                 if (permissionsState.shouldShowRationale) {
-                    "The Camera and/or Audio permissions are denied. The Meetup cannot function without them."
+                    stringResource(R.string.daily_permission_rationale_title)
                 } else {
-                    "The Camera and Audio permissions are important. Please grant all of them for the Meetup to function properly"
+                    stringResource(R.string.daily_permission_title)
                 }
             ),
             onDismissRequest = {},
             isCancelable = false,
             dialogButton = DialogButton(
                 text = if (permissionsState.shouldShowRationale) {
-                    "Open Settings"
+                    stringResource(R.string.open_settings)
                 } else {
-                    "Grant Permissions"
+                    stringResource(R.string.grant_permissions)
                 },
                 onClick = {
                     if (permissionsState.shouldShowRationale) {
@@ -216,160 +211,4 @@ private fun MeetupCallContent(
             )
         )
     }
-}
-
-@Composable
-private fun InitializeCallClient(
-    context: Context,
-    token: String,
-    url: String,
-    displayName: String,
-    isCallClientInitialized: MutableState<Boolean>,
-) {
-    callClient = remember {
-        joinClient(
-            token = token,
-            url = url,
-            displayName = displayName,
-            context = context,
-            isCallClientInitialized = isCallClientInitialized,
-            listener = object : CallClientListener {
-
-                override fun onCallStateUpdated(state: CallState) {
-                    Log.i(TAG, "onCallStateUpdated($state)")
-                }
-
-                override fun onInputsUpdated(inputSettings: InputSettings) {
-                    Log.i(TAG, "onInputsUpdated($inputSettings)")
-                }
-
-                override fun onParticipantLeft(
-                    participant: Participant,
-                    reason: ParticipantLeftReason,
-                ) {
-                    Log.i(TAG, "onParticipantLeft($participant, $reason)")
-                }
-
-                override fun onParticipantJoined(participant: Participant) {
-                    Log.i(TAG, "onParticipantJoined($participant)")
-                }
-
-                override fun onParticipantUpdated(participant: Participant) {
-                    Log.i(TAG, "onParticipantUpdated($participant)")
-                }
-
-                override fun onActiveSpeakerChanged(activeSpeaker: Participant?) {
-                    Log.i(TAG, "onActiveSpeakerChanged($activeSpeaker)")
-                }
-
-                override fun onError(message: String) {
-                    Log.i(TAG, "onError($message)")
-                }
-
-                override fun onAvailableDevicesUpdated(availableDevices: AvailableDevices) {
-                    Log.i(TAG, "onAvailableDevicesUpdated($availableDevices)")
-                }
-
-                override fun onParticipantCountsUpdated(newParticipantCounts: ParticipantCounts) {
-                    Log.i(TAG, "onParticipantCountsUpdated($newParticipantCounts)")
-                }
-            }
-        )
-    }
-}
-
-private fun joinClient(
-    token: String,
-    url: String,
-    displayName: String,
-    context: Context,
-    isCallClientInitialized: MutableState<Boolean>,
-    listener: CallClientListener,
-): CallClient = CallClient(context).apply {
-
-    addListener(listener)
-    setupParticipantSubscriptionProfiles(this)
-    setInputsEnabled(camera = true, microphone = true)
-    setUserName(displayName)
-
-    join(
-        url = url,
-        meetingToken = MeetingToken(token),
-        clientSettings = createClientSettings()
-    ) {
-        it.error?.apply {
-            Log.e(TAG, "Got error while joining call: $msg")
-        }
-        it.success?.apply {
-            Log.i(TAG, "Successfully joined call")
-            isCallClientInitialized.value = true
-        }
-    }
-}
-
-private fun createClientSettings(): ClientSettingsUpdate {
-    return ClientSettingsUpdate(
-        publishingSettings = PublishingSettingsUpdate(
-            camera = CameraPublishingSettingsUpdate(
-                sendSettings = VideoSendSettingsUpdate(
-                    encodings = VideoEncodingsSettingsUpdate(
-                        settings = mapOf(
-                            VideoMaxQualityUpdate.low to
-                                VideoEncodingSettingsUpdate(
-                                    maxBitrate = BitRate(80000),
-                                    maxFramerate = FrameRate(10),
-                                    scaleResolutionDownBy = Scale(4F)
-                                ),
-                            VideoMaxQualityUpdate.medium to
-                                VideoEncodingSettingsUpdate(
-                                    maxBitrate = BitRate(680000),
-                                    maxFramerate = FrameRate(30),
-                                    scaleResolutionDownBy = Scale(1F)
-                                )
-                        )
-                    )
-                )
-            )
-        )
-    )
-}
-
-private fun setupParticipantSubscriptionProfiles(callClient: CallClient) {
-    callClient.updateSubscriptionProfiles(
-        mapOf(
-            profileActiveCamera to
-                SubscriptionProfileSettingsUpdate(
-                    camera = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Subscribed(),
-                        receiveSettings = VideoReceiveSettingsUpdate(
-                            maxQuality = VideoMaxQualityUpdate.high
-                        )
-                    ),
-                    screenVideo = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Unsubscribed()
-                    )
-                ),
-            profileActiveScreenShare to
-                SubscriptionProfileSettingsUpdate(
-                    camera = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Unsubscribed()
-                    ),
-                    screenVideo = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Subscribed(),
-                        receiveSettings = VideoReceiveSettingsUpdate(
-                            maxQuality = VideoMaxQualityUpdate.high
-                        )
-                    )
-                ),
-            SubscriptionProfile.base to
-                SubscriptionProfileSettingsUpdate(
-                    camera = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Unsubscribed()
-                    ),
-                    screenVideo = VideoSubscriptionSettingsUpdate(
-                        subscriptionState = Unsubscribed()
-                    )
-                )
-        )
-    )
 }

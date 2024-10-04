@@ -350,4 +350,8 @@
   <string name="hosting">Organizando</string>
   <string name="rsvp_going">%1$d Yendo</string>
   <string name="meetup_call">Llamada de Encuentro</string>
+  <string name="daily_permission_rationale_title">Se han denegado los permisos de cámara y/o audio. El Meetup no puede funcionar sin ellos.</string>
+  <string name="daily_permission_title">Los permisos de cámara y audio son importantes. Por favor, conceda todos para que el Meetup funcione correctamente.</string>
+  <string name="open_settings">Abrir Configuración</string>
+  <string name="grant_permissions">Conceder Permisos</string>
 </resources>
