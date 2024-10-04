@@ -39,7 +39,7 @@ class MeetupDetailsViewModel @Inject constructor(
     val joinOrStartMeetup =
         MutableStateFlow<JoinOrStartMeetupState>(JoinOrStartMeetupState.Initial.Idle)
 
-    var state: StateFlow<MeetupDetailsState> =
+    val state: StateFlow<MeetupDetailsState> =
         combine(
             meetupDetailsState,
             userResponse,

@@ -4,6 +4,6 @@ import com.amplifyframework.datastore.generated.model.UserProfile
 
 data class MeetupDetails(
     val meetup: Meetup,
-    val rsvpCount: Int,
-    val userProfile: UserProfile?,
+    val rsvpCount: Int = 0,
+    val userProfile: UserProfile? = null,
 )

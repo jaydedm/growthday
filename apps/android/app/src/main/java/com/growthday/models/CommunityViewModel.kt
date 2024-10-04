@@ -14,6 +14,7 @@ import com.growthday.services.api.requests.listMeetups
 import com.growthday.services.api.requests.listUserProfile
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,20 +59,50 @@ class CommunityViewModel @Inject constructor(
 
     fun initialize() {
         viewModelScope.launch {
-            getUserProfileUseCase.invoke().collect { state ->
-                listMeetups(limit = LIMIT)?.let { response ->
-                    val meetupsDetails = response.map { meetup ->
-                        val rsvpCount = getRsvps(meetup.slugId) ?: 0
-                        val userProfile = getUserProfile(meetup.authorPublicProfileId)
-                        MeetupDetails(
-                            meetup = meetup,
-                            rsvpCount = rsvpCount,
-                            userProfile = userProfile
-                        )
-                    }
+            val initialState = async { fetchInitialState() }
 
-                    meetupsListState.update { meetupsDetails }
-                    userResponse.value = state
+            initialState.await()
+
+            val fetchAuthors = async { fetchAuthorProfilesForMeetups() }
+            val fetchRsvps = async { fetchRsvpsForMeetups() }
+
+            fetchAuthors.await()
+            fetchRsvps.await()
+        }
+    }
+
+    private suspend fun fetchInitialState() {
+        getUserProfileUseCase.invoke().collect { state ->
+            val meetups = listMeetups(limit = LIMIT)?.map { meetup ->
+                MeetupDetails(meetup = meetup)
+            } ?: emptyList()
+
+            meetupsListState.update { meetups }
+            userResponse.value = state
+        }
+    }
+
+    private fun fetchAuthorProfilesForMeetups() {
+        meetupsListState.value.forEachIndexed { index, meetupDetails ->
+            viewModelScope.launch {
+                val userProfile = getUserProfile(meetupDetails.meetup.authorPublicProfileId)
+                meetupsListState.update { currentList ->
+                    val updatedList = currentList.toMutableList()
+                    updatedList[index] = updatedList[index].copy(userProfile = userProfile)
+                    updatedList
+                }
+            }
+        }
+    }
+
+    private fun fetchRsvpsForMeetups() {
+        meetupsListState.value.forEachIndexed { index, event ->
+            viewModelScope.launch {
+                val rsvpCount = getRsvps(event.meetup.slugId)
+                meetupsListState.update { currentList ->
+                    val updatedList = currentList.toMutableList()
+                    updatedList[index] = updatedList[index].copy(rsvpCount = rsvpCount ?: 0)
+                    updatedList
                 }
             }
         }
