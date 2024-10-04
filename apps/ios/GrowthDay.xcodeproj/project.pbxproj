@@ -409,6 +409,7 @@
 		7C3AEB9C2CAD98D900B1AF5C /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */; };
 		7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C40687F2C51F8A900391D3B /* JournalUpdate.swift */; };
 		7C475C1D2C41593C0011F2FF /* JournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C475C1C2C41593C0011F2FF /* JournalScreen.swift */; };
+		7C4CBF1D2CB00308008D0F00 /* MeetupGuidelinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -948,6 +949,7 @@
 		7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		7C40687F2C51F8A900391D3B /* JournalUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalUpdate.swift; sourceTree = "<group>"; };
 		7C475C1C2C41593C0011F2FF /* JournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalScreen.swift; sourceTree = "<group>"; };
+		7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupGuidelinesView.swift; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -1895,6 +1897,7 @@
 		7C3AEB882CAD950800B1AF5C /* MeetupDetails */ = {
 			isa = PBXGroup;
 			children = (
+				7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */,
 				7C3AEB892CAD951B00B1AF5C /* MeetupBottomBar.swift */,
 				7C3AEB8A2CAD951B00B1AF5C /* MeetupCTA.swift */,
 				7C3AEB8B2CAD951B00B1AF5C /* MeetupDetailsView.swift */,
@@ -2415,6 +2418,7 @@
 				5249C2C62C7781EF00CCE436 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */,
 				52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */,
 				52B1D29A2B4761630021E93F /* DashboardScreen.swift in Sources */,
+				7C4CBF1D2CB00308008D0F00 /* MeetupGuidelinesView.swift in Sources */,
 				52CC8B982B614C4F00530B76 /* VideoPlayerView.swift in Sources */,
 				522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */,
 				7CCDCBF62C8F316000B93AA0 /* ChallengeJournalTask.swift in Sources */,
