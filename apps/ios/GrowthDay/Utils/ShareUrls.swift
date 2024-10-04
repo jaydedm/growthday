@@ -5,6 +5,7 @@ struct ShareUrls{
     static let journal = "\(webAppUrl)/journal"
     static let lifescore = "\(webAppUrl)/life-scores"
     static let challenge = "\(webAppUrl)/challenges"
+    static let meetup = "\(webAppUrl)/meetups"
 
     static let privacy = "https://www.growthday.com/privacy"
     

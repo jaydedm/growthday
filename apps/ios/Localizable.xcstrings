@@ -1704,6 +1704,9 @@
         }
       }
     },
+    "Agenda" : {
+
+    },
     "All" : {
       "localizations" : {
         "de" : {
@@ -5326,6 +5329,9 @@
         }
       }
     },
+    "Going" : {
+
+    },
     "Great Job!" : {
       "localizations" : {
         "de" : {
@@ -6078,6 +6084,9 @@
           }
         }
       }
+    },
+    "Host" : {
+
     },
     "Hosted by" : {
 
@@ -7158,7 +7167,7 @@
     "Manage" : {
 
     },
-    "Meetup Details" : {
+    "Meetup starts in" : {
 
     },
     "My Profile" : {
@@ -10383,6 +10392,9 @@
         }
       }
     },
+    "The meetup has ended" : {
+
+    },
     "This appears on your profile and invoices" : {
       "localizations" : {
         "de" : {
@@ -10660,7 +10672,11 @@
         }
       }
     },
+    "Unlocks in " : {
+
+    },
     "Unlocks in %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
