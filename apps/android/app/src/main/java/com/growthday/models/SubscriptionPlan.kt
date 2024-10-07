@@ -14,14 +14,14 @@ class SubscriptionPlan: UpdatedCustomerInfoListener {
     private var _name = MutableStateFlow("No Subscription")
     val name = _name
 
-    private var _status = MutableStateFlow<SubscriptionStatus>(SubscriptionStatus.NONE)
+    private var _status = MutableStateFlow(SubscriptionStatus.NONE)
     val status = _status
 
     private var _customerInfo = MutableStateFlow<CustomerInfo?>(null)
     val customerInfo = _customerInfo
 
     private var _currentSubscription = MutableStateFlow<Map.Entry<String, EntitlementInfo>?>(null)
-    val currentSubscription = _currentSubscription
+    private val currentSubscription = _currentSubscription
 
     init {
         Purchases.sharedInstance.updatedCustomerInfoListener = this

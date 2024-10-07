@@ -11,9 +11,13 @@ struct LockedButtonModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         Group {
-            Button(action: { getOfferings(for: placement)}) {
+            if isLocked {
+                Button(action: { getOfferings(for: placement)}) {
+                    content
+                        .disabled(true)
+                }
+            } else {
                 content
-                    .disabled(true)
             }
         }
         .task { isLocked = await !RevenueCatService.hasValidEntitlement(entitlements) }

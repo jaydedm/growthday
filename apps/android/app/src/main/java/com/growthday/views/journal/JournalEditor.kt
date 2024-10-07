@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,7 +35,10 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.R
 import com.growthday.models.ImageInput
+import com.growthday.services.OfferPlacement
 import com.growthday.views.ImagePicker
+import com.growthday.views.modifiers.Button
+import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun JournalEditor(
@@ -177,7 +179,10 @@ fun JournalEditorFooter(
             Button(
                 onClick = onNextClick,
                 enabled = currentQuestionIndex < (questions.size - 1) || !isSaveDisabled,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                type = ButtonType.Primary,
+                locked = true,
+                placement = OfferPlacement.JOURNAL
             ) {
                 Text(if (currentQuestionIndex < questions.size - 1) stringResource(R.string.next) else buttonLabel)
             }

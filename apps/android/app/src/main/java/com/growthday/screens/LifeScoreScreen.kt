@@ -45,6 +45,8 @@ import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.services.Entitlement
+import com.growthday.services.OfferPlacement
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
 import com.growthday.views.lifescores.LifescoreChart
@@ -143,6 +145,8 @@ fun LifeScoreScreen() {
                         .buttonDefault()
                         .fillMaxWidth(),
                     type = ButtonType.Primary,
+                    locked = true,
+                    placement = OfferPlacement.LIFESCORES,
                     onClick = { navController.navigate("lifescores_assessment") }) {
                     Text(stringResource(R.string.lifescores_take_assessment_button_text))
                 }

@@ -5,6 +5,7 @@ import android.provider.Settings.Global
 import com.revenuecat.purchases.CacheFetchPolicy
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.LogLevel
+import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.PurchasesConfiguration
 import com.revenuecat.purchases.awaitCustomerInfo
@@ -35,8 +36,9 @@ object RevenueCatService {
         Purchases.sharedInstance.logOut()
     }
 
-    fun hasValidEntitlement(customerInfo: CustomerInfo, entitlements: List<Entitlement>): Boolean {
+    suspend fun hasValidEntitlement(entitlements: List<Entitlement>): Boolean {
         try {
+            val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
             val requiredEntitlements = entitlements.map { it.value }.toSet()
             val activeEntitlements = customerInfo.entitlements.active.keys
 
@@ -61,19 +63,24 @@ object RevenueCatService {
         }
     }
 
-    suspend fun currentOffering(placement: OfferPlacement = OfferPlacement.ONBOARDING) {
+    suspend fun currentOffering(placement: OfferPlacement = OfferPlacement.ONBOARDING): Offering? {
         try {
-        val offering = Purchases.sharedInstance.awaitOfferings()
-            val currentOffering = offering.getCurrentOfferingForPlacement(placementId = placement.value)
+            val offering = Purchases.sharedInstance.awaitOfferings()
+            return offering.getCurrentOfferingForPlacement(placementId = placement.value)
         } catch (e: Exception) {
             print("Error fetching the current offering: $e")
         }
+
+        return null
     }
 }
 
 enum class OfferPlacement(val value: String) {
     ONBOARDING("onboarding"),
     CHANGE_SUSCRIPTION("change-subscription"),
+    LIFESCORES("lifescores"),
+    CHECKLIST("checklist"),
+    JOURNAL("journal"),
     NONE("default")
 }
 

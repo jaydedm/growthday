@@ -85,6 +85,9 @@ import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SnackbarManager
+import com.growthday.services.Entitlement
+import com.growthday.services.OfferPlacement
+import com.growthday.services.RevenueCatService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.getCurrentLocalDate
@@ -92,6 +95,9 @@ import com.growthday.views.WeeklyCalendarView
 import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
+import com.revenuecat.purchases.Offering
+import com.revenuecat.purchases.ui.revenuecatui.PaywallDialog
+import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
@@ -623,6 +629,30 @@ private fun ActionButton(
 
 @Composable
 private fun AddChecklistItemButton(onAddClicked: () -> Unit) {
+    var clickHandler by remember { mutableStateOf(onAddClicked) }
+    var isShowingPaywall by remember { mutableStateOf(false) }
+    var offering by remember { mutableStateOf<Offering?>(null) }
+
+    LaunchedEffect(Unit) {
+        val hasEntitlement = RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)
+        offering = RevenueCatService.currentOffering(OfferPlacement.CHECKLIST)
+        clickHandler = if (hasEntitlement) onAddClicked else {
+            { isShowingPaywall = true }
+        }
+    }
+
+    if (isShowingPaywall) {
+        PaywallDialog(
+            PaywallDialogOptions.Builder()
+                .setShouldDisplayBlock {
+                    isShowingPaywall
+                }
+                .setOffering(offering)
+                .setDismissRequest { isShowingPaywall = false }
+                .build()
+        )
+    }
+
     ListItem(
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -630,7 +660,7 @@ private fun AddChecklistItemButton(onAddClicked: () -> Unit) {
         modifier = Modifier
             .heightIn(min = 40.dp)
             .clickable {
-                onAddClicked()
+                clickHandler()
             },
         leadingContent = {
             Icon(

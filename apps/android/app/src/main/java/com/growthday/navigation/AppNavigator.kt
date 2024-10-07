@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,6 +28,7 @@ fun AppNavigator() {
     val authSession = LocalAuthSession.current
     val authStatus = authSession.authStatus.observeAsState()
     val userId = authSession.userId.observeAsState()
+    var isShowingPaywall by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         authSession.initialize()
@@ -36,6 +39,10 @@ fun AppNavigator() {
             AnalyticsService.identify(userId.value!!)
             RevenueCatService.signIn(userId.value!!)
         }
+    }
+
+    LaunchedEffect(Unit) {
+        isShowingPaywall = !RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)
     }
 
     when (authStatus.value) {
@@ -55,7 +62,7 @@ fun AppNavigator() {
             PaywallDialog(
                 PaywallDialogOptions.Builder()
                     .setShouldDisplayBlock {
-                        !RevenueCatService.hasValidEntitlement(it, Entitlement.baseSubscription)
+                        isShowingPaywall
                     }
                     .build()
             )
