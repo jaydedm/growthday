@@ -6,6 +6,7 @@ import { toEntityImage } from '../custom-types/entity-image';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
 import { flattenKeywords } from '../utils/flatten-keywords';
+import { AssetsBuilder } from '../utils/asset-builder';
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
@@ -29,66 +30,12 @@ export class CourseLessonHandler extends SyncHandler {
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    let assets: any[] = [];
+
     const slugId = this.getSlugId(entry);
-
-    const fileExists = (inputUrl: string) =>
-      assets.some((content) => content.url === inputUrl);
-
-    // Support for wistia id
-    if (entry.media?.wistiaId) {
-      assets.push({
-        wistiaId: entry.media.wistiaId,
-        parentId: slugId
-      });
-    }
-
-    // Support for vimeo id
-    if (entry.media?.vimeoId) {
-      assets.push({
-        vimeoId: entry.media.vimeoId,
-        parentId: slugId
-      });
-    }
-
-    // Support for uploaded audio files
-    if (entry.media?.file) {
-      assets.push({ ...entry.media.file, parentId: slugId });
-    }
-
-    // Support for external mp3 or video links
-    if (entry.media?.url && !fileExists(entry.media.url)) {
-      assets.push({
-        url: entry.media.url,
-        parentId: slugId
-      });
-    }
-
-    // Support for old audio contents array
-    if (entry.audioContents?.length) {
-      entry.audioContents.forEach((audioContent: any) => {
-        if (!fileExists(audioContent.url)) {
-          assets.push({ ...audioContent, parentId: slugId });
-        }
-      });
-    }
-
-    // Support for old mp3Content
-    if (entry.mp3Content && !fileExists(entry.mp3Content.url)) {
-      assets.push({ ...entry.mp3Content, parentId: slugId });
-    }
-
-    // Support for old mp3Link
-    if (
-      entry.mp3Link &&
-      !fileExists(entry.mp3Link) &&
-      entry.mp3Link.endsWith('.mp3')
-    ) {
-      assets.push({
-        url: entry.mp3Link,
-        parentId: slugId
-      });
-    }
+    const assets: any[] = new AssetsBuilder(entry, slugId)
+      .transform()
+      .transformOldAudioAssets()
+      .build();
 
     let worksheets: any[] = [...(entry.worksheets || [])].map((sheet) => ({
       ...(sheet.link ? { url: sheet.link } : {}),

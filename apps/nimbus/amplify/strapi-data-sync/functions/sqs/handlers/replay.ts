@@ -8,6 +8,7 @@ import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
 import { TagHandler } from './tag';
 import { flattenKeywords } from '../utils/flatten-keywords';
+import { AssetsBuilder } from '../utils/asset-builder';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
@@ -39,51 +40,12 @@ export class ReplayHandler extends SyncHandler {
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const assets: any[] = [];
+
     const slugId = this.getSlugId(entry);
-
-    const fileExists = (inputUrl: string) =>
-      assets.some((content) => content.url === inputUrl);
-
-    // Support for wistia id
-    if (entry.media?.wistiaId) {
-      assets.push({
-        wistiaId: entry.media.wistiaId,
-        parentId: slugId
-      });
-    }
-
-    // Support for vimeo id
-    if (entry.media?.vimeoId) {
-      assets.push({
-        vimeoId: entry.media.vimeoId,
-        parentId: slugId
-      });
-    }
-
-    // Support for uploaded audio files
-    if (entry.media?.file) {
-      assets.push({ ...entry.media.file, parentId: slugId });
-    }
-
-    // Support for external mp3 or video links
-    if (entry.media?.url && !fileExists(entry.media.url)) {
-      assets.push({
-        url: entry.media.url,
-        parentId: slugId
-      });
-    }
-
-    // Support for old wistiaId
-    if (
-      entry.wistiaId &&
-      !assets.some((content) => content.wistiaId === entry.wistiaId)
-    ) {
-      assets.push({
-        wistiaId: entry.wistiaId,
-        parentId: slugId
-      });
-    }
+    const assets: any[] = new AssetsBuilder(entry, slugId)
+      .transform()
+      .transformOldWistiaAssets()
+      .build();
 
     const contentTags = [
       entry.guestName,

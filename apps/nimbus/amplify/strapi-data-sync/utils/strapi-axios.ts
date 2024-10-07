@@ -83,6 +83,7 @@ export const strapiModelMap = {
     'dashboard-monthly',
     'dashboard-promotion',
     'dashboard-prompt',
+    'entity',
     'event',
     'featured-video',
     'growth-group-package',

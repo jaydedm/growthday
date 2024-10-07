@@ -1,11 +1,11 @@
-import {IKeywordGroup} from '../strapi/keyword-groups';
+import { IKeywordGroup } from '../strapi/keyword-groups';
 
 /**
  * Flattens an array of `Keyword-Group` collection into a sorted array
  * of unique, lowercase keywords.
  */
 export function flattenKeywords(
-  keywordGroups: IKeywordGroup[] | null
+  keywordGroups: IKeywordGroup[] | null | undefined
 ): string[] {
   if (!keywordGroups) {
     return [];

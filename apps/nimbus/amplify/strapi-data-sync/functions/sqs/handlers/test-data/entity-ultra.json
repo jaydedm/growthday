@@ -1,0 +1,315 @@
+{
+  "id": 2,
+  "slugId": "entity-ultra",
+  "entityType": "REPLAY",
+  "title": "Entity Ultra",
+  "description": "**ULTRA** entity description.",
+  "publishAt": "2024-10-01",
+  "validUntil": "2024-10-31T23:00:00.000Z",
+  "duration": 5,
+  "createdAt": "2024-10-04T11:53:42.448Z",
+  "updatedAt": "2024-10-04T11:53:44.318Z",
+  "publishedAt": "2024-10-04T11:53:44.314Z",
+  "visibility": "PUBLIC",
+  "shareContent": {
+    "id": 1,
+    "title": "Share content title",
+    "description": "Share content description",
+    "url": "https://www.growthday.com/share-content",
+    "landscapeImage": {
+      "id": 1510,
+      "name": "September-David-Productivity-Banner.png",
+      "alternativeText": "",
+      "caption": "",
+      "width": 1280,
+      "height": 720,
+      "formats": {
+        "large": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/large_September_David_Productivity_Banner_5b9ce8b7e2.png",
+          "hash": "large_September_David_Productivity_Banner_5b9ce8b7e2",
+          "mime": "image/png",
+          "name": "large_September-David-Productivity-Banner.png",
+          "path": null,
+          "size": 1270.31,
+          "width": 1000,
+          "height": 563
+        },
+        "small": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/small_September_David_Productivity_Banner_5b9ce8b7e2.png",
+          "hash": "small_September_David_Productivity_Banner_5b9ce8b7e2",
+          "mime": "image/png",
+          "name": "small_September-David-Productivity-Banner.png",
+          "path": null,
+          "size": 353.07,
+          "width": 500,
+          "height": 281
+        },
+        "medium": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/medium_September_David_Productivity_Banner_5b9ce8b7e2.png",
+          "hash": "medium_September_David_Productivity_Banner_5b9ce8b7e2",
+          "mime": "image/png",
+          "name": "medium_September-David-Productivity-Banner.png",
+          "path": null,
+          "size": 746.96,
+          "width": 750,
+          "height": 422
+        },
+        "thumbnail": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_September_David_Productivity_Banner_5b9ce8b7e2.png",
+          "hash": "thumbnail_September_David_Productivity_Banner_5b9ce8b7e2",
+          "mime": "image/png",
+          "name": "thumbnail_September-David-Productivity-Banner.png",
+          "path": null,
+          "size": 94.47,
+          "width": 245,
+          "height": 138
+        }
+      },
+      "hash": "September_David_Productivity_Banner_5b9ce8b7e2",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 1961.19,
+      "url": "https://d175kkmsn0biey.cloudfront.net/September_David_Productivity_Banner_5b9ce8b7e2.png",
+      "previewUrl": null,
+      "provider": "aws-s3",
+      "provider_metadata": null,
+      "createdAt": "2022-02-06T20:35:22.290Z",
+      "updatedAt": "2022-02-06T20:35:22.306Z"
+    },
+    "portraitImage": {
+      "id": 1512,
+      "name": "portrait.png",
+      "alternativeText": "",
+      "caption": "",
+      "width": 928,
+      "height": 1092,
+      "formats": {
+        "large": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/large_portrait_c2a33c7a8a.png",
+          "hash": "large_portrait_c2a33c7a8a",
+          "mime": "image/png",
+          "name": "large_portrait.png",
+          "path": null,
+          "size": 427.32,
+          "width": 850,
+          "height": 1000
+        },
+        "small": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/small_portrait_c2a33c7a8a.png",
+          "hash": "small_portrait_c2a33c7a8a",
+          "mime": "image/png",
+          "name": "small_portrait.png",
+          "path": null,
+          "size": 120.88,
+          "width": 425,
+          "height": 500
+        },
+        "medium": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/medium_portrait_c2a33c7a8a.png",
+          "hash": "medium_portrait_c2a33c7a8a",
+          "mime": "image/png",
+          "name": "medium_portrait.png",
+          "path": null,
+          "size": 268.1,
+          "width": 637,
+          "height": 750
+        },
+        "thumbnail": {
+          "ext": ".png",
+          "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_portrait_c2a33c7a8a.png",
+          "hash": "thumbnail_portrait_c2a33c7a8a",
+          "mime": "image/png",
+          "name": "thumbnail_portrait.png",
+          "path": null,
+          "size": 13.49,
+          "width": 132,
+          "height": 156
+        }
+      },
+      "hash": "portrait_c2a33c7a8a",
+      "ext": ".png",
+      "mime": "image/png",
+      "size": 259.61,
+      "url": "https://d175kkmsn0biey.cloudfront.net/portrait_c2a33c7a8a.png",
+      "previewUrl": null,
+      "provider": "aws-s3",
+      "provider_metadata": null,
+      "createdAt": "2022-02-08T19:22:15.044Z",
+      "updatedAt": "2022-02-08T19:22:15.059Z"
+    }
+  },
+  "images": [
+    {
+      "id": 4,
+      "imageType": "BACKGROUND",
+      "image": {
+        "id": 2182,
+        "name": "Ultra.png",
+        "alternativeText": null,
+        "caption": null,
+        "width": 1280,
+        "height": 720,
+        "formats": {
+          "large": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/large_Ultra_2ad8bc2bb8.png",
+            "hash": "large_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "large_Ultra.png",
+            "path": null,
+            "size": 10.35,
+            "width": 1000,
+            "height": 563,
+            "sizeInBytes": 10352
+          },
+          "small": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/small_Ultra_2ad8bc2bb8.png",
+            "hash": "small_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "small_Ultra.png",
+            "path": null,
+            "size": 4.77,
+            "width": 500,
+            "height": 281,
+            "sizeInBytes": 4770
+          },
+          "medium": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/medium_Ultra_2ad8bc2bb8.png",
+            "hash": "medium_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "medium_Ultra.png",
+            "path": null,
+            "size": 7.31,
+            "width": 750,
+            "height": 422,
+            "sizeInBytes": 7307
+          },
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_Ultra_2ad8bc2bb8.png",
+            "hash": "thumbnail_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "thumbnail_Ultra.png",
+            "path": null,
+            "size": 2.6,
+            "width": 245,
+            "height": 138,
+            "sizeInBytes": 2597
+          }
+        },
+        "hash": "Ultra_2ad8bc2bb8",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 4.96,
+        "url": "https://d175kkmsn0biey.cloudfront.net/Ultra_2ad8bc2bb8.png",
+        "previewUrl": null,
+        "provider": "strapi-provider-upload-aws-s3-plus-cdn",
+        "provider_metadata": null,
+        "createdAt": "2024-04-11T12:58:49.060Z",
+        "updatedAt": "2024-10-04T11:50:25.043Z"
+      }
+    },
+    {
+      "id": 5,
+      "imageType": "BANNER",
+      "image": {
+        "id": 2182,
+        "name": "Ultra.png",
+        "alternativeText": null,
+        "caption": null,
+        "width": 1280,
+        "height": 720,
+        "formats": {
+          "large": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/large_Ultra_2ad8bc2bb8.png",
+            "hash": "large_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "large_Ultra.png",
+            "path": null,
+            "size": 10.35,
+            "width": 1000,
+            "height": 563,
+            "sizeInBytes": 10352
+          },
+          "small": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/small_Ultra_2ad8bc2bb8.png",
+            "hash": "small_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "small_Ultra.png",
+            "path": null,
+            "size": 4.77,
+            "width": 500,
+            "height": 281,
+            "sizeInBytes": 4770
+          },
+          "medium": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/medium_Ultra_2ad8bc2bb8.png",
+            "hash": "medium_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "medium_Ultra.png",
+            "path": null,
+            "size": 7.31,
+            "width": 750,
+            "height": 422,
+            "sizeInBytes": 7307
+          },
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d175kkmsn0biey.cloudfront.net/thumbnail_Ultra_2ad8bc2bb8.png",
+            "hash": "thumbnail_Ultra_2ad8bc2bb8",
+            "mime": "image/png",
+            "name": "thumbnail_Ultra.png",
+            "path": null,
+            "size": 2.6,
+            "width": 245,
+            "height": 138,
+            "sizeInBytes": 2597
+          }
+        },
+        "hash": "Ultra_2ad8bc2bb8",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 4.96,
+        "url": "https://d175kkmsn0biey.cloudfront.net/Ultra_2ad8bc2bb8.png",
+        "previewUrl": null,
+        "provider": "strapi-provider-upload-aws-s3-plus-cdn",
+        "provider_metadata": null,
+        "createdAt": "2024-04-11T12:58:49.060Z",
+        "updatedAt": "2024-10-04T11:50:25.043Z"
+      }
+    }
+  ],
+  "media": {
+    "id": 9,
+    "vimeoId": "https://vimeo.com/api/123",
+    "wistiaId": "https://wistia.com/api/123",
+    "url": "https://example.com/video-url",
+    "file": null,
+    "cover": null
+  },
+  "keywordGroups": [
+    {
+      "id": 1,
+      "name": "Health Keywords",
+      "keywords": [
+        "mental health",
+        "stress",
+        "well-being"
+      ],
+      "createdAt": "2024-10-02T08:09:57.879Z",
+      "updatedAt": "2024-10-02T08:10:08.932Z"
+    }
+  ]
+}
