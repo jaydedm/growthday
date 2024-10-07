@@ -1,12 +1,20 @@
 package com.growthday.screens
 
 import android.Manifest
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -22,6 +30,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -33,15 +42,19 @@ import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
 import com.growthday.models.DailyCallViewModel
 import com.growthday.models.state.DailyCallState
+import com.growthday.models.state.OnCallState
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.InitializeCallClient
 import com.growthday.services.callClient
 import com.growthday.services.updateRemoteVideoSubscriptions
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.utils.openAppSettings
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
+import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.ParticipantList
 import kotlinx.coroutines.launch
-import com.growthday.models.state.OnCallState as StateCallState
 
 @Composable
 fun DailyCallScreen(
@@ -52,9 +65,14 @@ fun DailyCallScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
+    val authNavController = LocalAuthNavController.current
 
     LaunchedEffect(Unit) {
         viewModel.initialize(slugId)
+    }
+
+    BackHandler(enabled = true) {
+        // no-op - block physical back button
     }
 
     DisposableEffect(Unit) {
@@ -73,7 +91,18 @@ fun DailyCallScreen(
             ) {
                 Text(
                     text = (state as? DailyCallState.Data)?.meetup?.title.orEmpty(),
+                    style = typography(textVariant = TextVariant.Heading5),
                     modifier = Modifier.padding(16.dp)
+                )
+            }
+        },
+        bottomBar = {
+            (state as? DailyCallState.Data)?.let {
+                DailyBottomControls(
+                    micEnabled = it.onCallState.currentParticipant.micEnabled,
+                    camEnabled = it.onCallState.currentParticipant.camEnabled,
+                    toggleMic = viewModel::toggleMic,
+                    toggleCam = viewModel::toggleCam
                 )
             }
         }
@@ -81,7 +110,10 @@ fun DailyCallScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
+                .padding(
+                    top = paddingValues.calculateTopPadding(),
+                    bottom = paddingValues.calculateBottomPadding()
+                )
         ) {
             when (state) {
                 DailyCallState.Initial.Loading -> {
@@ -103,19 +135,30 @@ fun DailyCallScreen(
                         }
                     }
 
-                    MeetupCallContent(
-                        callState = data.onCallState,
+                    LaunchedEffect(data.isCamOn) {
+                        callClient?.setInputsEnabled(camera = data.isCamOn)
+                    }
+
+                    LaunchedEffect(data.isMicOn) {
+                        callClient?.setInputsEnabled(microphone = data.isMicOn)
+                    }
+
+                    DailyCallContent(
                         token = token,
                         url = url,
                         displayName = data.displayName,
                         openAppSettings = {
                             openAppSettings(context)
                         },
+                        callState = data.onCallState,
                         addParticipant = viewModel::addParticipant,
                         removeParticipant = viewModel::removeParticipant,
                         updateRemoteParticipant = viewModel::updateRemoteParticipant,
                         updateLocalParticipant = viewModel::updateLocalParticipant,
                         updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
+                        leaveCall = {
+                            authNavController.navigateUp()
+                        }
                     )
                 }
 
@@ -137,17 +180,18 @@ fun DailyCallScreen(
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-private fun MeetupCallContent(
+private fun DailyCallContent(
     token: String,
     url: String,
     displayName: String,
     openAppSettings: () -> Unit,
-    callState: StateCallState,
+    callState: OnCallState,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,
     updateRemoteParticipant: (Participant) -> Unit,
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
+    leaveCall: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -156,15 +200,35 @@ private fun MeetupCallContent(
     )
     if (permissionsState.allPermissionsGranted) {
         val isCallClientInitialized = remember { mutableStateOf(false) }
+        val allParticipants = callState.allParticipants
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 12.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .then(
+                    if (allParticipants.size > 2) {
+                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    } else {
+                        Modifier.padding(top = 8.dp)
+                    }
+                )
         ) {
-            ParticipantList(
-                participants = callState.visibleParticipants,
-                currentParticipant = callState.currentParticipant
-            )
+            Column {
+                DailyTopControls(
+                    modifier = Modifier.then(
+                        if (allParticipants.size > 2) {
+                            Modifier
+                        } else {
+                            Modifier.padding(start = 12.dp)
+                        }
+                    ),
+                    leaveCall = leaveCall
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                ParticipantList(allParticipants = allParticipants)
+            }
         }
 
         if (!isCallClientInitialized.value) {
@@ -209,6 +273,22 @@ private fun MeetupCallContent(
                     }
                 }
             )
+        )
+    }
+}
+
+@Composable
+private fun DailyTopControls(modifier: Modifier, leaveCall: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_leave_call),
+            contentDescription = "leave call button",
+            modifier = Modifier
+                .size(40.dp)
+                .clickable { leaveCall() }
         )
     }
 }

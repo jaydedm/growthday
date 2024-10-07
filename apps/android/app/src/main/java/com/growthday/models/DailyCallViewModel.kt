@@ -31,20 +31,29 @@ class DailyCallViewModel @Inject constructor(
         OnCallState(
             currentParticipant = ParticipantDetails.defaultLocal,
             visibleParticipants = emptyList(),
+            allParticipants = emptyList()
         )
     )
+    private val isCamOn = MutableStateFlow(true)
+    private val isMicOn = MutableStateFlow(true)
 
     val state: StateFlow<DailyCallState> =
         combine(
             meetupDetailsState,
             userState,
-            onCallState
-        ) { meetupEvent, userEvent, callEvent ->
+            onCallState,
+            isMicOn,
+            isCamOn
+        ) { meetupEvent, userEvent, callEvent, isMicOnEvent, isCamOnEvent ->
             when (userEvent) {
                 is Response.Success -> DailyCallState.Data(
                     meetup = meetupEvent,
                     displayName = userEvent.data?.displayName.orEmpty(),
-                    onCallState = callEvent
+                    onCallState = callEvent.copy(
+                        allParticipants = listOf(callEvent.currentParticipant) + callEvent.visibleParticipants
+                    ),
+                    isMicOn = isMicOnEvent,
+                    isCamOn = isCamOnEvent
                 )
 
                 Response.Loading -> DailyCallState.Initial.Loading
@@ -119,5 +128,13 @@ class DailyCallViewModel @Inject constructor(
         onCallState.update { state ->
             state.copy(visibleParticipants = update(state.visibleParticipants))
         }
+    }
+
+    fun toggleMic() {
+        isMicOn.update { !it }
+    }
+
+    fun toggleCam() {
+        isCamOn.update { !it }
     }
 }

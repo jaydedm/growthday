@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,12 +35,9 @@ import com.growthday.views.InitialsView
 
 @Composable
 fun ParticipantList(
-    participants: List<ParticipantDetails>,
-    currentParticipant: ParticipantDetails,
+    allParticipants: List<ParticipantDetails>,
 ) {
-    val allParticipants = listOf(currentParticipant) + participants
     val chunks = allParticipants.chunked(6)
-
     LazyRow(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -80,6 +78,7 @@ private fun TwoParticipantsView(participants: List<ParticipantDetails>) {
         ParticipantVideoItem(
             participant = participants[1],
             modifier = Modifier
+                .padding(12.dp)
                 .size(getParticipantItemSize())
                 .clip(RoundedCornerShape(16.dp))
                 .align(Alignment.BottomEnd)
@@ -101,14 +100,16 @@ private fun ThreeParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[0],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[1],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -142,14 +143,16 @@ private fun FourParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[0],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[1],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -161,14 +164,16 @@ private fun FourParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[2],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[3],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -190,14 +195,16 @@ private fun FiveParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[0],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[1],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -209,14 +216,16 @@ private fun FiveParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[2],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[3],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -250,14 +259,16 @@ private fun SixParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[0],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[1],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, bottom = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -269,14 +280,16 @@ private fun SixParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[2],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[3],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -288,14 +301,16 @@ private fun SixParticipantsView(participants: List<ParticipantDetails>) {
             ParticipantVideoItem(
                 participant = participants[4],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(end = 4.dp, top = 8.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
             ParticipantVideoItem(
                 participant = participants[5],
                 modifier = Modifier
-                    .size(getParticipantItemSize())
+                    .weight(1f)
+                    .aspectRatio(1f)
                     .padding(start = 4.dp, top = 8.dp)
                     .clip(RoundedCornerShape(16.dp))
             )
@@ -311,7 +326,7 @@ private fun getParticipantItemSize(): Dp {
 
 @Composable
 fun ParticipantVideoItem(participant: ParticipantDetails, modifier: Modifier) {
-    Box(modifier = modifier.fillMaxWidth()) {
+    Box(modifier = modifier) {
         if (participant.camEnabled && participant.videoTrack != null) {
             AndroidView(
                 factory = { context ->
@@ -324,7 +339,7 @@ fun ParticipantVideoItem(participant: ParticipantDetails, modifier: Modifier) {
         } else {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .background(Color.Black)
                     .clip(RoundedCornerShape(16.dp))
             ) {
