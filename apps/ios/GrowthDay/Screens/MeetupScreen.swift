@@ -51,6 +51,8 @@ struct MeetupScreen: View {
                 MeetupDetailsView()
                 Spacer()
                     .frame(height: 96)
+            }.onFirstAppear {
+                viewModel.subscribeToMeetupUpdateEvents(parentId: meetupId)
             }
         }
     }

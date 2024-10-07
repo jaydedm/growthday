@@ -16,7 +16,7 @@ struct Meetup: Searchable, Identifiable, Equatable {
     var visibility: EntityVisibility
     var entityType: EntityType
     var rootSlugId: String?
-    var entityLiveState: EntityLiveState?
+    var liveState: EntityLiveState?
 
     var shareUrl: String? {
         "https://app.growthday.com/meetups/\(slugId)"
@@ -69,8 +69,8 @@ extension Meetup{
 extension Meetup {
     
     var dateTextColor: Color  {
-        if self.entityLiveState == .live {
-            return .red
+        if self.liveState == .live {
+            return .accent
         }
         if let startTime = self.startTime {
             if Calendar.current.isToday(startTime) {

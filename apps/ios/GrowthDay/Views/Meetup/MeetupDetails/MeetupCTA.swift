@@ -5,11 +5,10 @@ struct MeetupCTA: View {
     @Environment(MeetupViewModel.self) var viewModel
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     
-    
     var body: some View {
         HStack {
             if let meetup = viewModel.meetup {
-                switch meetup.entityLiveState {
+                switch meetup.liveState {
                 case .ended:
                     EmptyView()
                 case .live:
@@ -32,9 +31,9 @@ struct MeetupCTA: View {
                             }
                         }
                     } else {
-                        actionButton(title: "Test video"){
-                            // todo
-                        }
+                        NavigationLink(destination: DailyCallPreviewScreen()){
+                           Text("Test video")
+                        }.buttonStyle(.primary)
                     }
                 }
             }

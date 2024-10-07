@@ -16,7 +16,7 @@ struct MeetupHeaderView: View {
                     if viewModel.meetupRSPV != nil {
                         meetupRSVPBadgeView
                     }
-                    if viewModel.meetup?.entityLiveState == .ended {
+                    if viewModel.meetup?.liveState == .ended {
                         meetupEndedBannerView
                     }
                 }

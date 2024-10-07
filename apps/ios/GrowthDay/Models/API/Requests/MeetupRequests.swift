@@ -15,6 +15,7 @@ extension GraphQLRequest {
                     title
                     duration
                     startTime
+                    liveState
                     authorPublicProfileId
                     visibility
                     images {
@@ -50,6 +51,7 @@ extension GraphQLRequest {
                 description
                 authorPublicProfileId
                 visibility
+                liveState
                 images {
                   url
                   imageType
@@ -73,42 +75,22 @@ extension GraphQLRequest {
         )
     }
     
-    static func onMeetupUpdateSubscription(parentId: String) -> GraphQLRequest<Entity> {
+    static func onMeetupUpdateSubscription(slugId: String) -> GraphQLRequest<MeetupLiveStateResponse> {
         let operationName = "onUpdateEntity"
         let document = """
-            subscription MySubscription($parentId: ID!) {
-              \(operationName)(filter: {parentId: {beginsWith: $parentId}}) {
-                author {
-                  profileImage {
-                      s3Key
-                      height
-                      width
+            subscription OnUpdateEntitySubscription($slugId: ID!) {
+                      \(operationName)(filter: {slugId: {eq: $slugId}}) {
+                           slugId
+                           liveState
+                           
+                      }
                     }
-                  displayName
-                  bio
-                  owner
-                  publicProfileId
-                  createdAt
-                  updatedAt
-                }
-                content
-                id
-                createdAt
-                parentId
-                parentType
-                type
-                updatedAt
-                owner
-                version
-                visibility
-                }
-              }
         """
         
-        return GraphQLRequest<Entity>(
+        return GraphQLRequest<MeetupLiveStateResponse>(
             document: document,
-            variables: ["parentId": parentId],
-            responseType: Entity.self,
+            variables: ["slugId": slugId],
+            responseType: MeetupLiveStateResponse.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
@@ -173,3 +155,10 @@ extension GraphQLRequest {
     }
     
 }
+
+
+struct MeetupLiveStateResponse: Codable, Model {
+    var slugId: String
+    var liveState: EntityLiveState
+}
+

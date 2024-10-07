@@ -10,7 +10,7 @@ class MeetupViewModel {
     var rsvpLoading = false
     var isOptionsModalPresented = false
     
-    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<Entity>>? = nil
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>? = nil
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
    
     var isHost: Bool?
@@ -23,7 +23,7 @@ class MeetupViewModel {
     func subscribeToMeetupUpdateEvents(parentId: String?) {
         guard let parentId = parentId, onUpdateSubscriptionState == .disconnected else { return }
         Task {
-            onUpdateSubscription = await GrowthDayAPI.subscribe(request: .onMeetupUpdateSubscription(parentId: parentId))
+            onUpdateSubscription = await GrowthDayAPI.subscribe(request: .onMeetupUpdateSubscription(slugId: parentId))
             if let onUpdateSubscription {
                 for try await subscriptionEvent in onUpdateSubscription {
                     handleMeetupUpdateEvent(subscriptionEvent)
@@ -32,14 +32,14 @@ class MeetupViewModel {
         }
     }
     
-    func handleMeetupUpdateEvent(_ event: GraphQLSubscriptionEvent<Entity>) {
+    func handleMeetupUpdateEvent(_ event: GraphQLSubscriptionEvent<MeetupLiveStateResponse>) {
         switch event {
         case .connection(let connectionState):
             onUpdateSubscriptionState = connectionState
         case .data(let result):
             switch result {
-            case .success(let entity):
-                self.meetup?.entityLiveState = entity.liveState
+            case .success(let response):
+                self.meetup?.liveState = response.liveState
             case .failure(let error):
                 print("error with onUpdate meetup Subscription event: \(error)")
             }

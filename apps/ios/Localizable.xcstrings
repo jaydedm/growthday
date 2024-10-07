@@ -8346,7 +8346,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9466,6 +9465,9 @@
         }
       }
     },
+    "Setup your audio and video before joining" : {
+
+    },
     "Shake to Leave Feedback" : {
       "localizations" : {
         "de" : {
@@ -10399,6 +10401,9 @@
         }
       }
     },
+    "Test video" : {
+
+    },
     "The meetup has ended" : {
 
     },
@@ -11055,7 +11060,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

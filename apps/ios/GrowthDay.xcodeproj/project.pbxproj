@@ -410,6 +410,20 @@
 		7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C40687F2C51F8A900391D3B /* JournalUpdate.swift */; };
 		7C475C1D2C41593C0011F2FF /* JournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C475C1C2C41593C0011F2FF /* JournalScreen.swift */; };
 		7C4CBF1D2CB00308008D0F00 /* MeetupGuidelinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */; };
+		7C4CBF222CB008EC008D0F00 /* Daily in Frameworks */ = {isa = PBXBuildFile; productRef = 7C4CBF212CB008EC008D0F00 /* Daily */; };
+		7C4CBF242CB008EC008D0F00 /* DailySystemBroadcast in Frameworks */ = {isa = PBXBuildFile; productRef = 7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */; };
+		7C4CBF292CB0097A008D0F00 /* DailyCallPreviewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */; };
+		7C4CBF2B2CB00AF4008D0F00 /* DailyCallPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF2A2CB00AF4008D0F00 /* DailyCallPreviewView.swift */; };
+		7C4CBF322CB00B47008D0F00 /* DailyCameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF2D2CB00B47008D0F00 /* DailyCameraPreviewView.swift */; };
+		7C4CBF372CB00C3E008D0F00 /* CallControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF362CB00C3E008D0F00 /* CallControlsView.swift */; };
+		7C4CBF452CB00D58008D0F00 /* DailyCallClientState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */; };
+		7C4CBF462CB00D58008D0F00 /* DailyCallClientProperty.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3A2CB00D58008D0F00 /* DailyCallClientProperty.swift */; };
+		7C4CBF472CB00D58008D0F00 /* DailyCallManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */; };
+		7C4CBF482CB00D58008D0F00 /* DailyCallViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */; };
+		7C4CBF4A2CB00D58008D0F00 /* DailyCallCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF392CB00D58008D0F00 /* DailyCallCamera.swift */; };
+		7C4CBF4C2CB00D58008D0F00 /* DailyCallMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3C2CB00D58008D0F00 /* DailyCallMicrophone.swift */; };
+		7C4CBF4D2CB00D58008D0F00 /* DailyCallMuteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3D2CB00D58008D0F00 /* DailyCallMuteState.swift */; };
+		7C4CBF4F2CB00D58008D0F00 /* DailyCallManageable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -950,6 +964,18 @@
 		7C40687F2C51F8A900391D3B /* JournalUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalUpdate.swift; sourceTree = "<group>"; };
 		7C475C1C2C41593C0011F2FF /* JournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalScreen.swift; sourceTree = "<group>"; };
 		7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupGuidelinesView.swift; sourceTree = "<group>"; };
+		7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallPreviewScreen.swift; sourceTree = "<group>"; };
+		7C4CBF2A2CB00AF4008D0F00 /* DailyCallPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallPreviewView.swift; sourceTree = "<group>"; };
+		7C4CBF2D2CB00B47008D0F00 /* DailyCameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCameraPreviewView.swift; sourceTree = "<group>"; };
+		7C4CBF362CB00C3E008D0F00 /* CallControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallControlsView.swift; sourceTree = "<group>"; };
+		7C4CBF392CB00D58008D0F00 /* DailyCallCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallCamera.swift; sourceTree = "<group>"; };
+		7C4CBF3A2CB00D58008D0F00 /* DailyCallClientProperty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallClientProperty.swift; sourceTree = "<group>"; };
+		7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallManageable.swift; sourceTree = "<group>"; };
+		7C4CBF3C2CB00D58008D0F00 /* DailyCallMicrophone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallMicrophone.swift; sourceTree = "<group>"; };
+		7C4CBF3D2CB00D58008D0F00 /* DailyCallMuteState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallMuteState.swift; sourceTree = "<group>"; };
+		7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallClientState.swift; sourceTree = "<group>"; };
+		7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallManager.swift; sourceTree = "<group>"; };
+		7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallViewModel.swift; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -1088,12 +1114,14 @@
 			files = (
 				5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */,
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
+				7C4CBF242CB008EC008D0F00 /* DailySystemBroadcast in Frameworks */,
 				52B5F3F62BB5AF7C0028FE5D /* DatadogCore in Frameworks */,
 				C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */,
 				527405962BB371EB00E1AEE9 /* Rudder in Frameworks */,
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
 				7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */,
+				7C4CBF222CB008EC008D0F00 /* Daily in Frameworks */,
 				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
 				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
@@ -1454,6 +1482,7 @@
 		5236E0F12C53BC9500041A2D /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				7C4CBF272CB0092E008D0F00 /* Daily */,
 				7C3AEB762CAD658800B1AF5C /* Meetup */,
 				7C1C20EF2C89D6F700F55C44 /* Challenge */,
 				52F9A3352C53BDB800CB9D74 /* LifeScores */,
@@ -1630,6 +1659,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7C4CBF252CB00905008D0F00 /* Daily */,
 				7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */,
 				7C3AEB6F2CAD652600B1AF5C /* Meetup */,
 				7C1C21012C89FF3D00F55C44 /* MediaCommentView.swift */,
@@ -1680,6 +1710,7 @@
 		52B1D28C2B46F4360021E93F /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				7C4CBF442CB00D58008D0F00 /* Daily */,
 				5242180F2C21DA5700B50942 /* Extensions */,
 				52A585832BE41FC500E33CE9 /* API */,
 				52F899AC2BD8486700A96BD3 /* Protocols */,
@@ -1713,6 +1744,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */,
 				7C3AEB642CAD646500B1AF5C /* MeetupScreen.swift */,
 				7C3AEB622CAD643A00B1AF5C /* CommunityScreen.swift */,
 				52796FA72CA60D5500209F8E /* PaywallScreen.swift */,
@@ -1907,6 +1939,54 @@
 			path = MeetupDetails;
 			sourceTree = "<group>";
 		};
+		7C4CBF252CB00905008D0F00 /* Daily */ = {
+			isa = PBXGroup;
+			children = (
+				7C4CBF352CB00C13008D0F00 /* Call */,
+				7C4CBF2C2CB00B34008D0F00 /* Common */,
+				7C4CBF2A2CB00AF4008D0F00 /* DailyCallPreviewView.swift */,
+			);
+			path = Daily;
+			sourceTree = "<group>";
+		};
+		7C4CBF272CB0092E008D0F00 /* Daily */ = {
+			isa = PBXGroup;
+			children = (
+				7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */,
+			);
+			path = Daily;
+			sourceTree = "<group>";
+		};
+		7C4CBF2C2CB00B34008D0F00 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				7C4CBF2D2CB00B47008D0F00 /* DailyCameraPreviewView.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		7C4CBF352CB00C13008D0F00 /* Call */ = {
+			isa = PBXGroup;
+			children = (
+				7C4CBF362CB00C3E008D0F00 /* CallControlsView.swift */,
+			);
+			path = Call;
+			sourceTree = "<group>";
+		};
+		7C4CBF442CB00D58008D0F00 /* Daily */ = {
+			isa = PBXGroup;
+			children = (
+				7C4CBF392CB00D58008D0F00 /* DailyCallCamera.swift */,
+				7C4CBF3C2CB00D58008D0F00 /* DailyCallMicrophone.swift */,
+				7C4CBF3A2CB00D58008D0F00 /* DailyCallClientProperty.swift */,
+				7C4CBF3D2CB00D58008D0F00 /* DailyCallMuteState.swift */,
+				7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */,
+				7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */,
+				7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */,
+			);
+			path = Daily;
+			sourceTree = "<group>";
+		};
 		7C71CBFA2C4111E400C1A8D9 /* Journal */ = {
 			isa = PBXGroup;
 			children = (
@@ -2052,6 +2132,8 @@
 				5219E8CE2CA2F8D700FF579B /* JWTDecode */,
 				525898BA2CAACD7400885102 /* BrazeKit */,
 				525898BC2CAACD7400885102 /* BrazeUI */,
+				7C4CBF212CB008EC008D0F00 /* Daily */,
+				7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -2160,6 +2242,7 @@
 				7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */,
 				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 				525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
+				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -2339,6 +2422,7 @@
 				7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */,
 				4C4B5EAD2C3CBFE700902164 /* FeaturedVideo.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
+				7C4CBF322CB00B47008D0F00 /* DailyCameraPreviewView.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				5249C32A2C7781EF00CCE436 /* Comment.swift in Sources */,
 				7C2A76892C73114800A9786C /* ReferralStep4.swift in Sources */,
@@ -2597,11 +2681,13 @@
 				7C12B7BF2C4F98AD005316EC /* DismissKeyboard.swift in Sources */,
 				5249C3192C7781EF00CCE436 /* ItemFrequency.swift in Sources */,
 				7CA8469D2C3516750071FA9E /* SkeletonCard.swift in Sources */,
+				7C4CBF2B2CB00AF4008D0F00 /* DailyCallPreviewView.swift in Sources */,
 				5249C30F2C7781EF00CCE436 /* RenewOfferResponsePaymentIntent.swift in Sources */,
 				7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */,
 				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
 				52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCardView.swift in Sources */,
+				7C4CBF292CB0097A008D0F00 /* DailyCallPreviewScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
 				5249C2E72C7781EF00CCE436 /* Tag.swift in Sources */,
 				52FC58CB2BBF587A0000BC4D /* SearchModel.swift in Sources */,
@@ -2611,6 +2697,7 @@
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				5249C2B72C7781EF00CCE436 /* Entity.swift in Sources */,
 				52B1D2A02B4764EB0021E93F /* SignUpScreen.swift in Sources */,
+				7C4CBF372CB00C3E008D0F00 /* CallControlsView.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				5249C3132C7781EF00CCE436 /* EntityImage+Schema.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
@@ -2776,6 +2863,14 @@
 				7CA9238E2C9DC85400042F10 /* CreateMeetupResponse+Schema.swift in Sources */,
 				7CA9238F2C9DC85400042F10 /* EndMeetupResponse.swift in Sources */,
 				7CA923902C9DC85400042F10 /* Leaderboard.swift in Sources */,
+				7C4CBF452CB00D58008D0F00 /* DailyCallClientState.swift in Sources */,
+				7C4CBF462CB00D58008D0F00 /* DailyCallClientProperty.swift in Sources */,
+				7C4CBF472CB00D58008D0F00 /* DailyCallManager.swift in Sources */,
+				7C4CBF482CB00D58008D0F00 /* DailyCallViewModel.swift in Sources */,
+				7C4CBF4A2CB00D58008D0F00 /* DailyCallCamera.swift in Sources */,
+				7C4CBF4C2CB00D58008D0F00 /* DailyCallMicrophone.swift in Sources */,
+				7C4CBF4D2CB00D58008D0F00 /* DailyCallMuteState.swift in Sources */,
+				7C4CBF4F2CB00D58008D0F00 /* DailyCallManageable.swift in Sources */,
 				7CA923912C9DC85400042F10 /* JoinMeetupResponse+Schema.swift in Sources */,
 				7CA923922C9DC85400042F10 /* DashboardCardItem+Schema.swift in Sources */,
 				7CA923932C9DC85400042F10 /* DashboardProgressItem.swift in Sources */,
@@ -3370,6 +3465,14 @@
 				kind = branch;
 			};
 		};
+		7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/daily-co/daily-client-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.24.0;
+			};
+		};
 		7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/MojtabaHs/iPhoneNumberField";
@@ -3497,6 +3600,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */;
 			productName = SwiftUIMasonry;
+		};
+		7C4CBF212CB008EC008D0F00 /* Daily */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */;
+			productName = Daily;
+		};
+		7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */;
+			productName = DailySystemBroadcast;
 		};
 		7C9BC30F2C787C4600B7670B /* iPhoneNumberField */ = {
 			isa = XCSwiftPackageProductDependency;
