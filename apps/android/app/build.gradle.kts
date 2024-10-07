@@ -85,9 +85,9 @@ datadog {
 
 dependencies {
 
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-alpha.28")
-  val composeBom = platform("androidx.compose:compose-bom:2024.09.02")
-  val navVersion = "2.8.1"
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.1")
+  val composeBom = platform("androidx.compose:compose-bom:2024.09.03")
+  val navVersion = "2.8.2"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
 
@@ -136,21 +136,21 @@ dependencies {
   implementation("androidx.activity:activity-compose:1.9.2")
   implementation("androidx.constraintlayout:constraintlayout:2.1.4")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.6")
-  implementation("androidx.navigation:navigation-ui-ktx:2.8.1")
+  implementation("androidx.navigation:navigation-ui-ktx:2.8.2")
   implementation("com.rudderstack.android.sdk:core:1.25.0")
   implementation("com.revenuecat.purchases:purchases:8.8.0")
   implementation("com.revenuecat.purchases:purchases-ui:8.8.0")
-  implementation("com.github.statsig-io:android-sdk:4.35.0")
+  implementation("com.github.statsig-io:android-sdk:4.35.1")
   implementation("com.datadoghq:dd-sdk-android-rum:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-logs:2.14.0")
-  implementation("androidx.compose.material:material-icons-extended:1.7.2")
+  implementation("androidx.compose.material:material-icons-extended:1.7.3")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")
-  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.46")
+  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.47")
   implementation("co.daily:client:0.24.0")
-  implementation("com.google.accompanist:accompanist-permissions:0.30.1")
+  implementation("com.google.accompanist:accompanist-permissions:0.36.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
