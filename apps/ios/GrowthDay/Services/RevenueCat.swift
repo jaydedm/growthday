@@ -86,9 +86,9 @@ enum OfferPlacement: String {
 }
 
 enum Entitlement: String, CaseIterable {
-    case starter = "subscription.starter"
-    case pro = "subscription.pro"
-    case mastery = "subscription.mastery"
+    case starter = "01_STARTER"
+    case pro = "01_PRO"
+    case mastery = "01_MASTERY"
     case none
     
     static var baseSubscription: [Entitlement] {
