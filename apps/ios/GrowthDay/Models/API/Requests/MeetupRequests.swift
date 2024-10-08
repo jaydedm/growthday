@@ -122,7 +122,6 @@ extension GraphQLRequest {
         let document = """
         mutation joinMeetup($slugId: String!) {
             \(operationName)(slugId: $slugId) {
-                url
                 token
             }
         }

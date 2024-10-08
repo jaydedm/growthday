@@ -7,6 +7,7 @@ public protocol DailyCallManageable {
     var callState: CallState { get }
     var camera: DailyCallCamera { get }
     var microphone: DailyCallMicrophone { get }
+    var participants: DailyCallParticipants { get }
     func isAuthorized(for mediaType: AVMediaType) async -> Bool
     func toggleCamera(_ camera: DailyCallCamera)
     func toggleMicrophone(_ microphone: DailyCallMicrophone)

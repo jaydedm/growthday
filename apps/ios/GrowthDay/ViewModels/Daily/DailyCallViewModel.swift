@@ -4,16 +4,37 @@ import SwiftUI
 @Observable
 final class DailyCallViewModel {
     private let manager: DailyCallManageable
+    var isInCall: Bool = false
 
     private(set) var camera: DailyCallCamera
     private(set) var microphone: DailyCallMicrophone
+    private(set) var participantsCount: Int = 1
 
-    init(manager: DailyCallManageable) {
+    private(set) var entity: Entity?
+    private(set) var roomURL: URL?
+    private(set) var token: String
+    private(set) var duration: Int
+    private(set) var isHost: Bool
+
+    private(set) var isJoining: Bool = false
+
+    init(manager: DailyCallManageable, entity: Entity? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false) {
         self.manager = manager
+        self.isInCall = [.joining, .joined].contains(manager.callState)
+        self.participantsCount = manager.participants.count
         self.camera = manager.camera
         self.microphone = manager.microphone
+
+        self.entity = entity
+        self.roomURL = roomURL
+        self.token = token
+        self.duration = duration
+        self.isHost = isHost
     }
 
+  func leaveButtonTapped() {
+        manager.leave()
+    }
 
    func cameraButtonTapped() async {
        guard await manager.isAuthorized(for: .video) else {
@@ -36,4 +57,11 @@ final class DailyCallViewModel {
        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
        UIApplication.shared.open(url)
    }
+
+    func joinButtonTapped() {
+        if let roomURL {
+            manager.join(url: roomURL, token: token)
+        }
+        isJoining = true
+    }
 }

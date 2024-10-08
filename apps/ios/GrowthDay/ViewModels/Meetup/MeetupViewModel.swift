@@ -12,10 +12,14 @@ class MeetupViewModel {
     
     var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<MeetupLiveStateResponse>>? = nil
     var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
-   
+    
     var isHost: Bool?
     var owner: String?
-
+    
+    
+    var dailyRoomUrl: URL?
+    var dailyJoinToken: String?
+    
     deinit {
         onUpdateSubscription?.cancel()
     }
@@ -76,14 +80,55 @@ class MeetupViewModel {
     }
     
     func joinMeetup() async {
+        guard let owner, let meetupId = meetup?.id else { return }
+        rsvpLoading = true
         
+        // Try to get live room URL, otherwise re-fetch meetup and try again
+        if let url = getLiveRoomUrl() {
+            dailyRoomUrl = URL(string: url)
+        } else {
+            meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))
+            if let url = getLiveRoomUrl() {
+                dailyRoomUrl = URL(string: url)
+            } else {
+                rsvpLoading = false
+                return
+            }
+        }
+        
+        if let result = await GrowthDayAPI.query(request: .joinMeetup(slugId: meetupId)) {
+            dailyJoinToken = result.token
+        }
+        
+        rsvpLoading = false
     }
     
     func startMeetup() async {
-       
+        guard let owner, let meetupId = meetup?.id else { return }
+        rsvpLoading = true
+        
+        if let result = await GrowthDayAPI.query(request: .startMeetup(slugId: meetupId)) {
+            if let url = result.url {
+                dailyRoomUrl = URL(string: url)
+            }
+            dailyJoinToken = result.token
+        }
+        
+        rsvpLoading = false
     }
     
     func onLeave(endCall: Bool) async {
+        guard endCall, let meetupId = meetup?.id else { return }
+        rsvpLoading = true
         
+        if let result = await GrowthDayAPI.query(request: .endMeetup(slugId: meetupId)) {
+            meetup?.liveState = result.liveState
+        }
+        
+        rsvpLoading = false
+    }
+    
+    private func getLiveRoomUrl() -> String? {
+        return meetup?.assets?.items.first(where: { $0.assetType == .liveRoomUrl })?.locator
     }
 }

@@ -505,6 +505,19 @@
 		7CCDCBF52C8F316000B93AA0 /* ChallengeTasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */; };
 		7CCDCBF62C8F316000B93AA0 /* ChallengeJournalTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */; };
 		7CCDCBF72C8F316000B93AA0 /* ChallengeTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */; };
+		7CDE984B2CB3BC0900221F6A /* DailyCallScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */; };
+		7CDE984D2CB3BC7B00221F6A /* DailyCallToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */; };
+		7CDE98532CB3BCED00221F6A /* CallParticipantListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */; };
+		7CDE98542CB3BCED00221F6A /* DailyInCallBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98502CB3BCED00221F6A /* DailyInCallBottomBar.swift */; };
+		7CDE98552CB3BCED00221F6A /* DailyInCallHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98512CB3BCED00221F6A /* DailyInCallHeader.swift */; };
+		7CDE98562CB3BCED00221F6A /* DailyInCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98522CB3BCED00221F6A /* DailyInCallView.swift */; };
+		7CDE985C2CB3BCFB00221F6A /* DailyVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98592CB3BCFB00221F6A /* DailyVideoView.swift */; };
+		7CDE985D2CB3BCFB00221F6A /* ParticipantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE985A2CB3BCFB00221F6A /* ParticipantView.swift */; };
+		7CDE98642CB3BD8300221F6A /* GridLayoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98622CB3BD8300221F6A /* GridLayoutView.swift */; };
+		7CDE98652CB3BD8300221F6A /* DailyCallJoinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98602CB3BD8300221F6A /* DailyCallJoinView.swift */; };
+		7CDE98692CB3BF7400221F6A /* DailyCallParticipantModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE98682CB3BF7400221F6A /* DailyCallParticipantModel.swift */; };
+		7CDE986B2CB3C1DD00221F6A /* DailyCallParticipant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE986A2CB3C1DD00221F6A /* DailyCallParticipant.swift */; };
+		7CDE986D2CB3C2AA00221F6A /* DailyCallParticipants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE986C2CB3C2AA00221F6A /* DailyCallParticipants.swift */; };
 		7CDFFE952C665AD90062063C /* UnsavedJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDFFE942C665AD90062063C /* UnsavedJournal.swift */; };
 		7CE0546C2C22C88F007B7A1F /* GetNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE0546B2C22C88F007B7A1F /* GetNote.swift */; };
 		7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CE054712C22CD1D007B7A1F /* NoteModel.swift */; };
@@ -1057,6 +1070,19 @@
 		7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTasksView.swift; sourceTree = "<group>"; };
 		7CCDCBF12C8F316000B93AA0 /* ChallengeJournalTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeJournalTask.swift; sourceTree = "<group>"; };
 		7CCDCBF22C8F316000B93AA0 /* ChallengeTaskView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTaskView.swift; sourceTree = "<group>"; };
+		7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallScreen.swift; sourceTree = "<group>"; };
+		7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallToolbar.swift; sourceTree = "<group>"; };
+		7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallParticipantListView.swift; sourceTree = "<group>"; };
+		7CDE98502CB3BCED00221F6A /* DailyInCallBottomBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyInCallBottomBar.swift; sourceTree = "<group>"; };
+		7CDE98512CB3BCED00221F6A /* DailyInCallHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyInCallHeader.swift; sourceTree = "<group>"; };
+		7CDE98522CB3BCED00221F6A /* DailyInCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyInCallView.swift; sourceTree = "<group>"; };
+		7CDE98592CB3BCFB00221F6A /* DailyVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyVideoView.swift; sourceTree = "<group>"; };
+		7CDE985A2CB3BCFB00221F6A /* ParticipantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantView.swift; sourceTree = "<group>"; };
+		7CDE98602CB3BD8300221F6A /* DailyCallJoinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallJoinView.swift; sourceTree = "<group>"; };
+		7CDE98622CB3BD8300221F6A /* GridLayoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridLayoutView.swift; sourceTree = "<group>"; };
+		7CDE98682CB3BF7400221F6A /* DailyCallParticipantModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallParticipantModel.swift; sourceTree = "<group>"; };
+		7CDE986A2CB3C1DD00221F6A /* DailyCallParticipant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallParticipant.swift; sourceTree = "<group>"; };
+		7CDE986C2CB3C2AA00221F6A /* DailyCallParticipants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallParticipants.swift; sourceTree = "<group>"; };
 		7CDFFE942C665AD90062063C /* UnsavedJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsavedJournal.swift; sourceTree = "<group>"; };
 		7CE0546B2C22C88F007B7A1F /* GetNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNote.swift; sourceTree = "<group>"; };
 		7CE054712C22CD1D007B7A1F /* NoteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteModel.swift; sourceTree = "<group>"; };
@@ -1559,6 +1585,7 @@
 		528443762C5C024C00484671 /* Toolbars */ = {
 			isa = PBXGroup;
 			children = (
+				7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */,
 				7C3AEB992CAD957D00B1AF5C /* MeetupToolBar.swift */,
 				7C1C20FA2C89FC5A00F55C44 /* ChallengeToolbar.swift */,
 				7C2FA03B2C804E18009DE413 /* UserProfileToolBar.swift */,
@@ -1751,6 +1778,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */,
 				7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */,
 				7C3AEB642CAD646500B1AF5C /* MeetupScreen.swift */,
 				7C3AEB622CAD643A00B1AF5C /* CommunityScreen.swift */,
@@ -1959,6 +1987,7 @@
 		7C4CBF252CB00905008D0F00 /* Daily */ = {
 			isa = PBXGroup;
 			children = (
+				7CDE985F2CB3BD7000221F6A /* Layouts */,
 				7C4CBF352CB00C13008D0F00 /* Call */,
 				7C4CBF2C2CB00B34008D0F00 /* Common */,
 				7C4CBF2A2CB00AF4008D0F00 /* DailyCallPreviewView.swift */,
@@ -1970,6 +1999,7 @@
 			isa = PBXGroup;
 			children = (
 				7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */,
+				7CDE98682CB3BF7400221F6A /* DailyCallParticipantModel.swift */,
 			);
 			path = Daily;
 			sourceTree = "<group>";
@@ -1977,6 +2007,8 @@
 		7C4CBF2C2CB00B34008D0F00 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				7CDE98592CB3BCFB00221F6A /* DailyVideoView.swift */,
+				7CDE985A2CB3BCFB00221F6A /* ParticipantView.swift */,
 				7C4CBF2D2CB00B47008D0F00 /* DailyCameraPreviewView.swift */,
 			);
 			path = Common;
@@ -1985,6 +2017,10 @@
 		7C4CBF352CB00C13008D0F00 /* Call */ = {
 			isa = PBXGroup;
 			children = (
+				7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */,
+				7CDE98502CB3BCED00221F6A /* DailyInCallBottomBar.swift */,
+				7CDE98512CB3BCED00221F6A /* DailyInCallHeader.swift */,
+				7CDE98522CB3BCED00221F6A /* DailyInCallView.swift */,
 				7C4CBF362CB00C3E008D0F00 /* CallControlsView.swift */,
 			);
 			path = Call;
@@ -2000,6 +2036,8 @@
 				7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */,
 				7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */,
 				7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */,
+				7CDE986A2CB3C1DD00221F6A /* DailyCallParticipant.swift */,
+				7CDE986C2CB3C2AA00221F6A /* DailyCallParticipants.swift */,
 			);
 			path = Daily;
 			sourceTree = "<group>";
@@ -2055,6 +2093,15 @@
 				7CA846A92C35831B0071FA9E /* NoteDetailView.swift */,
 			);
 			path = Notes;
+			sourceTree = "<group>";
+		};
+		7CDE985F2CB3BD7000221F6A /* Layouts */ = {
+			isa = PBXGroup;
+			children = (
+				7CDE98602CB3BD8300221F6A /* DailyCallJoinView.swift */,
+				7CDE98622CB3BD8300221F6A /* GridLayoutView.swift */,
+			);
+			path = Layouts;
 			sourceTree = "<group>";
 		};
 		7CF0F9482C4E4EB20054AFB1 /* RichTextEditor */ = {
@@ -2578,6 +2625,7 @@
 				7CF0F94E2C4E4EB20054AFB1 /* RTEHTMLAttachmentRenderer.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
 				7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */,
+				7CDE986D2CB3C2AA00221F6A /* DailyCallParticipants.swift in Sources */,
 				7C96E3932C6B454A002241F1 /* FeedbackView.swift in Sources */,
 				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				5249C2F82C7781EF00CCE436 /* Asset+Schema.swift in Sources */,
@@ -2587,6 +2635,7 @@
 				7C1C20E92C89D6C000F55C44 /* ChallengeUnlocksIn.swift in Sources */,
 				5249C30D2C7781EF00CCE436 /* PurchaseResult.swift in Sources */,
 				5249C2BE2C7781EF00CCE436 /* JournalType.swift in Sources */,
+				7CDE98692CB3BF7400221F6A /* DailyCallParticipantModel.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				52F899A42BD6F93900A96BD3 /* Replay.swift in Sources */,
 				7CECFABD2C78928000E96725 /* TimezonePicker.swift in Sources */,
@@ -2614,6 +2663,8 @@
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				52B1D2A72B4A54890021E93F /* AuthSessionModel.swift in Sources */,
 				5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */,
+				7CDE98642CB3BD8300221F6A /* GridLayoutView.swift in Sources */,
+				7CDE98652CB3BD8300221F6A /* DailyCallJoinView.swift in Sources */,
 				52FC58D12BC034480000BC4D /* SearchResults.swift in Sources */,
 				5229A68D2B3B35DE005FE8B4 /* GrowthDayApp.swift in Sources */,
 				7CF0F9492C4E4EB20054AFB1 /* RichTextEditorView.swift in Sources */,
@@ -2685,6 +2736,8 @@
 				5249C3082C7781EF00CCE436 /* ViewSession.swift in Sources */,
 				5249C2BC2C7781EF00CCE436 /* RecentlyPlayed.swift in Sources */,
 				7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */,
+				7CDE985C2CB3BCFB00221F6A /* DailyVideoView.swift in Sources */,
+				7CDE985D2CB3BCFB00221F6A /* ParticipantView.swift in Sources */,
 				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
 				5249C3232C7781EF00CCE436 /* StripeTransactionLineItem.swift in Sources */,
 				5249C3362C7781EF00CCE436 /* PlaybackMedia+Schema.swift in Sources */,
@@ -2735,9 +2788,14 @@
 				52F1494A2C3CC48D00FFC7CB /* EntityLikesView.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
+				7CDE98532CB3BCED00221F6A /* CallParticipantListView.swift in Sources */,
+				7CDE98542CB3BCED00221F6A /* DailyInCallBottomBar.swift in Sources */,
+				7CDE98552CB3BCED00221F6A /* DailyInCallHeader.swift in Sources */,
+				7CDE98562CB3BCED00221F6A /* DailyInCallView.swift in Sources */,
 				5249C2FF2C7781EF00CCE436 /* Message+Schema.swift in Sources */,
 				5249C2C52C7781EF00CCE436 /* AssetType.swift in Sources */,
 				7C3AEB832CAD724E00B1AF5C /* MeetupList.swift in Sources */,
+				7CDE984B2CB3BC0900221F6A /* DailyCallScreen.swift in Sources */,
 				7C96E39D2C6B5E77002241F1 /* FeedbackSubmitButton.swift in Sources */,
 				52796FA82CA60D5E00209F8E /* PaywallScreen.swift in Sources */,
 				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
@@ -2818,6 +2876,7 @@
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
 				7C1C20FD2C89FD4C00F55C44 /* ChallengeViewModel.swift in Sources */,
 				7C71CC002C41129200C1A8D9 /* JournalCard.swift in Sources */,
+				7CDE984D2CB3BC7B00221F6A /* DailyCallToolbar.swift in Sources */,
 				7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */,
 				5249C2BB2C7781EF00CCE436 /* EntityLiveState.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
@@ -2896,6 +2955,7 @@
 				7CA923932C9DC85400042F10 /* DashboardProgressItem.swift in Sources */,
 				7C3AEB982CAD955E00B1AF5C /* EventRSVPRequest.swift in Sources */,
 				7CA923942C9DC85400042F10 /* JoinMeetupResponse.swift in Sources */,
+				7CDE986B2CB3C1DD00221F6A /* DailyCallParticipant.swift in Sources */,
 				7CA923952C9DC85400042F10 /* StartMeetupResponse.swift in Sources */,
 				7CA923962C9DC85400042F10 /* LeaderboardDashboardStreak+Schema.swift in Sources */,
 				7CA923972C9DC85400042F10 /* StartMeetupResponse+Schema.swift in Sources */,

@@ -5,15 +5,16 @@ import Daily
 
 public final class DailyCallManager: DailyCallManageable {
     public static let live: DailyCallManager = .init()
-
     private var store: DailyCallClientState
 
     public var url: URL? { store.url }
     public var callState: CallState { store.callState }
     public var camera: DailyCallCamera { store.camera }
     public var microphone: DailyCallMicrophone { store.microphone }
+    public var participants: DailyCallParticipants { store.participants }
 
     private let callClient: CallClient
+    private var participantsBuilder: DailyCallParticipants.Builder
     private let notificationCenter: NotificationCenter = .default
 
     public convenience init() {
@@ -22,11 +23,13 @@ public final class DailyCallManager: DailyCallManageable {
 
     required init(callClient: CallClient) {
         self.callClient = callClient
+        self.participantsBuilder = DailyCallParticipants.Builder(callClient)
         self.store = DailyCallClientState(
             url: callClient.url,
             callState: callClient.callState,
             camera: DailyCallCamera(callClient.inputs.camera),
-            microphone: DailyCallMicrophone(callClient.inputs.microphone)
+            microphone: DailyCallMicrophone(callClient.inputs.microphone),
+            participants: participantsBuilder.build()
         )
         callClient.delegate = self
 
@@ -91,9 +94,9 @@ public final class DailyCallManager: DailyCallManageable {
     }
 
     public func join(url: URL, token: String) {
-        callClient.join(url: url, token: Daily.MeetingToken(stringValue: token), completion: nil)
-        store.url = url
-        store.callState = .joining
+         callClient.join(url: url, token: Daily.MeetingToken(stringValue: token), completion: nil)
+         store.url = url
+         store.callState = .joining
     }
 
     public func leave() {
@@ -103,12 +106,13 @@ public final class DailyCallManager: DailyCallManageable {
 }
 
 // MARK: - CallClientDelegate Implementation
-
 extension DailyCallManager: CallClientDelegate {
     public func callClient(_ callClient: CallClient, callStateUpdated state: CallState) {
         store.callState = state
+
         if state == .left {
             Task { await applyDefaults() }
+            participantsBuilder = DailyCallParticipants.Builder(callClient)
         }
     }
 
@@ -119,8 +123,29 @@ extension DailyCallManager: CallClientDelegate {
     public func callClient(_ callClient: CallClient, inputsUpdated inputs: InputSettings) {
         store.camera = DailyCallCamera(inputs.camera)
         store.microphone = DailyCallMicrophone(inputs.microphone)
+        participantsBuilder.handleUpdated(DailyCallParticipant(callClient.participants.local, camera: inputs.camera))
+        store.participants = participantsBuilder.build()
     }
 
+    public func callClient(_ callClient: CallClient, participantJoined participant: Participant) {
+        participantsBuilder.handleJoined(DailyCallParticipant(participant, camera: callClient.inputs.camera))
+        store.participants = participantsBuilder.build()
+    }
+
+    public func callClient(_ callClient: CallClient, participantLeft participant: Participant, withReason reason: ParticipantLeftReason) {
+        participantsBuilder.handleLeft(DailyCallParticipant(participant, camera: callClient.inputs.camera))
+        store.participants = participantsBuilder.build()
+    }
+
+    public func callClient(_ callClient: CallClient, participantUpdated participant: Participant) {
+        participantsBuilder.handleUpdated(DailyCallParticipant(participant, camera: callClient.inputs.camera))
+        store.participants = participantsBuilder.build()
+    }
+
+    public func callClient(_ callClient: CallClient, activeSpeakerChanged activeSpeaker: Participant?) {
+        participantsBuilder.activeSpeaker = activeSpeaker.map { DailyCallParticipant($0, camera: callClient.inputs.camera) }
+        store.participants = participantsBuilder.build()
+    }
 }
 
 

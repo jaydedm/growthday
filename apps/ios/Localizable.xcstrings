@@ -4693,6 +4693,9 @@
         }
       }
     },
+    "End Meetup" : {
+
+    },
     "Enter the 6-digit code" : {
       "localizations" : {
         "de" : {
@@ -6667,6 +6670,9 @@
         }
       }
     },
+    "Leave Quietly" : {
+
+    },
     "Legendary Coaches and Speakers at Your Fingertips" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8116,6 +8122,9 @@
         }
       }
     },
+    "Participants: %lld" : {
+
+    },
     "Password" : {
       "localizations" : {
         "de" : {
@@ -8357,6 +8366,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8594,6 +8604,9 @@
           }
         }
       }
+    },
+    "Ready to finish the meetup?" : {
+
     },
     "Ready to reflect?" : {
       "localizations" : {
@@ -9802,6 +9815,9 @@
       }
     },
     "Sorry to see you go..." : {
+
+    },
+    "Start" : {
 
     },
     "Start taking notes" : {
@@ -11071,6 +11087,7 @@
       }
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11484,6 +11501,9 @@
           }
         }
       }
+    },
+    "You'll end the meetup for everyone." : {
+
     },
     "Your Daily 🔥" : {
       "localizations" : {
