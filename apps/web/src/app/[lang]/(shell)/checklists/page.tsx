@@ -1,10 +1,19 @@
 import type { Metadata } from 'next';
+import dayjs from 'dayjs';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getI18nServer } from '@/i18n/server';
-import { PageLayout } from '@/components/layouts/page-layout';
-import { ChecklistPageHeader } from './components/checklist-page-header';
+import Paper from '@mui/material/Paper';
+import {
+  prefetchChecklist,
+  prefetchDailyRecurringChecklistItems
+} from '@/api/checklists/prefetch';
+import { getServerQueryClient } from '@/libs/react-query/server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { ChecklistCalendar } from './components/checklist-calendar';
-import { ChecklistDate } from './components/checklist-date';
-import { ChecklistListWrapper } from './components/checklist-list-wrapper';
+import { ChecklistList } from './components/checklist-list';
+import { ChecklistPageHeader } from './components/checklist-page-header';
+import { isUserDev } from '@/utils/acl';
 import { ChecklistDevTools } from './components/dev-tools';
 
 const { APP_URL } = process.env;
@@ -39,13 +48,32 @@ export async function generateMetadata({
 }
 
 export default async function ChecklistsPage() {
+  const user = await getCurrentUserServer();
+  const userIsDev = isUserDev(user);
+
+  if (user?.id) {
+    const graphqlClient = await getServerGraphqlClient();
+    const today = dayjs.tz().format('YYYY-MM-DD');
+    await prefetchChecklist(graphqlClient, user.id, today);
+    await prefetchDailyRecurringChecklistItems(graphqlClient, user.id);
+  }
+
   return (
-    <PageLayout>
+    <HydrationBoundary state={dehydrate(getServerQueryClient())}>
+
       <ChecklistPageHeader />
-      <ChecklistDate />
       <ChecklistCalendar />
-      <ChecklistListWrapper />
-      {process.env.NODE_ENV !== 'production' && <ChecklistDevTools />}
-    </PageLayout>
+
+      <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px', minHeight: '210px' }}>
+
+        {user && (
+          <ChecklistList />
+        )}
+
+      </Paper>
+
+      {userIsDev && <ChecklistDevTools />}
+
+    </HydrationBoundary>
   );
 }

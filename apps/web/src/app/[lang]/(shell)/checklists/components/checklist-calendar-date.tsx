@@ -1,10 +1,9 @@
-'use client';
-
+'use client'
 import dayjs, { Dayjs } from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import Stack from '@mui/material/Stack';
-import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 import { CircleContainer } from './circle-container';
 import { DayOfWeek } from './day-of-week';
 import { DayOfMonth } from './day-of-month';
@@ -12,24 +11,35 @@ import { checklistStore } from '@/stores/checklist-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-/**
- * Props for the ChecklistCalendarDate component.
- */
-export type ChecklistCalendarDateProps = {
-  date: Dayjs;
-};
+type ChecklistCalendarDateProps = {
+  date: string;
+}
 
-/**
- * Component for displaying a date in the checklist calendar.
- */
-export function ChecklistCalendarDate({
-  date
-}: ChecklistCalendarDateProps): JSX.Element {
-  const today = checklistStore.use.today();
-  const selectedDate = checklistStore.use.selectedDate();
-  const isCurrentDay = date.isSame(today, 'day');
-  // Future days are disabled from selection
-  const isDisabled = date.isAfter(today, 'day');
+export function ChecklistCalendarDate({ date }: ChecklistCalendarDateProps) {
+  const thisDay = dayjs.tz(date);
+  const isCurrentDay = thisDay.isSame(dayjs.tz(), 'day');
+  const isDisabled = thisDay.isAfter(dayjs.tz(), 'day');
+
+  const isSelectedDate = thisDay.isSame(dayjs.tz(checklistStore.use.selectedDate()), 'day');
+  const isStartOfMonth = thisDay.isSame(thisDay.startOf('month'), 'day');
+  const isEndOfMonth = thisDay.isSame(thisDay.endOf('month'), 'day');
+  const daysInWeek = Array.from({ length: 7 }, (_, i) =>
+    thisDay.startOf('week').add(i, 'days')
+  );
+  const isWednesday = thisDay.day() === 3;
+  const monthStartExistsOnCalendar = daysInWeek.some((day) =>
+    day.isSame(thisDay.startOf('month'), 'day')
+  );
+  const monthEndExistsOnCalendar = daysInWeek.some((day) =>
+    day.isSame(thisDay.endOf('month'), 'day')
+  );
+
+  let displayMonth;
+  if (isWednesday && !monthStartExistsOnCalendar && !monthEndExistsOnCalendar) {
+    displayMonth = true;
+  } else {
+    displayMonth = isStartOfMonth || isEndOfMonth;
+  }
 
   // Add a11y keyboard equivalent to the calendar date onClick event.
   const handleKeyDown = (
@@ -43,27 +53,6 @@ export function ChecklistCalendarDate({
     }
   };
 
-  const isSelectedDate = date.isSame(selectedDate, 'day');
-  const isStartOfMonth = date.isSame(date.startOf('month'), 'day');
-  const isEndOfMonth = date.isSame(date.endOf('month'), 'day');
-  const daysInWeek = Array.from({ length: 7 }, (_, i) =>
-    date.startOf('week').add(i, 'days')
-  );
-  const isWednesday = date.day() === 3;
-  const monthStartExistsOnCalendar = daysInWeek.some((day) =>
-    day.isSame(date.startOf('month'), 'day')
-  );
-  const monthEndExistsOnCalendar = daysInWeek.some((day) =>
-    day.isSame(date.endOf('month'), 'day')
-  );
-
-  let displayMonth;
-  if (isWednesday && !monthStartExistsOnCalendar && !monthEndExistsOnCalendar) {
-    displayMonth = true;
-  } else {
-    displayMonth = isStartOfMonth || isEndOfMonth;
-  }
-
   const handleClick = () => {
     if (isDisabled) return;
 
@@ -72,47 +61,46 @@ export function ChecklistCalendarDate({
       parent_id: 'Checklists',
       type: 'BUTTON',
       context: {
-        selectedYear: selectedDate.format('YYYY'),
-        selectedMonth: selectedDate.format('MM'),
-        selectedDate: selectedDate.format('DD')
+        selectedYear: dayjs.tz(date).format('YYYY'),
+        selectedMonth: dayjs.tz(date).format('MM'),
+        selectedDate: dayjs.tz(date).format('DD')
       }
     });
-    checklistStore.set.selectedDate(date);
+    checklistStore.set.selectedDate(dayjs.tz(date).format('YYYY-MM-DD'));
   };
 
   return (
-    <Tooltip title={dayjs.tz(date.toString()).format('dddd | LL')}>
-      <Stack
-        id="checklist-calendar-date"
-        data-date={date.toISOString()}
-        direction="column"
-        spacing={0.5}
-        tabIndex={isDisabled ? undefined : 0}
-        role="button"
-        onKeyDown={(event) => handleKeyDown(event, handleClick)}
-        onClick={handleClick}
-        sx={{
-          p: {
-            xs: isCurrentDay ? 0.5 : 0,
-            md: isCurrentDay ? 2 : 0,
-          },
-          background: theme => isCurrentDay ? theme.palette.background.paper : undefined,
-          boxShadow: theme => isCurrentDay ? theme.shadows[3] : undefined,
-          borderRadius: isCurrentDay ? '12px' : undefined,
-          '&:hover': {
-            cursor: isDisabled ? 'default' : 'pointer'
-          }
-        }}
-      >
-        <DayOfWeek align="center" selected={isSelectedDate} disabled={isDisabled}>
-          {dayjs.tz(date.toString()).format('dd')}
-        </DayOfWeek>
-        <CircleContainer selected={isSelectedDate}>
-          <DayOfMonth align="center" component="span" selected={isSelectedDate} disabled={isDisabled}>
-            {date.date()}
-          </DayOfMonth>
-        </CircleContainer>
-      </Stack>
-    </Tooltip>
-  );
+    <Stack
+      direction="column"
+      spacing={'4px'}
+      textAlign="center"
+      role="button"
+      tabIndex={isDisabled ? undefined : 0}
+      onKeyDown={(event) => handleKeyDown(event, handleClick)}
+      onClick={handleClick}
+      sx={{
+        p: {
+          xs: isCurrentDay ? 0.5 : 0,
+          md: isCurrentDay ? 2 : 0,
+        },
+        background: (theme) => isCurrentDay ? theme.palette.background.paper : undefined,
+        boxShadow: (theme) => {
+          return isCurrentDay ? theme.shadows[3] : undefined
+        },
+        borderRadius: isCurrentDay ? '12px' : undefined,
+        '&:hover': {
+          cursor: isDisabled ? 'default' : 'pointer'
+        }
+      }}
+    >
+      <DayOfWeek align="center" selected={isSelectedDate} disabled={isDisabled}>
+        {dayjs.tz(date).format('dd')}
+      </DayOfWeek>
+      <CircleContainer selected={isSelectedDate}>
+        <DayOfMonth align="center" component="span" selected={isSelectedDate} disabled={isDisabled}>
+          {dayjs.tz(date).date()}
+        </DayOfMonth>
+      </CircleContainer>
+    </Stack>
+  )
 }

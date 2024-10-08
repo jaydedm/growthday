@@ -1,21 +1,34 @@
-'use client';
+'use client'
 
 import { useEffect, useState } from 'react';
+import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { useSuspenseQuery, useQuery } from '@tanstack/react-query';
+import {
+  getChecklistQuery,
+  listDailyRecurringChecklistItemsQuery
+} from '@/api/checklists/queries';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { checklistStore } from '@/stores/checklist-store';
+import { ChecklistListItem } from './checklist-list-item';
+import { CHECKLIST_ITEM_MIN } from '../constants';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
-import { ChecklistNewItem } from './checklist-new-item';
-import { ChecklistListItem } from './checklist-list-item';
-import { checklistStore } from '@/stores/checklist-store';
-import { ChecklistCelebrationDialog } from './checklist-celebration-dialog';
-import { CHECKLIST_ITEM_MIN } from '../constants';
-import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
 import { ShareButton } from '@/components/social-share/share-button';
-import ChecklistSkeleton from './checklist-skeleton';
+import { ChecklistNewItem } from './checklist-new-item';
+import { ChecklistItem, PopulatedChecklist, CombinedChecklistItem } from '@/api/checklists/types';
+import { useCreateChecklist } from '@/api/checklists/use-create-checklist';
+import { useUpdateChecklist } from '@/api/checklists/use-update-checklist';
+import { transformUpdatesToNewChecklist } from '@/api/checklists/util';
+import { ItemFrequency } from '@/__generated__/API';
+import { ChecklistNewRecurringItem } from './checklist-new-recurring-item';
+import { ChecklistCelebrationDialog } from './dialogs/checklist-celebration-dialog';
+import { ChecklistDialogOption } from '../types';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -30,13 +43,34 @@ type ChecklistListProps = {
  * The wrapper component surrounding checklist items.
  */
 export function ChecklistList({
-  onComplete = (() => { }),
-  onShare = (() => { }),
+  onShare,
   showShareButton = false,
-  todayDate }: ChecklistListProps) {
-  // store the number of placeholder checklist items to show at the bottom of the list
-  const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(CHECKLIST_ITEM_MIN);
-  const { data: combinedChecklistItemsData, isLoading, create } = useCombinedChecklistItems(todayDate);
+  todayDate
+}: ChecklistListProps) {
+  const [isClient, setIsClient] = useState(false);
+  const [newChecklistItemCountMin, setNewChecklistItemCountMin] = useState<number>(CHECKLIST_ITEM_MIN);
+  const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(0);
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId();
+  const selectedDate = todayDate || checklistStore.use.selectedDate();
+
+  const { data: checklist } = useSuspenseQuery(
+    getChecklistQuery(
+      graphqlClient,
+      userId || '',
+      selectedDate
+    )
+  );
+
+  const { data: dailyRecurringChecklistItems } = useSuspenseQuery(
+    listDailyRecurringChecklistItemsQuery(
+      graphqlClient,
+      userId || ''
+    )
+  );
+
+  const { mutateAsync: createChecklist } = useCreateChecklist();
+  const { mutateAsync: updateChecklist } = useUpdateChecklist();
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
@@ -45,7 +79,8 @@ export function ChecklistList({
       parent_id: 'Checklists',
       type: 'BUTTON'
     });
-    setNewChecklistItemCount((prev) => prev + 1);
+    setNewChecklistItemCountMin((prev) => prev + 1);
+    // setNewChecklistItemCount((prev) => prev + 1);
     setTimeout(() => {
       const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
       if (inputElement) {
@@ -54,92 +89,343 @@ export function ChecklistList({
     }, 200);
   }
 
-  // adjust the number of new checklist item placeholders according to
-  // the minumum minus the existing number of checklist item rows
-  const adjustNewItemCount = () => {
-    if (combinedChecklistItemsData) {
-      let newItemsNeeded = CHECKLIST_ITEM_MIN;
-      if (combinedChecklistItemsData) {
-        newItemsNeeded -= combinedChecklistItemsData.length;
+  // handle creation of a new checklist item
+  const handleCreate = async (input: ChecklistItem) => {
+    if (userId) {
+      const newChildItem = {
+        ...input,
+        completed: false,
+        deleted: false,
+        order: 1,
+      };
+      if (!checklist) {
+        const newChecklist: PopulatedChecklist = {
+          date: selectedDate,
+          owner: userId,
+          started: false,
+          completed: false,
+          items: [newChildItem]
+        };
+        await createChecklist({ input: newChecklist, updates: [] });
+      } else {
+        const updatedChecklistItems = [...checklist.items, newChildItem];
+        const updatedChecklist: PopulatedChecklist = {
+          date: checklist.date,
+          owner: checklist.owner,
+          started: checklist.started as boolean,
+          completed: checklist.completed as boolean,
+          items: updatedChecklistItems
+        }
+        await updateChecklist({ input: updatedChecklist, creates: [newChildItem], updates: [] });
       }
-      if (newItemsNeeded < 0) {
-        newItemsNeeded = 0;
-      }
-      setNewChecklistItemCount(newItemsNeeded);
     }
   }
 
-  const checklistItems = (combinedChecklistItemsData || []).map((checklistItem) => (
-    <ChecklistListItem key={checklistItem.id} item={checklistItem as any} />
-  ));
+  // handle change to a checklist
+  const handleChange = async (creates: CombinedChecklistItem[], updates: CombinedChecklistItem[]) => {
+    const updatedChecklist = transformUpdatesToNewChecklist(creates, updates, checklist);
+    await updateChecklist({
+      input: updatedChecklist,
+      creates,
+      updates
+    });
+  }
 
-  // new checklist item placeholders
+  // handle adding a checklist item reference to a checklist
+  const addChecklistItemReference = async (item: CombinedChecklistItem) => {
+    if (checklist) {
+      const updatedItems = [...checklist.items, item];
+      const updatedChecklist = { ...checklist, items: updatedItems };
+      await updateChecklist({
+        input: updatedChecklist,
+        creates: [],
+        updates: []
+      });
+    } else {
+      if (userId) {
+        const newChecklist: PopulatedChecklist = {
+          date: selectedDate,
+          owner: userId,
+          started: false,
+          completed: false,
+          items: [item]
+        };
+        await createChecklist({ input: newChecklist, updates: [] });
+      }
+    }
+  }
+
+  const recurringChecklistItemData = checklist?.items
+    .filter(checklistItem => {
+      const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
+      return isFrequency && !checklistItem.deleted;
+    }) || [];
+
+  const nonRecurringChecklistItemData = checklist?.items
+    .filter(checklistItem => {
+      const isFrequency = checklistItem.frequency === ItemFrequency.NONE;
+      return isFrequency && !checklistItem.deleted;
+    }) || [];
+
+  const newRecurringChecklistItemData = dailyRecurringChecklistItems
+    .map(checklistItem => {
+      // need actual below!
+      const itemInChecklist = checklist?.items.find(item => item.id === checklistItem.id);
+      return {
+        ...checklistItem,
+        completed: itemInChecklist?.completed || false,
+        deleted: itemInChecklist?.deleted || false,
+        order: itemInChecklist?.order || 1
+      };
+    })
+    .filter(checklistItem => {
+      const existingRenderedItem = checklist?.items.find(item => item.id === checklistItem.id);
+      const isSoftDeleted = checklist?.items.find(item => item.id === checklistItem.id && item.deleted) || false;
+      const validStartRange = dayjs.tz(selectedDate).isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
+      const validEndRange = checklistItem.endDate ? dayjs.tz(selectedDate).isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day') : true;
+      const isOnCreatedDate = checklistItem.date === selectedDate;
+      return !isSoftDeleted && !existingRenderedItem && validStartRange && validEndRange && !isOnCreatedDate;
+    });
+
+  // handle editing a new recurring checklist item from a previous date
+  const handleEditNewRecurringItem = async (
+    item: CombinedChecklistItem,
+    title: string,
+    option: ChecklistDialogOption
+  ) => {
+    const updatedChecklistItem = {
+      ...item,
+      deleted: true,
+      endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
+    };
+
+    // the single instance edit is working, with and without checklist
+    if (option === ChecklistDialogOption.SINGLE_INSTANCE) {
+      const newChecklistItem = {
+        ...item,
+        id: v4(),
+        date: selectedDate,
+        title,
+        frequency: ItemFrequency.NONE
+      };
+      if (checklist) {
+        await handleChange([newChecklistItem], [updatedChecklistItem]);
+      } else {
+        if (userId) {
+          const newChecklist: PopulatedChecklist = {
+            date: selectedDate,
+            owner: userId,
+            started: false,
+            completed: false,
+            items: [newChecklistItem, updatedChecklistItem]
+          };
+          await createChecklist({ input: newChecklist, updates: [] });
+        }
+      }
+    }
+
+    if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
+      const newChecklistItem: CombinedChecklistItem = {
+        id: v4(),
+        owner: item.owner,
+        date: selectedDate,
+        title,
+        frequency: ItemFrequency.DAILY,
+        weekday: item.weekday,
+        order: 1,
+        completed: item.completed,
+        deleted: false,
+      };
+      if (checklist) {
+        await handleChange([newChecklistItem], [updatedChecklistItem]);
+      } else {
+        setNewChecklistItemCount((prev) => prev + 1);
+        if (userId) {
+          const newChecklist: PopulatedChecklist = {
+            date: selectedDate,
+            owner: userId,
+            started: false,
+            completed: false,
+            items: [newChecklistItem]
+          };
+          await createChecklist({ input: newChecklist, updates: [updatedChecklistItem] });
+        }
+      }
+    }
+  }
+
+  const handleDeleteRecurringItem = async (
+    item: CombinedChecklistItem,
+    option: ChecklistDialogOption
+  ) => {
+    if (option === ChecklistDialogOption.SINGLE_INSTANCE) {
+      const updatedChecklistItem = {
+        id: item.id,
+        date: item.date,
+        title: item.title,
+        owner: item.owner,
+        frequency: item.frequency,
+        weekday: item.weekday,
+        order: item.order,
+        completed: false,
+        deleted: true,
+      };
+      if (checklist) {
+        await handleChange([updatedChecklistItem], []);
+      } else {
+        if (userId) {
+          const newChecklist: PopulatedChecklist = {
+            date: selectedDate,
+            owner: userId,
+            started: false,
+            completed: false,
+            items: [updatedChecklistItem]
+          };
+          await createChecklist({ input: newChecklist, updates: [updatedChecklistItem] });
+        }
+      }
+    }
+    if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
+      const updatedChecklistItem = {
+        ...item,
+        deleted: true,
+        endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
+      };
+      if (checklist) {
+        await handleChange([], [updatedChecklistItem]);
+      } else {
+        if (userId) {
+          const newChecklist: PopulatedChecklist = {
+            date: selectedDate,
+            owner: userId,
+            started: false,
+            completed: false,
+            items: [updatedChecklistItem]
+          };
+          await createChecklist({ input: newChecklist, updates: [updatedChecklistItem] });
+        }
+      }
+    }
+  }
+
+  const taskTitles = [
+    ...recurringChecklistItemData,
+    ...nonRecurringChecklistItemData,
+    ...newRecurringChecklistItemData
+  ].map(item => item.title);
+
+  // adjust the number of new checklist item placeholders according to
+  // the minumum minus the existing number of checklist item rows
+  const adjustNewItemCount = () => {
+    let newItemsNeeded = newChecklistItemCountMin;
+    if (checklist) {
+      const deletedItemsLength = checklist.items.filter(item => !item.deleted).length;
+      newItemsNeeded -= deletedItemsLength;
+    }
+    newItemsNeeded - dailyRecurringChecklistItems.length
+    newItemsNeeded -= newRecurringChecklistItemData.length;
+    if (newItemsNeeded < 0) {
+      newItemsNeeded = 0;
+    }
+    setNewChecklistItemCount(newItemsNeeded);
+  }
+
+  const recurringChecklistItems = recurringChecklistItemData.map((checklistItem) => {
+    return (
+      <>
+        <ChecklistListItem
+          key={`${checklistItem.id}-recurring`}
+          item={checklistItem}
+          onChange={handleChange}
+        />
+      </>
+    )
+  });
+
+  const newRecurringChecklistItems = newRecurringChecklistItemData.map((checklistItem, i) => {
+    return (
+      <>
+      <ChecklistNewRecurringItem
+        key={`${checklistItem.id}-new-recurring`}
+        item={checklistItem}
+        onChange={handleChange}
+        onAdd={addChecklistItemReference}
+        onEditNew={handleEditNewRecurringItem}
+        onDelete={handleDeleteRecurringItem}
+      />
+      </>
+    )
+  });
+
+  const nonRecurringChecklistItems = nonRecurringChecklistItemData.map((checklistItem, i) => {
+    return (
+      <ChecklistListItem
+        key={`${checklistItem.id}-non-recurring`}
+        item={checklistItem}
+        onChange={handleChange}
+      />
+    )
+  });
+
   const newChecklistItems = Array.from({ length: newChecklistItemCount }, (_, i) => (
     <ChecklistNewItem
       key={`checklist-new-item-${i}`}
       order={i + 1}
-      onCreate={input => create(input)}
+      onCreate={handleCreate}
     />
   ));
 
-  // set the new number of placeholder items when checklist items rows change
   useEffect(() => {
     adjustNewItemCount();
   }, [
-    combinedChecklistItemsData
-  ]);
+    checklist,
+    newRecurringChecklistItemData
+  ])
 
-  // used by dashboard to trigger completed dashboard checklist, meaning the checklist is in active status
   useEffect(() => {
-    const isActive = combinedChecklistItemsData?.some(item => item.completed);
-    if (isActive) {
-      onComplete();
-    }
-  }, [combinedChecklistItemsData, onComplete]);
+    checklistStore.set.taskTitles(taskTitles)
+  }, [taskTitles]);
 
-  // add task titles for selected date to state store for reuse in dashboard
   useEffect(() => {
-    if (combinedChecklistItemsData) {
-      const titles = combinedChecklistItemsData.map((item) => item.title);
-      checklistStore.set.taskTitles(titles);
-    }
-  }, [combinedChecklistItemsData]);
+    setNewChecklistItemCountMin(CHECKLIST_ITEM_MIN);
+  }, [selectedDate]);
 
-  // just for dev logging
-  if (isLoading) {
-    return (
-      <ChecklistSkeleton />
-    );
-  }
+  useEffect(() => {
+    if (todayDate) {
+      checklistStore.set.selectedDate(todayDate);
+    }
+  }, [todayDate]);
+
+  useEffect(() => setIsClient(true), [isClient]);
 
   return (
     <>
-      <Box id="checklist-list">
-        {/* render combined checklist items */}
-        {checklistItems}
-
-        {/* render new checklist item placeholders */}
-        {newChecklistItems}
-
-        {/* action buttons */}
-        <Box sx={{
-          display: 'flex', justifyContent: 'space-between'
-        }}>
-          <Button
-            id="checklist-add-new-button"
-            variant="text"
-            startIcon={<AddIcon />}
-            onClick={handleAddNewButtonClick}
-            sx={{ mt: 1 }}
-          >
-            <Trans id="checklist.add">Add New</Trans>
-          </Button>
-          {showShareButton && <ShareButton isTextButton onClick={onShare} />}
-        </Box>
-
-        {/* dialogs */}
-        <ChecklistCelebrationDialog />
+      {isClient && (
+        <>
+          {recurringChecklistItems}
+          {newRecurringChecklistItems}
+          {nonRecurringChecklistItems}
+        </>
+      )}
+      {newChecklistItems}
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between'
+        }}
+      >
+        <Button
+          id="checklist-add-new-button"
+          variant="text"
+          startIcon={<AddIcon />}
+          onClick={handleAddNewButtonClick}
+          sx={{ mt: 1 }}
+        >
+          <Trans id="checklist.add">Add New</Trans>
+        </Button>
+        {showShareButton && <ShareButton isTextButton onClick={onShare} />}
       </Box>
+      <ChecklistCelebrationDialog />
     </>
-  );
+  )
 }

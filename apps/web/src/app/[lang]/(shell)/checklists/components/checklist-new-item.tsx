@@ -1,9 +1,14 @@
-'use client';
+'use client'
 
-import { useState, ChangeEvent, KeyboardEvent } from 'react';
+import { ChangeEvent, KeyboardEvent, useState } from 'react';
+import { v4 } from 'uuid';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
-import { v4 } from 'uuid';
+import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
+import { ChecklistItem } from '@/api/checklists/types';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -11,8 +16,8 @@ import Stack from '@mui/material/Stack';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
-import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
-import { ChecklistItem } from '@/api/checklists/types';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 /**
  * Extending the text field input properties to accept an additional maxlength property.
@@ -20,6 +25,7 @@ import { ChecklistItem } from '@/api/checklists/types';
 type InputPropsType = TextFieldProps['InputProps'] & {
   maxLength?: number;
 };
+
 
 /**
  * Input properties for the ChecklistNewItem component.
@@ -29,11 +35,8 @@ type ChecklistNewItemProps = {
   onCreate: (input: ChecklistItem) => void;
 };
 
-/**
- * A placeholder new checklist item.
- */
-export function ChecklistNewItem({ order, onCreate }: ChecklistNewItemProps) {
-  const selectedDate = checklistStore.use.selectedDate();
+export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
+  const selectedDate = dayjs.tz(checklistStore.use.selectedDate());
   const [title, setTitle] = useState<string>('');
   const [checked, setChecked] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
@@ -69,7 +72,6 @@ export function ChecklistNewItem({ order, onCreate }: ChecklistNewItemProps) {
         }
       });
       setTitle('');
-      setChecked(false);
 
       const userId = authStore.get.userId();
       if (userId) {
@@ -135,22 +137,7 @@ export function ChecklistNewItem({ order, onCreate }: ChecklistNewItemProps) {
       <Box display="flex" flexDirection="column" justifyContent="center">
         <Checkbox
           id="checklist-new-item-completed-checkbox"
-          checked={checked}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => {
-            analytics.track('Click', {
-              element_id: 'checklist-item-completed-checkbox',
-              parent_id: 'Checklists',
-              type: 'CHECKBOX',
-              context: {
-                checked: event.target.checked,
-                title,
-                selectedYear: selectedDate.format('YYYY'),
-                selectedMonth: selectedDate.format('MM'),
-                selectedDate: selectedDate.format('DD')
-              }
-            });
-            setChecked(event.target.checked);
-          }}
+          checked={false}
           disabled
         />
       </Box>

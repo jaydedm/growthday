@@ -23,60 +23,54 @@ import { ItemFrequency } from '@/__generated__/API';
 import {
   CombinedChecklistItem
 } from '@/api/checklists/types';
-import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
-import { ChecklistEditDialog } from './checklist-edit-dialog';
-import { ChecklistDeleteDialog } from './checklist-delete-dialog';
+import { ChecklistEditDialog } from './dialogs/checklist-edit-dialog';
+import { ChecklistDeleteDialog } from './dialogs/checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
-import { useCombinedChecklistItems } from '@/api/checklists/use-combined-checklist-items';
+import { isUserDev } from '@/utils/acl';
+import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-/**
- * Input properties for the ChecklistListItemProps component.
- */
-export type ChecklistListItemProps = {
+type ChecklistListItemProps = {
   item: CombinedChecklistItem;
-};
+  onChange: (creates: CombinedChecklistItem[], updates: CombinedChecklistItem[]) => void
+}
 
-/**
- * A checklist item.
- */
 export function ChecklistListItem({
   item,
+  onChange
 }: ChecklistListItemProps) {
   const inputRef = useRef<HTMLInputElement>();
   const today = checklistStore.use.today();
   const selectedDate = checklistStore.use.selectedDate();
-  const isCurrentDay = selectedDate.isSame(today, 'day');
+  const isCurrentDay = dayjs.tz(selectedDate).isSame(today, 'day');
   const [title, setTitle] = useState<string>(item.title);
-  const [isChecked, setIsChecked] = useState<boolean>(item.completed);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
   const [menuAnchorEl, setMenuAnchorEl] =
     useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
-  const {
-    update,
-    create,
-    updateRecurringChecklistItem,
-    deleteRecurringChecklistItem
-  } = useCombinedChecklistItems();
+  const user = authStore.useTracked.user();
+  const userIsDev = isUserDev(user);
 
   /**
    * Handle the checkbox checked/unchecked event.
    */
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
-    setIsChecked(prev => !prev);
-    await update({ ...item, completed: event.target.checked });
+    const updatedChecklistItem = { ...item, completed: event.target.checked };
+    onChange([], [updatedChecklistItem]);
   };
 
   /**
    * Save changes to title.
    */
   const saveTitle = async () => {
-    await update({ ...item, title });
+    const updatedChecklistItem = { ...item, title };
+    onChange([], [updatedChecklistItem]);
   };
 
   /**
@@ -84,7 +78,17 @@ export function ChecklistListItem({
    */
   const handleChangeRecurrence = async (frequency: ItemFrequency) => {
     setMenuAnchorEl(null);
-    update({ ...item, frequency });
+    const updatedChecklistItem = { ...item, frequency };
+    onChange([], [updatedChecklistItem]);
+    if (frequency === ItemFrequency.DAILY) {
+      snackbarStore.set.create(
+        'success',
+        i18n.t({
+          id: 'checklist-item.recurring-saved',
+          message: 'Recurring task saved'
+        })
+      );
+    }
   };
 
   /**
@@ -97,14 +101,13 @@ export function ChecklistListItem({
       type: 'BUTTON',
       context: {
         title,
-        selectedYear: selectedDate.format('YYYY'),
-        selectedMonth: selectedDate.format('MM'),
-        selectedDate: selectedDate.format('DD')
+        selectedYear: dayjs.tz(selectedDate).format('YYYY'),
+        selectedMonth: dayjs.tz(selectedDate).format('MM'),
+        selectedDate: dayjs.tz(selectedDate).format('DD')
       }
     });
     setMenuAnchorEl(null);
     if (item.frequency === ItemFrequency.DAILY) {
-      // open delete modal
       setDeleteDialogOpen(true);
       analytics.track('Element Visible', {
         element_id: `checklist-delete-dialog`,
@@ -113,9 +116,12 @@ export function ChecklistListItem({
       });
     }
     if (item.frequency === ItemFrequency.NONE) {
-      // soft delete checklist item
-      // update checklist item with end date
-      await update({ ...item, endDate: selectedDate.subtract(1, 'day').format('YYYY-MM-DD') }, true);
+      const updatedChecklistItem = {
+        ...item,
+        deleted: true,
+        endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
+      };
+      onChange([], [updatedChecklistItem]);
     }
   };
 
@@ -128,8 +134,7 @@ export function ChecklistListItem({
       if (event.shiftKey) return;
       event.preventDefault();
       if (item.frequency === ItemFrequency.NONE) {
-        // update checklist item
-        await update({ ...item, title });
+        await saveTitle();
         (event.target as HTMLElement).blur();
       }
       if (item.frequency === ItemFrequency.DAILY) {
@@ -147,7 +152,21 @@ export function ChecklistListItem({
    * Handle click of the save button from within the delete dialog.
    */
   const handleDeleteDialogSave = async (option: ChecklistDialogOption) => {
-    await deleteRecurringChecklistItem(item, option);
+    if (option === ChecklistDialogOption.SINGLE_INSTANCE) {
+      const updatedChecklistItem = {
+        ...item,
+        deleted: true,
+      };
+      await onChange([], [updatedChecklistItem]);
+    }
+    if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
+      const updatedChecklistItem = {
+        ...item,
+        deleted: true,
+        endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
+      };
+      await onChange([], [updatedChecklistItem]);
+    }
     setDeleteDialogOpen(false);
   }
 
@@ -155,13 +174,35 @@ export function ChecklistListItem({
    * Handle the edit dialog save event. Work In Progress
    */
   const handleEditDialogSave = async (option: ChecklistDialogOption) => {
-    await updateRecurringChecklistItem(item, title, option);
+    let updatedChecklistItem = {
+      ...item,
+      deleted: true
+    };
+    if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
+      updatedChecklistItem.endDate = dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD');
+    }
+    const newChecklistItem = {
+      ...item,
+      id: v4(),
+      title,
+      date: selectedDate,
+      createdAt: undefined,
+      updatedAt: undefined,
+      frequency: option === ChecklistDialogOption.SINGLE_INSTANCE ? ItemFrequency.NONE : ItemFrequency.DAILY
+    };
+    await onChange([newChecklistItem], [updatedChecklistItem]);
     if (inputRef.current) {
       inputRef.current.blur();
     }
     setEditDialogOpen(false);
+    snackbarStore.set.create(
+      'success',
+      i18n.t({
+        id: 'checklist-item.recurring-saved',
+        message: 'Recurring task saved'
+      })
+    );
   }
-
 
   /**
    * Handle the text input focus event.
@@ -180,6 +221,8 @@ export function ChecklistListItem({
     }
   };
 
+  if (item.deleted) return null;
+
   return (
     <>
       <Stack>
@@ -195,7 +238,7 @@ export function ChecklistListItem({
             <Checkbox
               id="checklist-item-completed-checkbox"
               data-testid="checklist-item-completed-checkbox"
-              checked={isChecked}
+              checked={item.completed}
               onChange={handleCheck}
               inputProps={{
                 'aria-label': i18n.t({
@@ -298,7 +341,8 @@ export function ChecklistListItem({
         }}
         elevation={2}
       >
-        {isCurrentDay && (
+      
+        {(isCurrentDay || userIsDev) && (
           <MenuItem
             id="checklist-item-recurrence-button"
             onClick={async () => {
@@ -309,9 +353,9 @@ export function ChecklistListItem({
                 context: {
                   frequency: item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY,
                   title,
-                  selectedYear: selectedDate.format('YYYY'),
-                  selectedMonth: selectedDate.format('MM'),
-                  selectedDate: selectedDate.format('DD')
+                  selectedYear: dayjs.tz(selectedDate).format('YYYY'),
+                  selectedMonth: dayjs.tz(selectedDate).format('MM'),
+                  selectedDate: dayjs.tz(selectedDate).format('DD')
                 }
               });
               await handleChangeRecurrence(

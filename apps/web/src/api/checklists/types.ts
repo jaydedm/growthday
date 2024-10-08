@@ -1,4 +1,19 @@
+import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { ItemFrequency, DayOfWeek } from '@/__generated__/API';
+
+
+/**
+ * An interface describing a Checklist.
+ */
+export interface Checklist {
+  date: string;
+  createdAt?: string;
+  updatedAt?: string;
+  owner: string;
+  items: ChecklistChildItem[];
+  started: boolean;
+  completed: boolean;
+}
 
 /**
  * A type for the child association link between Checklist.items and ChecklistItem.
@@ -9,19 +24,6 @@ export type ChecklistChildItem = {
   deleted: boolean;
   order: number;
 };
-
-/**
- * An interface describing a Checklist.
- */
-export interface Checklist {
-  date: string;
-  createdAt: string;
-  updatedAt: string;
-  owner: string;
-  items: ChecklistChildItem[];
-  started: boolean;
-  completed: boolean;
-}
 
 /**
  * An interface describing a ChecklistItem.
@@ -39,20 +41,35 @@ export interface ChecklistItem {
 }
 
 /**
+ * An interface describing input for editing or creating a ChecklistItem.
+ */
+export interface ChecklistItemInput {
+  id: string;
+  date: string;
+  owner: string;
+  title: string;
+  frequency: ItemFrequency;
+  weekday: DayOfWeek;
+  endDate?: string;
+}
+
+/**
  * The type for combining a ChecklistItem with the corresponding Checklist.item into a single object.
  */
 export type CombinedChecklistItem = ChecklistItem & Omit<ChecklistChildItem, 'itemId'>;
 
 /**
- * The input for creating a new Checklist.
+ * A checklist with items array populated with full ChecklistItem objects.
  */
-export type CreateChecklistInput = {
-  owner: string;
+export interface PopulatedChecklist {
   date: string;
-  items: ChecklistChildItem[];
+  createdAt?: string;
+  updatedAt?: string;
+  owner: string;
+  items: CombinedChecklistItem[];
   started: boolean;
   completed: boolean;
-};
+} 
 
 /**
  * The input for creating a new ChecklistItem.
@@ -65,3 +82,23 @@ export type CreateChecklistItemInput = {
   frequency: ItemFrequency;
   weekday: DayOfWeek;
 };
+
+/**
+ * The return type for the listChecklistsByOwnerAndDate query.
+ */
+export type ListChecklistItemsResult = GraphQLResult<{
+  listChecklistItemByOwnerAndDate: {
+    items: ChecklistItem[];
+    nextToken: string | null;
+  }
+}>
+
+/**
+ * The return type for the listChecklistItemByOwnerAndFrequencyAndWeekday query.
+ */
+export type ListDailyRecurringChecklistItemsResult = GraphQLResult<{
+  listChecklistItemByOwnerAndFrequencyAndWeekday: {
+    items: ChecklistItem[];
+    nextToken: string | null;
+  };
+}>
