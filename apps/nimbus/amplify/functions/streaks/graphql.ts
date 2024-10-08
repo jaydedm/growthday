@@ -8,6 +8,7 @@ import {
   LeaderboardSelectedSet,
   UserProfileSelectedSet
 } from './types';
+import { createPaddedSortKey } from './utils/create-sort-key';
 
 export const listDashboardStreakQuery = /* GraphQL */ `
   query ListDashboardStreak(
@@ -326,12 +327,23 @@ export async function getCurrentMonthLeaderboard(
  * @throws Error if the GraphQL mutation fails.
  */
 export async function createLeaderboard(
-  input: Schema['Leaderboard']['createType'],
+  input: Omit<
+    Schema['Leaderboard']['createType'],
+    'highestStreakCountAndTotalCoinsCount'
+  >,
   logger: Logger
 ) {
   const createResult = (await appsyncClient.graphql({
     query: createLeaderboardMutation,
-    variables: { input }
+    variables: {
+      input: {
+        ...input,
+        highestStreakCountAndTotalCoinsCount: createPaddedSortKey(
+          input.highestStreakCount ?? 0,
+          input.totalCoinsCount ?? 0
+        )
+      }
+    }
   })) as GraphQLResult<{
     createLeaderboard?: LeaderboardSelectedSet;
   }>;
@@ -393,7 +405,15 @@ export async function updateLeaderboard(
 ) {
   const updateResult = (await appsyncClient.graphql({
     query: updateLeaderboardMutation,
-    variables: { input }
+    variables: {
+      input: {
+        ...input,
+        highestStreakCountAndTotalCoinsCount: createPaddedSortKey(
+          input.highestStreakCount ?? 0,
+          input.totalCoinsCount ?? 0
+        )
+      }
+    }
   })) as GraphQLResult<{
     updateLeaderboard?: LeaderboardSelectedSet;
   }>;

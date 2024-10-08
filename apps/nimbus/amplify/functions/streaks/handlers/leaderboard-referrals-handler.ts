@@ -71,7 +71,10 @@ async function updateMonthlyLeaderboardReferrals(
     } else {
       logger.info(`Creating new leaderboard for user`, { owner, month });
 
-      const createInput: Schema['Leaderboard']['createType'] = {
+      const createInput: Omit<
+        Schema['Leaderboard']['createType'],
+        'highestStreakCountAndTotalCoinsCount'
+      > = {
         owner,
         month,
         userProfileId: owner,

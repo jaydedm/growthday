@@ -3,6 +3,7 @@ import { a } from '@aws-amplify/backend';
 export const leaderboardSchema = {
   Leaderboard: a
     .model({
+      highestStreakCountAndTotalCoinsCount: a.string().required(),
       totalStreaksCount: a.integer().required(),
       highestStreakCount: a.integer().required(),
       totalCoinsCount: a.integer().required(),
@@ -20,7 +21,7 @@ export const leaderboardSchema = {
     })
     .identifier(['owner', 'month'])
     .secondaryIndexes((index) => [
-      index('month').sortKeys(['highestStreakCount', 'totalCoinsCount']),
+      index('month').sortKeys(['highestStreakCountAndTotalCoinsCount']),
       index('month').sortKeys(['totalCoinsCount']),
       index('month').sortKeys(['totalReferralsCount'])
     ])
