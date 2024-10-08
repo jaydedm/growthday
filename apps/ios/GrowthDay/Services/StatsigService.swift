@@ -3,16 +3,22 @@ import Statsig
 
 struct StatsigService {
     static func configure() {
-        var environment: StatsigEnvironment = StatsigEnvironment(tier: "production")
+        var statsigEnvironment: StatsigEnvironment = StatsigEnvironment(tier: "production")
+        let appEnvironment = AppEnvironment.load()
         
-        #if DEBUG
-            environment = StatsigEnvironment(tier: "dev")
-        #endif
+        if appEnvironment == .dev {
+            statsigEnvironment = StatsigEnvironment(tier: "dev")
+        }
         
         Statsig.start(
-            sdkKey: ProcessInfo.processInfo.environment["STATSIG_CLIENT_KEY"] ?? "",
-            options: StatsigOptions(environment: environment)
+            sdkKey: "client-9Tj6EDqhLWjuPFONp8dhn50BntHXElQe3pc5yOVrWPM",
+            options: StatsigOptions(environment: statsigEnvironment)
         )
+    }
+    
+    static func identify(_ user: User) {
+        let user = StatsigUser(userID: user.userId, email: user.email)
+        Statsig.updateUser(user)
     }
     
     static func store(for key: ParameterStoreKey) -> String {
@@ -23,6 +29,10 @@ struct StatsigService {
 
 enum ParameterStoreKey: String {
     case webSubscriptionManagementUrl
-    case brazeiOSAppApiKey = "brazeiOSAppApiKey"
-    case brazeSDKEndpoint = "brazeSDKEndpoint"
+    case brazeApiKey
+    case brazeSdkEndpoint
+    case datadogApplicationId
+    case datadogClientToken
+    case rudderstackUrl
+    case rudderstackKey
 }

@@ -12,8 +12,9 @@ struct AmplifyConfiguration {
 
         // Load the amplify configuration from the bundle
         let defaults = UserDefaults.standard
-        let environment = defaults.string(forKey: "amplifyEnvironment") ?? EnvOptions.dev.rawValue
-        if let path = Bundle.main.path(forResource: environment, ofType: "json"),
+        let environment = AppEnvironment.load()
+        let amplifyResource = environment == .dev ? "amplify_outputs_dev" : "amplify_outputs_prod"
+        if let path = Bundle.main.path(forResource: amplifyResource, ofType: "json"),
            let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
            var config = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
 
@@ -40,32 +41,5 @@ struct AmplifyConfiguration {
         } else {
             print("Failed to load or parse the amplify_outputs.json")
         }
-    }
-}
-
-enum EnvOptions: String, CaseIterable {
-    case dev = "amplify_outputs_dev"
-    case prod = "amplify_outputs_prod"
-    
-    var displayName: String {
-        switch self {
-        case .dev:
-            return "Development"
-        case .prod:
-            return "Production"
-        }
-    }
-    
-    static var storageKey: String {
-        "amplifyEnvironment"
-    }
-    
-    static func load() -> EnvOptions {
-        let storedResult = UserDefaults.standard.string(forKey: self.storageKey) ?? ""
-        return EnvOptions(rawValue: storedResult) ?? .dev
-    }
-    
-    static func save(_ environment: EnvOptions) {
-        UserDefaults.standard.set(environment.rawValue, forKey: self.storageKey)
     }
 }

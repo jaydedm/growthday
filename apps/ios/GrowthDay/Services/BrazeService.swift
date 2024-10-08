@@ -5,8 +5,8 @@ struct BrazeService {
     static var shared: Braze? = nil
     
     static func configure() {
-        let apiKey = StatsigService.store(for: .brazeiOSAppApiKey)
-        let endpoint = StatsigService.store(for: .brazeSDKEndpoint)
+        let apiKey = StatsigService.store(for: .brazeApiKey)
+        let endpoint = StatsigService.store(for: .brazeSdkEndpoint)
         
         let configuration = Braze.Configuration(
             apiKey: apiKey,

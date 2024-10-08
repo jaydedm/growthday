@@ -155,4 +155,3 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEYSTORE_ALIAS}} # This is 'growthday'... don't tell anyone.
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           PLAY_STORE_KEY_JSON_PATH: ${{ steps.service_account_json_file.outputs.filePath }}
-          STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}

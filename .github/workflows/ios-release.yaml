@@ -136,7 +136,6 @@ jobs:
           APP_STORE_KEY_ID: ${{secrets.APP_STORE_KEY_ID}}
           APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
           APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
-          STATSIG_CLIENT_KEY: ${{secrets.STATSIG_CLIENT_KEY}}
           CI: "1"
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}

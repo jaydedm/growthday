@@ -47,12 +47,12 @@ struct DeveloperOptionsScreen: View {
     @ViewBuilder
     func EnvironmentPicker() -> some View {
         let selectedEnvironment = Binding(
-            get: { EnvOptions.load() },
-            set: { EnvOptions.save($0) }
+            get: { AppEnvironment.load() },
+            set: { AppEnvironment.save($0) }
         )
         
         Picker("Choose Environment, then restart", selection: selectedEnvironment) {
-            ForEach(EnvOptions.allCases, id: \.self) { env in
+            ForEach(AppEnvironment.allCases, id: \.self) { env in
                 Text(env.displayName)
             }
         }

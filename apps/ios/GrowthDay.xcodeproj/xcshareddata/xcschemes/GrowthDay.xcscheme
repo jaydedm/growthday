@@ -89,13 +89,6 @@
             ReferencedContainer = "container:GrowthDay.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <EnvironmentVariables>
-         <EnvironmentVariable
-            key = "STATSIG_CLIENT_KEY"
-            value = "client-kfzIgqNXb5jesIfYGdEMWIxYcFESgH1O4X8LGIhGYj1"
-            isEnabled = "YES">
-         </EnvironmentVariable>
-      </EnvironmentVariables>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

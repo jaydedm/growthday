@@ -4,25 +4,29 @@ import Statsig
 
 struct DatadogService {
     static func configure() {
-        let config = Statsig.getConfig("elrond")
-        let appID = config.getValue(forKey: "datadogAppIDiOS", defaultValue: "")
-        let clientToken = config.getValue(forKey: "datadogClientTokeniOS", defaultValue: "")
-        let environment = "dev"
+        let appId = StatsigService.store(for: .datadogApplicationId)
+        let clientToken = StatsigService.store(for: .datadogClientToken)
+        let appEnvironment = AppEnvironment.load()
 
         Datadog.initialize(
             with: Datadog.Configuration(
                 clientToken: clientToken,
-                env: environment
+                env: appEnvironment.rawValue
             ),
             trackingConsent: .granted
         )
 
         RUM.enable(
             with: RUM.Configuration(
-                applicationID: appID,
+                applicationID: appId,
                 uiKitViewsPredicate: DefaultUIKitRUMViewsPredicate(),
-                uiKitActionsPredicate: DefaultUIKitRUMActionsPredicate()
+                uiKitActionsPredicate: DefaultUIKitRUMActionsPredicate(),
+                urlSessionTracking: RUM.Configuration.URLSessionTracking()
             )
         )
+    }
+    
+    static func identify(_ user: User) {
+        Datadog.setUserInfo(id: user.userId, email: user.email)
     }
 }

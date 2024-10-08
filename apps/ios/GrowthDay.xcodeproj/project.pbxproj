@@ -307,6 +307,7 @@
 		52E080262CB486890056B4B8 /* ScrollViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E080252CB486890056B4B8 /* ScrollViewModifier.swift */; };
 		52E080282CB4AF140056B4B8 /* AnimationUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E080272CB4AEFB0056B4B8 /* AnimationUtils.swift */; };
 		52E0802D2CB597F10056B4B8 /* DashboardBackgroundImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */; };
+		52E080322CB5B22C0056B4B8 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E080312CB5B22C0056B4B8 /* AppEnvironment.swift */; };
 		52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */; };
 		52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */; };
 		52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5722BDAA70B0054493C /* ChatIcon.swift */; };
@@ -881,6 +882,7 @@
 		52E080252CB486890056B4B8 /* ScrollViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewModifier.swift; sourceTree = "<group>"; };
 		52E080272CB4AEFB0056B4B8 /* AnimationUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationUtils.swift; sourceTree = "<group>"; };
 		52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardBackgroundImage.swift; sourceTree = "<group>"; };
+		52E080312CB5B22C0056B4B8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackMediaRequests.swift; sourceTree = "<group>"; };
 		52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreenModel.swift; sourceTree = "<group>"; };
 		52E1F5722BDAA70B0054493C /* ChatIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIcon.swift; sourceTree = "<group>"; };
@@ -1466,6 +1468,7 @@
 		5229A68B2B3B35DE005FE8B4 /* GrowthDay */ = {
 			isa = PBXGroup;
 			children = (
+				52E080302CB5B21C0056B4B8 /* Enums */,
 				7C218B712C256FF600869501 /* Utils */,
 				524A58A62BAB336100009493 /* Info.plist */,
 				528E43492BAB651F00A9207D /* Services */,
@@ -1840,6 +1843,14 @@
 				52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */,
 			);
 			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		52E080302CB5B21C0056B4B8 /* Enums */ = {
+			isa = PBXGroup;
+			children = (
+				52E080312CB5B22C0056B4B8 /* AppEnvironment.swift */,
+			);
+			path = Enums;
 			sourceTree = "<group>";
 		};
 		52F899AC2BD8486700A96BD3 /* Protocols */ = {
@@ -2807,6 +2818,7 @@
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
+				52E080322CB5B22C0056B4B8 /* AppEnvironment.swift in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
 				03512FB4FEF656602094F31A /* (null) in Sources */,
 				52E080282CB4AF140056B4B8 /* AnimationUtils.swift in Sources */,

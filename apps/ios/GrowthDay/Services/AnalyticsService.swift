@@ -4,11 +4,8 @@ import Statsig
 
 struct Analytics {
     static func configure() {
-        let config = Statsig.getConfig("elrond")
-        let dataPlaneUrl = config.getValue(forKey: "rudderstackDataPlaneUrl", defaultValue: "")
-        let writeKey = config.getValue(forKey: "rudderstackiOSWriteKey", defaultValue: "")
-        
-        // TODO: Send Errors to Datadog if the RudderSDK fails to initialize
+        let dataPlaneUrl = StatsigService.store(for: .rudderstackUrl)
+        let writeKey = StatsigService.store(for: .rudderstackKey)
         
         let builder: RSConfigBuilder = RSConfigBuilder()
             .withDataPlaneUrl(dataPlaneUrl)

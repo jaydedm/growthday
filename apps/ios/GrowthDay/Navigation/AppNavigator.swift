@@ -7,8 +7,12 @@ struct AppNavigator: View {
     
     private func handleUserChange() {
         Task {
-            if let userId = authSession.user?.userId, authSession.authStatus == .signedIn {
+            if let user = authSession.user,
+                let userId = user.userId,
+                authSession.authStatus == .signedIn {
                 await RevenueCatService.signIn(userId)
+                StatsigService.identify(user)
+                DatadogService.identify(user)
                 Analytics.identify(userId: userId)
             } else if authSession.authStatus == .signedOut {
                 RevenueCatService.signOut()
@@ -27,6 +31,7 @@ struct AppNavigator: View {
                 AuthenticatedStack()
             }
         }
+        .onAppear { handleUserChange() }
         .onChange(of: authSession.user?.userId, handleUserChange)
         .environment(alertPopup)
         .popup(isPresented:  Binding(
