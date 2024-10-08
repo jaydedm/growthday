@@ -119,8 +119,7 @@
       "get": "Erro ao obter a lista de verificação. Por favor, tente novamente mais tarde!",
       "list": "Erro ao listar listas de verificação. Por favor, tente novamente mais tarde!",
       "update": "Erro ao atualizar a lista de verificação. Por favor, tente novamente mais tarde!"
-    },
-    "loading": "Carregando lista de verificação..."
+    }
   },
   "checklistDeleteDialog": {
     "description": "Selecione como você gostaria de excluir isso",
@@ -161,10 +160,13 @@
     "shareOn": "Compartilhar em:"
   },
   "community": {
-    "title": "Comunidade",
     "chat": {
-      "title": "Mensagens",
-      "tabs": { "general": "General", "CHPC": "CHPC", "Ultra": "Ultra" }
+      "tabs": {
+        "CHPC": "CHPC",
+        "Ultra": "Ultra",
+        "general": "General"
+      },
+      "title": "Mensagens"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -384,13 +386,8 @@
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
-    "dailyFire": "Fogo Diário",
     "likeCount": "{LIKES_COUNT, plural, one {# Gosto} other {# Gostos}}",
-    "shareCount": "{SHARES_COUNT, plural, one {# Partilhar} other {# Ações}}",
-    "tabComments": "Comentários",
-    "tabLike": "Gosto",
-    "tabNotes": "Notas",
-    "tabUnlike": "Ao contrário"
+    "tabNotes": "Notas"
   },
   "image-resize-dialog": {
     "cancel": "Cancelar",
@@ -665,14 +662,14 @@
       "left-navigation": "Navegação à esquerda"
     },
     "checklists": "Listas de verificação",
+    "community": "Comunidade",
     "feedback": "Feedback",
     "home": "Home",
     "journal": "Revista",
     "learn": "Aprender",
     "life-scores": "Pontuações de vida",
     "notes": "Notas",
-    "settings": "Definições",
-    "community": "Comunidade"
+    "settings": "Definições"
   },
   "life-scores": {
     "assessements": {
@@ -982,6 +979,15 @@
       "password-visibility-toggle": "Alternar a visibilidade da senha"
     }
   },
+  "paymentMethod": {
+    "addTitle": "Adicionar forma de pagamento",
+    "cancelButton": "Cancelar",
+    "namePlaceholder": "Nome",
+    "phoneNumberPlaceholder": "Número de telefone",
+    "saveButton": "Salvar",
+    "updateButton": "Atualizar",
+    "updateTitle": "Atualizar método de pagamento"
+  },
   "pinned-chat": {
     "close": "Veja menos",
     "open": "Exibir mensagens fixadas"
@@ -1137,6 +1143,24 @@
   "settings": {
     "gift-title": "Dê um presente",
     "membership-and-billing": {
+      "availableOffersTitle": "Ofertas disponíveis",
+      "cardAdd": "Adicionar novo cartão",
+      "cardEnding": "{cardType} terminando em <0>{cardLastFour}</0>",
+      "cardExpires": "Expira <0>{cardExpiry}</0>",
+      "cardUpdate": "Atualizar",
+      "creditCardInfoTitle": "Informações do cartão de crédito",
+      "description": "Para perguntas de suporte ao cliente, envie um e-mail a qualquer momento em <0>support@growthday.com</0>",
+      "nextPaymentDue": "Próximo pagamento devido",
+      "paymentFrequency": "{frequency} Pagamento",
+      "purchaseHistory": {
+        "emptyState": "Ainda não há transações!"
+      },
+      "purchaseHistoryAmount": "Quantia",
+      "purchaseHistoryDescription": "Descrição",
+      "purchaseHistoryInvoices": "Faturas",
+      "purchaseHistoryPaymentMethod": "Método de pagamento",
+      "purchaseHistoryTitle": "Histórico de compras",
+      "subscription": "Assinatura",
       "title": "Associação e cobrança"
     },
     "menu": {

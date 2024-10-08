@@ -1,5 +1,5 @@
-'use client';
-
+import { getI18nServer } from '@/i18n/server/i18n-server';
+import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import {
   Accordion,
@@ -14,7 +14,9 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Link from '@mui/material/Link';
 
-export default function PrivacyPage() {
+export default async function PrivacyPage({ params }: PageProps) {
+  // Set up server i18n instance to use translation
+  await getI18nServer(params.lang);
   return (
     <Box>
       <Typography variant="h1" sx={{ fontSize: '1.4rem', fontWeight: 600 }}>

@@ -23,16 +23,10 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { authStore } from '@/stores/auth-store';
 import { useEffect } from 'react';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { User } from '@/types';
+import { User, UserInfoAddress } from '@/types';
 import { useLocalStorage } from 'usehooks-ts';
 import { differentTimezoneDetectStorageKey } from '@/app/[lang]/(shell)/components/different-timezone-detect-dialog';
 import '@/components/forms/phone-number-element/validation';
-
-export type UserInfoAddress = {
-  state?: string | null | undefined;
-  country?: string | null | undefined;
-  zipcode?: string | null | undefined;
-};
 
 export type UserInfoFormInput = {
   phoneNumber: string;

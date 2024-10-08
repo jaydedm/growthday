@@ -33,7 +33,7 @@ const user: User = {
   phone_number: '+1234567890',
   address: {
     formatted: JSON.stringify({
-      country: 'United States',
+      country: 'US',
       state: 'New York',
       zipcode: '10001'
     })
@@ -181,7 +181,7 @@ describe('UserInfoForm', () => {
       const addressAttribute = updateCommand.userAttributes?.['address'];
       const addressValue = safeJsonParse(addressAttribute);
 
-      expect(addressValue).toHaveProperty('country', 'United States');
+      expect(addressValue).toHaveProperty('country', 'US');
       expect(addressValue).toHaveProperty('state', 'California');
       expect(addressValue).toHaveProperty('zipcode', '12345');
     });

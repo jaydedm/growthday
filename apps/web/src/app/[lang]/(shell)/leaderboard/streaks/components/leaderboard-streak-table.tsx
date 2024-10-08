@@ -45,12 +45,12 @@ export function LeaderboardStreakTable({
   return (
     <TableContainer>
       <Table>
-        <TableHead>
+        <TableHead sx={{ '.MuiTableCell-root': { fontWeight: 500 } }}>
           <TableRow>
-            <TableCell sx={{ fontWeight: 500 }} width={60} align="right">
+            <TableCell width={60} align="right">
               #
             </TableCell>
-            <TableCell sx={{ fontWeight: 500 }}>
+            <TableCell>
               <Trans id="leaderboard.streaks.table.name">Name</Trans>
             </TableCell>
             <TableCell width={120} align="right" sx={{ p: 1 }}>
@@ -72,13 +72,12 @@ export function LeaderboardStreakTable({
             </TableCell>
           </TableRow>
         </TableHead>
-        {items.length > 0 && (
-          <TableBody>
-            {items.map((item, index) => (
+        <TableBody sx={{ '.MuiTableCell-root': { border: 'none' } }}>
+          {items.length > 0 &&
+            items.map((item, index) => (
               <TableRow
                 key={index}
                 sx={{
-                  td: { border: 0 },
                   ...(index < 10
                     ? {
                         backgroundColor: (theme) =>
@@ -96,15 +95,8 @@ export function LeaderboardStreakTable({
                 </TableCell>
               </TableRow>
             ))}
-          </TableBody>
-        )}
-        {month === selectedMonth && !items.length && !isLoading && (
-          <TableBody>
-            <TableRow
-              sx={{
-                td: { border: 0 }
-              }}
-            >
+          {month === selectedMonth && !items.length && !isLoading && (
+            <TableRow>
               <TableCell padding="none" colSpan={3}>
                 <EmptyState
                   elevation={0}
@@ -136,23 +128,19 @@ export function LeaderboardStreakTable({
                 />
               </TableCell>
             </TableRow>
-          </TableBody>
-        )}
+          )}
+        </TableBody>
         <InfiniteLoader
           component="tfoot"
           isLoading={isLoading || isFetchingNextPage}
           loadMore={!isLoading ? fetchNextPage : undefined}
           hasMore={isLoading || hasNextPage}
+          sx={{ '.MuiTableCell-root': { border: 'none' } }}
         >
           {range(4).map((index) => (
-            <TableRow
-              key={index}
-              sx={{
-                td: { border: 0 }
-              }}
-            >
+            <TableRow key={index}>
               <TableCell colSpan={3}>
-                <Skeleton variant="rectangular" sx={{ borderRadius: 1 }} />
+                <Skeleton variant="rounded" />
               </TableCell>
             </TableRow>
           ))}

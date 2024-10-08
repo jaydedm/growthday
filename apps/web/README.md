@@ -61,16 +61,43 @@ Open http://localhost:3000 to view it in your browser. The page will auto-reload
 
 To ensure the application runs correctly in your local development environment, you'll need to set the following environment variables in a `.env` or `.env.local` file:
 
-```plaintext
-APP_URL=http://localhost:3000
+```ini
+# AWS Profile and region used for pulling in amplify config
 AWS_REGION=us-east-1
 AWS_PROFILE=elrond-dev/gd-elrond
 
-# AMPLIFY_SANDBOX_STACK_ID=                       # (Optional) Amplify Sandbox Id to pull from your sandbox env.  USE THIS if you wanna use your own sandbox account
+
+# App environment and url where it is hosted.
+# - App environment is used to differentiate between dev vs prod env, for services like datadog, statsig etc.  
+# - Next.js server needs static host name for generating metadata, as well as the auth sdk needs it for generating redirect url for social logins
+APP_ENV=dev
+APP_URL=http://localhost:3000
+
+
+# Amplify APP Id to pull ampify config for dev environment. DO NOT USE THIS if you wanna use your own sandbox account. As well, only use this if you wanna override the default dev env set
+AMPLIFY_APP_ID=
+
+
+# (Optional) Amplify Sandbox Id to pull ampify config from your sandbox env.  USE THIS if you wanna use your own sandbox account
+AMPLIFY_SANDBOX_STACK_ID=
+
 
 # Please add rudderstack environment variables here
 RUDDERSTACK_DATA_PLANE_URL=
 RUDDERSTACK_WRITE_KEY=
+
+
+# Recaptcha site key to enable recaptcha during signup
+NEXT_PUBLIC_RECAPTCHA_SITE_KEY=        
+
+
+# Please add braze environment variables here
+NEXT_PUBLIC_BRAZE_API_KEY=
+NEXT_PUBLIC_BRAZE_SDK_ENDPOINT=
+
+
+# Stripe publishable key for payments, credit card collection etc.
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 ```
 
 ## 🔧 Available Commands

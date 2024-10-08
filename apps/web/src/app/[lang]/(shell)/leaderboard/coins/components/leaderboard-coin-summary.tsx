@@ -8,14 +8,22 @@ import { LeaderboardCoinTable } from './leaderboard-coin-table';
 export function LeaderboardCoinSummary({ month }: { month: string }) {
   const graphqlClient = useGraphqlClient();
 
-  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(listLeaderboardCoinsQuery(graphqlClient, month));
+  const {
+    data = [],
+    isLoading,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery(listLeaderboardCoinsQuery(graphqlClient, month));
 
   return (
     <LeaderboardCoinTable
       month={month}
-      items={data ?? []}
-      {...{ isLoading, isFetchingNextPage, fetchNextPage, hasNextPage }}
+      items={data}
+      isLoading={isLoading}
+      isFetchingNextPage={isFetchingNextPage}
+      fetchNextPage={fetchNextPage}
+      hasNextPage={hasNextPage}
     />
   );
 }

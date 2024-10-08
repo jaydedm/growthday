@@ -119,8 +119,7 @@
       "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard!",
       "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard!",
       "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard!"
-    },
-    "loading": "Liste de chargement..."
+    }
   },
   "checklistDeleteDialog": {
     "description": "Sélectionnez la manière dont vous souhaitez le supprimer",
@@ -161,12 +160,16 @@
     "shareOn": "Partagez sur:"
   },
   "community": {
-    "title": "Communauté",
     "chat": {
-      "title": "Messages",
-      "tabs": { "general": "General", "CHPC": "CHPC", "Ultra": "Ultra" }
+      "tabs": {
+        "CHPC": "CHPC",
+        "Ultra": "Ultra",
+        "general": "General"
+      },
+      "title": "Messages"
     },
-    "feed": "Feed"
+    "feed": "Feed",
+    "meetups": "Meetups"
   },
   "country-select-element": {
     "no-selection": "Sélectionnez un pays"
@@ -383,13 +386,8 @@
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
-    "dailyFire": "Incendie quotidien",
     "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "shareCount": "{SHARES_COUNT, plural, one {# Partager} other {# Actions}}",
-    "tabComments": "Commentaires",
-    "tabLike": "Comme",
-    "tabNotes": "Remarques",
-    "tabUnlike": "Contrairement à"
+    "tabNotes": "Remarques"
   },
   "image-resize-dialog": {
     "cancel": "Annuler",
@@ -664,15 +662,14 @@
       "left-navigation": "Navigation vers la gauche"
     },
     "checklists": "Listes de contrôle",
+    "community": "Communauté",
     "feedback": "Feedback",
     "home": "Accueil",
     "journal": "Journal",
     "learn": "Apprenez",
     "life-scores": "Scores de vie",
     "notes": "Remarques",
-    "settings": "Réglages",
-    "community": "Communauté",
-    "meetups": "Meetups"
+    "settings": "Réglages"
   },
   "life-scores": {
     "assessements": {
@@ -982,6 +979,15 @@
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
     }
   },
+  "paymentMethod": {
+    "addTitle": "Ajouter un mode de paiement",
+    "cancelButton": "Annuler",
+    "namePlaceholder": "Nom",
+    "phoneNumberPlaceholder": "Numéro de téléphone",
+    "saveButton": "Enregistrer",
+    "updateButton": "Mettre à jour",
+    "updateTitle": "Mettre à jour le mode de paiement"
+  },
   "pinned-chat": {
     "close": "Afficher moins",
     "open": "Afficher les messages épinglés"
@@ -1137,6 +1143,24 @@
   "settings": {
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
+      "availableOffersTitle": "Offres disponibles",
+      "cardAdd": "Ajouter une nouvelle carte",
+      "cardEnding": "{cardType} se terminant par <0>{cardLastFour}</0>",
+      "cardExpires": "Expire <0>{cardExpiry}</0>",
+      "cardUpdate": "Mettre à jour",
+      "creditCardInfoTitle": "Informations sur les cartes de crédit",
+      "description": "Pour les questions relatives au support client, envoyez-nous un e-mail à tout moment à l'adresse <0>support@growthday.com</0>",
+      "nextPaymentDue": "Prochain paiement dû",
+      "paymentFrequency": "{frequency} Paiement",
+      "purchaseHistory": {
+        "emptyState": "Aucune transaction pour l'instant!"
+      },
+      "purchaseHistoryAmount": "Montant",
+      "purchaseHistoryDescription": "Descriptif",
+      "purchaseHistoryInvoices": "Factures",
+      "purchaseHistoryPaymentMethod": "Mode de paiement",
+      "purchaseHistoryTitle": "Historique des achats",
+      "subscription": "Abonnement",
       "title": "Adhésion et facturation"
     },
     "menu": {

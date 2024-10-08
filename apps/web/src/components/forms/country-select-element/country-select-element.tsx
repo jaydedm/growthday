@@ -31,10 +31,10 @@ export function CountrySelectElement({
     <AutocompleteElement
       options={options}
       transform={{
-        input: (name: string | null | undefined) =>
-          name ? getCountryInfo(name) : null,
+        input: (isoCode: string | null | undefined) =>
+          isoCode ? getCountryInfo(isoCode) : null,
         output: (_, countryInfo: ICountry | null | undefined) =>
-          countryInfo?.name ?? null
+          countryInfo?.isoCode ?? null
       }}
       autocompleteProps={{
         getOptionLabel: (option) => {

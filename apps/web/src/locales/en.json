@@ -119,8 +119,7 @@
       "get": "Error fetching Checklist. Please try again later!",
       "list": "Error listing Checklists. Please try again later!",
       "update": "Error updating Checklist. Please try again later!"
-    },
-    "loading": "Loading Checklist..."
+    }
   },
   "checklistDeleteDialog": {
     "description": "Select how you would like to delete this",
@@ -161,10 +160,13 @@
     "shareOn": "Share On:"
   },
   "community": {
-    "title": "Community",
     "chat": {
-      "title": "Chat",
-      "tabs": { "general": "General", "CHPC": "CHPC", "Ultra": "Ultra" }
+      "tabs": {
+        "CHPC": "CHPC",
+        "Ultra": "Ultra",
+        "general": "General"
+      },
+      "title": "Chat"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -384,13 +386,8 @@
   },
   "home": {
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
-    "dailyFire": "Daily Fire",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
-    "shareCount": "{SHARES_COUNT, plural, one {# Share} other {# Shares}}",
-    "tabComments": "Comments",
-    "tabLike": "Like",
-    "tabNotes": "Notes",
-    "tabUnlike": "Unlike"
+    "tabNotes": "Notes"
   },
   "image-resize-dialog": {
     "cancel": "Cancel",
@@ -665,14 +662,14 @@
       "left-navigation": "Left Navigation"
     },
     "checklists": "Checklists",
+    "community": "Community",
     "feedback": "Feedback",
     "home": "Home",
     "journal": "Journal",
     "learn": "Learn",
     "life-scores": "Life Scores",
     "notes": "Notes",
-    "settings": "Settings",
-    "community": "Community"
+    "settings": "Settings"
   },
   "life-scores": {
     "assessements": {
@@ -982,6 +979,15 @@
       "password-visibility-toggle": "Toggle password visibility"
     }
   },
+  "paymentMethod": {
+    "addTitle": "Add Payment Method",
+    "cancelButton": "Cancel",
+    "namePlaceholder": "Name",
+    "phoneNumberPlaceholder": "Phone Number",
+    "saveButton": "Save",
+    "updateButton": "Update",
+    "updateTitle": "Update Payment Method"
+  },
   "pinned-chat": {
     "close": "View less",
     "open": "View pinned messages"
@@ -1137,6 +1143,24 @@
   "settings": {
     "gift-title": "Give a gift",
     "membership-and-billing": {
+      "availableOffersTitle": "Available Offers",
+      "cardAdd": "Add new card",
+      "cardEnding": "{cardType} ending in <0>{cardLastFour}</0>",
+      "cardExpires": "Expires <0>{cardExpiry}</0>",
+      "cardUpdate": "Update",
+      "creditCardInfoTitle": "Credit Card Info",
+      "description": "For customer support questions, email us anytime at <0>support@growthday.com</0>",
+      "nextPaymentDue": "Next Payment Due",
+      "paymentFrequency": "{frequency} Payment",
+      "purchaseHistory": {
+        "emptyState": "No transactions yet!"
+      },
+      "purchaseHistoryAmount": "Amount",
+      "purchaseHistoryDescription": "Description",
+      "purchaseHistoryInvoices": "Invoices",
+      "purchaseHistoryPaymentMethod": "Payment Method",
+      "purchaseHistoryTitle": "Purchase History",
+      "subscription": "Subscription",
       "title": "Membership and Billing"
     },
     "menu": {

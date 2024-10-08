@@ -72,6 +72,12 @@ export type User = {
   }>;
 };
 
+export type UserInfoAddress = {
+  state?: string | null | undefined;
+  country?: string | null | undefined;
+  zipcode?: string | null | undefined;
+};
+
 export enum UserRole {
   Admin = 'admin',
   Dev = 'dev',

@@ -12,10 +12,9 @@ import {
   TableBody
 } from '@mui/material';
 import Skeleton from '@mui/material/Skeleton';
-import { alpha } from '@mui/material/styles';
 import range from 'lodash-es/range';
 
-export type LeaderboardCoinTableProps = {
+export type AmbassadorTableProps = {
   month: string;
   isLoading: boolean;
   isFetchingNextPage: boolean;
@@ -31,30 +30,25 @@ export function AmbassadorTable({
   fetchNextPage,
   hasNextPage,
   items
-}: LeaderboardCoinTableProps) {
+}: AmbassadorTableProps) {
   return (
     <TableContainer>
       <Table>
-        <TableHead>
+        <TableHead sx={{ '.MuiTableCell-root': { fontWeight: 500 } }}>
           <TableRow>
-            <TableCell sx={{ fontWeight: 500 }} width={60} align="right">
+            <TableCell width={60} align="right">
               #
             </TableCell>
-            <TableCell sx={{ fontWeight: 500 }}>
+            <TableCell>
               <Trans id="leaderboard.ambassador.table.name">Name</Trans>
             </TableCell>
             <TableCell width={120} align="right" />
           </TableRow>
         </TableHead>
-        {items.length > 0 && (
-          <TableBody>
-            {items.map((item, index) => (
-              <TableRow
-                key={index}
-                sx={{
-                  td: { border: 0 }
-                }}
-              >
+        <TableBody sx={{ '.MuiTableCell-root': { border: 'none' } }}>
+          {items.length > 0 &&
+            items.map((item, index) => (
+              <TableRow key={index}>
                 <TableCell width={60} align="right">
                   {index + 1}
                 </TableCell>
@@ -64,15 +58,8 @@ export function AmbassadorTable({
                 </TableCell>
               </TableRow>
             ))}
-          </TableBody>
-        )}
-        {!items.length && !isLoading && (
-          <TableBody>
-            <TableRow
-              sx={{
-                td: { border: 0 }
-              }}
-            >
+          {!items.length && !isLoading && (
+            <TableRow>
               <TableCell padding="none" colSpan={3}>
                 <EmptyState
                   elevation={0}
@@ -104,13 +91,14 @@ export function AmbassadorTable({
                 />
               </TableCell>
             </TableRow>
-          </TableBody>
-        )}
+          )}
+        </TableBody>
         <InfiniteLoader
           component="tfoot"
           isLoading={isLoading || isFetchingNextPage}
           loadMore={!isLoading ? fetchNextPage : undefined}
           hasMore={isLoading || hasNextPage}
+          sx={{ '.MuiTableCell-root': { border: 'none' } }}
         >
           {range(4).map((index) => (
             <TableRow
@@ -120,7 +108,7 @@ export function AmbassadorTable({
               }}
             >
               <TableCell colSpan={3}>
-                <Skeleton variant="rectangular" sx={{ borderRadius: 1 }} />
+                <Skeleton variant="rounded" />
               </TableCell>
             </TableRow>
           ))}

@@ -10,16 +10,26 @@ export function LeaderboardStreakSummary({ month }: { month: string }) {
   const [selectedMonth, setSelectedMonth] = useState(month);
   const graphqlClient = useGraphqlClient();
 
-  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(listLeaderboardStreaksQuery(graphqlClient, selectedMonth));
+  const {
+    data = [],
+    isLoading,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery(
+    listLeaderboardStreaksQuery(graphqlClient, selectedMonth)
+  );
 
   return (
     <LeaderboardStreakTable
       selectedMonth={selectedMonth}
       setSelectedMonth={setSelectedMonth}
       month={month}
-      items={data ?? []}
-      {...{ isLoading, isFetchingNextPage, fetchNextPage, hasNextPage }}
+      items={data}
+      isLoading={isLoading}
+      isFetchingNextPage={isFetchingNextPage}
+      fetchNextPage={fetchNextPage}
+      hasNextPage={hasNextPage}
     />
   );
 }

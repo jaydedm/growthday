@@ -8,14 +8,22 @@ import { AmbassadorTable } from './ambassador-table';
 export function AmbassadorSummary({ month }: { month: string }) {
   const graphqlClient = useGraphqlClient();
 
-  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
-    useInfiniteQuery(listLeaderboardReferralsQuery(graphqlClient, month));
+  const {
+    data = [],
+    isLoading,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage
+  } = useInfiniteQuery(listLeaderboardReferralsQuery(graphqlClient, month));
 
   return (
     <AmbassadorTable
       month={month}
-      items={data ?? []}
-      {...{ isLoading, isFetchingNextPage, fetchNextPage, hasNextPage }}
+      items={data}
+      isLoading={isLoading}
+      isFetchingNextPage={isFetchingNextPage}
+      fetchNextPage={fetchNextPage}
+      hasNextPage={hasNextPage}
     />
   );
 }

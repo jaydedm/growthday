@@ -48,6 +48,7 @@ export default async function SignInAndSecurityPage({ params }: PageProps) {
         data-testid="sign-in-and-security-title"
         variant="h5"
         component="h1"
+        fontWeight={600}
       >
         <Trans id="settings.sign-in-and-security.title">
           Sign In And Security
@@ -62,6 +63,7 @@ export default async function SignInAndSecurityPage({ params }: PageProps) {
             variant="h6"
             component="h2"
             mb={4}
+            fontWeight={600}
           >
             <Trans id="settings.sign-in-and-security.login-title">Login</Trans>
           </Typography>
