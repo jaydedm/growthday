@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 70;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -306,6 +306,7 @@
 		52D522D22C11DB52007D7ECA /* GetEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D522D12C11DB52007D7ECA /* GetEntity.swift */; };
 		52E080262CB486890056B4B8 /* ScrollViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E080252CB486890056B4B8 /* ScrollViewModifier.swift */; };
 		52E080282CB4AF140056B4B8 /* AnimationUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E080272CB4AEFB0056B4B8 /* AnimationUtils.swift */; };
+		52E0802D2CB597F10056B4B8 /* DashboardBackgroundImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */; };
 		52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */; };
 		52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */; };
 		52E1F5732BDAA70B0054493C /* ChatIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E1F5722BDAA70B0054493C /* ChatIcon.swift */; };
@@ -866,6 +867,7 @@
 		52D522D12C11DB52007D7ECA /* GetEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetEntity.swift; sourceTree = "<group>"; };
 		52E080252CB486890056B4B8 /* ScrollViewModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewModifier.swift; sourceTree = "<group>"; };
 		52E080272CB4AEFB0056B4B8 /* AnimationUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationUtils.swift; sourceTree = "<group>"; };
+		52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardBackgroundImage.swift; sourceTree = "<group>"; };
 		52E1B20F2C6C02520036BB02 /* PlaybackMediaRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackMediaRequests.swift; sourceTree = "<group>"; };
 		52E1F5702BD9A0A00054493C /* DashboardScreenModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreenModel.swift; sourceTree = "<group>"; };
 		52E1F5722BDAA70B0054493C /* ChatIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatIcon.swift; sourceTree = "<group>"; };
@@ -1110,10 +1112,6 @@
 		F9FFC8B42C10DDAF00B15F07 /* UserSettingsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettingsE2ETests.swift; sourceTree = "<group>"; };
 		F9FFC8B82C10DE8800B15F07 /* WorkshopsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsE2ETests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		52E080242CB43E9A0056B4B8 /* Dashboard */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Dashboard; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5229A6862B3B35DE005FE8B4 /* Frameworks */ = {
@@ -1667,7 +1665,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				52E080242CB43E9A0056B4B8 /* Dashboard */,
+				52E0802C2CB597F10056B4B8 /* Dashboard */,
 				7C4CBF252CB00905008D0F00 /* Daily */,
 				7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */,
 				7C3AEB6F2CAD652600B1AF5C /* Meetup */,
@@ -1806,6 +1804,14 @@
 				52CCB93B2C4AB8B7005FB044 /* FilterBar.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		52E0802C2CB597F10056B4B8 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */,
+			);
+			path = Dashboard;
 			sourceTree = "<group>";
 		};
 		52F899AC2BD8486700A96BD3 /* Protocols */ = {
@@ -2116,9 +2122,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				52E080242CB43E9A0056B4B8 /* Dashboard */,
 			);
 			name = GrowthDay;
 			packageProductDependencies = (
@@ -2754,6 +2757,7 @@
 				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
 				5249C3162C7781EF00CCE436 /* ReferralEarningsSummary.swift in Sources */,
+				52E0802D2CB597F10056B4B8 /* DashboardBackgroundImage.swift in Sources */,
 				528443782C5C02BA00484671 /* LifeScoresLandingToolbar.swift in Sources */,
 				52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
