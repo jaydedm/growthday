@@ -11,7 +11,7 @@ export const commentSchema = {
       id: a.id(),
       content: a.string().required(),
       parentId: a.id().required(),
-      parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
+      parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT', 'COMMUNITY_CHAT']),
       type: a.enum(['COMMENT', 'REPLY']),
       // Indicates if the comment is pinned
       isPinned: a.boolean().default(false),
