@@ -20,7 +20,6 @@ import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
 import com.growthday.navigation.LocalLifescoreViewModel
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
 import com.patrykandpatrick.vico.compose.cartesian.layer.point
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
@@ -30,8 +29,8 @@ import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
 import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
+import com.patrykandpatrick.vico.compose.common.dimensions
 import com.patrykandpatrick.vico.compose.common.shape.markerCorneredShape
-import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianLayerRangeProvider
@@ -124,17 +123,11 @@ internal fun LifescoreChart(
                     itemPlacer = VerticalAxis.ItemPlacer.step({ verticalAxisStep }),
                     label = rememberTextComponent(
                         color = MaterialTheme.colorScheme.onSurface,
-                        padding = Dimensions(horizontalDp = 4f),
+                        padding = dimensions(horizontal = 4.dp),
                     ),
                     guideline = LineComponent(
                         color = Color.Gray.toArgb(), shape = Shape.Rectangle
                     )
-                ),
-                bottomAxis = HorizontalAxis.rememberBottom(
-                    tick = null,
-                    guideline = null,
-                    labelRotationDegrees = -90f,
-                    valueFormatter = { _, _, _ -> "" }
                 ),
                 marker = markerComponent,
             ),
