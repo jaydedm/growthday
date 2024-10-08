@@ -20,31 +20,30 @@ import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
 import com.growthday.navigation.LocalLifescoreViewModel
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
-import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
+import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
+import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
+import com.patrykandpatrick.vico.compose.cartesian.layer.point
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
-import com.patrykandpatrick.vico.compose.cartesian.layer.rememberPoint
 import com.patrykandpatrick.vico.compose.cartesian.marker.rememberDefaultCartesianMarker
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
 import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
-import com.patrykandpatrick.vico.compose.common.of
-import com.patrykandpatrick.vico.compose.common.shape.markerCornered
+import com.patrykandpatrick.vico.compose.common.shape.markerCorneredShape
+import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
-import com.patrykandpatrick.vico.core.cartesian.data.AxisValueOverrider
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
-import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianLayerRangeProvider
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
 import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
-import com.patrykandpatrick.vico.core.cartesian.marker.CartesianMarkerValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.marker.DefaultCartesianMarker
 import com.patrykandpatrick.vico.core.common.Dimensions
 import com.patrykandpatrick.vico.core.common.Fill
 import com.patrykandpatrick.vico.core.common.component.LineComponent
 import com.patrykandpatrick.vico.core.common.component.ShapeComponent
 import com.patrykandpatrick.vico.core.common.shape.Corner
+import com.patrykandpatrick.vico.core.common.shape.CorneredShape
 import com.patrykandpatrick.vico.core.common.shape.Shape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -94,7 +93,7 @@ internal fun LifescoreChart(
             chart = rememberCartesianChart(
                 rememberLineCartesianLayer(
                     lineProvider = LineCartesianLayer.LineProvider.series(
-                        rememberLine(
+                        LineCartesianLayer.rememberLine(
                             fill = LineCartesianLayer.LineFill.single(
                                 fill = Fill(
                                     color = lineColor
@@ -107,9 +106,9 @@ internal fun LifescoreChart(
                             ),
                             thickness = 2.dp,
                             pointProvider = LineCartesianLayer.PointProvider.single(
-                                rememberPoint(
+                                LineCartesianLayer.point(
                                     component = ShapeComponent(
-                                        shape = Shape.Pill,
+                                        shape = CorneredShape.Pill,
                                         color = Color.Transparent.toArgb(),
                                         strokeColor = if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb(),
                                         strokeThicknessDp = 1.5f
@@ -118,24 +117,24 @@ internal fun LifescoreChart(
                             )
                         )
                     ),
-                    axisValueOverrider = AxisValueOverrider.fixed(minY = 0.0, maxY = 100.0),
+                    rangeProvider = CartesianLayerRangeProvider.fixed(minY = 0.0, maxY = 100.0),
                 ),
-                startAxis = rememberStartAxis(
+                startAxis = VerticalAxis.rememberStart(
                     tick = null,
                     itemPlacer = VerticalAxis.ItemPlacer.step({ verticalAxisStep }),
                     label = rememberTextComponent(
                         color = MaterialTheme.colorScheme.onSurface,
-                        padding = Dimensions.of(horizontal = 4.dp),
+                        padding = Dimensions(horizontalDp = 4f),
                     ),
                     guideline = LineComponent(
                         color = Color.Gray.toArgb(), shape = Shape.Rectangle
                     )
                 ),
-                bottomAxis = rememberBottomAxis(
+                bottomAxis = HorizontalAxis.rememberBottom(
                     tick = null,
                     guideline = null,
                     labelRotationDegrees = -90f,
-                    valueFormatter = CartesianValueFormatter { _, _, _ -> "" }
+                    valueFormatter = { _, _, _ -> "" }
                 ),
                 marker = markerComponent,
             ),
@@ -279,7 +278,7 @@ fun getChartMarkerData(
     val indicatorStrokeColor =
         if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb()
     val indicator = ShapeComponent(
-        shape = Shape.Pill,
+        shape = CorneredShape.Pill,
         color = Color.Transparent.toArgb(),
         strokeColor = indicatorStrokeColor,
         strokeThicknessDp = 1.5f
@@ -295,7 +294,7 @@ fun getChartMarkerData(
             color = Color.White,
             padding = Dimensions(10f),
             background = rememberShapeComponent(
-                shape = Shape.markerCornered(Corner.FullyRounded),
+                shape = markerCorneredShape(Corner.FullyRounded),
             )
         ),
         valueFormatter = { _, targets ->

@@ -354,4 +354,5 @@
   <string name="daily_permission_title">Les autorisations de caméra et d’audio sont importantes. Veuillez accorder toutes les autorisations pour que le Meetup fonctionne correctement.</string>
   <string name="open_settings">Ouvrir les paramètres</string>
   <string name="grant_permissions">Accorder les autorisations</string>
+  <string name="permissions">Autorisations</string>
 </resources>

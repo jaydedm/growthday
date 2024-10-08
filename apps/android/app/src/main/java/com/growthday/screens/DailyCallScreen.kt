@@ -2,19 +2,14 @@ package com.growthday.screens
 
 import android.Manifest
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,7 +25,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -53,7 +47,8 @@ import com.growthday.utils.openAppSettings
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.daily.DailyBottomControls
-import com.growthday.views.daily.ParticipantList
+import com.growthday.views.daily.DailyParticipantList
+import com.growthday.views.daily.DailyTopControls
 import kotlinx.coroutines.launch
 
 @Composable
@@ -84,16 +79,18 @@ fun DailyCallScreen(
 
     Scaffold(
         topBar = {
-            Row(
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = (state as? DailyCallState.Data)?.meetup?.title.orEmpty(),
-                    style = typography(textVariant = TextVariant.Heading5),
-                    modifier = Modifier.padding(16.dp)
-                )
+            (state as? DailyCallState.Data)?.let {
+                Row(
+                    horizontalArrangement = Arrangement.Start,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = it.meetup?.title.orEmpty(),
+                        style = typography(textVariant = TextVariant.Heading5),
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
             }
         },
         bottomBar = {
@@ -204,7 +201,7 @@ private fun DailyCallContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .then(
                     if (allParticipants.size > 2) {
                         Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -219,15 +216,13 @@ private fun DailyCallContent(
                         if (allParticipants.size > 2) {
                             Modifier
                         } else {
-                            Modifier.padding(start = 12.dp)
+                            Modifier.padding(start = 12.dp, bottom = 12.dp)
                         }
                     ),
                     leaveCall = leaveCall
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                ParticipantList(allParticipants = allParticipants)
+                DailyParticipantList(allParticipants = allParticipants)
             }
         }
 
@@ -247,7 +242,7 @@ private fun DailyCallContent(
         }
     } else {
         DialogComponent(
-            title = "Permissions",
+            title = stringResource(R.string.permissions),
             body = AnnotatedString(
                 if (permissionsState.shouldShowRationale) {
                     stringResource(R.string.daily_permission_rationale_title)
@@ -273,22 +268,6 @@ private fun DailyCallContent(
                     }
                 }
             )
-        )
-    }
-}
-
-@Composable
-private fun DailyTopControls(modifier: Modifier, leaveCall: () -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_leave_call),
-            contentDescription = "leave call button",
-            modifier = Modifier
-                .size(40.dp)
-                .clickable { leaveCall() }
         )
     }
 }

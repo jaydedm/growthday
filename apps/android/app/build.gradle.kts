@@ -151,6 +151,7 @@ dependencies {
   implementation("com.googlecode.libphonenumber:libphonenumber:8.13.47")
   implementation("co.daily:client:0.24.0")
   implementation("com.google.accompanist:accompanist-permissions:0.36.0")
+  implementation("com.google.accompanist:accompanist-pager:0.25.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

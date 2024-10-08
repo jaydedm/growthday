@@ -353,4 +353,5 @@
   <string name="daily_permission_title">As permissões de Câmara e Áudio são importantes. Por favor, conceda todas para que o Meetup funcione corretamente.</string>
   <string name="open_settings">Abrir Definições</string>
   <string name="grant_permissions">Conceder Permissões</string>
+  <string name="permissions">Permissões</string>
 </resources>

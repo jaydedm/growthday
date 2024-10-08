@@ -44,14 +44,14 @@ fun DailyBottomControls(
                 .size(48.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                .clickable(onClick = toggleCam),
+                .clickable(onClick = toggleMic),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = if (micEnabled) {
-                    Icons.Default.VideocamOff
+                    Icons.Default.MicOff
                 } else {
-                    Icons.Default.Videocam
+                    Icons.Default.Mic
                 },
                 contentDescription = "mic button",
                 modifier = Modifier.size(28.dp),
@@ -66,14 +66,14 @@ fun DailyBottomControls(
                 .size(48.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                .clickable(onClick = toggleMic),
+                .clickable(onClick = toggleCam),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = if (camEnabled) {
-                    Icons.Default.MicOff
+                    Icons.Default.VideocamOff
                 } else {
-                    Icons.Default.Mic
+                    Icons.Default.Videocam
                 },
                 contentDescription = "cam button",
                 modifier = Modifier.size(28.dp),

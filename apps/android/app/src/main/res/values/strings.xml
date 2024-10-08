@@ -370,4 +370,5 @@
   <string name="daily_permission_title">The Camera and Audio permissions are important. Please grant all of them for the Meetup to function properly</string>
   <string name="open_settings">Open Settings</string>
   <string name="grant_permissions">Grant Permissions</string>
+  <string name="permissions">Permissions</string>
 </resources>
