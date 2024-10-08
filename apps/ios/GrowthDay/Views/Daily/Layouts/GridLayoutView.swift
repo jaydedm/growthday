@@ -23,7 +23,7 @@ struct GridLayoutView: View {
                     VStack(spacing: 8) {
                         Spacer()
                         ParticipantView(participant: model.localParticipant, shouldShowName: true)
-                            .aspectRatio(9 / 16 contentMode: .fit)
+                            .aspectRatio(9 / 16, contentMode: .fit)
                             .frame(minHeight: 160, maxHeight: 200)
 
                         ForEach(0 ..< grid.rowCount, id: \.self) { row in
