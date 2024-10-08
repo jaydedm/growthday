@@ -12,5 +12,14 @@ extension Calendar {
         let date = dateTime.foundationDate
         return self.isDateInToday(date)
     }
+    
+    static func isDaytime() -> Bool {
+        let now = Date()
+        let calendar = Calendar.current
+        let currentHour = calendar.component(.hour, from: now)
+        let eveningHour = 18
+        
+        return currentHour < eveningHour
+    }
 }
 

@@ -2,17 +2,28 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func dashboardToolbar(isShowingSearch: Binding<Bool>, isShowingBrendonAI: Binding<Bool>) -> some ToolbarContent {
+    static func dashboardToolbar(fullName: String?, isShowingBrendonAI: Binding<Bool>) -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
+            var name: String {
+                let nameFormatter = PersonNameComponentsFormatter()
+                let name = nameFormatter.personNameComponents(from: fullName ?? "")
+                return name?.givenName ?? "Striver"
+            }
+            
+            let greeting = Calendar.isDaytime() ? "Good morning" : "Good evening"
+            
             NavigationLink {
                 UserProfileView()
             } label: {
                 HStack {
-                    Image(systemName: "person.crop.circle")
-                        .fontWeight(.light)
+                    Image("gday_logo_outlined")
+                        .resizable()
                         .frame(width: 24, height: 24)
-                    Text("Hello, Striver!")
-                }.foregroundColor(Color.gray)
+                        .padding(.leading, 4)
+                        .padding(.trailing, 2)
+                    
+                    Text("\(greeting), \(name)!")
+                }.foregroundColor(.textPrimary)
             }
         }
         
@@ -24,28 +35,17 @@ extension Toolbars {
                         .aspectRatio(contentMode: .fit)
                         .frame(height: 24)
                 }
-                .foregroundColor(Color.gray)
+                .foregroundColor(.textPrimary)
                 .fullScreenCover(isPresented: isShowingBrendonAI) { BrendonAIWebView() }
                 
                 NavigationLink {
                     NotificationsScreen()
                 } label: {
                     Image(systemName: "bell")
-                        .fontWeight(.light)
+                        .fontWeight(.thin)
                         .frame(width: 24, height: 24)
-                        .foregroundStyle(.gray)
+                        .foregroundStyle(.textPrimary)
                 }
-
-                Button(action: {
-                    Analytics.track(event: Click(id: "search", type: .button, parentId: "top-nav", name: "Search"))
-                    isShowingSearch.wrappedValue = true
-                }) {
-                    SwiftUI.Image(systemName: "magnifyingglass")
-                        .fontWeight(.light)
-                        .frame(width: 24, height: 24)
-                }
-                .foregroundColor(Color.gray)
-                .fullScreenCover(isPresented: isShowingSearch) { SearchScreen() }
             }
         }
     }
