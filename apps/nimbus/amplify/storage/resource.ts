@@ -10,11 +10,12 @@ export const storage = defineStorage({
       allow.authenticated.to(['read'])
     ],
     'protected/{entity_id}/*': [
-      allow.groups(['admin', 'content', 'dev']).to(['read']),
+      allow.groups(['admin', 'content', 'dev']).to(['read', 'write', 'delete']),
       allow.authenticated.to(['read']),
       allow.entity('identity').to(['read', 'write', 'delete'])
     ],
     'private/{entity_id}/*': [
+      allow.groups(['admin', 'content', 'dev']).to(['read', 'write', 'delete']),
       allow.entity('identity').to(['read', 'write', 'delete'])
     ]
   })
