@@ -2,6 +2,7 @@ package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
+import com.amplifyframework.datastore.generated.model.EndMeetupResponse
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
@@ -97,6 +98,30 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
 
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
+
+suspend fun endMeetup(slugId: String): EndMeetupResponse? {
+    val document = """
+            mutation EndMeetup(${'$'}slugId: String!) {
+                endMeetup(slugId: ${'$'}slugId) {
+                    liveState
+                }
+            }
+        """.trimIndent()
+
+    val responseType = object : TypeToken<EndResponse>() {}.type
+    val request = SimpleGraphQLRequest<EndResponse>(
+        document,
+        mapOf("slugId" to slugId),
+        responseType,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.mutate(request)?.endMeetup
+}
+
+data class EndResponse(
+    val endMeetup: EndMeetupResponse,
+)
 
 data class StartResponse(
     val startMeetup: StartMeetupResponse

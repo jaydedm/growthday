@@ -6,8 +6,11 @@ import co.daily.model.Participant
 import co.daily.settings.InputSettings
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.models.state.OnCallState
 import com.growthday.models.state.DailyCallState
+import com.growthday.models.state.EndCallState
+import com.growthday.models.state.ParticipantsState
+import com.growthday.models.state.SettingsState
+import com.growthday.services.api.requests.endMeetup
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,33 +30,31 @@ class DailyCallViewModel @Inject constructor(
 
     private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
     private val userState = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
-    private val onCallState = MutableStateFlow(
-        OnCallState(
+    private val settingsState = MutableStateFlow(SettingsState())
+    private val participantsState = MutableStateFlow(
+        ParticipantsState(
             currentParticipant = ParticipantDetails.defaultLocal,
             visibleParticipants = emptyList(),
             allParticipants = emptyList()
         )
     )
-    private val isCamOn = MutableStateFlow(true)
-    private val isMicOn = MutableStateFlow(true)
+    val endCallState = MutableStateFlow<EndCallState>(EndCallState.Initial.Idle)
 
     val state: StateFlow<DailyCallState> =
         combine(
             meetupDetailsState,
             userState,
-            onCallState,
-            isMicOn,
-            isCamOn
-        ) { meetupEvent, userEvent, callEvent, isMicOnEvent, isCamOnEvent ->
+            participantsState,
+            settingsState
+        ) { meetupEvent, userEvent, participantsEvent, settingsEvent ->
             when (userEvent) {
                 is Response.Success -> DailyCallState.Data(
                     meetup = meetupEvent,
                     displayName = userEvent.data?.displayName.orEmpty(),
-                    onCallState = callEvent.copy(
-                        allParticipants = listOf(callEvent.currentParticipant) + callEvent.visibleParticipants
+                    participantsState = participantsEvent.copy(
+                        allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
                     ),
-                    isMicOn = isMicOnEvent,
-                    isCamOn = isCamOnEvent
+                    settingsState = settingsEvent
                 )
 
                 Response.Loading -> DailyCallState.Initial.Loading
@@ -104,7 +105,7 @@ class DailyCallViewModel @Inject constructor(
 
     fun updateLocalParticipant(participant: Participant) {
         val participantDetails = ParticipantDetails.from(participant)
-        onCallState.update { state ->
+        participantsState.update { state ->
             state.copy(
                 currentParticipant = participantDetails.copy(
                     videoTrack = participant.media?.camera?.track
@@ -114,7 +115,7 @@ class DailyCallViewModel @Inject constructor(
     }
 
     fun updateLocalParticipantSettings(inputSettings: InputSettings) {
-        onCallState.update { state ->
+        participantsState.update { state ->
             state.copy(
                 currentParticipant = state.currentParticipant.copy(
                     camEnabled = inputSettings.camera.isEnabled,
@@ -125,16 +126,36 @@ class DailyCallViewModel @Inject constructor(
     }
 
     private fun updateCallStateWithParticipants(update: (List<ParticipantDetails>) -> List<ParticipantDetails>) {
-        onCallState.update { state ->
+        participantsState.update { state ->
             state.copy(visibleParticipants = update(state.visibleParticipants))
         }
     }
 
     fun toggleMic() {
-        isMicOn.update { !it }
+        settingsState.update { it.copy(isMicOn = !it.isMicOn) }
     }
 
     fun toggleCam() {
-        isCamOn.update { !it }
+        settingsState.update { it.copy(isCamOn = !it.isCamOn) }
+    }
+
+    fun toggleIsHostLeaving() {
+        settingsState.update { it.copy(isHostLeaving = !it.isHostLeaving) }
+    }
+
+    fun endCall(slugId: String) {
+        viewModelScope.launch {
+            endCallState.value = EndCallState.Initial.Loading
+            endMeetup(slugId)?.let {
+                toggleIsHostLeaving()
+                endCallState.value = EndCallState.Success
+            } ?: kotlin.run {
+                endCallState.value = EndCallState.Initial.Error
+            }
+        }
+    }
+
+    fun reset() {
+        endCallState.value = EndCallState.Initial.Idle
     }
 }

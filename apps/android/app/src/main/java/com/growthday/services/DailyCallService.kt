@@ -210,9 +210,9 @@ private fun setupParticipantSubscriptionProfiles(callClient: CallClient) {
 
 fun updateRemoteVideoSubscriptions(
     callClient: CallClient,
-    onCallState: com.growthday.models.state.OnCallState,
+    participantsState: com.growthday.models.state.ParticipantsState,
 ) {
-    val remoteParticipants = onCallState.visibleParticipants.filter {
+    val remoteParticipants = participantsState.visibleParticipants.filter {
         it.id is ParticipantDetails.Id.Remote
     }
 

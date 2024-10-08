@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,7 +27,10 @@ fun DialogComponent(
     body: AnnotatedString?,
     onDismissRequest: () -> Unit,
     isCancelable: Boolean = true,
-    dialogButton: DialogButton,
+    firstDialogButton: DialogButton,
+    isFirstButtonOutlined: Boolean = false,
+    secondDialogButton: DialogButton? = null,
+    isSecondButtonOutlined: Boolean = false,
 ) {
     Dialog(
         onDismissRequest = onDismissRequest,
@@ -65,12 +69,29 @@ fun DialogComponent(
                     Spacer(modifier = Modifier.height(24.dp))
                 }
 
-                DynamicButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    text = dialogButton.text,
-                    onClick = dialogButton.onClick,
-                    isOutlined = true
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    DynamicButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = firstDialogButton.text,
+                        onClick = firstDialogButton.onClick,
+                        isOutlined = isFirstButtonOutlined
+                    )
+
+                    secondDialogButton?.let {
+                        Spacer(modifier = Modifier.width(24.dp))
+
+                        DynamicButton(
+                            modifier = Modifier.fillMaxWidth(),
+                            text = it.text,
+                            onClick = it.onClick,
+                            isOutlined = isSecondButtonOutlined
+                        )
+                    }
+                }
             }
         }
     }

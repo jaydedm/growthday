@@ -371,4 +371,8 @@
   <string name="open_settings">Open Settings</string>
   <string name="grant_permissions">Grant Permissions</string>
   <string name="permissions">Permissions</string>
+  <string name="end_call_title">Ready to finish the meetup?</string>
+  <string name="end_call_message">You’ll end the meetup for everyone.</string>
+  <string name="leave_quietly">Leave Quietly</string>
+  <string name="end_meetup">End Meetup</string>
 </resources>

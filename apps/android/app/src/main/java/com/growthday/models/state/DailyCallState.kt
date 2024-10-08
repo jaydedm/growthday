@@ -12,14 +12,19 @@ sealed interface DailyCallState {
     data class Data(
         val meetup: Meetup? = null,
         val displayName: String,
-        val onCallState: OnCallState,
-        val isMicOn: Boolean,
-        val isCamOn: Boolean,
+        val participantsState: ParticipantsState,
+        val settingsState: SettingsState,
     ) : DailyCallState
 }
 
-data class OnCallState(
+data class ParticipantsState(
     val currentParticipant: ParticipantDetails,
     val visibleParticipants: List<ParticipantDetails>,
-    val allParticipants: List<ParticipantDetails>
+    val allParticipants: List<ParticipantDetails>,
+)
+
+data class SettingsState(
+    val isCamOn: Boolean = true,
+    val isMicOn: Boolean = true,
+    val isHostLeaving: Boolean = false
 )

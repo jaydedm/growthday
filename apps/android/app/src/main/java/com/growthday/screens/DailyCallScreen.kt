@@ -35,8 +35,10 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
 import com.growthday.models.DailyCallViewModel
+import com.growthday.models.SnackbarManager
 import com.growthday.models.state.DailyCallState
-import com.growthday.models.state.OnCallState
+import com.growthday.models.state.EndCallState
+import com.growthday.models.state.ParticipantsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.InitializeCallClient
 import com.growthday.services.callClient
@@ -59,6 +61,7 @@ fun DailyCallScreen(
     viewModel: DailyCallViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val endCallState by viewModel.endCallState.collectAsState()
     val context = LocalContext.current
     val authNavController = LocalAuthNavController.current
 
@@ -96,8 +99,8 @@ fun DailyCallScreen(
         bottomBar = {
             (state as? DailyCallState.Data)?.let {
                 DailyBottomControls(
-                    micEnabled = it.onCallState.currentParticipant.micEnabled,
-                    camEnabled = it.onCallState.currentParticipant.camEnabled,
+                    micEnabled = it.participantsState.currentParticipant.micEnabled,
+                    camEnabled = it.participantsState.currentParticipant.camEnabled,
                     toggleMic = viewModel::toggleMic,
                     toggleCam = viewModel::toggleCam
                 )
@@ -124,20 +127,20 @@ fun DailyCallScreen(
 
                 is DailyCallState.Data -> {
                     val data = state as DailyCallState.Data
-                    val callState = data.onCallState
+                    val callState = data.participantsState
 
-                    LaunchedEffect(data.onCallState.visibleParticipants) {
+                    LaunchedEffect(data.participantsState.visibleParticipants) {
                         callClient?.let {
                             updateRemoteVideoSubscriptions(it, callState)
                         }
                     }
 
-                    LaunchedEffect(data.isCamOn) {
-                        callClient?.setInputsEnabled(camera = data.isCamOn)
+                    LaunchedEffect(data.settingsState.isCamOn) {
+                        callClient?.setInputsEnabled(camera = data.settingsState.isCamOn)
                     }
 
-                    LaunchedEffect(data.isMicOn) {
-                        callClient?.setInputsEnabled(microphone = data.isMicOn)
+                    LaunchedEffect(data.settingsState.isMicOn) {
+                        callClient?.setInputsEnabled(microphone = data.settingsState.isMicOn)
                     }
 
                     DailyCallContent(
@@ -147,14 +150,18 @@ fun DailyCallScreen(
                         openAppSettings = {
                             openAppSettings(context)
                         },
-                        callState = data.onCallState,
+                        callState = data.participantsState,
                         addParticipant = viewModel::addParticipant,
                         removeParticipant = viewModel::removeParticipant,
                         updateRemoteParticipant = viewModel::updateRemoteParticipant,
                         updateLocalParticipant = viewModel::updateLocalParticipant,
                         updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
                         leaveCall = {
-                            authNavController.navigateUp()
+                            if (data.participantsState.currentParticipant.isHost) {
+                                viewModel.toggleIsHostLeaving()
+                            } else {
+                                authNavController.navigateUp()
+                            }
                         }
                     )
                 }
@@ -173,6 +180,58 @@ fun DailyCallScreen(
             }
         }
     }
+
+    when (endCallState) {
+        EndCallState.Success -> {
+            viewModel.reset()
+            authNavController.navigateUp()
+        }
+
+        EndCallState.Initial.Error -> {
+            SnackbarManager.show(stringResource(R.string.something_went_wrong))
+        }
+
+        EndCallState.Initial.Loading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+
+        EndCallState.Initial.Idle -> {
+            // no-op
+        }
+    }
+
+    if ((state as? DailyCallState.Data)?.settingsState?.isHostLeaving == true) {
+        DialogComponent(
+            title = stringResource(R.string.end_call_title),
+            body = AnnotatedString(
+                stringResource(R.string.end_call_message)
+            ),
+            onDismissRequest = {
+                viewModel.toggleIsHostLeaving()
+            },
+            isCancelable = true,
+            isFirstButtonOutlined = true,
+            firstDialogButton = DialogButton(
+                text = stringResource(R.string.leave_quietly),
+                onClick = {
+                    viewModel.toggleIsHostLeaving()
+                    authNavController.navigateUp()
+                }
+            ),
+            isSecondButtonOutlined = false,
+            secondDialogButton = DialogButton(
+                text = stringResource(R.string.end_meetup),
+                onClick = {
+                    viewModel.endCall(slugId)
+                }
+            )
+        )
+    }
 }
 
 @OptIn(ExperimentalPermissionsApi::class)
@@ -182,7 +241,7 @@ private fun DailyCallContent(
     url: String,
     displayName: String,
     openAppSettings: () -> Unit,
-    callState: OnCallState,
+    callState: ParticipantsState,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,
     updateRemoteParticipant: (Participant) -> Unit,
@@ -252,7 +311,8 @@ private fun DailyCallContent(
             ),
             onDismissRequest = {},
             isCancelable = false,
-            dialogButton = DialogButton(
+            isFirstButtonOutlined = true,
+            firstDialogButton = DialogButton(
                 text = if (permissionsState.shouldShowRationale) {
                     stringResource(R.string.open_settings)
                 } else {

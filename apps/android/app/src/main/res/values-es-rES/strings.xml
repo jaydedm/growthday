@@ -355,4 +355,8 @@
   <string name="open_settings">Abrir Configuración</string>
   <string name="grant_permissions">Conceder Permisos</string>
   <string name="permissions">Permisos</string>
+  <string name="end_call_title">¿Listo para finalizar el meetup?</string>
+  <string name="end_call_message">Finalizarás el meetup para todos.</string>
+  <string name="leave_quietly">Salir en silencio</string>
+  <string name="end_meetup">Finalizar Meetup</string>
 </resources>
