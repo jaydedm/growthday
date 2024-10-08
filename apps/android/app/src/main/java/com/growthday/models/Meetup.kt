@@ -31,5 +31,7 @@ data class Meetup(
     }
 
     fun hasStarted() = liveState == EntityLiveState.LIVE
+
+    fun getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
 }
 

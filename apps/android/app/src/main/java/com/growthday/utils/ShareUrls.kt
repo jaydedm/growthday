@@ -9,6 +9,6 @@ object ShareUrls {
     const val LIFE_SCORE = "$WEB_APP_URL/life-scores"
     const val PRIVACY = "https://www.growthday.com/privacy"
     const val CHALLENGE = "$WEB_APP_URL/challenges"
-
+    const val MEETUP = "$WEB_APP_URL/meetups"
 }
 

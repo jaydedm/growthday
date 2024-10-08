@@ -9,11 +9,12 @@ sealed interface MeetupDetailsState {
     }
 
     data class Data(
-        val meetupTitle: String,
+        val meetupTitle: String?,
         val meetupDescription: String,
         val meetupTime: String,
         val meetupCover: EntityImage?,
         val meetupRsvpCount: Int,
+        val meetupShareUrl: String?,
         val hostAvatar: String,
         val hostName: String,
         val hasStarted: Boolean,

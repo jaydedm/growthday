@@ -119,6 +119,11 @@ object Identifiers {
             const val title = "Challenge"
             const val shareButton = "challenge-share-button"
         }
+
+        object Meetup {
+            const val title = "Meetup"
+            const val shareButton = "meetup-share-button"
+        }
     }
 }
 

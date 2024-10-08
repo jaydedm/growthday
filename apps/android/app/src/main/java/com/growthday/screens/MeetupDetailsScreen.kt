@@ -1,29 +1,18 @@
 package com.growthday.screens
 
 import android.net.Uri
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -36,28 +25,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.R
 import com.growthday.models.MeetupDetailsViewModel
-import com.growthday.models.MeetupDetailsViewModel.MeetupAction
 import com.growthday.models.state.JoinOrStartMeetupState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
-import com.growthday.styles.TextVariant
-import com.growthday.styles.typography
-import com.growthday.views.CoverComponent
-import com.growthday.views.DynamicButton
 import com.growthday.views.MediaNote
+import com.growthday.views.meetup.MeetupDetailsBottomBar
+import com.growthday.views.meetup.MeetupDetailsTopBar
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,6 +51,7 @@ fun MeetupDetailsScreen(
     var showNotes by remember { mutableStateOf(false) }
     val notesSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.initialize(slugId)
@@ -105,53 +85,18 @@ fun MeetupDetailsScreen(
                     }
                 },
                 bottomBar = {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                            .padding(bottom = 48.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            ActionButton(
-                                icon = painterResource(id = R.drawable.ic_edit_alpha),
-                                text = stringResource(R.string.take_notes_label),
-                            ) {
-                                scope.launch {
-                                    showNotes = true
-                                    notesSheetState.show()
-                                }
-                            }
-
-                            val action = when {
-                                !data.isHost && !data.hasStarted -> null
-                                data.isHost && !data.hasStarted -> MeetupAction.START
-                                else -> MeetupAction.JOIN
-                            }
-
-                            val rightButtonText = when (action) {
-                                MeetupAction.START -> stringResource(R.string.start)
-                                MeetupAction.JOIN -> stringResource(R.string.join)
-                                null -> stringResource(R.string.test_video)
-                            }
-
-                            val isTestVideo = action == null
-
-                            DynamicButton(
-                                text = rightButtonText,
-                                isOutlined = isTestVideo,
-                                onClick = {
-                                    action?.let {
-                                        viewModel.initMeetup(it, slugId)
-                                    }
-                                }
-                            )
-                        }
-                    }
+                    MeetupDetailsBottomBar(
+                        state = state,
+                        context = context,
+                        scope = scope,
+                        notesSheetState = notesSheetState,
+                        data = data,
+                        slugId = slugId,
+                        onShowNotes = {
+                            showNotes = true
+                        },
+                        initMeetup = viewModel::initMeetup
+                    )
                 }
             )
         }
@@ -209,70 +154,6 @@ fun MeetupDetailsScreen(
         ) {
             NotesBottomSheet(slugId = slugId)
         }
-    }
-}
-
-@Composable
-private fun MeetupDetailsTopBar(
-    cover: EntityImage?,
-    navigateBack: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .size(200.dp)
-    ) {
-        CoverComponent(url = cover?.url, isS3Path = false)
-        Column(modifier = Modifier.statusBarsPadding()) {
-            Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                IconButton(
-                    onClick = navigateBack,
-                ) {
-                    Icon(
-                        modifier = Modifier.size(30.dp),
-                        painter = painterResource(id = R.drawable.ic_arrow_back),
-                        tint = Color.Unspecified,
-                        contentDescription = "back button"
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ActionButton(
-    icon: Painter,
-    text: String,
-    onClick: () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .width(100.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
-                .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = icon,
-                contentDescription = null,
-                modifier = Modifier.size(28.dp),
-                tint = MaterialTheme.colorScheme.tertiary
-            )
-        }
-        Text(
-            text = text,
-            style = typography(textVariant = TextVariant.Caption),
-            color = MaterialTheme.colorScheme.tertiary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp)
-        )
     }
 }
 

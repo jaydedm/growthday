@@ -48,7 +48,7 @@ class MeetupDetailsViewModel @Inject constructor(
         ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent ->
             when (currentUserEvent) {
                 is Response.Success -> MeetupDetailsState.Data(
-                    meetupTitle = meetupEvent?.title.orEmpty(),
+                    meetupTitle = meetupEvent?.title,
                     meetupDescription = meetupEvent?.description.orEmpty(),
                     meetupTime = formatMeetupTime(
                         startTime = meetupEvent?.startTime,
@@ -56,6 +56,7 @@ class MeetupDetailsViewModel @Inject constructor(
                     ),
                     meetupCover = meetupEvent?.images?.firstOrNull(),
                     meetupRsvpCount = rsvpsEvent ?: 0,
+                    meetupShareUrl = meetupEvent?.getShareUrl(),
                     hasStarted = meetupEvent?.hasStarted() == true,
                     isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
                     hostName = hostEvent?.displayName.orEmpty(),

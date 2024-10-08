@@ -138,9 +138,9 @@ private fun MeetupTimeSection(meetupTime: String) {
 }
 
 @Composable
-private fun MeetupTitleSection(meetupTitle: String) {
+private fun MeetupTitleSection(meetupTitle: String?) {
     Text(
-        text = meetupTitle,
+        text = meetupTitle.orEmpty(),
         style = typography(TextVariant.Heading2),
         color = MaterialTheme.colorScheme.onBackground,
         modifier = Modifier
