@@ -1,9 +1,6 @@
 package com.growthday.services
 
 import android.app.Application
-import android.provider.Settings.Global
-import com.revenuecat.purchases.CacheFetchPolicy
-import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.LogLevel
 import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.Purchases
@@ -85,9 +82,9 @@ enum class OfferPlacement(val value: String) {
 }
 
 enum class Entitlement(val value: String) {
-    STARTER("subscription.starter"),
-    PRO("subscription.pro"),
-    MASTERY("subscription.mastery"),
+    STARTER("01_STARTER"),
+    PRO("01_PRO"),
+    MASTERY("01_MASTERY"),
     NONE("default");
 
     companion object {
