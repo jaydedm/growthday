@@ -274,3 +274,4 @@ jobs:
       environment: prod
       amplify-app-name: 'nimbus'
       webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
+# trigger build
