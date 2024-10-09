@@ -1,11 +1,11 @@
-'use client';
-
 import { StripeTransaction } from '@/api/payments/types';
 import { EmptyState } from '@/components/empty-state';
+import { InfiniteLoader } from '@/components/infinite-loader';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
 import { Trans } from '@lingui/macro';
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import {
+  Link,
   Table,
   TableBody,
   TableCell,
@@ -18,50 +18,34 @@ import {
 import Skeleton from '@mui/material/Skeleton';
 import dayjs from 'dayjs';
 import range from 'lodash-es/range';
-import { useState, MouseEvent, ChangeEvent } from 'react';
 
 export type PurchaseHistoryTableProps = {
   isLoading: boolean;
+  isFetchingNextPage: boolean;
+  fetchNextPage: () => void;
+  hasNextPage: boolean;
   items: StripeTransaction[];
 };
 
 export function PurchaseHistoryTable({
-  items,
-  isLoading
+  isLoading,
+  isFetchingNextPage,
+  fetchNextPage,
+  hasNextPage,
+  items
 }: PurchaseHistoryTableProps) {
   const formatCurrency = useFormatCurrency();
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-
-  const handleChangePage = (
-    _event: MouseEvent<HTMLButtonElement> | null,
-    newPage: number
-  ) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
-  const rowsToRender =
-    rowsPerPage > 0
-      ? items.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-      : items;
-
   return (
     <TableContainer
       sx={{
+        maxHeight: 440,
         borderWidth: 1,
         borderStyle: 'solid',
         borderColor: 'divider',
         borderRadius: 1
       }}
     >
-      <Table>
+      <Table stickyHeader>
         <TableHead sx={{ '.MuiTableCell-root': { fontWeight: 500 } }}>
           <TableRow>
             <TableCell>
@@ -74,12 +58,6 @@ export function PurchaseHistoryTable({
                 Invoices
               </Trans>
             </TableCell>
-            {/*TODO: to be enabled after backend support*/}
-            {/*<TableCell>*/}
-            {/*  <Trans id="settings.membership-and-billing.purchaseHistoryPaymentMethod">*/}
-            {/*    Payment Method*/}
-            {/*  </Trans>*/}
-            {/*</TableCell>*/}
             <TableCell>
               <Trans id="settings.membership-and-billing.purchaseHistoryAmount">
                 Amount
@@ -89,14 +67,14 @@ export function PurchaseHistoryTable({
         </TableHead>
         <TableBody sx={{ '.MuiTableCell-root': { border: 'none' } }}>
           {items.length > 0 &&
-            rowsToRender.map((item) => (
+            items.map((item) => (
               <TableRow key={item.id}>
                 <TableCell>{item.description}</TableCell>
                 <TableCell>
-                  {dayjs.utc(item.date).tz().format('MMM DD, YYYY')}
+                  <Link href={item.invoicePdfUrl ?? ''} target="_blank">
+                    {dayjs.utc(item.date).tz().format('MMM DD, YYYY')}
+                  </Link>
                 </TableCell>
-                {/*TODO: to be enabled after backend support*/}
-                {/*<TableCell>•••• •••• •••• {item.last4}</TableCell>*/}
                 <TableCell>
                   {formatCurrency(item.amount, item.currency)}
                 </TableCell>
@@ -130,28 +108,22 @@ export function PurchaseHistoryTable({
               </TableCell>
             </TableRow>
           )}
-          {isLoading &&
-            range(4).map((index) => (
-              <TableRow key={index}>
-                <TableCell colSpan={4}>
-                  <Skeleton variant="rounded" />
-                </TableCell>
-              </TableRow>
-            ))}
         </TableBody>
-        <TableFooter>
-          <TableRow>
-            <TablePagination
-              rowsPerPageOptions={[10, 25, 50, 100]}
-              colSpan={4}
-              count={items.length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-          </TableRow>
-        </TableFooter>
+        <InfiniteLoader
+          component="tfoot"
+          isLoading={isLoading || isFetchingNextPage}
+          loadMore={!isLoading ? fetchNextPage : undefined}
+          hasMore={isLoading || hasNextPage}
+          sx={{ '.MuiTableCell-root': { border: 'none' } }}
+        >
+          {range(4).map((index) => (
+            <TableRow key={index}>
+              <TableCell colSpan={3}>
+                <Skeleton variant="rounded" />
+              </TableCell>
+            </TableRow>
+          ))}
+        </InfiniteLoader>
       </Table>
     </TableContainer>
   );

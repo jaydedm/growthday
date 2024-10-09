@@ -1,34 +1,56 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { DefaultError } from '@tanstack/query-core';
-import { UseSuspenseQueryOptions } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  UseSuspenseInfiniteQueryOptions
+} from '@tanstack/react-query';
+import compact from 'lodash-es/compact';
 import {
   ListStripeTransactionsQueryKey,
   listStripeTransactionsQueryKey
 } from './query-options';
 import { StripeTransaction } from './types';
 
+type ListStripeTransactionPage = {
+  transactions: StripeTransaction[];
+  pageParam: string | null | undefined;
+};
+
 export function listStripeTransactionsQuery(
   graphqlClient: GraphqlClient,
   owner: string
-): UseSuspenseQueryOptions<
-  StripeTransaction[],
+): UseSuspenseInfiniteQueryOptions<
+  ListStripeTransactionPage,
   DefaultError,
   StripeTransaction[],
-  ListStripeTransactionsQueryKey
+  ListStripeTransactionPage,
+  ListStripeTransactionsQueryKey,
+  ListStripeTransactionPage['pageParam']
 > {
   const queryKey = listStripeTransactionsQueryKey();
   return {
+    initialPageParam: undefined,
     queryKey,
-    queryFn: async () => {
+    queryFn: async ({ pageParam }) => {
       if (!owner) {
-        return [];
+        return { transactions: [], pageParam: undefined };
       }
       const { data, errors } =
-        await graphqlClient.queries.getStripeTransactions();
+        await graphqlClient.queries.getStripeTransactions({
+          nextToken: pageParam
+        });
       if (errors?.length) {
         throw errors;
       }
-      return (data ?? []) as StripeTransaction[];
-    }
+      return {
+        transactions: compact(data?.items) as unknown as StripeTransaction[],
+        pageParam: data?.nextToken
+      };
+    },
+    select: (infiniteData: InfiniteData<ListStripeTransactionPage>) =>
+      compact(infiniteData.pages.flatMap((page) => page.transactions)),
+
+    getNextPageParam: (lastPage: ListStripeTransactionPage) =>
+      lastPage?.pageParam
   };
 }

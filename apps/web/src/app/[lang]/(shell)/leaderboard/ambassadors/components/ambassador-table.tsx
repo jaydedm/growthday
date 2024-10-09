@@ -101,12 +101,7 @@ export function AmbassadorTable({
           sx={{ '.MuiTableCell-root': { border: 'none' } }}
         >
           {range(4).map((index) => (
-            <TableRow
-              key={index}
-              sx={{
-                td: { border: 0 }
-              }}
-            >
+            <TableRow key={index}>
               <TableCell colSpan={3}>
                 <Skeleton variant="rounded" />
               </TableCell>

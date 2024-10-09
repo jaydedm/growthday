@@ -22,7 +22,7 @@ function CreditCardInfoSkeleton() {
           <Skeleton width={120} />
         </Typography>
       </Stack>
-      <Button variant="text">
+      <Button disabled variant="text">
         <Skeleton width={80} />
       </Button>
     </>
