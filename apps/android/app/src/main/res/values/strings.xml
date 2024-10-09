@@ -375,4 +375,5 @@
   <string name="end_call_message">You’ll end the meetup for everyone.</string>
   <string name="leave_quietly">Leave Quietly</string>
   <string name="end_meetup">End Meetup</string>
+  <string name="rsvp" translatable="false">RSVP</string>
 </resources>

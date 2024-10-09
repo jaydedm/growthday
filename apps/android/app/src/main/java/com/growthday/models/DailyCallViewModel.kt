@@ -48,14 +48,17 @@ class DailyCallViewModel @Inject constructor(
             settingsState
         ) { meetupEvent, userEvent, participantsEvent, settingsEvent ->
             when (userEvent) {
-                is Response.Success -> DailyCallState.Data(
-                    meetup = meetupEvent,
-                    displayName = userEvent.data?.displayName.orEmpty(),
-                    participantsState = participantsEvent.copy(
-                        allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
-                    ),
-                    settingsState = settingsEvent
-                )
+                is Response.Success -> {
+                    DailyCallState.Data(
+                        meetup = meetupEvent,
+                        displayName = userEvent.data?.displayName.orEmpty(),
+                        participantsState = participantsEvent.copy(
+                            allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
+                        ),
+                        settingsState = settingsEvent,
+                        isHost = userEvent.data?.publicProfileId == meetupEvent?.authorPublicProfileId
+                    )
+                }
 
                 Response.Loading -> DailyCallState.Initial.Loading
                 is Response.Error -> DailyCallState.Initial.Error

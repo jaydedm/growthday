@@ -28,8 +28,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.EntityLiveState.ENDED
+import com.amplifyframework.datastore.generated.model.EntityLiveState.LIVE
 import com.growthday.R
-import com.growthday.models.MeetupDetailsViewModel.MeetupAction
+import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -53,7 +55,7 @@ fun MeetupDetailsBottomBar(
     data: MeetupDetailsState.Data,
     slugId: String,
     onShowNotes: () -> Unit,
-    initMeetup: (MeetupAction, String) -> Unit,
+    onMeetupAction: (MeetupAction, String) -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -103,29 +105,35 @@ fun MeetupDetailsBottomBar(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            val action = when {
-                !data.isHost && !data.hasStarted -> null
-                data.isHost && !data.hasStarted -> MeetupAction.START
-                else -> MeetupAction.JOIN
+            val action = when (data.meetupLiveState) {
+                LIVE -> MeetupAction.JOIN
+                ENDED -> MeetupAction.ENDED
+                else -> if (data.isHost) {
+                    MeetupAction.START
+                } else if (data.rsvpState.hasRSVP == false) {
+                    MeetupAction.RSVP
+                } else {
+                    MeetupAction.PREVIEW
+                }
             }
 
-            val rightButtonText = when (action) {
+            val buttonText = when (action) {
                 MeetupAction.START -> stringResource(R.string.start)
                 MeetupAction.JOIN -> stringResource(R.string.join)
-                null -> stringResource(R.string.test_video)
+                MeetupAction.RSVP -> stringResource(R.string.rsvp)
+                MeetupAction.PREVIEW -> stringResource(R.string.test_video)
+                MeetupAction.ENDED -> null
             }
 
-            val isTestVideo = action == null
-
-            DynamicButton(
-                text = rightButtonText,
-                isOutlined = isTestVideo,
-                onClick = {
-                    action?.let {
-                        initMeetup(it, slugId)
+            buttonText?.let {
+                DynamicButton(
+                    text = it,
+                    isOutlined = action == MeetupAction.PREVIEW,
+                    onClick = {
+                        onMeetupAction(action, slugId)
                     }
-                }
-            )
+                )
+            }
         }
     }
 }

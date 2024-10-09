@@ -38,7 +38,7 @@ fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
             modifier = Modifier.padding(vertical = 24.dp)
         )
 
-        HostSection(data.hostAvatar, data.hostName, data.meetupRsvpCount)
+        HostSection(data.hostAvatar, data.hostName, data.rsvpState.meetupRSVPCount)
 
         HorizontalDivider(
             thickness = 1.dp,

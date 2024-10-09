@@ -157,7 +157,7 @@ fun DailyCallScreen(
                         updateLocalParticipant = viewModel::updateLocalParticipant,
                         updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
                         leaveCall = {
-                            if (data.participantsState.currentParticipant.isHost) {
+                            if (data.isHost) {
                                 viewModel.toggleIsHostLeaving()
                             } else {
                                 authNavController.navigateUp()

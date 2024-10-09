@@ -25,12 +25,10 @@ data class Meetup(
     fun getImageUrl(): String? = images?.firstOrNull()?.url
 
     fun getDateColor() = when {
-        hasStarted() -> Error400
+        liveState == EntityLiveState.LIVE -> Error400
         isToday(startTime) -> DayBreak
         else -> null
     }
-
-    fun hasStarted() = liveState == EntityLiveState.LIVE
 
     fun getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
 }

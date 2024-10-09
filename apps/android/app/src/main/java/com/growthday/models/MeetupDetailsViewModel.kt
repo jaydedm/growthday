@@ -2,15 +2,23 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import aws.smithy.kotlin.runtime.time.Instant
+import com.amplifyframework.api.aws.AppSyncGraphQLRequest
+import com.amplifyframework.api.aws.AuthorizationType
+import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.api.graphql.model.ModelQuery
+import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.EventRSVP
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.models.MeetupDetailsViewModel.MeetupAction.JOIN
-import com.growthday.models.MeetupDetailsViewModel.MeetupAction.START
-import com.growthday.models.state.JoinOrStartMeetupState
+import com.growthday.models.state.MeetupAction
+import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
+import com.growthday.models.state.RSVPState
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.requests.createMeetupSocialProof
+import com.growthday.services.api.requests.getEventRSVP
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.listUserProfile
@@ -35,33 +43,40 @@ class MeetupDetailsViewModel @Inject constructor(
     private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
     private val userResponse = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val hostResponse = MutableStateFlow<UserProfile?>(null)
-    private val rsvpsState = MutableStateFlow<Int?>(0)
-    val joinOrStartMeetup =
-        MutableStateFlow<JoinOrStartMeetupState>(JoinOrStartMeetupState.Initial.Idle)
+    private val rsvpState = MutableStateFlow(RSVPState())
+    val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
+    private var profile: UserProfile? = null
+    private var meetupSocialProof: SocialProof? = null
 
     val state: StateFlow<MeetupDetailsState> =
         combine(
             meetupDetailsState,
             userResponse,
             hostResponse,
-            rsvpsState
+            rsvpState,
         ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent ->
             when (currentUserEvent) {
-                is Response.Success -> MeetupDetailsState.Data(
-                    meetupTitle = meetupEvent?.title,
-                    meetupDescription = meetupEvent?.description.orEmpty(),
-                    meetupTime = formatMeetupTime(
-                        startTime = meetupEvent?.startTime,
-                        durationMinutes = meetupEvent?.duration
-                    ),
-                    meetupCover = meetupEvent?.images?.firstOrNull(),
-                    meetupRsvpCount = rsvpsEvent ?: 0,
-                    meetupShareUrl = meetupEvent?.getShareUrl(),
-                    hasStarted = meetupEvent?.hasStarted() == true,
-                    isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
-                    hostName = hostEvent?.displayName.orEmpty(),
-                    hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty()
-                )
+                is Response.Success -> {
+                    profile = currentUserEvent.data
+                    MeetupDetailsState.Data(
+                        meetupTitle = meetupEvent?.title,
+                        meetupDescription = meetupEvent?.description.orEmpty(),
+                        meetupTime = formatMeetupTime(
+                            startTime = meetupEvent?.startTime,
+                            durationMinutes = meetupEvent?.duration
+                        ),
+                        meetupCover = meetupEvent?.images?.firstOrNull(),
+                        meetupShareUrl = meetupEvent?.getShareUrl(),
+                        meetupLiveState = meetupEvent?.liveState,
+                        isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
+                        hostName = hostEvent?.displayName.orEmpty(),
+                        hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty(),
+                        rsvpState = RSVPState(
+                            meetupRSVPCount = rsvpsEvent.meetupRSVPCount,
+                            hasRSVP = rsvpsEvent.hasRSVP,
+                        )
+                    )
+                }
 
                 is Response.Error -> MeetupDetailsState.Initial.Error
                 else -> MeetupDetailsState.Initial.Loading
@@ -76,12 +91,10 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             getMeetup(slugId)?.let { response ->
                 meetupDetailsState.update { response }
-                rsvpsState.update {
-                    getRsvps(response.slugId)
-                }
                 listUserProfile(response.authorPublicProfileId)?.let {
                     hostResponse.value = it.items.firstOrNull()
                 }
+                loadRsvpsEvents(slugId)
                 getUserProfileUseCase.invoke().collect {
                     userResponse.value = it
                 }
@@ -89,50 +102,114 @@ class MeetupDetailsViewModel @Inject constructor(
         }
     }
 
-    private suspend fun getRsvps(id: String): Int? =
-        GrowthDayAPI.query(ModelQuery[SocialProof::class.java, id])?.rsvpCount
+    private suspend fun loadRsvpsEvents(slugId: String?) {
+        slugId?.let {
+            getMeetRsvps(slugId)?.let {
+                updateSocialAndRSVP(it)
+            } ?: run {
+                createMeetupSocialProof(slugId)?.let {
+                    updateSocialAndRSVP(it)
+                }
+            }
+            rsvpState.update {
+                it.copy(
+                    hasRSVP = getEventRSVP(slugId)?.let {
+                        true
+                    } ?: run {
+                        false
+                    }
+                )
+            }
+        }
+    }
 
-    fun initMeetup(meetupAction: MeetupAction, slugId: String) {
+    private fun updateSocialAndRSVP(social: SocialProof) {
+        meetupSocialProof = social
+        rsvpState.update { it.copy(meetupRSVPCount = social.rsvpCount) }
+    }
+
+    private suspend fun getMeetRsvps(id: String): SocialProof? =
+        GrowthDayAPI.query(ModelQuery[SocialProof::class.java, id])
+
+    fun onMeetupAction(meetupAction: MeetupAction, slugId: String) {
         when (meetupAction) {
-            JOIN -> onJoinMeetup(slugId)
-            START -> onStartMeetup(slugId)
+            MeetupAction.JOIN -> onJoinMeetup(slugId)
+            MeetupAction.START -> onStartMeetup(slugId)
+            MeetupAction.RSVP -> onRSVPMeetup(slugId)
+            MeetupAction.PREVIEW -> {
+                // TBD
+            }
+
+            else -> {
+                // no-op
+            }
+        }
+    }
+
+    private fun onRSVPMeetup(slugId: String) {
+        viewModelScope.launch {
+            meetupSocialProof?.let { socialProof ->
+                meetupActionState.value = MeetupActionState.Loading
+                val event = EventRSVP.builder()
+                    .entityId(slugId)
+                    .owner(AuthSessionModel.getUser().userId)
+                    .userProfile(profile)
+                    .socialProof(socialProof)
+                    .createdAt(Temporal.DateTime(Instant.now().toString()))
+                    .build()
+
+                (ModelMutation.create(event) as AppSyncGraphQLRequest).newBuilder()
+                    .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+                    .build<EventRSVP>()
+                    .also { GrowthDayAPI.mutate(it) }
+
+                rsvpState.update {
+                    it.copy(
+                        hasRSVP = true,
+                        meetupRSVPCount = it.meetupRSVPCount.plus(BUMP_RSVP_COUNT),
+                    )
+                }
+
+                meetupActionState.value = MeetupActionState.Idle
+            } ?: run {
+                meetupActionState.value = MeetupActionState.Error
+            }
         }
     }
 
     private fun onStartMeetup(slugId: String) {
         viewModelScope.launch {
-            joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Loading
+            meetupActionState.value = MeetupActionState.Loading
             startMeetup(slugId)?.let {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(
+                meetupActionState.value = MeetupActionState.NavigateToDailyScreen(
                     token = it.token,
-                    url = it.url
+                    url = it.url,
                 )
             } ?: kotlin.run {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Error
+                meetupActionState.value = MeetupActionState.Error
             }
         }
     }
 
     private fun onJoinMeetup(slugId: String) {
         viewModelScope.launch {
-            joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Loading
+            meetupActionState.value = MeetupActionState.Loading
             joinMeetup(slugId)?.let {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Data(
+                meetupActionState.value = MeetupActionState.NavigateToDailyScreen(
                     token = it.token,
-                    url = meetupDetailsState.value?.getLiveRoomUrl()
+                    url = meetupDetailsState.value?.getLiveRoomUrl(),
                 )
             } ?: run {
-                joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Error
+                meetupActionState.value = MeetupActionState.Error
             }
         }
     }
 
     fun reset() {
-        joinOrStartMeetup.value = JoinOrStartMeetupState.Initial.Idle
+        meetupActionState.value = MeetupActionState.Idle
     }
 
-    enum class MeetupAction {
-        JOIN,
-        START
+    companion object {
+        private const val BUMP_RSVP_COUNT = 1
     }
 }

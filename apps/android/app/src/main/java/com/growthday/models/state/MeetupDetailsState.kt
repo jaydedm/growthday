@@ -1,6 +1,7 @@
 package com.growthday.models.state
 
 import com.amplifyframework.datastore.generated.model.EntityImage
+import com.amplifyframework.datastore.generated.model.EntityLiveState
 
 sealed interface MeetupDetailsState {
     sealed interface Initial : MeetupDetailsState {
@@ -13,11 +14,24 @@ sealed interface MeetupDetailsState {
         val meetupDescription: String,
         val meetupTime: String,
         val meetupCover: EntityImage?,
-        val meetupRsvpCount: Int,
         val meetupShareUrl: String?,
         val hostAvatar: String,
         val hostName: String,
-        val hasStarted: Boolean,
+        val meetupLiveState: EntityLiveState?,
         val isHost: Boolean,
+        val rsvpState: RSVPState,
     ) : MeetupDetailsState
+}
+
+data class RSVPState(
+    val meetupRSVPCount: Int = 0,
+    val hasRSVP: Boolean? = null
+)
+
+enum class MeetupAction {
+    JOIN,
+    START,
+    RSVP,
+    ENDED,
+    PREVIEW,
 }

@@ -26,11 +26,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.R
 import com.growthday.models.MeetupDetailsViewModel
-import com.growthday.models.state.JoinOrStartMeetupState
+import com.growthday.models.SnackbarManager
+import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
@@ -47,7 +50,7 @@ fun MeetupDetailsScreen(
 ) {
     val authNavController = LocalAuthNavController.current
     val state by viewModel.state.collectAsState()
-    val meetupState by viewModel.joinOrStartMeetup.collectAsState()
+    val meetupState by viewModel.meetupActionState.collectAsState()
     var showNotes by remember { mutableStateOf(false) }
     val notesSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
@@ -95,15 +98,15 @@ fun MeetupDetailsScreen(
                         onShowNotes = {
                             showNotes = true
                         },
-                        initMeetup = viewModel::initMeetup
+                        onMeetupAction = viewModel::onMeetupAction
                     )
                 }
             )
         }
 
-        MeetupDetailsState.Initial.Error -> {
-            // todo: show error state
-        }
+        MeetupDetailsState.Initial.Error -> SnackbarManager.show(
+            stringResource(R.string.something_went_wrong)
+        )
 
         MeetupDetailsState.Initial.Loading -> {
             Box(
@@ -116,18 +119,25 @@ fun MeetupDetailsScreen(
     }
 
     when (meetupState) {
-        is JoinOrStartMeetupState.Data -> {
-            val data = meetupState as JoinOrStartMeetupState.Data
+        is MeetupActionState.NavigateToDailyScreen -> {
+            val data = meetupState as MeetupActionState.NavigateToDailyScreen
             authNavController.navigate(
                 route = "${Screen.DailyCall.route}/${Uri.encode(data.url)}/${Uri.encode(data.token)}/$slugId"
             )
         }
 
-        JoinOrStartMeetupState.Initial.Error -> {
-            // todo: show error state
+        MeetupActionState.Error -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.BottomCenter
+            ) {
+                SnackbarManager.show(
+                    stringResource(R.string.something_went_wrong)
+                )
+            }
         }
 
-        JoinOrStartMeetupState.Initial.Loading -> {
+        MeetupActionState.Loading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -136,8 +146,12 @@ fun MeetupDetailsScreen(
             }
         }
 
-        JoinOrStartMeetupState.Initial.Idle -> {
+        MeetupActionState.Idle -> {
             // no-op
+        }
+
+        MeetupActionState.NavigateToVideoPreview -> {
+            // TBD
         }
     }
 

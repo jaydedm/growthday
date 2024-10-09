@@ -14,6 +14,7 @@ sealed interface DailyCallState {
         val displayName: String,
         val participantsState: ParticipantsState,
         val settingsState: SettingsState,
+        val isHost: Boolean,
     ) : DailyCallState
 }
 

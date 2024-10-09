@@ -11,7 +11,6 @@ data class ParticipantDetails(
     val videoTrack: MediaStreamTrack?,
     val camEnabled: Boolean,
     val micEnabled: Boolean,
-    val isHost: Boolean,
 ) {
     sealed class Id : Comparable<Id> {
         data object Local : Id()
@@ -45,7 +44,6 @@ data class ParticipantDetails(
             },
             camEnabled = isMediaEnabled(participant.media?.camera?.state),
             micEnabled = isMediaEnabled(participant.media?.microphone?.state),
-            isHost = participant.info.isOwner
         )
 
         val defaultLocal = ParticipantDetails(
@@ -54,7 +52,6 @@ data class ParticipantDetails(
             videoTrack = null,
             camEnabled = true,
             micEnabled = true,
-            isHost = false
         )
 
         private fun isMediaEnabled(state: MediaState?) = when (state) {

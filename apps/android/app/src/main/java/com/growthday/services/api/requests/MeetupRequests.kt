@@ -1,10 +1,14 @@
 package com.growthday.services.api.requests
 
+import com.amplifyframework.api.aws.AppSyncGraphQLRequest
+import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
+import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EndMeetupResponse
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
+import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
 import com.google.gson.reflect.TypeToken
 import com.growthday.models.Meetup
@@ -175,3 +179,21 @@ suspend fun getMeetup(slugId: String): Meetup? {
 data class GetMeetupResponse(
     val getEntity: Meetup,
 )
+
+suspend fun createMeetupSocialProof(parentId: String): SocialProof? {
+    val newSocialProof = SocialProof.builder()
+        .parentId(parentId)
+        .version(0)
+        .likesCount(0)
+        .commentsCount(0)
+        .sharesCount(0)
+        .rsvpCount(0)
+        .build()
+
+    val request = (ModelMutation.create(newSocialProof) as AppSyncGraphQLRequest)
+        .newBuilder()
+        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+        .build<SocialProof>()
+
+    return GrowthDayAPI.mutate(request)
+}
