@@ -26,7 +26,7 @@ jobs:
           filters: |
             payment:
             - './apps/payment/**'
-            - './.github/workflows/payment-*.yaml'
+            - './.github/workflows/payment-presubmit.yaml'
   validate-payment-cloudformation:
     name: Validate Payments Cloudformation
     runs-on: ubuntu-latest

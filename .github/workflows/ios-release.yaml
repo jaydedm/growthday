@@ -3,30 +3,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'apps/ios/**'
+      - '.github/workflows/ios-release.yaml'
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    name: Get Changed Files
-    permissions:
-      contents: read
-    outputs:
-      ios: ${{ steps.filter.outputs.ios }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          # required to get the action to not use Github's API
-          token: ""
-          filters: |
-            ios:
-            - './apps/ios/**'
-            - './.github/workflows/ios-release.yaml'
   ios-deploy:
     runs-on: macos-14
     name: iOS App Deploy
-    if: ${{needs.changes.outputs.ios == 'true'}}
-    needs: [changes]
     environment: prod
     concurrency:
       group: ios-deploy

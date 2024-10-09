@@ -5,29 +5,12 @@ on:
   push:
     branches:
       - main
+    paths:
+      - './apps/shared/**'
+      - './.github/workflows/shared-release.yaml'
+      - './.github/workflows/cdk-deploy.yaml'
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    name: Get Changed Files
-    permissions:
-      contents: read
-    outputs:
-      shared: ${{ steps.filter.outputs.shared }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          # required to get the action to not use GitHub's API
-          token: ""
-          filters: |
-            shared:
-            - './apps/shared/**'
-            - './.github/workflows/shared-release.yaml'
-            - './.github/workflows/cdk-deploy.yaml'
   deploy-shared:
-    needs: [changes]
-    if: ${{needs.changes.outputs.shared == 'true'}}
     strategy:
       matrix:
         environment: [dev, prod]

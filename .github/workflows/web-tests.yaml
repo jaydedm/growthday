@@ -29,7 +29,8 @@ jobs:
           filters: |
             web:
             - './apps/web/**'
-            - './.github/workflows/web-*.yaml'
+            - './.github/workflows/web-lint.yaml'
+            - './.github/workflows/web-tests.yaml'
   web-unit-tests:
     name: Web Unit Tests
     runs-on: ubuntu-latest

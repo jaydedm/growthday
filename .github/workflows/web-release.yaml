@@ -5,31 +5,14 @@ on:
   push:
     branches:
       - main
+    paths:
+      - './apps/web/**'
+      - './.github/workflows/web-release.yaml'
+      - './.github/workflows/amplify-gen2-deploy.yaml'
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    name: Get Changed Files
-    permissions:
-      contents: read
-    outputs:
-      web: ${{ steps.filter.outputs.web }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          # required to get the action to not use Github's API
-          token: ""
-          filters: |
-            web:
-            - './apps/web/**'
-            - './.github/workflows/web-release.yaml'
-            - './.github/workflows/amplify-gen2-deploy.yaml'
   build:
     name: Web Build
     runs-on: ubuntu-latest
-    needs: [changes]
-    if: ${{needs.changes.outputs.web == 'true'}}
     environment: dev
     permissions:
       contents: read

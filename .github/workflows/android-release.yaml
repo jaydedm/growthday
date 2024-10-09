@@ -3,30 +3,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'apps/android/**'
+      - '.github/workflows/android-release.yaml'
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    name: Get Changed Files
-    permissions:
-      contents: read
-    outputs:
-      android: ${{ steps.filter.outputs.android }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          # required to get the action to not use Github's API
-          token: ""
-          filters: |
-            android:
-            - './apps/android/**'
-            - './.github/workflows/android-release.yaml'
   deploy-android:
     name: Android App Deploy
     runs-on: ubuntu-latest
-    if: ${{needs.changes.outputs.android == 'true'}}
-    needs: [changes]
     environment: prod
     concurrency:
       group: android-deploy

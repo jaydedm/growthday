@@ -25,7 +25,8 @@ jobs:
           filters: |
             web:
             - './apps/web/**'
-            - './.github/workflows/web-*.yaml'
+            - './.github/workflows/web-lint.yaml'
+            - './.github/workflows/web-tests.yaml'
   web-lint:
     name: Web Lint
     runs-on: ubuntu-latest
