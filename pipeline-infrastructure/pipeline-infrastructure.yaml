@@ -66,6 +66,8 @@ Resources:
               - kms:Delete*
               - kms:ScheduleKeyDeletion
               - kms:CancelKeyDeletion
+              - kms:TagResource
+              - kms:UntagResource
             Resource: "*"
             Condition:
               ArnLike:
