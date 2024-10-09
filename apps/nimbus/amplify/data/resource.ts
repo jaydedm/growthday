@@ -33,6 +33,7 @@ import { lifescoreSchema } from './schema/lifescore';
 import { noteSchema } from './schema/note';
 import { paymentSchema } from './schema/payment';
 import { playbackMediaSchema } from './schema/playback-media';
+import { productSchema } from './schema/product';
 import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
@@ -59,7 +60,8 @@ const schema = a
     ...growthCoinTransactionSchema,
     ...referralSchema,
     ...paymentSchema,
-    ...leaderboardSchema
+    ...leaderboardSchema,
+    ...productSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
