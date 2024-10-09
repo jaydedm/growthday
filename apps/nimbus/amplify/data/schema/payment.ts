@@ -115,7 +115,16 @@ export const paymentSchema = {
     status: a.string().required(),
     date: a.string().required(),
     description: a.string().required(),
+    invoicePdfUrl: a.url(),
     lineItems: a.ref('StripeTransactionLineItem').array().required()
+  }),
+
+  /**
+   * Represents the Stripe transaction response object with pagination
+   */
+  StripeTransactionsResponse: a.customType({
+    items: a.ref('StripeTransaction').array().required(),
+    nextToken: a.string()
   }),
 
   /**
@@ -156,7 +165,11 @@ export const paymentSchema = {
    */
   getStripeTransactions: a
     .query()
-    .returns(a.ref('StripeTransaction').array())
+    .arguments({
+      limit: a.integer(),
+      nextToken: a.string()
+    })
+    .returns(a.ref('StripeTransactionsResponse'))
     .handler(a.handler.function(getStripeTransactionsHandler))
     .authorization((allow) => [allow.authenticated()]),
 

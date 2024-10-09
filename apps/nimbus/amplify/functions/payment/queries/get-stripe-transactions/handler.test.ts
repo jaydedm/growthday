@@ -100,32 +100,123 @@ describe('ListStripeTransactions Handler', () => {
     expect(mockStripeInvoicesList).toHaveBeenCalledWith({
       customer: 'cus_123456',
       status: 'paid',
-      limit: 100
+      limit: 10,
+      starting_after: ''
     });
 
-    expect(result).toEqual([
-      {
-        id: 'inv_123',
-        amount: 1000,
-        currency: 'usd',
-        status: 'paid',
-        date: '2021-07-01T00:00:00.000Z',
-        description: 'Invoice for June',
-        lineItems: [
-          {
-            title: 'Monthly subscription',
-            description: 'Monthly subscription',
-            periodStart: '2021-07-01T00:00:00.000Z',
-            periodEnd: '2021-08-01T00:00:00.000Z',
-            priceId: 'price_123',
-            amount: 1000,
-            tax: 100,
-            quantity: 1
+    expect(result).toEqual({
+      nextToken: '',
+      items: [
+        {
+          id: 'inv_123',
+          amount: 1000,
+          currency: 'usd',
+          status: 'paid',
+          date: '2021-07-01T00:00:00.000Z',
+          description: 'Invoice for June',
+          lineItems: [
+            {
+              title: 'Monthly subscription',
+              description: 'Monthly subscription',
+              periodStart: '2021-07-01T00:00:00.000Z',
+              periodEnd: '2021-08-01T00:00:00.000Z',
+              priceId: 'price_123',
+              amount: 1000,
+              tax: 100,
+              quantity: 1
+            }
+          ],
+          tax: 0
+        }
+      ]
+    });
+  });
+
+  it('should handle input arguements', async () => {
+    // Mock user attributes
+    (getUserAttributes as jest.Mock).mockResolvedValue({
+      'custom:stripe_customer_id': 'cus_123456'
+    });
+
+    // Mock Stripe invoices list response
+    mockStripeInvoicesList.mockResolvedValue({
+      has_more: true,
+      data: [
+        {
+          id: 'inv_123',
+          amount_paid: 1000,
+          currency: 'usd',
+          status: 'paid',
+          created: 1625097600,
+          description: 'Invoice for June',
+          lines: {
+            data: [
+              {
+                description: 'Monthly subscription',
+                period: {
+                  start: 1625097600,
+                  end: 1627776000
+                },
+                price: {
+                  id: 'price_123'
+                },
+                amount: 1000,
+                tax_amounts: [{ amount: 100 }],
+                quantity: 1
+              }
+            ]
           }
-        ],
-        tax: 0
+        }
+      ]
+    });
+
+    const mockEventWithArgs = {
+      ...mockEvent,
+      arguments: {
+        limit: 100,
+        nextToken: 'testing'
       }
-    ]);
+    };
+
+    const result = await handler(
+      mockEventWithArgs as any,
+      {} as any,
+      jest.fn()
+    );
+
+    expect(mockStripeInvoicesList).toHaveBeenCalledWith({
+      customer: 'cus_123456',
+      status: 'paid',
+      limit: 100,
+      starting_after: 'testing'
+    });
+
+    expect(result).toEqual({
+      nextToken: 'inv_123',
+      items: [
+        {
+          id: 'inv_123',
+          amount: 1000,
+          currency: 'usd',
+          status: 'paid',
+          date: '2021-07-01T00:00:00.000Z',
+          description: 'Invoice for June',
+          lineItems: [
+            {
+              title: 'Monthly subscription',
+              description: 'Monthly subscription',
+              periodStart: '2021-07-01T00:00:00.000Z',
+              periodEnd: '2021-08-01T00:00:00.000Z',
+              priceId: 'price_123',
+              amount: 1000,
+              tax: 100,
+              quantity: 1
+            }
+          ],
+          tax: 0
+        }
+      ]
+    });
   });
 
   it('should handle missing Stripe customer ID', async () => {
@@ -182,28 +273,31 @@ describe('ListStripeTransactions Handler', () => {
 
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
-    expect(result).toEqual([
-      {
-        id: 'inv_456',
-        amount: 500,
-        currency: 'eur',
-        status: 'paid',
-        date: '2021-07-02T00:00:00.000Z',
-        description: 'No description',
-        lineItems: [
-          {
-            title: 'No title',
-            description: 'No description',
-            periodStart: null,
-            periodEnd: null,
-            priceId: null,
-            amount: 500,
-            tax: 0,
-            quantity: 1
-          }
-        ],
-        tax: 0
-      }
-    ]);
+    expect(result).toEqual({
+      nextToken: '',
+      items: [
+        {
+          id: 'inv_456',
+          amount: 500,
+          currency: 'eur',
+          status: 'paid',
+          date: '2021-07-02T00:00:00.000Z',
+          description: 'No description',
+          lineItems: [
+            {
+              title: 'No title',
+              description: 'No description',
+              periodStart: null,
+              periodEnd: null,
+              priceId: null,
+              amount: 500,
+              tax: 0,
+              quantity: 1
+            }
+          ],
+          tax: 0
+        }
+      ]
+    });
   });
 });
