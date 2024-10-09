@@ -9,6 +9,9 @@ export const cdnSchema = {
     uploadUrlExpiration: a.integer(),
     uploadUrlRequestMethod: a.enum(['PUT'])
   }),
+  CdnAssetDeleteResponse: a.customType({
+    id: a.string().required(),
+  }),
   createCdnImage: a
     .mutation()
     .arguments({
@@ -37,6 +40,19 @@ export const cdnSchema = {
       a.handler.custom({
         dataSource: 'CdnHttpDataSource',
         entry: '../resolvers/update-cdn-image.js'
+      })
+    ),
+  deleteCdnImage: a
+    .mutation()
+    .arguments({
+      id: a.string().required()
+    })
+    .returns(a.ref('CdnAssetDeleteResponse'))
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: 'CdnHttpDataSource',
+        entry: '../resolvers/delete-cdn-image.js'
       })
     )
 };
