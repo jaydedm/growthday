@@ -163,10 +163,13 @@
     "chat": {
       "tabs": {
         "CHPC": "CHPC",
-        "Ultra": "Ultra",
+        "ULTRA": "ULTRA",
         "general": "General"
       },
-      "title": "Chat"
+      "title": "Chat",
+      "lockedCHPC": "This is a private space for CHPC members only",
+      "lockedUltra": "This is a private space for ULTRA members only",
+      "link": "Learn more"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -655,7 +658,8 @@
     "title": "Learn",
     "topPicks": "Top Picks For You",
     "trending": "Trending",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "showMoreComments": "Show More Comments"
   },
   "left-nav": {
     "aria": {

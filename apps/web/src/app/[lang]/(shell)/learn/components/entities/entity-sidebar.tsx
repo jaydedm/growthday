@@ -19,10 +19,18 @@ const EntityOutline = dynamic(
 );
 
 const EntityComments = dynamic(
-  () => import('../comments/entity-comments').then((mod) => mod.EntityComments),
+  () => import('@/app/[lang]/(shell)/learn/components/comments/entity-comments').then((mod) => mod.EntityComments),
   {
     ssr: false
   }
+);
+
+const CreateComment = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/comments/create-comment'
+    ).then((mod) => mod.CreateComment),
+  { ssr: false }
 );
 
 const EntityNote = dynamic(
@@ -46,7 +54,7 @@ enum EntityTabsEnum {
 export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
   const hasOutline = Boolean(
     parentEntity?.entityType === EntityType.COURSE &&
-      parentEntity?.children?.entities?.length
+    parentEntity?.children?.entities?.length
   );
 
   const [value, setValue] = useState<EntityTabsEnum>(
@@ -98,7 +106,13 @@ export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
         <EntityComments
           parentType={CommentParentType.ENTITY}
           parentId={entity.slugId}
-        />
+        >
+          <CreateComment
+            parentType={CommentParentType.ENTITY}
+            parentId={entity.slugId}
+            showAvatar={false}
+          />
+        </EntityComments>
       </TabPanel>
     </TabContext>
   );

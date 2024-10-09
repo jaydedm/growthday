@@ -1,5 +1,6 @@
 'use client';
 
+import { ReactNode } from 'react';
 import { CommentType } from '@/__generated__/API';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
@@ -7,10 +8,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import compact from 'lodash-es/compact';
 import { HTMLAttributes } from 'react';
-import Avatar from '@mui/material/Avatar';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { useS3Images } from '@/hooks/use-s3-images';
-import { useLingui } from '@lingui/react';
+import { Trans } from '@lingui/macro';
 import { useOnCreateCommentSubscription } from '../../api/comments/create';
 import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import {
@@ -19,28 +17,26 @@ import {
 } from '../../api/comments/read';
 import { useOnUpdateCommentSubscription } from '../../api/comments/update';
 import { EntityComment } from './entity-comment';
-import { EntityCommentsEditor } from './entity-comment-editor';
 import EntityCommentSkeleton from './entity-comment-skeleton';
 import { Button } from '@mui/material';
 
 export type EntityCommentsProps = {
   parentId: CommentSelectionSetResponse['parentId'];
-  parentType: CommentSelectionSetResponse['parentType'];
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
   openBackDrop?: () => void;
   showMoreComments?: boolean;
   displayFirstComment?: boolean;
-  hideEditor?: boolean;
+  children?: ReactNode;
+  afterChildren?: ReactNode;
 };
 
 export function EntityComments({
   parentId,
   commentContainerStyles = {},
-  parentType,
   openBackDrop,
   showMoreComments = true,
   displayFirstComment = false,
-  hideEditor = false,
+  children,
 }: EntityCommentsProps) {
   // List the direct children comments under given entity
   const {
@@ -56,42 +52,10 @@ export function EntityComments({
   useOnCreateCommentSubscription(parentId);
   useOnDeleteCommentSubscription(parentId);
 
-  const { i18n } = useLingui();
-  const { data: profile } = useGetCurrentUserProfile();
-  const [{ data: image }] = useS3Images(profile?.profileImage?.s3Key);
-  const src = image?.url.href;
-
-  const EditorComponent = (
-    <Box sx={{ display: 'flex', width: "100%", padding: '0 4px' }}>
-      {displayFirstComment && (
-        <Avatar
-          alt={
-            profile?.displayName ??
-            i18n.t({
-              id: 'app-header.profile-picture',
-              message: 'Profile picture'
-            })
-          }
-          src={src}
-          sx={{
-            width: 36,
-            height: 36,
-            mr: '0.5rem',
-            display: { xs: 'none', md: 'flex' },
-          }}
-        />
-      )}
-      <EntityCommentsEditor
-        commentParentType={parentType}
-        parentId={parentId}
-        mode="CREATE"
-      />
-    </Box>
-  );
-
   return (
     <Box sx={{ position: 'relative' }}>
-      {showMoreComments && !hideEditor && (EditorComponent)}
+      {showMoreComments ? <>{children}</> : undefined}
+
       <Stack
         direction="column"
         sx={{ marginTop: '8px', ...commentContainerStyles }}
@@ -102,7 +66,9 @@ export function EntityComments({
           <>
             <EntityComment key={comments[0].id} comment={comments[0]} />
             <Box sx={{ display: 'flex', width: "100%", justifyContent: 'center', }}>
-              <Button sx={{ borderColor: 'transparent', color: 'text.primary', mb: '4px' }} onClick={openBackDrop} variant="text">Show More Comments</Button>
+              <Button sx={{ borderColor: 'transparent', color: 'text.primary', mb: '4px' }} onClick={openBackDrop} variant="text">
+                <Trans id="learn.showMoreComments">Show More Comments</Trans>
+              </Button>
             </Box>
           </>
         )}
@@ -127,7 +93,7 @@ export function EntityComments({
           </>
         )}
       </Stack>
-      {displayFirstComment && !showMoreComments && !hideEditor && (EditorComponent)}
+      {displayFirstComment && !showMoreComments && (children)}
     </Box >
   );
 }

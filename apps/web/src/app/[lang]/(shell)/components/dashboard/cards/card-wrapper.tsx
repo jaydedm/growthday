@@ -40,14 +40,14 @@ export function DashboardCardWrapper({
         {showMoreComments ? commentsTitle : children}
       </Box>
       {!disableShowMore && (
-        <EntityComments
-          parentType={parentType}
-          parentId={parentId}
-          openBackDrop={openBackDrop}
-          showMoreComments={showMoreComments}
-          displayFirstComment
-          hideEditor
-        />
+        <Box paddingX={'1rem'}>
+          <EntityComments
+            parentId={parentId}
+            openBackDrop={openBackDrop}
+            showMoreComments={showMoreComments}
+            displayFirstComment
+          />
+        </Box>
       )}
     </CardToModal>
   );

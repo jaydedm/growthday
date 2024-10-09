@@ -31,6 +31,14 @@ const EntityComments = dynamic(
   { ssr: false }
 );
 
+const CreateComment = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/comments/create-comment'
+    ).then((mod) => mod.CreateComment),
+  { ssr: false }
+);
+
 const EntityNote = dynamic(
   () =>
     import('@/app/[lang]/(shell)/learn/components/notes/entity-note').then(
@@ -173,14 +181,18 @@ export function DashboardEntityWrapper({
         </TabPanel>
         <TabPanel sx={{ p: { sm: 1, xs: 0.5 } }} value={TabsEnum.Comments}>
           <EntityComments
-            parentType={CommentParentType.ENTITY}
             parentId={entity.slugId}
             openBackDrop={openBackDrop}
             showMoreComments={showMoreComments}
             displayFirstComment
-          />
+          >
+            <CreateComment
+              parentType={CommentParentType.ENTITY}
+              parentId={entity.slugId}
+            />
+          </EntityComments>
         </TabPanel>
       </TabContext>
-    </CardToModal>
+    </CardToModal >
   );
 }

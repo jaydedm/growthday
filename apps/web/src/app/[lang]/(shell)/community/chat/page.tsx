@@ -13,11 +13,36 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import { useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import dynamic from 'next/dynamic';
+import { EntityComments } from '@/app/[lang]/(shell)/learn/components/comments/entity-comments';
+import { CommentParentType } from '@/__generated__/API';
+
+const CreateComment = dynamic(
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/comments/create-comment'
+    ).then((mod) => mod.CreateComment),
+  { ssr: false }
+);
+
+const UnsubscribeView = dynamic(
+  () =>
+    import(
+      './components/unsubscribe-view'
+    ).then((mod) => mod.UnsubscribeView),
+  { ssr: false }
+);
+
+enum TabsEntityId {
+  General = 'general-community-chat',
+  CHPC = 'chpc-community-chat',
+  ULTRA = 'ultra-community-chat'
+}
 
 enum TabsEnum {
   General = 'General',
   CHPC = 'CHPC',
-  Ultra = 'Ultra'
+  ULTRA = 'ULTRA'
 }
 
 const StyledTab = styled(Tab)(({ theme }) => ({
@@ -35,7 +60,8 @@ const StyledChatContainer = styled(Card)(({ theme }) => ({
   maxWidth: '100%',
   justifyContent: 'center',
   [theme.breakpoints.up('sm')]: {
-    maxWidth: 'fit-content'
+    maxWidth: 'fit-content',
+    maxHeight: 'fit-content',
   },
 }));
 
@@ -90,25 +116,45 @@ export default function ChatPage({
               disableRipple
               label={
                 <Typography data-testid="community-meetup-title" variant="h6" component="h1">
-                  <Trans id="community.chat.tabs.Ultra">Ultra</Trans>
+                  <Trans id="community.chat.tabs.ULTRA">ULTRA</Trans>
                 </Typography>
               }
-              value={TabsEnum.Ultra}
+              value={TabsEnum.ULTRA}
             />
           </TabList>
         </StyledChatContainer>
-        <Box sx={{ backgroundColor: 'white', display: 'flex', width: '100%' }}>
-          <TabPanel value={TabsEnum.General}>
-            <>General</>
-
-          </TabPanel>
-          <TabPanel value={TabsEnum.CHPC}>
-            <>CHPC</>
-          </TabPanel>
-          <TabPanel value={TabsEnum.Ultra}>
-            <>Ultra</>
-          </TabPanel>
-        </Box>
+        <Stack sx={{ flexDirection: 'column', display: 'flex', width: '100%', gap: 1 }}>
+          <Box sx={{
+          }}>
+            <TabPanel value={TabsEnum.General}>
+              <Card sx={{
+                padding: '1rem',
+                marginBottom: '2rem',
+              }}>
+                {/* TODO When ultra and CHPC entitlemens are setup just pass valye to parent id and chat will work*/}
+                <CreateComment
+                  parentType={CommentParentType.COMMUNITY_CHAT}
+                  parentId={TabsEntityId[TabsEnum.General]}
+                />
+              </Card>
+              <Card sx={{
+                padding: '1rem',
+                marginBottom: '2rem',
+              }}>
+                {/* TODO When ultra and CHPC entitlemens are setup just pass valye to parent id and chat will work*/}
+                <EntityComments
+                  parentId={TabsEntityId[TabsEnum.General]}
+                />
+              </Card>
+            </TabPanel>
+            <TabPanel value={TabsEnum.CHPC}>
+              <UnsubscribeView chatTitle={TabsEnum.CHPC} />
+            </TabPanel>
+            <TabPanel value={TabsEnum.ULTRA}>
+              <UnsubscribeView chatTitle={TabsEnum.ULTRA} />
+            </TabPanel>
+          </Box>
+        </Stack>
       </Stack>
     </TabContext >
   );

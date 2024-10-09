@@ -5,15 +5,17 @@ import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import LoadingButton, { LoadingButtonProps } from '@mui/lab/LoadingButton';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import LoadingButton from '@mui/lab/LoadingButton';
 import { useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
-import Divider from '@mui/material/Divider';
-import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
 import { authStore } from '@/stores/auth-store';
 import { CommentParentType, CommentType } from '@/__generated__/API';
+import { EDITOR_MAX_LENGTH } from '@/libs/editor/utils';
 
 export function EntityCommentsEditor({
   parentId,
@@ -22,7 +24,8 @@ export function EntityCommentsEditor({
   mode,
   onCancelHandler,
   onSubmitHandler,
-  onSubmitLoading
+  onSubmitLoading,
+  editorPlaceHolder,
 }: {
   parentId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
@@ -31,6 +34,7 @@ export function EntityCommentsEditor({
   onCancelHandler?: () => void;
   onSubmitHandler?: (comment: string) => void;
   onSubmitLoading?: boolean;
+  editorPlaceHolder?: string;
 }) {
   const editorRef = useRef<EditorRef>(null);
   const userProfileId = authStore.useTracked.userId();
@@ -64,25 +68,39 @@ export function EntityCommentsEditor({
     setEditorContent(editorRef.current?.editor);
   };
 
-  const cancelStyle = {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: '50%',
-    fontSize: '0.75rem',
-    fontWeight: '500',
-    cursor: 'pointer'
-  };
+  const StyledActionsContainer = styled(Stack, {
+    shouldForwardProp: (propName) => propName !== 'isSecondary'
+  })<{ isSecondary: boolean }>(({ theme, isSecondary = false }) => ({
+    ...(isSecondary ? { marginTop: '0.40rem' } : {
+      [theme.breakpoints.up('sm')]: {
+        position: 'absolute',
+        bottom: '4px',
+        right: '8px',
+      },
+      [theme.breakpoints.down('sm')]: {
+        marginTop: '0.40rem',
+      },
+    }),
+    justifyContent: 'flex-end',
+  }));
+
+  const StyledActionButton = styled(LoadingButton)(({ theme }) => ({
+    maxWidth: '5rem',
+    fontWeight: '600'
+  }));
+
+  const isSecondary = ['REPLY', 'EDIT'].includes(mode);
 
   return (
     <Box
       sx={{
         position: 'relative',
-        display: 'block',
         color: muiTheme.palette.text.primary,
-        backgroundColor: muiTheme.palette.background.default,
-        borderRadius: '10px',
-        width: '100%'
+        width: '100%',
+        ...(isSecondary ? {
+          marginLeft: '-0.25rem',
+        } : {}
+        )
       }}
     >
       <Editor
@@ -92,73 +110,70 @@ export function EntityCommentsEditor({
         ref={editorRef}
         content={value}
         onChange={setValue}
-        placeholder={i18n.t('entity-comment.editor-placeholder')}
+        placeholder={editorPlaceHolder || i18n.t('entity-comment.editor-placeholder')}
         minRows={0}
         maxRows={4}
+        maxLength={Math.floor(EDITOR_MAX_LENGTH)}
       />
-      <Divider sx={{ opacity: 0.5, marginBottom: 1 }} />
-      {mode === 'CREATE' && (
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            paddingBottom: '8px'
-          }}
-        >
-          <OrangeButton
-            loading={commentIsCreating}
-            onClick={submitComment}
-            disabled={!userProfileId || isEmpty}
-          >
-            <Trans id="entity-comment.comment">Comment</Trans>
-          </OrangeButton>
-        </Box>
-      )}
 
-      {mode === 'REPLY' && (
-        <Box sx={{ display: 'flex', padding: '8px 16px' }}>
-          <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="entity-comment.cancel">Cancel</Trans>
-          </Typography>
-          <OrangeButton
-            loading={onSubmitLoading}
-            disabled={!userProfileId || isEmpty}
-            onClick={() => {
-              onSubmitHandler?.(value);
-            }}
-          >
-            <Trans id="entity-comment.reply">Reply</Trans>
-          </OrangeButton>
-        </Box>
-      )}
+      {
+        mode === 'CREATE' && (
+          <StyledActionsContainer isSecondary={false}>
+            <StyledActionButton
+              loading={commentIsCreating}
+              onClick={submitComment}
+              disabled={!userProfileId || isEmpty}
+            >
+              <Trans id="entity-comment.comment">Comment</Trans>
+            </StyledActionButton>
+          </StyledActionsContainer>
+        )
+      }
 
-      {mode === 'EDIT' && (
-        <Box sx={{ display: 'flex', padding: '8px 16px' }}>
-          <Typography sx={cancelStyle} onClick={() => onCancelHandler?.()}>
-            <Trans id="entity-comment.cancel">Cancel</Trans>
-          </Typography>
-          <OrangeButton
-            disabled={!userProfileId || isEmpty}
-            loading={onSubmitLoading}
-            onClick={() => onSubmitHandler?.(value)}
-          >
-            <Trans id="entity-comment.edit">Edit</Trans>
-          </OrangeButton>
-        </Box>
-      )}
-    </Box>
+      {
+        mode === 'REPLY' && (
+          <StyledActionsContainer isSecondary>
+            <Button
+              variant="text"
+              onClick={() => onCancelHandler?.()}
+              color="inherit"
+              size="small">
+              <Trans id="entity-comment.cancel">Cancel</Trans>
+            </Button>
+            <StyledActionButton
+              loading={onSubmitLoading}
+              disabled={!userProfileId || isEmpty}
+              onClick={() => {
+                onSubmitHandler?.(value);
+              }}
+            >
+              <Trans id="entity-comment.reply">Reply</Trans>
+            </StyledActionButton>
+          </StyledActionsContainer>
+        )
+      }
+
+      {
+        mode === 'EDIT' && (
+          <StyledActionsContainer isSecondary>
+            <Button
+              variant="text"
+              onClick={() => onCancelHandler?.()}
+              color="inherit"
+              size="small">
+              <Trans id="entity-comment.cancel">Cancel</Trans>
+            </Button>
+            <StyledActionButton
+              disabled={!userProfileId || isEmpty}
+              loading={onSubmitLoading}
+              onClick={() => onSubmitHandler?.(value)}
+            >
+              <Trans id="entity-comment.edit">Edit</Trans>
+            </StyledActionButton>
+          </StyledActionsContainer>
+        )
+      }
+    </Box >
   );
 }
 
-const OrangeButton = (props: LoadingButtonProps) => {
-  return (
-    <LoadingButton
-      color="secondary"
-      sx={{
-        width: '90%',
-        fontWeight: '600'
-      }}
-      {...props}
-    />
-  );
-};

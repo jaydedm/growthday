@@ -42,6 +42,16 @@ const CommentContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
+const StyledAvatarContainer = styled(Box, {
+  shouldForwardProp: (propName) => propName !== 'isSecondary'
+})<{ isSecondary: boolean }>(({ theme, isSecondary = false }) => ({
+  ...(isSecondary ? {
+    [theme.breakpoints.down('sm')]: {
+      display: 'none'
+    },
+  } : {}),
+}));
+
 export function EntityComment({ comment }: EntityCommentProps) {
   const userProfileId = authStore.useTracked.userId();
   const { data: currentUserProfile } = useGetCurrentUserProfile();
@@ -117,14 +127,13 @@ export function EntityComment({ comment }: EntityCommentProps) {
       <Box
         key={comment.id}
         sx={{
-          padding: '0 4px',
           borderRadius: '10px',
-          display: 'flex'
+          display: 'flex',
         }}
       >
-        <Box>
+        <StyledAvatarContainer isSecondary={editMode}>
           <EntityCommentAuthorAvatar comment={comment} />
-        </Box>
+        </StyledAvatarContainer>
         <Box sx={{ width: '100%' }}>
           {!editMode && (
             <>
