@@ -9,8 +9,10 @@ import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checkl
 import { CommentParentType, CommentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
+import { authStore } from '@/stores/auth-store';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
+  const user = authStore.useTracked.user();
   const onCancel = () => { };
 
   const { mutate: createComment } = useCreateCommentMutation({
@@ -38,6 +40,8 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
       parentType: CommentParentType.CHECKLIST
     });
   }, [createComment, parentId]);
+
+  if (!user) return null;
 
   return (
     <>
