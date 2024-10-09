@@ -57,41 +57,53 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
         customer: stripeCustomerId,
         status: 'paid',
         limit: limit || 10,
-        starting_after: nextTokenArg || ''
+        ...(nextTokenArg ? { starting_after: nextTokenArg } : {})
       });
 
       // Map Stripe invoices to StripeTransaction type
       const items: Schema['StripeTransaction']['type'][] = invoices.data.map(
-        (invoice) => ({
-          id: invoice.id,
-          amount: invoice.amount_paid,
-          tax: invoice.tax ? invoice.tax : 0,
-          currency: invoice.currency,
-          status: invoice.status ? invoice.status.toString() : '',
-          date: new Date(invoice.created * 1000).toISOString(),
-          description: invoice.description || 'No description',
-          invoicePdfUrl: invoice.invoice_pdf,
-          lineItems: invoice.lines.data.map((item) => ({
-            title: item.description || 'No title',
-            description: item.description || 'No description',
-            periodStart: item.period?.start
-              ? new Date(item.period.start * 1000).toISOString()
-              : null,
-            periodEnd: item.period?.end
-              ? new Date(item.period.end * 1000).toISOString()
-              : null,
-            priceId: item.price?.id || null,
-            amount: item.amount,
-            tax: item.tax_amounts
-              ? item.tax_amounts.reduce((sum, tax) => sum + tax.amount, 0)
-              : 0,
-            quantity: item.quantity || 1
-          }))
-        })
+        (invoice) => {
+          let lineItemDescription = invoice.lines.data
+            .map((item) => (item.amount > 0 ? item.description : ''))
+            .filter(Boolean)
+            .join(', ');
+
+          if (invoice.lines.data.length && !lineItemDescription) {
+            lineItemDescription = invoice.lines.data[0].description ?? '';
+          }
+
+          return {
+            id: invoice.id,
+            amount: invoice.amount_paid,
+            tax: invoice.tax ? invoice.tax : 0,
+            currency: invoice.currency,
+            status: invoice.status ? invoice.status.toString() : '',
+            date: new Date(invoice.created * 1000).toISOString(),
+            description:
+              invoice.description || lineItemDescription || 'No description',
+            invoicePdfUrl: invoice.invoice_pdf,
+            lineItems: invoice.lines.data.map((item) => ({
+              title: item.description || 'No title',
+              description: item.description || 'No description',
+              periodStart: item.period?.start
+                ? new Date(item.period.start * 1000).toISOString()
+                : null,
+              periodEnd: item.period?.end
+                ? new Date(item.period.end * 1000).toISOString()
+                : null,
+              priceId: item.price?.id || null,
+              amount: item.amount,
+              tax: item.tax_amounts
+                ? item.tax_amounts.reduce((sum, tax) => sum + tax.amount, 0)
+                : 0,
+              quantity: item.quantity || 1
+            }))
+          };
+        }
       );
 
       const lastItem = invoices.data[invoices.data.length - 1];
-      const nextToken = invoices.has_more && lastItem ? lastItem.id : '';
+      const nextToken = invoices.has_more && lastItem ? lastItem.id : null;
 
       return {
         items,

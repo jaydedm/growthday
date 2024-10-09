@@ -100,12 +100,11 @@ describe('ListStripeTransactions Handler', () => {
     expect(mockStripeInvoicesList).toHaveBeenCalledWith({
       customer: 'cus_123456',
       status: 'paid',
-      limit: 10,
-      starting_after: ''
+      limit: 10
     });
 
     expect(result).toEqual({
-      nextToken: '',
+      nextToken: null,
       items: [
         {
           id: 'inv_123',
@@ -274,7 +273,7 @@ describe('ListStripeTransactions Handler', () => {
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
     expect(result).toEqual({
-      nextToken: '',
+      nextToken: null,
       items: [
         {
           id: 'inv_456',
