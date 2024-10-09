@@ -359,4 +359,20 @@
   <string name="end_call_message">Vous mettrez fin à la rencontre pour tout le monde.</string>
   <string name="leave_quietly">Quitter discrètement</string>
   <string name="end_meetup">Mettre fin à la rencontre</string>
+  <plurals name="starts_in_weeks">
+    <item quantity="one">La rencontre commence dans %d semaine</item>
+    <item quantity="other">La rencontre commence dans %d semaines</item>
+  </plurals>
+  <plurals name="starts_in_days">
+    <item quantity="one">La rencontre commence dans %d jour</item>
+    <item quantity="other">La rencontre commence dans %d jours</item>
+  </plurals>
+  <plurals name="starts_in_hours">
+    <item quantity="one">La rencontre commence dans %d heure</item>
+    <item quantity="other">La rencontre commence dans %d heures</item>
+  </plurals>
+  <plurals name="starts_in_minutes">
+    <item quantity="one">La rencontre commence dans %d minute</item>
+    <item quantity="other">La rencontre commence dans %d minutes</item>
+  </plurals>
 </resources>

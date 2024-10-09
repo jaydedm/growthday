@@ -376,4 +376,20 @@
   <string name="leave_quietly">Leave Quietly</string>
   <string name="end_meetup">End Meetup</string>
   <string name="rsvp" translatable="false">RSVP</string>
+  <plurals name="starts_in_weeks">
+    <item quantity="one">Meetup starts in %d week</item>
+    <item quantity="other">Meetup starts in %d weeks</item>
+  </plurals>
+  <plurals name="starts_in_days">
+    <item quantity="one">Meetup starts in %d day</item>
+    <item quantity="other">Meetup starts in %d days</item>
+  </plurals>
+  <plurals name="starts_in_hours">
+    <item quantity="one">Meetup starts in %d hour</item>
+    <item quantity="other">Meetup starts in %d hours</item>
+  </plurals>
+  <plurals name="starts_in_minutes">
+    <item quantity="one">Meetup starts in %d minute</item>
+    <item quantity="other">Meetup starts in %d minutes</item>
+  </plurals>
 </resources>

@@ -89,7 +89,6 @@ fun MeetupDetailsScreen(
                 },
                 bottomBar = {
                     MeetupDetailsBottomBar(
-                        state = state,
                         context = context,
                         scope = scope,
                         notesSheetState = notesSheetState,

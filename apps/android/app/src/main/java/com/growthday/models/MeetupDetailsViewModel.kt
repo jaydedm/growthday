@@ -24,7 +24,6 @@ import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.listUserProfile
 import com.growthday.services.api.requests.startMeetup
 import com.growthday.services.api.response.Response
-import com.growthday.utils.Formatters.formatMeetupTime
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,10 +60,8 @@ class MeetupDetailsViewModel @Inject constructor(
                     MeetupDetailsState.Data(
                         meetupTitle = meetupEvent?.title,
                         meetupDescription = meetupEvent?.description.orEmpty(),
-                        meetupTime = formatMeetupTime(
-                            startTime = meetupEvent?.startTime,
-                            durationMinutes = meetupEvent?.duration
-                        ),
+                        meetupDuration = meetupEvent?.duration,
+                        meetupStartTime = meetupEvent?.startTime,
                         meetupCover = meetupEvent?.images?.firstOrNull(),
                         meetupShareUrl = meetupEvent?.getShareUrl(),
                         meetupLiveState = meetupEvent?.liveState,

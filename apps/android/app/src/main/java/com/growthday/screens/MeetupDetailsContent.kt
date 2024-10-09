@@ -20,6 +20,7 @@ import com.growthday.R
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Formatters.formatMeetupTime
 import com.growthday.utils.HtmlTextComponent
 import com.growthday.views.ProfileImageComponent
 
@@ -30,7 +31,7 @@ fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
     ) {
         MeetupTitleSection(data.meetupTitle)
 
-        MeetupTimeSection(data.meetupTime)
+        MeetupTimeSection(formatMeetupTime(data.meetupStartTime, data.meetupDuration))
 
         HorizontalDivider(
             thickness = 1.dp,
