@@ -6,9 +6,9 @@ on:
     branches:
       - main
     paths:
-      - './apps/web/**'
-      - './.github/workflows/web-release.yaml'
-      - './.github/workflows/amplify-gen2-deploy.yaml'
+      - 'apps/web/**'
+      - '.github/workflows/web-release.yaml'
+      - '.github/workflows/amplify-gen2-deploy.yaml'
 jobs:
   build:
     name: Web Build

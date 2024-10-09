@@ -6,8 +6,8 @@ on:
     branches:
       - main
     paths:
-      - './pipeline-infrastructure/**'
-      - './.github/workflows/pipeline-infrastructure-release.yaml'
+      - 'pipeline-infrastructure/**'
+      - '.github/workflows/pipeline-infrastructure-release.yaml'
 jobs:
   deploy-pipeline-infrastructure:
     name: Deploy Pipeline Infrastructure

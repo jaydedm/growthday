@@ -6,9 +6,9 @@ on:
     branches:
       - main
     paths:
-      - './apps/shared/**'
-      - './.github/workflows/shared-release.yaml'
-      - './.github/workflows/cdk-deploy.yaml'
+      - 'apps/shared/**'
+      - '.github/workflows/shared-release.yaml'
+      - '.github/workflows/cdk-deploy.yaml'
 jobs:
   deploy-shared:
     strategy:

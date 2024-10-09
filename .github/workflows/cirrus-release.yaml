@@ -6,9 +6,9 @@ on:
     branches:
       - main
     paths:
-      - './apps/cirrus/**'
-      - './.github/workflows/cirrus-release.yaml'
-      - './.github/workflows/amplify-gen2-deploy.yaml'
+      - 'apps/cirrus/**'
+      - '.github/workflows/cirrus-release.yaml'
+      - '.github/workflows/amplify-gen2-deploy.yaml'
 jobs:
   cirrus-deploy-dev:
     name: Dev Cirrus Deploy
