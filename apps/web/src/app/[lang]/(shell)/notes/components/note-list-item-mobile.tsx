@@ -14,16 +14,14 @@ import { EditorRef } from '@/libs/editor/types';
 import { NoteItem } from '@/api/notes/types';
 import { NoteHeaderMobile } from './note-header-mobile';
 import { noteStore } from '@/stores/note-store';
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { useGetNoteContent } from '@/api/notes/get';
 
 export type NoteListItemProps = {
   note: NoteItem;
 };
 
-export function NoteListItemMobile({
-  note
-}: NoteListItemProps) {
+export function NoteListItemMobile({ note }: NoteListItemProps) {
   const editorRef = useRef<EditorRef>(null);
   const { mutateAsync: updateNote } = useUpdateNote();
   const selected = noteStore.use.selected();
@@ -38,11 +36,12 @@ export function NoteListItemMobile({
           ...note,
           content,
           owner: note.owner!,
-          entityType: note.entityType as EntityType
+          entityType: note.entityType as EntityType,
+          parentType: note.parentType as NoteParentType
         }
       });
     }
-  }
+  };
 
   const handleChangeDebounced = useDebounceCallback(async (content) => {
     if (contentValid) {
@@ -51,7 +50,8 @@ export function NoteListItemMobile({
           ...note,
           content,
           owner: note.owner!,
-          entityType: note.entityType as EntityType
+          entityType: note.entityType as EntityType,
+          parentType: note.parentType as NoteParentType
         }
       });
     }
@@ -70,7 +70,13 @@ export function NoteListItemMobile({
             value={noteContent}
             onChange={handleChangeDebounced}
           />
-          <Box display="flex" flexGrow={1} flexDirection="row" justifyContent="flex-end" sx={{ mt: 1 }}>
+          <Box
+            display="flex"
+            flexGrow={1}
+            flexDirection="row"
+            justifyContent="flex-end"
+            sx={{ mt: 1 }}
+          >
             <Button
               variant="contained"
               onClick={() => handleChange(note.content)}

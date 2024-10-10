@@ -14,7 +14,7 @@ import { NoteEditor } from './note-editor';
 import { NoteItem } from '@/api/notes/types';
 import { NoteHeader } from './note-header';
 import { noteStore } from '@/stores/note-store';
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { useGetNoteContent } from '@/api/notes/get';
 
 export type NoteListItemProps = {
@@ -44,7 +44,8 @@ export function NoteListItem({ note }: NoteListItemProps) {
           ...note,
           content,
           owner: note.owner,
-          entityType: note.entityType as EntityType
+          entityType: note.entityType as EntityType,
+          parentType: note.parentType as NoteParentType
         }
       });
     }
@@ -57,7 +58,8 @@ export function NoteListItem({ note }: NoteListItemProps) {
           ...note,
           content,
           owner: note.owner!,
-          entityType: note.entityType as EntityType
+          entityType: note.entityType as EntityType,
+          parentType: note.parentType as NoteParentType
         }
       });
     }

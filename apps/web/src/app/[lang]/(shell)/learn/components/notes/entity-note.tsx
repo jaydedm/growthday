@@ -10,7 +10,8 @@ import { useUpdateNote } from '@/api/notes/update';
 import { useDebounceCallback } from 'usehooks-ts';
 import {
   EntityType,
-  ListNotesByEntityIdQueryVariables
+  ListNotesByEntityIdQueryVariables,
+  NoteParentType
 } from '@/__generated__/API';
 import { useCreateNote } from '@/api/notes/create';
 import dayjs from 'dayjs';
@@ -42,6 +43,7 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
           ...note,
           content: newValue,
           entityId: note.entityId,
+          parentType: note.parentType as NoteParentType,
           entityType: note.entityType as EntityType
         }
       });

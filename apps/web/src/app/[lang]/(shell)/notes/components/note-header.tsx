@@ -17,7 +17,7 @@ import Stack from '@mui/material/Stack';
 import MenuIcon from '@mui/icons-material/MoreVert';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { NoteItem } from '@/api/notes/types';
 import { getEntityPath } from '@/utils/get-entity-path';
@@ -122,7 +122,8 @@ export function NoteHeader({ note }: NoteHeaderProps) {
         ...note,
         pinned: note.pinned === false ? true : false,
         owner: note.owner!,
-        entityType: note.entityType as EntityType
+        entityType: note.entityType as EntityType,
+        parentType: note.parentType as NoteParentType
       }
     });
   };

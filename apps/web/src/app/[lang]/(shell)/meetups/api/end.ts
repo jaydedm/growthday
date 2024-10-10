@@ -1,4 +1,8 @@
-import { EndMeetupMutationVariables, EntityLiveState } from '@/__generated__/API';
+import {
+  EntityLiveState,
+  MeetupLiveState,
+  UpdateMeetupInput
+} from '@/__generated__/API';
 import { getEntityQueryKey } from '@/api/entities/query-options';
 import { EntityItem } from '@/api/entities/types';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -18,8 +22,11 @@ export function useEndMeetup() {
      * @param input - Input variables for the endMeetup mutation
      * @returns the result of ending the meetup
      */
-    async mutationFn(input: EndMeetupMutationVariables) {
-      const response = await graphql.mutations.endMeetup(input);
+    async mutationFn(input: Pick<UpdateMeetupInput, 'slugId'>) {
+      const response = await graphql.models.Meetup.update({
+        ...input,
+        liveState: MeetupLiveState.ENDED
+      });
       if (response.errors?.length) {
         throw response.errors;
       }
@@ -30,7 +37,7 @@ export function useEndMeetup() {
       await queryClient.cancelQueries({
         queryKey: getEntityQueryKey({ slugId: variables.slugId })
       });
-      
+
       // Update the meetup's liveState to 'ended' in the cache
       queryClient.setQueryData<EntityItem | undefined>(
         getEntityQueryKey({ slugId: variables.slugId }),

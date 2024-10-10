@@ -1,4 +1,4 @@
-import { CreateMeetupMutationVariables } from '@/__generated__/API';
+import { CreateMeetupInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation } from '@tanstack/react-query';
 
@@ -17,9 +17,9 @@ export function useCreateMeetup() {
      * @returns The created room data
      * @throws Will throw an error if the API returns any errors
      */
-    mutationFn: async (input: CreateMeetupMutationVariables) => {
+    mutationFn: async (input: CreateMeetupInput) => {
       // Call the API to create a new entity (room)
-      const response = await graphqlClient.mutations.createMeetup(input);
+      const response = await graphqlClient.models.Meetup.create(input);
 
       // Check if the API returned any errors
       if (response.errors?.length) {

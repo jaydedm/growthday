@@ -20,7 +20,6 @@ import { PageLayout } from '@/components/layouts/page-layout';
 import { Trans } from '@lingui/macro';
 import {
   CreateMeetupMutationVariables,
-  CreateMeetupVisibility,
   EntityVisibility
 } from '@/__generated__/API';
 import * as yup from 'yup';
@@ -118,10 +117,8 @@ const CreateMeetupRoom = () => {
       duration,
       thumbnail
     }: CreateMeetupRoomFormValues) => {
-      let thumbnailInput: Pick<
-        CreateMeetupMutationVariables,
-        'thumbnailHeight' | 'thumbnailWidth' | 'thumbnailUrl'
-      > = {};
+      // Todo: update after meetup model changes migrated
+      let thumbnailInput: any = {};
       if (thumbnail) {
         const partitionId = `meetups-${dayjs.tz().format('YYYY-MM')}`;
         try {
@@ -152,7 +149,7 @@ const CreateMeetupRoom = () => {
           description: agenda,
           startTime: startTime.toISOString(),
           duration,
-          visibility: visibility as CreateMeetupVisibility,
+          visibility: visibility as EntityVisibility,
           authorPublicProfileId: userProfile?.publicProfileId ?? '',
           ...thumbnailInput
         },
