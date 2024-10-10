@@ -103,6 +103,27 @@ public final class DailyCallManager: DailyCallManageable {
         callClient.leave(completion: nil)
         store.callState = .left
     }
+
+    public func muteRemoteParticipant(_ id:  Daily.ParticipantID) async {
+            do {
+                try await callClient.updateRemoteParticipants([
+                    id: .init(
+                        inputsEnabled: .init(
+                            microphone: false
+                        )
+                    ) ])
+            } catch {
+                print("Failed to update remote participant: \(error)")
+            }
+    }
+
+    public func removeRemoteParticipant(_ id:  Daily.ParticipantID) async {
+            do {
+                try await callClient.ejectRemoteParticipants([id])
+            } catch {
+                print("Failed to remove remote participant: \(error)")
+            }
+    }
 }
 
 // MARK: - CallClientDelegate Implementation

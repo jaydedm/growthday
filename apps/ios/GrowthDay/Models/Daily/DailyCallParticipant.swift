@@ -8,6 +8,8 @@ public struct DailyCallParticipant: Hashable, Identifiable {
 
     public let id: AnyHashable
 
+    public let participantId: Daily.ParticipantID
+
     public internal(set) var username: String
 
     public internal(set) var userID: String?
@@ -56,6 +58,8 @@ extension DailyCallParticipant {
         let videoTrack = screenTrack ?? cameraTrack
 
         self.id = participant.id
+        self.participantId = participant.id
+
         self.username = participant.info.username ?? Constants.defaultUsername
         self.isLocal = participant.info.isLocal
         self.isOwner = participant.info.isOwner

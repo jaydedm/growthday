@@ -1,43 +1,76 @@
 import Daily
 import SwiftUI
 
-
 struct CallParticipantListView: View {
     @Environment(DailyParticipantViewModel.self) private var model
-    private struct ParticipantDetailView: View {
-        let participant: DailyCallParticipant
 
-        var body: some View {
-            HStack {
-                Text(participant.isLocal ? "\(participant.username) (You)" : participant.username)
+    var isLocalParticipantOwner: Bool {
+        return model.localParticipant.isOwner
+    }
 
-                Spacer()
+    var isLocalParticipantAdmin: Bool {
+        return model.localParticipant.canAdmin?.contains(.participants) == true
+    }
 
-                Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash.fill")
-                    .foregroundColor(participant.hasAudio ? .primary : .red)
+    @ViewBuilder
+    private func participantDetailView(for participant: DailyCallParticipant) -> some View {
+        HStack {
+            Text(participant.isLocal ? "\(participant.username) (You)" : participant.username)
+
+            Spacer()
+
+            Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash.fill")
+                .foregroundColor(participant.hasAudio ? .primary : .red)
+
+            if !participant.isLocal && ( isLocalParticipantOwner || isLocalParticipantAdmin){
+                Menu {
+                    if participant.hasAudio {
+                        Button(action: {
+                            Task {
+                                await model.muteParticipant(participant.participantId)
+                            }
+                        }) {
+                            Text("Mute")
+                                .typography(.button)
+                        }
+                    }
+                    Button(action: {
+                        Task {
+                            await model.removeParticipant(participant.participantId)
+                        }
+                    }) {
+                        Text("Remove")
+                            .typography(.button)
+                    }
+                    .foregroundColor(.red)
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .foregroundColor(.textPrimary)
+                        .rotationEffect(.degrees(-90))
+                        .contentShape(Rectangle())
+                }
             }
         }
     }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack {
             HStack {
                 Spacer()
-                Text("Participants: \(model.participantsCount)")
+                Text("Participants- \(model.participantsCount)")
+                    .typography(.heading3)
+                    .padding()
                 Spacer()
-
             }
-            .padding(.vertical)
 
             List {
-                ParticipantDetailView(participant: model.localParticipant)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 24))
-                    .listRowSeparator(.hidden)
+                participantDetailView(for: model.localParticipant)
 
-                ForEach(model.remoteParticipants) { ParticipantDetailView(participant: $0) }
-                    .listRowInsets(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 24))
-                    .listRowSeparator(.hidden)
+                ForEach(model.remoteParticipants) { participant in
+                    participantDetailView(for: participant)
+                }
             }
+            .id(UUID())
             .listStyle(.plain)
         }
     }

@@ -1,4 +1,5 @@
 import SwiftUI
+import Daily
 
 @MainActor
 @Observable
@@ -36,6 +37,14 @@ final class DailyParticipantViewModel {
 
     func gridSize() -> GridGeometry {
         return GridGeometry(participantsCount: participants.count)
+    }
+
+    func removeParticipant(_ id:  Daily.ParticipantID) async {
+        await manager.removeRemoteParticipant(id)
+    }
+
+    func muteParticipant(_ id: Daily.ParticipantID) async {
+        await manager.muteRemoteParticipant(id)
     }
 }
 
