@@ -208,7 +208,11 @@
       "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
       "highestStreak": "Série la plus élevée du mois",
       "title": "Séries et classement"
-    }
+    },
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
+    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
+    "tabNotes": "Remarques",
+    "show-more-comments": "Afficher plus de commentaires"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
@@ -390,11 +394,6 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
-  },
-  "home": {
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "tabNotes": "Remarques"
   },
   "image-resize-dialog": {
     "cancel": "Annuler",

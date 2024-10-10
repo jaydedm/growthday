@@ -3,10 +3,7 @@ import { Plural } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import compact from 'lodash-es/compact';
-import { useOnCreateCommentSubscription } from '../../api/comments/create';
-import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import { useListComments } from '../../api/comments/read';
-import { useOnUpdateCommentSubscription } from '../../api/comments/update';
 import { EntityComment, EntityCommentProps } from './entity-comment';
 
 export type EntityCommentRepliesProps = Pick<EntityCommentProps, 'comment'> & {
@@ -30,11 +27,6 @@ export function EntityCommentReplies({
     isLoading,
     isFetchingNextPage
   } = useListComments({ parentId: comment.id, type: CommentType.REPLY });
-
-  // Listen to create, delete and update for comment replies
-  useOnUpdateCommentSubscription(comment.id);
-  useOnCreateCommentSubscription(comment.id);
-  useOnDeleteCommentSubscription(comment.id);
 
   if (isLoading) {
     return null;

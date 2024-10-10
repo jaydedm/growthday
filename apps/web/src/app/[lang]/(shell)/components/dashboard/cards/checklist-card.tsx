@@ -1,5 +1,6 @@
 'use client';
 
+
 import { useCallback } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -11,13 +12,19 @@ import { checklistStore } from '@/stores/checklist-store';
 import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
 import { CommentParentType, CommentType } from '@/__generated__/API';
+import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
+import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
+import { checklistStore } from '@/stores/checklist-store';
+import { Trans } from '@lingui/macro';
+import { Box, CardHeader, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { getThreadIdForCard } from '../utils/get-threadid-for-card';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   const user = authStore.useTracked.user();
-  
-  const onCancel = () => { };
+  const onCancel = () => {};
 
   const { mutate: createComment } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -38,12 +45,13 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
     const commentContent = createChecklistComment(taskTitles);
 
     createComment({
+      threadId: getThreadIdForCard(card),
       content: commentContent,
       parentId: parentId,
       type: CommentType.COMMENT,
       parentType: CommentParentType.CHECKLIST
     });
-  }, [createComment, parentId]);
+  }, [card, createComment, parentId]);
 
   return (
     <>

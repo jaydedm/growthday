@@ -208,7 +208,11 @@
       "completeTasks": "Complete sua próxima sequência diária de crescimento!",
       "highestStreak": "Maior sequência deste mês",
       "title": "Sequências e tabela de classificação"
-    }
+    },
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
+    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
+    "tabNotes": "Notas",
+    "show-more-comments": "Mostrar mais comentários"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",
@@ -390,11 +394,6 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
-  },
-  "home": {
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# Gosto} other {# Gostos}}",
-    "tabNotes": "Notas"
   },
   "image-resize-dialog": {
     "cancel": "Cancelar",

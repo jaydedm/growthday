@@ -13,14 +13,15 @@ export type EntityCommentAuthorProps = Pick<EntityCommentProps, 'comment'>;
 export function EntityCommentAuthorAvatar({
   comment
 }: EntityCommentAuthorProps) {
-  const author = comment.author;
-  const [{ data: profileImage }] = useS3Images(author?.profileImage?.s3Key);
+  const [{ data: profileImage }] = useS3Images(
+    comment.author?.profileImage?.s3Key
+  );
 
   return (
     <Box>
       <Avatar
         src={profileImage?.url.href}
-        alt={author?.displayName ?? ''}
+        alt={comment.author?.displayName ?? ''}
         sx={{
           mr: 1,
           ml: 0.5

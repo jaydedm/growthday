@@ -1,22 +1,22 @@
 'use client';
 
+import { CommentType, UpdateCommentInput } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { produce } from 'immer';
+import { useCallback, useEffect } from 'react';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import { CommentType, UpdateCommentInput } from '@/__generated__/API';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { produce } from 'immer';
-import { authStore } from '@/stores/auth-store';
-import { useCallback, useEffect } from 'react';
 
 // Type definition for the input of the update comment mutation
 export type UpdateCommentMutationInput = Pick<
   UpdateCommentInput,
-  'content' | 'id'
+  'content' | 'id' | 'likesCount' | 'commentsCount'
 > &
   Pick<CommentSelectionSetResponse, 'parentId' | 'type'>;
 
@@ -24,7 +24,7 @@ export type UpdateCommentMutationInput = Pick<
  * Custom hook to update the content of a comment in the local store.
  * It uses Immer to immutably update the comment content in the store.
  */
-function useUpdateCommentContentInStore() {
+export function useUpdateCommentContentInStore() {
   const queryClient = useQueryClient();
 
   return useCallback(
@@ -46,7 +46,15 @@ function useUpdateCommentContentInStore() {
             for (const page of draft.pages) {
               for (const comment of page.comments) {
                 if (comment.id === variables.id) {
-                  comment.content = variables.content ?? '';
+                  if (variables.content) {
+                    comment.content = variables.content;
+                  }
+                  if (variables.likesCount != null) {
+                    comment.likesCount = variables.likesCount;
+                  }
+                  if (variables.commentsCount != null) {
+                    comment.commentsCount = variables.commentsCount;
+                  }
                 }
               }
             }
@@ -119,9 +127,9 @@ export function useUpdateCommentMutation() {
  * Custom hook to subscribe to updates of comments for a specific entity.
  * It listens for comment update events and updates the local store accordingly.
  *
- * @param entityId - The ID of the entity to subscribe to comments updates for.
+ * @param threadId - The ID of the thread to subscribe to comments updates for.
  */
-export function useOnUpdateCommentSubscription(entityId: string) {
+export function useOnUpdateCommentSubscription(threadId: string) {
   const updateCommentContentInStore = useUpdateCommentContentInStore();
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
@@ -134,11 +142,8 @@ export function useOnUpdateCommentSubscription(entityId: string) {
     const subscription = graphqlClient.models.Comment.onUpdate({
       selectionSet: listCommentsSelectionSet,
       filter: {
-        parentId: {
-          eq: entityId
-        },
-        owner: {
-          ne: userId
+        threadId: {
+          eq: threadId
         }
       }
     }).subscribe({
@@ -152,7 +157,7 @@ export function useOnUpdateCommentSubscription(entityId: string) {
       subscription.unsubscribe();
     };
   }, [
-    entityId,
+    threadId,
     graphqlClient.models.Comment,
     updateCommentContentInStore,
     userId

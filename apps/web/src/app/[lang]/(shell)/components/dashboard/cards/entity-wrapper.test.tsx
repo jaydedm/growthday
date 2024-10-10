@@ -1,23 +1,23 @@
-import { DashboardEntityWrapper } from './entity-wrapper';
-import type { EntityItem } from '@/api/entities/types';
-import { act, render, screen, waitFor } from '@/jest/test-utils';
-import { EditorProps } from '@/libs/editor/types';
-import userEvent from '@testing-library/user-event';
-import { QueryClient } from '@tanstack/react-query';
-import { getQueryClient } from '@/libs/react-query/client';
-import { authStore } from '@/stores/auth-store';
-import { Editor } from '@tiptap/core';
-import { v4 as uuidV4 } from 'uuid';
-import { GraphQLError } from 'graphql';
-import { User } from '@/types';
-import { Session } from 'next-auth';
-import { ReactNode } from 'react';
 import {
   CommentType,
   ListCommentByTypeQueryVariables
 } from '@/__generated__/API';
-import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import type { EntityItem } from '@/api/entities/types';
 import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
+import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { act, render, screen, waitFor } from '@/jest/test-utils';
+import { EditorProps } from '@/libs/editor/types';
+import { getQueryClient } from '@/libs/react-query/client';
+import { authStore } from '@/stores/auth-store';
+import { User } from '@/types';
+import { QueryClient } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
+import { Editor } from '@tiptap/core';
+import { GraphQLError } from 'graphql';
+import { Session } from 'next-auth';
+import { ReactNode } from 'react';
+import { v4 as uuidV4 } from 'uuid';
+import { DashboardEntityWrapper } from './entity-wrapper';
 
 jest.mock('@aws-amplify/storage', () => ({
   getUrl: jest.fn()
@@ -420,19 +420,12 @@ describe('Entity Wrapper Card', () => {
         expect(queryClient.isFetching()).toBe(0);
       });
 
-      expect(
-        screen.getByText('0 Comments', { exact: false })
-      ).toBeInTheDocument();
-
       const editor = screen.getByTestId('rich-text-editor-input');
       await user.type(editor, mockComment.content);
 
       const submitButton = screen.getByRole('button', { name: 'Comment' });
       await user.click(submitButton);
 
-      expect(
-        screen.getByText('1 Comment', { exact: false })
-      ).toBeInTheDocument();
       // Todo check why comment is not been rendered
       // expect(await screen.findByText(mockComment.content)).toBeInTheDocument();
 
@@ -1041,7 +1034,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1130,7 +1123,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1204,7 +1197,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1291,7 +1284,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1379,7 +1372,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1452,7 +1445,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+              mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {

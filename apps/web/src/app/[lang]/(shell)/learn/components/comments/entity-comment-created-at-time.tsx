@@ -1,8 +1,8 @@
 'use client';
 
 import { Plural } from '@lingui/macro';
-import { useState, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
+import { useEffect, useMemo, useState } from 'react';
 
 export type CreatedAtInfo = {
   time: number;
@@ -14,109 +14,72 @@ export const EntityCommentCreatedAtTime = ({
 }: {
   commentCreatedAt: string;
 }) => {
-  const [createdAtInfo, setCreatedAtInfo] = useState(
-    getCreatedAtInfo(commentCreatedAt)
+  const initialCreatedAtInfo = useMemo(
+    () => calculateTimeDifference(commentCreatedAt),
+    [commentCreatedAt]
   );
 
-  useEffect(() => {
-    recursivelyTrackTime(createdAtInfo);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [createdAtInfo, setCreatedAtInfo] = useState(initialCreatedAtInfo);
 
-  const recursivelyTrackTime = (createdAtInfo: CreatedAtInfo) => {
-    const delays = {
-      seconds: 1000,
-      minutes: 60 * 1000,
-      hours: 60 * 60 * 1000,
-      days: 24 * 60 * 60 * 1000,
-      months: 30 * 24 * 60 * 60 * 1000,
-      years: 365 * 24 * 60 * 60 * 1000
-    };
-    setTimeout(() => {
-      const createdAtInfo = getCreatedAtInfo(commentCreatedAt);
-      setCreatedAtInfo(createdAtInfo);
-      recursivelyTrackTime(createdAtInfo);
-    }, delays[createdAtInfo.timeUnit]);
-  };
+  useEffect(() => {
+    const interval = calculateUpdateInterval(createdAtInfo.timeUnit);
+
+    const timer = setInterval(() => {
+      const newCreatedAtInfo = calculateTimeDifference(commentCreatedAt);
+      setCreatedAtInfo(newCreatedAtInfo);
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, [createdAtInfo.timeUnit, commentCreatedAt]);
 
   return (
     <Typography variant="body1" sx={{ fontSize: '0.75rem' }}>
-      {createdAtInfo.timeUnit === 'seconds' && (
-        <Plural
-          id="entity-comment.created-at-seconds-ago"
-          value={createdAtInfo.time}
-          one="1 second ago"
-          other="# seconds ago"
-        />
-      )}
-      {createdAtInfo.timeUnit === 'minutes' && (
-        <Plural
-          id="entity-comment.created-at-minutes-ago"
-          value={createdAtInfo.time}
-          one="1 minute ago"
-          other="# minutes ago"
-        />
-      )}
-      {createdAtInfo.timeUnit === 'hours' && (
-        <Plural
-          id="entity-comment.created-at-hours-ago"
-          value={createdAtInfo.time}
-          one="1 hour ago"
-          other="# hours ago"
-        />
-      )}
-      {createdAtInfo.timeUnit === 'days' && (
-        <Plural
-          id="entity-comment.created-at-days-ago"
-          value={createdAtInfo.time}
-          one="1 day ago"
-          other="# days ago"
-        />
-      )}
-      {createdAtInfo.timeUnit === 'months' && (
-        <Plural
-          id="entity-comment.created-at-months-ago"
-          value={createdAtInfo.time}
-          one="1 month ago"
-          other="# months ago"
-        />
-      )}
-      {createdAtInfo.timeUnit === 'years' && (
-        <Plural
-          id="entity-comment.created-at-years-ago"
-          value={createdAtInfo.time}
-          one="1 year ago"
-          other="# years ago"
-        />
-      )}
+      <Plural
+        id={`entity-comment.created-at-${createdAtInfo.timeUnit}-ago`}
+        value={createdAtInfo.time}
+        one={`1 ${createdAtInfo.timeUnit.slice(0, -1)} ago`}
+        other={`# ${createdAtInfo.timeUnit} ago`}
+      />
     </Typography>
   );
 };
 
-const getCreatedAtInfo = (createdAtDate: string) => {
-  const createdAtMilli = Date.now() - +new Date(createdAtDate);
+// Helper function to calculate the time difference
+const calculateTimeDifference = (createdAtDate: string): CreatedAtInfo => {
+  const elapsedMilliseconds = Date.now() - new Date(createdAtDate).getTime();
 
-  const seconds = createdAtMilli * (1 / 1000);
-  const minutes = seconds * (1 / 60);
-  const hours = minutes * (1 / 60);
-  const days = hours * (1 / 24);
-  const months = days * (1 / 30);
-  const years = months * (1 / 12);
+  const seconds = elapsedMilliseconds / 1000;
+  const minutes = seconds / 60;
+  const hours = minutes / 60;
+  const days = hours / 24;
+  const months = days / 30;
+  const years = days / 365;
 
-  const times = { seconds, minutes, hours, days, months, years };
-
-  let time: CreatedAtInfo['time'] = 0;
-  let timeUnit: CreatedAtInfo['timeUnit'] = 'seconds';
-
-  for (const [unit, value] of Object.entries(times)) {
-    if (value >= 1) {
-      time = Math.floor(value);
-      timeUnit = unit as CreatedAtInfo['timeUnit'];
-    }
+  if (years >= 1) {
+    return { time: Math.floor(years), timeUnit: 'years' };
+  } else if (months >= 1) {
+    return { time: Math.floor(months), timeUnit: 'months' };
+  } else if (days >= 1) {
+    return { time: Math.floor(days), timeUnit: 'days' };
+  } else if (hours >= 1) {
+    return { time: Math.floor(hours), timeUnit: 'hours' };
+  } else if (minutes >= 1) {
+    return { time: Math.floor(minutes), timeUnit: 'minutes' };
+  } else {
+    return { time: Math.floor(seconds), timeUnit: 'seconds' };
   }
+};
 
-  return {
-    time,
-    timeUnit
-  } as CreatedAtInfo;
+// Helper function to determine update interval based on the time unit
+const calculateUpdateInterval = (timeUnit: CreatedAtInfo['timeUnit']) => {
+  const intervals = {
+    seconds: 1000, // Update every second
+    minutes: 60 * 1000, // Update every minute
+    hours: 60 * 60 * 1000, // Update every hour
+    days: 24 * 60 * 60 * 1000, // Update every day
+    months: 30 * 24 * 60 * 60 * 1000, // Update every month
+    years: 365 * 24 * 60 * 60 * 1000 // Update every year
+  };
+
+  return intervals[timeUnit];
 };

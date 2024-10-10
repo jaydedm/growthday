@@ -5,7 +5,7 @@ import { GeneratedSubscription } from '@aws-amplify/api-graphql';
  * Custom subscription for comment creation which fetches nested fields
  * Keeping in mind permissions and selection set
  */
-export const commentCreateSubscription = `
+export const commentCreateSubscription = /* GraphQL */ `
   subscription CommentCreateSubscription($filter: ModelSubscriptionCommentFilterInput) {
     onCreateComment(filter: $filter) {
       author {
@@ -18,6 +18,7 @@ export const commentCreateSubscription = `
       parentId
       parentType
       type
+      owner
       likesCount
       commentsCount
     }

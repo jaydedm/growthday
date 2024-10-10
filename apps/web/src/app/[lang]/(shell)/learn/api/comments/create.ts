@@ -1,24 +1,24 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { produce } from 'immer';
 import { CommentType, CreateCommentInput, Entity } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
+import { produce } from 'immer';
+import { useCallback, useEffect } from 'react';
+import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read/client';
+import { commentCreateSubscription } from './graphql';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import { useCallback, useEffect } from 'react';
-import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
-import { commentCreateSubscription } from './graphql';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,
-  'parentId' | 'content' | 'type' | 'parentType'
+  'threadId' | 'parentId' | 'content' | 'type' | 'parentType'
 >;
 
 /**
@@ -29,7 +29,6 @@ export type CreateCommentMutationInput = Pick<
  */
 function useAddCommentToStore() {
   const queryClient = useQueryClient();
-  const updateSocialProof = useUpdateSocialProofInStore();
 
   return useCallback(
     (newComment: CommentSelectionSetResponse) => {
@@ -54,12 +53,8 @@ function useAddCommentToStore() {
           });
         }
       );
-
-      updateSocialProof(parentId, (old) => ({
-        commentsCount: (old?.commentsCount ?? 0) + 1
-      }));
     },
-    [queryClient, updateSocialProof]
+    [queryClient]
   );
 }
 
@@ -79,15 +74,23 @@ export function useCreateCommentMutation(
   const graphqlClient = useGraphqlClient();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
+  const userProfile = useGetCurrentUserProfile();
 
   return useMutation({
     async mutationFn(variables: CreateCommentMutationInput) {
+      const profileImage = {
+        height: userProfile.data?.profileImage?.height,
+        width: userProfile.data?.profileImage?.width,
+        s3Key: userProfile.data?.profileImage?.s3Key
+      };
+
       // Perform the GraphQL mutation to create a new comment
       const response = await graphqlClient.models.Comment.create(
         {
-          ...variables,
           owner: userId,
-          createdAt: dayjs().toISOString()
+          visibility: 'VISIBLE',
+          createdAt: dayjs().toISOString(),
+          ...variables
         },
         {
           // Documented by amplify but not typed
@@ -113,12 +116,12 @@ export function useCreateCommentMutation(
 }
 
 /**
- * Custom hook to subscribe to new comments for a specific entity.
+ * Custom hook to subscribe to new comments for a specific comment thread.
  * Updates the store with new comments received via subscription.
  *
- * @param entityId - The ID of the entity to subscribe to.
+ * @param threadId - The ID of the thread to subscribe to.
  */
-export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
+export function useOnCreateCommentSubscription(threadId: Entity['slugId']) {
   const graphqlClient = useGraphqlClient();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
@@ -134,8 +137,8 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
         query: commentCreateSubscription,
         variables: {
           filter: {
-            parentId: {
-              eq: entityId
+            threadId: {
+              eq: threadId
             },
             owner: {
               ne: userId
@@ -155,5 +158,5 @@ export function useOnCreateCommentSubscription(entityId: Entity['slugId']) {
       // Cleanup the subscription on component unmount
       subscription.unsubscribe();
     };
-  }, [addCommentToStore, entityId, graphqlClient, userId]);
+  }, [addCommentToStore, threadId, graphqlClient, userId]);
 }

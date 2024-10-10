@@ -10,8 +10,17 @@ export const commentSchema = {
     .model({
       id: a.id(),
       content: a.string().required(),
+      visibility: a.ref('CommentVisibility').required(),
+      // All Comments for an entity have the same
+      threadId: a.string().required(),
       parentId: a.id().required(),
-      parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT', 'COMMUNITY_CHAT']),
+      parentType: a.enum([
+        'ENTITY',
+        'JOURNAL',
+        'CHECKLIST',
+        'COMMENT',
+        'COMMUNITY_CHAT'
+      ]),
       type: a.enum(['COMMENT', 'REPLY']),
       // Indicates if the comment is pinned
       isPinned: a.boolean().default(false),
@@ -24,25 +33,10 @@ export const commentSchema = {
           allow.authenticated().to(['read'])
         ]),
       author: a.belongsTo('UserProfile', 'owner'),
-      visibility: a.ref('CommentVisibility'),
+      likesCount: a.integer().default(0),
+      commentsCount: a.integer().default(0),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
-      likesCount: a
-        .integer()
-        .default(0)
-        .authorization((allow) => [
-          allow.owner().to(['create', 'read', 'delete']),
-          allow.authenticated().to(['read']),
-          allow.group('content')
-        ]),
-      commentsCount: a
-        .integer()
-        .default(0)
-        .authorization((allow) => [
-          allow.owner().to(['create', 'read', 'delete']),
-          allow.authenticated().to(['read']),
-          allow.group('content')
-        ]),
       createdAt: a.datetime().required()
     })
     .secondaryIndexes((index) => [
@@ -53,7 +47,8 @@ export const commentSchema = {
         // Only works when createdAt is the last sort key
         .sortKeys(['parentId', 'createdAt'])
         .name('byType')
-        .queryField('listCommentByType')
+        .queryField('listCommentByType'),
+      index('threadId').sortKeys(['parentId', 'createdAt'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),

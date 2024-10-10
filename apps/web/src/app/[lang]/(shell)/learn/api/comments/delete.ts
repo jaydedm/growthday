@@ -1,23 +1,23 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { CommentType } from '@/__generated__/API';
+import {
+  getSocialProofQueryKey,
+  SocialProofQueryResponse
+} from '@/api/social-proof/read';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { produce } from 'immer';
+import compact from 'lodash-es/compact';
+import { useCallback, useEffect } from 'react';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   ListCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import { produce } from 'immer';
-import { useCallback, useEffect } from 'react';
-import { authStore } from '@/stores/auth-store';
-import {
-  getSocialProofQueryKey,
-  SocialProofQueryResponse
-} from '@/api/social-proof/read';
-import compact from 'lodash-es/compact';
-import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
-import { CommentType } from '@/__generated__/API';
 
 function useRemoveCommentFromStore() {
   const queryClient = useQueryClient();
@@ -32,9 +32,15 @@ function useRemoveCommentFromStore() {
         return;
       }
 
-      updateSocialProof(parentId, (old) => ({
-        commentsCount: (old?.commentsCount ?? 0) - 1
-      }));
+      // Only update the Social Proof for Comments, which is on the entity.
+      if (type == CommentType.COMMENT) {
+        updateSocialProof(parentId, (old) => ({
+          commentsCount: (old?.commentsCount ?? 0) - 1
+        }));
+      } else {
+        // For Replies the count is maintained on the comment itself
+        // TODO: Optimisticly update the count?
+      }
       queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
         ListCommentsQueryKey({ parentId, type }),
         (old) => {
@@ -137,21 +143,21 @@ export function useDeleteCommentMutation() {
   });
 }
 
-export function useOnDeleteCommentSubscription(entityId: string) {
+export function useOnDeleteCommentSubscription(threadId: string) {
   const graphqlClient = useGraphqlClient();
   const removeCommentFromStore = useRemoveCommentFromStore();
   const userId = authStore.useTracked.userId();
 
   useEffect(() => {
-    if (!entityId || !userId) {
+    if (!threadId || !userId) {
       return;
     }
 
     const subscription = graphqlClient.models.Comment.onDelete({
       selectionSet: listCommentsSelectionSet,
       filter: {
-        parentId: {
-          eq: entityId
+        threadId: {
+          eq: threadId
         },
         owner: {
           ne: userId
@@ -167,5 +173,5 @@ export function useOnDeleteCommentSubscription(entityId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [entityId, graphqlClient, removeCommentFromStore, userId]);
+  }, [threadId, graphqlClient, removeCommentFromStore, userId]);
 }

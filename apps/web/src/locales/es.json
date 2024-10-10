@@ -208,7 +208,11 @@
       "completeTasks": "¡Completa tu próxima racha de crecimiento diario!",
       "highestStreak": "La racha más alta de este mes",
       "title": "Rachas y clasificación"
-    }
+    },
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
+    "likeCount": "{LIKES_COUNT, plural, one {# Me gusta} other {# Me gusta}}",
+    "tabNotes": "Notas",
+    "show-more-comments": "Mostrar más comentarios"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{0}</0>",
@@ -390,11 +394,6 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growtcoins}}"
-  },
-  "home": {
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# Me gusta} other {# Me gusta}}",
-    "tabNotes": "Notas"
   },
   "image-resize-dialog": {
     "cancel": "Cancelar",

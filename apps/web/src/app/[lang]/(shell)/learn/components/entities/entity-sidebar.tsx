@@ -104,6 +104,7 @@ export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
       </TabPanel>
       <TabPanel sx={{ p: 2 }} value={EntityTabsEnum.Comments}>
         <EntityComments
+          threadId={entity.slugId}
           parentType={CommentParentType.ENTITY}
           parentId={entity.slugId}
         >

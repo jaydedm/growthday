@@ -1,9 +1,9 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
-import dynamic from 'next/dynamic';
-import Box from '@mui/material/Box';
 import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import Box from '@mui/material/Box';
+import dynamic from 'next/dynamic';
+import { ReactNode, useState } from 'react';
 import { CardToModal } from './card-to-modal-wrapper';
 
 const EntityComments = dynamic(
@@ -42,6 +42,8 @@ export function DashboardCardWrapper({
       {!disableShowMore && (
         <Box paddingX={'1rem'}>
           <EntityComments
+            threadId={parentId}
+            parentType={parentType}
             parentId={parentId}
             openBackDrop={openBackDrop}
             showMoreComments={showMoreComments}

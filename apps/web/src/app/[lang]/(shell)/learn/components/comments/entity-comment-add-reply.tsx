@@ -44,6 +44,7 @@ export function EntityCommentAddReply({
           type: 'BUTTON'
         });
         createComment({
+          threadId: comment.threadId,
           content: commentReply,
           parentId: comment.id,
           type: CommentType.REPLY,

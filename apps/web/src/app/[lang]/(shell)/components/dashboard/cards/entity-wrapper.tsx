@@ -1,6 +1,11 @@
 'use client';
 
+import { CommentParentType } from '@/__generated__/API';
 import { EntityItem } from '@/api/entities/types';
+import { useCreateEntityLike } from '@/api/entity-like/create';
+import { useDeleteEntityLike } from '@/api/entity-like/delete';
+import { useGetUserEntityLike } from '@/api/entity-like/read';
+import { useGetSocialProof } from '@/api/social-proof/read';
 import { Plural, Trans } from '@lingui/macro';
 import {
   ChatBubbleOutlineOutlined,
@@ -11,17 +16,12 @@ import {
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
+import Box from '@mui/material/Box';
 import { styled } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
-import { useGetSocialProof } from '@/api/social-proof/read';
-import { useGetUserEntityLike } from '@/api/entity-like/read';
-import { useCreateEntityLike } from '@/api/entity-like/create';
-import { useDeleteEntityLike } from '@/api/entity-like/delete';
-import { CommentParentType } from '@/__generated__/API';
 import { CardToModal } from './card-to-modal-wrapper';
-import Box from '@mui/material/Box';
 
 const EntityComments = dynamic(
   () =>
@@ -147,7 +147,7 @@ export function DashboardEntityWrapper({
             iconPosition="start"
             label={
               <Plural
-                id="home.likeCount"
+                id="dashboardlikeCount"
                 value={LIKES_COUNT}
                 one="# Like"
                 other="# Likes"
@@ -160,7 +160,7 @@ export function DashboardEntityWrapper({
             iconPosition="start"
             label={
               <Plural
-                id="home.commentCount"
+                id="dashboard.commentCount"
                 value={COMMENTS_COUNT}
                 one="# Comment"
                 other="# Comments"
@@ -172,7 +172,7 @@ export function DashboardEntityWrapper({
             disableRipple
             icon={<EditNoteOutlined fontSize="small" />}
             iconPosition="start"
-            label={<Trans id="home.tabNotes">Notes</Trans>}
+            label={<Trans id="dashboard.tabNotes">Notes</Trans>}
             value={TabsEnum.Notes}
           />
         </TabList>
@@ -182,6 +182,8 @@ export function DashboardEntityWrapper({
         <TabPanel sx={{ p: { sm: 1, xs: 0.5 } }} value={TabsEnum.Comments}>
           <EntityComments
             parentId={entity.slugId}
+            threadId={entity.slugId}
+            parentType={CommentParentType.ENTITY}
             openBackDrop={openBackDrop}
             showMoreComments={showMoreComments}
             displayFirstComment
@@ -193,6 +195,6 @@ export function DashboardEntityWrapper({
           </EntityComments>
         </TabPanel>
       </TabContext>
-    </CardToModal >
+    </CardToModal>
   );
 }

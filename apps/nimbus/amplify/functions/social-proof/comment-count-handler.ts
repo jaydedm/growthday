@@ -12,7 +12,7 @@ import {
 
 type CommentSelectionSet = SelectionSet<
   Schema['Comment']['type'],
-  ['id', 'likesCount', 'commentsCount', 'version']
+  ['id', 'likesCount', 'commentsCount', 'version', 'threadId']
 >;
 
 type CommentUpdate = Partial<
@@ -163,6 +163,8 @@ async function updateExistingComment(
     }
   })) as GraphQLResult<any>;
 
+  logger.info('Updated comment Response', { response: updateResult });
+
   if (updateResult?.errors?.length) {
     logger.error('Failed to update Comment', { error: updateResult.errors });
     throw new Error(
@@ -175,6 +177,9 @@ export const getCommentQuery = /* GraphQL */ `
   query GetComment($id: ID!) {
     getComment(id: $id) {
       id
+      threadId
+      parentId
+      content
       likesCount
       commentsCount
       version
@@ -191,11 +196,27 @@ export const updateCommentMutation = /* GraphQL */ `
   ) {
     updateComment(condition: $condition, input: $input) {
       id
+      content
+      threadId
+      parentId
+      parentType
+      type
+      isPinned
+      version
+      owner
+      visibility
       likesCount
       commentsCount
-      version
       createdAt
       updatedAt
+      author {
+        displayName
+        profileImage {
+          height
+          s3Key
+          width
+        }
+      }
     }
   }
 `;

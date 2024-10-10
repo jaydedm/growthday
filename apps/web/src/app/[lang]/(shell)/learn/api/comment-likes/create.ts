@@ -1,21 +1,21 @@
 'use client';
 
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authStore } from '@/stores/auth-store';
 import { CreateCommentLikeInput } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { CommentSelectionSetResponse } from '../comments/read';
+import { useUpdateCommentContentInStore } from '../comments/update';
 import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
 } from './read';
-import { InfiniteCommentsPaginatedResponse } from '../comments/read';
-import { getSocialProofQueryKey } from '@/api/social-proof/read';
-import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 export type CreateCommentLikeMutationInput = Pick<
   CreateCommentLikeInput,
-  'commentId'
->;
+  'commentId' | 'threadId'
+> &
+  Pick<CommentSelectionSetResponse, 'likesCount' | 'parentId' | 'type'>; // Needed for the comment query key
 
 /**
  * Custom React hook for creating a comment like.
@@ -26,7 +26,7 @@ export function useCreateCommentLike() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
   const userProfileId = authStore.useTracked.userId();
-  const updateSocialProof = useUpdateSocialProofInStore();
+  const updateCommentContentInStore = useUpdateCommentContentInStore();
 
   /**
    * Mutation function to create a comment like.
@@ -41,6 +41,7 @@ export function useCreateCommentLike() {
       }
       const response = await graphql.models.CommentLike.create({
         commentId: payload.commentId,
+        threadId: payload.threadId,
         userProfileId
       });
       if (response.errors?.length) {
@@ -53,27 +54,20 @@ export function useCreateCommentLike() {
         // Return null if userProfileId is not available
         return null;
       }
+
       const commentLikeQueryKey = getUserCommentLikeQueryKey(payload.commentId);
-      const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
       // Cancel any outgoing queries for comment like and comment list
       const likeQueryCancel = queryClient.cancelQueries({
         queryKey: commentLikeQueryKey
       });
-      const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey
-      });
 
-      await Promise.allSettled([likeQueryCancel, socialProofQueryCancel]);
+      await Promise.allSettled([likeQueryCancel]);
 
       // Get the previous cache data for comment like
       const previousCommentLike =
         queryClient.getQueryData<CommentLikeSelectionSetResponse | null>(
           commentLikeQueryKey
-        );
-      const previousSocialProof =
-        queryClient.getQueryData<InfiniteCommentsPaginatedResponse>(
-          socialProofQueryKey
         );
       // Optimistically update the cache for comment like
       queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
@@ -81,15 +75,22 @@ export function useCreateCommentLike() {
         {
           userProfileId,
           id: `${payload.commentId}-like-id`,
-          commentId: payload.commentId
+          commentId: payload.commentId,
+          threadId: payload.threadId
         }
       );
-      // Optimistically update the cache for comment like count
-      updateSocialProof(payload.commentId, (old) => ({
-        likesCount: (old?.likesCount ?? 0) + 1
-      }));
 
-      return { previousCommentLike, previousSocialProof };
+      // Optimistically update the cache for the comment like count
+      updateCommentContentInStore({
+        id: payload.commentId,
+        likesCount: (payload.likesCount ?? 0) + 1,
+        commentsCount: null,
+        content: null,
+        parentId: payload.parentId,
+        type: payload.type
+      });
+
+      return { previousCommentLike };
     },
     /**
      * Rollback the cache updates in case of an error.
@@ -103,17 +104,21 @@ export function useCreateCommentLike() {
         const commentLikeQueryKey = getUserCommentLikeQueryKey(
           payload.commentId
         );
-        const socialProofQueryKey = getSocialProofQueryKey(payload.commentId);
 
         // Rollback to the previous state in case of an error
         queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
           commentLikeQueryKey,
           context.previousCommentLike
         );
-        queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-          socialProofQueryKey,
-          context.previousSocialProof
-        );
+        // Rollback the likeCount change
+        updateCommentContentInStore({
+          id: payload.commentId,
+          likesCount: payload.likesCount,
+          commentsCount: null,
+          content: null,
+          parentId: payload.parentId,
+          type: payload.type
+        });
       }
     },
     /**
@@ -135,7 +140,8 @@ export function useCreateCommentLike() {
         {
           userProfileId: response.userProfileId,
           id: response.id,
-          commentId: response.commentId
+          commentId: response.commentId,
+          threadId: response.threadId
         }
       );
     }

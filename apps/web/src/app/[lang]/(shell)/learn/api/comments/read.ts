@@ -1,9 +1,9 @@
 import { Comment, CommentType, ModelSortDirection } from '@/__generated__/API';
-import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import compact from 'lodash-es/compact';
-import { SelectionSet } from 'aws-amplify/data';
 import { authStore } from '@/stores/auth-store';
+import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
+import { SelectionSet } from 'aws-amplify/data';
+import compact from 'lodash-es/compact';
 
 const MAX_COMMENTS_PAGE_SIZE = 10;
 const MAX_COMMENT_REPLIES_PAGE_SIZE = 3;
@@ -12,18 +12,41 @@ const MAX_COMMENT_REPLIES_PAGE_SIZE = 3;
 export const listCommentsSelectionSet = [
   'id',
   'content',
-  'author.displayName',
-  'author.createdAt',
-  'author.updatedAt',
-  'author.owner',
   'author.publicProfileId',
+  'author.displayName',
   'author.profileImage.*',
   'owner',
   'createdAt',
   'updatedAt',
+  'threadId',
   'parentId',
   'parentType',
-  'type'
+  'type',
+  'likesCount',
+  'commentsCount',
+  'version',
+  'visibility',
+  'isPinned'
+] as const;
+
+export const updateCommentsSelectionSet = [
+  'id',
+  'content',
+  'author.publicProfileId',
+  'author.displayName',
+  'author.profileImage.*',
+  'owner',
+  'createdAt',
+  'updatedAt',
+  'threadId',
+  'parentId',
+  'parentType',
+  'type',
+  'likesCount',
+  'commentsCount',
+  'version',
+  'visibility',
+  'isPinned'
 ] as const;
 
 export type CommentSelectionSetResponse = SelectionSet<
@@ -58,7 +81,10 @@ export const ListCommentsQueryKey = (input: ListCommentsInput) => [
  *
  * @param input - type of comment - reply/comment and parent ID for the comment
  */
-export function useListComments(input: ListCommentsInput, loadFirstItem: Boolean = false) {
+export function useListComments(
+  input: ListCommentsInput,
+  loadFirstItem: Boolean = false
+) {
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 
@@ -69,9 +95,10 @@ export function useListComments(input: ListCommentsInput, loadFirstItem: Boolean
     queryFn: async ({ pageParam }) => {
       const { type, parentId } = input;
       // Fetch comments from the GraphQL API using the provided parameters
-      let paginationLimit = type === CommentType.COMMENT
-      ? MAX_COMMENTS_PAGE_SIZE
-      : MAX_COMMENT_REPLIES_PAGE_SIZE;
+      let paginationLimit =
+        type === CommentType.COMMENT
+          ? MAX_COMMENTS_PAGE_SIZE
+          : MAX_COMMENT_REPLIES_PAGE_SIZE;
 
       if (loadFirstItem && pageParam === '') {
         paginationLimit = 1;

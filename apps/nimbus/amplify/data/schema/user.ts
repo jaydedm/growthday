@@ -33,6 +33,9 @@ export const userSchema = {
   CommentLike: a
     .model({
       commentId: a.id().required(),
+      // The threadId of the comment.  Added to allow a single List Query to retrieve all
+      // Likes from a user for the thread
+      threadId: a.string().required(),
       userProfileId: a.id().required(),
       socialProof: a.belongsTo('SocialProof', 'commentId'),
       userProfile: a.belongsTo('UserProfile', 'userProfileId')
@@ -41,7 +44,7 @@ export const userSchema = {
       // Add a composite key on comment like based on comment ID and userProfile ID
       // So that model can be queried to check if a user has likes a comment
       index('commentId').sortKeys(['userProfileId']),
-      index('userProfileId')
+      index('userProfileId').sortKeys(['threadId'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
@@ -168,7 +171,6 @@ export const userSchema = {
     .identifier(['owner'])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
-
       allow.group('content'),
       allow.owner()
     ])

@@ -191,6 +191,10 @@
     "emptyStateTitle": "No courses found"
   },
   "dashboard": {
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
+    "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
+    "tabNotes": "Notes",
+    "show-more-comments": "Show More Comments",
     "checklistCommentsTitle": "Today's Checklist Comments",
     "checklistTitle": "Today's Checklist",
     "continueWatchingTab": "Continue Watching",
@@ -390,11 +394,6 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
-  },
-  "home": {
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
-    "tabNotes": "Notes"
   },
   "image-resize-dialog": {
     "cancel": "Cancel",
