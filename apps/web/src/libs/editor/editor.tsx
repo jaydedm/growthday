@@ -192,6 +192,7 @@ export function InitializeEditor({
           attributes: { 'data-testid': 'rich-text-editor-input' }
         }}
         {...props}
+        immediatelyRender={false}
         className={clsx(props.className, { 'Mui-popupOpen': isPopupOpen })}
         error={!!error || isValidState === false}
         onUpdate={handleUpdate}

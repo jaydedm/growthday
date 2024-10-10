@@ -177,7 +177,7 @@ export function DashboardEntityWrapper({
           />
         </TabList>
         <TabPanel sx={{ p: 2, maxHeight: '40vh' }} value={TabsEnum.Notes}>
-          <EntityNote entity={entity} fill />
+          <EntityNote entity={entity} />
         </TabPanel>
         <TabPanel sx={{ p: { sm: 1, xs: 0.5 } }} value={TabsEnum.Comments}>
           <EntityComments
