@@ -28,6 +28,7 @@ import com.growthday.models.DevToolOption
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.EnvironmentPicker
 
 @Composable
 fun DeveloperOptionsScreen() {
@@ -48,9 +49,14 @@ fun DeveloperOptionsScreen() {
         }
     ) { innerPadding ->
         Spacer(Modifier.padding(16.dp))
+
         LazyColumn(
             modifier = Modifier.padding(innerPadding)
         ) {
+            item {
+                EnvironmentPicker()
+            }
+
             optionCategories.forEach { optionCategory ->
                 item {
                     CategoryHeader(category = optionCategory)

@@ -18,8 +18,7 @@ class RevenueCatService {
     }
     
     static func configure() {
-        let config = Statsig.getConfig("elrond")
-        let APIKey = config.getValue(forKey: "revenueCatApiKey", defaultValue: "")
+        let APIKey = StatsigService.store(for: .revenueCatApiKey)
         
         Purchases.logLevel = .debug
         Purchases.configure(withAPIKey: APIKey)

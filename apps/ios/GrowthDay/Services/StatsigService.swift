@@ -35,4 +35,5 @@ enum ParameterStoreKey: String {
     case datadogClientToken
     case rudderstackUrl
     case rudderstackKey
+    case revenueCatApiKey
 }

@@ -19,8 +19,7 @@ object RevenueCatService {
     fun configure(application: Application) {
         Purchases.logLevel == LogLevel.INFO
 
-        val dynamicConfig = Statsig.getConfig("elrond")
-        val apiKey = dynamicConfig.getString("revenueCatGoogleApiKey", "") ?: ""
+        val apiKey = StatsigService.store(ParameterStoreKey.REVENUECAT_API_KEY)
         val config = PurchasesConfiguration.Builder(application.applicationContext, apiKey).build()
         Purchases.configure(config)
     }

@@ -2,6 +2,7 @@ package com.growthday.utils
 import android.app.Application
 import android.content.Context
 import android.util.Log
+import androidx.compose.runtime.Composable
 import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
@@ -9,6 +10,7 @@ import com.amplifyframework.core.configuration.AmplifyOutputs
 import com.amplifyframework.kotlin.core.Amplify
 import com.amplifyframework.storage.s3.AWSS3StoragePlugin
 import com.growthday.R
+import com.growthday.enums.AppEnvironment
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
@@ -71,26 +73,13 @@ object AmplifyConfig {
     }
 
     private fun getAmplifyOutputs(context: Context): Int {
-        val sharedPreferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
-        val environmentRawValue = sharedPreferences.getString("amplifyEnvironment", EnvOptions.DEV.rawValue) ?: EnvOptions.DEV.rawValue
-        val environment = EnvOptions.fromRawValue(environmentRawValue)
-        return environment.resourceId
-    }
-}
+        val env = AppEnvironment.load(context)
 
-enum class EnvOptions(val rawValue: String, val resourceId: Int) {
-    DEV("amplify_outputs_dev", R.raw.amplify_outputs_dev),
-    PROD("amplify_outputs_prod", R.raw.amplify_outputs_prod);
-
-    val displayName: String
-        get() = when (this) {
-            DEV -> "Development"
-            PROD -> "Production"
-        }
-
-    companion object {
-        fun fromRawValue(value: String): EnvOptions {
-            return values().find { it.rawValue == value } ?: DEV
+        return if (env == AppEnvironment.DEV) {
+            R.raw.amplify_outputs_dev
+        } else {
+            R.raw.amplify_outputs_prod
         }
     }
 }
+

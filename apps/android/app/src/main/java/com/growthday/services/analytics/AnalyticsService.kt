@@ -1,6 +1,8 @@
 package com.growthday.services.analytics
 
 import android.app.Application
+import com.growthday.services.ParameterStoreKey
+import com.growthday.services.StatsigService
 import com.rudderstack.android.sdk.core.RudderClient
 import com.rudderstack.android.sdk.core.RudderConfig
 import com.rudderstack.android.sdk.core.RudderTraits
@@ -12,9 +14,8 @@ object AnalyticsService {
     private var analytics: RudderClient? = null
 
     fun configure(application: Application) {
-        @NonNls val config = Statsig.getConfig("elrond")
-        @NonNls val dataPlaneUrl = config.getString("rudderstackDataPlaneUrl", "") ?: ""
-        val writeKey = config.getString("rudderstackAndroidWriteKey", "") ?: ""
+        val dataPlaneUrl = StatsigService.store(ParameterStoreKey.RUDDERSTACK_URL)
+        val writeKey = StatsigService.store(ParameterStoreKey.RUDDERSTACK_KEY)
 
         analytics = RudderClient.getInstance(
             application,

@@ -10,8 +10,6 @@ struct AmplifyConfiguration {
         try Amplify.add(plugin: AWSAPIPlugin(modelRegistration: AmplifyModels()))
         try Amplify.add(plugin: AWSS3StoragePlugin())
 
-        // Load the amplify configuration from the bundle
-        let defaults = UserDefaults.standard
         let environment = AppEnvironment.load()
         let amplifyResource = environment == .dev ? "amplify_outputs_dev" : "amplify_outputs_prod"
         if let path = Bundle.main.path(forResource: amplifyResource, ofType: "json"),

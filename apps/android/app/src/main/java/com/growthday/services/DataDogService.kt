@@ -7,20 +7,20 @@ import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
 import com.datadog.android.ndk.NdkCrashReports
 import com.datadog.android.rum.RumConfiguration
+import com.growthday.enums.AppEnvironment
 import com.statsig.androidsdk.Statsig
 import org.jetbrains.annotations.NonNls
 
 @NonNls
 object DataDogService {
-
     fun configure(application: Application) {
-        val dynamicConfig = Statsig.getConfig("elrond")
-        val clientToken = dynamicConfig.getString("datadogClientTokenAndroid", "") ?: ""
-        val appId = dynamicConfig.getString("datadogAppIDAndroid", "") ?: ""
+        val clientToken = StatsigService.store(ParameterStoreKey.DATADOG_CLIENT_TOKEN)
+        val appId = StatsigService.store(ParameterStoreKey.DATADOG_APPLICATION_ID)
+        val environment = AppEnvironment.load(application.applicationContext)
 
         val dataDogConfiguration = Configuration.Builder(
             clientToken = clientToken,
-            env = "dev",
+            env = environment.rawValue,
         ).build()
 
         val rumConfiguration = RumConfiguration.Builder(appId)
@@ -30,5 +30,9 @@ object DataDogService {
         Datadog.initialize(application, dataDogConfiguration, TrackingConsent.GRANTED)
         NdkCrashReports.enable()
         Rum.enable(rumConfiguration)
+    }
+
+    fun identify(userId: String, email: String?) {
+        Datadog.setUserInfo(id = userId, email = email)
     }
 }

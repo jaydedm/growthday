@@ -3,7 +3,6 @@ package com.growthday.screens
 import LocalYouScreenNavController
 import MenuItemData
 import YouStackScreens
-import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -28,13 +27,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,15 +43,9 @@ import com.growthday.R
 import com.growthday.models.ImageInput
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.state.ProfileSettingsState
-import com.growthday.styles.TextVariant
-import com.growthday.styles.typography
-import com.growthday.utils.EnvOptions
 import com.growthday.utils.Identifiers
 import com.growthday.views.Avatar
 import com.growthday.views.ImageViewer
-import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
-import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun YouScreen(
@@ -148,8 +137,6 @@ private fun YouScreenContent(avatar: String?, username: String?) {
             }
         }
 
-        EnvironmentPicker()
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -218,50 +205,6 @@ fun MenuItem(item: MenuItemData) {
                 .fillMaxWidth(),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         )
-    }
-}
-
-@Composable
-fun EnvironmentPicker() {
-    val context = LocalContext.current
-    val sharedPreferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
-    val editor = sharedPreferences.edit()
-
-    val initialEnvironment = EnvOptions.fromRawValue(
-        sharedPreferences.getString(
-            "amplifyEnvironment",
-            EnvOptions.DEV.rawValue
-        ) ?: EnvOptions.DEV.rawValue
-    )
-    var selectedEnvironment by remember { mutableStateOf(initialEnvironment) }
-
-    Column {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp)
-        ) {
-            EnvOptions.entries.forEach { env ->
-                val isSelected = env == selectedEnvironment
-                Button(
-                    modifier = Modifier
-                        .buttonDefault()
-                        .weight(1f),
-                    type = if (isSelected) ButtonType.Primary else ButtonType.Secondary,
-                    onClick = {
-                        selectedEnvironment = env
-                        editor
-                            .putString("amplifyEnvironment", env.rawValue)
-                            .apply()
-                    })
-                {
-                    Text(
-                        text = env.displayName,
-                        style = typography(TextVariant.ButtonSmall)
-                    )
-                }
-            }
-        }
     }
 }
 

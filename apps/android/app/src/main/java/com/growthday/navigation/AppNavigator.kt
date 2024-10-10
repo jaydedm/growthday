@@ -16,8 +16,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import com.growthday.LocalAuthSession
 import com.growthday.models.AuthStatus
+import com.growthday.services.DataDogService
 import com.growthday.services.Entitlement
 import com.growthday.services.RevenueCatService
+import com.growthday.services.StatsigService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.Identifiers
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialog
@@ -28,6 +30,7 @@ fun AppNavigator() {
     val authSession = LocalAuthSession.current
     val authStatus = authSession.authStatus.observeAsState()
     val userId = authSession.userId.observeAsState()
+    val email = authSession.email.observeAsState()
     var isShowingPaywall by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -38,6 +41,8 @@ fun AppNavigator() {
         if (userId.value != null) {
             AnalyticsService.identify(userId.value!!)
             RevenueCatService.signIn(userId.value!!)
+            StatsigService.identify(userId.value!!, email = email.value)
+            DataDogService.identify(userId.value!!, email = email.value)
         }
     }
 
