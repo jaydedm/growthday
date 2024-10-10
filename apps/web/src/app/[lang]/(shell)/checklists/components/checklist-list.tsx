@@ -46,6 +46,7 @@ type ChecklistListProps = {
  */
 export function ChecklistList({
   onShare,
+  onComplete,
   showShareButton = false,
   todayDate
 }: ChecklistListProps) {
@@ -156,6 +157,12 @@ export function ChecklistList({
       }
     }
   }
+
+  useEffect(() => {
+    if (checklist?.completed && onComplete) {
+      onComplete();
+    }
+  }, [checklist?.completed])
 
   const recurringChecklistItemData = checklist?.items
     .filter(checklistItem => {
