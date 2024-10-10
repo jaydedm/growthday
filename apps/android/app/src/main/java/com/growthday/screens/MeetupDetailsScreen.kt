@@ -40,6 +40,7 @@ import com.growthday.navigation.Screen
 import com.growthday.views.MediaNote
 import com.growthday.views.meetup.MeetupDetailsBottomBar
 import com.growthday.views.meetup.MeetupDetailsTopBar
+import com.growthday.views.meetup.MeetupOptionsSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,7 +53,9 @@ fun MeetupDetailsScreen(
     val state by viewModel.state.collectAsState()
     val meetupState by viewModel.meetupActionState.collectAsState()
     var showNotes by remember { mutableStateOf(false) }
+    var showMeetupOptions by remember { mutableStateOf(false) }
     val notesSheetState = rememberModalBottomSheetState()
+    val meetupOptionState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -74,7 +77,10 @@ fun MeetupDetailsScreen(
                 topBar = {
                     MeetupDetailsTopBar(
                         cover = data.meetupCover,
-                        navigateBack = authNavController::popBackStack
+                        navigateBack = authNavController::popBackStack,
+                        showMeetupOptions = {
+                            showMeetupOptions = true
+                        }
                     )
                 },
                 content = { contentPadding ->
@@ -170,6 +176,25 @@ fun MeetupDetailsScreen(
             NotesBottomSheet(slugId = slugId)
         }
     }
+
+    if (showMeetupOptions) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    meetupOptionState.hide()
+                    showMeetupOptions = false
+                }
+            },
+            sheetState = meetupOptionState
+        ) {
+            val hasRSVP = (state as? MeetupDetailsState.Data)?.rsvpState?.hasRSVP == true
+            MeetupOptionsBottomSheet(
+                hasRSVP = hasRSVP,
+                onCancelRSVP = { viewModel.onCancelRSVP(slugId) }
+            )
+        }
+    }
 }
 
 @Composable
@@ -179,5 +204,21 @@ private fun NotesBottomSheet(slugId: String) {
         modifier = Modifier.fillMaxWidth()
     ) {
         MediaNote(slugId, EntityType.MEETUP)
+    }
+}
+
+@Composable
+private fun MeetupOptionsBottomSheet(
+    hasRSVP: Boolean = false,
+    onCancelRSVP: () -> Unit
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        MeetupOptionsSheet(
+            hasRSVP = hasRSVP,
+            onCancelRSVP = onCancelRSVP
+        )
     }
 }

@@ -143,15 +143,9 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             meetupSocialProof?.let { socialProof ->
                 meetupActionState.value = MeetupActionState.Loading
-                val event = EventRSVP.builder()
-                    .entityId(slugId)
-                    .owner(AuthSessionModel.getUser().userId)
-                    .userProfile(profile)
-                    .socialProof(socialProof)
-                    .createdAt(Temporal.DateTime(Instant.now().toString()))
-                    .build()
 
-                (ModelMutation.create(event) as AppSyncGraphQLRequest).newBuilder()
+                (ModelMutation.create(eventRSVP(slugId, socialProof)) as AppSyncGraphQLRequest)
+                    .newBuilder()
                     .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
                     .build<EventRSVP>()
                     .also { GrowthDayAPI.mutate(it) }
@@ -159,7 +153,7 @@ class MeetupDetailsViewModel @Inject constructor(
                 rsvpState.update {
                     it.copy(
                         hasRSVP = true,
-                        meetupRSVPCount = it.meetupRSVPCount.plus(BUMP_RSVP_COUNT),
+                        meetupRSVPCount = it.meetupRSVPCount.plus(RSVP_COUNT),
                     )
                 }
 
@@ -169,6 +163,40 @@ class MeetupDetailsViewModel @Inject constructor(
             }
         }
     }
+
+    fun onCancelRSVP(slugId: String) {
+        viewModelScope.launch {
+            meetupSocialProof?.let { socialProof ->
+                meetupActionState.value = MeetupActionState.Loading
+
+                (ModelMutation.delete(eventRSVP(slugId, socialProof)) as AppSyncGraphQLRequest)
+                    .newBuilder()
+                    .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+                    .build<EventRSVP>()
+                    .also { GrowthDayAPI.mutate(it) }
+
+                rsvpState.update {
+                    it.copy(
+                        hasRSVP = false,
+                        meetupRSVPCount = it.meetupRSVPCount.minus(RSVP_COUNT),
+                    )
+                }
+
+                meetupActionState.value = MeetupActionState.Idle
+            } ?: run {
+                meetupActionState.value = MeetupActionState.Error
+            }
+        }
+    }
+
+    private suspend fun eventRSVP(slugId: String, socialProof: SocialProof): EventRSVP =
+        EventRSVP.builder()
+            .entityId(slugId)
+            .owner(AuthSessionModel.getUser().userId)
+            .userProfile(profile)
+            .socialProof(socialProof)
+            .createdAt(Temporal.DateTime(Instant.now().toString()))
+            .build()
 
     private fun onStartMeetup(slugId: String) {
         viewModelScope.launch {
@@ -203,6 +231,6 @@ class MeetupDetailsViewModel @Inject constructor(
     }
 
     companion object {
-        private const val BUMP_RSVP_COUNT = 1
+        private const val RSVP_COUNT = 1
     }
 }
