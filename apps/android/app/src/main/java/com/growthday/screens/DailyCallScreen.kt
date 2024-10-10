@@ -3,14 +3,20 @@ package com.growthday.screens
 import android.Manifest
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -21,8 +27,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -42,6 +50,8 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.InitializeCallClient
 import com.growthday.services.callClient
 import com.growthday.services.updateRemoteVideoSubscriptions
+import com.growthday.styles.Error400
+import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.DialogButton
@@ -49,7 +59,7 @@ import com.growthday.views.DialogComponent
 import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.DailyParticipantList
 import com.growthday.views.daily.DailyPermissionDialog
-import com.growthday.views.daily.DailyTopControls
+import com.growthday.views.daily.DailyPermissionDialog
 
 @Composable
 fun DailyCallScreen(
@@ -90,6 +100,33 @@ fun DailyCallScreen(
                         style = typography(textVariant = TextVariant.Heading5),
                         modifier = Modifier.padding(16.dp)
                     )
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Error400)
+                            .clickable(
+                                onClick = {
+                                    if (it.isHost) {
+                                        viewModel.toggleIsHostLeaving()
+                                    } else {
+                                        authNavController.navigateUp()
+                                    }
+                                }
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                            contentDescription = "exit button",
+                            modifier = Modifier.size(24.dp),
+                            tint = Neutral50
+                        )
+                    }
                 }
             }
         },
@@ -126,18 +163,23 @@ fun DailyCallScreen(
                     val data = state as DailyCallState.Data
                     val callState = data.participantsState
 
+                    var previousCamState by remember { mutableStateOf(data.settingsState.isCamOn) }
+                    var previousMicState by remember { mutableStateOf(data.settingsState.isMicOn) }
+
                     LaunchedEffect(data.participantsState.visibleParticipants) {
                         callClient?.let {
                             updateRemoteVideoSubscriptions(it, callState)
                         }
                     }
 
-                    LaunchedEffect(data.settingsState.isCamOn) {
+                    if (previousCamState != data.settingsState.isCamOn) {
                         callClient?.setInputsEnabled(camera = data.settingsState.isCamOn)
+                        previousCamState = data.settingsState.isCamOn
                     }
 
-                    LaunchedEffect(data.settingsState.isMicOn) {
+                    if (previousMicState != data.settingsState.isMicOn) {
                         callClient?.setInputsEnabled(microphone = data.settingsState.isMicOn)
+                        previousMicState = data.settingsState.isMicOn
                     }
 
                     DailyCallContent(
@@ -149,14 +191,7 @@ fun DailyCallScreen(
                         removeParticipant = viewModel::removeParticipant,
                         updateRemoteParticipant = viewModel::updateRemoteParticipant,
                         updateLocalParticipant = viewModel::updateLocalParticipant,
-                        updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
-                        leaveCall = {
-                            if (data.isHost) {
-                                viewModel.toggleIsHostLeaving()
-                            } else {
-                                authNavController.navigateUp()
-                            }
-                        }
+                        updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings
                     )
                 }
 
@@ -240,7 +275,6 @@ private fun DailyCallContent(
     updateRemoteParticipant: (Participant) -> Unit,
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
-    leaveCall: () -> Unit,
 ) {
     val context = LocalContext.current
     val permissionsState = rememberMultiplePermissionsState(
@@ -261,20 +295,7 @@ private fun DailyCallContent(
                     }
                 )
         ) {
-            Column {
-                DailyTopControls(
-                    modifier = Modifier.then(
-                        if (allParticipants.size > 2) {
-                            Modifier
-                        } else {
-                            Modifier.padding(start = 12.dp, bottom = 12.dp)
-                        }
-                    ),
-                    leaveCall = leaveCall
-                )
-
-                DailyParticipantList(allParticipants = allParticipants)
-            }
+            DailyParticipantList(allParticipants = allParticipants)
         }
 
         if (!isCallClientInitialized.value) {

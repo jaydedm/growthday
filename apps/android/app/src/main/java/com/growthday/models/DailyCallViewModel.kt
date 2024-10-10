@@ -1,22 +1,28 @@
 package com.growthday.models
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.daily.model.Participant
 import co.daily.settings.InputSettings
+import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
 import com.growthday.models.state.ParticipantsState
 import com.growthday.models.state.SettingsState
+import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.endMeetup
 import com.growthday.services.api.requests.getMeetup
+import com.growthday.services.api.requests.meetupSubscription
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -39,6 +45,7 @@ class DailyCallViewModel @Inject constructor(
         )
     )
     val endCallState = MutableStateFlow<EndCallState>(EndCallState.Initial.Idle)
+    private var subscriptionJob: Job? = null
 
     val state: StateFlow<DailyCallState> =
         combine(
@@ -71,11 +78,32 @@ class DailyCallViewModel @Inject constructor(
 
     fun initialize(slugId: String) {
         viewModelScope.launch {
-            getUserProfileUseCase.invoke().collect { userResponse ->
-                getMeetup(slugId)?.let { entityResponse ->
-                    userState.update { userResponse }
-                    meetupDetailsState.update { entityResponse }
+            subscribe(slugId)
+            loadData(slugId)
+        }
+    }
+
+    private fun subscribe(slugId: String) {
+        subscriptionJob?.cancel()
+
+        subscriptionJob = viewModelScope.launch {
+            GrowthDayAPI.subscribe(meetupSubscription(slugId))
+                ?.catch {
+                    Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
                 }
+                ?.collect { meetup ->
+                    if (meetup.data.liveState == EntityLiveState.ENDED) {
+                        endCallState.value = EndCallState.Success
+                    }
+                }
+        }
+    }
+
+    private suspend fun loadData(slugId: String) {
+        getUserProfileUseCase.invoke().collect { userResponse ->
+            getMeetup(slugId)?.let { entityResponse ->
+                userState.update { userResponse }
+                meetupDetailsState.update { entityResponse }
             }
         }
     }
@@ -160,5 +188,10 @@ class DailyCallViewModel @Inject constructor(
 
     fun reset() {
         endCallState.value = EndCallState.Initial.Idle
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        subscriptionJob?.cancel()
     }
 }

@@ -183,6 +183,14 @@ object CommentRequests {
     }
 }
 
+data class CommentSubscriptionInput(
+    val parentId: BeginsWithFilter,
+)
+
+data class BeginsWithFilter(
+    val beginsWith: String,
+)
+
 data class CreateCommentInput(
     val content: String,
     val parentId: String,
@@ -194,13 +202,7 @@ data class CreateCommentInput(
     val owner: String,
 )
 
-data class CommentSubscriptionInput(
-    val parentId: BeginsWithFilter,
-)
 
-data class BeginsWithFilter(
-    val beginsWith: String,
-)
 
 data class ModelCommentByTypeInput(
     val beginsWith: ParentIdHash,

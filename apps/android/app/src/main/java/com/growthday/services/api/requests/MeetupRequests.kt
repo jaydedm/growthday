@@ -3,9 +3,13 @@ package com.growthday.services.api.requests
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.aws.GsonVariablesSerializer
+import com.amplifyframework.api.aws.SelectionSet
+import com.amplifyframework.api.graphql.GraphQLRequest
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.api.graphql.model.ModelMutation
+import com.amplifyframework.api.graphql.model.ModelSubscription
 import com.amplifyframework.datastore.generated.model.EndMeetupResponse
+import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.SocialProof
@@ -128,7 +132,7 @@ data class EndResponse(
 )
 
 data class StartResponse(
-    val startMeetup: StartMeetupResponse
+    val startMeetup: StartMeetupResponse,
 )
 
 data class JoinResponse(
@@ -196,4 +200,28 @@ suspend fun createMeetupSocialProof(parentId: String): SocialProof? {
         .build<SocialProof>()
 
     return GrowthDayAPI.mutate(request)
+}
+
+fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Entity> {
+    val document = """
+        subscription UpdateMeetup(${'$'}filter: ModelSubscriptionEntityFilterInput) {
+            onUpdateEntity(filter: ${'$'}filter) {
+                liveState
+            }
+        }
+    """.trimIndent()
+
+    val filterInput = mapOf(
+        "slugId" to mapOf("beginsWith" to slugId)
+    )
+
+    val variables = mapOf("filter" to filterInput)
+
+    val responseType = object : TypeToken<Entity>() {}.type
+    return SimpleGraphQLRequest(
+        document,
+        variables,
+        responseType,
+        GsonVariablesSerializer()
+    )
 }

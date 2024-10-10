@@ -1,5 +1,6 @@
 package com.growthday.models
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import aws.smithy.kotlin.runtime.time.Instant
@@ -8,6 +9,7 @@ import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.amplifyframework.datastore.generated.model.EventRSVP
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
@@ -22,12 +24,15 @@ import com.growthday.services.api.requests.getEventRSVP
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.listUserProfile
+import com.growthday.services.api.requests.meetupSubscription
 import com.growthday.services.api.requests.startMeetup
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -46,6 +51,8 @@ class MeetupDetailsViewModel @Inject constructor(
     val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
     var profile: UserProfile? = null
     private var meetupSocialProof: SocialProof? = null
+    private val liveState = MutableStateFlow<EntityLiveState?>(null)
+    private var subscriptionJob: Job? = null
 
     val state: StateFlow<MeetupDetailsState> =
         combine(
@@ -53,7 +60,8 @@ class MeetupDetailsViewModel @Inject constructor(
             userResponse,
             hostResponse,
             rsvpState,
-        ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent ->
+            liveState
+        ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent, liveStateEvent ->
             when (currentUserEvent) {
                 is Response.Success -> {
                     profile = currentUserEvent.data
@@ -64,7 +72,7 @@ class MeetupDetailsViewModel @Inject constructor(
                         meetupStartTime = meetupEvent?.startTime,
                         meetupCover = meetupEvent?.images?.firstOrNull(),
                         meetupShareUrl = meetupEvent?.getShareUrl(),
-                        meetupLiveState = meetupEvent?.liveState,
+                        meetupLiveState = liveStateEvent ?: meetupEvent?.liveState,
                         isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
                         hostName = hostEvent?.displayName.orEmpty(),
                         hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty(),
@@ -86,15 +94,34 @@ class MeetupDetailsViewModel @Inject constructor(
 
     fun initialize(slugId: String) {
         viewModelScope.launch {
-            getMeetup(slugId)?.let { response ->
-                meetupDetailsState.update { response }
-                listUserProfile(response.authorPublicProfileId)?.let {
-                    hostResponse.value = it.items.firstOrNull()
+            subscribe(slugId)
+            loadData(slugId)
+        }
+    }
+
+    private fun subscribe(slugId: String) {
+        subscriptionJob?.cancel()
+
+        subscriptionJob = viewModelScope.launch {
+            GrowthDayAPI.subscribe(meetupSubscription(slugId))
+                ?.catch {
+                    Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
                 }
-                loadRsvpsEvents(slugId)
-                getUserProfileUseCase.invoke().collect {
-                    userResponse.value = it
+                ?.collect { meetup ->
+                    liveState.value = meetup.data.liveState
                 }
+        }
+    }
+
+    private suspend fun MeetupDetailsViewModel.loadData(slugId: String) {
+        getMeetup(slugId)?.let { response ->
+            meetupDetailsState.update { response }
+            listUserProfile(response.authorPublicProfileId)?.let {
+                hostResponse.value = it.items.firstOrNull()
+            }
+            loadRsvpsEvents(slugId)
+            getUserProfileUseCase.invoke().collect {
+                userResponse.value = it
             }
         }
     }
@@ -228,6 +255,11 @@ class MeetupDetailsViewModel @Inject constructor(
 
     fun reset() {
         meetupActionState.value = MeetupActionState.Idle
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        subscriptionJob?.cancel()
     }
 
     companion object {
