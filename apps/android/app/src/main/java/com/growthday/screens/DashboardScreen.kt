@@ -1,25 +1,37 @@
 package com.growthday.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,19 +45,28 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.growthday.R
 import com.growthday.extensions.ActionContext
+import com.growthday.extensions.TimeOfDay
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
+import com.growthday.extensions.timeOfDay
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.DailyFireState
+import com.growthday.models.state.DashboardState
+import com.growthday.models.state.FeaturedVideoState
+import com.growthday.models.state.ProfileState
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
+import com.growthday.navigation.handleNavigation
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -57,29 +78,165 @@ import com.growthday.styles.Neutral50_Dark
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.CastButton
+import com.growthday.views.SkeletonView
 import com.growthday.views.player.DailyFirePlayer
 import kotlinx.coroutines.launch
+import java.time.LocalTime
 
 @Composable
-fun DashboardScreen() {
-    val dashboardModel: DashboardScreenModel = viewModel()
-    val dailyFire by dashboardModel.dailyFire.observeAsState(null)
-    val featuredVideo by dashboardModel.featuredVideo.observeAsState(null)
+fun DashboardScreen(
+    viewModel: DashboardScreenModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsState()
+    val dailyFireState = (state as? DashboardState.Data)?.dailyFireState
+    val featuredVideoState = (state as? DashboardState.Data)?.featuredVideoState
+    val profileState = (state as? DashboardState.Data)?.profileState
+    val scrollState = rememberScrollState()
+
+    val topBarAlpha =
+        if (scrollState.maxValue == 0) 0f else
+            (scrollState.value.toFloat() / scrollState.maxValue.toFloat())
+
+    val backgroundImageAlpha =
+        if (scrollState.maxValue == 0) 1f else
+            ((scrollState.maxValue.toFloat() - scrollState.value.toFloat()) / scrollState.maxValue.toFloat())
+
+
+    Box {
+        BackgroundImage(backgroundImageAlpha)
+        Column {
+            StatusBarBackground(topBarAlpha)
+            Scaffold(
+                containerColor = Color.Transparent,
+                modifier = Modifier.fillMaxSize(),
+                topBar = { TopBar(topBarAlpha) }
+            ) { innerPadding ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .padding(innerPadding)
+                        .verticalScroll(scrollState)
+                ) {
+                    Spacer(Modifier.padding(12.dp))
+                    when (dailyFireState) {
+                        is DailyFireState.Data -> {
+                            DailyFirePlayer(dailyFire = dailyFireState.dailyFire)
+                        }
+
+                        is DailyFireState.Loading -> {
+                            SkeletonView(
+                                color = Color.Gray.copy(alpha = 0.4f),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(200.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                            )
+                        }
+
+                        else -> {}
+                    }
+
+                    Spacer(Modifier.padding(12.dp))
+                    when (featuredVideoState) {
+                        is FeaturedVideoState.Data -> {
+                            FeaturedVideoCard(featuredVideoState.featuredVideo)
+                        }
+
+                        is FeaturedVideoState.Loading -> {
+                            SkeletonView(
+                                color = Color.Gray.copy(alpha = 0.4f),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(115.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                            )
+                        }
+
+                        else -> {}
+                    }
+                }
+            }
+        }
+
+    }
+}
+
+
+@Composable
+private fun BackgroundImage(alpha: Float) {
+    Image(
+        painter = painterResource(id = R.drawable.dashboard_background),
+        contentScale = ContentScale.FillBounds,
+        contentDescription = null,
+        alpha = alpha,
+        modifier = Modifier
+            .fillMaxWidth()
+    )
+}
+
+/**
+ * Instead of changing the actual status bar color, we apply the color change to this composable.
+ * It uses the status bar insets provided by ScaffoldDefaults, so it has the same height as the system status bar
+ * */
+@Composable
+private fun StatusBarBackground(alpha: Float) {
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .testTag(Identifiers.Screens.Dashboard.title),
-        contentAlignment = Alignment.Center
+            .background(
+                MaterialTheme.colorScheme.background.copy(
+                    alpha = alpha
+                )
+            )
+            .fillMaxWidth()
+            .height(
+                ScaffoldDefaults.contentWindowInsets
+                    .asPaddingValues()
+                    .calculateTopPadding()
+            )
+    )
+}
+
+@Composable
+private fun TopBar(alpha: Float) {
+    val navController = LocalAuthNavController.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                MaterialTheme.colorScheme.background.copy(
+                    alpha = alpha
+                )
+            )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier.padding(start = 10.dp)
         ) {
-            dailyFire?.let { DailyFirePlayer(dailyFire = it) }
-            Spacer(Modifier.padding(12.dp))
-            featuredVideo?.let { FeaturedVideoCard(featuredVideo = it) }
+            Image(
+                painter = painterResource(id = R.drawable.gd_logo),
+                contentDescription = null,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+            Greeting()
+        }
+
+        Row {
+            IconButton(onClick = {
+                navController.handleNavigation(Screen.BrendonAIWebView.route)
+            }) {
+                Image(
+                    painter = painterResource(R.drawable.brendon_ai),
+                    contentDescription = "BrendonAI",
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            CastButton()
         }
     }
 }
@@ -147,8 +304,7 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
                     scope.launch {
                         featuredVideo.act(
                             ActionContext(
-                                playerModel = playerModel,
-                                appContext = context
+                                playerModel = playerModel, appContext = context
                             )
                         )
                     }
@@ -191,6 +347,40 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun Greeting(viewModel: DashboardScreenModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsState()
+    val timeOfDay = LocalTime.now().timeOfDay()
+    val profileState = (state as? DashboardState.Data)?.profileState
+    
+    when (profileState) {
+        is ProfileState.Initial.Loading -> {
+            SkeletonView(
+                color = Color.Gray.copy(alpha = 0.4f),
+                modifier = Modifier
+                    .width(150.dp)
+                    .height(20.dp)
+            )
+        }
+
+        else -> {
+            val displayName = if (
+                profileState is ProfileState.Data &&
+                profileState.profile != null &&
+                profileState.profile.displayName.isNotEmpty()
+            ) profileState.profile.displayName else "Striver"
+
+            val greeting = when (timeOfDay) {
+                TimeOfDay.MORNING -> "${stringResource(R.string.good_morning)}, $displayName!"
+                TimeOfDay.AFTERNOON -> "${stringResource(R.string.good_afternoon)}, $displayName!"
+                else -> "${stringResource(R.string.good_evening)}, $displayName!"
+            }
+
+            Text(text = greeting)
         }
     }
 }

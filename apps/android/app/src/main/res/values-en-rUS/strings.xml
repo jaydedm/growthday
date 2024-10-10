@@ -356,6 +356,9 @@
   <string name="end_call_message">You’ll end the meetup for everyone.</string>
   <string name="leave_quietly">Leave Quietly</string>
   <string name="end_meetup">End Meetup</string>
+  <string name="good_morning">Good Morning</string>
+  <string name="good_afternoon">Good Afternoon</string>
+  <string name="good_evening">Good Evening</string>
   <plurals name="starts_in_weeks">
     <item quantity="one">Meetup starts in %d week</item>
     <item quantity="other">Meetup starts in %d weeks</item>

@@ -1,36 +1,90 @@
 package com.growthday.models
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.services.api.queries.listEntitiesByType
+import com.growthday.domain.usecase.GetDailyFireUseCase
+import com.growthday.domain.usecase.GetFeaturedVideoUseCase
+import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.models.state.DailyFireState
+import com.growthday.models.state.DashboardState
+import com.growthday.models.state.FeaturedVideoState
+import com.growthday.models.state.ProfileState
+import com.growthday.services.api.response.Response
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class DashboardScreenModel : ViewModel() {
-    val dailyFire = MutableLiveData<Entity?>(null)
-    val featuredVideo = MutableLiveData<Entity?>(null)
+@HiltViewModel
+class DashboardScreenModel @Inject constructor(
+    private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val getDailyFireUseCase: GetDailyFireUseCase,
+    private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
+) : ViewModel() {
+
+    private val profileState = MutableStateFlow<ProfileState>(ProfileState.Initial.Loading)
+    private val dailyFireState = MutableStateFlow<DailyFireState>(DailyFireState.Loading)
+    private val featuredVideoState =
+        MutableStateFlow<FeaturedVideoState>(FeaturedVideoState.Loading)
+
+    val state: StateFlow<DashboardState> = combine(
+        profileState,
+        dailyFireState,
+        featuredVideoState
+    ) { profile, dailyFire, featuredVideo ->
+        DashboardState.Data(
+            profileState = profile,
+            dailyFireState = dailyFire,
+            featuredVideoState = featuredVideo
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        DashboardState.Data(
+            profileState = ProfileState.Initial.Loading,
+            dailyFireState = DailyFireState.Loading,
+            featuredVideoState = FeaturedVideoState.Loading
+        )
+    )
 
     init {
         viewModelScope.launch {
-            val dailyFires = listEntitiesByType(EntityType.DAILYFIRE, 5)
-            val count = dailyFires?.items?.count()
+            fetchUserProfile()
+            fetchDailyFire()
+            fetchFeaturedVideo()
+        }
+    }
 
-            if (count != null && count > 0) {
-                dailyFires.items.first().let {
-                    dailyFire.postValue(it)
-                }
+    private suspend fun fetchUserProfile() {
+        getUserProfileUseCase.invoke().collect { response ->
+            profileState.value = when (response) {
+                is Response.Loading -> ProfileState.Initial.Loading
+                is Response.Success -> ProfileState.Data(profile = response.data)
+                is Response.Error -> ProfileState.Initial.Error
             }
         }
-        viewModelScope.launch {
-            val featuredVideos = listEntitiesByType(EntityType.FEATURED_VIDEO, 5)
-            val count = featuredVideos?.items?.count()
+    }
 
-            if (count != null && count > 0) {
-                featuredVideos.items.first().let {
-                    featuredVideo.postValue(it)
-                }
+    private suspend fun fetchDailyFire() {
+        getDailyFireUseCase.invoke().collect { response ->
+            dailyFireState.value = when (response) {
+                is Response.Loading -> DailyFireState.Loading
+                is Response.Success -> DailyFireState.Data(response.data)
+                is Response.Error -> DailyFireState.Error
+            }
+        }
+    }
+
+    private suspend fun fetchFeaturedVideo() {
+        getFeaturedVideoUseCase.invoke().collect { response ->
+            featuredVideoState.value = when (response) {
+                is Response.Loading -> FeaturedVideoState.Loading
+                is Response.Success -> FeaturedVideoState.Data(response.data)
+                is Response.Error -> FeaturedVideoState.Error
             }
         }
     }

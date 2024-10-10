@@ -1,0 +1,13 @@
+package com.growthday.domain.usecase
+
+import com.amplifyframework.datastore.generated.model.Entity
+import com.growthday.domain.repository.DashboardRepository
+import com.growthday.services.api.response.Response
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
+
+class GetDailyFireUseCase @Inject constructor(
+    private val dashboardRepository: DashboardRepository
+) {
+    suspend fun invoke(): Flow<Response<Entity>> = dashboardRepository.getDailyFire()
+}

@@ -358,6 +358,9 @@
   <string name="end_call_message">Vai terminar o meetup para todos.</string>
   <string name="leave_quietly">Sair discretamente</string>
   <string name="end_meetup">Terminar Meetup</string>
+  <string name="good_morning">Bom Dia</string>
+  <string name="good_afternoon">Boa Tarde</string>
+  <string name="good_evening">Boa Noite</string>
   <plurals name="starts_in_weeks">
     <item quantity="one">O encontro começa em %d semana</item>
     <item quantity="other">O encontro começa em %d semanas</item>

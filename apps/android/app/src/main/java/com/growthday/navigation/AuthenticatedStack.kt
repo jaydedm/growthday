@@ -114,6 +114,7 @@ fun AuthenticatedStack() {
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
+        Screen.Dashboard.route,
         "${Screen.PublicProfile.route}/{owner}",
         Screen.ViewAllChallenges.route,
         Screen.Community.route,
@@ -133,6 +134,7 @@ fun AuthenticatedStack() {
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
+        Screen.Dashboard.route,
         "${Screen.PublicProfile.route}/{owner}",
         "${Screen.MeetupDetails.route}/{slugId}"
     )
