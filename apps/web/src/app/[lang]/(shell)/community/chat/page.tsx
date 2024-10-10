@@ -142,9 +142,9 @@ export default function ChatPage({
                 marginBottom: '2rem',
               }}>
                 {/* TODO When ultra and CHPC entitlemens are setup just pass valye to parent id and chat will work*/}
-                <EntityComments
+                {/* <EntityComments
                   parentId={TabsEntityId[TabsEnum.General]}
-                />
+                /> */}
               </Card>
             </TabPanel>
             <TabPanel value={TabsEnum.CHPC}>

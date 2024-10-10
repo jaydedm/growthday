@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
@@ -191,7 +191,11 @@ export function ChecklistList({
       const validEndRange = checklistItem.endDate ? dayjs.tz(selectedDate).isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day') : true;
       const isOnCreatedDate = checklistItem.date === selectedDate;
       return !isSoftDeleted && !existingRenderedItem && validStartRange && validEndRange && !isOnCreatedDate;
-    }), [dailyRecurringChecklistItems])
+    }), [
+      dailyRecurringChecklistItems,
+      checklist?.items,
+      selectedDate
+    ])
 
   // handle editing a new recurring checklist item from a previous date
   const handleEditNewRecurringItem = async (
@@ -322,7 +326,7 @@ export function ChecklistList({
 
   // adjust the number of new checklist item placeholders according to
   // the minumum minus the existing number of checklist item rows
-  const adjustNewItemCount = () => {
+  const adjustNewItemCount = useCallback(() => {
     let newItemsNeeded = newChecklistItemCountMin;
     if (checklist) {
       const deletedItemsLength = checklist.items.filter(item => !item.deleted).length;
@@ -334,7 +338,13 @@ export function ChecklistList({
       newItemsNeeded = 0;
     }
     setNewChecklistItemCount(newItemsNeeded);
-  }
+  }, [
+    newChecklistItemCountMin,
+    checklist,
+    dailyRecurringChecklistItems,
+    newRecurringChecklistItemData,
+    setNewChecklistItemCount
+  ]);
 
   const recurringChecklistItems = recurringChecklistItemData.map((checklistItem) => {
     return (
@@ -380,6 +390,7 @@ export function ChecklistList({
   useEffect(() => {
     adjustNewItemCount();
   }, [
+    adjustNewItemCount,
     selectedDate,
     checklist,
     newRecurringChecklistItemData,
