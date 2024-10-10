@@ -4,8 +4,6 @@ import { Backend } from '../backend';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
 import {
-  createMeetupHandler,
-  endMeetupHandler,
   joinMeetupHandler,
   startMeetupHandler
 } from '../functions/mutations/meetups/resource';
@@ -38,6 +36,7 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
+import { meetupSchema } from './schema/meetup';
 
 const schema = a
   .schema({
@@ -61,7 +60,8 @@ const schema = a
     ...referralSchema,
     ...paymentSchema,
     ...leaderboardSchema,
-    ...productSchema
+    ...productSchema,
+    ...meetupSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
@@ -69,10 +69,8 @@ const schema = a
     allow.resource(getRecommendationsHandler),
     allow.resource(addMessageHandler),
     // Meetup mutations which need appsync access
-    allow.resource(createMeetupHandler),
     allow.resource(startMeetupHandler),
     allow.resource(joinMeetupHandler),
-    allow.resource(endMeetupHandler),
     allow.resource(getCommunityFeedHandler),
     allow.resource(hasNewFeedItems)
   ]);

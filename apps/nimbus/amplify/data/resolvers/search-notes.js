@@ -1,8 +1,15 @@
 import { util } from '@aws-appsync/utils';
 
 function getSearchParams(ctx) {
-  const { query, size, sortDirections, from, sortFields, entityType } =
-    ctx.arguments || {};
+  const {
+    query,
+    size,
+    sortDirections,
+    from,
+    sortFields,
+    entityType,
+    parentType
+  } = ctx.arguments || {};
 
   /**
    * Constructs the OpenSearch query for general search.
@@ -40,6 +47,9 @@ function getSearchParams(ctx) {
     });
     if (entityType) {
       filter.push({ terms: { entityType } });
+    }
+    if (parentType) {
+      filter.push({ terms: { parentType } });
     }
     return filter;
   };

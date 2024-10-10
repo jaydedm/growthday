@@ -1,7 +1,5 @@
 import { a } from '@aws-amplify/backend';
 import {
-  createMeetupHandler,
-  endMeetupHandler,
   joinMeetupHandler,
   startMeetupHandler
 } from '../../functions/mutations/meetups/resource';
@@ -22,8 +20,7 @@ export const entitySchema = {
     'CHALLENGE_TASK_ITEM',
     'CHALLENGE_TASK_JOURNAL',
     'CHALLENGE_TASK_SHARE',
-    'GROWTH_REC',
-    'MEETUP'
+    'GROWTH_REC'
   ]),
   EntityImageType: a.enum([
     'BACKGROUND',
@@ -258,26 +255,6 @@ export const entitySchema = {
     .handler(a.handler.function(getRecommendationsHandler))
     .authorization((allow) => [allow.authenticated()]),
 
-  CreateMeetupResponse: a.customType({
-    slugId: a.string()
-  }),
-  createMeetup: a
-    .mutation()
-    .arguments({
-      title: a.string().required(),
-      description: a.string(),
-      startTime: a.datetime().required(),
-      duration: a.float().required(),
-      authorPublicProfileId: a.string().required(),
-      visibility: a.enum(['PUBLIC', 'PRIVATE']),
-      // Cannot have custom types in mutation arguments
-      thumbnailUrl: a.string(),
-      thumbnailHeight: a.integer(),
-      thumbnailWidth: a.integer()
-    })
-    .returns(a.ref('CreateMeetupResponse'))
-    .handler(a.handler.function(createMeetupHandler))
-    .authorization((allow) => [allow.authenticated()]),
   StartMeetupResponse: a.customType({
     token: a.string(),
     url: a.string()
@@ -301,16 +278,5 @@ export const entitySchema = {
     })
     .returns(a.ref('JoinMeetupResponse'))
     .handler(a.handler.function(joinMeetupHandler))
-    .authorization((allow) => allow.authenticated()),
-  EndMeetupResponse: a.customType({
-    liveState: a.ref('EntityLiveState')
-  }),
-  endMeetup: a
-    .mutation()
-    .arguments({
-      slugId: a.string().required()
-    })
-    .returns(a.ref('EndMeetupResponse'))
-    .handler(a.handler.function(endMeetupHandler))
     .authorization((allow) => allow.authenticated())
 };

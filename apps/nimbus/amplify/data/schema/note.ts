@@ -6,8 +6,10 @@ export const noteSchema = {
       content: a.string().required(),
       pinned: a.boolean().required().default(false),
       entityPosition: a.integer(),
-      entityType: a.ref('EntityType').required(),
+      parentType: a.enum(['ENTITY', 'MEETUP']),
+      parentId: a.id(),
       entityId: a.id().required(),
+      entityType: a.ref('EntityType'),
       createdAt: a.datetime().required(),
       owner: a
         .string()
@@ -26,7 +28,12 @@ export const noteSchema = {
         .name('byEntityId')
         .queryField('listNotesByEntityId'),
 
-      index('entityId').sortKeys(['entityPosition'])
+      index('parentId')
+        .sortKeys(['createdAt'])
+        .name('byParentId')
+        .queryField('listNotesByParentId'),
+
+      index('parentId').sortKeys(['entityPosition'])
     ])
     .authorization((allow) => [allow.owner()]),
   searchNotes: a
@@ -34,6 +41,7 @@ export const noteSchema = {
     .arguments({
       query: a.string(),
       entityType: a.string().array(),
+      parentType: a.string().array(),
       fields: a.string().array(),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),

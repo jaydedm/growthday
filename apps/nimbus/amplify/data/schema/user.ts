@@ -78,16 +78,8 @@ export const userSchema = {
     ]),
   EventRSVP: a
     .model({
-      entityId: a
-        .id()
-        .required()
-        .authorization((allow) => [
-          allow.authenticated().to(['read']),
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.group('content'),
-          allow.owner()
-        ]),
+      parentId: a.id().required(),
+      parentType: a.enum(['EVENT', 'MEETUP']),
       owner: a
         .string()
         .required()
@@ -111,23 +103,11 @@ export const userSchema = {
           allow.owner()
         ]),
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
-      /* Has the same value as owner, must be separate since fields
-         used in belongsTo relationships can't be used in identifiers */
-      socialProofId: a
-        .id()
-        .required()
-        .authorization((allow) => [
-          allow.authenticated().to(['read']),
-          allow.guest().to(['read']),
-          allow.publicApiKey().to(['read']),
-          allow.group('content'),
-          allow.owner()
-        ]),
-      socialProof: a.belongsTo('SocialProof', 'socialProofId'),
+      socialProof: a.belongsTo('SocialProof', 'parentId'),
       createdAt: a.datetime()
     })
-    .identifier(['owner', 'entityId'])
-    .secondaryIndexes((index) => [index('entityId').sortKeys(['createdAt'])])
+    .identifier(['owner', 'parentId'])
+    .secondaryIndexes((index) => [index('parentId').sortKeys(['createdAt'])])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.guest().to(['read']),
@@ -166,7 +146,8 @@ export const userSchema = {
       messages: a.hasMany('Message', 'owner'),
       activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
       rsvps: a.hasMany('EventRSVP', 'userProfileId'),
-      leaderboards: a.hasMany('Leaderboard', 'userProfileId')
+      leaderboards: a.hasMany('Leaderboard', 'userProfileId'),
+      meetups: a.hasMany('Meetup', 'owner')
     })
     .identifier(['owner'])
     .authorization((allow) => [

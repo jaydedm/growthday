@@ -23,8 +23,10 @@ export const searchableTableMappings: Record<
     content: { type: 'text' },
     pinned: { type: 'boolean' },
     entityType: { type: 'keyword' },
+    parentType: { type: 'keyword' },
     owner: { type: 'keyword' },
-    entityId: { type: 'keyword' }
+    entityId: { type: 'keyword' },
+    parentId: { type: 'keyword' }
   },
   Journal: {
     responses: { type: 'text' },

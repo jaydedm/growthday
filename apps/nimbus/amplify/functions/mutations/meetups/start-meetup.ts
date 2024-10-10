@@ -5,7 +5,7 @@ import { createDailyRoom, createHostToken } from './utils/daily';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import utc from 'dayjs/plugin/utc';
-import { createAsset, updateMeetup } from './graphql/graphql-mutations';
+import { updateMeetup } from './graphql/graphql-mutations';
 import { assertAuthValidation } from '../../utils/validations';
 import { getMeetup, getUserProfile } from './graphql/graphql-queries';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
@@ -21,7 +21,7 @@ const logger = new Logger({
 
 /**
  * Handles the start of a meetup. Currently can only be called by host
- * Validates the current user as host by checking their public profile ID against the entity author
+ * Validates the current user as host by checking ownership of the meetup
  * Then creates a Daily.co room and creates a corresponding asset
  * Finally updates the meetup state to LIVE
  *
@@ -59,35 +59,23 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
       throw new Error(`No meetup found with slugId: ${slugId}`);
     }
 
-    if (meetup.authorPublicProfileId !== userProfile.publicProfileId) {
+    if (meetup.owner !== user) {
       throw new Error(`Current user is not the owner of meetup`);
     }
 
-    const existingRoom = meetup.assets.items.find(
-      (asset) => asset.assetType === 'LIVE_ROOM_URL'
+    logger.debug(`Creating Daily room for meetup`);
+    const room = await createDailyRoom(
+      {
+        slugId,
+        startTimestamp: dayjs.utc(meetup.startTime).valueOf(),
+        durationMs: dayjs
+          .duration({ minutes: meetup.duration || 0 })
+          .asMilliseconds()
+      },
+      logger
     );
 
-    // Handle existing room - if start was called before but failed after creating Daily room
-    let roomUrl = '';
-    if (!!existingRoom) {
-      logger.debug(`Found an existing Daily room for the meetup`);
-
-      roomUrl = existingRoom.locator;
-    } else {
-      logger.debug(`Creating Daily room for meetup`);
-      const room = await createDailyRoom(
-        {
-          slugId,
-          startTimestamp: dayjs.utc(meetup.startTime).valueOf(),
-          durationMs: dayjs
-            .duration({ minutes: meetup.duration || 0 })
-            .asMilliseconds()
-        },
-        logger
-      );
-
-      roomUrl = room.roomUrl;
-    }
+    const roomUrl = room.roomUrl;
 
     logger.debug(`Creating host token for meetup`);
     const hostTokenData = await createHostToken(
@@ -95,17 +83,11 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
       logger
     );
 
-    logger.debug(`Creating asset with live room URL`);
-    await createAsset({
-      entityId: slugId,
-      assetType: 'LIVE_ROOM_URL',
-      locator: roomUrl
-    });
-
-    logger.debug(`Setting liveState of meetup to LIVE`);
+    logger.debug(`Setting liveState of meetup to LIVE along with the room URL`);
     await updateMeetup({
       slugId,
-      liveState: 'LIVE'
+      liveState: 'LIVE',
+      roomUrl
     });
 
     logger.info(`Meetup started successfully`);

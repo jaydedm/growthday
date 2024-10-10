@@ -49,7 +49,7 @@ export const handler: Schema['joinMeetup']['functionHandler'] = async (
       throw new Error(`No meetup found with slugId: ${slugId}`);
     }
 
-    if (meetup.authorPublicProfileId !== userProfile.publicProfileId) {
+    if (meetup.owner !== user) {
       logger.info(`Generating participant token`);
       return {
         token: (

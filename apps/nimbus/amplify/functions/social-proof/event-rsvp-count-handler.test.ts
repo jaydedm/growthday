@@ -51,7 +51,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-1' }
+              parentId: { S: 'entity-id-1' }
             },
             SequenceNumber: '1'
           }
@@ -96,7 +96,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-2' }
+              parentId: { S: 'entity-id-2' }
             },
             SequenceNumber: '2'
           }
@@ -159,7 +159,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
           eventName: 'REMOVE',
           dynamodb: {
             OldImage: {
-              entityId: { S: 'entity-id-4' }
+              parentId: { S: 'entity-id-4' }
             },
             SequenceNumber: '4'
           }
@@ -173,7 +173,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-4',
+              parentId: 'entity-id-4',
               rsvpCount: 2,
               likesCount: 0,
               commentsCount: 0,
@@ -222,7 +222,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
           eventName: 'INSERT',
           dynamodb: {
             NewImage: {
-              entityId: { S: 'entity-id-3' }
+              parentId: { S: 'entity-id-3' }
             },
             SequenceNumber: '3'
           }

@@ -4,45 +4,32 @@ import { appsyncClient } from '../../../utils/appsync-client';
 import { AppsyncQuery } from '../../../types/graphql-types';
 
 /**
- * Array of entity fields to be selected in the GraphQL query. Has fields required for
- * meetups related functionalities. Validating meetups host requires the public profile ID
- * Other fields are needed to created the Daily.co room. Reusable constant to create typings
- * of the fetched response
+ * Array of meetup fields to be selected in the GraphQL query. These fields are needed to created the Daily.co room.
+ * Reusable constant to create typings of the fetched response
  */
-const entitySelectionSet = [
-  'authorPublicProfileId',
+const meetupSelectionSet = [
   'slugId',
   'startTime',
-  'duration'
+  'duration',
+  'roomUrl',
+  'owner'
 ] as const;
-const entityAssetSelectionSet = ['assetType', 'locator'] as const;
 
 type MeetupSelectedSet = SelectionSet<
-  Schema['Entity']['type'],
-  typeof entitySelectionSet
-> & {
-  assets: {
-    items: Array<
-      SelectionSet<Schema['Asset']['type'], typeof entityAssetSelectionSet>
-    >;
-  };
-};
+  Schema['Meetup']['type'],
+  typeof meetupSelectionSet
+>;
 
 export const getMeetupQuery = /* GraphQL */ `
   query GetMeetup($slugId: ID!) {
-    getEntity(slugId: $slugId) {
-      ${entitySelectionSet.join('\n')}
-      assets{
-        items{
-          ${entityAssetSelectionSet.join('\n')}
-        }
-      }
+    getMeetup(slugId: $slugId) {
+      ${meetupSelectionSet.join('\n')}
     }
   }
 ` as AppsyncQuery<
   { slugId: string },
   {
-    getEntity: MeetupSelectedSet;
+    getMeetup: MeetupSelectedSet;
   }
 >;
 
@@ -64,7 +51,7 @@ export async function getMeetup(slugId: string) {
     throw entityResponse.errors;
   }
 
-  return entityResponse.data?.getEntity ?? null;
+  return entityResponse.data?.getMeetup ?? null;
 }
 
 /**
