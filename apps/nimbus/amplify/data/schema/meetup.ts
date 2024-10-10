@@ -29,5 +29,4 @@ export const meetupSchema = {
       allow.group('content'),
       allow.owner()
     ])
-    .disableOperations(['create'])
 };
