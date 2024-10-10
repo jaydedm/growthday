@@ -4,9 +4,9 @@ struct MeetupCTA: View {
     @State private var isNotesModalPresented: Bool = false
     @Environment(MeetupViewModel.self) var viewModel
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     @State private var isDailyCallScreenPresented: Bool = false
-    
+
     var body: some View {
         HStack {
             if let meetup = viewModel.meetup {
@@ -40,8 +40,8 @@ struct MeetupCTA: View {
                         }.buttonStyle(.primary)
                     }
                 }
-                
-                
+
+
                 if let url = viewModel.dailyRoomUrl, let token = viewModel.dailyJoinToken{
                     let entity = Entity(slugId: meetup.slugId,
                                         entityType: meetup.entityType,
@@ -50,25 +50,26 @@ struct MeetupCTA: View {
                                         liveState: meetup.liveState,
                                         visibility: meetup.visibility,
                                         authorPublicProfileId: meetup.authorPublicProfileId)
-                    
+
                     NavigationLink(destination: DailyCallScreen(
                         entity: entity,
                         url: url,
                         token: token,
                         duration: (meetup.duration ?? 0) * 60,
                         isHost: viewModel.isHost ?? false,
+                        shareUrl: meetup.shareUrl,
                         onleave: { endCall in
                             Task{
                                 await viewModel.onLeave(endCall: endCall)
                             }
                         }), isActive: $isDailyCallScreenPresented  ){EmptyView()}
                 }
-                
+
             }
         }
     }
-    
-    
+
+
     private func actionButton(title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: {
             Task { action() }
@@ -76,5 +77,5 @@ struct MeetupCTA: View {
         .buttonStyle(.primary, isDisabled:  viewModel.rsvpLoading)
         .disabled( viewModel.rsvpLoading)
     }
-    
+
 }

@@ -9,9 +9,17 @@ struct MeetupGuidelinesView: View {
             Button(action: {
                 isGuidelinesModelPresented = true
             }){
-                Text("Community Guidelines")
+                HStack {
+                    Image(systemName: "book.fill")
+                    Text("Community Guidelines")
+                }
+                .frame(maxWidth: .infinity)
+                .typography(.button)
+                .foregroundStyle(.textPrimary)
+                .padding()
+                .background(.neutral50)
+                .cornerRadius(10)
             }
-            .padding()
             .sheet(isPresented: $isGuidelinesModelPresented){
                 ScrollView(showsIndicators: false){
                     RichTextReaderView(.constant(MeetupGuidelinesContent))

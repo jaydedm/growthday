@@ -428,6 +428,7 @@
 		7C4CBF4C2CB00D58008D0F00 /* DailyCallMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3C2CB00D58008D0F00 /* DailyCallMicrophone.swift */; };
 		7C4CBF4D2CB00D58008D0F00 /* DailyCallMuteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3D2CB00D58008D0F00 /* DailyCallMuteState.swift */; };
 		7C4CBF4F2CB00D58008D0F00 /* DailyCallManageable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */; };
+		7C6566BD2CB686AF00F55025 /* DailyCallOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -997,6 +998,7 @@
 		7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallClientState.swift; sourceTree = "<group>"; };
 		7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallManager.swift; sourceTree = "<group>"; };
 		7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallViewModel.swift; sourceTree = "<group>"; };
+		7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallOptions.swift; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -2028,6 +2030,7 @@
 		7C4CBF352CB00C13008D0F00 /* Call */ = {
 			isa = PBXGroup;
 			children = (
+				7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */,
 				7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */,
 				7CDE98502CB3BCED00221F6A /* DailyInCallBottomBar.swift */,
 				7CDE98512CB3BCED00221F6A /* DailyInCallHeader.swift */,
@@ -2793,6 +2796,7 @@
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				5249C3222C7781EF00CCE436 /* GrowthCoinTransactionSource.swift in Sources */,
+				7C6566BD2CB686AF00F55025 /* DailyCallOptions.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */,
 				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,

@@ -15,10 +15,11 @@ final class DailyCallViewModel {
     private(set) var token: String
     private(set) var duration: Int
     private(set) var isHost: Bool
+    private(set) var shareUrl: String?
 
     private(set) var isJoining: Bool = false
 
-    init(manager: DailyCallManageable, entity: Entity? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false) {
+    init(manager: DailyCallManageable, entity: Entity? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false, shareUrl: String? = nil) {
         self.manager = manager
         self.isInCall = [.joining, .joined].contains(manager.callState)
         self.participantsCount = manager.participants.count
@@ -30,6 +31,7 @@ final class DailyCallViewModel {
         self.token = token
         self.duration = duration
         self.isHost = isHost
+        self.shareUrl = shareUrl
     }
 
   func leaveButtonTapped() {
