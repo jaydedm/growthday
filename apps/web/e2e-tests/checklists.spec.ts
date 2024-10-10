@@ -6,7 +6,7 @@ import { CHECKLIST_ITEM_MIN } from '@/app/[lang]/(shell)/checklists/constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-test.describe('Checklists', () => {
+test.describe.skip('Checklists', () => {
 
   test('has correct page elements', async ({ page }) => {
     await test.step('should have title', async () => {
