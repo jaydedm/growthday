@@ -72,17 +72,17 @@ export default function ChatPage({
   const muiTheme = useTheme();
   const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.up('sm'));
 
-  const [value, setValue] = useState<TabsEnum>(TabsEnum.General);
+  const [selectedTab, setSelectedTab] = useState<TabsEnum>(TabsEnum.General);
 
   const handleChange = useCallback((_: SyntheticEvent, newValue: TabsEnum) => {
     if (newValue) {
-      setValue(newValue);
+      setSelectedTab(newValue);
     }
   }, []);
 
   return (
 
-    <TabContext value={value}>
+    <TabContext value={selectedTab}>
       <Stack direction={belowLgBreakpoint ? "row" : "column"}>
         <StyledChatContainer>
           <TabList
@@ -141,10 +141,12 @@ export default function ChatPage({
                 padding: '1rem',
                 marginBottom: '2rem',
               }}>
-                {/* TODO When ultra and CHPC entitlemens are setup just pass valye to parent id and chat will work*/}
-                {/* <EntityComments
+                {/* TODO When ultra and CHPC entitlemens are setup just pass the selectedTab to parentid and threadId*/}
+               <EntityComments
                   parentId={TabsEntityId[TabsEnum.General]}
-                /> */}
+                  parentType={CommentParentType.COMMUNITY_CHAT}
+                  threadId={TabsEntityId[TabsEnum.General]}
+                />
               </Card>
             </TabPanel>
             <TabPanel value={TabsEnum.CHPC}>
