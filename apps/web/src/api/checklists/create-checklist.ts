@@ -51,8 +51,6 @@ export async function createChecklist(
   // create the checklist
   const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.create(transformedChecklist);
 
-  console.log('created checklist: ', checklistData)
-
   if (checklistErrors?.length) {
     throw checklistErrors;
   }
@@ -128,7 +126,6 @@ export async function createChecklist(
       };
       return populatedChecklistItem;
     } else {
-      console.log('miss: ', checklistItem);
       return null;
     }
   })
@@ -141,8 +138,6 @@ export async function createChecklist(
     completed: checklistData.completed as boolean,
     items: populatedChecklistItems
   };
-
-  console.log('new checklist returned: ', newChecklist);
 
   return newChecklist;
 }

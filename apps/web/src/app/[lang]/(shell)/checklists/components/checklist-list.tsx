@@ -158,10 +158,10 @@ export function ChecklistList({
   }
 
   useEffect(() => {
-    if (checklist?.completed && onComplete) {
+    if (checklist?.started && onComplete) {
       onComplete();
     }
-  }, [checklist?.completed])
+  }, [checklist?.started])
 
   const recurringChecklistItemData = checklist?.items
     .filter(checklistItem => {
