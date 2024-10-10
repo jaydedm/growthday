@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useSuspenseQuery, useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery} from '@tanstack/react-query';
 import {
   getChecklistQuery,
   listDailyRecurringChecklistItemsQuery
@@ -29,6 +29,8 @@ import { ItemFrequency } from '@/__generated__/API';
 import { ChecklistNewRecurringItem } from './checklist-new-recurring-item';
 import { ChecklistCelebrationDialog } from './dialogs/checklist-celebration-dialog';
 import { ChecklistDialogOption } from '../types';
+import { RestrictAuthenticatedChecklist } from './restrict-authenticated-checklist';
+
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -74,13 +76,13 @@ export function ChecklistList({
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
+    console.log('click: ', newChecklistItemCount)
     analytics.track('Click', {
       element_id: 'checklist-add-new-button',
       parent_id: 'Checklists',
       type: 'BUTTON'
     });
-    setNewChecklistItemCountMin((prev) => prev + 1);
-    // setNewChecklistItemCount((prev) => prev + 1);
+    setNewChecklistItemCountMin(prev => prev + 1)
     setTimeout(() => {
       const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
       if (inputElement) {
@@ -167,16 +169,20 @@ export function ChecklistList({
       return isFrequency && !checklistItem.deleted;
     }) || [];
 
-  const newRecurringChecklistItemData = dailyRecurringChecklistItems
+  const newRecurringChecklistItemData = useMemo(() => dailyRecurringChecklistItems
     .map(checklistItem => {
-      // need actual below!
       const itemInChecklist = checklist?.items.find(item => item.id === checklistItem.id);
       return {
-        ...checklistItem,
+        id: checklistItem.id,
+        date: checklistItem.date,
+        title: checklistItem.title,
+        endDate: checklistItem.endDate,
+        frequency: checklistItem.frequency,
+        weekday: checklistItem.weekday,
         completed: itemInChecklist?.completed || false,
         deleted: itemInChecklist?.deleted || false,
         order: itemInChecklist?.order || 1
-      };
+      } as CombinedChecklistItem;
     })
     .filter(checklistItem => {
       const existingRenderedItem = checklist?.items.find(item => item.id === checklistItem.id);
@@ -185,7 +191,7 @@ export function ChecklistList({
       const validEndRange = checklistItem.endDate ? dayjs.tz(selectedDate).isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day') : true;
       const isOnCreatedDate = checklistItem.date === selectedDate;
       return !isSoftDeleted && !existingRenderedItem && validStartRange && validEndRange && !isOnCreatedDate;
-    });
+    }), [dailyRecurringChecklistItems])
 
   // handle editing a new recurring checklist item from a previous date
   const handleEditNewRecurringItem = async (
@@ -332,35 +338,31 @@ export function ChecklistList({
 
   const recurringChecklistItems = recurringChecklistItemData.map((checklistItem) => {
     return (
-      <>
-        <ChecklistListItem
-          key={`${checklistItem.id}-recurring`}
-          item={checklistItem}
-          onChange={handleChange}
-        />
-      </>
+      <ChecklistListItem
+        key={`checklist-item-${checklistItem.id}`}
+        item={checklistItem}
+        onChange={handleChange}
+      />
     )
   });
 
-  const newRecurringChecklistItems = newRecurringChecklistItemData.map((checklistItem, i) => {
+  const newRecurringChecklistItems = isClient ? newRecurringChecklistItemData.map((checklistItem, i) => {
     return (
-      <>
       <ChecklistNewRecurringItem
-        key={`${checklistItem.id}-new-recurring`}
+        key={`checklist-item-${checklistItem.id}`}
         item={checklistItem}
         onChange={handleChange}
         onAdd={addChecklistItemReference}
         onEditNew={handleEditNewRecurringItem}
         onDelete={handleDeleteRecurringItem}
       />
-      </>
     )
-  });
+  }) : [];
 
   const nonRecurringChecklistItems = nonRecurringChecklistItemData.map((checklistItem, i) => {
     return (
       <ChecklistListItem
-        key={`${checklistItem.id}-non-recurring`}
+        key={`checklist-item-${checklistItem.id}`}
         item={checklistItem}
         onChange={handleChange}
       />
@@ -378,17 +380,19 @@ export function ChecklistList({
   useEffect(() => {
     adjustNewItemCount();
   }, [
+    selectedDate,
     checklist,
-    newRecurringChecklistItemData
+    newRecurringChecklistItemData,
+    newChecklistItemCountMin
   ])
-
-  useEffect(() => {
-    checklistStore.set.taskTitles(taskTitles)
-  }, [taskTitles]);
 
   useEffect(() => {
     setNewChecklistItemCountMin(CHECKLIST_ITEM_MIN);
   }, [selectedDate]);
+
+  useEffect(() => {
+    checklistStore.set.taskTitles(taskTitles)
+  }, [taskTitles]);
 
   useEffect(() => {
     if (todayDate) {
@@ -399,7 +403,7 @@ export function ChecklistList({
   useEffect(() => setIsClient(true), [isClient]);
 
   return (
-    <>
+    <RestrictAuthenticatedChecklist>
       {isClient && (
         <>
           {recurringChecklistItems}
@@ -414,18 +418,20 @@ export function ChecklistList({
           justifyContent: 'space-between'
         }}
       >
-        <Button
-          id="checklist-add-new-button"
-          variant="text"
-          startIcon={<AddIcon />}
-          onClick={handleAddNewButtonClick}
-          sx={{ mt: 1 }}
-        >
-          <Trans id="checklist.add">Add New</Trans>
-        </Button>
+        {isClient && userId && (
+          <Button
+            id="checklist-add-new-button"
+            variant="text"
+            startIcon={<AddIcon />}
+            onClick={handleAddNewButtonClick}
+            sx={{ mt: 1 }}
+          >
+            <Trans id="checklist.add">Add New</Trans>
+          </Button>
+        )}
         {showShareButton && <ShareButton isTextButton onClick={onShare} />}
       </Box>
       <ChecklistCelebrationDialog />
-    </>
+    </RestrictAuthenticatedChecklist>
   )
 }

@@ -116,10 +116,13 @@
     "errors": {
       "create": "Error al crear la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "generic": "¡Uy! Algo salió mal.",
       "get": "Error al obtener la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "list": "Error al enumerar las listas de verificación. ¡Vuelve a intentarlo más tarde!",
+      "tryAgain": "Inténtalo de nuevo",
       "update": "Error al actualizar la lista de verificación. ¡Vuelve a intentarlo más tarde!"
-    }
+    },
+    "restrict-login": "Inicie sesión para crear su lista de verificación"
   },
   "checklistDeleteDialog": {
     "description": "Selecciona cómo quieres eliminar esto",
@@ -161,15 +164,16 @@
   },
   "community": {
     "chat": {
+      "link": "Saber mas",
+      "lockedCHCP": "Este es un espacio privado solo para miembros del CHPC",
+      "lockedCHPC": "Este es un espacio privado sólo para miembros del CHPC",
+      "lockedUltra": "Este es un espacio privado solo para miembros ULTRA",
       "tabs": {
         "CHPC": "CHPC",
         "ULTRA": "ULTRA",
         "general": "General"
       },
-      "title": "Mensajes",
-      "lockedCHPC": "Este es un espacio privado sólo para miembros del CHPC",
-      "lockedUltra": "Este es un espacio privado solo para miembros ULTRA",
-      "link": "Saber mas"
+      "title": "Mensajes"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -651,6 +655,7 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",
+    "showMoreComments": "Mostrar más comentarios",
     "tabChat": "Charla",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
@@ -658,8 +663,7 @@
     "title": "Aprenda",
     "topPicks": "Las mejores opciones para ti",
     "trending": "Tendencias",
-    "viewAll": "Ver todos",
-    "showMoreComments": "Mostrar más comentarios"
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "aria": {

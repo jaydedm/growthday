@@ -3,6 +3,7 @@
 import { useLingui } from '@lingui/react';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklist } from './create-checklist';
@@ -16,6 +17,7 @@ export function useCreateChecklist() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
+  const user = authStore.useTracked.user();
 
   return useMutation({
     mutationFn: async ({
@@ -25,6 +27,7 @@ export function useCreateChecklist() {
       input: PopulatedChecklist,
       updates: CombinedChecklistItem[]
     }) => {
+      if (!user) return null;
       const newChecklist = await createChecklist(graphqlClient, input, updates);
       return newChecklist;
     },

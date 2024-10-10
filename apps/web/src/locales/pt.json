@@ -116,10 +116,13 @@
     "errors": {
       "create": "Erro ao criar a lista de verificação. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao excluir a Lista de Verificação. Por favor, tente novamente mais tarde!",
+      "generic": "Opa! Algo deu errado.",
       "get": "Erro ao obter a lista de verificação. Por favor, tente novamente mais tarde!",
       "list": "Erro ao listar listas de verificação. Por favor, tente novamente mais tarde!",
+      "tryAgain": "Tente novamente",
       "update": "Erro ao atualizar a lista de verificação. Por favor, tente novamente mais tarde!"
-    }
+    },
+    "restrict-login": "Faça login para criar sua lista de verificação"
   },
   "checklistDeleteDialog": {
     "description": "Selecione como você gostaria de excluir isso",
@@ -161,15 +164,16 @@
   },
   "community": {
     "chat": {
+      "link": "Saber mais",
+      "lockedCHCP": "Este é um espaço privado apenas para membros do CHPC",
+      "lockedCHPC": "Este é um espaço privado apenas para membros do CHPC",
+      "lockedUltra": "Este é um espaço privado apenas para membros ULTRA",
       "tabs": {
         "CHPC": "CHPC",
         "ULTRA": "ULTRA",
         "general": "General"
       },
-      "title": "Mensagens",
-      "lockedCHPC": "Este é um espaço privado apenas para membros do CHPC",
-      "lockedUltra": "Este é um espaço privado apenas para membros ULTRA",
-      "link": "Saber mais"
+      "title": "Mensagens"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -651,6 +655,7 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% concluído",
     "resourcesTitle": "Recursos",
+    "showMoreComments": "Mostrar mais comentários",
     "tabChat": "Bate-papo",
     "tabComments": "Comentários",
     "tabNotes": "Notas",
@@ -658,8 +663,7 @@
     "title": "Aprenda",
     "topPicks": "Melhores escolhas para você",
     "trending": "Tendências",
-    "viewAll": "Ver Todos",
-    "showMoreComments": "Mostrar mais comentários"
+    "viewAll": "Ver Todos"
   },
   "left-nav": {
     "aria": {

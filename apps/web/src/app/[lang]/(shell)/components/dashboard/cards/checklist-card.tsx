@@ -1,18 +1,22 @@
 'use client';
 
 import { useCallback } from 'react';
-import { CardHeader, Typography, Box } from '@mui/material';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
+import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
 import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
 import { CommentParentType, CommentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
-import { authStore } from '@/stores/auth-store';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   const user = authStore.useTracked.user();
+  
   const onCancel = () => { };
 
   const { mutate: createComment } = useCreateCommentMutation({
@@ -41,11 +45,10 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
     });
   }, [createComment, parentId]);
 
-  if (!user) return null;
-
   return (
     <>
-      <DashboardCardWrapper
+      {/* disabled until after initial 3.0 launch */}
+      {/* <DashboardCardWrapper
         parentId={parentId}
         parentType={CommentParentType.CHECKLIST}
         disableShowMore={false}
@@ -61,7 +64,8 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
             }
           />
         }
-      >
+      > */}
+      <Card>
         <CardHeader
           sx={{ paddingBottom: 0 }}
           title={
@@ -76,18 +80,21 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
           sx={{
             width: '100%',
             px: '1rem',
+            pt: 1,
             display: 'flex',
-            flexDirection: 'column'
+            flexDirection: 'column',
           }}
         >
-          <ChecklistList
-            onComplete={onComplete}
-            onShare={onShareClicked}
-            todayDate={card.date}
-            showShareButton
-          />
+          <Box position="relative" width="100%" minHeight={user ? '180px' : '140px'}>
+            <ChecklistList
+              onComplete={onComplete}
+              onShare={onShareClicked}
+              todayDate={card.date}
+              // showShareButton // disabled until after initial 3.0 launch
+            />
+          </Box>
         </Box>
-      </DashboardCardWrapper>
+      </Card>
     </>
   );
 }

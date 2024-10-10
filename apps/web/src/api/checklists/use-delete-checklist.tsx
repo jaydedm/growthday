@@ -48,7 +48,7 @@ export function useDeleteChecklist() {
       snackbarStore.set.create(
         'error',
         i18n.t({
-          id: 'checklist.errors.update',
+          id: 'checklist.errors.delete',
           message: 'Error deleting Checklist. Please try again later!'
         })
       );

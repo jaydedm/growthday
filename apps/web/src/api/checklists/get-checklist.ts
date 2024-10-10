@@ -1,13 +1,11 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import {
-  ChecklistChildItem,
   ChecklistItem,
   CombinedChecklistItem,
   ListChecklistItemsResult,
   PopulatedChecklist
 } from './types';
 import { listChecklistItemsByOwnerAndDateQuery } from './string-queries';
-import { mergeAndFilterChecklistItems } from './util';
 import { listDailyRecurringChecklistItems } from './list-daily-recurring-checklist-items';
 
 /**
@@ -22,8 +20,6 @@ export async function getChecklist(
   date: string
 ) {
   const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.get({ owner: userId, date });
-
-  console.log('getChecklist.checklistData: ', checklistData);
 
   if (checklistErrors?.length) {
     throw checklistErrors;
@@ -74,25 +70,12 @@ export async function getChecklist(
       };
       return populatedChecklistItem;
     } else {
-      console.log('miss: ', childItem)
       return null;
     }
   })
   .filter(item => item !== null);
 
-  console.log('populatedChecklistItems: ', populatedChecklistItems)
-
-  // const newChecklistItems = mergeAndFilterChecklistItems(
-  //   checklistData.items as ChecklistChildItem[],
-  //   date,
-  //   checklistItems,
-  //   dailyRecurringChecklistItems || []
-  // );
-
   const newChecklist = { ...checklistData, items: populatedChecklistItems };
 
-  console.log('getChecklist.newChecklist: ', newChecklist);
-
-  // return newChecklist as PopulatedChecklist;
   return newChecklist as PopulatedChecklist;
 }

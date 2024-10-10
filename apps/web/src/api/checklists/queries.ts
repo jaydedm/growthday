@@ -19,6 +19,7 @@ export function getChecklistQuery(
   return {
     queryKey,
     queryFn: async () => {
+      if (!userId) return null;
       return await getChecklist(graphqlClient, userId, date);
     }
   }
@@ -36,6 +37,7 @@ export function listDailyRecurringChecklistItemsQuery(
   return {
     queryKey,
     queryFn: async () => {
+      if (!userId) return [];
       return await listDailyRecurringChecklistItems(graphqlClient, userId);
     },
   }

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import dayjs from 'dayjs';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getI18nServer } from '@/i18n/server';
+import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import {
   prefetchChecklist,
@@ -15,6 +17,7 @@ import { ChecklistList } from './components/checklist-list';
 import { ChecklistPageHeader } from './components/checklist-page-header';
 import { isUserDev } from '@/utils/acl';
 import { ChecklistDevTools } from './components/dev-tools';
+import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 
 const { APP_URL } = process.env;
 
@@ -64,12 +67,10 @@ export default async function ChecklistsPage() {
       <ChecklistPageHeader />
       <ChecklistCalendar />
 
-      <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px', minHeight: '210px' }}>
-
-        {user && (
+      <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px' }}>
+        <Box position="relative" width="100%" minHeight={user ? '180px' : '130px'}>
           <ChecklistList />
-        )}
-
+        </Box>
       </Paper>
 
       {userIsDev && <ChecklistDevTools />}

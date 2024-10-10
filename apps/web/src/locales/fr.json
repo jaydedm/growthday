@@ -116,10 +116,13 @@
     "errors": {
       "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard!",
+      "generic": "Oups! Quelque chose s'est mal passé.",
       "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard!",
       "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard!",
+      "tryAgain": "Essayez à nouveau",
       "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard!"
-    }
+    },
+    "restrict-login": "Connectez-vous pour créer votre liste de contrôle"
   },
   "checklistDeleteDialog": {
     "description": "Sélectionnez la manière dont vous souhaitez le supprimer",
@@ -161,15 +164,16 @@
   },
   "community": {
     "chat": {
+      "link": "Apprendre encore plus",
+      "lockedCHCP": "Il s'agit d'un espace privé réservé aux membres du CHPC",
+      "lockedCHPC": "Il s'agit d'un espace privé réservé aux membres du CHPC",
+      "lockedUltra": "Ceci est un espace privé réservé aux membres ULTRA",
       "tabs": {
         "CHPC": "CHPC",
         "ULTRA": "ULTRA",
         "general": "General"
       },
-      "title": "Messages",
-      "lockedCHPC": "Il s'agit d'un espace privé réservé aux membres du CHPC",
-      "lockedUltra": "Ceci est un espace privé réservé aux membres ULTRA",
-      "link": "Apprendre encore plus"
+      "title": "Messages"
     },
     "feed": "Feed",
     "meetups": "Meetups"
@@ -651,6 +655,7 @@
     "popular": "Populaire",
     "recentlyPlayedProgress": "{playbackPercentage}% terminé",
     "resourcesTitle": "Ressources",
+    "showMoreComments": "Afficher plus de commentaires",
     "tabChat": "Discuter",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
@@ -658,8 +663,7 @@
     "title": "Apprenez",
     "topPicks": "Les meilleurs choix pour vous",
     "trending": "Tendance",
-    "viewAll": "Afficher tout",
-    "showMoreComments": "Afficher plus de commentaires"
+    "viewAll": "Afficher tout"
   },
   "left-nav": {
     "aria": {

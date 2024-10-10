@@ -6,8 +6,10 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { ChecklistCalendar } from './components/checklist-calendar';
 import { ChecklistListLoading } from './components/checklist-list-loading';
+import { authStore } from '@/stores/auth-store';
 
 export default function Loading() {
+  const user = authStore.useTracked.user();
   return (
     <>
       <Box display="flex" flexDirection="row" justifyContent="space-between">
@@ -18,7 +20,7 @@ export default function Loading() {
 
       <ChecklistCalendar />
 
-      <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px', minHeight: '210px' }}>
+      <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px', minHeight: user ? '180px' : '130px' }}>
         <ChecklistListLoading />
       </Paper>
     </>
