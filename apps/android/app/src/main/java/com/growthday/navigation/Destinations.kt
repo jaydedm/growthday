@@ -125,7 +125,12 @@ sealed class Screen(
     )
 
     data object DailyCall : Screen(
-        "Meetup Call",
+        "Daily Call",
         R.string.meetup_call
+    )
+
+    data object DailyCameraPreview : Screen(
+        "Daily Camera Preview",
+        R.string.daily_camera_preview
     )
 }

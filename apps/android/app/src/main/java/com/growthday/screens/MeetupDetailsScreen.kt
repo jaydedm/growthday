@@ -97,7 +97,13 @@ fun MeetupDetailsScreen(
                         onShowNotes = {
                             showNotes = true
                         },
-                        onMeetupAction = viewModel::onMeetupAction
+                        onMeetupAction = viewModel::onMeetupAction,
+                        navigateToCameraPreview = {
+                            val displayName = viewModel.profile?.displayName
+                            authNavController.navigate(
+                                route = "${Screen.DailyCameraPreview.route}/$displayName"
+                            )
+                        }
                     )
                 }
             )
@@ -147,10 +153,6 @@ fun MeetupDetailsScreen(
 
         MeetupActionState.Idle -> {
             // no-op
-        }
-
-        MeetupActionState.NavigateToVideoPreview -> {
-            // TBD
         }
     }
 

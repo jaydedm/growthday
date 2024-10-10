@@ -21,7 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,13 +44,12 @@ import com.growthday.services.callClient
 import com.growthday.services.updateRemoteVideoSubscriptions
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.openAppSettings
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.DailyParticipantList
+import com.growthday.views.daily.DailyPermissionDialog
 import com.growthday.views.daily.DailyTopControls
-import kotlinx.coroutines.launch
 
 @Composable
 fun DailyCallScreen(
@@ -62,7 +60,6 @@ fun DailyCallScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val endCallState by viewModel.endCallState.collectAsState()
-    val context = LocalContext.current
     val authNavController = LocalAuthNavController.current
 
     LaunchedEffect(Unit) {
@@ -147,9 +144,6 @@ fun DailyCallScreen(
                         token = token,
                         url = url,
                         displayName = data.displayName,
-                        openAppSettings = {
-                            openAppSettings(context)
-                        },
                         callState = data.participantsState,
                         addParticipant = viewModel::addParticipant,
                         removeParticipant = viewModel::removeParticipant,
@@ -240,7 +234,6 @@ private fun DailyCallContent(
     token: String,
     url: String,
     displayName: String,
-    openAppSettings: () -> Unit,
     callState: ParticipantsState,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,
@@ -249,7 +242,6 @@ private fun DailyCallContent(
     updateLocalParticipantSettings: (InputSettings) -> Unit,
     leaveCall: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val permissionsState = rememberMultiplePermissionsState(
         listOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA)
@@ -300,34 +292,7 @@ private fun DailyCallContent(
             )
         }
     } else {
-        DialogComponent(
-            title = stringResource(R.string.permissions),
-            body = AnnotatedString(
-                if (permissionsState.shouldShowRationale) {
-                    stringResource(R.string.daily_permission_rationale_title)
-                } else {
-                    stringResource(R.string.daily_permission_title)
-                }
-            ),
-            onDismissRequest = {},
-            isCancelable = false,
-            isFirstButtonOutlined = true,
-            firstDialogButton = DialogButton(
-                text = if (permissionsState.shouldShowRationale) {
-                    stringResource(R.string.open_settings)
-                } else {
-                    stringResource(R.string.grant_permissions)
-                },
-                onClick = {
-                    if (permissionsState.shouldShowRationale) {
-                        openAppSettings()
-                    } else {
-                        scope.launch {
-                            permissionsState.launchMultiplePermissionRequest()
-                        }
-                    }
-                }
-            )
-        )
+        DailyPermissionDialog(permissionsState)
     }
 }
+

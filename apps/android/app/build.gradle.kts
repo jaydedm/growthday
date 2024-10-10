@@ -171,6 +171,12 @@ dependencies {
   debugImplementation("androidx.compose.ui:ui-test-manifest")
   debugImplementation("androidx.compose.ui:ui-tooling")
 
+  // Camera preview deps
+  implementation("androidx.camera:camera-camera2:1.3.4")
+  implementation("androidx.camera:camera-lifecycle:1.3.4")
+  implementation("androidx.camera:camera-view:1.3.4")
+  implementation("androidx.camera:camera-core:1.3.4")
+
   modules {
     module("org.commonmark:commonmark") {
       replacedBy("com.atlassian.commonmark:commonmark", "i said so")

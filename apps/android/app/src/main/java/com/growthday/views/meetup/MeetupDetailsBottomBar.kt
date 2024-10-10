@@ -58,6 +58,7 @@ fun MeetupDetailsBottomBar(
     slugId: String,
     onShowNotes: () -> Unit,
     onMeetupAction: (MeetupAction, String) -> Unit,
+    navigateToCameraPreview: () -> Unit,
 ) {
     Column {
         if (data.meetupLiveState != LIVE) {
@@ -147,12 +148,17 @@ fun MeetupDetailsBottomBar(
                     MeetupAction.ENDED -> null
                 }
 
+                val isPreview = action == MeetupAction.PREVIEW
                 buttonText?.let {
                     DynamicButton(
                         text = it,
-                        isOutlined = action == MeetupAction.PREVIEW,
+                        isOutlined = isPreview,
                         onClick = {
-                            onMeetupAction(action, slugId)
+                            if (isPreview) {
+                                navigateToCameraPreview()
+                            } else {
+                                onMeetupAction(action, slugId)
+                            }
                         }
                     )
                 }

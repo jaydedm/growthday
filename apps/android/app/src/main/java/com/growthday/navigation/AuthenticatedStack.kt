@@ -67,11 +67,12 @@ import com.growthday.models.SubscriptionPlan
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.ChallengeScreen
 import com.growthday.screens.CommunityScreen
+import com.growthday.screens.DailyCallScreen
+import com.growthday.screens.DailyCameraPreviewScreen
 import com.growthday.screens.DashboardScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
-import com.growthday.screens.DailyCallScreen
 import com.growthday.screens.MeetupDetailsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
@@ -119,6 +120,7 @@ fun AuthenticatedStack() {
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
         "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+        "${Screen.DailyCameraPreview.route}/{displayName}"
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -127,6 +129,7 @@ fun AuthenticatedStack() {
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
         "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+        "${Screen.DailyCameraPreview.route}/{displayName}"
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
@@ -279,6 +282,13 @@ fun AuthenticatedStack() {
                             DailyCallScreen(url, token, slugId)
                         }
                     }
+                }
+                composable(
+                    route = "${Screen.DailyCameraPreview.route}/{displayName}",
+                    arguments = listOf(navArgument("displayName") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val displayName = backStackEntry.arguments?.getString("displayName")
+                    DailyCameraPreviewScreen(displayName)
                 }
             }
             FeedbackModal()

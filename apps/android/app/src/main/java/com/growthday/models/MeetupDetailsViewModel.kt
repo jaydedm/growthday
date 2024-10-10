@@ -44,7 +44,7 @@ class MeetupDetailsViewModel @Inject constructor(
     private val hostResponse = MutableStateFlow<UserProfile?>(null)
     private val rsvpState = MutableStateFlow(RSVPState())
     val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
-    private var profile: UserProfile? = null
+    var profile: UserProfile? = null
     private var meetupSocialProof: SocialProof? = null
 
     val state: StateFlow<MeetupDetailsState> =
@@ -133,10 +133,6 @@ class MeetupDetailsViewModel @Inject constructor(
             MeetupAction.JOIN -> onJoinMeetup(slugId)
             MeetupAction.START -> onStartMeetup(slugId)
             MeetupAction.RSVP -> onRSVPMeetup(slugId)
-            MeetupAction.PREVIEW -> {
-                // TBD
-            }
-
             else -> {
                 // no-op
             }

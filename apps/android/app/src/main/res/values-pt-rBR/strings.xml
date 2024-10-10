@@ -374,4 +374,7 @@
     <item quantity="one">A reunião começa em %d minuto</item>
     <item quantity="other">A reunião começa em %d minutos</item>
   </plurals>
+  <string name="daily_camera_preview">Prévia da Câmera</string>
+  <string name="get_started">Começar</string>
+  <string name="setup_your_audio_and_video_before_joining">Configure seu áudio e vídeo antes de entrar</string>
 </resources>
