@@ -1,7 +1,7 @@
-import {IAssessmentCategories} from './assessment-categories';
-import {ICourseLessons} from './course-lessons';
-import {IFile} from './file';
-import {IKeywordGroup} from './keyword-groups';
+import { IAssessmentCategories } from './assessment-categories';
+import { ICourseLessons } from './course-lessons';
+import { IFile } from './file';
+import { IKeywordGroup } from './keyword-group';
 
 /**
  * Model definition for improvement-recommendation

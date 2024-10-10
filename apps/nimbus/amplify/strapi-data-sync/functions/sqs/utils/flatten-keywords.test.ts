@@ -1,4 +1,4 @@
-import {flattenKeywords} from './flatten-keywords';
+import { flattenKeywords } from './flatten-keywords';
 
 describe('flattenKeywords', () => {
   it('flattens keyword groups', () => {
@@ -17,11 +17,6 @@ describe('flattenKeywords', () => {
         id: 3,
         name: 'group-empty',
         keywords: []
-      },
-      {
-        id: 4,
-        name: 'group-null',
-        keywords: null
       }
     ];
 

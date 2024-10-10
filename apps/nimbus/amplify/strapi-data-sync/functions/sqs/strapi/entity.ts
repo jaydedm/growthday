@@ -1,62 +1,38 @@
-import { IFile } from './file';
-import { IKeywordGroup } from './keyword-groups';
 import { ICommonShare } from './common-share';
+import { IEntityImage } from './entity-image';
+import { IKeywordGroup } from './keyword-group';
 import { IMedia } from './media';
 
 /**
  * Model definition for Entity
  */
 export interface IEntity {
-  slugId: number;
-  entityType: IEntityType;
+  id: number;
+  slugId: string;
+  entityType: EnumEntityEntityType;
   title: string;
-  description?: string | null;
-  validUntil?: string | null;
-  duration?: number | null;
-  visibility: IEntityVisibility;
-  shareContent: ICommonShare | null;
-  images?: IEntityImage[] | null;
-  media?: IMedia | null;
-  keywordGroups?: IKeywordGroup[] | null;
+  description?: string;
+  validUntil?: string;
+  duration?: number;
+  visibility: EnumEntityVisibility;
+  shareContent?: ICommonShare;
+  images: IEntityImage[];
+  media?: IMedia;
+  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
 }
 
-export interface IEntityImage {
-  imageType: IEntityImageType;
-  image: IFile;
-}
-
-/**
- * Enum representing a subset of entity types that are supported for
- * custom `Entity` collection. Entity types for 'COURSE', 'CHALLENGE',
- * 'EVENT', and 'MEETUP' are excluded.
- */
-export enum IEntityType {
+export enum EnumEntityEntityType {
   DAILYFIRE = 'DAILYFIRE',
   REPLAY = 'REPLAY',
   FEATURED_VIDEO = 'FEATURED_VIDEO',
   GROWTH_REC = 'GROWTH_REC'
 }
 
-/**
- * Enum representing different levels of entity visibility.
- * This enum must match values in `IEntityVisibility`.
- */
-export enum IEntityVisibility {
+export enum EnumEntityVisibility {
   PUBLIC = 'PUBLIC',
   PRIVATE = 'PRIVATE',
   UNLISTED = 'UNLISTED'
-}
-
-export enum IEntityImageType {
-  BACKGROUND = 'BACKGROUND',
-  BANNER = 'BANNER',
-  ENDED_BANNER = 'ENDED_BANNER',
-  LANDSCAPE = 'LANDSCAPE',
-  PORTRAIT = 'PORTRAIT',
-  REPLAY_BANNER = 'REPLAY_BANNER',
-  THUMBNAIL = 'THUMBNAIL',
-  TITLE = 'TITLE'
 }

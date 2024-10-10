@@ -1,4 +1,4 @@
-import { IKeywordGroup } from '../strapi/keyword-groups';
+import { IKeywordGroup } from '../strapi/keyword-group';
 
 /**
  * Flattens an array of `Keyword-Group` collection into a sorted array
@@ -14,9 +14,7 @@ export function flattenKeywords(
   const flattenedKeywords = keywordGroups.reduce(
     (acc: Set<string>, group: IKeywordGroup) => {
       if (group.keywords) {
-        group.keywords
-          .filter((it) => it)
-          .forEach((it) => acc.add(it.toLowerCase()));
+        group.keywords.forEach((it: string) => acc.add(it.toLowerCase()));
       }
       return acc;
     },

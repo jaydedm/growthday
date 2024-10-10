@@ -6,7 +6,11 @@ import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { AssetHandler } from './asset';
-import { IEntity, IEntityType, IEntityVisibility } from '../strapi/entity';
+import {
+  IEntity,
+  EnumEntityEntityType,
+  EnumEntityVisibility
+} from '../strapi/entity';
 import { flattenKeywords } from '../utils/flatten-keywords';
 import { AssetsBuilder } from '../utils/asset-builder';
 
@@ -76,8 +80,8 @@ export class EntityHandler extends SyncHandler {
   }
 
   validateEntityType(entityType: string) {
-    const isSupported = Object.values(IEntityType).includes(
-      entityType as IEntityType
+    const isSupported = Object.values(EnumEntityEntityType).includes(
+      entityType as EnumEntityEntityType
     );
     if (!isSupported) {
       throw new Error(`Unsupported entity type: ${entityType}`);
@@ -85,8 +89,8 @@ export class EntityHandler extends SyncHandler {
   }
 
   validateVisibility(visibility: string) {
-    const isSupported = Object.values(IEntityVisibility).includes(
-      visibility as IEntityVisibility
+    const isSupported = Object.values(EnumEntityVisibility).includes(
+      visibility as EnumEntityVisibility
     );
     if (!isSupported) {
       throw new Error(`Unsupported visibility: ${visibility}`);
