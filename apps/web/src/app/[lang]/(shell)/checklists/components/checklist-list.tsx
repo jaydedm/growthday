@@ -5,7 +5,7 @@ import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery} from '@tanstack/react-query';
 import {
   getChecklistQuery,
   listDailyRecurringChecklistItemsQuery
@@ -77,6 +77,7 @@ export function ChecklistList({
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
+    console.log('click: ', newChecklistItemCount)
     analytics.track('Click', {
       element_id: 'checklist-add-new-button',
       parent_id: 'Checklists',
@@ -198,10 +199,10 @@ export function ChecklistList({
       const isOnCreatedDate = checklistItem.date === selectedDate;
       return !isSoftDeleted && !existingRenderedItem && validStartRange && validEndRange && !isOnCreatedDate;
     }), [
-    dailyRecurringChecklistItems,
-    checklist?.items,
-    selectedDate
-  ])
+      dailyRecurringChecklistItems,
+      checklist?.items,
+      selectedDate
+    ])
 
   // handle editing a new recurring checklist item from a previous date
   const handleEditNewRecurringItem = async (
@@ -421,34 +422,32 @@ export function ChecklistList({
 
   return (
     <RestrictAuthenticatedChecklist>
-      <Box id="checklist-list">
-        {isClient && (
-          <>
-            {recurringChecklistItems}
-            {newRecurringChecklistItems}
-            {nonRecurringChecklistItems}
-          </>
+      {isClient && (
+        <>
+          {recurringChecklistItems}
+          {newRecurringChecklistItems}
+          {nonRecurringChecklistItems}
+        </>
+      )}
+      {newChecklistItems}
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between'
+        }}
+      >
+        {isClient && userId && (
+          <Button
+            id="checklist-add-new-button"
+            variant="text"
+            startIcon={<AddIcon />}
+            onClick={handleAddNewButtonClick}
+            sx={{ mt: 1 }}
+          >
+            <Trans id="checklist.add">Add New</Trans>
+          </Button>
         )}
-        {newChecklistItems}
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between'
-          }}
-        >
-          {isClient && userId && (
-            <Button
-              id="checklist-add-new-button"
-              variant="text"
-              startIcon={<AddIcon />}
-              onClick={handleAddNewButtonClick}
-              sx={{ mt: 1 }}
-            >
-              <Trans id="checklist.add">Add New</Trans>
-            </Button>
-          )}
-          {showShareButton && <ShareButton isTextButton onClick={onShare} />}
-        </Box>
+        {showShareButton && <ShareButton isTextButton onClick={onShare} />}
       </Box>
       <ChecklistCelebrationDialog />
     </RestrictAuthenticatedChecklist>
