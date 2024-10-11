@@ -1,11 +1,11 @@
-import { IBanner } from './banner';
-import { ICommonShare } from './common-share';
-import { IContentTags } from './content-tags';
-import { ICourseChapters } from './course-chapters';
-import { ICourseLessons } from './course-lessons';
-import { IFile } from './file';
-import { IKeywordGroup } from './keyword-group';
-import { IRecommendedResources } from './recommended-resources';
+import {IBanner} from './banner';
+import {ICommonShare} from './common-share';
+import {IContentTags} from './content-tags';
+import {ICourseChapters} from './course-chapters';
+import {ICourseLessons} from './course-lessons';
+import {IFile} from './file';
+import {IKeywordGroup} from './keyword-group';
+import {IRecommendedResources} from './recommended-resources';
 
 /**
  * Model definition for course

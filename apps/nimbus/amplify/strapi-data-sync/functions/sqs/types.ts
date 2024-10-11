@@ -84,3 +84,8 @@ export type CreateEntityRelationsInput =
 export type CreateTagInput = Schema['Tag']['createType'];
 
 export type CreateChatRoomInput = Schema['ChatRoom']['createType'];
+
+export type CreateProductInput = Schema['Product']['createType'];
+export type CreateOfferingInput = Schema['Offering']['createType'];
+export type CreateOfferingProductInput =
+  Schema['OfferingProduct']['createType'];

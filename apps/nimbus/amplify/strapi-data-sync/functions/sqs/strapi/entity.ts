@@ -1,7 +1,7 @@
-import { ICommonShare } from './common-share';
-import { IEntityImage } from './entity-image';
-import { IKeywordGroup } from './keyword-group';
-import { IMedia } from './media';
+import {ICommonShare} from './common-share';
+import {IEntityImage} from './entity-image';
+import {IKeywordGroup} from './keyword-group';
+import {IMedia} from './media';
 
 /**
  * Model definition for Entity
@@ -28,11 +28,11 @@ export enum EnumEntityEntityType {
   DAILYFIRE = 'DAILYFIRE',
   REPLAY = 'REPLAY',
   FEATURED_VIDEO = 'FEATURED_VIDEO',
-  GROWTH_REC = 'GROWTH_REC'
+  GROWTH_REC = 'GROWTH_REC',
 }
 
 export enum EnumEntityVisibility {
   PUBLIC = 'PUBLIC',
   PRIVATE = 'PRIVATE',
-  UNLISTED = 'UNLISTED'
+  UNLISTED = 'UNLISTED',
 }

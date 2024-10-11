@@ -1,9 +1,9 @@
-import { IAuthors } from './authors';
-import { ICourses } from './courses';
-import { IFile } from './file';
-import { IKeywordGroup } from './keyword-group';
-import { IMedia } from './media';
-import { ISignup } from './signup';
+import {IAuthors} from './authors';
+import {ICourses} from './courses';
+import {IFile} from './file';
+import {IKeywordGroup} from './keyword-group';
+import {IMedia} from './media';
+import {ISignup} from './signup';
 
 /**
  * Model definition for event

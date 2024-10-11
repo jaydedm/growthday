@@ -24,9 +24,9 @@ export const productSchema = {
   }),
   Product: a
     .model({
-      title: a.string().required(),
+      title: a.string(),
       frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
-      stripePriceId: a.string().required(),
+      stripePriceId: a.id().required(),
       stripeProductId: a.string().required(),
       offerings: a.hasMany('OfferingProduct', 'productId')
     })
@@ -40,10 +40,10 @@ export const productSchema = {
 
   Offering: a
     .model({
-      title: a.string().required(),
+      title: a.string(),
       slugId: a.id().required(),
       isDefault: a.boolean().default(false),
-      image: a.ref('OfferingImage').required(),
+      image: a.ref('OfferingImage'),
       description: a.string(),
       cta: a.string().default('Continue'),
       products: a.hasMany('OfferingProduct', 'offeringId'),

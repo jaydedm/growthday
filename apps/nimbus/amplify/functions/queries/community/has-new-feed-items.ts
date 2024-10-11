@@ -1,4 +1,4 @@
-import { env } from '$amplify/env/get-recommendations';
+import { env } from '$amplify/env/has-new-feed-items';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { GraphQLResult } from 'aws-amplify/api';
