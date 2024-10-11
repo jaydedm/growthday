@@ -62,7 +62,7 @@ export const entitySchema = {
       shareContent: a.ref('EntityShareContent'),
       images: a.ref('EntityImage').array(),
       assets: a.hasMany('Asset', 'entityId'),
-      tags: a.hasMany('EntityTag', 'entityId'),
+      tags: a.string().array(),
       order: a.integer().default(0),
       // ID of the root entity of a CourseLesson and Chapter
       rootSlugId: a.id(),
@@ -86,30 +86,6 @@ export const entitySchema = {
       childId: a.id().required(),
       entity: a.belongsTo('Entity', 'childId'),
       entities: a.hasMany('Entity', 'parentId')
-    })
-    .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
-      allow.authenticated().to(['read']),
-      allow.group('content')
-    ]),
-  EntityTag: a
-    .model({
-      entityId: a.id().required(),
-      tagId: a.id().required(),
-      entity: a.belongsTo('Entity', 'entityId'),
-      tag: a.belongsTo('Tag', 'tagId')
-    })
-    .authorization((allow) => [
-      allow.guest().to(['read']),
-      allow.publicApiKey().to(['read']),
-      allow.authenticated().to(['read']),
-      allow.group('content')
-    ]),
-  Tag: a
-    .model({
-      name: a.string().required(),
-      entities: a.hasMany('EntityTag', 'tagId')
     })
     .authorization((allow) => [
       allow.guest().to(['read']),

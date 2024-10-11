@@ -1,12 +1,13 @@
 import dayjs from 'dayjs';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput } from '../types';
+import { flattenTags } from '../utils/flatten-tags';
 import { CourseRelationshipsHandler } from './course-relations';
-import { TagHandler } from './tag';
+import { ICourses } from '../strapi';
 
 export class CourseHandler extends SyncHandler {
   constructor() {
@@ -15,14 +16,6 @@ export class CourseHandler extends SyncHandler {
         relations: {
           modelKey: 'childId',
           handler: new CourseRelationshipsHandler()
-        }
-      },
-      manyToMany: {
-        content_tags: {
-          relationName: 'EntityTag',
-          modelKey: 'entityId',
-          targetKey: 'tagId',
-          handler: new TagHandler()
         }
       }
     });
@@ -117,6 +110,7 @@ export class CourseHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
+      tags: flattenTags(entry.content_tags),
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]

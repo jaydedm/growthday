@@ -1,7 +1,7 @@
-import { EntityHandler } from './entity';
-import { IEntity } from '../strapi/entity';
-import path from 'path';
 import fs from 'fs';
+import path from 'path';
+import { IEntity } from '../strapi/entity';
+import { EntityHandler } from './entity';
 
 export function loadEntityFromJSON(filename: string): IEntity {
   const filePath = path.join(__dirname, 'test-data', filename);

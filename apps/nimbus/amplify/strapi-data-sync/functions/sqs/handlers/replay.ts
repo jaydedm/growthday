@@ -7,7 +7,6 @@ import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { AssetsBuilder } from '../utils/asset-builder';
 import { AssetHandler } from './asset';
-import { TagHandler } from './tag';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
@@ -20,14 +19,6 @@ export class ReplayHandler extends SyncHandler {
         worksheetContents: {
           modelKey: 'entityId',
           handler: new AssetHandler()
-        }
-      },
-      manyToMany: {
-        tags: {
-          relationName: 'EntityTag',
-          modelKey: 'entityId',
-          targetKey: 'tagId',
-          handler: new TagHandler()
         }
       }
     });
@@ -75,6 +66,7 @@ export class ReplayHandler extends SyncHandler {
 
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
+
     return {
       slugId: this.getSlugId(entry),
       rootSlugId: null,
@@ -94,6 +86,7 @@ export class ReplayHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
+      tags: [entry?.topic],
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]
