@@ -1,4 +1,8 @@
 import { a } from '@aws-amplify/backend';
+import {
+  joinMeetupHandler,
+  startMeetupHandler
+} from '../../functions/mutations/meetups/resource';
 
 export const meetupSchema = {
   MeetupLiveState: a.enum(['UPCOMING', 'LIVE', 'CANCELED', 'ENDED']),
@@ -15,11 +19,16 @@ export const meetupSchema = {
         ]),
       agenda: a.string().required(),
       liveState: a.ref('MeetupLiveState').required(),
+      thumbnail: a.customType({
+        height: a.integer(),
+        width: a.integer(),
+        url: a.url().required()
+      }),
       roomUrl: a.url(),
       startTime: a.datetime().required(),
       duration: a.float().required(),
       author: a.belongsTo('UserProfile', 'owner'),
-      socialProof: a.hasOne('SocialProof', 'parentId')
+      socialProof: a.hasOne('SocialProof', 'meetupId')
     })
     .identifier(['slugId'])
     .authorization((allow) => [
@@ -28,5 +37,29 @@ export const meetupSchema = {
       allow.authenticated().to(['read']),
       allow.group('content'),
       allow.owner()
-    ])
+    ]),
+  StartMeetupResponse: a.customType({
+    token: a.string(),
+    url: a.string()
+  }),
+  startMeetup: a
+    .mutation()
+    .arguments({
+      slugId: a.string().required()
+    })
+    .returns(a.ref('StartMeetupResponse'))
+    .handler(a.handler.function(startMeetupHandler))
+    .authorization((allow) => allow.authenticated()),
+  JoinMeetupResponse: a.customType({
+    token: a.string()
+  }),
+
+  joinMeetup: a
+    .mutation()
+    .arguments({
+      slugId: a.string().required()
+    })
+    .returns(a.ref('JoinMeetupResponse'))
+    .handler(a.handler.function(joinMeetupHandler))
+    .authorization((allow) => allow.authenticated())
 };

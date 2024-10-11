@@ -37,8 +37,10 @@ import { StrapiDataSync } from './strapi-data-sync/resource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
 import {
   joinMeetupHandler,
+  onMeetupEndHandler,
   startMeetupHandler
 } from './functions/mutations/meetups/resource';
+import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -80,7 +82,8 @@ const backend = defineBackend({
 
   // Meetups handlers
   startMeetupHandler,
-  joinMeetupHandler
+  joinMeetupHandler,
+  onMeetupEndHandler
 });
 
 export type Backend = typeof backend;
@@ -163,3 +166,9 @@ addBaselineTagsToFunctions(
   backend.addMessageHandler.resources.lambda,
   backend.getRecommendationsHandler.resources.lambda
 );
+
+// Integrate a SQS queue with event bridge to listen to incoming events
+// Events sent from daily webhook to RudderStack
+// which are routed to the event bridge on an event bus for daily
+// Then published onto the SQS queue and processed by the lambda handler
+createDailyWebhookResources(backend);

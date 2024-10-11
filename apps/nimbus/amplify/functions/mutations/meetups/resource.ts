@@ -16,3 +16,9 @@ export const joinMeetupHandler = defineFunction({
   entry: './join-meetup.ts',
   environment
 });
+
+export const onMeetupEndHandler = defineFunction({
+  name: 'on-meetup-end',
+  entry: './daily-webhooks/on-meetup-end.ts',
+  environment
+});

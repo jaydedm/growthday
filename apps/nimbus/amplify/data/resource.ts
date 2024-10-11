@@ -5,6 +5,7 @@ import { postSignupConfirmation } from '../functions/auth/post-signup-confirmati
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
 import {
   joinMeetupHandler,
+  onMeetupEndHandler,
   startMeetupHandler
 } from '../functions/mutations/meetups/resource';
 import {
@@ -71,6 +72,7 @@ const schema = a
     // Meetup mutations which need appsync access
     allow.resource(startMeetupHandler),
     allow.resource(joinMeetupHandler),
+    allow.resource(onMeetupEndHandler),
     allow.resource(getCommunityFeedHandler),
     allow.resource(hasNewFeedItems)
   ]);

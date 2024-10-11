@@ -18,6 +18,7 @@ export const updateMeetupMutation = /* GraphQL */ `
     updateMeetup(input: $input) {
       liveState
       slugId
+      roomUrl
     }
   }
 ` as AppsyncMutation<UpdateMeetupInput, UpdateMeetupResponse>;

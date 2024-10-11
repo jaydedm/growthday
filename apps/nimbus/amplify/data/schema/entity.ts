@@ -1,8 +1,4 @@
 import { a } from '@aws-amplify/backend';
-import {
-  joinMeetupHandler,
-  startMeetupHandler
-} from '../../functions/mutations/meetups/resource';
 import { getRecommendationsHandler } from '../../functions/queries/get-recommendations/resource';
 
 export const entitySchema = {
@@ -253,30 +249,5 @@ export const entitySchema = {
     })
     .returns(a.ref('RecommendedResult').required())
     .handler(a.handler.function(getRecommendationsHandler))
-    .authorization((allow) => [allow.authenticated()]),
-
-  StartMeetupResponse: a.customType({
-    token: a.string(),
-    url: a.string()
-  }),
-  startMeetup: a
-    .mutation()
-    .arguments({
-      slugId: a.string().required()
-    })
-    .returns(a.ref('StartMeetupResponse'))
-    .handler(a.handler.function(startMeetupHandler))
-    .authorization((allow) => allow.authenticated()),
-  JoinMeetupResponse: a.customType({
-    token: a.string()
-  }),
-
-  joinMeetup: a
-    .mutation()
-    .arguments({
-      slugId: a.string().required()
-    })
-    .returns(a.ref('JoinMeetupResponse'))
-    .handler(a.handler.function(joinMeetupHandler))
-    .authorization((allow) => allow.authenticated())
+    .authorization((allow) => [allow.authenticated()])
 };

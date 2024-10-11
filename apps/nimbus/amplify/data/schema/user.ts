@@ -103,7 +103,19 @@ export const userSchema = {
           allow.owner()
         ]),
       userProfile: a.belongsTo('UserProfile', 'userProfileId'),
-      socialProof: a.belongsTo('SocialProof', 'parentId'),
+      /* Has the same value as parent ID, must be separate since fields
+         used in belongsTo relationships can't be used in identifiers */
+      socialProofId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      socialProof: a.belongsTo('SocialProof', 'socialProofId'),
       createdAt: a.datetime()
     })
     .identifier(['owner', 'parentId'])
