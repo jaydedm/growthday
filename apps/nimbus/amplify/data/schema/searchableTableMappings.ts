@@ -17,7 +17,8 @@ export const searchableTableMappings: Record<
     validUntil: { type: 'date' },
     visibility: { type: 'keyword' },
     slugId: { type: 'keyword' },
-    images: { type: 'nested' }
+    images: { type: 'nested' },
+    tags: { type: 'keyword' }
   },
   Note: {
     content: { type: 'text' },

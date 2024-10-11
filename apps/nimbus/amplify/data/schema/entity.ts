@@ -114,7 +114,8 @@ export const entitySchema = {
       updatedAt: a.datetime(),
       publishAt: a.date(),
       validUntil: a.datetime(),
-      redirectId: a.string()
+      redirectId: a.string(),
+      tags: a.string().array()
     })
   }),
   searchResults: a.customType({
@@ -172,6 +173,7 @@ export const entitySchema = {
     .arguments({
       entityType: a.string(),
       liveState: a.string(),
+      tags: a.string().array(),
       pageSize: a.integer(),
       pageStart: a.integer(),
       sortField: a.string(),

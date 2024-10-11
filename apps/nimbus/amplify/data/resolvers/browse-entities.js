@@ -24,6 +24,7 @@ function getSearchParams(ctx) {
   const {
     entityType,
     liveState,
+    tags,
     pageSize = 1,
     pageStart = 0,
     sortField,
@@ -45,6 +46,12 @@ function getSearchParams(ctx) {
   if (isValidString(liveState)) {
     filters.push({
       term: { liveState }
+    });
+  }
+
+  if (Array.isArray(tags) && tags.length > 0) {
+    filters.push({
+      terms: { tags }
     });
   }
 
