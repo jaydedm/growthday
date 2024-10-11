@@ -147,7 +147,7 @@ export function DashboardEntityWrapper({
             iconPosition="start"
             label={
               <Plural
-                id="dashboardlikeCount"
+                id="dashboard.likeCount"
                 value={LIKES_COUNT}
                 one="# Like"
                 other="# Likes"
