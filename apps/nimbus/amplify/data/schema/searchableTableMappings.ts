@@ -1,6 +1,6 @@
 import { MappingTypeMapping } from '@opensearch-project/opensearch/api/types';
 
-export const searchableTables = ['Entity', 'Note', 'Journal'];
+export const searchableTables = ['Entity', 'Note', 'Journal', 'Meetup'];
 export type TableName = (typeof searchableTables)[number];
 export const searchableTableMappings: Record<
   TableName,
@@ -34,5 +34,14 @@ export const searchableTableMappings: Record<
     datetime: { type: 'date' },
     owner: { type: 'keyword' },
     images: { type: 'nested' }
+  },
+  Meetup: {
+    title: { type: 'text' },
+    agenda: { type: 'text' },
+    liveState: { type: 'keyword' },
+    startTime: { type: 'date' },
+    visibility: { type: 'keyword' },
+    slugId: { type: 'keyword' },
+    owner: { type: 'keyword' }
   }
 };

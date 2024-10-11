@@ -38,6 +38,27 @@ export const meetupSchema = {
       allow.group('content'),
       allow.owner()
     ]),
+
+  searchMeetups: a
+    .query()
+    .arguments({
+      query: a.string(),
+      liveState: a.string().array(),
+      visibility: a.string().array(),
+      hosting: a.boolean(),
+      from: a.integer(),
+      size: a.integer(),
+      sortField: a.string(),
+      sortDirection: a.enum(['asc', 'desc'])
+    })
+    .returns(a.ref('Meetup').array())
+    .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
+    .handler(
+      a.handler.custom({
+        dataSource: 'MeetupHttpDataSource',
+        entry: '../resolvers/search-meetups.js'
+      })
+    ),
   StartMeetupResponse: a.customType({
     token: a.string(),
     url: a.string()
@@ -62,4 +83,5 @@ export const meetupSchema = {
     .returns(a.ref('JoinMeetupResponse'))
     .handler(a.handler.function(joinMeetupHandler))
     .authorization((allow) => allow.authenticated())
+
 };
