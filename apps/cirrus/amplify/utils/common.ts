@@ -15,10 +15,10 @@ export function* chunks<T>(arr: T[], size: number): Generator<T[], void> {
 }
 
 /**
- * Joins an array of keywords into a single string separated by a delimiter,
+ * Joins an array of tags into a single string separated by a delimiter,
  * '|' by default.
  *
- * Keywords are added to the final string only until the joined string doesn't
+ * Tags are added to the final string only until the joined string doesn't
  * exceed `maxSize` characters. This is used, e.g. when building categorical
  * values in the ITEMS dataset, which has a limit of 1000 characters.
  */

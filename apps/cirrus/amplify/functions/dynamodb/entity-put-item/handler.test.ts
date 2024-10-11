@@ -71,7 +71,7 @@ describe('handler', () => {
         properties: JSON.stringify({
           genres: entityType,
           title: 'Entity Title',
-          keywords: 'communication|confidence|emotion',
+          tags: 'communication|confidence|emotion',
           published: eventName !== 'REMOVE' ? 'True' : 'False',
           creationTimestamp: now.getTime()
         })
@@ -101,7 +101,7 @@ describe('handler', () => {
           properties: JSON.stringify({
             genres: 'REPLAY',
             title: 'Entity Title',
-            keywords: 'communication|confidence|emotion',
+            tags: 'communication|confidence|emotion',
             published: 'True',
             creationTimestamp: now.getTime()
           })
@@ -110,7 +110,7 @@ describe('handler', () => {
     });
   });
 
-  it('handles entity without keywords', async () => {
+  it('handles entity without tags', async () => {
     const now = new Date();
 
     const event: DynamoDBStreamEvent = {
@@ -127,7 +127,7 @@ describe('handler', () => {
           properties: JSON.stringify({
             genres: 'REPLAY',
             title: 'Entity Title',
-            keywords: null,
+            tags: null,
             published: 'True',
             creationTimestamp: now.getTime()
           })
@@ -170,7 +170,7 @@ function mockDynamoStreamRecord(
   eventName: DynamoEventName,
   entityType: string,
   now: Date,
-  includeKeywords: boolean = true
+  includeTags: boolean = true
 ): DynamoDBRecord {
   const nowISO = now.toISOString();
   let record: any = {
@@ -182,10 +182,10 @@ function mockDynamoStreamRecord(
     publishAt: { S: nowISO }
   };
 
-  record = includeKeywords
+  record = includeTags
     ? {
         ...record,
-        keywords: {
+        tags: {
           L: [
             {
               S: 'communication'

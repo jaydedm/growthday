@@ -114,7 +114,7 @@ function toEntityFromImage(
     slugId,
     entityType,
     title: dbImage.title?.S,
-    keywords: joinKeywords(dbImage.keywords?.L),
+    tags: joinTags(dbImage.tags?.L),
     createdAt: dbImage.createdAt?.S,
     updatedAt: dbImage.updatedAt?.S,
     publishAt: unpublish ? null : dbImage.publishAt?.S
@@ -127,12 +127,12 @@ function logEvent(eventName: string, entity: Entity | null) {
   );
 }
 
-function joinKeywords(keywords: AttributeValue[] | undefined): string | null {
-  if (!keywords) {
+function joinTags(tags: AttributeValue[] | undefined): string | null {
+  if (!tags) {
     return null;
   }
   return joinToString(
-    keywords.map((it) => it?.S).filter((it) => it) as string[],
+    tags.map((it) => it?.S).filter((it) => it) as string[],
     LIMIT_CATEGORICAL_DATA
   );
 }
@@ -152,7 +152,7 @@ async function putItemsToDataset(
           properties: JSON.stringify({
             genres: entity.entityType,
             title: entity.title,
-            keywords: entity.keywords,
+            tags: entity.tags,
             published: entity.publishAt ? 'True' : 'False',
             creationTimestamp: toTimestamp(entity.createdAt)
           })

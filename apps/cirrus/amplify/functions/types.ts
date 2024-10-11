@@ -32,10 +32,10 @@ export type Entity = {
   slugId: string;
   entityType: EntityType | string;
   title?: string | null;
+  tags: string | null;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishAt?: string | null;
-  [key: string]: any;
 };
 
 /**
