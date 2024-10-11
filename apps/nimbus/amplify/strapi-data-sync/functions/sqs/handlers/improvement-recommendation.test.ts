@@ -74,15 +74,6 @@ describe('ImprovementRecommendationHandler', () => {
     expect(entityInput.images).toBeDefined();
     expect(entityInput.images?.length).toBe(2);
     expect(entityInput.duration).toBe(120);
-    expect(entityInput.keywords).toEqual([
-      'clarity',
-      'confidence',
-      'energy',
-      'growth mindset',
-      'mental health',
-      'stress',
-      'well-being'
-    ]);
     expect(entityInput.publishAt).toBe(dayjs().format('YYYY-MM-DD'));
   });
 });

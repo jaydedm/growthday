@@ -1,18 +1,17 @@
 import dayjs from 'dayjs';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput, EntityVisibility } from '../types';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
-import { SyncHandler } from '../sync-handler';
-import { AssetHandler } from './asset';
 import {
-  IEntity,
   EnumEntityEntityType,
-  EnumEntityVisibility
+  EnumEntityVisibility,
+  IEntity
 } from '../strapi/entity';
-import { flattenKeywords } from '../utils/flatten-keywords';
+import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput, EntityVisibility } from '../types';
 import { AssetsBuilder } from '../utils/asset-builder';
+import { AssetHandler } from './asset';
 
 export class EntityHandler extends SyncHandler {
   constructor() {
@@ -68,7 +67,6 @@ export class EntityHandler extends SyncHandler {
       images: entry.images
         ? entry.images.map((it: any) => toEntityImage(it.image, it.imageType))
         : [],
-      keywords: flattenKeywords(entry.keywordGroups),
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null

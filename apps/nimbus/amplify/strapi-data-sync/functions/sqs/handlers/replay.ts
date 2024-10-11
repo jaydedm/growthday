@@ -1,14 +1,13 @@
 import dayjs from 'dayjs';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput } from '../types';
+import { AssetsBuilder } from '../utils/asset-builder';
 import { AssetHandler } from './asset';
 import { TagHandler } from './tag';
-import { flattenKeywords } from '../utils/flatten-keywords';
-import { AssetsBuilder } from '../utils/asset-builder';
 
 export class ReplayHandler extends SyncHandler {
   constructor() {
@@ -95,7 +94,6 @@ export class ReplayHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
-      keywords: flattenKeywords(entry.keywordGroups),
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]

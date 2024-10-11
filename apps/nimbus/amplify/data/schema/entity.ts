@@ -62,7 +62,6 @@ export const entitySchema = {
       shareContent: a.ref('EntityShareContent'),
       images: a.ref('EntityImage').array(),
       assets: a.hasMany('Asset', 'entityId'),
-      keywords: a.string().array(),
       tags: a.hasMany('EntityTag', 'entityId'),
       order: a.integer().default(0),
       // ID of the root entity of a CourseLesson and Chapter

@@ -298,18 +298,5 @@
     "url": "https://example.com/video-url",
     "file": null,
     "cover": null
-  },
-  "keywordGroups": [
-    {
-      "id": 1,
-      "name": "Health Keywords",
-      "keywords": [
-        "mental health",
-        "stress",
-        "well-being"
-      ],
-      "createdAt": "2024-10-02T08:09:57.879Z",
-      "updatedAt": "2024-10-02T08:10:08.932Z"
-    }
-  ]
+  }
 }

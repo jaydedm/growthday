@@ -89,11 +89,6 @@ describe('EntityHandler', () => {
         'BACKGROUND',
         'BANNER'
       ]);
-      expect(entityInput.keywords).toEqual([
-        'mental health',
-        'stress',
-        'well-being'
-      ]);
       expect(entityInput.publishAt).toBe('2024-10-04');
     });
   });
