@@ -11,7 +11,7 @@ import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useEffect, useState } from 'react';
 import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
 import { useGetEntity } from '@/api/entities/use-get-entity';
-import { LiveChat } from '../chat/chat';
+import { LiveChat } from '../event-chat/chat';
 import { useTheme } from '@mui/material';
 
 const EntityNote = dynamic(
@@ -62,7 +62,8 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
           borderColor: 'divider',
           position: 'sticky',
           top: 0,
-          backgroundColor: theme.palette.background.paper,
+          backgroundColor: "var(--mui-palette-background-paper)",
+          backgroundImage: "var(--mui-overlays-1)",
           zIndex: 1
         }}
       >
@@ -104,7 +105,7 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
         <EntityNote fill entity={entity} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={LiveEventTabsEnum.CHAT}>
-        <LiveChat />
+        <LiveChat slugId={entity?.slugId } />
       </TabPanel>
     </TabContext>
   );

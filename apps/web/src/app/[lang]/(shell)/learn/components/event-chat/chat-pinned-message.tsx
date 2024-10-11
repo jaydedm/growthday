@@ -1,5 +1,6 @@
 'use client';
-import { Divider } from '@mui/material';
+
+import { Divider, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -13,7 +14,7 @@ export function PinnedChatMessage({
   sentence: string;
   gender?: string;
   length: number;
-  idx: number
+  idx: number;
 }) {
   return (
     <>
@@ -40,7 +41,16 @@ export function PinnedChatMessage({
           </Box>
         </Stack>
       </Box>
-      { idx < length - 1 && <Divider />}
+      {idx < length - 1 && (
+        <Divider
+          sx={(theme) => ({
+            backgroundColor:
+              theme.palette.mode === 'light'
+                ? theme.palette.secondary.main
+                : theme.palette.secondary.dark
+          })}
+        />
+      )}
     </>
   );
 }

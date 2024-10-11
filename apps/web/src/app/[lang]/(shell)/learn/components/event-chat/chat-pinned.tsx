@@ -1,3 +1,4 @@
+/* eslint-disable */
 'use client';
 import { Trans } from '@lingui/macro';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
@@ -12,20 +13,17 @@ import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { PinnedChatMessage } from './chat-pinned-message';
 
-//to be removed and properly lingui supported when real data is implemen
+//TODO: implement real pinned chat abilities with lingui
 const mockPinnedChats = [
   {
-    // eslint-disable-next-line
     sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
 Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
   },
   {
-    // eslint-disable-next-line
     sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
 Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
   },
   {
-    // eslint-disable-next-line
     sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
 Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
   }
@@ -49,12 +47,15 @@ export function PinnedChatMessages() {
       }}
     >
       <Card
+        id="pinned-message-container"
         sx={{
           boxShadow: 2,
           marginLeft: '8px',
           marginRight: '8px',
-          marginTop: '8px'
+          marginTop: '8px',
+          cursor: 'pointer'
         }}
+        onClick={toggleExpand}
       >
         <Box
           display="flex"
@@ -106,7 +107,7 @@ export function PinnedChatMessages() {
               </Typography>
             </Box>
             <Box>
-              <IconButton size="small" onClick={toggleExpand}>
+              <IconButton size="small">
                 {expanded ? (
                   <KeyboardArrowUpIcon sx={{ color: '#FFF' }} />
                 ) : (

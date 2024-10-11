@@ -1,0 +1,186 @@
+import { useGraphqlClient } from '@/libs/amplify/client';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient
+} from '@tanstack/react-query';
+import { GraphQLResult } from 'aws-amplify/api';
+import { useEffect, useState } from 'react';
+import {
+  listMessageByRoomIdAndMediaPositionQuery,
+  onCreateMessageSubscription
+} from './graphql';
+import { EventChatMessage, OnCreateMessageSubscriptionResponse } from './types';
+import { produce } from 'immer';
+
+export const useChatRoomDetails = (slugId: string) => {
+  const graphqlClient = useGraphqlClient();
+  return useQuery({
+    queryKey: ['chatRoomDetails'],
+    queryFn: async () => {
+      const { data } =
+        await graphqlClient.models.ChatRoom.listChatRoomsByEntity({
+          entityId: slugId
+        });
+      return data;
+    },
+    staleTime: 1000 * 60 * 5,
+    enabled: !!slugId
+  });
+};
+
+export const useGetInitialChatRoomMessages = (roomId: string) => {
+  const graphqlClient = useGraphqlClient();
+
+  return useInfiniteQuery({
+    queryKey: ['chatRoomMessages', roomId],
+    queryFn: async ({ pageParam }: { pageParam?: string | null }) => {
+      try {
+        const { data, errors } = (await graphqlClient.graphql({
+          query: listMessageByRoomIdAndMediaPositionQuery,
+          variables: {
+            roomId,
+            sortDirection: 'ASC',
+            nextToken: pageParam || null // Use pageParam for pagination
+          }
+        })) as GraphQLResult<{
+          listMessageByRoomIdAndMediaPosition: {
+            items: EventChatMessage[];
+            nextToken: string | null;
+          };
+        }>;
+
+        if (errors?.length) {
+          const errorMessage = errors.map((error) => error.message).join(', ');
+          throw new Error(`GraphQL Error: ${errorMessage}`);
+        }
+
+        const messageData = data?.listMessageByRoomIdAndMediaPosition;
+
+        if (!messageData) {
+          throw new Error('No message data returned from GraphQL query.');
+        }
+
+        return messageData;
+      } catch (e: any) {
+        console.error(e);
+        throw new Error(`Failed to fetch messages: ${e.message}`);
+      }
+    },
+    getNextPageParam: (lastPage) => lastPage.nextToken,
+    staleTime: 1000 * 60 * 5,
+    enabled: !!roomId,
+    initialPageParam: null
+  });
+};
+
+export const useMessageSubscription = (roomId: string) => {
+  const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (!roomId) return;
+
+    const subscription = graphqlClient.graphql({
+      query: onCreateMessageSubscription,
+      variables: {
+        roomId
+      }
+    }) as {
+      subscribe: (callbacks: {
+        next: (response: { data: OnCreateMessageSubscriptionResponse }) => void;
+        error: (error: any) => void;
+      }) => { unsubscribe: () => void };
+    };
+
+    const sub = subscription.subscribe({
+      next: ({ data }) => {
+        const newMessage = data.onCreateMessage;
+        console.log('New message received:', newMessage);
+
+        queryClient.setQueryData(
+          ['chatRoomMessages', roomId],
+          (oldData: any) => {
+            if (!oldData) return;
+
+            //TODO: will refactor to refer to owner/author id ideally
+            const messageAlreadyExists = oldData.pages[0].items.some(
+              (msg: any) =>
+                msg.content === newMessage.content &&
+                msg.author?.displayName === newMessage.author?.displayName
+            );
+
+            if (messageAlreadyExists) {
+              return oldData;
+            }
+
+            const updatedData = produce(oldData, (draft: any) => {
+              draft.pages[0].items.push(newMessage);
+            });
+
+            return updatedData;
+          }
+        );
+      },
+      error: (error) => {
+        console.error('Error with message subscription:', error);
+      }
+    });
+
+    return () => {
+      sub.unsubscribe();
+    };
+  }, [roomId, graphqlClient, queryClient]);
+};
+
+interface ChatMessage {
+  roomId: string;
+  type: string;
+  mediaPosition: number;
+  content: string;
+  createdAt: string;
+  author: {
+    displayName: string;
+    profileImage: {
+      s3Key: string;
+    };
+  };
+}
+
+export function useAddChatMessageMutation(
+  graphQl: any,
+  roomId: string,
+  setValue: (value: string) => void
+) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (chatMessage: ChatMessage) => {
+      await graphQl.mutations.addMessage(chatMessage);
+    },
+    onMutate: async (chatMessage) => {
+      await queryClient.cancelQueries({
+        queryKey: ['chatRoomMessages', roomId]
+      });
+
+      const previousMessages = queryClient.getQueryData([
+        'chatRoomMessages',
+        roomId
+      ]);
+
+      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
+        if (!old) return old;
+
+        return produce(old, (draft: any) => {
+          draft.pages[0].items.push(chatMessage);
+        });
+      });
+
+      return { previousMessages };
+    },
+    onSettled: async () => {
+      setValue('');
+    }
+  });
+}

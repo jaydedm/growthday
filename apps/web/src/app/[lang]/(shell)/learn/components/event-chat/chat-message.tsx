@@ -1,32 +1,20 @@
 'use client';
+import { useS3Images } from '@/hooks/use-s3-images';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Chance from 'chance';
 import dayjs from 'dayjs';
+import { EventChatMessage } from './types';
 
-const chance = new Chance();
+interface ChatMessageProps {
+  message: EventChatMessage;
+}
 
-export function ChatMessage({
-  first,
-  sentence,
-  gender
-}: {
-  first?: string;
-  sentence?: string;
-  gender?: string
-}) {
-  const mockMessage = {
-    createdAt: dayjs().format('h:mmA'),
-    author: {
-      displayName: 'Test McGee',
-      profileImage:
-        gender === 'Male'
-          ? 'https://avatar.iran.liara.run/public/boy?username=Ash'
-          : 'https://avatar.iran.liara.run/public/girl?username=Ash'
-    }
-  };
+export function ChatMessage({ message }: ChatMessageProps) {
+  const [{ data: profileImageUrl }] = useS3Images(
+    message?.author?.profileImage?.s3Key
+  );
 
   return (
     <Box id="chat-message-container">
@@ -34,7 +22,7 @@ export function ChatMessage({
         <Box>
           <Avatar
             sx={{ width: 28, height: 28 }}
-            src={mockMessage.author.profileImage}
+            src={profileImageUrl?.url?.href}
           />
         </Box>
         <Box
@@ -58,7 +46,7 @@ export function ChatMessage({
                 fontWeight: '600'
               }}
             >
-              {mockMessage.author.displayName}
+              {message?.author?.displayName ?? "Unknown User"}
             </Typography>
             <Typography
               sx={{
@@ -67,7 +55,7 @@ export function ChatMessage({
                 color: 'text.secondary'
               }}
             >
-              {mockMessage.createdAt}
+              {dayjs.utc(message.createdAt).tz().format('LT')}
             </Typography>
           </Box>
           <Box>
@@ -77,7 +65,7 @@ export function ChatMessage({
                 lineHeight: '20px'
               }}
             >
-              {sentence || chance.sentence()}
+              {message?.content}
             </Typography>
           </Box>
         </Box>

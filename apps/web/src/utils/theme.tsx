@@ -37,7 +37,9 @@ const baseThemeOptions: ThemeOptions = {
     },
     secondary: {
       main: '#FF770E',
-      contrastText: '#fff'
+      contrastText: '#fff',
+      lighter: '#fff4ec',
+      darker: '#882c14'
     },
     success: {
       main: '#40C85E',

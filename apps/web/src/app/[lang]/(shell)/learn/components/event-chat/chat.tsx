@@ -5,9 +5,11 @@ import { ChatFeed } from './chat-feed';
 import { ChatInput } from './chat-input';
 import { PinnedChatMessages } from './chat-pinned';
 
-export function LiveChat() {
-  const theme = useTheme();
-    const paperBackground = theme.palette.mode === 'light' ? '': '#1E1E1E'
+interface LiveChatProps {
+  slugId: string
+}
+
+export function LiveChat({slugId}: LiveChatProps) {
   return (
     <Box
       display="flex"
@@ -17,12 +19,13 @@ export function LiveChat() {
         height: '94%',
         width: '100%',
         position: 'absolute',
-        backgroundColor: paperBackground
+        backgroundColor: "var(--mui-palette-background-paper)",
+        backgroundImage: "var(--mui-overlays-1)"
       }}
     >
       <PinnedChatMessages />
       <ChatFeed />
-      <ChatInput />
+      <ChatInput slugId={slugId} />
     </Box>
   );
 }

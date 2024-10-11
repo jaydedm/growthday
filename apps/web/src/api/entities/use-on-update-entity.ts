@@ -1,4 +1,4 @@
-import { EntityLiveState, GetEntityQueryVariables } from '@/__generated__/API';
+import { GetEntityQueryVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
