@@ -52,6 +52,7 @@ fun InitializeCallClient(
     updateRemoteParticipant: (Participant) -> Unit,
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
+    closeCall: () -> Unit,
 ) {
     callClient = remember {
         joinClient(
@@ -64,6 +65,9 @@ fun InitializeCallClient(
 
                 override fun onCallStateUpdated(state: CallState) {
                     Log.i(TAG, "onCallStateUpdated($state)")
+                    if (state == CallState.left) {
+                        closeCall()
+                    }
                 }
 
                 override fun onInputsUpdated(inputSettings: InputSettings) {
@@ -217,7 +221,7 @@ fun updateRemoteVideoSubscriptions(
     }
 
     val subscriptions = remoteParticipants.associate { participant ->
-        (participant.id as ParticipantDetails.Id.Remote).id to SubscriptionSettingsUpdate(
+        (participant.id as ParticipantDetails.Id.Remote).uuid to SubscriptionSettingsUpdate(
             profile = profileActiveCamera
         )
     }

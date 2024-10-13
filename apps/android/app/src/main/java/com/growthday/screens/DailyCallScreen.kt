@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,10 +17,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -27,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,11 +42,15 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import co.daily.model.Participant
+import co.daily.model.RemoteInputsEnabledUpdate
+import co.daily.model.RemoteParticipantUpdate
 import co.daily.settings.InputSettings
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
 import com.growthday.models.DailyCallViewModel
+import com.growthday.models.ParticipantDetails
+import com.growthday.models.ParticipantDetails.Id
 import com.growthday.models.SnackbarManager
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
@@ -58,9 +67,12 @@ import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.DailyParticipantList
+import com.growthday.views.daily.DailyParticipantsIcon
+import com.growthday.views.daily.DailyParticipantsSheet
 import com.growthday.views.daily.DailyPermissionDialog
-import com.growthday.views.daily.DailyPermissionDialog
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DailyCallScreen(
     url: String,
@@ -71,6 +83,9 @@ fun DailyCallScreen(
     val state by viewModel.state.collectAsState()
     val endCallState by viewModel.endCallState.collectAsState()
     val authNavController = LocalAuthNavController.current
+    var showParticipants by remember { mutableStateOf<List<ParticipantDetails>?>(null) }
+    val participantsSheetState = rememberModalBottomSheetState()
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         viewModel.initialize(slugId)
@@ -191,7 +206,11 @@ fun DailyCallScreen(
                         removeParticipant = viewModel::removeParticipant,
                         updateRemoteParticipant = viewModel::updateRemoteParticipant,
                         updateLocalParticipant = viewModel::updateLocalParticipant,
-                        updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings
+                        updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
+                        showParticipants = { showParticipants = it },
+                        closeCall = {
+                            authNavController.navigateUp()
+                        }
                     )
                 }
 
@@ -261,6 +280,61 @@ fun DailyCallScreen(
             )
         )
     }
+
+    showParticipants?.let {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    participantsSheetState.hide()
+                    showParticipants = null
+                }
+            },
+            sheetState = participantsSheetState
+        ) {
+            ParticipantsBottomSheet(
+                isHost = (state as? DailyCallState.Data)?.isHost == true,
+                participants = it,
+                onMuteUser = ::muteUser,
+                onRemoveUser = ::removeUser
+            )
+        }
+    }
+}
+
+fun removeUser(participant: ParticipantDetails) {
+    if (participant.id is Id.Remote) {
+        callClient?.ejectRemoteParticipants(listOf(participant.id.uuid))
+    }
+}
+
+fun muteUser(participant: ParticipantDetails) {
+    if (participant.id is Id.Remote) {
+        val remoteParticipantUpdate = RemoteParticipantUpdate(
+            inputsEnabled = RemoteInputsEnabledUpdate(microphone = false)
+        )
+        callClient?.updateRemoteParticipants(mapOf(participant.id.uuid to remoteParticipantUpdate))
+    }
+}
+
+@Composable
+private fun ParticipantsBottomSheet(
+    isHost: Boolean,
+    participants: List<ParticipantDetails>,
+    onMuteUser: (ParticipantDetails) -> Unit,
+    onRemoveUser: (ParticipantDetails) -> Unit,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        DailyParticipantsSheet(
+            isHost = isHost,
+            participants = participants,
+            onMuteUser = onMuteUser,
+            onRemoveUser = onRemoveUser
+        )
+    }
 }
 
 @OptIn(ExperimentalPermissionsApi::class)
@@ -275,6 +349,8 @@ private fun DailyCallContent(
     updateRemoteParticipant: (Participant) -> Unit,
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
+    showParticipants: (List<ParticipantDetails>) -> Unit,
+    closeCall: () -> Unit,
 ) {
     val context = LocalContext.current
     val permissionsState = rememberMultiplePermissionsState(
@@ -295,7 +371,24 @@ private fun DailyCallContent(
                     }
                 )
         ) {
-            DailyParticipantList(allParticipants = allParticipants)
+            Column {
+                Box(
+                    modifier = Modifier.then(
+                        if (allParticipants.size > 2) {
+                            Modifier
+                        } else {
+                            Modifier.padding(start = 12.dp, bottom = 12.dp)
+                        }
+                    ),
+                ) {
+                    DailyParticipantsIcon(
+                        participants = allParticipants,
+                        openParticipantsList = { showParticipants(allParticipants) }
+                    )
+                }
+
+                DailyParticipantList(allParticipants = allParticipants)
+            }
         }
 
         if (!isCallClientInitialized.value) {
@@ -310,6 +403,7 @@ private fun DailyCallContent(
                 updateRemoteParticipant = updateRemoteParticipant,
                 updateLocalParticipant = updateLocalParticipant,
                 updateLocalParticipantSettings = updateLocalParticipantSettings,
+                closeCall = closeCall
             )
         }
     } else {

@@ -382,4 +382,7 @@
   <string name="setup_your_audio_and_video_before_joining">Configure o seu áudio e vídeo antes de entrar</string>
   <string name="cancel_rsvp">Cancelar RSVP</string>
   <string name="community_guidelines">Diretrizes da Comunidade</string>
+  <string name="participants_total">Participantes (%1$s)</string>
+  <string name="you">(Você)</string>
+  <string name="mute">Silenciar</string>
 </resources>

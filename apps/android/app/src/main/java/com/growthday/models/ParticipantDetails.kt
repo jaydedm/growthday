@@ -14,7 +14,7 @@ data class ParticipantDetails(
 ) {
     sealed class Id : Comparable<Id> {
         data object Local : Id()
-        data class Remote(val id: ParticipantId) : Id()
+        data class Remote(val uuid: ParticipantId) : Id()
 
         override fun compareTo(other: Id) = when (this) {
             Local -> when (other) {
@@ -24,7 +24,7 @@ data class ParticipantDetails(
 
             is Remote -> when (other) {
                 Local -> 1
-                is Remote -> id.compareTo(other.id)
+                is Remote -> uuid.compareTo(other.uuid)
             }
         }
     }
