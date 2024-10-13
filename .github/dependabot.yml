@@ -150,3 +150,15 @@ updates:
         dependency-type: 'production'
       development-dependencies:
         dependency-type: 'development'
+        
+  - package-ecosystem: 'npm'
+    directory: '/apps/shared'
+    schedule:
+      interval: 'weekly'
+    reviewers:
+      - '@GrowthDay/devops-team'
+    groups:
+      production-dependencies:
+        dependency-type: 'production'
+      development-dependencies:
+        dependency-type: 'development'
