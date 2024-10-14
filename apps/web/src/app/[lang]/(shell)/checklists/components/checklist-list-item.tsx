@@ -63,6 +63,15 @@ export function ChecklistListItem({
   const handleCheck = async (event: ChangeEvent<HTMLInputElement>) => {
     const updatedChecklistItem = { ...item, completed: event.target.checked };
     onChange([], [updatedChecklistItem]);
+    if (event.target.checked) {
+      snackbarStore.set.create(
+        'success',
+        i18n.t({
+          id: 'checklist-item.task-completed',
+          message: 'Awesome effort! Task completed!'
+        })
+      );
+    }
   };
 
   /**
