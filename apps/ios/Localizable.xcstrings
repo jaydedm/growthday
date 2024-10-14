@@ -296,6 +296,9 @@
         }
       }
     },
+    "%@'s screen" : {
+
+    },
     "%lld" : {
       "localizations" : {
         "de" : {
@@ -400,6 +403,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld Other%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Other%2$@"
           }
         }
       }

@@ -7,16 +7,14 @@ struct DailyInCallView: View {
     @Environment(DailyCallViewModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     
-    @State var isParticipantListPresented = false
-    @State var isSpotLightViewPresented = false
     @State var isLeaveActionSheetPresented = false
     
     var body: some View {
         VStack(spacing: 8) {
-            DailyInCallHeader(isSpotLightViewPresented: $isSpotLightViewPresented, isParticipantListPresented: $isParticipantListPresented)
-            
+            DailyInCallHeader()
+            Spacer()
             GridLayoutView()
-            
+            Spacer()
             DailyInCallBottomBar()
         }
         .alert("Ready to finish the meetup?", isPresented:  $isLeaveActionSheetPresented) {
@@ -29,14 +27,20 @@ struct DailyInCallView: View {
         } message: {
             Text("You'll end the meetup for everyone.")
         }
-        .sheet(isPresented: $isParticipantListPresented) {
-            CallParticipantListView()
-                .presentationDragIndicator(.visible)
-        }
-        .toolbar {
-            callToolbar
-        }
-        .navigationBarBackButtonHidden(true)
+        .sheet(isPresented:
+                Binding(
+                    get: { model.isParticipantListPresented},
+                    set: { val in
+                        model.isParticipantListPresented = val
+                    }
+                )) {
+                    CallParticipantListView()
+                        .presentationDragIndicator(.visible)
+                }
+                .toolbar {
+                    callToolbar
+                }
+                .navigationBarBackButtonHidden(true)
     }
     
     

@@ -34,7 +34,9 @@ public struct DailyCallParticipant: Hashable, Identifiable {
 
     public let videoTrack: VideoTrack?
 
-    public var videoScaleMode: VideoView.VideoScaleMode { (isSharingScreen || isLocal) ? .fit : .fill }
+    public let screenTrack: VideoTrack?
+
+    public var videoScaleMode: VideoView.VideoScaleMode { isLocal ? .fit : .fill }
 }
 
 extension DailyCallParticipant {
@@ -54,8 +56,7 @@ extension DailyCallParticipant {
             media.camera.state == .playable ? media.camera.track : nil
         }
 
-        // Prefer screen video when available.
-        let videoTrack = screenTrack ?? cameraTrack
+        let videoTrack =  cameraTrack
 
         self.id = participant.id
         self.participantId = participant.id
@@ -78,6 +79,8 @@ extension DailyCallParticipant {
         self.isVideoMirrored = participant.info.isLocal && camera.settings.facingMode == .user
 
         self.isSharingScreen = screenTrack != nil
+
+        self.screenTrack = screenTrack
 
 
     }

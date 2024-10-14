@@ -32,7 +32,7 @@ public struct DailyCallParticipants: Equatable {
     /// }
     /// ```
     public let visible: [Int: DailyCallParticipant]
-    public let hasScreenSharingParticipant: Bool
+    public let screenSharingParticipant: DailyCallParticipant?
 
     /// Makes a stabilized copy of the newly visible participants.
     ///
@@ -77,7 +77,7 @@ public struct DailyCallParticipants: Equatable {
             local: other.local,
             remote: other.remote,
             visible: newVisible,
-            hasScreenSharingParticipant: other.hasScreenSharingParticipant
+            screenSharingParticipant: other.screenSharingParticipant
         )
     }
 }
@@ -85,20 +85,17 @@ public struct DailyCallParticipants: Equatable {
 extension DailyCallParticipants {
     /// A builder that makes `CallParticipants` values.
     struct Builder: Equatable {
-    
+
         /// The local participant.
         private(set) var local: DailyCallParticipant
 
-        private let limit: Int
 
         /// Makes a builder using the specified values.
         ///
         /// - Parameters:
         ///   - local: the local participant.
-        ///   - limit: the limit for the maximum number of participants to be shown in the UI.
-        init(local: DailyCallParticipant, limit: Int = 8) {
+        init(local: DailyCallParticipant) {
             self.local = local
-            self.limit = limit
         }
 
         /// All remote participants in the call.
@@ -141,21 +138,16 @@ extension DailyCallParticipants {
 
             // Check if there is a screen-sharing participant and prioritize them
             let screenSharingParticipant = remote.values.first(where: { $0.isSharingScreen })
-            if let screenSharingParticipant {
-                hasScreenSharing = true
-                newVisible[0] = screenSharingParticipant // Ensure screen-sharing participant is at index 0
-                ids.insert(screenSharingParticipant.id)
-            }
+
+            let limit = (screenSharingParticipant == nil ? DailyVisibleParticipantlimit.nonScreenSharing : DailyVisibleParticipantlimit.screenSharing) - 1
 
             // Appends a participant if the limit is not yet exceeded, and they do not exist in `newVisible`.
             func append(_ participant: DailyCallParticipant) {
                 guard ids.count < limit else { return }
                 guard ids.contains(participant.id) == false else { return }
 
-                // Find the next available index for the participant
-                let nextIndex = newVisible.count
                 ids.insert(participant.id)
-                newVisible[nextIndex] = participant
+                newVisible[newVisible.count] = participant
             }
 
             // Appends the specified participants in order and partitioned by video.
@@ -178,11 +170,8 @@ extension DailyCallParticipants {
                 withoutVideo.forEach { append($0) }
             }
 
-            // Skip adding screen-sharing participant again
-            let remainingParticipants = remote.values.filter { !$0.isSharingScreen }
-
-            // First, we prepend the active speaker if not already in `newVisible`
-            if let activeSpeaker, activeSpeaker.isLocal == false, !ids.contains(activeSpeaker.id) {
+            // We prepend the active speaker, so they will still be first if they do not have video.
+            if let activeSpeaker, activeSpeaker.isLocal == false {
                 append(activeSpeaker)
             }
 
@@ -193,7 +182,8 @@ extension DailyCallParticipants {
                 local: local,
                 remote: remote,
                 visible: newVisible,
-                hasScreenSharingParticipant: hasScreenSharing
+                screenSharingParticipant: screenSharingParticipant
+
             )
         }
 
@@ -252,3 +242,9 @@ extension DailyCallParticipants.Builder {
         self.init(local: DailyCallParticipant(callClient.participants.local, camera: callClient.inputs.camera))
     }
 }
+
+
+struct DailyVisibleParticipantlimit {
+    static let nonScreenSharing: Int = 8
+    static let screenSharing: Int = 4
+ }

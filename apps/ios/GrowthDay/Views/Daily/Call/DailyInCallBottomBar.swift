@@ -63,7 +63,7 @@ struct DailyInCallBottomBar: View {
                 Image(systemName:"ellipsis")
                     .font(.system(size: 24))
                     .foregroundStyle(Color.neutral900)
-
+                    .rotationEffect(.degrees(-90))
             }
             .frame(width: 48, height: 48)
             .background(Color.neutral50)

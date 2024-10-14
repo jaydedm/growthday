@@ -4,17 +4,19 @@ import SwiftUI
 struct ParticipantView: View {
     let participant: DailyCallParticipant
     let shouldShowName: Bool
+    let isScreen: Bool
 
-    init(participant: DailyCallParticipant, shouldShowName: Bool = true) {
+    init(participant: DailyCallParticipant, shouldShowName: Bool = true, isScreen: Bool = false) {
         self.participant = participant
         self.shouldShowName = shouldShowName
+        self.isScreen = isScreen
     }
 
 
     var body: some View {
         ZStack {
 
-            if !participant.hasVideo {
+            if !participant.hasVideo && !isScreen {
                 if initials.isEmpty {
                     Image(systemName: "video.slash.fill")
                         .frame(width: 40, height: 40)
@@ -39,19 +41,26 @@ struct ParticipantView: View {
                 } else {
                     // Remote participants are shown in square tiles and can be cropped.
                     DailyVideoView(
-                        track: participant.videoTrack,
-                        videoScaleMode: participant.videoScaleMode
+                        track: isScreen ? participant.screenTrack : participant.videoTrack,
+                        videoScaleMode: isScreen ? VideoView.VideoScaleMode.fit : participant.videoScaleMode
                     )
+                    .aspectRatio(isScreen ? 16/9 : 1, contentMode: isScreen ? .fit : .fill) // 16:9 for screen sharing
                 }
             }
 
-            .opacity(participant.hasVideo ? 1 : 0)
+            .opacity((participant.hasVideo || isScreen) ? 1 : 0)
 
             VStack {
                 Spacer()
 
                 HStack(spacing: 0) {
                     HStack {
+                        if isScreen{
+                            Text("\(participant.username)'s screen")
+                                .font(.system(size: 12))
+                                .padding(.trailing, 4)
+                        }
+                        else{
                         Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash")
                             .frame(width: 24, height: 24)
 
@@ -60,6 +69,7 @@ struct ParticipantView: View {
                                 .font(.system(size: 12))
                                 .padding(.trailing, 4)
                         }
+                    }
                     }
                     .padding(4)
                     .padding(.leading, 12)
