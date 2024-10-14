@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
+import type { Schema } from '../../data/resource';
 
 let stripeInstance: Stripe | null = null;
 
@@ -28,7 +29,7 @@ export const stripeClient = async (): Promise<Stripe> => {
     if (!apiKey) {
       throw new Error('Stripe API key not found');
     }
-    stripeInstance = new Stripe(apiKey);
+    stripeInstance = new Stripe(apiKey, { maxNetworkRetries: 3 });
   }
   return stripeInstance;
 };
@@ -41,7 +42,7 @@ export const stripeClient = async (): Promise<Stripe> => {
  */
 export function mapStripePaymentMethod(
   stripePaymentMethod: Stripe.PaymentMethod
-) {
+): Schema['PaymentMethod']['type'] {
   return {
     id: stripePaymentMethod.id,
     brand: stripePaymentMethod.card?.brand ?? '',

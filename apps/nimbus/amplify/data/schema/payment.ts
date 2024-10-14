@@ -6,6 +6,7 @@ import { cancelSubscriptionHandler } from '../../functions/payment/mutations/can
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
+import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
 import { renewOfferHandler } from '../../functions/payment/mutations/renew-offer/resource';
 
 export const paymentSchema = {
@@ -112,7 +113,7 @@ export const paymentSchema = {
     amount: a.integer().required(),
     tax: a.integer().required(),
     currency: a.string().required(),
-    status: a.string().required(),
+    status: a.enum(['draft', 'open', 'paid', 'uncollectible', 'void']),
     date: a.string().required(),
     description: a.string().required(),
     invoicePdfUrl: a.url(),
@@ -125,6 +126,45 @@ export const paymentSchema = {
   StripeTransactionsResponse: a.customType({
     items: a.ref('StripeTransaction').array().required(),
     nextToken: a.string()
+  }),
+
+  /**
+   * Represents the Stripe subscription line item
+   */
+  StripeSubscriptionLineItem: a.customType({
+    id: a.string().required(),
+    priceId: a.string().required(),
+    amount: a.integer().required(),
+    quantity: a.integer().required(),
+    currency: a.string().required(),
+    interval: a.enum(['day', 'month', 'week', 'year']),
+    productId: a.string().required(),
+    productName: a.string(),
+    productImage: a.string()
+  }),
+
+  /**
+   * Represents the Stripe subscription object
+   */
+  StripeSubscription: a.customType({
+    id: a.string().required(),
+    status: a.enum([
+      'active',
+      'canceled',
+      'incomplete',
+      'incomplete_expired',
+      'past_due',
+      'paused',
+      'trialing',
+      'unpaid'
+    ]),
+    periodStart: a.string(),
+    periodEnd: a.string(),
+    trialStart: a.string(),
+    trialEnd: a.string(),
+    canceledAt: a.string(),
+    endedAt: a.string(),
+    lineItems: a.ref('StripeSubscriptionLineItem').array().required()
   }),
 
   /**
@@ -158,6 +198,15 @@ export const paymentSchema = {
     .query()
     .returns(a.ref('RevenueCatEntitlementResponse'))
     .handler(a.handler.function(getEntitlementsHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to retrieve the user's active, canceled, expired and trial subscriptions
+   */
+  getStripeSubscriptions: a
+    .query()
+    .returns(a.ref('StripeSubscription').array().required())
+    .handler(a.handler.function(getStripeSubscriptionsHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**

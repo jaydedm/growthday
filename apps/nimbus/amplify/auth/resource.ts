@@ -12,6 +12,7 @@ import { renewOfferHandler } from '../functions/payment/mutations/renew-offer/re
 import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
 import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
+import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
@@ -140,6 +141,7 @@ export const auth = defineAuth({
     allow.resource(purchaseOfferHandler).to(['getUser']),
     allow.resource(getEntitlementsHandler).to(['getUser']),
     allow.resource(getStripeTransactionsHandler).to(['getUser']),
+    allow.resource(getStripeSubscriptionsHandler).to(['getUser']),
     allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser'])
   ]

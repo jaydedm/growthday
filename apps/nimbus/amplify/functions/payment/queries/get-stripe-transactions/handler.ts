@@ -77,7 +77,7 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
             amount: invoice.amount_paid,
             tax: invoice.tax ? invoice.tax : 0,
             currency: invoice.currency,
-            status: invoice.status ? invoice.status.toString() : '',
+            status: invoice.status,
             date: new Date(invoice.created * 1000).toISOString(),
             description:
               invoice.description || lineItemDescription || 'No description',
