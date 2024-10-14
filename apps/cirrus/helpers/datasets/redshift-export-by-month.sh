@@ -88,7 +88,7 @@ execute_redshift() {
 }
 
 # Iterate over months
-for month in {8..9}; do
+for month in {1..9}; do
   formatted_date="2024-0$month"
 
   echo ""
