@@ -75,23 +75,6 @@ export function ChecklistList({
   const { mutateAsync: createChecklist } = useCreateChecklist();
   const { mutateAsync: updateChecklist } = useUpdateChecklist();
 
-  // handle click of the add new checklist item button
-  const handleAddNewButtonClick = () => {
-    console.log('click: ', newChecklistItemCount)
-    analytics.track('Click', {
-      element_id: 'checklist-add-new-button',
-      parent_id: 'Checklists',
-      type: 'BUTTON'
-    });
-    setNewChecklistItemCountMin(prev => prev + 1)
-    setTimeout(() => {
-      const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
-      if (inputElement) {
-        inputElement.focus();
-      }
-    }, 200);
-  }
-
   // handle creation of a new checklist item
   const handleCreate = async (input: ChecklistItem) => {
     if (userId) {
@@ -158,12 +141,6 @@ export function ChecklistList({
     }
   }
 
-  useEffect(() => {
-    if (checklist?.started && onComplete) {
-      onComplete();
-    }
-  }, [checklist?.started])
-
   const recurringChecklistItemData = checklist?.items
     .filter(checklistItem => {
       const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
@@ -203,6 +180,23 @@ export function ChecklistList({
       checklist?.items,
       selectedDate
     ])
+
+  // handle click of the add new checklist item button
+  const handleAddNewButtonClick = () => {
+    analytics.track('Click', {
+      element_id: 'checklist-add-new-button',
+      parent_id: 'Checklists',
+      type: 'BUTTON'
+    });
+    const totalItemCount = recurringChecklistItemData.length + nonRecurringChecklistItemData.length + newRecurringChecklistItemData.length + newChecklistItemCount;
+    setNewChecklistItemCountMin(totalItemCount + 1)
+    setTimeout(() => {
+      const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
+      if (inputElement) {
+        inputElement.focus();
+      }
+    }, 200);
+  }
 
   // handle editing a new recurring checklist item from a previous date
   const handleEditNewRecurringItem = async (
@@ -393,6 +387,12 @@ export function ChecklistList({
       onCreate={handleCreate}
     />
   ));
+
+  useEffect(() => {
+    if (checklist?.started && onComplete) {
+      onComplete();
+    }
+  }, [checklist?.started])
 
   useEffect(() => {
     adjustNewItemCount();
