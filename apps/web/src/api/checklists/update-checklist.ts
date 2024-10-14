@@ -32,6 +32,7 @@ export async function updateChecklist(
   for (const checklistItem of checklistItemsToCreate) {
     const { data: checklistItemData, errors: checklistItemErrors } = await graphqlClient.models.ChecklistItem.create({
       ...checklistItem,
+      owner: input.owner,
       frequency: checklistItem.frequency as ItemFrequency,
       weekday: checklistItem.weekday as DayOfWeek
     });

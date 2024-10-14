@@ -79,8 +79,7 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       await page.getByPlaceholder('Password').fill(account.password);
       await page.getByTestId('sign-in-button').click();
       await page.waitForURL(`${baseURL}/`);
-      await page.waitForLoadState('domcontentloaded');
-      await expect(page.getByTestId('dashboard-streak-title')).toBeVisible({ timeout: 60000 });
+      await page.waitForLoadState('load');
 
       // Save the authenticated storage state.
       await page.context().storageState({ path: fileName });

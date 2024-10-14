@@ -183,21 +183,31 @@ export function ChecklistListItem({
    * Handle the edit dialog save event. Work In Progress
    */
   const handleEditDialogSave = async (option: ChecklistDialogOption) => {
-    let updatedChecklistItem = {
-      ...item,
-      deleted: true
+    let updatedChecklistItem: CombinedChecklistItem = {
+      id: item.id,
+      title: item.title,
+      date: item.date,
+      owner: item.owner,
+      frequency: item.frequency,
+      weekday: item.weekday,
+      completed: item.completed,
+      deleted: true,
+      order: item.order
     };
     if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
       updatedChecklistItem.endDate = dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD');
     }
+
     const newChecklistItem = {
-      ...item,
       id: v4(),
       title,
+      owner: user?.id || '',
       date: selectedDate,
-      createdAt: undefined,
-      updatedAt: undefined,
-      frequency: option === ChecklistDialogOption.SINGLE_INSTANCE ? ItemFrequency.NONE : ItemFrequency.DAILY
+      frequency: option === ChecklistDialogOption.SINGLE_INSTANCE ? ItemFrequency.NONE : ItemFrequency.DAILY,
+      weekday: item.weekday,
+      completed: item.completed,
+      deleted: item.deleted,
+      order: item.order
     };
     await onChange([newChecklistItem], [updatedChecklistItem]);
     if (inputRef.current) {

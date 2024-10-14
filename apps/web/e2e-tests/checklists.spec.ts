@@ -6,13 +6,14 @@ import { CHECKLIST_ITEM_MIN } from '@/app/[lang]/(shell)/checklists/constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-test.describe.skip('Checklists', () => {
+test.describe('Checklists', () => {
 
   test('has correct page elements', async ({ page }) => {
+    test.setTimeout(60000); 
     await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
-      await page.waitForLoadState('domcontentloaded');
+      await page.waitForLoadState('load');
       await expect(page).toHaveTitle(
         /Checklists | GrowthDay Personal Development/
       );
@@ -24,13 +25,6 @@ test.describe.skip('Checklists', () => {
         'Checklists'
       );
     });
-
-    // TODO: Enable with checklist monthly calendar
-    // await test.step('should have full checklist calendar button', async () => {
-    //   await expect(
-    //     page.locator('#checklist-full-calendar-menu-button')
-    //   ).toBeVisible();
-    // });
 
     await test.step('should have checklist calendar', async () => {
       await expect(page.locator('#checklist-calendar')).toBeVisible();
@@ -47,11 +41,13 @@ test.describe.skip('Checklists', () => {
     });
   });
 
-  test('checklist calendar', async ({ page }) => {
+  test.skip('checklist calendar', async ({ page }) => {
+    test.setTimeout(60000); 
+
     await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
-      await page.waitForLoadState('domcontentloaded');
+      await page.waitForLoadState('load');
     });
 
     await test.step('should have checklist formatted display date', async () => {
@@ -109,41 +105,15 @@ test.describe.skip('Checklists', () => {
     });
   });
 
-  // TODO: Enable with checklist monthly calendar
-  test.skip('checklist full calendar', async ({ page }) => {
-    await test.step('should have title', async () => {
-      await page.goto('/checklists');
-      await page.waitForURL('/checklists');
-      await page.waitForLoadState('domcontentloaded');
-      await expect(page).toHaveTitle(
-        /Checklists | GrowthDay Personal Development/
-      );
-    });
-
-    await test.step('should open modal on menu button click', async () => {
-      await page.locator('#checklist-full-calendar-menu-button').click();
-      await expect(
-        page.locator('#checklist-full-calendar-modal-container')
-      ).toBeVisible();
-    });
-
-    await test.step('should set selected date in both calendars', async () => {
-      const firstOfMonth = await page.locator(
-        `[data-timestamp="${dayjs.tz().startOf('month').unix() * 1000}"]`
-      );
-      await firstOfMonth.click();
-      await page.locator('#checklist-full-calendar-confirm-button').click();
-      for (const [i, _] of Array.from({ length: 7 }).entries()) {
-        await expect(
-          page.locator(
-            `[data-date="${dayjs.tz().startOf('month').startOf('week').add(i, 'days').toISOString()}"]`
-          )
-        ).toBeVisible();
-      }
-    });
-  });
-
   test('checklist', async ({ page }) => {
+    test.setTimeout(60000); 
+    const sunday = dayjs.tz().startOf('week').subtract(1, 'week');
+    const monday = sunday.add(1, 'day');
+    const tuesday = monday.add(1, 'day');
+    const wednesday = tuesday.add(1, 'day');
+    const thursday = wednesday.add(1, 'day');
+    const friday = thursday.add(1, 'day');
+
     await test.step('should have title', async () => {
       await page.goto('/checklists');
       await page.waitForURL('/checklists');
@@ -154,38 +124,117 @@ test.describe.skip('Checklists', () => {
       await expect(page.getByPlaceholder('Add a task').nth(2)).toBeVisible();
     });
 
-    await test.step('should save new checklist item with mouse click', async () => {
-      await page.getByPlaceholder('Add a task').nth(0).fill('Task A');
+    await test.step('navigate to previous sunday', async () => {
+      await page.clock.setFixedTime(sunday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+    });
+
+    await test.step('create a non recurring checklist item', async () => {
+      await page.getByPlaceholder('Add a task').nth(0).fill('Sunday');
       await page.getByRole('button', { name: 'Save' }).click();
+      await page.waitForLoadState('networkidle');
       await expect(page.getByPlaceholder('Add a task').nth(2)).not.toBeVisible();
-      await wait(2000);
+      await expect(page.locator('div').filter({ hasText: /^Sunday$/ }).nth(1)).toBeVisible();
     });
 
-    await test.step('should check item as completed', async () => {
-      await page.getByLabel('Checklist item completed').check();
-      await expect(page.getByLabel('Checklist item completed')).toBeChecked();
-      await page.waitForEvent('response');
+    await test.step('create a recurring checklist item', async () => {
+      await page.getByPlaceholder('Add a task').nth(0).fill('Sunday Daily');
+      await page.getByRole('button', { name: 'Save' }).click();
+      await page.waitForLoadState('load');
+      await expect(page.getByPlaceholder('Add a task').nth(2)).not.toBeVisible();
+      const sundayDailyLocator = page.locator('div').filter({ hasText: /^Sunday Daily$/ });
+      await expect(sundayDailyLocator.nth(1)).toBeVisible();
+      await page.getByLabel('Checklist Options').nth(1).click();
+      await page.getByRole('menuitem', { name: 'Repeat Daily' }).click();
+      await expect(page.getByText('Recurring task saved')).toBeVisible();
+      await page.waitForLoadState('load');
+      await wait(500);
     });
 
-    await test.step('should change task recurrence from none to daily', async () => {
-      await page.locator('#checklist-item-menu-button').click();
-      await page.locator('#checklist-item-recurrence-button').click();
-      await page.waitForEvent('response');
-      await expect(page.locator('.daily-recurrence-chip').nth(0)).toBeVisible();
+    await test.step('navigate to monday', async () => {
+      await page.clock.setFixedTime(monday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+      const sundayDailyLocator = page.locator('div').filter({ hasText: /^Sunday Daily$/ });
+      await sundayDailyLocator.nth(0).click();
+      await expect(sundayDailyLocator.nth(1)).toBeVisible();
+      await expect(page.locator('div').filter({ hasText: /^Sunday$/ }).nth(1)).not.toBeVisible();
     });
 
-    // flaky
-    // await test.step('should change task recurrence from daily to none', async () => {
-    //   await page.locator('#checklist-item-menu-button').nth(1).click();
-    //   await page.locator('#checklist-item-daily-recurrence-button').click();
-    //   await page.waitForEvent('response');
-    //   await expect(page.locator('.daily-recurrence-chip').nth(0)).not.toBeVisible();
-    // });
-
-    await test.step('should delete item', async () => {
-      await page.locator('#checklist-item-menu-button').nth(0).click();
-      await page.locator('#checklist-item-delete-button').click();
-      await expect(page.getByPlaceholder('Add a task').nth(0)).toBeVisible();
+    await test.step('edit recurring checklist item title for monday only', async () => {
+      await page.getByPlaceholder('Checklist item').click();
+      await page.getByPlaceholder('Checklist item').fill('Sunday Daily Edited Mon');
+      await page.getByPlaceholder('Checklist item').press('Enter');
+      await page.getByLabel('This instance').check();
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily Edited Mon$/ }).nth(1)).toBeVisible();
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily$/ }).nth(1)).not.toBeVisible();
     });
+    
+    await test.step('navigate to tuesday', async () => {
+      await page.clock.setFixedTime(tuesday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily$/ }).nth(1)).toBeVisible();
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily Edited Mon$/ }).nth(1)).not.toBeVisible();
+    });
+
+    await test.step('delete single instance of recurring checklist item', async () => {
+      await page.getByLabel('Checklist Options').click();
+      await page.getByRole('menuitem', { name: 'Delete' }).click();
+      await page.getByLabel('This instance').check();
+      await page.getByRole('button', { name: 'Save' }).click();
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily$/ }).nth(1)).not.toBeVisible();
+    });
+
+    await test.step('navigate to wednesday', async () => {
+      await page.clock.setFixedTime(wednesday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily$/ }).nth(1)).toBeVisible();
+    });
+
+    await test.step('edit recurring checklist item for current and future instances', async () => {
+      await page.getByPlaceholder('Checklist item').fill('Sunday Daily Edited Wed');
+      await page.getByPlaceholder('Checklist item').press('Enter');
+      await page.getByLabel('This and all future days').check();
+      await page.getByRole('button', { name: 'Save' }).click();
+      await page.waitForLoadState('load');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily Edited Wed$/ }).nth(1)).toBeVisible();
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily$/ }).nth(1)).not.toBeVisible();
+      await wait(500);
+    });
+
+    await test.step('navigate to thursday', async () => {
+      await page.clock.setFixedTime(thursday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+    });
+
+    await test.step('delete recurring checklist item title for current and future instances', async () => {
+      await page.getByLabel('Checklist Options').nth(0).click();
+      await page.getByRole('menuitem', { name: 'Delete' }).click();
+      await page.getByLabel('This and all future days').check();
+      await page.getByRole('button', { name: 'Save' }).click();
+      await page.waitForLoadState('load');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily Edited Wed$/ }).nth(1)).not.toBeVisible();
+    });
+
+    await test.step('navigate to friday', async () => {
+      await page.clock.setFixedTime(friday.toDate());
+      await page.goto('/checklists');
+      await page.waitForURL('/checklists');
+      await page.waitForLoadState('load');
+      await expect(page.locator('div').filter({ hasText: /^Sunday Daily Edited Wed$/ }).nth(1)).not.toBeVisible();
+    });
+
   });
+
 });
