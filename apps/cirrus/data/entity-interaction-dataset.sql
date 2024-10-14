@@ -11,6 +11,8 @@
 -- Union of Strapi tables: courses, course-lessons, events
 -------
 
+DROP VIEW view_interactions;
+
 CREATE OR REPLACE VIEW view_interactions AS
 WITH strapi_tables AS (
   SELECT
@@ -38,7 +40,7 @@ WITH strapi_tables AS (
   FROM production.public.strapi_events),
 
 -------
--- New search click events used as `click` for training, both WEB and MOBILE
+-- New search click events used as `watch` for training, both WEB and MOBILE
 -- (events from August 2024)
 -------
 
@@ -60,18 +62,18 @@ WITH strapi_tables AS (
       END AS entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.parent_id AS event_source,
+    LOWER(a.parent_id) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
-    'click' AS event_type
+    a.received_at,
+    'watch' AS event_type
   FROM "production"."influencer_pro_webhook"."click" a
   WHERE parent_id IN ('Search Results')
     AND user_id IS NOT NULL
-    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND context_collection IN ('event', 'course-lesson', 'course')
     AND context_page_path IS NOT NULL),
 
 -------
--- WEB search click events used as `click` for training
+-- WEB search click events used as `watch` for training
 -- (events until July 2024)
 -------
 
@@ -93,12 +95,12 @@ WITH strapi_tables AS (
       END AS entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.parent_id AS event_source,
+    LOWER(a.parent_id) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
-    'click' AS event_type
+    a.received_at,
+    'watch' AS event_type
   FROM "production"."rudderstack_web"."click" a
   WHERE parent_id IN ('Search Results')
-    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND user_id IS NOT NULL
     AND context_collection IN ('event', 'course-lesson', 'course')),
 
@@ -114,19 +116,19 @@ WITH strapi_tables AS (
     b.entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.parent_id AS event_source,
+    LOWER(a.parent_id) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    a.received_at,
     'watch' AS event_type
   FROM "production"."growth_day_mobile_prod"."click" a
        LEFT JOIN strapi_tables b ON CONCAT(a.element_id, a.context_collection) = CONCAT(b.id, b.item_type)
   WHERE a.parent_id IN ('Search Results')
     AND a.user_id IS NOT NULL
-    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND a.context_collection IN ('events', 'course-lesson', 'courses')
     AND CONCAT(b.id, b.item_type) IS NOT NULL),
 
 -------
--- MOBILE search click events used as `watch` for training, both WEB and MOBILE
+-- New course content start used as `watch` for training, both WEB and MOBILE
 -- (events from August 2024)
 -------
 
@@ -142,14 +144,14 @@ WITH strapi_tables AS (
     b.entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.event_text AS event_source,
+    LOWER(a.source_type) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    a.received_at,
     'watch' AS event_type
   FROM "production"."influencer_pro_webhook"."course_content_start" a
        LEFT JOIN strapi_tables b ON item_id = b.item_id
   WHERE user_id IS NOT NULL
     AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')
-    AND substring(received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND context_page_path IS NOT NULL),
 
 -------
@@ -169,13 +171,13 @@ WITH strapi_tables AS (
     b.entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.event_text AS event_source,
+    LOWER(a.source_type) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    a.received_at,
     'watch' AS event_type
   FROM "production"."rudderstack_web"."course_content_start" a
        LEFT JOIN strapi_tables b ON item_id = b.item_id
   WHERE user_id IS NOT NULL
-    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND b.entity_type IN ('COURSE', 'COURSE_LESSON', 'REPLAY')),
 
 -------
@@ -190,8 +192,9 @@ WITH strapi_tables AS (
     b.entity_type,
     a.channel,
     a.context_traits_plan_level AS plan_level,
-    a.event_text AS event_source,
+    LOWER(a.source_type) AS event_source,
     EXTRACT(EPOCH FROM a."timestamp") AS "timestamp",
+    a.received_at,
     'watch' AS event_type
   FROM "production"."growth_day_mobile_prod"."course_content_start" a
        LEFT JOIN strapi_tables b
@@ -201,7 +204,6 @@ WITH strapi_tables AS (
                      ELSE a.course_name = b.entity_title
                      END
   WHERE a.user_id IS NOT NULL
-    AND substring(a.received_at, 1, 10) > CAST(DATEADD(month, -:DATASET_MONTHS, CURRENT_DATE) AS VARCHAR)
     AND b.item_id IS NOT NULL),
 
 -------
@@ -238,7 +240,8 @@ WITH strapi_tables AS (
   SELECT *,
          COUNT(*) OVER (PARTITION BY user_id) AS events_count,
          ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY "timestamp" DESC) AS row_num
-  FROM interaction_events_without_count)
+  FROM interaction_events_without_count
+  WHERE substring(received_at, 1, 10) > CAST(DATEADD(month, -2, CURRENT_DATE) AS VARCHAR))
 
 -------
 -- Include users with at least 2 interaction events
@@ -248,7 +251,7 @@ WITH strapi_tables AS (
 -- https://docs.aws.amazon.com/personalize/latest/dg/interactions-datasets.html
 -------
 
-SELECT
+SELECT DISTINCT
   user_id,
   item_id,
   entity_type,
@@ -260,7 +263,8 @@ SELECT
 FROM interaction_events
 WHERE events_count > 2
   AND row_num <= 100
-  AND item_id IS NOT NULL;
+  AND item_id IS NOT NULL
+ORDER BY user_id, received_at;
 
 UNLOAD ('SELECT * FROM view_interactions')
   TO 's3://personalize-datasets-{{AWS_ACCOUNT_ID}}-us-east-1/entity-interactions/interactions-'

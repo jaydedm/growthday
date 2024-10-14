@@ -86,7 +86,8 @@ SELECT
   dh.sleep as sleep_score
 FROM daily_habits dh
      JOIN latest_entries le
-          ON dh.user_id = le.user_id AND dh.received_at = le.latest_created_at);
+          ON dh.user_id = le.user_id AND dh.received_at = le.latest_created_at)
+ORDER BY dh.user_id;
 
 UNLOAD ('SELECT * FROM view_user_life_scores')
   TO 's3://personalize-datasets-{{AWS_ACCOUNT_ID}}-us-east-1/user-life-scores/life-scores-'
@@ -96,4 +97,4 @@ UNLOAD ('SELECT * FROM view_user_life_scores')
   DELIMITER ','
   EXTENSION 'csv'
   HEADER
-  PARALLEL ON;
+  PARALLEL OFF;
