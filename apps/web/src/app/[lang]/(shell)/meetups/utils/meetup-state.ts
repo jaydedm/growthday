@@ -1,5 +1,5 @@
 import { EntityLiveState } from "@/__generated__/API";
-import { EntityItem } from "@/api/entities/types";
+import { MeetupSelectedSet } from "../api/get/query-options";
 
 /**
  * Checks if a meetup is currently live.
@@ -7,7 +7,7 @@ import { EntityItem } from "@/api/entities/types";
  * @param meetup - The meetup to check
  * @returns True if the meetup is live, false otherwise
  */
-export function isMeetupLive(meetup: EntityItem | null | undefined) {
+export function isMeetupLive(meetup: MeetupSelectedSet | null | undefined) {
   // Check if the meetup exists and its liveState is set to LIVE
   return meetup?.liveState === EntityLiveState.LIVE;
 }
@@ -18,7 +18,7 @@ export function isMeetupLive(meetup: EntityItem | null | undefined) {
  * @param meetup - The meetup to check
  * @returns True if the meetup has ended, false otherwise
  */
-export function hasMeetupEnded(meetup: EntityItem | null | undefined) {
+export function hasMeetupEnded(meetup: MeetupSelectedSet | null | undefined) {
   // Check if the meetup exists and its liveState is set to LIVE
   return meetup?.liveState === EntityLiveState.ENDED;
 }

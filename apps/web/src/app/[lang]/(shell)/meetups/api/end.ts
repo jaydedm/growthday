@@ -1,13 +1,8 @@
-import {
-  EntityLiveState,
-  MeetupLiveState,
-  UpdateMeetupInput
-} from '@/__generated__/API';
-import { getEntityQueryKey } from '@/api/entities/query-options';
-import { EntityItem } from '@/api/entities/types';
+import { MeetupLiveState, UpdateMeetupInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
+import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
 
 /**
  * Hook for ending a meetup
@@ -33,18 +28,19 @@ export function useEndMeetup() {
       return response.data;
     },
     onSuccess: async (_, variables) => {
+      const queryKey = getMeetupQueryKey(variables.slugId);
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({
-        queryKey: getEntityQueryKey({ slugId: variables.slugId })
+        queryKey
       });
 
       // Update the meetup's liveState to 'ended' in the cache
-      queryClient.setQueryData<EntityItem | undefined>(
-        getEntityQueryKey({ slugId: variables.slugId }),
+      queryClient.setQueryData<MeetupSelectedSet | undefined>(
+        queryKey,
         (oldData) =>
           produce(oldData, (draft) => {
             if (draft) {
-              draft.liveState = EntityLiveState.ENDED;
+              draft.liveState = MeetupLiveState.ENDED;
             }
           })
       );

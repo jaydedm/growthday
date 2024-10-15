@@ -1,3 +1,4 @@
+'use client';
 import { useTimezoneSelect } from 'react-timezone-select';
 import React, { useMemo } from 'react';
 import { getTimezoneInfo } from '@/components/forms/timezone-select/utils/get-timezone-info';

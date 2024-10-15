@@ -824,6 +824,33 @@
     "recommedations": "Recomendado para ti"
   },
   "meetups": {
+    "create-edit": {
+      "agenda": {
+        "helperText": {
+          "content": "Las investigaciones muestran que tener una agenda puede hacer que la reunión sea más eficiente y que los participantes la aprovechen al máximo.",
+          "link": "Obtenga más información"
+        },
+        "label": "Orden del día"
+      },
+      "date": {
+        "label": "Hora de inicio"
+      },
+      "duration": {
+        "label": "Duración",
+        "sixty-minutes": "60 minutos",
+        "thirty-minutes": "30 minutos"
+      },
+      "schedule": {
+        "create-label": "Programar Meetup",
+        "edit-label": "Editar Meetup"
+      },
+      "title": {
+        "helperText": "Un buen título da inmediatamente a las personas una idea clara de lo que trata la reunión.",
+        "label": "Título",
+        "placeholder": "El título de tu reunión"
+      },
+      "unsaved-changes": "Tienes algunos cambios sin guardar. ¿Estás seguro de que quieres irte?"
+    },
     "create": {
       "agenda-template": {
         "becoming-better-communicators": {
@@ -902,26 +929,11 @@
           "title": "Hábitos de bienestar"
         }
       },
-      "agenda": {
-        "helperText": {
-          "content": "Las investigaciones muestran que tener una agenda puede hacer que la reunión sea más eficiente y que los participantes la aprovechen al máximo.",
-          "link": "Obtenga más información"
-        },
-        "label": "Orden del día"
-      },
       "breadcrumb": {
         "meetups": "Meetups"
       },
-      "date": {
-        "label": "Hora de inicio"
-      },
-      "duration": {
-        "label": "Duración",
-        "sixty-minutes": "60 minutos",
-        "thirty-minutes": "30 minutos"
-      },
-      "schedule": {
-        "label": "Programar Meetup"
+      "metadata": {
+        "title": "Programar Meetup"
       },
       "thumbnail": {
         "cdn-create-error": "No se ha podido cargar la imagen. Inténtelo de nuevo",
@@ -929,7 +941,6 @@
         "label": "Imagen"
       },
       "title": "Programar un Meetup",
-      "unsaved-changes": "Tienes algunos cambios sin guardar. ¿Estás seguro de que quieres irte?",
       "visibility": {
         "helperText": {
           "private": "Los Meetups privados solo se pueden ver y acceder a ellos con un enlace de invitación.",
@@ -941,10 +952,41 @@
       }
     },
     "details": {
-      "host-label": "Organizado por {0}",
+      "agenda": {
+        "title": "Orden del día"
+      },
+      "duration": "{duration, plural, one {# minuto} other {# minutos}}",
+      "ended-header-banner": {
+        "non-rsvp": {
+          "explore-button": "Explora los grupos de Meetup",
+          "subtitle": "Tenemos más reuniones para que las explores",
+          "title": "¿Estás interesado en más reuniones?"
+        },
+        "rsvp": {
+          "feedback-button": "Dé su opinión",
+          "subtitle": "¡Gracias por asistir! Comparta sus comentarios y ayúdenos a mejorar:)",
+          "title": "¿Qué tal el Meetup?"
+        }
+      },
+      "ended-thumbnail-banner": "La reunión ha terminado",
+      "hosted-by": "Organizado por <0>{0}</0>",
       "join-button": "Únete a Meetup",
+      "rsvp-button": "RSVP",
+      "rsvp-status": {
+        "attending": "¡Vas a ir!",
+        "host": "Anfitrión"
+      },
+      "rsvpCount": "{rsvpCount, plural, one {# CONFIRMAR SU ASISTENCIA} other {# Confirmaciones de asistencia}}",
       "start-button": "Iniciar Meetup"
-    }
+    },
+    "edit": {
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "title": "Editar Meetup"
+    },
+    "tabComments": "Charla",
+    "tabNotes": "Notas"
   },
   "note-editor": {
     "delete": "Borrar"

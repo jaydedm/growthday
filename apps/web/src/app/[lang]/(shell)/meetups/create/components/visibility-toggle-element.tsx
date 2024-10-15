@@ -1,3 +1,4 @@
+'use client'
 import { useLingui } from '@lingui/react';
 import { ToggleButtonGroupElement, useWatch } from 'react-hook-form-mui';
 import { EntityVisibility } from '@/__generated__/API';
@@ -6,11 +7,11 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import { Trans } from '@lingui/macro';
 import LanguageIcon from '@mui/icons-material/Language';
 import React from 'react';
-import { CreateMeetupRoomFormValues } from '@/app/[lang]/(shell)/meetups/create/page';
+import { CreateEditMeetupRoomFormValues } from '../../components/create-edit-meetup-form';
 
 export function VisibilityToggleElement() {
   const lingui = useLingui();
-  const value = useWatch<CreateMeetupRoomFormValues>({
+  const value = useWatch<CreateEditMeetupRoomFormValues>({
     name: 'visibility'
   }) as string;
 

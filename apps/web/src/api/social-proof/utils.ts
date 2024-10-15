@@ -9,7 +9,7 @@ import { useCallback } from 'react';
 export type SocialProofUpdate = Partial<
   Pick<
     SocialProof,
-    'sharesCount' | 'joinCount' | 'likesCount' | 'commentsCount'
+    'sharesCount' | 'joinCount' | 'likesCount' | 'commentsCount' | 'rsvpCount'
   >
 >;
 

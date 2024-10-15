@@ -1,20 +1,90 @@
+'use client';
 import { EntityItem } from '@/api/entities/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { hasMeetupEnded, isMeetupLive } from '../../../utils/meetup-state';
 import { Trans } from '@lingui/macro';
 import { authStore } from '@/stores/auth-store';
-import { usePathname, useSearchParams } from 'next/navigation';
 import { useStartMeetup } from '../../../api/start';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useLingui } from '@lingui/react';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useJoinMeetup } from '../../../api/join';
 import { meetupsStore } from '../../../store/meetups-store';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { isAttending, isHost } from '../../../utils/attendee-status';
+import { useCreateRsvp } from '@/api/events/rsvp/create';
+import { useRouter } from 'next/navigation';
+import urlJoin from 'proper-url-join';
+import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
+import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useGetMeetup } from '../../../api/get/get-client';
+import { useDeleteRsvp } from '@/api/events/rsvp/delete';
+import { EventRSVPParentType } from '@/__generated__/API';
+
+type CancelRsvpButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'>;
+
+function CancelRsvpButton({ meetup }: RsvpButtonProps) {
+  const { mutate: deleteRsvp, isPending } = useDeleteRsvp();
+  const lingui = useLingui();
+
+  const handleClick = useStableCallback(() => {
+    deleteRsvp(
+      { parentId: meetup.slugId, isMeetup: true },
+      {
+        onError() {
+          snackbarStore.set.create(
+            'error',
+            lingui.i18n.t('error.something-went-wrong')
+          );
+        }
+      }
+    );
+  });
+
+  return (
+    <LoadingButton loading={isPending} onClick={handleClick}>
+      <Trans id="meetups.details.cancel-rsvp-button">Cancel RSVP</Trans>
+    </LoadingButton>
+  );
+}
+
+type RsvpButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'>;
+
+function RsvpButton({ meetup }: RsvpButtonProps) {
+  const isLoggedIn = authStore.useTracked.isSignedIn();
+  const { mutate: rsvp, isPending } = useCreateRsvp();
+  const lingui = useLingui();
+
+  const handleClick = useStableCallback(() => {
+    rsvp(
+      { parentId: meetup.slugId, parentType: EventRSVPParentType.MEETUP },
+      {
+        onError() {
+          snackbarStore.set.create(
+            'error',
+            lingui.i18n.t('error.something-went-wrong')
+          );
+        }
+      }
+    );
+  });
+
+  return (
+    <LoadingButton
+      disabled={!isLoggedIn}
+      loading={isPending}
+      onClick={handleClick}
+    >
+      <Trans id="meetups.details.rsvp-button">RSVP</Trans>
+    </LoadingButton>
+  );
+}
 
 /**
  * Props for the StartButton component
  */
-type StartButtonProps = Pick<MeetupsCtaProps, 'meetup'> & {
+type StartButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'> & {
   onJoin(token?: string | null | undefined): void;
 };
 
@@ -59,7 +129,7 @@ function StartButton({ meetup, onJoin: onSuccess }: StartButtonProps) {
 /**
  * Props for the JoinButton component
  */
-type JoinButtonProps = Pick<MeetupsCtaProps, 'meetup' | 'isHost'> & {
+type JoinButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'> & {
   onJoin(token?: string | null | undefined): void;
 };
 
@@ -67,7 +137,7 @@ type JoinButtonProps = Pick<MeetupsCtaProps, 'meetup' | 'isHost'> & {
  * JoinButton component for joining a meetup
  * @param redirectUrl - The URL to redirect to when joining the meetup
  */
-function JoinButton({ onJoin: onSuccess, meetup, isHost }: JoinButtonProps) {
+function JoinButton({ onJoin: onSuccess, meetup }: JoinButtonProps) {
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: joinMeetup, isPending } = useJoinMeetup();
   const lingui = useLingui();
@@ -90,7 +160,7 @@ function JoinButton({ onJoin: onSuccess, meetup, isHost }: JoinButtonProps) {
   });
 
   // Disable if not logged on, or if no room URL is present
-  const disabled = !isLoggedIn || !meetup.assets?.length;
+  const disabled = !isLoggedIn || !meetup.roomUrl;
 
   return (
     <LoadingButton
@@ -106,28 +176,33 @@ function JoinButton({ onJoin: onSuccess, meetup, isHost }: JoinButtonProps) {
 /**
  * Props for the MeetupCta component
  */
-export type MeetupsCtaProps = {
-  meetup: EntityItem;
+export type MeetupsCtaWithEntityProps = {
+  meetup: MeetupSelectedSet;
   isHost?: boolean;
+  hasRsvpd?: boolean;
 };
 
 /**
- * MeetupCta component for displaying the appropriate call-to-action button
+ * Base component for displaying the appropriate call-to-action button
  * @param meetup - The meetup object
  * @param isHost - Indicates if the current user is the host
+ * @param hasRsvpd - Check if user is attending the call. Used to show rsvp button
  */
-export function MeetupCta({ meetup, isHost }: MeetupsCtaProps) {
-  const pathname = usePathname();
-  const query = useSearchParams();
-
+export function MeetupCtaWithEntity({
+  meetup,
+  isHost,
+  hasRsvpd
+}: MeetupsCtaWithEntityProps) {
   const setCallToken = meetupsStore.set.setCallToken;
   const setIsJoined = meetupsStore.set.setJoined;
+  const router = useRouter();
 
   const onJoin = useStableCallback((token?: string | null | undefined) => {
     if (token) {
       setCallToken(meetup.slugId, token);
     }
     setIsJoined(meetup.slugId, true);
+    router.push(urlJoin('meetups', meetup.slugId, 'meeting'));
   });
 
   const isLive = isMeetupLive(meetup);
@@ -145,9 +220,41 @@ export function MeetupCta({ meetup, isHost }: MeetupsCtaProps) {
 
   // Render JoinButton for live meetups
   if (isLive) {
-    return <JoinButton meetup={meetup} isHost={isHost} onJoin={onJoin} />;
+    return <JoinButton meetup={meetup} onJoin={onJoin} />;
+  }
+  // Render Rsvp button if not rsvp'd
+  if (!hasRsvpd) {
+    return <RsvpButton meetup={meetup} />;
+  } else {
+    return <CancelRsvpButton meetup={meetup} />;
   }
 
   // Return null if neither condition is met
   return null;
+}
+
+/**
+ * Props for the MeetupCta component. Streams queries and renders the base component
+ */
+export type MeetupsCtaProps = {
+  meetupSlug: MeetupSelectedSet['slugId'];
+};
+
+export function MeetupCta({ meetupSlug }: MeetupsCtaProps) {
+  const { data: meetup } = useGetMeetup(meetupSlug);
+
+  const { data: eventRsvp } = useStreamEventRsvp(meetupSlug);
+  const { data: currentUserProfile } = useStreamCurrentUserProfile();
+
+  if (!meetup) {
+    return null;
+  }
+
+  return (
+    <MeetupCtaWithEntity
+      meetup={meetup}
+      isHost={isHost(meetup, currentUserProfile?.publicProfileId)}
+      hasRsvpd={isAttending(eventRsvp)}
+    />
+  );
 }

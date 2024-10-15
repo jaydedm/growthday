@@ -824,6 +824,33 @@
     "recommedations": "Recommandé pour vous"
   },
   "meetups": {
+    "create-edit": {
+      "agenda": {
+        "helperText": {
+          "content": "Les recherches montrent que le fait d'avoir un ordre du jour peut rendre la réunion plus efficace et permettre aux participants d'en tirer le meilleur parti.",
+          "link": "En savoir plus"
+        },
+        "label": "Ordre du jour"
+      },
+      "date": {
+        "label": "Heure de début"
+      },
+      "duration": {
+        "label": "Durée",
+        "sixty-minutes": "60 minutes",
+        "thirty-minutes": "30 minutes"
+      },
+      "schedule": {
+        "create-label": "Planifier un Meetup",
+        "edit-label": "Modifier Meetup"
+      },
+      "title": {
+        "helperText": "Un bon titre donne immédiatement aux gens une idée claire de l'objet de la rencontre",
+        "label": "Titre",
+        "placeholder": "Titre de votre meetup"
+      },
+      "unsaved-changes": "Certaines modifications n'ont pas été enregistrées. Tu es sûre de vouloir partir?"
+    },
     "create": {
       "agenda-template": {
         "becoming-better-communicators": {
@@ -902,26 +929,11 @@
           "title": "Habitudes de bien-être"
         }
       },
-      "agenda": {
-        "helperText": {
-          "content": "Les recherches montrent que le fait d'avoir un ordre du jour peut rendre la réunion plus efficace et permettre aux participants d'en tirer le meilleur parti.",
-          "link": "En savoir plus"
-        },
-        "label": "Ordre du jour"
-      },
       "breadcrumb": {
         "meetups": "Meetups"
       },
-      "date": {
-        "label": "Heure de début"
-      },
-      "duration": {
-        "label": "Durée",
-        "sixty-minutes": "60 minutes",
-        "thirty-minutes": "30 minutes"
-      },
-      "schedule": {
-        "label": "Planifier un Meetup"
+      "metadata": {
+        "title": "Planifier un Meetup"
       },
       "thumbnail": {
         "cdn-create-error": "Impossible de télécharger l'image. Veuillez réessayer",
@@ -929,7 +941,6 @@
         "label": "Image"
       },
       "title": "Planifier un Meetup",
-      "unsaved-changes": "Certaines modifications n'ont pas été enregistrées. Tu es sûre de vouloir partir?",
       "visibility": {
         "helperText": {
           "private": "Les Meetups privés ne sont visibles et accessibles qu'à l'aide d'un lien d'invitation.",
@@ -941,10 +952,41 @@
       }
     },
     "details": {
-      "host-label": "Organisé par {0}",
+      "agenda": {
+        "title": "Ordre du jour"
+      },
+      "duration": "{duration, plural, one {# minute} other {# minutes}}",
+      "ended-header-banner": {
+        "non-rsvp": {
+          "explore-button": "Découvrez les Meetups",
+          "subtitle": "Nous avons d'autres meetups à découvrir",
+          "title": "Intéressé par d'autres meetups?"
+        },
+        "rsvp": {
+          "feedback-button": "Donnez votre avis",
+          "subtitle": "Merci de votre participation! Faites-nous part de vos commentaires et aidez-nous à nous améliorer:)",
+          "title": "Comment s'est passé le Meetup?"
+        }
+      },
+      "ended-thumbnail-banner": "Le meetup est terminé",
+      "hosted-by": "Organisé par <0>{0}</0>",
       "join-button": "Rejoignez Meetup",
+      "rsvp-button": "RSVP",
+      "rsvp-status": {
+        "attending": "Tu y vas!",
+        "host": "Hôte"
+      },
+      "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVP}}",
       "start-button": "Démarrer Meetup"
-    }
+    },
+    "edit": {
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "title": "Modifier Meetup"
+    },
+    "tabComments": "Discuter",
+    "tabNotes": "Remarques"
   },
   "note-editor": {
     "delete": "Supprimer"

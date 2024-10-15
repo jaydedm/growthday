@@ -1,9 +1,9 @@
+'use client';
 import { EntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { rgbToHex, Box, useTheme } from '@mui/material';
 import { useRef, useEffect, useMemo } from 'react';
 import { meetupsStore } from '../../../store/meetups-store';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import Daily, {
   DailyCallOptions,
   DailyLanguageSetting,
@@ -17,31 +17,35 @@ import { useEndMeetup } from '../../../api/end';
 import urlJoin from 'proper-url-join';
 import XMarkIcon from 'media-icons/raw/x-mark.svg';
 import { AssetType } from '@/__generated__/API';
+import { useCurrentLocale } from '@/i18n';
+import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
+import { isHost } from '../../../utils/attendee-status';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { useRouter } from 'next/navigation';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { isMeetupLive } from '../../../utils/meetup-state';
+import { MeetupUpdater } from '../../components/details-page/meetup-updater';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useGetMeetup } from '../../../api/get/get-client';
 
-export type MeetingProps = {
-  meetup: EntityItem;
-  lang: string;
-  isHost?: boolean;
+export type MeetingBaseProps = {
+  meetup: MeetupSelectedSet;
+  userProfile: UserProfileSelectionSetResponse | null | undefined;
 };
 
-export function Meeting({ meetup, lang, isHost }: MeetingProps) {
+export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
   const parentRef = useRef<HTMLDivElement>(null);
+
   const token = meetupsStore.useTracked.token(meetup.slugId);
   const call = meetupsStore.useTracked.call(meetup.slugId);
   const setCall = meetupsStore.set.setCall;
-  const { data: userProfile } = useGetCurrentUserProfile();
+
   const [{ data: profileImageUrl }] = useS3Images(
     userProfile?.profileImage?.s3Key
   );
-  const currentTheme = useTheme();
 
-  const roomUrl = useMemo(
-    () =>
-      meetup.assets?.find(
-        (asset) => asset.assetType === AssetType.LIVE_ROOM_URL
-      )?.locator ?? undefined,
-    [meetup.assets]
-  );
+  const currentTheme = useTheme();
+  const lang = useCurrentLocale();
 
   const getTheme = useStableCallback((theme: Theme): DailyTheme => {
     return {
@@ -60,21 +64,27 @@ export function Meeting({ meetup, lang, isHost }: MeetingProps) {
     } as const;
   });
 
+  const router = useRouter();
   const cleanUp = useStableCallback(() => {
     meetupsStore.set.resetMeetup(meetup.slugId);
+    router.replace(urlJoin('meetups', meetup.slugId));
   });
 
   const lingui = useLingui();
 
   const { mutate: endMeetup } = useEndMeetup();
+  const hosting = isHost(meetup, userProfile?.publicProfileId);
 
   const handleEndMeeting = useStableCallback(() => {
-    if (isHost && call) {
+    if (hosting && call) {
       endMeetup({ slugId: meetup.slugId });
     }
   });
 
   const joinMeeting = useStableCallback(() => {
+    if (!isMeetupLive(meetup)) {
+      return;
+    }
     const currentCall = Daily.getCallInstance();
 
     if (currentCall && !currentCall.isDestroyed()) {
@@ -99,7 +109,7 @@ export function Meeting({ meetup, lang, isHost }: MeetingProps) {
       },
       showLeaveButton: true,
       showUserNameChangeUI: false,
-      customTrayButtons: isHost
+      customTrayButtons: hosting
         ? {
             endMeeting: {
               iconPath: endIcon,
@@ -112,7 +122,7 @@ export function Meeting({ meetup, lang, isHost }: MeetingProps) {
     });
 
     const callOptions: DailyCallOptions = {
-      url: roomUrl,
+      url: meetup.roomUrl ?? '',
       lang: (lang || 'user') as DailyLanguageSetting,
       userName: userProfile?.displayName ?? '',
       theme: getTheme(currentTheme)
@@ -182,5 +192,35 @@ export function Meeting({ meetup, lang, isHost }: MeetingProps) {
       bottom={0}
       ref={parentRef}
     />
+  );
+}
+
+export type MeetingProps = {
+  meetupSlug: MeetupSelectedSet['slugId'];
+};
+
+export function Meeting({ meetupSlug }: MeetingProps) {
+  // Completely client side rendered - to reuse client cache
+  const { data: meetup } = useGetMeetup(meetupSlug);
+  const { data: currentUserProfile } = useGetCurrentUserProfile();
+
+  const isJoined = meetupsStore.useTracked.isJoined(meetupSlug);
+
+  const router = useRouter();
+  useEffect(() => {
+    if (!isJoined) {
+      router.replace(urlJoin('meetups', meetupSlug));
+    }
+  }, [isJoined, meetupSlug, router]);
+
+  if (!meetup || !isMeetupLive(meetup) || !isJoined) {
+    return null;
+  }
+
+  return (
+    <>
+      <MeetupUpdater slug={meetupSlug} />
+      <MeetingBase meetup={meetup} userProfile={currentUserProfile} />
+    </>
   );
 }

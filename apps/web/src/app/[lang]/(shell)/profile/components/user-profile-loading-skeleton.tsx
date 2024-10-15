@@ -1,3 +1,4 @@
+'use client';
 import { Card, CardContent, Skeleton, Stack, Box } from '@mui/material';
 import { USER_PROFILE_AVATAR_SIZE } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-avatar';
 import { USER_PROFILE_COVER_ASPECT_RATIO } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-cover';

@@ -1,10 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { authStore } from '@/stores/auth-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
-  UserProfileQueryKey,
-  UserProfileSelectionSetResponse,
-  userProfileSelectionSet
+  getCurrentUserProfileQuery,
+  getUserProfileByIdQuery
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 
 /**
@@ -13,26 +12,7 @@ import {
 export function useGetCurrentUserProfile() {
   const owner = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
-  return useQuery({
-    queryKey: UserProfileQueryKey({ owner }),
-    async queryFn() {
-      const response = await graphql.models.UserProfile.get(
-        {
-          owner: owner ?? ''
-        },
-        {
-          selectionSet: userProfileSelectionSet
-        }
-      );
-
-      if (response.errors?.length) {
-        throw response.errors;
-      }
-
-      return response.data as UserProfileSelectionSetResponse;
-    },
-    enabled: !!owner
-  });
+  return useQuery(getCurrentUserProfileQuery(owner, graphql));
 }
 
 /**
@@ -42,25 +22,24 @@ export function useGetUserProfileById(
   publicProfileId: string | null | undefined
 ) {
   const graphql = useGraphqlClient();
-  return useQuery({
-    enabled: !!publicProfileId,
-    queryKey: UserProfileQueryKey({ publicProfileId: publicProfileId ?? '' }),
-    async queryFn() {
-      const response =
-        await graphql.models.UserProfile.listUserProfileByPublicProfileId(
-          {
-            publicProfileId: publicProfileId ?? ''
-          },
-          {
-            selectionSet: userProfileSelectionSet
-          }
-        );
+  return useQuery(getUserProfileByIdQuery(publicProfileId, graphql));
+}
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+/**
+ * Hook to stream current user's public profile
+ */
+export function useStreamCurrentUserProfile() {
+  const owner = authStore.useTracked.userId();
+  const graphql = useGraphqlClient();
+  return useSuspenseQuery(getCurrentUserProfileQuery(owner, graphql));
+}
 
-      return response.data[0] as UserProfileSelectionSetResponse;
-    }
-  });
+/**
+ * Hook to stream given user's public profile
+ */
+export function useStreamUserProfileById(
+  publicProfileId: string | null | undefined
+) {
+  const graphql = useGraphqlClient();
+  return useSuspenseQuery(getUserProfileByIdQuery(publicProfileId, graphql));
 }

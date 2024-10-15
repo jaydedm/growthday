@@ -64,6 +64,7 @@ export const entitySelectionSet = [
   'entityType',
   'title',
   'description',
+  'duration',
   'order',
   'rootSlugId',
   'images.*',

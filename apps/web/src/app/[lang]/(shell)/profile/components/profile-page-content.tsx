@@ -2,8 +2,8 @@
 import { UserProfileCard } from './user-profile/user-profile-card';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import {
-  useGetCurrentUserProfile,
-  useGetUserProfileById
+  useStreamCurrentUserProfile,
+  useStreamUserProfileById
 } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { UserProfileLoadingSkeleton } from '@/app/[lang]/(shell)/profile/components/user-profile-loading-skeleton';
 
@@ -44,9 +44,9 @@ export function ProfilePageContentWithQuery({
   publicProfileId
 }: ProfilePageContentWithQueryProps) {
   const { data: publicProfile, isLoading: loadingProfile } =
-    useGetUserProfileById(publicProfileId);
+    useStreamUserProfileById(publicProfileId);
   const { data: currentUserProfile, isLoading: loadingCurrentProfile } =
-    useGetCurrentUserProfile();
+    useStreamCurrentUserProfile();
 
   if (loadingProfile || loadingCurrentProfile) {
     return <UserProfileLoadingSkeleton />;

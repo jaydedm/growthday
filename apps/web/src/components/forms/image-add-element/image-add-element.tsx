@@ -1,5 +1,13 @@
 import { Controller } from 'react-hook-form-mui';
-import { Button, FormControl, FormHelperText, InputLabel } from '@mui/material';
+import {
+  Backdrop,
+  Box,
+  Button,
+  FormControl,
+  FormHelperText,
+  InputLabel,
+  LinearProgress
+} from '@mui/material';
 import {
   UploadResizeImage,
   UploadResizeImageProps
@@ -18,13 +26,15 @@ export type ImageAddElementProps = {
   uploadResizeImageProps?: Omit<UploadResizeImageProps, 'children'>;
   label?: string;
   helperText?: string;
+  isUploading?: boolean;
 };
 
 export function ImageAddElement({
   name,
   uploadResizeImageProps = { aspectRatio: 1, cropShape: 'rect' },
   label,
-  helperText
+  helperText,
+  isUploading
 }: ImageAddElementProps) {
   const {
     value: isLightBoxOpen,
@@ -71,12 +81,37 @@ export function ImageAddElement({
                   close={closeLightBox}
                   index={0}
                 />
-                <ImageItem
-                  ratio={[16, 9]}
-                  src={image.url}
-                  onRemove={() => field.onChange(null)}
-                  onClick={openLightbox}
-                />
+                <Box position={'relative'}>
+                  <ImageItem
+                    ratio={[16, 9]}
+                    src={image.url}
+                    onRemove={
+                      !isUploading ? () => field.onChange(null) : undefined
+                    }
+                    onClick={openLightbox}
+                  >
+                    <Backdrop
+                      open={!!isUploading}
+                      sx={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        zIndex: 2,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        px: 2
+                      }}
+                    >
+                      <LinearProgress
+                        variant="indeterminate"
+                        sx={{ flex: 1 }}
+                      />
+                    </Backdrop>
+                  </ImageItem>
+                </Box>
               </>
             ) : (
               <UploadResizeImage
@@ -111,6 +146,7 @@ export function ImageAddElement({
                 }}
               </UploadResizeImage>
             )}
+
             {helperTextContent && (
               <FormHelperText>{helperTextContent}</FormHelperText>
             )}

@@ -824,6 +824,33 @@
     "recommedations": "Recommended For You"
   },
   "meetups": {
+    "create-edit": {
+      "agenda": {
+        "helperText": {
+          "content": "Research shows that having an agenda can make the meeting more efficient and participants will get the most of it.",
+          "link": "Learn more"
+        },
+        "label": "Agenda"
+      },
+      "date": {
+        "label": "Start Time"
+      },
+      "duration": {
+        "label": "Duration",
+        "sixty-minutes": "60 Minutes",
+        "thirty-minutes": "30 Minutes"
+      },
+      "schedule": {
+        "create-label": "Schedule Meetup",
+        "edit-label": "Edit Meetup"
+      },
+      "title": {
+        "helperText": "A good title immediately gives people a clear idea of what the meetup is about",
+        "label": "Title",
+        "placeholder": "Your meetup title"
+      },
+      "unsaved-changes": "You have some unsaved changes. Are you sure you want to leave?"
+    },
     "create": {
       "agenda-template": {
         "becoming-better-communicators": {
@@ -902,26 +929,11 @@
           "title": "Wellness Habits"
         }
       },
-      "agenda": {
-        "helperText": {
-          "content": "Research shows that having an agenda can make the meeting more efficient and participants will get the most of it.",
-          "link": "Learn more"
-        },
-        "label": "Agenda"
-      },
       "breadcrumb": {
         "meetups": "Meetups"
       },
-      "date": {
-        "label": "Start Time"
-      },
-      "duration": {
-        "label": "Duration",
-        "sixty-minutes": "60 minutes",
-        "thirty-minutes": "30 minutes"
-      },
-      "schedule": {
-        "label": "Schedule Meetup"
+      "metadata": {
+        "title": "Schedule Meetup"
       },
       "thumbnail": {
         "cdn-create-error": "Could not upload image. Please try again",
@@ -929,7 +941,6 @@
         "label": "Image"
       },
       "title": "Schedule a Meetup",
-      "unsaved-changes": "You have some unsaved changes. Are you sure you want to leave?",
       "visibility": {
         "helperText": {
           "private": "Private Meetups can only be seen and accessed with an invitation link.",
@@ -941,10 +952,41 @@
       }
     },
     "details": {
-      "host-label": "Hosted by {0}",
+      "agenda": {
+        "title": "Agenda"
+      },
+      "duration": "{duration, plural, one {# minute} other {# minutes}}",
+      "ended-header-banner": {
+        "non-rsvp": {
+          "explore-button": "Explore Meetups",
+          "subtitle": "We have more meetups for you to explore",
+          "title": "Interested in more meetups?"
+        },
+        "rsvp": {
+          "feedback-button": "Give Feedback",
+          "subtitle": "Thank you for attending! Please share your feedback and help us improve :)",
+          "title": "How was the Meetup?"
+        }
+      },
+      "ended-thumbnail-banner": "The meetup has ended",
+      "hosted-by": "Hosted by <0>{0}</0>",
       "join-button": "Join Meetup",
+      "rsvp-button": "RSVP",
+      "rsvp-status": {
+        "attending": "You are going!",
+        "host": "Host"
+      },
+      "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}",
       "start-button": "Start Meetup"
-    }
+    },
+    "edit": {
+      "breadcrumb": {
+        "meetups": "Meetups"
+      },
+      "title": "Edit Meetup"
+    },
+    "tabComments": "Chat",
+    "tabNotes": "Notes"
   },
   "note-editor": {
     "delete": "Delete"

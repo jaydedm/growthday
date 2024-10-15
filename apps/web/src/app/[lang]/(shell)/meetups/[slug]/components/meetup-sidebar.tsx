@@ -1,0 +1,90 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { Trans } from '@lingui/macro';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
+import Box from '@mui/material/Box';
+import Tab from '@mui/material/Tab';
+import TabContext from '@mui/lab/TabContext';
+import { SyntheticEvent, useState } from 'react';
+import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
+import { MeetupSelectedSet } from '../../api/get/query-options';
+import { useGetMeetup } from '../../api/get/get-client';
+
+const EntityNote = dynamic(
+  () =>
+    import('../../../learn/components/notes/entity-note').then(
+      (mod) => mod.EntityNote
+    ),
+  {
+    ssr: false
+  }
+);
+
+type MeetupSidebarBaseProps = {
+  meetup: MeetupSelectedSet;
+};
+
+enum MeetupsTabEnum {
+  Chat = 'chat',
+  Notes = 'notes'
+}
+
+function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
+  const [value, setValue] = useState<MeetupsTabEnum>(MeetupsTabEnum.Notes);
+
+  const handleChange = (_: SyntheticEvent, newValue: MeetupsTabEnum) => {
+    setValue(newValue);
+  };
+
+  const isLive = isMeetupLive(meetup);
+
+  return (
+    <TabContext value={value}>
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          position: 'sticky',
+          top: 0,
+          backgroundColor: 'background.paper',
+          zIndex: 1
+        }}
+      >
+        <TabList onChange={handleChange}>
+          <Tab
+            label={<Trans id="meetups.tabNotes">Notes</Trans>}
+            value={MeetupsTabEnum.Notes}
+          />
+          {isLive && (
+            <Tab
+              label={<Trans id="meetups.tabComments">Chat</Trans>}
+              value={MeetupsTabEnum.Chat}
+            />
+          )}
+        </TabList>
+      </Box>
+      <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Notes}>
+        <EntityNote fill entity={meetup} />
+      </TabPanel>
+      {isLive && (
+        <TabPanel sx={{ p: 2 }} value={MeetupsTabEnum.Chat}></TabPanel>
+      )}
+    </TabContext>
+  );
+}
+
+export type MeetupSidebarProps = {
+  slug: string;
+};
+
+export function MeetupSidebar({ slug }: MeetupSidebarProps) {
+  const { data: meetup } = useGetMeetup(slug);
+
+  if (!meetup) {
+    return null;
+  }
+
+  return <MeetupSidebarBase meetup={meetup} />;
+}

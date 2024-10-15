@@ -19,6 +19,7 @@ export function EditorWrapper({
     const editor = ref.current?.editor;
     if (editor) {
       setEditorContent(editor, content);
+      props.onChange?.(content, editor);
     }
   });
 

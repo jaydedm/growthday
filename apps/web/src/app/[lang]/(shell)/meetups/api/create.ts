@@ -1,5 +1,8 @@
-import { CreateMeetupInput } from '@/__generated__/API';
+import { MeetupLiveState } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import type { Schema } from '@/schema';
+import { authStore } from '@/stores/auth-store';
+import { createSlug } from '@/utils/create-slug';
 import { useMutation } from '@tanstack/react-query';
 
 /**
@@ -9,7 +12,7 @@ import { useMutation } from '@tanstack/react-query';
 export function useCreateMeetup() {
   // Get the GraphQL client instance
   const graphqlClient = useGraphqlClient();
-
+  const owner = authStore.useTracked.userId();
   return useMutation({
     /**
      * Mutation function to create a new room
@@ -17,9 +20,23 @@ export function useCreateMeetup() {
      * @returns The created room data
      * @throws Will throw an error if the API returns any errors
      */
-    mutationFn: async (input: CreateMeetupInput) => {
+    mutationFn: async (
+      input: Omit<
+        Schema['Meetup']['createType'],
+        'owner' | 'liveState' | 'slugId'
+      >
+    ) => {
+      const slugId = createSlug(input.title);
+      if (!slugId) {
+        throw new Error('Title slug is empty');
+      }
       // Call the API to create a new entity (room)
-      const response = await graphqlClient.models.Meetup.create(input);
+      const response = await graphqlClient.models.Meetup.create({
+        owner,
+        liveState: MeetupLiveState.UPCOMING,
+        slugId,
+        ...input
+      });
 
       // Check if the API returned any errors
       if (response.errors?.length) {
