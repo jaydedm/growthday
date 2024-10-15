@@ -2,11 +2,15 @@
   display: none !important;
 }
 
-
-html, body{
-  height: 100%
+html,
+body {
+  height: 100%;
 }
 
 .no-scroll {
   overflow: hidden;
+}
+
+body {
+  overscroll-behavior: none;
 }
