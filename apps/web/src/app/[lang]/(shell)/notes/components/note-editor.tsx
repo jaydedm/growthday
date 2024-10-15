@@ -24,7 +24,7 @@ export function NoteEditor({
   fill
 }: NoteEditorProps) {
   const { i18n } = useLingui();
-  const maxLength = 400000;
+  const maxLength = 350000;
 
   return (
     <>
@@ -47,7 +47,6 @@ export function NoteEditor({
               }
             : {}
         }
-        noBorder
         ref={editorRef}
         autofocus={autoFocus}
         editable={!readOnly}
