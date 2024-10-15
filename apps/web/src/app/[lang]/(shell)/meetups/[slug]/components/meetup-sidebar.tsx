@@ -66,7 +66,7 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         </TabList>
       </Box>
       <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Notes}>
-        <EntityNote fill entity={meetup} />
+        {/* <EntityNote fill entity={meetup} /> */}
       </TabPanel>
       {isLive && (
         <TabPanel sx={{ p: 2 }} value={MeetupsTabEnum.Chat}></TabPanel>

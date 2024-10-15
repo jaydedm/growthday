@@ -14,13 +14,15 @@ import {
 import { isAttending } from '../../../utils/attendee-status';
 import { appStore } from '@/stores/app-store';
 import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useGetMeetup } from '../../../api/get/get-client';
 
 export type EndedHeaderBannerProps = {
-  meetupSlug: EntityItem['slugId'];
+  meetupSlug: MeetupSelectedSet['slugId'];
 };
 
 export function EndedHeaderBanner({ meetupSlug }: EndedHeaderBannerProps) {
-  const { data: meetup } = useGetEntity({ slugId: meetupSlug });
+  const { data: meetup } = useGetMeetup(meetupSlug);
 
   const { data: eventRsvp } = useStreamEventRsvp(meetupSlug);
 

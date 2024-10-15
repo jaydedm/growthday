@@ -1,19 +1,19 @@
 'use client';
 
-import { EntityItem } from '@/api/entities/types';
-import { useGetEntity } from '@/api/entities/use-get-entity';
 import { hasMeetupEnded } from '../../../utils/meetup-state';
 import { Trans } from '@lingui/macro';
 import { Box, Typography } from '@mui/material';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useGetMeetup } from '../../../api/get/get-client';
 
 export type EndedThumbnailBannerProps = {
-  meetupSlug: EntityItem['slugId'];
+  meetupSlug: MeetupSelectedSet['slugId'];
 };
 
 export function EndedThumbnailBanner({
   meetupSlug
 }: EndedThumbnailBannerProps) {
-  const { data: meetup } = useGetEntity({ slugId: meetupSlug });
+  const { data: meetup } = useGetMeetup( meetupSlug );
 
   if (hasMeetupEnded(meetup)) {
     return (

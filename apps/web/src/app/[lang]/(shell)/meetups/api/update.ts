@@ -114,10 +114,5 @@ export function useOnMeetupUpdate(slugId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [
-    graphqlClient.models.Entity,
-    graphqlClient.models.Meetup,
-    queryClient,
-    slugId
-  ]);
+  }, [graphqlClient.models.Meetup, queryClient, slugId]);
 }
