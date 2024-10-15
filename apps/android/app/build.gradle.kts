@@ -138,8 +138,8 @@ dependencies {
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.6")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.2")
   implementation("com.rudderstack.android.sdk:core:1.25.0")
-  implementation("com.revenuecat.purchases:purchases:8.8.0")
-  implementation("com.revenuecat.purchases:purchases-ui:8.8.0")
+  implementation("com.revenuecat.purchases:purchases:8.8.1")
+  implementation("com.revenuecat.purchases:purchases-ui:8.8.1")
   implementation("com.github.statsig-io:android-sdk:4.35.1")
   implementation("com.datadoghq:dd-sdk-android-rum:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.14.0")
@@ -151,13 +151,13 @@ dependencies {
   implementation("com.googlecode.libphonenumber:libphonenumber:8.13.47")
   implementation("co.daily:client:0.24.0")
   implementation("com.google.accompanist:accompanist-permissions:0.36.0")
-  implementation("com.google.accompanist:accompanist-pager:0.25.0")
+  implementation("com.google.accompanist:accompanist-pager:0.36.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.13")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
-  testImplementation("io.mockk:mockk:1.13.12")
+  testImplementation("io.mockk:mockk:1.13.13")
   testImplementation("androidx.arch.core:core-testing:2.2.0")
 
   // Integration test deps
@@ -166,7 +166,7 @@ dependencies {
   androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
   androidTestImplementation("androidx.test:runner:1.6.2")
   androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
-  androidTestImplementation("io.mockk:mockk-android:1.13.12")
+  androidTestImplementation("io.mockk:mockk-android:1.13.13")
   androidTestImplementation("androidx.test:core-ktx:1.6.1")
   debugImplementation("androidx.compose.ui:ui-test-manifest")
   debugImplementation("androidx.compose.ui:ui-tooling")
