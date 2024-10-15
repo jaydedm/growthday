@@ -52,6 +52,7 @@ import com.growthday.models.DailyCallViewModel
 import com.growthday.models.ParticipantDetails
 import com.growthday.models.ParticipantDetails.Id
 import com.growthday.models.SnackbarManager
+import com.growthday.models.getShareUrl
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
 import com.growthday.models.state.ParticipantsState
@@ -70,6 +71,7 @@ import com.growthday.views.daily.DailyParticipantList
 import com.growthday.views.daily.DailyParticipantsIcon
 import com.growthday.views.daily.DailyParticipantsSheet
 import com.growthday.views.daily.DailyPermissionDialog
+import com.growthday.views.meetup.MeetupOptionsSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,7 +86,9 @@ fun DailyCallScreen(
     val endCallState by viewModel.endCallState.collectAsState()
     val authNavController = LocalAuthNavController.current
     var showParticipants by remember { mutableStateOf<List<ParticipantDetails>?>(null) }
+    var showMoreOptions by remember { mutableStateOf(false) }
     val participantsSheetState = rememberModalBottomSheetState()
+    val moreOptionsSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
@@ -150,8 +154,10 @@ fun DailyCallScreen(
                 DailyBottomControls(
                     micEnabled = it.participantsState.currentParticipant.micEnabled,
                     camEnabled = it.participantsState.currentParticipant.camEnabled,
+                    shouldShowMoreOptions = true,
                     toggleMic = viewModel::toggleMic,
-                    toggleCam = viewModel::toggleCam
+                    toggleCam = viewModel::toggleCam,
+                    showMoreOptions = { showMoreOptions = true }
                 )
             }
         }
@@ -300,6 +306,49 @@ fun DailyCallScreen(
             )
         }
     }
+
+    if (showMoreOptions) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    moreOptionsSheetState.hide()
+                    showMoreOptions = false
+                }
+            },
+            sheetState = participantsSheetState
+        ) {
+            val meetup = (state as? DailyCallState.Data)?.meetup
+            MoreOptionsBottomSheet(
+                title = meetup?.title.orEmpty(),
+                shareUrl = meetup?.getShareUrl().orEmpty(),
+                agenda = meetup?.agenda.orEmpty(),
+                onCancelRSVP = {}
+            )
+        }
+    }
+}
+
+@Composable
+private fun MoreOptionsBottomSheet(
+    title: String,
+    shareUrl: String,
+    agenda: String,
+    onCancelRSVP: () -> Unit
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        MeetupOptionsSheet(
+            title = title,
+            shareUrl = shareUrl,
+            agenda = agenda,
+            isFromCall = true,
+            hasRSVP = false,
+            onCancelRSVP = onCancelRSVP
+        )
+    }
 }
 
 fun removeUser(participant: ParticipantDetails) {
@@ -350,7 +399,7 @@ private fun DailyCallContent(
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
     showParticipants: (List<ParticipantDetails>) -> Unit,
-    closeCall: () -> Unit,
+    closeCall: () -> Unit
 ) {
     val context = LocalContext.current
     val permissionsState = rememberMultiplePermissionsState(

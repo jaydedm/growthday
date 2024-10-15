@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VideocamOff
 import androidx.compose.material3.Icon
@@ -29,8 +30,10 @@ import androidx.compose.ui.unit.dp
 fun DailyBottomControls(
     micEnabled: Boolean,
     camEnabled: Boolean,
+    shouldShowMoreOptions: Boolean = false,
     toggleMic: () -> Unit,
     toggleCam: () -> Unit,
+    showMoreOptions: () -> Unit,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -79,6 +82,26 @@ fun DailyBottomControls(
                 modifier = Modifier.size(28.dp),
                 tint = MaterialTheme.colorScheme.surfaceDim
             )
+        }
+
+        if (shouldShowMoreOptions) {
+            Spacer(modifier = Modifier.width(24.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .clickable(onClick = showMoreOptions),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = "more options button",
+                    modifier = Modifier.size(28.dp),
+                    tint = MaterialTheme.colorScheme.surfaceDim
+                )
+            }
         }
     }
 }

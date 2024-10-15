@@ -35,15 +35,9 @@ import com.growthday.R
 import com.growthday.models.hasStartsInMessage
 import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupDetailsState
-import com.growthday.services.analytics.AnalyticsService
-import com.growthday.services.analytics.Click
-import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Identifiers
-import com.growthday.utils.ShareUrls
 import com.growthday.views.DynamicButton
-import com.growthday.views.ShareContent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -95,20 +89,10 @@ fun MeetupDetailsBottomBar(
                     text = stringResource(R.string.share),
                 ) {
                     data.let {
-                        ShareContent(
+                        shareMeetup(
                             context = context,
-                            shareUrl = it.meetupShareUrl ?: ShareUrls.MEETUP,
-                            shareTitle = it.meetupTitle
-                                ?: Identifiers.Screens.Meetup.title,
-                            shareImage = null
-                        )
-
-                        AnalyticsService.track(
-                            Click(
-                                name = "Meetup Share",
-                                type = ElementType.BUTTON,
-                                elementId = Identifiers.Screens.Meetup.shareButton
-                            )
+                            shareUrl = it.meetupShareUrl,
+                            title = it.meetupTitle
                         )
                     }
                 }
