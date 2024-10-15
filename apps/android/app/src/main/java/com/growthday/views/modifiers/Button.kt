@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.growthday.services.Entitlement
 import com.growthday.services.OfferPlacement
@@ -39,6 +40,8 @@ fun Button(
     locked: Boolean = false,
     placement: OfferPlacement = OfferPlacement.NONE,
     entitlements: List<Entitlement> = Entitlement.baseSubscription,
+    colors: ButtonColors? = null,
+    shape: Shape = ButtonDefaults.shape,
     content: @Composable () -> Unit
 ) {
     var clickHandler by remember { mutableStateOf(onClick) }
@@ -78,7 +81,8 @@ fun Button(
             onClick = clickHandler,
             modifier = modifier,
             enabled = enabled,
-            colors = style.colors,
+            shape = shape,
+            colors = if (colors != null) colors else style.colors,
             border = style.border,
         ) {
             content()
@@ -88,7 +92,8 @@ fun Button(
             onClick = clickHandler,
             modifier = modifier,
             enabled = enabled,
-            colors = style.colors,
+            shape = shape,
+            colors = if (colors != null) colors else style.colors,
             border = style.border
         ) {
             content()

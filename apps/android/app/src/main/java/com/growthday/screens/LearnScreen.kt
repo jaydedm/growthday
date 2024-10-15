@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,7 +43,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
@@ -61,6 +59,8 @@ import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.learn.EntityCard
+import com.growthday.views.learn.RecentlyPlayedShelf
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 import kotlinx.coroutines.launch
@@ -72,6 +72,8 @@ val LocalLearnModel =
 @Composable
 fun LearnScreen() {
     val learnModel: LearnScreenModel = viewModel()
+    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
+    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
     val courses by learnModel.courses.observeAsState()
     val replays by learnModel.replays.observeAsState()
     val challenges by learnModel.challenges.observeAsState()
@@ -94,8 +96,27 @@ fun LearnScreen() {
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                item {
-                    RecentlyPlayedShelf()
+                if (recentlyPlayed.isNotEmpty()) {
+                    item {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 6.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.continue_watching),
+                                    style = typography(TextVariant.Heading3),
+                                    textAlign = TextAlign.Left
+                                )
+                            }
+                            RecentlyPlayedShelf(recentlyPlayed = recentlyPlayed)
+                        }
+                    }
                 }
                 item {
                     courses?.let {
@@ -218,55 +239,6 @@ private fun EntityShelf(entities: List<Entity>) {
     }
 }
 
-@Composable
-private fun RecentlyPlayedShelf() {
-    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
-    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
-    val playerModel = rememberPlayerViewModel()
-    val context = LocalContext.current
-    recentlyPlayed.let { recentlyPlayedItems ->
-        if (recentlyPlayedItems.isNotEmpty()) {
-            Column(Modifier.padding(horizontal = 8.dp)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.continue_watching),
-                        style = typography(TextVariant.Heading3),
-                        textAlign = TextAlign.Left
-                    )
-                }
-                LazyRow(
-                    Modifier
-                        .height(180.dp)
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(15.dp)
-                ) {
-                    items(count = recentlyPlayedItems.size) {
-                        recentlyPlayedItems[it].getImageUrl()?.let { imageUrl ->
-                            EntityCard(
-                                handleClick = {
-                                    recentlyPlayedItems[it].act(
-                                        ActionContext(
-                                            appContext = context,
-                                            playerModel = playerModel
-                                        )
-                                    )
-                                },
-                                imageUrl = imageUrl,
-                                contentDescription = "" // TODO
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable
 private fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
@@ -416,37 +388,6 @@ private fun NotStartedChallengeCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun EntityCard(
-    handleClick: suspend () -> Unit,
-    imageUrl: String,
-    contentDescription: String,
-) {
-    val scope = rememberCoroutineScope()
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.clickable {
-            scope.launch {
-                handleClick()
-            }
-        }
-    ) {
-        SubcomposeAsyncImage(
-            model = imageUrl,
-            error = { /* TODO */ },
-            success = {
-                SubcomposeAsyncImageContent(
-                    modifier = Modifier
-                        .height(180.dp)
-                        .aspectRatio(16 / 9f)
-                        .clip(RoundedCornerShape(12.dp)),
-                )
-            },
-            contentDescription = contentDescription
-        )
     }
 }
 

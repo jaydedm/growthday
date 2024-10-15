@@ -7,6 +7,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
@@ -30,8 +32,11 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +70,7 @@ import com.growthday.models.state.DashboardState
 import com.growthday.models.state.FeaturedVideoState
 import com.growthday.models.state.ProfileState
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
 import com.growthday.navigation.handleNavigation
 import com.growthday.services.analytics.AnalyticsService
@@ -80,6 +86,9 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
+import com.growthday.views.learn.RecentlyPlayedShelf
+import com.growthday.views.modifiers.Button
+import com.growthday.views.modifiers.ButtonType
 import com.growthday.views.player.DailyFirePlayer
 import kotlinx.coroutines.launch
 import java.time.LocalTime
@@ -88,10 +97,12 @@ import java.time.LocalTime
 fun DashboardScreen(
     viewModel: DashboardScreenModel = hiltViewModel()
 ) {
+    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
+    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
     val state by viewModel.state.collectAsState()
     val dailyFireState = (state as? DashboardState.Data)?.dailyFireState
     val featuredVideoState = (state as? DashboardState.Data)?.featuredVideoState
-    val profileState = (state as? DashboardState.Data)?.profileState
+    val currentShelf = remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
     val scrollState = rememberScrollState()
 
     val topBarAlpha =
@@ -109,17 +120,32 @@ fun DashboardScreen(
             StatusBarBackground(topBarAlpha)
             Scaffold(
                 containerColor = Color.Transparent,
-                modifier = Modifier.fillMaxSize(),
-                topBar = { TopBar(topBarAlpha) }
+                topBar = { TopBar(topBarAlpha) },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp)
             ) { innerPadding ->
                 Column(
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
-                        .padding(horizontal = 16.dp)
                         .padding(innerPadding)
                         .verticalScroll(scrollState)
                 ) {
-                    Spacer(Modifier.padding(12.dp))
+                    Spacer(modifier = Modifier.padding(top = 2.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+                        DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
+                        if (recentlyPlayed.isNotEmpty()) {
+                            Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+                            DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
+                        }
+                    }
+
+                    currentShelf.value.View()
+
                     when (dailyFireState) {
                         is DailyFireState.Data -> {
                             DailyFirePlayer(dailyFire = dailyFireState.dailyFire)
@@ -138,7 +164,6 @@ fun DashboardScreen(
                         else -> {}
                     }
 
-                    Spacer(Modifier.padding(12.dp))
                     when (featuredVideoState) {
                         is FeaturedVideoState.Data -> {
                             FeaturedVideoCard(featuredVideoState.featuredVideo)
@@ -356,7 +381,7 @@ private fun Greeting(viewModel: DashboardScreenModel = hiltViewModel()) {
     val state by viewModel.state.collectAsState()
     val timeOfDay = LocalTime.now().timeOfDay()
     val profileState = (state as? DashboardState.Data)?.profileState
-    
+
     when (profileState) {
         is ProfileState.Initial.Loading -> {
             SkeletonView(
@@ -381,6 +406,61 @@ private fun Greeting(viewModel: DashboardScreenModel = hiltViewModel()) {
             }
 
             Text(text = greeting)
+        }
+    }
+}
+
+private enum class DashboardShelf {
+    RECOMMENDED_VIDEOS,
+    CONTINUE_WATCHING;
+
+    @Composable
+    fun View() {
+        when (this) {
+            RECOMMENDED_VIDEOS -> {}
+            CONTINUE_WATCHING -> {
+                val recentlyPlayedModel = LocalRecentlyPlayedModel.current
+                val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
+                RecentlyPlayedShelf(recentlyPlayed)
+            }
+        }
+    }
+
+    @Composable
+    fun TabButton(selectedShelfState: MutableState<DashboardShelf>) {
+        val isSelected = selectedShelfState.value == this
+
+        val label = when (this) {
+            RECOMMENDED_VIDEOS -> stringResource(R.string.recommended_for_you)
+            CONTINUE_WATCHING -> stringResource(R.string.continue_watching)
+        }
+
+        val containerColor =
+            if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background
+
+        val contentColor =
+            if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
+
+        Button(
+            modifier = Modifier
+                .height(IntrinsicSize.Min),
+            type = ButtonType.Primary,
+            shape = RoundedCornerShape(10.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = containerColor,
+                contentColor = contentColor
+            ),
+            onClick = {
+                selectedShelfState.value = this
+            }
+        ) {
+            Text(
+                text = label,
+                style = typography(textVariant = TextVariant.BodySmall),
+                maxLines = 1,
+                softWrap = true,
+                color = contentColor
+            )
         }
     }
 }
