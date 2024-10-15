@@ -29,8 +29,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
-import com.growthday.models.MeetupDetails
+import com.growthday.models.getDateColor
+import com.growthday.models.getDisplayName
+import com.growthday.models.getProfileImage
+import com.growthday.models.rsvpCount
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.formatMeetupTime
@@ -39,9 +43,9 @@ import com.growthday.views.ProfileImageComponent
 
 @Composable
 fun MeetupTabScreen(
-    exploreMeetupList: List<MeetupDetails>,
-    goingMeetupList: List<MeetupDetails>,
-    hostingMeetupList: List<MeetupDetails>,
+    exploreMeetupList: List<Meetup>,
+    goingMeetupList: List<Meetup>,
+    hostingMeetupList: List<Meetup>,
     scrollState: LazyListState,
     topBarVisible: Boolean,
     navigateToMeetupDetail: (String) -> Unit,
@@ -138,7 +142,7 @@ private fun EmptyScreenState() {
 
 @Composable
 private fun MeetupItem(
-    item: MeetupDetails,
+    item: Meetup,
     navigateToMeetupDetails: (String) -> Unit,
 ) {
     Row(
@@ -146,17 +150,17 @@ private fun MeetupItem(
         modifier = Modifier
             .padding(16.dp)
             .fillMaxWidth()
-            .clickable { navigateToMeetupDetails(item.meetup.slugId) }
+            .clickable { navigateToMeetupDetails(item.slugId) }
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = formatMeetupTime(item.meetup.startTime, item.meetup.duration),
+                text = formatMeetupTime(item.startTime, item.duration),
                 style = typography(textVariant = TextVariant.Caption),
-                color = item.meetup.getDateColor() ?: MaterialTheme.colorScheme.onBackground
+                color = item.getDateColor() ?: MaterialTheme.colorScheme.onBackground
             )
 
             Text(
-                text = item.meetup.title.orEmpty(),
+                text = item.title.orEmpty(),
                 style = typography(textVariant = TextVariant.Heading4),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
@@ -169,18 +173,18 @@ private fun MeetupItem(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ProfileImageComponent(
-                        profilePath = item.userProfile?.profileImage?.s3Key,
+                        profilePath = item.getProfileImage(),
                         dimension = 24
                     )
                     Text(
-                        text = item.userProfile?.displayName.orEmpty(),
+                        text = item.getDisplayName().orEmpty(),
                         style = typography(textVariant = TextVariant.Caption),
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = stringResource(R.string.rsvp_going, item.rsvpCount),
+                    text = stringResource(R.string.rsvp_going, item.rsvpCount() ?: 0),
                     style = typography(textVariant = TextVariant.Caption),
                 )
             }
@@ -189,7 +193,7 @@ private fun MeetupItem(
         Spacer(modifier = Modifier.width(16.dp))
 
         CoverComponent(
-            url = item.meetup.getImageUrl(),
+            url = item.thumbnail?.url.orEmpty(),
             isS3Path = false,
             size = 104.dp,
             isFullSize = false,

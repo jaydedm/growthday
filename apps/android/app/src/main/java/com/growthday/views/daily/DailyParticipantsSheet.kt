@@ -42,11 +42,12 @@ import com.growthday.styles.typography
 
 @Composable
 fun DailyParticipantsSheet(
-    participants: List<ParticipantDetails>,
+    initialParticipants: List<ParticipantDetails>,
     onMuteUser: (ParticipantDetails) -> Unit,
     onRemoveUser: (ParticipantDetails) -> Unit,
     isHost: Boolean,
 ) {
+    var participants by remember { mutableStateOf(initialParticipants) }
     val localUser = participants.firstOrNull { it.id is ParticipantDetails.Id.Local }
     val sortedParticipants = listOfNotNull(localUser) + participants.filter { it != localUser }
 
@@ -62,7 +63,7 @@ fun DailyParticipantsSheet(
                 style = typography(textVariant = TextVariant.Heading3),
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .padding(vertical = 16.dp)
+                    .padding(bottom = 16.dp)
             )
 
             LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -72,7 +73,10 @@ fun DailyParticipantsSheet(
                         isHost = isHost,
                         isLocalUser = (localUser?.id == participant.id),
                         onMuteUser = onMuteUser,
-                        onRemoveUser = onRemoveUser
+                        onRemoveUser = { user ->
+                            participants = participants.filter { it.id != participant.id }
+                            onRemoveUser(user)
+                        }
                     )
                 }
             }

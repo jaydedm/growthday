@@ -73,7 +73,7 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Int?): String {
+    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Double?): String {
         if (startTime != null && durationMinutes != null) {
             val startDateTime = ZonedDateTime.parse(startTime.format())
             val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())

@@ -47,7 +47,7 @@ fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
             modifier = Modifier.padding(vertical = 24.dp)
         )
 
-        AgendaSection(data.meetupDescription)
+        AgendaSection(data.meetupAgenda)
     }
 }
 

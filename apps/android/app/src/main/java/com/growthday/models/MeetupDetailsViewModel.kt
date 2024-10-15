@@ -8,9 +8,11 @@ import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.api.graphql.model.ModelQuery
+import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.amplifyframework.datastore.generated.model.EventRSVP
+import com.amplifyframework.datastore.generated.model.Meetup
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
@@ -51,7 +53,7 @@ class MeetupDetailsViewModel @Inject constructor(
     val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
     var profile: UserProfile? = null
     private var meetupSocialProof: SocialProof? = null
-    private val liveState = MutableStateFlow<EntityLiveState?>(null)
+    private val liveState = MutableStateFlow<MeetupLiveState?>(null)
     private var subscriptionJob: Job? = null
 
     val state: StateFlow<MeetupDetailsState> =
@@ -67,13 +69,13 @@ class MeetupDetailsViewModel @Inject constructor(
                     profile = currentUserEvent.data
                     MeetupDetailsState.Data(
                         meetupTitle = meetupEvent?.title,
-                        meetupDescription = meetupEvent?.description.orEmpty(),
+                        meetupAgenda = meetupEvent?.agenda.orEmpty(),
                         meetupDuration = meetupEvent?.duration,
                         meetupStartTime = meetupEvent?.startTime,
-                        meetupCover = meetupEvent?.images?.firstOrNull(),
+                        meetupCover = meetupEvent?.thumbnail?.url,
                         meetupShareUrl = meetupEvent?.getShareUrl(),
                         meetupLiveState = liveStateEvent ?: meetupEvent?.liveState,
-                        isHost = meetupEvent?.authorPublicProfileId == currentUserEvent.data?.publicProfileId,
+                        isHost = currentUserEvent.data?.owner == meetupEvent?.getOwner(),
                         hostName = hostEvent?.displayName.orEmpty(),
                         hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty(),
                         rsvpState = RSVPState(
@@ -116,7 +118,7 @@ class MeetupDetailsViewModel @Inject constructor(
     private suspend fun MeetupDetailsViewModel.loadData(slugId: String) {
         getMeetup(slugId)?.let { response ->
             meetupDetailsState.update { response }
-            listUserProfile(response.authorPublicProfileId)?.let {
+            listUserProfile(response.getProfileId().orEmpty())?.let {
                 hostResponse.value = it.items.firstOrNull()
             }
             loadRsvpsEvents(slugId)
@@ -218,7 +220,7 @@ class MeetupDetailsViewModel @Inject constructor(
 
     private suspend fun eventRSVP(slugId: String, socialProof: SocialProof): EventRSVP =
         EventRSVP.builder()
-            .entityId(slugId)
+            .parentId(slugId)
             .owner(AuthSessionModel.getUser().userId)
             .userProfile(profile)
             .socialProof(socialProof)
@@ -245,7 +247,7 @@ class MeetupDetailsViewModel @Inject constructor(
             joinMeetup(slugId)?.let {
                 meetupActionState.value = MeetupActionState.NavigateToDailyScreen(
                     token = it.token,
-                    url = meetupDetailsState.value?.getLiveRoomUrl(),
+                    url = meetupDetailsState.value?.roomUrl,
                 )
             } ?: run {
                 meetupActionState.value = MeetupActionState.Error

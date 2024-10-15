@@ -1,6 +1,6 @@
 package com.growthday.models.state
 
-import com.growthday.models.MeetupDetails
+import com.amplifyframework.datastore.generated.model.Meetup
 
 sealed interface CommunityState {
     sealed interface Initial : CommunityState {
@@ -9,9 +9,9 @@ sealed interface CommunityState {
     }
 
     data class Data(
-        val exploreMeetupList: List<MeetupDetails>,
-        val goingMeetupList: List<MeetupDetails>,
-        val hostingMeetupList: List<MeetupDetails>,
+        val exploreMeetupList: List<Meetup>,
+        val goingMeetupList: List<Meetup>,
+        val hostingMeetupList: List<Meetup>,
         val tabState: TabState,
     ) : CommunityState
 }

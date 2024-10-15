@@ -24,33 +24,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
 import com.growthday.models.NoteViewModel
 import com.growthday.utils.useDebounce
 
 @Composable
 fun MediaNote(
-    entityId: String,
-    entityType: EntityType
+    parentId: String,
+    parentType: NoteParentType,
 ) {
     // Create a new instance of NoteViewModel when the entityId changes
-    val viewModel: NoteViewModel = viewModel(key = entityId) {
-        NoteViewModel()
-    }
+    val viewModel: NoteViewModel = viewModel(key = parentId) { NoteViewModel() }
 
     // Collect the state of note content, loading, and saving from the ViewModel
     val noteContent by viewModel.noteContent.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
     // Load note content when the entityId changes
-    LaunchedEffect(entityId) {
-        viewModel.loadNoteContent(entityId)
+    LaunchedEffect(parentId) {
+        viewModel.loadNoteContent(parentId)
     }
 
     // Debounce the note content changes to avoid frequent save operations
     val debouncedNoteContent = noteContent.useDebounce(1000L) {
-        viewModel.saveNote(entityId, entityType)
+        viewModel.saveNote(parentId, parentType)
     }
     val secondaryColor = remember { Color.Gray.copy(alpha = 0.3f) }
 
@@ -60,7 +58,9 @@ fun MediaNote(
             // Display a loading indicator while the note is being loaded
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.fillMaxWidth().padding(top= 20.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp)
             ) {
 
                 SkeletonView(

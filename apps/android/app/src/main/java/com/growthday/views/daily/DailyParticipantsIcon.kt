@@ -25,13 +25,12 @@ fun DailyParticipantsIcon(
         modifier = Modifier
             .border(1.dp, Color.Gray, RoundedCornerShape(8.dp))
             .padding(horizontal = 8.dp, vertical = 4.dp)
+            .clickable {
+                openParticipantsList(participants)
+            }
     ) {
         Box(
-            modifier = Modifier
-                .padding(end = 4.dp)
-                .clickable {
-                    openParticipantsList(participants)
-                }
+            modifier = Modifier.padding(end = 4.dp)
         ) {
             Icon(
                 imageVector = Icons.Outlined.Group,

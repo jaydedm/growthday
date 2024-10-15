@@ -1,6 +1,6 @@
 package com.growthday.models.state
 
-import com.growthday.models.Meetup
+import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.models.ParticipantDetails
 
 sealed interface DailyCallState {

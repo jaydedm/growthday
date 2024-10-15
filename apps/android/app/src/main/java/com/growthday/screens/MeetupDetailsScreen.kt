@@ -29,7 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
 import com.growthday.models.MeetupDetailsViewModel
 import com.growthday.models.SnackbarManager
@@ -203,7 +203,7 @@ private fun NotesBottomSheet(slugId: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        MediaNote(slugId, EntityType.MEETUP)
+        MediaNote(slugId, NoteParentType.MEETUP)
     }
 }
 

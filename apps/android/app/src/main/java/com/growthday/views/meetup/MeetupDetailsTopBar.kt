@@ -21,12 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.EntityImage
 import com.growthday.views.CoverComponent
 
 @Composable
 fun MeetupDetailsTopBar(
-    cover: EntityImage?,
+    cover: String?,
     navigateBack: () -> Unit,
     showMeetupOptions: () -> Unit,
 ) {
@@ -35,7 +34,7 @@ fun MeetupDetailsTopBar(
             .fillMaxWidth()
             .size(200.dp)
     ) {
-        CoverComponent(url = cover?.url, isS3Path = false)
+        CoverComponent(url = cover, isS3Path = false)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(16.dp)) {
                 Box(

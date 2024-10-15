@@ -98,7 +98,7 @@ fun DailyCallScreen(
     DisposableEffect(Unit) {
         onDispose {
             callClient?.leave()
-            callClient?.release()
+            callClient = null
         }
     }
 
@@ -330,7 +330,7 @@ private fun ParticipantsBottomSheet(
     ) {
         DailyParticipantsSheet(
             isHost = isHost,
-            participants = participants,
+            initialParticipants = participants,
             onMuteUser = onMuteUser,
             onRemoveUser = onRemoveUser
         )
@@ -372,15 +372,7 @@ private fun DailyCallContent(
                 )
         ) {
             Column {
-                Box(
-                    modifier = Modifier.then(
-                        if (allParticipants.size > 2) {
-                            Modifier
-                        } else {
-                            Modifier.padding(start = 12.dp, bottom = 12.dp)
-                        }
-                    ),
-                ) {
+                Box(modifier = Modifier.padding(start = 12.dp, bottom = 12.dp)) {
                     DailyParticipantsIcon(
                         participants = allParticipants,
                         openParticipantsList = { showParticipants(allParticipants) }

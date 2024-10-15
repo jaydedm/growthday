@@ -1,11 +1,10 @@
 package com.growthday.models
 
 import android.content.Context
+import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.Asset
-import com.amplifyframework.datastore.generated.model.AssetType
-import com.amplifyframework.datastore.generated.model.EntityImage
-import com.amplifyframework.datastore.generated.model.EntityLiveState
+import com.amplifyframework.datastore.generated.model.Meetup
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
 import com.growthday.models.Challenge.Companion.MINUTES_IN_DAY
 import com.growthday.models.Challenge.Companion.MINUTES_IN_HOUR
@@ -17,29 +16,23 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-data class Meetup(
-    val title: String?,
-    val description: String?,
-    val slugId: String,
-    val startTime: Temporal.DateTime?,
-    val duration: Int?,
-    val images: List<EntityImage>?,
-    val authorPublicProfileId: String,
-    val liveState: EntityLiveState?,
-    val assets: List<Asset>? = null,
-) {
-    fun getLiveRoomUrl() = this.assets?.find { it.assetType == AssetType.LIVE_ROOM_URL }?.locator
-
-    fun getImageUrl(): String? = images?.firstOrNull()?.url
-
-    fun getDateColor() = when {
-        liveState == EntityLiveState.LIVE -> Error400
-        isToday(startTime) -> DayBreak
-        else -> null
-    }
-
-    fun getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
+fun Meetup.getDateColor() = when {
+    liveState == MeetupLiveState.LIVE -> Error400
+    isToday(startTime) -> DayBreak
+    else -> null
 }
+
+fun Meetup.getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
+
+fun Meetup.getOwner() = (author as? LoadedModelReference)?.value?.owner
+
+fun Meetup.getProfileId() = (author as? LoadedModelReference)?.value?.publicProfileId
+
+fun Meetup.getDisplayName() = (author as? LoadedModelReference)?.value?.displayName
+
+fun Meetup.rsvpCount() = (socialProof as? LoadedModelReference)?.value?.rsvpCount
+
+fun Meetup.getProfileImage() = (author as? LoadedModelReference)?.value?.profileImage?.s3Key
 
 fun Temporal.DateTime?.hasStartsInMessage(context: Context): String? {
     return this?.let {

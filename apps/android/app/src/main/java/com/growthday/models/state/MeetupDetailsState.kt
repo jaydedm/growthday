@@ -1,8 +1,7 @@
 package com.growthday.models.state
 
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.EntityImage
-import com.amplifyframework.datastore.generated.model.EntityLiveState
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 
 sealed interface MeetupDetailsState {
     sealed interface Initial : MeetupDetailsState {
@@ -12,14 +11,14 @@ sealed interface MeetupDetailsState {
 
     data class Data(
         val meetupTitle: String?,
-        val meetupDescription: String,
-        val meetupDuration: Int?,
+        val meetupAgenda: String,
+        val meetupDuration: Double?,
         val meetupStartTime: Temporal.DateTime?,
-        val meetupCover: EntityImage?,
+        val meetupCover: String?,
         val meetupShareUrl: String?,
         val hostAvatar: String,
         val hostName: String,
-        val meetupLiveState: EntityLiveState?,
+        val meetupLiveState: MeetupLiveState?,
         val isHost: Boolean,
         val rsvpState: RSVPState,
     ) : MeetupDetailsState
@@ -27,7 +26,7 @@ sealed interface MeetupDetailsState {
 
 data class RSVPState(
     val meetupRSVPCount: Int = 0,
-    val hasRSVP: Boolean? = null
+    val hasRSVP: Boolean? = null,
 )
 
 enum class MeetupAction {

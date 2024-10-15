@@ -4,8 +4,10 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.daily.model.Participant
+import co.daily.model.ParticipantId
 import co.daily.settings.InputSettings
-import com.amplifyframework.datastore.generated.model.EntityLiveState
+import com.amplifyframework.datastore.generated.model.Meetup
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.models.state.DailyCallState
@@ -34,7 +36,7 @@ class DailyCallViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
 
-    private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
+    private val meetupOldDetailsState = MutableStateFlow<Meetup?>(null)
     private val userState = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val settingsState = MutableStateFlow(SettingsState())
     private val participantsState = MutableStateFlow(
@@ -49,7 +51,7 @@ class DailyCallViewModel @Inject constructor(
 
     val state: StateFlow<DailyCallState> =
         combine(
-            meetupDetailsState,
+            meetupOldDetailsState,
             userState,
             participantsState,
             settingsState
@@ -63,7 +65,7 @@ class DailyCallViewModel @Inject constructor(
                             allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
                         ),
                         settingsState = settingsEvent,
-                        isHost = userEvent.data?.publicProfileId == meetupEvent?.authorPublicProfileId
+                        isHost = userEvent.data?.owner == meetupEvent?.getOwner()
                     )
                 }
 
@@ -91,8 +93,8 @@ class DailyCallViewModel @Inject constructor(
                 ?.catch {
                     Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
                 }
-                ?.collect { meetup ->
-                    if (meetup.data.liveState == EntityLiveState.ENDED) {
+                ?.collect { response ->
+                    if (response.data.liveState == MeetupLiveState.ENDED) {
                         endCallState.value = EndCallState.Success
                     }
                 }
@@ -103,7 +105,7 @@ class DailyCallViewModel @Inject constructor(
         getUserProfileUseCase.invoke().collect { userResponse ->
             getMeetup(slugId)?.let { entityResponse ->
                 userState.update { userResponse }
-                meetupDetailsState.update { entityResponse }
+                meetupOldDetailsState.update { entityResponse }
             }
         }
     }
@@ -117,7 +119,11 @@ class DailyCallViewModel @Inject constructor(
 
     fun removeParticipant(participant: Participant) {
         updateCallStateWithParticipants { currentList ->
-            currentList.filter { it.id != ParticipantDetails.Id.Remote(participant.id) }
+            currentList.filter { participantDetails ->
+                participantDetails.id != ParticipantDetails.Id.Remote(
+                    ParticipantId(participant.id.uuid)
+                )
+            }
         }
     }
 

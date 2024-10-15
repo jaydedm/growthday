@@ -30,8 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.EntityLiveState.ENDED
-import com.amplifyframework.datastore.generated.model.EntityLiveState.LIVE
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
 import com.growthday.models.hasStartsInMessage
 import com.growthday.models.state.MeetupAction
@@ -61,7 +60,7 @@ fun MeetupDetailsBottomBar(
     navigateToCameraPreview: () -> Unit,
 ) {
     Column {
-        if (data.meetupLiveState != LIVE) {
+        if (data.meetupLiveState != MeetupLiveState.LIVE) {
             data.meetupStartTime.hasStartsInMessage(context)?.let {
                 Row(
                     horizontalArrangement = Arrangement.Center,
@@ -129,8 +128,8 @@ fun MeetupDetailsBottomBar(
                 Spacer(modifier = Modifier.weight(1f))
 
                 val action = when (data.meetupLiveState) {
-                    LIVE -> MeetupAction.JOIN
-                    ENDED -> MeetupAction.ENDED
+                    MeetupLiveState.LIVE -> MeetupAction.JOIN
+                    MeetupLiveState.ENDED -> MeetupAction.ENDED
                     else -> if (data.isHost) {
                         MeetupAction.START
                     } else if (data.rsvpState.hasRSVP == false) {

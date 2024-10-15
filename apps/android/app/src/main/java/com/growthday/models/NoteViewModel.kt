@@ -7,8 +7,8 @@ import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
+import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listNoteByEntityIDAndEntityPosition
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +51,7 @@ class NoteViewModel : ViewModel() {
     }
 
     // Function to save note, either update or create based on existing note
-    fun saveNote(entityId: String, entityType: EntityType) {
+    fun saveNote(entityId: String, entityType: NoteParentType) {
         viewModelScope.launch {
             val trimmedContent = _noteContent.value.trim()
             val oldContent = _note.value?.content?.trim()
@@ -59,12 +59,7 @@ class NoteViewModel : ViewModel() {
             if (_note.value != null) {
                 // If the note exists and content has changed, update it
                 if (oldContent != trimmedContent) {
-                    updateNote(
-                        _note.value,
-                        trimmedContent,
-                        entityId,
-                        entityType
-                    )
+                    updateNote(_note.value, trimmedContent)
                 }
             } else {
                 // If the note does not exist and content is not empty, create it
@@ -82,17 +77,18 @@ class NoteViewModel : ViewModel() {
     // Suspend function to create a new note
     private suspend fun createNewNote(
         noteContent: String,
-        entityId: String,
-        entityType: EntityType
+        parentId: String,
+        parentType: NoteParentType,
     ) {
         _isSaving.value = true
-        val newNote = Note.Builder()
+        val newNote = Note.Builder().build().copyOfBuilder()
+            .parentType(parentType)
             .content(noteContent.trim())
             .pinned(false)
-            .entityType(entityType)
-            .entityId(entityId)
+            .parentId(parentId)
             .createdAt(
-                Temporal.DateTime(Instant.now().toString()))
+                Temporal.DateTime(Instant.now().toString())
+            )
             .entityPosition(1)
             .build()
 
@@ -103,12 +99,7 @@ class NoteViewModel : ViewModel() {
     }
 
 
-    private suspend fun updateNote(
-        note: Note?,
-        noteContent: String,
-        entityId: String,
-        entityType: EntityType
-    ) {
+    private suspend fun updateNote(note: Note?, noteContent: String) {
         _isSaving.value = true
         try {
             if (note != null) {
