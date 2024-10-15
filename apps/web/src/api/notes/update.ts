@@ -26,10 +26,17 @@ export function useUpdateNote() {
   const { i18n } = useLingui();
 
   return useMutation({
-    mutationFn: async (variables: UpdateNoteMutationVariables) => {
-      const response = await graphqlClient.models.Note.update(
-        variables.input as any
-      );
+    mutationFn: async ({ input }) => {
+      const response = await graphqlClient.models.Note.update({
+        id: input.id,
+        content: input.content as string,
+        pinned: input.pinned as boolean | undefined,
+        entityId: input.entityId as string | undefined,
+        entityPosition: input.entityPosition,
+        parentId: input.parentId,
+        parentType: input.parentType,
+        owner: input.owner
+      });
       if (response.errors) {
         throw response.errors;
       }
