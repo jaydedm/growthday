@@ -13,6 +13,7 @@ type ChecklistStore = {
   startDate: string;
   /** An array of the current checklist item titles, for use in sharing checklists. */
   taskTitles: string[];
+  isEditing: boolean;
 };
 
 /**
@@ -23,6 +24,7 @@ export const checklistStore = createStore('checklist')<ChecklistStore>({
   selectedDate: dayjs.tz().startOf('day').format('YYYY-MM-DD'),
   startDate: dayjs.tz().startOf('week').format('YYYY-MM-DD'),
   taskTitles: [],
+  isEditing: false
 }).extendActions((set, get) => ({
   resetState: () => {
     set.selectedDate(dayjs.tz().startOf('day').format('YYYY-MM-DD'));

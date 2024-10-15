@@ -38,10 +38,9 @@ type ChecklistNewItemProps = {
 export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   const selectedDate = dayjs.tz(checklistStore.use.selectedDate());
   const [title, setTitle] = useState<string>('');
-  const [checked, setChecked] = useState<boolean>(false);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const { i18n } = useLingui();
-
+  const isEditing = checklistStore.use.isEditing();
   /**
    * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
    */
@@ -119,6 +118,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
    */
   const handleFocus = () => {
     setIsFocused(true);
+    checklistStore.set.isEditing(true);
   };
 
   /**
@@ -129,6 +129,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
     if (title.length > 0) {
       await handleCreate();
     }
+    checklistStore.set.isEditing(false);
   };
 
   return (
@@ -155,7 +156,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
         onBlur={handleBlur}
         variant="standard"
         InputProps={inputProps}
-        disabled={!authStore.useTracked.isSignedIn()}
+        disabled={!authStore.useTracked.isSignedIn() || (!isFocused && isEditing)}
       />
 
       {/* If the text input has any characters added, show the save button */}
