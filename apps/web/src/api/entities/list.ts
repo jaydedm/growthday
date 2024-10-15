@@ -10,6 +10,7 @@ import {
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
+import { EntityType } from '@/__generated__/API';
 
 export function useListEntities(filterInput: ListEntitiesFilterInput) {
   const queryKey = listEntitiesQueryKey(filterInput);
@@ -26,7 +27,7 @@ export function useListEntities(filterInput: ListEntitiesFilterInput) {
         nextToken
       } = await graphqlClient.models.Entity.listEntityByEntityTypeAndPublishAt(
         {
-          entityType: variables.entityType,
+          entityType: variables.entityType as EntityType,
           publishAt: variables.publishAt as any
         },
         {

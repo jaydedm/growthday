@@ -9,6 +9,11 @@ export type Lifescore = (DailyLifescore | MonthlyLifescore) & {
 };
 export type Lifescores = Array<Lifescore>;
 
+export interface LifescoreXY {
+  x: Date;
+  y: number;
+}
+
 export const dailyLifescoreLabels = {
   [DailyScoreName.clarity]: (
     <Trans id="life-scores.assessments.labels.clarity">Clarity</Trans>

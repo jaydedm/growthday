@@ -1,13 +1,14 @@
 'use client';
-import { useMemo } from 'react';
-import { Box, useTheme } from '@mui/material';
-import { LineChart } from '@mui/x-charts/LineChart';
-import { Lifescore, Lifescores } from '../constants/labels';
-import dayjs from 'dayjs';
 import { lifescoresStore } from '@/stores/lifescore-store';
-import { alpha, Theme } from '@mui/material/styles';
-import { useLifescoreType } from './useLifescoreType';
 import { useLingui } from '@lingui/react';
+import { Box, useTheme } from '@mui/material';
+import { alpha, Theme } from '@mui/material/styles';
+import { LineChart } from '@mui/x-charts/LineChart';
+import dayjs from 'dayjs';
+import { useMemo } from 'react';
+import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
+import { useLifescoreType } from './useLifescoreType';
+import { DatasetElementType } from '@mui/x-charts/internals';
 
 type ThemeStyles = (
   theme: Theme
@@ -61,17 +62,71 @@ export default function LifescoreHistoryGraph({
   const getLifescoreXYCoordinates = (
     lifescores: Lifescores,
     lifescoreMetric: string
-  ) =>
+  ): LifescoreXY[] =>
     lifescores.map((lifescore) => ({
       x: dayjs(lifescore.createdAt).startOf('day').toDate(),
       y: getLifescoreMetric(lifescore, lifescoreMetric)
     }));
 
-  const lifescoreXYCoordinates = useMemo(
+  function filterHighestScorePerDay(data: LifescoreXY[]) {
+    const highestYByX: { [key: string]: LifescoreXY } = {};
+    data.forEach((lifescore: LifescoreXY) => {
+      const { x, y } = lifescore;
+      const xKey = x.toISOString();
+
+      if (!highestYByX[xKey] || y > highestYByX[xKey].y) {
+        highestYByX[xKey] = lifescore; 
+      }
+    });
+
+    return Object.values(highestYByX);
+  }
+
+  const allLifescoreXYCoordinates: LifescoreXY[] = useMemo(
     () => getLifescoreXYCoordinates(lifescores ?? [], lifescoreMetricFilter),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [lifescores, lifescoreMetricFilter, lifescoreDataIsChanging]
   );
+
+  // Transform dailyHighLifescoreCoordinates into objects that fit the expected dataset format
+  const dailyHighLifescoreCoordinates = useMemo(
+    () =>
+      filterHighestScorePerDay(allLifescoreXYCoordinates).map((entry) => ({
+        x: entry.x, 
+        y: entry.y 
+      })),
+    [allLifescoreXYCoordinates]
+  );
+
+  const dateToAllScoresMap = useMemo(() => {
+    const map: Record<string, number[]> = {};
+
+    allLifescoreXYCoordinates.forEach((lifescore) => {
+      const dateKey = dayjs(lifescore.x).startOf('day').toISOString();
+
+      if (!map[dateKey]) {
+        map[dateKey] = [];
+      }
+
+      map[dateKey].push(lifescore.y);
+    });
+
+    Object.keys(map).forEach((dateKey) => {
+      map[dateKey] = [...new Set(map[dateKey])];
+    });
+
+    return map;
+  }, [allLifescoreXYCoordinates]);
+
+  const valueFormatter = (v: number | null, { dataIndex }: { dataIndex: number }) => {
+    if (v === null) return '';
+
+    const currentDate = dailyHighLifescoreCoordinates[dataIndex].x;
+    const dateKey = dayjs(currentDate).startOf('day').toISOString();
+
+    const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
+
+    return `${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+  };
 
   return (
     <Box
@@ -105,7 +160,7 @@ export default function LifescoreHistoryGraph({
               })
             }
           }}
-          dataset={lifescoresFailedToLoad ? [] : lifescoreXYCoordinates}
+          dataset={lifescoresFailedToLoad ? [] : dailyHighLifescoreCoordinates}
           loading={lifescoresIsLoading}
           yAxis={[{ min: 0, max: 100 }]}
           skipAnimation
@@ -114,7 +169,7 @@ export default function LifescoreHistoryGraph({
               dataKey: 'x',
               scaleType: 'time',
               tickMinStep: 24 * 60 * 60 * 1000, // minimum 1 day between ticks
-              tickInterval: lifescoreXYCoordinates.map(
+              tickInterval: allLifescoreXYCoordinates.map(
                 (lifescore) => lifescore.x
               ),
               valueFormatter: (date: Date) => date.toDateString().slice(4, 10)
@@ -125,7 +180,7 @@ export default function LifescoreHistoryGraph({
               dataKey: 'y',
               color: theme.palette.primary.main,
               area: true,
-              valueFormatter: (value) => value + '%'
+              valueFormatter
             }
           ]}
           grid={{ horizontal: true }}
@@ -176,3 +231,4 @@ export default function LifescoreHistoryGraph({
     </Box>
   );
 }
+

@@ -18,6 +18,8 @@ import LifescoreHistoryGraph from '../assessments/history/graph';
 import { getLifescoresAverage } from '../get-lifescores-average';
 import { LifescoreGauge } from './lifescore-gauge';
 import { ViewHistoryLink } from './view-history-link';
+import { useIsFetching } from '@tanstack/react-query';
+import { getLifescoreHistoryQueryKey } from '../api/constants';
 
 export type LifescoreHistoryCardProps = StackProps & {
   lifescoreType: LifescoreType;
@@ -27,6 +29,13 @@ export function LifescoreHistoryCard({
   lifescoreType,
   ...props
 }: LifescoreHistoryCardProps) {
+  const isFetching = useIsFetching({
+    queryKey: getLifescoreHistoryQueryKey(
+      lifescoreType,
+      lifescoreDayRanges[lifescoreType]
+    )
+  });
+
   const { data: lifescores, isLoading } = useLifescoreHistory(
     lifescoreType,
     lifescoreDayRanges[lifescoreType]

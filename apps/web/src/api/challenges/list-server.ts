@@ -18,6 +18,7 @@ import {
   listChallengeProgressVariables,
   getChallengeProgressQueryKey
 } from './query-options';
+import { EntityType } from '@/__generated__/API';
 
 export async function listChallenges(
   filterInput: ListChallengesFilterInput = {}
@@ -37,11 +38,11 @@ export async function listChallenges(
         nextToken
       } = await graphqlClient.models.Entity.listEntityByEntityTypeAndPublishAt(
         {
-          entityType: variables.entityType,
+          entityType: variables.entityType as EntityType,
           publishAt: variables.publishAt as any
         },
         {
-          limit: variables.limit,
+          limit: variables.limit, 
           nextToken: pageParam,
           sortDirection: variables.sortDirection,
           selectionSet: listChallengeSelectionSet

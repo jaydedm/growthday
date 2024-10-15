@@ -10,7 +10,7 @@ import { getLifescoreHistoryQueryKey } from './constants';
 
 export function getLifescoreHistory(
   graphqlClient: GraphqlClient,
-  owner: string,
+  ownerId: string,
   lifescoreType: LifescoreType,
   dayRangeFilter: number
 ): UseSuspenseQueryOptions<
@@ -20,6 +20,7 @@ export function getLifescoreHistory(
   QueryKey
 > {
   const queryKey = getLifescoreHistoryQueryKey(lifescoreType, dayRangeFilter);
+  const composedOwnerId = ownerId ? `${ownerId}::${ownerId}` : '';
 
   return {
     queryKey,
@@ -31,7 +32,7 @@ export function getLifescoreHistory(
         .toISOString();
 
       const args = {
-        owner, // List lifescore for current suer
+        owner: composedOwnerId, // List lifescore for current suer
         createdAt: { ge: fromDate } // Filter by the creation date
       };
 
@@ -51,7 +52,6 @@ export function getLifescoreHistory(
       let data: Lifescores = [];
       let nextToken: string | undefined | null;
 
-      // Fetch all data in pages until there is no nextToken (pagination)
       try {
         do {
           const res = await (getLifescores as any)(args, {
@@ -59,21 +59,30 @@ export function getLifescoreHistory(
             nextToken
           });
 
-          // Check if the response contains valid data
+          // Ensure that the response is valid and contains data
           if (res && res.data) {
-            // Append the fetched data to the existing lifescore array
-            data = [...data, ...(res.data as Lifescores)];
+            // Verify that res.data is an array before spreading
+            if (Array.isArray(res.data)) {
+              data = [...data, ...(res.data as Lifescores)]; // Spread only if it's a valid array
+            } else {
+              console.error(
+                `Unexpected data format for ${lifescoreType} lifescores:`,
+                res.data
+              );
+              break; // Exit the loop if the data format is unexpected
+            }
+
             nextToken = res.nextToken; // Update the nextToken for pagination
           } else {
             console.error(
               `Invalid response for ${lifescoreType} lifescores:`,
               res
             );
-            break;
+            break; // Exit the loop if the response doesn't contain data
           }
         } while (nextToken);
       } catch (e) {
-        console.error(`Error fetching ${lifescoreType} lifescores`);
+        console.error(`Error fetching ${lifescoreType} lifescores`, e);
       }
 
       // Post-process the lifescore data: link each lifescore to the previous one for comparisons

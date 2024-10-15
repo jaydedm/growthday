@@ -9,6 +9,7 @@ import {
   listEntitiesQueryKey,
   listEntitiesVariables
 } from './query-options';
+import { EntityType } from '@/__generated__/API';
 
 export async function listEntities(filterInput: ListEntitiesFilterInput) {
   const queryKey = listEntitiesQueryKey(filterInput);
@@ -26,7 +27,7 @@ export async function listEntities(filterInput: ListEntitiesFilterInput) {
         nextToken
       } = await graphqlClient.models.Entity.listEntityByEntityTypeAndPublishAt(
         {
-          entityType: variables.entityType,
+          entityType: variables.entityType as EntityType,
           publishAt: variables.publishAt as any
         },
         {

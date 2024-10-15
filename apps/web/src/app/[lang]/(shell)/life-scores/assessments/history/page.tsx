@@ -1,5 +1,11 @@
 'use client';
 
+import { PageLayout } from '@/components/layouts/page-layout';
+import { lifescoresStore } from '@/stores/lifescore-store';
+import { Trans } from '@lingui/macro';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import {
   Box,
   FormControl,
@@ -8,31 +14,24 @@ import {
   Select,
   SelectChangeEvent,
   Skeleton,
-  Stack,
   Typography,
   useTheme
 } from '@mui/material';
-import LifescoreHistoryGraph from './graph';
-import { Trans } from '@lingui/macro';
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import { useRouter } from 'next/navigation';
+import { useEffect, useMemo } from 'react';
+import { Virtuoso } from 'react-virtuoso';
+import { useLifescoreHistory } from '../../api/read';
+import { LifescoreGauge } from '../../components/lifescore-gauge';
+import { getLifescoresAverage } from '../../get-lifescores-average';
 import {
   Lifescore,
   dailyLifescoreLabels,
   monthlyLifescoreLabels
 } from '../constants/labels';
-import { useRouter } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
-import { useLifescoreHistory } from '../../api/read';
-import { lifescoresStore } from '@/stores/lifescore-store';
 import HistoryFilters from './filters';
-import { useLifescoreType } from './useLifescoreType';
+import LifescoreHistoryGraph from './graph';
 import { ScoreActivityCard } from './ScoreActivityCard';
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { Virtuoso } from 'react-virtuoso';
-import { getLifescoresAverage } from '../../get-lifescores-average';
-import { PageLayout } from '@/components/layouts/page-layout';
-import { LifescoreGauge } from '../../components/lifescore-gauge';
+import { useLifescoreType } from './useLifescoreType';
 
 export default function LifescoreHistoryPage() {
   const router = useRouter();
