@@ -431,6 +431,7 @@ export function ChecklistList({
       )}
       {newChecklistItems}
       <Box
+        id="checklist-list"
         sx={{
           display: 'flex',
           justifyContent: 'space-between'

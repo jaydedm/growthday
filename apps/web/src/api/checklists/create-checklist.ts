@@ -48,17 +48,6 @@ export async function createChecklist(
     items: transformedChildItems
   };
 
-  // create the checklist
-  const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.create(transformedChecklist);
-
-  if (checklistErrors?.length) {
-    throw checklistErrors;
-  }
-
-  if (!checklistData) {
-    return null;
-  }
-
   // store mutation responses in an array
   const checklistItemMutationResponses: ChecklistItem[] = [];
 
@@ -67,7 +56,7 @@ export async function createChecklist(
     const newChecklistItem = {
       id: checklistItem.id,
       date: checklistItem.date,
-      owner: checklistItem.owner,
+      owner: input.owner,
       title: checklistItem.title,
       frequency: checklistItem.frequency,
       weekday: checklistItem.weekday,
@@ -104,6 +93,17 @@ export async function createChecklist(
     } else {
       checklistItemMutationResponses.push(data as ChecklistItem);
     }
+  }
+
+  // create the checklist
+  const { data: checklistData, errors: checklistErrors } = await graphqlClient.models.Checklist.create(transformedChecklist);
+
+  if (checklistErrors?.length) {
+    throw checklistErrors;
+  }
+
+  if (!checklistData) {
+    return null;
   }
 
   // transform mutation results back to populated checklist items
