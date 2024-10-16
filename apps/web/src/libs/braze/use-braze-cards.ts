@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo } from 'react';
-import { useBrazeSdk } from './use-braze-sdk';
+import { useBrazeSdk, BrazeType } from './use-braze-sdk';
 
 /**
  * Props for the useBrazeCards hook.
@@ -52,7 +52,10 @@ export function useBrazeCards({ type }: UseBrazeCardsProps = {}) {
     if (braze) {
       const subscriberId = braze.subscribeToContentCardsUpdates(
         (updatedContent) => {
-          queryClient.setQueryData(queryKey, updatedContent.cards);
+          queryClient.setQueryData<BrazeType.ContentCards>(
+            queryKey,
+            updatedContent
+          );
         }
       );
       return () => {
