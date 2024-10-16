@@ -89,6 +89,7 @@
   },
   "checklist-item": {
     "celebration-dialog-description": "Você fez um grande progresso hoje!",
+    "celebration-dialog-image-alt": "comemoração",
     "celebration-dialog-title": "Ótimo trabalho!",
     "checklist-options": "Opções da lista de verificação",
     "completed": "Item da lista de verificação concluído",
@@ -193,12 +194,15 @@
   "dashboard": {
     "checklistCommentsTitle": "Comentários da lista de verificação",
     "checklistTitle": "Lista de verificação de hoje",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
     "continueWatchingTab": "Continue assistindo",
     "dashboard-streak-title": "Sua sequência diária de crescimento",
     "journalTitle": "Preencha o aviso de mentalidade de hoje",
     "lifescoreSubheader": "Marque seu dia e capture gratidão",
     "lifescoreTitle": "Reflexão noturna",
+    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
     "recommendedTab": "Recomendado para você",
+    "show-more-comments": "Mostrar mais comentários",
     "streak-celebration-continue": "Continuar",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Moeda de crescimento} other {+# Moedas de crescimento}}",
     "streak-celebration-subtitle": "Continue criando o ímpeto",
@@ -209,10 +213,7 @@
       "highestStreak": "Maior sequência deste mês",
       "title": "Sequências e tabela de classificação"
     },
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
-    "tabNotes": "Notas",
-    "show-more-comments": "Mostrar mais comentários"
+    "tabNotes": "Notas"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{0}</0>",

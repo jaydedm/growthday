@@ -89,6 +89,7 @@
   },
   "checklist-item": {
     "celebration-dialog-description": "¡Has hecho un gran progreso hoy!",
+    "celebration-dialog-image-alt": "celebración",
     "celebration-dialog-title": "¡Buen trabajo!",
     "checklist-options": "Opciones de la lista de verificación",
     "completed": "Elemento de la lista de verificación completado",
@@ -193,12 +194,15 @@
   "dashboard": {
     "checklistCommentsTitle": "Comentarios de Lista de verificación",
     "checklistTitle": "Lista de verificación de hoy",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
     "continueWatchingTab": "Seguir viendo",
     "dashboard-streak-title": "Tu racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
     "lifescoreSubheader": "Puntúa tu día y captura la gratitud",
     "lifescoreTitle": "Reflexión nocturna",
+    "likeCount": "{LIKES_COUNT, plural, one {# Me gusta} other {# Me gusta}}",
     "recommendedTab": "Recomendado para ti",
+    "show-more-comments": "Mostrar más comentarios",
     "streak-celebration-continue": "Continuar",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Moneda de crecimiento} other {+# Monedas de crecimiento}}",
     "streak-celebration-subtitle": "Siga aumentando el impulso",
@@ -209,10 +213,7 @@
       "highestStreak": "La racha más alta de este mes",
       "title": "Rachas y clasificación"
     },
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# Me gusta} other {# Me gusta}}",
-    "tabNotes": "Notas",
-    "show-more-comments": "Mostrar más comentarios"
+    "tabNotes": "Notas"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{0}</0>",

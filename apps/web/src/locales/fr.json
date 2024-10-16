@@ -89,6 +89,7 @@
   },
   "checklist-item": {
     "celebration-dialog-description": "Tu as fait de grands progrès aujourd'hui!",
+    "celebration-dialog-image-alt": "fête",
     "celebration-dialog-title": "Excellent travail!",
     "checklist-options": "Options de liste de contrôle",
     "completed": "Élément de la check-list terminé",
@@ -193,12 +194,15 @@
   "dashboard": {
     "checklistCommentsTitle": "Commentaires sur la liste de contrôle",
     "checklistTitle": "Liste de contrôle du jour",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
     "continueWatchingTab": "Continuer à regarder",
     "dashboard-streak-title": "Votre cycle de croissance quotidien",
     "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
     "lifescoreSubheader": "Marquez votre journée et capturez votre gratitude",
     "lifescoreTitle": "Réflexion en soirée",
+    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
     "recommendedTab": "Recommandé pour vous",
+    "show-more-comments": "Afficher plus de commentaires",
     "streak-celebration-continue": "Continuer",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
     "streak-celebration-subtitle": "Continuez sur cette lancée",
@@ -209,10 +213,7 @@
       "highestStreak": "Série la plus élevée du mois",
       "title": "Séries et classement"
     },
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
-    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "tabNotes": "Remarques",
-    "show-more-comments": "Afficher plus de commentaires"
+    "tabNotes": "Remarques"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
