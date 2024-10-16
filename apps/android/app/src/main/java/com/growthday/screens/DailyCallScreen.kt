@@ -45,6 +45,7 @@ import co.daily.model.Participant
 import co.daily.model.RemoteInputsEnabledUpdate
 import co.daily.model.RemoteParticipantUpdate
 import co.daily.settings.InputSettings
+import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
@@ -66,6 +67,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
+import com.growthday.views.MediaNote
 import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.DailyParticipantList
 import com.growthday.views.daily.DailyParticipantsIcon
@@ -87,8 +89,10 @@ fun DailyCallScreen(
     val authNavController = LocalAuthNavController.current
     var showParticipants by remember { mutableStateOf<List<ParticipantDetails>?>(null) }
     var showMoreOptions by remember { mutableStateOf(false) }
+    var showNotes by remember { mutableStateOf(false) }
     val participantsSheetState = rememberModalBottomSheetState()
     val moreOptionsSheetState = rememberModalBottomSheetState()
+    val notesSheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
@@ -155,9 +159,15 @@ fun DailyCallScreen(
                     micEnabled = it.participantsState.currentParticipant.micEnabled,
                     camEnabled = it.participantsState.currentParticipant.camEnabled,
                     shouldShowMoreOptions = true,
+                    shouldShowNotes = true,
                     toggleMic = viewModel::toggleMic,
                     toggleCam = viewModel::toggleCam,
-                    showMoreOptions = { showMoreOptions = true }
+                    showMoreOptions = {
+                        showMoreOptions = true
+                    },
+                    showNotes = {
+                        showNotes = true
+                    }
                 )
             }
         }
@@ -327,6 +337,31 @@ fun DailyCallScreen(
             )
         }
     }
+
+    if (showNotes) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    notesSheetState.hide()
+                    showNotes = false
+                }
+            },
+            sheetState = notesSheetState
+        ) {
+            NotesBottomSheet(slugId = slugId)
+        }
+    }
+}
+
+@Composable
+private fun NotesBottomSheet(slugId: String) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        MediaNote(slugId, NoteParentType.MEETUP, null)
+    }
 }
 
 @Composable
@@ -334,7 +369,7 @@ private fun MoreOptionsBottomSheet(
     title: String,
     shareUrl: String,
     agenda: String,
-    onCancelRSVP: () -> Unit
+    onCancelRSVP: () -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -399,7 +434,7 @@ private fun DailyCallContent(
     updateLocalParticipant: (Participant) -> Unit,
     updateLocalParticipantSettings: (InputSettings) -> Unit,
     showParticipants: (List<ParticipantDetails>) -> Unit,
-    closeCall: () -> Unit
+    closeCall: () -> Unit,
 ) {
     val context = LocalContext.current
     val permissionsState = rememberMultiplePermissionsState(

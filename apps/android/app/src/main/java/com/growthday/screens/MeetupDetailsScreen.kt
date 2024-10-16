@@ -29,15 +29,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
 import com.growthday.models.MeetupDetailsViewModel
 import com.growthday.models.SnackbarManager
+import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.views.MediaNote
+import com.growthday.views.meetup.AttendingMeetupSheet
+import com.growthday.views.meetup.CommunityGuidelinesSheet
 import com.growthday.views.meetup.MeetupDetailsBottomBar
 import com.growthday.views.meetup.MeetupDetailsTopBar
 import com.growthday.views.meetup.MeetupOptionsSheet
@@ -53,9 +57,13 @@ fun MeetupDetailsScreen(
     val state by viewModel.state.collectAsState()
     val meetupState by viewModel.meetupActionState.collectAsState()
     var showNotes by remember { mutableStateOf(false) }
+    var showGuidelines by remember { mutableStateOf(false) }
+    var showAttending by remember { mutableStateOf(false) }
     var showMeetupOptions by remember { mutableStateOf(false) }
     val notesSheetState = rememberModalBottomSheetState()
     val meetupOptionState = rememberModalBottomSheetState()
+    val guidelinesState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val attendingState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -76,7 +84,7 @@ fun MeetupDetailsScreen(
                 containerColor = MaterialTheme.colorScheme.onPrimary,
                 topBar = {
                     MeetupDetailsTopBar(
-                        cover = data.meetupCover,
+                        data = data,
                         navigateBack = authNavController::popBackStack,
                         showMeetupOptions = {
                             showMeetupOptions = true
@@ -98,10 +106,19 @@ fun MeetupDetailsScreen(
                         context = context,
                         scope = scope,
                         notesSheetState = notesSheetState,
+                        guidelinesSheetState = guidelinesState,
+                        attendingState = attendingState,
                         data = data,
                         slugId = slugId,
                         onShowNotes = {
                             showNotes = true
+                        },
+                        onShowGuidelines = {
+                            showGuidelines = true
+                        },
+                        onShowAttending = {
+                            showAttending = true
+                            viewModel.onMeetupAction(MeetupAction.RSVP, slugId)
                         },
                         onMeetupAction = viewModel::onMeetupAction,
                         navigateToCameraPreview = {
@@ -195,6 +212,97 @@ fun MeetupDetailsScreen(
             )
         }
     }
+
+    if (showGuidelines) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    guidelinesState.hide()
+                    showGuidelines = false
+                }
+            },
+            sheetState = guidelinesState
+        ) {
+            CommunityGuidelinesBottomSheet {
+                viewModel.onMeetupAction(MeetupAction.RSVP, slugId)
+                scope.launch {
+                    guidelinesState.hide()
+                    showGuidelines = false
+
+                    attendingState.show()
+                    showAttending = true
+                }
+            }
+        }
+    }
+
+    if (showAttending) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    attendingState.hide()
+                    showAttending = false
+                }
+            },
+            sheetState = attendingState
+        ) {
+            val data = state as? MeetupDetailsState.Data
+            data?.let {
+                AttendingMeetupBottomSheet(
+                    meetupTitle = data.meetupTitle.orEmpty(),
+                    meetupStartTime = data.meetupStartTime,
+                    meetupDuration = data.meetupDuration,
+                    meetupAgenda = data.meetupAgenda,
+                    meetupShareUrl = data.meetupShareUrl,
+                    onClose = {
+                        scope.launch {
+                            attendingState.hide()
+                            showAttending = false
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AttendingMeetupBottomSheet(
+    meetupTitle: String,
+    meetupStartTime: Temporal.DateTime?,
+    meetupDuration: Double?,
+    meetupAgenda: String,
+    meetupShareUrl: String?,
+    onClose: () -> Unit,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        AttendingMeetupSheet(
+            meetupTitle = meetupTitle,
+            meetupStartTime = meetupStartTime,
+            meetupDuration = meetupDuration,
+            meetupAgenda = meetupAgenda,
+            meetupShareUrl = meetupShareUrl,
+            onClose = onClose
+        )
+    }
+}
+
+@Composable
+private fun CommunityGuidelinesBottomSheet(onRSVP: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        CommunityGuidelinesSheet(
+            isFromRsvp = true,
+            onRSVP = onRSVP
+        )
+    }
 }
 
 @Composable
@@ -203,14 +311,14 @@ private fun NotesBottomSheet(slugId: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        MediaNote(slugId, NoteParentType.MEETUP)
+        MediaNote(slugId, NoteParentType.MEETUP, null)
     }
 }
 
 @Composable
 private fun MeetupOptionsBottomSheet(
     hasRSVP: Boolean = false,
-    onCancelRSVP: () -> Unit
+    onCancelRSVP: () -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

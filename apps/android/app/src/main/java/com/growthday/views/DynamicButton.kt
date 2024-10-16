@@ -19,11 +19,13 @@ fun DynamicButton(
     text: String,
     isOutlined: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    isEnabled: Boolean = true,
+    modifier: Modifier = Modifier,
 ) {
     if (isOutlined) {
         OutlinedButton(
             onClick = onClick,
+            enabled = isEnabled,
             modifier = modifier
                 .width(180.dp)
                 .padding(vertical = 4.dp)
@@ -38,6 +40,7 @@ fun DynamicButton(
     } else {
         Button(
             onClick = onClick,
+            enabled = isEnabled,
             modifier = modifier
                 .width(180.dp)
                 .padding(vertical = 4.dp)

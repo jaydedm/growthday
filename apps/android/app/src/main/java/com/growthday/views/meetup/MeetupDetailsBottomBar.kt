@@ -22,6 +22,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,14 +51,19 @@ fun MeetupDetailsBottomBar(
     context: Context,
     scope: CoroutineScope,
     notesSheetState: SheetState,
+    guidelinesSheetState: SheetState,
+    attendingState: SheetState,
     data: MeetupDetailsState.Data,
     slugId: String,
     onShowNotes: () -> Unit,
+    onShowGuidelines: () -> Unit,
+    onShowAttending: () -> Unit,
     onMeetupAction: (MeetupAction, String) -> Unit,
     navigateToCameraPreview: () -> Unit,
 ) {
+    val sharedPreferences = context.getSharedPreferences("app_preferences", Context.MODE_PRIVATE)
     Column {
-        if (data.meetupLiveState != MeetupLiveState.LIVE) {
+        if (data.meetupLiveState == MeetupLiveState.UPCOMING) {
             data.meetupStartTime.hasStartsInMessage(context)?.let {
                 Row(
                     horizontalArrangement = Arrangement.Center,
@@ -109,7 +118,7 @@ fun MeetupDetailsBottomBar(
                     }
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.width(24.dp))
 
                 val action = when (data.meetupLiveState) {
                     MeetupLiveState.LIVE -> MeetupAction.JOIN
@@ -137,10 +146,25 @@ fun MeetupDetailsBottomBar(
                         text = it,
                         isOutlined = isPreview,
                         onClick = {
-                            if (isPreview) {
-                                navigateToCameraPreview()
-                            } else {
-                                onMeetupAction(action, slugId)
+                            when {
+                                isPreview -> {
+                                    navigateToCameraPreview()
+                                }
+                                action == MeetupAction.RSVP -> {
+                                    scope.launch {
+                                        if (!sharedPreferences.getBoolean("hasShownGuidelines", false)) {
+                                            onShowGuidelines()
+                                            guidelinesSheetState.show()
+                                            sharedPreferences.edit().putBoolean("hasShownGuidelines", true).apply()
+                                        } else {
+                                            onShowAttending()
+                                            attendingState.show()
+                                        }
+                                    }
+                                }
+                                else -> {
+                                    onMeetupAction(action, slugId)
+                                }
                             }
                         }
                     )

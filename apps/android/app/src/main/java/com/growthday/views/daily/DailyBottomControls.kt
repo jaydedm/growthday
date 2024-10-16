@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VideocamOff
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -31,9 +32,11 @@ fun DailyBottomControls(
     micEnabled: Boolean,
     camEnabled: Boolean,
     shouldShowMoreOptions: Boolean = false,
+    shouldShowNotes: Boolean = false,
     toggleMic: () -> Unit,
     toggleCam: () -> Unit,
     showMoreOptions: () -> Unit,
+    showNotes: () -> Unit,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -82,6 +85,26 @@ fun DailyBottomControls(
                 modifier = Modifier.size(28.dp),
                 tint = MaterialTheme.colorScheme.surfaceDim
             )
+        }
+
+        if (shouldShowNotes) {
+            Spacer(modifier = Modifier.width(24.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .clickable(onClick = showNotes),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Edit,
+                    contentDescription = "notes button",
+                    modifier = Modifier.size(28.dp),
+                    tint = MaterialTheme.colorScheme.surfaceDim
+                )
+            }
         }
 
         if (shouldShowMoreOptions) {

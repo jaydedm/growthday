@@ -95,7 +95,8 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                     }
                     MediaNote(
                         parentId = id.orEmpty(),
-                        parentType = NoteParentType.ENTITY
+                        parentType = NoteParentType.ENTITY,
+                        entityType = meta.entityType
                     )
                 }
             }

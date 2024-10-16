@@ -43,6 +43,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
 import com.growthday.models.ChallengeViewModel
@@ -274,7 +275,7 @@ private fun NotesBottomSheet(challengeId: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        MediaNote(challengeId, NoteParentType.ENTITY)
+        MediaNote(challengeId, NoteParentType.ENTITY, EntityType.CHALLENGE)
     }
 }
 

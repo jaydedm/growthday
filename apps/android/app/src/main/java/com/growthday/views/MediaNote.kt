@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
 import com.growthday.models.NoteViewModel
@@ -33,6 +34,7 @@ import com.growthday.utils.useDebounce
 fun MediaNote(
     parentId: String,
     parentType: NoteParentType,
+    entityType: EntityType?,
 ) {
     // Create a new instance of NoteViewModel when the entityId changes
     val viewModel: NoteViewModel = viewModel(key = parentId) { NoteViewModel() }
@@ -48,7 +50,7 @@ fun MediaNote(
 
     // Debounce the note content changes to avoid frequent save operations
     val debouncedNoteContent = noteContent.useDebounce(1000L) {
-        viewModel.saveNote(parentId, parentType)
+        viewModel.saveNote(parentId, parentType, entityType)
     }
     val secondaryColor = remember { Color.Gray.copy(alpha = 0.3f) }
 

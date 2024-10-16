@@ -1,14 +1,9 @@
 package com.growthday.services.api.requests
 
-import com.amplifyframework.api.aws.AppSyncGraphQLRequest
-import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.amplifyframework.api.graphql.model.ModelMutation
-import com.amplifyframework.datastore.generated.model.EndMeetupResponse
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.Meetup
-import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
 import com.google.gson.reflect.TypeToken
 import com.growthday.services.api.GrowthDayAPI
@@ -32,6 +27,7 @@ suspend fun searchMeetups(): List<Meetup> {
                 roomUrl
                 slugId
                 socialProof {
+                    parentId
                     rsvpCount
                 }
                 startTime
@@ -94,28 +90,31 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
-suspend fun endMeetup(slugId: String): EndMeetupResponse? {
+suspend fun endMeetup(slugId: String): Meetup? {
     val document = """
-            mutation EndMeetup(${'$'}slugId: String!) {
-                endMeetup(slugId: ${'$'}slugId) {
+            mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
+                updateMeetup(input: ${'$'}input) {
                     liveState
                 }
             }
         """.trimIndent()
 
-    val responseType = object : TypeToken<EndResponse>() {}.type
-    val request = SimpleGraphQLRequest<EndResponse>(
+    val input = mapOf(
+        "slugId" to slugId,
+        "liveState" to "ENDED"
+    )
+    val request = SimpleGraphQLRequest<MeetupLiveStateResponse>(
         document,
-        mapOf("slugId" to slugId),
-        responseType,
+        mapOf("input" to input),
+        object : TypeToken<MeetupLiveStateResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.endMeetup
+    return GrowthDayAPI.mutate(request)?.updateMeetup
 }
 
-data class EndResponse(
-    val endMeetup: EndMeetupResponse,
+data class MeetupLiveStateResponse(
+    val updateMeetup: Meetup,
 )
 
 data class StartResponse(
@@ -149,6 +148,11 @@ suspend fun getMeetup(slugId: String): Meetup? {
                 thumbnail {
                     url
                 }
+                socialProof {
+
+                    parentId
+                    rsvpCount
+                }
            }
         }
     """.trimIndent()
@@ -167,24 +171,6 @@ suspend fun getMeetup(slugId: String): Meetup? {
 data class GetMeetupResponse(
     val getMeetup: Meetup,
 )
-
-suspend fun createMeetupSocialProof(parentId: String): SocialProof? {
-    val newSocialProof = SocialProof.builder()
-        .parentId(parentId)
-        .version(0)
-        .likesCount(0)
-        .commentsCount(0)
-        .sharesCount(0)
-        .rsvpCount(0)
-        .build()
-
-    val request = (ModelMutation.create(newSocialProof) as AppSyncGraphQLRequest)
-        .newBuilder()
-        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-        .build<SocialProof>()
-
-    return GrowthDayAPI.mutate(request)
-}
 
 fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
     val document = """

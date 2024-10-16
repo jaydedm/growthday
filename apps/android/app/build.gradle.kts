@@ -145,6 +145,7 @@ dependencies {
   implementation("com.datadoghq:dd-sdk-android-ndk:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-logs:2.14.0")
   implementation("androidx.compose.material:material-icons-extended:1.7.3")
+  implementation("androidx.compose.material:material:1.7.3")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")

@@ -39,34 +39,103 @@ import com.growthday.views.InitialsView
 import dev.chrisbanes.snapper.ExperimentalSnapperApi
 import dev.chrisbanes.snapper.rememberSnapperFlingBehavior
 
-@OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun DailyParticipantList(
     allParticipants: List<ParticipantDetails>,
 ) {
-    val chunks = allParticipants.chunked(8)
-    val listState = rememberLazyListState()
-
+    val sharingParticipant = allParticipants.firstOrNull { it.isSharingEnabled }
+    val otherParticipants = allParticipants.filter { !it.isSharingEnabled }
     Box(
         modifier = Modifier.fillMaxSize(),
     ) {
-        LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            state = listState,
-            flingBehavior = rememberSnapperFlingBehavior(listState)
+        sharingParticipant?.let {
+            ScreenSharingLayout(
+                sharingParticipant = it,
+                otherParticipants = otherParticipants.take(4)
+            )
+        } ?: run {
+            DefaultParticipantLayout(allParticipants = allParticipants)
+        }
+    }
+}
+
+@Composable
+fun ScreenSharingLayout(
+    sharingParticipant: ParticipantDetails,
+    otherParticipants: List<ParticipantDetails>,
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxSize()
+    ) {
+        ParticipantScreenItem(
+            participant = sharingParticipant,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(getParticipantItemHeight(2))
+        )
+
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            items(chunks) { participants ->
-                Box(modifier = Modifier.fillParentMaxSize()) {
-                    when (participants.size) {
-                        1 -> SingleParticipantView(participant = participants)
-                        2 -> TwoParticipantsView(participants = participants)
-                        3 -> GridParticipantsView(participants = participants, limit = 2)
-                        4 -> GridParticipantsView(participants = participants, limit = 2)
-                        5 -> GridParticipantsView(participants = participants, limit = 3)
-                        6 -> GridParticipantsView(participants = participants, limit = 3)
-                        7 -> GridParticipantsView(participants = participants, limit = 4)
-                        8 -> GridParticipantsView(participants = participants, limit = 4)
+            GridParticipantsView(
+                participants = otherParticipants,
+                limit = if (otherParticipants.size > 2) 2 else 1
+            )
+        }
+    }
+}
+
+@Composable
+fun ParticipantScreenItem(participant: ParticipantDetails, modifier: Modifier = Modifier) {
+    Box(modifier = modifier) {
+        if (participant.screenTrack != null) {
+            AndroidView(
+                factory = { context ->
+                    VideoView(context).apply {
+                        track = participant.screenTrack
                     }
+                },
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clip(RoundedCornerShape(16.dp))
+            ) {
+                Text(
+                    text = "Screen not available",
+                    modifier = Modifier.align(Alignment.Center),
+                    color = Color.White
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalSnapperApi::class)
+@Composable
+fun DefaultParticipantLayout(allParticipants: List<ParticipantDetails>) {
+    val chunks = allParticipants.chunked(8)
+    val listState = rememberLazyListState()
+
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        state = listState,
+        flingBehavior = rememberSnapperFlingBehavior(listState)
+    ) {
+        items(chunks) { participants ->
+            Box(modifier = Modifier.fillParentMaxSize()) {
+                when (participants.size) {
+                    1 -> SingleParticipantView(participant = participants)
+                    2 -> TwoParticipantsView(participants = participants)
+                    3, 4 -> GridParticipantsView(participants = participants, limit = 2)
+                    5, 6 -> GridParticipantsView(participants = participants, limit = 3)
+                    7, 8 -> GridParticipantsView(participants = participants, limit = 4)
                 }
             }
         }

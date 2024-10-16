@@ -392,4 +392,13 @@
   <string name="participants_total">Participantes (%1$s)</string>
   <string name="you">(Tú)</string>
   <string name="mute">Silenciar</string>
+  <string name="guidelines_agree_text">He leído y estoy de acuerdo con las directrices de la comunidad</string>
+  <string name="agree_and_rsvp">Aceptar y Confirmar Asistencia</string>
+  <string name="you_are_attending">Estás asistiendo</string>
+  <string name="add_to_calendar">Agregar al calendario</string>
+  <string name="invite_more_friends">Invitar a más amigos</string>
+  <string name="host">Anfitrión</string>
+  <string name="meetup_has_ended">El Meetup ha terminado</string>
+  <string name="today_pst">Hoy • %1$s - %2$s PST</string>
+  <string name="live">En Vivo</string>
 </resources>

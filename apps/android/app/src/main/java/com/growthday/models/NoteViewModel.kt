@@ -7,6 +7,7 @@ import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.services.api.GrowthDayAPI
@@ -33,9 +34,9 @@ class NoteViewModel : ViewModel() {
     val isSaving: StateFlow<Boolean> = _isSaving
 
     // Function to load note content based on entityId
-    fun loadNoteContent(entityId: String) {
+    fun loadNoteContent(parentId: String) {
         viewModelScope.launch {
-            listNoteByEntityIDAndEntityPosition(entityId)?.let {
+            listNoteByEntityIDAndEntityPosition(parentId)?.let {
                 if (it.isNotEmpty()) {
                     _note.value = it.first()
                     _noteContent.value = it.first().content
@@ -51,7 +52,7 @@ class NoteViewModel : ViewModel() {
     }
 
     // Function to save note, either update or create based on existing note
-    fun saveNote(entityId: String, entityType: NoteParentType) {
+    fun saveNote(parentId: String, parentType: NoteParentType, entityType: EntityType?) {
         viewModelScope.launch {
             val trimmedContent = _noteContent.value.trim()
             val oldContent = _note.value?.content?.trim()
@@ -66,7 +67,8 @@ class NoteViewModel : ViewModel() {
                 if (trimmedContent.isNotEmpty()) {
                     createNewNote(
                         trimmedContent,
-                        entityId,
+                        parentId,
+                        parentType,
                         entityType
                     )
                 }
@@ -79,17 +81,21 @@ class NoteViewModel : ViewModel() {
         noteContent: String,
         parentId: String,
         parentType: NoteParentType,
+        entityType: EntityType?,
     ) {
         _isSaving.value = true
-        val newNote = Note.Builder().build().copyOfBuilder()
-            .parentType(parentType)
+
+        val newNote = Note.Builder()
             .content(noteContent.trim())
             .pinned(false)
-            .parentId(parentId)
+            .entityId(parentId)
             .createdAt(
                 Temporal.DateTime(Instant.now().toString())
             )
             .entityPosition(1)
+            .parentType(parentType)
+            .parentId(parentId)
+            .entityType(entityType)
             .build()
 
         val createdNote = GrowthDayAPI.mutate(ModelMutation.create(newNote))

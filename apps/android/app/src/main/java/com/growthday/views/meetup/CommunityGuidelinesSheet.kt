@@ -1,46 +1,130 @@
 package com.growthday.views.meetup
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.growthday.R
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.utils.HtmlTextComponent
+import com.growthday.views.DynamicButton
 
 @Composable
-fun CommunityGuidelinesSheet() {
+fun CommunityGuidelinesSheet(isFromRsvp: Boolean, onRSVP: () -> Unit) {
+    if (isFromRsvp) {
+        Scaffold(
+            bottomBar = {
+                CommunityGuidelinesBottomBar { onRSVP() }
+            }
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight(fraction = 0.95f)
+                    .fillMaxWidth()
+                    .padding(
+                        top = it.calculateTopPadding(),
+                        bottom = 16.dp,
+                        start = 24.dp,
+                        end = 24.dp
+                    )
+                    .verticalScroll(rememberScrollState())
+            ) {
+                CommunityGuidelinesContent()
+            }
+        }
+    } else {
+        Box(
+            modifier = Modifier
+                .fillMaxHeight(fraction = 0.95f)
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
+            CommunityGuidelinesContent()
+        }
+    }
+}
+
+@Composable
+private fun CommunityGuidelinesBottomBar(onRSVP: () -> Unit) {
+    var isChecked by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
-            .fillMaxHeight(fraction = 0.95f)
             .fillMaxWidth()
-            .padding(horizontal = 24.dp)
-            .verticalScroll(rememberScrollState())
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(bottom = 48.dp)
     ) {
-        Column {
-            Image(
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp, horizontal = 24.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .size(width = 128.dp, height = 24.dp),
-                painter = painterResource(id = R.drawable.logo_growthday),
-                contentDescription = stringResource(R.string.logo_content_description),
+            ) {
+                Checkbox(
+                    checked = isChecked,
+                    onCheckedChange = { isChecked = it }
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.guidelines_agree_text),
+                    style = typography(textVariant = TextVariant.Body),
+                )
+            }
+
+            DynamicButton(
+                text = stringResource(R.string.agree_and_rsvp),
+                isOutlined = false,
+                isEnabled = isChecked,
+                onClick = { onRSVP() },
+                modifier = Modifier.fillMaxWidth()
             )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            HtmlTextComponent(html = meetupGuidelinesContent)
         }
+    }
+}
+
+@Composable
+private fun CommunityGuidelinesContent() {
+    Column {
+        Image(
+            modifier = Modifier
+                .fillMaxWidth()
+                .size(width = 128.dp, height = 24.dp),
+            painter = painterResource(id = R.drawable.logo_growthday),
+            contentDescription = stringResource(R.string.logo_content_description),
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        HtmlTextComponent(html = meetupGuidelinesContent)
     }
 }
 

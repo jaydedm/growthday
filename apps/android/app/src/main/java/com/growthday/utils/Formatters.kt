@@ -1,6 +1,8 @@
 package com.growthday.utils
 
+import android.content.Context
 import com.amplifyframework.core.model.temporal.Temporal
+import com.growthday.R
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -9,7 +11,6 @@ import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
@@ -73,31 +74,28 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatMeetupTime(startTime: Temporal.DateTime?, durationMinutes: Double?): String {
+    fun formatMeetupTime(context: Context, startTime: Temporal.DateTime?, durationMinutes: Double?): String {
         if (startTime != null && durationMinutes != null) {
             val startDateTime = ZonedDateTime.parse(startTime.format())
             val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
 
-            val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
-            val endFormatted = endDateTime.format(DateTimeFormatter.ofPattern("h:mm a", Locale.US))
-            val startText = startDateTime.format(dateFormatter)
-                .replace("AM", "am")
-                .replace("PM", "pm")
-            val endText = endFormatted
-                .replace("AM", "am")
-                .replace("PM", "pm")
+            val today = ZonedDateTime.now().toLocalDate()
+            val eventDay = startDateTime.toLocalDate()
 
-            return "$startText - $endText PST"
+            val timeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
+
+            return if (today.isEqual(eventDay)) {
+                val startText = startDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
+                val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
+                context.getString(R.string.today_pst, startText, endText)
+            } else {
+                val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
+                val startText = startDateTime.format(dateFormatter).replace("AM", "am").replace("PM", "pm")
+                val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
+                "$startText - $endText PST"
+            }
         } else {
             return ""
         }
-    }
-
-    fun Date?.toYearMonthDay(): String {
-        return this?.let {
-            val offsetDateTime = it.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
-            val formatter = DateTimeFormatter.ofPattern("d MMM yyyy")
-            offsetDateTime.format(formatter)
-        }.orEmpty()
     }
 }

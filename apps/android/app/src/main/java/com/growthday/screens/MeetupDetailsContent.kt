@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -26,12 +27,15 @@ import com.growthday.views.ProfileImageComponent
 
 @Composable
 fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
         MeetupTitleSection(data.meetupTitle)
 
-        MeetupTimeSection(formatMeetupTime(data.meetupStartTime, data.meetupDuration))
+        MeetupTimeSection(
+            formatMeetupTime(context, data.meetupStartTime, data.meetupDuration)
+        )
 
         HorizontalDivider(
             thickness = 1.dp,

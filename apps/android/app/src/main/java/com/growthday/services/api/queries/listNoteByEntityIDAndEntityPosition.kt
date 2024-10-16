@@ -6,11 +6,11 @@ import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
 
 
-suspend fun listNoteByEntityIDAndEntityPosition(entityId: String): List<Note>? {
+suspend fun listNoteByEntityIDAndEntityPosition(parentId: String): List<Note>? {
     val req = GrowthDayAPI.buildBaseCustomListRequest<Note>().newBuilder()
-        .operation(CustomQueryOperation.LIST_NOTE_BY_ENTITY_ID_AND_ENTITY_POSITION)
+        .operation(CustomQueryOperation.LIST_NOTE_BY_PARENT_ID_AND_ENTITY_POSITION)
         .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-        .variable("entityId", "ID!", entityId)
+        .variable("parentId", "ID!", parentId)
         .build<PaginatedResult<Note>>()
 
     return GrowthDayAPI.query(req)?.items?.toList()

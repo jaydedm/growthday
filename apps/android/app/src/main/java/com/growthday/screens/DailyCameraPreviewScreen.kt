@@ -91,7 +91,8 @@ fun DailyCameraPreviewScreen(displayName: String?) {
                 toggleMic = {
                     isMicEnabled = !isMicEnabled
                 },
-                showMoreOptions = {}
+                showMoreOptions = {},
+                showNotes = {}
             )
         }
     ) { paddingValues ->

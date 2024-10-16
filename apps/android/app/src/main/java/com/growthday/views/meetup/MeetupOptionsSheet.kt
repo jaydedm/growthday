@@ -264,7 +264,7 @@ private fun CommunityGuidelinesBottomSheet() {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        CommunityGuidelinesSheet()
+        CommunityGuidelinesSheet(isFromRsvp = false, {})
     }
 }
 

@@ -3,14 +3,9 @@ package com.growthday.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -31,24 +26,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
-import com.growthday.models.getDateColor
-import com.growthday.models.getDisplayName
-import com.growthday.models.getProfileImage
-import com.growthday.models.rsvpCount
+import com.growthday.models.MeetupDetails
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Formatters.formatMeetupTime
-import com.growthday.views.CoverComponent
-import com.growthday.views.ProfileImageComponent
+import com.growthday.views.meetup.MeetupItem
 
 @Composable
 fun MeetupTabScreen(
-    exploreMeetupList: List<Meetup>,
-    goingMeetupList: List<Meetup>,
-    hostingMeetupList: List<Meetup>,
+    exploreMeetupList: List<MeetupDetails>,
+    goingMeetupList: List<MeetupDetails>,
+    hostingMeetupList: List<MeetupDetails>,
     scrollState: LazyListState,
     topBarVisible: Boolean,
     navigateToMeetupDetail: (String) -> Unit,
+    onCreateRSVP: (Meetup) -> Unit,
 ) {
     val meetupTabs = listOf(
         stringResource(R.string.explore),
@@ -96,7 +87,12 @@ fun MeetupTabScreen(
             items(listItems) { item ->
                 MeetupItem(
                     item = item,
-                    navigateToMeetupDetails = navigateToMeetupDetail
+                    navigateToMeetupDetails = navigateToMeetupDetail,
+                    onCreateRSVP = onCreateRSVP
+                )
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = MaterialTheme.colorScheme.surface
                 )
             }
         }
@@ -138,70 +134,4 @@ private fun EmptyScreenState() {
     ) {
         Text("No items available")
     }
-}
-
-@Composable
-private fun MeetupItem(
-    item: Meetup,
-    navigateToMeetupDetails: (String) -> Unit,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .padding(16.dp)
-            .fillMaxWidth()
-            .clickable { navigateToMeetupDetails(item.slugId) }
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = formatMeetupTime(item.startTime, item.duration),
-                style = typography(textVariant = TextVariant.Caption),
-                color = item.getDateColor() ?: MaterialTheme.colorScheme.onBackground
-            )
-
-            Text(
-                text = item.title.orEmpty(),
-                style = typography(textVariant = TextVariant.Heading4),
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    ProfileImageComponent(
-                        profilePath = item.getProfileImage(),
-                        dimension = 24
-                    )
-                    Text(
-                        text = item.getDisplayName().orEmpty(),
-                        style = typography(textVariant = TextVariant.Caption),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = stringResource(R.string.rsvp_going, item.rsvpCount() ?: 0),
-                    style = typography(textVariant = TextVariant.Caption),
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.width(16.dp))
-
-        CoverComponent(
-            url = item.thumbnail?.url.orEmpty(),
-            isS3Path = false,
-            size = 104.dp,
-            isFullSize = false,
-            hasRadius = true
-        )
-    }
-    HorizontalDivider(
-        thickness = 1.dp,
-        color = MaterialTheme.colorScheme.surface
-    )
 }
