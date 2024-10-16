@@ -89,7 +89,6 @@
   },
   "checklist-item": {
     "celebration-dialog-description": "You made great progress today!",
-    "celebration-dialog-image-alt": "celebration",
     "celebration-dialog-title": "Great Job!",
     "checklist-options": "Checklist Options",
     "completed": "Checklist item completed",
@@ -192,17 +191,18 @@
     "emptyStateTitle": "No courses found"
   },
   "dashboard": {
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
+    "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
+    "tabNotes": "Notes",
+    "show-more-comments": "Show More Comments",
     "checklistCommentsTitle": "Today's Checklist Comments",
     "checklistTitle": "Today's Checklist",
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "continueWatchingTab": "Continue Watching",
     "dashboard-streak-title": "Your daily growth streak",
     "journalTitle": "Fill out today's mindset prompt",
     "lifescoreSubheader": "Score your day & capture gratitude",
     "lifescoreTitle": "Evening Reflection",
-    "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
     "recommendedTab": "Recommended for you",
-    "show-more-comments": "Show More Comments",
     "streak-celebration-continue": "Continue",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Growth Coins}}",
     "streak-celebration-subtitle": "Keep building the momentum",
@@ -212,8 +212,7 @@
       "completeTasks": "Complete your next daily growth streak!",
       "highestStreak": "Highest Streak This Month",
       "title": "Streaks and Leaderboard"
-    },
-    "tabNotes": "Notes"
+    }
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",

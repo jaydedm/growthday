@@ -1,12 +1,6 @@
 'use client';
 
-import Image from 'next/image';
-import { useTheme } from '@mui/material/styles';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import celebrationImage from '../../celebration.png';
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
-import { Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -20,9 +14,6 @@ import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-
  */
 export function ChecklistCelebrationDialog() {
   const open = checklistCelebrationDialogStore.use.isOpen();
-  const { i18n } = useLingui();
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
     <Dialog
@@ -34,23 +25,6 @@ export function ChecklistCelebrationDialog() {
       maxWidth="sm"
       fullWidth
     >
-      <Box display="flex" flexDirection="row" flexGrow={1} justifyContent="center" sx={{ mt: 3 }}>
-        <Image
-          src={celebrationImage}
-          alt={
-            i18n.t({
-              id: 'checklist-item.celebration-dialog-image-alt',
-              message: 'celebration'
-            })
-          }
-          width={214}
-          height={200}
-          style={{
-            width: isSmallScreen ? '107px' : '214px',
-            height: isSmallScreen ? '100px' : '200px'
-          }}
-        />
-      </Box>
       <DialogTitle
         id="checklist-celebration-dialog-title"
         sx={{
