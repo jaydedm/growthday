@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useResizeObserver } from 'usehooks-ts';
+import { ReadMore } from '@/components/read-more';
+import { useEffect, useRef } from 'react';
 import { EditorRef } from '@/libs/editor/types';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -22,19 +22,11 @@ export type NoteListItemProps = {
 };
 
 export function NoteListItem({ note }: NoteListItemProps) {
-  const editorContainerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<EditorRef>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [fullHeight, setFullHeight] = useState<number | undefined>(undefined);
   const { mutateAsync: updateNote } = useUpdateNote();
   const selected = noteStore.use.selected();
   const contentValid = noteStore.use.selectedContentValid();
   const { data: noteContent, isLoading } = useGetNoteContent({ id: note.id });
-
-  const { height: noteHeight = 0 } = useResizeObserver({
-    ref: editorContainerRef,
-    box: 'border-box'
-  });
 
   const handleChange = async (content: string) => {
     noteStore.set.selected(undefined);
@@ -65,22 +57,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
     }
   }, 1000);
 
-  const toggleHeight = () => {
-    setIsExpanded(!isExpanded);
-  };
-
   const isSelected = selected?.id === note.id;
-
-  const setInitialFullNoteHeight = useCallback(() => {
-    if (!isExpanded && !fullHeight && noteHeight > 300) {
-      setFullHeight(noteHeight);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [noteHeight]);
-
-  useEffect(() => {
-    setInitialFullNoteHeight();
-  }, [setInitialFullNoteHeight]);
 
   useEffect(() => () => handleChangeDebounced.flush(), [handleChangeDebounced]);
 
@@ -111,40 +88,18 @@ export function NoteListItem({ note }: NoteListItemProps) {
           </Box>
         </Box>
       ) : (
-        <Box
-          ref={editorContainerRef}
-          sx={{
-            maxHeight: fullHeight
-              ? isExpanded
-                ? fullHeight
-                : '100px'
-              : 'auto',
-            overflow: 'hidden'
-          }}
+        <ReadMore
+          sx={{ mt: 1, px: 2 }}
+          data-testid="note-preview-container"
+          maxHeight={300}
+          onClick={() => noteStore.set.selected(note)}
         >
-          <Box
-            data-testid="note-preview-container"
-            sx={{ mt: 1, px: 2 }}
-            onClick={() => noteStore.set.selected(note)}
-          >
-            {isLoading ? (
-              <Skeleton variant="text" />
-            ) : (
-              <RenderHTML sx={{ minHeight: '50px' }}>{noteContent}</RenderHTML>
-            )}
-          </Box>
-        </Box>
-      )}
-      {!isSelected && fullHeight && (
-        <Box display="flex" flexGrow={1} justifyContent="flex-end">
-          <Button variant="text" onClick={toggleHeight}>
-            {isExpanded ? (
-              <Trans id="notes.show-less">Show Less</Trans>
-            ) : (
-              <Trans id="notes.show-more">Show More</Trans>
-            )}
-          </Button>
-        </Box>
+          {isLoading ? (
+            <Skeleton variant="text" />
+          ) : (
+            <RenderHTML sx={{ minHeight: '50px' }}>{noteContent}</RenderHTML>
+          )}
+        </ReadMore>
       )}
     </Box>
   );

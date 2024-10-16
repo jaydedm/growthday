@@ -1,42 +1,64 @@
 'use client';
 
 import { Trans } from '@lingui/macro';
-import { Link } from '@mui/material';
-import {
-  ShowMore,
-  ShowMoreProps,
-  type ShowMoreRef,
-  type ShowMoreToggleLinesFn
-} from '@re-dev/react-truncate';
-import { useRef } from 'react';
+import { Box, Link } from '@mui/material';
+import { BoxProps } from '@mui/material/Box';
+import { useRef, useCallback } from 'react';
+import { useBoolean, useResizeObserver } from 'usehooks-ts';
 
-type ReadMoreProps = ShowMoreProps & { lines: number }
+export type ReadMoreProps = BoxProps & {
+  lines?: number;
+  maxHeight?: number;
+  estimatedLineHeight?: number;
+};
 
-export function ReadMore(props: ReadMoreProps) {
-  const ref = useRef<ShowMoreRef>(null);
+export function ReadMore({
+  maxHeight: maxHeightProp,
+  lines = 2,
+  estimatedLineHeight = 24,
+  ...boxProps
+}: ReadMoreProps) {
+  const { value: isExpanded, toggle: toggleExpansion } = useBoolean(false);
+  const { value: showButton, setValue: setShowButton } = useBoolean(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  const toggleLines: ShowMoreToggleLinesFn = (event) => {
-    ref.current?.toggleLines(event);
-  };
+  const maxHeight = maxHeightProp || lines * estimatedLineHeight;
+
+  const checkTruncation = useCallback(() => {
+    if (contentRef.current) {
+      const shouldShowButton = contentRef.current.scrollHeight > maxHeight;
+      setShowButton(shouldShowButton);
+    }
+  }, [maxHeight, setShowButton]);
+
+  useResizeObserver({
+    ref: contentRef,
+    onResize: checkTruncation
+  });
 
   return (
-    <ShowMore
-      // @ts-ignore
-      ref={ref}
-      more={
-        <>
-          ...{' '}
-          <Link variant="body2" onClick={toggleLines}>
+    <>
+      <Box
+        {...boxProps}
+        ref={contentRef}
+        sx={[
+          {
+            maxHeight: !isExpanded ? maxHeight : 'none',
+            overflow: 'hidden'
+          },
+          ...(Array.isArray(boxProps?.sx) ? boxProps.sx : [boxProps?.sx])
+        ]}
+      />
+
+      {showButton && (
+        <Link variant="body2" onClick={toggleExpansion}>
+          {isExpanded ? (
+            <Trans id="common.readLess">Read less</Trans>
+          ) : (
             <Trans id="common.readMore">Read more</Trans>
-          </Link>
-        </>
-      }
-      less={
-        <Link variant="body2" onClick={toggleLines}>
-          <Trans id="common.readLess">Read less</Trans>
+          )}
         </Link>
-      }
-      {...props}
-    />
+      )}
+    </>
   );
 }
