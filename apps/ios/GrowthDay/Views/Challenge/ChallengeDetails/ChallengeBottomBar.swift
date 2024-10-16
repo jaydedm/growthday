@@ -43,7 +43,7 @@ struct ChallengeBottomBar: View {
             .foregroundColor(.textPrimary)
             .sheet(isPresented: $isNotesModalPresented) {
                 if let entityId = viewModel.challenge?.id {
-                    MediaNoteView(entityId: entityId, entityType: .challenge) { _ in }
+                    MediaNoteView(parentId: entityId, parentType: .entity, entityType: .challenge) { _ in }
                         .presentationDragIndicator(.visible)
                         .padding(.top, 32)
                 } else {

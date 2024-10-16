@@ -4,15 +4,17 @@ import AWSPluginsCore
 
 extension GraphQLRequest {
     /// Query extension to fetch the entity note with entity position.
-    static func getNote(entityId: String, entityPosition: Int) -> GraphQLRequest<Items<Note>> {
-        let operationName = "listNoteByEntityIdAndEntityPosition"
+    static func getNote(parentId: String, entityPosition: Int) -> GraphQLRequest<Items<Note>> {
+        let operationName = "listNoteByParentIdAndEntityPosition"
         var document: String {
             """
-            query GetNote($entityId: ID!, $entityPosition: Int!) {
-                listNoteByEntityIdAndEntityPosition(entityId: $entityId, entityPosition: {eq: $entityPosition}) {
+            query GetNote($parentId: ID!, $entityPosition: Int!) {
+                listNoteByParentIdAndEntityPosition(parentId: $parentId, entityPosition: {eq: $entityPosition}) {
                     items {
                         id
                         content
+                        parentId
+                        parentType
                         entityId
                         entityType
                         entityPosition
@@ -26,7 +28,7 @@ extension GraphQLRequest {
         return GraphQLRequest<Items<Note>>(
             document: document,
             variables: [
-                "entityId": entityId,
+                "parentId": parentId,
                 "entityPosition": entityPosition
             ],
             responseType: Items<Note>.self,

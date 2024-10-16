@@ -8,7 +8,7 @@ struct DailyCallOptions: View {
     var body: some View {
         VStack(spacing: 16) {
             
-            if let description = model.entity?.description {
+            if let description = model.entity?.description ??  model.meetup?.agenda {
                 agendaButton(description: description)
             }
             
@@ -27,7 +27,7 @@ struct DailyCallOptions: View {
     @ViewBuilder
     private func shareButton(shareUrl: String) -> some View {
         ShareLink(item: URL(string: shareUrl)!,
-                  preview: SharePreview(model.entity?.title ?? "Meetup", image: Image("GrowthDayOrangLogo"))) {
+                  preview: SharePreview(model.entity?.title ??   model.meetup?.title ?? "Meetup", image: Image("GrowthDayOrangLogo"))) {
             HStack {
                 ShareIcon()
                     .stroke(.textPrimary)

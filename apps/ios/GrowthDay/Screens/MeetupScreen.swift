@@ -20,7 +20,7 @@ struct MeetupScreen: View {
             }
         }
         .sheet(isPresented: $viewModel.isOptionsModalPresented) {
-            if let meetup = viewModel.meetup {
+            if viewModel.meetup != nil {
                 MeetupOptionsSheet()
             }
         }

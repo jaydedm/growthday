@@ -5,7 +5,8 @@ struct MeetupList: View {
     @State private var viewModel = MeetupListViewModel()
     @State var meetupTabs: [any Filterable] = MeetupListTabs.allCases
     let width = UIScreen.main.bounds.width - 32
-    
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+
     
     var body: some View {
         List {
@@ -18,30 +19,63 @@ struct MeetupList: View {
                 emptyState
             } else {
                 ForEach(viewModel.meetupItems) { meetup in
-                    MeetupCard(item: meetup)
+                    MeetupCard(item: meetup, going: viewModel.goingMeetupIds.contains(meetup.id))
+                        .padding(.bottom, 8)
                         .onAppear {
-                            if meetup == viewModel.meetupItems.last && viewModel.hasNextPage {
-                                Task {
-                                    await viewModel.fetchNextPage()
+                            if let lastMeetupId = viewModel.meetupItems.last?.id  {
+                                if lastMeetupId == meetup.id {
+                                    Task{
+                                        await viewModel.loadMeetups()
+                                    }
                                 }
+                                
                             }
                         }
-                        .padding(.bottom, 8)
+                        .swipeActions {
+                            if  meetup.liveState == .upcoming  && !viewModel.goingMeetupIds.contains(meetup.id){
+                                Button("RSVP") {
+                                    Task{
+                                        if let owner = userProfileViewModel.userProfile?.owner,  let publicProfileId = userProfileViewModel.userProfile?.publicProfileId{
+                                            await viewModel.createMeetupRSVP(meetup: meetup, owner: owner, publicProfileId: publicProfileId)
+                                        }
+                                        
+                                    }
+                                }
+                                .tint(.blue)
+                            }
+                        }
+                        
+                }
+                if viewModel.isLoadingMore {
+                    loadingState
                 }
             }
         }
+        .sheet(isPresented: Binding(get: { viewModel.rsvpMeetup != nil }, set: {val in
+            viewModel.rsvpMeetup = nil
+        })){
+            if let meetup = viewModel.rsvpMeetup{
+                AttendingMeetupView(meetup: meetup, onClose: {
+                    viewModel.rsvpMeetup = nil
+                })
+                .presentationDragIndicator(.visible)
+                .presentationDetents([.fraction(0.6)])
+                .padding()
+            }
+        }
         .refreshable {
-            await viewModel.loadMeetups()
+            await viewModel.search()
         }
         .listStyle(.plain)
-        .background(.neutral100)
         .onFirstAppear {
             Task {
+                if let owner = userProfileViewModel.userProfile?.owner{
+                    viewModel.owner = owner
+                }
                 await viewModel.loadMeetups()
             }
         }
     }
-    
     @ViewBuilder
     private var loadingState: some View {
         VStack(alignment: .center, spacing: 10) {

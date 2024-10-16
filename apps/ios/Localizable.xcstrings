@@ -1681,6 +1681,9 @@
         }
       }
     },
+    "Add to calendar" : {
+
+    },
     "Additional Info" : {
       "localizations" : {
         "de" : {
@@ -6124,6 +6127,9 @@
     "Hosted by" : {
 
     },
+    "I have read and agree with the community guideline" : {
+
+    },
     "Image" : {
       "localizations" : {
         "de" : {
@@ -6263,6 +6269,9 @@
           }
         }
       }
+    },
+    "Invite more friends" : {
+
     },
     "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to support@growthday.com." : {
       "localizations" : {
@@ -6964,6 +6973,9 @@
           }
         }
       }
+    },
+    "Live" : {
+
     },
     "LIVE Classes Every Week" : {
       "localizations" : {
@@ -8382,7 +8394,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8435,6 +8446,9 @@
 
     },
     "Privacy Policy" : {
+
+    },
+    "Private" : {
 
     },
     "Proceed" : {
@@ -9135,6 +9149,9 @@
           }
         }
       }
+    },
+    "RSVP" : {
+
     },
     "Save" : {
       "localizations" : {
@@ -10447,7 +10464,7 @@
     "Test video" : {
 
     },
-    "The meetup has ended" : {
+    "The meetup has %@" : {
 
     },
     "This appears on your profile and invoices" : {
@@ -11103,7 +11120,6 @@
       }
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11379,6 +11395,9 @@
           }
         }
       }
+    },
+    "You are attending" : {
+
     },
     "You made great progress today!" : {
       "localizations" : {

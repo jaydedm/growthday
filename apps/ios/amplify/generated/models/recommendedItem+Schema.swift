@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-extension recommendedItem {
+extension RecommendedItem {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case createdAt
@@ -28,10 +28,10 @@ extension recommendedItem {
   //  MARK: - ModelSchema 
   
   public static let schema = defineSchema { model in
-    let recommendedItem = recommendedItem.keys
+    let recommendedItem = RecommendedItem.keys
     
-    model.listPluralName = "recommendedItems"
-    model.syncPluralName = "recommendedItems"
+    model.listPluralName = "RecommendedItems"
+    model.syncPluralName = "RecommendedItems"
     
     model.fields(
       .field(recommendedItem.createdAt, is: .optional, ofType: .dateTime),
@@ -43,7 +43,7 @@ extension recommendedItem {
       .field(recommendedItem.description, is: .optional, ofType: .string),
       .field(recommendedItem.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(recommendedItem.startTime, is: .optional, ofType: .dateTime),
-      .field(recommendedItem.duration, is: .optional, ofType: .int),
+      .field(recommendedItem.duration, is: .optional, ofType: .double),
       .field(recommendedItem.title, is: .optional, ofType: .string),
       .field(recommendedItem.parentId, is: .optional, ofType: .string),
       .field(recommendedItem.order, is: .optional, ofType: .int),

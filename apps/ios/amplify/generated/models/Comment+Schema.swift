@@ -7,12 +7,15 @@ extension Comment {
    public enum CodingKeys: String, ModelKey {
     case id
     case content
+    case visibility
+    case threadId
     case parentType
     case type
     case isPinned
     case version
     case author
-    case visibility
+    case likesCount
+    case commentsCount
     case replies
     case parent
     case createdAt
@@ -36,6 +39,7 @@ extension Comment {
     
     model.attributes(
       .index(fields: ["id"], name: nil),
+      .index(fields: ["threadId", "parentId", "createdAt"], name: "commentsByThreadIdAndParentIdAndCreatedAt"),
       .index(fields: ["type", "parentId", "createdAt"], name: "byType"),
       .primaryKey(fields: [comment.id])
     )
@@ -43,12 +47,15 @@ extension Comment {
     model.fields(
       .field(comment.id, is: .required, ofType: .string),
       .field(comment.content, is: .required, ofType: .string),
+      .field(comment.visibility, is: .required, ofType: .enum(type: CommentVisibility.self)),
+      .field(comment.threadId, is: .required, ofType: .string),
       .field(comment.parentType, is: .optional, ofType: .enum(type: CommentParentType.self)),
       .field(comment.type, is: .optional, ofType: .enum(type: CommentType.self)),
       .field(comment.isPinned, is: .optional, ofType: .bool),
       .field(comment.version, is: .optional, ofType: .int),
       .belongsTo(comment.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
-      .field(comment.visibility, is: .optional, ofType: .enum(type: CommentVisibility.self)),
+      .field(comment.likesCount, is: .optional, ofType: .int),
+      .field(comment.commentsCount, is: .optional, ofType: .int),
       .hasMany(comment.replies, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.replies]),
       .belongsTo(comment.parent, is: .optional, ofType: Comment.self, targetNames: ["parentId"]),
       .field(comment.createdAt, is: .required, ofType: .dateTime),
@@ -71,6 +78,9 @@ extension ModelPath where ModelType == Comment {
   public var content: FieldPath<String>   {
       string("content") 
     }
+  public var threadId: FieldPath<String>   {
+      string("threadId") 
+    }
   public var isPinned: FieldPath<Bool>   {
       bool("isPinned") 
     }
@@ -79,6 +89,12 @@ extension ModelPath where ModelType == Comment {
     }
   public var author: ModelPath<UserProfile>   {
       UserProfile.Path(name: "author", parent: self) 
+    }
+  public var likesCount: FieldPath<Int>   {
+      int("likesCount") 
+    }
+  public var commentsCount: FieldPath<Int>   {
+      int("commentsCount") 
     }
   public var replies: ModelPath<Comment>   {
       Comment.Path(name: "replies", isCollection: true, parent: self) 

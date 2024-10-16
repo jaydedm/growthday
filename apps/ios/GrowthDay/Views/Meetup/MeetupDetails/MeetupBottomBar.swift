@@ -3,7 +3,7 @@ import SwiftUI
 struct MeetupBottomBar: View {
     @State private var isNotesModalPresented: Bool = false
     @Environment(MeetupViewModel.self) var viewModel
-    
+
     var body: some View {
         VStack {
             meetupStartCountdownView
@@ -13,8 +13,9 @@ struct MeetupBottomBar: View {
 
     @ViewBuilder
     private var meetupStartCountdownView: some View {
-        if let meetup = viewModel.meetup, meetup.liveState != .ended {
-            if let timeToUnlock = meetup.startTime?.foundationDate.timeIntervalSince(Date()), timeToUnlock > 0 && timeToUnlock < 3600  {
+        if let meetup = viewModel.meetup, meetup.liveState != .ended && meetup.liveState != .canceled {
+            let timeToUnlock = meetup.startTime.foundationDate.timeIntervalSince(Date())
+            if timeToUnlock > 0 && timeToUnlock < 3600  {
                 HStack {
                     Spacer()
                     HStack {
@@ -74,7 +75,7 @@ struct MeetupBottomBar: View {
         .foregroundColor(.textPrimary)
         .sheet(isPresented: $isNotesModalPresented) {
             if let entityId = viewModel.meetup?.id {
-                MediaNoteView(entityId: entityId, entityType: .meetup) { _ in }
+                MediaNoteView(parentId: entityId, parentType: .meetup) { _ in }
                     .presentationDragIndicator(.visible)
                     .padding(.top, 32)
             } else {

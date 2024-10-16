@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-public struct recommendedItem: Embeddable {
+public struct RecommendedItem: Embeddable {
   var createdAt: Temporal.DateTime?
   var images: [EntityImage?]?
   var slugId: String?
@@ -12,7 +12,7 @@ public struct recommendedItem: Embeddable {
   var description: String?
   var liveState: EntityLiveState?
   var startTime: Temporal.DateTime?
-  var duration: Int?
+  var duration: Double?
   var title: String?
   var parentId: String?
   var order: Int?

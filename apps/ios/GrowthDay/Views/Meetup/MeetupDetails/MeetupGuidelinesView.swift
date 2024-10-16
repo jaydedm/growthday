@@ -32,6 +32,55 @@ struct MeetupGuidelinesView: View {
 }
 
 
+struct AcceptMeetupGuidelinesView: View {
+    
+    @AppStorage("MeetupGuidelinesAccepted") private var guidelinesAccepted = false
+    
+    var isGuidelinesModelPresented: Binding<Bool>
+    var label = "Agree"
+    var onAccept: (() -> Void)
+    
+    var body: some View {
+        VStack{
+            
+        }
+        .sheet(isPresented: isGuidelinesModelPresented){
+            VStack {
+                ScrollView(showsIndicators: false){
+                    RichTextReaderView(.constant(MeetupGuidelinesContent))
+                }
+                HStack {
+                    Image(systemName: guidelinesAccepted ? "checkmark.square.fill" : "square")
+                        .foregroundColor(guidelinesAccepted ? .blue : .gray)
+                    Text("I have read and agree with the community guideline")
+                        .typography(.bodySmall)
+                        .multilineTextAlignment(.leading)
+                    Spacer()
+                    
+                }
+                .onTapGesture {
+                    guidelinesAccepted.toggle()
+                }
+                .padding(8)
+                
+                Button(action: {
+                    onAccept()
+                }) {
+                    Text(label)
+                }
+                .buttonStyle(.primary, isDisabled: !guidelinesAccepted)
+                .disabled(!guidelinesAccepted)
+                
+                
+            }
+            .presentationDragIndicator(.visible)
+            .padding()
+        }
+        
+    }
+}
+
+
 
 
 var MeetupGuidelinesContent = """

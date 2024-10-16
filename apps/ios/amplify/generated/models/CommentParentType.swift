@@ -7,4 +7,5 @@ public enum CommentParentType: String, EnumPersistable {
   case journal = "JOURNAL"
   case checklist = "CHECKLIST"
   case comment = "COMMENT"
+  case communityChat = "COMMUNITY_CHAT"
 }

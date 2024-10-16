@@ -3,31 +3,50 @@ import Kingfisher
 
 struct MeetupHeaderView: View {
     @Environment(MeetupViewModel.self) var viewModel
-    
+
     var body: some View {
         VStack(alignment: .center) {
             ZStack {
                 meetupImageView
                 VStack(alignment: .leading) {
                     Spacer()
-                    if viewModel.isHost ?? false {
-                        meetupHostBadgeView
+                    HStack{
+                        if viewModel.isHost ?? false {
+                            meetupHostBadgeView
+                        } else if viewModel.meetupRSPV != nil {
+                            meetupRSVPBadgeView
+                        }
+                       Spacer()
+                        if viewModel.meetup?.visibility == .private{
+                            HStack {
+                                Image(systemName: "shield")
+                                    .typography(.caption)
+                                    .foregroundColor(.white)
+                                Text("Private")
+                                    .typography(.body)
+                                    .foregroundColor(.white)
+                            }
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 4)
+                            .background(Color.purple)
+                            .cornerRadius(4)
+                            .padding(.trailing, 8)
+                            .padding(.bottom, 6)
+
+                        }
                     }
-                    if viewModel.meetupRSPV != nil {
-                        meetupRSVPBadgeView
-                    }
-                    if viewModel.meetup?.liveState == .ended {
+                    if  viewModel.meetup?.liveState == .ended || viewModel.meetup?.liveState == .canceled {
                         meetupEndedBannerView
                     }
                 }
-                
+
             }
         }
     }
-    
+
     @ViewBuilder
     private var meetupImageView: some View {
-        if let url = viewModel.meetup?.images?.first??.url, let imageURL = URL(string: url) {
+        if let url = viewModel.meetup?.thumbnail?.url, let imageURL = URL(string: url) {
             KFImage(imageURL)
                 .resizable()
                 .frame(width: UIScreen.main.bounds.width, height: 220)
@@ -39,7 +58,7 @@ struct MeetupHeaderView: View {
                 .clipped()
         }
     }
-    
+
     @ViewBuilder
     private var meetupHostBadgeView: some View {
         HStack {
@@ -63,7 +82,7 @@ struct MeetupHeaderView: View {
         .padding(.leading, 8)
         .padding(.bottom, 6)
     }
-    
+
     @ViewBuilder
     private var meetupRSVPBadgeView: some View {
         HStack {
@@ -86,12 +105,12 @@ struct MeetupHeaderView: View {
         .padding(.leading, 8)
         .padding(.bottom, 6)
     }
-    
+
     @ViewBuilder
     private var meetupEndedBannerView: some View {
         HStack {
             Spacer()
-            Text("The meetup has ended")
+            Text("The meetup has \(viewModel.meetup?.liveState == .canceled ? "cancelled" : "ended")")
                 .typography(.body)
                 .italic()
                 .foregroundStyle(.white)

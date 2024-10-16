@@ -6,13 +6,15 @@ struct MediaNoteView: View {
     var interactiveDismissDisabled: Bool
     @State private var isFocused = false
     var onFocusChange: (Bool) -> Void
-    let entityId: String
-    let entityType: EntityType
+    let parentId: String
+    let parentType: NoteParentType
+    let entityType: EntityType?
 
-    init(entityId: String, entityType: EntityType, detailsViewHeight: Double? = nil,  interactiveDismissDisabled: Bool? = false ,  onFocusChange: @escaping (Bool) -> Void) {
-        _noteViewModel = State(wrappedValue: NoteModel(entityId: entityId, entityType: entityType))
-        self.entityId = entityId
+    init(parentId: String, parentType: NoteParentType, entityType: EntityType? = nil,  detailsViewHeight: Double? = nil,  interactiveDismissDisabled: Bool? = false , onFocusChange: @escaping (Bool) -> Void) {
+        _noteViewModel = State(wrappedValue: NoteModel(parentId: parentId, parentType: parentType, entityType: entityType))
+        self.parentId = parentId
         self.entityType = entityType
+        self.parentType = parentType
         self.detailsViewHeight = detailsViewHeight
         self.interactiveDismissDisabled = interactiveDismissDisabled ?? false
         self.onFocusChange = onFocusChange
@@ -62,7 +64,7 @@ struct MediaNoteView: View {
         ))
         .padding(.horizontal, 4)
         .onAppear {
-            noteViewModel.updateEntityId(entityId)
+            noteViewModel.updateParentId(parentId)
             if noteViewModel.noteContent.text.isEmpty{
                 noteViewModel.fetchLatestNote()
             }
@@ -70,8 +72,8 @@ struct MediaNoteView: View {
         .onFirstAppear{
             noteViewModel.fetchLatestNote()
         }
-        .onChange(of: noteViewModel.entityId) { newEntityId in
-            noteViewModel.updateEntityId(newEntityId)
+        .onChange(of: noteViewModel.parentId) { newParentId in
+            noteViewModel.updateParentId(newParentId)
         }
         .onDisappear {
             isFocused = false

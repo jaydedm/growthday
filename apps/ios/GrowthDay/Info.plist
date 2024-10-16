@@ -13,6 +13,10 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCalendarsUsageDescription</key>
+	<string>This app uses calendar access to add event</string>
+	<key>Privacy — Calendars Write Only Usage Description</key>
+	<string></string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Inter-Thin.ttf</string>

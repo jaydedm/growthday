@@ -17,6 +17,7 @@ extension SocialProof {
     case commentLikes
     case viewSessions
     case rsvps
+    case meetup
     case createdAt
     case updatedAt
   }
@@ -55,6 +56,7 @@ extension SocialProof {
       .hasMany(socialProof.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.socialProof]),
       .hasMany(socialProof.viewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.socialProof]),
       .hasMany(socialProof.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.socialProof]),
+      .belongsTo(socialProof.meetup, is: .optional, ofType: Meetup.self, targetNames: ["meetupId"]),
       .field(socialProof.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(socialProof.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -110,6 +112,9 @@ extension ModelPath where ModelType == SocialProof {
     }
   public var rsvps: ModelPath<EventRSVP>   {
       EventRSVP.Path(name: "rsvps", isCollection: true, parent: self) 
+    }
+  public var meetup: ModelPath<Meetup>   {
+      Meetup.Path(name: "meetup", parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

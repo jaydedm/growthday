@@ -12,7 +12,7 @@ public struct SearchHitEntity_source: Embeddable {
   var description: String?
   var liveState: EntityLiveState?
   var startTime: Temporal.DateTime?
-  var duration: Int?
+  var duration: Double?
   var title: String?
   var parentId: String?
   var order: Int?
@@ -20,4 +20,5 @@ public struct SearchHitEntity_source: Embeddable {
   var publishAt: Temporal.Date?
   var validUntil: Temporal.DateTime?
   var redirectId: String?
+  var tags: [String?]?
 }

@@ -48,7 +48,7 @@ struct MeetupAuthorAndJoinCount: View {
                             .foregroundColor(foregroundColor)
                     }
                 }
-                .padding(.trailing, ((item.images?.first??.url.isEmpty) != nil) ? 0: 8)
+                .padding(.trailing, ((item.thumbnail?.url.isEmpty) != nil) ? 0: 8)
             }.onFirstAppear{
                 Task {
                     await getSocialProofData()
@@ -69,14 +69,16 @@ struct MeetupAuthorAndJoinCount: View {
         }
 
     }
+    
     @MainActor
     func getAuthorData() async {
-        guard let publicProfileId = item.authorPublicProfileId else {
-            return
+        do {
+            guard let hostUser = try await item.author else {
+                return
+            }
+            authorProfile = hostUser
+        } catch {
+            print("Failed to fetch author data: \(error)")
         }
-        if let result = await GrowthDayAPI.query(request: .getUserProfileByPublicProfileId(publicProfileId: publicProfileId)){
-            authorProfile = result.items.first
-        }
-        
     }
 }

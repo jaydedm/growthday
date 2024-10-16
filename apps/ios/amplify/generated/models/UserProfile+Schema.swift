@@ -8,6 +8,7 @@ extension UserProfile {
     case owner
     case displayName
     case bio
+    case totalCoinsCount
     case profileImage
     case cover
     case publicProfileId
@@ -19,6 +20,7 @@ extension UserProfile {
     case activeViewSessions
     case rsvps
     case leaderboards
+    case meetups
     case createdAt
     case updatedAt
   }
@@ -48,6 +50,7 @@ extension UserProfile {
       .field(userProfile.owner, is: .required, ofType: .string),
       .field(userProfile.displayName, is: .optional, ofType: .string),
       .field(userProfile.bio, is: .optional, ofType: .string),
+      .field(userProfile.totalCoinsCount, is: .optional, ofType: .int),
       .field(userProfile.profileImage, is: .optional, ofType: .embedded(type: UserProfileImage.self)),
       .field(userProfile.cover, is: .optional, ofType: .embedded(type: UserProfileImage.self)),
       .field(userProfile.publicProfileId, is: .required, ofType: .string),
@@ -55,10 +58,11 @@ extension UserProfile {
       .hasMany(userProfile.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.userProfile]),
       .hasMany(userProfile.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.userProfile]),
       .hasMany(userProfile.comments, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.author]),
-      .hasMany(userProfile.messages, is: .optional, ofType: Message.self, associatedFields: [Message.keys.authorId]),
+      .hasMany(userProfile.messages, is: .optional, ofType: Message.self, associatedFields: [Message.keys.author]),
       .hasMany(userProfile.activeViewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.userProfile]),
       .hasMany(userProfile.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.userProfile]),
       .hasMany(userProfile.leaderboards, is: .optional, ofType: Leaderboard.self, associatedFields: [Leaderboard.keys.profile]),
+      .hasMany(userProfile.meetups, is: .optional, ofType: Meetup.self, associatedFields: [Meetup.keys.author]),
       .field(userProfile.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(userProfile.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -88,6 +92,9 @@ extension ModelPath where ModelType == UserProfile {
   public var bio: FieldPath<String>   {
       string("bio") 
     }
+  public var totalCoinsCount: FieldPath<Int>   {
+      int("totalCoinsCount") 
+    }
   public var publicProfileId: FieldPath<String>   {
       string("publicProfileId") 
     }
@@ -111,6 +118,9 @@ extension ModelPath where ModelType == UserProfile {
     }
   public var leaderboards: ModelPath<Leaderboard>   {
       Leaderboard.Path(name: "leaderboards", isCollection: true, parent: self) 
+    }
+  public var meetups: ModelPath<Meetup>   {
+      Meetup.Path(name: "meetups", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

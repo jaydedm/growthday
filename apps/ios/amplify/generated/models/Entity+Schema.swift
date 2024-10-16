@@ -60,13 +60,13 @@ extension Entity {
       .field(entity.validUntil, is: .optional, ofType: .dateTime),
       .field(entity.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(entity.startTime, is: .optional, ofType: .dateTime),
-      .field(entity.duration, is: .optional, ofType: .int),
+      .field(entity.duration, is: .optional, ofType: .double),
       .field(entity.redirectId, is: .optional, ofType: .string),
       .field(entity.visibility, is: .required, ofType: .enum(type: EntityVisibility.self)),
       .field(entity.shareContent, is: .optional, ofType: .embedded(type: EntityShareContent.self)),
       .field(entity.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
       .hasMany(entity.assets, is: .optional, ofType: Asset.self, associatedFields: [Asset.keys.entity]),
-      .hasMany(entity.tags, is: .optional, ofType: EntityTag.self, associatedFields: [EntityTag.keys.entity]),
+      .field(entity.tags, is: .optional, ofType: .embeddedCollection(of: String.self)),
       .field(entity.order, is: .optional, ofType: .int),
       .field(entity.rootSlugId, is: .optional, ofType: .string),
       .hasOne(entity.children, is: .optional, ofType: EntityRelations.self, associatedFields: [EntityRelations.keys.entity]),
@@ -110,8 +110,8 @@ extension ModelPath where ModelType == Entity {
   public var startTime: FieldPath<Temporal.DateTime>   {
       datetime("startTime") 
     }
-  public var duration: FieldPath<Int>   {
-      int("duration") 
+  public var duration: FieldPath<Double>   {
+      double("duration") 
     }
   public var redirectId: FieldPath<String>   {
       string("redirectId") 
@@ -119,8 +119,8 @@ extension ModelPath where ModelType == Entity {
   public var assets: ModelPath<Asset>   {
       Asset.Path(name: "assets", isCollection: true, parent: self) 
     }
-  public var tags: ModelPath<EntityTag>   {
-      EntityTag.Path(name: "tags", isCollection: true, parent: self) 
+  public var tags: FieldPath<String>   {
+      string("tags") 
     }
   public var order: FieldPath<Int>   {
       int("order") 

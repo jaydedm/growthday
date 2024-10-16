@@ -106,7 +106,6 @@
 		5249C2C92C7781EF00CCE436 /* JournalImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2462C7781EC00CCE436 /* JournalImage.swift */; };
 		5249C2CA2C7781EF00CCE436 /* EntityLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2472C7781EC00CCE436 /* EntityLike+Schema.swift */; };
 		5249C2CB2C7781EF00CCE436 /* UserProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2482C7781EC00CCE436 /* UserProfileImage+Schema.swift */; };
-		5249C2CC2C7781EF00CCE436 /* StripeTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2492C7781EC00CCE436 /* StripeTransaction.swift */; };
 		5249C2CD2C7781EF00CCE436 /* ReferralTransactionDetail+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C24A2C7781EC00CCE436 /* ReferralTransactionDetail+Schema.swift */; };
 		5249C2CE2C7781EF00CCE436 /* AmplifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C24B2C7781EC00CCE436 /* AmplifyModels.swift */; };
 		5249C2CF2C7781EF00CCE436 /* CommentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C24C2C7781EC00CCE436 /* CommentType.swift */; };
@@ -114,7 +113,6 @@
 		5249C2D12C7781EF00CCE436 /* DailyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C24E2C7781EC00CCE436 /* DailyLifescore.swift */; };
 		5249C2D22C7781EF00CCE436 /* EntityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C24F2C7781EC00CCE436 /* EntityViews.swift */; };
 		5249C2D32C7781EF00CCE436 /* GrowthCoinTransactionSourceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2502C7781EC00CCE436 /* GrowthCoinTransactionSourceEvent.swift */; };
-		5249C2D42C7781EF00CCE436 /* StripeTransactionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2512C7781EC00CCE436 /* StripeTransactionLineItem+Schema.swift */; };
 		5249C2D52C7781EF00CCE436 /* Tag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2522C7781EC00CCE436 /* Tag+Schema.swift */; };
 		5249C2D72C7781EF00CCE436 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2542C7781EC00CCE436 /* RenewOfferResponsePaymentIntent+Schema.swift */; };
 		5249C2D82C7781EF00CCE436 /* ItemCompletion+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2552C7781EC00CCE436 /* ItemCompletion+Schema.swift */; };
@@ -177,8 +175,6 @@
 		5249C3112C7781EF00CCE436 /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C28E2C7781EE00CCE436 /* MonthlyLifescore+Schema.swift */; };
 		5249C3122C7781EF00CCE436 /* searchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C28F2C7781EE00CCE436 /* searchResults.swift */; };
 		5249C3132C7781EF00CCE436 /* EntityImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2902C7781EE00CCE436 /* EntityImage+Schema.swift */; };
-		5249C3142C7781EF00CCE436 /* StripeIntentResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2912C7781EE00CCE436 /* StripeIntentResponse+Schema.swift */; };
-		5249C3152C7781EF00CCE436 /* StripeTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2922C7781EE00CCE436 /* StripeTransaction+Schema.swift */; };
 		5249C3162C7781EF00CCE436 /* ReferralEarningsSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2932C7781EE00CCE436 /* ReferralEarningsSummary.swift */; };
 		5249C3172C7781EF00CCE436 /* UserProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2942C7781EE00CCE436 /* UserProfile+Schema.swift */; };
 		5249C3182C7781EF00CCE436 /* GrowthCoinTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2952C7781EE00CCE436 /* GrowthCoinTransaction.swift */; };
@@ -192,13 +188,11 @@
 		5249C3202C7781EF00CCE436 /* RecentlyPlayedChild.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C29D2C7781EF00CCE436 /* RecentlyPlayedChild.swift */; };
 		5249C3212C7781EF00CCE436 /* UserProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C29E2C7781EF00CCE436 /* UserProfileImage.swift */; };
 		5249C3222C7781EF00CCE436 /* GrowthCoinTransactionSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C29F2C7781EF00CCE436 /* GrowthCoinTransactionSource.swift */; };
-		5249C3232C7781EF00CCE436 /* StripeTransactionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A02C7781EF00CCE436 /* StripeTransactionLineItem.swift */; };
 		5249C3242C7781EF00CCE436 /* RenewOfferResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A12C7781EF00CCE436 /* RenewOfferResponse.swift */; };
 		5249C3252C7781EF00CCE436 /* recommendedResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A22C7781EF00CCE436 /* recommendedResult.swift */; };
 		5249C3262C7781EF00CCE436 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A32C7781EF00CCE436 /* Journal.swift */; };
 		5249C3272C7781EF00CCE436 /* ChallengeTaskProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A42C7781EF00CCE436 /* ChallengeTaskProgress.swift */; };
 		5249C3282C7781EF00CCE436 /* Checklist+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A52C7781EF00CCE436 /* Checklist+Schema.swift */; };
-		5249C3292C7781EF00CCE436 /* StripeIntentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A62C7781EF00CCE436 /* StripeIntentResponse.swift */; };
 		5249C32A2C7781EF00CCE436 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A72C7781EF00CCE436 /* Comment.swift */; };
 		5249C32B2C7781EF00CCE436 /* RenewOfferResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A82C7781EF00CCE436 /* RenewOfferResponse+Schema.swift */; };
 		5249C32C2C7781EF00CCE436 /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5249C2A92C7781EF00CCE436 /* PaymentMethod.swift */; };
@@ -397,7 +391,7 @@
 		7C3AEB632CAD643A00B1AF5C /* CommunityScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB622CAD643A00B1AF5C /* CommunityScreen.swift */; };
 		7C3AEB652CAD646500B1AF5C /* MeetupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB642CAD646500B1AF5C /* MeetupScreen.swift */; };
 		7C3AEB782CAD659C00B1AF5C /* MeetupListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB772CAD659C00B1AF5C /* MeetupListViewModel.swift */; };
-		7C3AEB7A2CAD65FD00B1AF5C /* Meetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB792CAD65FD00B1AF5C /* Meetup.swift */; };
+		7C3AEB7A2CAD65FD00B1AF5C /* MeetupExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB792CAD65FD00B1AF5C /* MeetupExtension.swift */; };
 		7C3AEB7C2CAD660500B1AF5C /* MeetupRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB7B2CAD660500B1AF5C /* MeetupRequests.swift */; };
 		7C3AEB832CAD724E00B1AF5C /* MeetupList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB822CAD724E00B1AF5C /* MeetupList.swift */; };
 		7C3AEB862CAD749F00B1AF5C /* MeetupAuthorAndJoinCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB842CAD749F00B1AF5C /* MeetupAuthorAndJoinCount.swift */; };
@@ -428,6 +422,53 @@
 		7C4CBF4C2CB00D58008D0F00 /* DailyCallMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3C2CB00D58008D0F00 /* DailyCallMicrophone.swift */; };
 		7C4CBF4D2CB00D58008D0F00 /* DailyCallMuteState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3D2CB00D58008D0F00 /* DailyCallMuteState.swift */; };
 		7C4CBF4F2CB00D58008D0F00 /* DailyCallManageable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */; };
+		7C4F3CA02CBCC3FB0063397A /* MeetupLiveState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C992CBCC3FB0063397A /* MeetupLiveState.swift */; };
+		7C4F3CA12CBCC3FB0063397A /* HasNewFeedItemsFeedType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C942CBCC3FB0063397A /* HasNewFeedItemsFeedType.swift */; };
+		7C4F3CA22CBCC3FB0063397A /* CommunityFeedResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8C2CBCC3FB0063397A /* CommunityFeedResponse+Schema.swift */; };
+		7C4F3CA32CBCC3FB0063397A /* StripeTransactionsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9E2CBCC3FB0063397A /* StripeTransactionsResponse.swift */; };
+		7C4F3CA42CBCC3FB0063397A /* CdnAssetDeleteResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C892CBCC3FB0063397A /* CdnAssetDeleteResponse.swift */; };
+		7C4F3CA52CBCC3FB0063397A /* GetCommunityFeedFeedType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C932CBCC3FB0063397A /* GetCommunityFeedFeedType.swift */; };
+		7C4F3CA62CBCC3FB0063397A /* Meetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C972CBCC3FB0063397A /* Meetup.swift */; };
+		7C4F3CA72CBCC3FB0063397A /* Meetup+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C982CBCC3FB0063397A /* Meetup+Schema.swift */; };
+		7C4F3CA82CBCC3FB0063397A /* NoteParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9C2CBCC3FB0063397A /* NoteParentType.swift */; };
+		7C4F3CA92CBCC3FB0063397A /* CommunityItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8E2CBCC3FB0063397A /* CommunityItem+Schema.swift */; };
+		7C4F3CAA2CBCC3FB0063397A /* CommunityItemEntityInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8F2CBCC3FB0063397A /* CommunityItemEntityInfo.swift */; };
+		7C4F3CAB2CBCC3FB0063397A /* MeetupThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9A2CBCC3FB0063397A /* MeetupThumbnail.swift */; };
+		7C4F3CAC2CBCC3FB0063397A /* SearchMeetupsSortDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9D2CBCC3FB0063397A /* SearchMeetupsSortDirection.swift */; };
+		7C4F3CAD2CBCC3FB0063397A /* HasNewFeedItemsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C952CBCC3FB0063397A /* HasNewFeedItemsResponse.swift */; };
+		7C4F3CAE2CBCC3FB0063397A /* CommunityFeedResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8B2CBCC3FB0063397A /* CommunityFeedResponse.swift */; };
+		7C4F3CAF2CBCC3FB0063397A /* CommunityItemParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C912CBCC3FB0063397A /* CommunityItemParentType.swift */; };
+		7C4F3CB02CBCC3FB0063397A /* EventRSVPParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C922CBCC3FB0063397A /* EventRSVPParentType.swift */; };
+		7C4F3CB12CBCC3FB0063397A /* CdnAssetDeleteResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8A2CBCC3FB0063397A /* CdnAssetDeleteResponse+Schema.swift */; };
+		7C4F3CB22CBCC3FB0063397A /* CommunityItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C8D2CBCC3FB0063397A /* CommunityItem.swift */; };
+		7C4F3CB32CBCC3FB0063397A /* HasNewFeedItemsResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C962CBCC3FB0063397A /* HasNewFeedItemsResponse+Schema.swift */; };
+		7C4F3CB42CBCC3FB0063397A /* CommunityItemEntityInfo+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C902CBCC3FB0063397A /* CommunityItemEntityInfo+Schema.swift */; };
+		7C4F3CB52CBCC3FB0063397A /* MeetupThumbnail+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9B2CBCC3FB0063397A /* MeetupThumbnail+Schema.swift */; };
+		7C4F3CB62CBCC3FB0063397A /* StripeTransactionsResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3C9F2CBCC3FB0063397A /* StripeTransactionsResponse+Schema.swift */; };
+		7C4F3CFF2CBD660D0063397A /* OfferingImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CE92CBD660D0063397A /* OfferingImage+Schema.swift */; };
+		7C4F3D002CBD660D0063397A /* StripeTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CFA2CBD660D0063397A /* StripeTransaction.swift */; };
+		7C4F3D032CBD660D0063397A /* OfferingOverrides+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CEB2CBD660D0063397A /* OfferingOverrides+Schema.swift */; };
+		7C4F3D042CBD660D0063397A /* OfferingOverridesTrialFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CEC2CBD660D0063397A /* OfferingOverridesTrialFrequency.swift */; };
+		7C4F3D052CBD660D0063397A /* StripeSubscriptionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF62CBD660D0063397A /* StripeSubscriptionLineItem.swift */; };
+		7C4F3D062CBD660D0063397A /* StripeSubscription+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF52CBD660D0063397A /* StripeSubscription+Schema.swift */; };
+		7C4F3D072CBD660D0063397A /* ProductFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF12CBD660D0063397A /* ProductFrequency.swift */; };
+		7C4F3D092CBD660D0063397A /* OfferingFeatureIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CE72CBD660D0063397A /* OfferingFeatureIcon.swift */; };
+		7C4F3D0A2CBD660D0063397A /* StripeIntentResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF32CBD660D0063397A /* StripeIntentResponse+Schema.swift */; };
+		7C4F3D0B2CBD660D0063397A /* StripeTransactionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CFE2CBD660D0063397A /* StripeTransactionStatus.swift */; };
+		7C4F3D0D2CBD660D0063397A /* OfferingFeature+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CE62CBD660D0063397A /* OfferingFeature+Schema.swift */; };
+		7C4F3D0E2CBD660D0063397A /* StripeTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CFB2CBD660D0063397A /* StripeTransaction+Schema.swift */; };
+		7C4F3D0F2CBD660D0063397A /* StripeTransactionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CFD2CBD660D0063397A /* StripeTransactionLineItem+Schema.swift */; };
+		7C4F3D102CBD660D0063397A /* StripeIntentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF22CBD660D0063397A /* StripeIntentResponse.swift */; };
+		7C4F3D112CBD660D0063397A /* OfferingFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CE52CBD660D0063397A /* OfferingFeature.swift */; };
+		7C4F3D132CBD660D0063397A /* OfferingImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CE82CBD660D0063397A /* OfferingImage.swift */; };
+		7C4F3D142CBD660D0063397A /* StripeSubscriptionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF92CBD660D0063397A /* StripeSubscriptionStatus.swift */; };
+		7C4F3D152CBD660D0063397A /* StripeSubscriptionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF72CBD660D0063397A /* StripeSubscriptionLineItem+Schema.swift */; };
+		7C4F3D162CBD660D0063397A /* StripeSubscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF42CBD660D0063397A /* StripeSubscription.swift */; };
+		7C4F3D172CBD660D0063397A /* OfferingOverrides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CEA2CBD660D0063397A /* OfferingOverrides.swift */; };
+		7C4F3D182CBD660D0063397A /* StripeSubscriptionLineItemInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CF82CBD660D0063397A /* StripeSubscriptionLineItemInterval.swift */; };
+		7C4F3D192CBD660D0063397A /* StripeTransactionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3CFC2CBD660D0063397A /* StripeTransactionLineItem.swift */; };
+		7C4F3D1C2CBE87F70063397A /* AttendingMeetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */; };
+		7C4F3D1E2CBE975C0063397A /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3D1D2CBE975C0063397A /* Calendar.swift */; };
 		7C6566BD2CB686AF00F55025 /* DailyCallOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */; };
 		7C6566CD2CB7CCBC00F55025 /* NonScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */; };
 		7C6566CE2CB7CCBC00F55025 /* ScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */; };
@@ -696,7 +737,6 @@
 		5249C2462C7781EC00CCE436 /* JournalImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = JournalImage.swift; path = amplify/generated/models/JournalImage.swift; sourceTree = "<group>"; };
 		5249C2472C7781EC00CCE436 /* EntityLike+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityLike+Schema.swift"; path = "amplify/generated/models/EntityLike+Schema.swift"; sourceTree = "<group>"; };
 		5249C2482C7781EC00CCE436 /* UserProfileImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfileImage+Schema.swift"; path = "amplify/generated/models/UserProfileImage+Schema.swift"; sourceTree = "<group>"; };
-		5249C2492C7781EC00CCE436 /* StripeTransaction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeTransaction.swift; path = amplify/generated/models/StripeTransaction.swift; sourceTree = "<group>"; };
 		5249C24A2C7781EC00CCE436 /* ReferralTransactionDetail+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ReferralTransactionDetail+Schema.swift"; path = "amplify/generated/models/ReferralTransactionDetail+Schema.swift"; sourceTree = "<group>"; };
 		5249C24B2C7781EC00CCE436 /* AmplifyModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AmplifyModels.swift; path = amplify/generated/models/AmplifyModels.swift; sourceTree = "<group>"; };
 		5249C24C2C7781EC00CCE436 /* CommentType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = CommentType.swift; path = amplify/generated/models/CommentType.swift; sourceTree = "<group>"; };
@@ -704,7 +744,6 @@
 		5249C24E2C7781EC00CCE436 /* DailyLifescore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DailyLifescore.swift; path = amplify/generated/models/DailyLifescore.swift; sourceTree = "<group>"; };
 		5249C24F2C7781EC00CCE436 /* EntityViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EntityViews.swift; path = amplify/generated/models/EntityViews.swift; sourceTree = "<group>"; };
 		5249C2502C7781EC00CCE436 /* GrowthCoinTransactionSourceEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSourceEvent.swift; path = amplify/generated/models/GrowthCoinTransactionSourceEvent.swift; sourceTree = "<group>"; };
-		5249C2512C7781EC00CCE436 /* StripeTransactionLineItem+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeTransactionLineItem+Schema.swift"; path = "amplify/generated/models/StripeTransactionLineItem+Schema.swift"; sourceTree = "<group>"; };
 		5249C2522C7781EC00CCE436 /* Tag+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Tag+Schema.swift"; path = "amplify/generated/models/Tag+Schema.swift"; sourceTree = "<group>"; };
 		5249C2542C7781EC00CCE436 /* RenewOfferResponsePaymentIntent+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponsePaymentIntent+Schema.swift"; path = "amplify/generated/models/RenewOfferResponsePaymentIntent+Schema.swift"; sourceTree = "<group>"; };
 		5249C2552C7781EC00CCE436 /* ItemCompletion+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ItemCompletion+Schema.swift"; path = "amplify/generated/models/ItemCompletion+Schema.swift"; sourceTree = "<group>"; };
@@ -767,8 +806,6 @@
 		5249C28E2C7781EE00CCE436 /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
 		5249C28F2C7781EE00CCE436 /* searchResults.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = searchResults.swift; path = amplify/generated/models/searchResults.swift; sourceTree = "<group>"; };
 		5249C2902C7781EE00CCE436 /* EntityImage+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "EntityImage+Schema.swift"; path = "amplify/generated/models/EntityImage+Schema.swift"; sourceTree = "<group>"; };
-		5249C2912C7781EE00CCE436 /* StripeIntentResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeIntentResponse+Schema.swift"; path = "amplify/generated/models/StripeIntentResponse+Schema.swift"; sourceTree = "<group>"; };
-		5249C2922C7781EE00CCE436 /* StripeTransaction+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "StripeTransaction+Schema.swift"; path = "amplify/generated/models/StripeTransaction+Schema.swift"; sourceTree = "<group>"; };
 		5249C2932C7781EE00CCE436 /* ReferralEarningsSummary.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ReferralEarningsSummary.swift; path = amplify/generated/models/ReferralEarningsSummary.swift; sourceTree = "<group>"; };
 		5249C2942C7781EE00CCE436 /* UserProfile+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "UserProfile+Schema.swift"; path = "amplify/generated/models/UserProfile+Schema.swift"; sourceTree = "<group>"; };
 		5249C2952C7781EE00CCE436 /* GrowthCoinTransaction.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransaction.swift; path = amplify/generated/models/GrowthCoinTransaction.swift; sourceTree = "<group>"; };
@@ -782,13 +819,11 @@
 		5249C29D2C7781EF00CCE436 /* RecentlyPlayedChild.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RecentlyPlayedChild.swift; path = amplify/generated/models/RecentlyPlayedChild.swift; sourceTree = "<group>"; };
 		5249C29E2C7781EF00CCE436 /* UserProfileImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserProfileImage.swift; path = amplify/generated/models/UserProfileImage.swift; sourceTree = "<group>"; };
 		5249C29F2C7781EF00CCE436 /* GrowthCoinTransactionSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSource.swift; path = amplify/generated/models/GrowthCoinTransactionSource.swift; sourceTree = "<group>"; };
-		5249C2A02C7781EF00CCE436 /* StripeTransactionLineItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeTransactionLineItem.swift; path = amplify/generated/models/StripeTransactionLineItem.swift; sourceTree = "<group>"; };
 		5249C2A12C7781EF00CCE436 /* RenewOfferResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RenewOfferResponse.swift; path = amplify/generated/models/RenewOfferResponse.swift; sourceTree = "<group>"; };
 		5249C2A22C7781EF00CCE436 /* recommendedResult.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = recommendedResult.swift; path = amplify/generated/models/recommendedResult.swift; sourceTree = "<group>"; };
 		5249C2A32C7781EF00CCE436 /* Journal.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Journal.swift; path = amplify/generated/models/Journal.swift; sourceTree = "<group>"; };
 		5249C2A42C7781EF00CCE436 /* ChallengeTaskProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ChallengeTaskProgress.swift; path = amplify/generated/models/ChallengeTaskProgress.swift; sourceTree = "<group>"; };
 		5249C2A52C7781EF00CCE436 /* Checklist+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Checklist+Schema.swift"; path = "amplify/generated/models/Checklist+Schema.swift"; sourceTree = "<group>"; };
-		5249C2A62C7781EF00CCE436 /* StripeIntentResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = StripeIntentResponse.swift; path = amplify/generated/models/StripeIntentResponse.swift; sourceTree = "<group>"; };
 		5249C2A72C7781EF00CCE436 /* Comment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Comment.swift; path = amplify/generated/models/Comment.swift; sourceTree = "<group>"; };
 		5249C2A82C7781EF00CCE436 /* RenewOfferResponse+Schema.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponse+Schema.swift"; path = "amplify/generated/models/RenewOfferResponse+Schema.swift"; sourceTree = "<group>"; };
 		5249C2A92C7781EF00CCE436 /* PaymentMethod.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PaymentMethod.swift; path = amplify/generated/models/PaymentMethod.swift; sourceTree = "<group>"; };
@@ -972,7 +1007,7 @@
 		7C3AEB622CAD643A00B1AF5C /* CommunityScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityScreen.swift; sourceTree = "<group>"; };
 		7C3AEB642CAD646500B1AF5C /* MeetupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupScreen.swift; sourceTree = "<group>"; };
 		7C3AEB772CAD659C00B1AF5C /* MeetupListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupListViewModel.swift; sourceTree = "<group>"; };
-		7C3AEB792CAD65FD00B1AF5C /* Meetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meetup.swift; sourceTree = "<group>"; };
+		7C3AEB792CAD65FD00B1AF5C /* MeetupExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupExtension.swift; sourceTree = "<group>"; };
 		7C3AEB7B2CAD660500B1AF5C /* MeetupRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupRequests.swift; sourceTree = "<group>"; };
 		7C3AEB822CAD724E00B1AF5C /* MeetupList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupList.swift; sourceTree = "<group>"; };
 		7C3AEB842CAD749F00B1AF5C /* MeetupAuthorAndJoinCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupAuthorAndJoinCount.swift; sourceTree = "<group>"; };
@@ -1001,6 +1036,53 @@
 		7C4CBF402CB00D58008D0F00 /* DailyCallClientState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallClientState.swift; sourceTree = "<group>"; };
 		7C4CBF412CB00D58008D0F00 /* DailyCallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallManager.swift; sourceTree = "<group>"; };
 		7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallViewModel.swift; sourceTree = "<group>"; };
+		7C4F3C892CBCC3FB0063397A /* CdnAssetDeleteResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnAssetDeleteResponse.swift; path = amplify/generated/models/CdnAssetDeleteResponse.swift; sourceTree = "<group>"; };
+		7C4F3C8A2CBCC3FB0063397A /* CdnAssetDeleteResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CdnAssetDeleteResponse+Schema.swift"; path = "amplify/generated/models/CdnAssetDeleteResponse+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C8B2CBCC3FB0063397A /* CommunityFeedResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityFeedResponse.swift; path = amplify/generated/models/CommunityFeedResponse.swift; sourceTree = "<group>"; };
+		7C4F3C8C2CBCC3FB0063397A /* CommunityFeedResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityFeedResponse+Schema.swift"; path = "amplify/generated/models/CommunityFeedResponse+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C8D2CBCC3FB0063397A /* CommunityItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItem.swift; path = amplify/generated/models/CommunityItem.swift; sourceTree = "<group>"; };
+		7C4F3C8E2CBCC3FB0063397A /* CommunityItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityItem+Schema.swift"; path = "amplify/generated/models/CommunityItem+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C8F2CBCC3FB0063397A /* CommunityItemEntityInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemEntityInfo.swift; path = amplify/generated/models/CommunityItemEntityInfo.swift; sourceTree = "<group>"; };
+		7C4F3C902CBCC3FB0063397A /* CommunityItemEntityInfo+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityItemEntityInfo+Schema.swift"; path = "amplify/generated/models/CommunityItemEntityInfo+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C912CBCC3FB0063397A /* CommunityItemParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemParentType.swift; path = amplify/generated/models/CommunityItemParentType.swift; sourceTree = "<group>"; };
+		7C4F3C922CBCC3FB0063397A /* EventRSVPParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EventRSVPParentType.swift; path = amplify/generated/models/EventRSVPParentType.swift; sourceTree = "<group>"; };
+		7C4F3C932CBCC3FB0063397A /* GetCommunityFeedFeedType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GetCommunityFeedFeedType.swift; path = amplify/generated/models/GetCommunityFeedFeedType.swift; sourceTree = "<group>"; };
+		7C4F3C942CBCC3FB0063397A /* HasNewFeedItemsFeedType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HasNewFeedItemsFeedType.swift; path = amplify/generated/models/HasNewFeedItemsFeedType.swift; sourceTree = "<group>"; };
+		7C4F3C952CBCC3FB0063397A /* HasNewFeedItemsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HasNewFeedItemsResponse.swift; path = amplify/generated/models/HasNewFeedItemsResponse.swift; sourceTree = "<group>"; };
+		7C4F3C962CBCC3FB0063397A /* HasNewFeedItemsResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HasNewFeedItemsResponse+Schema.swift"; path = "amplify/generated/models/HasNewFeedItemsResponse+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C972CBCC3FB0063397A /* Meetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Meetup.swift; path = amplify/generated/models/Meetup.swift; sourceTree = "<group>"; };
+		7C4F3C982CBCC3FB0063397A /* Meetup+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Meetup+Schema.swift"; path = "amplify/generated/models/Meetup+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C992CBCC3FB0063397A /* MeetupLiveState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MeetupLiveState.swift; path = amplify/generated/models/MeetupLiveState.swift; sourceTree = "<group>"; };
+		7C4F3C9A2CBCC3FB0063397A /* MeetupThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MeetupThumbnail.swift; path = amplify/generated/models/MeetupThumbnail.swift; sourceTree = "<group>"; };
+		7C4F3C9B2CBCC3FB0063397A /* MeetupThumbnail+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MeetupThumbnail+Schema.swift"; path = "amplify/generated/models/MeetupThumbnail+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3C9C2CBCC3FB0063397A /* NoteParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NoteParentType.swift; path = amplify/generated/models/NoteParentType.swift; sourceTree = "<group>"; };
+		7C4F3C9D2CBCC3FB0063397A /* SearchMeetupsSortDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchMeetupsSortDirection.swift; path = amplify/generated/models/SearchMeetupsSortDirection.swift; sourceTree = "<group>"; };
+		7C4F3C9E2CBCC3FB0063397A /* StripeTransactionsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionsResponse.swift; path = amplify/generated/models/StripeTransactionsResponse.swift; sourceTree = "<group>"; };
+		7C4F3C9F2CBCC3FB0063397A /* StripeTransactionsResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransactionsResponse+Schema.swift"; path = "amplify/generated/models/StripeTransactionsResponse+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CE52CBD660D0063397A /* OfferingFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingFeature.swift; path = amplify/generated/models/OfferingFeature.swift; sourceTree = "<group>"; };
+		7C4F3CE62CBD660D0063397A /* OfferingFeature+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingFeature+Schema.swift"; path = "amplify/generated/models/OfferingFeature+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CE72CBD660D0063397A /* OfferingFeatureIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingFeatureIcon.swift; path = amplify/generated/models/OfferingFeatureIcon.swift; sourceTree = "<group>"; };
+		7C4F3CE82CBD660D0063397A /* OfferingImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingImage.swift; path = amplify/generated/models/OfferingImage.swift; sourceTree = "<group>"; };
+		7C4F3CE92CBD660D0063397A /* OfferingImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingImage+Schema.swift"; path = "amplify/generated/models/OfferingImage+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CEA2CBD660D0063397A /* OfferingOverrides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingOverrides.swift; path = amplify/generated/models/OfferingOverrides.swift; sourceTree = "<group>"; };
+		7C4F3CEB2CBD660D0063397A /* OfferingOverrides+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingOverrides+Schema.swift"; path = "amplify/generated/models/OfferingOverrides+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CEC2CBD660D0063397A /* OfferingOverridesTrialFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingOverridesTrialFrequency.swift; path = amplify/generated/models/OfferingOverridesTrialFrequency.swift; sourceTree = "<group>"; };
+		7C4F3CF12CBD660D0063397A /* ProductFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProductFrequency.swift; path = amplify/generated/models/ProductFrequency.swift; sourceTree = "<group>"; };
+		7C4F3CF22CBD660D0063397A /* StripeIntentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeIntentResponse.swift; path = amplify/generated/models/StripeIntentResponse.swift; sourceTree = "<group>"; };
+		7C4F3CF32CBD660D0063397A /* StripeIntentResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeIntentResponse+Schema.swift"; path = "amplify/generated/models/StripeIntentResponse+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CF42CBD660D0063397A /* StripeSubscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscription.swift; path = amplify/generated/models/StripeSubscription.swift; sourceTree = "<group>"; };
+		7C4F3CF52CBD660D0063397A /* StripeSubscription+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeSubscription+Schema.swift"; path = "amplify/generated/models/StripeSubscription+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CF62CBD660D0063397A /* StripeSubscriptionLineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionLineItem.swift; path = amplify/generated/models/StripeSubscriptionLineItem.swift; sourceTree = "<group>"; };
+		7C4F3CF72CBD660D0063397A /* StripeSubscriptionLineItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeSubscriptionLineItem+Schema.swift"; path = "amplify/generated/models/StripeSubscriptionLineItem+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CF82CBD660D0063397A /* StripeSubscriptionLineItemInterval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionLineItemInterval.swift; path = amplify/generated/models/StripeSubscriptionLineItemInterval.swift; sourceTree = "<group>"; };
+		7C4F3CF92CBD660D0063397A /* StripeSubscriptionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionStatus.swift; path = amplify/generated/models/StripeSubscriptionStatus.swift; sourceTree = "<group>"; };
+		7C4F3CFA2CBD660D0063397A /* StripeTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransaction.swift; path = amplify/generated/models/StripeTransaction.swift; sourceTree = "<group>"; };
+		7C4F3CFB2CBD660D0063397A /* StripeTransaction+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransaction+Schema.swift"; path = "amplify/generated/models/StripeTransaction+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CFC2CBD660D0063397A /* StripeTransactionLineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionLineItem.swift; path = amplify/generated/models/StripeTransactionLineItem.swift; sourceTree = "<group>"; };
+		7C4F3CFD2CBD660D0063397A /* StripeTransactionLineItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransactionLineItem+Schema.swift"; path = "amplify/generated/models/StripeTransactionLineItem+Schema.swift"; sourceTree = "<group>"; };
+		7C4F3CFE2CBD660D0063397A /* StripeTransactionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionStatus.swift; path = amplify/generated/models/StripeTransactionStatus.swift; sourceTree = "<group>"; };
+		7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendingMeetupView.swift; sourceTree = "<group>"; };
+		7C4F3D1D2CBE975C0063397A /* Calendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calendar.swift; sourceTree = "<group>"; };
 		7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallOptions.swift; sourceTree = "<group>"; };
 		7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NonScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingGridView.swift; sourceTree = "<group>"; };
@@ -1211,6 +1293,51 @@
 		24BA99ED710E340DAD417678 /* AmplifyModels */ = {
 			isa = PBXGroup;
 			children = (
+				7C4F3CE52CBD660D0063397A /* OfferingFeature.swift */,
+				7C4F3CE62CBD660D0063397A /* OfferingFeature+Schema.swift */,
+				7C4F3CE72CBD660D0063397A /* OfferingFeatureIcon.swift */,
+				7C4F3CE82CBD660D0063397A /* OfferingImage.swift */,
+				7C4F3CE92CBD660D0063397A /* OfferingImage+Schema.swift */,
+				7C4F3CEA2CBD660D0063397A /* OfferingOverrides.swift */,
+				7C4F3CEB2CBD660D0063397A /* OfferingOverrides+Schema.swift */,
+				7C4F3CEC2CBD660D0063397A /* OfferingOverridesTrialFrequency.swift */,
+				7C4F3CF12CBD660D0063397A /* ProductFrequency.swift */,
+				7C4F3CF22CBD660D0063397A /* StripeIntentResponse.swift */,
+				7C4F3CF32CBD660D0063397A /* StripeIntentResponse+Schema.swift */,
+				7C4F3CF42CBD660D0063397A /* StripeSubscription.swift */,
+				7C4F3CF52CBD660D0063397A /* StripeSubscription+Schema.swift */,
+				7C4F3CF62CBD660D0063397A /* StripeSubscriptionLineItem.swift */,
+				7C4F3CF72CBD660D0063397A /* StripeSubscriptionLineItem+Schema.swift */,
+				7C4F3CF82CBD660D0063397A /* StripeSubscriptionLineItemInterval.swift */,
+				7C4F3CF92CBD660D0063397A /* StripeSubscriptionStatus.swift */,
+				7C4F3CFA2CBD660D0063397A /* StripeTransaction.swift */,
+				7C4F3CFB2CBD660D0063397A /* StripeTransaction+Schema.swift */,
+				7C4F3CFC2CBD660D0063397A /* StripeTransactionLineItem.swift */,
+				7C4F3CFD2CBD660D0063397A /* StripeTransactionLineItem+Schema.swift */,
+				7C4F3CFE2CBD660D0063397A /* StripeTransactionStatus.swift */,
+				7C4F3C892CBCC3FB0063397A /* CdnAssetDeleteResponse.swift */,
+				7C4F3C8A2CBCC3FB0063397A /* CdnAssetDeleteResponse+Schema.swift */,
+				7C4F3C8B2CBCC3FB0063397A /* CommunityFeedResponse.swift */,
+				7C4F3C8C2CBCC3FB0063397A /* CommunityFeedResponse+Schema.swift */,
+				7C4F3C8D2CBCC3FB0063397A /* CommunityItem.swift */,
+				7C4F3C8E2CBCC3FB0063397A /* CommunityItem+Schema.swift */,
+				7C4F3C8F2CBCC3FB0063397A /* CommunityItemEntityInfo.swift */,
+				7C4F3C902CBCC3FB0063397A /* CommunityItemEntityInfo+Schema.swift */,
+				7C4F3C912CBCC3FB0063397A /* CommunityItemParentType.swift */,
+				7C4F3C922CBCC3FB0063397A /* EventRSVPParentType.swift */,
+				7C4F3C932CBCC3FB0063397A /* GetCommunityFeedFeedType.swift */,
+				7C4F3C942CBCC3FB0063397A /* HasNewFeedItemsFeedType.swift */,
+				7C4F3C952CBCC3FB0063397A /* HasNewFeedItemsResponse.swift */,
+				7C4F3C962CBCC3FB0063397A /* HasNewFeedItemsResponse+Schema.swift */,
+				7C4F3C972CBCC3FB0063397A /* Meetup.swift */,
+				7C4F3C982CBCC3FB0063397A /* Meetup+Schema.swift */,
+				7C4F3C992CBCC3FB0063397A /* MeetupLiveState.swift */,
+				7C4F3C9A2CBCC3FB0063397A /* MeetupThumbnail.swift */,
+				7C4F3C9B2CBCC3FB0063397A /* MeetupThumbnail+Schema.swift */,
+				7C4F3C9C2CBCC3FB0063397A /* NoteParentType.swift */,
+				7C4F3C9D2CBCC3FB0063397A /* SearchMeetupsSortDirection.swift */,
+				7C4F3C9E2CBCC3FB0063397A /* StripeTransactionsResponse.swift */,
+				7C4F3C9F2CBCC3FB0063397A /* StripeTransactionsResponse+Schema.swift */,
 				7CA923602C9DC85400042F10 /* CreateMeetupResponse.swift */,
 				7CA923612C9DC85400042F10 /* CreateMeetupResponse+Schema.swift */,
 				7CA923622C9DC85400042F10 /* CreateMeetupVisibility.swift */,
@@ -1352,12 +1479,6 @@
 				5249C2402C7781EC00CCE436 /* SocialMediaLinks+Schema.swift */,
 				5249C2742C7781ED00CCE436 /* SocialProof.swift */,
 				5249C2AC2C7781EF00CCE436 /* SocialProof+Schema.swift */,
-				5249C2A62C7781EF00CCE436 /* StripeIntentResponse.swift */,
-				5249C2912C7781EE00CCE436 /* StripeIntentResponse+Schema.swift */,
-				5249C2492C7781EC00CCE436 /* StripeTransaction.swift */,
-				5249C2922C7781EE00CCE436 /* StripeTransaction+Schema.swift */,
-				5249C2A02C7781EF00CCE436 /* StripeTransactionLineItem.swift */,
-				5249C2512C7781EC00CCE436 /* StripeTransactionLineItem+Schema.swift */,
 				5249C2642C7781ED00CCE436 /* Tag.swift */,
 				5249C2522C7781EC00CCE436 /* Tag+Schema.swift */,
 				5249C29A2C7781EF00CCE436 /* ThumbPreview.swift */,
@@ -1683,7 +1804,7 @@
 		52A585832BE41FC500E33CE9 /* API */ = {
 			isa = PBXGroup;
 			children = (
-				7C3AEB792CAD65FD00B1AF5C /* Meetup.swift */,
+				7C3AEB792CAD65FD00B1AF5C /* MeetupExtension.swift */,
 				7C1C20F22C89D72000F55C44 /* ChallengeTask.swift */,
 				7C0CE1C52C81C8C0001682DD /* CourseChapter.swift */,
 				7C0CE1C32C81C876001682DD /* Challenge.swift */,
@@ -1933,6 +2054,7 @@
 				5287CB2D2C74FD6500DC74B2 /* Validators.swift */,
 				4CB269772C7CBEAB00638041 /* CalendarExtensions.swift */,
 				7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */,
+				7C4F3D1D2CBE975C0063397A /* Calendar.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -1999,6 +2121,7 @@
 				7C3AEB8B2CAD951B00B1AF5C /* MeetupDetailsView.swift */,
 				7C3AEB8D2CAD951B00B1AF5C /* MeetupHeaderView.swift */,
 				7C3AEB8E2CAD951B00B1AF5C /* MeetupOptionsSheet.swift */,
+				7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */,
 			);
 			path = MeetupDetails;
 			sourceTree = "<group>";
@@ -2415,13 +2538,34 @@
 				5249C3092C7781EF00CCE436 /* ReferralTransactionDetail.swift in Sources */,
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				7C4F3CFF2CBD660D0063397A /* OfferingImage+Schema.swift in Sources */,
+				7C4F3D002CBD660D0063397A /* StripeTransaction.swift in Sources */,
+				7C4F3D032CBD660D0063397A /* OfferingOverrides+Schema.swift in Sources */,
+				7C4F3D042CBD660D0063397A /* OfferingOverridesTrialFrequency.swift in Sources */,
+				7C4F3D052CBD660D0063397A /* StripeSubscriptionLineItem.swift in Sources */,
+				7C4F3D062CBD660D0063397A /* StripeSubscription+Schema.swift in Sources */,
+				7C4F3D072CBD660D0063397A /* ProductFrequency.swift in Sources */,
+				7C4F3D092CBD660D0063397A /* OfferingFeatureIcon.swift in Sources */,
+				7C4F3D0A2CBD660D0063397A /* StripeIntentResponse+Schema.swift in Sources */,
+				7C4F3D0B2CBD660D0063397A /* StripeTransactionStatus.swift in Sources */,
+				7C4F3D0D2CBD660D0063397A /* OfferingFeature+Schema.swift in Sources */,
+				7C4F3D0E2CBD660D0063397A /* StripeTransaction+Schema.swift in Sources */,
+				7C4F3D0F2CBD660D0063397A /* StripeTransactionLineItem+Schema.swift in Sources */,
+				7C4F3D102CBD660D0063397A /* StripeIntentResponse.swift in Sources */,
+				7C4F3D112CBD660D0063397A /* OfferingFeature.swift in Sources */,
+				7C4F3D132CBD660D0063397A /* OfferingImage.swift in Sources */,
+				7C4F3D142CBD660D0063397A /* StripeSubscriptionStatus.swift in Sources */,
+				7C4F3D152CBD660D0063397A /* StripeSubscriptionLineItem+Schema.swift in Sources */,
+				7C4F3D162CBD660D0063397A /* StripeSubscription.swift in Sources */,
+				7C4F3D172CBD660D0063397A /* OfferingOverrides.swift in Sources */,
+				7C4F3D182CBD660D0063397A /* StripeSubscriptionLineItemInterval.swift in Sources */,
+				7C4F3D192CBD660D0063397A /* StripeTransactionLineItem.swift in Sources */,
 				5249C2E12C7781EF00CCE436 /* UserProfile.swift in Sources */,
 				5249C32B2C7781EF00CCE436 /* RenewOfferResponse+Schema.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				5249C31A2C7781EF00CCE436 /* recommendedItem.swift in Sources */,
-				5249C3152C7781EF00CCE436 /* StripeTransaction+Schema.swift in Sources */,
 				525C67912C459EC700C06569 /* WholeLifeScoresHistoryView.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
@@ -2624,7 +2768,7 @@
 				5249C2E52C7781EF00CCE436 /* Track+Schema.swift in Sources */,
 				5249C2BD2C7781EF00CCE436 /* Asset.swift in Sources */,
 				52796FAA2CA9E78800209F8E /* LockedButtonModifier.swift in Sources */,
-				7C3AEB7A2CAD65FD00B1AF5C /* Meetup.swift in Sources */,
+				7C3AEB7A2CAD65FD00B1AF5C /* MeetupExtension.swift in Sources */,
 				52D3577E2BB07DFC00E7B881 /* ChangePasswordCompleteScreen.swift in Sources */,
 				5249C2F42C7781EF00CCE436 /* EntityType.swift in Sources */,
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
@@ -2652,6 +2796,30 @@
 				7C96E3932C6B454A002241F1 /* FeedbackView.swift in Sources */,
 				C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */,
 				5249C2F82C7781EF00CCE436 /* Asset+Schema.swift in Sources */,
+				7C4F3CA02CBCC3FB0063397A /* MeetupLiveState.swift in Sources */,
+				7C4F3CA12CBCC3FB0063397A /* HasNewFeedItemsFeedType.swift in Sources */,
+				7C4F3CA22CBCC3FB0063397A /* CommunityFeedResponse+Schema.swift in Sources */,
+				7C4F3CA32CBCC3FB0063397A /* StripeTransactionsResponse.swift in Sources */,
+				7C4F3CA42CBCC3FB0063397A /* CdnAssetDeleteResponse.swift in Sources */,
+				7C4F3CA52CBCC3FB0063397A /* GetCommunityFeedFeedType.swift in Sources */,
+				7C4F3CA62CBCC3FB0063397A /* Meetup.swift in Sources */,
+				7C4F3CA72CBCC3FB0063397A /* Meetup+Schema.swift in Sources */,
+				7C4F3CA82CBCC3FB0063397A /* NoteParentType.swift in Sources */,
+				7C4F3CA92CBCC3FB0063397A /* CommunityItem+Schema.swift in Sources */,
+				7C4F3CAA2CBCC3FB0063397A /* CommunityItemEntityInfo.swift in Sources */,
+				7C4F3CAB2CBCC3FB0063397A /* MeetupThumbnail.swift in Sources */,
+				7C4F3CAC2CBCC3FB0063397A /* SearchMeetupsSortDirection.swift in Sources */,
+				7C4F3CAD2CBCC3FB0063397A /* HasNewFeedItemsResponse.swift in Sources */,
+				7C4F3CAE2CBCC3FB0063397A /* CommunityFeedResponse.swift in Sources */,
+				7C4F3CAF2CBCC3FB0063397A /* CommunityItemParentType.swift in Sources */,
+				7C4F3CB02CBCC3FB0063397A /* EventRSVPParentType.swift in Sources */,
+				7C4F3D1C2CBE87F70063397A /* AttendingMeetupView.swift in Sources */,
+				7C4F3CB12CBCC3FB0063397A /* CdnAssetDeleteResponse+Schema.swift in Sources */,
+				7C4F3CB22CBCC3FB0063397A /* CommunityItem.swift in Sources */,
+				7C4F3CB32CBCC3FB0063397A /* HasNewFeedItemsResponse+Schema.swift in Sources */,
+				7C4F3CB42CBCC3FB0063397A /* CommunityItemEntityInfo+Schema.swift in Sources */,
+				7C4F3CB52CBCC3FB0063397A /* MeetupThumbnail+Schema.swift in Sources */,
+				7C4F3CB62CBCC3FB0063397A /* StripeTransactionsResponse+Schema.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				7C2FA0572C80525E009DE413 /* UserProfileOptionsSheet.swift in Sources */,
 				526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */,
@@ -2743,7 +2911,6 @@
 				520ADEB82C5D1853009E13E3 /* WelcomeToolbar.swift in Sources */,
 				7C2FA03A2C804E0A009DE413 /* UserProfileInfoView.swift in Sources */,
 				5249C3312C7781EF00CCE436 /* GrowthCoinTransaction+Schema.swift in Sources */,
-				5249C3142C7781EF00CCE436 /* StripeIntentResponse+Schema.swift in Sources */,
 				52F415FD2C595DC200BE8E11 /* AttributedString.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
 				52CC8B962B614B9B00530B76 /* MediaPlayerView.swift in Sources */,
@@ -2762,7 +2929,6 @@
 				7CDE985C2CB3BCFB00221F6A /* DailyVideoView.swift in Sources */,
 				7CDE985D2CB3BCFB00221F6A /* ParticipantView.swift in Sources */,
 				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
-				5249C3232C7781EF00CCE436 /* StripeTransactionLineItem.swift in Sources */,
 				5249C3362C7781EF00CCE436 /* PlaybackMedia+Schema.swift in Sources */,
 				52D3577C2BB07D0A00E7B881 /* ConfirmPasswordScreen.swift in Sources */,
 				5249C2C72C7781EF00CCE436 /* Journal+Schema.swift in Sources */,
@@ -2871,7 +3037,6 @@
 				7C12B7C52C4FBA41005316EC /* JournalInput.swift in Sources */,
 				5249C31D2C7781EF00CCE436 /* ThumbPreview.swift in Sources */,
 				52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */,
-				5249C2CC2C7781EF00CCE436 /* StripeTransaction.swift in Sources */,
 				7C96E3952C6B51B0002241F1 /* UserBackService.swift in Sources */,
 				7C71CC062C4115D900C1A8D9 /* JournalPrivacyModal.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
@@ -2906,7 +3071,6 @@
 				7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */,
 				5249C2BB2C7781EF00CCE436 /* EntityLiveState.swift in Sources */,
 				524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */,
-				5249C3292C7781EF00CCE436 /* StripeIntentResponse.swift in Sources */,
 				5249C3182C7781EF00CCE436 /* GrowthCoinTransaction.swift in Sources */,
 				52855F8A2C739F8400492EF3 /* SettingsToolbar.swift in Sources */,
 				5249C2CE2C7781EF00CCE436 /* AmplifyModels.swift in Sources */,
@@ -2917,7 +3081,6 @@
 				5249C3042C7781EF00CCE436 /* ItemCompletion.swift in Sources */,
 				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
 				5271D81D2C2DA0540051348E /* CommentListView.swift in Sources */,
-				5249C2D42C7781EF00CCE436 /* StripeTransactionLineItem+Schema.swift in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
 				7C96E3972C6B5239002241F1 /* FeedbackImage.swift in Sources */,
@@ -3014,6 +3177,7 @@
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
 				28D587D390C46D4775F88DE6 /* (null) in Sources */,
 				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
+				7C4F3D1E2CBE975C0063397A /* Calendar.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
 				522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */,
 				5249C2EE2C7781EF00CCE436 /* Address.swift in Sources */,

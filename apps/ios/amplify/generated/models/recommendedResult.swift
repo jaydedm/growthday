@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-public struct recommendedResult: Embeddable {
-  var items: [recommendedItem?]?
+public struct RecommendedResult: Embeddable {
+  var items: [RecommendedItem?]?
   var recommendationId: String?
 }

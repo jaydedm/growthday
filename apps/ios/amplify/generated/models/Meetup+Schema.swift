@@ -1,0 +1,107 @@
+// swiftlint:disable all
+import Amplify
+import Foundation
+
+extension Meetup {
+  // MARK: - CodingKeys 
+   public enum CodingKeys: String, ModelKey {
+    case slugId
+    case title
+    case visibility
+    case agenda
+    case liveState
+    case thumbnail
+    case roomUrl
+    case startTime
+    case duration
+    case author
+    case socialProof
+    case createdAt
+    case updatedAt
+  }
+  
+  public static let keys = CodingKeys.self
+  //  MARK: - ModelSchema 
+  
+  public static let schema = defineSchema { model in
+    let meetup = Meetup.keys
+    
+    model.authRules = [
+      rule(allow: .public, provider: .iam, operations: [.read]),
+      rule(allow: .public, provider: .apiKey, operations: [.read]),
+      rule(allow: .private, operations: [.read]),
+      rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read]),
+      rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
+    ]
+    
+    model.listPluralName = "Meetups"
+    model.syncPluralName = "Meetups"
+    
+    model.attributes(
+      .index(fields: ["slugId"], name: nil),
+      .primaryKey(fields: [meetup.slugId])
+    )
+    
+    model.fields(
+      .field(meetup.slugId, is: .required, ofType: .string),
+      .field(meetup.title, is: .required, ofType: .string),
+      .field(meetup.visibility, is: .required, ofType: .enum(type: EntityVisibility.self)),
+      .field(meetup.agenda, is: .required, ofType: .string),
+      .field(meetup.liveState, is: .required, ofType: .enum(type: MeetupLiveState.self)),
+      .field(meetup.thumbnail, is: .optional, ofType: .embedded(type: MeetupThumbnail.self)),
+      .field(meetup.roomUrl, is: .optional, ofType: .string),
+      .field(meetup.startTime, is: .required, ofType: .dateTime),
+      .field(meetup.duration, is: .required, ofType: .double),
+      .belongsTo(meetup.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
+      .hasOne(meetup.socialProof, is: .optional, ofType: SocialProof.self, associatedFields: [SocialProof.keys.meetup]),
+      .field(meetup.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
+      .field(meetup.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
+    )
+    }
+    public class Path: ModelPath<Meetup> { }
+    
+    public static var rootPath: PropertyContainerPath? { Path() }
+}
+
+extension Meetup: ModelIdentifiable {
+  public typealias IdentifierFormat = ModelIdentifierFormat.Custom
+  public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
+}
+
+extension Meetup.IdentifierProtocol {
+  public static func identifier(slugId: String) -> Self {
+    .make(fields:[(name: "slugId", value: slugId)])
+  }
+}
+extension ModelPath where ModelType == Meetup {
+  public var slugId: FieldPath<String>   {
+      string("slugId") 
+    }
+  public var title: FieldPath<String>   {
+      string("title") 
+    }
+  public var agenda: FieldPath<String>   {
+      string("agenda") 
+    }
+  public var roomUrl: FieldPath<String>   {
+      string("roomUrl") 
+    }
+  public var startTime: FieldPath<Temporal.DateTime>   {
+      datetime("startTime") 
+    }
+  public var duration: FieldPath<Double>   {
+      double("duration") 
+    }
+  public var author: ModelPath<UserProfile>   {
+      UserProfile.Path(name: "author", parent: self) 
+    }
+  public var socialProof: ModelPath<SocialProof>   {
+      SocialProof.Path(name: "socialProof", parent: self) 
+    }
+  public var createdAt: FieldPath<Temporal.DateTime>   {
+      datetime("createdAt") 
+    }
+  public var updatedAt: FieldPath<Temporal.DateTime>   {
+      datetime("updatedAt") 
+    }
+}

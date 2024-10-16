@@ -12,6 +12,7 @@ extension StripeTransaction {
     case status
     case date
     case description
+    case invoicePdfUrl
     case lineItems
   }
   
@@ -29,9 +30,10 @@ extension StripeTransaction {
       .field(stripeTransaction.amount, is: .required, ofType: .int),
       .field(stripeTransaction.tax, is: .required, ofType: .int),
       .field(stripeTransaction.currency, is: .required, ofType: .string),
-      .field(stripeTransaction.status, is: .required, ofType: .string),
+      .field(stripeTransaction.status, is: .optional, ofType: .enum(type: StripeTransactionStatus.self)),
       .field(stripeTransaction.date, is: .required, ofType: .string),
       .field(stripeTransaction.description, is: .required, ofType: .string),
+      .field(stripeTransaction.invoicePdfUrl, is: .optional, ofType: .string),
       .field(stripeTransaction.lineItems, is: .required, ofType: .embeddedCollection(of: StripeTransactionLineItem.self))
     )
     }

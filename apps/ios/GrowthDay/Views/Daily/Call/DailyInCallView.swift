@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct DailyInCallView: View {
-    var title: String?
     var onleave: (_ endCall: Bool) -> Void
     
     @Environment(DailyCallViewModel.self) private var model
@@ -46,7 +45,7 @@ struct DailyInCallView: View {
     
     
     private var callToolbar: some ToolbarContent {
-        Toolbars.DailyCallToolbar(title: title ?? "Meetup", onLeave: {
+        Toolbars.DailyCallToolbar(title: model.entity?.title ?? model.meetup?.title ?? "Meetup", onLeave: {
             if model.isHost == true {
                 isLeaveActionSheetPresented = true
             } else {

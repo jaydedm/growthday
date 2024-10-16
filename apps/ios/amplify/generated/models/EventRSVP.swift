@@ -3,7 +3,8 @@ import Amplify
 import Foundation
 
 public struct EventRSVP: Model {
-  public let entityId: String
+  public let parentId: String
+  public var parentType: EventRsvpParentType?
   public let owner: String
   internal var _userProfile: LazyReference<UserProfile>
   public var userProfile: UserProfile?   {
@@ -20,25 +21,29 @@ public struct EventRSVP: Model {
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
-  public init(entityId: String,
+  public init(parentId: String,
+      parentType: EventRsvpParentType? = nil,
       owner: String,
       userProfile: UserProfile? = nil,
       socialProof: SocialProof? = nil,
       createdAt: Temporal.DateTime? = nil) {
-    self.init(entityId: entityId,
+    self.init(parentId: parentId,
+      parentType: parentType,
       owner: owner,
       userProfile: userProfile,
       socialProof: socialProof,
       createdAt: createdAt,
       updatedAt: nil)
   }
-  internal init(entityId: String,
+  internal init(parentId: String,
+      parentType: EventRsvpParentType? = nil,
       owner: String,
       userProfile: UserProfile? = nil,
       socialProof: SocialProof? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
-      self.entityId = entityId
+      self.parentId = parentId
+      self.parentType = parentType
       self.owner = owner
       self._userProfile = LazyReference(userProfile)
       self._socialProof = LazyReference(socialProof)
@@ -53,7 +58,8 @@ public struct EventRSVP: Model {
   }
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
-      entityId = try values.decode(String.self, forKey: .entityId)
+      parentId = try values.decode(String.self, forKey: .parentId)
+      parentType = try? values.decode(EventRsvpParentType?.self, forKey: .parentType)
       owner = try values.decode(String.self, forKey: .owner)
       _userProfile = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .userProfile) ?? LazyReference(identifiers: nil)
       _socialProof = try values.decodeIfPresent(LazyReference<SocialProof>.self, forKey: .socialProof) ?? LazyReference(identifiers: nil)
@@ -62,7 +68,8 @@ public struct EventRSVP: Model {
   }
   public func encode(to encoder: Encoder) throws {
       var container = encoder.container(keyedBy: CodingKeys.self)
-      try container.encode(entityId, forKey: .entityId)
+      try container.encode(parentId, forKey: .parentId)
+      try container.encode(parentType, forKey: .parentType)
       try container.encode(owner, forKey: .owner)
       try container.encode(_userProfile, forKey: .userProfile)
       try container.encode(_socialProof, forKey: .socialProof)

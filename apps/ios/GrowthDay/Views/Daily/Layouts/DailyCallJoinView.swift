@@ -22,6 +22,7 @@ struct DailyCallJoinView: View {
         .buttonStyle(.primary, isDisabled: model.roomURL == nil)
         .disabled(model.roomURL == nil)
         .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16)
         .disabled(model.isJoining)
     }
 }

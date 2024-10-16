@@ -7,8 +7,9 @@ public struct StripeTransaction: Embeddable {
   var amount: Int
   var tax: Int
   var currency: String
-  var status: String
+  var status: StripeTransactionStatus?
   var date: String
   var description: String
+  var invoicePdfUrl: String?
   var lineItems: [StripeTransactionLineItem?]
 }

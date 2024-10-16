@@ -22,6 +22,7 @@ extension SearchHitEntity_source {
     case publishAt
     case validUntil
     case redirectId
+    case tags
   }
   
   public static let keys = CodingKeys.self
@@ -43,14 +44,15 @@ extension SearchHitEntity_source {
       .field(searchHitEntity_source.description, is: .optional, ofType: .string),
       .field(searchHitEntity_source.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(searchHitEntity_source.startTime, is: .optional, ofType: .dateTime),
-      .field(searchHitEntity_source.duration, is: .optional, ofType: .int),
+      .field(searchHitEntity_source.duration, is: .optional, ofType: .double),
       .field(searchHitEntity_source.title, is: .optional, ofType: .string),
       .field(searchHitEntity_source.parentId, is: .optional, ofType: .string),
       .field(searchHitEntity_source.order, is: .optional, ofType: .int),
       .field(searchHitEntity_source.updatedAt, is: .optional, ofType: .dateTime),
       .field(searchHitEntity_source.publishAt, is: .optional, ofType: .date),
       .field(searchHitEntity_source.validUntil, is: .optional, ofType: .dateTime),
-      .field(searchHitEntity_source.redirectId, is: .optional, ofType: .string)
+      .field(searchHitEntity_source.redirectId, is: .optional, ofType: .string),
+      .field(searchHitEntity_source.tags, is: .optional, ofType: .embeddedCollection(of: String.self))
     )
     }
 }

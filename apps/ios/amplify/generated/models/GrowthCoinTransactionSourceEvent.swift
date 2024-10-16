@@ -9,4 +9,5 @@ public enum GrowthCoinTransactionSourceEvent: String, EnumPersistable {
   case issueReported = "ISSUE_REPORTED"
   case feedbackReported = "FEEDBACK_REPORTED"
   case challengeTaskCompleted = "CHALLENGE_TASK_COMPLETED"
+  case growthLoopCompleted = "GROWTH_LOOP_COMPLETED"
 }

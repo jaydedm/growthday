@@ -5,6 +5,8 @@ import Foundation
 public struct Comment: Model {
   public let id: String
   public var content: String
+  public var visibility: CommentVisibility
+  public var threadId: String
   public var parentType: CommentParentType?
   public var type: CommentType?
   public var isPinned: Bool?
@@ -15,7 +17,8 @@ public struct Comment: Model {
         try await _author.get()
       } 
     }
-  public var visibility: CommentVisibility?
+  public var likesCount: Int?
+  public var commentsCount: Int?
   public var replies: List<Comment>?
   internal var _parent: LazyReference<Comment>
   public var parent: Comment?   {
@@ -28,23 +31,29 @@ public struct Comment: Model {
   
   public init(id: String = UUID().uuidString,
       content: String,
+      visibility: CommentVisibility,
+      threadId: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
       isPinned: Bool? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
-      visibility: CommentVisibility? = nil,
+      likesCount: Int? = nil,
+      commentsCount: Int? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime) {
     self.init(id: id,
       content: content,
+      visibility: visibility,
+      threadId: threadId,
       parentType: parentType,
       type: type,
       isPinned: isPinned,
       version: version,
       author: author,
-      visibility: visibility,
+      likesCount: likesCount,
+      commentsCount: commentsCount,
       replies: replies,
       parent: parent,
       createdAt: createdAt,
@@ -52,24 +61,30 @@ public struct Comment: Model {
   }
   internal init(id: String = UUID().uuidString,
       content: String,
+      visibility: CommentVisibility,
+      threadId: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
       isPinned: Bool? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
-      visibility: CommentVisibility? = nil,
+      likesCount: Int? = nil,
+      commentsCount: Int? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
+      self.visibility = visibility
+      self.threadId = threadId
       self.parentType = parentType
       self.type = type
       self.isPinned = isPinned
       self.version = version
       self._author = LazyReference(author)
-      self.visibility = visibility
+      self.likesCount = likesCount
+      self.commentsCount = commentsCount
       self.replies = replies
       self._parent = LazyReference(parent)
       self.createdAt = createdAt
@@ -85,12 +100,15 @@ public struct Comment: Model {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
       content = try values.decode(String.self, forKey: .content)
+      visibility = try values.decode(CommentVisibility.self, forKey: .visibility)
+      threadId = try values.decode(String.self, forKey: .threadId)
       parentType = try? values.decode(CommentParentType?.self, forKey: .parentType)
       type = try? values.decode(CommentType?.self, forKey: .type)
       isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
       version = try? values.decode(Int?.self, forKey: .version)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
-      visibility = try? values.decode(CommentVisibility?.self, forKey: .visibility)
+      likesCount = try? values.decode(Int?.self, forKey: .likesCount)
+      commentsCount = try? values.decode(Int?.self, forKey: .commentsCount)
       replies = try values.decodeIfPresent(List<Comment>?.self, forKey: .replies) ?? .init()
       _parent = try values.decodeIfPresent(LazyReference<Comment>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       createdAt = try values.decode(Temporal.DateTime.self, forKey: .createdAt)
@@ -100,12 +118,15 @@ public struct Comment: Model {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
       try container.encode(content, forKey: .content)
+      try container.encode(visibility, forKey: .visibility)
+      try container.encode(threadId, forKey: .threadId)
       try container.encode(parentType, forKey: .parentType)
       try container.encode(type, forKey: .type)
       try container.encode(isPinned, forKey: .isPinned)
       try container.encode(version, forKey: .version)
       try container.encode(_author, forKey: .author)
-      try container.encode(visibility, forKey: .visibility)
+      try container.encode(likesCount, forKey: .likesCount)
+      try container.encode(commentsCount, forKey: .commentsCount)
       try container.encode(replies, forKey: .replies)
       try container.encode(_parent, forKey: .parent)
       try container.encode(createdAt, forKey: .createdAt)

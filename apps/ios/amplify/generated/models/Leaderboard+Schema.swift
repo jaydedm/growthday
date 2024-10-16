@@ -5,9 +5,12 @@ import Foundation
 extension Leaderboard {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
+    case highestStreakCountAndTotalCoinsCount
     case totalStreaksCount
     case highestStreakCount
     case totalCoinsCount
+    case totalReferralsCount
+    case totalLeadsCount
     case month
     case ranking
     case owner
@@ -33,14 +36,17 @@ extension Leaderboard {
     
     model.attributes(
       .index(fields: ["owner", "month"], name: nil),
-      .index(fields: ["month", "highestStreakCount", "totalCoinsCount"], name: "leaderboardsByMonthAndHighestStreakCountAndTotalCoinsCount"),
+      .index(fields: ["month", "highestStreakCountAndTotalCoinsCount"], name: "leaderboardsByMonthAndHighestStreakCountAndTotalCoinsCount"),
       .primaryKey(fields: [leaderboard.owner, leaderboard.month])
     )
     
     model.fields(
+      .field(leaderboard.highestStreakCountAndTotalCoinsCount, is: .required, ofType: .string),
       .field(leaderboard.totalStreaksCount, is: .required, ofType: .int),
       .field(leaderboard.highestStreakCount, is: .required, ofType: .int),
       .field(leaderboard.totalCoinsCount, is: .required, ofType: .int),
+      .field(leaderboard.totalReferralsCount, is: .required, ofType: .int),
+      .field(leaderboard.totalLeadsCount, is: .optional, ofType: .int),
       .field(leaderboard.month, is: .required, ofType: .string),
       .field(leaderboard.ranking, is: .optional, ofType: .int),
       .field(leaderboard.owner, is: .required, ofType: .string),
@@ -67,6 +73,9 @@ extension Leaderboard.IdentifierProtocol {
   }
 }
 extension ModelPath where ModelType == Leaderboard {
+  public var highestStreakCountAndTotalCoinsCount: FieldPath<String>   {
+      string("highestStreakCountAndTotalCoinsCount") 
+    }
   public var totalStreaksCount: FieldPath<Int>   {
       int("totalStreaksCount") 
     }
@@ -75,6 +84,12 @@ extension ModelPath where ModelType == Leaderboard {
     }
   public var totalCoinsCount: FieldPath<Int>   {
       int("totalCoinsCount") 
+    }
+  public var totalReferralsCount: FieldPath<Int>   {
+      int("totalReferralsCount") 
+    }
+  public var totalLeadsCount: FieldPath<Int>   {
+      int("totalLeadsCount") 
     }
   public var month: FieldPath<String>   {
       string("month") 

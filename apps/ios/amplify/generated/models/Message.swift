@@ -5,6 +5,7 @@ import Foundation
 public struct Message: Model {
   public let id: String
   public var content: String
+  public var mediaPosition: Int
   public var metadata: String?
   internal var _room: LazyReference<ChatRoom>
   public var room: ChatRoom?   {
@@ -14,10 +15,10 @@ public struct Message: Model {
     }
   public var type: MessageType
   public var isPinned: Bool?
-  internal var _authorId: LazyReference<UserProfile>
-  public var authorId: UserProfile?   {
+  internal var _author: LazyReference<UserProfile>
+  public var author: UserProfile?   {
       get async throws { 
-        try await _authorId.get()
+        try await _author.get()
       } 
     }
   public var createdAt: Temporal.DateTime?
@@ -25,56 +26,61 @@ public struct Message: Model {
   
   public init(id: String = UUID().uuidString,
       content: String,
+      mediaPosition: Int,
       metadata: String? = nil,
       room: ChatRoom? = nil,
       type: MessageType,
       isPinned: Bool? = nil,
-      authorId: UserProfile? = nil,
+      author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil) {
     self.init(id: id,
       content: content,
+      mediaPosition: mediaPosition,
       metadata: metadata,
       room: room,
       type: type,
       isPinned: isPinned,
-      authorId: authorId,
+      author: author,
       createdAt: createdAt,
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
       content: String,
+      mediaPosition: Int,
       metadata: String? = nil,
       room: ChatRoom? = nil,
       type: MessageType,
       isPinned: Bool? = nil,
-      authorId: UserProfile? = nil,
+      author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
+      self.mediaPosition = mediaPosition
       self.metadata = metadata
       self._room = LazyReference(room)
       self.type = type
       self.isPinned = isPinned
-      self._authorId = LazyReference(authorId)
+      self._author = LazyReference(author)
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }
   public mutating func setRoom(_ room: ChatRoom? = nil) {
     self._room = LazyReference(room)
   }
-  public mutating func setAuthorId(_ authorId: UserProfile? = nil) {
-    self._authorId = LazyReference(authorId)
+  public mutating func setAuthor(_ author: UserProfile? = nil) {
+    self._author = LazyReference(author)
   }
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
       content = try values.decode(String.self, forKey: .content)
+      mediaPosition = try values.decode(Int.self, forKey: .mediaPosition)
       metadata = try? values.decode(String?.self, forKey: .metadata)
       _room = try values.decodeIfPresent(LazyReference<ChatRoom>.self, forKey: .room) ?? LazyReference(identifiers: nil)
       type = try values.decode(MessageType.self, forKey: .type)
       isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
-      _authorId = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .authorId) ?? LazyReference(identifiers: nil)
+      _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
@@ -82,11 +88,12 @@ public struct Message: Model {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
       try container.encode(content, forKey: .content)
+      try container.encode(mediaPosition, forKey: .mediaPosition)
       try container.encode(metadata, forKey: .metadata)
       try container.encode(_room, forKey: .room)
       try container.encode(type, forKey: .type)
       try container.encode(isPinned, forKey: .isPinned)
-      try container.encode(_authorId, forKey: .authorId)
+      try container.encode(_author, forKey: .author)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)
   }

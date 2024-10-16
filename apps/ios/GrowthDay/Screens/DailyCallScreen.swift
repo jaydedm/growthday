@@ -6,7 +6,8 @@ struct DailyCallScreen: View {
     var token: String
     var shareUrl: String?
     var onleave: (_ endCall: Bool) -> Void
-    var entity: Entity
+    var entity: Entity?
+    var meetup: Meetup?
     var duration: Int
     var isHost: Bool
 
@@ -14,13 +15,14 @@ struct DailyCallScreen: View {
     private var dailyCallViewModel: DailyCallViewModel
     private var dailyParticipantViewModel: DailyParticipantViewModel
 
-    init(entity: Entity, url: URL, token: String, duration: Int = 0, isHost: Bool = false,shareUrl: String? = nil, onleave: @escaping (_ endCall: Bool) -> Void) {
+    init(entity: Entity? = nil, meetup: Meetup? = nil, url: URL, token: String, duration: Int = 0, isHost: Bool = false,shareUrl: String? = nil, onleave: @escaping (_ endCall: Bool) -> Void) {
         let callManager = DailyCallManager.live
 
-        self.dailyCallViewModel = DailyCallViewModel(manager: callManager,  entity: entity, roomURL: url, token: token, duration: duration, isHost: isHost, shareUrl: shareUrl)
+        self.dailyCallViewModel = DailyCallViewModel(manager: callManager,  entity: entity, meetup: meetup, roomURL: url, token: token, duration: duration, isHost: isHost, shareUrl: shareUrl)
         self.dailyParticipantViewModel = DailyParticipantViewModel(manager: callManager)
 
         self.entity = entity
+        self.meetup = meetup
         self.url = url
         self.token = token
         self.onleave = onleave

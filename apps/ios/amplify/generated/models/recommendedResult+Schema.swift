@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-extension recommendedResult {
+extension RecommendedResult {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case items
@@ -13,13 +13,13 @@ extension recommendedResult {
   //  MARK: - ModelSchema 
   
   public static let schema = defineSchema { model in
-    let recommendedResult = recommendedResult.keys
+    let recommendedResult = RecommendedResult.keys
     
-    model.listPluralName = "recommendedResults"
-    model.syncPluralName = "recommendedResults"
+    model.listPluralName = "RecommendedResults"
+    model.syncPluralName = "RecommendedResults"
     
     model.fields(
-      .field(recommendedResult.items, is: .optional, ofType: .embeddedCollection(of: recommendedItem.self)),
+      .field(recommendedResult.items, is: .optional, ofType: .embeddedCollection(of: RecommendedItem.self)),
       .field(recommendedResult.recommendationId, is: .optional, ofType: .string)
     )
     }

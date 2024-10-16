@@ -5,7 +5,8 @@ import Foundation
 extension EventRSVP {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
-    case entityId
+    case parentId
+    case parentType
     case owner
     case userProfile
     case socialProof
@@ -31,13 +32,14 @@ extension EventRSVP {
     model.syncPluralName = "EventRSVPS"
     
     model.attributes(
-      .index(fields: ["owner", "entityId"], name: nil),
-      .index(fields: ["entityId", "createdAt"], name: "eventRSVPSByEntityIdAndCreatedAt"),
-      .primaryKey(fields: [eventRSVP.owner, eventRSVP.entityId])
+      .index(fields: ["owner", "parentId"], name: nil),
+      .index(fields: ["parentId", "createdAt"], name: "eventRSVPSByParentIdAndCreatedAt"),
+      .primaryKey(fields: [eventRSVP.owner, eventRSVP.parentId])
     )
     
     model.fields(
-      .field(eventRSVP.entityId, is: .required, ofType: .string),
+      .field(eventRSVP.parentId, is: .required, ofType: .string),
+      .field(eventRSVP.parentType, is: .optional, ofType: .enum(type: EventRsvpParentType.self)),
       .field(eventRSVP.owner, is: .required, ofType: .string),
       .belongsTo(eventRSVP.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
       .belongsTo(eventRSVP.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["socialProofId"]),
@@ -57,13 +59,13 @@ extension EventRSVP: ModelIdentifiable {
 
 extension EventRSVP.IdentifierProtocol {
   public static func identifier(owner: String,
-      entityId: String) -> Self {
-    .make(fields:[(name: "owner", value: owner), (name: "entityId", value: entityId)])
+      parentId: String) -> Self {
+    .make(fields:[(name: "owner", value: owner), (name: "parentId", value: parentId)])
   }
 }
 extension ModelPath where ModelType == EventRSVP {
-  public var entityId: FieldPath<String>   {
-      string("entityId") 
+  public var parentId: FieldPath<String>   {
+      string("parentId") 
     }
   public var owner: FieldPath<String>   {
       string("owner") 

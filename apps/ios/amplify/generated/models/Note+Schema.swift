@@ -9,8 +9,10 @@ extension Note {
     case content
     case pinned
     case entityPosition
-    case entityType
+    case parentType
+    case parentId
     case entityId
+    case entityType
     case createdAt
     case owner
     case updatedAt
@@ -30,6 +32,7 @@ extension Note {
     model.syncPluralName = "Notes"
     
     model.attributes(
+      .index(fields: ["parentId", "createdAt"], name: "byParentId"),
       .index(fields: ["entityId", "createdAt"], name: "byEntityId"),
       .index(fields: ["owner", "createdAt"], name: "byOwner"),
       .primaryKey(fields: [note.id])
@@ -40,8 +43,10 @@ extension Note {
       .field(note.content, is: .required, ofType: .string),
       .field(note.pinned, is: .required, ofType: .bool),
       .field(note.entityPosition, is: .optional, ofType: .int),
-      .field(note.entityType, is: .required, ofType: .enum(type: EntityType.self)),
+      .field(note.parentType, is: .optional, ofType: .enum(type: NoteParentType.self)),
+      .field(note.parentId, is: .optional, ofType: .string),
       .field(note.entityId, is: .required, ofType: .string),
+      .field(note.entityType, is: .optional, ofType: .enum(type: EntityType.self)),
       .field(note.createdAt, is: .required, ofType: .dateTime),
       .field(note.owner, is: .optional, ofType: .string),
       .field(note.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -68,6 +73,9 @@ extension ModelPath where ModelType == Note {
     }
   public var entityPosition: FieldPath<Int>   {
       int("entityPosition") 
+    }
+  public var parentId: FieldPath<String>   {
+      string("parentId") 
     }
   public var entityId: FieldPath<String>   {
       string("entityId") 

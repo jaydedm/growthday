@@ -11,13 +11,13 @@ public struct Entity: Model {
   public var validUntil: Temporal.DateTime?
   public var liveState: EntityLiveState?
   public var startTime: Temporal.DateTime?
-  public var duration: Int?
+  public var duration: Double?
   public var redirectId: String?
   public var visibility: EntityVisibility
   public var shareContent: EntityShareContent?
   public var images: [EntityImage?]?
   public var assets: List<Asset>?
-  public var tags: List<EntityTag>?
+  public var tags: [String?]?
   public var order: Int?
   public var rootSlugId: String?
   internal var _children: LazyReference<EntityRelations>
@@ -44,13 +44,13 @@ public struct Entity: Model {
       validUntil: Temporal.DateTime? = nil,
       liveState: EntityLiveState? = nil,
       startTime: Temporal.DateTime? = nil,
-      duration: Int? = nil,
+      duration: Double? = nil,
       redirectId: String? = nil,
       visibility: EntityVisibility,
       shareContent: EntityShareContent? = nil,
       images: [EntityImage?]? = nil,
       assets: List<Asset>? = [],
-      tags: List<EntityTag>? = [],
+      tags: [String?]? = nil,
       order: Int? = nil,
       rootSlugId: String? = nil,
       children: EntityRelations? = nil,
@@ -87,13 +87,13 @@ public struct Entity: Model {
       validUntil: Temporal.DateTime? = nil,
       liveState: EntityLiveState? = nil,
       startTime: Temporal.DateTime? = nil,
-      duration: Int? = nil,
+      duration: Double? = nil,
       redirectId: String? = nil,
       visibility: EntityVisibility,
       shareContent: EntityShareContent? = nil,
       images: [EntityImage?]? = nil,
       assets: List<Asset>? = [],
-      tags: List<EntityTag>? = [],
+      tags: [String?]? = nil,
       order: Int? = nil,
       rootSlugId: String? = nil,
       children: EntityRelations? = nil,
@@ -140,13 +140,13 @@ public struct Entity: Model {
       validUntil = try? values.decode(Temporal.DateTime?.self, forKey: .validUntil)
       liveState = try? values.decode(EntityLiveState?.self, forKey: .liveState)
       startTime = try? values.decode(Temporal.DateTime?.self, forKey: .startTime)
-      duration = try? values.decode(Int?.self, forKey: .duration)
+      duration = try? values.decode(Double?.self, forKey: .duration)
       redirectId = try? values.decode(String?.self, forKey: .redirectId)
       visibility = try values.decode(EntityVisibility.self, forKey: .visibility)
       shareContent = try? values.decode(EntityShareContent?.self, forKey: .shareContent)
       images = try? values.decode([EntityImage].self, forKey: .images)
       assets = try values.decodeIfPresent(List<Asset>?.self, forKey: .assets) ?? .init()
-      tags = try values.decodeIfPresent(List<EntityTag>?.self, forKey: .tags) ?? .init()
+      tags = try? values.decode([String].self, forKey: .tags)
       order = try? values.decode(Int?.self, forKey: .order)
       rootSlugId = try? values.decode(String?.self, forKey: .rootSlugId)
       _children = try values.decodeIfPresent(LazyReference<EntityRelations>.self, forKey: .children) ?? LazyReference(identifiers: nil)
