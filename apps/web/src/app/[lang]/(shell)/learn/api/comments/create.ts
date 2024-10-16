@@ -7,12 +7,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
-import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read/client';
 import { commentCreateSubscription } from './graphql';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
-  ListCommentsQueryKey,
+  listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
 
@@ -37,22 +36,34 @@ function useAddCommentToStore() {
       if (!parentId) {
         return;
       }
-      // Update the comments list query with the new comment
-      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-        ListCommentsQueryKey({ parentId, type }),
-        (old) => {
-          if (!old) {
-            return old;
-          }
-          // Add the new comment to the beginning of the comments list
-          return produce(old, (draft) => {
-            const firstPage = draft.pages.at(0);
-            if (firstPage) {
-              firstPage.comments.unshift(newComment);
+
+      const queryKeyPrefix = listCommentsQueryKey({
+        parentId,
+        type
+      });
+
+      const previousCommentsData =
+        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
+          queryKey: queryKeyPrefix
+        });
+
+      previousCommentsData.forEach(([queryKey, previousComments]) => {
+        if (previousComments) {
+          // Update the comments list query with the new comment
+          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+            queryKey,
+            () => {
+              // Add the new comment to the beginning of the comments list
+              return produce(previousComments, (draft) => {
+                const firstPage = draft.pages.at(0);
+                if (firstPage) {
+                  firstPage.comments.unshift(newComment);
+                }
+              });
             }
-          });
+          );
         }
-      );
+      });
     },
     [queryClient]
   );
@@ -74,16 +85,9 @@ export function useCreateCommentMutation(
   const graphqlClient = useGraphqlClient();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
-  const userProfile = useGetCurrentUserProfile();
 
   return useMutation({
     async mutationFn(variables: CreateCommentMutationInput) {
-      const profileImage = {
-        height: userProfile.data?.profileImage?.height,
-        width: userProfile.data?.profileImage?.width,
-        s3Key: userProfile.data?.profileImage?.s3Key
-      };
-
       // Perform the GraphQL mutation to create a new comment
       const response = await graphqlClient.models.Comment.create(
         {
@@ -120,14 +124,20 @@ export function useCreateCommentMutation(
  * Updates the store with new comments received via subscription.
  *
  * @param threadId - The ID of the thread to subscribe to.
+ * @param options - Options to manage subscription behavior like disabling the subscription etc.
  */
-export function useOnCreateCommentSubscription(threadId: Entity['slugId']) {
+export function useOnCreateCommentSubscription(
+  threadId: Entity['slugId'],
+  options?: {
+    disabled?: boolean;
+  }
+) {
   const graphqlClient = useGraphqlClient();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
 
   useEffect(() => {
-    if (!userId) {
+    if (!threadId || !userId || options?.disabled) {
       return;
     }
     // Subscribe to new comments for the given entity ID
@@ -158,5 +168,5 @@ export function useOnCreateCommentSubscription(threadId: Entity['slugId']) {
       // Cleanup the subscription on component unmount
       subscription.unsubscribe();
     };
-  }, [addCommentToStore, threadId, graphqlClient, userId]);
+  }, [addCommentToStore, threadId, graphqlClient, userId, options?.disabled]);
 }

@@ -9,7 +9,7 @@ import { useCallback, useEffect } from 'react';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
-  ListCommentsQueryKey,
+  listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
 
@@ -35,32 +35,44 @@ export function useUpdateCommentContentInStore() {
       if (!parentId) {
         return;
       }
-      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-        ListCommentsQueryKey({ parentId, type }),
-        (old) => {
-          if (!old) {
-            return old;
-          }
 
-          return produce(old, (draft) => {
-            for (const page of draft.pages) {
-              for (const comment of page.comments) {
-                if (comment.id === variables.id) {
-                  if (variables.content) {
-                    comment.content = variables.content;
-                  }
-                  if (variables.likesCount != null) {
-                    comment.likesCount = variables.likesCount;
-                  }
-                  if (variables.commentsCount != null) {
-                    comment.commentsCount = variables.commentsCount;
+      const queryKeyPrefix = listCommentsQueryKey({
+        parentId,
+        type
+      });
+
+      const previousCommentsData =
+        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
+          queryKey: queryKeyPrefix
+        });
+
+      previousCommentsData.forEach(([queryKey, previousComments]) => {
+        if (previousComments) {
+          // Update the comments list query with the new comment
+          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+            queryKey,
+            () => {
+              return produce(previousComments, (draft) => {
+                for (const page of draft.pages) {
+                  for (const comment of page.comments) {
+                    if (comment.id === variables.id) {
+                      if (variables.content) {
+                        comment.content = variables.content;
+                      }
+                      if (variables.likesCount != null) {
+                        comment.likesCount = variables.likesCount;
+                      }
+                      if (variables.commentsCount != null) {
+                        comment.commentsCount = variables.commentsCount;
+                      }
+                    }
                   }
                 }
-              }
+              });
             }
-          });
+          );
         }
-      );
+      });
     },
     [queryClient]
   );
@@ -94,12 +106,15 @@ export function useUpdateCommentMutation() {
       if (!parentId) {
         return;
       }
-      const queryKey = ListCommentsQueryKey({ parentId, type });
+      const queryKey = listCommentsQueryKey({ parentId, type });
 
       // Cancel ongoing queries related to comments list to prevent race conditions
       await queryClient.cancelQueries({ queryKey });
+
       const previousCommentData =
-        queryClient.getQueryData<InfiniteCommentsPaginatedResponse>(queryKey);
+        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
+          queryKey
+        });
 
       // Optimistically update the comment content in the local store
       updateCommentContentInStore(variables);
@@ -107,18 +122,19 @@ export function useUpdateCommentMutation() {
     },
     onError: (_, variables, context) => {
       const parentId = variables.parentId;
-      const type = variables.type ?? CommentType.COMMENT;
 
       if (!context || !parentId) {
         return;
       }
-      // Rollback the optimistic update if the mutation fails
-      const queryKey = ListCommentsQueryKey({ parentId, type });
 
-      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-        queryKey,
-        context.previousCommentData
-      );
+      context.previousCommentData.forEach(([queryKey, previousComments]) => {
+        if (previousComments) {
+          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+            queryKey,
+            previousComments
+          );
+        }
+      });
     }
   });
 }
@@ -128,14 +144,20 @@ export function useUpdateCommentMutation() {
  * It listens for comment update events and updates the local store accordingly.
  *
  * @param threadId - The ID of the thread to subscribe to comments updates for.
+ * @param options - Options to manage subscription behavior like disabling the subscription etc.
  */
-export function useOnUpdateCommentSubscription(threadId: string) {
+export function useOnUpdateCommentSubscription(
+  threadId: string,
+  options?: {
+    disabled?: boolean;
+  }
+) {
   const updateCommentContentInStore = useUpdateCommentContentInStore();
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
 
   useEffect(() => {
-    if (!userId) {
+    if (!threadId || !userId || options?.disabled) {
       return;
     }
 
@@ -148,8 +170,9 @@ export function useOnUpdateCommentSubscription(threadId: string) {
       }
     }).subscribe({
       next: (data) => {
+        const comment = data as CommentSelectionSetResponse;
         // Update the comment content in the local store
-        updateCommentContentInStore(data as CommentSelectionSetResponse);
+        updateCommentContentInStore(comment);
       }
     });
 
@@ -160,6 +183,7 @@ export function useOnUpdateCommentSubscription(threadId: string) {
     threadId,
     graphqlClient.models.Comment,
     updateCommentContentInStore,
-    userId
+    userId,
+    options?.disabled
   ]);
 }

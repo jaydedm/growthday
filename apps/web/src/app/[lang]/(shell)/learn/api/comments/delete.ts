@@ -15,7 +15,7 @@ import { useCallback, useEffect } from 'react';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
-  ListCommentsQueryKey,
+  listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
 
@@ -41,25 +41,38 @@ function useRemoveCommentFromStore() {
         // For Replies the count is maintained on the comment itself
         // TODO: Optimisticly update the count?
       }
-      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-        ListCommentsQueryKey({ parentId, type }),
-        (old) => {
-          if (!old) {
-            return old;
-          }
-          return produce(old, (draft) => {
-            for (const page of draft.pages) {
-              const index = page.comments.findIndex(
-                (pageComment) => pageComment.id === comment.id
-              );
-              if (index !== -1) {
-                page.comments.splice(index, 1);
-                break;
-              }
+
+      const queryKeyPrefix = listCommentsQueryKey({
+        parentId,
+        type
+      });
+
+      const previousCommentsData =
+        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
+          queryKey: queryKeyPrefix
+        });
+
+      previousCommentsData.forEach(([queryKey, previousComments]) => {
+        if (previousComments) {
+          // Update the comments list query with the new comment
+          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+            queryKey,
+            () => {
+              return produce(previousComments, (draft) => {
+                for (const page of draft.pages) {
+                  const index = page.comments.findIndex(
+                    (pageComment) => pageComment.id === comment.id
+                  );
+                  if (index !== -1) {
+                    page.comments.splice(index, 1);
+                    break;
+                  }
+                }
+              });
             }
-          });
+          );
         }
-      );
+      });
     },
     [queryClient, updateSocialProof]
   );
@@ -91,7 +104,7 @@ export function useDeleteCommentMutation() {
       if (!parentId) {
         return;
       }
-      const commentsListQueryKey = ListCommentsQueryKey({ parentId, type });
+      const commentsListQueryKey = listCommentsQueryKey({ parentId, type });
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
 
       const listQueryCancel = queryClient.cancelQueries({
@@ -107,9 +120,9 @@ export function useDeleteCommentMutation() {
       );
 
       const previousCommentsList =
-        queryClient.getQueryData<InfiniteCommentsPaginatedResponse>(
-          commentsListQueryKey
-        );
+        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
+          queryKey: commentsListQueryKey
+        });
 
       const previousSocialProof =
         queryClient.getQueryData<SocialProofQueryResponse>(socialProofQueryKey);
@@ -120,20 +133,22 @@ export function useDeleteCommentMutation() {
     },
     onError: (_, { comment }, context) => {
       const parentId = comment.parentId;
-      const type = comment.type ?? CommentType.COMMENT;
 
       if (!context || !parentId) {
         return;
       }
 
       const { previousCommentsList, previousSocialProof } = context;
-      const commentsListQueryKey = ListCommentsQueryKey({ parentId, type });
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
 
-      queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-        commentsListQueryKey,
-        previousCommentsList
-      );
+      previousCommentsList.forEach(([queryKey, previousComments]) => {
+        if (previousComments) {
+          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
+            queryKey,
+            previousComments
+          );
+        }
+      });
 
       queryClient.setQueryData<SocialProofQueryResponse>(
         socialProofQueryKey,
@@ -143,13 +158,25 @@ export function useDeleteCommentMutation() {
   });
 }
 
-export function useOnDeleteCommentSubscription(threadId: string) {
+/**
+ * Custom hook to subscribe to delete comments for a specific comment thread.
+ * Updates the store with deleted comment received via subscription.
+ *
+ * @param threadId - The ID of the thread to subscribe to.
+ * @param options - Options to manage subscription behavior like disabling the subscription etc.
+ */
+export function useOnDeleteCommentSubscription(
+  threadId: string,
+  options?: {
+    disabled?: boolean;
+  }
+) {
   const graphqlClient = useGraphqlClient();
   const removeCommentFromStore = useRemoveCommentFromStore();
   const userId = authStore.useTracked.userId();
 
   useEffect(() => {
-    if (!threadId || !userId) {
+    if (!threadId || !userId || options?.disabled) {
       return;
     }
 
@@ -173,5 +200,11 @@ export function useOnDeleteCommentSubscription(threadId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [threadId, graphqlClient, removeCommentFromStore, userId]);
+  }, [
+    threadId,
+    graphqlClient,
+    removeCommentFromStore,
+    userId,
+    options?.disabled
+  ]);
 }

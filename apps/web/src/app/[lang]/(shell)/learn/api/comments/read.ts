@@ -29,26 +29,6 @@ export const listCommentsSelectionSet = [
   'isPinned'
 ] as const;
 
-export const updateCommentsSelectionSet = [
-  'id',
-  'content',
-  'author.publicProfileId',
-  'author.displayName',
-  'author.profileImage.*',
-  'owner',
-  'createdAt',
-  'updatedAt',
-  'threadId',
-  'parentId',
-  'parentType',
-  'type',
-  'likesCount',
-  'commentsCount',
-  'version',
-  'visibility',
-  'isPinned'
-] as const;
-
 export type CommentSelectionSetResponse = SelectionSet<
   Comment,
   typeof listCommentsSelectionSet
@@ -68,11 +48,10 @@ export type ListCommentsInput = {
   type: NonNullable<Comment['type']>;
 };
 
-export const ListCommentsQueryKey = (input: ListCommentsInput) => [
-  'comments',
-  'list',
-  input
-];
+export const listCommentsQueryKey = (
+  input: ListCommentsInput,
+  limit?: number
+) => ['comments', 'list', input, ...(limit ? [{ limit }] : [])] as const;
 
 /**
  * Custom hook to list comments by parent ID with pagination support.
@@ -80,18 +59,16 @@ export const ListCommentsQueryKey = (input: ListCommentsInput) => [
  * It uses React Query's `useInfiniteQuery` to handle infinite scrolling and pagination.
  *
  * @param input - type of comment - reply/comment and parent ID for the comment
+ * @param limit - number of comments to fetch
  */
-export function useListComments(
-  input: ListCommentsInput,
-  loadFirstItem: Boolean = false
-) {
+export function useListComments(input: ListCommentsInput, limit?: number) {
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 
   return useInfiniteQuery({
     initialPageParam: '',
     enabled: !!userId,
-    queryKey: ListCommentsQueryKey(input),
+    queryKey: listCommentsQueryKey(input, limit),
     queryFn: async ({ pageParam }) => {
       const { type, parentId } = input;
       // Fetch comments from the GraphQL API using the provided parameters
@@ -100,8 +77,8 @@ export function useListComments(
           ? MAX_COMMENTS_PAGE_SIZE
           : MAX_COMMENT_REPLIES_PAGE_SIZE;
 
-      if (loadFirstItem && pageParam === '') {
-        paginationLimit = 1;
+      if (limit && !pageParam) {
+        paginationLimit = limit;
       }
 
       const response = await graphqlClient.models.Comment.listCommentByType(
@@ -123,17 +100,14 @@ export function useListComments(
         throw response.errors;
       }
 
-      const result = {
-        comments: response.data,
+      return {
+        comments: compact(response.data) as CommentSelectionSetResponse[],
         nextToken: response.nextToken
       };
-      return result;
     },
     select: (infiniteData) => {
       // Flatten the pages of comments into a single array and remove any undefined or null values
-      return compact(
-        infiniteData.pages.flatMap((page) => page.comments)
-      ) as CommentSelectionSetResponse[];
+      return infiniteData.pages.flatMap((page) => page.comments);
     },
     getNextPageParam(lastPage) {
       return lastPage.nextToken;

@@ -4,10 +4,8 @@ import { CommentType } from '@/__generated__/API';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import { Button } from '@mui/material';
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import compact from 'lodash-es/compact';
-import { HTMLAttributes, ReactNode } from 'react';
+import { ReactNode, useCallback } from 'react';
 import { useOnCreateCommentSubscription } from '../../api/comments/create';
 import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import {
@@ -23,22 +21,17 @@ export type EntityCommentsProps = {
   threadId: CommentSelectionSetResponse['threadId'];
   parentId: CommentSelectionSetResponse['parentId'];
   parentType: CommentSelectionSetResponse['parentType'];
-  commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
-  openBackDrop?: () => void;
-  showMoreComments?: boolean;
-  displayFirstComment?: boolean;
   children?: ReactNode;
-  afterChildren?: ReactNode;
+  onShowMore?: () => void;
+  displayTopComments?: boolean;
 };
 
 export function EntityComments({
   threadId,
   parentId,
   parentType,
-  commentContainerStyles = {},
-  openBackDrop,
-  showMoreComments = true,
-  displayFirstComment = false,
+  onShowMore,
+  displayTopComments,
   children
 }: EntityCommentsProps) {
   // List the direct children comments under given entity
@@ -47,67 +40,61 @@ export function EntityComments({
     hasNextPage,
     fetchNextPage,
     isLoading,
-    isFetchingNextPage
+    isFetchingNextPage,
+    refetch
   } = useListComments(
-    { parentId: parentId, type: CommentType.COMMENT },
-    displayFirstComment
+    {
+      parentId,
+      type: CommentType.COMMENT
+    },
+    displayTopComments ? 1 : undefined
   );
 
   // Listen to create, delete and update for comments
+  useOnCreateCommentSubscription(threadId, { disabled: displayTopComments });
   useOnUpdateCommentSubscription(threadId);
-  useOnCreateCommentSubscription(threadId);
   useOnDeleteCommentSubscription(threadId);
 
+  const handleShowMore = () => {
+    refetch();
+    onShowMore?.();
+  };
+
   return (
-    <Box sx={{ position: 'relative' }}>
-      {showMoreComments ? <>{children}</> : undefined}
-      <Stack
-        direction="column"
-        sx={{ marginTop: '8px', ...commentContainerStyles }}
-      >
+    <Stack
+      direction={displayTopComments ? 'column-reverse' : 'column'}
+      position="relative"
+    >
+      {children}
+      <Stack direction="column">
         {isLoading && <EntityCommentSkeleton />}
 
-        {displayFirstComment && !showMoreComments && !!comments?.length && (
-          <>
-            <EntityComment key={comments[0].id} comment={comments[0]} />
-            <Box
-              sx={{ display: 'flex', width: '100%', justifyContent: 'center' }}
-            >
-              <Button
-                sx={{
-                  borderColor: 'transparent',
-                  color: 'text.primary',
-                  mb: '4px'
-                }}
-                onClick={openBackDrop}
-                variant="text"
-              >
+        {comments?.map((comment) => (
+          <EntityComment key={comment.id} comment={comment} />
+        ))}
+
+        {displayTopComments ? (
+          !!comments?.length &&
+          onShowMore && (
+            <Stack justifyContent="center">
+              <Button color="inherit" onClick={handleShowMore} variant="text">
                 <Trans id="dashboard.show-more-comments">
                   Show More Comments
                 </Trans>
               </Button>
-            </Box>
-          </>
-        )}
-
-        {!!comments?.length && showMoreComments && (
-          <>
-            {compact(comments).map((comment) => (
-              <EntityComment key={comment.id} comment={comment} />
-            ))}
-            <></>
-            <InfiniteLoader
-              my={8}
-              hasMore={hasNextPage}
-              loadMore={fetchNextPage}
-              isLoading={isLoading || isFetchingNextPage}
-            >
-              <Loading fill />
-            </InfiniteLoader>
-          </>
+            </Stack>
+          )
+        ) : (
+          <InfiniteLoader
+            my={8}
+            hasMore={hasNextPage}
+            loadMore={fetchNextPage}
+            isLoading={isLoading || isFetchingNextPage}
+          >
+            <Loading fill />
+          </InfiniteLoader>
         )}
       </Stack>
-      {displayFirstComment && !showMoreComments && children}
-    </Box>
+    </Stack>
   );
 }

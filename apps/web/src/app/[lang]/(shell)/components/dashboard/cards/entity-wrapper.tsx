@@ -21,6 +21,7 @@ import { styled } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
+import { useBoolean } from 'usehooks-ts';
 import { CardToModal } from './card-to-modal-wrapper';
 
 const EntityComments = dynamic(
@@ -76,7 +77,7 @@ export function DashboardEntityWrapper({
   children
 }: DashboardEntityWrapperProps) {
   const [value, setValue] = useState<TabsEnum>(TabsEnum.Comments);
-  const [showMoreComments, setShowMoreComments] = useState<boolean>(false);
+  const { value: isExpanded, setTrue: open, setFalse: close } = useBoolean();
 
   const handleChange = (_: SyntheticEvent, newValue: TabsEnum) => {
     if (newValue) {
@@ -118,11 +119,8 @@ export function DashboardEntityWrapper({
     }
   }, [entityLike, entity.slugId, deleteLike, createLike]);
 
-  const openBackDrop = () => setShowMoreComments(true);
-  const closeBackDrop = () => setShowMoreComments(false);
-
   return (
-    <CardToModal isExpanded={showMoreComments} onClose={closeBackDrop}>
+    <CardToModal isExpanded={isExpanded} onClose={close}>
       <Box zIndex={1} position="relative">
         {children}
       </Box>
@@ -184,9 +182,8 @@ export function DashboardEntityWrapper({
             parentId={entity.slugId}
             threadId={entity.slugId}
             parentType={CommentParentType.ENTITY}
-            openBackDrop={openBackDrop}
-            showMoreComments={showMoreComments}
-            displayFirstComment
+            onShowMore={open}
+            displayTopComments={!isExpanded}
           >
             <CreateComment
               parentType={CommentParentType.ENTITY}

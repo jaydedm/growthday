@@ -139,7 +139,13 @@ function createSessionFromUser(inputUser: User): Session {
 
 async function renderUI({ children }: RenderUIProps = {}) {
   const result = render(
-    <DashboardCardWrapper disableShowMore={false} parentId={entity.slugId} parentType={parentType as CommentSelectionSetResponse['parentType']}>{children}</DashboardCardWrapper>
+    <DashboardCardWrapper
+      disableComments={false}
+      parentId={entity.slugId}
+      parentType={parentType as CommentSelectionSetResponse['parentType']}
+    >
+      {children}
+    </DashboardCardWrapper>
   );
 
   return result;
@@ -157,7 +163,6 @@ describe('Card Media Wrapper', () => {
     queryClient.clear();
   });
 
-
   describe('Comment', () => {
     it('should render children correctly', async () => {
       const children = <div data-testid="child">Child Content</div>;
@@ -166,6 +171,5 @@ describe('Card Media Wrapper', () => {
     });
 
     // TODO Copy all resolved Comments test rom entity wrapper
-
   });
 });
