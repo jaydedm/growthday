@@ -101,7 +101,7 @@ export default async function Dashboard({
               data-testid="dashboard-streak-title"
             >
               <Trans id="dashboard.dashboard-streak-title">
-                Your daily growth streak
+                Your Daily Growth Streak
               </Trans>
             </Typography>
             {isDevToolsEnabled && <DashboardDatepicker date={date} />}

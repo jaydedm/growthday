@@ -956,6 +956,7 @@
       "agenda": {
         "title": "Agenda"
       },
+      "cancel-rsvp-button": "Cancelar RSVP",
       "duration": "{duration, plural, one {# minuto} other {# minutos}}",
       "ended-header-banner": {
         "non-rsvp": {

@@ -196,7 +196,7 @@
     "checklistTitle": "Lista de verificación de hoy",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
     "continueWatchingTab": "Seguir viendo",
-    "dashboard-streak-title": "Tu racha de crecimiento diaria",
+    "dashboard-streak-title": "Su racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
     "lifescoreSubheader": "Puntúa tu día y captura la gratitud",
     "lifescoreTitle": "Reflexión nocturna",
@@ -956,6 +956,7 @@
       "agenda": {
         "title": "Orden del día"
       },
+      "cancel-rsvp-button": "Cancelar RSVP",
       "duration": "{duration, plural, one {# minuto} other {# minutos}}",
       "ended-header-banner": {
         "non-rsvp": {

@@ -196,7 +196,7 @@
     "checklistTitle": "Today's Checklist",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "continueWatchingTab": "Continue Watching",
-    "dashboard-streak-title": "Your daily growth streak",
+    "dashboard-streak-title": "Your Daily Growth Streak",
     "journalTitle": "Fill out today's mindset prompt",
     "lifescoreSubheader": "Score your day & capture gratitude",
     "lifescoreTitle": "Evening Reflection",
@@ -956,6 +956,7 @@
       "agenda": {
         "title": "Agenda"
       },
+      "cancel-rsvp-button": "Cancel RSVP",
       "duration": "{duration, plural, one {# minute} other {# minutes}}",
       "ended-header-banner": {
         "non-rsvp": {
