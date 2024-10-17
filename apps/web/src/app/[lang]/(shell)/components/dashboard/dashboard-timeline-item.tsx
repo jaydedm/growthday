@@ -8,7 +8,7 @@ import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot, { timelineDotClasses } from '@mui/lab/TimelineDot';
 import TimelineItem, { timelineItemClasses } from '@mui/lab/TimelineItem';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import Checkbox, { checkboxClasses } from '@mui/material/Checkbox';
+import NoSsr from '@mui/material/NoSsr';
 import { styled } from '@mui/material/styles';
 import { ReactNode } from 'react';
 
@@ -24,16 +24,10 @@ const StyledTimelineDot = styled(TimelineDot)(({ theme }) => ({
   [`&.${timelineDotClasses.root}`]: {
     padding: 0,
     backgroundColor: theme.palette.background.paper,
-    margin: '8px 0'
+    margin: '8px 0',
+    borderWidth: 0
   }
 }));
-
-const StyledCheckbox = styled(Checkbox)({
-  [`&.${checkboxClasses.root}`]: {
-    padding: 0,
-    margin: -4
-  }
-});
 
 const StyledTimelineConnector = styled(TimelineConnector)(({ theme }) => ({
   [`&.${timelineConnectorClasses.root}`]: {
@@ -55,16 +49,13 @@ export function DashboardTimelineItem({
   return (
     <StyledTimelineItem>
       <TimelineSeparator>
-        <StyledTimelineDot
-          variant="outlined"
-          color={checked ? 'secondary' : undefined}
-        >
-          <StyledCheckbox
-            icon={<RadioButtonUnchecked sx={{ opacity: 0 }} />}
-            checkedIcon={<CheckCircle />}
-            color="secondary"
-            checked={checked}
-          />
+        <StyledTimelineDot variant="outlined">
+          <RadioButtonUnchecked sx={{ color: 'grey.400' }} />
+          <NoSsr>
+            {checked && (
+              <CheckCircle sx={{ position: 'absolute' }} color="secondary" />
+            )}
+          </NoSsr>
         </StyledTimelineDot>
         <StyledTimelineConnector />
       </TimelineSeparator>
