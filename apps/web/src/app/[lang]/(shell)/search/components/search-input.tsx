@@ -10,7 +10,6 @@ import SearchIcon from '@mui/icons-material/Search';
 import { Autocomplete, InputAdornment } from '@mui/material';
 import match from 'autosuggest-highlight/match';
 import parse from 'autosuggest-highlight/parse';
-import { useRouter } from 'next/navigation';
 import { SyntheticEvent } from 'react';
 import { StyledTextField } from './styled-text-field';
 
@@ -40,11 +39,11 @@ export function SearchInput({
   isFetching,
   onSearch
 }: SearchInputProps) {
-  const router = useRouter();
   const { i18n } = useLingui();
 
   return (
     <Autocomplete
+      value=""
       data-testid="nav-search-bar"
       freeSolo
       options={options}
