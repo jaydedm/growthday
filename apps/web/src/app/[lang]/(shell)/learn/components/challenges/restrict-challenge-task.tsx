@@ -63,7 +63,16 @@ export function RestrictChallengeTask({
       challengeRestriction.type === ChallengeRestrictionType.NOT_STARTED
     ) {
       return (
-        <Button disabled>
+        <Button
+          disabled
+          sx={(theme) => ({
+            '&.Mui-disabled': {
+              // Figma state
+              backgroundColor: theme.palette.grey[300],
+              color: theme.palette.common.black
+            }
+          })}
+        >
           <ChallengeUnlocksIn
             color={'inherit'}
             secondsToStart={challengeRestriction.timeToUnlock.asSeconds()}
