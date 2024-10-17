@@ -42,7 +42,6 @@ export function AmbassadorTable({
             <TableCell>
               <Trans id="leaderboard.ambassador.table.name">Name</Trans>
             </TableCell>
-            <TableCell width={120} align="right" />
           </TableRow>
         </TableHead>
         <TableBody sx={{ '.MuiTableCell-root': { border: 'none' } }}>
@@ -53,14 +52,11 @@ export function AmbassadorTable({
                   {index + 1}
                 </TableCell>
                 <TableCell>{item.profile?.displayName ?? ''}</TableCell>
-                <TableCell width={120} align="right">
-                  {item.totalReferralsCount}
-                </TableCell>
               </TableRow>
             ))}
           {!items.length && !isLoading && (
             <TableRow>
-              <TableCell padding="none" colSpan={3}>
+              <TableCell padding="none" colSpan={2}>
                 <EmptyState
                   elevation={0}
                   sx={{
@@ -102,7 +98,7 @@ export function AmbassadorTable({
         >
           {range(4).map((index) => (
             <TableRow key={index}>
-              <TableCell colSpan={3}>
+              <TableCell colSpan={2}>
                 <Skeleton variant="rounded" />
               </TableCell>
             </TableRow>
