@@ -75,3 +75,5 @@ jobs:
         env:
           CDK_DEFAULT_ACCOUNT: ${{steps.login-to-aws.outputs.aws-account-id}}
           CDK_DEFAULT_REGION: 'us-east-1'
+          DELPHI_SSO_PRIVATE_KEY: ${{ secrets.DELPHI_SSO_PRIVATE_KEY }}
+          DELPHI_SSO_PUBLIC_KEY: ${{ secrets.DELPHI_SSO_PUBLIC_KEY }}

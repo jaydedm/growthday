@@ -23,6 +23,9 @@
 		{
 			"name": "web",
 			"path": "apps/web"
+		},
+		{
+			"path": "apps/shared"
 		}
 	],
 	"settings": {
