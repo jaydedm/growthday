@@ -132,7 +132,7 @@ export function ChecklistList({
         const newChecklist: PopulatedChecklist = {
           date: selectedDate,
           owner: userId,
-          started: false,
+          started: item.completed,
           completed: false,
           items: [item]
         };
