@@ -1,5 +1,7 @@
 'use client';
 
+import useStableCallback from '@/hooks/use-stable-callback';
+import { isEditableElement } from '@/utils/is-editable-element';
 import { useEffect, ReactNode, useRef } from 'react';
 import Modal from '@mui/material/Modal';
 import Paper from '@mui/material/Paper';
@@ -39,11 +41,31 @@ export function CardToModal({
 }: CardToModalProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const handleClose = () => {
+  const handleClose = useStableCallback(() => {
     if (isExpanded) {
       onClose();
     }
-  };
+  });
+
+  useEffect(() => {
+    if (isExpanded) {
+      const handleEscape = (event: KeyboardEvent) => {
+        if (
+          event.key === 'Escape' &&
+          !isEditableElement(event.target as HTMLElement)
+        ) {
+          handleClose();
+        }
+      };
+
+      document.addEventListener('keyup', handleEscape);
+
+      // Cleanup the event listener on component unmount
+      return () => {
+        document.removeEventListener('keyup', handleEscape);
+      };
+    }
+  }, [isExpanded, handleClose]);
 
   useEffect(() => {
     // Since we are manipulating the parent of the Dom, React dom wont be affected.
@@ -58,7 +80,7 @@ export function CardToModal({
   }, [isExpanded]);
 
   return (
-    <Box ref={rootRef}>
+    <Box ref={rootRef} onKeyUp={console.log}>
       <Modal
         open
         disablePortal
@@ -87,7 +109,7 @@ export function CardToModal({
                   position: 'absolute',
                   top: 8,
                   right: 8,
-                  zIndex: 1,
+                  zIndex: 2,
                   backgroundColor: 'background.default',
                   '&:hover, &:focus': {
                     backgroundColor: 'background.paper'

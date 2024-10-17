@@ -55,7 +55,7 @@ export function useUpdateCommentContentInStore() {
               return produce(previousComments, (draft) => {
                 for (const page of draft.pages) {
                   for (const comment of page.comments) {
-                    if (comment.id === variables.id) {
+                    if (comment?.id === variables.id) {
                       if (variables.content) {
                         comment.content = variables.content;
                       }
