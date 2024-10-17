@@ -55,15 +55,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
               alt={entity.title}
             />
           )}
-          <Box
-            sx={[
-              absoluteFill,
-              {
-                background:
-                  'linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.8) 85%)'
-              }
-            ]}
-          />
+          <Box sx={absoluteFill} />
           <Stack
             direction="column"
             spacing={1}
