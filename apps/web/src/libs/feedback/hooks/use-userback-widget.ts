@@ -31,6 +31,7 @@ export function useUserbackWidget(ubOptions?: UserbackOptions) {
     queryKey: ['userback'],
     queryFn: () =>
       Userback(USERBACK_WIDGET_ACCESS_TOKEN ?? '', {
+        native_screenshot: false,
         ...ubOptions,
         widget_settings: {
           // @ts-ignore

@@ -1,5 +1,6 @@
 'use client';
 
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useUserbackWidget } from './use-userback-widget';
 import { authStore } from '@/stores/auth-store';
@@ -155,6 +156,7 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   const _forceUpdate = useForcedRerendering();
   const forceUpdate = useDebounceCallback(_forceUpdate, 100);
   const user = authStore.useTracked.user();
+  const { data: userProfile, isLoading } = useGetCurrentUserProfile();
   const [isLoaded, setIsLoaded] = useState(false);
 
   const { data: ub } = useUserbackWidget({
@@ -167,13 +169,13 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   });
 
   useEffect(() => {
-    if (user && ub) {
+    if (userProfile && user && ub) {
       ub.identify(user.sub, {
-        name: user.name,
+        name: userProfile.displayName || 'Guest User',
         email: user.email
       });
     }
-  }, [user, ub]);
+  }, [isLoading, userProfile, user, ub]);
 
   const isOpen = (() => {
     const el = getUserbackContainerEl();
@@ -279,7 +281,7 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
    * Updates the capturing state and forces a component re-render based on observed changes.
    */
   useEffect(() => {
-    if (isLoaded && ub) {
+    if (ub) {
       let observer: MutationObserver | null;
       const el = getUserbackContainerEl();
       if (el) {

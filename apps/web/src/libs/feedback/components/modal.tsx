@@ -14,7 +14,7 @@ import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
 import { Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
-import Dialog from '@mui/material/Dialog';
+import Dialog, { DialogProps } from '@mui/material/Dialog';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -40,7 +40,7 @@ const defaultValues: FeedbackFormValues = {
   bugLocation: ''
 };
 
-export function FeedbackModal() {
+export function FeedbackModal(props: Partial<DialogProps>) {
   const { i18n } = useLingui();
 
   const form = useForm<FeedbackFormValues>({
@@ -68,15 +68,13 @@ export function FeedbackModal() {
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
 
-  const open = appStore.useTracked.feedbackOpen();
-
-  const onClose = () => {
+  const handleClose = () => {
     setIsLoading(false);
-    appStore.set.feedbackOpen(false);
+    props.onClose?.({}, 'backdropClick');
   };
 
   const userbackUtils = useUserbackUtils({
-    onClose,
+    onClose: handleClose,
     afterSend: async () => {
       form.reset({ ...defaultValues, type });
       setIsLoading(false);
@@ -142,13 +140,14 @@ export function FeedbackModal() {
       fullWidth
       fullScreen={isMobileView}
       maxWidth="md"
-      open={open && !userbackUtils.isCapturing}
-      onClose={onClose}
+      {...props}
+      open={!!props.open && !userbackUtils.isCapturing}
+      onClose={handleClose}
     >
       <IconButton
         sx={{ top: 8, right: 8, position: 'absolute', zIndex: 1 }}
         size="small"
-        onClick={onClose}
+        onClick={handleClose}
       >
         <CloseOutlinedIcon />
       </IconButton>
