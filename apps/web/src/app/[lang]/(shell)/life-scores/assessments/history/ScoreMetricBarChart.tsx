@@ -199,10 +199,15 @@ export function LifescoreMetricBarChart({
             const previousScore = data[dataIndex]?.unalteredPreviousScore ?? 0;
             return 'Previous: ' + previousScore + '%';
           }
+        },
+        {
+          dataKey: 'percentDifference',
+          stack: 'lifescores',
+          valueFormatter: (value) => 'Percent Change: ' + value + '%'
         }
       ]}
       barLabel={barLabelRenderer}
-      slots={{ barLabel: BarLabel, popper: Tooltip }}
+      slots={{ barLabel: BarLabel }}
       tooltip={{ trigger: 'axis' }}
       xAxis={[
         {
