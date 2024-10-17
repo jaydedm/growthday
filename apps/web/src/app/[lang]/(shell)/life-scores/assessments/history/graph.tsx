@@ -4,12 +4,11 @@ import { useLingui } from '@lingui/react';
 import { Box, useTheme } from '@mui/material';
 import { alpha, Theme } from '@mui/material/styles';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { useMemo } from 'react';
-import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
-import { useLifescoreType } from './useLifescoreType';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { useMemo } from 'react';
+import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -24,6 +23,7 @@ type HistoryGraphProps = {
   containerStyles?: ThemeStyles;
   chartContainerStyles?: ThemeStyles;
   chartStyles?: ThemeStyles;
+  lifescoreType: string;
   HistoryGraphHeader?: React.ReactNode;
   HistoryGraphFooter?: React.ReactNode;
 };
@@ -36,12 +36,12 @@ export default function LifescoreHistoryGraph({
   chartContainerStyles = () => ({}),
   chartStyles = () => ({}),
   HistoryGraphHeader,
+  lifescoreType,
   HistoryGraphFooter
 }: HistoryGraphProps) {
   const theme = useTheme();
   const { i18n } = useLingui();
 
-  const lifescoreType = useLifescoreType();
   const lifescoreDataIsChanging = lifescoresStore.use.lifescoreDataIsChanging();
   const lifescoreMetricFilter =
     lifescoresStore.use.lifescoreMetricHistoryFilter();
@@ -78,7 +78,7 @@ export default function LifescoreHistoryGraph({
       const xKey = x.toISOString();
 
       if (!highestYByX[xKey] || y > highestYByX[xKey].y) {
-        highestYByX[xKey] = lifescore; 
+        highestYByX[xKey] = lifescore;
       }
     });
 
@@ -109,7 +109,7 @@ export default function LifescoreHistoryGraph({
   
     const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
   
-    return `${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+    return `Daily Score${scoresForCurrentDay.length > 1 ? 's': ''}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
   };
   
 
@@ -151,6 +151,9 @@ export default function LifescoreHistoryGraph({
       >
         {!!HistoryGraphHeader && <>{HistoryGraphHeader}</>}
         <LineChart
+          tooltip={{
+            trigger: dailyHighLifescoreCoordinates.length ? 'item' : 'none'
+          }}
           slotProps={{
             loadingOverlay: {
               message: i18n.t({
@@ -236,4 +239,3 @@ export default function LifescoreHistoryGraph({
     </Box>
   );
 }
-

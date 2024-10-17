@@ -79,7 +79,6 @@ export function LifescoreHistoryCard({
       </Typography>
     );
   }, [lifescores]);
-
   return (
     <Stack
       direction={{ xs: 'column', md: 'row' }}
@@ -130,6 +129,7 @@ export function LifescoreHistoryCard({
       <Box flex={1} width={{ xs: '100%', md: 'auto' }}>
         <LifescoreHistoryGraph
           lifescores={lifescores}
+          lifescoreType={lifescoreType}
           lifescoresIsLoading={isLoading}
           lifescoresFailedToLoad={false}
           containerStyles={() => ({ background: 'none', padding: 0 })}
