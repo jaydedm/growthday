@@ -1,47 +1,48 @@
 'use client';
 
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import { Loading } from '@/components/loading';
+import { Trans } from '@lingui/macro';
+import CreateIcon from '@mui/icons-material/Create';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
   Box,
   Button,
-  Typography,
-  IconButton
+  IconButton,
+  Typography
 } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CreateIcon from '@mui/icons-material/Create';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { Lifescore, lifescoreTypeLabels } from '../constants/labels';
-import { Trans } from '@lingui/macro';
-import { useLifescoreType } from './useLifescoreType';
 import dayjs from 'dayjs';
+import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { MouseEvent, useCallback, useRef, useState } from 'react';
-import { CreateJournal } from '../../../journal/components/create-journal';
+import { useResizeObserver } from 'usehooks-ts';
 import { useDeleteLifescore } from '../../api/delete';
-import { Loading } from '@/components/loading';
+import { LifescoreGauge } from '../../components/lifescore-gauge';
+import { DeleteLifescoreDialog } from '../components/delete-lifescore-dialog';
+import { Lifescore, lifescoreTypeLabels } from '../constants/labels';
 import {
   LifescoreMetricBarChart,
   LifescoreMetricBarChartLegend
 } from './ScoreMetricBarChart';
-import { useResizeObserver } from 'usehooks-ts';
-import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
-import { DeleteLifescoreDialog } from '../components/delete-lifescore-dialog';
-import { LifescoreGauge } from '../../components/lifescore-gauge';
+import { useLifescoreType } from './useLifescoreType';
 
 type ScoreActivityCardProps = {
   lifescore: Lifescore;
   lifescoreMetrics: Array<[string, React.ReactNode]>;
   isFirstCard: boolean;
+  onToggle: () => void;
+  expanded: boolean
 };
 
 export function ScoreActivityCard({
   lifescore,
   lifescoreMetrics,
-  isFirstCard
+  onToggle,
+  expanded
 }: ScoreActivityCardProps) {
-  const [expanded, setExpanded] = useState(isFirstCard);
   const [showJournalEditor, setShowJournalEditor] = useState(false);
   const [deletingLifescore, setDeletingLifescore] = useState(false);
 
@@ -93,7 +94,7 @@ export function ScoreActivityCard({
         type: 'BUTTON'
       });
     }
-    setExpanded(expanded);
+    onToggle()
   };
 
   const toggleJournalEditor = () =>

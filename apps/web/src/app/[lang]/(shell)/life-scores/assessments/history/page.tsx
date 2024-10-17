@@ -18,7 +18,7 @@ import {
   useTheme
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { useLifescoreHistory } from '../../api/read';
 import { LifescoreGauge } from '../../components/lifescore-gauge';
@@ -78,6 +78,18 @@ export default function LifescoreHistoryPage() {
       lifescoreType
     );
   }, [lifescores, lifescoreHistoryMetricFilter, lifescoreType]);
+
+  const [expandedMap, setExpandedMap] = useState<Record<number, boolean>>({
+    0: true,
+  });
+
+
+  const toggleExpanded = (index: number) => {
+    setExpandedMap((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }));
+  };
 
   return (
     <PageLayout>
@@ -144,6 +156,8 @@ export default function LifescoreHistoryPage() {
                   lifescore={lifescore}
                   lifescoreMetrics={lifescoreMetrics}
                   isFirstCard={index === 0}
+                  onToggle={() => toggleExpanded(index)}
+                  expanded={!!expandedMap[index]} 
                 />
               </Box>
             )}
