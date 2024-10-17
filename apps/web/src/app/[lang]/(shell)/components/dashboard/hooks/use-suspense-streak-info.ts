@@ -34,7 +34,7 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
       // marked as completed
       weekDates.filter((weekDate) => {
         return dashboardStreaks?.some((streak) =>
-          dayjs(weekDate).isBetween(
+          dayjs.tz(weekDate).isBetween(
             streak.startDate,
             streak.lastActiveDate,
             'day',

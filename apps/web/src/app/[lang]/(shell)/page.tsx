@@ -46,11 +46,11 @@ export default async function Dashboard({
 
   const date =
     isDevToolsEnabled && searchParams?.date
-      ? dayjs(searchParams.date).tz(timezone).format('YYYY-MM-DD')
+      ? dayjs.tz(searchParams.date, timezone).format('YYYY-MM-DD')
       : dayjs().tz(timezone).format('YYYY-MM-DD');
 
-  const month = dayjs(date).tz(timezone).format('YYYY-MM');
-  const weekDates = createWeekDates(date);
+  const month = dayjs.tz(date, timezone).format('YYYY-MM');
+  const weekDates = createWeekDates(date, timezone);
   const startOfWeek = weekDates[0];
 
   const graphqlClient = await getServerGraphqlClient();

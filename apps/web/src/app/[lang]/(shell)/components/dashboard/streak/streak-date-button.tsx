@@ -39,7 +39,7 @@ export function StreakDateButton({
       variant={isCurrentDate && !isCompleted ? 'outlined' : 'contained'}
       disabled={!isCurrentDate && !isCompleted}
     >
-      {dayjs(weekDate).locale('en').format('dd').slice(0, 1)}
+      {dayjs.tz(weekDate).locale('en').format('dd').slice(0, 1)}
     </Button>
   );
 }
