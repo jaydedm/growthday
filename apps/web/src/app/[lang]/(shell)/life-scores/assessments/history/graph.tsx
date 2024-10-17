@@ -4,11 +4,14 @@ import { useLingui } from '@lingui/react';
 import { Box, useTheme } from '@mui/material';
 import { alpha, Theme } from '@mui/material/styles';
 import { LineChart } from '@mui/x-charts/LineChart';
-import dayjs from 'dayjs';
 import { useMemo } from 'react';
 import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
 import { useLifescoreType } from './useLifescoreType';
-import { DatasetElementType } from '@mui/x-charts/internals';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 type ThemeStyles = (
   theme: Theme
@@ -64,7 +67,7 @@ export default function LifescoreHistoryGraph({
     lifescoreMetric: string
   ): LifescoreXY[] =>
     lifescores.map((lifescore) => ({
-      x: dayjs(lifescore.createdAt).startOf('day').toDate(),
+      x: dayjs.tz(lifescore.createdAt).startOf('day').toDate(),
       y: getLifescoreMetric(lifescore, lifescoreMetric)
     }));
 
@@ -87,15 +90,28 @@ export default function LifescoreHistoryGraph({
     [lifescores, lifescoreMetricFilter, lifescoreDataIsChanging]
   );
 
-  // Transform dailyHighLifescoreCoordinates into objects that fit the expected dataset format
-  const dailyHighLifescoreCoordinates = useMemo(
-    () =>
-      filterHighestScorePerDay(allLifescoreXYCoordinates).map((entry) => ({
-        x: entry.x, 
-        y: entry.y 
-      })),
-    [allLifescoreXYCoordinates]
-  );
+  const dailyHighLifescoreCoordinates = useMemo(() => {
+    return filterHighestScorePerDay(allLifescoreXYCoordinates)
+      .filter((entry) => entry.x !== undefined && entry.y !== undefined)
+      .map((entry) => ({
+        x: entry.x,
+        y: entry.y
+      }));
+  }, [allLifescoreXYCoordinates]);
+  
+  const valueFormatter = (v: number | null, { dataIndex }: { dataIndex: number }) => {
+    if (v === null) return ''; 
+  
+    const currentDate = dailyHighLifescoreCoordinates[dataIndex]?.x;
+    if (!currentDate) return '';
+  
+    const dateKey = dayjs.tz(currentDate).startOf('day').toISOString();
+  
+    const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
+  
+    return `${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+  };
+  
 
   const dateToAllScoresMap = useMemo(() => {
     const map: Record<string, number[]> = {};
@@ -116,17 +132,6 @@ export default function LifescoreHistoryGraph({
 
     return map;
   }, [allLifescoreXYCoordinates]);
-
-  const valueFormatter = (v: number | null, { dataIndex }: { dataIndex: number }) => {
-    if (v === null) return '';
-
-    const currentDate = dailyHighLifescoreCoordinates[dataIndex].x;
-    const dateKey = dayjs(currentDate).startOf('day').toISOString();
-
-    const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
-
-    return `${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
-  };
 
   return (
     <Box
