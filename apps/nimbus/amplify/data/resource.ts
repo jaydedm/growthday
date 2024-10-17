@@ -24,11 +24,13 @@ import { checklistSchema } from './schema/checklist';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
 import { dashboardSchema } from './schema/dashboard';
+import { delphiSchema } from './schema/delphi';
 import { entitySchema } from './schema/entity';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 import { journalSchema } from './schema/journal';
 import { leaderboardSchema } from './schema/leaderboard';
 import { lifescoreSchema } from './schema/lifescore';
+import { meetupSchema } from './schema/meetup';
 import { noteSchema } from './schema/note';
 import { paymentSchema } from './schema/payment';
 import { playbackMediaSchema } from './schema/playback-media';
@@ -37,7 +39,6 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
-import { meetupSchema } from './schema/meetup';
 
 const schema = a
   .schema({
@@ -62,7 +63,8 @@ const schema = a
     ...paymentSchema,
     ...leaderboardSchema,
     ...productSchema,
-    ...meetupSchema
+    ...meetupSchema,
+    ...delphiSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

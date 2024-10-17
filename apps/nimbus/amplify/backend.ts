@@ -12,6 +12,12 @@ import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
 import { addMessageHandler } from './functions/mutations/add-message/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
+import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
+import {
+  joinMeetupHandler,
+  onMeetupEndHandler,
+  startMeetupHandler
+} from './functions/mutations/meetups/resource';
 import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
@@ -22,6 +28,10 @@ import { getEntitlementsHandler } from './functions/payment/queries/get-entitlem
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
+import {
+  getDelphiJWTHandler,
+  overrideGetDelphiJWTHander
+} from './functions/queries/get-delphi-jwt/resource';
 import {
   getRecommendationsHandler,
   overrideGetRecommendationsHandler
@@ -36,12 +46,6 @@ import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/ove
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
-import {
-  joinMeetupHandler,
-  onMeetupEndHandler,
-  startMeetupHandler
-} from './functions/mutations/meetups/resource';
-import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -85,7 +89,9 @@ const backend = defineBackend({
   // Meetups handlers
   startMeetupHandler,
   joinMeetupHandler,
-  onMeetupEndHandler
+  onMeetupEndHandler,
+
+  getDelphiJWTHandler
 });
 
 export type Backend = typeof backend;
@@ -95,6 +101,7 @@ overrideAuthResources(backend.auth.resources.cfnResources);
 overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
 overrideGetRecommendationsHandler(backend);
+overrideGetDelphiJWTHander(backend);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack('StrapiDataSyncStack'),
