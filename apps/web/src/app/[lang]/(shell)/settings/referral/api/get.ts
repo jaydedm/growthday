@@ -27,7 +27,9 @@ export function useGetReferralEarningsSummary() {
   return useQuery({
     queryKey: GetReferralEarningsSummaryQueryKey,
     queryFn: async () => {
-      const { data } = await graphqlClient.queries.getReferralEarningsSummary();
+      const { data } = await graphqlClient.queries.getReferralEarningsSummary(
+        {}
+      );
       return data;
     },
     enabled: isSignedIn

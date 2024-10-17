@@ -50,7 +50,8 @@ export function getReferralProfileQuery(
 
 export function getReferralEarningsSummaryQuery(
   graphqlClient: GraphqlClient,
-  owner: string
+  owner: string,
+  startDate: string
 ): UseSuspenseQueryOptions<
   GetReferralEarningsSummary | null,
   DefaultError,
@@ -65,7 +66,7 @@ export function getReferralEarningsSummaryQuery(
         return null;
       }
       const { data, errors } =
-        await graphqlClient.queries.getReferralEarningsSummary();
+        await graphqlClient.queries.getReferralEarningsSummary({ startDate });
       if (errors?.length) {
         console.error(errors);
       }

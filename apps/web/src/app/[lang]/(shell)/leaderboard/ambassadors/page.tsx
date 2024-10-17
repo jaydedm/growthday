@@ -21,6 +21,7 @@ dayjs.extend(timezone);
 export default async function AmbassadorsPage() {
   const user = await getCurrentUserServer();
   const timezone = user?.zoneinfo || 'UTC';
+  const startDate = dayjs().tz(timezone).startOf('M').format('YYYY-MM-DD');
   const month = dayjs().tz(timezone).startOf('M').format('YYYY-MM');
 
   const graphqlClient = await getServerGraphqlClient();
@@ -36,7 +37,7 @@ export default async function AmbassadorsPage() {
     );
     queryClient.prefetchQuery(getReferralProfileQuery(graphqlClient, user.id));
     queryClient.prefetchQuery(
-      getReferralEarningsSummaryQuery(graphqlClient, user.id)
+      getReferralEarningsSummaryQuery(graphqlClient, user.id, startDate)
     );
   }
 
@@ -51,7 +52,7 @@ export default async function AmbassadorsPage() {
       >
         <AmbassadorGuidelines />
         <AmbassadorProfile />
-        <AmbassadorStats month={month} />
+        <AmbassadorStats month={month} startDate={startDate} />
       </Grid>
       <AmbassadorSummary month={month} />
     </HydrationBoundary>

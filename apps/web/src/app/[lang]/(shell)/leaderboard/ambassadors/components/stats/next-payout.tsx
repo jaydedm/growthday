@@ -6,12 +6,12 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-export function NextPayout() {
+export function NextPayout({ startDate }: { startDate: string }) {
   const formatCurrency = useFormatCurrency();
   const owner = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
   const { data } = useSuspenseQuery(
-    getReferralEarningsSummaryQuery(graphqlClient, owner)
+    getReferralEarningsSummaryQuery(graphqlClient, owner, startDate)
   );
   return formatCurrency(data?.currentMonthEarnings ?? 0);
 }

@@ -8,8 +8,15 @@ import Grid from '@mui/material/Unstable_Grid2';
 import { PaidSubscribers } from './stats/paid-subscribers';
 import { NextPayout } from './stats/next-payout';
 import { PayoutDate } from './stats/payout-date';
+import { Clicks } from './stats/clicks';
 
-export function AmbassadorStats({ month }: { month: string }) {
+export function AmbassadorStats({
+  month,
+  startDate
+}: {
+  month: string;
+  startDate: string;
+}) {
   return (
     <>
       <Grid mb={-2} xs={12}>
@@ -17,7 +24,19 @@ export function AmbassadorStats({ month }: { month: string }) {
           <Trans id="leaderboard.ambassador.thisMonth">This Month</Trans>
         </Typography>
       </Grid>
-      <Grid xs={12} sm={6} lg={3}>
+      <Grid xs={12} sm={4} lg={12 / 5}>
+        <Paper sx={{ p: 2 }}>
+          <Typography gutterBottom variant="h6" fontWeight={600}>
+            <Suspense fallback={<Skeleton />}>
+              <Clicks startDate={startDate} />
+            </Suspense>
+          </Typography>
+          <Typography color="text.secondary" variant="body2">
+            <Trans id="leaderboard.ambassador.clicks">Clicks</Trans>
+          </Typography>
+        </Paper>
+      </Grid>
+      <Grid xs={12} sm={4} lg={12 / 5}>
         <Paper sx={{ p: 2 }}>
           <Typography gutterBottom variant="h6" fontWeight={600}>
             <Suspense fallback={<Skeleton />}>
@@ -29,7 +48,7 @@ export function AmbassadorStats({ month }: { month: string }) {
           </Typography>
         </Paper>
       </Grid>
-      <Grid xs={12} sm={6} lg={3}>
+      <Grid xs={12} sm={4} lg={12 / 5}>
         <Paper sx={{ p: 2 }}>
           <Typography gutterBottom variant="h6" fontWeight={600}>
             <Suspense fallback={<Skeleton />}>
@@ -43,11 +62,11 @@ export function AmbassadorStats({ month }: { month: string }) {
           </Typography>
         </Paper>
       </Grid>
-      <Grid xs={12} sm={6} lg={3}>
+      <Grid xs={12} sm={4} lg={12 / 5}>
         <Paper sx={{ p: 2 }}>
           <Typography gutterBottom variant="h6" fontWeight={600}>
             <Suspense fallback={<Skeleton />}>
-              <NextPayout />
+              <NextPayout startDate={startDate} />
             </Suspense>
           </Typography>
           <Typography color="text.secondary" variant="body2">
@@ -55,11 +74,11 @@ export function AmbassadorStats({ month }: { month: string }) {
           </Typography>
         </Paper>
       </Grid>
-      <Grid xs={12} sm={6} lg={3}>
+      <Grid xs={12} sm={4} lg={12 / 5}>
         <Paper sx={{ p: 2 }}>
           <Typography gutterBottom variant="h6" fontWeight={600}>
             <Suspense fallback={<Skeleton />}>
-              <PayoutDate />
+              <PayoutDate startDate={startDate} />
             </Suspense>
           </Typography>
           <Typography color="text.secondary" variant="body2">

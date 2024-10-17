@@ -6,11 +6,11 @@ import { authStore } from '@/stores/auth-store';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 
-export function PayoutDate() {
+export function PayoutDate({ startDate }: { startDate: string }) {
   const owner = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
   const { data } = useSuspenseQuery(
-    getReferralEarningsSummaryQuery(graphqlClient, owner)
+    getReferralEarningsSummaryQuery(graphqlClient, owner, startDate)
   );
   return data?.nextPayDay ? (
     dayjs(data.nextPayDay).format('Do MMM')

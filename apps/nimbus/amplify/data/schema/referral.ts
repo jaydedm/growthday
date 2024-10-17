@@ -40,6 +40,7 @@ export const referralSchema = {
 
   getReferralEarningsSummary: a
     .query()
+    .arguments({ startDate: a.date() })
     .returns(a.ref('ReferralEarningsSummary'))
     .handler(a.handler.function(getReferralEarningsSummaryHandler))
     .authorization((allow) => [allow.authenticated()]),

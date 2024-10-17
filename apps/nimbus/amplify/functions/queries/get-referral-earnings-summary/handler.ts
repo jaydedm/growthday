@@ -104,6 +104,11 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
     try {
       assertAuthValidation(event);
       const { username } = event.identity as AppSyncIdentityCognito;
+      const { startDate } = event.arguments;
+
+      const reportStartDate = startDate
+        ? dayjs.utc(startDate).format('DD-MM-YYYY')
+        : '01-01-2020';
 
       logger.debug('Fetching user attributes', { username, userPoolId });
 
@@ -123,7 +128,7 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
           'customers_count',
           'referrals_count'
         ],
-        start_date: '01-01-2020'
+        start_date: reportStartDate
       };
 
       logger.debug('Sending request to FirstPromoter API');
