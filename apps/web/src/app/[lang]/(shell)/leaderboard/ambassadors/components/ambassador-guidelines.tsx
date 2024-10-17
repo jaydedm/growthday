@@ -10,7 +10,7 @@ export function AmbassadorGuidelines() {
       <Grid xs={12} md={8.5} lg={9.5}>
         <Typography variant="body2">
           <Trans id="leaderboard.ambassador.guidelineDescription">
-            Get 40% commission for referring anyone to GrowthDay via your link!
+            Get 50% commission for referring anyone to GrowthDay via your link!
             <br />
             You will need a Paypal account to receive commissions. Enter it
             below.
