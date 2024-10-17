@@ -35,6 +35,9 @@ function DragParent({ children }: { children: ReactNode }) {
   // Set initial position
   useEffect(() => {
     updatePosition();
+    return () => {
+      playerStore.set.miniPlayerPosition(undefined);
+    };
   }, [updatePosition]);
 
   return (
