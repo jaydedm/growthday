@@ -152,6 +152,11 @@ export function transformUpdatesToNewChecklist(
       updatedChecklistItems.push(checklistItem);
     }
   }
+  for (const update of updates) {
+    if (update.deleted) {
+      updatedChecklistItems.push(update);
+    }
+  }
   // add new checklist items
   for (const checklistItem of creates) {
     updatedChecklistItems.push(checklistItem);
