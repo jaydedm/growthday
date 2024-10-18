@@ -131,6 +131,8 @@ export function ChecklistListItem({
         endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
       };
       onChange([], [updatedChecklistItem]);
+      const currentPlaceholderCount = checklistStore.get.minPlaceholderCount();
+      checklistStore.set.minPlaceholderCount(currentPlaceholderCount - 1);
     }
   };
 

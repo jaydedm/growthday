@@ -2,6 +2,7 @@ import { createStore } from 'zustand-x';
 import dayjs, { Dayjs } from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
+import { CHECKLIST_ITEM_MIN } from '@/app/[lang]/(shell)/checklists/constants';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -13,7 +14,10 @@ type ChecklistStore = {
   startDate: string;
   /** An array of the current checklist item titles, for use in sharing checklists. */
   taskTitles: string[];
+  /** Returns if a checklist item on a checklist being edited. */
   isEditing: boolean;
+  /** The minimum number of placeholder checklist items to display on a checklist. */
+  minPlaceholderCount: number;
 };
 
 /**
@@ -24,12 +28,16 @@ export const checklistStore = createStore('checklist')<ChecklistStore>({
   selectedDate: dayjs.tz().startOf('day').format('YYYY-MM-DD'),
   startDate: dayjs.tz().startOf('week').format('YYYY-MM-DD'),
   taskTitles: [],
-  isEditing: false
+  isEditing: false,
+  minPlaceholderCount: CHECKLIST_ITEM_MIN
 }).extendActions((set, get) => ({
   resetState: () => {
+    set.today(dayjs.tz().startOf('day'));
     set.selectedDate(dayjs.tz().startOf('day').format('YYYY-MM-DD'));
     set.startDate(dayjs.tz().startOf('week').format('YYYY-MM-DD'));
     set.taskTitles([]);
+    set.isEditing(false);
+    set.minPlaceholderCount(CHECKLIST_ITEM_MIN);
   },
   previousPage: () => {
     const startDate = dayjs.tz(get.startDate());

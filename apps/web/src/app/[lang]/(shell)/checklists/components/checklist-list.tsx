@@ -51,11 +51,11 @@ export function ChecklistList({
   todayDate
 }: ChecklistListProps) {
   const [isClient, setIsClient] = useState(false);
-  const [newChecklistItemCountMin, setNewChecklistItemCountMin] = useState<number>(CHECKLIST_ITEM_MIN);
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(0);
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
   const selectedDate = todayDate || checklistStore.use.selectedDate();
+  const minPlaceholderCount = checklistStore.use.minPlaceholderCount();
 
   const { data: checklist } = useSuspenseQuery(
     getChecklistQuery(
@@ -189,7 +189,7 @@ export function ChecklistList({
       type: 'BUTTON'
     });
     const totalItemCount = recurringChecklistItemData.length + nonRecurringChecklistItemData.length + newRecurringChecklistItemData.length + newChecklistItemCount;
-    setNewChecklistItemCountMin(totalItemCount + 1)
+    checklistStore.set.minPlaceholderCount(totalItemCount + 1);
     setTimeout(() => {
       const inputElement = document.getElementById(`new-checklist-item-input-${newChecklistItemCount + 1}`);
       if (inputElement) {
@@ -328,7 +328,7 @@ export function ChecklistList({
   // adjust the number of new checklist item placeholders according to
   // the minumum minus the existing number of checklist item rows
   const adjustNewItemCount = useCallback(() => {
-    let newItemsNeeded = newChecklistItemCountMin;
+    let newItemsNeeded = minPlaceholderCount;
     if (checklist) {
       const deletedItemsLength = checklist.items.filter(item => !item.deleted).length;
       newItemsNeeded -= deletedItemsLength;
@@ -340,7 +340,7 @@ export function ChecklistList({
     }
     setNewChecklistItemCount(newItemsNeeded);
   }, [
-    newChecklistItemCountMin,
+    minPlaceholderCount,
     checklist,
     dailyRecurringChecklistItems,
     newRecurringChecklistItemData,
@@ -401,11 +401,11 @@ export function ChecklistList({
     selectedDate,
     checklist,
     newRecurringChecklistItemData,
-    newChecklistItemCountMin
+    minPlaceholderCount
   ])
 
   useEffect(() => {
-    setNewChecklistItemCountMin(CHECKLIST_ITEM_MIN);
+    checklistStore.set.minPlaceholderCount(CHECKLIST_ITEM_MIN);
   }, [selectedDate]);
 
   useEffect(() => {
