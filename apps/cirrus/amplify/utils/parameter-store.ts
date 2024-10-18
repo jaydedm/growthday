@@ -1,6 +1,17 @@
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Stack } from 'aws-cdk-lib';
 import * as constructs from 'constructs';
+import { DeleteParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
+import { Logger } from '@aws-lambda-powertools/logger';
+
+const { AWS_REGION = 'us-east-1' } = process.env;
+
+const logger = new Logger({
+  serviceName: 'SsmParameter',
+  logLevel: 'INFO'
+});
+
+const ssmClient = new SSMClient({ region: AWS_REGION });
 
 /**
  * A class that resolves AWS SSM parameters.
@@ -27,5 +38,17 @@ export class SsmParameterResolver {
 
   public valueFromLookup(parameterName: string): string {
     return ssm.StringParameter.valueFromLookup(this.stack, parameterName);
+  }
+}
+
+export async function deleteSsmParam(name: string) {
+  try {
+    const params = {
+      Name: name
+    };
+    await ssmClient.send(new DeleteParameterCommand(params));
+    logger.info(`Deleted SSM param ${name}`);
+  } catch (error: any) {
+    logger.error('Error while deleting SSM param', error);
   }
 }

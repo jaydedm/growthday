@@ -9,11 +9,13 @@ import {
   getResourceNameWithAccountSuffix
 } from '../utils/resource';
 import { EventTracker, Filter } from './types';
-import { createEventTracker } from './event-tracker';
-import { createFilter } from './filter';
 import { createEntityInterationSchema } from './schema/entity-interactions';
 import { createEntityItemsSchema } from './schema/entity-items';
 import { createUserLifeScoresSchema } from './schema/user-life-scores';
+import { ILogGroup, LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
+import { getCdkContext } from '../utils/context';
+import { FilterProviderConstruct } from './custom-resource/public-filter-provider';
+import { EventTrackerProviderConstruct } from './custom-resource/event-tracker-provider';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -30,7 +32,7 @@ export class PersonalizeStack extends constructs.Construct {
   readonly datasetUserLifescores: CfnDataset | null;
 
   readonly eventTracker: EventTracker;
-  readonly filter: Filter;
+  readonly publicFilter: Filter;
 
   constructor(
     scope: constructs.Construct,
@@ -54,18 +56,21 @@ export class PersonalizeStack extends constructs.Construct {
     this.datasetItems = this.createEntityItemsDataSet();
     this.datasetUserLifescores = this.createUserLifescoresDataSet();
 
+    const customResourceLogGroup = this.createCustomResourceLogGroup();
+
     // Initialize event tracker
-    this.eventTracker = createEventTracker(
+    this.eventTracker = new EventTrackerProviderConstruct(
       this.stack,
-      getResourceName('EntityEventTracker'),
-      this.datasetGroup
-    );
+      this.datasetGroup,
+      customResourceLogGroup
+    ).create();
 
     // Create a recommender filter for unpublished entities
-    this.filter = createFilter(this.stack, this.datasetGroup, [
-      this.datasetItems,
-      this.datasetItemInteractions
-    ]);
+    this.publicFilter = new FilterProviderConstruct(
+      this.stack,
+      this.datasetGroup,
+      customResourceLogGroup
+    ).create();
   }
 
   // Initialize dataset group
@@ -183,5 +188,13 @@ export class PersonalizeStack extends constructs.Construct {
     dataset.node.addDependency(schema);
 
     return dataset;
+  }
+
+  createCustomResourceLogGroup(): ILogGroup {
+    const context = getCdkContext();
+    return new LogGroup(this, 'CustomResourceLogGroup', {
+      retention: RetentionDays.ONE_DAY,
+      logGroupName: `/amplify/cirrus/${context.name}/personalize/custom-resource`
+    });
   }
 }
