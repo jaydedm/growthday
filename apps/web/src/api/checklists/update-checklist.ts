@@ -10,7 +10,7 @@ import {
   transformChecklistItemsToChecklistChildItems,
   mergeAndFilterChecklistItems
 } from './util';
-import { DayOfWeek, ItemFrequency } from '@/__generated__/API';
+import { DayOfWeek, ItemFrequency, CreateChecklistItemInput } from '@/__generated__/API';
 
 /**
  * Update a checklist.
@@ -30,12 +30,16 @@ export async function updateChecklist(
   const checklistItemsToCreate = transformCombinedChecklistItemsToChecklistItems(creates);
   const checklistItems: ChecklistItem[] = [];
   for (const checklistItem of checklistItemsToCreate) {
-    const { data: checklistItemData, errors: checklistItemErrors } = await graphqlClient.models.ChecklistItem.create({
-      ...checklistItem,
+    const newItemToCreate = {
+      id: checklistItem.id,
+      title: checklistItem.title,
+      date: checklistItem.date,
       owner: input.owner,
       frequency: checklistItem.frequency as ItemFrequency,
       weekday: checklistItem.weekday as DayOfWeek
-    });
+    };
+
+    const { data: checklistItemData, errors: checklistItemErrors } = await graphqlClient.models.ChecklistItem.create(newItemToCreate);
 
     if (checklistItemErrors?.length) {
       throw checklistItemErrors;

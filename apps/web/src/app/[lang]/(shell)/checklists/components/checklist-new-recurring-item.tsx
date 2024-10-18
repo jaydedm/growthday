@@ -27,6 +27,7 @@ import { checklistStore } from '@/stores/checklist-store';
 import { ChecklistEditDialog } from './dialogs/checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './dialogs/checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
+import { authStore } from '@/stores/auth-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -81,12 +82,16 @@ export function ChecklistNewRecurringItem({
       }
     });
     setMenuAnchorEl(null);
-    setDeleteDialogOpen(true);
-    analytics.track('Element Visible', {
-      element_id: `checklist-delete-dialog`,
-      parent_id: 'Checklists',
-      type: 'MODAL'
-    });
+    if (!isCurrentDay) {
+      await onDelete({...item, owner: authStore.get.userId() || '' }, ChecklistDialogOption.SINGLE_INSTANCE);
+    } else {
+      setDeleteDialogOpen(true);
+      analytics.track('Element Visible', {
+        element_id: `checklist-delete-dialog`,
+        parent_id: 'Checklists',
+        type: 'MODAL'
+      });
+    }
   };
 
   /**
@@ -149,8 +154,6 @@ export function ChecklistNewRecurringItem({
       });
     }
   };
-
-  // if (item.deleted) return null;
 
   return (
     <>

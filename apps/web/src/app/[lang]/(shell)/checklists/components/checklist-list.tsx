@@ -110,6 +110,7 @@ export function ChecklistList({
   // handle change to a checklist
   const handleChange = async (creates: CombinedChecklistItem[], updates: CombinedChecklistItem[]) => {
     const updatedChecklist = transformUpdatesToNewChecklist(creates, updates, checklist);
+
     await updateChecklist({
       input: updatedChecklist,
       creates,
@@ -270,7 +271,7 @@ export function ChecklistList({
     option: ChecklistDialogOption
   ) => {
     if (option === ChecklistDialogOption.SINGLE_INSTANCE) {
-      const updatedChecklistItem = {
+      const updatedChecklistItem: CombinedChecklistItem = {
         id: item.id,
         date: item.date,
         title: item.title,
@@ -282,7 +283,12 @@ export function ChecklistList({
         deleted: true,
       };
       if (checklist) {
-        await handleChange([updatedChecklistItem], []);
+        const updatedItems = [...checklist.items, updatedChecklistItem];
+        await updateChecklist({
+          input: {...checklist, items: updatedItems},
+          creates: [],
+          updates: []
+        });
       } else {
         if (userId) {
           const newChecklist: PopulatedChecklist = {
@@ -297,13 +303,39 @@ export function ChecklistList({
       }
     }
     if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
-      const updatedChecklistItem = {
-        ...item,
+      const updatedChecklistItem: CombinedChecklistItem = {
+        id: item.id,
+        date: item.date,
+        title: item.title,
+        owner: item.owner,
+        frequency: item.frequency,
+        weekday: item.weekday,
+        order: item.order,
+        completed: false,
         deleted: true,
         endDate: dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD')
       };
       if (checklist) {
-        await handleChange([], [updatedChecklistItem]);
+        const existingItem = checklist.items.find(item => item.id === updatedChecklistItem.id);
+        let updatedChecklistItems: CombinedChecklistItem[] = [];
+        if (existingItem) {
+          updatedChecklistItems = checklist.items.map(item => {
+            if (item.id === updatedChecklistItem.id) {
+              return updatedChecklistItem;
+            } else {
+              return item;
+            }
+          });
+        } else {
+          updatedChecklistItems = [...checklist.items, updatedChecklistItem];
+        }
+        const updatedChecklist = {...checklist, items: updatedChecklistItems};
+
+        await updateChecklist({
+          input: updatedChecklist,
+          creates: [],
+          updates: [updatedChecklistItem]
+        });
       } else {
         if (userId) {
           const newChecklist: PopulatedChecklist = {

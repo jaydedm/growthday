@@ -117,12 +117,20 @@ export function ChecklistListItem({
     });
     setMenuAnchorEl(null);
     if (item.frequency === ItemFrequency.DAILY) {
-      setDeleteDialogOpen(true);
-      analytics.track('Element Visible', {
-        element_id: `checklist-delete-dialog`,
-        parent_id: 'Checklists',
-        type: 'MODAL'
-      });
+      if (!isCurrentDay) {
+        const updatedChecklistItem = {
+          ...item,
+          deleted: true
+        };
+        onChange([], [updatedChecklistItem]);
+      } else {
+        setDeleteDialogOpen(true);
+        analytics.track('Element Visible', {
+          element_id: `checklist-delete-dialog`,
+          parent_id: 'Checklists',
+          type: 'MODAL'
+        });
+      }
     }
     if (item.frequency === ItemFrequency.NONE) {
       const updatedChecklistItem = {
