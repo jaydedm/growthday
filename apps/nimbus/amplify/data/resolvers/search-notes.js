@@ -6,6 +6,7 @@ function getSearchParams(ctx) {
     size,
     sortDirections,
     from,
+    pinned,
     sortFields,
     entityType,
     parentType
@@ -50,6 +51,9 @@ function getSearchParams(ctx) {
     }
     if (parentType) {
       filter.push({ terms: { parentType } });
+    }
+    if (pinned) {
+      filter.push({ terms: { pinned } });
     }
     return filter;
   };

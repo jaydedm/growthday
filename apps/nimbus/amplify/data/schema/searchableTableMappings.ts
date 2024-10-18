@@ -27,7 +27,8 @@ export const searchableTableMappings: Record<
     parentType: { type: 'keyword' },
     owner: { type: 'keyword' },
     entityId: { type: 'keyword' },
-    parentId: { type: 'keyword' }
+    parentId: { type: 'keyword' },
+    createdAt: { type: 'date' }
   },
   Journal: {
     responses: { type: 'text' },

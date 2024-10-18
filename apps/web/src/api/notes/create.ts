@@ -9,13 +9,12 @@ import {
   CreateNoteMutationVariables,
   CreateNoteInput
 } from '@/__generated__/API';
-import { NoteItem } from './types';
 import { snackbarStore } from '@/stores/snackbar-store';
 import {
-  listNotesByEntityIdQueryKey,
   searchNotesQueryKey
 } from './query-options';
 import { NotesInfiniteData } from './types';
+import { noteStore } from '@/stores/note-store';
 
 /**
  * A hook that returns a react query useMutation hook for creating a new Note.
@@ -48,27 +47,12 @@ export function useCreateNote() {
         entityPosition: input.entityPosition || 1
       };
 
-      // update list all notes by entity id cache
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(
-        input.entityId
-      );
-      const previousListByEntityIdData = queryClient.getQueriesData<NoteItem[]>(
-        {
-          queryKey: listByEntityIdQueryKey
-        }
-      );
-      previousListByEntityIdData.forEach(([queryKey, previousNoteData]) => {
-        if (previousNoteData) {
-          queryClient.setQueryData(queryKey, () => {
-            return produce(previousNoteData ?? {}, (draft) => {
-              draft.push(newNote as NoteItem);
-            });
-          });
-        }
-      });
-
       // update search notes cache
-      const searchQueryKey = searchNotesQueryKey();
+      const query = noteStore.get.query();
+      const filter = noteStore.get.filter();
+      const pinned = noteStore.get.pinned();
+
+      const searchQueryKey = searchNotesQueryKey(query, filter, pinned);
       const previousSearchData = queryClient.getQueriesData<NotesInfiniteData>({
         queryKey: searchQueryKey
       });
@@ -87,7 +71,6 @@ export function useCreateNote() {
         }
       });
       return {
-        previousListByEntityIdData,
         previousSearchData
       };
     },
@@ -100,23 +83,10 @@ export function useCreateNote() {
           message: 'Error creating note. Please try again later!'
         })
       );
-      context?.previousListByEntityIdData.forEach(([queryKey, noteData]) => {
-        if (noteData) {
-          queryClient.setQueryData(queryKey, noteData);
-        }
-      });
       context?.previousSearchData.forEach(([queryKey, noteData]) => {
         if (noteData) {
           queryClient.setQueryData(queryKey, noteData);
         }
-      });
-    },
-    onSettled: (data, error, variables, context) => {
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(
-        variables.input.entityId
-      );
-      queryClient.invalidateQueries({
-        queryKey: listByEntityIdQueryKey
       });
     }
   });

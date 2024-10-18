@@ -1,180 +1,156 @@
 'use client';
 
-import Image from 'next/image';
-import { useEffect } from 'react';
-import { useDebounceCallback } from 'usehooks-ts';
-import { InfiniteLoader } from '@/components/infinite-loader';
-import { Loading } from '@/components/loading';
-import { useTheme } from '@mui/material/styles';
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { useSearchNotes } from '@/api/notes/search';
+import { Virtuoso } from 'react-virtuoso';
+import { noteStore } from '@/stores/note-store';
+import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { Trans } from '@lingui/macro';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import Image from 'next/image';
+import { ReactNode, useEffect } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import noSearchResults from './no-search-results.svg';
 import { NoteListItem } from './note-list-item';
 import { NoteListItemMobile } from './note-list-item-mobile';
-import { useSearchNotes } from '@/api/notes/search';
-import { NoteItem } from '@/api/notes/types';
+import { NoteListLoading } from './note-list-loading';
 import noteLogo from './note-logo.svg';
-import noSearchResults from './no-search-results.svg';
 import { NotePageHeader } from './note-page-header';
 import { NotePageHeaderMobile } from './note-page-header-mobile';
-import { authStore } from '@/stores/auth-store';
-import { searchStore } from '@/stores/search-store';
-import { noteStore } from '@/stores/note-store';
-import { useListAllNotesByOwner } from '@/api/notes/list';
-import { NoteListLoading } from './note-list-loading';
-import {
-  EntityType,
-  ListNotesByOwnerQueryVariables
-} from '@/__generated__/API';
 
 export function NoteList() {
-  const query = searchStore.use.query();
-  const filter = noteStore.use.filter();
-  const pinned = noteStore.use.pinned();
+  const query = noteStore.use.query();
   const theme = useTheme();
   const isMediumOrLargerScreen = useMediaQuery(theme.breakpoints.up('md'));
+
   const {
-    data: searchNotesData,
-    isLoading: searchLoading,
+    data: notes,
+    isLoading,
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage
   } = useSearchNotes();
 
-  let queryVariables: ListNotesByOwnerQueryVariables = {
-    owner: authStore.get.userId()!,
-    filter: {}
-  };
-
-  if (filter) {
-    queryVariables.filter!.entityType = { eq: filter as EntityType };
-  }
-  if (pinned) {
-    queryVariables.filter!.pinned = { eq: pinned };
-  }
-  const { data: allNotesData, isLoading: allNotesLoading } =
-    useListAllNotesByOwner(queryVariables);
-
-  const shouldShowSearchResults = query && query.length > 0;
-
-  const notes =
-    (shouldShowSearchResults ? searchNotesData : allNotesData) ?? [];
-
-  const noteListItems = notes.map((note: NoteItem, idx: number) => (
-    <Box key={note.id || `note-${idx}`}>
-      {isMediumOrLargerScreen ? (
-        <NoteListItem note={note} />
-      ) : (
-        <NoteListItemMobile note={note} />
-      )}
-      {idx < notes.length && <Divider />}
-    </Box>
-  ));
-
-  const handleEscape = useDebounceCallback(async (event: KeyboardEvent) => {
+  const handleEscape = useDebounceCallback((event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       noteStore.set.selected(undefined);
     }
   }, 200);
 
-  const isLoading = allNotesLoading || searchLoading;
-
   useEffect(() => {
     document.addEventListener('keyup', handleEscape);
-
-    // Cleanup the event listener on component unmount
     return () => {
       document.removeEventListener('keyup', handleEscape);
     };
   }, [handleEscape]);
 
+  const renderEmptyState = (iconSrc: string, message: ReactNode) => (
+    <Box
+      sx={{
+        height: '360px',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
+    >
+      <Box
+        sx={{
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center'
+        }}
+      >
+        <Image
+          src={iconSrc}
+          width={180}
+          height={180}
+          alt={'Notes Icon'}
+          style={{ width: '180px', height: 'auto' }}
+        />
+        <Typography align="center" sx={{ mt: 1 }}>
+          {message}
+        </Typography>
+      </Box>
+    </Box>
+  );
+
   return (
     <Box>
+      {/* TODO: Move this into the PageLayout */}
       <Box sx={{ display: { xs: 'block', md: 'none' } }}>
         <NotePageHeaderMobile />
       </Box>
       <Box sx={{ display: { xs: 'none', md: 'block' } }}>
         <NotePageHeader />
       </Box>
+
       {isLoading && <NoteListLoading />}
+
       <Paper sx={{ mt: 2 }}>
-        {!isLoading && query.length === 0 && notes.length === 0 && (
-          <Box
-            sx={{
-              height: '360px',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
+        {!isLoading &&
+          query.length === 0 &&
+          notes?.length === 0 &&
+          renderEmptyState(
+            noteLogo,
+            <Trans id="notes.no-notes">You currently have no notes.</Trans>
+          )}
+        {!isLoading &&
+          query.length > 0 &&
+          notes?.length === 0 &&
+          renderEmptyState(
+            noSearchResults,
+            <Trans id="notes.no-results">
+              No search results for <strong>&quot;{query}&quot;</strong>
+            </Trans>
+          )
+        }
+        {(notes || []).length > 0 && (
+          <Virtuoso
+            style={{ height: `calc(100vh - ${isMediumOrLargerScreen ? '270px' : '230px'})` }}
+            data={notes}
+            endReached={() => {
+              if (hasNextPage && !isFetchingNextPage) {
+                fetchNextPage();
+              }
             }}
-          >
-            <Box
-              sx={{
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center'
-              }}
-            >
-              <Image
-                src={noteLogo}
-                width={180}
-                height={180}
-                alt={'Notes Icon'}
-                style={{ width: '180px', height: 'auto' }}
-              />
-              <Typography align="center" sx={{ mt: 1 }}>
-                <Trans id="notes.no-notes">You currently have no notes.</Trans>
-              </Typography>
-            </Box>
-          </Box>
-        )}
-        {!isLoading && query.length > 0 && notes.length === 0 && (
-          <Box
-            sx={{
-              height: '360px',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
+            // TODO: do we want to increase viewport size to trigger load sooner than reaching end of scroll?
+            // increaseViewportBy={2500}
+            itemContent={(index, note) => {
+              return (
+                <Box key={`note-${note?.id || 'undefined'}-${index}`}>
+                  {isMediumOrLargerScreen ? (
+                    <NoteListItem note={note} />
+                  ) : (
+                    <NoteListItemMobile note={note} />
+                  )}
+                  {index < (notes || []).length - 1 && <Divider />}
+                </Box>
+              )
             }}
-          >
-            <Box
-              sx={{
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center'
-              }}
-            >
-              <Image
-                src={noSearchResults}
-                width={180}
-                height={180}
-                alt={'Notes Icon'}
-                style={{ width: '180px', height: 'auto' }}
-              />
-              <Typography align="center" sx={{ mt: 1 }}>
-                <Trans id="notes.no-results">
-                  No search results for <strong>&quot;{query}&quot;</strong>
-                </Trans>
-              </Typography>
-            </Box>
-          </Box>
-        )}
-        {!isLoading && noteListItems}
-        {shouldShowSearchResults && (
-          <InfiniteLoader
-            py={8}
-            hasMore={hasNextPage}
-            loadMore={fetchNextPage}
-            isLoading={isLoading || isFetchingNextPage}
-          >
-            <Loading />
-          </InfiniteLoader>
+            components={{
+              Footer: () => {
+                if (!isFetchingNextPage) {
+                  return null;
+                } else {
+                  return (
+                    <Box display="flex" flexDirection="column" alignContent="center" justifyContent="center">
+                      <Divider />
+                      <Box sx={{ p: 2 }}>
+                        <Typography>
+                          <Trans id="notes.loading">Loading more notes...</Trans>
+                        </Typography>
+                      </Box>
+                    </Box>
+                  )
+                }
+              }
+            }}
+          />
         )}
       </Paper>
     </Box>

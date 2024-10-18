@@ -1,8 +1,10 @@
 'use client';
 
-import { ChangeEvent, useRef, KeyboardEvent } from 'react';
-import { useLingui } from '@lingui/react';
+import { EntityType } from '@/__generated__/API';
+import { SearchInput } from '@/components/search-input';
+import { noteStore } from '@/stores/note-store';
 import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -10,14 +12,11 @@ import FormGroup from '@mui/material/FormGroup';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import Typography from '@mui/material/Typography';
-import { searchStore } from '@/stores/search-store';
-import { noteStore } from '@/stores/note-store';
-import { EntityType } from '@/__generated__/API';
-import { SearchInput } from '@/components/search-input';
+import { ChangeEvent, KeyboardEvent, useRef } from 'react';
 
 export function NotePageHeaderMobile() {
   const searchRef = useRef<HTMLInputElement>(null);
-  const query = searchStore.use.query();
+  const query = noteStore.use.query();
   const filter = noteStore.use.filter();
   const pinned = noteStore.use.pinned();
   const selected = noteStore.use.selected();
@@ -30,14 +29,14 @@ export function NotePageHeaderMobile() {
     const value = (searchRef.current?.value ?? '').trim();
     if (e.key === 'Enter') {
       e.preventDefault();
-      searchStore.set.query(value);
+      noteStore.set.query(value);
     }
   };
 
   const handleInput = () => {
     const value = (searchRef.current?.value ?? '').trim();
     if (!value) {
-      searchStore.set.query('');
+      noteStore.set.query('');
     }
   };
 

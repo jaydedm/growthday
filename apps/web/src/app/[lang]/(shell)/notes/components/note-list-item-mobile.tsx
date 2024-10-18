@@ -15,7 +15,6 @@ import { NoteItem } from '@/api/notes/types';
 import { NoteHeaderMobile } from './note-header-mobile';
 import { noteStore } from '@/stores/note-store';
 import { EntityType, NoteParentType } from '@/__generated__/API';
-import { useGetNoteContent } from '@/api/notes/get';
 
 export type NoteListItemProps = {
   note: NoteItem;
@@ -26,7 +25,6 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
   const { mutateAsync: updateNote } = useUpdateNote();
   const selected = noteStore.use.selected();
   const contentValid = noteStore.use.selectedContentValid();
-  const { data: noteContent, isLoading } = useGetNoteContent({ id: note.id });
 
   const handleChange = async (content: string) => {
     noteStore.set.selected(undefined);
@@ -67,7 +65,7 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
         <Box data-testid="note-editor-container" sx={{ mt: 1 }}>
           <NoteEditor
             editorRef={editorRef}
-            value={noteContent}
+            value={note.content}
             onChange={handleChangeDebounced}
           />
           <Box
@@ -91,7 +89,7 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
           sx={{ mt: 1 }}
           onClick={() => noteStore.set.selected(note)}
         >
-          <RenderHTML sx={{ minHeight: '50px' }}>{noteContent}</RenderHTML>
+          <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
         </Box>
       )}
       <Box sx={{ mt: 1 }}>

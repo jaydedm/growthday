@@ -6,7 +6,6 @@ import { EditorRef } from '@/libs/editor/types';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Skeleton from '@mui/material/Skeleton';
 import { RenderHTML } from '@/libs/editor/html';
 import { useUpdateNote } from '@/api/notes/update';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -15,7 +14,6 @@ import { NoteItem } from '@/api/notes/types';
 import { NoteHeader } from './note-header';
 import { noteStore } from '@/stores/note-store';
 import { EntityType, NoteParentType } from '@/__generated__/API';
-import { useGetNoteContent } from '@/api/notes/get';
 
 export type NoteListItemProps = {
   note: NoteItem;
@@ -26,7 +24,6 @@ export function NoteListItem({ note }: NoteListItemProps) {
   const { mutateAsync: updateNote } = useUpdateNote();
   const selected = noteStore.use.selected();
   const contentValid = noteStore.use.selectedContentValid();
-  const { data: noteContent, isLoading } = useGetNoteContent({ id: note.id });
 
   const handleChange = async (content: string) => {
     noteStore.set.selected(undefined);
@@ -69,7 +66,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
         <Box sx={{ mt: 1 }}>
           <NoteEditor
             editorRef={editorRef}
-            value={noteContent}
+            value={note.content}
             onChange={handleChangeDebounced}
           />
           <Box
@@ -94,11 +91,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
           maxHeight={300}
           onClick={() => noteStore.set.selected(note)}
         >
-          {isLoading ? (
-            <Skeleton variant="text" />
-          ) : (
-            <RenderHTML sx={{ minHeight: '50px' }}>{noteContent}</RenderHTML>
-          )}
+          <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
         </ReadMore>
       )}
     </Box>

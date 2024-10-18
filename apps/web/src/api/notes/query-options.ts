@@ -1,17 +1,53 @@
-import { QueryKey } from '@tanstack/react-query';
 import {
   EntityType,
+  SearchNotesQueryVariables,
   ListNotesByOwnerQueryVariables
 } from '@/__generated__/API';
 import { authStore } from '@/stores/auth-store';
-import { searchStore } from '@/stores/search-store';
 import { noteStore } from '@/stores/note-store';
 
 /**
- * Returns the query key for the list notes by entity id query.
+ * Returns the search notes query variables.
  */
-export function listNotesByEntityIdQueryKey(entityId: string) {
-  return ['ListAllNotesByEntityId', { entityId }] as const;
+export function searchNotesQueryVariables(
+  query: string,
+  filter: EntityType | undefined,
+  pinned: boolean
+) {
+  const sortFields = ['pinned', 'createdAt'];
+  const sortDirections = ['desc', 'desc'];
+
+  const queryVariables: SearchNotesQueryVariables = {
+    size: 10,
+    sortFields,
+    sortDirections,
+    ...(query ? { query } : {}),
+    ...(filter ? { entityType: [filter] } : {}),
+    ...(pinned ? { pinned: 'true' } : {})
+  };
+
+  return queryVariables;
+}
+
+/**
+ * Returns the query key for the search notes by owner query.
+ */
+export function searchNotesQueryKey(
+  query: string,
+  filter: EntityType | undefined,
+  pinned: boolean
+) {
+  const queryVariables = searchNotesQueryVariables(query, filter, pinned);
+  return ['SearchNotes', queryVariables] as const;
+}
+
+/**
+ * Returns the query key for the list notes by owner query.
+ */
+export function listNotesByOwnerQueryKey(
+  variables: ListNotesByOwnerQueryVariables = listNotesByOwnerQueryVariables()
+) {
+  return ['ListAllNotesByOwner', variables] as const;
 }
 
 /**
@@ -36,42 +72,10 @@ export function listNotesByOwnerQueryVariables(
 }
 
 /**
- * Returns the query key for the list notes by owner query.
+ * Returns the query key for the list notes by entity id query.
  */
-export function listNotesByOwnerQueryKey(
-  variables: ListNotesByOwnerQueryVariables = listNotesByOwnerQueryVariables()
-) {
-  return ['ListAllNotesByOwner', variables] as const;
-}
-
-/**
- * Returns the search notes query variables.
- */
-export function searchNotesQueryVariables() {
-  const query = searchStore.get.query();
-  const filter = noteStore.get.filter();
-  return {
-    size: 10,
-    sortFields: ['createdAt'],
-    sortDirections: ['DESC'],
-    ...(query ? { query } : {}),
-    ...(filter ? { entityType: filter } : {})
-  };
-}
-
-/**
- * Returns the query key for the search notes by owner query.
- */
-export function searchNotesQueryKey() {
-  const queryVariables = searchNotesQueryVariables();
-  return ['SearchNotes', queryVariables] as const;
-}
-
-/**
- * Returns the query key for fetching a notes content by id.
- */
-export function noteContentQueryKey(id: string) {
-  return ['GetNoteContent', { id }] as const;
+export function listNotesByEntityIdQueryKey(entityId: string) {
+  return ['ListAllNotesByEntityId', { entityId }] as const;
 }
 
 /**

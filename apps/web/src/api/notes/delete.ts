@@ -5,11 +5,10 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { NoteItem } from './types';
 import {
-  listNotesByEntityIdQueryKey,
-  listNotesByOwnerQueryKey,
   searchNotesQueryKey
 } from './query-options';
 import { NotesInfiniteData } from './types';
+import { noteStore } from '@/stores/note-store';
 
 type CustomDeleteNoteMutationVariables = {
   id: string;
@@ -33,49 +32,14 @@ export function useDeleteNote() {
       return response.data;
     },
     onMutate: async ({ id, entityId }) => {
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(entityId);
-      const listAllByOwnerQueryKey = listNotesByOwnerQueryKey();
-      const searchQueryKey = searchNotesQueryKey();
+      const query = noteStore.get.query();
+      const filter = noteStore.get.filter();
+      const pinned = noteStore.get.pinned();
+      
+      const searchQueryKey = searchNotesQueryKey(query, filter, pinned);
 
-      // Cancel any outgoing refetches
-      // (so they don't overwrite our optimistic update)
-      await queryClient.cancelQueries({ queryKey: listByEntityIdQueryKey });
-      await queryClient.cancelQueries({ queryKey: listAllByOwnerQueryKey });
       await queryClient.cancelQueries({ queryKey: searchQueryKey });
 
-      // Snapshot the previous notes by entity id values
-      const previousNotesByEntityIdData = queryClient.getQueriesData<
-        NoteItem[]
-      >({
-        queryKey: listByEntityIdQueryKey
-      });
-
-      // Optimistically update to the new value
-      previousNotesByEntityIdData.forEach(([queryKey, previousNotes]) => {
-        if (previousNotes) {
-          const filteredNotes = previousNotes.filter(
-            (note: NoteItem) => note.id !== id
-          );
-          queryClient.setQueryData(queryKey, filteredNotes);
-        }
-      });
-
-      // Snapshot the previous notes by owner values
-      const previousNotesData = queryClient.getQueriesData<NoteItem[]>({
-        queryKey: listAllByOwnerQueryKey
-      });
-
-      // Optimistically update to the new value
-      previousNotesData.forEach(([queryKey, previousNotes]) => {
-        if (previousNotes) {
-          const filteredNotes = previousNotes.filter(
-            (note: NoteItem) => note.id !== id
-          );
-          queryClient.setQueryData(queryKey, filteredNotes);
-        }
-      });
-
-      // Snapshot the previous notes by owner values
       const previousSearchData = queryClient.getQueriesData<NoteItem[]>({
         queryKey: searchQueryKey
       });
@@ -97,8 +61,6 @@ export function useDeleteNote() {
 
       // Return a context object with the snapshotted value
       return {
-        previousNotesByEntityIdData,
-        previousNotesData,
         previousSearchData
       };
     },
@@ -113,35 +75,11 @@ export function useDeleteNote() {
           message: 'Error deleting note. Please try again later!'
         })
       );
-      context?.previousNotesByEntityIdData.forEach(
-        ([queryKey, previousNotes]) => {
-          if (previousNotes) {
-            queryClient.setQueryData(queryKey, previousNotes);
-          }
-        }
-      );
-      context?.previousNotesData.forEach(([queryKey, previousNotes]) => {
-        if (previousNotes) {
-          queryClient.setQueryData(queryKey, previousNotes);
-        }
-      });
       context?.previousSearchData.forEach(([queryKey, previousNotes]) => {
         if (previousNotes) {
           queryClient.setQueryData(queryKey, previousNotes);
         }
       });
     },
-    // Always refetch after error or success:
-    onSettled: (data, error, variables) => {
-      const listByEntityIdQueryKey = listNotesByEntityIdQueryKey(
-        variables.entityId
-      );
-      const listAllByOwnerQueryKey = listNotesByOwnerQueryKey();
-      const searchQueryKey = searchNotesQueryKey();
-
-      queryClient.invalidateQueries({ queryKey: listByEntityIdQueryKey });
-      queryClient.invalidateQueries({ queryKey: listAllByOwnerQueryKey });
-      queryClient.invalidateQueries({ queryKey: searchQueryKey });
-    }
   });
 }

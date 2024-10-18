@@ -74,7 +74,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const { data: entity, isLoading: entityLoading } = useGetEntity({
-    slugId: note.entityId
+    slugId: note?.entityId
   });
 
   const { data: course, isLoading: rootEntityLoading } = useGetEntity({
@@ -165,7 +165,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
             />
           </Box>
         )}
-        {!entitiesLoading && note.entityId && image && (
+        {!entitiesLoading && note?.entityId && image && (
           <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
             <Link href={linkHref}>
               <Image
@@ -208,7 +208,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
                   component="span"
                   sx={{ fontSize: '12px', lineHeight: '16px' }}
                 >
-                  {dayjs(note.createdAt as any).format('MMMM D, YYYY')}
+                  {dayjs(note?.createdAt as any).format('MMMM D, YYYY')}
                 </Typography>
                 <IconButton
                   data-testid="notes-pin-note-button"
@@ -216,7 +216,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
                   sx={{ height: 20, width: 20 }}
                   onClick={togglePinned}
                 >
-                  {note.pinned ? (
+                  {note?.pinned ? (
                     <PushPinIcon sx={{ height: 20, width: 20 }} />
                   ) : (
                     <PushPinOutlinedIcon sx={{ height: 20, width: 20 }} />
