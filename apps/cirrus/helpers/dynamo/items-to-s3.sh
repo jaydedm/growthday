@@ -23,7 +23,7 @@ entityTableName=$(
 echo "Entity table: $entityTableName"
 
 # Add header to export file
-echo "item_id","genres","title","published","creation_timestamp" > temp/items.csv
+echo "item_id","genres","title","tags","published","creation_timestamp" > temp/items.csv
 
 echo ""
 echo "🚀 Exporting entities from Dynamo"
@@ -38,16 +38,18 @@ aws dynamodb scan \
       ":replay":{"S":"REPLAY"},
       ":publishAt":{"S":""}
     }' \
-  --projection-expression "slugId, entityType, title, keywords, createdAt" \
+  --projection-expression "slugId, entityType, title, tags, createdAt" \
   --no-paginate \
   | jq -r '.Items[] | [
     .slugId.S,
     .entityType.S,
     .title.S,
-    (reduce .keywords.L[] as $k (""; if ((. + $k.S) | length) < 999 then . + (if length > 0 then "|" else "" end) + $k.S else . end)),
+    "",
     "True",
     (.createdAt.S | sub("\\.[0-9]+Z$"; "Z") | fromdate )
   ] | @csv' >> temp/items.csv
+
+#  (reduce .tags.L[] as $t (""; if ((. + $t.S) | length) < 999 then . + (if length > 0 then "|" else "" end) + $t.S else . end)),
 
 echo ""
 echo "⏩ Uploading ITEMS dataset to S3"

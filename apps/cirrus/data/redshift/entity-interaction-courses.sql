@@ -2,7 +2,7 @@
 -- noinspection SqlNoDataSourceInspectionForFile
 
 -------
--- Items interactions dataset CSV export
+-- Redshift: Items interactions dataset CSV export
 -- header:
 -- USER_ID,ITEM_ID,ENTITY_TYPE,CHANNEL,PLAN_LEVEL,EVENT_SOURCE,TIMESTAMP
 -------

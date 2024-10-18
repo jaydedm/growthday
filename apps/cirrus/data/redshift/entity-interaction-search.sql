@@ -2,13 +2,9 @@
 -- noinspection SqlNoDataSourceInspectionForFile
 
 -------
--- Items interactions dataset CSV export
+-- Redshift: Items interactions dataset CSV export
 -- header:
 -- USER_ID,ITEM_ID,ENTITY_TYPE,CHANNEL,PLAN_LEVEL,EVENT_SOURCE,TIMESTAMP
--------
-
--------
--- Union of Strapi tables: courses, course-lessons, events
 -------
 
 drop view if exists view_strapi_tables cascade;
@@ -18,6 +14,10 @@ drop view if exists view_mobile_clicks_legacy cascade;
 drop view if exists view_interaction_events_with_counts cascade;
 drop view if exists view_interaction_events_without_count cascade;
 drop view if exists view_interaction_events cascade;
+
+-------
+-- Union of Strapi tables: courses, course-lessons, events
+-------
 
 create view view_strapi_tables as
 (

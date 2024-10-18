@@ -23,7 +23,7 @@ fi
 
 # Redshift query file
 if [ -z "$1" ]; then
-  QUERY_FILE='data/user-dataset.sql'
+  QUERY_FILE='data/redshift/user-dataset.sql'
 else
   QUERY_FILE="$1"
 fi

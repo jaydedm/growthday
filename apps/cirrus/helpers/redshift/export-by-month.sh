@@ -98,7 +98,7 @@ for month in {1..9}; do
   # Create a temporary file with a temp suffix
   mkdir -p temp/redshift-query
   temp_query_file="temp/redshift-query/$QUERY_FILE.temp"
-  cp "data/$QUERY_FILE" "$temp_query_file"
+  cp "data/redshift/$QUERY_FILE" "$temp_query_file"
 
   replace_variables_in_sql "$formatted_date" "$temp_query_file"
 
