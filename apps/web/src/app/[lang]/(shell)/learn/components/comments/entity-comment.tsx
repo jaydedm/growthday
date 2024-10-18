@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentType } from '@/__generated__/API';
+import { CdnImage, CommentType } from '@/__generated__/API';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { ReadMore } from '@/components/read-more';
 import { RenderHTML } from '@/libs/editor/html';
@@ -23,9 +23,13 @@ import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
 import { EntityCommentCreatedAtTime } from './entity-comment-created-at-time';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
+import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
+import { compact } from 'lodash-es';
+import dayjs from 'dayjs';
 
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
+  enableImageUpload?: boolean;
 };
 
 const CommentContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -52,7 +56,10 @@ const StyledAvatarContainer = styled(Box, {
     : {})
 }));
 
-export function EntityComment({ comment }: EntityCommentProps) {
+export function EntityComment({
+  comment,
+  enableImageUpload
+}: EntityCommentProps) {
   const userProfileId = authStore.useTracked.userId();
   const { data: currentUserProfile } = useGetCurrentUserProfile();
   const isOwner = useMemo(
@@ -71,7 +78,7 @@ export function EntityComment({ comment }: EntityCommentProps) {
   const toggleReplyMode = useCallback(() => setReplyMode((prev) => !prev), []);
 
   const { mutate: deleteCommentMutation } = useDeleteCommentMutation();
-  const { data: commentLike } = useGetUserCommentLike(comment.id);
+  const { data: commentLike } = useGetUserCommentLike(comment.id ?? '');
   const { mutate: createLike, isPending: creatingCommentLike } =
     useCreateCommentLike();
   const { mutate: deleteLike, isPending: deletingCommentLike } =
@@ -88,14 +95,14 @@ export function EntityComment({ comment }: EntityCommentProps) {
     if (commentLike) {
       deleteLike({
         id: commentLike.id,
-        commentId: comment.id,
+        commentId: comment.id ?? '',
         likesCount: comment.likesCount,
         parentId: comment.parentId,
         type: comment.type
       });
     } else {
       createLike({
-        commentId: comment.id,
+        commentId: comment.id ?? '',
         threadId: comment.threadId,
         likesCount: comment.likesCount,
         parentId: comment.parentId,
@@ -111,7 +118,6 @@ export function EntityComment({ comment }: EntityCommentProps) {
   }, [isOwner, replyMode]);
 
   const LIKES_COUNT = comment?.likesCount ?? 0;
-
   return (
     <Box
       key={comment.id}
@@ -134,6 +140,13 @@ export function EntityComment({ comment }: EntityCommentProps) {
               >
                 {comment.author?.displayName}
               </Typography>
+              <Box my={2}>
+                <CdnImageUploadList
+                  partitionId={`comments-${dayjs.tz().format('YYYY-MM')}`}
+                  value={compact(comment.images as CdnImage[])}
+                  preserveRatio
+                />
+              </Box>
               <ReadMore lines={4}>
                 <RenderHTML>{comment.content}</RenderHTML>
               </ReadMore>
@@ -263,14 +276,23 @@ export function EntityComment({ comment }: EntityCommentProps) {
           </>
         ) : null}
         {replyMode && (
-          <EntityCommentAddReply comment={comment} onCancel={closeReplyMode} />
+          <EntityCommentAddReply
+            comment={comment}
+            onCancel={closeReplyMode}
+            enableImageUpload={enableImageUpload}
+          />
         )}
         {editMode && (
-          <EntityCommentUpdate comment={comment} onCancel={closeEditMode} />
+          <EntityCommentUpdate
+            comment={comment}
+            onCancel={closeEditMode}
+            enableImageUpload={enableImageUpload}
+          />
         )}
         <EntityCommentReplies
           replyCount={comment?.commentsCount ?? 0}
           comment={comment}
+          enableImageUpload={enableImageUpload}
         />
       </Box>
     </Box>

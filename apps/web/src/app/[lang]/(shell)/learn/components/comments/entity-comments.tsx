@@ -24,6 +24,7 @@ export type EntityCommentsProps = {
   children?: ReactNode;
   onShowMore?: () => void;
   displayTopComments?: boolean;
+  enableImageUpload?: boolean;
 };
 
 export function EntityComments({
@@ -32,7 +33,8 @@ export function EntityComments({
   parentType,
   onShowMore,
   displayTopComments,
-  children
+  children,
+  enableImageUpload
 }: EntityCommentsProps) {
   // List the direct children comments under given entity
   const {
@@ -70,7 +72,7 @@ export function EntityComments({
         {isLoading && <EntityCommentSkeleton />}
 
         {comments?.map((comment) => (
-          <EntityComment key={comment.id} comment={comment} />
+          <EntityComment key={comment.id} comment={comment} enableImageUpload={enableImageUpload} />
         ))}
 
         {displayTopComments ? (

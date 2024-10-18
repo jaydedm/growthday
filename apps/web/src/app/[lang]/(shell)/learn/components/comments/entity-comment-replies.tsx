@@ -6,7 +6,10 @@ import compact from 'lodash-es/compact';
 import { useListComments } from '../../api/comments/read';
 import { EntityComment, EntityCommentProps } from './entity-comment';
 
-export type EntityCommentRepliesProps = Pick<EntityCommentProps, 'comment'> & {
+export type EntityCommentRepliesProps = Pick<
+  EntityCommentProps,
+  'comment' | 'enableImageUpload'
+> & {
   replyCount: number;
 };
 
@@ -18,7 +21,8 @@ export type EntityCommentRepliesProps = Pick<EntityCommentProps, 'comment'> & {
  */
 export function EntityCommentReplies({
   comment,
-  replyCount
+  replyCount,
+  enableImageUpload
 }: EntityCommentRepliesProps) {
   // Keep replies query disabled by default
   const {
@@ -26,7 +30,7 @@ export function EntityCommentReplies({
     fetchNextPage,
     isLoading,
     isFetchingNextPage
-  } = useListComments({ parentId: comment.id, type: CommentType.REPLY });
+  } = useListComments({ parentId: comment.id ?? '', type: CommentType.REPLY });
 
   if (isLoading) {
     return null;
@@ -39,7 +43,11 @@ export function EntityCommentReplies({
       <Box sx={{ paddingTop: '8px' }}>
         {/* Waterfall of comment replies */}
         {compact(replies).map((commentReply) => (
-          <EntityComment key={commentReply.id} comment={commentReply} />
+          <EntityComment
+            enableImageUpload={enableImageUpload}
+            key={commentReply.id}
+            comment={commentReply}
+          />
         ))}
         {repliesNotLoaded > 0 && (
           <Button

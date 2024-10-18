@@ -19,7 +19,10 @@ const EntityOutline = dynamic(
 );
 
 const EntityComments = dynamic(
-  () => import('@/app/[lang]/(shell)/learn/components/comments/entity-comments').then((mod) => mod.EntityComments),
+  () =>
+    import(
+      '@/app/[lang]/(shell)/learn/components/comments/entity-comments'
+    ).then((mod) => mod.EntityComments),
   {
     ssr: false
   }
@@ -54,7 +57,7 @@ enum EntityTabsEnum {
 export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
   const hasOutline = Boolean(
     parentEntity?.entityType === EntityType.COURSE &&
-    parentEntity?.children?.entities?.length
+      parentEntity?.children?.entities?.length
   );
 
   const [value, setValue] = useState<EntityTabsEnum>(
@@ -107,11 +110,14 @@ export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
           threadId={entity.slugId}
           parentType={CommentParentType.ENTITY}
           parentId={entity.slugId}
+          enableImageUpload={entity.entityType === EntityType.CHALLENGE}
         >
           <CreateComment
             parentType={CommentParentType.ENTITY}
             parentId={entity.slugId}
             showAvatar={false}
+            // Enable images for challenge comments
+            enableImageUpload={entity.entityType === EntityType.CHALLENGE}
           />
         </EntityComments>
       </TabPanel>

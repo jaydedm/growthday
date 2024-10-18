@@ -8,6 +8,7 @@ import { EntityCommentsEditor } from './entity-comment-editor';
 export type EntityCommentAddReplyProps = {
   comment: CommentSelectionSetResponse;
   onCancel(): void;
+  enableImageUpload?: boolean;
 };
 
 /**
@@ -18,7 +19,8 @@ export type EntityCommentAddReplyProps = {
  */
 export function EntityCommentAddReply({
   comment,
-  onCancel
+  onCancel,
+  enableImageUpload
 }: EntityCommentAddReplyProps) {
   const { mutate: createComment, isPending } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -26,7 +28,7 @@ export function EntityCommentAddReply({
 
   return (
     <EntityCommentsEditor
-      parentId={comment.id}
+      parentId={comment.id ?? ''}
       commentParentType={CommentParentType.COMMENT}
       mode="REPLY"
       onCancelHandler={() => {
@@ -37,7 +39,7 @@ export function EntityCommentAddReply({
         });
         onCancel();
       }}
-      onSubmitHandler={(commentReply: string) => {
+      onSubmitHandler={(commentReply, images) => {
         analytics.track('Click', {
           element_id: 'reply-submit',
           parent_id: comment.id,
@@ -46,12 +48,14 @@ export function EntityCommentAddReply({
         createComment({
           threadId: comment.threadId,
           content: commentReply,
-          parentId: comment.id,
+          parentId: comment.id ?? '',
           type: CommentType.REPLY,
-          parentType: CommentParentType.COMMENT
+          parentType: CommentParentType.COMMENT,
+          images
         });
       }}
       onSubmitLoading={isPending}
+      enableImageUpload={enableImageUpload}
     />
   );
 }

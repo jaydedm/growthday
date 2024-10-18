@@ -1,6 +1,9 @@
 'use client';
 
-import { CommentType, UpdateCommentInput } from '@/__generated__/API';
+import {
+  CommentType,
+  UpdateCommentInput
+} from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -16,7 +19,7 @@ import {
 // Type definition for the input of the update comment mutation
 export type UpdateCommentMutationInput = Pick<
   UpdateCommentInput,
-  'content' | 'id' | 'likesCount' | 'commentsCount'
+  'content' | 'id' | 'likesCount' | 'commentsCount' | 'images'
 > &
   Pick<CommentSelectionSetResponse, 'parentId' | 'type'>;
 
@@ -59,6 +62,10 @@ export function useUpdateCommentContentInStore() {
                       if (variables.content) {
                         comment.content = variables.content;
                       }
+                      if (variables.images) {
+                        comment.images =
+                          variables.images as CommentSelectionSetResponse['images'];
+                      }
                       if (variables.likesCount != null) {
                         comment.likesCount = variables.likesCount;
                       }
@@ -92,6 +99,7 @@ export function useUpdateCommentMutation() {
     async mutationFn(variables: UpdateCommentMutationInput) {
       const response = await graphqlClient.models.Comment.update({
         id: variables.id,
+        images: variables.images,
         content: variables.content ?? ''
       });
       if (response.errors?.length) {
@@ -170,7 +178,7 @@ export function useOnUpdateCommentSubscription(
       }
     }).subscribe({
       next: (data) => {
-        const comment = data as CommentSelectionSetResponse;
+        const comment = data as UpdateCommentMutationInput;
         // Update the comment content in the local store
         updateCommentContentInStore(comment);
       }

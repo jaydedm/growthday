@@ -192,7 +192,7 @@ export function useOnDeleteCommentSubscription(
       }
     }).subscribe({
       next: (payload) => {
-        const comment = payload as CommentSelectionSetResponse;
+        const comment = payload as unknown as CommentSelectionSetResponse;
         removeCommentFromStore({ comment });
       }
     });

@@ -1,6 +1,8 @@
-import { Comment, CommentType, ModelSortDirection } from '@/__generated__/API';
+import { CommentType, ModelSortDirection } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
+import { OverridePathToArray } from '@/types';
 import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/data';
 import compact from 'lodash-es/compact';
@@ -15,6 +17,7 @@ export const listCommentsSelectionSet = [
   'author.publicProfileId',
   'author.displayName',
   'author.profileImage.*',
+  'images.*',
   'owner',
   'createdAt',
   'updatedAt',
@@ -29,9 +32,9 @@ export const listCommentsSelectionSet = [
   'isPinned'
 ] as const;
 
-export type CommentSelectionSetResponse = SelectionSet<
-  Comment,
-  typeof listCommentsSelectionSet
+export type CommentSelectionSetResponse = OverridePathToArray<
+  SelectionSet<Schema['Comment']['type'], typeof listCommentsSelectionSet>,
+  'images'
 >;
 
 export type CommentsPaginatedResponse = {
@@ -44,8 +47,8 @@ export type InfiniteCommentsPaginatedResponse =
   | undefined;
 
 export type ListCommentsInput = {
-  parentId: Comment['parentId'];
-  type: NonNullable<Comment['type']>;
+  parentId: CommentSelectionSetResponse['parentId'];
+  type: NonNullable<CommentSelectionSetResponse['type']>;
 };
 
 export const listCommentsQueryKey = (
@@ -101,7 +104,9 @@ export function useListComments(input: ListCommentsInput, limit?: number) {
       }
 
       return {
-        comments: compact(response.data) as CommentSelectionSetResponse[],
+        comments: compact(
+          response.data
+        ) as unknown as CommentSelectionSetResponse[],
         nextToken: response.nextToken
       };
     },

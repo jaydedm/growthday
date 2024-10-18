@@ -3,10 +3,12 @@
 import { EntityCommentsEditor } from './entity-comment-editor';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { useUpdateCommentMutation } from '../../api/comments/update';
+import { CdnImage, CommentParentType } from '@/__generated__/API';
 
 export type EntityCommentUpdateProps = {
   comment: CommentSelectionSetResponse;
   onCancel(): void;
+  enableImageUpload?: boolean;
 };
 
 /**
@@ -17,13 +19,15 @@ export type EntityCommentUpdateProps = {
  */
 export function EntityCommentUpdate({
   comment,
-  onCancel
+  onCancel,
+  enableImageUpload
 }: EntityCommentUpdateProps) {
   const { mutate: updateComment, isPending } = useUpdateCommentMutation();
 
   return (
     <EntityCommentsEditor
-      commentParentType={comment.parentType}
+      initialCommentImages={comment.images as CdnImage[]}
+      commentParentType={comment.parentType as CommentParentType}
       parentId={comment.parentId}
       mode="EDIT"
       commentContent={comment.content}
@@ -35,7 +39,7 @@ export function EntityCommentUpdate({
         });
         onCancel();
       }}
-      onSubmitHandler={(commentContent: string) => {
+      onSubmitHandler={(commentContent: string, images) => {
         analytics.track('Click', {
           element_id: 'edit-submit',
           parent_id: comment.id,
@@ -43,14 +47,16 @@ export function EntityCommentUpdate({
         });
         updateComment({
           content: commentContent,
-          id: comment.id,
+          id: comment.id ?? '',
           parentId: comment.parentId,
-          type: comment.type
+          type: comment.type,
+          images
         });
         // Call the onCancel function to close the editor after submitting the update
         onCancel();
       }}
       onSubmitLoading={isPending}
+      enableImageUpload={enableImageUpload}
     />
   );
 }

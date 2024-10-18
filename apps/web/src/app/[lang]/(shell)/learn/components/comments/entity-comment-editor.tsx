@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentParentType, CommentType } from '@/__generated__/API';
+import { CdnImage, CommentParentType, CommentType } from '@/__generated__/API';
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
@@ -15,6 +15,8 @@ import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
+import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
+import dayjs from 'dayjs';
 
 export function EntityCommentsEditor({
   parentId,
@@ -24,26 +26,32 @@ export function EntityCommentsEditor({
   onCancelHandler,
   onSubmitHandler,
   onSubmitLoading,
-  editorPlaceHolder
+  editorPlaceHolder,
+  initialCommentImages,
+  enableImageUpload
 }: {
   parentId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
   commentContent?: string; // for edit mode
   commentParentType?: CommentParentType | null;
   onCancelHandler?: () => void;
-  onSubmitHandler?: (comment: string) => void;
+  onSubmitHandler?: (comment: string, images: CdnImage[]) => void;
   onSubmitLoading?: boolean;
   editorPlaceHolder?: string;
+  initialCommentImages?: CdnImage[] | null;
+  enableImageUpload?: boolean;
 }) {
   const editorRef = useRef<EditorRef>(null);
   const userProfileId = authStore.useTracked.userId();
   const { i18n } = useLingui();
   const [value, setValue] = useState(commentContent ?? '');
+  const [images, setImages] = useState<CdnImage[]>(initialCommentImages ?? []);
   const muiTheme = useTheme();
   const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
     useCreateCommentMutation({
       onSuccess() {
         setValue('');
+        setImages([]);
       }
     });
 
@@ -62,9 +70,9 @@ export function EntityCommentsEditor({
       content: value,
       parentId: parentId,
       type: CommentType.COMMENT,
-      parentType: commentParentType
+      parentType: commentParentType,
+      images
     });
-    setValue('');
     setEditorContent(editorRef.current?.editor);
   };
 
@@ -121,8 +129,19 @@ export function EntityCommentsEditor({
         maxLength={Math.floor(EDITOR_MAX_LENGTH)}
       />
 
+      {enableImageUpload && (
+        <Box mt={2}>
+          <CdnImageUploadList
+            value={images}
+            onChange={setImages}
+            partitionId={`comments-${dayjs.tz().format('YYYY-MM')}`}
+            maxFiles={1}
+            preserveRatio
+          />
+        </Box>
+      )}
       {mode === 'CREATE' && (
-        <StyledActionsContainer isSecondary={false}>
+        <StyledActionsContainer isSecondary={!!enableImageUpload}>
           <StyledActionButton
             loading={commentIsCreating}
             onClick={submitComment}
@@ -147,7 +166,7 @@ export function EntityCommentsEditor({
             loading={onSubmitLoading}
             disabled={!userProfileId || isEmpty}
             onClick={() => {
-              onSubmitHandler?.(value);
+              onSubmitHandler?.(value, images);
             }}
           >
             <Trans id="entity-comment.reply">Reply</Trans>
@@ -168,7 +187,7 @@ export function EntityCommentsEditor({
           <StyledActionButton
             disabled={!userProfileId || isEmpty}
             loading={onSubmitLoading}
-            onClick={() => onSubmitHandler?.(value)}
+            onClick={() => onSubmitHandler?.(value, images)}
           >
             <Trans id="entity-comment.edit">Edit</Trans>
           </StyledActionButton>

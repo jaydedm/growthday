@@ -17,7 +17,7 @@ import {
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,
-  'threadId' | 'parentId' | 'content' | 'type' | 'parentType'
+  'threadId' | 'parentId' | 'content' | 'type' | 'parentType' | 'images'
 >;
 
 /**
@@ -158,7 +158,7 @@ export function useOnCreateCommentSubscription(
       })
       .subscribe({
         next: async ({ data }) => {
-          const comment = data.onCreateComment as CommentSelectionSetResponse;
+          const comment = data.onCreateComment as unknown as CommentSelectionSetResponse;
           // Add the new comment to the store
           addCommentToStore(comment);
         }

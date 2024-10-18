@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentParentType } from '@/__generated__/API';
+import { CommentParentType, EntityType } from '@/__generated__/API';
 import { EntityItem } from '@/api/entities/types';
 import { useCreateEntityLike } from '@/api/entity-like/create';
 import { useDeleteEntityLike } from '@/api/entity-like/delete';
@@ -184,10 +184,13 @@ export function DashboardEntityWrapper({
             parentType={CommentParentType.ENTITY}
             onShowMore={open}
             displayTopComments={!isExpanded}
+            enableImageUpload={entity.entityType === EntityType.CHALLENGE}
           >
             <CreateComment
               parentType={CommentParentType.ENTITY}
               parentId={entity.slugId}
+              // Enable images for challenge comments
+              enableImageUpload={entity.entityType === EntityType.CHALLENGE}
             />
           </EntityComments>
         </TabPanel>
