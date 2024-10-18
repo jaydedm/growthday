@@ -1,18 +1,17 @@
 'use client';
 
-import { alpha } from '@mui/material/styles';
-import React, { useCallback, useMemo } from 'react';
-import { Box, Divider, Popper, Typography, useTheme } from '@mui/material';
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { BarChart, BarItem, BarLabelProps } from '@mui/x-charts/BarChart';
-import { Lifescore } from '../constants/labels';
-import dayjs from 'dayjs';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { PopperProps } from '@mui/x-charts/ChartsTooltip';
 import { Trans } from '@lingui/macro';
-import { useLifescoreType } from './useLifescoreType';
 import { useLingui } from '@lingui/react';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import { Box, Divider, Popper, Typography, useTheme } from '@mui/material';
+import { alpha } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { BarChart, BarItem, BarLabelProps } from '@mui/x-charts/BarChart';
+import dayjs from 'dayjs';
+import React, { useCallback, useMemo } from 'react';
+import { Lifescore } from '../constants/labels';
+import { useLifescoreType } from './useLifescoreType';
 
 type LifescoreMetricBarChartProps = {
   lifescore: Lifescore;
@@ -125,17 +124,16 @@ export function LifescoreMetricBarChart({
     [data]
   );
 
-  const Tooltip = (props: PopperProps) => {
-    if (!props.anchorEl) return null;
+  const Tooltip = (props) => {
 
     // @ts-ignore
-    const { index } = props.children.props.axisData.x ?? {};
+    const { index } = props.axisData.x ?? {};
     const dataPoint = data[index];
 
     const previousScore = dataPoint?.unalteredPreviousScore;
 
+
     return (
-      <Popper open={props.open} anchorEl={props.anchorEl} placement="top">
         <Box
           sx={(theme) => ({
             background: theme.palette.background.default,
@@ -143,7 +141,7 @@ export function LifescoreMetricBarChart({
             borderRadius: '10px'
           })}
         >
-          {dataPoint.metric}
+          {props.axisValue}
           <Divider
             sx={{
               margin: '1rem 0',
@@ -173,7 +171,6 @@ export function LifescoreMetricBarChart({
             </>
           )}
         </Box>
-      </Popper>
     );
   };
 
@@ -199,15 +196,10 @@ export function LifescoreMetricBarChart({
             const previousScore = data[dataIndex]?.unalteredPreviousScore ?? 0;
             return 'Previous: ' + previousScore + '%';
           }
-        },
-        {
-          dataKey: 'percentDifference',
-          stack: 'lifescores',
-          valueFormatter: (value) => 'Percent Change: ' + value + '%'
         }
       ]}
       barLabel={barLabelRenderer}
-      slots={{ barLabel: BarLabel }}
+      slots={{ barLabel: BarLabel, axisContent: Tooltip }}
       tooltip={{ trigger: 'axis' }}
       xAxis={[
         {
