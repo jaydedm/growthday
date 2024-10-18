@@ -22,7 +22,7 @@ export const searchableTableMappings: Record<
   },
   Note: {
     content: { type: 'text' },
-    pinned: { type: 'boolean' },
+    pinnedState: { type: 'keyword' },
     entityType: { type: 'keyword' },
     parentType: { type: 'keyword' },
     owner: { type: 'keyword' },
