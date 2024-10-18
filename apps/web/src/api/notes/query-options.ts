@@ -1,7 +1,7 @@
 import {
   EntityType,
-  SearchNotesQueryVariables,
-  ListNotesByOwnerQueryVariables
+  ListNotesByOwnerQueryVariables,
+  SearchNotesQueryVariables
 } from '@/__generated__/API';
 import { authStore } from '@/stores/auth-store';
 import { noteStore } from '@/stores/note-store';
@@ -14,16 +14,13 @@ export function searchNotesQueryVariables(
   filter: EntityType | undefined,
   pinned: boolean
 ) {
-  const sortFields = ['pinned', 'createdAt'];
-  const sortDirections = ['desc', 'desc'];
-
   const queryVariables: SearchNotesQueryVariables = {
     size: 10,
-    sortFields,
-    sortDirections,
+    sortFields: ['createdAt'],
+    sortDirections: ['desc'],
     ...(query ? { query } : {}),
     ...(filter ? { entityType: [filter] } : {}),
-    ...(pinned ? { pinned: ['true'] } : {})
+    pinned: pinned ? true : undefined
   };
 
   return queryVariables;

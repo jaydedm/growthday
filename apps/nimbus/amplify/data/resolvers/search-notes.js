@@ -52,9 +52,14 @@ function getSearchParams(ctx) {
     if (parentType) {
       filter.push({ terms: { parentType } });
     }
-    if (pinned) {
-      filter.push({ terms: { pinned } });
+    if (pinned != undefined) {
+      if (pinned) {
+        filter.push({ term: { pinned: true } });
+      } else {
+        filter.push({ term: { pinned: false } });
+      }
     }
+
     return filter;
   };
 

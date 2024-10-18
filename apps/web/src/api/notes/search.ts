@@ -44,7 +44,7 @@ export function useSearchNotes() {
       const { data: notes, errors } = await graphqlClient.queries.searchNotes({
         ...searchQueryVariables,
         entityType: entityType as any,
-        from: pageParam,
+        from: pageParam
       });
 
       if (errors?.length) {
