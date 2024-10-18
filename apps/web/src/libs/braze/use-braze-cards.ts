@@ -48,8 +48,15 @@ export function useBrazeCards({ type }: UseBrazeCardsProps = {}) {
     [type]
   );
 
-  useEffect(() => {
+  const refresh = useCallback(() => {
     if (braze) {
+      braze.requestContentCardsRefresh();
+    }
+  }, [braze]);
+
+  useEffect(() => {
+    if (braze?.isInitialized()) {
+      refresh();
       const subscriberId = braze.subscribeToContentCardsUpdates(
         (updatedContent) => {
           queryClient.setQueryData<BrazeType.ContentCards>(
@@ -64,13 +71,7 @@ export function useBrazeCards({ type }: UseBrazeCardsProps = {}) {
         }
       };
     }
-  }, [braze, queryClient, queryKey]);
-
-  const refetch = useCallback(() => {
-    if (braze) {
-      braze.requestContentCardsRefresh();
-    }
-  }, [braze]);
+  }, [refresh, braze, queryClient, queryKey]);
 
   const results = useQuery({
     queryKey,
@@ -89,10 +90,10 @@ export function useBrazeCards({ type }: UseBrazeCardsProps = {}) {
   return useMemo(
     () => ({
       ...results,
-      refetch,
+      refetch: refresh,
       isLoading: results.isLoading || isLoading,
       isPending: results.isPending || isPending
     }),
-    [refetch, results, isLoading, isPending]
+    [refresh, results, isLoading, isPending]
   );
 }
