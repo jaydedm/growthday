@@ -237,8 +237,6 @@ export function ChecklistListItem({
     setIsFocused(false);
     if (item.frequency !== ItemFrequency.DAILY && title.length > 0) {
       await saveTitle();
-    } else {
-      setTitle(item.title);
     }
   };
 
