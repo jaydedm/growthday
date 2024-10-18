@@ -37,7 +37,8 @@ export const commentSchema = {
       commentsCount: a.integer().default(0),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
-      createdAt: a.datetime().required()
+      createdAt: a.datetime().required(),
+      images: a.ref('CdnImage').required().array()
     })
     .secondaryIndexes((index) => [
       index('type')

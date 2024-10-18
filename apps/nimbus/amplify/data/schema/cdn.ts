@@ -1,6 +1,12 @@
 import { a } from '@aws-amplify/backend';
 
 export const cdnSchema = {
+  CdnImage: a.customType({
+    url: a.url().required(),
+    cdnId: a.id().required(),
+    width: a.integer(),
+    height: a.integer()
+  }),
   CdnAssetUploadResponse: a.customType({
     id: a.string().required(),
     cdnUrl: a.string().required(),
@@ -10,7 +16,7 @@ export const cdnSchema = {
     uploadUrlRequestMethod: a.enum(['PUT'])
   }),
   CdnAssetDeleteResponse: a.customType({
-    id: a.string().required(),
+    id: a.string().required()
   }),
   createCdnImage: a
     .mutation()
