@@ -157,12 +157,38 @@ export function ChecklistListItem({
         (event.target as HTMLElement).blur();
       }
       if (item.frequency === ItemFrequency.DAILY) {
-        setEditDialogOpen(true);
-        analytics.track('Element Visible', {
-          element_id: `checklist-edit-dialog`,
-          parent_id: 'Checklists',
-          type: 'MODAL'
-        });
+        if (!isCurrentDay) {
+          const updatedChecklistItem: CombinedChecklistItem = {
+            id: item.id,
+            title: item.title,
+            date: item.date,
+            owner: item.owner,
+            frequency: item.frequency,
+            weekday: item.weekday,
+            completed: item.completed,
+            deleted: true,
+            order: item.order
+          };
+          const newChecklistItem = {
+            id: v4(),
+            title,
+            owner: user?.id || '',
+            date: selectedDate,
+            frequency: ItemFrequency.NONE,
+            weekday: item.weekday,
+            completed: item.completed,
+            deleted: item.deleted,
+            order: item.order
+          };
+          await onChange([newChecklistItem], [updatedChecklistItem]);
+        } else {
+          setEditDialogOpen(true);
+          analytics.track('Element Visible', {
+            element_id: `checklist-edit-dialog`,
+            parent_id: 'Checklists',
+            type: 'MODAL'
+          });
+        }
       }
     }
   };

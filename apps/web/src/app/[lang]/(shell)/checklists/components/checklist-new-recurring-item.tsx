@@ -94,6 +94,19 @@ export function ChecklistNewRecurringItem({
     }
   };
 
+  const updateChecklistItem = async () => {
+    if (!isCurrentDay) {
+      await onEditNew(item, title, ChecklistDialogOption.SINGLE_INSTANCE);
+    } else {
+      setEditDialogOpen(true);
+      analytics.track('Element Visible', {
+        element_id: `checklist-edit-dialog`,
+        parent_id: 'Checklists',
+        type: 'MODAL'
+      });
+    }
+  }
+
   /**
    * Handle the text input keydown event.
    */
@@ -105,12 +118,7 @@ export function ChecklistNewRecurringItem({
       if (inputRef.current) {
         inputRef.current.blur()
       }
-      setEditDialogOpen(true);
-      analytics.track('Element Visible', {
-        element_id: `checklist-edit-dialog`,
-        parent_id: 'Checklists',
-        type: 'MODAL'
-      });
+      await updateChecklistItem();
     }
   };
 
@@ -146,12 +154,7 @@ export function ChecklistNewRecurringItem({
       if (inputRef.current) {
         inputRef.current.blur()
       }
-      setEditDialogOpen(true);
-      analytics.track('Element Visible', {
-        element_id: `checklist-edit-dialog`,
-        parent_id: 'Checklists',
-        type: 'MODAL'
-      });
+      await updateChecklistItem();
     }
   };
 
