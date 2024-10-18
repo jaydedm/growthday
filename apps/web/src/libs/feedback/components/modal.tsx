@@ -48,7 +48,7 @@ export function FeedbackModal(props: Partial<DialogProps>) {
     resolver: validationSchemaResolver(i18n)
   });
 
-  useFormPersist('feedback-form', {
+  const formPersist = useFormPersist('feedback-form', {
     watch: form.watch,
     setValue: form.setValue,
     storage: typeof window !== 'undefined' ? window.localStorage : undefined
@@ -70,6 +70,7 @@ export function FeedbackModal(props: Partial<DialogProps>) {
 
   const handleClose = () => {
     setIsLoading(false);
+    formPersist.clear();
     props.onClose?.({}, 'backdropClick');
   };
 

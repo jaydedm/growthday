@@ -170,10 +170,11 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
 
   useEffect(() => {
     if (userProfile && user && ub) {
-      ub.identify(user.sub, {
-        name: userProfile.displayName || 'Guest User',
-        email: user.email
-      });
+      const name = userProfile.displayName || 'Guest User';
+      const email = user.email;
+      ub.identify(user.sub, { name, email });
+      ub.setName(name);
+      ub.setEmail(email);
     }
   }, [isLoading, userProfile, user, ub]);
 
