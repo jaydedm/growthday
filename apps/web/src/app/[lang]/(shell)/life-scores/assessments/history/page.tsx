@@ -117,6 +117,7 @@ export default function LifescoreHistoryPage() {
 
       <LifescoreHistoryGraph
         lifescores={lifescores}
+        lifescoreType={lifescoreType}
         lifescoresIsLoading={isLoading || lifescoreDataIsChanging}
         lifescoresFailedToLoad={isError}
         chartStyles={() => ({ top: '1rem' })}
