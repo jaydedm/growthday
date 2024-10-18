@@ -119,6 +119,11 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
 
       const { 'custom:first_promoter_id': firstPromoterId } = userAttributes;
 
+      if (!firstPromoterId) {
+        logger.error('First promoter ID not found in user attributes');
+        throw new Error('FIRST_PROMOTER_ID_NOT_FOUND');
+      }
+
       const params = {
         promoter_ids: [firstPromoterId],
         selected_fields: [
