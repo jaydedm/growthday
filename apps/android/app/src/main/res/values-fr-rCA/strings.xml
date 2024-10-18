@@ -17,7 +17,6 @@
   <string name="brendonai_webview">BrendonAI WebView</string>
   <string name="buyers_label">Acheteurs : %%1$d</string>
   <string name="cancel">Annuler</string>
-  <string name="cancel_rsvp">Annuler RSVP</string>
   <string name="challenge_label">Défi</string>
   <string name="challenge_message">Boostez votre croissance avec nos défis!</string>
   <string name="challenge_sub_message">Les défis sont un excellent moyen de prendre de bonnes habitudes. Participez avec la communauté et gagnez des récompenses en restant sur la bonne voie!</string>
@@ -34,7 +33,6 @@
   <string name="clicks_label">Clics : %%1$d</string>
   <string name="close">Fermer</string>
   <string name="comments_label">Commentaires</string>
-  <string name="community_guidelines">Règles de la communauté</string>
   <string name="community_label">Communauté</string>
   <string name="completed_label">Complété</string>
   <string name="confirm_password">Confirmez le mot de passe</string>
@@ -49,7 +47,6 @@
   <string name="copy_referral_link">Copiez votre lien de référence personnalisé</string>
   <string name="courses">Cours</string>
   <string name="customize_referral_link">Personnaliser votre lien de référence</string>
-  <string name="daily_camera_preview">Aperçu de la caméra</string>
   <string name="daily_fire">Incendie quotidienne</string>
   <string name="daily_fire_share_title">Écoutez l\'audio de coaching de la vie quotidienne de Brendon Burchard !</string>
   <string name="daily_permission_rationale_title">Les autorisations de caméra et/ou d’audio ont été refusées. Le Meetup ne peut pas fonctionner sans elles.</string>
@@ -99,7 +96,6 @@
   <string name="forgot_password_subtitle">Ne t\'inquiète pas, ça arrive. Dites-nous simplement votre adresse e-mail et nous lui enverrons un code de vérification.</string>
   <string name="full_name_label">Nom Complet</string>
   <string name="general_question">Question générale</string>
-  <string name="get_started">Commencez</string>
   <string name="get_support">Obtenir de l\'aide</string>
   <string name="give_a_gift">Offrir un Cadeau</string>
   <string name="give_feedback_a_title">Donnez un titre à vos commentaires.</string>
@@ -301,7 +297,6 @@
   <string name="settings_time_zone_title">Changer de fuseau horaire</string>
   <string name="settings_timezone_label">Fuseau horaire</string>
   <string name="settings_zip_code_title">Changer le code postal</string>
-  <string name="setup_your_audio_and_video_before_joining">Configurez votre audio et vidéo avant de vous joindre</string>
   <string name="shake_to_feedback">Agiter pour obtenir des commentaires</string>
   <string name="shake_to_feedback_description">Agiter pour laisser des commentaires sur votre expérience GrowthDay</string>
   <string name="share">Partager</string>
@@ -392,13 +387,13 @@
   <string name="participants_total">Participants (%1$s)</string>
   <string name="you">(Vous)</string>
   <string name="mute">Muet</string>
-  <string name="guidelines_agree_text">J'ai lu et j'accepte les directives de la communauté</string>
+  <string name="guidelines_agree_text">J\'ai lu et j\'accepte les directives de la communauté</string>
   <string name="agree_and_rsvp">Accepter et Confirmer la Participation</string>
   <string name="you_are_attending">Vous participez</string>
   <string name="add_to_calendar">Ajouter au calendrier</string>
-  <string name="invite_more_friends">Inviter plus d'amis</string>
+  <string name="invite_more_friends">Inviter plus d\'amis</string>
   <string name="host">Hôte</string>
   <string name="meetup_has_ended">Le Meetup est terminé</string>
-  <string name="today_pst">Aujourd'hui • %1$s - %2$s PST</string>
+  <string name="today_pst">Aujourd\'hui • %1$s - %2$s PST</string>
   <string name="live">En Direct</string>
 </resources>

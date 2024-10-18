@@ -17,7 +17,6 @@
   <string name="brendonai_webview">BrendonAI WebView</string>
   <string name="buyers_label">Compradores: %%1$d</string>
   <string name="cancel">Cancelar</string>
-  <string name="cancel_rsvp">Cancelar RSVP</string>
   <string name="challenge_label">Desafio</string>
   <string name="challenge_message">Impulsione seu crescimento com nossos desafios!</string>
   <string name="challenge_sub_message">Os desafios são uma ótima maneira de criar hábitos saudáveis. Participe com a comunidade e ganhe recompensas ao se manter no caminho certo!</string>
@@ -34,7 +33,6 @@
   <string name="clicks_label">Cliques: %%1$d</string>
   <string name="close">Fechar</string>
   <string name="comments_label">Comentários</string>
-  <string name="community_guidelines">Diretrizes da Comunidade</string>
   <string name="community_label">Comunidade</string>
   <string name="completed_label">Concluído</string>
   <string name="confirm_password">Confirme sua senha</string>
@@ -49,7 +47,6 @@
   <string name="copy_referral_link">Copie seu link de referência personalizado</string>
   <string name="courses">Aulas</string>
   <string name="customize_referral_link">Personalize seu link de indicação</string>
-  <string name="daily_camera_preview">Prévia da Câmera</string>
   <string name="daily_fire">Fogo diário</string>
   <string name="daily_fire_share_title">Ouça o áudio do Daily Life Coaching de Brendon Burchard!</string>
   <string name="daily_permission_rationale_title">As permissões de Câmera e/ou Áudio foram negadas. O Meetup não pode funcionar sem elas.</string>
@@ -99,7 +96,6 @@
   <string name="forgot_password_subtitle">Não se preocupe, acontece. Diga-nos seu e-mail e enviaremos um código de verificação</string>
   <string name="full_name_label">Nome Completo</string>
   <string name="general_question">Pergunta geral</string>
-  <string name="get_started">Começar</string>
   <string name="get_support">Obtenha suporte</string>
   <string name="give_a_gift">Dar um Presente</string>
   <string name="give_feedback_a_title">Dê um título ao seu feedback.</string>
@@ -300,7 +296,6 @@
   <string name="settings_time_zone_title">Alterar fuso horário</string>
   <string name="settings_timezone_label">Fuso horário</string>
   <string name="settings_zip_code_title">Alterar CEP</string>
-  <string name="setup_your_audio_and_video_before_joining">Configure seu áudio e vídeo antes de entrar</string>
   <string name="shake_to_feedback">Agite para receber feedback</string>
   <string name="shake_to_feedback_description">Agite para deixar um feedback sobre sua experiência no GrowthDay</string>
   <string name="share">Compartilhar</string>

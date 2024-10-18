@@ -18,7 +18,6 @@
   <string name="brendonai_webview">BrendonAI WebView</string>
   <string name="buyers_label">Buyers: %%1$d</string>
   <string name="cancel">Cancel</string>
-  <string name="cancel_rsvp">Cancel RSVP</string>
   <string name="challenge_label">Challenge</string>
   <string name="challenge_message">Supercharge your growth with our challenges!</string>
   <string name="challenge_sub_message">Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!</string>
@@ -35,7 +34,6 @@
   <string name="clicks_label">Clicks: %%1$d</string>
   <string name="close">Close</string>
   <string name="comments_label">Comments</string>
-  <string name="community_guidelines">Community Guidelines</string>
   <string name="community_label">Community</string>
   <string name="completed_label">Completed</string>
   <string name="confirm_password">Confirm Password</string>
@@ -50,7 +48,6 @@
   <string name="copy_referral_link">Copy your custom referral link</string>
   <string name="courses">Courses</string>
   <string name="customize_referral_link">Customize your referral link</string>
-  <string name="daily_camera_preview">Daily Camera Preview</string>
   <string name="daily_fire">Daily Fire</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="daily_permission_rationale_title">The Camera and/or Audio permissions are denied. The Meetup cannot function without them.</string>
@@ -100,7 +97,6 @@
   <string name="forgot_password_subtitle">Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it.</string>
   <string name="full_name_label">Full Name</string>
   <string name="general_question">General question</string>
-  <string name="get_started">Get Started</string>
   <string name="get_support">Get Support</string>
   <string name="give_a_gift">Give a Gift</string>
   <string name="give_feedback_a_title">Give your feedback a title.</string>
@@ -302,7 +298,6 @@
   <string name="settings_time_zone_title">Change Time Zone</string>
   <string name="settings_timezone_label">Timezone</string>
   <string name="settings_zip_code_title">Change Zip Code</string>
-  <string name="setup_your_audio_and_video_before_joining">Setup your audio and video before joining</string>
   <string name="shake_to_feedback">Shake for Feedback</string>
   <string name="shake_to_feedback_description">Shake to leave feedback about your GrowthDay experience</string>
   <string name="share">Share</string>
