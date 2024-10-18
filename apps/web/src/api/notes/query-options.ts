@@ -23,7 +23,7 @@ export function searchNotesQueryVariables(
     sortDirections,
     ...(query ? { query } : {}),
     ...(filter ? { entityType: [filter] } : {}),
-    ...(pinned ? { pinned: 'true' } : {})
+    ...(pinned ? { pinned: ['true'] } : {})
   };
 
   return queryVariables;
