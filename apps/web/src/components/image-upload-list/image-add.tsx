@@ -6,7 +6,7 @@ import { AddPhotoAlternateOutlined } from '@mui/icons-material';
 import { Tooltip, Link, Typography, Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import isNumber from 'lodash-es/isNumber';
-import { ReactNode, useCallback } from 'react';
+import { forwardRef, ReactNode, useCallback } from 'react';
 import {
   DropzoneState,
   ErrorCode,
@@ -99,7 +99,10 @@ export function ImageAdd({
   );
 }
 
-export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
+export const ImageAddItem = forwardRef<
+  HTMLButtonElement,
+  Omit<ImageAddProps, 'children'>
+>((props, ref) => {
   const { i18n } = useLingui();
   return (
     <ImageAdd {...props}>
@@ -119,6 +122,20 @@ export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
             <Box>
               <Button
                 {...buttonProps}
+                ref={(instance) => {
+                  // Combine refs - external and drag ref
+                  if (typeof ref === 'function') {
+                    ref(instance);
+                  } else if (ref) {
+                    ref.current = instance;
+                  }
+
+                  if (typeof buttonProps.ref === 'function') {
+                    buttonProps.ref(instance);
+                  } else if (buttonProps.ref) {
+                    buttonProps.ref.current = instance;
+                  }
+                }}
                 color={isDragActive ? 'primary' : 'inherit'}
                 variant="text"
                 fullWidth
@@ -143,4 +160,6 @@ export function ImageAddItem(props: Omit<ImageAddProps, 'children'>) {
       }}
     </ImageAdd>
   );
-}
+});
+
+ImageAddItem.displayName = 'ImageAddItem';

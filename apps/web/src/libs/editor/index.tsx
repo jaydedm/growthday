@@ -34,6 +34,7 @@ export const Editor = forwardRef<
     minRows?: number;
     maxRows?: number;
     ContainerProps?: BoxProps<'div'>;
+    onImageAdd?(): void;
   }
 >(({ minRows = 2, maxRows = 0, ContainerProps, ...props }, ref) => (
   <Box

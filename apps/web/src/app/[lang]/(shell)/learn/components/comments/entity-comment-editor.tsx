@@ -15,7 +15,10 @@ import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
-import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
+import {
+  CdnImageUploadList,
+  CdnImageUploadListRef
+} from '@/components/cdn-image-upload/cdn-image-upload-list';
 import dayjs from 'dayjs';
 
 export function EntityCommentsEditor({
@@ -101,6 +104,8 @@ export function EntityCommentsEditor({
 
   const isSecondary = ['REPLY', 'EDIT'].includes(mode);
 
+  const uploadRef = useRef<CdnImageUploadListRef>(null);
+
   return (
     <Box
       sx={{
@@ -127,16 +132,25 @@ export function EntityCommentsEditor({
         minRows={0}
         maxRows={4}
         maxLength={Math.floor(EDITOR_MAX_LENGTH)}
+        onImageAdd={
+          enableImageUpload
+            ? () => {
+                uploadRef.current?.addImage();
+              }
+            : undefined
+        }
       />
 
       {enableImageUpload && (
         <Box mt={2}>
           <CdnImageUploadList
+            ref={uploadRef}
             value={images}
             onChange={setImages}
             partitionId={`comments-${dayjs.tz().format('YYYY-MM')}`}
             maxFiles={1}
             preserveRatio
+            hideAdd
           />
         </Box>
       )}

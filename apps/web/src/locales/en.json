@@ -41,6 +41,11 @@
       "item": "Auth carousel image {number}"
     }
   },
+  "cdnImageUpload": {
+    "error": "Upload Failed",
+    "remove-error": "Could not remove image. Please try again",
+    "retry": "Retry"
+  },
   "challenge": {
     "activeEmptyStateSubtitle": "We're working on a new round of challenges. Check back soon!",
     "activeEmptyStateTitle": "No Active Challenges",
@@ -252,6 +257,7 @@
       "tooltipLabel": "Link"
     },
     "menuButtonHorizontalRule": {
+      "addImage": "Add Image",
       "tooltipLabel": "Horizontal line"
     },
     "menuButtonItalic": {
@@ -594,6 +600,7 @@
   "leaderboard": {
     "ambassador": {
       "ambassadorLinkLabel": "Ambassador Link",
+      "clicks": "Clicks",
       "copyLink": "Copy Link",
       "guidelineDescription": "Get 50% commission for referring anyone to GrowthDay via your link!<0/>You will need a Paypal account to receive commissions. Enter it below.",
       "guidelineLink": "Guidelines and Stats",
@@ -1431,5 +1438,6 @@
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} ago} other {# {2} ago}}"
 }

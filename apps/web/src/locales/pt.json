@@ -41,6 +41,11 @@
       "item": "Imagem do carrossel de autenticação {number}"
     }
   },
+  "cdnImageUpload": {
+    "error": "Falha no upload",
+    "remove-error": "Não foi possível remover a imagem. Por favor, tente novamente",
+    "retry": "Tente novamente"
+  },
   "challenge": {
     "activeEmptyStateSubtitle": "Estamos trabalhando em uma nova rodada de desafios. Volte em breve!",
     "activeEmptyStateTitle": "Sem desafios ativos",
@@ -252,6 +257,7 @@
       "tooltipLabel": "Link"
     },
     "menuButtonHorizontalRule": {
+      "addImage": "Adicionar imagem",
       "tooltipLabel": "Linha horizontal"
     },
     "menuButtonItalic": {
@@ -594,6 +600,7 @@
   "leaderboard": {
     "ambassador": {
       "ambassadorLinkLabel": "Link do embaixador",
+      "clicks": "Cliques",
       "copyLink": "Copiar link",
       "guidelineDescription": "Ganhe 50% de comissão por indicar alguém para o GrowthDay por meio do seu link! <0/>Você precisará de uma conta Paypal para receber comissões. Digite-o abaixo.",
       "guidelineLink": "Diretrizes e estatísticas",
@@ -1431,5 +1438,6 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
 }

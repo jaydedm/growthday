@@ -41,6 +41,11 @@
       "item": "Imagen del carrusel de autenticación {número}"
     }
   },
+  "cdnImageUpload": {
+    "error": "No se pudo cargar",
+    "remove-error": "No se pudo eliminar la imagen. Inténtelo de nuevo",
+    "retry": "Reintentar"
+  },
   "challenge": {
     "activeEmptyStateSubtitle": "Estamos trabajando en una nueva ronda de desafíos. ¡Vuelve pronto!",
     "activeEmptyStateTitle": "Sin desafíos activos",
@@ -252,6 +257,7 @@
       "tooltipLabel": "Enlace"
     },
     "menuButtonHorizontalRule": {
+      "addImage": "Añadir imagen",
       "tooltipLabel": "Línea horizontal"
     },
     "menuButtonItalic": {
@@ -594,6 +600,7 @@
   "leaderboard": {
     "ambassador": {
       "ambassadorLinkLabel": "Embajador Link",
+      "clicks": "Clics",
       "copyLink": "Copiar enlace",
       "guidelineDescription": "¡Obtén una comisión del 50% por recomendar a alguien a GrowthDay a través de tu enlace! <0/>Necesitarás una cuenta de Paypal para recibir comisiones. Introdúcela a continuación.",
       "guidelineLink": "Pautas y estadísticas",
@@ -1431,5 +1438,6 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
 }

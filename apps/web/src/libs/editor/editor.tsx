@@ -10,6 +10,7 @@ import { Placeholder } from '@tiptap/extension-placeholder';
 import { clsx } from 'clsx';
 import {
   LinkBubbleMenu,
+  MenuButtonAddImage,
   MenuButtonBold,
   MenuButtonBulletedList,
   MenuButtonEditLink,
@@ -26,6 +27,7 @@ import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
 import { TitleOutlined } from '@mui/icons-material';
+import useStableCallback from '@/hooks/use-stable-callback';
 
 export function InitializeEditor({
   editorRef,
@@ -38,8 +40,9 @@ export function InitializeEditor({
   onValidate,
   maxLength,
   error,
+  onImageAdd,
   ...props
-}: EditorProps) {
+}: EditorProps & { onImageAdd?(): void }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isValidState, setIsValidState] = useState<boolean>();
   const onValidateRef = useUpdatedValue(onValidate);
@@ -47,6 +50,10 @@ export function InitializeEditor({
   const onEscapeRef = useUpdatedValue(onEscape);
   const linguiContext = useLingui();
   const lastContentRef = useRef<string>('');
+
+  const canAddImage = !!onImageAdd;
+  const imageAddStable = useStableCallback(onImageAdd);
+
   const renderControls = useCallback(() => {
     const { i18n } = linguiContext;
     return (
@@ -109,9 +116,18 @@ export function InitializeEditor({
             message: 'Horizontal line'
           })}
         />
+        {canAddImage && (
+          <MenuButtonAddImage
+            onClick={imageAddStable}
+            tooltipLabel={i18n.t({
+              id: 'editor.menuButtonAddImage.tooltipLabel',
+              message: 'Add Image'
+            })}
+          />
+        )}
       </MenuControlsContainer>
     );
-  }, [linguiContext]);
+  }, [canAddImage, imageAddStable, linguiContext]);
 
   const renderBubbleMenu = useCallback(
     () => (
