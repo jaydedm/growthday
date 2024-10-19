@@ -112,4 +112,4 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Run Build
-        run: npm run build
+        run: npm run build:debug
