@@ -1438,6 +1438,5 @@
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} ago} other {# {2} ago}}"
+  }
 }

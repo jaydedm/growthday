@@ -51,7 +51,9 @@ export const handler = async (event: any): Promise<DelphiJWTResponse> => {
       }
     } = event;
 
-    const token = await new SignJWT({ email })
+    logger.debug('Loaded email from identity', { email });
+
+    const token = await new SignJWT({ email: email })
       .setProtectedHeader({ alg })
       .setIssuedAt()
       .setExpirationTime('1h')

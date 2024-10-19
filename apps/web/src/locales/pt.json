@@ -1438,6 +1438,5 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
+  }
 }
