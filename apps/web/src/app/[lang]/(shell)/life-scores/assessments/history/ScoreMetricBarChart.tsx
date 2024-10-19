@@ -4,7 +4,7 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import { Box, Divider, Popper, Typography, useTheme } from '@mui/material';
+import { Box, Divider, Typography, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { BarChart, BarItem, BarLabelProps } from '@mui/x-charts/BarChart';
@@ -124,53 +124,51 @@ export function LifescoreMetricBarChart({
     [data]
   );
 
-  const Tooltip = (props) => {
-
+  const Tooltip = (props: any) => {
     // @ts-ignore
     const { index } = props.axisData.x ?? {};
     const dataPoint = data[index];
 
     const previousScore = dataPoint?.unalteredPreviousScore;
 
-
     return (
-        <Box
-          sx={(theme) => ({
-            background: theme.palette.background.default,
-            padding: '1rem',
-            borderRadius: '10px'
-          })}
-        >
-          {props.axisValue}
-          <Divider
-            sx={{
-              margin: '1rem 0',
-              width: 'calc(100% + 2rem)',
-              transform: 'translateX(-1rem)'
-            }}
-          />
+      <Box
+        sx={(theme) => ({
+          background: theme.palette.background.default,
+          padding: '1rem',
+          borderRadius: '10px'
+        })}
+      >
+        {props.axisValue}
+        <Divider
+          sx={{
+            margin: '1rem 0',
+            width: 'calc(100% + 2rem)',
+            transform: 'translateX(-1rem)'
+          }}
+        />
 
-          <Typography>
-            <Trans id="life-scores.history.tooltip.current-score">
-              Current: {dataPoint.currentScore}%
-            </Trans>
-          </Typography>
+        <Typography>
+          <Trans id="life-scores.history.tooltip.current-score">
+            Current: {dataPoint.currentScore}%
+          </Trans>
+        </Typography>
 
-          {!!previousScore && (
-            <>
-              <Typography>
-                <Trans id="life-scores.history.tooltip.previous-score">
-                  Previous: {dataPoint.unalteredPreviousScore}%
-                </Trans>
-              </Typography>
-              <Typography>
-                <Trans id="life-scores.history.tooltip.percent-change">
-                  Percent Change: {dataPoint.percentDifference}%
-                </Trans>
-              </Typography>
-            </>
-          )}
-        </Box>
+        {!!previousScore && (
+          <>
+            <Typography>
+              <Trans id="life-scores.history.tooltip.previous-score">
+                Previous: {dataPoint.unalteredPreviousScore}%
+              </Trans>
+            </Typography>
+            <Typography>
+              <Trans id="life-scores.history.tooltip.percent-change">
+                Percent Change: {dataPoint.percentDifference}%
+              </Trans>
+            </Typography>
+          </>
+        )}
+      </Box>
     );
   };
 
