@@ -1,14 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { produce } from 'immer';
-import { useLingui } from '@lingui/react';
-import { snackbarStore } from '@/stores/snackbar-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { NoteItem } from './types';
-import {
-  searchNotesQueryKey
-} from './query-options';
-import { NotesInfiniteData } from './types';
 import { noteStore } from '@/stores/note-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { searchNotesQueryKey } from './query-options';
+import { NoteItem } from './types';
 
 type CustomDeleteNoteMutationVariables = {
   id: string;
@@ -25,17 +21,18 @@ export function useDeleteNote() {
 
   return useMutation({
     mutationFn: async ({ id, entityId }: CustomDeleteNoteMutationVariables) => {
-      const response = await graphqlClient.models.Note.delete({ id });
-      if (response.errors) {
-        throw response.errors;
-      }
-      return response.data;
+      // const response = await graphqlClient.models.Note.delete({ id });
+      // if (response.errors) {
+      //   throw response.errors;
+      // }
+      // return response.data;
+      return {};
     },
     onMutate: async ({ id, entityId }) => {
       const query = noteStore.get.query();
       const filter = noteStore.get.filter();
       const pinned = noteStore.get.pinned();
-      
+
       const searchQueryKey = searchNotesQueryKey(query, filter, pinned);
 
       await queryClient.cancelQueries({ queryKey: searchQueryKey });
@@ -47,15 +44,15 @@ export function useDeleteNote() {
       // Optimistically update to the new value
       previousSearchData.forEach(([queryKey, searchData]) => {
         if (searchData) {
-          queryClient.setQueryData<NotesInfiniteData>(queryKey, () =>
-            produce(searchData as unknown as NotesInfiniteData, (draft) => {
-              draft?.pages.forEach((page) => {
-                if (page.notes) {
-                  page.notes = page.notes.filter((note) => note?.id !== id);
-                }
-              });
-            })
-          );
+          // queryClient.setQueryData<NotesInfiniteData>(queryKey, () =>
+          //   produce(searchData as unknown as NotesInfiniteData, (draft) => {
+          //     draft?.pages.forEach((page) => {
+          //       if (page.notes) {
+          //         page.notes = page.notes.filter((note) => note?.id !== id);
+          //       }
+          //     });
+          //   })
+          // );
         }
       });
 
@@ -80,6 +77,6 @@ export function useDeleteNote() {
           queryClient.setQueryData(queryKey, previousNotes);
         }
       });
-    },
+    }
   });
 }

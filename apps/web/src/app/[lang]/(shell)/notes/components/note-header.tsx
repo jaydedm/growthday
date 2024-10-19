@@ -1,31 +1,31 @@
 'use client';
 
-import { MouseEvent, useState } from 'react';
-import { CSSProperties } from '@mui/material/styles/createMixins';
-import dayjs from 'dayjs';
-import Image from 'next/image';
-import { Link } from '@mui/material';
-import { useLingui } from '@lingui/react';
+import { EntityType, NotePinnedState } from '@/__generated__/API';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { useDeleteNote } from '@/api/notes/delete';
+import { NoteItem } from '@/api/notes/types';
+import { useUpdateNote } from '@/api/notes/update';
+import { getEntityPath } from '@/utils/get-entity-path';
 import { Trans } from '@lingui/macro';
-import capitalize from 'lodash-es/capitalize';
+import { useLingui } from '@lingui/react';
+import MenuIcon from '@mui/icons-material/MoreVert';
+import PushPinIcon from '@mui/icons-material/PushPin';
+import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
+import { Link } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
-import MenuIcon from '@mui/icons-material/MoreVert';
-import PushPinIcon from '@mui/icons-material/PushPin';
-import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
-import { EntityType, NoteParentType } from '@/__generated__/API';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { NoteItem } from '@/api/notes/types';
-import { getEntityPath } from '@/utils/get-entity-path';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
-import { useUpdateNote } from '@/api/notes/update';
-import { useDeleteNote } from '@/api/notes/delete';
+import { CSSProperties } from '@mui/material/styles/createMixins';
+import dayjs from 'dayjs';
+import capitalize from 'lodash-es/capitalize';
+import Image from 'next/image';
+import { MouseEvent, useState } from 'react';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -117,15 +117,15 @@ export function NoteHeader({ note }: NoteHeaderProps) {
       element_id: 'notes-pin-note-button',
       type: 'BUTTON'
     });
-    await updateNote({
-      input: {
-        ...note,
-        pinned: note.pinned === false ? true : false,
-        owner: note.owner!,
-        entityType: note.entityType as EntityType,
-        parentType: note.parentType as NoteParentType
-      }
-    });
+    // await updateNote({
+    //   input: {
+    //     ...note,
+    //     pinned: note.pinned === false ? true : false,
+    //     owner: note.owner!,
+    //     entityType: note.entityType as EntityType,
+    //     parentType: note.parentType as NoteParentType
+    //   }
+    // });
   };
 
   const handleDelete = async () => {
@@ -135,10 +135,10 @@ export function NoteHeader({ note }: NoteHeaderProps) {
         type: 'BUTTON'
       });
       // await deleteNoteMutation({ id: note.id });
-      await deleteNote({
-        id: note.id,
-        entityId: note.entityId
-      });
+      // await deleteNote({
+      //   id: note.id,
+      //   entityId: note.entityId
+      // });
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);
@@ -158,11 +158,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
       <Box display="flex">
         {entitiesLoading && note.entityId && (
           <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Skeleton
-              variant="rectangular"
-              width={'108px'}
-              height={'60px'}
-            />
+            <Skeleton variant="rectangular" width={'108px'} height={'60px'} />
           </Box>
         )}
         {!entitiesLoading && note?.entityId && image && (
@@ -216,7 +212,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
                   sx={{ height: 20, width: 20 }}
                   onClick={togglePinned}
                 >
-                  {note?.pinned ? (
+                  {note?.pinnedState == NotePinnedState.PINNED ? (
                     <PushPinIcon sx={{ height: 20, width: 20 }} />
                   ) : (
                     <PushPinOutlinedIcon sx={{ height: 20, width: 20 }} />
@@ -239,14 +235,16 @@ export function NoteHeader({ note }: NoteHeaderProps) {
               </Stack>
             </Box>
           </Box>
-          
+
           {entitiesLoading && (
             <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
           )}
           {!entitiesLoading && (
             <Tooltip title={title} placement="top-start">
               <Link href={linkHref}>
-                <TruncatedTypography variant="body1" sx={{ mt: 1 }}>{title}</TruncatedTypography>
+                <TruncatedTypography variant="body1" sx={{ mt: 1 }}>
+                  {title}
+                </TruncatedTypography>
               </Link>
             </Tooltip>
           )}

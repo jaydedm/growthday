@@ -1,7 +1,6 @@
 'use client';
 
 import { useSearchNotes } from '@/api/notes/search';
-import { Virtuoso } from 'react-virtuoso';
 import { noteStore } from '@/stores/note-store';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -12,6 +11,7 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Image from 'next/image';
 import { ReactNode, useEffect } from 'react';
+import { Virtuoso } from 'react-virtuoso';
 import { useDebounceCallback } from 'usehooks-ts';
 import noSearchResults from './no-search-results.svg';
 import { NoteListItem } from './note-list-item';
@@ -107,11 +107,12 @@ export function NoteList() {
             <Trans id="notes.no-results">
               No search results for <strong>&quot;{query}&quot;</strong>
             </Trans>
-          )
-        }
+          )}
         {(notes || []).length > 0 && (
           <Virtuoso
-            style={{ height: `calc(100vh - ${isMediumOrLargerScreen ? '270px' : '230px'})` }}
+            style={{
+              height: `calc(100vh - ${isMediumOrLargerScreen ? '270px' : '230px'})`
+            }}
             data={notes}
             endReached={() => {
               if (hasNextPage && !isFetchingNextPage) {
@@ -122,7 +123,8 @@ export function NoteList() {
             // increaseViewportBy={2500}
             itemContent={(index, note) => {
               return (
-                <Box key={`note-${note?.id || 'undefined'}-${index}`}>
+                // <Box key={`note-${note?.id || 'undefined'}-${index}`}>
+                <Box>
                   {isMediumOrLargerScreen ? (
                     <NoteListItem note={note} />
                   ) : (
@@ -130,7 +132,7 @@ export function NoteList() {
                   )}
                   {index < (notes || []).length - 1 && <Divider />}
                 </Box>
-              )
+              );
             }}
             components={{
               Footer: () => {
@@ -138,15 +140,22 @@ export function NoteList() {
                   return null;
                 } else {
                   return (
-                    <Box display="flex" flexDirection="column" alignContent="center" justifyContent="center">
+                    <Box
+                      display="flex"
+                      flexDirection="column"
+                      alignContent="center"
+                      justifyContent="center"
+                    >
                       <Divider />
                       <Box sx={{ p: 2 }}>
                         <Typography>
-                          <Trans id="notes.loading">Loading more notes...</Trans>
+                          <Trans id="notes.loading">
+                            Loading more notes...
+                          </Trans>
                         </Typography>
                       </Box>
                     </Box>
-                  )
+                  );
                 }
               }
             }}

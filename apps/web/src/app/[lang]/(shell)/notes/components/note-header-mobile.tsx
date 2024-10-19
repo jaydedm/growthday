@@ -1,28 +1,28 @@
 'use client';
 
-import { MouseEvent, useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useLingui } from '@lingui/react';
+import { EntityType, NotePinnedState } from '@/__generated__/API';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { useDeleteNote } from '@/api/notes/delete';
+import { NoteItem } from '@/api/notes/types';
+import { useUpdateNote } from '@/api/notes/update';
+import { getEntityPath } from '@/utils/get-entity-path';
 import { Trans } from '@lingui/macro';
-import capitalize from 'lodash-es/capitalize';
+import { useLingui } from '@lingui/react';
+import MenuIcon from '@mui/icons-material/MoreVert';
+import PushPinIcon from '@mui/icons-material/PushPin';
+import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
-import MenuIcon from '@mui/icons-material/MoreVert';
-import PushPinIcon from '@mui/icons-material/PushPin';
-import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
-import { EntityType, NoteParentType } from '@/__generated__/API';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { NoteItem } from '@/api/notes/types';
-import { getEntityPath } from '@/utils/get-entity-path';
+import { styled } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { useUpdateNote } from '@/api/notes/update';
-import { useDeleteNote } from '@/api/notes/delete';
-import { styled } from '@mui/material/styles';
+import capitalize from 'lodash-es/capitalize';
+import Image from 'next/image';
+import Link from 'next/link';
+import { MouseEvent, useState } from 'react';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -112,15 +112,15 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
       element_id: 'notes-pin-note-button',
       type: 'BUTTON'
     });
-    await updateNote({
-      input: {
-        ...note,
-        pinned: note.pinned === false ? true : false,
-        owner: note.owner!,
-        entityType: note.entityType as EntityType,
-        parentType: note.parentType as NoteParentType
-      }
-    });
+    // await updateNote({
+    //   input: {
+    //     ...note,
+    //     pinned: note.pinned === false ? true : false,
+    //     owner: note.owner!,
+    //     entityType: note.entityType as EntityType,
+    //     parentType: note.parentType as NoteParentType
+    //   }
+    // });
   };
 
   const handleDelete = async () => {
@@ -129,10 +129,10 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
         element_id: 'notes-delete-note-button',
         type: 'BUTTON'
       });
-      await deleteNote({
-        id: note.id,
-        entityId: note.entityId
-      })
+      // await deleteNote({
+      //   id: note.id,
+      //   entityId: note.entityId
+      // })
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);
@@ -172,7 +172,7 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
                   sx={{ height: 20, width: 20 }}
                   onClick={togglePinned}
                 >
-                  {note.pinned ? (
+                  {note.pinnedState == NotePinnedState.PINNED ? (
                     <PushPinIcon sx={{ height: 20, width: 20 }} />
                   ) : (
                     <PushPinOutlinedIcon sx={{ height: 20, width: 20 }} />
@@ -198,7 +198,9 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
           <Box sx={{ mt: 1 }}>
             <Tooltip title={title}>
               <Link href={getUrl()!}>
-                <TruncatedTypography variant="body1">{title}</TruncatedTypography>
+                <TruncatedTypography variant="body1">
+                  {title}
+                </TruncatedTypography>
               </Link>
             </Tooltip>
             {subtitle && (

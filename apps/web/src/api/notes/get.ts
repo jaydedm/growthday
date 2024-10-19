@@ -1,0 +1,53 @@
+import { GetNoteQueryVariables } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { QueryKey, useQuery } from '@tanstack/react-query';
+
+// Type for useGetNote variables, restricting it to only 'entityId' and 'parentId'
+type UseGetNoteVariables = Pick<GetNoteQueryVariables, 'entityId' | 'parentId'>;
+
+/**
+ * Generates a unique query key for fetching a note based on entityId and parentId.
+ *
+ * @param variables - The entity and parent identifiers for the note.
+ * @returns A query key for the note query.
+ */
+export function getNoteQueryKey(variables: UseGetNoteVariables): QueryKey {
+  return ['GetNote', variables.entityId, variables.parentId] as QueryKey;
+}
+
+/**
+ * Custom hook to fetch a note based on entityId and parentId.
+ * It uses TanStack Query (React Query) to manage the fetching process.
+ *
+ * @param variables - The entity and parent identifiers for the note.
+ * @returns The result of the note query.
+ */
+export function useGetNote(variables: UseGetNoteVariables) {
+  const queryKey = getNoteQueryKey(variables);
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId();
+
+  return useQuery({
+    queryKey,
+    queryFn: async () => {
+      if (!userId) {
+        throw new Error('User ID is required to fetch the note');
+      }
+
+      const { data, errors } = await graphqlClient.models.Note.get({
+        owner: userId,
+        entityId: variables.entityId,
+        parentId: variables.parentId
+      });
+
+      if (errors) {
+        throw new Error('Error fetching the note');
+      }
+
+      return data;
+    },
+    enabled: !!userId, // Only enable the query if user is authenticated
+    retry: false
+  });
+}

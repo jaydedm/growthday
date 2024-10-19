@@ -62,9 +62,9 @@ export function listNotesByOwnerQueryVariables(
   if (filter) {
     variables.filter!.entityType = { eq: filter as EntityType };
   }
-  if (pinned === true) {
-    variables.filter!.pinned = { eq: pinned };
-  }
+  // if (pinned === true) {
+  //   variables.filter!.pinned = { eq: pinned };
+  // }
   return variables;
 }
 

@@ -1,93 +1,95 @@
-'use client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useLingui } from '@lingui/react';
-import set from 'lodash-es/set';
-import { v4 } from 'uuid';
-import { produce } from 'immer';
+import { CreateNoteInput, Note } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import {
-  CreateNoteMutationVariables,
-  CreateNoteInput
-} from '@/__generated__/API';
+import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
-import {
-  searchNotesQueryKey
-} from './query-options';
-import { NotesInfiniteData } from './types';
-import { noteStore } from '@/stores/note-store';
+import { useLingui } from '@lingui/react';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { getNoteQueryKey } from './get';
+
+export type CreateNoteInputWithoutOwner = Omit<CreateNoteInput, 'owner'>;
+
+interface MutationContext {
+  queryKey: QueryKey;
+  newNote: Note;
+}
 
 /**
- * A hook that returns a react query useMutation hook for creating a new Note.
+ * Hook to create a new Note using a React Query mutation with optimistic updates.
+ *
+ * @returns {UseMutationResult<Note, Error, CreateNoteInput>}
  */
 export function useCreateNote() {
+  const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
 
-  return useMutation({
-    mutationFn: async (variables: CreateNoteMutationVariables) => {
-      const { input } = variables;
-      const newNote: CreateNoteInput = {
-        ...input,
-        id: input.id || v4(),
-        entityPosition: 1
-      };
-      const response = await graphqlClient.models.Note.create(newNote as any);
-      if (response.errors) {
-        throw response.errors;
-      }
-      return response.data;
-    },
-    onMutate: (variables: CreateNoteMutationVariables) => {
-      const { input } = variables;
+  return useMutation<Note, Error, CreateNoteInputWithoutOwner, MutationContext>(
+    {
+      mutationFn: async (input: CreateNoteInputWithoutOwner): Promise<Note> => {
+        if (!userId) {
+          throw new Error('User ID is required to fetch the note');
+        }
 
-      const newNote: CreateNoteInput = {
-        ...input,
-        id: input.id || v4(),
-        entityPosition: input.entityPosition || 1
-      };
+        const response = await graphqlClient.models.Note.create({
+          ...input,
+          owner: userId
+        });
 
-      // update search notes cache
-      const query = noteStore.get.query();
-      const filter = noteStore.get.filter();
-      const pinned = noteStore.get.pinned();
+        if (response.errors?.length) {
+          const errorMessage = response.errors.map((e) => e.message).join(', ');
+          throw new Error(errorMessage);
+        }
 
-      const searchQueryKey = searchNotesQueryKey(query, filter, pinned);
-      const previousSearchData = queryClient.getQueriesData<NotesInfiniteData>({
-        queryKey: searchQueryKey
-      });
-      previousSearchData.forEach(([queryKey, previousNotesData]) => {
-        if (previousNotesData) {
-          queryClient.setQueryData<NotesInfiniteData>(queryKey, () => {
-            return produce(
-              (previousNotesData ?? {}) as NotesInfiniteData,
-              (draft) => {
-                const existingNotes = draft?.pages?.[0]?.notes ?? [];
-                set(draft, 'pages.0.notes', existingNotes);
-                draft.pages[0].notes = [newNote as any, ...existingNotes];
-              }
-            );
+        return response.data as Note;
+      },
+      onMutate: async (input: CreateNoteInputWithoutOwner) => {
+        const queryKey = getNoteQueryKey({
+          entityId: input.entityId,
+          parentId: input.parentId
+        });
+
+        const newNote: Note = {
+          __typename: 'Note',
+          ...input,
+          owner: userId ?? '',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+
+        // Optimistically update the cache with the new note
+        queryClient.setQueryData<Note>(queryKey, newNote);
+
+        return { queryKey, newNote };
+      },
+      onError: (error, input, context: MutationContext | undefined) => {
+        console.error('Error creating note: ', error, input);
+
+        // Show user-friendly error message
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'note.errors.create',
+            message: 'Error creating note. Please try again later!'
+          })
+        );
+
+        // Rollback cache update if mutation fails
+        if (context?.queryKey) {
+          queryClient.removeQueries({ queryKey: context.queryKey });
+        }
+      },
+      onSettled: (data, error, input, context: MutationContext | undefined) => {
+        if (!error && data) {
+          // Ensure query cache is up-to-date after mutation
+          const queryKey = getNoteQueryKey({
+            entityId: input.entityId,
+            parentId: input.parentId
           });
+
+          queryClient.invalidateQueries({ queryKey });
         }
-      });
-      return {
-        previousSearchData
-      };
-    },
-    onError: (error, variables, context) => {
-      console.error('Error creating note: ', error, variables);
-      snackbarStore.set.create(
-        'error',
-        i18n.t({
-          id: 'note.errors.create',
-          message: 'Error creating note. Please try again later!'
-        })
-      );
-      context?.previousSearchData.forEach(([queryKey, noteData]) => {
-        if (noteData) {
-          queryClient.setQueryData(queryKey, noteData);
-        }
-      });
+      }
     }
-  });
+  );
 }
