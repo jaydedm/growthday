@@ -8,12 +8,14 @@ import {
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { useCreateNote } from '@/api/notes/create';
 import { useGetNote } from '@/api/notes/get';
+import { NoteItem } from '@/api/notes/types';
 import { useUpdateNote } from '@/api/notes/update';
 import { NoteEditor } from '@/app/[lang]/(shell)/notes/components/note-editor';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 
 export type EntityNoteProps = {
@@ -24,110 +26,81 @@ export type EntityNoteProps = {
 /**
  * EntityNote Component: Displays and manages the notes for a specific entity.
  */
-export async function EntityNote({ entity, fill }: EntityNoteProps) {
+export function EntityNote({ entity, fill }: EntityNoteProps) {
   const userId = authStore.useTracked.userId();
   const { mutateAsync: createNote } = useCreateNote();
   const { mutateAsync: updateNote } = useUpdateNote();
   const editorRef = useRef<EditorRef>(null);
 
-  const { data: noteData } = useGetNote({
+  // Fetch note data for the entity
+  const { data: noteData, isLoading } = useGetNote({
     entityId: entity.slugId,
     parentId: entity.slugId
   });
 
-  const [note, setNote] = useState(noteData);
-  const [currentContent, setCurrentContent] = useState('');
-  const isInitialized = useRef(false);
+  // Always keep the ref up-to-date with the latest note
+  const noteRef = useUpdatedValue<NoteItem | null | undefined>(noteData);
 
-  // Initialize the editor with the note once it is loaded.
+  // Initialize the editor content once the note is loaded and editor is available
   useEffect(() => {
-    if (noteData && !isInitialized.current) {
-      setNote(noteData);
-      setCurrentContent(noteData.content || '');
-
-      if (noteData?.content && editorRef.current?.editor) {
-        const editor = editorRef.current.editor;
-        const currentEditorContent = editor.getText().trim();
-        if (!currentEditorContent) {
-          setEditorContent(editor, noteData?.content);
-        }
-      }
-      isInitialized.current = true;
+    const editor = editorRef.current?.editor;
+    const noteContent = noteRef.current?.content;
+    if (noteContent && editor && !isLoading) {
+      setEditorContent(editor, noteContent);
     }
-  }, [noteData]);
+  }, [noteRef, isLoading]);
 
   /**
    * Handles the saving of notes (either creating or updating).
    */
   const handleSave = useCallback(
-    async (newValue: string, note: any) => {
+    async (newValue: string) => {
       if (!userId) return;
 
-      try {
-        if (note) {
-          // Update existing note
-          console.log('Updating Note...');
-          const updatedNote = await updateNote({
-            content: newValue,
-            entityId: note.entityId,
-            parentId: note.parentId,
-            parentType: note.parentType as NoteParentType,
-            entityType: note.entityType as EntityType
-          });
+      const note = noteRef.current;
+      const currentEditorContent = note?.content || '';
 
-          setNote({
-            ...note,
-            content: newValue,
-            updatedAt: updatedNote.updatedAt
-          });
-        } else if (newValue.length > 0) {
-          // Create new note
-          console.log('Creating new note...');
-          const newNote = await createNote({
-            entityId: entity.slugId,
-            entityType: entity.entityType as EntityType,
-            parentId: entity.slugId,
-            parentType: NoteParentType.ENTITY,
-            content: newValue,
-            pinnedState: NotePinnedState.UNPINNED
-          });
-
-          setNote({
-            ...newNote,
-            parentType: newNote.parentType as NoteParentType,
-            entityType: newNote.entityType as EntityType,
-            pinnedState: newNote.pinnedState as NotePinnedState,
-            createdAt: newNote.createdAt as string
-          });
+      // Only save if the new value is different from the current content
+      if (newValue !== currentEditorContent) {
+        try {
+          if (note) {
+            // Update existing note
+            updateNote({
+              content: newValue,
+              entityId: note.entityId,
+              parentId: note.parentId,
+              parentType: note.parentType as NoteParentType,
+              entityType: note.entityType as EntityType
+            });
+          } else if (newValue.length > 0) {
+            // Create new note
+            createNote({
+              entityId: entity.slugId,
+              entityType: entity.entityType as EntityType,
+              parentId: entity.slugId,
+              parentType: NoteParentType.ENTITY,
+              content: newValue,
+              pinnedState: NotePinnedState.UNPINNED
+            });
+          }
+        } catch (error) {
+          console.error('Error saving note:', error);
         }
-      } catch (error) {
-        console.error('Error saving note:', error);
       }
     },
-    [userId, createNote, updateNote, entity]
+    [userId, noteRef, updateNote, createNote, entity.slugId, entity.entityType]
   );
 
-  // Sync content changes and trigger save when necessary.
-  useEffect(() => {
-    if (note?.content !== currentContent && currentContent !== '') {
-      handleSave(currentContent, note);
-    }
-  }, [currentContent, handleSave, note]);
-
-  // Debounced handle change
+  // Memoized debounced handle change function
   const handleChange = useDebounceCallback(
     (newValue: string) => {
-      setCurrentContent(newValue);
+      handleSave(newValue);
     },
-    1000 // 1 second debounce delay
+    1000, // 1-second debounce delay
+    { maxWait: 5000 } // Save at most every 5 seconds while typing
   );
 
   return (
-    <NoteEditor
-      fill={fill}
-      editorRef={editorRef}
-      value={currentContent}
-      onChange={handleChange}
-    />
+    <NoteEditor fill={fill} editorRef={editorRef} onChange={handleChange} />
   );
 }
