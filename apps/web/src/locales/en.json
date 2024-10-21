@@ -1015,15 +1015,18 @@
   },
   "notes": {
     "all": "All Notes",
+    "challenge": "Challenge",
     "course": "Course",
     "course-chapter": "Course Chapter",
     "course-lesson": "Course Lesson",
     "courses": "Courses",
     "createPlaceholder": "Write your personal notes...",
     "daily-fire": "Daily Fire",
+    "event": "Event",
     "events": "Events",
     "featured": "Featured Videos",
     "featured-video": "Featured Video",
+    "lesson": "Lesson",
     "loading": "Loading more notes...",
     "meta": {
       "description": "Introducing GrowthDay, the world's first all-in-one personal development app for achieving your full potential! All your habit tracking, journaling, goal planning, courses, and life coaching in one place. Because self-improvement should be a way of life!",
@@ -1444,6 +1447,5 @@
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} ago} other {# {2} ago}}"
+  }
 }

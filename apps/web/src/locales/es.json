@@ -1015,15 +1015,18 @@
   },
   "notes": {
     "all": "Todas las notas",
+    "challenge": "Desafío",
     "course": "Curso",
     "course-chapter": "Capítulo del curso",
     "course-lesson": "Lección del curso",
     "courses": "Cursos",
     "createPlaceholder": "Escribe tus notas personales...",
     "daily-fire": "Fuego diario",
+    "event": "Evento",
     "events": "Eventos",
     "featured": "Vídeos destacados",
     "featured-video": "Vídeo destacado",
+    "lesson": "Lección",
     "loading": "Cargando más notas...",
     "meta": {
       "description": "¡Presentamos GrowthDay, la primera aplicación de desarrollo personal todo en uno del mundo para alcanzar todo su potencial! Todo tu seguimiento de hábitos, tu diario, tu planificación de objetivos, tus cursos y tus consejos de vida en un solo lugar. ¡Porque la superación personal debería ser una forma de vida!",
@@ -1444,6 +1447,5 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
+  }
 }

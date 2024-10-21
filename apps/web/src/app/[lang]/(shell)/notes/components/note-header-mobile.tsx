@@ -23,6 +23,7 @@ import capitalize from 'lodash-es/capitalize';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MouseEvent, useState } from 'react';
+import { getNoteEntityTypeText } from '../notes-util';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -80,33 +81,6 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
 
   const getUrl = () => getEntityPath(entity);
 
-  const noteEntityType = (entityType: EntityType) => {
-    let translated;
-    switch (entityType) {
-      case EntityType.COURSE:
-        translated = i18n.t('notes.course');
-        break;
-      case EntityType.COURSE_CHAPTER:
-        translated = i18n.t('notes.course-chapter');
-        break;
-      case EntityType.COURSE_LESSON:
-        translated = i18n.t('notes.course-lesson');
-        break;
-      case EntityType.DAILYFIRE:
-        translated = i18n.t('notes.daily-fire');
-        break;
-      case EntityType.FEATURED_VIDEO:
-        translated = i18n.t('notes.featured');
-        break;
-      case EntityType.REPLAY:
-        translated = i18n.t('notes.replay');
-        break;
-      default:
-        translated = '';
-    }
-    return capitalize(translated).toUpperCase();
-  };
-
   const togglePinned = async () => {
     analytics.track('Click', {
       element_id: 'notes-pin-note-button',
@@ -159,7 +133,8 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
           >
             {entity && (
               <Badge
-                entityType={noteEntityType(
+                entityType={getNoteEntityTypeText(
+                  i18n,
                   (course ? course : entity).entityType as any
                 )}
               />

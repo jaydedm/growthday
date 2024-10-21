@@ -1,6 +1,6 @@
 'use client';
 
-import { EntityType, NotePinnedState } from '@/__generated__/API';
+import { NotePinnedState } from '@/__generated__/API';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useDeleteNote } from '@/api/notes/delete';
 import { NoteItem } from '@/api/notes/types';
@@ -23,9 +23,9 @@ import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 import { CSSProperties } from '@mui/material/styles/createMixins';
 import dayjs from 'dayjs';
-import capitalize from 'lodash-es/capitalize';
 import Image from 'next/image';
 import { MouseEvent, useState } from 'react';
+import { getNoteEntityTypeText } from '../notes-util';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -84,33 +84,6 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   const entitiesLoading = entityLoading || rootEntityLoading;
 
   const getUrl = () => getEntityPath(entity);
-
-  const noteEntityType = (entityType: EntityType) => {
-    let translated;
-    switch (entityType) {
-      case EntityType.COURSE:
-        translated = i18n.t('notes.course');
-        break;
-      case EntityType.COURSE_CHAPTER:
-        translated = i18n.t('notes.course-chapter');
-        break;
-      case EntityType.COURSE_LESSON:
-        translated = i18n.t('notes.course-lesson');
-        break;
-      case EntityType.DAILYFIRE:
-        translated = i18n.t('notes.daily-fire');
-        break;
-      case EntityType.FEATURED_VIDEO:
-        translated = i18n.t('notes.featured-video');
-        break;
-      case EntityType.REPLAY:
-        translated = i18n.t('notes.replay');
-        break;
-      default:
-        translated = '';
-    }
-    return capitalize(translated).toUpperCase();
-  };
 
   const togglePinned = async () => {
     analytics.track('Click', {
@@ -193,7 +166,8 @@ export function NoteHeader({ note }: NoteHeaderProps) {
             )}
             {entity && (
               <Badge
-                entityType={noteEntityType(
+                entityType={getNoteEntityTypeText(
+                  i18n,
                   (course ? course : entity).entityType as any
                 )}
               />
