@@ -7,7 +7,7 @@ plugins {
   id("org.jetbrains.kotlin.plugin.compose")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
   id("com.google.dagger.hilt.android") version "2.52"
-  id("com.google.devtools.ksp") version "2.0.20-1.0.25"
+  id("com.google.devtools.ksp") version "2.0.21-1.0.25"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -85,9 +85,9 @@ datadog {
 
 dependencies {
 
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.1")
-  val composeBom = platform("androidx.compose:compose-bom:2024.09.03")
-  val navVersion = "2.8.2"
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.2")
+  val composeBom = platform("androidx.compose:compose-bom:2024.10.00")
+  val navVersion = "2.8.3"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
 
@@ -133,23 +133,23 @@ dependencies {
   implementation("androidx.media3:media3-ui:1.4.1")
   implementation("androidx.media3:media3-cast:1.4.1")
   implementation("com.google.android.gms:play-services-cast-framework:21.5.0")
-  implementation("androidx.activity:activity-compose:1.9.2")
+  implementation("androidx.activity:activity-compose:1.9.3")
   implementation("androidx.constraintlayout:constraintlayout:2.1.4")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.6")
-  implementation("androidx.navigation:navigation-ui-ktx:2.8.2")
-  implementation("com.rudderstack.android.sdk:core:1.25.0")
-  implementation("com.revenuecat.purchases:purchases:8.8.1")
-  implementation("com.revenuecat.purchases:purchases-ui:8.8.1")
+  implementation("androidx.navigation:navigation-ui-ktx:2.8.3")
+  implementation("com.rudderstack.android.sdk:core:1.25.1")
+  implementation("com.revenuecat.purchases:purchases:8.8.2")
+  implementation("com.revenuecat.purchases:purchases-ui:8.8.2")
   implementation("com.github.statsig-io:android-sdk:4.35.1")
   implementation("com.datadoghq:dd-sdk-android-rum:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.14.0")
   implementation("com.datadoghq:dd-sdk-android-logs:2.14.0")
-  implementation("androidx.compose.material:material-icons-extended:1.7.3")
-  implementation("androidx.compose.material:material:1.7.3")
+  implementation("androidx.compose.material:material-icons-extended:1.7.4")
+  implementation("androidx.compose.material:material:1.7.4")
   implementation("androidx.work:work-runtime-ktx:2.9.1")
   implementation("org.wordpress:aztec:1084-ff060e761d87173656c426807896f192053c1ce4")
   implementation("com.hbb20:ccp:2.7.3")
-  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.47")
+  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.48")
   implementation("co.daily:client:0.24.0")
   implementation("com.google.accompanist:accompanist-permissions:0.36.0")
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
