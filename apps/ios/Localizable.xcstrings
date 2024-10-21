@@ -1589,6 +1589,9 @@
         }
       }
     },
+    "Add a message..." : {
+
+    },
     "Add New" : {
       "localizations" : {
         "de" : {
@@ -1964,6 +1967,9 @@
           }
         }
       }
+    },
+    "Ban user" : {
+
     },
     "Billing & Membership" : {
       "extractionState" : "manual",
@@ -2576,6 +2582,9 @@
           }
         }
       }
+    },
+    "Chat Room not active" : {
+
     },
     "Check %@ for a verification code." : {
       "localizations" : {
@@ -8338,6 +8347,9 @@
         }
       }
     },
+    "Pin" : {
+
+    },
     "placeholder offer to get someone to stay" : {
 
     },
@@ -10841,6 +10853,9 @@
         }
       }
     },
+    "UnPin" : {
+
+    },
     "Unsaved Changes" : {
       "localizations" : {
         "de" : {
@@ -11118,6 +11133,12 @@
           }
         }
       }
+    },
+    "View less" : {
+
+    },
+    "View pinned messages" : {
+
     },
     "We couldn't find results for %@" : {
       "localizations" : {

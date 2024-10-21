@@ -11,7 +11,7 @@ extension Message {
     case metadata
     case room
     case type
-    case isPinned
+    case pinnedState
     case author
     case createdAt
     case updatedAt
@@ -44,7 +44,7 @@ extension Message {
       .field(message.metadata, is: .optional, ofType: .string),
       .belongsTo(message.room, is: .optional, ofType: ChatRoom.self, targetNames: ["roomId"]),
       .field(message.type, is: .required, ofType: .enum(type: MessageType.self)),
-      .field(message.isPinned, is: .optional, ofType: .bool),
+      .field(message.pinnedState, is: .optional, ofType: .enum(type: MessagePinnedState.self)),
       .belongsTo(message.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
       .field(message.createdAt, is: .optional, ofType: .dateTime),
       .field(message.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -74,9 +74,6 @@ extension ModelPath where ModelType == Message {
     }
   public var room: ModelPath<ChatRoom>   {
       ChatRoom.Path(name: "room", parent: self) 
-    }
-  public var isPinned: FieldPath<Bool>   {
-      bool("isPinned") 
     }
   public var author: ModelPath<UserProfile>   {
       UserProfile.Path(name: "author", parent: self) 

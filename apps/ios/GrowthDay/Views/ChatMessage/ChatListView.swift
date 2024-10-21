@@ -1,0 +1,181 @@
+import Foundation
+import SwiftUI
+import Amplify
+
+struct ChatListView: View {
+    @FocusState private var focused: Bool
+
+    @State private var viewModel = ChatMessageViewModel()
+    @State private var isLoadingOlderMessages = false
+    @State private var isUserAtBottom = true
+    @State private var selectedMessageForEdit: ChatMessage?
+    @State private var editedMessageText = ""
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+
+    var entityId: String
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ZStack(alignment: .top) {
+                if viewModel.isLoading {
+                    ProgressView()
+                        .padding(.top, 36)
+                }else if viewModel.chatRoom == nil{
+                    Text("Chat Room not active")
+                        .padding(16)
+                }
+
+                ScrollViewReader { proxy in
+                    ZStack {
+                        MessageListView(proxy: proxy)
+
+                        if !isUserAtBottom {
+                            ChevronButton { scrollToBottom(proxy: proxy) }
+                        }
+                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty ? 56: 0)
+                }
+
+                if !viewModel.pinnedMessageList.isEmpty {
+                    PinnedMessagesBanner(
+                        pinnedMessages: viewModel.pinnedMessageList
+                    )
+            }
+            }
+            if viewModel.isBanned == false {
+                ChatMessageInput(focused: $focused) {
+                    val in sendMessage(messageText: val)
+                }
+            }
+        }
+        .environment(viewModel)
+        .onTapGesture { focused = false }
+        .padding(.top, 16)
+        .sheet(isPresented: Binding(get: { selectedMessageForEdit != nil }, set: { _ in selectedMessageForEdit = nil })) {
+            if let selectedMessageForEdit {
+                EditMessageModal(message: selectedMessageForEdit, editedText: $editedMessageText, onSave: { saveEditedMessage() })
+                    .padding()
+                    .presentationDetents([.fraction(0.3)])
+                    .presentationDragIndicator(.visible)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func MessageListView(proxy: ScrollViewProxy) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 8) {
+                ForEach(viewModel.list, id: \.id) { message in
+                    MessageItemView(message: message)
+                        .id(message.id)
+                        .padding(.vertical, 4)
+                        .onAppear {
+                            if message == viewModel.list.first {
+                                loadOlderMessages(proxy: proxy)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                        .contextMenu {
+                            ChatMessageActions(message: message, onEdit: {
+                                selectedMessageForEdit = message
+                                editedMessageText = message.content
+                            })
+
+                        }
+                }
+            }
+            .id(viewModel.list.count / 200)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .background(GeometryReader { geo in
+                Color.clear
+                    .onChange(of: geo.frame(in: .global).minY) { minY in
+                        let contentHeight = geo.size.height
+                        let scrollViewHeight = UIScreen.main.bounds.height - geo.safeAreaInsets.bottom - 90
+                        isUserAtBottom = minY + contentHeight <= scrollViewHeight + 50
+                    }
+            })
+            .task {
+                if let selfPublicProfileId = userProfileViewModel.userProfile?.publicProfileId {
+                    // Fetch initial messages
+                    await viewModel.getMessageList(selfPublicProfileId: selfPublicProfileId, parentId: entityId)
+
+                    viewModel.subscribeToChatRoomUpdateEvents()
+                    viewModel.subscribeToMessageCreateEvents()
+                    viewModel.subscribeToMessageUpdateEvents()
+
+                    // Mark the user as at the bottom initially
+                    isUserAtBottom = true
+                    // Scroll to the bottom
+                    scrollToBottom(proxy: proxy)
+                    isLoadingOlderMessages = false
+
+                }
+            }
+            .onChange(of: viewModel.list.count) { _ in
+                if isUserAtBottom {
+                    scrollToBottom(proxy: proxy)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func ChevronButton(action: @escaping () -> Void) -> some View {
+        VStack {
+            Spacer()
+            HStack {
+                Spacer()
+                Button(action: action) {
+                    Image(systemName: "chevron.down.circle.fill")
+                        .resizable()
+                        .frame(width: 28, height: 28)
+                        .foregroundColor(.neutral800)
+                        .padding()
+                }
+            }
+        }
+        .transition(.opacity)
+        .animation(.default, value: isUserAtBottom)
+    }
+
+    private func sendMessage(messageText: String) {
+        withAnimation {
+            viewModel.create(content: messageText, parentId: entityId)
+        }
+    }
+
+    private func loadOlderMessages(proxy: ScrollViewProxy) {
+        guard !isLoadingOlderMessages, !viewModel.list.isEmpty, !isUserAtBottom else { return }
+        isLoadingOlderMessages = true
+
+        let currentTopMessageID = viewModel.list.first?.id
+        Task {
+            await viewModel.loadMoreMessages()
+            isLoadingOlderMessages = false
+
+            if let currentTopMessageID {
+                proxy.scrollTo(currentTopMessageID, anchor: .top)
+            }
+        }
+    }
+
+    private func scrollToBottom(proxy: ScrollViewProxy) {
+            if let lastMessage = viewModel.list.last {
+                proxy.scrollTo(lastMessage.id, anchor: .bottom)
+                isUserAtBottom = true
+            }
+
+    }
+
+    private func saveEditedMessage() {
+        guard let message = selectedMessageForEdit else { return }
+        var updatedMessage = message
+        updatedMessage.content = editedMessageText
+
+        Task {
+            await viewModel.edit(message: updatedMessage)
+            selectedMessageForEdit = nil
+            editedMessageText = ""
+        }
+    }
+}

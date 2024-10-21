@@ -14,7 +14,7 @@ public struct Message: Model {
       } 
     }
   public var type: MessageType
-  public var isPinned: Bool?
+  public var pinnedState: MessagePinnedState?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
       get async throws { 
@@ -30,7 +30,7 @@ public struct Message: Model {
       metadata: String? = nil,
       room: ChatRoom? = nil,
       type: MessageType,
-      isPinned: Bool? = nil,
+      pinnedState: MessagePinnedState? = nil,
       author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil) {
     self.init(id: id,
@@ -39,7 +39,7 @@ public struct Message: Model {
       metadata: metadata,
       room: room,
       type: type,
-      isPinned: isPinned,
+      pinnedState: pinnedState,
       author: author,
       createdAt: createdAt,
       updatedAt: nil)
@@ -50,7 +50,7 @@ public struct Message: Model {
       metadata: String? = nil,
       room: ChatRoom? = nil,
       type: MessageType,
-      isPinned: Bool? = nil,
+      pinnedState: MessagePinnedState? = nil,
       author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
@@ -60,7 +60,7 @@ public struct Message: Model {
       self.metadata = metadata
       self._room = LazyReference(room)
       self.type = type
-      self.isPinned = isPinned
+      self.pinnedState = pinnedState
       self._author = LazyReference(author)
       self.createdAt = createdAt
       self.updatedAt = updatedAt
@@ -79,7 +79,7 @@ public struct Message: Model {
       metadata = try? values.decode(String?.self, forKey: .metadata)
       _room = try values.decodeIfPresent(LazyReference<ChatRoom>.self, forKey: .room) ?? LazyReference(identifiers: nil)
       type = try values.decode(MessageType.self, forKey: .type)
-      isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
+      pinnedState = try? values.decode(MessagePinnedState?.self, forKey: .pinnedState)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
@@ -92,7 +92,7 @@ public struct Message: Model {
       try container.encode(metadata, forKey: .metadata)
       try container.encode(_room, forKey: .room)
       try container.encode(type, forKey: .type)
-      try container.encode(isPinned, forKey: .isPinned)
+      try container.encode(pinnedState, forKey: .pinnedState)
       try container.encode(_author, forKey: .author)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)
