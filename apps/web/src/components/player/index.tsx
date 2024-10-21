@@ -17,10 +17,11 @@ export type PlayerProps = VidstackPlayerProps & {
   entityId: string;
   assetType: AssetType;
   locator: string;
+  initialProgress?: number | null;
 };
 
 export function Player(props: PlayerProps) {
-  const { assetType, locator } = props;
+  const { assetType, locator, initialProgress } = props;
   const entityIdRef = useUpdatedValue(props.entityId);
   const playerInstance = playerStore.useTracked.playerInstance(
     entityIdRef.current
@@ -58,6 +59,31 @@ export function Player(props: PlayerProps) {
   }, [data?.thumbPreview]);
 
   const tracks = useMemo(() => compact(data?.tracks), [data?.tracks]);
+
+  useEffect(() => {
+    if (initialProgress) {
+      let unsubscribe = () => {};
+
+      setTimeout(() => {
+        const player = playerInstance?.ref?.current;
+        if (player) {
+          unsubscribe = player.subscribe(({ started, duration }) => {
+            if (duration && !started) {
+              setTimeout(() => {
+                player.currentTime = (initialProgress / 100) * player.duration;
+              });
+            }
+          });
+        }
+      });
+
+      return () => {
+        try {
+          unsubscribe?.();
+        } catch (e) {}
+      };
+    }
+  }, [playerInstance, initialProgress]);
 
   useEffect(
     () => () => {

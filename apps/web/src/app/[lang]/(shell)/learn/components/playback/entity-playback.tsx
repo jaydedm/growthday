@@ -13,12 +13,11 @@ import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 import './entity-playback.scss';
 import { useLingui } from '@lingui/react';
-import useStableCallback from '@/hooks/use-stable-callback';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -46,7 +45,7 @@ function EntityPlaybackChild({
   images,
   ...playerProps
 }: EntityPlaybackChildProps) {
-  const { recentPlayed, isLoading: isProgressLoading } = useGetRecentlyPlayed({
+  const { recentPlayed } = useGetRecentlyPlayed({
     parentEntityId,
     entityId
   });
@@ -85,29 +84,6 @@ function EntityPlaybackChild({
 
   const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
 
-  useEffect(() => {
-    const player = playerStore.get.playerInstance(entityId)?.ref?.current;
-    if (player) {
-      const unsubscribe = player.subscribe(({ started, duration }) => {
-        if (duration && !started && !isProgressLoading) {
-          if (progressPercentage) {
-            setTimeout(() => {
-              player.currentTime = (progressPercentage / 100) * player.duration;
-            });
-          }
-          try {
-            unsubscribe?.();
-          } catch (e) {}
-        }
-      });
-      return () => {
-        try {
-          unsubscribe?.();
-        } catch (e) {}
-      };
-    }
-  }, [entityId, progressPercentage, isProgressLoading]);
-
   const isAudioPlayback = playerProps.assetType === AssetType.AUDIO_URL;
 
   return (
@@ -139,7 +115,7 @@ function EntityPlaybackChild({
         <Player
           {...playerProps}
           entityId={entityId}
-          storage="gd-vidstack-player"
+          initialProgress={progressPercentage}
           onPlay={handlePlay}
           onPause={handlePause}
         />
