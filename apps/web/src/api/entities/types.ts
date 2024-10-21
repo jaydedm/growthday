@@ -16,6 +16,11 @@ export const parentEntitySelectionSet = [
   'validUntil',
   'images.*',
   'shareContent.*',
+  'assets.id',
+  'assets.locator',
+  'assets.title',
+  'assets.description',
+  'assets.assetType',
 
   // entity children relations fields
   'children.entities.slugId',
@@ -51,6 +56,11 @@ export type ParentEntityItem = OverridePathToArray<
   SelectionSet<Schema['Entity']['type'], typeof parentEntitySelectionSet>,
   | 'images'
   | 'shareContent.images'
+  | 'assets.id'
+  | 'assets.locator'
+  | 'assets.title'
+  | 'assets.description'
+  | 'assets.assetType'
   | 'children.entities.images'
   | 'children.entities.shareContent.images'
   | 'children.entities.children.entities.images'

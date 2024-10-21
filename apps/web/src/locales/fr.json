@@ -77,19 +77,15 @@
       "number-label": "Tâche {taskNumber}"
     },
     "tasksCount": "tâches {completedTasksCount}/{totalTasksCount}",
-    "title": "Stimulez votre croissance grâce à nos défis!"
+    "title": "Stimulez votre croissance grâce à nos défis!",
+    "welcome-video": {
+      "cta": "Allons-y!"
+    }
   },
   "checklist-calendar": {
     "aria": {
       "next-week": "La semaine prochaine",
       "previous-week": "Semaine précédente"
-    }
-  },
-  "checklist-full-calendar": {
-    "modal": {
-      "cancel": "Annuler",
-      "confirm": "Terminé",
-      "heading": "Sélectionnez une date"
     }
   },
   "checklist-item": {
@@ -100,12 +96,6 @@
     "completed": "Élément de la check-list terminé",
     "daily": "Tous les jours",
     "delete": "Supprimer",
-    "errors": {
-      "create": "Erreur lors de la création de l'élément de la liste Veuillez réessayer plus tard!",
-      "delete": "Erreur lors de la suppression de l'élément de la liste Veuillez réessayer plus tard!",
-      "list": "Erreur dans la liste des éléments de la liste de contrôle Veuillez réessayer plus tard!",
-      "update": "Erreur lors de la mise à jour de l'élément de Veuillez réessayer plus tard!"
-    },
     "placeholder": "Élément de la liste",
     "recurrence": {
       "daily": "Répétez tous les jours"
@@ -123,8 +113,6 @@
       "create": "Erreur lors de la création de la check-list Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression de Checklist Veuillez réessayer plus tard!",
       "generic": "Oups! Quelque chose s'est mal passé.",
-      "get": "Erreur lors de la récupération de la liste de contrôle. Veuillez réessayer plus tard!",
-      "list": "Erreur lors de l'affichage des listes de contrôle. Veuillez réessayer plus tard!",
       "tryAgain": "Essayez à nouveau",
       "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard!"
     },
@@ -172,7 +160,6 @@
     "chat": {
       "link": "Apprendre encore plus",
       "lockedCHCP": "Il s'agit d'un espace privé réservé aux membres du CHPC",
-      "lockedCHPC": "Il s'agit d'un espace privé réservé aux membres du CHPC",
       "lockedUltra": "Ceci est un espace privé réservé aux membres ULTRA",
       "tabs": {
         "CHPC": "CHPC",
@@ -197,7 +184,6 @@
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
   "dashboard": {
-    "checklistCommentsTitle": "Commentaires sur la liste de contrôle",
     "checklistTitle": "Liste de contrôle du jour",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
     "continueWatchingTab": "Continuer à regarder",
@@ -247,6 +233,9 @@
       "viewLinkEditButton": "Modifier le lien",
       "viewLinkRemoveButton": "Supprimer le lien"
     },
+    "menuButtonAddImage": {
+      "tooltipLabel": "Ajouter une image"
+    },
     "menuButtonBold": {
       "tooltipLabel": "AUDACIEUX"
     },
@@ -257,7 +246,6 @@
       "tooltipLabel": "Lien"
     },
     "menuButtonHorizontalRule": {
-      "addImage": "Ajouter une image",
       "tooltipLabel": "Ligne horizontale"
     },
     "menuButtonItalic": {
@@ -284,12 +272,6 @@
   "entity-comment": {
     "cancel": "Annuler",
     "comment": "Commenter",
-    "created-at-days-ago": "{0, plural, one {il y a 1 jour} other {il y a # jours}}",
-    "created-at-hours-ago": "{0, plural, one {il y a 1 heure} other {il y a # heures}}",
-    "created-at-minutes-ago": "{0, plural, one {il y a 1 minute} other {il y a # minutes}}",
-    "created-at-months-ago": "{0, plural, one {il y a 1 mois} other {il y a # mois}}",
-    "created-at-seconds-ago": "{0, plural, one {il y a 1 seconde} other {il y a # secondes}}",
-    "created-at-years-ago": "{0, plural, one {il y a 1 an} other {il y a # ans}}",
     "delete": "Supprimer",
     "edit": "Modifier",
     "editor-placeholder": "Ajoutez un commentaire public.",
@@ -662,7 +644,6 @@
     "popular": "Populaire",
     "recentlyPlayedProgress": "{playbackPercentage}% terminé",
     "resourcesTitle": "Ressources",
-    "showMoreComments": "Afficher plus de commentaires",
     "tabChat": "Discuter",
     "tabComments": "Commentaires",
     "tabNotes": "Remarques",
@@ -1028,8 +1009,6 @@
     "pinned": "Épinglé",
     "replay": "Rediffusion",
     "search-label": "Notes de recherche",
-    "show-less": "Afficher moins",
-    "show-more": "Afficher plus",
     "submit": "Soumettre",
     "title": "Remarques"
   },
@@ -1202,24 +1181,19 @@
   "settings": {
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
-      "availableOffersTitle": "Offres disponibles",
       "cardAdd": "Ajouter une nouvelle carte",
       "cardEnding": "{cardType} se terminant par <0>{cardLastFour}</0>",
       "cardExpires": "Expire <0>{cardExpiry}</0>",
       "cardUpdate": "Mettre à jour",
       "creditCardInfoTitle": "Informations sur les cartes de crédit",
       "description": "Pour les questions relatives au support client, envoyez-nous un e-mail à tout moment à l'adresse <0>support@growthday.com</0>",
-      "nextPaymentDue": "Prochain paiement dû",
-      "paymentFrequency": "{frequency} Paiement",
       "purchaseHistory": {
         "emptyState": "Aucune transaction pour l'instant!"
       },
       "purchaseHistoryAmount": "Montant",
       "purchaseHistoryDescription": "Descriptif",
       "purchaseHistoryInvoices": "Factures",
-      "purchaseHistoryPaymentMethod": "Mode de paiement",
       "purchaseHistoryTitle": "Historique des achats",
-      "subscription": "Abonnement",
       "title": "Adhésion et facturation"
     },
     "menu": {
@@ -1438,5 +1412,6 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} other {Numéro {2}}"
 }

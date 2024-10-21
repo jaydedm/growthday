@@ -29,6 +29,7 @@ export function useJoinChallenge({
   const currentProgressId =
     challengesStore.useTracked.challenge()[entity.slugId]?.progressId;
   const setCurrentProgressId = challengesStore.set.setProgressId;
+  const setWelcomeModalVisible = challengesStore.set.setWelcomeVideoVisible;
 
   const userId = authStore.useTracked.userId();
   const { mutateAsync: joinChallenge, isPending: isJoining } =
@@ -82,6 +83,7 @@ export function useJoinChallenge({
     });
 
     setCurrentProgressId(entity.slugId, newProgress.id);
+    setWelcomeModalVisible(entity.slugId, true);
     router.replace(`${pathname}?ref=${newProgress.id}`);
     router.refresh();
   });

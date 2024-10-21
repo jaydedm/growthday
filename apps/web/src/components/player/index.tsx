@@ -18,6 +18,7 @@ export type PlayerProps = VidstackPlayerProps & {
   assetType: AssetType;
   locator: string;
   initialProgress?: number | null;
+  disableMiniPlayer?: boolean
 };
 
 export function Player(props: PlayerProps) {
@@ -145,12 +146,12 @@ export function Player(props: PlayerProps) {
       const player = playerRef.current;
       if (player) {
         const playing = player.state.playing;
-        if (playing) {
+        if (playing && !props.disableMiniPlayer) {
           playerStore.set.miniPlayerEntityId(entityIdRef.current);
         }
       }
     },
-    [playerRef, entityIdRef]
+    [playerRef, entityIdRef, props.disableMiniPlayer]
   );
 
   const handlePlay = useCallback(

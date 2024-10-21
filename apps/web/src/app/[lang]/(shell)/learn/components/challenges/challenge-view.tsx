@@ -18,6 +18,7 @@ import Paper from '@mui/material/Paper';
 import { ChallengeDays } from './challenge-days';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
+import { ChallengeWelcomeModal } from './challenge-welcome-modal';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
@@ -122,6 +123,7 @@ export function ChallengeView({
         progress={progress}
         handleJoin={handleJoin}
       />
+      <ChallengeWelcomeModal challenge={entity} />
     </>
   );
 }

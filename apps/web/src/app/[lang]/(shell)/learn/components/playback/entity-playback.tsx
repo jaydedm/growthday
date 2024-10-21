@@ -29,6 +29,7 @@ type EntityPlaybackChildProps = Pick<
   | 'locator'
   | 'assetType'
   | 'onTimeUpdate'
+  | 'disableMiniPlayer'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -126,10 +127,10 @@ function EntityPlaybackChild({
 
 export type EntityPlaybackProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'onTimeUpdate'
+  'title' | 'subtitle' | 'className' | 'onTimeUpdate' | 'disableMiniPlayer'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
-  entity: EntityItem;
+  entity: EntityItem | ParentEntityItem;
 };
 
 export function EntityPlayback({

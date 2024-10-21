@@ -36,7 +36,7 @@ export function findEntityImages(
 }
 
 export function findEntityAssets(
-  entity: EntityItem | undefined | null,
+  entity: EntityItem | ParentEntityItem | undefined | null,
   ...assetTypes: AssetType[]
 ) {
   return findAssetTypes(entity?.assets as unknown as Asset[], ...assetTypes);

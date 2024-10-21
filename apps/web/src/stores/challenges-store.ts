@@ -3,6 +3,7 @@ import setField from 'lodash/set';
 
 type ChallengeStoreRecord = {
   progressId?: string;
+  welcomeVideoVisible?: boolean;
 };
 
 type ChallengesStore = {
@@ -18,6 +19,18 @@ export const challengesStore = createStore('challenges')<ChallengesStore>({
   setProgressId: (challengeId: string, progressId: string | undefined) => {
     set.state((draft) => {
       setField(draft, ['challenge', challengeId, 'progressId'], progressId);
+    });
+  },
+  setWelcomeVideoVisible: (
+    challengeId: string,
+    welcomeVideoVisibile: boolean
+  ) => {
+    set.state((draft) => {
+      setField(
+        draft,
+        ['challenge', challengeId, 'welcomeVideoVisible'],
+        welcomeVideoVisibile
+      );
     });
   }
 }));
