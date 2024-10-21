@@ -67,8 +67,10 @@ export abstract class CustomResourceProviderConstruct<T> extends Construct {
 
   abstract createRole(): IRole;
 
-  createCustomResource(): CustomResource {
-    const environment = {
+  createCustomResource(
+    env: Record<string, string> | null = null
+  ): CustomResource {
+    const environment = env ?? {
       CONTEXT_NAME: getCdkContext().name,
       DATASET_GROUP_ARN: this.datasetGroup.attrDatasetGroupArn
     };

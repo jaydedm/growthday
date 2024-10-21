@@ -7,15 +7,19 @@ import { getResourceName } from '../../utils/resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { CustomResourceProviderConstruct } from './custom-resource-provider';
 import { EventTracker } from '../types';
+import { IDependable } from 'constructs/lib/dependency';
 
 /**
  * The `EventTracker` custom resource.
  */
 export class EventTrackerProviderConstruct extends CustomResourceProviderConstruct<EventTracker> {
+  readonly deps: IDependable[];
+
   constructor(
     scope: Construct,
     datasetGroup: CfnDatasetGroup,
-    logGroup: ILogGroup
+    logGroup: ILogGroup,
+    deps: IDependable[] = []
   ) {
     super(
       scope,
@@ -25,10 +29,15 @@ export class EventTrackerProviderConstruct extends CustomResourceProviderConstru
       logGroup,
       'EventTracker'
     );
+
+    this.deps = deps;
   }
 
   create(): EventTracker {
     const customResource = super.createCustomResource();
+    if (this.deps) {
+      customResource.node.addDependency(...this.deps);
+    }
     return {
       eventTrackerArn: customResource.getAttString('eventTrackerArn'),
       trackingId: customResource.getAttString('trackingId')

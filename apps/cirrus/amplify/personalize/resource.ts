@@ -16,6 +16,7 @@ import { ILogGroup, LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { getCdkContext } from '../utils/context';
 import { FilterProviderConstruct } from './custom-resource/public-filter-provider';
 import { EventTrackerProviderConstruct } from './custom-resource/event-tracker-provider';
+import { nameUniquePerStack } from '../utils/naming';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -25,8 +26,10 @@ export class PersonalizeStack extends constructs.Construct {
   readonly id: string;
   readonly bucket: string;
   readonly stack: cdk.Stack;
+  readonly customResourceLogGroup: ILogGroup;
   readonly datasetGroup: CfnDatasetGroup;
   readonly datasetRole: iam.Role;
+
   readonly datasetItems: CfnDataset;
   readonly datasetItemInteractions: CfnDataset;
   readonly datasetUserLifescores: CfnDataset | null;
@@ -47,6 +50,8 @@ export class PersonalizeStack extends constructs.Construct {
       this.stack
     );
 
+    this.customResourceLogGroup = this.createCustomResourceLogGroup();
+
     // Initialize dataset group
     this.datasetGroup = this.createDatasetGroup();
     this.datasetRole = this.createDatasetRole();
@@ -56,20 +61,19 @@ export class PersonalizeStack extends constructs.Construct {
     this.datasetItems = this.createEntityItemsDataSet();
     this.datasetUserLifescores = this.createUserLifescoresDataSet();
 
-    const customResourceLogGroup = this.createCustomResourceLogGroup();
-
     // Initialize event tracker
     this.eventTracker = new EventTrackerProviderConstruct(
       this.stack,
       this.datasetGroup,
-      customResourceLogGroup
+      this.customResourceLogGroup
     ).create();
 
     // Create a recommender filter for unpublished entities
     this.publicFilter = new FilterProviderConstruct(
       this.stack,
       this.datasetGroup,
-      customResourceLogGroup
+      this.customResourceLogGroup,
+      [this.datasetItems]
     ).create();
   }
 
@@ -194,7 +198,10 @@ export class PersonalizeStack extends constructs.Construct {
     const context = getCdkContext();
     return new LogGroup(this, 'CustomResourceLogGroup', {
       retention: RetentionDays.ONE_DAY,
-      logGroupName: `/amplify/cirrus/${context.name}/personalize/custom-resource`
+      logGroupName: nameUniquePerStack(
+        this.stack,
+        `/amplify/cirrus/${context.name}/personalize/custom-resource`
+      )
     });
   }
 }

@@ -7,15 +7,19 @@ import { getResourceName } from '../../utils/resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { CustomResourceProviderConstruct } from './custom-resource-provider';
 import { Filter } from '../types';
+import { IDependable } from 'constructs/lib/dependency';
 
 /**
  * The `PublicFilter` custom resource.
  */
 export class FilterProviderConstruct extends CustomResourceProviderConstruct<Filter> {
+  readonly deps: IDependable[];
+
   constructor(
     scope: Construct,
     datasetGroup: CfnDatasetGroup,
-    logGroup: ILogGroup
+    logGroup: ILogGroup,
+    deps: IDependable[] = []
   ) {
     super(
       scope,
@@ -25,10 +29,15 @@ export class FilterProviderConstruct extends CustomResourceProviderConstruct<Fil
       logGroup,
       'PublicFilter'
     );
+
+    this.deps = deps;
   }
 
   create(): Filter {
     const customResource = super.createCustomResource();
+    if (this.deps) {
+      customResource.node.addDependency(...this.deps);
+    }
     return {
       filterArn: customResource.getAttString('filterArn')
     };
