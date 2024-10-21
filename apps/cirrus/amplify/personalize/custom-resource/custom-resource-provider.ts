@@ -13,6 +13,7 @@ import {
   LoggingFormat,
   SystemLogLevel
 } from 'aws-cdk-lib/aws-lambda';
+import { addBaselineTagsToFunctions } from '../../utils/tags';
 
 /** Event handler lambda timeout. */
 const LAMBDA_TIMEOUT = 10;
@@ -86,6 +87,8 @@ export abstract class CustomResourceProviderConstruct<T> extends Construct {
       this.lambdaIsCompleteHandler,
       environment
     );
+
+    addBaselineTagsToFunctions(onEventHandler, isCompleteHandler);
 
     const provider = new Provider(this, 'Provider', {
       disableWaiterStateMachineLogging: false,

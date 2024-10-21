@@ -25,6 +25,7 @@ import {
   configureEventTrackerEntityInteractions,
   eventTrackerEntityInteractions
 } from './functions/event-tracker/entity-interaction/resource';
+import { addBaselineTagsToFunctions } from './utils/tags';
 
 /**
  * Creates the root stack for `cirrus` app
@@ -92,4 +93,12 @@ configureEventTrackerEntityInteractions(
   backend,
   personalizeStack.eventTracker,
   eventStack.interactionsQueue
+);
+
+addBaselineTagsToFunctions(
+  backend.copyDatasetsFromBucket.resources.lambda,
+  backend.dynamoStreamEntityPutItem.resources.lambda,
+  backend.dynamoStreamUserLifescoreSync.resources.lambda,
+  backend.eventTrackerEntityInteractions.resources.lambda,
+  backend.recommenderCreator.resources.lambda
 );
