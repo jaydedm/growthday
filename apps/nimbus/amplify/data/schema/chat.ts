@@ -12,7 +12,7 @@ export const chatSchema = {
       roomId: a.id().required(),
       room: a.belongsTo('ChatRoom', 'roomId'),
       type: a.ref('MessageType').required(),
-      isPinned: a.boolean().default(false),
+      pinnedState: a.enum(['PINNED', 'UNPINNED' ]),
       owner: a
         .string()
         .authorization((allow) => [
@@ -24,7 +24,8 @@ export const chatSchema = {
     })
     .secondaryIndexes((index) => [
       index('roomId').sortKeys(['createdAt']),
-      index('roomId').sortKeys(['mediaPosition'])
+      index('roomId').sortKeys(['mediaPosition']),
+      index('roomId').sortKeys(['pinnedState'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
