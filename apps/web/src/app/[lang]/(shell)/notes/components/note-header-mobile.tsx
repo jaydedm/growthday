@@ -19,11 +19,11 @@ import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import capitalize from 'lodash-es/capitalize';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+import { authStore } from '@/stores/auth-store';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -70,6 +70,7 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
   const { mutateAsync: updateNote } = useUpdateNote();
   const { mutateAsync: deleteNote } = useDeleteNote();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const userId = authStore.useTracked.userId();
 
   const { data: entity } = useGetEntity({
     slugId: note.entityId
@@ -100,10 +101,13 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
         element_id: 'notes-delete-note-button',
         type: 'BUTTON'
       });
-      // await deleteNote({
-      //   id: note.id,
-      //   entityId: note.entityId
-      // })
+      if (userId) {
+        await deleteNote({
+          owner: userId,
+          entityId: note.entityId,
+          parentId: note.parentId
+        });
+      }
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);

@@ -28,6 +28,7 @@ import utc from 'dayjs/plugin/utc';
 import Image from 'next/image';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+import { authStore } from '@/stores/auth-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -76,6 +77,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   const { mutateAsync: updateNote } = useUpdateNote();
   const { mutateAsync: deleteNote } = useDeleteNote();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const userId = authStore.useTracked.userId();
 
   const { data: entity, isLoading: entityLoading } = useGetEntity({
     slugId: note?.entityId
@@ -108,11 +110,13 @@ export function NoteHeader({ note }: NoteHeaderProps) {
         element_id: 'notes-delete-note-button',
         type: 'BUTTON'
       });
-      // await deleteNoteMutation({ id: note.id });
-      // await deleteNote({
-      //   id: note.id,
-      //   entityId: note.entityId
-      // });
+      if (userId) {
+        await deleteNote({
+          owner: userId,
+          entityId: note.entityId,
+          parentId: note.parentId
+        });
+      }
       setAnchorEl(null);
     } catch (e) {
       console.log('error: ', e);
