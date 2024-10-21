@@ -13,10 +13,10 @@ import { useUpdateNote } from '@/api/notes/update';
 import { NoteEditor } from '@/app/[lang]/(shell)/notes/components/note-editor';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
-import { setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
+import Skeleton from '@mui/material/Skeleton';
 
 export type EntityNoteProps = {
   entity: EntityItem | ParentEntityItem;
@@ -40,15 +40,6 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
 
   // Always keep the ref up-to-date with the latest note
   const noteRef = useUpdatedValue<NoteItem | null | undefined>(noteData);
-
-  // Initialize the editor content once the note is loaded and editor is available
-  useEffect(() => {
-    const editor = editorRef.current?.editor;
-    const noteContent = noteRef.current?.content;
-    if (noteContent && editor && !isLoading) {
-      setEditorContent(editor, noteContent);
-    }
-  }, [noteRef, isLoading]);
 
   /**
    * Handles the saving of notes (either creating or updating).
@@ -101,6 +92,20 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
   );
 
   return (
-    <NoteEditor fill={fill} editorRef={editorRef} onChange={handleChange} />
+    <>
+      {isLoading && (
+        <Skeleton variant="rounded" width={'100%'} height={110} />
+      )}
+      {!isLoading && (
+        <>
+          <NoteEditor
+            fill={fill}
+            editorRef={editorRef}
+            onChange={handleChange}
+            value={noteData?.content || ''}
+          />
+        </>
+      )}
+    </>
   );
 }
