@@ -9,14 +9,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.growthday.models.ChatMessage
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
 import com.growthday.views.ProfileImageComponent
 
@@ -42,15 +44,21 @@ fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
             ) {
                 Text(
                     text = message.author?.displayName ?: "User",
-                    style = MaterialTheme.typography.subtitle2
+                    style = typography(textVariant = TextVariant.SubHeading2),
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
                     text = message.createdAt?.let { howLongAgo(it) }.orEmpty(),
-                    style = MaterialTheme.typography.caption
+                    style = typography(textVariant = TextVariant.Caption),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = message.content, style = MaterialTheme.typography.body1)
+            Text(
+                text = message.content,
+                style = typography(textVariant = TextVariant.BodySmall),
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
     }
 }

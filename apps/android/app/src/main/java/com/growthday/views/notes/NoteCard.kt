@@ -35,7 +35,7 @@ fun NoteCard(note: Note) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable {
-                navController.navigate("note_detail/${note.id}")
+                navController.navigate("note_detail/${note.parentId}")
             }
             .padding(horizontal = 16.dp)
             .padding(top = 16.dp)
@@ -47,7 +47,7 @@ fun NoteCard(note: Note) {
             style = MaterialTheme.typography.bodyMedium,
             maxLines = 4,
             onClick = {
-                navController.navigate("note_detail/${note.id}")
+                navController.navigate("note_detail/${note.parentId}")
             },
             linkColor = DeepBlue,
             modifier = Modifier.padding(bottom = 4.dp)

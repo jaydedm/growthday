@@ -10,6 +10,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
 import com.amplifyframework.datastore.generated.model.NoteParentType
+import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listNoteByEntityIDAndEntityPosition
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,16 +87,15 @@ class NoteViewModel : ViewModel() {
         _isSaving.value = true
 
         val newNote = Note.Builder()
-            .content(noteContent.trim())
-            .pinned(false)
-            .entityId(parentId)
-            .createdAt(
-                Temporal.DateTime(Instant.now().toString())
-            )
-            .entityPosition(1)
             .parentType(parentType)
-            .parentId(parentId)
             .entityType(entityType)
+            .pinnedState(NotePinnedState.UNPINNED)
+            .createdAt(Temporal.DateTime(Instant.now().toString()))
+            .build()
+            .copyOfBuilder()
+            .entityId(parentId)
+            .content(noteContent)
+            .parentId(parentId)
             .build()
 
         val createdNote = GrowthDayAPI.mutate(ModelMutation.create(newNote))

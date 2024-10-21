@@ -6,8 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.ChatRoom
+import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.requests.createChatMessage
 import com.growthday.services.api.requests.deleteChatMessage
 import com.growthday.services.api.requests.listChatMessageByRoomIdAndCreatedAt
 import com.growthday.services.api.requests.listChatRoomsByEntity
@@ -24,7 +26,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ChatMessageViewModel@Inject constructor(
+class ChatMessageViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
 
@@ -36,7 +38,7 @@ class ChatMessageViewModel@Inject constructor(
 
     private var nextToken: String? = null
     var chatRoom: ChatRoom? = null
-    var selfPublicProfileId: String = ""
+    var userProfile: UserProfile? = null
     var isModerator by mutableStateOf(false)
     var isBanned by mutableStateOf(false)
 
@@ -57,11 +59,12 @@ class ChatMessageViewModel@Inject constructor(
 
             getUserProfileUseCase.invoke().collect { event ->
                 if (event is Response.Success) {
-                    selfPublicProfileId = event.data.publicProfileId
+                    userProfile = event.data
+                    val publicProfileId = userProfile?.publicProfileId
 
                     chatRoom?.let {
-                        isModerator = it.moderators?.contains(selfPublicProfileId) == true
-                        isBanned = it.bannedUsers?.contains(selfPublicProfileId) == true
+                        isModerator = it.moderators?.contains(publicProfileId.orEmpty()) == true
+                        isBanned = it.bannedUsers?.contains(publicProfileId.orEmpty()) == true
                     }
 
                     chatRoom?.let { subscribeToMessageCreateEvents(it.id) }
@@ -149,15 +152,26 @@ class ChatMessageViewModel@Inject constructor(
 
     fun editMessage(message: ChatMessage) {
         viewModelScope.launch {
-            val response = updateChatMessage(message.id, message.content, message.isPinned ?: false)
+            val response = updateChatMessage(message.id, message.content, message.messagePinnedState)
             response?.let {
                 _list.value = _list.value.toMutableList().apply {
                     val index = indexOfFirst { it.id == message.id }
                     if (index >= 0) {
                         this[index].content = it.content
-                        this[index].isPinned = it.isPinned
+                        this[index].messagePinnedState = it.messagePinnedState
                     }
                 }
+            }
+        }
+    }
+
+    fun create(content: String) {
+        val roomId = chatRoom?.id ?: return
+
+        viewModelScope.launch {
+            val response = createChatMessage(content = content, roomId = roomId)
+            response?.let {
+                _list.value = _list.value.toMutableList().apply { add(it) }
             }
         }
     }

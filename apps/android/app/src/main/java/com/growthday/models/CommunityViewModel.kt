@@ -110,7 +110,8 @@ class CommunityViewModel @Inject constructor(
                 val hasRsvp = getEventRSVP(event.meetup.slugId)?.let { true } ?: run { false }
                 meetupsListState.update { currentList ->
                     val updatedList = currentList.toMutableList()
-                    updatedList[index] = updatedList[index].copy(rsvpCount = rsvpCount, hasRsvp = hasRsvp)
+                    updatedList[index] =
+                        updatedList[index].copy(rsvpCount = rsvpCount, hasRsvp = hasRsvp)
                     updatedList
                 }
             }

@@ -3,6 +3,7 @@ package com.growthday.services.api.requests
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.datastore.generated.model.ChatRoom
+import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.google.common.reflect.TypeToken
 import com.growthday.models.ChatMessage
 import com.growthday.services.api.GrowthDayAPI
@@ -50,7 +51,7 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
                   content
                   createdAt
                   id
-                  isPinned
+                  pinnedState
                   owner
                   roomId
                   updatedAt
@@ -73,9 +74,12 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
     val variables = mutableMapOf<String, Any?>(
         "roomId" to roomId,
         "sortDirection" to sortDirection,
-        "limit" to limit,
-        "nextToken" to nextToken,
+        "limit" to limit
     )
+
+    if (!nextToken.isNullOrEmpty()) {
+        variables["nextToken"] = nextToken
+    }
 
     val request = SimpleGraphQLRequest<ListChatMessageResponse>(
         document,
@@ -88,12 +92,12 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
 }
 
 data class ListChatMessageResponse(
-    val listMessageByRoomIdAndCreatedAt: ListMessageByRoomIdAndCreatedAt
+    val listMessageByRoomIdAndCreatedAt: ListMessageByRoomIdAndCreatedAt,
 )
 
 data class ListMessageByRoomIdAndCreatedAt(
     val items: List<ChatMessage>,
-    val nextToken: String?
+    val nextToken: String?,
 )
 
 fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMessage> {
@@ -104,7 +108,7 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 content
                 createdAt
                 id
-                isPinned
+                pinnedState
                 owner
                 roomId
                 updatedAt
@@ -163,7 +167,7 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 content
                 createdAt
                 id
-                isPinned
+                pinnedState
                 owner
                 roomId
                 updatedAt
@@ -194,7 +198,7 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
 suspend fun updateChatMessage(
     id: String,
     content: String,
-    isPinned: Boolean
+    pinnedState: MessagePinnedState?,
 ): ChatMessage? {
     val operationName = "updateMessage"
     val document = """
@@ -204,7 +208,6 @@ suspend fun updateChatMessage(
                 content
                 createdAt
                 id
-                isPinned
                 owner
                 roomId
                 updatedAt
@@ -224,11 +227,14 @@ suspend fun updateChatMessage(
         }
     """.trimIndent()
 
-    val input = mapOf(
+    val input = mutableMapOf(
         "id" to id,
         "content" to content,
-        "isPinned" to isPinned
     )
+
+    pinnedState?.let {
+        input["pinnedState"] = it.name
+    }
 
     val request = SimpleGraphQLRequest<UpdateMessageResponse>(
         document,
@@ -241,11 +247,11 @@ suspend fun updateChatMessage(
 }
 
 data class UpdateMessageResponse(
-    val updateMessage: ChatMessage
+    val updateMessage: ChatMessage,
 )
 
 suspend fun deleteChatMessage(
-    id: String
+    id: String,
 ): DeleteChatMessageResponse? {
     val operationName = "deleteMessage"
     val document = """
@@ -271,9 +277,60 @@ suspend fun deleteChatMessage(
 }
 
 data class DeleteMessageResponse(
-    val deleteMessage: DeleteChatMessageResponse
+    val deleteMessage: DeleteChatMessageResponse,
 )
 
 data class DeleteChatMessageResponse(
-    val id: String
+    val id: String,
+)
+
+suspend fun createChatMessage(
+    content: String,
+    roomId: String,
+    type: String = "TEXT",
+    mediaPosition: Int = 0,
+): ChatMessage? {
+    val operationName = "addMessage"
+    val document = """
+        mutation AddMessage(${'$'}content: String!, ${'$'}roomId: ID!, ${'$'}type: String!, ${'$'}mediaPosition: Int!) {
+            $operationName(content: ${'$'}content, roomId: ${'$'}roomId, type: ${'$'}type, mediaPosition: ${'$'}mediaPosition) {
+                type
+                content
+                createdAt
+                id
+                pinnedState
+                owner
+                roomId
+                updatedAt
+                mediaPosition
+                author {
+                    displayName
+                    publicProfileId
+                    profileImage {
+                        s3Key
+                    }
+                }
+            }
+        }
+    """.trimIndent()
+
+    val variables = mapOf(
+        "content" to content,
+        "roomId" to roomId,
+        "mediaPosition" to mediaPosition,
+        "type" to type
+    )
+
+    val request = SimpleGraphQLRequest<AddMessageResponse>(
+        document,
+        variables,
+        object : TypeToken<AddMessageResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.mutate(request)?.addMessage
+}
+
+data class AddMessageResponse(
+    val addMessage: ChatMessage,
 )

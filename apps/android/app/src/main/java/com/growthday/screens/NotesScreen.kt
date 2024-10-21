@@ -99,7 +99,7 @@ fun NotesScreen() {
                 arguments = listOf(navArgument("noteId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val noteId = backStackEntry.arguments?.getString("noteId")
-                val note = viewModel.notes.collectAsState().value.find { it.id == noteId }
+                val note = viewModel.notes.collectAsState().value.find { it.parentId == noteId }
                 note?.let {
                     NoteDetailScreen(note = it, viewModel, navController = navController)
                 }
@@ -407,8 +407,8 @@ fun NotesList(viewModel: SearchNoteModel) {
         LazyColumn {
             items(notes) { note ->
                 NoteCard(note = note)
-                LaunchedEffect(note.id) {
-                    if (note.id == notes.lastOrNull()?.id) {
+                LaunchedEffect(note.parentId) {
+                    if (note.parentId == notes.lastOrNull()?.parentId) {
                         viewModel.loadMoreNotes()
                     }
                 }

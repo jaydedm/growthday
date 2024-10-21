@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Note
+import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.R
 import com.growthday.models.SearchNoteModel
 import com.growthday.styles.TextVariant
@@ -66,18 +67,27 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
             onBackClick = {
                 keyboardController?.hide()
                 navController.popBackStack()
-                          },
+            },
             actions = {
                 IconButton(onClick = { togglePin(note, viewModel) }) {
                     Icon(
-                        imageVector = ( if (note.pinned) Icons.Filled.PushPin else  Icons.Outlined.PushPin),
+                        imageVector = (if (note.pinnedState == NotePinnedState.PINNED) {
+                            Icons.Filled.PushPin
+                        } else {
+                            Icons.Outlined.PushPin
+                        }),
                         contentDescription = "Filter",
-                        modifier = Modifier.size(24.dp).rotate(45F),
+                        modifier = Modifier
+                            .size(24.dp)
+                            .rotate(45F),
 
                         )
                 }
                 IconButton(onClick = { showActionSheet = true }) {
-                    Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.more))
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.more)
+                    )
                 }
             },
         )
@@ -100,7 +110,8 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
             ) {
                 Button(
                     modifier = Modifier
-                        .padding(horizontal = 12.dp, vertical = 4.dp).height(34.dp),
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                        .height(34.dp),
                     type = ButtonType.Primary,
                     enabled = content.isNotEmpty() && content != note.content,
                     onClick = {
@@ -115,7 +126,7 @@ fun NoteDetailScreen(note: Note, viewModel: SearchNoteModel, navController: NavC
                 }
             }
             RichTextEditor(
-                initialText=content,
+                initialText = content,
                 modifier = Modifier
                     .consumeWindowInsets(PaddingValues(bottom = (120).dp))
                     .imePadding()
@@ -172,7 +183,11 @@ private fun updateContent(newValue: String, note: Note, viewModel: SearchNoteMod
 }
 
 private fun togglePin(note: Note, viewModel: SearchNoteModel) {
-    viewModel.updateNote(note.copyOfBuilder().pinned(!note.pinned).build())
+    val pinnedState = when (note.pinnedState) {
+        NotePinnedState.PINNED -> NotePinnedState.UNPINNED
+        NotePinnedState.UNPINNED -> NotePinnedState.PINNED
+    }
+    viewModel.updateNote(note.copyOfBuilder().pinnedState(pinnedState).build())
 }
 
 private fun deleteNote(note: Note, viewModel: SearchNoteModel, navController: NavController) {

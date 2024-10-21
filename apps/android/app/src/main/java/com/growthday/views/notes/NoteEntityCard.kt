@@ -40,6 +40,7 @@ import coil.compose.AsyncImage
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
+import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
@@ -143,7 +144,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
                             )
                         }
 
-                        if (showPin && note.pinned) {
+                        if (showPin && note.pinnedState == NotePinnedState.PINNED) {
                             Spacer(modifier = Modifier.weight(1f))
                             Icon(
                                 imageVector = Icons.Filled.PushPin,

@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.growthday.R
 import com.growthday.models.ChatMessage
 import com.growthday.models.ChatMessageViewModel
@@ -24,7 +25,7 @@ fun ChatMessageActions(
 ) {
     var expanded by remember { mutableStateOf(true) }
 
-    val isUserSelf = viewModel.selfPublicProfileId == message.author?.publicProfileId
+    val isUserSelf = viewModel.userProfile?.publicProfileId == message.author?.publicProfileId
     val isUserBanned = message.author?.owner?.let {
         viewModel.chatRoom?.bannedUsers?.contains(it)
     } == true
@@ -49,7 +50,7 @@ fun ChatMessageActions(
                     DropdownMenuItem(
                         text = {
                             Text(
-                                if (message.isPinned == true) {
+                                if (message.messagePinnedState == MessagePinnedState.PINNED) {
                                     stringResource(R.string.unpin)
                                 } else {
                                     stringResource(R.string.pin)
@@ -78,6 +79,6 @@ fun ChatMessageActions(
 }
 
 fun pinUnPinMessage(message: ChatMessage, viewModel: ChatMessageViewModel) {
-    val updatedMessage = message.copy(isPinned = message.isPinned?.not() ?: false)
+    val updatedMessage = message.copy(messagePinnedState = message.messagePinnedState)
     viewModel.editMessage(updatedMessage)
 }

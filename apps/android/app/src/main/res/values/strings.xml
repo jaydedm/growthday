@@ -417,4 +417,5 @@
   <string name="unpin">UnPin</string>
   <string name="pin">Pin</string>
   <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
+  <string name="add_a_comment">Add a comment...</string>
 </resources>

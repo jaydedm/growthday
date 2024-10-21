@@ -8,6 +8,7 @@ import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
+import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listNotesByOwner
 import com.growthday.services.api.queries.searchNotes
@@ -85,7 +86,7 @@ class SearchNoteModel : ViewModel() {
                     val response = searchNotes(trimmedQuery, entityTypeString, currentFrom, pageSize)
 
                     response?.let { newNotes ->
-                        val filteredNotes = newNotes.filter { !showPinned || it.pinned }
+                        val filteredNotes = newNotes.filter { !showPinned || it.pinnedState == NotePinnedState.PINNED }
                         _notes.value = _notes.value + filteredNotes
 
                         if (filteredNotes.size < pageSize) {
@@ -123,7 +124,7 @@ class SearchNoteModel : ViewModel() {
 
     fun deleteNote(note: Note) {
         viewModelScope.launch {
-            val index = _notes.value.indexOfFirst { it.id == note.id }
+            val index = _notes.value.indexOfFirst { it.parentId == note.parentId }
 
             if (index != -1) {
                 // Optimistically remove the note from the list
@@ -149,7 +150,7 @@ class SearchNoteModel : ViewModel() {
 
     fun updateNote(note: Note) {
         viewModelScope.launch {
-            val index = _notes.value.indexOfFirst { it.id == note.id }
+            val index = _notes.value.indexOfFirst { it.parentId == note.parentId }
 
             if (index != -1) {
                 // Optimistically update the note in the list

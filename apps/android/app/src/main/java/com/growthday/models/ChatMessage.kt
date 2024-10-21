@@ -2,6 +2,7 @@ package com.growthday.models
 
 import com.amplifyframework.core.model.Model
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.MessageType
 import com.amplifyframework.datastore.generated.model.UserProfileImage
 
@@ -11,7 +12,7 @@ data class ChatMessage(
     var mediaPosition: Int,
     var metadata: String? = null,
     var type: MessageType,
-    var isPinned: Boolean? = null,
+    var messagePinnedState: MessagePinnedState? = null,
     var author: ChatMessageUserProfile? = null,
     val createdAt: Temporal.DateTime?,
     val updatedAt: Temporal.DateTime?,
