@@ -5,7 +5,7 @@ import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useSuspenseQuery} from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import {
   getChecklistQuery,
   listDailyRecurringChecklistItemsQuery
@@ -30,6 +30,8 @@ import { ChecklistNewRecurringItem } from './checklist-new-recurring-item';
 import { ChecklistCelebrationDialog } from './dialogs/checklist-celebration-dialog';
 import { ChecklistDialogOption } from '../types';
 import { RestrictAuthenticatedChecklist } from './restrict-authenticated-checklist';
+import { checklistIsActive, checklistIsCompleted } from '@/api/checklists/util';
+import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -122,7 +124,12 @@ export function ChecklistList({
   const addChecklistItemReference = async (item: CombinedChecklistItem) => {
     if (checklist) {
       const updatedItems = [...checklist.items, item];
-      const updatedChecklist = { ...checklist, items: updatedItems };
+      let updatedChecklist = { ...checklist, items: updatedItems };
+      updatedChecklist.started = checklistIsActive(updatedChecklist);
+      const firstTimeCompleted = !checklist.completed && checklistIsCompleted(updatedChecklist);
+      if (firstTimeCompleted) {
+        checklistCelebrationDialogStore.set.isOpen(true);
+      }
       await updateChecklist({
         input: updatedChecklist,
         creates: [],
@@ -177,10 +184,10 @@ export function ChecklistList({
       const isOnCreatedDate = checklistItem.date === selectedDate;
       return !isSoftDeleted && !existingRenderedItem && validStartRange && validEndRange && !isOnCreatedDate;
     }), [
-      dailyRecurringChecklistItems,
-      checklist?.items,
-      selectedDate
-    ])
+    dailyRecurringChecklistItems,
+    checklist?.items,
+    selectedDate
+  ])
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
@@ -285,7 +292,7 @@ export function ChecklistList({
       if (checklist) {
         const updatedItems = [...checklist.items, updatedChecklistItem];
         await updateChecklist({
-          input: {...checklist, items: updatedItems},
+          input: { ...checklist, items: updatedItems },
           creates: [],
           updates: []
         });
@@ -329,7 +336,7 @@ export function ChecklistList({
         } else {
           updatedChecklistItems = [...checklist.items, updatedChecklistItem];
         }
-        const updatedChecklist = {...checklist, items: updatedChecklistItems};
+        const updatedChecklist = { ...checklist, items: updatedChecklistItems };
 
         await updateChecklist({
           input: updatedChecklist,
