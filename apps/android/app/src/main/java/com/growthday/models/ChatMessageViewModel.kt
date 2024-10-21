@@ -6,17 +6,20 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.ChatRoom
+import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createChatMessage
 import com.growthday.services.api.requests.deleteChatMessage
 import com.growthday.services.api.requests.listChatMessageByRoomIdAndCreatedAt
+import com.growthday.services.api.requests.listChatMessageByRoomIdAndPinnedState
 import com.growthday.services.api.requests.listChatRoomsByEntity
 import com.growthday.services.api.requests.onChatMessageCreateSubscription
 import com.growthday.services.api.requests.onChatMessageUpdateSubscription
 import com.growthday.services.api.requests.onChatRoomUpdateSubscription
 import com.growthday.services.api.requests.updateChatMessage
+import com.growthday.services.api.requests.updateChatRoomBannedUsers
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -41,6 +44,7 @@ class ChatMessageViewModel @Inject constructor(
     var userProfile: UserProfile? = null
     var isModerator by mutableStateOf(false)
     var isBanned by mutableStateOf(false)
+    var pinnedMessageList by mutableStateOf(emptyList<ChatMessage>())
 
     private var onMessageCreateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onChatRoomUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
@@ -72,6 +76,7 @@ class ChatMessageViewModel @Inject constructor(
                     chatRoom?.let { subscribeToMessageUpdateEvents(it.id) }
 
                     loadMoreMessages()
+                    loadPinnedMessages()
                 }
             }
         }
@@ -95,6 +100,24 @@ class ChatMessageViewModel @Inject constructor(
         }
     }
 
+    private fun loadPinnedMessages() {
+        val roomId = chatRoom?.id ?: return
+
+        viewModelScope.launch {
+            val messageResponse = listChatMessageByRoomIdAndPinnedState(
+                roomId = roomId,
+                limit = 50,
+                pinnedState = MessagePinnedState.PINNED
+            )
+
+            messageResponse?.let {
+                pinnedMessageList = pinnedMessageList.toMutableList().apply {
+                    addAll(0, it.items)
+                }
+            }
+        }
+    }
+
     private fun subscribeToMessageCreateEvents(id: String) {
         if (onMessageCreateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
@@ -102,7 +125,7 @@ class ChatMessageViewModel @Inject constructor(
         onMessageCreateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(onChatMessageCreateSubscription(id))?.collect { event ->
                 _list.value = _list.value.toMutableList().apply {
-                    add(event.data)
+                    add(event.data.mediaPosition, event.data)
                 }
             }
             onMessageCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
@@ -152,7 +175,8 @@ class ChatMessageViewModel @Inject constructor(
 
     fun editMessage(message: ChatMessage) {
         viewModelScope.launch {
-            val response = updateChatMessage(message.id, message.content, message.messagePinnedState)
+            val response =
+                updateChatMessage(message.id, message.content, message.messagePinnedState)
             response?.let {
                 _list.value = _list.value.toMutableList().apply {
                     val index = indexOfFirst { it.id == message.id }
@@ -167,11 +191,22 @@ class ChatMessageViewModel @Inject constructor(
 
     fun create(content: String) {
         val roomId = chatRoom?.id ?: return
-
         viewModelScope.launch {
-            val response = createChatMessage(content = content, roomId = roomId)
+            createChatMessage(content = content, roomId = roomId)
+        }
+    }
+
+    fun banUser(profileId: String) {
+        val roomId = chatRoom?.id ?: return
+        val bannedUsers = chatRoom?.bannedUsers?.toMutableList() ?: mutableListOf()
+        bannedUsers.add(profileId)
+        viewModelScope.launch {
+            val response = updateChatRoomBannedUsers(
+                id = roomId,
+                bannedUsers = bannedUsers
+            )
             response?.let {
-                _list.value = _list.value.toMutableList().apply { add(it) }
+                chatRoom = it
             }
         }
     }

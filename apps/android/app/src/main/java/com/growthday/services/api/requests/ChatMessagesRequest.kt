@@ -40,7 +40,7 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
     sortDirection: String? = "DESC",
     limit: Int? = 10,
     nextToken: String? = null,
-): ListMessageByRoomIdAndCreatedAt? {
+): ListMessageResponse? {
     val operationName = "listMessageByRoomIdAndCreatedAt"
     val document = """
         query ListMessageByRoomIdAndCreatedAt(${'$'}roomId: ID!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken: String) {
@@ -61,9 +61,7 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
                     displayName
                     publicProfileId
                     profileImage {
-                      height
                       s3Key
-                      width
                     }
                   }
                 }
@@ -92,23 +90,84 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
 }
 
 data class ListChatMessageResponse(
-    val listMessageByRoomIdAndCreatedAt: ListMessageByRoomIdAndCreatedAt,
+    val listMessageByRoomIdAndCreatedAt: ListMessageResponse,
 )
 
-data class ListMessageByRoomIdAndCreatedAt(
+suspend fun listChatMessageByRoomIdAndPinnedState(
+    roomId: String,
+    pinnedState: MessagePinnedState,
+    sortDirection: String? = "DESC",
+    limit: Int? = 10,
+    nextToken: String? = null,
+): ListMessageResponse? {
+    val operationName = "listMessageByRoomIdAndPinnedState"
+    val document = """
+        query ListMessageByRoomIdAndPinnedState(${'$'}roomId: ID!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken: String) {
+            $operationName(roomId: ${'$'}roomId, sortDirection: ${'$'}sortDirection, limit: ${'$'}limit, nextToken: ${'$'}nextToken) {
+                nextToken
+                items {
+                  type
+                  content
+                  createdAt
+                  id
+                  pinnedState
+                  owner
+                  roomId
+                  updatedAt
+                  mediaPosition
+                  owner
+                  author {
+                    displayName
+                    publicProfileId
+                    profileImage {
+                      s3Key
+                    }
+                  }
+                }
+            }
+        }
+    """.trimIndent()
+
+    val variables = mutableMapOf<String, Any?>(
+        "roomId" to roomId,
+        "pinnedState" to pinnedState.name,
+        "sortDirection" to sortDirection,
+        "limit" to limit
+    )
+
+    if (!nextToken.isNullOrEmpty()) {
+        variables["nextToken"] = nextToken
+    }
+
+    val request = SimpleGraphQLRequest<ListChatMessagePinnedResponse>(
+        document,
+        variables,
+        object : TypeToken<ListChatMessagePinnedResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.listMessageByRoomIdAndPinnedState
+}
+
+data class ListChatMessagePinnedResponse(
+    val listMessageByRoomIdAndPinnedState: ListMessageResponse,
+)
+
+data class ListMessageResponse(
     val items: List<ChatMessage>,
-    val nextToken: String?,
+    val nextToken: String?
 )
 
 fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMessage> {
+    val operationName = "onCreateMessage"
     val document = """
-        subscription OnCreateMessageSubscription($roomId: ID!) {
-            onCreateMessage(filter: {roomId: {eq: $roomId}}) {
+        subscription OnCreateMessageSubscription(${'$'}roomId: ID!) {
+            $operationName(filter: {roomId: {eq: ${'$'}roomId}}) {
                 type
                 content
                 createdAt
                 id
-                pinnedState
+                isPinned
                 owner
                 roomId
                 updatedAt
@@ -116,19 +175,16 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 owner
                 author {
                     displayName
-                    owner
                     publicProfileId
                     profileImage {
-                        height
                         s3Key
-                        width
                     }
                 }
             }
         }
     """.trimIndent()
 
-    return SimpleGraphQLRequest(
+    return SimpleGraphQLRequest<ChatMessage>(
         document,
         mapOf("roomId" to roomId),
         object : TypeToken<ChatMessage>() {}.type,
@@ -137,9 +193,10 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
 }
 
 fun onChatRoomUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatRoom> {
+    val operationName = "onUpdateChatRoom"
     val document = """
-        subscription OnUpdateChatRoom($roomId: ID!) {
-            onUpdateChatRoom(filter: {roomId: {eq: $roomId}}) {
+        subscription OnUpdateChatRoom(${'$'}roomId: ID!) {
+            $operationName(filter: {roomId: {eq: ${'$'}roomId}}) {
                 bannedUsers
                 createdAt
                 entityId
@@ -150,9 +207,9 @@ fun onChatRoomUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatRoom>
         }
     """.trimIndent()
 
-    return SimpleGraphQLRequest(
+    return SimpleGraphQLRequest<ChatRoom>(
         document,
-        mapOf("id" to roomId),
+        mapOf("roomId" to roomId),
         object : TypeToken<ChatRoom>() {}.type,
         GsonVariablesSerializer()
     )
@@ -178,9 +235,7 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                     owner
                     publicProfileId
                     profileImage {
-                        height
                         s3Key
-                        width
                     }
                 }
             }
@@ -218,9 +273,7 @@ suspend fun updateChatMessage(
                     publicProfileId
                     owner
                     profileImage {
-                        height
                         s3Key
-                        width
                     }
                 }
             }
@@ -333,4 +386,41 @@ suspend fun createChatMessage(
 
 data class AddMessageResponse(
     val addMessage: ChatMessage,
+)
+
+suspend fun updateChatRoomBannedUsers(
+    id: String,
+    bannedUsers: List<String>?
+): ChatRoom? {
+    val operationName = "updateChatRoom"
+    val document = """
+        mutation UpdateChatRoom(${'$'}input: UpdateChatRoomInput!) {
+            $operationName(input: ${'$'}input) {
+                bannedUsers
+                createdAt
+                entityId
+                id
+                moderators
+                updatedAt
+            }
+        }
+    """.trimIndent()
+
+    val input = mapOf(
+        "id" to id,
+        "bannedUsers" to bannedUsers
+    )
+
+    val request = SimpleGraphQLRequest<UpdateChatRoomResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<UpdateChatRoomResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.mutate(request)?.updateChatRoom
+}
+
+data class UpdateChatRoomResponse(
+    val updateChatRoom: ChatRoom,
 )

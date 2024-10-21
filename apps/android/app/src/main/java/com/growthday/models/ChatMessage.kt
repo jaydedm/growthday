@@ -9,19 +9,19 @@ import com.amplifyframework.datastore.generated.model.UserProfileImage
 data class ChatMessage(
     val id: String,
     var content: String,
-    var mediaPosition: Int,
-    var metadata: String? = null,
-    var type: MessageType,
+    val mediaPosition: Int,
+    val metadata: String? = null,
+    val type: MessageType,
     var messagePinnedState: MessagePinnedState? = null,
-    var author: ChatMessageUserProfile? = null,
+    val author: ChatMessageUserProfile? = null,
     val createdAt: Temporal.DateTime?,
     val updatedAt: Temporal.DateTime?,
     val owner: String,
 ) : Model
 
 data class ChatMessageUserProfile(
-    var owner: String? = null,
-    var displayName: String? = null,
-    var publicProfileId: String? = null,
-    var profileImage: UserProfileImage? = null,
-)
+    val owner: String? = null,
+    val displayName: String? = null,
+    val publicProfileId: String? = null,
+    val profileImage: UserProfileImage? = null,
+) : Model

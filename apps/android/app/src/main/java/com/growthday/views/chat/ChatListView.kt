@@ -45,6 +45,7 @@ fun ChatListView(
 ) {
     val messages by viewModel.list.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val pinnedMessageList = viewModel.pinnedMessageList
     var isLoadingOlderMessages by remember { mutableStateOf(false) }
     var selectedMessageForEdit by remember { mutableStateOf<ChatMessage?>(null) }
     var messageText by remember { mutableStateOf("") }
@@ -98,6 +99,9 @@ fun ChatListView(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                     )
                 } else {
+                    if (pinnedMessageList.isNotEmpty()) {
+                        PinnedMessagesBanner(pinnedMessages = pinnedMessageList)
+                    }
                     LazyColumn(
                         state = listState,
                         reverseLayout = true,

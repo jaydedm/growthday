@@ -35,7 +35,7 @@ fun ChatMessageActions(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            if (!isUserBanned && !viewModel.isBanned) {
+            if (!viewModel.isBanned) {
                 if (isUserSelf) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.edit)) },
@@ -73,12 +73,28 @@ fun ChatMessageActions(
                         }
                     )
                 }
+
+                if (viewModel.isModerator && !isUserBanned) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.ban_user)) },
+                        onClick = {
+                            expanded = false
+                            message.author?.publicProfileId?.let { profileId ->
+                                viewModel.banUser(profileId)
+                            }
+                        }
+                    )
+                }
             }
         }
     }
 }
 
 fun pinUnPinMessage(message: ChatMessage, viewModel: ChatMessageViewModel) {
-    val updatedMessage = message.copy(messagePinnedState = message.messagePinnedState)
+    val messagePinnedState = when (message.messagePinnedState) {
+        MessagePinnedState.PINNED -> MessagePinnedState.UNPINNED
+        else -> MessagePinnedState.PINNED
+    }
+    val updatedMessage = message.copy(messagePinnedState = messagePinnedState)
     viewModel.editMessage(updatedMessage)
 }

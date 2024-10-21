@@ -418,4 +418,7 @@
   <string name="pin">Pin</string>
   <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
   <string name="add_a_comment">Add a comment...</string>
+  <string name="ban_user">Ban user</string>
+  <string name="view_less">View less</string>
+  <string name="view_pinned_messages">View pinned messages</string>
 </resources>
