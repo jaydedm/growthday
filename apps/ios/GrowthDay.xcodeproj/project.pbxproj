@@ -508,6 +508,12 @@
 		7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3A2C3FBB9B00CC8F1E /* JournalQueries.swift */; };
 		7CA74D3D2C3FBC8000CC8F1E /* SearchJournalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */; };
 		7CA7D3912CC63BB800495667 /* MessagePinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3902CC63BB800495667 /* MessagePinnedState.swift */; };
+		7CA7D3A82CC683E200495667 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A22CC683E200495667 /* ChatListView.swift */; };
+		7CA7D3A92CC683E200495667 /* ChatMessageActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A32CC683E200495667 /* ChatMessageActions.swift */; };
+		7CA7D3AA2CC683E200495667 /* ChatMessageInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A42CC683E200495667 /* ChatMessageInput.swift */; };
+		7CA7D3AB2CC683E200495667 /* EditMessageModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A52CC683E200495667 /* EditMessageModal.swift */; };
+		7CA7D3AC2CC683E200495667 /* MessageItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A62CC683E200495667 /* MessageItemView.swift */; };
+		7CA7D3AD2CC683E200495667 /* PinnedMessagesBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7D3A72CC683E200495667 /* PinnedMessagesBanner.swift */; };
 		7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846962C35158C0071FA9E /* NotesScreen.swift */; };
 		7CA846992C3515C80071FA9E /* NoteQueries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA846982C3515C80071FA9E /* NoteQueries.swift */; };
 		7CA8469B2C3515D90071FA9E /* NoteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA8469A2C3515D90071FA9E /* NoteCard.swift */; };
@@ -1124,6 +1130,12 @@
 		7CA74D3A2C3FBB9B00CC8F1E /* JournalQueries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalQueries.swift; sourceTree = "<group>"; };
 		7CA74D3C2C3FBC8000CC8F1E /* SearchJournalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchJournalModel.swift; sourceTree = "<group>"; };
 		7CA7D3902CC63BB800495667 /* MessagePinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MessagePinnedState.swift; path = amplify/generated/models/MessagePinnedState.swift; sourceTree = "<group>"; };
+		7CA7D3A22CC683E200495667 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
+		7CA7D3A32CC683E200495667 /* ChatMessageActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageActions.swift; sourceTree = "<group>"; };
+		7CA7D3A42CC683E200495667 /* ChatMessageInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageInput.swift; sourceTree = "<group>"; };
+		7CA7D3A52CC683E200495667 /* EditMessageModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditMessageModal.swift; sourceTree = "<group>"; };
+		7CA7D3A62CC683E200495667 /* MessageItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageItemView.swift; sourceTree = "<group>"; };
+		7CA7D3A72CC683E200495667 /* PinnedMessagesBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinnedMessagesBanner.swift; sourceTree = "<group>"; };
 		7CA846962C35158C0071FA9E /* NotesScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesScreen.swift; sourceTree = "<group>"; };
 		7CA846982C3515C80071FA9E /* NoteQueries.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteQueries.swift; sourceTree = "<group>"; };
 		7CA8469A2C3515D90071FA9E /* NoteCard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteCard.swift; sourceTree = "<group>"; };
@@ -1238,10 +1250,6 @@
 		F9FFC8B42C10DDAF00B15F07 /* UserSettingsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettingsE2ETests.swift; sourceTree = "<group>"; };
 		F9FFC8B82C10DE8800B15F07 /* WorkshopsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsE2ETests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		7CD326AC2CC25F96002053FC /* ChatMessage */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ChatMessage; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5229A6862B3B35DE005FE8B4 /* Frameworks */ = {
@@ -1840,7 +1848,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				7CD326AC2CC25F96002053FC /* ChatMessage */,
+				7CA7D3AE2CC683F400495667 /* ChatMessage */,
 				52E0802C2CB597F10056B4B8 /* Dashboard */,
 				7C4CBF252CB00905008D0F00 /* Daily */,
 				7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */,
@@ -2246,6 +2254,19 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		7CA7D3AE2CC683F400495667 /* ChatMessage */ = {
+			isa = PBXGroup;
+			children = (
+				7CA7D3A22CC683E200495667 /* ChatListView.swift */,
+				7CA7D3A32CC683E200495667 /* ChatMessageActions.swift */,
+				7CA7D3A42CC683E200495667 /* ChatMessageInput.swift */,
+				7CA7D3A52CC683E200495667 /* EditMessageModal.swift */,
+				7CA7D3A62CC683E200495667 /* MessageItemView.swift */,
+				7CA7D3A72CC683E200495667 /* PinnedMessagesBanner.swift */,
+			);
+			path = ChatMessage;
+			sourceTree = "<group>";
+		};
 		7CA846A62C3582BB0071FA9E /* Notes */ = {
 			isa = PBXGroup;
 			children = (
@@ -2332,9 +2353,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				7CD326AC2CC25F96002053FC /* ChatMessage */,
 			);
 			name = GrowthDay;
 			packageProductDependencies = (
@@ -2888,6 +2906,12 @@
 				7C2A76852C730E0400A9786C /* ReferralStep2.swift in Sources */,
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				7CA7D3A82CC683E200495667 /* ChatListView.swift in Sources */,
+				7CA7D3A92CC683E200495667 /* ChatMessageActions.swift in Sources */,
+				7CA7D3AA2CC683E200495667 /* ChatMessageInput.swift in Sources */,
+				7CA7D3AB2CC683E200495667 /* EditMessageModal.swift in Sources */,
+				7CA7D3AC2CC683E200495667 /* MessageItemView.swift in Sources */,
+				7CA7D3AD2CC683E200495667 /* PinnedMessagesBanner.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */,
 				7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */,
