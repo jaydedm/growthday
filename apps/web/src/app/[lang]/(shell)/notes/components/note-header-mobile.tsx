@@ -1,6 +1,6 @@
 'use client';
 
-import { EntityType, NotePinnedState } from '@/__generated__/API';
+import { EntityType, NotePinnedState, NoteParentType } from '@/__generated__/API';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useDeleteNote } from '@/api/notes/delete';
 import { NoteItem } from '@/api/notes/types';
@@ -86,15 +86,12 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
       element_id: 'notes-pin-note-button',
       type: 'BUTTON'
     });
-    // await updateNote({
-    //   input: {
-    //     ...note,
-    //     pinned: note.pinned === false ? true : false,
-    //     owner: note.owner!,
-    //     entityType: note.entityType as EntityType,
-    //     parentType: note.parentType as NoteParentType
-    //   }
-    // });
+    await updateNote({
+      ...note,
+      pinnedState: note.pinnedState === NotePinnedState.PINNED ? NotePinnedState.UNPINNED : NotePinnedState.PINNED,
+      entityType: note.entityType as EntityType,
+      parentType: note.parentType as NoteParentType
+    });
   };
 
   const handleDelete = async () => {

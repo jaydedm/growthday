@@ -1,6 +1,6 @@
 'use client';
 
-import { NotePinnedState } from '@/__generated__/API';
+import { EntityType, NoteParentType, NotePinnedState } from '@/__generated__/API';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useDeleteNote } from '@/api/notes/delete';
 import { NoteItem } from '@/api/notes/types';
@@ -23,9 +23,13 @@ import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 import { CSSProperties } from '@mui/material/styles/createMixins';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import Image from 'next/image';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -90,15 +94,12 @@ export function NoteHeader({ note }: NoteHeaderProps) {
       element_id: 'notes-pin-note-button',
       type: 'BUTTON'
     });
-    // await updateNote({
-    //   input: {
-    //     ...note,
-    //     pinned: note.pinned === false ? true : false,
-    //     owner: note.owner!,
-    //     entityType: note.entityType as EntityType,
-    //     parentType: note.parentType as NoteParentType
-    //   }
-    // });
+    await updateNote({
+      ...note,
+      pinnedState: note.pinnedState === NotePinnedState.PINNED ? NotePinnedState.UNPINNED : NotePinnedState.PINNED,
+      entityType: note.entityType as EntityType,
+      parentType: note.parentType as NoteParentType
+    });
   };
 
   const handleDelete = async () => {
@@ -178,7 +179,7 @@ export function NoteHeader({ note }: NoteHeaderProps) {
                   component="span"
                   sx={{ fontSize: '12px', lineHeight: '16px' }}
                 >
-                  {dayjs(note?.createdAt as any).format('MMMM D, YYYY')}
+                  {dayjs.tz(note?.createdAt as any).format('MMMM D, YYYY')}
                 </Typography>
                 <IconButton
                   data-testid="notes-pin-note-button"

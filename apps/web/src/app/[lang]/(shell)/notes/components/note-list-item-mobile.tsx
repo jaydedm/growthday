@@ -1,16 +1,28 @@
 'use client';
 
-import { NoteItem } from '@/api/notes/types';
+import { NoteEditor } from './note-editor';
 import { useUpdateNote } from '@/api/notes/update';
 import { RenderHTML } from '@/libs/editor/html';
 import { EditorRef } from '@/libs/editor/types';
 import { noteStore } from '@/stores/note-store';
+import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 import { useEffect, useRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { NoteHeaderMobile } from './note-header-mobile';
+import {
+  NotePinnedState,
+  EntityType,
+  NoteParentType,
+} from '@/__generated__/API';
+import { NoteItem } from '@/api/notes/types';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export type NoteListItemProps = {
   note: NoteItem;
@@ -25,29 +37,25 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
   const handleChange = async (content: string) => {
     noteStore.set.selected(undefined);
     if (contentValid) {
-      // await updateNote({
-      //   input: {
-      //     ...note,
-      //     content,
-      //     owner: note.owner!,
-      //     entityType: note.entityType as EntityType,
-      //     parentType: note.parentType as NoteParentType
-      //   }
-      // });
+      await updateNote({
+        ...note,
+        content,
+        entityType: note.entityType as EntityType,
+        parentType: note.parentType as NoteParentType,
+        pinnedState: note.pinnedState as NotePinnedState
+      });
     }
   };
 
   const handleChangeDebounced = useDebounceCallback(async (content) => {
     if (contentValid) {
-      // await updateNote({
-      //   input: {
-      //     ...note,
-      //     content,
-      //     owner: note.owner!,
-      //     entityType: note.entityType as EntityType,
-      //     parentType: note.parentType as NoteParentType
-      //   }
-      // });
+      await updateNote({
+        ...note,
+        content,
+        entityType: note.entityType as EntityType,
+        parentType: note.parentType as NoteParentType,
+        pinnedState: note.pinnedState as NotePinnedState
+      });
     }
   }, 1000);
 
@@ -57,7 +65,7 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
     <Box sx={{ p: 2 }}>
       <NoteHeaderMobile note={note} />
 
-      {/* {selected?.id === note.id ? (
+      {selected?.entityId === note.entityId ? (
         <Box data-testid="note-editor-container" sx={{ mt: 1 }}>
           <NoteEditor
             editorRef={editorRef}
@@ -79,21 +87,21 @@ export function NoteListItemMobile({ note }: NoteListItemProps) {
             </Button>
           </Box>
         </Box>
-      ) : ( */}
-      <Box
-        data-testid="note-preview-container"
-        sx={{ mt: 1 }}
-        onClick={() => noteStore.set.selected(note)}
-      >
-        <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
-      </Box>
-      {/* )} */}
+      ) : (
+        <Box
+          data-testid="note-preview-container"
+          sx={{ mt: 1 }}
+          onClick={() => noteStore.set.selected(note)}
+        >
+          <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
+        </Box>
+      )}
       <Box sx={{ mt: 1 }}>
         <Typography
           component="span"
           sx={{ fontSize: '12px', lineHeight: '16px' }}
         >
-          {dayjs(note.createdAt as any).format('MMMM D, YYYY')}
+          {dayjs.tz(note.createdAt as any).format('MMMM D, YYYY')}
         </Typography>
       </Box>
     </Box>

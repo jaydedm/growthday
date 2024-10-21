@@ -1,6 +1,6 @@
 import { EntityType } from '@/__generated__/API';
-import { NoteItem } from '@/api/notes/types';
 import { createStore } from 'zustand-x';
+import { NoteItem } from '@/api/notes/types';
 
 type NoteStore = {
   /** The Search Query string */

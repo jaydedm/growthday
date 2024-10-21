@@ -1,6 +1,5 @@
 'use client';
 
-import { NoteItem } from '@/api/notes/types';
 import { useUpdateNote } from '@/api/notes/update';
 import { ReadMore } from '@/components/read-more';
 import { RenderHTML } from '@/libs/editor/html';
@@ -13,6 +12,12 @@ import { useEffect, useRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { NoteEditor } from './note-editor';
 import { NoteHeader } from './note-header';
+import {
+  NotePinnedState,
+  EntityType,
+  NoteParentType,
+} from '@/__generated__/API';
+import { NoteItem } from '@/api/notes/types';
 
 export type NoteListItemProps = {
   note: NoteItem;
@@ -27,33 +32,29 @@ export function NoteListItem({ note }: NoteListItemProps) {
   const handleChange = async (content: string) => {
     noteStore.set.selected(undefined);
     if (contentValid) {
-      // await updateNote({
-      //   input: {
-      //     ...note,
-      //     content,
-      //     owner: note.owner,
-      //     entityType: note.entityType as EntityType,
-      //     parentType: note.parentType as NoteParentType
-      //   }
-      // });
+      await updateNote({
+        ...note,
+        content,
+        entityType: note.entityType as EntityType,
+        parentType: note.parentType as NoteParentType,
+        pinnedState: note.pinnedState as NotePinnedState
+      });
     }
   };
 
   const handleChangeDebounced = useDebounceCallback(async (content) => {
     if (contentValid) {
-      // await updateNote({
-      //   input: {
-      //     ...note,
-      //     content,
-      //     owner: note.owner!,
-      //     entityType: note.entityType as EntityType,
-      //     parentType: note.parentType as NoteParentType
-      //   }
-      // });
+      await updateNote({
+        ...note,
+        content,
+        entityType: note.entityType as EntityType,
+        parentType: note.parentType as NoteParentType,
+        pinnedState: note.pinnedState as NotePinnedState
+      });
     }
   }, 1000);
 
-  const isSelected = false; //selected?.id === note.id;
+  const isSelected = selected?.entityId === note.entityId;
 
   useEffect(() => () => handleChangeDebounced.flush(), [handleChangeDebounced]);
 
