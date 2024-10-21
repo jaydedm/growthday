@@ -88,6 +88,13 @@
       "previous-week": "Semana anterior"
     }
   },
+  "checklist-full-calendar": {
+    "modal": {
+      "cancel": "Cancelar",
+      "confirm": "Hecho",
+      "heading": "Selecciona una fecha"
+    }
+  },
   "checklist-item": {
     "celebration-dialog-description": "¡Has hecho un gran progreso hoy!",
     "celebration-dialog-image-alt": "celebración",
@@ -96,6 +103,12 @@
     "completed": "Elemento de la lista de verificación completado",
     "daily": "Diariamente",
     "delete": "Borrar",
+    "errors": {
+      "create": "Error al crear el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "delete": "Error al eliminar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "list": "Error al publicar los elementos de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "update": "Error al actualizar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!"
+    },
     "placeholder": "Elemento de la lista de verificación",
     "recurrence": {
       "daily": "Repite todos los días"
@@ -113,6 +126,8 @@
       "create": "Error al crear la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "generic": "¡Uy! Algo salió mal.",
+      "get": "Error al obtener la lista de verificación. ¡Vuelve a intentarlo más tarde!",
+      "list": "Error al enumerar las listas de verificación. ¡Vuelve a intentarlo más tarde!",
       "tryAgain": "Inténtalo de nuevo",
       "update": "Error al actualizar la lista de verificación. ¡Vuelve a intentarlo más tarde!"
     },
@@ -160,6 +175,7 @@
     "chat": {
       "link": "Saber mas",
       "lockedCHCP": "Este es un espacio privado solo para miembros del CHPC",
+      "lockedCHPC": "Este es un espacio privado sólo para miembros del CHPC",
       "lockedUltra": "Este es un espacio privado solo para miembros ULTRA",
       "tabs": {
         "CHPC": "CHPC",
@@ -184,6 +200,7 @@
     "emptyStateTitle": "No se ha encontrado ningún curso"
   },
   "dashboard": {
+    "checklistCommentsTitle": "Comentarios de Lista de verificación",
     "checklistTitle": "Lista de verificación de hoy",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
     "continueWatchingTab": "Seguir viendo",
@@ -246,6 +263,7 @@
       "tooltipLabel": "Enlace"
     },
     "menuButtonHorizontalRule": {
+      "addImage": "Añadir imagen",
       "tooltipLabel": "Línea horizontal"
     },
     "menuButtonItalic": {
@@ -272,6 +290,12 @@
   "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentar",
+    "created-at-days-ago": "{0, plural, one {hace 1 día} other {hace # días}}",
+    "created-at-hours-ago": "{0, plural, one {hace 1 hora} other {hace # horas}}",
+    "created-at-minutes-ago": "{0, plural, one {hace 1 minuto} other {hace # minutos}}",
+    "created-at-months-ago": "{0, plural, one {hace 1 mes} other {hace # meses}}",
+    "created-at-seconds-ago": "{0, plural, one {hace 1 segundo} other {hace # segundos}}",
+    "created-at-years-ago": "{0, plural, one {hace 1 año} other {hace # años}}",
     "delete": "Borrar",
     "edit": "Editar",
     "editor-placeholder": "Añade un comentario público.",
@@ -644,6 +668,7 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",
+    "showMoreComments": "Mostrar más comentarios",
     "tabChat": "Charla",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
@@ -1009,6 +1034,8 @@
     "pinned": "Inmovilizado",
     "replay": "Reproducción",
     "search-label": "Notas de búsqueda",
+    "show-less": "Mostrar menos",
+    "show-more": "Mostrar más",
     "submit": "Enviar",
     "title": "Notas"
   },
@@ -1181,19 +1208,24 @@
   "settings": {
     "gift-title": "Regala un regalo",
     "membership-and-billing": {
+      "availableOffersTitle": "Ofertas disponibles",
       "cardAdd": "Añadir nueva tarjeta",
       "cardEnding": "{cardType} que termina en <0>{cardLastFour}</0>",
       "cardExpires": "Caduca <0>{cardExpiry}</0>",
       "cardUpdate": "Actualización",
       "creditCardInfoTitle": "Información de tarjeta de crédito",
       "description": "Si tiene preguntas sobre el servicio de atención al cliente, envíenos un correo electrónico en cualquier momento a <0>support@growthday.com</0>",
+      "nextPaymentDue": "Próximo pago pendiente",
+      "paymentFrequency": "{frequency} Pago",
       "purchaseHistory": {
         "emptyState": "¡Aún no hay transacciones!"
       },
       "purchaseHistoryAmount": "Monto",
       "purchaseHistoryDescription": "Descripción",
       "purchaseHistoryInvoices": "Facturas",
+      "purchaseHistoryPaymentMethod": "Método de pago",
       "purchaseHistoryTitle": "Historial de compras",
+      "subscription": "Suscripción",
       "title": "Membresía y facturación"
     },
     "menu": {
