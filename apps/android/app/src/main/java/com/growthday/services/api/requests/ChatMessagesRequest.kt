@@ -112,6 +112,7 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 owner
                 author {
                     displayName
+                    owner
                     publicProfileId
                     profileImage {
                         height
@@ -152,3 +153,127 @@ fun onChatRoomUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatRoom>
         GsonVariablesSerializer()
     )
 }
+
+fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMessage> {
+    val operationName = "onUpdateMessage"
+    val document = """
+        subscription OnUpdateMessageSubscription(${'$'}roomId: ID!) {
+            $operationName(filter: {roomId: {eq: ${'$'}roomId}}) {
+                type
+                content
+                createdAt
+                id
+                isPinned
+                owner
+                roomId
+                updatedAt
+                mediaPosition
+                owner
+                author {
+                    displayName
+                    owner
+                    publicProfileId
+                    profileImage {
+                        height
+                        s3Key
+                        width
+                    }
+                }
+            }
+        }
+    """.trimIndent()
+
+    return SimpleGraphQLRequest<ChatMessage>(
+        document,
+        mapOf("roomId" to roomId),
+        object : TypeToken<ChatMessage>() {}.type,
+        GsonVariablesSerializer()
+    )
+}
+
+suspend fun updateChatMessage(
+    id: String,
+    content: String,
+    isPinned: Boolean
+): ChatMessage? {
+    val operationName = "updateMessage"
+    val document = """
+        mutation UpdateMessage(${'$'}input: UpdateMessageInput!) {
+            $operationName(input: ${'$'}input) {
+                type
+                content
+                createdAt
+                id
+                isPinned
+                owner
+                roomId
+                updatedAt
+                mediaPosition
+                owner
+                author {
+                    displayName
+                    publicProfileId
+                    owner
+                    profileImage {
+                        height
+                        s3Key
+                        width
+                    }
+                }
+            }
+        }
+    """.trimIndent()
+
+    val input = mapOf(
+        "id" to id,
+        "content" to content,
+        "isPinned" to isPinned
+    )
+
+    val request = SimpleGraphQLRequest<UpdateMessageResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<UpdateMessageResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.updateMessage
+}
+
+data class UpdateMessageResponse(
+    val updateMessage: ChatMessage
+)
+
+suspend fun deleteChatMessage(
+    id: String
+): DeleteChatMessageResponse? {
+    val operationName = "deleteMessage"
+    val document = """
+        mutation DeleteMessage(${'$'}input: DeleteMessageInput!) {
+            $operationName(input: ${'$'}input) {
+                id
+            }
+        }
+    """.trimIndent()
+
+    val input = mapOf(
+        "id" to id
+    )
+
+    val request = SimpleGraphQLRequest<DeleteMessageResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<DeleteMessageResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.deleteMessage
+}
+
+data class DeleteMessageResponse(
+    val deleteMessage: DeleteChatMessageResponse
+)
+
+data class DeleteChatMessageResponse(
+    val id: String
+)

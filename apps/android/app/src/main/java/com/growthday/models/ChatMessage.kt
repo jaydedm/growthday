@@ -15,10 +15,11 @@ data class ChatMessage(
     var author: ChatMessageUserProfile? = null,
     val createdAt: Temporal.DateTime?,
     val updatedAt: Temporal.DateTime?,
+    val owner: String,
 ) : Model
 
 data class ChatMessageUserProfile(
-    val owner: String? = null,
+    var owner: String? = null,
     var displayName: String? = null,
     var publicProfileId: String? = null,
     var profileImage: UserProfileImage? = null,

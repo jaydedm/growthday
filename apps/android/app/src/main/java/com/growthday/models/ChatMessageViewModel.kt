@@ -6,17 +6,27 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.ChatRoom
+import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.requests.deleteChatMessage
 import com.growthday.services.api.requests.listChatMessageByRoomIdAndCreatedAt
 import com.growthday.services.api.requests.listChatRoomsByEntity
 import com.growthday.services.api.requests.onChatMessageCreateSubscription
+import com.growthday.services.api.requests.onChatMessageUpdateSubscription
 import com.growthday.services.api.requests.onChatRoomUpdateSubscription
+import com.growthday.services.api.requests.updateChatMessage
+import com.growthday.services.api.response.Response
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ChatMessageViewModel : ViewModel() {
+@HiltViewModel
+class ChatMessageViewModel@Inject constructor(
+    private val getUserProfileUseCase: GetUserProfileUseCase,
+) : ViewModel() {
 
     private val _list = MutableStateFlow<List<ChatMessage>>(emptyList())
     val list: StateFlow<List<ChatMessage>> = _list
@@ -26,33 +36,41 @@ class ChatMessageViewModel : ViewModel() {
 
     private var nextToken: String? = null
     var chatRoom: ChatRoom? = null
-    private var selfPublicProfileId: String? = null
+    var selfPublicProfileId: String = ""
     var isModerator by mutableStateOf(false)
     var isBanned by mutableStateOf(false)
 
     private var onMessageCreateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onChatRoomUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
+    private var onMessageUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
 
     private var onMessageCreateSubscriptionJob: Job? = null
     private var onChatRoomUpdateSubscriptionJob: Job? = null
+    private var onMessageUpdateSubscriptionJob: Job? = null
 
-    fun getMessageList(selfPublicProfileId: String, parentId: String?) {
+    fun getMessageList(parentId: String?) {
         if (parentId == null) return
-        this.selfPublicProfileId = selfPublicProfileId
 
         viewModelScope.launch {
             val response = listChatRoomsByEntity(parentId)
             chatRoom = response?.firstOrNull()
 
-            chatRoom?.let {
-                isModerator = it.moderators?.contains(selfPublicProfileId) == true
-                isBanned = it.bannedUsers?.contains(selfPublicProfileId) == true
+            getUserProfileUseCase.invoke().collect { event ->
+                if (event is Response.Success) {
+                    selfPublicProfileId = event.data.publicProfileId
+
+                    chatRoom?.let {
+                        isModerator = it.moderators?.contains(selfPublicProfileId) == true
+                        isBanned = it.bannedUsers?.contains(selfPublicProfileId) == true
+                    }
+
+                    chatRoom?.let { subscribeToMessageCreateEvents(it.id) }
+                    chatRoom?.let { subscribeToChatRoomUpdateEvents(it.id) }
+                    chatRoom?.let { subscribeToMessageUpdateEvents(it.id) }
+
+                    loadMoreMessages()
+                }
             }
-
-            chatRoom?.let { subscribeToMessageCreateEvents(it.id) }
-            chatRoom?.let { subscribeToChatRoomUpdateEvents(it.id) }
-
-            loadMoreMessages()
         }
     }
 
@@ -97,6 +115,50 @@ class ChatMessageViewModel : ViewModel() {
                 chatRoom = event.data
             }
             onChatRoomUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
+        }
+    }
+
+    private fun subscribeToMessageUpdateEvents(id: String) {
+        if (onMessageUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
+
+        onMessageUpdateSubscriptionJob?.cancel()
+        onMessageUpdateSubscriptionJob = viewModelScope.launch {
+            GrowthDayAPI.subscribe(onChatMessageUpdateSubscription(id))?.collect { event ->
+                val message = event.data
+                _list.value = _list.value.toMutableList().apply {
+                    val index = indexOfFirst { it.id == message.id }
+                    if (index >= 0) {
+                        this[index] = message
+                    }
+                }
+            }
+            onMessageUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
+        }
+    }
+
+    fun deleteMessage(message: ChatMessage) {
+        viewModelScope.launch {
+            val response = deleteChatMessage(message.id)
+            response?.let {
+                _list.value = _list.value.toMutableList().apply {
+                    removeIf { it.id == message.id }
+                }
+            }
+        }
+    }
+
+    fun editMessage(message: ChatMessage) {
+        viewModelScope.launch {
+            val response = updateChatMessage(message.id, message.content, message.isPinned ?: false)
+            response?.let {
+                _list.value = _list.value.toMutableList().apply {
+                    val index = indexOfFirst { it.id == message.id }
+                    if (index >= 0) {
+                        this[index].content = it.content
+                        this[index].isPinned = it.isPinned
+                    }
+                }
+            }
         }
     }
 }

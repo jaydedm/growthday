@@ -414,4 +414,7 @@
   <string name="today_pst">Today • %1$s - %2$s PST</string>
   <string name="live">Live</string>
   <string name="chat_room_not_active">Chat Room not active</string>
+  <string name="unpin">UnPin</string>
+  <string name="pin">Pin</string>
+  <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
 </resources>

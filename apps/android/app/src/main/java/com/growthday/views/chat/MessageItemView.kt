@@ -1,5 +1,6 @@
 package com.growthday.views.chat
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,17 +14,21 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.growthday.models.ChatMessage
 import com.growthday.utils.Formatters.howLongAgo
 import com.growthday.views.ProfileImageComponent
 
 @Composable
-fun MessageItemView(message: ChatMessage) {
+fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(onLongPress = { onLongPress() })
+            }
     ) {
         ProfileImageComponent(message.author?.profileImage?.s3Key, 36)
 
