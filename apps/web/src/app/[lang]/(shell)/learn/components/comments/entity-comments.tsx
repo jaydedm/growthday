@@ -5,7 +5,7 @@ import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import { Button } from '@mui/material';
 import Stack from '@mui/material/Stack';
-import { ReactNode, useCallback } from 'react';
+import { ReactNode } from 'react';
 import { useOnCreateCommentSubscription } from '../../api/comments/create';
 import { useOnDeleteCommentSubscription } from '../../api/comments/delete';
 import {
@@ -26,6 +26,9 @@ export type EntityCommentsProps = {
   displayTopComments?: boolean;
   enableImageUpload?: boolean;
 };
+
+const filterReplies = (comment: CommentSelectionSetResponse) =>
+  comment.type === CommentType.REPLY;
 
 export function EntityComments({
   threadId,
@@ -53,7 +56,10 @@ export function EntityComments({
   );
 
   // Listen to create, delete and update for comments
-  useOnCreateCommentSubscription(threadId, { disabled: displayTopComments });
+  useOnCreateCommentSubscription(
+    threadId,
+    displayTopComments ? { filter: filterReplies } : {}
+  );
   useOnUpdateCommentSubscription(threadId);
   useOnDeleteCommentSubscription(threadId);
 
@@ -72,7 +78,11 @@ export function EntityComments({
         {isLoading && <EntityCommentSkeleton />}
 
         {comments?.map((comment) => (
-          <EntityComment key={comment.id} comment={comment} enableImageUpload={enableImageUpload} />
+          <EntityComment
+            key={comment.id}
+            comment={comment}
+            enableImageUpload={enableImageUpload}
+          />
         ))}
 
         {displayTopComments ? (

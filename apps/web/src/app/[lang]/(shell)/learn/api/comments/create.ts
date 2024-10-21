@@ -130,6 +130,7 @@ export function useOnCreateCommentSubscription(
   threadId: Entity['slugId'],
   options?: {
     disabled?: boolean;
+    filter?: (comment: CommentSelectionSetResponse) => boolean;
   }
 ) {
   const graphqlClient = useGraphqlClient();
@@ -158,9 +159,16 @@ export function useOnCreateCommentSubscription(
       })
       .subscribe({
         next: async ({ data }) => {
-          const comment = data.onCreateComment as unknown as CommentSelectionSetResponse;
-          // Add the new comment to the store
-          addCommentToStore(comment);
+          const comment =
+            data.onCreateComment as unknown as CommentSelectionSetResponse;
+          let canAddToStore = true;
+          if (options?.filter) {
+            canAddToStore = options.filter(comment);
+          }
+          if (canAddToStore) {
+            // Add the new comment to the store
+            addCommentToStore(comment);
+          }
         }
       });
 
@@ -168,5 +176,12 @@ export function useOnCreateCommentSubscription(
       // Cleanup the subscription on component unmount
       subscription.unsubscribe();
     };
-  }, [addCommentToStore, threadId, graphqlClient, userId, options?.disabled]);
+  }, [
+    addCommentToStore,
+    threadId,
+    graphqlClient,
+    userId,
+    options?.disabled,
+    options?.filter
+  ]);
 }
