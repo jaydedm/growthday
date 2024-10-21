@@ -147,7 +147,6 @@ export function useUpdateNote() {
         });
 
         queryClient.invalidateQueries({ queryKey: getQueryKey });
-        queryClient.invalidateQueries({ queryKey: listQueryKey });
       }
     }
   );
