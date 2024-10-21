@@ -32,7 +32,7 @@ export const createMessage = /* GraphQL */ `
       id
       content
       mediaPosition
-      isPinned
+      pinnedState
       metadata
       owner
       roomId
