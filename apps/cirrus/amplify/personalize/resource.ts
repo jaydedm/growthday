@@ -14,9 +14,9 @@ import { createEntityItemsSchema } from './schema/entity-items';
 import { createUserLifeScoresSchema } from './schema/user-life-scores';
 import { ILogGroup, LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { getCdkContext } from '../utils/context';
-import { FilterProviderConstruct } from './custom-resource/public-filter-provider';
 import { EventTrackerProviderConstruct } from './custom-resource/event-tracker-provider';
 import { nameUniquePerStack } from '../utils/naming';
+import { PublishedFilterProviderConstruct } from './custom-resource/published-filter-provider';
 
 /**
  * Represents a stack with AWS Personalize resources including:
@@ -35,7 +35,7 @@ export class PersonalizeStack extends constructs.Construct {
   readonly datasetUserLifescores: CfnDataset | null;
 
   readonly eventTracker: EventTracker;
-  readonly publicFilter: Filter;
+  readonly publishedFilter: Filter;
 
   constructor(
     scope: constructs.Construct,
@@ -69,7 +69,7 @@ export class PersonalizeStack extends constructs.Construct {
     ).create();
 
     // Create a recommender filter for unpublished entities
-    this.publicFilter = new FilterProviderConstruct(
+    this.publishedFilter = new PublishedFilterProviderConstruct(
       this.stack,
       this.datasetGroup,
       this.customResourceLogGroup,

@@ -7,8 +7,7 @@ import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 
 import { CustomResourceIsCompleteHandler } from './common-is-complete-handler';
 import { CloudFormationCustomResourceEvent } from 'aws-lambda/trigger/cloudformation-custom-resource';
-
-const FILTER_NAME = 'PublicFilter';
+import { FILTER_NAME } from './published-filter-handler';
 
 const {
   AWS_REGION = 'us-east-1',

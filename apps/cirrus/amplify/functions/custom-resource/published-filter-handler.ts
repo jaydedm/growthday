@@ -24,7 +24,7 @@ import {
 const FILTER_INCLUDE_PUBLISHED =
   'INCLUDE ItemID WHERE Items.PUBLISHED IN ("True") AND Items.GENRES IN ($entityType)';
 
-const FILTER_NAME = 'PublicFilter';
+export const FILTER_NAME = 'PublishedFilter';
 
 const {
   AWS_REGION = 'us-east-1',
