@@ -76,57 +76,57 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
-  // EventRSVP: a
-  //   .model({
-  //     parentId: a.id().required(),
-  //     parentType: a.enum(['EVENT', 'MEETUP']),
-  //     owner: a
-  //       .string()
-  //       .required()
-  //       .authorization((allow) => [
-  //         allow.authenticated().to(['read']),
-  //         allow.guest().to(['read']),
-  //         allow.publicApiKey().to(['read']),
-  //         allow.group('content'),
-  //         allow.owner()
-  //       ]),
-  //     /* Has the same value as owner, must be separate since fields
-  //          used in belongsTo relationships can't be used in identifiers */
-  //     userProfileId: a
-  //       .id()
-  //       .required()
-  //       .authorization((allow) => [
-  //         allow.authenticated().to(['read']),
-  //         allow.guest().to(['read']),
-  //         allow.publicApiKey().to(['read']),
-  //         allow.group('content'),
-  //         allow.owner()
-  //       ]),
-  //     userProfile: a.belongsTo('UserProfile', 'userProfileId'),
-  //     /* Has the same value as parent ID, must be separate since fields
-  //        used in belongsTo relationships can't be used in identifiers */
-  //     socialProofId: a
-  //       .id()
-  //       .required()
-  //       .authorization((allow) => [
-  //         allow.authenticated().to(['read']),
-  //         allow.guest().to(['read']),
-  //         allow.publicApiKey().to(['read']),
-  //         allow.group('content'),
-  //         allow.owner()
-  //       ]),
-  //     socialProof: a.belongsTo('SocialProof', 'socialProofId'),
-  //     createdAt: a.datetime()
-  //   })
-  //   .identifier(['owner', 'parentId'])
-  //   .secondaryIndexes((index) => [index('parentId').sortKeys(['createdAt'])])
-  //   .authorization((allow) => [
-  //     allow.authenticated().to(['read']),
-  //     allow.guest().to(['read']),
-  //     allow.publicApiKey().to(['read']),
-  //     allow.group('content'),
-  //     allow.owner()
-  //   ]),
+  EventRsvp: a
+    .model({
+      parentId: a.id().required(),
+      parentType: a.enum(['EVENT', 'MEETUP']),
+      owner: a
+        .string()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      /* Has the same value as owner, must be separate since fields
+           used in belongsTo relationships can't be used in identifiers */
+      userProfileId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      userProfile: a.belongsTo('UserProfile', 'userProfileId'),
+      /* Has the same value as parent ID, must be separate since fields
+         used in belongsTo relationships can't be used in identifiers */
+      socialProofId: a
+        .id()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      socialProof: a.belongsTo('SocialProof', 'socialProofId'),
+      createdAt: a.datetime()
+    })
+    .identifier(['owner', 'parentId'])
+    .secondaryIndexes((index) => [index('parentId').sortKeys(['createdAt'])])
+    .authorization((allow) => [
+      allow.authenticated().to(['read']),
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.group('content'),
+      allow.owner()
+    ]),
   UserProfileImage: a.customType({
     height: a.integer(),
     width: a.integer(),
@@ -157,7 +157,7 @@ export const userSchema = {
       comments: a.hasMany('Comment', 'owner'),
       messages: a.hasMany('Message', 'owner'),
       activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
-      // rsvps: a.hasMany('EventRSVP', 'userProfileId'),
+      rsvps: a.hasMany('EventRsvp', 'userProfileId'),
       leaderboards: a.hasMany('Leaderboard', 'userProfileId'),
       meetups: a.hasMany('Meetup', 'owner')
     })

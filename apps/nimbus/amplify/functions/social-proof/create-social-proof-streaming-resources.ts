@@ -83,14 +83,14 @@ export function createSocialProofStreamingResources(backend: Backend) {
     graphqlApi
   );
 
-  // const eventRSVPCountHandler = createSocialProofHandler(
-  //   stack,
-  //   'EventRSVPCountHandler',
-  //   'event-rsvp-count-handler.ts',
-  //   tables['EventRSVP'],
-  //   graphqlUrl,
-  //   graphqlApi
-  // );
+  const eventRsvpCountHandler = createSocialProofHandler(
+    stack,
+    'EventRsvpCountHandler',
+    'event-rsvp-count-handler.ts',
+    tables['EventRsvp'],
+    graphqlUrl,
+    graphqlApi
+  );
 
   return {
     entityLikeHandler,
@@ -99,7 +99,7 @@ export function createSocialProofStreamingResources(backend: Backend) {
     viewerCountHandler,
     viewSessionWatchdogHandler,
     challengeJoinCountHandler,
-    // eventRSVPCountHandler
+    eventRsvpCountHandler
   };
 }
 
