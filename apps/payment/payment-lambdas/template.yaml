@@ -284,9 +284,20 @@ Resources:
         - SQSPollerPolicy:
             QueueName: !GetAtt ApplePaymentRevenueCatEventsQueue.QueueName
         - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/apple.issuer.id
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/apple.key.id
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/apple.bundle.id
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/apple.key
+        - SSMParameterReadPolicy:
+            ParameterName: config/growthday_prod/revenuecat.apple.api.key
+        - SSMParameterReadPolicy:
             ParameterName: config/growthday_prod/revenuecat.stripe.key
         - SSMParameterReadPolicy:
             ParameterName: config/growthday_prod/user.profile.api.key
+
       Events:
         SQSEvent:
           Type: SQS
