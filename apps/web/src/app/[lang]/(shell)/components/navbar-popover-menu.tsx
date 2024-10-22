@@ -254,6 +254,7 @@ export function NavbarPopoverMenu() {
       <IconButton
         data-testid="nav-user-profile-menu"
         size="small"
+        aria-label={i18n.t({ id: 'header.avatar.label', message: 'User menu' })}
         {...bindTrigger(popupState)}
       >
         <Avatar

@@ -75,7 +75,9 @@ export function ChallengeTask({
               ) : (
                 <CheckCircleOutlined color={'disabled'} />
               )}
-              <Typography variant="subtitle2">{task.title}</Typography>
+              <Typography variant="subtitle2" component={'h3'}>
+                {task.title}
+              </Typography>
             </Stack>
             {!!challengeProgress && (
               <CompleteChallengeTask
@@ -98,16 +100,16 @@ export function ChallengeTask({
             </AspectRatio>
           )}
           <EntityPlayback entity={task as EntityItem} />
-            <Box mt={2}>
-              <CustomChallengeTask
-                day={day}
-                task={task}
-                taskProgress={taskProgress}
-                challengeProgress={challengeProgress}
-                challenge={challenge}
-                isChallengeReadOnly={isChallengeReadOnly}
-              />
-            </Box>
+          <Box mt={2}>
+            <CustomChallengeTask
+              day={day}
+              task={task}
+              taskProgress={taskProgress}
+              challengeProgress={challengeProgress}
+              challenge={challenge}
+              isChallengeReadOnly={isChallengeReadOnly}
+            />
+          </Box>
         </CardContent>
       </RestrictChallengeTask>
     </Card>

@@ -67,8 +67,7 @@ export function ChallengeDayTabs({
                   sx={[
                     !isActive && {
                       background: 'transparent',
-                      boxShadow: 'none',
-                      opacity: 0.5
+                      boxShadow: 'none'
                     },
                     {
                       height: '100%',
@@ -84,7 +83,12 @@ export function ChallengeDayTabs({
                     justifyContent="center"
                     p={2}
                   >
-                    <Typography variant="subtitle2" align="center" gutterBottom>
+                    <Typography
+                      variant="subtitle2"
+                      component="h2"
+                      align="center"
+                      gutterBottom
+                    >
                       {day.title}
                     </Typography>
                     <Chip
@@ -101,11 +105,7 @@ export function ChallengeDayTabs({
                           alignItems={'center'}
                           gap={0.5}
                         >
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            align="center"
-                          >
+                          <Typography variant="caption" align="center">
                             <Trans id="challenge.days-header.task-count">
                               {completedTasks} of {day.children.entities.length}
                             </Trans>
