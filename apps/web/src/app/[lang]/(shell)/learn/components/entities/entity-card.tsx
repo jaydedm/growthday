@@ -5,7 +5,7 @@ import {
   EntityImageType,
   RecommendedItem
 } from '@/__generated__/API';
-import { ListEntityItem } from '@/api/entities/types';
+import { ListEntityItem, SearchEntityItem } from '@/api/entities/types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { findEntityImages } from '@/utils/find-entity';
@@ -15,7 +15,6 @@ import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
 import { ReactNode, useMemo } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
-import { ENTITY_BLUR_HASH } from '../../constants/blur-hash';
 
 export type TrackingProps = {
   interactionSessionId?: string;
@@ -24,7 +23,7 @@ export type TrackingProps = {
 };
 
 export type EntityCardProps = {
-  entity: ListEntityItem | RecommendedItem;
+  entity: SearchEntityItem | ListEntityItem | RecommendedItem;
   children?: ReactNode;
   imageSelectionOrder?: EntityImageType[];
   aspectRatio?: [number, number] | undefined;
@@ -92,8 +91,6 @@ export function EntityCard({
         <AspectRatio sx={{ flexShrink: 0 }} ratio={aspectRatio}>
           {entityImage ? (
             <Image
-              placeholder="blur"
-              blurDataURL={ENTITY_BLUR_HASH}
               loading="lazy"
               fill
               style={{ objectFit: 'contain' }}

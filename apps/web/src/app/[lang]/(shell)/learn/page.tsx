@@ -46,6 +46,14 @@ export default async function LearnPage(
       sortDirection: 'DESC'
     })
   );
+  // Masterclasses shelf
+  queryClient.prefetchQuery(
+    browseEntities(graphqlClient, EntityType.COURSE, {
+      tags: ['masterclass'],
+      sortField: 'publishAt',
+      sortDirection: 'DESC'
+    })
+  );
 
   return (
     <Box display="flex" flexDirection="column" gap={2}>
@@ -126,6 +134,20 @@ export default async function LearnPage(
               entityTypes={[]}
               numItems={NUMBER_OF_ITEMS}
               title={<Trans id="learn.popular">Popular</Trans>}
+            />
+            <SuspenseCarousel
+              component={EntityCarousel}
+              title={
+                <Trans id="learn.masterclassesTitle">
+                  GrowthDay Masterclass Series
+                </Trans>
+              }
+              data-testid="masterclasses-carousel"
+              path="/learn/courses/tag/masterclass"
+              entityType={EntityType.COURSE}
+              tags={['masterclass']}
+              sortField="publishAt"
+              sortDirection="DESC"
             />
             <SuspenseCarousel
               carouselProps={{

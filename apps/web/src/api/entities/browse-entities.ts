@@ -10,6 +10,14 @@ import {
 export type BrowseEntities = Schema['browseEntities']['returnType'];
 export type SearchResults = Schema['searchResults']['type'];
 
+export type BrowseEntitiesOptions = {
+  liveState?: EntityLiveState;
+  tags?: string[];
+  sortField?: string;
+  sortDirection?: 'ASC' | 'DESC';
+  numResults?: number;
+  pageStart?: number;
+};
 /**
  * Constructs the query key used for the `browseEntities` query.
  *
@@ -19,18 +27,21 @@ export type SearchResults = Schema['searchResults']['type'];
  */
 function browseEntitiesQueryKey(
   entityType: EntityType,
-  options: {
-    liveState?: EntityLiveState;
-    sortField?: string;
-    sortDirection?: 'ASC' | 'DESC';
-    numResults?: number;
-  } = {}
+  options: BrowseEntitiesOptions = {}
 ): QueryKey {
-  const { liveState, sortField, sortDirection, numResults = 12 } = options;
+  const {
+    liveState,
+    tags,
+    sortField,
+    sortDirection,
+    numResults = 12,
+    pageStart = 0
+  } = options;
   return [
     'BrowseEntities',
     entityType,
     liveState,
+    tags,
     sortField,
     sortDirection,
     numResults
@@ -52,25 +63,29 @@ function browseEntitiesQueryKey(
 export function browseEntities(
   graphqlClient: GraphqlClient,
   entityType: EntityType,
-  options: {
-    liveState?: EntityLiveState;
-    sortField?: string;
-    sortDirection?: 'ASC' | 'DESC';
-    numResults?: number;
-  } = {}
+  options: BrowseEntitiesOptions = {}
 ): UseSuspenseQueryOptions<
   BrowseEntities | null,
   DefaultError,
   BrowseEntities | null,
   QueryKey
 > {
-  const { liveState, sortField, sortDirection, numResults = 12 } = options;
+  const {
+    liveState,
+    tags,
+    sortField,
+    sortDirection,
+    numResults = 12,
+    pageStart = 0
+  } = options;
 
   const queryKey = browseEntitiesQueryKey(entityType, {
     liveState,
+    tags,
     sortField,
     sortDirection,
-    numResults
+    numResults,
+    pageStart
   });
 
   return {
@@ -79,7 +94,9 @@ export function browseEntities(
       const { data, errors } = await graphqlClient.queries.browseEntities({
         entityType,
         liveState,
+        tags,
         pageSize: numResults,
+        pageStart,
         sortField,
         sortDirection
       });
@@ -92,5 +109,46 @@ export function browseEntities(
 
       return data;
     }
+  };
+}
+
+export function getBrowseEntitiesInfiniteQueryKey(
+  entityType: EntityType,
+  options: BrowseEntitiesOptions
+): QueryKey {
+  return ['browseEntities', entityType, options];
+}
+
+export function browseEntitiesInfiniteQueryFn(
+  graphqlClient: GraphqlClient,
+  entityType: EntityType,
+  options: BrowseEntitiesOptions = {}
+) {
+  return async ({ pageParam = 0 }) => {
+    const pageSize = options.numResults ?? 12;
+
+    const { data, errors } = await graphqlClient.queries.browseEntities({
+      entityType,
+      liveState: options.liveState,
+      tags: options.tags,
+      pageSize,
+      pageStart: pageParam,
+      sortField: options.sortField,
+      sortDirection: options.sortDirection
+    });
+
+    if (errors && errors.length) {
+      const errorMsg = `Error calling browseEntities: ${errors.map((e) => e.message).join(', ')}`;
+      console.error(errorMsg);
+      throw new Error(errorMsg);
+    }
+
+    const nextPageParam =
+      data?.hits?.length === pageSize ? pageParam + pageSize : null;
+
+    return {
+      data,
+      pageParam: nextPageParam
+    };
   };
 }

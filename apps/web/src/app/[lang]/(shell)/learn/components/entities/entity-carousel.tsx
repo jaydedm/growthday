@@ -19,6 +19,7 @@ export type EntityCarouselProps<T = SearchHitEntity, P = {}> = {
   title: ReactElement;
   entityType: EntityType;
   liveState?: EntityLiveState | undefined;
+  tags?: string[];
   sortField?: string | undefined;
   sortDirection?: 'ASC' | 'DESC' | undefined;
   numItems?: number;
@@ -32,6 +33,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
   title,
   entityType,
   liveState,
+  tags,
   sortField,
   sortDirection,
   numItems = 12,
@@ -44,6 +46,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
   const { data, error } = useSuspenseQuery(
     browseEntities(graphqlClient, entityType, {
       liveState,
+      tags,
       sortField,
       sortDirection,
       numResults: numItems
