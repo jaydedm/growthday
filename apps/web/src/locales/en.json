@@ -166,6 +166,7 @@
     "previous": "Previous",
     "readLess": "Read less",
     "readMore": "Read more",
+    "rsvp": "RSVP",
     "save": "Save",
     "search": "Search",
     "share": "Share",
@@ -310,7 +311,8 @@
   },
   "events": {
     "emptyStateSubtitle": "Browse from our popular topics and courses below",
-    "emptyStateTitle": "No event found"
+    "emptyStateTitle": "No event found",
+    "emptyStateTitleAlt": "No events found"
   },
   "feedback": {
     "bug": {
@@ -407,6 +409,11 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
+  },
+  "header": {
+    "avatar": {
+      "label": "User menu"
+    }
   },
   "image-resize-dialog": {
     "cancel": "Cancel",

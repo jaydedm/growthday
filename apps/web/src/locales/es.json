@@ -166,6 +166,7 @@
     "previous": "Anterior",
     "readLess": "Leer menos",
     "readMore": "Leer más",
+    "rsvp": "RSVP",
     "save": "Guardar",
     "search": "Búsqueda",
     "share": "Compartir",
@@ -310,7 +311,8 @@
   },
   "events": {
     "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
-    "emptyStateTitle": "No se encontró ningún evento"
+    "emptyStateTitle": "No se encontró ningún evento",
+    "emptyStateTitleAlt": "No se ha encontrado ningún evento"
   },
   "feedback": {
     "bug": {
@@ -407,6 +409,11 @@
   },
   "growth-coin": {
     "create": "{0, plural, one {+# Growthcoin} other {+# Growtcoins}}"
+  },
+  "header": {
+    "avatar": {
+      "label": "Menú de usuario"
+    }
   },
   "image-resize-dialog": {
     "cancel": "Cancelar",
@@ -664,6 +671,7 @@
     "join-event": "Unirse al evento",
     "latestClasses": "Últimas clases",
     "live": "En vivo",
+    "masterclassesTitle": "Serie de clases magistrales de GrowthDay",
     "play": "Juega",
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
@@ -676,8 +684,7 @@
     "title": "Aprenda",
     "topPicks": "Las mejores opciones para ti",
     "trending": "Tendencias",
-    "viewAll": "Ver todos",
-    "masterclassesTitle": "Serie de clases magistrales de GrowthDay"
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "aria": {
@@ -837,6 +844,11 @@
   },
   "lifescore": {
     "recommedations": "Recomendado para ti"
+  },
+  "live-events": {
+    "rsvp-modal": {
+      "title": "¡Estás asistiendo a {0}!"
+    }
   },
   "meetups": {
     "create-edit": {

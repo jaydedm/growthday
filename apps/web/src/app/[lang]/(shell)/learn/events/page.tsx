@@ -58,7 +58,7 @@ export default async function EventsPage(
             entityType={ENTITY_TYPE}
             options={options}
             EmptyStateProps={{
-              title: <Trans id="events.emptyStateTitle">No events found</Trans>
+              title: <Trans id="events.emptyStateTitleAlt">No events found</Trans>
             }}
           />
         </Suspense>
