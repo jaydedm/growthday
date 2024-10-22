@@ -1,15 +1,15 @@
+import { env } from '$amplify/env/start-meetup';
 import { Logger } from '@aws-lambda-powertools/logger';
-import type { Schema } from '../../../data/resource';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { AppSyncIdentityCognito } from 'aws-lambda';
-import { createDailyRoom, createHostToken } from './utils/daily';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import utc from 'dayjs/plugin/utc';
-import { updateMeetup } from './graphql/graphql-mutations';
+import type { Schema } from '../../../data/resource';
 import { assertAuthValidation } from '../../utils/validations';
+import { createChatRoom, updateMeetup } from './graphql/graphql-mutations';
 import { getMeetup, getUserProfile } from './graphql/graphql-queries';
-import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { env } from '$amplify/env/start-meetup';
+import { createDailyRoom, createHostToken } from './utils/daily';
 
 dayjs.extend(duration);
 dayjs.extend(utc);
@@ -82,6 +82,17 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
       { slugId, publicProfile: userProfile },
       logger
     );
+
+    // Create a chatroom for the meetup
+    try {
+      logger.debug('Creating chatRoom from meetup');
+      const chatRoom = await createChatRoom({ entityId: slugId });
+
+      logger.info('ChatRoom successfully created', { chatRoom });
+    } catch (error) {
+      // The chatroom failed to create.  We will continue with meetup creation.
+      logger.error('Error creating chatroom', { error });
+    }
 
     logger.debug(`Setting liveState of meetup to LIVE along with the room URL`);
     await updateMeetup({
