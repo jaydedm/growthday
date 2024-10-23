@@ -473,6 +473,13 @@
 		7C6566CD2CB7CCBC00F55025 /* NonScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */; };
 		7C6566CE2CB7CCBC00F55025 /* ScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */; };
 		7C6566D02CB7CCC500F55025 /* CallOtherParticipantsChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */; };
+	  7C682FBD2CC8A58900C19A16 /* SendViewHeartbeatReturnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FB92CC8A58900C19A16 /* SendViewHeartbeatReturnType.swift */; };
+		7C682FBE2CC8A58900C19A16 /* SendViewHeartbeatReturnType+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FBA2CC8A58900C19A16 /* SendViewHeartbeatReturnType+Schema.swift */; };
+		7C682FC02CC8A58900C19A16 /* GetDelphiJWTReturnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FB02CC8A58900C19A16 /* GetDelphiJWTReturnType.swift */; };
+		7C682FC12CC8A58900C19A16 /* GetDelphiJWTReturnType+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FB12CC8A58900C19A16 /* GetDelphiJWTReturnType+Schema.swift */; };
+		7C682FC22CC8A58900C19A16 /* NotePinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FB22CC8A58900C19A16 /* NotePinnedState.swift */; };
+		7C682FC42CC8A58900C19A16 /* CdnImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FAF2CC8A58900C19A16 /* CdnImage+Schema.swift */; };
+		7C682FC62CC8A58900C19A16 /* CdnImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C682FAE2CC8A58900C19A16 /* CdnImage.swift */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -1097,6 +1104,13 @@
 		7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NonScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallOtherParticipantsChip.swift; sourceTree = "<group>"; };
+		7C682FAE2CC8A58900C19A16 /* CdnImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnImage.swift; path = amplify/generated/models/CdnImage.swift; sourceTree = "<group>"; };
+		7C682FAF2CC8A58900C19A16 /* CdnImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CdnImage+Schema.swift"; path = "amplify/generated/models/CdnImage+Schema.swift"; sourceTree = "<group>"; };
+		7C682FB02CC8A58900C19A16 /* GetDelphiJWTReturnType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GetDelphiJWTReturnType.swift; path = amplify/generated/models/GetDelphiJWTReturnType.swift; sourceTree = "<group>"; };
+		7C682FB12CC8A58900C19A16 /* GetDelphiJWTReturnType+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GetDelphiJWTReturnType+Schema.swift"; path = "amplify/generated/models/GetDelphiJWTReturnType+Schema.swift"; sourceTree = "<group>"; };
+		7C682FB22CC8A58900C19A16 /* NotePinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotePinnedState.swift; path = amplify/generated/models/NotePinnedState.swift; sourceTree = "<group>"; };
+		7C682FB92CC8A58900C19A16 /* SendViewHeartbeatReturnType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SendViewHeartbeatReturnType.swift; path = amplify/generated/models/SendViewHeartbeatReturnType.swift; sourceTree = "<group>"; };
+		7C682FBA2CC8A58900C19A16 /* SendViewHeartbeatReturnType+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SendViewHeartbeatReturnType+Schema.swift"; path = "amplify/generated/models/SendViewHeartbeatReturnType+Schema.swift"; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -1313,6 +1327,13 @@
 		24BA99ED710E340DAD417678 /* AmplifyModels */ = {
 			isa = PBXGroup;
 			children = (
+				7C682FAE2CC8A58900C19A16 /* CdnImage.swift */,
+				7C682FAF2CC8A58900C19A16 /* CdnImage+Schema.swift */,
+				7C682FB02CC8A58900C19A16 /* GetDelphiJWTReturnType.swift */,
+				7C682FB12CC8A58900C19A16 /* GetDelphiJWTReturnType+Schema.swift */,
+				7C682FB22CC8A58900C19A16 /* NotePinnedState.swift */,
+				7C682FB92CC8A58900C19A16 /* SendViewHeartbeatReturnType.swift */,
+				7C682FBA2CC8A58900C19A16 /* SendViewHeartbeatReturnType+Schema.swift */,
 				7CA7D3902CC63BB800495667 /* MessagePinnedState.swift */,
 				7C4F3CE52CBD660D0063397A /* OfferingFeature.swift */,
 				7C4F3CE62CBD660D0063397A /* OfferingFeature+Schema.swift */,
@@ -2813,6 +2834,13 @@
 				4CAC10D22B66F91F002403B2 /* TestUtils.swift in Sources */,
 				7C9BC30B2C786D3C00B7670B /* ChangeZipcodeScreen.swift in Sources */,
 				7C96E39B2C6B5E5B002241F1 /* FeedbackCategoryPicker.swift in Sources */,
+				7C682FBD2CC8A58900C19A16 /* SendViewHeartbeatReturnType.swift in Sources */,
+				7C682FBE2CC8A58900C19A16 /* SendViewHeartbeatReturnType+Schema.swift in Sources */,
+				7C682FC02CC8A58900C19A16 /* GetDelphiJWTReturnType.swift in Sources */,
+				7C682FC12CC8A58900C19A16 /* GetDelphiJWTReturnType+Schema.swift in Sources */,
+				7C682FC22CC8A58900C19A16 /* NotePinnedState.swift in Sources */,
+				7C682FC42CC8A58900C19A16 /* CdnImage+Schema.swift in Sources */,
+				7C682FC62CC8A58900C19A16 /* CdnImage.swift in Sources */,
 				7CE054742C22DAF1007B7A1F /* MediaNoteView.swift in Sources */,
 				7CA2899C2C883C5B00579BAF /* SocialMediaType.swift in Sources */,
 				5249C31B2C7781EF00CCE436 /* EntityShareContent+Schema.swift in Sources */,

@@ -54,7 +54,7 @@ struct NoteEntityCard: View {
                                 
                                 if showPin {
                                     Spacer()
-                                    if note.pinned {
+                                    if note.pinnedState == .pinned {
                                         Image("unpin")
                                             .renderingMode(.template)
                                             .resizable()

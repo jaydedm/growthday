@@ -5,14 +5,12 @@ import Foundation
 extension Note {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
-    case id
-    case content
-    case pinned
-    case entityPosition
-    case parentType
     case parentId
+    case parentType
     case entityId
     case entityType
+    case content
+    case pinnedState
     case createdAt
     case owner
     case updatedAt
@@ -32,23 +30,20 @@ extension Note {
     model.syncPluralName = "Notes"
     
     model.attributes(
-      .index(fields: ["parentId", "createdAt"], name: "byParentId"),
-      .index(fields: ["entityId", "createdAt"], name: "byEntityId"),
-      .index(fields: ["owner", "createdAt"], name: "byOwner"),
-      .primaryKey(fields: [note.id])
+      .index(fields: ["owner", "parentId", "entityId"], name: nil),
+      .index(fields: ["owner", "createdAt"], name: "notesByOwnerAndCreatedAt"),
+      .primaryKey(fields: [note.owner, note.parentId, note.entityId])
     )
     
     model.fields(
-      .field(note.id, is: .required, ofType: .string),
-      .field(note.content, is: .required, ofType: .string),
-      .field(note.pinned, is: .required, ofType: .bool),
-      .field(note.entityPosition, is: .optional, ofType: .int),
+      .field(note.parentId, is: .required, ofType: .string),
       .field(note.parentType, is: .optional, ofType: .enum(type: NoteParentType.self)),
-      .field(note.parentId, is: .optional, ofType: .string),
       .field(note.entityId, is: .required, ofType: .string),
       .field(note.entityType, is: .optional, ofType: .enum(type: EntityType.self)),
-      .field(note.createdAt, is: .required, ofType: .dateTime),
-      .field(note.owner, is: .optional, ofType: .string),
+      .field(note.content, is: .required, ofType: .string),
+      .field(note.pinnedState, is: .optional, ofType: .enum(type: NotePinnedState.self)),
+      .field(note.createdAt, is: .optional, ofType: .dateTime),
+      .field(note.owner, is: .required, ofType: .string),
       .field(note.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }
@@ -58,27 +53,26 @@ extension Note {
 }
 
 extension Note: ModelIdentifiable {
-  public typealias IdentifierFormat = ModelIdentifierFormat.Default
-  public typealias IdentifierProtocol = DefaultModelIdentifier<Self>
+  public typealias IdentifierFormat = ModelIdentifierFormat.Custom
+  public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
+}
+
+extension Note.IdentifierProtocol {
+  public static func identifier(owner: String,
+      parentId: String,
+      entityId: String) -> Self {
+    .make(fields:[(name: "owner", value: owner), (name: "parentId", value: parentId), (name: "entityId", value: entityId)])
+  }
 }
 extension ModelPath where ModelType == Note {
-  public var id: FieldPath<String>   {
-      string("id") 
-    }
-  public var content: FieldPath<String>   {
-      string("content") 
-    }
-  public var pinned: FieldPath<Bool>   {
-      bool("pinned") 
-    }
-  public var entityPosition: FieldPath<Int>   {
-      int("entityPosition") 
-    }
   public var parentId: FieldPath<String>   {
       string("parentId") 
     }
   public var entityId: FieldPath<String>   {
       string("entityId") 
+    }
+  public var content: FieldPath<String>   {
+      string("content") 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

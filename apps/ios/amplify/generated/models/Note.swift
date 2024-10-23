@@ -3,59 +3,49 @@ import Amplify
 import Foundation
 
 public struct Note: Model {
-  public let id: String
-  public var content: String
-  public var pinned: Bool
-  public var entityPosition: Int?
+  public let parentId: String
   public var parentType: NoteParentType?
-  public var parentId: String?
-  public var entityId: String
+  public let entityId: String
   public var entityType: EntityType?
-  public var createdAt: Temporal.DateTime
-  public var owner: String?
+  public var content: String
+  public var pinnedState: NotePinnedState?
+  public var createdAt: Temporal.DateTime?
+  public let owner: String
   public var updatedAt: Temporal.DateTime?
   
-  public init(id: String = UUID().uuidString,
-      content: String,
-      pinned: Bool,
-      entityPosition: Int? = nil,
+  public init(parentId: String,
       parentType: NoteParentType? = nil,
-      parentId: String? = nil,
       entityId: String,
       entityType: EntityType? = nil,
-      createdAt: Temporal.DateTime,
-      owner: String? = nil) {
-    self.init(id: id,
-      content: content,
-      pinned: pinned,
-      entityPosition: entityPosition,
+      content: String,
+      pinnedState: NotePinnedState? = nil,
+      createdAt: Temporal.DateTime? = nil,
+      owner: String) {
+    self.init(parentId: parentId,
       parentType: parentType,
-      parentId: parentId,
       entityId: entityId,
       entityType: entityType,
+      content: content,
+      pinnedState: pinnedState,
       createdAt: createdAt,
       owner: owner,
       updatedAt: nil)
   }
-  internal init(id: String = UUID().uuidString,
-      content: String,
-      pinned: Bool,
-      entityPosition: Int? = nil,
+  internal init(parentId: String,
       parentType: NoteParentType? = nil,
-      parentId: String? = nil,
       entityId: String,
       entityType: EntityType? = nil,
-      createdAt: Temporal.DateTime,
-      owner: String? = nil,
+      content: String,
+      pinnedState: NotePinnedState? = nil,
+      createdAt: Temporal.DateTime? = nil,
+      owner: String,
       updatedAt: Temporal.DateTime? = nil) {
-      self.id = id
-      self.content = content
-      self.pinned = pinned
-      self.entityPosition = entityPosition
-      self.parentType = parentType
       self.parentId = parentId
+      self.parentType = parentType
       self.entityId = entityId
       self.entityType = entityType
+      self.content = content
+      self.pinnedState = pinnedState
       self.createdAt = createdAt
       self.owner = owner
       self.updatedAt = updatedAt

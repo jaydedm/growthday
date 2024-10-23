@@ -14,7 +14,7 @@ public struct SocialProof: Model {
   public var entityLikes: List<EntityLike>?
   public var commentLikes: List<CommentLike>?
   public var viewSessions: List<ActiveViewSession>?
-  public var rsvps: List<EventRSVP>?
+  public var rsvps: List<EventRsvp>?
   internal var _meetup: LazyReference<Meetup>
   public var meetup: Meetup?   {
       get async throws { 
@@ -35,7 +35,7 @@ public struct SocialProof: Model {
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
       viewSessions: List<ActiveViewSession>? = [],
-      rsvps: List<EventRSVP>? = [],
+      rsvps: List<EventRsvp>? = [],
       meetup: Meetup? = nil) {
     self.init(parentId: parentId,
       version: version,
@@ -64,7 +64,7 @@ public struct SocialProof: Model {
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
       viewSessions: List<ActiveViewSession>? = [],
-      rsvps: List<EventRSVP>? = [],
+      rsvps: List<EventRsvp>? = [],
       meetup: Meetup? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
@@ -100,7 +100,7 @@ public struct SocialProof: Model {
       entityLikes = try values.decodeIfPresent(List<EntityLike>?.self, forKey: .entityLikes) ?? .init()
       commentLikes = try values.decodeIfPresent(List<CommentLike>?.self, forKey: .commentLikes) ?? .init()
       viewSessions = try values.decodeIfPresent(List<ActiveViewSession>?.self, forKey: .viewSessions) ?? .init()
-      rsvps = try values.decodeIfPresent(List<EventRSVP>?.self, forKey: .rsvps) ?? .init()
+      rsvps = try values.decodeIfPresent(List<EventRsvp>?.self, forKey: .rsvps) ?? .init()
       _meetup = try values.decodeIfPresent(LazyReference<Meetup>.self, forKey: .meetup) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)

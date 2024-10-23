@@ -68,7 +68,7 @@ class NoteModel {
         self.isLoading = true
         
         Task {
-            if let response = await GrowthDayAPI.query(request: .getNote(parentId: parentId, entityPosition: 1))?.items.first {
+            if let response = await GrowthDayAPI.query(request: .getNote(parentId: parentId, entityId: parentId)) {
                 DispatchQueue.main.async {
                     self.note = response
                     self.noteContent.text = response.content
@@ -119,7 +119,6 @@ class NoteModel {
     private func updateExistingNote(_ existingNote: Note, with content: String) async {
         var updatedNote = existingNote
         updatedNote.content = content
-        updatedNote.owner = nil
         if let response = await GrowthDayAPI.mutate(request: .update(updatedNote, authMode: .amazonCognitoUserPools)) {
             DispatchQueue.main.async {
                 self.note = response
@@ -131,17 +130,7 @@ class NoteModel {
     private func createNewNote(with content: String) async {
         let user = await AuthSessionModel.getCurrentUser()
         let owner = "\(user?.userId ?? "")"
-        let newNote = Note(
-            content: content,
-            pinned: false,
-            entityPosition: 1,
-            parentType: parentType,
-            parentId: parentId,
-            entityId: parentId,
-            entityType: entityType,
-            createdAt: Temporal.DateTime.now(),
-            owner: owner
-        )
+        let newNote = Note(parentId: parentId, parentType: parentType, entityId: parentId, entityType: entityType, content: content, pinnedState: .unpinned, createdAt: Temporal.DateTime.now(), owner: owner)
         
         
         if let response = await GrowthDayAPI.mutate(request: .create(newNote, authMode: .amazonCognitoUserPools)) {

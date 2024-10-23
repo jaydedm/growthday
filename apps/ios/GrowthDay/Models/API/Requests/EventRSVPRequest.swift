@@ -3,8 +3,8 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func getEventRSVP(owner: String, parentId: String) -> GraphQLRequest<EventRSVP> {
-        let operationName = "getEventRSVP"
+    static func getEventRsvp(owner: String, parentId: String) -> GraphQLRequest<EventRsvp> {
+        let operationName = "getEventRsvp"
         let document = """
             query ($owner: String!, $parentId: ID!) {
             \(operationName)(owner: $owner, parentId: $parentId) {
@@ -18,27 +18,27 @@ extension GraphQLRequest {
         """
         let variables = ["owner": owner, "parentId": parentId]
 
-        return GraphQLRequest<EventRSVP>(
+        return GraphQLRequest<EventRsvp>(
             document: document,
             variables: variables,
-            responseType: EventRSVP.self,
+            responseType: EventRsvp.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
 
-    static func createEventRSVP(
+    static func createEventRsvp(
         parentId: String,
         owner: String,
         createdAt: String,
         parentType: String,
         socialProofId: String,
         userProfileId: String
-    ) -> GraphQLRequest<EventRSVP> {
+    ) -> GraphQLRequest<EventRsvp> {
 
-        let operationName = "createEventRSVP"
+        let operationName = "createEventRsvp"
         let document = """
-        mutation CreateEventRSVP($input: CreateEventRSVPInput!) {
+        mutation CreateEventRsvp($input: CreateEventRsvpInput!) {
             \(operationName)(input: $input) {
                 owner
                 parentId
@@ -58,23 +58,23 @@ extension GraphQLRequest {
             "userProfileId": userProfileId
         ]
 
-        return GraphQLRequest<EventRSVP>(
+        return GraphQLRequest<EventRsvp>(
             document: document,
             variables: ["input": input],
-            responseType: EventRSVP.self,
+            responseType: EventRsvp.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
 
-    static func deleteEventRSVP(
+    static func deleteEventRsvp(
         parentId: String,
         owner: String
-    ) -> GraphQLRequest<EventRSVP> {
+    ) -> GraphQLRequest<EventRsvp> {
 
-        let operationName = "deleteEventRSVP"
+        let operationName = "deleteEventRsvp"
         let document = """
-        mutation DeleteEventRSVP($input: DeleteEventRSVPInput!) {
+        mutation DeleteEventRsvp($input: DeleteEventRsvpInput!) {
             \(operationName)(input: $input) {
                     parentId
                     owner
@@ -87,10 +87,10 @@ extension GraphQLRequest {
             "owner": owner
         ]
 
-        return GraphQLRequest<EventRSVP>(
+        return GraphQLRequest<EventRsvp>(
             document: document,
             variables: ["input": input],
-            responseType: EventRSVP.self,
+            responseType: EventRsvp.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )

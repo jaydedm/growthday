@@ -55,7 +55,7 @@ extension SocialProof {
       .hasMany(socialProof.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.socialProof]),
       .hasMany(socialProof.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.socialProof]),
       .hasMany(socialProof.viewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.socialProof]),
-      .hasMany(socialProof.rsvps, is: .optional, ofType: EventRSVP.self, associatedFields: [EventRSVP.keys.socialProof]),
+      .hasMany(socialProof.rsvps, is: .optional, ofType: EventRsvp.self, associatedFields: [EventRsvp.keys.socialProof]),
       .belongsTo(socialProof.meetup, is: .optional, ofType: Meetup.self, targetNames: ["meetupId"]),
       .field(socialProof.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(socialProof.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -110,8 +110,8 @@ extension ModelPath where ModelType == SocialProof {
   public var viewSessions: ModelPath<ActiveViewSession>   {
       ActiveViewSession.Path(name: "viewSessions", isCollection: true, parent: self) 
     }
-  public var rsvps: ModelPath<EventRSVP>   {
-      EventRSVP.Path(name: "rsvps", isCollection: true, parent: self) 
+  public var rsvps: ModelPath<EventRsvp>   {
+      EventRsvp.Path(name: "rsvps", isCollection: true, parent: self) 
     }
   public var meetup: ModelPath<Meetup>   {
       Meetup.Path(name: "meetup", parent: self) 

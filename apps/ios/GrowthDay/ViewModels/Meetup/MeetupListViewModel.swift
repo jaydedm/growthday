@@ -97,7 +97,7 @@ class MeetupListViewModel {
                 await withTaskGroup(of: (Meetup.ID, Bool).self) { group in
             for meetup in meetups {
                 group.addTask {
-                    let rsvpExists = (await GrowthDayAPI.query(request: .getEventRSVP(owner: owner, parentId: meetup.id))) != nil
+                    let rsvpExists = (await GrowthDayAPI.query(request: .getEventRsvp(owner: owner, parentId: meetup.id))) != nil
                     return (meetup.id, rsvpExists)
                 }
             }
@@ -114,7 +114,7 @@ class MeetupListViewModel {
 
     func createMeetupRSVP(meetup: Meetup, owner: String, publicProfileId: String) async {
         if (await GrowthDayAPI.query(request:
-                .createEventRSVP(
+                .createEventRsvp(
                     parentId: meetup.id,
                     owner: owner,
                     createdAt: Temporal.DateTime.now().iso8601String,

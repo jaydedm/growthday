@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-extension EventRSVP {
+extension EventRsvp {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case parentId
@@ -18,7 +18,7 @@ extension EventRSVP {
   //  MARK: - ModelSchema 
   
   public static let schema = defineSchema { model in
-    let eventRSVP = EventRSVP.keys
+    let eventRsvp = EventRsvp.keys
     
     model.authRules = [
       rule(allow: .private, operations: [.read]),
@@ -28,42 +28,42 @@ extension EventRSVP {
       rule(allow: .owner, ownerField: "owner", identityClaim: "cognito:username", provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
     
-    model.listPluralName = "EventRSVPS"
-    model.syncPluralName = "EventRSVPS"
+    model.listPluralName = "EventRsvps"
+    model.syncPluralName = "EventRsvps"
     
     model.attributes(
       .index(fields: ["owner", "parentId"], name: nil),
-      .index(fields: ["parentId", "createdAt"], name: "eventRSVPSByParentIdAndCreatedAt"),
-      .primaryKey(fields: [eventRSVP.owner, eventRSVP.parentId])
+      .index(fields: ["parentId", "createdAt"], name: "eventRsvpsByParentIdAndCreatedAt"),
+      .primaryKey(fields: [eventRsvp.owner, eventRsvp.parentId])
     )
     
     model.fields(
-      .field(eventRSVP.parentId, is: .required, ofType: .string),
-      .field(eventRSVP.parentType, is: .optional, ofType: .enum(type: EventRsvpParentType.self)),
-      .field(eventRSVP.owner, is: .required, ofType: .string),
-      .belongsTo(eventRSVP.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
-      .belongsTo(eventRSVP.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["socialProofId"]),
-      .field(eventRSVP.createdAt, is: .optional, ofType: .dateTime),
-      .field(eventRSVP.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
+      .field(eventRsvp.parentId, is: .required, ofType: .string),
+      .field(eventRsvp.parentType, is: .optional, ofType: .enum(type: EventRsvpParentType.self)),
+      .field(eventRsvp.owner, is: .required, ofType: .string),
+      .belongsTo(eventRsvp.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
+      .belongsTo(eventRsvp.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["socialProofId"]),
+      .field(eventRsvp.createdAt, is: .optional, ofType: .dateTime),
+      .field(eventRsvp.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }
-    public class Path: ModelPath<EventRSVP> { }
+    public class Path: ModelPath<EventRsvp> { }
     
     public static var rootPath: PropertyContainerPath? { Path() }
 }
 
-extension EventRSVP: ModelIdentifiable {
+extension EventRsvp: ModelIdentifiable {
   public typealias IdentifierFormat = ModelIdentifierFormat.Custom
   public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
 }
 
-extension EventRSVP.IdentifierProtocol {
+extension EventRsvp.IdentifierProtocol {
   public static func identifier(owner: String,
       parentId: String) -> Self {
     .make(fields:[(name: "owner", value: owner), (name: "parentId", value: parentId)])
   }
 }
-extension ModelPath where ModelType == EventRSVP {
+extension ModelPath where ModelType == EventRsvp {
   public var parentId: FieldPath<String>   {
       string("parentId") 
     }

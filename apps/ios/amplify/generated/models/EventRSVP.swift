@@ -2,7 +2,7 @@
 import Amplify
 import Foundation
 
-public struct EventRSVP: Model {
+public struct EventRsvp: Model {
   public let parentId: String
   public var parentType: EventRsvpParentType?
   public let owner: String

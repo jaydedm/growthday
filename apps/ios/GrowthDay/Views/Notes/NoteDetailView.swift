@@ -51,7 +51,7 @@ struct NoteDetailView: View {
         .frame(maxWidth: .infinity)
         .padding(.horizontal)
         .toolbar { Toolbars.noteDetailToolbar(
-            isNotePinned: $note.pinned,
+            pinnedState: $note.pinnedState,
             isActionSheetPresented: $isActionSheetPresented,
             togglePin: togglePin,
             dismiss: dismiss)}
@@ -82,7 +82,7 @@ struct NoteDetailView: View {
     }
     
     private func togglePin() {
-        note.pinned = !note.pinned
+        note.pinnedState = note.pinnedState == .pinned ? .unpinned : .pinned
         viewModel.updateNote(note: note)
     }
     

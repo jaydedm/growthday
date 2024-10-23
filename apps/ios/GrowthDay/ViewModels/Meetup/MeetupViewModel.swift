@@ -5,7 +5,7 @@ import Amplify
 @Observable
 class MeetupViewModel {
     var meetup: Meetup?
-    var meetupRSPV: EventRSVP?
+    var meetupRSPV: EventRsvp?
     var isLoading = false
     var rsvpLoading = false
     var isOptionsModalPresented = false
@@ -73,7 +73,7 @@ class MeetupViewModel {
         guard let owner = owner, let meetupId = meetup?.id else { return }
         rsvpLoading = true
         defer { rsvpLoading = false }
-        meetupRSPV = await GrowthDayAPI.query(request: .getEventRSVP(owner: owner, parentId: meetupId))
+        meetupRSPV = await GrowthDayAPI.query(request: .getEventRsvp(owner: owner, parentId: meetupId))
     }
 
     func createMeetupRSVP() async {
@@ -81,7 +81,7 @@ class MeetupViewModel {
         rsvpLoading = true
         defer { rsvpLoading = false }
         meetupRSPV = await GrowthDayAPI.query(request:
-                .createEventRSVP(
+                .createEventRsvp(
                     parentId: meetupId,
                     owner: owner,
                     createdAt: Temporal.DateTime.now().iso8601String,
@@ -97,7 +97,7 @@ class MeetupViewModel {
         guard let owner = owner, let meetupId = meetup?.id else { return }
 
         await GrowthDayAPI.query(request:
-                .deleteEventRSVP(
+                .deleteEventRsvp(
                     parentId: meetupId,
                     owner: owner
 

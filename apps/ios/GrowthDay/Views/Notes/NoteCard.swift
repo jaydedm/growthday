@@ -7,10 +7,12 @@ struct NoteCard: View {
     @State var linkIsActive: Bool = false
     
     private var formattedDate: String {
+        guard let date = note.createdAt?.foundationDate else { return "" }
+
         let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM d, YYYY"
-        
-        return formatter.string(from: note.createdAt.foundationDate)
+        formatter.dateFormat = "MMMM d, yyyy" 
+
+        return formatter.string(from: date)
     }
     
     var body: some View {

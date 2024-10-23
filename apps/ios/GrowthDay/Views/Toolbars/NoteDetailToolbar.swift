@@ -3,7 +3,7 @@ import SwiftUI
 extension Toolbars {
     @ToolbarContentBuilder
     static func noteDetailToolbar(
-        isNotePinned: Binding<Bool>,
+        pinnedState: Binding<NotePinnedState?>,
         isActionSheetPresented: Binding<Bool>,
         togglePin: @escaping () -> (),
         dismiss: DismissAction
@@ -14,13 +14,13 @@ extension Toolbars {
         self.title(content: "Edit Note")
         
         ToolbarItem(placement: .topBarTrailing) {
-            NotesActions(isNotePinned: isNotePinned, isActionSheetPresented: isActionSheetPresented, togglePin: togglePin)
+            NotesActions(pinnedState: pinnedState, isActionSheetPresented: isActionSheetPresented, togglePin: togglePin)
         }
     }
 }
 
 struct NotesActions: View {
-    @Binding var isNotePinned: Bool
+    @Binding var pinnedState: NotePinnedState?
     @Binding var isActionSheetPresented: Bool
     var togglePin: () -> ()
     
@@ -28,7 +28,7 @@ struct NotesActions: View {
     var body: some View {
         HStack {
             Button(action: togglePin) {
-                Image(isNotePinned ? "unpin" : "pin").renderingMode(.template)
+                Image(pinnedState == .pinned ? "unpin" : "pin").renderingMode(.template)
             }
             
             Button(action: {

@@ -6,20 +6,20 @@ extension GraphQLRequest {
     static func searchNotes(query: String, entityType: EntityType? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["createdAt"], pinned: Bool? = false) -> GraphQLRequest<[Note]> {
         let operationName = "searchNotes"
         let document = """
-        query ($query: String, $entityType: [String], $fields: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int) {
+        query ($query: String, $entityType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int, $pinned: Boolean) {
           \(operationName)(
             query: $query
             entityType: $entityType
-            fields: $fields
             sortFields: $sortFields
             sortDirections: $sortDirections
             from: $from
             size: $size
+            pinned: $pinned
           ) {
-            id
+            parentId
+            parentType
             content
-            pinned
-            entityPosition
+            pinnedState
             entityType
             entityId
             owner
@@ -28,7 +28,7 @@ extension GraphQLRequest {
           }
         }
         """
-        
+
         var variables: [String: Any] = [
             "query": query,
             "from": from as Any,
@@ -36,15 +36,15 @@ extension GraphQLRequest {
             "sortDirections": sortDirections as Any,
             "sortFields": sortFields as Any,
         ]
-        
+
         if let entityType = entityType {
             variables["entityType"] = entityType.rawValue.trim()
         }
-        
-//        if pinned == true {
-//            variables["pinned"] = true
-//        }
-        
+
+        if pinned == true {
+            variables["pinned"] = true
+        }
+
         return GraphQLRequest<[Note]>(
             document: document,
             variables: variables,
@@ -53,7 +53,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func listNotesByOwner(
         sortDirection: String? = "DESC",
         limit: Int? = 10,
@@ -71,28 +71,28 @@ extension GraphQLRequest {
             nextToken: $nextToken
           ) {
             items {
+              parentId
+              parentType
               content
               createdAt
               entityId
-              entityPosition
               entityType
-              id
               owner
-              pinned
+              pinnedState
               updatedAt
             }
             nextToken
           }
         }
         """
-        
+
         let variables: [String: Any] = [
             "owner":  "\(user?.userId ?? "")" as Any,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,
             "nextToken": nextToken as Any
         ]
-        
+
         return GraphQLRequest<Items<Note>>(
             document: document,
             variables: variables,

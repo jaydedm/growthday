@@ -3,9 +3,9 @@ import Amplify
 import Foundation
 
 public enum StripeTransactionStatus: String, EnumPersistable {
-  case draft
-  case open
-  case paid
-  case uncollectible
-  case void
+  case txDraft = "TxDraft"
+  case txOpen = "TxOpen"
+  case txPaid = "TxPaid"
+  case txUncollectible = "TxUncollectible"
+  case txVoid = "TxVoid"
 }

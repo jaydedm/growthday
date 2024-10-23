@@ -19,6 +19,7 @@ extension Comment {
     case replies
     case parent
     case createdAt
+    case images
     case updatedAt
   }
   
@@ -59,6 +60,7 @@ extension Comment {
       .hasMany(comment.replies, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.replies]),
       .belongsTo(comment.parent, is: .optional, ofType: Comment.self, targetNames: ["parentId"]),
       .field(comment.createdAt, is: .required, ofType: .dateTime),
+      .field(comment.images, is: .optional, ofType: .embeddedCollection(of: CdnImage.self)),
       .field(comment.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }

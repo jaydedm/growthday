@@ -27,6 +27,7 @@ public struct Comment: Model {
       } 
     }
   public var createdAt: Temporal.DateTime
+  public var images: [CdnImage]?
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
@@ -42,7 +43,8 @@ public struct Comment: Model {
       commentsCount: Int? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
-      createdAt: Temporal.DateTime) {
+      createdAt: Temporal.DateTime,
+      images: [CdnImage]? = nil) {
     self.init(id: id,
       content: content,
       visibility: visibility,
@@ -57,6 +59,7 @@ public struct Comment: Model {
       replies: replies,
       parent: parent,
       createdAt: createdAt,
+      images: images,
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
@@ -73,6 +76,7 @@ public struct Comment: Model {
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime,
+      images: [CdnImage]? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
@@ -88,6 +92,7 @@ public struct Comment: Model {
       self.replies = replies
       self._parent = LazyReference(parent)
       self.createdAt = createdAt
+      self.images = images
       self.updatedAt = updatedAt
   }
   public mutating func setAuthor(_ author: UserProfile? = nil) {
@@ -112,6 +117,7 @@ public struct Comment: Model {
       replies = try values.decodeIfPresent(List<Comment>?.self, forKey: .replies) ?? .init()
       _parent = try values.decodeIfPresent(LazyReference<Comment>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       createdAt = try values.decode(Temporal.DateTime.self, forKey: .createdAt)
+      images = try values.decode([CdnImage].self, forKey: .images)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
   public func encode(to encoder: Encoder) throws {
@@ -130,6 +136,7 @@ public struct Comment: Model {
       try container.encode(replies, forKey: .replies)
       try container.encode(_parent, forKey: .parent)
       try container.encode(createdAt, forKey: .createdAt)
+      try container.encode(images, forKey: .images)
       try container.encode(updatedAt, forKey: .updatedAt)
   }
 }

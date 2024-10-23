@@ -38,7 +38,7 @@ class SearchNoteModel: ObservableObject {
 
                 DispatchQueue.main.async {
                     if let items = response?.items {
-                        self.notes.append(contentsOf: items.filter { !self.showPinned || $0.pinned })
+                        self.notes.append(contentsOf: items.filter { !self.showPinned || $0.pinnedState == .pinned })
                         self.nextToken = response?.nextToken
                         self.hasMoreData = self.nextToken != nil
                     } else {
@@ -55,7 +55,7 @@ class SearchNoteModel: ObservableObject {
 
                 DispatchQueue.main.async {
                     if let notes = response {
-                        self.notes.append(contentsOf: notes.filter { !self.showPinned || $0.pinned })
+                        self.notes.append(contentsOf: notes.filter { !self.showPinned || $0.pinnedState == .pinned })
                         self.hasMoreData = notes.count == self.pageSize
                         if self.hasMoreData {
                             self.currentFrom += self.pageSize
@@ -101,7 +101,7 @@ class SearchNoteModel: ObservableObject {
             
             Task {
                 var _note  = note
-                _note.owner = nil
+//                _note.owner = nil
                 let response = await GrowthDayAPI.mutate(request: .update(_note, authMode: .amazonCognitoUserPools))
                 
                 DispatchQueue.main.async {
@@ -118,7 +118,7 @@ class SearchNoteModel: ObservableObject {
             // Note is not in the list, perform API call without optimistic update
             Task {
                 var _note  = note
-                _note.owner = nil
+//                _note.owner = nil
                 _ = await GrowthDayAPI.mutate(request: .update(_note, authMode: .amazonCognitoUserPools))
             }
         }
@@ -126,11 +126,12 @@ class SearchNoteModel: ObservableObject {
 }
 
 extension Note: Hashable, Identifiable {
+    public var id:String {self.parentId}
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
     }
     
     public static func == (lhs: Note, rhs: Note) -> Bool {
-        return lhs.id == rhs.id
+        return lhs.parentId == rhs.parentId
     }
 }
