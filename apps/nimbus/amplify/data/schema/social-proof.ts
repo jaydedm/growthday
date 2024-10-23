@@ -74,10 +74,6 @@ export const socialProofSchema = {
       commentLikes: a.hasMany('CommentLike', 'commentId'),
       viewSessions: a.hasMany('ActiveViewSession', 'entityId'),
       rsvps: a.hasMany('EventRsvp', 'socialProofId'),
-      // Same as parent ID
-      // iOS SDK does not permit belongs to on a identifier
-      meetupId: a.id(),
-      meetup: a.belongsTo('Meetup', 'meetupId')
     })
     .identifier(['parentId'])
     .authorization((allow) => [

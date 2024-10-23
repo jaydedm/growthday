@@ -93,12 +93,13 @@ export class SocialProofHandler extends constructs.Construct {
     );
 
     // Grant permissions for GraphQL queries and mutations
-    graphqlApi.grantQuery(role, 'getSocialProof', 'getComment');
+    graphqlApi.grantQuery(role, 'getSocialProof', 'getComment', 'getMeetup');
     graphqlApi.grantMutation(
       role,
       'createSocialProof',
       'updateSocialProof',
-      'updateComment'
+      'updateComment',
+      'updateMeetup'
     );
 
     // Define the Lambda function

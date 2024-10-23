@@ -95,6 +95,7 @@ export const userSchema = {
     .model({
       parentId: a.id().required(),
       parentType: a.enum(['EVENT', 'MEETUP']),
+      eventStartTime: a.datetime().required(),
       owner: a
         .string()
         .required()
@@ -131,10 +132,24 @@ export const userSchema = {
           allow.owner()
         ]),
       socialProof: a.belongsTo('SocialProof', 'socialProofId'),
-      createdAt: a.datetime()
+      /* Has the same value as parent ID, must be separate since fields
+         used in belongsTo relationships can't be used in identifiers */
+      meetupId: a
+        .id()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.guest().to(['read']),
+          allow.publicApiKey().to(['read']),
+          allow.group('content'),
+          allow.owner()
+        ]),
+      meetup: a.belongsTo('Meetup', 'meetupId'),
+      createdAt: a.datetime().required()
     })
     .identifier(['owner', 'parentId'])
-    .secondaryIndexes((index) => [index('parentId').sortKeys(['createdAt'])])
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['eventStartTime', 'createdAt'])
+    ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.guest().to(['read']),

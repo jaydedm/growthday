@@ -19,6 +19,8 @@ import { GraphQLResult } from 'aws-amplify/api';
  * @param countField - The specific count field to update (e.g., 'commentsCount', 'viewerCount').
  * @param loggerServiceName - The service name to use for the logger.
  * @param getEntityIdFn - The function to get the entity ID from the DynamoDB record.
+ * @param [onSuccessFn] - callback invoked on success
+ * @param [isMeetupFn] - callback to decide if the current event is for a meetup
  * @returns - The response containing any batch item failures.
  */
 export const createStreamHandler = (
@@ -30,7 +32,7 @@ export const createStreamHandler = (
     | 'rsvpCount',
   loggerServiceName: string,
   getEntityIdFn: (record: DynamoDBRecord) => string | null,
-  onSuccessFn: (logger: Logger) => Promise<void> = async (logger: Logger) => {}
+  onSuccessFn?: (logger: Logger) => Promise<void> | void
 ): DynamoDBStreamHandler => {
   const logger = new Logger({
     logLevel: 'INFO',
@@ -42,33 +44,11 @@ export const createStreamHandler = (
     const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
 
     for (const record of event.Records) {
-      logger.debug(`Processing record: ${record.eventID}`);
-      logger.info(`Event Type: ${record.eventName}`);
-
-      const parentId = getEntityIdFn(record);
-      if (!parentId) {
-        logger.warn(`No parentId found in record ${record.eventID}. Skipping.`);
-        continue;
-      }
-
-      const increment = getIncrement(record);
-      if (increment === 0) {
-        logger.info(
-          `No increment needed for record ${record.eventID}. Skipping.`
-        );
-        continue;
-      }
-
-      logger.info(
-        `Updating ${parentId} by adding ${increment} to ${countField}`
-      );
       try {
-        await updateSocialProof(parentId, logger, (old) => ({
-          [countField]: (old?.[countField] ?? 0) + increment
-        }));
+        await processSocialProofRecord(record, countField, getEntityIdFn, logger);
       } catch (e) {
         logger.error(
-          `Could not update ${countField} for entity ID ${parentId} due to error: ${
+          `Could not process record ${JSON.stringify(record)} due to error: ${
             e instanceof GraphQLError ? JSON.stringify(e) : e
           }`
         );
@@ -79,10 +59,43 @@ export const createStreamHandler = (
     }
 
     logger.info(`Processed ${event.Records.length} records.`);
-    await onSuccessFn(logger);
+    await onSuccessFn?.(logger);
     return errors;
   };
 };
+
+export async function processSocialProofRecord(
+  record: DynamoDBRecord,
+  countField:
+    | 'commentsCount'
+    | 'viewerCount'
+    | 'likesCount'
+    | 'joinCount'
+    | 'rsvpCount',
+  getEntityIdFn: (record: DynamoDBRecord) => string | null,
+  logger: Logger
+) {
+  logger.debug(`Processing record: ${record.eventID}`);
+  logger.info(`Event Type: ${record.eventName}`);
+
+  const parentId = getEntityIdFn(record);
+  if (!parentId) {
+    logger.warn(`No parentId found in record ${record.eventID}. Skipping.`);
+    return;
+  }
+
+  const increment = getIncrement(record);
+  if (increment === 0) {
+    logger.info(`No increment needed for record ${record.eventID}. Skipping.`);
+    return;
+  }
+
+  logger.info(`Updating ${parentId} by adding ${increment} to ${countField}`);
+
+  await updateSocialProof(parentId, logger, (old) => ({
+    [countField]: (old?.[countField] ?? 0) + increment
+  }));
+}
 
 /**
  * Function to perform transactional updates on social proof
@@ -194,6 +207,16 @@ export function getIncrement(record: DynamoDBRecord): number {
   return 0;
 }
 
+export function getDynamoDBEntry(record: DynamoDBRecord) {
+  if (record.eventName === 'INSERT') {
+    return record.dynamodb?.NewImage ?? null;
+  } else if (record.eventName === 'REMOVE') {
+    return record.dynamodb?.OldImage ?? null;
+  } else if (record.eventName === 'MODIFY') {
+    return record.dynamodb?.NewImage ?? null;
+  }
+}
+
 /**
  * Generic function to get the value of a specified field from a DynamoDB record.
  * @param record - The DynamoDB record.
@@ -204,12 +227,5 @@ export function getFieldId(
   record: DynamoDBRecord,
   fieldName: string
 ): string | null {
-  if (record.eventName === 'INSERT') {
-    return record.dynamodb?.NewImage?.[fieldName]?.S ?? null;
-  } else if (record.eventName === 'REMOVE') {
-    return record.dynamodb?.OldImage?.[fieldName]?.S ?? null;
-  } else if (record.eventName === 'MODIFY') {
-    return record.dynamodb?.NewImage?.[fieldName]?.S ?? null;
-  }
-  return null;
+  return getDynamoDBEntry(record)?.[fieldName]?.S ?? null;
 }

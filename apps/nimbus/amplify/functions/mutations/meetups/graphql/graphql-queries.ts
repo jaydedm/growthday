@@ -12,7 +12,9 @@ const meetupSelectionSet = [
   'startTime',
   'duration',
   'roomUrl',
-  'owner'
+  'owner',
+  'version',
+  'rsvpCount'
 ] as const;
 
 type MeetupSelectedSet = SelectionSet<

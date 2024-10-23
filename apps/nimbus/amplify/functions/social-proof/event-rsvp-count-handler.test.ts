@@ -5,6 +5,8 @@ import {
   getSocialProofQuery,
   updateSocialProofMutation
 } from './graphql';
+import { getMeetupQuery } from '../mutations/meetups/graphql/graphql-queries';
+import { updateMeetupMutation } from '../mutations/meetups/graphql/graphql-mutations';
 
 // Mocking the AppSync client to simulate GraphQL responses.
 jest.mock('../utils/appsync-client', () => {
@@ -213,7 +215,7 @@ describe('Social Proof Event RSVP Count Handler', () => {
     expect(response).toEqual({ batchItemFailures: [] });
   });
 
-  it('should handle errors gracefully', async () => {
+  it('should handle event rsvp errors gracefully', async () => {
     // Mock event simulating an "INSERT" operation in DynamoDB
     const event: DynamoDBStreamEvent = {
       Records: [
@@ -241,6 +243,157 @@ describe('Social Proof Event RSVP Count Handler', () => {
     expect(mockGraphql).toHaveBeenCalledWith({
       query: getSocialProofQuery,
       variables: { parentId: 'entity-id-3' }
+    });
+
+    // Verify that the handler returns a batchItemFailures array containing the sequence number
+    expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: '3' }] });
+  });
+
+  it('should increment existing meetup rsvp count', async () => {
+    const event: DynamoDBStreamEvent = {
+      Records: [
+        {
+          eventID: '7',
+          eventName: 'INSERT',
+          dynamodb: {
+            NewImage: {
+              parentId: { S: 'meetup-id-2' },
+              parentType: { S: 'MEETUP' }
+            },
+            SequenceNumber: '7'
+          }
+        }
+      ]
+    };
+
+    mockGraphql.mockImplementation((input) => {
+      if (input.query === getMeetupQuery) {
+        return {
+          data: {
+            getMeetup: {
+              slugId: 'meetup-id-2',
+              version: 1,
+              rsvpCount: 0
+            }
+          }
+        };
+      }
+      return { data: {} };
+    });
+
+    const response = await handler(event, {} as Context, jest.fn());
+
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: getMeetupQuery,
+      variables: { slugId: 'meetup-id-2' }
+    });
+
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: updateMeetupMutation,
+      variables: {
+        condition: {
+          version: {
+            eq: 1
+          }
+        },
+        input: {
+          slugId: 'meetup-id-2',
+          rsvpCount: 1,
+          version: 2
+        }
+      }
+    });
+
+    expect(response).toEqual({ batchItemFailures: [] });
+  });
+
+  it('should decrememnt existing meetup rsvp count', async () => {
+    const event: DynamoDBStreamEvent = {
+      Records: [
+        {
+          eventID: '7',
+          eventName: 'REMOVE',
+          dynamodb: {
+            OldImage: {
+              parentId: { S: 'meetup-id-3' },
+              parentType: { S: 'MEETUP' }
+            },
+            SequenceNumber: '7'
+          }
+        }
+      ]
+    };
+
+    mockGraphql.mockImplementation((input) => {
+      if (input.query === getMeetupQuery) {
+        return {
+          data: {
+            getMeetup: {
+              slugId: 'meetup-id-3',
+              version: 2,
+              rsvpCount: 1
+            }
+          }
+        };
+      }
+      return { data: {} };
+    });
+
+    const response = await handler(event, {} as Context, jest.fn());
+
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: getMeetupQuery,
+      variables: { slugId: 'meetup-id-3' }
+    });
+
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: updateMeetupMutation,
+      variables: {
+        condition: {
+          version: {
+            eq: 2
+          }
+        },
+        input: {
+          slugId: 'meetup-id-3',
+          rsvpCount: 0,
+          version: 3
+        }
+      }
+    });
+
+    expect(response).toEqual({ batchItemFailures: [] });
+  });
+
+  it('should handle meetup rsvp errors gracefully', async () => {
+    // Mock event simulating an "INSERT" operation in DynamoDB
+    const event: DynamoDBStreamEvent = {
+      Records: [
+        {
+          eventID: '3',
+          eventName: 'INSERT',
+          dynamodb: {
+            NewImage: {
+              parentId: { S: 'entity-id-3' },
+              parentType: { S: 'MEETUP' }
+            },
+            SequenceNumber: '3'
+          }
+        }
+      ]
+    };
+
+    // Mock the graphql method to throw an error
+    mockGraphql.mockImplementation(() => {
+      throw new Error('GraphQL error');
+    });
+
+    // Invoke the handler function with the mocked event
+    const response = await handler(event, {} as Context, jest.fn());
+
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: getMeetupQuery,
+      variables: { slugId: 'entity-id-3' }
     });
 
     // Verify that the handler returns a batchItemFailures array containing the sequence number

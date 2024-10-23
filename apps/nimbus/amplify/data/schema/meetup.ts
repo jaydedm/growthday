@@ -28,7 +28,9 @@ export const meetupSchema = {
       startTime: a.datetime().required(),
       duration: a.float().required(),
       author: a.belongsTo('UserProfile', 'owner'),
-      socialProof: a.hasOne('SocialProof', 'meetupId')
+      rsvpCount: a.integer().default(0),
+      rsvps: a.hasMany('EventRsvp', 'meetupId'),
+      version: a.integer().default(1)
     })
     .identifier(['slugId'])
     .authorization((allow) => [
@@ -83,5 +85,4 @@ export const meetupSchema = {
     .returns(a.ref('JoinMeetupResponse'))
     .handler(a.handler.function(joinMeetupHandler))
     .authorization((allow) => allow.authenticated())
-
 };
