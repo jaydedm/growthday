@@ -8,6 +8,7 @@ import { configureAmplifyServer } from '@/libs/amplify/server';
 import { setupDayjsLocale } from '@/libs/dayjs';
 import { FirstPromoterScript } from '@/libs/firstpromoter';
 import { RudderStackScript } from '@/libs/rudderstack';
+import { BranchIOScript } from '@/libs/branch.io';
 import { LayoutProps } from '@/types';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
@@ -82,6 +83,7 @@ export default async function RootLayout({
       <head>
         <Script id="rudderstack-setup">{RudderStackScript}</Script>
         <Script id="firstpromoter-setup">{FirstPromoterScript}</Script>
+        <Script id="branch.io-setup">{BranchIOScript}</Script>
       </head>
       <body className={inter.className}>
         <AppLoadingBar />

@@ -155,6 +155,7 @@
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/autosuggest-highlight": "^3.2.3",
+    "@types/branch-sdk": "^2.53.7",
     "@types/chance": "^1.1.6",
     "@types/dottie": "^2.0.7",
     "@types/html-to-text": "^9.0.4",

@@ -98,6 +98,9 @@ NEXT_PUBLIC_BRAZE_SDK_ENDPOINT=
 
 # Stripe publishable key for payments, credit card collection etc.
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+
+# Branch key for setting up deep linking, event tracking, user attribution and analytics.
+NEXT_PUBLIC_BRANCH_KEY=
 ```
 
 ## 🔧 Available Commands

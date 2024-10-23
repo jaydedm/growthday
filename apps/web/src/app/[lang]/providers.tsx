@@ -42,6 +42,10 @@ const InitializeBraze = dynamic(
   () => import('@/libs/braze').then((mod) => mod.InitializeBraze),
   { ssr: false }
 );
+const InitializeBranchIO = dynamic(
+  () => import('@/libs/branch.io').then((mod) => mod.InitializeBranchIO),
+  { ssr: false }
+);
 
 configureAmplifyClient();
 
@@ -87,6 +91,7 @@ export function Providers({
       <InitColorSchemeScript defaultMode={colorMode} />
       <InitializeDataDog />
       <InitializeRudderstack />
+      <InitializeBranchIO />
       <InitializeDayjs lang={lang} />
       <DayjsUpdater />
       <I18nProvider {...i18nSetupData}>
