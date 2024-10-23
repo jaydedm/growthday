@@ -1,12 +1,11 @@
-import { EntityItem } from '@/api/entities/types';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getEventRsvpQueryKey } from './query-options';
 import {
-  CreateEventRSVPInput,
-  EventRSVP,
-  EventRSVPParentType
+  CreateEventRsvpInput,
+  EventRsvp as EventRSVP,
+  EventRsvpParentType  
 } from '@/__generated__/API';
 import { v4 } from 'uuid';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
@@ -23,7 +22,7 @@ import { produce } from 'immer';
 // For meetups, social proof is fetched as a part of the model
 // For entities, due to no relationships, the social proof is fetched separately
 export type CreateRSVPInput = Pick<
-  CreateEventRSVPInput,
+  CreateEventRsvpInput,
   'parentId' | 'parentType'
 >;
 
@@ -39,7 +38,7 @@ export function useCreateRsvp() {
         return null;
       }
 
-      const response = await graphqlClient.models.EventRSVP.create({
+      const response = await graphqlClient.models.EventRsvp.create({
         parentId,
         socialProofId: parentId,
         parentType,
@@ -61,7 +60,7 @@ export function useCreateRsvp() {
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
       const meetupQueryKey = getMeetupQueryKey(parentId);
-      const isMeetup = parentType === EventRSVPParentType.MEETUP;
+      const isMeetup = parentType === EventRsvpParentType.MEETUP;
 
       await Promise.allSettled([
         queryClient.cancelQueries({ queryKey: rsvpQueryKey }),
@@ -114,7 +113,7 @@ export function useCreateRsvp() {
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
       const meetupQueryKey = getMeetupQueryKey(parentId);
-      const isMeetup = parentType === EventRSVPParentType.MEETUP;
+      const isMeetup = parentType === EventRsvpParentType.MEETUP;
 
       if (context?.previousRsvp) {
         queryClient.setQueryData<EventRSVP | undefined>(

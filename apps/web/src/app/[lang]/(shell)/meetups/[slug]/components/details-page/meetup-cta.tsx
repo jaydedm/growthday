@@ -20,7 +20,7 @@ import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/us
 import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { useGetMeetup } from '../../../api/get/get-client';
 import { useDeleteRsvp } from '@/api/events/rsvp/delete';
-import { EventRSVPParentType } from '@/__generated__/API';
+import { EventRsvpParentType } from '@/__generated__/API';
 
 type CancelRsvpButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'>;
 
@@ -58,7 +58,7 @@ function RsvpButton({ meetup }: RsvpButtonProps) {
 
   const handleClick = useStableCallback(() => {
     rsvp(
-      { parentId: meetup.slugId, parentType: EventRSVPParentType.MEETUP },
+      { parentId: meetup.slugId, parentType: EventRsvpParentType.MEETUP },
       {
         onError() {
           snackbarStore.set.create(

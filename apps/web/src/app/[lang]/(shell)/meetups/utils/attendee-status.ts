@@ -1,5 +1,4 @@
-import { EventRSVP, UserProfile } from '@/__generated__/API';
-import { EntityItem } from '@/api/entities/types';
+import { EventRsvp as EventRSVP, UserProfile } from '@/__generated__/API';
 import { MeetupSelectedSet } from '../api/get/query-options';
 
 export function isHost(

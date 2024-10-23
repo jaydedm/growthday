@@ -1,4 +1,4 @@
-import { EventRSVP } from '@/__generated__/API';
+import { EventRsvp as EventRSVP } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 
 export const getEventRsvpQueryKey = (
@@ -18,7 +18,7 @@ export function getEventRsvpQuery(
       if (!parentId || !owner) {
         return null;
       }
-      const response = await graphql.models.EventRSVP.get({
+      const response = await graphql.models.EventRsvp.get({
         owner: owner || '',
         parentId: parentId || ''
       });

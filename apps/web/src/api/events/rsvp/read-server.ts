@@ -2,11 +2,10 @@
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { getEventRsvpQuery } from './query-options';
-import { EntityItem } from '@/api/entities/types';
 import { authStore } from '@/stores/auth-store';
 import { V6Client } from '@aws-amplify/api-graphql';
 import type { Schema } from '@/schema';
-import { EventRSVP } from '@/__generated__/API';
+import { EventRsvp as EventRSVP } from '@/__generated__/API';
 
 /**
  * Streams event RSVP data for a given event slug ID.
