@@ -1,14 +1,16 @@
-import {
-  EventBridgeClient,
-  DescribeRuleCommand,
-  PutRuleCommand
-} from '@aws-sdk/client-eventbridge';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
+import {
+  DescribeRuleCommand,
+  EventBridgeClient,
+  PutRuleCommand
+} from '@aws-sdk/client-eventbridge';
 
 const eventBridgeClient = new EventBridgeClient({
   region: process.env.AWS_REGION
 });
+
+const SCHEDULE_EXPRESSION = 'rate(1 minute)';
 
 /**
  * Fetches the scheduler name from SSM Parameter Store.
@@ -59,7 +61,7 @@ export async function ensureSchedulerIsEnabled(
       const putRuleCommand = new PutRuleCommand({
         Name: schedulerName,
         State: 'ENABLED',
-        ScheduleExpression: 'rate(1 minute)'
+        ScheduleExpression: SCHEDULE_EXPRESSION
       });
       await eventBridgeClient.send(putRuleCommand);
       logger.info(`Scheduler ${schedulerName} has been enabled.`);
@@ -102,10 +104,11 @@ export async function disableScheduler(
 
     if (ruleDetails.State === 'ENABLED') {
       logger.info(`Scheduler ${schedulerName} is enabled. Disabling it now...`);
+
       const disableRuleCommand = new PutRuleCommand({
         Name: schedulerName,
         State: 'DISABLED',
-        ScheduleExpression: 'rate(1 minute)'
+        ScheduleExpression: SCHEDULE_EXPRESSION
       });
       await eventBridgeClient.send(disableRuleCommand);
       logger.info(`Scheduler ${schedulerName} has been disabled.`);

@@ -8,6 +8,7 @@ import {
   onMeetupEndHandler,
   startMeetupHandler
 } from '../functions/mutations/meetups/resource';
+import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heartbeat.ts/resource';
 import {
   getCommunityFeedHandler,
   hasNewFeedItems
@@ -76,7 +77,8 @@ const schema = a
     allow.resource(joinMeetupHandler),
     allow.resource(onMeetupEndHandler),
     allow.resource(getCommunityFeedHandler),
-    allow.resource(hasNewFeedItems)
+    allow.resource(hasNewFeedItems),
+    allow.resource(sendViewHeartbeatHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;
