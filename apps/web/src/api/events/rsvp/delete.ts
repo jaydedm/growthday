@@ -77,14 +77,7 @@ export function useDeleteRsvp() {
               return old;
             }
 
-            if (!old.socialProof) {
-              old.socialProof = { rsvpCount: 0 };
-            } else {
-              old.socialProof.rsvpCount = Math.max(
-                (old.socialProof.rsvpCount ?? 0) - 1,
-                0
-              );
-            }
+            old.rsvpCount = (old.rsvpCount ?? 0) - 1;
           })
         );
       } else {

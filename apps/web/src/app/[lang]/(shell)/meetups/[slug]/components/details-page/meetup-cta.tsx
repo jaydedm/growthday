@@ -1,5 +1,4 @@
 'use client';
-import { EntityItem } from '@/api/entities/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { hasMeetupEnded, isMeetupLive } from '../../../utils/meetup-state';
 import { Trans } from '@lingui/macro';
@@ -24,7 +23,7 @@ import { EventRsvpParentType } from '@/__generated__/API';
 
 type CancelRsvpButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'>;
 
-function CancelRsvpButton({ meetup }: RsvpButtonProps) {
+function CancelRsvpButton({ meetup }: CancelRsvpButtonProps) {
   const { mutate: deleteRsvp, isPending } = useDeleteRsvp();
   const lingui = useLingui();
 
@@ -58,7 +57,11 @@ function RsvpButton({ meetup }: RsvpButtonProps) {
 
   const handleClick = useStableCallback(() => {
     rsvp(
-      { parentId: meetup.slugId, parentType: EventRsvpParentType.MEETUP },
+      {
+        parentId: meetup.slugId,
+        parentType: EventRsvpParentType.MEETUP,
+        eventStartTime: meetup.startTime
+      },
       {
         onError() {
           snackbarStore.set.create(

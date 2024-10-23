@@ -10,10 +10,10 @@ export const meetupsSelectionSet = [
   'startTime',
   'liveState',
   'roomUrl',
+  'rsvpCount',
   'author.displayName',
   'author.publicProfileId',
   'author.profileImage.*',
-  'socialProof.rsvpCount',
   'thumbnail.*'
 ] as const;
 

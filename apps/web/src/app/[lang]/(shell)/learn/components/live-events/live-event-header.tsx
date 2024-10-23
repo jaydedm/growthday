@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useCallback, useState } from 'react';
 import dayjs from 'dayjs';
@@ -38,7 +38,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
 
   const handleOnDialogClose = useCallback(() => {
     setRSVPDialogOpen(false);
-  }, [rsvpDialogOpen, setRSVPDialogOpen])
+  }, [rsvpDialogOpen, setRSVPDialogOpen]);
 
   const handleRSVPClick = async () => {
     analytics.track('Click', {
@@ -52,7 +52,8 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
     if (!eventRSVP) {
       // create RSVP
       const createInput: CreateRSVPInput = {
-        parentId: entity.slugId
+        parentId: entity.slugId,
+        eventStartTime: entity.startTime ?? ''
       };
       try {
         await createRSVP(createInput);
@@ -89,12 +90,11 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         );
       }
     }
-  }
+  };
 
   return (
     <>
       <Box id="live-event-header">
-
         <Box
           id="live-event-header-title-row"
           display="flex"
@@ -121,7 +121,6 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         {liveEvent?.liveState === EntityLiveState.UPCOMING && (
           <LiveEventDatetime entity={entity} />
         )}
-
       </Box>
       <RSVPDialog
         open={rsvpDialogOpen}
@@ -129,5 +128,5 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         entity={entity}
       />
     </>
-  )
+  );
 }

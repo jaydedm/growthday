@@ -11,7 +11,7 @@ export type RsvpCountProps = {
 export function RsvpCount({ meetupSlug }: RsvpCountProps) {
   const { data: meetup } = useGetMeetup(meetupSlug);
   // Min 1 RSVP for the host
-  const rsvpCount = meetup?.socialProof?.rsvpCount || 0;
+  const rsvpCount = meetup?.rsvpCount || 0;
 
   return (
     <Typography color="text.secondary" variant="body2">

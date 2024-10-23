@@ -1,12 +1,8 @@
+import { EntityItem } from '@/api/entities/types';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getEventRsvpQueryKey } from './query-options';
-import {
-  CreateEventRsvpInput,
-  EventRsvp as EventRSVP,
-  EventRsvpParentType  
-} from '@/__generated__/API';
 import { v4 } from 'uuid';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import {
@@ -18,12 +14,14 @@ import {
   MeetupSelectedSet
 } from '@/app/[lang]/(shell)/meetups/api/get/query-options';
 import { produce } from 'immer';
+import dayjs from 'dayjs';
+import { CreateEventRsvpInput, EventRsvp, EventRsvpParentType } from '@/__generated__/API';
 
 // For meetups, social proof is fetched as a part of the model
 // For entities, due to no relationships, the social proof is fetched separately
 export type CreateRSVPInput = Pick<
   CreateEventRsvpInput,
-  'parentId' | 'parentType'
+  'parentId' | 'parentType' | 'eventStartTime'
 >;
 
 export function useCreateRsvp() {
@@ -33,24 +31,31 @@ export function useCreateRsvp() {
   const updateSocialProof = useUpdateSocialProofInStore();
 
   return useMutation({
-    async mutationFn({ parentId, parentType }: CreateRSVPInput) {
+    async mutationFn({
+      parentId,
+      parentType,
+      eventStartTime
+    }: CreateRSVPInput) {
       if (!owner) {
         return null;
       }
 
       const response = await graphqlClient.models.EventRsvp.create({
         parentId,
-        socialProofId: parentId,
+        socialProofId: parentType !== EventRsvpParentType.MEETUP ? parentId : '',
         parentType,
         owner,
-        userProfileId: owner
+        userProfileId: owner,
+        eventStartTime,
+        createdAt: dayjs.tz().toISOString(),
+        meetupId: parentType === EventRsvpParentType.MEETUP ? parentId : null
       });
 
       if (response.errors?.length) {
         throw response.errors;
       }
 
-      return response.data as unknown as EventRSVP;
+      return response.data as unknown as EventRsvp;
     },
     async onMutate({ parentId, parentType }) {
       if (!owner) {
@@ -68,7 +73,7 @@ export function useCreateRsvp() {
           queryKey: isMeetup ? meetupQueryKey : socialProofQueryKey
         })
       ]);
-      const previousRsvp = queryClient.getQueryData<EventRSVP | undefined>(
+      const previousRsvp = queryClient.getQueryData<EventRsvp | undefined>(
         rsvpQueryKey
       );
       const previousSocialProof = queryClient.getQueryData<
@@ -78,13 +83,13 @@ export function useCreateRsvp() {
         MeetupSelectedSet | undefined
       >(meetupQueryKey);
 
-      queryClient.setQueryData<EventRSVP | undefined>(rsvpQueryKey, {
+      queryClient.setQueryData<EventRsvp | undefined>(rsvpQueryKey, {
         parentId,
         socialProofId: parentId,
         owner,
         userProfileId: owner,
         id: v4()
-      } as unknown as EventRSVP);
+      } as unknown as EventRsvp);
 
       if (isMeetup) {
         queryClient.setQueryData<MeetupSelectedSet | undefined>(
@@ -94,11 +99,7 @@ export function useCreateRsvp() {
               return old;
             }
 
-            if (!old.socialProof) {
-              old.socialProof = { rsvpCount: 1 };
-            } else {
-              old.socialProof.rsvpCount = (old.socialProof.rsvpCount ?? 0) + 1;
-            }
+            old.rsvpCount = (old.rsvpCount ?? 0) + 1;
           })
         );
       } else {
@@ -116,7 +117,7 @@ export function useCreateRsvp() {
       const isMeetup = parentType === EventRsvpParentType.MEETUP;
 
       if (context?.previousRsvp) {
-        queryClient.setQueryData<EventRSVP | undefined>(
+        queryClient.setQueryData<EventRsvp | undefined>(
           rsvpQueryKey,
           context.previousRsvp
         );
@@ -141,7 +142,7 @@ export function useCreateRsvp() {
       if (!data) {
         return;
       }
-      queryClient.setQueryData<EventRSVP | undefined>(
+      queryClient.setQueryData<EventRsvp | undefined>(
         getEventRsvpQueryKey(parentId, owner),
         data
       );
