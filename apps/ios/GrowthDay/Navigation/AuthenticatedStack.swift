@@ -14,7 +14,9 @@ struct AuthenticatedStack: View {
     @State var subscriptionPlan = SubscriptionPlan()
     @State var publicProfileId: String = ""
     @Environment(AlertPopupModel.self) private var alertPopup
+    @Environment(\.modelContext) private var modelContext
     @State var navigationPath = NavigationPath()
+    @State var growthLoop: GrowthLoop = GrowthLoop()
 
 
     var body: some View {
@@ -55,7 +57,8 @@ struct AuthenticatedStack: View {
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
                         }.tag(4)
                 }
-                .toolbarBackground(.neutral50, for: .tabBar)
+                .modelContainer(for: [DashboardCardItemModel.self, UnsavedJournal.self, DashboardProgressItemModel.self])
+                .toolbarBackground(.white, for: .tabBar)
                 .toolbarBackground(.visible, for: .tabBar)
             }
             .accentColor(.accent)
@@ -64,6 +67,7 @@ struct AuthenticatedStack: View {
         .environment(growthCoinSnackbar)
         .environment(userProfileViewModel)
         .environment(subscriptionPlan)
+        .environment(growthLoop)
         .task {
             await subscriptionPlan.get()
             await subscriptionPlan.listen()

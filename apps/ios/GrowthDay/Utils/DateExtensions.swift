@@ -36,6 +36,12 @@ extension Temporal.Date {
         formatter.dateFormat = "MMM yyyy"
         return formatter.string(from: self.foundationDate)
     }
+    
+    var formattedAsYYYYMMDD: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: self.foundationDate)
+    }
 
     private var foundationDate: Date {
         let isoDateFormatter = ISO8601DateFormatter()

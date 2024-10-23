@@ -9,10 +9,9 @@ struct DashboardCardView<Content: View>: View {
             content()
                 .padding(12)
         }
-        .frame(minHeight: 104)
         .background(
             LinearGradient(
-                gradient: Gradient(colors: [.neutral200, .neutral100]),
+                gradient: Gradient(colors: [.dashboardCardDark, .dashboardCardLight]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )

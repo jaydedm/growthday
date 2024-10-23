@@ -4,6 +4,8 @@ import AVFoundation
 
 struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(\.modelContext) private var modelContext
     @State var dailyFire: DailyFire
     @State private var hasLikedDailyFire = false
     @State private var socialProofModel = SocialProofModel()
@@ -101,6 +103,13 @@ struct DailyFirePlayer: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .clipped()
+        .onChange(of: player.currentPosition) {
+            let shouldComplete = player.currentPosition.rounded(.down).truncatingRemainder(dividingBy: 120) == 0
+            
+            if shouldComplete {
+                growthLoop.complete(.dailyFire, context: modelContext)
+            }
+        }
         .onDisappear {
             if player.currentItem?.entityType == .dailyfire && player.isPlaying && player.mode == .hidden {
                 player.mode =  .minimized

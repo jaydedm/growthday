@@ -43,7 +43,7 @@ struct FeaturedVideoCard: View {
                         case .empty:
                             ProgressView()
                         case .failure(_):
-                            Image(systemName: "photo") // Placeholder for failed loads
+                            Image(systemName: "photo")
                         @unknown default:
                             EmptyView()
                         }
@@ -56,6 +56,17 @@ struct FeaturedVideoCard: View {
                         .foregroundStyle(.white)
                 }
             }
+            .padding(.top)
+            .padding(.horizontal)
+            .background(
+                LinearGradient(
+                    gradient: Gradient(colors: [.dashboardCardDark, .dashboardCardLight]),
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .cornerRadius(12)
+            .padding(.bottom, 20)
             .onAppear {
                 Analytics.track(
                     event: ElementVisible(

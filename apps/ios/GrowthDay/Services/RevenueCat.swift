@@ -20,7 +20,7 @@ class RevenueCatService {
     static func configure() {
         let APIKey = StatsigService.store(for: .revenueCatApiKey)
         
-        Purchases.logLevel = .debug
+        Purchases.logLevel = .error
         Purchases.configure(withAPIKey: APIKey)
     }
     

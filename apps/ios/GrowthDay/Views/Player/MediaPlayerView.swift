@@ -105,11 +105,11 @@ struct MediaPlayerView: View {
                     player.mode = .portraitFocused
                 }
             }
-            .onChange(of: player.mode) { _ in
+            .onChange(of: player.mode) {
                 viewState.safeAreaDimensions = geometry.size
                 viewState.updateMode(playerMode: player.mode, currentItem: player.currentItem)
             }
-            .onChange(of: player.currentItem?.mediaType) { _ in
+            .onChange(of: player.currentItem?.mediaType) {
                 if player.currentItem?.mediaType == .text {
                     viewState.activeTab = .outline
                 }

@@ -6,6 +6,5 @@ struct JournalStack: View {
         NavigationStack {
             JournalScreen()
         }
-        .modelContainer(for: [UnsavedJournal.self])
     }
 }

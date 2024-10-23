@@ -1,7 +1,9 @@
 import Foundation
 import Amplify
+import SwiftData
 
-@Observable class DashboardScreenModel {
+@Observable
+class DashboardScreenModel {
     var dailyFire: DailyFire?
     var featuredVideo: FeaturedVideo?
     

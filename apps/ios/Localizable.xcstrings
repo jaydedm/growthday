@@ -3467,6 +3467,9 @@
         }
       }
     },
+    "Create your checklist for today" : {
+
+    },
     "Current Password" : {
       "localizations" : {
         "de" : {
@@ -4905,6 +4908,9 @@
         }
       }
     },
+    "Evening Reflection" : {
+
+    },
     "Expired" : {
 
     },
@@ -4954,6 +4960,9 @@
           }
         }
       }
+    },
+    "Fill out today's prompt" : {
+
     },
     "Fill this space with your private observations." : {
       "localizations" : {
@@ -8406,6 +8415,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10617,6 +10627,9 @@
         }
       }
     },
+    "Today's Mindset" : {
+
+    },
     "Track the number of people who signed up for GrowthDay with your link and get paid!" : {
       "localizations" : {
         "de" : {
@@ -11141,6 +11154,7 @@
 
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

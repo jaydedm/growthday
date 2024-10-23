@@ -23,7 +23,6 @@ struct LearnStack: View {
                     }
                 }
         }
-        .modelContainer(for: [UnsavedJournal.self])
     }
 }
 

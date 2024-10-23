@@ -1,48 +1,61 @@
 import SwiftUI
+import SwiftData
+import Amplify
 
 struct DashboardScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(\.modelContext) private var modelContext
+    @Query private var dashboardCards: [DashboardCardItemModel]
+    @Query private var dashboardProgressItems: [DashboardProgressItemModel]
     @State var dashboardScreenModel = DashboardScreenModel()
     @State private var isShowingSearch = false
     @State private var isShowingBrendonAI = false
-    @State private var backgroundOpacity: Double = 0
+    @State private var backgroundOpacity: Double = 1
+    
+    let columns = [
+        GridItem(.fixed(20), spacing: 16),
+        GridItem(.flexible())
+    ]
     
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
+                Spacer(minLength: proxy.safeAreaInsets.top + 24)
+                
                 ScrollViewReader { _ in
-                    Spacer(minLength: proxy.safeAreaInsets.top + 24)
-                    
-                    if let dailyFire = dashboardScreenModel.dailyFire {
-                        DailyFirePlayer(dailyFire: dailyFire)
+                    LazyVGrid(columns: columns) {
+                       
+                        /// Daily Fire
+                        if let dailyFire = dashboardScreenModel.dailyFire {
+                            StreakIndicator(dots: 21, status: growthLoop.dailyFireStatus)
+                            DailyFirePlayer(dailyFire: dailyFire)
+                                .padding(.bottom, 20)
+                        }
                         
-                        Spacer(minLength: 24)
-                    }
-                    
-                    if let featuredVideo = dashboardScreenModel.featuredVideo {
-                        DashboardCardView {
+                        /// Journal Prompt
+                        StreakIndicator(dots: 13, status: .onDeck)
+                        MindsetJournalCard()
+                        
+                        /// Checklist
+                        StreakIndicator(dots: 12)
+                        ChecklistCard()
+                        
+                        /// Featured Vid
+                        if let featuredVideo = dashboardScreenModel.featuredVideo {
+                            StreakIndicator(dots: 13)
                             FeaturedVideoCard(featuredVideo: featuredVideo)
                         }
                         
-                        Spacer(minLength: 24)
+                        /// Evening Reflection
+                        StreakIndicator(dots: 10)
+                        EveningReflectionCard()
                     }
+                    .padding(.horizontal, 16)
+                    .frame(width: UIScreen.main.bounds.width)
                     
-                    
-                    NavigationLink(value: HomeStackNavigationPath.lifeScores) {
-                        DashboardCardView {
-                            HStack {
-                                VStack {
-                                    Text("Score your day & capture gratitude")
-                                        .frame(maxWidth: 150)
-                                        .typography(.heading5)
-                                        .foregroundStyle(.textPrimary)
-                                    Spacer()
-                                }
-                                Spacer()
-                            }
-                        }
-                    }
+                    Spacer(minLength: 32)
                 }
                 .onScrolled(coordinateSpace: "dashboardList") {
                     backgroundOpacity = AnimationUtils.linearInterpolation(input: $0, inputRange: (0, 150), outputRange: (1, 0))
@@ -55,14 +68,26 @@ struct DashboardScreen: View {
             }
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)
-            .padding(.horizontal, 20)
+            .onChange(of: dashboardProgressItems) {
+                growthLoop.dashboardProgressItems = dashboardProgressItems
+                growthLoop.checkDailyFireStatus()
+            }
+            .onChange(of: dashboardCards) {
+                growthLoop.dashboardCards = dashboardCards
+            }
             .toolbar {
                 Toolbars.dashboardToolbar(
                     fullName: userProfileViewModel.userProfile?.displayName,
                     isShowingBrendonAI: $isShowingBrendonAI
                 )
             }
-            .toolbarBackground(.white)
+            .toolbarBackground(.neutral50)
+            .onAppear {
+                Task {
+                    await growthLoop.syncDashboardCards(context: modelContext)
+                    await growthLoop.syncDashboardProgress(context: modelContext)
+                }
+            }
         }
     }
 }

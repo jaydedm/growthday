@@ -8,9 +8,34 @@ struct DashboardBackgroundImage: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(width: UIScreen.main.bounds.width)
                 .opacity(0.8)
+                .overlay(
+                    LinearGradient(
+                        gradient: Gradient(stops: [
+                            .init(color: Color.black.opacity(1), location: 0.0),
+                            .init(color: Color.black.opacity(1), location: 0.85),
+                            .init(color: Color.black.opacity(0), location: 1.0)
+                        ]),
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 32)
+                    .offset(y: 32)
+                    ,alignment: .bottom
+                )
+                .mask(
+                    LinearGradient(
+                        gradient: Gradient(stops: [
+                            .init(color: Color.black.opacity(1), location: 0.0),
+                            .init(color: Color.black.opacity(1), location: 0.85),
+                            .init(color: Color.black.opacity(0), location: 1.0)
+                        ]),
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
             
             Spacer()
         }
-        .background(.neutral100)
+        .background(.appBackground)
     }
 }
