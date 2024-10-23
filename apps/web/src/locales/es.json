@@ -667,6 +667,7 @@
     "continueLearningTitle": "Continúe aprendiendo",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
+    "events": "Eventos",
     "eventsTitle": "Próximo evento",
     "join-event": "Unirse al evento",
     "latestClasses": "Últimas clases",
@@ -1213,6 +1214,9 @@
     "login": "Iniciar sesión",
     "loginToListen": "Inicia sesión para escuchar",
     "loginToWatch": "Inicia sesión para ver"
+  },
+  "rsvp-dialog": {
+    "title": "¡Estás asistiendo a <0>{0}</0>!"
   },
   "search": {
     "inputPlaceholder": "Buscar temas para profesores",

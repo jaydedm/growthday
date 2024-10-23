@@ -667,6 +667,7 @@
     "continueLearningTitle": "Poursuivre l'apprentissage",
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
+    "events": "Évènements",
     "eventsTitle": "Événement à venir",
     "join-event": "Participer à l'événement",
     "latestClasses": "Les derniers cours",
@@ -1213,6 +1214,9 @@
     "login": "Se connecter",
     "loginToListen": "Connectez-vous pour écouter",
     "loginToWatch": "Connectez-vous pour regarder"
+  },
+  "rsvp-dialog": {
+    "title": "Vous participez à <0>{0}</0>!"
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets pour les enseignants",

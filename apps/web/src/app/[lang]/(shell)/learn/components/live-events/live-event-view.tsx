@@ -1,3 +1,6 @@
+'use client'
+
+import { useState, useEffect } from 'react';
 import { AssetType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { getFileNameFromUrl } from '@/utils/get-file-name-from-url';
@@ -12,15 +15,19 @@ import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
 import Box from '@mui/material/Box';
 import { LiveEventHeader } from './live-event-header';
+import { RSVPDialog } from './rsvp-dialog';
+import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
+import { useCreateRsvp } from '@/api/events/rsvp/create';
+import { useDeleteRsvp } from '@/api/events/rsvp/delete';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
   entity: EntityItem;
 };
 
-export async function LiveEventView({ parentEntity, entity }: EntityViewProps) {
+export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
   const resources = findEntityAssets(entity, AssetType.PDF_URL);
-  
+
   return (
     <>
       <LiveEventHeader entity={entity} />

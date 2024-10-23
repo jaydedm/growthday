@@ -667,6 +667,7 @@
     "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
+    "events": "Events",
     "eventsTitle": "Upcoming Event",
     "join-event": "Join Event",
     "latestClasses": "Latest Classes",
@@ -1208,6 +1209,9 @@
     "login": "Login",
     "loginToListen": "Login to listen",
     "loginToWatch": "Login to watch"
+  },
+  "rsvp-dialog": {
+    "title": "You are attending <0>{0}</0>!"
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",

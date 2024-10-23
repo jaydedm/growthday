@@ -1,6 +1,6 @@
 import { getEntity } from '@/api/entities/get-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
-import { LiveEventView } from '../../components/entities/live-event-view';
+import { LiveEventView } from '../../components/live-events/live-event-view';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -8,7 +8,7 @@ import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { LiveEventSidebar } from '../../components/entities/live-event-sidebar';
+import { LiveEventSidebar } from '../../components/live-events/live-event-sidebar';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
