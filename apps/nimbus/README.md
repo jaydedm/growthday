@@ -1,5 +1,24 @@
 # Nimbus
 
+- ### [Overview](#overview-1)
+- ### [Getting Started](#getting-started-1)
+- ### [Setup Your Environment](#setup-your-environment-1)
+- ### [Deploy Sandbox](#deploy-sandbox-1)
+- ### [DataSync Development Mode](#datasync-development-mode-1)
+- ### [Amplify Data Modeling - Known Limitations](#amplify-data-modeling---known-limitations-1)
+- ### Learn More
+    - [AWS Amplify](#aws-amplify)
+    - [AWS AppSync](#aws-appsync)
+    - [AWS Cognito](#aws-cognito)
+    - [AWS CDK](#aws-cdk)
+    - [AWS Lambda](#aws-lambda)
+    - [AWS OpenSearch](#amazon-opensearch-service)
+    - [AWS DynamoDb](#dynamodb)
+    - [AWS GraphQL](#graphql)
+
+
+## Overview
+
 Nimbus is a backend application for GrowthDay. The primary integration point for the client with the backend is an [AppSync API](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html), which utilizes [GraphQL](https://graphql.org/) authored using [AWS Amplify](https://docs.amplify.aws/) for the vast majority of the APIs that are directly mapped to the [DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) tables associated with the data models. In addition to AppSync, Nimbus exposes our [Cognito User Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html) which are used throughout the application for authentication of the users.
 
 Additional services owned under the Nimbus stack are created using [AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/home.html):
@@ -126,6 +145,27 @@ You can simulate a webhook through postman. There are a collection of postman sc
 _Make sure to replace `API-GATEWAY-KEY` with your key and `API-GATEWAY-ENDPOINT-URL` with your url_
 
 or via the Postman Collection defined here: `/apps/nimbus/DataSync.postman_collection.json`
+
+## Amplify Data Modeling - Known Limitations
+
+### Using the Primary Identifier in a `belongsTo` Relationship.
+When the mobile clients generate models, if the primary identifier for `Model B` is used with `belongsTo()` to indicate that `Model A`, the mobile SDKs will not correctly generate the associations. The application will compile, but GraphQL queries will fail when trying to persist data to the backend.
+
+Here's an example of what **NOT** to do:
+```js
+ModelA: a
+  .model({
+    id: a.id(),
+    owner: a.string().required()
+    children: a.hasMany('ModelB', 'owner')
+  }),
+ModelB: a
+  .model({
+    owner: a.string().required()
+    parent: a.belongsTo('ModelA', 'owner'),
+  })
+  .identifier(['owner'])
+```
 
 ## Learn More
 

@@ -1,7 +1,7 @@
 # GrowthDay 3.0
 
 - ### [Initial Setup](#initial-setup-1)
-- ### [Nimbus (Amplify Backend) Guide]((./apps/nimbus/README.md))
+- ### [Nimbus (Amplify Backend) Guide](./apps/nimbus/README.md)
 - ### [Web Development Guide](./apps/web/README.md)
 - ### [iOS Development Guide](./apps/ios/README.md)
 - ### [Android Development Guide](./apps/android/README.md)
