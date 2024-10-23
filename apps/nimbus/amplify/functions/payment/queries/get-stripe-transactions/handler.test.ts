@@ -110,7 +110,7 @@ describe('ListStripeTransactions Handler', () => {
           id: 'inv_123',
           amount: 1000,
           currency: 'usd',
-          status: 'paid',
+          status: 'TxPaid',
           date: '2021-07-01T00:00:00.000Z',
           description: 'Invoice for June',
           lineItems: [
@@ -197,7 +197,7 @@ describe('ListStripeTransactions Handler', () => {
           id: 'inv_123',
           amount: 1000,
           currency: 'usd',
-          status: 'paid',
+          status: 'TxPaid',
           date: '2021-07-01T00:00:00.000Z',
           description: 'Invoice for June',
           lineItems: [
@@ -279,7 +279,7 @@ describe('ListStripeTransactions Handler', () => {
           id: 'inv_456',
           amount: 500,
           currency: 'eur',
-          status: 'paid',
+          status: 'TxPaid',
           date: '2021-07-02T00:00:00.000Z',
           description: 'No description',
           lineItems: [

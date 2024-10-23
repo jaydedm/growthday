@@ -7,6 +7,7 @@ import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
+import Stripe from 'stripe';
 
 const logger = new Logger({
   serviceName: 'GetStripeTransactionsHandler',
@@ -63,6 +64,26 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
       // Map Stripe invoices to StripeTransaction type
       const items: Schema['StripeTransaction']['type'][] = invoices.data.map(
         (invoice) => {
+
+          // Map Stripe.Invoice.Status to StripeTransactionStatus defined in schema, to avoid generating enum with 
+          // protected 'void' keyword in client code
+          const mapInvoiceStatus = (status: Stripe.Invoice.Status | null): Schema['StripeTransactionStatus']['type'] | null => {
+            switch (status) {
+              case 'draft':
+                return 'TxDraft'
+              case 'open':
+                return 'TxOpen'
+              case 'paid':
+                return 'TxPaid'
+              case 'uncollectible':
+                return 'TxUncollectible'
+              case 'void':
+                return 'TxVoid'
+              default:
+                return null
+            }
+          };
+        
           let lineItemDescription = invoice.lines.data
             .map((item) => (item.amount > 0 ? item.description : ''))
             .filter(Boolean)
@@ -77,7 +98,7 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
             amount: invoice.amount_paid,
             tax: invoice.tax ? invoice.tax : 0,
             currency: invoice.currency,
-            status: invoice.status,
+            status: mapInvoiceStatus(invoice.status),
             date: new Date(invoice.created * 1000).toISOString(),
             description:
               invoice.description || lineItemDescription || 'No description',

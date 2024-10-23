@@ -105,6 +105,14 @@ export const paymentSchema = {
     quantity: a.integer().required()
   }),
 
+  StripeTransactionStatus: a.enum([
+    'TxDraft', 
+    'TxOpen', 
+    'TxPaid', 
+    'TxUncollectible', 
+    'TxVoid'
+  ]),
+  
   /**
    * Represents the Stripe invoice object
    */
@@ -113,7 +121,7 @@ export const paymentSchema = {
     amount: a.integer().required(),
     tax: a.integer().required(),
     currency: a.string().required(),
-    status: a.enum(['draft', 'open', 'paid', 'uncollectible', 'void']),
+    status: a.ref('StripeTransactionStatus'),
     date: a.string().required(),
     description: a.string().required(),
     invoicePdfUrl: a.url(),
