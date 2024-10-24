@@ -21,8 +21,9 @@ jobs:
       app-url: https://web.elrond-dev.gday-stack.com
   web-deploy-prod:
     name: Deploy Web Prod
+    needs: [web-deploy-dev]
     concurrency:
-        group: dev-web-deploy
+        group: prod-web-deploy
         cancel-in-progress: false
     uses: ./.github/workflows/sst-deploy.yaml
     with:
