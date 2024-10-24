@@ -99,7 +99,7 @@ export default function LiveInlinePlayback({
   let showVideo = !!playbackUrl;
   const title = entity?.title || '';
   const isLive = entity?.liveState === 'LIVE';
-  const entityId = entity?.rootEntityId;
+  const entityId = entity?.id;
 
   const handleJoinEvent = () => {
     if (entityId) {
