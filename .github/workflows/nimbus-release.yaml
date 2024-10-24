@@ -1,37 +1,37 @@
-# # AWS_ACCOUNT_ID below is set via a variable in each
-# # environment configured in the repo
-# name: Nimbus Release Pipeline
-# on:
-#   push:
-#     branches:
-#       - main
-#     paths:
-#       - 'apps/nimbus/**'
-#       - '.github/workflows/nimbus-release.yaml'
-#       - '.github/workflows/amplify-gen2-deploy.yaml'
-# jobs:
-#   nimbus-deploy-dev:
-#     name: Dev Nimbus Deploy
-#     concurrency:
-#         group: dev-nimbus-deploy
-#         cancel-in-progress: false
-#     uses: ./.github/workflows/amplify-gen2-deploy.yaml
-#     with:
-#       project-path: apps/nimbus
-#       environment: dev
-#       amplify-app-name: 'nimbus'
-#       build-backend: 'true'
-#       webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
-#   nimbus-deploy-prod:
-#     name: Prod Nimbus Deploy
-#     needs: [nimbus-deploy-dev]
-#     concurrency:
-#         group: prod-nimbus-deploy
-#         cancel-in-progress: false
-#     uses: ./.github/workflows/amplify-gen2-deploy.yaml
-#     with:
-#       project-path: apps/nimbus
-#       environment: prod
-#       amplify-app-name: 'nimbus'
-#       build-backend: 'true'
-#       webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
+# AWS_ACCOUNT_ID below is set via a variable in each
+# environment configured in the repo
+name: Nimbus Release Pipeline
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/nimbus/**'
+      - '.github/workflows/nimbus-release.yaml'
+      - '.github/workflows/amplify-gen2-deploy.yaml'
+jobs:
+  nimbus-deploy-dev:
+    name: Dev Nimbus Deploy
+    concurrency:
+        group: dev-nimbus-deploy
+        cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/nimbus
+      environment: dev
+      amplify-app-name: 'nimbus'
+      build-backend: 'true'
+      webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
+  nimbus-deploy-prod:
+    name: Prod Nimbus Deploy
+    needs: [nimbus-deploy-dev]
+    concurrency:
+        group: prod-nimbus-deploy
+        cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/nimbus
+      environment: prod
+      amplify-app-name: 'nimbus'
+      build-backend: 'true'
+      webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
