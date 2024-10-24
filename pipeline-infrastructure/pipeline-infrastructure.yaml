@@ -2,6 +2,50 @@ AWSTemplateFormatVersion: 2010-09-09
 Description: >-
   This CloudFormation template deploys infrastructure needed by the GrowthDay 3.0 CI/CD pipelines
 Resources:
+  OpenNextDeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !ImportValue "GithubOIDCProviderArn"
+            Action:
+              - sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:sub:
+                  - "repo:GrowthDay/client:environment:dev"
+                  - "repo:GrowthDay/client:environment:prod"
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+      Path: /deployment-roles/
+      ManagedPolicyArns:
+        - "arn:aws:iam::aws:policy/AdministratorAccess-Amplify"
+      Policies:
+        - PolicyName: "OpenNextDeployPerms"
+          PolicyDocument:
+            Version: 2012-10-17
+            Statement:
+              # PassRole * even limited to a single service is still problematic
+              # but it's the best we can do given the abstraction of SST
+              - Effect: Deny
+                Action:
+                  - iam:PassRole
+                Resource: '*'
+                Condition:
+                  StringNotEquals:
+                    iam:PassedToService:
+                      - lambda.amazonaws.com
+                      - edgelambda.amazonaws.com
+              - Effect: Allow
+                Action:
+                  - s3:*
+                  - cloudfront:*
+                  - lambda:*
+                  - iam:*
+                  - sqs:*
+                Resource: '*'
   AmplifyPipelinePullRole:
     Type: AWS::IAM::Role
     Properties:
@@ -242,3 +286,11 @@ Outputs:
     Value: !GetAtt AmplifyServiceRole.Arn
     Export:
       Name: !Sub "${AWS::StackName}:AmplifyServiceRoleArn"
+  OpenNextDeployRoleArn:
+    Value: !GetAtt OpenNextDeployRole.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}:OpenNextDeployRoleArn"
+  OpenNextDeployRoleName:
+    Value: !Ref OpenNextDeployRole
+    Export:
+      Name: !Sub "${AWS::StackName}:OpenNextDeployRoleName"

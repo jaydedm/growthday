@@ -38,5 +38,5 @@
     ".next/types/**/*.ts",
     "tools/generate-lighthouse-report"
   ],
-  "exclude": ["node_modules", "amplify/**/*"]
+  "exclude": ["node_modules", "amplify/**/*","sst.config.ts"]
 }

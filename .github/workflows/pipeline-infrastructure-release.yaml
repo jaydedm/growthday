@@ -25,4 +25,5 @@ jobs:
       template-path: ./pipeline-infrastructure/pipeline-infrastructure.yaml
       stack-name: pipeline-infrastructure
       environment: ${{matrix.environment}}
+      billing: 'GrowthDay 3.0'
 # trigger build

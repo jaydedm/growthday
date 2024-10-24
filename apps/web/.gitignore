@@ -93,3 +93,9 @@ schema.graphql
 amplify_shim.graphql
 
 .lighthouseci
+
+# sst
+.sst
+
+# open-next
+.open-next
