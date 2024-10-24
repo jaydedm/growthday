@@ -13,6 +13,7 @@ class UserProfileViewModel {
     }
     
     // Fetch the current user's profile from the server
+    @MainActor
     func get(userId: String? = nil) async {
         let resolvedUserId: String?
         
@@ -23,8 +24,7 @@ class UserProfileViewModel {
         }
         guard let userId = resolvedUserId else { return }
         
-        let result: UserProfile? = await GrowthDayAPI.query(request: .getUserProfile(owner: userId)) ?? nil
-        DispatchQueue.main.async {
+        if let result = await GrowthDayAPI.query(request: .getUserProfile(owner: userId)) {
             self.userProfile = result
         }
     }

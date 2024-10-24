@@ -3,11 +3,10 @@ import AVFoundation
 import Amplify
 
 struct Course: Searchable, Playable {
-    var id: String { slugId }
     var visibility: EntityVisibility
     var order: Int
-    var rootSlugId: String?
-    var slugId: String
+    var rootEntityId: String?
+    var id: String
     var title: String
     var description: String?
     var entityType: EntityType
@@ -21,12 +20,12 @@ struct Course: Searchable, Playable {
     /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {
         self.visibility = entity.visibility
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.order = entity.order
         self.children = entity.children
@@ -36,12 +35,12 @@ struct Course: Searchable, Playable {
     /// Initializer for showing shallow representations of a course in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
         self.visibility = entity.visibility
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.order = entity.order
     }
@@ -55,13 +54,13 @@ struct Course: Searchable, Playable {
             var playbackPercentage: Double = 0
             switch child.entityType {
             case .courseLesson:
-                if let matchedChild = recentlyPlayedLessons?.first(where: { $0?.entityId == child.slugId }) {
+                if let matchedChild = recentlyPlayedLessons?.first(where: { $0?.entityId == child.id }) {
                     playbackPercentage = matchedChild?.playbackPercentage ?? 0
                 }
                 lessons.append(CourseLesson(from: child, playbackPercentage: playbackPercentage))
             case .courseChapter:
                 CourseChapter(child).lessons.forEach { lesson in
-                    if let matchingChild = recentlyPlayedLessons?.first(where: { $0?.entityId == lesson.slugId }) {
+                    if let matchingChild = recentlyPlayedLessons?.first(where: { $0?.entityId == lesson.id }) {
                         lesson.playbackPercentage = matchingChild?.playbackPercentage ?? 0
                     }
                     lessons.append(lesson)
@@ -89,7 +88,7 @@ struct Course: Searchable, Playable {
             // Find the most recent lesson
             let mostRecentLessonId = recentlyPlayedLessons.max(by: { ($0?.lastPlayedAt ?? Temporal.DateTime.now()) <= ($1?.lastPlayedAt ?? Temporal.DateTime.now()) })??.entityId
 
-            guard let mostRecentLesson = lessons.first(where: { $0.slugId == mostRecentLessonId }) else {
+            guard let mostRecentLesson = lessons.first(where: { $0.id == mostRecentLessonId }) else {
                 // If no most recent lesson is found, return all lessons
                 let compactLessons = lessons.compactMap { $0.asAVPlayerItem() }
                 return compactLessons
@@ -109,7 +108,7 @@ struct Course: Searchable, Playable {
     func action(context: SearchContext) async {
         if let player = context.player {
             player.mode = .portrait
-            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId)) else {
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id)) else {
                 player.errorMessage = "Course not found"
                 return
             }

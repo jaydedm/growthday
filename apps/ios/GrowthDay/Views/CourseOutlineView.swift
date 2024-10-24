@@ -13,7 +13,7 @@ struct CourseOutlineView: View {
         guard let id = player.currentItem?.entityId else { return }
         let courseLesson = await GrowthDayAPI.query(request: .getCourse(id: id))
         
-        guard let courseId = courseLesson?.rootSlugId else { return }
+        guard let courseId = courseLesson?.rootEntityId else { return }
         courseEntity = await GrowthDayAPI.query(request: .getCourse(id: courseId))
     }
     
@@ -44,9 +44,9 @@ struct CourseOutlineView: View {
         var chapterToExpand: String = ""
         
         courseEntity?.children?.entities.items.forEach { child in
-            let chapterHasActiveLesson = child.children?.entities.items.contains(where: { $0.slugId == activeLessonId }) ?? false
+            let chapterHasActiveLesson = child.children?.entities.items.contains(where: { $0.id == activeLessonId }) ?? false
             if chapterHasActiveLesson {
-                chapterToExpand = child.slugId
+                chapterToExpand = child.id
             }
         }
         
@@ -83,8 +83,8 @@ struct CourseOutlineView: View {
             
         }else{
             
-            let isPlaying = player.currentItem?.entityId == lessonEntity.slugId
-            let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.slugId)
+            let isPlaying = player.currentItem?.entityId == lessonEntity.id
+            let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.id)
             
             if isPlaying {
                 @State var currentProgress: Double = {
@@ -112,7 +112,7 @@ struct CourseOutlineView: View {
             }
             
             if !isPlaying && !isComplete {
-                let currentProgress = player.progress.forCourseLesson(id: lessonEntity.slugId)
+                let currentProgress = player.progress.forCourseLesson(id: lessonEntity.id)
                 ZStack {
                     // Background circle
                     Circle()
@@ -143,7 +143,7 @@ struct CourseOutlineView: View {
     
     @ViewBuilder
     func buildLesson(from lessonEntity: CourseEntity) -> some View {
-        let isPlaying = player.currentItem?.entityId == lessonEntity.slugId
+        let isPlaying = player.currentItem?.entityId == lessonEntity.id
         let fontColor = isPlaying ? Color.blue : Color.textPrimary
         HStack {
             buildLessonIcon(from: lessonEntity)
@@ -153,7 +153,7 @@ struct CourseOutlineView: View {
                 .foregroundStyle(fontColor)
             Spacer()
         }
-        .id(lessonEntity.slugId)
+        .id(lessonEntity.id)
         .padding([.leading, .trailing], 16)
         .padding(.bottom, 24)
         .onTapGesture { handleLessonTap(lessonEntity) }
@@ -163,9 +163,9 @@ struct CourseOutlineView: View {
     func buildChapter(from chapterEntity: CourseEntity) -> some View {
         if let sortedLessons = chapterEntity.children?.entities.items.sorted(by: { $0.order < $1.order }) {
             Section(
-                isExpanded: isSectionExpanded(id: chapterEntity.slugId),
+                isExpanded: isSectionExpanded(id: chapterEntity.id),
                 content: {
-                    ForEach(sortedLessons, id: \.slugId) { lessonEntity in
+                    ForEach(sortedLessons, id: \.id) { lessonEntity in
                         buildLesson(from: lessonEntity)
                     }
                 },
@@ -175,7 +175,7 @@ struct CourseOutlineView: View {
                             .typography(.heading5)
                             .foregroundStyle(.textPrimary)
                         Spacer()
-                        Image(systemName: isSectionExpanded(id: chapterEntity.slugId).wrappedValue ? "chevron.down" : "chevron.right")
+                        Image(systemName: isSectionExpanded(id: chapterEntity.id).wrappedValue ? "chevron.down" : "chevron.right")
                             .fontWeight(.thin)
                             .foregroundStyle(.blue)
                     }
@@ -183,10 +183,10 @@ struct CourseOutlineView: View {
                     .padding([.top, .bottom], 12)
                 }
             )
-            .id(chapterEntity.slugId)
+            .id(chapterEntity.id)
             .onTapGesture {
                 withAnimation(.spring) {
-                    expandedSections[chapterEntity.slugId] = !(expandedSections[chapterEntity.slugId] ?? false)
+                    expandedSections[chapterEntity.id] = !(expandedSections[chapterEntity.id] ?? false)
                 }
             }
         }
@@ -196,7 +196,7 @@ struct CourseOutlineView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 if let sortedChaptersAndLessons = courseEntity?.children?.entities.items.sorted(by: { $0.order < $1.order }) {
-                    ForEach(sortedChaptersAndLessons, id: \.slugId) { entity in
+                    ForEach(sortedChaptersAndLessons, id: \.id) { entity in
                         switch entity.entityType {
                         case .courseChapter:
                             buildChapter(from: entity)

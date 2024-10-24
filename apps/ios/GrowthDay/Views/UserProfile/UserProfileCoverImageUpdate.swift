@@ -11,10 +11,11 @@ struct UserProfileCoverImageUpdate: View {
                 label: "Upload cover image",
                 onChange: { input in
                     if var profile = viewModel.userProfile {
-                        profile.cover = UserProfileImage(
-                            height: input.height,
+                        profile.cover = CdnImage(
+                            url: input.URL,
+                            cdnId: input.id,
                             width: input.width,
-                            s3Key: input.URL
+                            height: input.height
                         )
                         Task {
                             await viewModel.save(profile)
@@ -48,10 +49,11 @@ struct UserProfileCoverImageUpload: View {
                 label: "Upload cover image",
                 onChange: { input in
                     if var profile = viewModel.userProfile {
-                        profile.cover = UserProfileImage(
-                            height: input.height,
+                        profile.cover = CdnImage(
+                            url: input.URL,
+                            cdnId: input.id,
                             width: input.width,
-                            s3Key: input.URL
+                            height: input.height
                         )
                         Task {
                             await viewModel.save(profile)

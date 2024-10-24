@@ -70,14 +70,14 @@ class ChallengeListViewModel {
 
     // Order challenges by completion time or end time for completed challenges
     private func orderByCompletion(completedProgress: [ChallengeProgress], challenges: [Challenge]) -> [(id: String, challenge: Challenge, progress: ChallengeProgress?)] {
-        let challengeMap = Dictionary(grouping: challenges, by: { $0.slugId })
+        let challengeMap = Dictionary(grouping: challenges, by: { $0.id })
 
         var orderedChallenges: [(id: String, challenge: Challenge, progress: ChallengeProgress?)] = []
 
         for progress in completedProgress {
             if let matchingChallenges = challengeMap[progress.entityId] {
                 for challenge in matchingChallenges {
-                    orderedChallenges.append(("\(challenge.slugId)-\(progress.id)" ,challenge, progress))
+                    orderedChallenges.append(("\(challenge.id)-\(progress.id)" ,challenge, progress))
                 }
             }
         }
@@ -103,8 +103,8 @@ class ChallengeListViewModel {
         var orderedChallenges: [(id: String, challenge: Challenge, progress: ChallengeProgress?)] = []
 
         for challenge in challenges {
-            let progress = progressMap[challenge.slugId]
-            orderedChallenges.append(("\(challenge.slugId)-\(progress?.id ?? "")" ,challenge, progress))
+            let progress = progressMap[challenge.id]
+            orderedChallenges.append(("\(challenge.id)-\(progress?.id ?? "")" ,challenge, progress))
         }
 
         orderedChallenges.sort { lhs, rhs in

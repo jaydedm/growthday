@@ -12,7 +12,7 @@ extension GraphQLRequest {
                   items {
                     description
                     entityType
-                    slugId
+                    id
                     title
                     assets {
                       items {

@@ -8,9 +8,9 @@ extension GraphQLRequest {
           courses: listEntityByEntityTypeAndPublishAt(entityType: COURSE, sortDirection: DESC, limit: 20) {
             items {
               description
-              rootSlugId
+              rootEntityId
               entityType
-              slugId
+              id
               title
               order
               visibility
@@ -23,9 +23,9 @@ extension GraphQLRequest {
           replays: listEntityByEntityTypeAndPublishAt(entityType: REPLAY, sortDirection: DESC, limit: 20) {
             items {
               description
-              rootSlugId
+              rootEntityId
               entityType
-              slugId
+              id
               title
               visibility
               images {
@@ -37,9 +37,9 @@ extension GraphQLRequest {
           challenges: listEntityByEntityTypeAndPublishAt(entityType: CHALLENGE, sortDirection: DESC, limit: 20) {
             items {
               description
-              rootSlugId
+              rootEntityId
               entityType
-              slugId
+              id
               title
               visibility
               images {
@@ -51,7 +51,7 @@ extension GraphQLRequest {
               children {
                 entities {
                   items {
-                    slugId
+                    id
                   }
                 }
               }

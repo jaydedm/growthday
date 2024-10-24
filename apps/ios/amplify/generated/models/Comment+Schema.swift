@@ -11,10 +11,11 @@ extension Comment {
     case threadId
     case parentType
     case type
-    case isPinned
+    case pinnedState
     case version
     case author
     case likesCount
+    case likes
     case commentsCount
     case replies
     case parent
@@ -52,10 +53,11 @@ extension Comment {
       .field(comment.threadId, is: .required, ofType: .string),
       .field(comment.parentType, is: .optional, ofType: .enum(type: CommentParentType.self)),
       .field(comment.type, is: .optional, ofType: .enum(type: CommentType.self)),
-      .field(comment.isPinned, is: .optional, ofType: .bool),
+      .field(comment.pinnedState, is: .optional, ofType: .enum(type: CommentPinnedState.self)),
       .field(comment.version, is: .optional, ofType: .int),
       .belongsTo(comment.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
       .field(comment.likesCount, is: .optional, ofType: .int),
+      .hasMany(comment.likes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.comment]),
       .field(comment.commentsCount, is: .optional, ofType: .int),
       .hasMany(comment.replies, is: .optional, ofType: Comment.self, associatedFields: [Comment.keys.replies]),
       .belongsTo(comment.parent, is: .optional, ofType: Comment.self, targetNames: ["parentId"]),
@@ -83,9 +85,6 @@ extension ModelPath where ModelType == Comment {
   public var threadId: FieldPath<String>   {
       string("threadId") 
     }
-  public var isPinned: FieldPath<Bool>   {
-      bool("isPinned") 
-    }
   public var version: FieldPath<Int>   {
       int("version") 
     }
@@ -94,6 +93,9 @@ extension ModelPath where ModelType == Comment {
     }
   public var likesCount: FieldPath<Int>   {
       int("likesCount") 
+    }
+  public var likes: ModelPath<CommentLike>   {
+      CommentLike.Path(name: "likes", isCollection: true, parent: self) 
     }
   public var commentsCount: FieldPath<Int>   {
       int("commentsCount") 

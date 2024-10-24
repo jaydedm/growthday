@@ -116,7 +116,7 @@ struct DailyFirePlayer: View {
             }
         }
         .task {
-            await socialProofModel.getOrCreate(dailyFire.slugId)
+            await socialProofModel.getOrCreate(dailyFire.id)
             if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
                 let asset = AVAsset(url: url)
                 let _duration = try? await asset.load(.duration).seconds
@@ -161,7 +161,7 @@ struct DailyFirePlayer: View {
             
             Spacer(minLength: 66)
             
-            if(dailyFire.slugId != "" ){
+            if(dailyFire.id != "" ){
                 ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
                     ShareIcon()
                         .stroke(.white, lineWidth: 1)
@@ -174,7 +174,7 @@ struct DailyFirePlayer: View {
                         Text("")
                     }
                 }.simultaneousGesture(TapGesture().onEnded {
-                    handleShareIconTapped(entityId: dailyFire.slugId)
+                    handleShareIconTapped(entityId: dailyFire.id)
                 })
             }
             Spacer()

@@ -4,8 +4,8 @@ import Amplify
 extension GraphQLRequest {
     static func getCourse(id: String) -> GraphQLRequest<CourseEntity> {
         let document = """
-            query MyQuery4($slugId: ID!) {
-              getEntity(slugId: $slugId) {
+            query MyQuery4($id: ID!) {
+              getEntity(id: $id) {
                 children {
                   entities {
                     items {
@@ -14,8 +14,8 @@ extension GraphQLRequest {
                           items {
                             visibility
                             title
-                            slugId
-                            rootSlugId
+                            id
+                            rootEntityId
                             description
                             entityType
                             order
@@ -35,8 +35,8 @@ extension GraphQLRequest {
                       }
                       visibility
                       title
-                      slugId
-                      rootSlugId
+                      id
+                      rootEntityId
                       description
                       entityType
                       order
@@ -61,8 +61,8 @@ extension GraphQLRequest {
                   url
                   imageType
                 }
-                rootSlugId
-                slugId
+                rootEntityId
+                id
                 title
                 visibility
               }
@@ -71,7 +71,7 @@ extension GraphQLRequest {
             
         return GraphQLRequest<CourseEntity>(
             document: document,
-            variables: ["slugId": id],
+            variables: ["id": id],
             responseType: CourseEntity.self,
             decodePath: "getEntity"
         )
@@ -92,9 +92,8 @@ struct CourseEntity: Codable, Identifiable {
     var entityType: EntityType
     var description: String?
     var order: Int
-    var rootSlugId: String?
-    var id: String { slugId }
-    var slugId: String
+    var rootEntityId: String?
+    var id: String
     var title: String
     var images: [EntityImage?]?
     var visibility: EntityVisibility

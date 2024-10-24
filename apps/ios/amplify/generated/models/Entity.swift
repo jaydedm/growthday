@@ -3,7 +3,7 @@ import Amplify
 import Foundation
 
 public struct Entity: Model {
-  public let slugId: String
+  public let id: String
   public var entityType: EntityType
   public var title: String
   public var description: String?
@@ -18,8 +18,10 @@ public struct Entity: Model {
   public var images: [EntityImage?]?
   public var assets: List<Asset>?
   public var tags: [String?]?
+  public var requiredEntitlements: [String?]?
+  public var enforceEntitlementsAt: Int?
   public var order: Int?
-  public var rootSlugId: String?
+  public var rootEntityId: String?
   internal var _children: LazyReference<EntityRelations>
   public var children: EntityRelations?   {
       get async throws { 
@@ -32,11 +34,16 @@ public struct Entity: Model {
         try await _parent.get()
       } 
     }
-  public var authorPublicProfileId: String?
+  internal var _socialProof: LazyReference<SocialProof>
+  public var socialProof: SocialProof?   {
+      get async throws { 
+        try await _socialProof.get()
+      } 
+    }
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
-  public init(slugId: String,
+  public init(id: String = UUID().uuidString,
       entityType: EntityType,
       title: String,
       description: String? = nil,
@@ -51,12 +58,14 @@ public struct Entity: Model {
       images: [EntityImage?]? = nil,
       assets: List<Asset>? = [],
       tags: [String?]? = nil,
+      requiredEntitlements: [String?]? = nil,
+      enforceEntitlementsAt: Int? = nil,
       order: Int? = nil,
-      rootSlugId: String? = nil,
+      rootEntityId: String? = nil,
       children: EntityRelations? = nil,
       parent: EntityRelations? = nil,
-      authorPublicProfileId: String? = nil) {
-    self.init(slugId: slugId,
+      socialProof: SocialProof? = nil) {
+    self.init(id: id,
       entityType: entityType,
       title: title,
       description: description,
@@ -71,15 +80,17 @@ public struct Entity: Model {
       images: images,
       assets: assets,
       tags: tags,
+      requiredEntitlements: requiredEntitlements,
+      enforceEntitlementsAt: enforceEntitlementsAt,
       order: order,
-      rootSlugId: rootSlugId,
+      rootEntityId: rootEntityId,
       children: children,
       parent: parent,
-      authorPublicProfileId: authorPublicProfileId,
+      socialProof: socialProof,
       createdAt: nil,
       updatedAt: nil)
   }
-  internal init(slugId: String,
+  internal init(id: String = UUID().uuidString,
       entityType: EntityType,
       title: String,
       description: String? = nil,
@@ -94,14 +105,16 @@ public struct Entity: Model {
       images: [EntityImage?]? = nil,
       assets: List<Asset>? = [],
       tags: [String?]? = nil,
+      requiredEntitlements: [String?]? = nil,
+      enforceEntitlementsAt: Int? = nil,
       order: Int? = nil,
-      rootSlugId: String? = nil,
+      rootEntityId: String? = nil,
       children: EntityRelations? = nil,
       parent: EntityRelations? = nil,
-      authorPublicProfileId: String? = nil,
+      socialProof: SocialProof? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
-      self.slugId = slugId
+      self.id = id
       self.entityType = entityType
       self.title = title
       self.description = description
@@ -116,11 +129,13 @@ public struct Entity: Model {
       self.images = images
       self.assets = assets
       self.tags = tags
+      self.requiredEntitlements = requiredEntitlements
+      self.enforceEntitlementsAt = enforceEntitlementsAt
       self.order = order
-      self.rootSlugId = rootSlugId
+      self.rootEntityId = rootEntityId
       self._children = LazyReference(children)
       self._parent = LazyReference(parent)
-      self.authorPublicProfileId = authorPublicProfileId
+      self._socialProof = LazyReference(socialProof)
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }
@@ -130,9 +145,12 @@ public struct Entity: Model {
   public mutating func setParent(_ parent: EntityRelations? = nil) {
     self._parent = LazyReference(parent)
   }
+  public mutating func setSocialProof(_ socialProof: SocialProof? = nil) {
+    self._socialProof = LazyReference(socialProof)
+  }
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
-      slugId = try values.decode(String.self, forKey: .slugId)
+      id = try values.decode(String.self, forKey: .id)
       entityType = try values.decode(EntityType.self, forKey: .entityType)
       title = try values.decode(String.self, forKey: .title)
       description = try? values.decode(String?.self, forKey: .description)
@@ -147,17 +165,19 @@ public struct Entity: Model {
       images = try? values.decode([EntityImage].self, forKey: .images)
       assets = try values.decodeIfPresent(List<Asset>?.self, forKey: .assets) ?? .init()
       tags = try? values.decode([String].self, forKey: .tags)
+      requiredEntitlements = try? values.decode([String].self, forKey: .requiredEntitlements)
+      enforceEntitlementsAt = try? values.decode(Int?.self, forKey: .enforceEntitlementsAt)
       order = try? values.decode(Int?.self, forKey: .order)
-      rootSlugId = try? values.decode(String?.self, forKey: .rootSlugId)
+      rootEntityId = try? values.decode(String?.self, forKey: .rootEntityId)
       _children = try values.decodeIfPresent(LazyReference<EntityRelations>.self, forKey: .children) ?? LazyReference(identifiers: nil)
       _parent = try values.decodeIfPresent(LazyReference<EntityRelations>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
-      authorPublicProfileId = try? values.decode(String?.self, forKey: .authorPublicProfileId)
+      _socialProof = try values.decodeIfPresent(LazyReference<SocialProof>.self, forKey: .socialProof) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
   public func encode(to encoder: Encoder) throws {
       var container = encoder.container(keyedBy: CodingKeys.self)
-      try container.encode(slugId, forKey: .slugId)
+      try container.encode(id, forKey: .id)
       try container.encode(entityType, forKey: .entityType)
       try container.encode(title, forKey: .title)
       try container.encode(description, forKey: .description)
@@ -172,11 +192,13 @@ public struct Entity: Model {
       try container.encode(images, forKey: .images)
       try container.encode(assets, forKey: .assets)
       try container.encode(tags, forKey: .tags)
+      try container.encode(requiredEntitlements, forKey: .requiredEntitlements)
+      try container.encode(enforceEntitlementsAt, forKey: .enforceEntitlementsAt)
       try container.encode(order, forKey: .order)
-      try container.encode(rootSlugId, forKey: .rootSlugId)
+      try container.encode(rootEntityId, forKey: .rootEntityId)
       try container.encode(_children, forKey: .children)
       try container.encode(_parent, forKey: .parent)
-      try container.encode(authorPublicProfileId, forKey: .authorPublicProfileId)
+      try container.encode(_socialProof, forKey: .socialProof)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)
   }

@@ -15,7 +15,9 @@ extension Meetup {
     case startTime
     case duration
     case author
-    case socialProof
+    case rsvpCount
+    case rsvps
+    case version
     case createdAt
     case updatedAt
   }
@@ -39,6 +41,8 @@ extension Meetup {
     
     model.attributes(
       .index(fields: ["slugId"], name: nil),
+      .index(fields: ["owner", "startTime"], name: "meetupsByOwnerAndStartTime"),
+      .index(fields: ["liveState", "startTime"], name: "meetupsByLiveStateAndStartTime"),
       .primaryKey(fields: [meetup.slugId])
     )
     
@@ -53,7 +57,9 @@ extension Meetup {
       .field(meetup.startTime, is: .required, ofType: .dateTime),
       .field(meetup.duration, is: .required, ofType: .double),
       .belongsTo(meetup.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
-      .hasOne(meetup.socialProof, is: .optional, ofType: SocialProof.self, associatedFields: [SocialProof.keys.meetup]),
+      .field(meetup.rsvpCount, is: .optional, ofType: .int),
+      .hasMany(meetup.rsvps, is: .optional, ofType: EventRsvp.self, associatedFields: [EventRsvp.keys.meetup]),
+      .field(meetup.version, is: .optional, ofType: .int),
       .field(meetup.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(meetup.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -95,8 +101,14 @@ extension ModelPath where ModelType == Meetup {
   public var author: ModelPath<UserProfile>   {
       UserProfile.Path(name: "author", parent: self) 
     }
-  public var socialProof: ModelPath<SocialProof>   {
-      SocialProof.Path(name: "socialProof", parent: self) 
+  public var rsvpCount: FieldPath<Int>   {
+      int("rsvpCount") 
+    }
+  public var rsvps: ModelPath<EventRsvp>   {
+      EventRsvp.Path(name: "rsvps", isCollection: true, parent: self) 
+    }
+  public var version: FieldPath<Int>   {
+      int("version") 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

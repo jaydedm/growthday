@@ -8,14 +8,14 @@ struct SearchResults: View {
     func handleSearchCardTap(item: any Searchable, index: Int) {
         Analytics.track(
             event: Click(
-                id: item.slugId,
+                id: item.id,
                 type: .card,
                 index: index,
                 parentId: "Search Results",
                 name: item.title,
                 context: [
                     "collection": item.entityType as Any,
-                    "link": item.slugId as Any
+                    "link": item.id as Any
                 ]
             )
         )
@@ -28,7 +28,7 @@ struct SearchResults: View {
                 EmptyView()
             case .success:
                 LazyVStack(alignment: .leading) {
-                    ForEach(Array(searchResults.enumerated()), id: \.element.slugId) { index, item in
+                    ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
                         SearchCard(item: item)
                             .onTapGesture(perform: { handleSearchCardTap(item: item, index: index) })
                             .onAppear {

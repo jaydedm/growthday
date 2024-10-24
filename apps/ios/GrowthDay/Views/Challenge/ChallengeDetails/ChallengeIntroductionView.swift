@@ -100,7 +100,7 @@ struct ChallengeIntroductionView: View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(challenge.days.indices, id: \.self) { index in
                 let day = challenge.days[index]
-                let completedTasks = viewModel.challengeProgressMap[day.slugId!]?.children?.filter { $0?.completeTime != nil }.count ?? 0
+                let completedTasks = viewModel.challengeProgressMap[day.id!]?.children?.filter { $0?.completeTime != nil }.count ?? 0
                 let totalTasks = day.tasks.count
                 let isActiveDay = (viewModel.activeDayIndex ?? 0) == index
 

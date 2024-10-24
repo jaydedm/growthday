@@ -5,30 +5,28 @@ import Amplify
 class CourseLesson: Searchable, Playable {
     var visibility: EntityVisibility
     var id: String
-    var slugId: String = ""
     var title: String
     var order: Int
     var description: String?
     var entityType: EntityType
     var images: [EntityImage?]?
     var assets: Items<Asset>?
-    var rootSlugId: String?
+    var rootEntityId: String?
     var playbackPercentage: Double?
     var shareUrl: String? {
-        if let rootSlugId {
-            return "https://app.growthday.com/learn/courses/\(rootSlugId)/\(slugId)"
+        if let rootEntityId {
+            return "https://app.growthday.com/learn/courses/\(rootEntityId)/\(id)"
         }
         return nil
     }
     
     init(from entity: EntityWithoutChildren) {
-        self.id = entity.slugId
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.order = entity.order
         self.assets = entity.assets
         self.visibility = entity.visibility
@@ -36,13 +34,12 @@ class CourseLesson: Searchable, Playable {
 
 
     init(from entity: CourseEntity, playbackPercentage: Double? = 0) {
-        self.id = entity.slugId
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.order = entity.order
         self.assets = entity.assets
         self.visibility = entity.visibility
@@ -89,7 +86,7 @@ class CourseLesson: Searchable, Playable {
     }
     
     func action(context: SearchContext) async {
-        if let player = context.player, let id = rootSlugId {
+        if let player = context.player, let id = rootEntityId {
             /// Trigger player animation to load state
             player.mode = .portrait
 
@@ -101,7 +98,7 @@ class CourseLesson: Searchable, Playable {
 
 
             /// Make the tapped course lesson the first in the playlist
-            let index = lessons.firstIndex(where: { $0.slugId == slugId })
+            let index = lessons.firstIndex(where: { $0.id == id })
             let nextLessons = lessons.filter { $0.entityType == .courseLesson && $0.order > index ?? 0 }
 
             /// Load the lessons into the player

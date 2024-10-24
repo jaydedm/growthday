@@ -102,7 +102,7 @@ struct ChallengeTaskView: View {
                 }
                 .onTapGesture {
                     Task {
-                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.slugId, mediaUrl: playbackContent?.src )
+                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.id, mediaUrl: playbackContent?.src )
                     }
                 }
             } else if isPlaybackImageLoading {
@@ -113,7 +113,7 @@ struct ChallengeTaskView: View {
             } else if playbackContent != nil {
                 Button(action: {
                     Task {
-                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.slugId, mediaUrl: playbackContent?.src )
+                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.id, mediaUrl: playbackContent?.src )
                     }
                 }){
                     HStack {
@@ -140,10 +140,9 @@ struct ChallengeTaskView: View {
         if task.entityType == .challengeTaskJournal,
            let challengeId = viewModel.challenge?.id,
            let dayId = day.id,
-           let taskId = task.id,
            let progressId = viewModel.challengeProgress?.id {
             
-            let parentId = "\(challengeId)#\(dayId)#\(taskId)#\(progressId)"
+            let parentId = "\(challengeId)#\(dayId)#\(task.id)#\(progressId)"
             
             ChallengeJournalTask(
                 parentId: parentId,
@@ -162,7 +161,7 @@ struct ChallengeTaskView: View {
     private func handleCompleteClick() {
         isLoading = true
         Task {
-            await viewModel.completeChallengeTask(dayId: day.slugId ?? "", taskId: task.slugId)
+            await viewModel.completeChallengeTask(dayId: day.id ?? "", taskId: task.id)
             isLoading = false
         }
     }
@@ -170,7 +169,7 @@ struct ChallengeTaskView: View {
     private func handleUncompleteClick() {
         isLoading = true
         Task {
-            await viewModel.uncompleteChallengeTask(dayId: day.slugId ?? "", taskId: task.slugId)
+            await viewModel.uncompleteChallengeTask(dayId: day.id ?? "", taskId: task.id)
             isLoading = false
         }
     }

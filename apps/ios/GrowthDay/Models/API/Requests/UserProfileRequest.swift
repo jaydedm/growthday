@@ -8,20 +8,22 @@ extension GraphQLRequest {
     static func getUserProfile(owner: String) -> GraphQLRequest<UserProfile> {
         let operationName = "getUserProfile"
         let document = """
-        query ($owner: String!) {
-            \(operationName)(owner: $owner) {
+        query GetUserProfile($owner: String!) {
+            getUserProfile(owner: $owner) {
                 owner
                 displayName
                 bio
                 profileImage {
                     height
                     width
-                    s3Key
+                    url
+                    cdnId
                 }
                 cover {
                     height
                     width
-                    s3Key
+                    url
+                    cdnId
                 }
                 publicProfileId
                 socialMediaLinks {
@@ -62,12 +64,14 @@ extension GraphQLRequest {
                profileImage {
                    height
                    width
-                   s3Key
+                   url
+                   cdnId
                }
                cover {
                    height
                    width
-                   s3Key
+                   url
+                   cdnId
                }
                publicProfileId
                socialMediaLinks {

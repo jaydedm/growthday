@@ -18,7 +18,7 @@ struct ChallengeTasksView: View {
                     ForEach(challenge.days.indices, id: \.self) { index in
                         let day = challenge.days[index]
                         VStack {
-                            ChallengeDayView(dayIndex: index, day: day, dayProgress: viewModel.challengeProgressMap[day.slugId!])
+                            ChallengeDayView(dayIndex: index, day: day, dayProgress: viewModel.challengeProgressMap[day.id!])
                         }
                         .tag(index)
                         .padding()
@@ -56,7 +56,7 @@ struct ChallengeTasksView: View {
                     .multilineTextAlignment(.center)
                 
                 let day = challenge.days[viewModel.selectedDayIndex]
-                let completedTasks = progressMap[day.slugId!]?.children?.filter { $0?.completeTime != nil }.count ?? 0
+                let completedTasks = progressMap[day.id!]?.children?.filter { $0?.completeTime != nil }.count ?? 0
                 let totalTasks = day.tasks.count
                 let isComplete = completedTasks == totalTasks
                 

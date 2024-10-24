@@ -10,14 +10,14 @@ class DashboardCardItemModel {
     var id: String
     var order: Int
     var type: DashboardCardItemType?
-    var image: DashboardCardImage?
+    var image: CdnImage?
     var entityId: String?
     var customPrompt: String?
     var assessmentType: DashboardCardItemAssessmentType?
     var createdAt: Date?
     var updatedAt: Date?
     
-    init(id: String, order: Int, type: DashboardCardItemType? = nil, image: DashboardCardImage? = nil, entityId: String? = nil, customPrompt: String? = nil, assessmentType: DashboardCardItemAssessmentType? = nil, createdAt: Temporal.DateTime? = nil, updatedAt: Temporal.DateTime? = nil) {
+    init(id: String, order: Int, type: DashboardCardItemType? = nil, image: CdnImage? = nil, entityId: String? = nil, customPrompt: String? = nil, assessmentType: DashboardCardItemAssessmentType? = nil, createdAt: Temporal.DateTime? = nil, updatedAt: Temporal.DateTime? = nil) {
         self.id = id
         self.order = order
         self.type = type

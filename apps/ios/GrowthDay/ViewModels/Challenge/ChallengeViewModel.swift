@@ -39,12 +39,12 @@ class ChallengeViewModel {
             selectedDayIndex = 0
         } else {
             selectedDayIndex = challenge.days.lastIndex { day in
-                (challengeProgressMap[day.slugId!]?.startTime.foundationDate ?? .distantFuture) <= Date()
+                (challengeProgressMap[day.id!]?.startTime.foundationDate ?? .distantFuture) <= Date()
             } ?? 0
         }
 
         activeDay = challenge.days[safe: selectedDayIndex]
-        activeDayProgress = activeDay.flatMap { challengeProgressMap[$0.slugId!] }
+        activeDayProgress = activeDay.flatMap { challengeProgressMap[$0.id!] }
         if activeDayIndex == nil {
             activeDayIndex = selectedDayIndex
         }
@@ -84,7 +84,7 @@ class ChallengeViewModel {
             let tasks = day.children?.entities.items.map { task -> ChallengeTaskProgress in
                 return ChallengeTaskProgress(
                     id: UUID().uuidString,
-                    entityId: task.slugId ?? ""
+                    entityId: task.id ?? ""
                 )
             } ?? []
             
@@ -92,7 +92,7 @@ class ChallengeViewModel {
                 id: UUID().uuidString,
                 startTime: Temporal.DateTime(dayStartTime),
                 completeTime: nil,
-                entityId: day.slugId ?? "",
+                entityId: day.id ?? "",
                 coinsEarned: 0,
                 children: tasks
             )
@@ -104,7 +104,7 @@ class ChallengeViewModel {
         // Join the challenge by creating a new ChallengeProgress
         let newProgress = ChallengeProgress(
             id: UUID().uuidString,
-            entityId: challenge.slugId,
+            entityId: challenge.id,
             startTime: Temporal.DateTime(startTime),
             endTime: Temporal.DateTime(endTime),
             coinsEarned: 0,
@@ -151,7 +151,7 @@ class ChallengeViewModel {
             return
         }
         activeDay = challenge.days[safe: selectedDayIndex]
-        activeDayProgress = activeDay.flatMap { challengeProgressMap[$0.slugId!] }
+        activeDayProgress = activeDay.flatMap { challengeProgressMap[$0.id!] }
     }
     
     func completeChallengeTask(dayId: String, taskId: String) async {

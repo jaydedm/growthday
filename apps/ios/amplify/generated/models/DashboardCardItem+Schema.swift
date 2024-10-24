@@ -41,7 +41,7 @@ extension DashboardCardItem {
       .field(dashboardCardItem.id, is: .required, ofType: .string),
       .field(dashboardCardItem.order, is: .required, ofType: .int),
       .field(dashboardCardItem.type, is: .optional, ofType: .enum(type: DashboardCardItemType.self)),
-      .field(dashboardCardItem.image, is: .optional, ofType: .embedded(type: DashboardCardImage.self)),
+      .field(dashboardCardItem.image, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .belongsTo(dashboardCardItem.parent, is: .optional, ofType: DashboardCard.self, targetNames: ["date"]),
       .field(dashboardCardItem.entityId, is: .optional, ofType: .string),
       .field(dashboardCardItem.customPrompt, is: .optional, ofType: .string),

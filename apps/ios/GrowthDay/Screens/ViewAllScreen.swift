@@ -43,7 +43,7 @@ struct ViewAllScreen: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading) {
-                ForEach(Array(feedItems.enumerated()), id: \.element.slugId) { index, item in
+                ForEach(Array(feedItems.enumerated()), id: \.element.id) { index, item in
                     SearchCard(item: item)
                         .onAppear {
                             if index == feedItems.count - 2 {

@@ -10,10 +10,10 @@ extension GraphQLRequest {
                 nextToken
                 items {
                   description
-                  rootSlugId
+                  rootEntityId
                   entityType
                   publishAt
-                  slugId
+                  id
                   title
                   order
                   visibility

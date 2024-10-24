@@ -1,20 +1,24 @@
 import Foundation
 import AWSPluginsCore
 import Amplify
+import OSLog
 
 struct GrowthDayAPI {
+    static let logger = Logger(subsystem: "GrowthDayAPI", category: "Network Requests")
+    
     static func query<R: Decodable>(request: GraphQLRequest<R>) async -> R? {
         do {
             let response = try await Amplify.API.query(request: request)
             switch response {
             case .success(let responseData):
+                logger.info("Successful query for \(String(describing: request.decodePath))")
                 return responseData
             case .failure(let errorMessage):
-                print("Error fetching API data: \(errorMessage)")
+                logger.error("Error in the query \(String(describing: request.decodePath)): \(errorMessage)")
                 return nil
             }
         } catch {
-            print("Error unwrapping API data: \(error)")
+            logger.error("Error unwrapping API data: \(error)")
             return nil
         }
     }
@@ -24,13 +28,14 @@ struct GrowthDayAPI {
                 let response = try await Amplify.API.mutate(request: request)
                 switch response {
                 case .success(let responseData):
+                    logger.info("Successful mutation for \(String(describing: responseData.self))")
                     return responseData
                 case .failure(let errorMessage):
-                    print("Error mutating API data: \(errorMessage)")
+                    logger.error("Error mutating API data: \(errorMessage)")
                     return nil
                 }
             } catch {
-                print("Error unwrapping mutation response: \(error)")
+                logger.error("Error unwrapping mutation response: \(error)")
                 return nil
             }
         }

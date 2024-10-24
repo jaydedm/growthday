@@ -127,8 +127,8 @@ struct NoteEntityCard: View {
                     if let image = fetchedEntity.images?.first??.url {
                         self.image = URL(string: image)
                     }
-                    if let rootSlugId = fetchedEntity.rootSlugId {
-                        fetchCourse(rootSlugId: rootSlugId)
+                    if let rootEntityId = fetchedEntity.rootEntityId {
+                        fetchCourse(rootEntityId: rootEntityId)
                     } else {
                         self.isLoading = false
                     }
@@ -141,9 +141,9 @@ struct NoteEntityCard: View {
         }
     }
     
-    private func fetchCourse(rootSlugId: String) {
+    private func fetchCourse(rootEntityId: String) {
         Task {
-            if let fetchedCourse = await GrowthDayAPI.query(request: .getNoteEntity(id: rootSlugId)) {
+            if let fetchedCourse = await GrowthDayAPI.query(request: .getNoteEntity(id: rootEntityId)) {
                 DispatchQueue.main.async {
                     self.course = fetchedCourse
                     self.isLoading = false

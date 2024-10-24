@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 
 protocol Playable {
-    var slugId: String { get }
+    var id: String { get }
     var entityType: EntityType { get }
     var imageUrl: URL? { get }
     var title: String { get }
@@ -42,7 +42,7 @@ extension Playable {
         /// ID Metadata
         let idMetadataItem = AVMutableMetadataItem()
         idMetadataItem.identifier = .commonIdentifierAssetIdentifier
-        idMetadataItem.value = slugId as NSString
+        idMetadataItem.value = id as NSString
         idMetadataItem.extendedLanguageTag = "und"
         
         /// Entity Type Metadata

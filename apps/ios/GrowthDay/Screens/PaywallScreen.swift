@@ -6,7 +6,7 @@ struct PaywallScreen: View {
     let entitlements: [Entitlement] = Entitlement.baseSubscription
     let placement: OfferPlacement = .none
     @Environment(\.dismiss) var dismiss
-    @State var offering: Offering? = nil
+    @State var offering: RevenueCat.Offering? = nil
     
     
     var body: some View {

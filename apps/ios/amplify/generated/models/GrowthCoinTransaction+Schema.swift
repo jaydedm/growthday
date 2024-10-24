@@ -31,8 +31,6 @@ extension GrowthCoinTransaction {
     
     model.attributes(
       .index(fields: ["id"], name: nil),
-      .index(fields: ["source", "createdAt"], name: "growthCoinTransactionsBySourceAndCreatedAt"),
-      .index(fields: ["sourceEvent", "createdAt"], name: "growthCoinTransactionsBySourceEventAndCreatedAt"),
       .index(fields: ["owner", "createdAt"], name: "growthCoinTransactionsByOwnerAndCreatedAt"),
       .primaryKey(fields: [growthCoinTransaction.id])
     )

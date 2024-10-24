@@ -7,10 +7,10 @@ extension RecommendedItem {
    public enum CodingKeys: String, ModelKey {
     case createdAt
     case images
-    case slugId
+    case id
     case visibility
     case entityType
-    case rootSlugId
+    case rootEntityId
     case description
     case liveState
     case startTime
@@ -22,6 +22,9 @@ extension RecommendedItem {
     case publishAt
     case validUntil
     case redirectId
+    case tags
+    case requiredEntitlements
+    case enforceEntitlementsAt
   }
   
   public static let keys = CodingKeys.self
@@ -36,10 +39,10 @@ extension RecommendedItem {
     model.fields(
       .field(recommendedItem.createdAt, is: .optional, ofType: .dateTime),
       .field(recommendedItem.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
-      .field(recommendedItem.slugId, is: .optional, ofType: .string),
+      .field(recommendedItem.id, is: .optional, ofType: .string),
       .field(recommendedItem.visibility, is: .optional, ofType: .string),
       .field(recommendedItem.entityType, is: .optional, ofType: .string),
-      .field(recommendedItem.rootSlugId, is: .optional, ofType: .string),
+      .field(recommendedItem.rootEntityId, is: .optional, ofType: .string),
       .field(recommendedItem.description, is: .optional, ofType: .string),
       .field(recommendedItem.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(recommendedItem.startTime, is: .optional, ofType: .dateTime),
@@ -50,7 +53,10 @@ extension RecommendedItem {
       .field(recommendedItem.updatedAt, is: .optional, ofType: .dateTime),
       .field(recommendedItem.publishAt, is: .optional, ofType: .date),
       .field(recommendedItem.validUntil, is: .optional, ofType: .dateTime),
-      .field(recommendedItem.redirectId, is: .optional, ofType: .string)
+      .field(recommendedItem.redirectId, is: .optional, ofType: .string),
+      .field(recommendedItem.tags, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(recommendedItem.requiredEntitlements, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(recommendedItem.enforceEntitlementsAt, is: .optional, ofType: .int)
     )
     }
 }

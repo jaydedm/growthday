@@ -27,7 +27,7 @@ struct DailyInCallBottomBar: View {
             .background(Color.neutral50)
             .cornerRadius(8)
             .sheet(isPresented: $isCommentsModalPresented) {
-                if let entityId = model.entity?.slugId {
+                if let entityId = model.entity?.id {
                     CommentListView(entityId: entityId)
                         .presentationDragIndicator(.visible)
                 } else {
@@ -48,11 +48,11 @@ struct DailyInCallBottomBar: View {
             .cornerRadius(8)
             .sheet(isPresented: $isNotesModalPresented) {
                 if let entity = model.entity {
-                    MediaNoteView(parentId: entity.slugId, parentType: .entity , entityType: entity.entityType) { _ in }
+                    MediaNoteView(parentId: entity.id, parentType: .entity , entityType: entity.entityType) { _ in }
                         .presentationDragIndicator(.visible)
                         .padding(.top, 32)
                 }else if let meetup = model.meetup {
-                    MediaNoteView(parentId: meetup.slugId, parentType: .meetup) { _ in }
+                    MediaNoteView(parentId: meetup.id, parentType: .meetup) { _ in }
                         .presentationDragIndicator(.visible)
                         .padding(.top, 32)
                 } else {

@@ -4,7 +4,7 @@ import Amplify
 
 
 struct FeaturedVideo: Searchable, Playable {
-    var slugId: String = ""
+    var id: String = ""
     var visibility: EntityVisibility
     var title: String
     var description: String?
@@ -12,7 +12,7 @@ struct FeaturedVideo: Searchable, Playable {
     var images: [EntityImage?]?
     var assets: Items<Asset>?
     var children: EntityRelations?
-    var rootSlugId: String?
+    var rootEntityId: String?
     var playbackPercentage: Double?
     var publishAt: Temporal.Date?
     var shareUrl: String? {
@@ -32,12 +32,12 @@ struct FeaturedVideo: Searchable, Playable {
     
     init(from entity: EntityWithoutChildren) {
         self.visibility = entity.visibility
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.publishAt = entity.publishAt
     }

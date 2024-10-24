@@ -6,7 +6,7 @@ struct PaywallModifier: ViewModifier {
     let entitlements: [Entitlement]
     let placement: OfferPlacement
     @Binding var isPresenting: Bool
-    @State var offering: Offering? = nil
+    @State var offering: RevenueCat.Offering? = nil
     
     func body(content: Content) -> some View {
         content

@@ -7,9 +7,11 @@ extension EventRsvp {
    public enum CodingKeys: String, ModelKey {
     case parentId
     case parentType
+    case eventStartTime
     case owner
     case userProfile
     case socialProof
+    case meetup
     case createdAt
     case updatedAt
   }
@@ -33,17 +35,19 @@ extension EventRsvp {
     
     model.attributes(
       .index(fields: ["owner", "parentId"], name: nil),
-      .index(fields: ["parentId", "createdAt"], name: "eventRsvpsByParentIdAndCreatedAt"),
+      .index(fields: ["owner", "eventStartTime", "createdAt"], name: "eventRsvpsByOwnerAndEventStartTimeAndCreatedAt"),
       .primaryKey(fields: [eventRsvp.owner, eventRsvp.parentId])
     )
     
     model.fields(
       .field(eventRsvp.parentId, is: .required, ofType: .string),
       .field(eventRsvp.parentType, is: .optional, ofType: .enum(type: EventRsvpParentType.self)),
+      .field(eventRsvp.eventStartTime, is: .required, ofType: .dateTime),
       .field(eventRsvp.owner, is: .required, ofType: .string),
       .belongsTo(eventRsvp.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
       .belongsTo(eventRsvp.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["socialProofId"]),
-      .field(eventRsvp.createdAt, is: .optional, ofType: .dateTime),
+      .belongsTo(eventRsvp.meetup, is: .optional, ofType: Meetup.self, targetNames: ["meetupId"]),
+      .field(eventRsvp.createdAt, is: .required, ofType: .dateTime),
       .field(eventRsvp.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
     }
@@ -67,6 +71,9 @@ extension ModelPath where ModelType == EventRsvp {
   public var parentId: FieldPath<String>   {
       string("parentId") 
     }
+  public var eventStartTime: FieldPath<Temporal.DateTime>   {
+      datetime("eventStartTime") 
+    }
   public var owner: FieldPath<String>   {
       string("owner") 
     }
@@ -75,6 +82,9 @@ extension ModelPath where ModelType == EventRsvp {
     }
   public var socialProof: ModelPath<SocialProof>   {
       SocialProof.Path(name: "socialProof", parent: self) 
+    }
+  public var meetup: ModelPath<Meetup>   {
+      Meetup.Path(name: "meetup", parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

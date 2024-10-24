@@ -18,12 +18,9 @@ public struct Meetup: Model {
         try await _author.get()
       } 
     }
-  internal var _socialProof: LazyReference<SocialProof>
-  public var socialProof: SocialProof?   {
-      get async throws { 
-        try await _socialProof.get()
-      } 
-    }
+  public var rsvpCount: Int?
+  public var rsvps: List<EventRsvp>?
+  public var version: Int?
   public var createdAt: Temporal.DateTime?
   public var updatedAt: Temporal.DateTime?
   
@@ -37,7 +34,9 @@ public struct Meetup: Model {
       startTime: Temporal.DateTime,
       duration: Double,
       author: UserProfile? = nil,
-      socialProof: SocialProof? = nil) {
+      rsvpCount: Int? = nil,
+      rsvps: List<EventRsvp>? = [],
+      version: Int? = nil) {
     self.init(slugId: slugId,
       title: title,
       visibility: visibility,
@@ -48,7 +47,9 @@ public struct Meetup: Model {
       startTime: startTime,
       duration: duration,
       author: author,
-      socialProof: socialProof,
+      rsvpCount: rsvpCount,
+      rsvps: rsvps,
+      version: version,
       createdAt: nil,
       updatedAt: nil)
   }
@@ -62,7 +63,9 @@ public struct Meetup: Model {
       startTime: Temporal.DateTime,
       duration: Double,
       author: UserProfile? = nil,
-      socialProof: SocialProof? = nil,
+      rsvpCount: Int? = nil,
+      rsvps: List<EventRsvp>? = [],
+      version: Int? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.slugId = slugId
@@ -75,15 +78,14 @@ public struct Meetup: Model {
       self.startTime = startTime
       self.duration = duration
       self._author = LazyReference(author)
-      self._socialProof = LazyReference(socialProof)
+      self.rsvpCount = rsvpCount
+      self.rsvps = rsvps
+      self.version = version
       self.createdAt = createdAt
       self.updatedAt = updatedAt
   }
   public mutating func setAuthor(_ author: UserProfile? = nil) {
     self._author = LazyReference(author)
-  }
-  public mutating func setSocialProof(_ socialProof: SocialProof? = nil) {
-    self._socialProof = LazyReference(socialProof)
   }
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -97,7 +99,9 @@ public struct Meetup: Model {
       startTime = try values.decode(Temporal.DateTime.self, forKey: .startTime)
       duration = try values.decode(Double.self, forKey: .duration)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
-      _socialProof = try values.decodeIfPresent(LazyReference<SocialProof>.self, forKey: .socialProof) ?? LazyReference(identifiers: nil)
+      rsvpCount = try? values.decode(Int?.self, forKey: .rsvpCount)
+      rsvps = try values.decodeIfPresent(List<EventRsvp>?.self, forKey: .rsvps) ?? .init()
+      version = try? values.decode(Int?.self, forKey: .version)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
@@ -113,7 +117,9 @@ public struct Meetup: Model {
       try container.encode(startTime, forKey: .startTime)
       try container.encode(duration, forKey: .duration)
       try container.encode(_author, forKey: .author)
-      try container.encode(_socialProof, forKey: .socialProof)
+      try container.encode(rsvpCount, forKey: .rsvpCount)
+      try container.encode(rsvps, forKey: .rsvps)
+      try container.encode(version, forKey: .version)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)
   }

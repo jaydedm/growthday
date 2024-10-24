@@ -5,10 +5,10 @@ import Foundation
 extension CommunityItemEntityInfo {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
-    case slugId
+    case entityId
     case entityType
     case images
-    case rootSlugId
+    case rootEntityId
     case description
     case liveState
     case startTime
@@ -26,10 +26,10 @@ extension CommunityItemEntityInfo {
     model.syncPluralName = "CommunityItemEntityInfos"
     
     model.fields(
-      .field(communityItemEntityInfo.slugId, is: .optional, ofType: .string),
+      .field(communityItemEntityInfo.entityId, is: .optional, ofType: .string),
       .field(communityItemEntityInfo.entityType, is: .optional, ofType: .string),
       .field(communityItemEntityInfo.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
-      .field(communityItemEntityInfo.rootSlugId, is: .optional, ofType: .string),
+      .field(communityItemEntityInfo.rootEntityId, is: .optional, ofType: .string),
       .field(communityItemEntityInfo.description, is: .optional, ofType: .string),
       .field(communityItemEntityInfo.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(communityItemEntityInfo.startTime, is: .optional, ofType: .dateTime),

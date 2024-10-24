@@ -73,7 +73,7 @@ struct CommentItemView: View {
                     self.profileImageInput = ImageInput(
                         height: profileImage.height ?? 71,
                         width: profileImage.width ?? 71,
-                        URL: profileImage.s3Key
+                        URL: profileImage.url
                     )
                 }
                 

@@ -7,8 +7,8 @@ public struct UserProfile: Model {
   public var displayName: String?
   public var bio: String?
   public var totalCoinsCount: Int?
-  public var profileImage: UserProfileImage?
-  public var cover: UserProfileImage?
+  public var profileImage: CdnImage?
+  public var cover: CdnImage?
   public var publicProfileId: String
   public var socialMediaLinks: SocialMediaLinks?
   public var entityLikes: List<EntityLike>?
@@ -26,8 +26,8 @@ public struct UserProfile: Model {
       displayName: String? = nil,
       bio: String? = nil,
       totalCoinsCount: Int? = nil,
-      profileImage: UserProfileImage? = nil,
-      cover: UserProfileImage? = nil,
+      profileImage: CdnImage? = nil,
+      cover: CdnImage? = nil,
       publicProfileId: String,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
@@ -61,8 +61,8 @@ public struct UserProfile: Model {
       displayName: String? = nil,
       bio: String? = nil,
       totalCoinsCount: Int? = nil,
-      profileImage: UserProfileImage? = nil,
-      cover: UserProfileImage? = nil,
+      profileImage: CdnImage? = nil,
+      cover: CdnImage? = nil,
       publicProfileId: String,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],

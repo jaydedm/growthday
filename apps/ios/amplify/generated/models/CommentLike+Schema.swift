@@ -7,7 +7,7 @@ extension CommentLike {
    public enum CodingKeys: String, ModelKey {
     case id
     case threadId
-    case socialProof
+    case comment
     case userProfile
     case createdAt
     case updatedAt
@@ -37,7 +37,7 @@ extension CommentLike {
     model.fields(
       .field(commentLike.id, is: .required, ofType: .string),
       .field(commentLike.threadId, is: .required, ofType: .string),
-      .belongsTo(commentLike.socialProof, is: .optional, ofType: SocialProof.self, targetNames: ["commentId"]),
+      .belongsTo(commentLike.comment, is: .optional, ofType: Comment.self, targetNames: ["commentId"]),
       .belongsTo(commentLike.userProfile, is: .optional, ofType: UserProfile.self, targetNames: ["userProfileId"]),
       .field(commentLike.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(commentLike.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -59,8 +59,8 @@ extension ModelPath where ModelType == CommentLike {
   public var threadId: FieldPath<String>   {
       string("threadId") 
     }
-  public var socialProof: ModelPath<SocialProof>   {
-      SocialProof.Path(name: "socialProof", parent: self) 
+  public var comment: ModelPath<Comment>   {
+      Comment.Path(name: "comment", parent: self) 
     }
   public var userProfile: ModelPath<UserProfile>   {
       UserProfile.Path(name: "userProfile", parent: self) 

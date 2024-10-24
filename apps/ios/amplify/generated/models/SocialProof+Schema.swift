@@ -6,6 +6,7 @@ extension SocialProof {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case parentId
+    case entity
     case version
     case likesCount
     case joinCount
@@ -14,10 +15,8 @@ extension SocialProof {
     case viewerCount
     case rsvpCount
     case entityLikes
-    case commentLikes
     case viewSessions
     case rsvps
-    case meetup
     case createdAt
     case updatedAt
   }
@@ -31,7 +30,7 @@ extension SocialProof {
     model.authRules = [
       rule(allow: .public, provider: .iam, operations: [.read]),
       rule(allow: .public, provider: .apiKey, operations: [.read]),
-      rule(allow: .private, operations: [.create, .read, .update]),
+      rule(allow: .private, operations: [.read]),
       rule(allow: .groups, groupClaim: "cognito:groups", groups: ["content"], provider: .userPools, operations: [.create, .update, .delete, .read])
     ]
     
@@ -45,6 +44,7 @@ extension SocialProof {
     
     model.fields(
       .field(socialProof.parentId, is: .required, ofType: .string),
+      .belongsTo(socialProof.entity, is: .optional, ofType: Entity.self, targetNames: ["entityId"]),
       .field(socialProof.version, is: .optional, ofType: .int),
       .field(socialProof.likesCount, is: .optional, ofType: .int),
       .field(socialProof.joinCount, is: .optional, ofType: .int),
@@ -53,10 +53,8 @@ extension SocialProof {
       .field(socialProof.viewerCount, is: .optional, ofType: .int),
       .field(socialProof.rsvpCount, is: .optional, ofType: .int),
       .hasMany(socialProof.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.socialProof]),
-      .hasMany(socialProof.commentLikes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.socialProof]),
       .hasMany(socialProof.viewSessions, is: .optional, ofType: ActiveViewSession.self, associatedFields: [ActiveViewSession.keys.socialProof]),
       .hasMany(socialProof.rsvps, is: .optional, ofType: EventRsvp.self, associatedFields: [EventRsvp.keys.socialProof]),
-      .belongsTo(socialProof.meetup, is: .optional, ofType: Meetup.self, targetNames: ["meetupId"]),
       .field(socialProof.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(socialProof.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -79,6 +77,9 @@ extension SocialProof.IdentifierProtocol {
 extension ModelPath where ModelType == SocialProof {
   public var parentId: FieldPath<String>   {
       string("parentId") 
+    }
+  public var entity: ModelPath<Entity>   {
+      Entity.Path(name: "entity", parent: self) 
     }
   public var version: FieldPath<Int>   {
       int("version") 
@@ -104,17 +105,11 @@ extension ModelPath where ModelType == SocialProof {
   public var entityLikes: ModelPath<EntityLike>   {
       EntityLike.Path(name: "entityLikes", isCollection: true, parent: self) 
     }
-  public var commentLikes: ModelPath<CommentLike>   {
-      CommentLike.Path(name: "commentLikes", isCollection: true, parent: self) 
-    }
   public var viewSessions: ModelPath<ActiveViewSession>   {
       ActiveViewSession.Path(name: "viewSessions", isCollection: true, parent: self) 
     }
   public var rsvps: ModelPath<EventRsvp>   {
       EventRsvp.Path(name: "rsvps", isCollection: true, parent: self) 
-    }
-  public var meetup: ModelPath<Meetup>   {
-      Meetup.Path(name: "meetup", parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

@@ -4,13 +4,13 @@ import AVFoundation
 import Amplify
 
 extension Meetup: Identifiable{
-    public var id: String { slugId }
+    public var id: String { id }
 
     static func == (lhs: Meetup, rhs: Meetup) -> Bool {
         return lhs.id == rhs.id
     }
     var shareUrl: String? {
-        "https://app.growthday.com/meetups/\(slugId)"
+        "https://app.growthday.com/meetups/\(id)"
     }
 
     var meetupFormattedTime: String {

@@ -7,7 +7,7 @@ struct LockedButtonModifier: ViewModifier {
     let placement: OfferPlacement
 
     @State var isLocked: Bool = true
-    @State var offering: Offering?
+    @State var offering: RevenueCat.Offering?
     
     func body(content: Content) -> some View {
         Group {

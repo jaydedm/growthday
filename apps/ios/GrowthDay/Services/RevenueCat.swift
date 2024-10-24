@@ -38,7 +38,7 @@ class RevenueCatService {
         return false
     }
     
-    static func currentOffering(for placement: OfferPlacement = .onboarding) async -> Offering? {
+    static func currentOffering(for placement: OfferPlacement = .onboarding) async -> RevenueCat.Offering? {
         do {
             let offerings = try await Purchases.shared.offerings()
             return offerings.currentOffering(forPlacement: placement.rawValue)

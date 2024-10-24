@@ -4,13 +4,13 @@ import Amplify
 extension GraphQLRequest {
     static func getEntity(id: String) -> GraphQLRequest<EntityWithoutChildren> {
         let document = """
-            query MyQuery($slugId: ID!) {
-              getEntity(slugId: $slugId) {
+            query MyQuery($id: ID!) {
+              getEntity(id: $id) {
                 entityType
                 description
                 order
-                rootSlugId
-                slugId
+                rootEntityId
+                id
                 title
                 visibility
                 assets {
@@ -32,7 +32,7 @@ extension GraphQLRequest {
             
         return GraphQLRequest<EntityWithoutChildren>(
             document: document,
-            variables: ["slugId": id],
+            variables: ["id": id],
             responseType: EntityWithoutChildren.self,
             decodePath: "getEntity"
         )
@@ -44,8 +44,8 @@ struct EntityWithoutChildren: Codable {
     var publishAt: Temporal.Date?
     var description: String?
     var order: Int
-    var rootSlugId: String?
-    var slugId: String
+    var rootEntityId: String?
+    var id: String
     var title: String
     var images: [EntityImage?]?
     var visibility: EntityVisibility

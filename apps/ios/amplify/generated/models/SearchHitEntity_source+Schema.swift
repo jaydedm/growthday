@@ -7,10 +7,10 @@ extension SearchHitEntity_source {
    public enum CodingKeys: String, ModelKey {
     case createdAt
     case images
-    case slugId
+    case id
     case visibility
     case entityType
-    case rootSlugId
+    case rootEntityId
     case description
     case liveState
     case startTime
@@ -23,6 +23,8 @@ extension SearchHitEntity_source {
     case validUntil
     case redirectId
     case tags
+    case requiredEntitlements
+    case enforceEntitlementsAt
   }
   
   public static let keys = CodingKeys.self
@@ -37,10 +39,10 @@ extension SearchHitEntity_source {
     model.fields(
       .field(searchHitEntity_source.createdAt, is: .optional, ofType: .dateTime),
       .field(searchHitEntity_source.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
-      .field(searchHitEntity_source.slugId, is: .optional, ofType: .string),
+      .field(searchHitEntity_source.id, is: .optional, ofType: .string),
       .field(searchHitEntity_source.visibility, is: .optional, ofType: .string),
       .field(searchHitEntity_source.entityType, is: .optional, ofType: .string),
-      .field(searchHitEntity_source.rootSlugId, is: .optional, ofType: .string),
+      .field(searchHitEntity_source.rootEntityId, is: .optional, ofType: .string),
       .field(searchHitEntity_source.description, is: .optional, ofType: .string),
       .field(searchHitEntity_source.liveState, is: .optional, ofType: .enum(type: EntityLiveState.self)),
       .field(searchHitEntity_source.startTime, is: .optional, ofType: .dateTime),
@@ -52,7 +54,9 @@ extension SearchHitEntity_source {
       .field(searchHitEntity_source.publishAt, is: .optional, ofType: .date),
       .field(searchHitEntity_source.validUntil, is: .optional, ofType: .dateTime),
       .field(searchHitEntity_source.redirectId, is: .optional, ofType: .string),
-      .field(searchHitEntity_source.tags, is: .optional, ofType: .embeddedCollection(of: String.self))
+      .field(searchHitEntity_source.tags, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(searchHitEntity_source.requiredEntitlements, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(searchHitEntity_source.enforceEntitlementsAt, is: .optional, ofType: .int)
     )
     }
 }

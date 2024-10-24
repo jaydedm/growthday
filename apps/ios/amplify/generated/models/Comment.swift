@@ -9,7 +9,7 @@ public struct Comment: Model {
   public var threadId: String
   public var parentType: CommentParentType?
   public var type: CommentType?
-  public var isPinned: Bool?
+  public var pinnedState: CommentPinnedState?
   public var version: Int?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
@@ -18,6 +18,7 @@ public struct Comment: Model {
       } 
     }
   public var likesCount: Int?
+  public var likes: List<CommentLike>?
   public var commentsCount: Int?
   public var replies: List<Comment>?
   internal var _parent: LazyReference<Comment>
@@ -27,7 +28,7 @@ public struct Comment: Model {
       } 
     }
   public var createdAt: Temporal.DateTime
-  public var images: [CdnImage]?
+  public var images: [CdnImage?]?
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
@@ -36,25 +37,27 @@ public struct Comment: Model {
       threadId: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
-      isPinned: Bool? = nil,
+      pinnedState: CommentPinnedState? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
       likesCount: Int? = nil,
+      likes: List<CommentLike>? = [],
       commentsCount: Int? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime,
-      images: [CdnImage]? = nil) {
+      images: [CdnImage?]? = nil) {
     self.init(id: id,
       content: content,
       visibility: visibility,
       threadId: threadId,
       parentType: parentType,
       type: type,
-      isPinned: isPinned,
+      pinnedState: pinnedState,
       version: version,
       author: author,
       likesCount: likesCount,
+      likes: likes,
       commentsCount: commentsCount,
       replies: replies,
       parent: parent,
@@ -68,15 +71,16 @@ public struct Comment: Model {
       threadId: String,
       parentType: CommentParentType? = nil,
       type: CommentType? = nil,
-      isPinned: Bool? = nil,
+      pinnedState: CommentPinnedState? = nil,
       version: Int? = nil,
       author: UserProfile? = nil,
       likesCount: Int? = nil,
+      likes: List<CommentLike>? = [],
       commentsCount: Int? = nil,
       replies: List<Comment>? = [],
       parent: Comment? = nil,
       createdAt: Temporal.DateTime,
-      images: [CdnImage]? = nil,
+      images: [CdnImage?]? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
       self.content = content
@@ -84,10 +88,11 @@ public struct Comment: Model {
       self.threadId = threadId
       self.parentType = parentType
       self.type = type
-      self.isPinned = isPinned
+      self.pinnedState = pinnedState
       self.version = version
       self._author = LazyReference(author)
       self.likesCount = likesCount
+      self.likes = likes
       self.commentsCount = commentsCount
       self.replies = replies
       self._parent = LazyReference(parent)
@@ -109,15 +114,16 @@ public struct Comment: Model {
       threadId = try values.decode(String.self, forKey: .threadId)
       parentType = try? values.decode(CommentParentType?.self, forKey: .parentType)
       type = try? values.decode(CommentType?.self, forKey: .type)
-      isPinned = try? values.decode(Bool?.self, forKey: .isPinned)
+      pinnedState = try? values.decode(CommentPinnedState?.self, forKey: .pinnedState)
       version = try? values.decode(Int?.self, forKey: .version)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       likesCount = try? values.decode(Int?.self, forKey: .likesCount)
+      likes = try values.decodeIfPresent(List<CommentLike>?.self, forKey: .likes) ?? .init()
       commentsCount = try? values.decode(Int?.self, forKey: .commentsCount)
       replies = try values.decodeIfPresent(List<Comment>?.self, forKey: .replies) ?? .init()
       _parent = try values.decodeIfPresent(LazyReference<Comment>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       createdAt = try values.decode(Temporal.DateTime.self, forKey: .createdAt)
-      images = try values.decode([CdnImage].self, forKey: .images)
+      images = try? values.decode([CdnImage].self, forKey: .images)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
   }
   public func encode(to encoder: Encoder) throws {
@@ -128,10 +134,11 @@ public struct Comment: Model {
       try container.encode(threadId, forKey: .threadId)
       try container.encode(parentType, forKey: .parentType)
       try container.encode(type, forKey: .type)
-      try container.encode(isPinned, forKey: .isPinned)
+      try container.encode(pinnedState, forKey: .pinnedState)
       try container.encode(version, forKey: .version)
       try container.encode(_author, forKey: .author)
       try container.encode(likesCount, forKey: .likesCount)
+      try container.encode(likes, forKey: .likes)
       try container.encode(commentsCount, forKey: .commentsCount)
       try container.encode(replies, forKey: .replies)
       try container.encode(_parent, forKey: .parent)

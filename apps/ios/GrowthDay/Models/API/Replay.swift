@@ -3,28 +3,27 @@ import AVFoundation
 import Amplify
 
 struct Replay: Searchable, Playable {
-    var id: String { slugId }
     var visibility: EntityVisibility
-    var slugId: String = ""
+    var id: String = ""
     var title: String
     var description: String?
     var entityType: EntityType
     var images: [EntityImage?]?
-    var rootSlugId: String?
+    var rootEntityId: String?
     var assets: Items<Asset>?
     var playbackPercentage: Double?
     var shareUrl: String? {
-        "https://app.growthday.com/learn/replays/\(slugId)"
+        "https://app.growthday.com/learn/replays/\(id)"
     }
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.playbackPercentage = playbackPercentage
     }
@@ -37,7 +36,7 @@ struct Replay: Searchable, Playable {
             where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }
         )
         else {
-            if let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId)) {
+            if let entity = await GrowthDayAPI.query(request: .getEntity(id: id)) {
                 if let _ = entity.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {
                     await Replay(from: entity).action(context: context)
                 } else {

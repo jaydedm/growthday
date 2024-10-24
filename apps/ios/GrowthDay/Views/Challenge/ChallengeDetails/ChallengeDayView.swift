@@ -21,7 +21,7 @@ struct ChallengeDayView: View {
                                 task: task,
                                 taskIndex: index,
                                 day: day,
-                                taskProgress: dayProgress?.children?.first(where: { $0?.entityId == task.slugId }) ?? nil
+                                taskProgress: dayProgress?.children?.first(where: { $0?.entityId == task.id }) ?? nil
                             )
                         )
                     )

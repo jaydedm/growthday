@@ -6,8 +6,8 @@ import AVFoundation
 /// This protocol is intended to be used to display search results in a List/Card UI,
 /// then delegate the tap action to the model implementing Searchable.
 protocol Searchable: Codable {
-    var rootSlugId: String? { get }
-    var slugId: String { get }
+    var rootEntityId: String? { get }
+    var id: String { get }
     var title: String { get }
     var description: String? { get }
     var entityType: EntityType { get }

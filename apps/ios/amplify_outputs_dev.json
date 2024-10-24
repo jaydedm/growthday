@@ -1,9 +1,9 @@
 {
   "auth": {
-    "user_pool_id": "us-east-1_NVKciPjtz",
+    "user_pool_id": "us-east-1_1iVDS5lgi",
     "aws_region": "us-east-1",
-    "user_pool_client_id": "osob5g6v4vl8d2tgh3kvnph3a",
-    "identity_pool_id": "us-east-1:5db0c590-4007-4afd-ae49-5fc1aa4de855",
+    "user_pool_client_id": "1bqio9bp5uprsqc7h4gioqecfh",
+    "identity_pool_id": "us-east-1:c82ec472-5639-446e-9717-a8dbeb166679",
     "mfa_methods": [],
     "standard_required_attributes": [
       "email"
@@ -14,13 +14,13 @@
     "user_verification_types": [
       "email"
     ],
-    "mfa_configuration": "OFF",
+    "mfa_configuration": "NONE",
     "password_policy": {
       "min_length": 8,
-      "require_numbers": true,
       "require_lowercase": true,
-      "require_uppercase": true,
-      "require_symbols": true
+      "require_numbers": true,
+      "require_symbols": true,
+      "require_uppercase": true
     },
     "oauth": {
       "identity_providers": [
@@ -55,9 +55,9 @@
     "unauthenticated_identities_enabled": true
   },
   "data": {
-    "url": "https://6nry3342jjaixhcvp2bvojekim.appsync-api.us-east-1.amazonaws.com/graphql",
+    "url": "https://aypdrndlubhfzn4oo24smpvn3a.appsync-api.us-east-1.amazonaws.com/graphql",
     "aws_region": "us-east-1",
-    "api_key": "da2-jlux3qzhnfayzcixqiegjf6lfa",
+    "api_key": "da2-n6acyokgibd63lppod4qiy7h24",
     "default_authorization_type": "API_KEY",
     "authorization_types": [
       "AMAZON_COGNITO_USER_POOLS",
@@ -350,6 +350,22 @@
               "isRequired": true,
               "attributes": []
             },
+            "visibility": {
+              "name": "visibility",
+              "isArray": false,
+              "type": {
+                "enum": "CommentVisibility"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "threadId": {
+              "name": "threadId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
             "parentId": {
               "name": "parentId",
               "isArray": false,
@@ -371,6 +387,15 @@
               "isArray": false,
               "type": {
                 "enum": "CommentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "pinnedState": {
+              "name": "pinnedState",
+              "isArray": false,
+              "type": {
+                "enum": "CommentPinnedState"
               },
               "isRequired": false,
               "attributes": []
@@ -404,12 +429,33 @@
                 ]
               }
             },
-            "visibility": {
-              "name": "visibility",
+            "likesCount": {
+              "name": "likesCount",
               "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "likes": {
+              "name": "likes",
+              "isArray": true,
               "type": {
-                "enum": "CommentVisibility"
+                "model": "CommentLike"
               },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "commentId"
+                ]
+              }
+            },
+            "commentsCount": {
+              "name": "commentsCount",
+              "isArray": false,
+              "type": "Int",
               "isRequired": false,
               "attributes": []
             },
@@ -451,6 +497,16 @@
               "isRequired": true,
               "attributes": []
             },
+            "images": {
+              "name": "images",
+              "isArray": true,
+              "type": {
+                "nonModel": "CdnImage"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
             "updatedAt": {
               "name": "updatedAt",
               "isArray": false,
@@ -472,6 +528,18 @@
               "properties": {
                 "fields": [
                   "id"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "commentsByThreadIdAndParentIdAndCreatedAt",
+                "queryField": "listCommentByThreadIdAndParentIdAndCreatedAt",
+                "fields": [
+                  "threadId",
+                  "parentId",
+                  "createdAt"
                 ]
               }
             },
@@ -542,11 +610,476 @@
             "sortKeyFieldNames": []
           }
         },
+        "DashboardCard": {
+          "name": "DashboardCard",
+          "fields": {
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "children": {
+              "name": "children",
+              "isArray": true,
+              "type": {
+                "model": "DashboardCardItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "date"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "DashboardCards",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "date"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "date",
+            "sortKeyFieldNames": []
+          }
+        },
+        "DashboardCardItem": {
+          "name": "DashboardCardItem",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "order": {
+              "name": "order",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": {
+                "enum": "DashboardCardItemType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "image": {
+              "name": "image",
+              "isArray": false,
+              "type": {
+                "nonModel": "CdnImage"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "parent": {
+              "name": "parent",
+              "isArray": false,
+              "type": {
+                "model": "DashboardCard"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "date"
+                ]
+              }
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "customPrompt": {
+              "name": "customPrompt",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "assessmentType": {
+              "name": "assessmentType",
+              "isArray": false,
+              "type": {
+                "enum": "DashboardCardItemAssessmentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "DashboardCardItems",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
+        "DashboardProgress": {
+          "name": "DashboardProgress",
+          "fields": {
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "completeTime": {
+              "name": "completeTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "children": {
+              "name": "children",
+              "isArray": true,
+              "type": {
+                "nonModel": "DashboardProgressItem"
+              },
+              "isRequired": true,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "DashboardProgresses",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "owner",
+                  "date"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "date"
+            ]
+          }
+        },
+        "DashboardStreak": {
+          "name": "DashboardStreak",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "startDate": {
+              "name": "startDate",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "lastActiveDate": {
+              "name": "lastActiveDate",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": true,
+              "attributes": []
+            },
+            "count": {
+              "name": "count",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "leaderboards": {
+              "name": "leaderboards",
+              "isArray": true,
+              "type": {
+                "model": "LeaderboardDashboardStreak"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "dashboardStreakId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "DashboardStreaks",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "dashboardStreaksByOwnerAndLastActiveDate",
+                "queryField": "listDashboardStreakByOwnerAndLastActiveDate",
+                "fields": [
+                  "owner",
+                  "lastActiveDate"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "operations": [
+                      "read"
+                    ],
+                    "identityClaim": "cognito:username"
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
         "Entity": {
           "name": "Entity",
           "fields": {
-            "slugId": {
-              "name": "slugId",
+            "id": {
+              "name": "id",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
@@ -608,7 +1141,7 @@
             "duration": {
               "name": "duration",
               "isArray": false,
-              "type": "Int",
+              "type": "Float",
               "isRequired": false,
               "attributes": []
             },
@@ -666,18 +1199,25 @@
             "tags": {
               "name": "tags",
               "isArray": true,
-              "type": {
-                "model": "EntityTag"
-              },
+              "type": "String",
               "isRequired": false,
               "attributes": [],
-              "isArrayNullable": true,
-              "association": {
-                "connectionType": "HAS_MANY",
-                "associatedWith": [
-                  "entityId"
-                ]
-              }
+              "isArrayNullable": true
+            },
+            "requiredEntitlements": {
+              "name": "requiredEntitlements",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "enforceEntitlementsAt": {
+              "name": "enforceEntitlementsAt",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
             },
             "order": {
               "name": "order",
@@ -686,8 +1226,8 @@
               "isRequired": false,
               "attributes": []
             },
-            "rootSlugId": {
-              "name": "rootSlugId",
+            "rootEntityId": {
+              "name": "rootEntityId",
               "isArray": false,
               "type": "ID",
               "isRequired": false,
@@ -731,6 +1271,22 @@
                 ]
               }
             },
+            "socialProof": {
+              "name": "socialProof",
+              "isArray": false,
+              "type": {
+                "model": "SocialProof"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "HAS_ONE",
+                "associatedWith": [
+                  "entityId"
+                ],
+                "targetNames": []
+              }
+            },
             "createdAt": {
               "name": "createdAt",
               "isArray": false,
@@ -759,7 +1315,7 @@
               "type": "key",
               "properties": {
                 "fields": [
-                  "slugId"
+                  "id"
                 ]
               }
             },
@@ -826,8 +1382,8 @@
             }
           ],
           "primaryKeyInfo": {
-            "isCustomPrimaryKey": true,
-            "primaryKeyFieldName": "slugId",
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
             "sortKeyFieldNames": []
           }
         },
@@ -951,8 +1507,8 @@
             "sortKeyFieldNames": []
           }
         },
-        "EntityTag": {
-          "name": "EntityTag",
+        "Message": {
+          "name": "Message",
           "fields": {
             "id": {
               "name": "id",
@@ -961,47 +1517,86 @@
               "isRequired": true,
               "attributes": []
             },
-            "entityId": {
-              "name": "entityId",
+            "content": {
+              "name": "content",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "mediaPosition": {
+              "name": "mediaPosition",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "metadata": {
+              "name": "metadata",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "roomId": {
+              "name": "roomId",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
               "attributes": []
             },
-            "tagId": {
-              "name": "tagId",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": true,
-              "attributes": []
-            },
-            "entity": {
-              "name": "entity",
+            "room": {
+              "name": "room",
               "isArray": false,
               "type": {
-                "model": "Entity"
+                "model": "ChatRoom"
               },
               "isRequired": false,
               "attributes": [],
               "association": {
                 "connectionType": "BELONGS_TO",
                 "targetNames": [
-                  "entityId"
+                  "roomId"
                 ]
               }
             },
-            "tag": {
-              "name": "tag",
+            "type": {
+              "name": "type",
               "isArray": false,
               "type": {
-                "model": "Tag"
+                "enum": "MessageType"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "pinnedState": {
+              "name": "pinnedState",
+              "isArray": false,
+              "type": {
+                "enum": "MessagePinnedState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "author": {
+              "name": "author",
+              "isArray": false,
+              "type": {
+                "model": "UserProfile"
               },
               "isRequired": false,
               "attributes": [],
               "association": {
                 "connectionType": "BELONGS_TO",
                 "targetNames": [
-                  "tagId"
+                  "owner"
                 ]
               }
             },
@@ -1010,8 +1605,7 @@
               "isArray": false,
               "type": "AWSDateTime",
               "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
+              "attributes": []
             },
             "updatedAt": {
               "name": "updatedAt",
@@ -1023,30 +1617,27 @@
             }
           },
           "syncable": true,
-          "pluralName": "EntityTags",
+          "pluralName": "Messages",
           "attributes": [
             {
               "type": "model",
               "properties": {}
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "messagesByRoomIdAndCreatedAt",
+                "queryField": "listMessageByRoomIdAndCreatedAt",
+                "fields": [
+                  "roomId",
+                  "createdAt"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
-                  {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
                   {
                     "allow": "private",
                     "operations": [
@@ -1066,6 +1657,16 @@
                       "delete",
                       "read"
                     ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "operations": [
+                      "delete",
+                      "update"
+                    ],
+                    "identityClaim": "cognito:username"
                   }
                 ]
               }
@@ -1077,8 +1678,8 @@
             "sortKeyFieldNames": []
           }
         },
-        "Tag": {
-          "name": "Tag",
+        "ChatRoom": {
+          "name": "ChatRoom",
           "fields": {
             "id": {
               "name": "id",
@@ -1087,18 +1688,18 @@
               "isRequired": true,
               "attributes": []
             },
-            "name": {
-              "name": "name",
+            "entityId": {
+              "name": "entityId",
               "isArray": false,
-              "type": "String",
+              "type": "ID",
               "isRequired": true,
               "attributes": []
             },
-            "entities": {
-              "name": "entities",
+            "messages": {
+              "name": "messages",
               "isArray": true,
               "type": {
-                "model": "EntityTag"
+                "model": "Message"
               },
               "isRequired": false,
               "attributes": [],
@@ -1106,17 +1707,32 @@
               "association": {
                 "connectionType": "HAS_MANY",
                 "associatedWith": [
-                  "tagId"
+                  "roomId"
                 ]
               }
+            },
+            "bannedUsers": {
+              "name": "bannedUsers",
+              "isArray": true,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "moderators": {
+              "name": "moderators",
+              "isArray": true,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
             },
             "createdAt": {
               "name": "createdAt",
               "isArray": false,
               "type": "AWSDateTime",
               "isRequired": false,
-              "attributes": [],
-              "isReadOnly": true
+              "attributes": []
             },
             "updatedAt": {
               "name": "updatedAt",
@@ -1128,30 +1744,35 @@
             }
           },
           "syncable": true,
-          "pluralName": "Tags",
+          "pluralName": "ChatRooms",
           "attributes": [
             {
               "type": "model",
               "properties": {}
             },
             {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "byEntity",
+                "queryField": "listChatRoomsByEntity",
+                "fields": [
+                  "entityId",
+                  "createdAt"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
-                  {
-                    "allow": "public",
-                    "provider": "iam",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
-                  },
                   {
                     "allow": "private",
                     "operations": [
@@ -1279,17 +1900,6 @@
                 "queryField": "listJournalByOwner",
                 "fields": [
                   "owner",
-                  "datetime"
-                ]
-              }
-            },
-            {
-              "type": "key",
-              "properties": {
-                "name": "byType",
-                "queryField": "listJournalByType",
-                "fields": [
-                  "journalType",
                   "datetime"
                 ]
               }
@@ -1425,6 +2035,13 @@
               "isRequired": true,
               "attributes": []
             },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
             "owner": {
               "name": "owner",
               "isArray": false,
@@ -1447,6 +2064,17 @@
             {
               "type": "model",
               "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "dailyLifescoresByParentIdAndOwner",
+                "queryField": "listDailyLifescoreByParentIdAndOwner",
+                "fields": [
+                  "parentId",
+                  "owner"
+                ]
+              }
             },
             {
               "type": "key",
@@ -1579,6 +2207,13 @@
               "isRequired": true,
               "attributes": []
             },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
             "owner": {
               "name": "owner",
               "isArray": false,
@@ -1601,6 +2236,17 @@
             {
               "type": "model",
               "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "monthlyLifescoresByParentIdAndOwner",
+                "queryField": "listMonthlyLifescoreByParentIdAndOwner",
+                "fields": [
+                  "parentId",
+                  "owner"
+                ]
+              }
             },
             {
               "type": "key",
@@ -1642,11 +2288,36 @@
         "Note": {
           "name": "Note",
           "fields": {
-            "id": {
-              "name": "id",
+            "parentId": {
+              "name": "parentId",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
+              "attributes": []
+            },
+            "parentType": {
+              "name": "parentType",
+              "isArray": false,
+              "type": {
+                "enum": "NoteParentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": {
+                "enum": "EntityType"
+              },
+              "isRequired": false,
               "attributes": []
             },
             "content": {
@@ -1656,48 +2327,27 @@
               "isRequired": true,
               "attributes": []
             },
-            "pinned": {
-              "name": "pinned",
-              "isArray": false,
-              "type": "Boolean",
-              "isRequired": true,
-              "attributes": []
-            },
-            "entityPosition": {
-              "name": "entityPosition",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "entityType": {
-              "name": "entityType",
+            "pinnedState": {
+              "name": "pinnedState",
               "isArray": false,
               "type": {
-                "enum": "EntityType"
+                "enum": "NotePinnedState"
               },
-              "isRequired": true,
-              "attributes": []
-            },
-            "entityId": {
-              "name": "entityId",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": true,
+              "isRequired": false,
               "attributes": []
             },
             "createdAt": {
               "name": "createdAt",
               "isArray": false,
               "type": "AWSDateTime",
-              "isRequired": true,
+              "isRequired": false,
               "attributes": []
             },
             "owner": {
               "name": "owner",
               "isArray": false,
               "type": "String",
-              "isRequired": false,
+              "isRequired": true,
               "attributes": []
             },
             "updatedAt": {
@@ -1719,18 +2369,17 @@
             {
               "type": "key",
               "properties": {
-                "name": "byEntityId",
-                "queryField": "listNotesByEntityId",
                 "fields": [
-                  "entityId",
-                  "createdAt"
+                  "owner",
+                  "parentId",
+                  "entityId"
                 ]
               }
             },
             {
               "type": "key",
               "properties": {
-                "name": "byOwner",
+                "name": "notesByOwnerAndCreatedAt",
                 "queryField": "listNotesByOwner",
                 "fields": [
                   "owner",
@@ -1759,9 +2408,12 @@
             }
           ],
           "primaryKeyInfo": {
-            "isCustomPrimaryKey": false,
-            "primaryKeyFieldName": "id",
-            "sortKeyFieldNames": []
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "parentId",
+              "entityId"
+            ]
           }
         },
         "RecentlyPlayed": {
@@ -1771,6 +2423,22 @@
               "name": "id",
               "isArray": false,
               "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": {
+                "enum": "EntityType"
+              },
               "isRequired": true,
               "attributes": []
             },
@@ -1798,15 +2466,6 @@
               "attributes": [],
               "isArrayNullable": true
             },
-            "entityType": {
-              "name": "entityType",
-              "isArray": false,
-              "type": {
-                "enum": "EntityType"
-              },
-              "isRequired": true,
-              "attributes": []
-            },
             "images": {
               "name": "images",
               "isArray": true,
@@ -1816,13 +2475,6 @@
               "isRequired": false,
               "attributes": [],
               "isArrayNullable": true
-            },
-            "entityId": {
-              "name": "entityId",
-              "isArray": false,
-              "type": "ID",
-              "isRequired": true,
-              "attributes": []
             },
             "owner": {
               "name": "owner",
@@ -1854,16 +2506,6 @@
             {
               "type": "model",
               "properties": {}
-            },
-            {
-              "type": "key",
-              "properties": {
-                "name": "recentlyPlayedsByEntityId",
-                "queryField": "listRecentlyPlayedByEntityId",
-                "fields": [
-                  "entityId"
-                ]
-              }
             },
             {
               "type": "key",
@@ -1915,7 +2557,7 @@
             "date": {
               "name": "date",
               "isArray": false,
-              "type": "AWSDate",
+              "type": "String",
               "isRequired": true,
               "attributes": []
             },
@@ -1928,6 +2570,20 @@
               "isRequired": false,
               "attributes": [],
               "isArrayNullable": true
+            },
+            "started": {
+              "name": "started",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "completed": {
+              "name": "completed",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
             },
             "createdAt": {
               "name": "createdAt",
@@ -2026,14 +2682,14 @@
             "date": {
               "name": "date",
               "isArray": false,
-              "type": "AWSDate",
+              "type": "String",
               "isRequired": true,
               "attributes": []
             },
             "endDate": {
               "name": "endDate",
               "isArray": false,
-              "type": "AWSDate",
+              "type": "String",
               "isRequired": false,
               "attributes": []
             },
@@ -2269,6 +2925,13 @@
               "isRequired": true,
               "attributes": []
             },
+            "threadId": {
+              "name": "threadId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
             "userProfileId": {
               "name": "userProfileId",
               "isArray": false,
@@ -2276,11 +2939,11 @@
               "isRequired": true,
               "attributes": []
             },
-            "socialProof": {
-              "name": "socialProof",
+            "comment": {
+              "name": "comment",
               "isArray": false,
               "type": {
-                "model": "SocialProof"
+                "model": "Comment"
               },
               "isRequired": false,
               "attributes": [],
@@ -2344,10 +3007,11 @@
             {
               "type": "key",
               "properties": {
-                "name": "commentLikesByUserProfileId",
-                "queryField": "listCommentLikeByUserProfileId",
+                "name": "commentLikesByUserProfileIdAndThreadId",
+                "queryField": "listCommentLikeByUserProfileIdAndThreadId",
                 "fields": [
-                  "userProfileId"
+                  "userProfileId",
+                  "threadId"
                 ]
               }
             },
@@ -2397,6 +3061,383 @@
             "sortKeyFieldNames": []
           }
         },
+        "ActiveViewSession": {
+          "name": "ActiveViewSession",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfileId": {
+              "name": "userProfileId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfile": {
+              "name": "userProfile",
+              "isArray": false,
+              "type": {
+                "model": "UserProfile"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "userProfileId"
+                ]
+              }
+            },
+            "socialProof": {
+              "name": "socialProof",
+              "isArray": false,
+              "type": {
+                "model": "SocialProof"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "entityId"
+                ]
+              }
+            },
+            "heartbeatCount": {
+              "name": "heartbeatCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            }
+          },
+          "syncable": true,
+          "pluralName": "ActiveViewSessions",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "id"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "activeViewSessionsByEntityIdAndUpdatedAt",
+                "queryField": "listActiveViewSessionByEntityIdAndUpdatedAt",
+                "fields": [
+                  "entityId",
+                  "updatedAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "activeViewSessionsByUserProfileId",
+                "queryField": "listActiveViewSessionByUserProfileId",
+                "fields": [
+                  "userProfileId"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
+        "EventRsvp": {
+          "name": "EventRsvp",
+          "fields": {
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "parentType": {
+              "name": "parentType",
+              "isArray": false,
+              "type": {
+                "enum": "EventRsvpParentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "eventStartTime": {
+              "name": "eventStartTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfileId": {
+              "name": "userProfileId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfile": {
+              "name": "userProfile",
+              "isArray": false,
+              "type": {
+                "model": "UserProfile"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "userProfileId"
+                ]
+              }
+            },
+            "socialProofId": {
+              "name": "socialProofId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "socialProof": {
+              "name": "socialProof",
+              "isArray": false,
+              "type": {
+                "model": "SocialProof"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "socialProofId"
+                ]
+              }
+            },
+            "meetupId": {
+              "name": "meetupId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "meetup": {
+              "name": "meetup",
+              "isArray": false,
+              "type": {
+                "model": "Meetup"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "meetupId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "EventRsvps",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "owner",
+                  "parentId"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "eventRsvpsByOwnerAndEventStartTimeAndCreatedAt",
+                "queryField": "listEventRsvpByOwnerAndEventStartTimeAndCreatedAt",
+                "fields": [
+                  "owner",
+                  "eventStartTime",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "parentId"
+            ]
+          }
+        },
         "UserProfile": {
           "name": "UserProfile",
           "fields": {
@@ -2421,11 +3462,18 @@
               "isRequired": false,
               "attributes": []
             },
+            "totalCoinsCount": {
+              "name": "totalCoinsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
             "profileImage": {
               "name": "profileImage",
               "isArray": false,
               "type": {
-                "nonModel": "UserProfileImage"
+                "nonModel": "CdnImage"
               },
               "isRequired": false,
               "attributes": []
@@ -2434,7 +3482,7 @@
               "name": "cover",
               "isArray": false,
               "type": {
-                "nonModel": "UserProfileImage"
+                "nonModel": "CdnImage"
               },
               "isRequired": false,
               "attributes": []
@@ -2492,6 +3540,86 @@
               "isArray": true,
               "type": {
                 "model": "Comment"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "owner"
+                ]
+              }
+            },
+            "messages": {
+              "name": "messages",
+              "isArray": true,
+              "type": {
+                "model": "Message"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "owner"
+                ]
+              }
+            },
+            "activeViewSessions": {
+              "name": "activeViewSessions",
+              "isArray": true,
+              "type": {
+                "model": "ActiveViewSession"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "userProfileId"
+                ]
+              }
+            },
+            "rsvps": {
+              "name": "rsvps",
+              "isArray": true,
+              "type": {
+                "model": "EventRsvp"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "userProfileId"
+                ]
+              }
+            },
+            "leaderboards": {
+              "name": "leaderboards",
+              "isArray": true,
+              "type": {
+                "model": "Leaderboard"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "userProfileId"
+                ]
+              }
+            },
+            "meetups": {
+              "name": "meetups",
+              "isArray": true,
+              "type": {
+                "model": "Meetup"
               },
               "isRequired": false,
               "attributes": [],
@@ -2601,6 +3729,28 @@
               "isRequired": true,
               "attributes": []
             },
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entity": {
+              "name": "entity",
+              "isArray": false,
+              "type": {
+                "model": "Entity"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "entityId"
+                ]
+              }
+            },
             "version": {
               "name": "version",
               "isArray": false,
@@ -2636,6 +3786,20 @@
               "isRequired": false,
               "attributes": []
             },
+            "viewerCount": {
+              "name": "viewerCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "rsvpCount": {
+              "name": "rsvpCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
             "entityLikes": {
               "name": "entityLikes",
               "isArray": true,
@@ -2652,11 +3816,11 @@
                 ]
               }
             },
-            "commentLikes": {
-              "name": "commentLikes",
+            "viewSessions": {
+              "name": "viewSessions",
               "isArray": true,
               "type": {
-                "model": "CommentLike"
+                "model": "ActiveViewSession"
               },
               "isRequired": false,
               "attributes": [],
@@ -2664,7 +3828,23 @@
               "association": {
                 "connectionType": "HAS_MANY",
                 "associatedWith": [
-                  "commentId"
+                  "entityId"
+                ]
+              }
+            },
+            "rsvps": {
+              "name": "rsvps",
+              "isArray": true,
+              "type": {
+                "model": "EventRsvp"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "socialProofId"
                 ]
               }
             },
@@ -2721,9 +3901,7 @@
                   {
                     "allow": "private",
                     "operations": [
-                      "create",
-                      "read",
-                      "update"
+                      "read"
                     ]
                   },
                   {
@@ -2840,28 +4018,6 @@
             {
               "type": "key",
               "properties": {
-                "name": "growthCoinTransactionsBySourceAndCreatedAt",
-                "queryField": "listGrowthCoinTransactionBySourceAndCreatedAt",
-                "fields": [
-                  "source",
-                  "createdAt"
-                ]
-              }
-            },
-            {
-              "type": "key",
-              "properties": {
-                "name": "growthCoinTransactionsBySourceEventAndCreatedAt",
-                "queryField": "listGrowthCoinTransactionBySourceEventAndCreatedAt",
-                "fields": [
-                  "sourceEvent",
-                  "createdAt"
-                ]
-              }
-            },
-            {
-              "type": "key",
-              "properties": {
                 "name": "growthCoinTransactionsByOwnerAndCreatedAt",
                 "queryField": "listGrowthCoinTransactionByOwnerAndCreatedAt",
                 "fields": [
@@ -2896,35 +4052,99 @@
             "sortKeyFieldNames": []
           }
         },
-        "EntityViews": {
-          "name": "EntityViews",
+        "Leaderboard": {
+          "name": "Leaderboard",
           "fields": {
-            "entityId": {
-              "name": "entityId",
+            "highestStreakCountAndTotalCoinsCount": {
+              "name": "highestStreakCountAndTotalCoinsCount",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalStreaksCount": {
+              "name": "totalStreaksCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "highestStreakCount": {
+              "name": "highestStreakCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalCoinsCount": {
+              "name": "totalCoinsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalReferralsCount": {
+              "name": "totalReferralsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalLeadsCount": {
+              "name": "totalLeadsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "month": {
+              "name": "month",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "ranking": {
+              "name": "ranking",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "userProfileId": {
+              "name": "userProfileId",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
               "attributes": []
             },
-            "version": {
-              "name": "version",
+            "profile": {
+              "name": "profile",
               "isArray": false,
-              "type": "Int",
+              "type": {
+                "model": "UserProfile"
+              },
               "isRequired": false,
-              "attributes": []
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "userProfileId"
+                ]
+              }
             },
-            "viewerCount": {
-              "name": "viewerCount",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "sessions": {
-              "name": "sessions",
+            "dashboardStreaks": {
+              "name": "dashboardStreaks",
               "isArray": true,
               "type": {
-                "model": "ViewSession"
+                "model": "LeaderboardDashboardStreak"
               },
               "isRequired": false,
               "attributes": [],
@@ -2932,7 +4152,8 @@
               "association": {
                 "connectionType": "HAS_MANY",
                 "associatedWith": [
-                  "entityId"
+                  "owner",
+                  "month"
                 ]
               }
             },
@@ -2954,7 +4175,7 @@
             }
           },
           "syncable": true,
-          "pluralName": "EntityViews",
+          "pluralName": "Leaderboards",
           "attributes": [
             {
               "type": "model",
@@ -2964,7 +4185,246 @@
               "type": "key",
               "properties": {
                 "fields": [
-                  "entityId"
+                  "owner",
+                  "month"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "leaderboardsByMonthAndHighestStreakCountAndTotalCoinsCount",
+                "queryField": "listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount",
+                "fields": [
+                  "month",
+                  "highestStreakCountAndTotalCoinsCount"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "operations": [
+                      "read"
+                    ],
+                    "identityClaim": "cognito:username"
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "month"
+            ]
+          }
+        },
+        "LeaderboardDashboardStreak": {
+          "name": "LeaderboardDashboardStreak",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "month": {
+              "name": "month",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "dashboardStreakId": {
+              "name": "dashboardStreakId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "leaderboard": {
+              "name": "leaderboard",
+              "isArray": false,
+              "type": {
+                "model": "Leaderboard"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "owner",
+                  "month"
+                ]
+              }
+            },
+            "dashboardStreak": {
+              "name": "dashboardStreak",
+              "isArray": false,
+              "type": {
+                "model": "DashboardStreak"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "dashboardStreakId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "LeaderboardDashboardStreaks",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "operations": [
+                      "read"
+                    ],
+                    "identityClaim": "cognito:username"
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
+        "Product": {
+          "name": "Product",
+          "fields": {
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "frequency": {
+              "name": "frequency",
+              "isArray": false,
+              "type": {
+                "enum": "ProductFrequency"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "stripePriceId": {
+              "name": "stripePriceId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "stripeProductId": {
+              "name": "stripeProductId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "offerings": {
+              "name": "offerings",
+              "isArray": true,
+              "type": {
+                "model": "OfferingProduct"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "productId"
+                ]
+              }
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Products",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "stripePriceId"
                 ]
               }
             },
@@ -2989,9 +4449,7 @@
                   {
                     "allow": "private",
                     "operations": [
-                      "create",
-                      "read",
-                      "update"
+                      "read"
                     ]
                   },
                   {
@@ -3014,12 +4472,174 @@
           ],
           "primaryKeyInfo": {
             "isCustomPrimaryKey": true,
-            "primaryKeyFieldName": "entityId",
+            "primaryKeyFieldName": "stripePriceId",
             "sortKeyFieldNames": []
           }
         },
-        "ViewSession": {
-          "name": "ViewSession",
+        "Offering": {
+          "name": "Offering",
+          "fields": {
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "slugId": {
+              "name": "slugId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "isDefault": {
+              "name": "isDefault",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "image": {
+              "name": "image",
+              "isArray": false,
+              "type": {
+                "nonModel": "OfferingImage"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "cta": {
+              "name": "cta",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "products": {
+              "name": "products",
+              "isArray": true,
+              "type": {
+                "model": "OfferingProduct"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "offeringId"
+                ]
+              }
+            },
+            "features": {
+              "name": "features",
+              "isArray": true,
+              "type": {
+                "nonModel": "OfferingFeature"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "overrides": {
+              "name": "overrides",
+              "isArray": false,
+              "type": {
+                "nonModel": "OfferingOverrides"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Offerings",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "slugId"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "slugId",
+            "sortKeyFieldNames": []
+          }
+        },
+        "OfferingProduct": {
+          "name": "OfferingProduct",
           "fields": {
             "id": {
               "name": "id",
@@ -3028,53 +4648,47 @@
               "isRequired": true,
               "attributes": []
             },
-            "entityId": {
-              "name": "entityId",
+            "offeringId": {
+              "name": "offeringId",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
               "attributes": []
             },
-            "userProfileId": {
-              "name": "userProfileId",
+            "productId": {
+              "name": "productId",
               "isArray": false,
               "type": "ID",
               "isRequired": true,
               "attributes": []
             },
-            "joinTime": {
-              "name": "joinTime",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": true,
-              "attributes": []
-            },
-            "lastHeartbeat": {
-              "name": "lastHeartbeat",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": true,
-              "attributes": []
-            },
-            "leaveTime": {
-              "name": "leaveTime",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": false,
-              "attributes": []
-            },
-            "entityView": {
-              "name": "entityView",
+            "offering": {
+              "name": "offering",
               "isArray": false,
               "type": {
-                "model": "EntityViews"
+                "model": "Offering"
               },
               "isRequired": false,
               "attributes": [],
               "association": {
                 "connectionType": "BELONGS_TO",
                 "targetNames": [
-                  "entityId"
+                  "offeringId"
+                ]
+              }
+            },
+            "product": {
+              "name": "product",
+              "isArray": false,
+              "type": {
+                "model": "Product"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "productId"
                 ]
               }
             },
@@ -3096,43 +4710,16 @@
             }
           },
           "syncable": true,
-          "pluralName": "ViewSessions",
+          "pluralName": "OfferingProducts",
           "attributes": [
             {
               "type": "model",
               "properties": {}
             },
             {
-              "type": "key",
-              "properties": {
-                "name": "viewSessionsByEntityIdAndUserProfileId",
-                "queryField": "listViewSessionByEntityIdAndUserProfileId",
-                "fields": [
-                  "entityId",
-                  "userProfileId"
-                ]
-              }
-            },
-            {
-              "type": "key",
-              "properties": {
-                "name": "viewSessionsByUserProfileId",
-                "queryField": "listViewSessionByUserProfileId",
-                "fields": [
-                  "userProfileId"
-                ]
-              }
-            },
-            {
               "type": "auth",
               "properties": {
                 "rules": [
-                  {
-                    "allow": "private",
-                    "operations": [
-                      "read"
-                    ]
-                  },
                   {
                     "allow": "public",
                     "provider": "iam",
@@ -3143,6 +4730,238 @@
                   {
                     "allow": "public",
                     "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "groupClaim": "cognito:groups",
+                    "provider": "userPools",
+                    "allow": "groups",
+                    "groups": [
+                      "content"
+                    ],
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        },
+        "Meetup": {
+          "name": "Meetup",
+          "fields": {
+            "slugId": {
+              "name": "slugId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "visibility": {
+              "name": "visibility",
+              "isArray": false,
+              "type": {
+                "enum": "EntityVisibility"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "agenda": {
+              "name": "agenda",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": {
+                "enum": "MeetupLiveState"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "thumbnail": {
+              "name": "thumbnail",
+              "isArray": false,
+              "type": {
+                "nonModel": "MeetupThumbnail"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "roomUrl": {
+              "name": "roomUrl",
+              "isArray": false,
+              "type": "AWSURL",
+              "isRequired": false,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "duration": {
+              "name": "duration",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "author": {
+              "name": "author",
+              "isArray": false,
+              "type": {
+                "model": "UserProfile"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "association": {
+                "connectionType": "BELONGS_TO",
+                "targetNames": [
+                  "owner"
+                ]
+              }
+            },
+            "rsvpCount": {
+              "name": "rsvpCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "rsvps": {
+              "name": "rsvps",
+              "isArray": true,
+              "type": {
+                "model": "EventRsvp"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true,
+              "association": {
+                "connectionType": "HAS_MANY",
+                "associatedWith": [
+                  "meetupId"
+                ]
+              }
+            },
+            "version": {
+              "name": "version",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Meetups",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "slugId"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "meetupsByOwnerAndStartTime",
+                "queryField": "listMeetupByOwnerAndStartTime",
+                "fields": [
+                  "owner",
+                  "startTime"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "meetupsByLiveStateAndStartTime",
+                "queryField": "listMeetupByLiveStateAndStartTime",
+                "fields": [
+                  "liveState",
+                  "startTime"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "iam",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
                     "operations": [
                       "read"
                     ]
@@ -3178,8 +4997,8 @@
             }
           ],
           "primaryKeyInfo": {
-            "isCustomPrimaryKey": false,
-            "primaryKeyFieldName": "id",
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "slugId",
             "sortKeyFieldNames": []
           }
         }
@@ -3192,6 +5011,7 @@
             "AUDIO_URL",
             "PDF_URL",
             "VIDEO_URL",
+            "LIVE_ROOM_URL",
             "VIMEO_ID",
             "WISTIA_ID",
             "YOUTUBE_ID"
@@ -3226,7 +5046,8 @@
             "CHALLENGE_DAY",
             "CHALLENGE_TASK_ITEM",
             "CHALLENGE_TASK_JOURNAL",
-            "CHALLENGE_TASK_SHARE"
+            "CHALLENGE_TASK_SHARE",
+            "GROWTH_REC"
           ]
         },
         "EntityImageType": {
@@ -3250,6 +5071,14 @@
             "ENDED",
             "ON_DEMAND",
             "REDIRECT"
+          ]
+        },
+        "MessageType": {
+          "name": "MessageType",
+          "values": [
+            "TEXT",
+            "REACTION",
+            "SYSTEM"
           ]
         },
         "JournalType": {
@@ -3289,7 +5118,9 @@
           "values": [
             "LIFESCORE",
             "JOURNAL",
-            "FEEDBACK"
+            "FEEDBACK",
+            "CHALLENGE",
+            "DASHBOARD"
           ]
         },
         "GrowthCoinTransactionSourceEvent": {
@@ -3299,7 +5130,28 @@
             "WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED",
             "JOURNAL_CREATED",
             "ISSUE_REPORTED",
-            "FEEDBACK_REPORTED"
+            "FEEDBACK_REPORTED",
+            "CHALLENGE_TASK_COMPLETED",
+            "GROWTH_LOOP_COMPLETED"
+          ]
+        },
+        "StripeTransactionStatus": {
+          "name": "StripeTransactionStatus",
+          "values": [
+            "TxDraft",
+            "TxOpen",
+            "TxPaid",
+            "TxUncollectible",
+            "TxVoid"
+          ]
+        },
+        "MeetupLiveState": {
+          "name": "MeetupLiveState",
+          "values": [
+            "UPCOMING",
+            "LIVE",
+            "CANCELED",
+            "ENDED"
           ]
         },
         "CommentParentType": {
@@ -3308,7 +5160,8 @@
             "ENTITY",
             "JOURNAL",
             "CHECKLIST",
-            "COMMENT"
+            "COMMENT",
+            "COMMUNITY_CHAT"
           ]
         },
         "CommentType": {
@@ -3318,10 +5171,95 @@
             "REPLY"
           ]
         },
+        "CommentPinnedState": {
+          "name": "CommentPinnedState",
+          "values": [
+            "PINNED",
+            "UNPINNED"
+          ]
+        },
+        "GetCommunityFeedFeedType": {
+          "name": "GetCommunityFeedFeedType",
+          "values": [
+            "LATEST",
+            "FYP"
+          ]
+        },
+        "HasNewFeedItemsFeedType": {
+          "name": "HasNewFeedItemsFeedType",
+          "values": [
+            "LATEST",
+            "FYP"
+          ]
+        },
+        "DashboardCardItemType": {
+          "name": "DashboardCardItemType",
+          "values": [
+            "ENTITY",
+            "CHECKLIST",
+            "JOURNAL",
+            "LIFESCORE"
+          ]
+        },
+        "DashboardCardItemAssessmentType": {
+          "name": "DashboardCardItemAssessmentType",
+          "values": [
+            "DAILY",
+            "MONTHLY"
+          ]
+        },
         "GetRecommendationsRecommenderType": {
           "name": "GetRecommendationsRecommenderType",
           "values": [
+            "BECAUSE_YOU_WATCHED_X",
+            "MORE_LIKE_X",
+            "MOST_POPULAR",
+            "TRENDING_NOW",
             "TOP_PICKS"
+          ]
+        },
+        "MessagePinnedState": {
+          "name": "MessagePinnedState",
+          "values": [
+            "PINNED",
+            "UNPINNED"
+          ]
+        },
+        "NoteParentType": {
+          "name": "NoteParentType",
+          "values": [
+            "ENTITY",
+            "MEETUP",
+            "CHALLENGE_PROGRESS"
+          ]
+        },
+        "NotePinnedState": {
+          "name": "NotePinnedState",
+          "values": [
+            "PINNED",
+            "UNPINNED"
+          ]
+        },
+        "EventRsvpParentType": {
+          "name": "EventRsvpParentType",
+          "values": [
+            "EVENT",
+            "MEETUP"
+          ]
+        },
+        "ProductFrequency": {
+          "name": "ProductFrequency",
+          "values": [
+            "MONTH",
+            "YEAR",
+            "ONE_TIME"
+          ]
+        },
+        "SearchMeetupsSortDirection": {
+          "name": "SearchMeetupsSortDirection",
+          "values": [
+            "asc",
+            "desc"
           ]
         },
         "CdnAssetUploadResponseUploadUrlRequestMethod": {
@@ -3329,9 +5267,99 @@
           "values": [
             "PUT"
           ]
+        },
+        "CommunityItemParentType": {
+          "name": "CommunityItemParentType",
+          "values": [
+            "ENTITY",
+            "JOURNAL",
+            "CHECKLIST",
+            "COMMENT"
+          ]
+        },
+        "CommunityItemPinnedState": {
+          "name": "CommunityItemPinnedState",
+          "values": [
+            "PINNED",
+            "UNPINNED"
+          ]
+        },
+        "StripeSubscriptionLineItemInterval": {
+          "name": "StripeSubscriptionLineItemInterval",
+          "values": [
+            "day",
+            "month",
+            "week",
+            "year"
+          ]
+        },
+        "StripeSubscriptionStatus": {
+          "name": "StripeSubscriptionStatus",
+          "values": [
+            "active",
+            "canceled",
+            "incomplete",
+            "incomplete_expired",
+            "past_due",
+            "paused",
+            "trialing",
+            "unpaid"
+          ]
+        },
+        "OfferingFeatureIcon": {
+          "name": "OfferingFeatureIcon",
+          "values": [
+            "CHECK",
+            "CHECK_CIRCLE",
+            "ADD",
+            "ADD_CIRCLE",
+            "MINUS",
+            "MINUS_CIRCLE"
+          ]
+        },
+        "OfferingOverridesTrialFrequency": {
+          "name": "OfferingOverridesTrialFrequency",
+          "values": [
+            "DAY",
+            "MONTH",
+            "YEAR"
+          ]
         }
       },
       "nonModels": {
+        "CdnImage": {
+          "name": "CdnImage",
+          "fields": {
+            "url": {
+              "name": "url",
+              "isArray": false,
+              "type": "AWSURL",
+              "isRequired": true,
+              "attributes": []
+            },
+            "cdnId": {
+              "name": "cdnId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "width": {
+              "name": "width",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "height": {
+              "name": "height",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
         "CdnAssetUploadResponse": {
           "name": "CdnAssetUploadResponse",
           "fields": {
@@ -3347,6 +5375,13 @@
               "isArray": false,
               "type": "String",
               "isRequired": true,
+              "attributes": []
+            },
+            "checksum": {
+              "name": "checksum",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
               "attributes": []
             },
             "uploadUrl": {
@@ -3370,6 +5405,18 @@
                 "enum": "CdnAssetUploadResponseUploadUrlRequestMethod"
               },
               "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "CdnAssetDeleteResponse": {
+          "name": "CdnAssetDeleteResponse",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
               "attributes": []
             }
           }
@@ -3447,6 +5494,156 @@
               "isRequired": false,
               "attributes": [],
               "isArrayNullable": true
+            }
+          }
+        },
+        "CommunityItem": {
+          "name": "CommunityItem",
+          "fields": {
+            "authorId": {
+              "name": "authorId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "displayName": {
+              "name": "displayName",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "profileImage": {
+              "name": "profileImage",
+              "isArray": false,
+              "type": {
+                "nonModel": "CdnImage"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityInfo": {
+              "name": "entityInfo",
+              "isArray": false,
+              "type": {
+                "nonModel": "CommunityItemEntityInfo"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "content": {
+              "name": "content",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "parentType": {
+              "name": "parentType",
+              "isArray": false,
+              "type": {
+                "enum": "CommunityItemParentType"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "pinnedState": {
+              "name": "pinnedState",
+              "isArray": false,
+              "type": {
+                "enum": "CommunityItemPinnedState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": true,
+              "attributes": []
+            },
+            "likesCount": {
+              "name": "likesCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "commentsCount": {
+              "name": "commentsCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "CommunityFeedResponse": {
+          "name": "CommunityFeedResponse",
+          "fields": {
+            "interactionId": {
+              "name": "interactionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "nextToken": {
+              "name": "nextToken",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "items": {
+              "name": "items",
+              "isArray": true,
+              "type": {
+                "nonModel": "CommunityItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            }
+          }
+        },
+        "HasNewFeedItemsResponse": {
+          "name": "HasNewFeedItemsResponse",
+          "fields": {
+            "numItems": {
+              "name": "numItems",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "DashboardProgressItem": {
+          "name": "DashboardProgressItem",
+          "fields": {
+            "completeTime": {
+              "name": "completeTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
             }
           }
         },
@@ -3578,6 +5775,180 @@
             },
             "suggest": {
               "name": "suggest",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "RecommendedItem": {
+          "name": "RecommendedItem",
+          "fields": {
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "images": {
+              "name": "images",
+              "isArray": true,
+              "type": {
+                "nonModel": "EntityImage"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "visibility": {
+              "name": "visibility",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "rootEntityId": {
+              "name": "rootEntityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": {
+                "enum": "EntityLiveState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "duration": {
+              "name": "duration",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "parentId": {
+              "name": "parentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "order": {
+              "name": "order",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "publishAt": {
+              "name": "publishAt",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": false,
+              "attributes": []
+            },
+            "validUntil": {
+              "name": "validUntil",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "redirectId": {
+              "name": "redirectId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "tags": {
+              "name": "tags",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "requiredEntitlements": {
+              "name": "requiredEntitlements",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "enforceEntitlementsAt": {
+              "name": "enforceEntitlementsAt",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "RecommendedResult": {
+          "name": "RecommendedResult",
+          "fields": {
+            "items": {
+              "name": "items",
+              "isArray": true,
+              "type": {
+                "nonModel": "RecommendedItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "recommendationId": {
+              "name": "recommendationId",
               "isArray": false,
               "type": "String",
               "isRequired": false,
@@ -3806,6 +6177,13 @@
               "type": "Boolean",
               "isRequired": false,
               "attributes": []
+            },
+            "order": {
+              "name": "order",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
             }
           }
         },
@@ -3846,59 +6224,6 @@
               "type": "AWSURL",
               "isRequired": false,
               "attributes": []
-            }
-          }
-        },
-        "UserProfileImage": {
-          "name": "UserProfileImage",
-          "fields": {
-            "height": {
-              "name": "height",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "width": {
-              "name": "width",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false,
-              "attributes": []
-            },
-            "s3Key": {
-              "name": "s3Key",
-              "isArray": false,
-              "type": "String",
-              "isRequired": true,
-              "attributes": []
-            }
-          }
-        },
-        "recommendedItem": {
-          "name": "recommendedItem",
-          "fields": {
-            "itemId": {
-              "name": "itemId",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            }
-          }
-        },
-        "recommendedResult": {
-          "name": "recommendedResult",
-          "fields": {
-            "itemList": {
-              "name": "itemList",
-              "isArray": true,
-              "type": {
-                "nonModel": "recommendedItem"
-              },
-              "isRequired": false,
-              "attributes": [],
-              "isArrayNullable": true
             }
           }
         },
@@ -4400,8 +6725,10 @@
             "status": {
               "name": "status",
               "isArray": false,
-              "type": "String",
-              "isRequired": true,
+              "type": {
+                "enum": "StripeTransactionStatus"
+              },
+              "isRequired": false,
               "attributes": []
             },
             "date": {
@@ -4418,11 +6745,183 @@
               "isRequired": true,
               "attributes": []
             },
+            "invoicePdfUrl": {
+              "name": "invoicePdfUrl",
+              "isArray": false,
+              "type": "AWSURL",
+              "isRequired": false,
+              "attributes": []
+            },
             "lineItems": {
               "name": "lineItems",
               "isArray": true,
               "type": {
                 "nonModel": "StripeTransactionLineItem"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": false
+            }
+          }
+        },
+        "StripeTransactionsResponse": {
+          "name": "StripeTransactionsResponse",
+          "fields": {
+            "items": {
+              "name": "items",
+              "isArray": true,
+              "type": {
+                "nonModel": "StripeTransaction"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": false
+            },
+            "nextToken": {
+              "name": "nextToken",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "StripeSubscriptionLineItem": {
+          "name": "StripeSubscriptionLineItem",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "priceId": {
+              "name": "priceId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "amount": {
+              "name": "amount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "quantity": {
+              "name": "quantity",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "currency": {
+              "name": "currency",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "interval": {
+              "name": "interval",
+              "isArray": false,
+              "type": {
+                "enum": "StripeSubscriptionLineItemInterval"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "productId": {
+              "name": "productId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "productName": {
+              "name": "productName",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "productImage": {
+              "name": "productImage",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "StripeSubscription": {
+          "name": "StripeSubscription",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "status": {
+              "name": "status",
+              "isArray": false,
+              "type": {
+                "enum": "StripeSubscriptionStatus"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "periodStart": {
+              "name": "periodStart",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "periodEnd": {
+              "name": "periodEnd",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "trialStart": {
+              "name": "trialStart",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "trialEnd": {
+              "name": "trialEnd",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "canceledAt": {
+              "name": "canceledAt",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "endedAt": {
+              "name": "endedAt",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "lineItems": {
+              "name": "lineItems",
+              "isArray": true,
+              "type": {
+                "nonModel": "StripeSubscriptionLineItem"
               },
               "isRequired": false,
               "attributes": [],
@@ -4465,13 +6964,190 @@
             }
           }
         },
-        "SearchHitEntity_source": {
-          "name": "SearchHitEntity_source",
+        "OfferingImage": {
+          "name": "OfferingImage",
           "fields": {
-            "createdAt": {
-              "name": "createdAt",
+            "height": {
+              "name": "height",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "width": {
+              "name": "width",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "url": {
+              "name": "url",
+              "isArray": false,
+              "type": "AWSURL",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "OfferingFeature": {
+          "name": "OfferingFeature",
+          "fields": {
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "icon": {
+              "name": "icon",
+              "isArray": false,
+              "type": {
+                "enum": "OfferingFeatureIcon"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "OfferingOverrides": {
+          "name": "OfferingOverrides",
+          "fields": {
+            "skipCreditCard": {
+              "name": "skipCreditCard",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false,
+              "attributes": []
+            },
+            "trialDuration": {
+              "name": "trialDuration",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "trialFrequency": {
+              "name": "trialFrequency",
+              "isArray": false,
+              "type": {
+                "enum": "OfferingOverridesTrialFrequency"
+              },
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "StartMeetupResponse": {
+          "name": "StartMeetupResponse",
+          "fields": {
+            "token": {
+              "name": "token",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "url": {
+              "name": "url",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "JoinMeetupResponse": {
+          "name": "JoinMeetupResponse",
+          "fields": {
+            "token": {
+              "name": "token",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "SendViewHeartbeatReturnType": {
+          "name": "SendViewHeartbeatReturnType",
+          "fields": {
+            "sessionId": {
+              "name": "sessionId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false,
+              "attributes": []
+            },
+            "heartbeatCount": {
+              "name": "heartbeatCount",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
               "isArray": false,
               "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "MeetupThumbnail": {
+          "name": "MeetupThumbnail",
+          "fields": {
+            "height": {
+              "name": "height",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "width": {
+              "name": "width",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
+            },
+            "url": {
+              "name": "url",
+              "isArray": false,
+              "type": "AWSURL",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "GetDelphiJWTReturnType": {
+          "name": "GetDelphiJWTReturnType",
+          "fields": {
+            "token": {
+              "name": "token",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "CommunityItemEntityInfo": {
+          "name": "CommunityItemEntityInfo",
+          "fields": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": "String",
               "isRequired": false,
               "attributes": []
             },
@@ -4485,29 +7161,8 @@
               "attributes": [],
               "isArrayNullable": true
             },
-            "slugId": {
-              "name": "slugId",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            },
-            "visibility": {
-              "name": "visibility",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            },
-            "entityType": {
-              "name": "entityType",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            },
-            "rootSlugId": {
-              "name": "rootSlugId",
+            "rootEntityId": {
+              "name": "rootEntityId",
               "isArray": false,
               "type": "String",
               "isRequired": false,
@@ -4539,7 +7194,94 @@
             "duration": {
               "name": "duration",
               "isArray": false,
-              "type": "Int",
+              "type": "Float",
+              "isRequired": false,
+              "attributes": []
+            },
+            "title": {
+              "name": "title",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "SearchHitEntity_source": {
+          "name": "SearchHitEntity_source",
+          "fields": {
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "images": {
+              "name": "images",
+              "isArray": true,
+              "type": {
+                "nonModel": "EntityImage"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "visibility": {
+              "name": "visibility",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "rootEntityId": {
+              "name": "rootEntityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": {
+                "enum": "EntityLiveState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "startTime": {
+              "name": "startTime",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": []
+            },
+            "duration": {
+              "name": "duration",
+              "isArray": false,
+              "type": "Float",
               "isRequired": false,
               "attributes": []
             },
@@ -4591,6 +7333,29 @@
               "type": "String",
               "isRequired": false,
               "attributes": []
+            },
+            "tags": {
+              "name": "tags",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "requiredEntitlements": {
+              "name": "requiredEntitlements",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            },
+            "enforceEntitlementsAt": {
+              "name": "enforceEntitlementsAt",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
+              "attributes": []
             }
           }
         },
@@ -4629,6 +7394,66 @@
         }
       },
       "queries": {
+        "getCommunityFeed": {
+          "name": "getCommunityFeed",
+          "isArray": false,
+          "type": {
+            "nonModel": "CommunityFeedResponse"
+          },
+          "isRequired": true,
+          "arguments": {
+            "feedType": {
+              "name": "feedType",
+              "isArray": false,
+              "type": {
+                "enum": "GetCommunityFeedFeedType"
+              },
+              "isRequired": false
+            },
+            "limit": {
+              "name": "limit",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "nextToken": {
+              "name": "nextToken",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "since": {
+              "name": "since",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false
+            }
+          }
+        },
+        "hasNewFeedItems": {
+          "name": "hasNewFeedItems",
+          "isArray": false,
+          "type": {
+            "nonModel": "HasNewFeedItemsResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "feedType": {
+              "name": "feedType",
+              "isArray": false,
+              "type": {
+                "enum": "HasNewFeedItemsFeedType"
+              },
+              "isRequired": false
+            },
+            "since": {
+              "name": "since",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false
+            }
+          }
+        },
         "searchEntities": {
           "name": "searchEntities",
           "isArray": false,
@@ -4665,6 +7490,96 @@
               "name": "enableAutocomplete",
               "isArray": false,
               "type": "Boolean",
+              "isRequired": false
+            }
+          }
+        },
+        "browseEntities": {
+          "name": "browseEntities",
+          "isArray": false,
+          "type": {
+            "nonModel": "searchResults"
+          },
+          "isRequired": false,
+          "arguments": {
+            "entityType": {
+              "name": "entityType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "tags": {
+              "name": "tags",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "pageSize": {
+              "name": "pageSize",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "pageStart": {
+              "name": "pageStart",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "sortField": {
+              "name": "sortField",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "sortDirection": {
+              "name": "sortDirection",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "getRecommendations": {
+          "name": "getRecommendations",
+          "isArray": false,
+          "type": {
+            "nonModel": "RecommendedResult"
+          },
+          "isRequired": true,
+          "arguments": {
+            "recommenderType": {
+              "name": "recommenderType",
+              "isArray": false,
+              "type": {
+                "enum": "GetRecommendationsRecommenderType"
+              },
+              "isRequired": false
+            },
+            "entityTypes": {
+              "name": "entityTypes",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "itemId": {
+              "name": "itemId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "numResults": {
+              "name": "numResults",
+              "isArray": false,
+              "type": "Int",
               "isRequired": false
             }
           }
@@ -4741,12 +7656,18 @@
               "isRequired": false,
               "isArrayNullable": true
             },
-            "fields": {
-              "name": "fields",
+            "parentType": {
+              "name": "parentType",
               "isArray": true,
               "type": "String",
               "isRequired": false,
               "isArrayNullable": true
+            },
+            "pinned": {
+              "name": "pinned",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false
             },
             "sortFields": {
               "name": "sortFields",
@@ -4798,30 +7719,6 @@
             }
           }
         },
-        "getRecommendations": {
-          "name": "getRecommendations",
-          "isArray": false,
-          "type": {
-            "nonModel": "recommendedResult"
-          },
-          "isRequired": true,
-          "arguments": {
-            "recommenderType": {
-              "name": "recommenderType",
-              "isArray": false,
-              "type": {
-                "enum": "GetRecommendationsRecommenderType"
-              },
-              "isRequired": false
-            },
-            "numResults": {
-              "name": "numResults",
-              "isArray": false,
-              "type": "Int",
-              "isRequired": false
-            }
-          }
-        },
         "getReferralProfile": {
           "name": "getReferralProfile",
           "isArray": false,
@@ -4836,7 +7733,15 @@
           "type": {
             "nonModel": "ReferralEarningsSummary"
           },
-          "isRequired": false
+          "isRequired": false,
+          "arguments": {
+            "startDate": {
+              "name": "startDate",
+              "isArray": false,
+              "type": "AWSDate",
+              "isRequired": false
+            }
+          }
         },
         "getPaymentMethod": {
           "name": "getPaymentMethod",
@@ -4854,14 +7759,107 @@
           },
           "isRequired": false
         },
-        "getStripeTransactions": {
-          "name": "getStripeTransactions",
+        "getStripeSubscriptions": {
+          "name": "getStripeSubscriptions",
           "isArray": true,
           "type": {
-            "nonModel": "StripeTransaction"
+            "nonModel": "StripeSubscription"
           },
           "isRequired": false,
-          "isArrayNullable": true
+          "isArrayNullable": false
+        },
+        "getStripeTransactions": {
+          "name": "getStripeTransactions",
+          "isArray": false,
+          "type": {
+            "nonModel": "StripeTransactionsResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "limit": {
+              "name": "limit",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "nextToken": {
+              "name": "nextToken",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "searchMeetups": {
+          "name": "searchMeetups",
+          "isArray": true,
+          "type": {
+            "model": "Meetup"
+          },
+          "isRequired": false,
+          "isArrayNullable": true,
+          "arguments": {
+            "query": {
+              "name": "query",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "liveState": {
+              "name": "liveState",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "visibility": {
+              "name": "visibility",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "hosting": {
+              "name": "hosting",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": false
+            },
+            "from": {
+              "name": "from",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "size": {
+              "name": "size",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false
+            },
+            "sortField": {
+              "name": "sortField",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "sortDirection": {
+              "name": "sortDirection",
+              "isArray": false,
+              "type": {
+                "enum": "SearchMeetupsSortDirection"
+              },
+              "isRequired": false
+            }
+          }
+        },
+        "getDelphiJWT": {
+          "name": "getDelphiJWT",
+          "isArray": false,
+          "type": {
+            "nonModel": "GetDelphiJWTReturnType"
+          },
+          "isRequired": false
         }
       },
       "mutations": {
@@ -4873,8 +7871,8 @@
           },
           "isRequired": false,
           "arguments": {
-            "entityId": {
-              "name": "entityId",
+            "partitionId": {
+              "name": "partitionId",
               "isArray": false,
               "type": "String",
               "isRequired": true
@@ -4887,29 +7885,135 @@
             }
           }
         },
+        "updateCdnImage": {
+          "name": "updateCdnImage",
+          "isArray": false,
+          "type": {
+            "nonModel": "CdnAssetUploadResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "filename": {
+              "name": "filename",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "partitionId": {
+              "name": "partitionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "checksum": {
+              "name": "checksum",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "deleteCdnImage": {
+          "name": "deleteCdnImage",
+          "isArray": false,
+          "type": {
+            "nonModel": "CdnAssetDeleteResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
         "updateCognitoUser": {
           "name": "updateCognitoUser",
           "isArray": false,
           "type": "Boolean",
           "isRequired": false,
           "arguments": {
-            "name": {
-              "name": "name",
-              "isArray": false,
-              "type": "String",
-              "isRequired": true
-            },
             "phoneNumber": {
               "name": "phoneNumber",
               "isArray": false,
               "type": "AWSPhone",
-              "isRequired": true
+              "isRequired": false
             },
             "password": {
               "name": "password",
               "isArray": false,
               "type": "String",
               "isRequired": true
+            }
+          }
+        },
+        "addMessage": {
+          "name": "addMessage",
+          "isArray": false,
+          "type": {
+            "model": "Message"
+          },
+          "isRequired": false,
+          "arguments": {
+            "roomId": {
+              "name": "roomId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "content": {
+              "name": "content",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "mediaPosition": {
+              "name": "mediaPosition",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true
+            },
+            "metadata": {
+              "name": "metadata",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "sendViewHeartbeat": {
+          "name": "sendViewHeartbeat",
+          "isArray": false,
+          "type": {
+            "nonModel": "SendViewHeartbeatReturnType"
+          },
+          "isRequired": false,
+          "arguments": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true
+            },
+            "sessionId": {
+              "name": "sessionId",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": false
             }
           }
         },
@@ -5091,13 +8195,52 @@
               "isRequired": false
             }
           }
+        },
+        "startMeetup": {
+          "name": "startMeetup",
+          "isArray": false,
+          "type": {
+            "nonModel": "StartMeetupResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "slugId": {
+              "name": "slugId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "joinMeetup": {
+          "name": "joinMeetup",
+          "isArray": false,
+          "type": {
+            "nonModel": "JoinMeetupResponse"
+          },
+          "isRequired": false,
+          "arguments": {
+            "slugId": {
+              "name": "slugId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
         }
       }
     }
   },
   "storage": {
     "aws_region": "us-east-1",
-    "bucket_name": "amplify-d9hho3eated2o-mai-usercontentbucket9b51065-wb130z0y9tya"
+    "bucket_name": "amplify-d9hho3eated2o-mai-usercontentbucket9b51065-0isayvvih37e",
+    "buckets": [
+      {
+        "name": "user-content",
+        "bucket_name": "amplify-d9hho3eated2o-mai-usercontentbucket9b51065-0isayvvih37e",
+        "aws_region": "us-east-1"
+      }
+    ]
   },
-  "version": "1"
+  "version": "1.1"
 }

@@ -12,9 +12,8 @@ extension CommunityItem {
     case content
     case parentId
     case parentType
-    case isPinned
+    case pinnedState
     case createdAt
-    case socialProofId
     case likesCount
     case commentsCount
   }
@@ -31,14 +30,13 @@ extension CommunityItem {
     model.fields(
       .field(communityItem.authorId, is: .optional, ofType: .string),
       .field(communityItem.displayName, is: .optional, ofType: .string),
-      .field(communityItem.profileImage, is: .optional, ofType: .embedded(type: UserProfileImage.self)),
+      .field(communityItem.profileImage, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(communityItem.entityInfo, is: .optional, ofType: .embedded(type: CommunityItemEntityInfo.self)),
       .field(communityItem.content, is: .required, ofType: .string),
       .field(communityItem.parentId, is: .required, ofType: .string),
       .field(communityItem.parentType, is: .optional, ofType: .enum(type: CommunityItemParentType.self)),
-      .field(communityItem.isPinned, is: .optional, ofType: .bool),
+      .field(communityItem.pinnedState, is: .optional, ofType: .enum(type: CommunityItemPinnedState.self)),
       .field(communityItem.createdAt, is: .required, ofType: .dateTime),
-      .field(communityItem.socialProofId, is: .optional, ofType: .string),
       .field(communityItem.likesCount, is: .optional, ofType: .int),
       .field(communityItem.commentsCount, is: .optional, ofType: .int)
     )

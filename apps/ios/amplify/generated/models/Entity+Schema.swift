@@ -5,7 +5,7 @@ import Foundation
 extension Entity {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
-    case slugId
+    case id
     case entityType
     case title
     case description
@@ -20,11 +20,13 @@ extension Entity {
     case images
     case assets
     case tags
+    case requiredEntitlements
+    case enforceEntitlementsAt
     case order
-    case rootSlugId
+    case rootEntityId
     case children
     case parent
-    case authorPublicProfileId
+    case socialProof
     case createdAt
     case updatedAt
   }
@@ -46,13 +48,13 @@ extension Entity {
     model.syncPluralName = "Entities"
     
     model.attributes(
-      .index(fields: ["slugId"], name: nil),
+      .index(fields: ["id"], name: nil),
       .index(fields: ["entityType", "publishAt"], name: "entitiesByEntityTypeAndPublishAt"),
-      .primaryKey(fields: [entity.slugId])
+      .primaryKey(fields: [entity.id])
     )
     
     model.fields(
-      .field(entity.slugId, is: .required, ofType: .string),
+      .field(entity.id, is: .required, ofType: .string),
       .field(entity.entityType, is: .required, ofType: .enum(type: EntityType.self)),
       .field(entity.title, is: .required, ofType: .string),
       .field(entity.description, is: .optional, ofType: .string),
@@ -67,11 +69,13 @@ extension Entity {
       .field(entity.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
       .hasMany(entity.assets, is: .optional, ofType: Asset.self, associatedFields: [Asset.keys.entity]),
       .field(entity.tags, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(entity.requiredEntitlements, is: .optional, ofType: .embeddedCollection(of: String.self)),
+      .field(entity.enforceEntitlementsAt, is: .optional, ofType: .int),
       .field(entity.order, is: .optional, ofType: .int),
-      .field(entity.rootSlugId, is: .optional, ofType: .string),
+      .field(entity.rootEntityId, is: .optional, ofType: .string),
       .hasOne(entity.children, is: .optional, ofType: EntityRelations.self, associatedFields: [EntityRelations.keys.entity]),
       .belongsTo(entity.parent, is: .optional, ofType: EntityRelations.self, targetNames: ["parentId"]),
-      .field(entity.authorPublicProfileId, is: .optional, ofType: .string),
+      .hasOne(entity.socialProof, is: .optional, ofType: SocialProof.self, associatedFields: [SocialProof.keys.entity]),
       .field(entity.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(entity.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -82,18 +86,12 @@ extension Entity {
 }
 
 extension Entity: ModelIdentifiable {
-  public typealias IdentifierFormat = ModelIdentifierFormat.Custom
-  public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
-}
-
-extension Entity.IdentifierProtocol {
-  public static func identifier(slugId: String) -> Self {
-    .make(fields:[(name: "slugId", value: slugId)])
-  }
+  public typealias IdentifierFormat = ModelIdentifierFormat.Default
+  public typealias IdentifierProtocol = DefaultModelIdentifier<Self>
 }
 extension ModelPath where ModelType == Entity {
-  public var slugId: FieldPath<String>   {
-      string("slugId") 
+  public var id: FieldPath<String>   {
+      string("id") 
     }
   public var title: FieldPath<String>   {
       string("title") 
@@ -122,11 +120,17 @@ extension ModelPath where ModelType == Entity {
   public var tags: FieldPath<String>   {
       string("tags") 
     }
+  public var requiredEntitlements: FieldPath<String>   {
+      string("requiredEntitlements") 
+    }
+  public var enforceEntitlementsAt: FieldPath<Int>   {
+      int("enforceEntitlementsAt") 
+    }
   public var order: FieldPath<Int>   {
       int("order") 
     }
-  public var rootSlugId: FieldPath<String>   {
-      string("rootSlugId") 
+  public var rootEntityId: FieldPath<String>   {
+      string("rootEntityId") 
     }
   public var children: ModelPath<EntityRelations>   {
       EntityRelations.Path(name: "children", parent: self) 
@@ -134,8 +138,8 @@ extension ModelPath where ModelType == Entity {
   public var parent: ModelPath<EntityRelations>   {
       EntityRelations.Path(name: "parent", parent: self) 
     }
-  public var authorPublicProfileId: FieldPath<String>   {
-      string("authorPublicProfileId") 
+  public var socialProof: ModelPath<SocialProof>   {
+      SocialProof.Path(name: "socialProof", parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 

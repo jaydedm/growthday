@@ -10,7 +10,7 @@ struct ChallengeCardWithProgress: View {
     var body: some View {
         VStack {
             if let url = challenge.imageUrl {
-                NavigationLink(destination: ChallengeScreen(challengeId: challenge.slugId, challengeProgress: progress)) {
+                NavigationLink(destination: ChallengeScreen(challengeId: challenge.id, challengeProgress: progress)) {
                     ZStack(alignment: .bottom) {
                         KFImage(url)
                             .resizable()

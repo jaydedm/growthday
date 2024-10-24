@@ -31,7 +31,7 @@ extension GraphQLRequest {
             liveState
             owner
             roomUrl
-            slugId
+            id
             startTime
             title
             updatedAt
@@ -92,9 +92,9 @@ extension GraphQLRequest {
 //              listEntityByEntityTypeAndPublishAt(entityType: $entityType, sortDirection: DESC, limit: 20, nextToken: $nextToken) {
 //                nextToken
 //                items {
-//                    rootSlugId
+//                    rootEntityId
 //                    entityType
-//                    slugId
+//                    id
 //                    title
 //                    duration
 //                    startTime
@@ -123,15 +123,15 @@ extension GraphQLRequest {
     
     static func getMeetup(id: String) -> GraphQLRequest<Meetup> {
         let document = """
-            query GetMeetup($slugId: ID!) {
-              getMeetup(slugId: $slugId) {
+            query GetMeetup($id: ID!) {
+              getMeetup(id: $id) {
                    agenda
                    createdAt
                    duration
                    liveState
                    owner
                    roomUrl
-                   slugId
+                   id
                    startTime
                    title
                    updatedAt
@@ -162,7 +162,7 @@ extension GraphQLRequest {
 
         return GraphQLRequest<Meetup>(
             document: document,
-            variables: ["slugId": id],
+            variables: ["id": id],
             responseType: Meetup.self,
             decodePath: "getMeetup",
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -170,12 +170,12 @@ extension GraphQLRequest {
         )
     }
     
-    static func onMeetupUpdateSubscription(slugId: String) -> GraphQLRequest<MeetupLiveStateResponse> {
+    static func onMeetupUpdateSubscription(id: String) -> GraphQLRequest<MeetupLiveStateResponse> {
         let operationName = "onUpdateMeetup"
         let document = """
-            subscription OnUpdateMeetupSubscription($slugId: ID!) {
-                      \(operationName)(filter: {slugId: {eq: $slugId}}) {
-                           slugId
+            subscription OnUpdateMeetupSubscription($id: ID!) {
+                      \(operationName)(filter: {id: {eq: $id}}) {
+                           id
                            liveState
                            
                       }
@@ -184,7 +184,7 @@ extension GraphQLRequest {
         
         return GraphQLRequest<MeetupLiveStateResponse>(
             document: document,
-            variables: ["slugId": slugId],
+            variables: ["id": id],
             responseType: MeetupLiveStateResponse.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -192,11 +192,11 @@ extension GraphQLRequest {
     }
     
     
-    static func startMeetup(slugId: String) -> GraphQLRequest<StartMeetupResponse> {
+    static func startMeetup(id: String) -> GraphQLRequest<StartMeetupResponse> {
         let operationName = "startMeetup"
         let document = """
-        mutation startMeetup($slugId: String!) {
-            \(operationName)(slugId: $slugId) {
+        mutation startMeetup($id: String!) {
+            \(operationName)(id: $id) {
                 url
                 token
             }
@@ -204,7 +204,7 @@ extension GraphQLRequest {
         """
         return GraphQLRequest<StartMeetupResponse>(
             document: document,
-            variables: ["slugId": slugId],
+            variables: ["id": id],
             responseType: StartMeetupResponse.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
@@ -212,36 +212,36 @@ extension GraphQLRequest {
     }
     
     
-    static func joinMeetup(slugId: String) -> GraphQLRequest<JoinMeetupResponse> {
+    static func joinMeetup(id: String) -> GraphQLRequest<JoinMeetupResponse> {
         let operationName = "joinMeetup"
         let document = """
-        mutation joinMeetup($slugId: String!) {
-            \(operationName)(slugId: $slugId) {
+        mutation joinMeetup($id: String!) {
+            \(operationName)(id: $id) {
                 token
             }
         }
         """
         return GraphQLRequest<JoinMeetupResponse>(
             document: document,
-            variables: ["slugId": slugId],
+            variables: ["id": id],
             responseType: JoinMeetupResponse.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
-    static func endMeetup(slugId: String) -> GraphQLRequest<MeetupLiveStateResponse> {
+    static func endMeetup(id: String) -> GraphQLRequest<MeetupLiveStateResponse> {
         let operationName = "updateMeetup"
         let document = """
         mutation UpdateMeetup($input: UpdateMeetupInput!) {
             \(operationName)(input: $input) {
-                slugId
+                id
                 liveState
             }
         }
         """
         let input: [String: Any] = [
-            "slugId": slugId,
+            "id": id,
             "liveState": "ENDED"
            
         ]
@@ -258,7 +258,7 @@ extension GraphQLRequest {
 
 
 struct MeetupLiveStateResponse: Codable, Model {
-    var slugId: String
+    var id: String
     var liveState: MeetupLiveState
 }
 

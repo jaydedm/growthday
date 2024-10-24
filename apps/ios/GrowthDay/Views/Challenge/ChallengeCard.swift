@@ -9,7 +9,7 @@ struct ChallengeCard: View {
         VStack {
             if let url = item.imagePortraitUrl {
                 
-                NavigationLink(value: LearnStackNavigationPath.challengeDetail(challengeId: item.slugId)) {
+                NavigationLink(value: LearnStackNavigationPath.challengeDetail(challengeId: item.id)) {
                     ZStack(alignment: .bottom) {
                         KFImage(url)
                             .resizable()

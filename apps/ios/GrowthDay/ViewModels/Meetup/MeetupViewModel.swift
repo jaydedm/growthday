@@ -28,7 +28,7 @@ class MeetupViewModel {
     func subscribeToMeetupUpdateEvents(parentId: String?) {
         guard let parentId = parentId, onUpdateSubscriptionState == .disconnected else { return }
         Task {
-            onUpdateSubscription = await GrowthDayAPI.subscribe(request: .onMeetupUpdateSubscription(slugId: parentId))
+            onUpdateSubscription = await GrowthDayAPI.subscribe(request: .onMeetupUpdateSubscription(id: parentId))
             if let onUpdateSubscription {
                 for try await subscriptionEvent in onUpdateSubscription {
                     handleMeetupUpdateEvent(subscriptionEvent)
@@ -123,7 +123,7 @@ class MeetupViewModel {
             }
         }
 
-        if let result = await GrowthDayAPI.query(request: .joinMeetup(slugId: meetupId)) {
+        if let result = await GrowthDayAPI.query(request: .joinMeetup(id: meetupId)) {
             dailyJoinToken = result.token
         }
 
@@ -134,7 +134,7 @@ class MeetupViewModel {
         guard let meetupId = meetup?.id else { return }
         rsvpLoading = true
 
-        if let result = await GrowthDayAPI.query(request: .startMeetup(slugId: meetupId)) {
+        if let result = await GrowthDayAPI.query(request: .startMeetup(id: meetupId)) {
             if let url = result.url {
                 dailyRoomUrl = URL(string: url)
             }
@@ -148,7 +148,7 @@ class MeetupViewModel {
         guard endCall, let meetupId = meetup?.id else { return }
         rsvpLoading = true
 
-        if let result = await GrowthDayAPI.query(request: .endMeetup(slugId: meetupId)) {
+        if let result = await GrowthDayAPI.query(request: .endMeetup(id: meetupId)) {
             meetup?.liveState = result.liveState
         }
         rsvpLoading = false

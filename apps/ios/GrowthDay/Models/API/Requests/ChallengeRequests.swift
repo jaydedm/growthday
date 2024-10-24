@@ -10,10 +10,10 @@ extension GraphQLRequest {
                 nextToken
                 items {
                   description
-                  rootSlugId
+                  rootEntityId
                   entityType
                   publishAt
-                  slugId
+                  id
                   title
                   order
                   visibility
@@ -33,7 +33,7 @@ extension GraphQLRequest {
                   children {
                     entities {
                       items {
-                        slugId
+                        id
                       }
                     }
                   }
@@ -105,14 +105,14 @@ extension GraphQLRequest {
 
     static func getChallenge(id: String) -> GraphQLRequest<Challenge> {
         let document = """
-            query GetChallenge($slugId: ID!) {
-              getEntity(slugId: $slugId) {
-                slugId
+            query GetChallenge($id: ID!) {
+              getEntity(id: $id) {
+                id
                 entityType
                 title
                 description
                 order
-                rootSlugId
+                rootEntityId
                 startTime
                 validUntil
                 visibility
@@ -125,12 +125,12 @@ extension GraphQLRequest {
                 children {
                   entities {
                     items {
-                      slugId
+                      id
                       entityType
                       title
                       description
                       order
-                      rootSlugId
+                      rootEntityId
                       visibility
                       images {
                         height
@@ -150,12 +150,12 @@ extension GraphQLRequest {
                       children {
                         entities {
                           items {
-                            slugId
+                            id
                             entityType
                             title
                             description
                             order
-                            rootSlugId
+                            rootEntityId
                             visibility
                             images {
                               height
@@ -184,7 +184,7 @@ extension GraphQLRequest {
 
         return GraphQLRequest<Challenge>(
             document: document,
-            variables: ["slugId": id],
+            variables: ["id": id],
             responseType: Challenge.self,
             decodePath: "getEntity"
         )

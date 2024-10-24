@@ -3,11 +3,9 @@ import AVFoundation
 import Amplify
 
 struct Challenge: Searchable {
-
-    var id: String { slugId }
     var title: String
     var description: String?
-    var slugId: String
+    var id: String
     var startTime: Temporal.DateTime?
     var validUntil: Temporal.DateTime?
     var assets: Items<Asset>?
@@ -15,26 +13,25 @@ struct Challenge: Searchable {
     var entityType: EntityType
     var images: [EntityImage?]?
     var shareUrl: String? {
-        "https://app.growthday.com/learn/challenges/\(slugId)"
+        "https://app.growthday.com/learn/challenges/\(id)"
     }
-    var rootSlugId: String?
+    var rootEntityId: String?
     var children: ChallengeDaysRelationship?
     var progress: ChallengeProgress?
 
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.title = entity.title
         self.description = entity.description
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.startTime = entity.startTime
         self.validUntil = entity.validUntil
         self.assets = entity.assets
         self.visibility = entity.visibility
         self.entityType = entity.entityType
         self.images = entity.images
-
     }
 
     func action(context: SearchContext) async {
@@ -53,9 +50,8 @@ struct ChallengeDay: Codable, Identifiable {
     var entityType: EntityType?
     var description: String?
     var order: Int?
-    var rootSlugId: String?
-    var id: String? { slugId ?? nil}
-    var slugId: String?
+    var rootEntityId: String?
+    var id: String?
     var title: String?
     var images: [EntityImage?]?
     var visibility: EntityVisibility?

@@ -21,13 +21,13 @@ class Progress {
             case .dailyfire:
                 return
             case .courseLesson:
-                guard let parentId = currentEntity.rootSlugId else { return }
+                guard let parentId = currentEntity.rootEntityId else { return }
                 guard let parentEntity = await GrowthDayAPI.query(request: .getEntity(id: parentId)) else { return }
                 
                 recentlyPlayed = RecentlyPlayed(from: currentEntity)
                 recentlyPlayed?.images = parentEntity.images
                 recentlyPlayed?.children = [
-                    RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: playbackPercentage, entityId: currentEntity.slugId)
+                    RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: playbackPercentage, entityId: currentEntity.id)
                 ]
                 
             default:
@@ -44,7 +44,7 @@ class Progress {
         /// Handle creation of progress for `Course Lessons`
         guard existingRecentlyPlayed != nil else { return }
         if !courseLessonHasProgress() && currentEntity?.entityType == .courseLesson {
-            recentlyPlayed?.children?.append(RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: 0, entityId: currentEntity?.slugId))
+            recentlyPlayed?.children?.append(RecentlyPlayedChild(lastPlayedAt: Temporal.DateTime.now(), playbackPercentage: 0, entityId: currentEntity?.id))
             
             await updateCoursePlaybackProgress()
             if let response = await GrowthDayAPI.mutate(request: .updateRecentlyPlayed(recentlyPlayed!)) {
@@ -60,7 +60,7 @@ class Progress {
         case .courseLesson:
             // Update progress for the current lesson
             for i in 0..<(recentlyPlayed.children?.count ?? 0) {
-                if recentlyPlayed.children?[i]?.entityId == currentEntity?.slugId {
+                if recentlyPlayed.children?[i]?.entityId == currentEntity?.id {
                     recentlyPlayed.children?[i]?.playbackPercentage = playbackPercentage
                 }
             }
@@ -89,12 +89,12 @@ class Progress {
     }
     
     private func courseLessonHasProgress() -> Bool {
-        guard let progress = self.recentlyPlayed?.children?.filter({ $0?.entityId == currentEntity?.slugId}) else { return false }
+        guard let progress = self.recentlyPlayed?.children?.filter({ $0?.entityId == currentEntity?.id}) else { return false }
         return !progress.isEmpty
     }
     
     private func updateCoursePlaybackProgress() async {
-        guard let currentEntity, let courseId = currentEntity.rootSlugId else { return }
+        guard let currentEntity, let courseId = currentEntity.rootEntityId else { return }
         guard currentEntity.entityType == .courseLesson else { return }
         guard let course = await GrowthDayAPI.query(request: .getCourse(id: courseId)) else { return }
         let totalLessonCount = Course(from: course).lessons.count
@@ -110,13 +110,13 @@ class Progress {
         
         let recentlyPlayedId = switch entity.entityType {
         case .courseLesson:
-            entity.rootSlugId
+            entity.rootEntityId
         default:
-            entity.slugId
+            entity.id
         }
         
         
-        if let recentlyPlayed = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: recentlyPlayedId ?? entity.slugId)) {
+        if let recentlyPlayed = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: recentlyPlayedId ?? entity.id)) {
             self.recentlyPlayed = recentlyPlayed.items.first
             return recentlyPlayed.items.first
         } else { return nil }

@@ -5,10 +5,10 @@ import Foundation
 public struct RecommendedItem: Embeddable {
   var createdAt: Temporal.DateTime?
   var images: [EntityImage?]?
-  var slugId: String?
+  var id: String?
   var visibility: String?
   var entityType: String?
-  var rootSlugId: String?
+  var rootEntityId: String?
   var description: String?
   var liveState: EntityLiveState?
   var startTime: Temporal.DateTime?
@@ -20,4 +20,7 @@ public struct RecommendedItem: Embeddable {
   var publishAt: Temporal.Date?
   var validUntil: Temporal.DateTime?
   var redirectId: String?
+  var tags: [String?]?
+  var requiredEntitlements: [String?]?
+  var enforceEntitlementsAt: Int?
 }

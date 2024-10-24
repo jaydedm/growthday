@@ -87,7 +87,7 @@ class SearchModel: ObservableObject {
         results.enumerated().forEach { index, result in
             Analytics.track(
                 event: ElementVisible(
-                    id: result?._source.slugId ?? "",
+                    id: result?._source.id ?? "",
                     type: .card,
                     index: index,
                     parentId: "Search Results",

@@ -20,7 +20,7 @@ struct SearchCard: View {
         HStack {
             if let url = item.imageUrl {
                 if item.entityType == .challenge {
-                    NavigationLink(destination: ChallengeScreen(challengeId: item.slugId)) {
+                    NavigationLink(destination: ChallengeScreen(challengeId: item.id)) {
                         cardContent(url: url, title: item.title)
                             .foregroundColor(.textPrimary)
                     }

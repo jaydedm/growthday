@@ -3,9 +3,8 @@ import AVFoundation
 import Amplify
 
 extension RecentlyPlayed: Searchable {
-    var rootSlugId: String? { nil }
+    var rootEntityId: String? { nil }
     var description: String? { nil }
-    var slugId: String { entityId }
     var title: String { "" }
     var imageUrl: URL? {
         if let image = images?.first {
@@ -25,10 +24,10 @@ extension RecentlyPlayed: Searchable {
         
         switch entity.entityType {
         case .courseLesson:
-            self.entityId = entity.rootSlugId ?? ""
+            self.entityId = entity.rootEntityId ?? ""
             self.entityType = .course
         default:
-            self.entityId = entity.slugId
+            self.entityId = entity.id
             self.entityType = entity.entityType
         }
     }
@@ -49,11 +48,11 @@ extension RecentlyPlayed: Searchable {
 
         switch entityType {
         case .replay:
-            guard let entity = await GrowthDayAPI.query(request: .getEntity(id: slugId))
+            guard let entity = await GrowthDayAPI.query(request: .getEntity(id: id))
             else { return [] }
             playerItems.append(Replay(from: entity, playbackPercentage: self.playbackPercentage).asAVPlayerItem())
         case .course:
-            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: slugId))
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id))
             else { return [] }
             playerItems = Course(from: entity, recentlyPlayedLessons: self.children).AVPlayerItems
         default:

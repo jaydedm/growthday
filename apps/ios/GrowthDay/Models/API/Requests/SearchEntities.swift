@@ -13,9 +13,9 @@ extension GraphQLRequest {
                 hits {
                   _source {
                     title
-                    slugId
+                    id
                     order
-                    rootSlugId
+                    rootEntityId
                     entityType
                     visibility
                     images {

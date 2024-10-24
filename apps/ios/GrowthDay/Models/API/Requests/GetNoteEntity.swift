@@ -4,11 +4,11 @@ import Amplify
 extension GraphQLRequest {
     static func getNoteEntity(id: String) -> GraphQLRequest<NoteEntity> {
         let document = """
-            query MyQuery($slugId: ID!) {
-              getEntity(slugId: $slugId) {
+            query MyQuery($id: ID!) {
+              getEntity(id: $id) {
                 entityType
-                rootSlugId
-                slugId
+                rootEntityId
+                id
                 title
                 images {
                   url
@@ -20,7 +20,7 @@ extension GraphQLRequest {
             
         return GraphQLRequest<NoteEntity>(
             document: document,
-            variables: ["slugId": id],
+            variables: ["id": id],
             responseType: NoteEntity.self,
             decodePath: "getEntity"
         )
@@ -28,8 +28,8 @@ extension GraphQLRequest {
 }
 struct NoteEntity: Codable {
     var entityType: EntityType
-    var rootSlugId: String?
-    var slugId: String
+    var rootEntityId: String?
+    var id: String
     var title: String
     var images: [EntityImage?]?
 }

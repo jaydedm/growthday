@@ -3,26 +3,26 @@ import AVFoundation
 import Amplify
 
 struct DailyFire: Searchable, Playable {
-    var slugId: String = ""
+    var id: String = ""
     var title: String
     var description: String?
     var entityType: EntityType
     var images: [EntityImage?]?
     var assets: Items<Asset>?
     var children: EntityRelations?
-    var rootSlugId: String?
+    var rootEntityId: String?
     var playbackPercentage: Double?
     var shareUrl: String? { "https://app.growthday.com/dailyfire" }
     var isExternal: Bool?
 
     init(from entity: EntityWithoutChildren, isExternal: Bool) {
-        self.slugId = entity.slugId
+        self.id = entity.id
         self.title = entity.title
         self.description = entity.description
         self.entityType = entity.entityType
         self.images = entity.images
         self.assets = entity.assets
-        self.rootSlugId = entity.rootSlugId
+        self.rootEntityId = entity.rootEntityId
         self.isExternal = isExternal
     }
     

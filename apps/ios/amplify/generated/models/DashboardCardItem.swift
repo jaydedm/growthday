@@ -6,7 +6,7 @@ public struct DashboardCardItem: Model {
   public let id: String
   public var order: Int
   public var type: DashboardCardItemType?
-  public var image: DashboardCardImage?
+  public var image: CdnImage?
   internal var _parent: LazyReference<DashboardCard>
   public var parent: DashboardCard?   {
       get async throws { 
@@ -22,7 +22,7 @@ public struct DashboardCardItem: Model {
   public init(id: String = UUID().uuidString,
       order: Int,
       type: DashboardCardItemType? = nil,
-      image: DashboardCardImage? = nil,
+      image: CdnImage? = nil,
       parent: DashboardCard? = nil,
       entityId: String? = nil,
       customPrompt: String? = nil,
@@ -41,7 +41,7 @@ public struct DashboardCardItem: Model {
   internal init(id: String = UUID().uuidString,
       order: Int,
       type: DashboardCardItemType? = nil,
-      image: DashboardCardImage? = nil,
+      image: CdnImage? = nil,
       parent: DashboardCard? = nil,
       entityId: String? = nil,
       customPrompt: String? = nil,
@@ -67,7 +67,7 @@ public struct DashboardCardItem: Model {
       id = try values.decode(String.self, forKey: .id)
       order = try values.decode(Int.self, forKey: .order)
       type = try? values.decode(DashboardCardItemType?.self, forKey: .type)
-      image = try? values.decode(DashboardCardImage?.self, forKey: .image)
+      image = try? values.decode(CdnImage?.self, forKey: .image)
       _parent = try values.decodeIfPresent(LazyReference<DashboardCard>.self, forKey: .parent) ?? LazyReference(identifiers: nil)
       entityId = try? values.decode(String?.self, forKey: .entityId)
       customPrompt = try? values.decode(String?.self, forKey: .customPrompt)

@@ -11,7 +11,7 @@ struct UserProfileHeaderView: View {
                 // Cover Image
                 if let coverImage = profile.cover {
                     ImageViewer(
-                        imageInput: ImageInput(height: coverImage.height, width: coverImage.width, URL: coverImage.s3Key),
+                        imageInput: ImageInput(height: coverImage.height, width: coverImage.width, URL: coverImage.url),
                         height: 220,
                         width: UIScreen.main.bounds.width,
                         enableFullScreen: false,
@@ -53,7 +53,7 @@ struct UserProfileHeaderView: View {
         if let profileImage = viewModel.userProfile?.profileImage {
             AvatarView(
                 name: viewModel.userProfile?.displayName ?? "",
-                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.s3Key),
+                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.url),
                 size: 100,
                 borderColor: Color(UIColor.systemBackground),
                 borderWidth: 6.0
@@ -70,10 +70,11 @@ struct UserProfileHeaderView: View {
                 if let profile = viewModel.userProfile, let input = inputs.first {
                     Task {
                         var updatedProfile = profile
-                        updatedProfile.profileImage = UserProfileImage(
-                            height: input.height,
+                        updatedProfile.profileImage = CdnImage(
+                            url: input.URL,
+                            cdnId: input.id,
                             width: input.width,
-                            s3Key: input.URL
+                            height: input.height
                         )
                         await viewModel.save(updatedProfile)
                     }
