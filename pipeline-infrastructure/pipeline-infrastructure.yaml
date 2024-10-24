@@ -45,6 +45,8 @@ Resources:
                   - lambda:*
                   - iam:*
                   - sqs:*
+                  - ssm:GetParameter*
+                  - ssm:PutParameter
                 Resource: '*'
   AmplifyPipelinePullRole:
     Type: AWS::IAM::Role
