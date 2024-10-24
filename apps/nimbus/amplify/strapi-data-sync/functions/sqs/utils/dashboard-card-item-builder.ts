@@ -45,7 +45,8 @@ export function buildMorningReviewCardItem(
       ? {
           height: entry.morningReview.image.height,
           width: entry.morningReview.image.width,
-          url: entry.morningReview.image.url
+          url: entry.morningReview.image.url,
+          cdnId: ''
         }
       : null,
     customPrompt: entry.morningReview.prompt
@@ -102,7 +103,8 @@ export function buildEveningReviewCardItem(
       ? {
           height: entry.eveningReview.image.height,
           width: entry.eveningReview.image.width,
-          url: entry.eveningReview.image.url
+          url: entry.eveningReview.image.url,
+          cdnId: ''
         }
       : null,
     customPrompt: entry.eveningReview.prompt,
