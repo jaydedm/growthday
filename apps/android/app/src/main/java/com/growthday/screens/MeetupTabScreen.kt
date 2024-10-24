@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -36,8 +35,6 @@ fun MeetupTabScreen(
     exploreMeetupList: List<MeetupDetails>,
     goingMeetupList: List<MeetupDetails>,
     hostingMeetupList: List<MeetupDetails>,
-    scrollState: LazyListState,
-    topBarVisible: Boolean,
     navigateToMeetupDetail: (String) -> Unit,
     onCreateRSVP: (Meetup) -> Unit,
 ) {
@@ -48,27 +45,25 @@ fun MeetupTabScreen(
     )
     var selectedMeetupTab by remember { mutableIntStateOf(0) }
 
-    if (topBarVisible) {
-        Box(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.onPrimary)
-                .padding(12.dp)
+    Box(
+        modifier = Modifier
+            .background(MaterialTheme.colorScheme.onPrimary)
+            .padding(12.dp)
+    ) {
+        TabRow(
+            selectedTabIndex = selectedMeetupTab,
+            containerColor = Color.Transparent,
+            contentColor = Color.Transparent,
+            indicator = {},
+            divider = {},
+            modifier = Modifier.height(46.dp)
         ) {
-            TabRow(
-                selectedTabIndex = selectedMeetupTab,
-                containerColor = Color.Transparent,
-                contentColor = Color.Transparent,
-                indicator = {},
-                divider = {},
-                modifier = Modifier.height(46.dp)
-            ) {
-                meetupTabs.forEachIndexed { index, title ->
-                    CustomTab(
-                        text = title,
-                        isSelected = selectedMeetupTab == index,
-                        onClick = { selectedMeetupTab = index }
-                    )
-                }
+            meetupTabs.forEachIndexed { index, title ->
+                CustomTab(
+                    text = title,
+                    isSelected = selectedMeetupTab == index,
+                    onClick = { selectedMeetupTab = index }
+                )
             }
         }
     }
@@ -83,7 +78,7 @@ fun MeetupTabScreen(
     if (listItems.isEmpty()) {
         EmptyScreenState()
     } else {
-        LazyColumn(state = scrollState) {
+        LazyColumn {
             items(listItems) { item ->
                 MeetupItem(
                     item = item,

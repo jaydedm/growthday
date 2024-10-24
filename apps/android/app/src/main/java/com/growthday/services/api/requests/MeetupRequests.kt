@@ -26,15 +26,19 @@ suspend fun searchMeetups(): List<Meetup> {
                 owner
                 roomUrl
                 slugId
-                socialProof {
-                    parentId
-                    rsvpCount
+                rsvpCount
+                rsvps {
+                    items {
+                        userProfileId
+                    }
                 }
                 startTime
                 title
                 thumbnail {
                     url
                 }
+                version
+                visibility
             }
         }
     """.trimIndent()
@@ -148,10 +152,11 @@ suspend fun getMeetup(slugId: String): Meetup? {
                 thumbnail {
                     url
                 }
-                socialProof {
-
-                    parentId
-                    rsvpCount
+                rsvpCount
+                rsvps {
+                    items {
+                        userProfileId
+                    }
                 }
            }
         }
@@ -173,25 +178,25 @@ data class GetMeetupResponse(
 )
 
 fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
+    val operationName = "onUpdateMeetup"
     val document = """
-        subscription UpdateMeetup(${'$'}filter: ModelSubscriptionMeetupFilterInput) {
-            onUpdateMeetup(filter: ${'$'}filter) {
+        subscription UpdateMeetup(${'$'}slugId: ID!) {
+            $operationName(filter: {slugId: {eq: ${'$'}slugId}}) {
                 liveState
+                rsvpCount
+                rsvps {
+                    items {
+                        userProfileId
+                    }
+                }
             }
         }
     """.trimIndent()
 
-    val filterInput = mapOf(
-        "slugId" to mapOf("beginsWith" to slugId)
-    )
-
-    val variables = mapOf("filter" to filterInput)
-
-    val responseType = object : TypeToken<Meetup>() {}.type
-    return SimpleGraphQLRequest(
+    return SimpleGraphQLRequest<Meetup>(
         document,
-        variables,
-        responseType,
+        mapOf("slugId" to slugId),
+        object : TypeToken<Meetup>() {}.type,
         GsonVariablesSerializer()
     )
 }

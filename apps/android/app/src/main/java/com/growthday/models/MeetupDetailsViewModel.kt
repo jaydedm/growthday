@@ -1,25 +1,26 @@
 package com.growthday.models
 
 import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import aws.smithy.kotlin.runtime.time.Instant
-import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.EventRSVPParentType
+import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
-import com.amplifyframework.datastore.generated.model.SocialProof
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.models.DailyCallViewModel.SubscriptionConnectionState
 import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.models.state.RSVPState
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.requests.createEventRSVP
-import com.growthday.services.api.requests.deleteEventRSVP
-import com.growthday.services.api.requests.getEventRSVP
+import com.growthday.services.api.requests.createEventRsvp
+import com.growthday.services.api.requests.deleteEventRsvp
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.listUserProfile
@@ -44,18 +45,21 @@ class MeetupDetailsViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
-    private val userResponse = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
+    private val currentUserState = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val hostResponse = MutableStateFlow<UserProfile?>(null)
     private val rsvpState = MutableStateFlow(RSVPState())
     val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
+
     var profile: UserProfile? = null
     private val liveState = MutableStateFlow<MeetupLiveState?>(null)
-    private var subscriptionJob: Job? = null
+
+    private var onMeetupUpdateSubscriptionJob: Job? = null
+    private var onMeetupUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
 
     val state: StateFlow<MeetupDetailsState> =
         combine(
             meetupDetailsState,
-            userResponse,
+            currentUserState,
             hostResponse,
             rsvpState,
             liveState
@@ -75,8 +79,8 @@ class MeetupDetailsViewModel @Inject constructor(
                         hostName = hostEvent?.displayName.orEmpty(),
                         hostAvatar = hostEvent?.profileImage?.s3Key.orEmpty(),
                         rsvpState = RSVPState(
-                            meetupRSVPCount = rsvpsEvent.meetupRSVPCount,
                             hasRSVP = rsvpsEvent.hasRSVP,
+                            meetupRSVPCount = rsvpsEvent.meetupRSVPCount
                         )
                     )
                 }
@@ -98,38 +102,58 @@ class MeetupDetailsViewModel @Inject constructor(
     }
 
     private fun subscribe(slugId: String) {
-        subscriptionJob?.cancel()
-        subscriptionJob = viewModelScope.launch {
+        if (onMeetupUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
+
+        onMeetupUpdateSubscriptionJob?.cancel()
+        onMeetupUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(meetupSubscription(slugId))
                 ?.catch {
                     Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
                 }
                 ?.collect { meetup ->
-                    liveState.value = meetup.data.liveState
+                    liveState.update {
+                        meetup.data.liveState
+                    }
+                    updateRsvpState(
+                        meetup = meetup.data,
+                        profile = profile
+                    )
                 }
+            onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
+        }
+    }
+
+    private fun updateRsvpState(
+        meetup: Meetup,
+        profile: UserProfile?,
+    ) {
+        rsvpState.update {
+            RSVPState(
+                meetupRSVPCount = meetup.rsvpCount,
+                hasRSVP = meetup.hasRsvp(profile?.publicProfileId)
+            )
         }
     }
 
     private suspend fun MeetupDetailsViewModel.loadData(slugId: String) {
         getMeetup(slugId)?.let { response ->
-            meetupDetailsState.update { response }
+            meetupDetailsState.update {
+                response
+            }
             listUserProfile(response.getProfileId().orEmpty())?.let {
                 hostResponse.value = it.items.firstOrNull()
             }
-            rsvpState.update {
-                it.copy(
-                    hasRSVP = getEventRSVP(slugId)?.let { true } ?: run { false },
-                    meetupRSVPCount = getRsvps(slugId) ?: 0
+            getUserProfileUseCase.invoke().collect { userResponse ->
+                updateRsvpState(
+                    meetup = response,
+                    profile = (userResponse as Response.Success).data
                 )
-            }
-            getUserProfileUseCase.invoke().collect {
-                userResponse.value = it
+                currentUserState.update {
+                    userResponse
+                }
             }
         }
     }
-
-    private suspend fun getRsvps(id: String): Int? =
-        GrowthDayAPI.query(ModelQuery[SocialProof::class.java, id])?.rsvpCount
 
     fun onMeetupAction(meetupAction: MeetupAction, slugId: String) {
         when (meetupAction) {
@@ -146,19 +170,13 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             meetupActionState.value = MeetupActionState.Loading
 
-            createEventRSVP(
+            createEventRsvp(
                 createdAt = Temporal.DateTime(Instant.now().toString()).format(),
-                parentType = EventRSVPParentType.MEETUP.name,
+                parentType = EventRsvpParentType.MEETUP.name,
                 socialProofId = slugId,
                 parentId = slugId,
-                userProfileId = profile?.publicProfileId.orEmpty()
+                eventStartTime = meetupDetailsState.value?.startTime?.format().orEmpty()
             )?.let {
-                rsvpState.update {
-                    it.copy(
-                        hasRSVP = true,
-                        meetupRSVPCount = it.meetupRSVPCount.plus(RSVP_COUNT),
-                    )
-                }
                 meetupActionState.value = MeetupActionState.Idle
             } ?: kotlin.run {
                 meetupActionState.value = MeetupActionState.Error
@@ -170,13 +188,7 @@ class MeetupDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             meetupActionState.value = MeetupActionState.Loading
 
-            deleteEventRSVP(slugId)?.let {
-                rsvpState.update {
-                    it.copy(
-                        hasRSVP = false,
-                        meetupRSVPCount = it.meetupRSVPCount.minus(RSVP_COUNT),
-                    )
-                }
+            deleteEventRsvp(slugId)?.let {
                 meetupActionState.value = MeetupActionState.Idle
             } ?: run {
                 meetupActionState.value = MeetupActionState.Error
@@ -187,6 +199,7 @@ class MeetupDetailsViewModel @Inject constructor(
     private fun onStartMeetup(slugId: String) {
         viewModelScope.launch {
             meetupActionState.value = MeetupActionState.Loading
+
             startMeetup(slugId)?.let {
                 meetupActionState.value = MeetupActionState.NavigateToDailyScreen(
                     token = it.token,
@@ -201,6 +214,7 @@ class MeetupDetailsViewModel @Inject constructor(
     private fun onJoinMeetup(slugId: String) {
         viewModelScope.launch {
             meetupActionState.value = MeetupActionState.Loading
+
             joinMeetup(slugId)?.let {
                 meetupActionState.value = MeetupActionState.NavigateToDailyScreen(
                     token = it.token,
@@ -214,14 +228,5 @@ class MeetupDetailsViewModel @Inject constructor(
 
     fun reset() {
         meetupActionState.value = MeetupActionState.Idle
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        subscriptionJob?.cancel()
-    }
-
-    companion object {
-        private const val RSVP_COUNT = 1
     }
 }

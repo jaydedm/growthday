@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VideocamOff
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,17 +27,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
-
 @Composable
 fun DailyBottomControls(
     micEnabled: Boolean,
     camEnabled: Boolean,
     shouldShowMoreOptions: Boolean = false,
     shouldShowNotes: Boolean = false,
+    shouldShowChat: Boolean = false,
     toggleMic: () -> Unit,
     toggleCam: () -> Unit,
     showMoreOptions: () -> Unit,
     showNotes: () -> Unit,
+    showChat: () -> Unit,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -65,7 +67,7 @@ fun DailyBottomControls(
             )
         }
 
-        Spacer(modifier = Modifier.width(24.dp))
+        Spacer(modifier = Modifier.width(18.dp))
 
         Box(
             modifier = Modifier
@@ -87,8 +89,28 @@ fun DailyBottomControls(
             )
         }
 
+        if (shouldShowChat) {
+            Spacer(modifier = Modifier.width(18.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .clickable(onClick = showChat),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.ChatBubbleOutline,
+                    contentDescription = "chat button",
+                    modifier = Modifier.size(28.dp),
+                    tint = MaterialTheme.colorScheme.surfaceDim
+                )
+            }
+        }
+
         if (shouldShowNotes) {
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(18.dp))
 
             Box(
                 modifier = Modifier
@@ -108,7 +130,7 @@ fun DailyBottomControls(
         }
 
         if (shouldShowMoreOptions) {
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(18.dp))
 
             Box(
                 modifier = Modifier

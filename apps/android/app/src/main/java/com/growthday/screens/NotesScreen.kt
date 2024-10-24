@@ -220,7 +220,7 @@ fun SearchBar(viewModel: SearchNoteModel) {
 
                 if (it == "") {
                     viewModel.updateQuery(text)
-                    viewModel.searchNotes()
+                    viewModel.search()
                 }
             },
             label = { Text(text = stringResource(R.string.search_label)) },
@@ -230,7 +230,7 @@ fun SearchBar(viewModel: SearchNoteModel) {
             keyboardActions = KeyboardActions(
                 onSearch = {
                     viewModel.updateQuery(text)
-                    viewModel.searchNotes()
+                    viewModel.search()
                     if (keyboardController != null) {
                         keyboardController.hide()
                     }
@@ -276,7 +276,7 @@ fun EntityTypeSelector(viewModel: SearchNoteModel, onClick: (() -> Unit)? = null
                 .padding(8.dp)
                 .clickable {
                     viewModel.updateSelectedEntityType(null)
-                    viewModel.searchNotes()
+                    viewModel.search()
                     onClick?.let { it() }
                 }
         )
@@ -300,7 +300,7 @@ fun EntityTypeSelector(viewModel: SearchNoteModel, onClick: (() -> Unit)? = null
                         .padding(8.dp)
                         .clickable {
                             viewModel.updateSelectedEntityType(entityType)
-                            viewModel.searchNotes()
+                            viewModel.search()
                             onClick?.let { it() }
                         }
                 )
@@ -386,7 +386,7 @@ fun FilterSheetView(viewModel: SearchNoteModel, onDismissRequest: () -> Unit) {
                         checked = showPinned,
                         onCheckedChange = {
                             viewModel.updateShowPinned(it)
-                            viewModel.searchNotes()
+                            viewModel.search()
                         }
                     )
                 }
@@ -402,7 +402,7 @@ fun NotesList(viewModel: SearchNoteModel) {
 
     SwipeRefresh(
         state = rememberSwipeRefreshState(isRefreshing),
-        onRefresh = { viewModel.searchNotes() }
+        onRefresh = { viewModel.search() }
     ) {
         LazyColumn {
             items(notes) { note ->

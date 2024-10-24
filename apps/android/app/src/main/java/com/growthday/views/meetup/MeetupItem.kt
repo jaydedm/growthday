@@ -20,7 +20,6 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FractionalThreshold
 import androidx.compose.material.rememberSwipeableState
 import androidx.compose.material.swipeable
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +35,7 @@ import com.growthday.R
 import com.growthday.models.MeetupDetails
 import com.growthday.models.getDateColor
 import com.growthday.models.getDisplayName
+import com.growthday.models.getOwner
 import com.growthday.models.getProfileImage
 import com.growthday.styles.Error400
 import com.growthday.styles.TextVariant
@@ -51,7 +51,7 @@ fun MeetupItem(
     navigateToMeetupDetails: (String) -> Unit,
     onCreateRSVP: (Meetup) -> Unit,
 ) {
-    if (!item.hasRsvp) {
+    if (!item.hasRsvp && item.meetup.getOwner() != item.userProfile?.owner) {
         val swipeableState = rememberSwipeableState(initialValue = 0f)
         Box(
             modifier = Modifier
@@ -165,7 +165,7 @@ private fun MeetupItemContent(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                item.rsvpCount?.let {
+                item.meetup.rsvpCount?.let {
                     Text(
                         text = stringResource(R.string.rsvp_going, it),
                         style = typography(textVariant = TextVariant.Caption),

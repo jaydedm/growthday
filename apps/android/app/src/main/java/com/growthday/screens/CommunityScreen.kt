@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
@@ -23,7 +22,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,7 +37,6 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
 import com.growthday.models.CommunityViewModel
-import com.growthday.models.MeetupDetails
 import com.growthday.models.SnackbarManager
 import com.growthday.models.getShareUrl
 import com.growthday.models.state.CommunityState
@@ -60,7 +57,6 @@ fun CommunityScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val rsvpState by viewModel.rsvpState.collectAsState()
-    val scrollState = rememberLazyListState()
     val authNavController = LocalAuthNavController.current
     var showAttending by remember { mutableStateOf<Meetup?>(null) }
     val attendingState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -70,34 +66,21 @@ fun CommunityScreen(
         viewModel.initialize()
     }
 
-    val isScrollingUp by remember {
-        derivedStateOf {
-            val currentOffset = scrollState.firstVisibleItemScrollOffset
-            currentOffset == 0 || scrollState.firstVisibleItemIndex == 0
-        }
-    }
-
-    LaunchedEffect(isScrollingUp) {
-        viewModel.updateTopBarVisibility(isScrollingUp)
-    }
-
     Scaffold(
         topBar = {
             (state as? CommunityState.Data)?.let { data ->
-                if (data.tabState.isTopBarVisible) {
-                    Column(modifier = Modifier.background(MaterialTheme.colorScheme.onPrimary)) {
-                        Text(
-                            text = "Community",
-                            style = typography(TextVariant.Heading3),
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                        )
-                        TabsSection(
-                            selectedTab = data.tabState.selectedTab,
-                            onTabSelected = { tab ->
-                                viewModel.onTabSelected(tab)
-                            }
-                        )
-                    }
+                Column(modifier = Modifier.background(MaterialTheme.colorScheme.onPrimary)) {
+                    Text(
+                        text = stringResource(R.string.community),
+                        style = typography(TextVariant.Heading3),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+                    TabsSection(
+                        selectedTab = data.tabState.selectedTab,
+                        onTabSelected = { tab ->
+                            viewModel.onTabSelected(tab)
+                        }
+                    )
                 }
             }
         }
@@ -115,8 +98,6 @@ fun CommunityScreen(
                                 exploreMeetupList = data.exploreMeetupList,
                                 goingMeetupList = data.goingMeetupList,
                                 hostingMeetupList = data.hostingMeetupList,
-                                scrollState = scrollState,
-                                topBarVisible = data.tabState.isTopBarVisible,
                                 navigateToMeetupDetail = { slugId ->
                                     authNavController.navigate("${Screen.MeetupDetails.route}/$slugId")
                                 },

@@ -68,6 +68,7 @@ import com.growthday.styles.typography
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.MediaNote
+import com.growthday.views.chat.ChatListView
 import com.growthday.views.daily.DailyBottomControls
 import com.growthday.views.daily.DailyParticipantList
 import com.growthday.views.daily.DailyParticipantsIcon
@@ -90,10 +91,20 @@ fun DailyCallScreen(
     var showParticipants by remember { mutableStateOf<List<ParticipantDetails>?>(null) }
     var showMoreOptions by remember { mutableStateOf(false) }
     var showNotes by remember { mutableStateOf(false) }
+    var showChat by remember { mutableStateOf(false) }
     val participantsSheetState = rememberModalBottomSheetState()
     val moreOptionsSheetState = rememberModalBottomSheetState()
     val notesSheetState = rememberModalBottomSheetState()
+    val chatSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
+    var hasNavigatedUp by remember { mutableStateOf(false) }
+
+    fun checkNavigateUp() {
+        if (!hasNavigatedUp) {
+            hasNavigatedUp = true
+            authNavController.navigateUp()
+        }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.initialize(slugId)
@@ -137,7 +148,7 @@ fun DailyCallScreen(
                                     if (it.isHost) {
                                         viewModel.toggleIsHostLeaving()
                                     } else {
-                                        authNavController.navigateUp()
+                                        checkNavigateUp()
                                     }
                                 }
                             ),
@@ -160,6 +171,7 @@ fun DailyCallScreen(
                     camEnabled = it.participantsState.currentParticipant.camEnabled,
                     shouldShowMoreOptions = true,
                     shouldShowNotes = true,
+                    shouldShowChat = true,
                     toggleMic = viewModel::toggleMic,
                     toggleCam = viewModel::toggleCam,
                     showMoreOptions = {
@@ -167,6 +179,9 @@ fun DailyCallScreen(
                     },
                     showNotes = {
                         showNotes = true
+                    },
+                    showChat = {
+                        showChat = true
                     }
                 )
             }
@@ -224,9 +239,7 @@ fun DailyCallScreen(
                         updateLocalParticipant = viewModel::updateLocalParticipant,
                         updateLocalParticipantSettings = viewModel::updateLocalParticipantSettings,
                         showParticipants = { showParticipants = it },
-                        closeCall = {
-                            authNavController.navigateUp()
-                        }
+                        closeCall = { checkNavigateUp() }
                     )
                 }
 
@@ -248,7 +261,7 @@ fun DailyCallScreen(
     when (endCallState) {
         EndCallState.Success -> {
             viewModel.reset()
-            authNavController.navigateUp()
+            checkNavigateUp()
         }
 
         EndCallState.Initial.Error -> {
@@ -284,7 +297,7 @@ fun DailyCallScreen(
                 text = stringResource(R.string.leave_quietly),
                 onClick = {
                     viewModel.toggleIsHostLeaving()
-                    authNavController.navigateUp()
+                    checkNavigateUp()
                 }
             ),
             isSecondButtonOutlined = false,
@@ -351,6 +364,31 @@ fun DailyCallScreen(
         ) {
             NotesBottomSheet(slugId = slugId)
         }
+    }
+
+    if (showChat) {
+        ModalBottomSheet(
+            containerColor = MaterialTheme.colorScheme.background,
+            onDismissRequest = {
+                scope.launch {
+                    chatSheetState.hide()
+                    showChat = false
+                }
+            },
+            sheetState = chatSheetState
+        ) {
+            ChatBottomSheet(slugId = slugId)
+        }
+    }
+}
+
+@Composable
+private fun ChatBottomSheet(slugId: String) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        ChatListView(slugId)
     }
 }
 

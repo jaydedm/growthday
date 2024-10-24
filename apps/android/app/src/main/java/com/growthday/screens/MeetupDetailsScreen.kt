@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.NoteParentType
@@ -95,8 +94,11 @@ fun MeetupDetailsScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(top = contentPadding.calculateTopPadding(), bottom = 160.dp)
                             .verticalScroll(rememberScrollState())
+                            .padding(
+                                top = contentPadding.calculateTopPadding(),
+                                bottom = contentPadding.calculateBottomPadding()
+                            )
                     ) {
                         MeetupDetailsContent(data)
                     }

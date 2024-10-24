@@ -23,21 +23,22 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import co.daily.view.VideoView
+import com.growthday.R
 import com.growthday.models.ParticipantDetails
 import com.growthday.utils.getScreenHeightByLimit
 import com.growthday.utils.getScreenWidthByLimit
 import com.growthday.views.InitialsView
-import dev.chrisbanes.snapper.ExperimentalSnapperApi
-import dev.chrisbanes.snapper.rememberSnapperFlingBehavior
 
 @Composable
 fun DailyParticipantList(
@@ -64,25 +65,31 @@ fun ScreenSharingLayout(
     sharingParticipant: ParticipantDetails,
     otherParticipants: List<ParticipantDetails>,
 ) {
+    val sharingHeightLimit = if (otherParticipants.size > 2) 2.50 else 2.0
+    val participantHeightLimit = if (otherParticipants.size > 2) 4.0 else 3.0
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
     ) {
         ParticipantScreenItem(
             participant = sharingParticipant,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(getParticipantItemHeight(2))
+                .height(getParticipantItemHeight(sharingHeightLimit))
+                .clip(RoundedCornerShape(16.dp))
         )
-
         Row(
             horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
         ) {
             GridParticipantsView(
                 participants = otherParticipants,
-                limit = if (otherParticipants.size > 2) 2 else 1
+                rowsLimit = participantHeightLimit
             )
         }
     }
@@ -108,7 +115,7 @@ fun ParticipantScreenItem(participant: ParticipantDetails, modifier: Modifier = 
                     .clip(RoundedCornerShape(16.dp))
             ) {
                 Text(
-                    text = "Screen not available",
+                    text = stringResource(R.string.sharing),
                     modifier = Modifier.align(Alignment.Center),
                     color = Color.White
                 )
@@ -117,25 +124,41 @@ fun ParticipantScreenItem(participant: ParticipantDetails, modifier: Modifier = 
     }
 }
 
-@OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun DefaultParticipantLayout(allParticipants: List<ParticipantDetails>) {
-    val chunks = allParticipants.chunked(8)
-    val listState = rememberLazyListState()
-
+    val chunks = remember(allParticipants) { allParticipants.chunked(8) }
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        state = listState,
-        flingBehavior = rememberSnapperFlingBehavior(listState)
+        state = rememberLazyListState()
     ) {
-        items(chunks) { participants ->
+        items(
+            items = chunks,
+            key = { chunk -> chunk.hashCode() }
+        ) { participants ->
             Box(modifier = Modifier.fillParentMaxSize()) {
                 when (participants.size) {
-                    1 -> SingleParticipantView(participant = participants)
-                    2 -> TwoParticipantsView(participants = participants)
-                    3, 4 -> GridParticipantsView(participants = participants, limit = 2)
-                    5, 6 -> GridParticipantsView(participants = participants, limit = 3)
-                    7, 8 -> GridParticipantsView(participants = participants, limit = 4)
+                    1 -> SingleParticipantView(
+                        participant = participants
+                    )
+
+                    2 -> TwoParticipantsView(
+                        participants = participants
+                    )
+
+                    3, 4 -> GridParticipantsView(
+                        participants = participants,
+                        rowsLimit = 2.0
+                    )
+
+                    5, 6 -> GridParticipantsView(
+                        participants = participants,
+                        rowsLimit = 3.0
+                    )
+
+                    7, 8 -> GridParticipantsView(
+                        participants = participants,
+                        rowsLimit = 4.0
+                    )
                 }
             }
         }
@@ -174,98 +197,36 @@ private fun TwoParticipantsView(participants: List<ParticipantDetails>) {
 }
 
 @Composable
-fun GridParticipantsView(participants: List<ParticipantDetails>, limit: Int) {
+fun GridParticipantsView(
+    participants: List<ParticipantDetails>,
+    rowsLimit: Double,
+) {
+    val rows = participants.chunked(2)
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxSize()
     ) {
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ParticipantVideoItem(
-                participant = participants.getOrNull(0),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(end = 4.dp, bottom = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-            ParticipantVideoItem(
-                participant = participants.getOrNull(1),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(start = 4.dp, bottom = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ParticipantVideoItem(
-                participant = participants.getOrNull(2),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(end = 4.dp, top = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-            ParticipantVideoItem(
-                participant = participants.getOrNull(3),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(start = 4.dp, top = 4.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ParticipantVideoItem(
-                participant = participants.getOrNull(4),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(end = 4.dp, top = 8.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-            ParticipantVideoItem(
-                participant = participants.getOrNull(5),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(start = 4.dp, top = 8.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ParticipantVideoItem(
-                participant = participants.getOrNull(6),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(end = 4.dp, top = 8.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
-            ParticipantVideoItem(
-                participant = participants.getOrNull(7),
-                modifier = Modifier
-                    .height(getParticipantItemHeight(limit))
-                    .width(getParticipantItemWidth())
-                    .padding(start = 4.dp, top = 8.dp)
-                    .clip(RoundedCornerShape(16.dp))
-            )
+        rows.forEach { rowParticipants ->
+            Row(
+                horizontalArrangement = if (rowParticipants.size == 1) {
+                    Arrangement.Center
+                } else {
+                    Arrangement.SpaceEvenly
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                rowParticipants.forEach { participant ->
+                    ParticipantVideoItem(
+                        participant = participant,
+                        modifier = Modifier
+                            .height(getParticipantItemHeight(rowsLimit))
+                            .width(getParticipantItemWidth())
+                            .padding(4.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                    )
+                }
+            }
         }
     }
 }
@@ -277,7 +238,7 @@ private fun getParticipantItemWidth(): Dp {
 }
 
 @Composable
-private fun getParticipantItemHeight(limit: Int): Dp {
+private fun getParticipantItemHeight(limit: Double): Dp {
     val context = LocalContext.current
     return context.getScreenHeightByLimit(limit)
 }

@@ -2,51 +2,51 @@ package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.amplifyframework.datastore.generated.model.EventRSVP
+import com.amplifyframework.datastore.generated.model.EventRsvp
 import com.google.gson.reflect.TypeToken
 import com.growthday.models.AuthSessionModel
 import com.growthday.services.api.GrowthDayAPI
 
-suspend fun getEventRSVP(parentId: String): EventRSVP? {
+suspend fun getEventRsvp(parentId: String): EventRsvp? {
     val owner = AuthSessionModel.getUser().userId
     val document = """
-            query GetEventRSVP(${'$'}owner: String!, ${'$'}parentId: ID!) {
-                getEventRSVP(owner: ${'$'}owner, parentId: ${'$'}parentId) {
+            query GetEventRsvp(${'$'}owner: String!, ${'$'}parentId: ID!) {
+                getEventRsvp(owner: ${'$'}owner, parentId: ${'$'}parentId) {
                     parentType
                     createdAt
                 }
             }
         """.trimIndent()
 
-    val responseType = object : TypeToken<GetEventRSVPResponse>() {}.type
+    val responseType = object : TypeToken<GetEventRsvpResponse>() {}.type
     val variables = mapOf(
         "parentId" to parentId,
         "owner" to owner
     )
 
-    val request = SimpleGraphQLRequest<GetEventRSVPResponse>(
+    val request = SimpleGraphQLRequest<GetEventRsvpResponse>(
         document,
         variables,
         responseType,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.query(request)?.getEventRSVP
+    return GrowthDayAPI.query(request)?.getEventRsvp
 }
 
-data class GetEventRSVPResponse(val getEventRSVP: EventRSVP)
+data class GetEventRsvpResponse(val getEventRsvp: EventRsvp)
 
-suspend fun createEventRSVP(
+suspend fun createEventRsvp(
     createdAt: String,
     parentType: String,
     socialProofId: String,
-    userProfileId: String,
     parentId: String,
-): EventRSVP? {
+    eventStartTime: String
+): EventRsvp? {
     val owner = AuthSessionModel.getUser().userId
     val document = """
-            mutation CreateEventRSVP(${'$'}input: CreateEventRSVPInput!) {
-                createEventRSVP(input: ${'$'}input) {
+            mutation CreateEventRsvp(${'$'}input: CreateEventRsvpInput!) {
+                createEventRsvp(input: ${'$'}input) {
                     owner
                     parentId
                     parentType
@@ -62,25 +62,26 @@ suspend fun createEventRSVP(
         "createdAt" to createdAt,
         "parentType" to parentType,
         "socialProofId" to socialProofId,
-        "userProfileId" to userProfileId
+        "userProfileId" to owner,
+        "eventStartTime" to eventStartTime
     )
-    val request = SimpleGraphQLRequest<CreateEventRSVPResponse>(
+    val request = SimpleGraphQLRequest<CreateEventRsvpResponse>(
         document,
         mapOf("input" to input),
-        object : TypeToken<CreateEventRSVPResponse>() {}.type,
+        object : TypeToken<CreateEventRsvpResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.createEventRSVP
+    return GrowthDayAPI.mutate(request)?.createEventRsvp
 }
 
-data class CreateEventRSVPResponse(val createEventRSVP: EventRSVP)
+data class CreateEventRsvpResponse(val createEventRsvp: EventRsvp)
 
-suspend fun deleteEventRSVP(parentId: String): EventRSVP? {
+suspend fun deleteEventRsvp(parentId: String): EventRsvp? {
     val owner = AuthSessionModel.getUser().userId
     val document = """
-            mutation DeleteEventRSVP(${'$'}input: DeleteEventRSVPInput!) {
-                deleteEventRSVP(input: ${'$'}input) {
+            mutation DeleteEventRsvp(${'$'}input: DeleteEventRsvpInput!) {
+                deleteEventRsvp(input: ${'$'}input) {
                     parentId
                     owner
                 }
@@ -91,14 +92,14 @@ suspend fun deleteEventRSVP(parentId: String): EventRSVP? {
         "parentId" to parentId,
         "owner" to owner,
     )
-    val request = SimpleGraphQLRequest<DeleteEventRSVPResponse>(
+    val request = SimpleGraphQLRequest<DeleteEventRsvpResponse>(
         document,
         mapOf("input" to input),
-        object : TypeToken<DeleteEventRSVPResponse>() {}.type,
+        object : TypeToken<DeleteEventRsvpResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.deleteEventRSVP
+    return GrowthDayAPI.mutate(request)?.deleteEventRsvp
 }
 
-data class DeleteEventRSVPResponse(val deleteEventRSVP: EventRSVP)
+data class DeleteEventRsvpResponse(val deleteEventRsvp: EventRsvp)

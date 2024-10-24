@@ -12,7 +12,7 @@ import com.amplifyframework.datastore.generated.model.Note
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listNoteByEntityIDAndEntityPosition
+import com.growthday.services.api.requests.getNote
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -30,18 +30,16 @@ class NoteViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    // StateFlow to indicate saving state
-    private val _isSaving = MutableStateFlow(false)
-    val isSaving: StateFlow<Boolean> = _isSaving
-
     // Function to load note content based on entityId
     fun loadNoteContent(parentId: String) {
         viewModelScope.launch {
-            listNoteByEntityIDAndEntityPosition(parentId)?.let {
-                if (it.isNotEmpty()) {
-                    _note.value = it.first()
-                    _noteContent.value = it.first().content
-                }
+            getNote(parentId = parentId, entityId = parentId)?.let {
+                _note.value = it
+                _noteContent.value = it.content
+                _isLoading.value = false
+            } ?: run {
+                _note.value = null
+                _noteContent.value = ""
                 _isLoading.value = false
             }
         }
@@ -84,40 +82,32 @@ class NoteViewModel : ViewModel() {
         parentType: NoteParentType,
         entityType: EntityType?,
     ) {
-        _isSaving.value = true
+        val owner = AuthSessionModel.getUser().userId
 
-        val newNote = Note.Builder()
+        val newNote = Note.builder()
+            .parentId(parentId)
+            .entityId(parentId)
+            .content(noteContent)
+            .owner(owner)
             .parentType(parentType)
             .entityType(entityType)
             .pinnedState(NotePinnedState.UNPINNED)
             .createdAt(Temporal.DateTime(Instant.now().toString()))
             .build()
-            .copyOfBuilder()
-            .entityId(parentId)
-            .content(noteContent)
-            .parentId(parentId)
-            .build()
 
         val createdNote = GrowthDayAPI.mutate(ModelMutation.create(newNote))
         // Update the _note state with the created note
         _note.value = createdNote
-        _isSaving.value = false
     }
 
-
     private suspend fun updateNote(note: Note?, noteContent: String) {
-        _isSaving.value = true
-        try {
-            if (note != null) {
-                // Update existing note
-                val noteToSave = note.copyOfBuilder().owner(null).content(noteContent).build()
-                val req = (ModelMutation.update(noteToSave) as AppSyncGraphQLRequest).newBuilder()
-                    .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-                    .build<Note>()
-                GrowthDayAPI.mutate(req)
-            }
-        } finally {
-            _isSaving.value = false
+        if (note != null) {
+            // Update existing note
+            val noteToSave = note.copyOfBuilder().content(noteContent).build()
+            val req = (ModelMutation.update(noteToSave) as AppSyncGraphQLRequest).newBuilder()
+                .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+                .build<Note>()
+            GrowthDayAPI.mutate(req)
         }
     }
 }

@@ -167,7 +167,7 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 content
                 createdAt
                 id
-                isPinned
+                pinnedState
                 owner
                 roomId
                 updatedAt

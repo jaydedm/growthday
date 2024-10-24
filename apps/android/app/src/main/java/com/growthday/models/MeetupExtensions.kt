@@ -1,10 +1,13 @@
 package com.growthday.models
 
 import android.content.Context
+import com.amplifyframework.core.model.LoadedModelList
 import com.amplifyframework.core.model.LoadedModelReference
+import com.amplifyframework.core.model.ModelReference
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
+import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.R
 import com.growthday.models.Challenge.Companion.MINUTES_IN_DAY
 import com.growthday.models.Challenge.Companion.MINUTES_IN_HOUR
@@ -30,7 +33,15 @@ fun Meetup.getProfileId() = (author as? LoadedModelReference)?.value?.publicProf
 
 fun Meetup.getDisplayName() = (author as? LoadedModelReference)?.value?.displayName
 
-fun Meetup.rsvpCount() = (socialProof as? LoadedModelReference)?.value?.rsvpCount
+fun Meetup.hasRsvp(publicProfileId: String?): Boolean =
+    getRsvpList()?.any { event ->
+        getProfile(event.userProfile)?.publicProfileId == publicProfileId
+    } ?: false
+
+private fun Meetup.getRsvpList() = (rsvps as? LoadedModelList)?.items
+
+private fun getProfile(event: ModelReference<UserProfile>) =
+    (event as? LoadedModelReference<UserProfile>)?.value
 
 fun Meetup.getProfileImage() = (author as? LoadedModelReference)?.value?.profileImage?.s3Key
 

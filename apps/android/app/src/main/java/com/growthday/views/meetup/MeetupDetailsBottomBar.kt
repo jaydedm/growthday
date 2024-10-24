@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,10 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,7 +59,7 @@ fun MeetupDetailsBottomBar(
     navigateToCameraPreview: () -> Unit,
 ) {
     val sharedPreferences = context.getSharedPreferences("app_preferences", Context.MODE_PRIVATE)
-    Column {
+    Column(modifier = Modifier.navigationBarsPadding()) {
         if (data.meetupLiveState == MeetupLiveState.UPCOMING) {
             data.meetupStartTime.hasStartsInMessage(context)?.let {
                 Row(
@@ -86,7 +83,6 @@ fun MeetupDetailsBottomBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .padding(bottom = 48.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -150,18 +146,25 @@ fun MeetupDetailsBottomBar(
                                 isPreview -> {
                                     navigateToCameraPreview()
                                 }
+
                                 action == MeetupAction.RSVP -> {
                                     scope.launch {
-                                        if (!sharedPreferences.getBoolean("hasShownGuidelines", false)) {
+                                        if (!sharedPreferences.getBoolean(
+                                                "hasShownGuidelines",
+                                                false
+                                            )
+                                        ) {
                                             onShowGuidelines()
                                             guidelinesSheetState.show()
-                                            sharedPreferences.edit().putBoolean("hasShownGuidelines", true).apply()
+                                            sharedPreferences.edit()
+                                                .putBoolean("hasShownGuidelines", true).apply()
                                         } else {
                                             onShowAttending()
                                             attendingState.show()
                                         }
                                     }
                                 }
+
                                 else -> {
                                     onMeetupAction(action, slugId)
                                 }

@@ -1,6 +1,5 @@
 package com.growthday.models.state
 
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.models.MeetupDetails
 
 sealed interface CommunityState {
@@ -17,10 +16,7 @@ sealed interface CommunityState {
     ) : CommunityState
 }
 
-data class TabState(
-    val selectedTab: Tab = Tab.Feed,
-    val isTopBarVisible: Boolean = true,
-)
+data class TabState(val selectedTab: Tab = Tab.Feed)
 
 enum class Tab {
     Feed, Chat, Meetup

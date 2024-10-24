@@ -33,6 +33,7 @@ import co.daily.settings.subscription.VideoReceiveSettingsUpdate
 import co.daily.settings.subscription.VideoSubscriptionSettingsUpdate
 import co.daily.settings.subscription.base
 import com.growthday.models.ParticipantDetails
+import com.growthday.models.state.ParticipantsState
 
 private val profileActiveCamera = SubscriptionProfile("activeCamera")
 private val profileActiveScreenShare = SubscriptionProfile("activeScreenShare")
@@ -214,16 +215,22 @@ private fun setupParticipantSubscriptionProfiles(callClient: CallClient) {
 
 fun updateRemoteVideoSubscriptions(
     callClient: CallClient,
-    participantsState: com.growthday.models.state.ParticipantsState,
+    participantsState: ParticipantsState,
 ) {
     val remoteParticipants = participantsState.visibleParticipants.filter {
         it.id is ParticipantDetails.Id.Remote
     }
 
+    if (remoteParticipants.isEmpty()) return
     val subscriptions = remoteParticipants.associate { participant ->
-        (participant.id as ParticipantDetails.Id.Remote).uuid to SubscriptionSettingsUpdate(
-            profile = profileActiveCamera
-        )
+        val participantId = participant.id as ParticipantDetails.Id.Remote
+        val profile = if (participant.isSharingEnabled) {
+            profileActiveScreenShare
+        } else {
+            profileActiveCamera
+        }
+
+        participantId.uuid to SubscriptionSettingsUpdate(profile = profile)
     }
 
     callClient.updateSubscriptions(

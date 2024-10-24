@@ -3,7 +3,9 @@ package com.growthday.views.chat
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,6 +20,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -64,127 +67,140 @@ fun ChatListView(
     }
 
     LaunchedEffect(Unit) {
-        viewModel.getMessageList(entityId)
+        if (messages.isEmpty()) {
+            viewModel.getMessageList(entityId)
+        }
     }
 
-    ModalBottomSheetLayout(
-        sheetState = messageActionsSheetState,
-        sheetContent = {
-            selectedMessageForEdit?.let {
-                EditMessageModal(
-                    editedText = it.content,
-                    onSave = { newMessage ->
-                        saveEditedMessage(
-                            message = it,
-                            editedMessageText = newMessage,
-                            viewModel = viewModel,
-                            hideSheet = {
-                                coroutineScope.launch {
-                                    messageActionsSheetState.hide()
-                                }
-                            }
-                        )
+    Scaffold(
+        modifier = Modifier
+            .fillMaxHeight(fraction = 0.95f)
+            .fillMaxWidth(),
+        bottomBar = {
+            if (!viewModel.isBanned && !isLoading && !messageActionsSheetState.isVisible) {
+                ChatMessageInput(
+                    messageText = messageText,
+                    onMessageTextChanged = { messageText = it },
+                    profileAvatar = viewModel.userProfile?.profileImage?.s3Key,
+                    onSend = {
+                        viewModel.create(messageText)
+                        messageText = ""
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(0)
+                        }
                     }
                 )
             }
         }
-    ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                if (isLoading) {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
-                } else if (viewModel.chatRoom == null) {
-                    Text(
-                        text = stringResource(R.string.chat_room_not_active),
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    )
-                } else {
-                    if (pinnedMessageList.isNotEmpty()) {
-                        PinnedMessagesBanner(pinnedMessages = pinnedMessageList)
-                    }
-                    LazyColumn(
-                        state = listState,
-                        reverseLayout = true,
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(horizontal = 16.dp)
-                    ) {
-                        items(messages, key = { it.id }) { message ->
-                            var showMessageActions by remember { mutableStateOf(false) }
-
-                            MessageItemView(message = message) {
-                                showMessageActions = true
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            if (message == messages.first()) {
-                                LaunchedEffect(Unit) {
-                                    if (!isLoadingOlderMessages && !isAtBottom) {
-                                        isLoadingOlderMessages = true
-                                        viewModel.loadMoreMessages()
-                                        isLoadingOlderMessages = false
+    ) { innerPadding ->
+        ModalBottomSheetLayout(
+            sheetState = messageActionsSheetState,
+            sheetContent = {
+                selectedMessageForEdit?.let {
+                    EditMessageModal(
+                        editedText = it.content,
+                        onSave = { newMessage ->
+                            saveEditedMessage(
+                                message = it,
+                                editedMessageText = newMessage,
+                                viewModel = viewModel,
+                                hideSheet = {
+                                    coroutineScope.launch {
+                                        messageActionsSheetState.hide()
                                     }
                                 }
-                            }
+                            )
+                        }
+                    )
+                }
+            }
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(bottom = innerPadding.calculateBottomPadding())
+            ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    if (isLoading) {
+                        CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                    } else if (viewModel.chatRoom == null) {
+                        Text(
+                            text = stringResource(R.string.chat_room_not_active),
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                        )
+                    } else {
+                        if (pinnedMessageList.isNotEmpty()) {
+                            PinnedMessagesBanner(pinnedMessages = pinnedMessageList)
+                        }
+                        LazyColumn(
+                            state = listState,
+                            reverseLayout = true,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = 16.dp)
+                        ) {
+                            items(messages, key = { it.id }) { message ->
+                                var showMessageActions by remember { mutableStateOf(false) }
 
-                            if (showMessageActions) {
-                                ChatMessageActions(
-                                    message = message,
-                                    onEdit = {
-                                        showMessageActions = false
-                                        selectedMessageForEdit = message
-                                        coroutineScope.launch { messageActionsSheetState.show() }
-                                    },
-                                    onDelete = {
-                                        showMessageActions = false
-                                        viewModel.deleteMessage(message)
+                                MessageItemView(message = message) {
+                                    showMessageActions = true
+                                }
+
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                                if (message == messages.first()) {
+                                    LaunchedEffect(Unit) {
+                                        if (!isLoadingOlderMessages && !isAtBottom) {
+                                            isLoadingOlderMessages = true
+                                            viewModel.loadMoreMessages()
+                                            isLoadingOlderMessages = false
+                                        }
                                     }
-                                )
+                                }
+
+                                if (showMessageActions) {
+                                    ChatMessageActions(
+                                        message = message,
+                                        onEdit = {
+                                            showMessageActions = false
+                                            selectedMessageForEdit = message
+                                            coroutineScope.launch { messageActionsSheetState.show() }
+                                        },
+                                        onDelete = {
+                                            showMessageActions = false
+                                            viewModel.deleteMessage(message)
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
                 }
 
-                if (!viewModel.isBanned && messages.isNotEmpty()) {
-                    ChatMessageInput(
-                        messageText = messageText,
-                        onMessageTextChanged = { messageText = it },
-                        profileAvatar = viewModel.userProfile?.profileImage?.s3Key,
-                        onSend = {
-                            viewModel.create(messageText)
-                            messageText = ""
+                if (!isAtBottom) {
+                    FloatingActionButton(
+                        onClick = {
                             coroutineScope.launch {
                                 listState.animateScrollToItem(0)
                             }
-                        }
-                    )
+                        },
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(16.dp),
+                        containerColor = MaterialTheme.colorScheme.primary
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.KeyboardArrowDown,
+                            contentDescription = "scroll to bottom"
+                        )
+                    }
                 }
             }
 
-            if (!isAtBottom) {
-                FloatingActionButton(
-                    onClick = {
-                        coroutineScope.launch {
-                            listState.animateScrollToItem(0)
-                        }
-                    },
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(bottom = 60.dp, end = 8.dp),
-                    containerColor = MaterialTheme.colorScheme.primary
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = "scroll to bottom"
-                    )
+            LaunchedEffect(messages.size) {
+                if (messages.isNotEmpty() && isAtBottom) {
+                    listState.animateScrollToItem(0)
                 }
-            }
-        }
-
-        LaunchedEffect(messages.size) {
-            if (messages.isNotEmpty() && isAtBottom) {
-                listState.animateScrollToItem(0)
             }
         }
     }

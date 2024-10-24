@@ -1,6 +1,9 @@
 package com.growthday.models
 
 import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.daily.model.Participant
@@ -46,7 +49,8 @@ class DailyCallViewModel @Inject constructor(
         )
     )
     val endCallState = MutableStateFlow<EndCallState>(EndCallState.Initial.Idle)
-    private var subscriptionJob: Job? = null
+    private var onMeetupUpdateSubscriptionJob: Job? = null
+    private var onMeetupUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
 
     val state: StateFlow<DailyCallState> =
         combine(
@@ -85,9 +89,10 @@ class DailyCallViewModel @Inject constructor(
     }
 
     private fun subscribe(slugId: String) {
-        subscriptionJob?.cancel()
+        if (onMeetupUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
-        subscriptionJob = viewModelScope.launch {
+        onMeetupUpdateSubscriptionJob?.cancel()
+        onMeetupUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(meetupSubscription(slugId))
                 ?.catch {
                     Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
@@ -98,6 +103,7 @@ class DailyCallViewModel @Inject constructor(
                         endCallState.value = EndCallState.Success
                     }
                 }
+            onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
 
@@ -118,9 +124,9 @@ class DailyCallViewModel @Inject constructor(
     }
 
     fun removeParticipant(participant: Participant) {
-        val participantDetails = ParticipantDetails.from(participant)
+        val participantId = ParticipantDetails.Id.Remote(participant.id)
         updateCallStateWithParticipants { currentList ->
-            currentList - participantDetails
+            currentList.filterNot { it.id == participantId }
         }
     }
 
@@ -193,8 +199,8 @@ class DailyCallViewModel @Inject constructor(
         endCallState.value = EndCallState.Initial.Idle
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        subscriptionJob?.cancel()
+    enum class SubscriptionConnectionState {
+        CONNECTED,
+        DISCONNECTED
     }
 }

@@ -3,15 +3,13 @@ package com.growthday.models
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
-import com.amplifyframework.api.graphql.GraphQLRequest
-import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.Note
 import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.queries.listNotesByOwner
-import com.growthday.services.api.queries.searchNotes
+import com.growthday.services.api.requests.listNotesByOwner
+import com.growthday.services.api.requests.searchNotes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -39,10 +37,10 @@ class SearchNoteModel : ViewModel() {
     private var currentFrom: Int = 0
     private val pageSize: Int = 10
     private var isFetching: Boolean = false
-    private var nextRequest: GraphQLRequest<PaginatedResult<Note>>? = null
+    private var nextToken: String? = null
 
     init {
-        searchNotes()
+        search()
     }
 
     fun updateQuery(newQuery: String) {
@@ -62,10 +60,10 @@ class SearchNoteModel : ViewModel() {
         currentFrom = 0
         _hasMoreData.value = true
         _isLoading.value = true
-        nextRequest = null
+        nextToken = null
     }
 
-    fun searchNotes() {
+    fun search() {
         resetState()
         loadMoreNotes()
     }
@@ -83,11 +81,17 @@ class SearchNoteModel : ViewModel() {
                 if (trimmedQuery.isNotEmpty() || entityType != null || showPinned) {
                     // Use searchNotes query
                     val entityTypeString = entityType?.toString()
-                    val response = searchNotes(trimmedQuery, entityTypeString, currentFrom, pageSize)
-
+                    val response =
+                        searchNotes(
+                            query = trimmedQuery,
+                            entityType = entityTypeString,
+                            from = currentFrom,
+                            size = pageSize,
+                            pinned = showPinned
+                        )
                     response?.let { newNotes ->
                         val filteredNotes = newNotes.filter { !showPinned || it.pinnedState == NotePinnedState.PINNED }
-                        _notes.value = _notes.value + filteredNotes
+                        _notes.value += filteredNotes
 
                         if (filteredNotes.size < pageSize) {
                             _hasMoreData.value = false
@@ -98,17 +102,16 @@ class SearchNoteModel : ViewModel() {
                         _hasMoreData.value = false
                     }
                 } else {
-                    val owner = AuthSessionModel.getUser().userId
-                    val response = listNotesByOwner(owner = owner, limit = pageSize, nextRequest = nextRequest)
-                    response.let { result ->
-                        _notes.value = _notes.value + result.items
-                        if(result.hasNextResult()) {
-                            nextRequest = result.requestForNextResult
-                            _hasMoreData.value =  true
-                        }else{
-                            _hasMoreData.value = false
-                            nextRequest = null
-                        }
+                    val response = listNotesByOwner(
+                        limit = pageSize,
+                        nextToken = nextToken
+                    )
+                    response?.items?.let { result ->
+                        _notes.value += result
+                        nextToken = response.nextToken
+                        _hasMoreData.value = response.nextToken != null
+                    } ?: run {
+                        _hasMoreData.value = false
                     }
                 }
             } catch (e: Exception) {
@@ -159,7 +162,7 @@ class SearchNoteModel : ViewModel() {
                 updatedNotes[index] = note
                 _notes.value = updatedNotes
 
-                val req = (ModelMutation.update(note.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+                val req = (ModelMutation.update(note.copyOfBuilder().build()) as AppSyncGraphQLRequest)
                 val response = GrowthDayAPI.mutate(req)
 
                 if (response == null) {
@@ -173,7 +176,7 @@ class SearchNoteModel : ViewModel() {
                 }
             } else {
                 // Note is not in the list, perform API call without optimistic update
-                val req = (ModelMutation.update(note.copyOfBuilder().owner(null).build()) as AppSyncGraphQLRequest)
+                val req = (ModelMutation.update(note.copyOfBuilder().build()) as AppSyncGraphQLRequest)
                 GrowthDayAPI.mutate(req)
             }
         }
