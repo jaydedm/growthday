@@ -18,7 +18,7 @@ export type PlayerProps = VidstackPlayerProps & {
   assetType: AssetType;
   locator: string;
   initialProgress?: number | null;
-  disableMiniPlayer?: boolean
+  disableMiniPlayer?: boolean;
 };
 
 export function Player(props: PlayerProps) {
@@ -99,7 +99,14 @@ export function Player(props: PlayerProps) {
   );
 
   useEffect(() => {
-    const { assetType, locator, entityId, ...restProps } = props;
+    const {
+      assetType,
+      locator,
+      entityId,
+      initialProgress,
+      disableMiniPlayer,
+      ...restProps
+    } = props;
     const playerProps: VidstackPlayerProps = {
       ...restProps,
       thumbnails: props.thumbnails || thumbnails,

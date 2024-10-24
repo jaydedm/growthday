@@ -1,5 +1,6 @@
 'use client';
 
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { ItemFrequency } from '@/__generated__/API';
 import {
   getChecklistQuery,
@@ -65,6 +66,7 @@ export function ChecklistList({
   const userId = authStore.useTracked.userId();
   const selectedDate = todayDate || checklistStore.use.selectedDate();
   const minPlaceholderCount = checklistStore.use.minPlaceholderCount();
+  const onCompleteRef = useUpdatedValue(onComplete);
 
   const { data: checklist } = useSuspenseQuery(
     getChecklistQuery(graphqlClient, userId || '', selectedDate)
@@ -487,10 +489,10 @@ export function ChecklistList({
   );
 
   useEffect(() => {
-    if (checklist?.started && onComplete) {
-      onComplete();
+    if (checklist?.started && onCompleteRef.current) {
+      onCompleteRef.current();
     }
-  }, [checklist?.started, onComplete]);
+  }, [checklist?.started, onCompleteRef]);
 
   useEffect(() => {
     adjustNewItemCount();

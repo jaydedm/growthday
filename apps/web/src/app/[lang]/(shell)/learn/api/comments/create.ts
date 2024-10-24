@@ -1,6 +1,7 @@
 'use client';
 
 import { CommentType, CreateCommentInput, Entity } from '@/__generated__/API';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -137,8 +138,11 @@ export function useOnCreateCommentSubscription(
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
 
+  const disabled = options?.disabled;
+  const filterRef = useUpdatedValue(options?.filter);
+
   useEffect(() => {
-    if (!threadId || !userId || options?.disabled) {
+    if (!threadId || !userId || disabled) {
       return;
     }
     // Subscribe to new comments for the given entity ID
@@ -162,8 +166,8 @@ export function useOnCreateCommentSubscription(
           const comment =
             data.onCreateComment as unknown as CommentSelectionSetResponse;
           let canAddToStore = true;
-          if (options?.filter) {
-            canAddToStore = options.filter(comment);
+          if (filterRef.current) {
+            canAddToStore = filterRef.current(comment);
           }
           if (canAddToStore) {
             // Add the new comment to the store
@@ -176,5 +180,5 @@ export function useOnCreateCommentSubscription(
       // Cleanup the subscription on component unmount
       subscription.unsubscribe();
     };
-  }, [addCommentToStore, threadId, graphqlClient, userId, options]);
+  }, [addCommentToStore, threadId, graphqlClient, userId, disabled, filterRef]);
 }

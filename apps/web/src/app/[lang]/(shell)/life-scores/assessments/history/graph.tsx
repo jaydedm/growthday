@@ -7,7 +7,7 @@ import { LineChart } from '@mui/x-charts/LineChart';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useMemo } from 'react';
+import { useMemo, useCallback } from 'react';
 import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -46,30 +46,30 @@ export default function LifescoreHistoryGraph({
   const lifescoreMetricFilter =
     lifescoresStore.use.lifescoreMetricHistoryFilter();
 
-  const getLifescoreMetric = (
-    lifescore: Lifescore,
-    lifescoreMetric: string
-  ) => {
-    if (lifescoreMetric === 'all') return lifescore.averageScorePercentage;
+  const getLifescoreMetric = useCallback(
+    (lifescore: Lifescore, lifescoreMetric: string) => {
+      if (lifescoreMetric === 'all') return lifescore.averageScorePercentage;
 
-    const metricKey = lifescoreMetric + 'Score';
-    const metricValue = lifescore[metricKey as keyof Lifescore] as number;
-    const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
-    const normalizedMetric = Math.round(
-      (metricValue / normalisationQuotient) * 100
-    );
+      const metricKey = lifescoreMetric + 'Score';
+      const metricValue = lifescore[metricKey as keyof Lifescore] as number;
+      const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
+      const normalizedMetric = Math.round(
+        (metricValue / normalisationQuotient) * 100
+      );
 
-    return normalizedMetric;
-  };
+      return normalizedMetric;
+    },
+    [lifescoreType]
+  );
 
-  const getLifescoreXYCoordinates = (
-    lifescores: Lifescores,
-    lifescoreMetric: string
-  ): LifescoreXY[] =>
-    lifescores.map((lifescore) => ({
-      x: dayjs.tz(lifescore.createdAt).startOf('day').toDate(),
-      y: getLifescoreMetric(lifescore, lifescoreMetric)
-    }));
+  const getLifescoreXYCoordinates = useCallback(
+    (lifescores: Lifescores, lifescoreMetric: string): LifescoreXY[] =>
+      lifescores.map((lifescore) => ({
+        x: dayjs.tz(lifescore.createdAt).startOf('day').toDate(),
+        y: getLifescoreMetric(lifescore, lifescoreMetric)
+      })),
+    [getLifescoreMetric]
+  );
 
   function filterHighestScorePerDay(data: LifescoreXY[]) {
     const highestYByX: { [key: string]: LifescoreXY } = {};
@@ -87,7 +87,13 @@ export default function LifescoreHistoryGraph({
 
   const allLifescoreXYCoordinates: LifescoreXY[] = useMemo(
     () => getLifescoreXYCoordinates(lifescores ?? [], lifescoreMetricFilter),
-    [lifescores, lifescoreMetricFilter, lifescoreDataIsChanging]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      getLifescoreXYCoordinates,
+      lifescores,
+      lifescoreMetricFilter,
+      lifescoreDataIsChanging
+    ]
   );
 
   const dailyHighLifescoreCoordinates = useMemo(() => {

@@ -1,0 +1,117 @@
+diff --git a/node_modules/amazon-cognito-identity-js/es/AuthenticationHelper.js b/node_modules/amazon-cognito-identity-js/es/AuthenticationHelper.js
+index 1b6d1bc..31b7da2 100644
+--- a/node_modules/amazon-cognito-identity-js/es/AuthenticationHelper.js
++++ b/node_modules/amazon-cognito-identity-js/es/AuthenticationHelper.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ import WordArray from './utils/WordArray';
+ import { Sha256 } from '@aws-crypto/sha256-js';
+ 
+diff --git a/node_modules/amazon-cognito-identity-js/es/CognitoJwtToken.js b/node_modules/amazon-cognito-identity-js/es/CognitoJwtToken.js
+index 62c9ff7..27b15d5 100644
+--- a/node_modules/amazon-cognito-identity-js/es/CognitoJwtToken.js
++++ b/node_modules/amazon-cognito-identity-js/es/CognitoJwtToken.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ 
+ /** @class */
+ var CognitoJwtToken = /*#__PURE__*/function () {
+diff --git a/node_modules/amazon-cognito-identity-js/es/CognitoUser.js b/node_modules/amazon-cognito-identity-js/es/CognitoUser.js
+index b7cf59e..61e0d99 100644
+--- a/node_modules/amazon-cognito-identity-js/es/CognitoUser.js
++++ b/node_modules/amazon-cognito-identity-js/es/CognitoUser.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ import { Sha256 } from '@aws-crypto/sha256-js';
+ import { Platform } from './Platform';
+ import BigInteger from './BigInteger';
+diff --git a/node_modules/amazon-cognito-identity-js/lib/AuthenticationHelper.js b/node_modules/amazon-cognito-identity-js/lib/AuthenticationHelper.js
+index 12003dd..f1a8925 100644
+--- a/node_modules/amazon-cognito-identity-js/lib/AuthenticationHelper.js
++++ b/node_modules/amazon-cognito-identity-js/lib/AuthenticationHelper.js
+@@ -2,7 +2,7 @@
+ 
+ exports.__esModule = true;
+ exports["default"] = void 0;
+-var _buffer = require("buffer");
++var _buffer = require("buffer/");
+ var _WordArray = _interopRequireDefault(require("./utils/WordArray"));
+ var _sha256Js = require("@aws-crypto/sha256-js");
+ var _BigInteger = _interopRequireDefault(require("./BigInteger"));
+diff --git a/node_modules/amazon-cognito-identity-js/lib/CognitoJwtToken.js b/node_modules/amazon-cognito-identity-js/lib/CognitoJwtToken.js
+index b73a502..c8ba0fc 100644
+--- a/node_modules/amazon-cognito-identity-js/lib/CognitoJwtToken.js
++++ b/node_modules/amazon-cognito-identity-js/lib/CognitoJwtToken.js
+@@ -2,7 +2,7 @@
+ 
+ exports.__esModule = true;
+ exports["default"] = void 0;
+-var _buffer = require("buffer");
++var _buffer = require("buffer/");
+ /*!
+  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+  * SPDX-License-Identifier: Apache-2.0
+diff --git a/node_modules/amazon-cognito-identity-js/lib/CognitoUser.js b/node_modules/amazon-cognito-identity-js/lib/CognitoUser.js
+index 06b9029..3d6d3d8 100644
+--- a/node_modules/amazon-cognito-identity-js/lib/CognitoUser.js
++++ b/node_modules/amazon-cognito-identity-js/lib/CognitoUser.js
+@@ -2,7 +2,7 @@
+ 
+ exports.__esModule = true;
+ exports["default"] = void 0;
+-var _buffer = require("buffer");
++var _buffer = require("buffer/");
+ var _sha256Js = require("@aws-crypto/sha256-js");
+ var _Platform = require("./Platform");
+ var _BigInteger = _interopRequireDefault(require("./BigInteger"));
+diff --git a/node_modules/amazon-cognito-identity-js/src/AuthenticationHelper.js b/node_modules/amazon-cognito-identity-js/src/AuthenticationHelper.js
+index 57920af..cf34a5d 100644
+--- a/node_modules/amazon-cognito-identity-js/src/AuthenticationHelper.js
++++ b/node_modules/amazon-cognito-identity-js/src/AuthenticationHelper.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ import WordArray from './utils/WordArray';
+ import { Sha256 } from '@aws-crypto/sha256-js';
+ 
+diff --git a/node_modules/amazon-cognito-identity-js/src/CognitoJwtToken.js b/node_modules/amazon-cognito-identity-js/src/CognitoJwtToken.js
+index 84a34d9..fe2acd5 100644
+--- a/node_modules/amazon-cognito-identity-js/src/CognitoJwtToken.js
++++ b/node_modules/amazon-cognito-identity-js/src/CognitoJwtToken.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ 
+ /** @class */
+ export default class CognitoJwtToken {
+diff --git a/node_modules/amazon-cognito-identity-js/src/CognitoUser.js b/node_modules/amazon-cognito-identity-js/src/CognitoUser.js
+index 9dc61d9..b96e72a 100644
+--- a/node_modules/amazon-cognito-identity-js/src/CognitoUser.js
++++ b/node_modules/amazon-cognito-identity-js/src/CognitoUser.js
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import { Buffer } from 'buffer';
++import { Buffer } from 'buffer/';
+ import { Sha256 } from '@aws-crypto/sha256-js';
+ import { Platform } from './Platform';
+ 
