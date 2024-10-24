@@ -12,7 +12,10 @@ export const DashboardCardItemModel: AppSyncModel = {
   selectionSet: [
     'order',
     'type',
-    'image',
+    'image.url',
+    'image.cdnId',
+    'image.width',
+    'image.height',
     'date',
     'entityId',
     'customPrompt',
