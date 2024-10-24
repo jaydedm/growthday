@@ -3,11 +3,12 @@ export const getSocialProofQuery = /* GraphQL */ `
   query GetSocialProof($parentId: ID!) {
     getSocialProof(parentId: $parentId) {
       parentId
+      entityId
       likesCount
+      joinCount
       commentsCount
       sharesCount
       viewerCount
-      joinCount
       rsvpCount
       version
       createdAt
@@ -21,11 +22,12 @@ export const createSocialProofMutation = /* GraphQL */ `
   mutation CreateSocialProof($input: CreateSocialProofInput!) {
     createSocialProof(input: $input) {
       parentId
+      entityId
       likesCount
+      joinCount
       commentsCount
       sharesCount
       viewerCount
-      joinCount
       rsvpCount
       version
       createdAt
@@ -42,11 +44,12 @@ export const updateSocialProofMutation = /* GraphQL */ `
   ) {
     updateSocialProof(condition: $condition, input: $input) {
       parentId
+      entityId
       likesCount
+      joinCount
       commentsCount
       sharesCount
       viewerCount
-      joinCount
       rsvpCount
       version
       createdAt

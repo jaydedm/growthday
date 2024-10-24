@@ -199,7 +199,7 @@ describe('Social Proof in Root Comments Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              id: 'entity-id-1',
+              parentId: 'entity-id-1',
               commentsCount: 1,
               likesCount: 0,
               version: 1
@@ -263,7 +263,7 @@ describe('Social Proof in Root Comments Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              id: 'entity-id-4',
+              parentId: 'entity-id-4',
               commentsCount: 1,
               likesCount: 0,
               version: 1

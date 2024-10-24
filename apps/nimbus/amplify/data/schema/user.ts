@@ -37,7 +37,7 @@ export const userSchema = {
       // Likes from a user for the thread
       threadId: a.string().required(),
       userProfileId: a.id().required(),
-      socialProof: a.belongsTo('SocialProof', 'commentId'),
+      comment: a.belongsTo('Comment', 'commentId'),
       userProfile: a.belongsTo('UserProfile', 'userProfileId')
     })
     .secondaryIndexes((index) => [
@@ -123,7 +123,6 @@ export const userSchema = {
          used in belongsTo relationships can't be used in identifiers */
       socialProofId: a
         .id()
-        .required()
         .authorization((allow) => [
           allow.authenticated().to(['read']),
           allow.guest().to(['read']),
@@ -157,11 +156,6 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
-  UserProfileImage: a.customType({
-    height: a.integer(),
-    width: a.integer(),
-    s3Key: a.string().required()
-  }),
   UserProfile: a
     .model({
       owner: a
@@ -171,15 +165,14 @@ export const userSchema = {
           // This field must be readable by other roles
           // To allow for relationships. Otherwise the schema doesn't build
           allow.authenticated().to(['read']),
-
           allow.group('content'),
           allow.owner().to(['read'])
         ]),
       displayName: a.string(),
       bio: a.string(),
       totalCoinsCount: a.integer().default(0),
-      profileImage: a.ref('UserProfileImage'),
-      cover: a.ref('UserProfileImage'),
+      profileImage: a.ref('CdnImage'),
+      cover: a.ref('CdnImage'),
       publicProfileId: a.string().required(),
       socialMediaLinks: a.ref('SocialMediaLinks'),
       entityLikes: a.hasMany('EntityLike', 'userProfileId'),

@@ -98,20 +98,22 @@ export default function LifescoreHistoryGraph({
         y: entry.y
       }));
   }, [allLifescoreXYCoordinates]);
-  
-  const valueFormatter = (v: number | null, { dataIndex }: { dataIndex: number }) => {
-    if (v === null) return ''; 
-  
+
+  const valueFormatter = (
+    v: number | null,
+    { dataIndex }: { dataIndex: number }
+  ) => {
+    if (v === null) return '';
+
     const currentDate = dailyHighLifescoreCoordinates[dataIndex]?.x;
     if (!currentDate) return '';
-  
+
     const dateKey = dayjs.tz(currentDate).startOf('day').toISOString();
-  
+
     const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
-  
-    return `Daily Score${scoresForCurrentDay.length > 1 ? 's': ''}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+
+    return `Daily Score${scoresForCurrentDay.length > 1 ? 's' : ''}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
   };
-  
 
   const dateToAllScoresMap = useMemo(() => {
     const map: Record<string, number[]> = {};

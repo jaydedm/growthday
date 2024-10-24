@@ -28,7 +28,7 @@ export function getEntityQuery(
   return {
     queryKey,
     queryFn: async () => {
-      if (!getOptions.slugId) {
+      if (!getOptions.id) {
         return null;
       }
       const { data: entity, errors } = await graphqlClient.models.Entity.get(
@@ -58,7 +58,7 @@ export function getParentEntityQuery(
   return {
     queryKey,
     queryFn: async () => {
-      if (!getOptions.slugId) {
+      if (!getOptions.id) {
         return null;
       }
       const { data: entity, errors } = await graphqlClient.models.Entity.get(

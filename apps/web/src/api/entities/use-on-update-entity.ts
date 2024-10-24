@@ -12,14 +12,17 @@ export function useOnUpdateEntity(variables: GetEntityQueryVariables) {
   useEffect(() => {
     const sub = graphqlClient.models.Entity.onUpdate({
       filter: {
-        slugId: {
-          eq: variables.slugId
+        id: {
+          eq: variables.id
         }
       },
-      selectionSet: ['slugId', 'liveState']
+      selectionSet: ['id', 'liveState']
     }).subscribe({
       next: (value) => {
-        queryClient.setQueryData(queryKey, (oldData: any) => ({...oldData, liveState: value.liveState}))
+        queryClient.setQueryData(queryKey, (oldData: any) => ({
+          ...oldData,
+          liveState: value.liveState
+        }));
       },
       error: (error) => {
         console.error('entity subscription error', error);
@@ -28,5 +31,5 @@ export function useOnUpdateEntity(variables: GetEntityQueryVariables) {
     return () => {
       sub.unsubscribe();
     };
-  }, [graphqlClient.models.Entity, variables.slugId, queryClient, queryKey]);
+  }, [graphqlClient.models.Entity, variables.id, queryClient, queryKey]);
 }

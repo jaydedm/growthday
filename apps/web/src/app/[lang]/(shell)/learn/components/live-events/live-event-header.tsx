@@ -1,24 +1,24 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { EntityLiveState, EventRsvpParentType } from '@/__generated__/API';
+import { EntityItem } from '@/api/entities/types';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
+import { CreateRSVPInput, useCreateRsvp } from '@/api/events/rsvp/create';
+import { DeleteRSVPInput, useDeleteRsvp } from '@/api/events/rsvp/delete';
+import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
+import { PageTitle } from '@/components/page-title';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useLingui } from '@lingui/react';
-import { Trans } from '@lingui/macro';
-import { EntityItem } from '@/api/entities/types';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import { useOnUpdateEntity } from '@/api/entities/use-on-update-entity';
-import { PageTitle } from '@/components/page-title';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { EntityLiveState } from '@/__generated__/API';
+import { useCallback, useState } from 'react';
 import { LiveEventDatetime } from './live-event-datetime';
 import { RSVPDialog } from './rsvp-dialog';
-import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
-import { useCreateRsvp, CreateRSVPInput } from '@/api/events/rsvp/create';
-import { useDeleteRsvp, DeleteRSVPInput } from '@/api/events/rsvp/delete';
-import { snackbarStore } from '@/stores/snackbar-store';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -27,18 +27,18 @@ export type LiveEventHeaderProps = {
 };
 
 export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
-  const { data: liveEvent } = useGetEntity({ slugId: entity?.slugId });
+  const { data: liveEvent } = useGetEntity({ id: entity?.id });
   const [rsvpDialogOpen, setRSVPDialogOpen] = useState<boolean>(false);
-  const { data: eventRSVP } = useGetEventRsvp(entity.slugId);
+  const { data: eventRSVP } = useGetEventRsvp(entity.id);
   const { mutateAsync: createRSVP } = useCreateRsvp();
   const { mutateAsync: deleteRSVP } = useDeleteRsvp();
   const { i18n } = useLingui();
 
-  useOnUpdateEntity({ slugId: entity.slugId });
+  useOnUpdateEntity({ id: entity.id });
 
   const handleOnDialogClose = useCallback(() => {
     setRSVPDialogOpen(false);
-  }, [rsvpDialogOpen, setRSVPDialogOpen]);
+  }, [setRSVPDialogOpen]);
 
   const handleRSVPClick = async () => {
     analytics.track('Click', {
@@ -52,7 +52,8 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
     if (!eventRSVP) {
       // create RSVP
       const createInput: CreateRSVPInput = {
-        parentId: entity.slugId,
+        parentId: entity.id,
+        parentType: EventRsvpParentType.EVENT,
         eventStartTime: entity.startTime ?? ''
       };
       try {
@@ -76,7 +77,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
     } else {
       // remove RSVP
       const deleteInput: DeleteRSVPInput = {
-        parentId: entity.slugId
+        parentId: entity.id
       };
       try {
         await deleteRSVP(deleteInput);

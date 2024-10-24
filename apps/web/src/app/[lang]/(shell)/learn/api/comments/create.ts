@@ -127,7 +127,7 @@ export function useCreateCommentMutation(
  * @param options - Options to manage subscription behavior like disabling the subscription etc.
  */
 export function useOnCreateCommentSubscription(
-  threadId: Entity['slugId'],
+  threadId: Entity['id'],
   options?: {
     disabled?: boolean;
     filter?: (comment: CommentSelectionSetResponse) => boolean;
@@ -176,12 +176,5 @@ export function useOnCreateCommentSubscription(
       // Cleanup the subscription on component unmount
       subscription.unsubscribe();
     };
-  }, [
-    addCommentToStore,
-    threadId,
-    graphqlClient,
-    userId,
-    options?.disabled,
-    options?.filter
-  ]);
+  }, [addCommentToStore, threadId, graphqlClient, userId, options]);
 }

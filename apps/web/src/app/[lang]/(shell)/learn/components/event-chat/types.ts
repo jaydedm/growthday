@@ -8,13 +8,13 @@ export type EventChatMessage = {
 export type Author = {
   displayName: string;
   profileImage: {
-    s3Key: string;
+    url?: string;
+    height?: number;
+    width?: number;
   };
 };
 
-export const onCreateMessageSubSelectionSet = [
-  'content'
-] as const;
+export const onCreateMessageSubSelectionSet = ['content'] as const;
 
 export interface Message {
   id: string;

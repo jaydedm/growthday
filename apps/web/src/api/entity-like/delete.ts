@@ -1,6 +1,4 @@
 import { DeleteEntityLikeInput, Entity } from '@/__generated__/API';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/libs/amplify/client';
 import {
   EntityLikeSelectionSetResponse,
   getUserEntityLikeQueryKey
@@ -10,13 +8,15 @@ import {
   SocialProofQueryResponse
 } from '@/api/social-proof/read';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 /**
  * Type definition for the variables required to delete an entity like.
  * Extends DeleteEntityLikeInput and includes the entityId.
  */
 export type DeleteEntityLikeVariables = DeleteEntityLikeInput & {
-  entityId: Entity['slugId'];
+  entityId: Entity['id'];
 };
 
 /**

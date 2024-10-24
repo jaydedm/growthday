@@ -1,32 +1,28 @@
 'use client';
-import { EntityItem } from '@/api/entities/types';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { rgbToHex, Box, useTheme } from '@mui/material';
-import { useRef, useEffect, useMemo } from 'react';
-import { meetupsStore } from '../../../store/meetups-store';
+import { useCurrentLocale } from '@/i18n';
+import { snackbarStore } from '@/stores/snackbar-store';
 import Daily, {
   DailyCallOptions,
   DailyLanguageSetting,
   DailyTheme
 } from '@daily-co/daily-js';
-import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
+import { Box, rgbToHex, useTheme } from '@mui/material';
 import { Theme } from '@mui/material/styles';
-import { useS3Images } from '@/hooks/use-s3-images';
-import { useEndMeetup } from '../../../api/end';
-import urlJoin from 'proper-url-join';
 import XMarkIcon from 'media-icons/raw/x-mark.svg';
-import { AssetType } from '@/__generated__/API';
-import { useCurrentLocale } from '@/i18n';
-import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
-import { isHost } from '../../../utils/attendee-status';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { useRouter } from 'next/navigation';
-import { useGetEntity } from '@/api/entities/use-get-entity';
+import urlJoin from 'proper-url-join';
+import { useEffect, useRef } from 'react';
+import { useEndMeetup } from '../../../api/end';
+import { useGetMeetup } from '../../../api/get/get-client';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { meetupsStore } from '../../../store/meetups-store';
+import { isHost } from '../../../utils/attendee-status';
 import { isMeetupLive } from '../../../utils/meetup-state';
 import { MeetupUpdater } from '../../components/details-page/meetup-updater';
-import { MeetupSelectedSet } from '../../../api/get/query-options';
-import { useGetMeetup } from '../../../api/get/get-client';
 
 export type MeetingBaseProps = {
   meetup: MeetupSelectedSet;
@@ -39,10 +35,7 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
   const token = meetupsStore.useTracked.token(meetup.slugId);
   const call = meetupsStore.useTracked.call(meetup.slugId);
   const setCall = meetupsStore.set.setCall;
-
-  const [{ data: profileImageUrl }] = useS3Images(
-    userProfile?.profileImage?.s3Key
-  );
+  const profileImageUrl = userProfile?.profileImage?.url;
 
   const currentTheme = useTheme();
   const lang = useCurrentLocale();
@@ -137,7 +130,7 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
     // Do not add any data if user profile image is not present
     if (profileImageUrl) {
       callOptions.userData = {
-        avatar: profileImageUrl?.url.href
+        avatar: profileImageUrl
       };
     }
 

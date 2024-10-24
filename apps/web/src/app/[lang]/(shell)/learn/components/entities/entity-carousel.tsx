@@ -77,7 +77,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
       <Carousel {...carouselProps}>
         {items.map((item) => (
           <Component
-            key={(item as any)._source.slugId}
+            key={(item as any)._source.id}
             entity={(item as any)._source}
             {...(entityCardProps as P)}
           />

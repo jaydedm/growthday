@@ -1,17 +1,17 @@
 'use client';
 
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { authStore } from '@/stores/auth-store';
 import { coerceArray } from '@/utils/coerce-array';
 import { isParentEntityItem } from '@/utils/filter-entity-relationship';
-import sortBy from 'lodash-es/sortBy';
-import { OutlineTreeItem } from './outline-tree-item';
-import { OutlineTreeItemWithChild } from './outline-tree-item-with-child';
-import { authStore } from '@/stores/auth-store';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
-import { useParams } from 'next/navigation';
-import { useCallback, useMemo } from 'react';
 import compact from 'lodash-es/compact';
 import last from 'lodash-es/last';
+import sortBy from 'lodash-es/sortBy';
+import { useParams } from 'next/navigation';
+import { useCallback, useMemo } from 'react';
+import { OutlineTreeItem } from './outline-tree-item';
+import { OutlineTreeItemWithChild } from './outline-tree-item-with-child';
 
 export type EntityOutlineProps = {
   parentEntity: ParentEntityItem;
@@ -24,13 +24,13 @@ export function EntityOutline({ parentEntity }: EntityOutlineProps) {
 
   const renderTreeItem = useCallback(
     (item: EntityItem) => {
-      const itemId = `item#${item.slugId}`;
+      const itemId = `item#${item.id}`;
       return (
         <OutlineTreeItem
           item={item}
           itemId={itemId}
           authorized={isSignedIn}
-          key={item.slugId}
+          key={item.id}
           activeSlugId={activeSlugId}
         />
       );
@@ -45,13 +45,9 @@ export function EntityOutline({ parentEntity }: EntityOutlineProps) {
       return sortedItems.map((item) => {
         if (isParentEntityItem(item)) {
           const childItems = compact(item.children?.entities);
-          const itemId = `parent#${item.slugId}`;
+          const itemId = `parent#${item.id}`;
           return (
-            <OutlineTreeItemWithChild
-              item={item}
-              itemId={itemId}
-              key={item.slugId}
-            >
+            <OutlineTreeItemWithChild item={item} itemId={itemId} key={item.id}>
               {renderTreeItems(
                 childItems as unknown as Array<
                   ParentEntityItem | null | undefined
@@ -71,10 +67,10 @@ export function EntityOutline({ parentEntity }: EntityOutlineProps) {
     parentEntity.children?.entities.forEach((item) => {
       if (item) {
         const isSelected = item.children?.entities.some(
-          (childItem) => childItem?.slugId === activeSlugId
+          (childItem) => childItem?.id === activeSlugId
         );
         if (isSelected) {
-          defaultExpandedItems.push(`parent#${item.slugId}`);
+          defaultExpandedItems.push(`parent#${item.id}`);
         }
       }
     });

@@ -1,6 +1,4 @@
-import { useS3Uploader } from '@/hooks/use-s3-uploader';
 import { ImageFile } from '@/utils/compress-image';
-import { remove, UploadDataWithPathOutput } from '@aws-amplify/storage';
 import { Trans } from '@lingui/macro';
 import ReplayOutlinedIcon from '@mui/icons-material/ReplayOutlined';
 import Backdrop from '@mui/material/Backdrop';
@@ -8,8 +6,7 @@ import Button from '@mui/material/Button';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import round from 'lodash-es/round';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { CdnImageItem, CdnImageItemProps } from './cdn-image-item';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { CdnImage } from '@/__generated__/API';
@@ -124,7 +121,12 @@ export function CdnImageUploadItem({
   return (
     <CdnImageUpload imageFile={imageFile} {...rest}>
       {({ loading, error, remove, retry }) => (
-        <CdnImageItem ratio={ratio} width={width} onRemove={remove} src={imageFile.url}>
+        <CdnImageItem
+          ratio={ratio}
+          width={width}
+          onRemove={remove}
+          src={imageFile.url}
+        >
           <Backdrop
             open
             sx={{

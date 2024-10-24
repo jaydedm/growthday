@@ -4,18 +4,18 @@ import { SelectionSet } from 'aws-amplify/data';
 
 export const listChallengeSelectionSet = [
   // challenge fields
-  'slugId',
+  'id',
   'entityType',
   'title',
   'description',
   'order',
-  'rootSlugId',
+  'rootEntityId',
   'startTime',
   'images.*',
   'shareContent.*',
 
   // challenge day fields
-  'children.entities.slugId'
+  'children.entities.id'
 ] as const;
 
 export type ListChallengeItem = OverridePathToArray<

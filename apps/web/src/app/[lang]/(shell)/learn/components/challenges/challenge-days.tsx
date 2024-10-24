@@ -1,16 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { ChallengeDayProgress } from '@/__generated__/API';
 import { ChallengeProgress } from '@/api/challenges/types';
 import { ParentEntityItem } from '@/api/entities/types';
-import { keyBy, sortBy } from 'lodash-es';
-import { ChallengeDayTabs } from './challenge-day-tabs';
-import { ChallengeDay } from './challenge-day';
-import { ChallengeDayProgress } from '@/__generated__/API';
+import useStableCallback from '@/hooks/use-stable-callback';
 import dayjs from 'dayjs';
+import { keyBy } from 'lodash-es';
+import { useEffect, useMemo, useState } from 'react';
 import {
   getSortedChallengeDays,
   isChallengeComplete
 } from '../../utils/challenge-utils';
-import useStableCallback from '@/hooks/use-stable-callback';
+import { ChallengeDay } from './challenge-day';
+import { ChallengeDayTabs } from './challenge-day-tabs';
 
 export type ChallengeDaysProps = {
   entity: ParentEntityItem;
@@ -28,7 +28,7 @@ export function ChallengeDays({
   const progressMap = useMemo(
     () => keyBy(progress?.children, 'entityId'),
     [progress?.children]
-  ) as Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
+  ) as Record<ParentEntityItem['id'], ChallengeDayProgress>;
 
   // Calculate the day that should be shown to the striver based on progress
   // Shows the latest unlocked day, falls back to first day. If challenge is over, first day
@@ -39,7 +39,7 @@ export function ChallengeDays({
     }
 
     const lastDay = days.findLastIndex((day) => {
-      const startTime = progressMap[day.slugId]?.startTime;
+      const startTime = progressMap[day.id]?.startTime;
       return !!startTime && dayjs.utc(startTime).tz().isBefore(dayjs.tz());
     });
 
@@ -56,7 +56,7 @@ export function ChallengeDays({
 
   const activeDay = days.at(activeTab) ?? null;
   const activeDayProgress = activeDay
-    ? (progressMap[activeDay.slugId] ?? null)
+    ? (progressMap[activeDay.id] ?? null)
     : null;
 
   return (

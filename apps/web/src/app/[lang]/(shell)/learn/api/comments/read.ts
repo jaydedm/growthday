@@ -29,7 +29,7 @@ export const listCommentsSelectionSet = [
   'commentsCount',
   'version',
   'visibility',
-  'isPinned'
+  'pinnedState'
 ] as const;
 
 export type CommentSelectionSetResponse = OverridePathToArray<

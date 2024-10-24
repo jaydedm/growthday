@@ -1,17 +1,17 @@
 import { listChallengeProgress } from '@/api/challenges/list-server';
 import { getParentEntity } from '@/api/entities/get-server';
 import { isChallengeComplete } from '@/app/[lang]/(shell)/learn/utils/challenge-utils';
-import { ChallengeView } from '../../components/challenges/challenge-view';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { EntitySidebar } from '../../components/entities/entity-sidebar';
 import dynamic from 'next/dynamic';
+import { notFound } from 'next/navigation';
+import { ChallengeView } from '../../components/challenges/challenge-view';
+import { EntitySidebar } from '../../components/entities/entity-sidebar';
 
 const RestrictChallengeSidebar = dynamic(
   () =>
@@ -25,7 +25,7 @@ export async function generateMetadata(
   props: PageProps<{ slug: [string, string | undefined] }>
 ): Promise<Metadata> {
   const [challengeSlugId] = props.params.slug;
-  const challenge = await getParentEntity({ slugId: challengeSlugId });
+  const challenge = await getParentEntity({ id: challengeSlugId });
   if (challenge) {
     return generateEntityMetadata(challenge);
   }
@@ -37,7 +37,7 @@ export default async function ChallengePage({
   searchParams
 }: PageProps<{ slug: [string, string | undefined] }, { ref?: string }>) {
   const [challengeSlugId] = params.slug;
-  const challenge = await getParentEntity({ slugId: challengeSlugId });
+  const challenge = await getParentEntity({ id: challengeSlugId });
 
   if (!challenge) {
     return notFound();
@@ -47,8 +47,7 @@ export default async function ChallengePage({
 
   const activeProgressId = challengeProgressList.find(
     (item) =>
-      item.entityId === challenge.slugId &&
-      !isChallengeComplete(item).isComplete
+      item.entityId === challenge.id && !isChallengeComplete(item).isComplete
   )?.id;
 
   const progressId = searchParams['ref'] || activeProgressId;

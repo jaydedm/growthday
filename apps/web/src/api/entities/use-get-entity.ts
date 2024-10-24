@@ -1,13 +1,13 @@
-import { useQuery } from '@tanstack/react-query';
 import { GetEntityQueryVariables } from '@/__generated__/API';
-import { getEntityQueryKey } from './query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useQuery } from '@tanstack/react-query';
+import { getEntityQueryKey } from './query-options';
 import {
+  EntityItem,
   entitySelectionSet,
   ParentEntityItem,
   parentEntitySelectionSet
 } from './types';
-import { EntityItem } from './types';
 
 export function useGetEntity(variables: GetEntityQueryVariables) {
   const queryKey = getEntityQueryKey(variables);
@@ -25,7 +25,7 @@ export function useGetEntity(variables: GetEntityQueryVariables) {
       }
       return data as EntityItem;
     },
-    enabled: !!variables.slugId
+    enabled: !!variables.id
   });
 }
 
@@ -45,6 +45,6 @@ export function useGetParentEntity(variables: GetEntityQueryVariables) {
       }
       return data as ParentEntityItem;
     },
-    enabled: !!variables.slugId
+    enabled: !!variables.id
   });
 }

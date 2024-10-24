@@ -1,11 +1,8 @@
-import { getEntityQueryKey } from '@/api/entities/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
-import { produce } from 'immer';
-import { EntityItem } from '@/api/entities/types';
-import { v4 } from 'uuid';
 import type { Schema } from '@/schema';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { produce } from 'immer';
+import { useEffect } from 'react';
 import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
 
 export function useUpdateMeetup() {
@@ -57,13 +54,13 @@ export function useUpdateMeetup() {
       }
 
       const { previousData } = context;
-      const queryKey = getEntityQueryKey({ slugId: input.slugId });
+      const queryKey = getMeetupQueryKey(input.slugId);
       // Rollback to the previous data if the mutation fails
       queryClient.setQueryData(queryKey, previousData);
     },
     // After mutation is settled (either success or error), refetch the query
     onSettled: (_, __, input) => {
-      const queryKey = getEntityQueryKey({ slugId: input.slugId });
+      const queryKey = getMeetupQueryKey(input.slugId);
       queryClient.invalidateQueries({ queryKey });
     }
   });
@@ -90,9 +87,8 @@ export function useOnMeetupUpdate(slugId: string) {
       }
     }).subscribe({
       next: async (data) => {
-        const queryKey = getEntityQueryKey({ slugId });
+        const queryKey = getMeetupQueryKey(slugId);
         await queryClient.cancelQueries({ queryKey });
-
         // Update the query cache with the new data
         queryClient.setQueryData<MeetupSelectedSet | undefined>(
           queryKey,
@@ -100,7 +96,6 @@ export function useOnMeetupUpdate(slugId: string) {
             if (!old) {
               return old;
             }
-
             // Use Immer to create a new immutable state
             return produce(old, (draft) => {
               draft.liveState = data.liveState;

@@ -67,7 +67,7 @@ describe('ImprovementRecommendationHandler', () => {
     expect(transformedEntry.assets.length).toBe(2);
 
     const entityInput = handler.transform(transformedEntry);
-    expect(entityInput.slugId).toBe('secrets-to-happiness-285');
+    expect(entityInput.id).toBe('secrets-to-happiness-285');
     expect(entityInput.entityType).toBe('GROWTH_REC');
     expect(entityInput.visibility).toBe('PUBLIC');
     expect(entityInput.title).toBe('Secrets to Happiness');
@@ -131,14 +131,14 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       wistiaLink: 'tb3okmo461'
     };
     const assets: any[] = [];
-    const slugId = 'test-slug-id';
+    const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, slugId);
+    handler.getMediaAssets(entry, assets, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
       wistiaId: 'tb3okmo461',
-      parentId: slugId
+      parentId: entityId
     });
   });
 
@@ -149,14 +149,14 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/video.mp4'
     };
     const assets: any[] = [];
-    const slugId = 'test-slug-id';
+    const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, slugId);
+    handler.getMediaAssets(entry, assets, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
       url: 'http://example.com/video.mp4',
-      parentId: slugId,
+      parentId: entityId,
       entryType: 'VIDEO_URL'
     });
   });
@@ -168,14 +168,14 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/audio.mp3'
     };
     const assets: any[] = [];
-    const slugId = 'test-slug-id';
+    const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, slugId);
+    handler.getMediaAssets(entry, assets, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
       url: 'http://example.com/audio.mp3',
-      parentId: slugId,
+      parentId: entityId,
       entryType: 'AUDIO_URL'
     });
   });
@@ -188,18 +188,18 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/video.mp4'
     };
     const assets: any[] = [];
-    const slugId = 'test-slug-id';
+    const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, slugId);
+    handler.getMediaAssets(entry, assets, entityId);
 
     expect(assets).toHaveLength(2);
     expect(assets[0]).toEqual({
       wistiaId: 'tb3okmo461',
-      parentId: slugId
+      parentId: entityId
     });
     expect(assets[1]).toEqual({
       url: 'http://example.com/video.mp4',
-      parentId: slugId,
+      parentId: entityId,
       entryType: 'VIDEO_URL'
     });
   });
@@ -209,9 +209,9 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       id: 1
     };
     const assets: any[] = [];
-    const slugId = 'test-slug-id';
+    const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, slugId);
+    handler.getMediaAssets(entry, assets, entityId);
 
     expect(assets).toHaveLength(0);
   });

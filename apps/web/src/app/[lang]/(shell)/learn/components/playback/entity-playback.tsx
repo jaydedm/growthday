@@ -2,22 +2,22 @@
 
 import { AssetType, EntityImageType, EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
-import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
-import { playerStore } from '@/stores/player-store';
-import { clsx } from 'clsx';
-import round from 'lodash-es/round';
-import { useGetRecentlyPlayed } from '../../api/recently-played/get';
-import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
 import { RestrictAuthenticated } from '@/components/restrict-authenticated';
-import { Trans } from '@lingui/macro';
-import Image from 'next/image';
-import { useCallback, useMemo } from 'react';
+import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
+import { playerStore } from '@/stores/player-store';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
-import './entity-playback.scss';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { clsx } from 'clsx';
+import round from 'lodash-es/round';
+import Image from 'next/image';
+import { useCallback, useMemo } from 'react';
+import { useGetRecentlyPlayed } from '../../api/recently-played/get';
+import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
+import './entity-playback.scss';
 
 type EntityPlaybackChildProps = Pick<
   PlayerProps,
@@ -171,7 +171,7 @@ export function EntityPlayback({
     () =>
       filterEntityRelationship(parentEntity, {
         withoutChildren: true
-      }).map((item) => item.slugId),
+      }).map((item) => item.id),
     [parentEntity]
   );
 
@@ -205,9 +205,9 @@ export function EntityPlayback({
       )}
       images={parentEntity?.images || entity.images}
       entityType={entityType}
-      entityId={entity.slugId}
+      entityId={entity.id}
       childrenEntityIds={childrenEntityIds}
-      parentEntityId={parentEntity?.slugId}
+      parentEntityId={parentEntity?.id}
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
       poster={thumbnailImage}

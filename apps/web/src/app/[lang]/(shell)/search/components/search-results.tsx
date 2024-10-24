@@ -51,7 +51,7 @@ const SearchResults = ({ searchTerm, suggest }: SearchResultsProps) => {
                   <SkeletonCard key={index} />
                 ))
               : data?.entities?.map((entity) => (
-                  <SearchCard key={entity.slugId} entity={entity} />
+                  <SearchCard key={entity.id} entity={entity} />
                 ))}
             <div ref={ref} />
           </Stack>

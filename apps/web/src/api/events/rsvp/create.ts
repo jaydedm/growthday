@@ -15,7 +15,10 @@ import {
 } from '@/app/[lang]/(shell)/meetups/api/get/query-options';
 import { produce } from 'immer';
 import dayjs from 'dayjs';
-import { CreateEventRsvpInput, EventRsvp, EventRsvpParentType } from '@/__generated__/API';
+import { CreateEventRsvpInput, EventRsvpParentType } from '@/__generated__/API';
+import type { Schema } from '@/schema';
+
+type EventRsvp = Schema['EventRsvp']['type'];
 
 // For meetups, social proof is fetched as a part of the model
 // For entities, due to no relationships, the social proof is fetched separately
@@ -42,7 +45,8 @@ export function useCreateRsvp() {
 
       const response = await graphqlClient.models.EventRsvp.create({
         parentId,
-        socialProofId: parentType !== EventRsvpParentType.MEETUP ? parentId : '',
+        socialProofId:
+          parentType !== EventRsvpParentType.MEETUP ? parentId : '',
         parentType,
         owner,
         userProfileId: owner,

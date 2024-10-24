@@ -69,12 +69,12 @@ export default function LiveInlinePlayback({
 
   // Fetch playback assets for the entity (these are not avaialble in browse calls)
   const { data: playbackAsset, error: relatedError } = useQuery({
-    queryKey: ['playbackAssets', entity?.slugId] as QueryKey,
+    queryKey: ['playbackAssets', entity?.id] as QueryKey,
     queryFn: async () => {
-      if (!entity?.slugId) return null;
+      if (!entity?.id) return null;
 
       const assets = await graphqlClient.models.Asset.listAssetByEntityId({
-        entityId: entity.slugId
+        entityId: entity.id
       });
 
       // In Live Events we only expect to every have a URL, so we drop all other assets.
@@ -85,10 +85,10 @@ export default function LiveInlinePlayback({
 
       return orderedAssets.length > 0 ? orderedAssets[0] : null;
     },
-    enabled: !!entity?.slugId
+    enabled: !!entity?.id
   });
 
-  const { data: socialProof } = useGetSocialProof(entity?.slugId ?? '');
+  const { data: socialProof } = useGetSocialProof(entity?.id ?? '');
 
   if (entityError || relatedError) {
     console.error(entityError || relatedError);
@@ -99,20 +99,20 @@ export default function LiveInlinePlayback({
   let showVideo = !!playbackUrl;
   const title = entity?.title || '';
   const isLive = entity?.liveState === 'LIVE';
-  const slugId = entity?.slugId;
+  const entityId = entity?.rootEntityId;
 
   const handleJoinEvent = () => {
-    if (slugId) {
+    if (entityId) {
       analytics.track('Click', {
         element_id: 'live-join-event',
         parent_id: 'live-inline-playback',
         type: 'BUTTON',
         content: {
-          entityId: slugId
+          entityId: entityId
         }
       });
 
-      router.push(`/learn/events/${slugId}`);
+      router.push(`/learn/events/${entityId}`);
     } else {
       console.error('Slug ID is missing. Unable to navigate.');
     }

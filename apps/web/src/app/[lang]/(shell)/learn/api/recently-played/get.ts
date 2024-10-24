@@ -1,17 +1,17 @@
 'use client';
 
-import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
+import { useQuery } from '@tanstack/react-query';
 import {
   getRecentlyPlayedQueryKey,
-  RecentlyPlayedFilterInput,
-  getRecentlyPlayedVariables
+  getRecentlyPlayedVariables,
+  RecentlyPlayedFilterInput
 } from './query-options';
-import { authStore } from '@/stores/auth-store';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { useQuery } from '@tanstack/react-query';
+import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
 export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
-  const isSignedIn = authStore.useTracked.isSignedIn();
+  const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
   const variables = getRecentlyPlayedVariables(filterInput);
   const queryKey = getRecentlyPlayedQueryKey(filterInput);
@@ -19,9 +19,13 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
   const result = useQuery({
     queryKey,
     queryFn: async () => {
+      if (!!userId) {
+        throw new Error('User must be signed in!');
+      }
+
       const { data, errors } =
-        await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByEntityId(
-          variables,
+        await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByOwnerAndEntityId(
+          { owner: userId ?? '', entityId: { eq: variables.entityId } },
           {
             selectionSet: recentlyPlayedSelectionSet
           }
@@ -33,7 +37,7 @@ export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
 
       return (data[0] || null) as unknown as RecentlyPlayedItem | null;
     },
-    enabled: isSignedIn && !!filterInput.entityId
+    enabled: !!!userId && !!filterInput.entityId
   });
 
   const recentPlayed = filterInput.parentEntityId

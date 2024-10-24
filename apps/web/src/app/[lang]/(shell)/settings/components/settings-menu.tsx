@@ -5,8 +5,8 @@ import Tab from '@mui/material/Tab';
 import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useMemo } from 'react';
-import { UserProfilePreview } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-preview';
-import Box from '@mui/material/Box';
+// import { UserProfilePreview } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-preview';
+// import Box from '@mui/material/Box';
 
 /**
  * Represents a list of menu items for the settings menu.
@@ -36,7 +36,7 @@ const menuItems = [
     id: 'teams',
     label: <Trans id="settings.menu.teams">Teams</Trans>,
     link: '/teams'
-  } 
+  }
   */,
   {
     id: 'privacy',
@@ -70,7 +70,7 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
   );
   return (
     <>
-      {!isMobile && <UserProfilePreview />}
+      {/*{!isMobile && <UserProfilePreview />}*/}
       <Tabs
         value={activeTab?.id}
         variant="scrollable"

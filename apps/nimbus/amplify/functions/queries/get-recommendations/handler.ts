@@ -247,8 +247,8 @@ async function getEntity(slugId: string): Promise<Entity> {
 
 // GraphQL query to fetch entity
 export const getEntityQuery = `
-query GetEntity($slugId: ID!) {
-  getEntity(slugId: $slugId) {
+query GetEntity($id: ID!) {
+  getEntity(id: $id) {
     createdAt
     images {
       height
@@ -256,10 +256,10 @@ query GetEntity($slugId: ID!) {
       url
       width
     }
-    slugId
+    id
     visibility
     entityType
-    rootSlugId
+    rootEntityId
     description
     liveState
     startTime

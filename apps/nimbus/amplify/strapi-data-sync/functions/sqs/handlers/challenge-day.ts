@@ -2,14 +2,14 @@ import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
 import { EntityModel } from '../appsync-models/entity';
 import { ICustomChallenge } from '../strapi';
+import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
-import { SyncHandler } from '../sync-handler';
 import { ChallengeDayRelationshipsHandler } from './challenge-day-relations';
 import { ChallengeTask } from './challenge-task';
 
 export type ChallengeDay = ICustomChallenge & {
-  rootSlugId: string;
+  rootEntityId: string;
   order: number;
   tasks: ChallengeTask[];
   publishAt: string | null;
@@ -33,7 +33,7 @@ export class ChallengeDayHandler extends SyncHandler {
    *
    * UUID version 5 generates a unique identifier based on a namespace identifier and a name.
    * In this context, the namespace is a constant value defined by `UUID_NAMESPACE`, and the name is
-   * a combination of the `rootSlugId` of the challenge and the `nameUid` or `id` of the day.
+   * a combination of the `rootEntityId` of the challenge and the `nameUid` or `id` of the day.
    *
    * The UUID namespace ensures that the same inputs (namespace and name) will always produce the same output UUID.
    * This is useful for generating consistent, reproducible unique identifiers.
@@ -43,7 +43,7 @@ export class ChallengeDayHandler extends SyncHandler {
    */
   getSlugId(entry: ChallengeDay): string {
     return uuidV5(
-      entry.rootSlugId + 'day' + (entry.nameUid || entry.id),
+      entry.rootEntityId + 'day' + (entry.nameUid || entry.id),
       UUID_NAMESPACE
     );
   }
@@ -77,8 +77,8 @@ export class ChallengeDayHandler extends SyncHandler {
   transform(entry: ChallengeDay): CreateEntityInput {
     super.transform(entry);
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: entry.rootSlugId,
+      id: this.getSlugId(entry),
+      rootEntityId: entry.rootEntityId,
       title: entry.name ?? '',
       order: entry.order || 0,
       entityType: 'CHALLENGE_DAY',

@@ -1,12 +1,12 @@
-import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
-import { ChallengeTaskProps } from './challenge-task';
 import { EntityType } from '@/__generated__/API';
-import { ShareChallengeTask } from './share-challenge-task';
 import { useCompleteChallengeTask } from '@/api/challenges/complete';
+import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { useEffect } from 'react';
+import { ChallengeTaskProps } from './challenge-task';
+import { ShareChallengeTask } from './share-challenge-task';
 
 export type CustomChallengeTaskProps = Pick<
   ChallengeTaskProps,
@@ -44,8 +44,8 @@ export function CustomChallengeTask({
     }
     complete({
       progress: challengeProgress,
-      taskId: task.slugId,
-      dayId: day.slugId
+      taskId: task.id,
+      dayId: day.id
     });
   });
 
@@ -59,7 +59,7 @@ export function CustomChallengeTask({
     }
   }, [completeError, lingui]);
 
-  const parentId = `${challenge.slugId}#${day.slugId}#${task.slugId}#${challengeProgress?.id ?? ''}`;
+  const parentId = `${challenge.id}#${day.id}#${task.id}#${challengeProgress?.id ?? ''}`;
 
   switch (task.entityType) {
     case EntityType.CHALLENGE_TASK_JOURNAL:

@@ -8,7 +8,10 @@ import { Box, Button, Stack, useTheme } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read/client';
-import { useAddChatMessageMutation, useChatRoomDetails } from './event-chat-hooks';
+import {
+  useAddChatMessageMutation,
+  useChatRoomDetails
+} from './event-chat-hooks';
 
 interface ChatInputProps {
   slugId: string;
@@ -28,7 +31,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
   const addChatMessageMutation = useAddChatMessageMutation(
     graphQl,
     roomId,
-    setValue,
+    setValue
   );
 
   const { mutate, isPending } = addChatMessageMutation;
@@ -47,7 +50,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
         author: {
           displayName: currentUserProfile?.displayName ?? '',
           profileImage: {
-            s3Key: currentUserProfile?.profileImage?.s3Key ?? ''
+            url: currentUserProfile?.profileImage?.url ?? ''
           }
         }
       });
@@ -72,9 +75,9 @@ export function ChatInput({ slugId }: ChatInputProps) {
           onKeyDown={handleKeyDown}
           sx={{
             [`.${outlinedInputClasses.root}`]: {
-              backgroundColor: "var(--mui-palette-background-paper)",
-              opacity: isPending ? .5 : 1,
-              backgroundImage: "var(--mui-overlays-1)"
+              backgroundColor: 'var(--mui-palette-background-paper)',
+              opacity: isPending ? 0.5 : 1,
+              backgroundImage: 'var(--mui-overlays-1)'
             }
           }}
         />
@@ -86,11 +89,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
             padding: '4px 6px 6px 10px',
             minWidth: 'auto'
           }}
-          disabled={
-            !chatRoomDetails ||
-            !chatRoomDetails[0] ||
-            isPending
-          }
+          disabled={!chatRoomDetails || !chatRoomDetails[0] || isPending}
           onClick={() =>
             mutate({
               roomId,
@@ -103,7 +102,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
               author: {
                 displayName: currentUserProfile?.displayName ?? '',
                 profileImage: {
-                  s3Key: currentUserProfile?.profileImage?.s3Key ?? ''
+                  url: currentUserProfile?.profileImage?.url ?? ''
                 }
               }
             })

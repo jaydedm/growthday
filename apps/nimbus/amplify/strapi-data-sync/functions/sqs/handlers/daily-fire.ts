@@ -1,11 +1,11 @@
 import path from 'path';
 import { v5 as uuidV5 } from 'uuid';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
-import { UUID_NAMESPACE } from '../utils/uuid-namespace';
+import { EntityModel } from '../appsync-models/entity';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput } from '../types';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
 
 export class DailyFireHandler extends SyncHandler {
@@ -26,7 +26,7 @@ export class DailyFireHandler extends SyncHandler {
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const slugId = this.getSlugId(entry);
+    const entityId = this.getSlugId(entry);
     let asset = entry?.audioContent;
     if (!asset) {
       const url = entry?.audioLink?.trim();
@@ -39,7 +39,7 @@ export class DailyFireHandler extends SyncHandler {
       }
     }
     if (asset) {
-      asset['parentId'] = slugId;
+      asset['parentId'] = entityId;
     }
     const transformedEntry = {
       ...entry,
@@ -56,8 +56,8 @@ export class DailyFireHandler extends SyncHandler {
     super.transform(entry);
 
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       title: entry.title,
       order: entry.order || 0,
       description: toHTML(entry.subTitle),

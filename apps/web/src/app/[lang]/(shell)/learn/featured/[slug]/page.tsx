@@ -14,7 +14,7 @@ export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const replay = await getEntity({ slugId });
+  const replay = await getEntity({ id: slugId });
   if (replay) {
     return generateEntityMetadata(replay);
   }
@@ -23,7 +23,7 @@ export async function generateMetadata(
 
 export default async function FeaturedPage(props: PageProps<{ slug: string }>) {
   const slugId = props.params.slug;
-  const replay = await getEntity({ slugId });
+  const replay = await getEntity({ id: slugId });
 
   if (!replay) {
     return notFound();

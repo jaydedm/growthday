@@ -1,14 +1,13 @@
 'use client';
 
+import { CommentParentType } from '@/__generated__/API';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { useLingui } from '@lingui/react';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import { HTMLAttributes } from 'react';
-import Avatar from '@mui/material/Avatar';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { useS3Images } from '@/hooks/use-s3-images';
-import { useLingui } from '@lingui/react';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentsEditor } from './entity-comment-editor';
-import { CommentParentType } from '@/__generated__/API';
 
 export type CommentEditorWrapperProps = {
   parentId: CommentSelectionSetResponse['parentId'];
@@ -16,7 +15,7 @@ export type CommentEditorWrapperProps = {
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
   showAvatar?: boolean;
   editorPlaceHolder?: string;
-  enableImageUpload?: boolean
+  enableImageUpload?: boolean;
 };
 
 export function CreateComment({
@@ -29,8 +28,7 @@ export function CreateComment({
 }: CommentEditorWrapperProps) {
   const { i18n } = useLingui();
   const { data: profile } = useGetCurrentUserProfile();
-  const [{ data: image }] = useS3Images(profile?.profileImage?.s3Key);
-  const src = image?.url.href;
+  const src = profile?.profileImage?.url;
 
   return (
     <Box sx={{ display: 'flex', width: '100%', padding: '0 4px' }}>

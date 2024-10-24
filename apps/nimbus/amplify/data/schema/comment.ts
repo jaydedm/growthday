@@ -11,7 +11,6 @@ export const commentSchema = {
       id: a.id(),
       content: a.string().required(),
       visibility: a.ref('CommentVisibility').required(),
-      // All Comments for an entity have the same
       threadId: a.string().required(),
       parentId: a.id().required(),
       parentType: a.enum([
@@ -23,7 +22,7 @@ export const commentSchema = {
       ]),
       type: a.enum(['COMMENT', 'REPLY']),
       // Indicates if the comment is pinned
-      isPinned: a.boolean().default(false),
+      pinnedState: a.enum(['PINNED', 'UNPINNED']),
       // Add versioning for appsync level transaction
       version: a.integer().default(1),
       owner: a
@@ -34,11 +33,12 @@ export const commentSchema = {
         ]),
       author: a.belongsTo('UserProfile', 'owner'),
       likesCount: a.integer().default(0),
+      likes: a.hasMany('CommentLike', 'commentId'),
       commentsCount: a.integer().default(0),
       replies: a.hasMany('Comment', 'parentId'),
       parent: a.belongsTo('Comment', 'parentId'),
       createdAt: a.datetime().required(),
-      images: a.ref('CdnImage').required().array()
+      images: a.ref('CdnImage').array()
     })
     .secondaryIndexes((index) => [
       index('type')
@@ -49,7 +49,8 @@ export const commentSchema = {
         .sortKeys(['parentId', 'createdAt'])
         .name('byType')
         .queryField('listCommentByType'),
-      index('threadId').sortKeys(['parentId', 'createdAt'])
+      index('threadId').sortKeys(['parentId', 'createdAt']),
+      index('threadId').sortKeys(['pinnedState', 'createdAt'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
@@ -65,13 +66,13 @@ export const commentSchema = {
     // Author information
     authorId: a.id(),
     displayName: a.string(),
-    profileImage: a.ref('UserProfileImage'),
+    profileImage: a.ref('CdnImage'),
     // If the comment is for an entity the following info will be provided
     entityInfo: a.customType({
-      slugId: a.string(),
+      entityId: a.string(),
       entityType: a.string(),
       images: a.ref('EntityImage').array(),
-      rootSlugId: a.string(),
+      rootEntityId: a.string(),
       description: a.string(),
       liveState: a.ref('EntityLiveState'),
       startTime: a.datetime(),
@@ -82,10 +83,8 @@ export const commentSchema = {
     parentId: a.id().required(),
     parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
     /** Indicates if the comment is pinned. */
-    isPinned: a.boolean(),
+    pinnedState: a.enum(['PINNED', 'UNPINNED']),
     createdAt: a.datetime().required(),
-    // Social Proof
-    socialProofId: a.id(),
     likesCount: a.integer(),
     commentsCount: a.integer()
   }),

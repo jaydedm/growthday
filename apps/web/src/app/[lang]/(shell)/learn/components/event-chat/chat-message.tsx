@@ -1,5 +1,4 @@
 'use client';
-import { useS3Images } from '@/hooks/use-s3-images';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -12,18 +11,13 @@ interface ChatMessageProps {
 }
 
 export function ChatMessage({ message }: ChatMessageProps) {
-  const [{ data: profileImageUrl }] = useS3Images(
-    message?.author?.profileImage?.s3Key
-  );
+  const profileImageUrl = message?.author?.profileImage?.url;
 
   return (
     <Box id="chat-message-container">
       <Stack spacing={'10px'}>
         <Box>
-          <Avatar
-            sx={{ width: 28, height: 28 }}
-            src={profileImageUrl?.url?.href}
-          />
+          <Avatar sx={{ width: 28, height: 28 }} src={profileImageUrl} />
         </Box>
         <Box
           display="flex"
@@ -46,7 +40,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
                 fontWeight: '600'
               }}
             >
-              {message?.author?.displayName ?? "Unknown User"}
+              {message?.author?.displayName ?? 'Unknown User'}
             </Typography>
             <Typography
               sx={{

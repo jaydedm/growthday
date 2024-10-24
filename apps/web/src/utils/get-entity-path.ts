@@ -41,11 +41,11 @@ export function getEntityPath(
     if (entityPath) {
       parts.push(...entityPath);
     }
-    if (entity.rootSlugId && entity.rootSlugId !== entity.slugId) {
-      parts.push(entity.rootSlugId);
+    if (entity.rootEntityId && entity.rootEntityId !== entity.id) {
+      parts.push(entity.rootEntityId);
     }
-    if (entity.slugId) {
-      parts.push(entity.slugId);
+    if (entity.id) {
+      parts.push(entity.id);
     }
   }
 

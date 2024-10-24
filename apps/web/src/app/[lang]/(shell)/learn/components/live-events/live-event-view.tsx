@@ -1,24 +1,19 @@
-'use client'
+'use client';
 
-import { useState, useEffect } from 'react';
 import { AssetType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { RenderHTML } from '@/libs/editor/html';
+import { findEntityAssets } from '@/utils/find-entity';
 import { getFileNameFromUrl } from '@/utils/get-file-name-from-url';
 import { Trans } from '@lingui/macro';
-import Link from '@mui/material/Link';
-import { findEntityAssets } from '@/utils/find-entity';
-import { RenderHTML } from '@/libs/editor/html';
+import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
-import Box from '@mui/material/Box';
 import { LiveEventHeader } from './live-event-header';
-import { RSVPDialog } from './rsvp-dialog';
-import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
-import { useCreateRsvp } from '@/api/events/rsvp/create';
-import { useDeleteRsvp } from '@/api/events/rsvp/delete';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -42,7 +37,9 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
         <CardContent>
           <Stack direction={{ xs: 'column', lg: 'row' }}>
             <Box flex="1">
-              <RenderHTML color="text.secondary">{entity.description}</RenderHTML>
+              <RenderHTML color="text.secondary">
+                {entity.description}
+              </RenderHTML>
             </Box>
             {resources.length > 0 && (
               <Stack

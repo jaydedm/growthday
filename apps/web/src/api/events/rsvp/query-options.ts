@@ -1,5 +1,7 @@
-import { EventRsvp as EventRSVP } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
+import type { Schema } from '@/schema';
+
+type EventRSVP = Schema['EventRsvp']['type'];
 
 export const getEventRsvpQueryKey = (
   parentId: EventRSVP['parentId'],

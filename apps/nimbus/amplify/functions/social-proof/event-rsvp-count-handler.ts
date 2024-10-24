@@ -1,11 +1,11 @@
-import type { DynamoDBStreamHandler, DynamoDBRecord } from 'aws-lambda';
-import {
-  processSocialProofRecord,
-  getDynamoDBEntry,
-  getFieldId
-} from './createStreamHandler';
 import { Logger } from '@aws-lambda-powertools/logger';
+import type { DynamoDBRecord, DynamoDBStreamHandler } from 'aws-lambda';
 import { processMeetupRsvpCount } from '../mutations/meetups/streaming/process-meetup-rsvp-count';
+import {
+  getDynamoDBEntry,
+  getFieldId,
+  processSocialProofRecord
+} from './createStreamHandler';
 
 const logger = new Logger({
   logLevel: 'INFO',

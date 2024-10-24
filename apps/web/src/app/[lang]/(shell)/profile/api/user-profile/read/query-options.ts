@@ -1,6 +1,8 @@
 import { SelectionSet } from 'aws-amplify/api';
-import { UserProfile } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
+import type { Schema } from '@/schema';
+
+type UserProfile = Schema['UserProfile']['type'];
 
 export const userProfileSelectionSet = [
   'bio',

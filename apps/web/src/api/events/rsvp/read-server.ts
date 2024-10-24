@@ -5,7 +5,8 @@ import { getEventRsvpQuery } from './query-options';
 import { authStore } from '@/stores/auth-store';
 import { V6Client } from '@aws-amplify/api-graphql';
 import type { Schema } from '@/schema';
-import { EventRsvp as EventRSVP } from '@/__generated__/API';
+
+type EventRSVP = Schema['EventRsvp']['type'];
 
 /**
  * Streams event RSVP data for a given event slug ID.

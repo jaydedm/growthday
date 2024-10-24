@@ -8,12 +8,12 @@ export const recentlyPlayedSchema = {
   }),
   RecentlyPlayed: a
     .model({
+      entityId: a.id().required(),
+      entityType: a.ref('EntityType').required(),
       lastPlayedAt: a.datetime().required(),
       playbackPercentage: a.float().required(),
       children: a.ref('RecentlyPlayedChild').array(),
-      entityType: a.ref('EntityType').required(),
       images: a.ref('EntityImage').array(),
-      entityId: a.id().required(),
       owner: a
         .string()
         .authorization((allow) => [
@@ -21,8 +21,8 @@ export const recentlyPlayedSchema = {
         ])
     })
     .secondaryIndexes((index) => [
-      index('entityId'),
-      index('owner').sortKeys(['lastPlayedAt'])
+      index('owner').sortKeys(['lastPlayedAt']),
+      index('owner').sortKeys(['entityId'])
     ])
     .authorization((allow) => [allow.owner()])
 };

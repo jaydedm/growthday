@@ -1,29 +1,27 @@
-import { RenderHTML } from '@/libs/editor/html';
-import { Plural, Trans } from '@lingui/macro';
-import { Box, Card, CardContent, Divider, Typography } from '@mui/material';
-import dayjs from 'dayjs';
-import { findEntityImages } from '@/utils/find-entity';
-import { EntityImageType } from '@/__generated__/API';
 import { AspectRatio } from '@/components/aspect-ratio';
-import Image from 'next/image';
+import { RenderHTML } from '@/libs/editor/html';
 import { staticImages } from '@/utils/static-images';
+import { Plural, Trans } from '@lingui/macro';
 import {
   AccessTime,
   AssignmentOutlined,
   CalendarToday
 } from '@mui/icons-material';
+import { Box, Card, CardContent, Divider, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2/Grid2';
-import { TimezoneLabel } from '../../../components/timezone-label';
+import dayjs from 'dayjs';
+import Image from 'next/image';
 import { Suspense } from 'react';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { TimezoneLabel } from '../../../components/timezone-label';
+import { EndedHeaderBanner } from './ended-header-banner';
+import { EndedThumbnailBanner } from './ended-thumbnail-banner';
 import { HostInformation } from './host-information';
-import { RsvpCount } from './rsvp-count';
 import { RsvpCountSkeleton } from './loading/rsvp-count-skeleton';
 import { MeetupCta } from './meetup-cta';
-import { RsvpStatus } from './rsvp-status';
-import { EndedThumbnailBanner } from './ended-thumbnail-banner';
-import { EndedHeaderBanner } from './ended-header-banner';
 import { MeetupUpdater } from './meetup-updater';
-import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { RsvpCount } from './rsvp-count';
+import { RsvpStatus } from './rsvp-status';
 
 type MeetupHeaderProps = Pick<DetailsPageProps, 'serverMeetup'>;
 

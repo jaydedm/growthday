@@ -1,21 +1,17 @@
 import {
   streamCurrentUserProfile,
   streamUserProfileById
-} from '@/app/[lang]/(shell)/profile/api/user-profile/read/server';
+} from '../api/user-profile/read/server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/libs/react-query/server';
-import { ProfilePageContentWithQuery } from '@/app/[lang]/(shell)/profile/components/profile-page-content';
+import { UserProfilePageContent } from './page-content';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Suspense } from 'react';
-import { UserProfileLoadingSkeleton } from '@/app/[lang]/(shell)/profile/components/user-profile-loading-skeleton';
+import { UserProfileLoadingSkeleton } from './skeleton';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { auth } from '@/auth';
 
-/**
- * Public profile page for a given publicProfileId
- * @param id - Public profile ID of the user
- */
-export default async function ProfilePageById({
+export default async function UserProfilePage({
   params: { id }
 }: {
   params: { id?: string[] };
@@ -34,7 +30,7 @@ export default async function ProfilePageById({
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Suspense fallback={<UserProfileLoadingSkeleton />}>
-          <ProfilePageContentWithQuery publicProfileId={publicProfileId} />
+          <UserProfilePageContent publicProfileId={publicProfileId} />
         </Suspense>
       </PageLayout>
     </HydrationBoundary>

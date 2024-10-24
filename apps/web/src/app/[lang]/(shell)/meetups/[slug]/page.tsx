@@ -1,29 +1,28 @@
-import { getEntity } from '@/api/entities/get-server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { streamEventRsvp } from '@/api/events/rsvp/read-server';
+import { MeetupSidebar } from '@/app/[lang]/(shell)/meetups/[slug]/components/meetup-sidebar';
+import { auth } from '@/auth';
+import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
-import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
-import { DetailsPage } from './components/details-page/details-page';
-import { DrawerLayout } from '@/components/layouts/drawer-layout';
-import { MeetupSidebar } from '@/app/[lang]/(shell)/meetups/[slug]/components/meetup-sidebar';
 import { Trans } from '@lingui/macro';
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
+import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { streamCurrentUserProfile } from '../../profile/api/user-profile/read/server';
-import { streamEventRsvp } from '@/api/events/rsvp/read-server';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { auth } from '@/auth';
 import type { Metadata } from 'next';
-import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { notFound } from 'next/navigation';
+import { streamCurrentUserProfile } from '../../profile/api/user-profile/read/server';
 import { getMeetup } from '../api/get/get-server';
+import { DetailsPage } from './components/details-page/details-page';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const meetup = await getEntity({ slugId });
+  const meetup = await getMeetup(slugId);
   if (meetup) {
-    return generateEntityMetadata(meetup);
+    // TODO: Generate Metadata for a meetup.
+    // return generateEntityMetadata(meetup);
   }
   return {};
 }

@@ -18,7 +18,8 @@ export const searchableTableMappings: Record<
     visibility: { type: 'keyword' },
     slugId: { type: 'keyword' },
     images: { type: 'nested' },
-    tags: { type: 'keyword' }
+    tags: { type: 'keyword' },
+    requiredEntitlements: { type: 'keyword' }
   },
   Note: {
     content: { type: 'text' },

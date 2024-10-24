@@ -1,17 +1,17 @@
-import Button from '@mui/material/Button';
-import { Trans } from '@lingui/macro';
-import CheckIcon from '@mui/icons-material/Check';
-import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task';
-import { isCustomChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
-import { ChallengeProgress } from '@/api/challenges/types';
 import {
   useCompleteChallengeTask,
   useUncompleteChallengeTask
 } from '@/api/challenges/complete';
+import { ChallengeProgress } from '@/api/challenges/types';
+import { ChallengeTaskProps } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task';
+import { isCustomChallengeTask } from '@/app/[lang]/(shell)/learn/components/challenges/challenge-task/custom-challenge-task';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { useEffect } from 'react';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import CheckIcon from '@mui/icons-material/Check';
+import Button from '@mui/material/Button';
+import { useEffect } from 'react';
 
 type CompleteChallengeTaskProps = Pick<ChallengeTaskProps, 'task' | 'day'> & {
   isCompleted?: boolean;
@@ -58,8 +58,8 @@ export function CompleteChallengeTask({
     }
     complete({
       progress: challengeProgress,
-      taskId: task.slugId,
-      dayId: day.slugId
+      taskId: task.id,
+      dayId: day.id
     });
   });
 
@@ -69,8 +69,8 @@ export function CompleteChallengeTask({
     }
     uncomplete({
       progress: challengeProgress,
-      taskId: task.slugId,
-      dayId: day.slugId
+      taskId: task.id,
+      dayId: day.id
     });
   });
 

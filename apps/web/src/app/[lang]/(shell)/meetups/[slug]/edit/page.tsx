@@ -1,32 +1,26 @@
-import { getEntity } from '@/api/entities/get-server';
 import { auth } from '@/auth';
 import { PageLayout } from '@/components/layouts/page-layout';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { updateDayjsServer } from '@/libs/dayjs/update-dayjs-server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
-import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { Trans } from '@lingui/macro';
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { Metadata } from 'next';
-import { TimezoneLabel } from '../../components/timezone-label';
-import { Stack, Typography } from '@mui/material';
-import { UpdateMeetupForm } from './components/update-meetup-form';
-import Grid from '@mui/material/Unstable_Grid2/Grid2';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { getCurrentUserProfileQuery } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
-import { notFound, redirect } from 'next/navigation';
-import urlJoin from 'proper-url-join';
+import { notFound } from 'next/navigation';
 import { getCurrentUserProfile } from '../../../profile/api/user-profile/read/server';
 import { getMeetup } from '../../api/get/get-server';
+import { UpdateMeetupForm } from './components/update-meetup-form';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const meetup = await getEntity({ slugId });
+  const meetup = await getMeetup(slugId);
   if (meetup) {
-    return generateEntityMetadata(meetup);
+    // TODO: Generate Meetup MetaData
+    //return generateEntityMetadata(meetup);
   }
   return {};
 }

@@ -39,6 +39,10 @@ export const meetupSchema = {
       allow.authenticated().to(['read']),
       allow.group('content'),
       allow.owner()
+    ])
+    .secondaryIndexes((index) => [
+      index('liveState').sortKeys(['startTime']),
+      index('owner').sortKeys(['startTime'])
     ]),
 
   searchMeetups: a

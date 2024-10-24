@@ -27,7 +27,7 @@ export type ChallengeCardProps = {
 };
 
 export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
-  const { data: socialProof } = useGetSocialProof(entity.slugId);
+  const { data: socialProof } = useGetSocialProof(entity.id);
   const {
     image,
     href,

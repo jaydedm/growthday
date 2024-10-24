@@ -1,7 +1,11 @@
 'use client';
+
+import { AspectRatio } from '@/components/aspect-ratio';
 import { Card, CardContent, Skeleton, Stack, Box } from '@mui/material';
-import { USER_PROFILE_AVATAR_SIZE } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-avatar';
-import { USER_PROFILE_COVER_ASPECT_RATIO } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-cover';
+import {
+  USER_PROFILE_AVATAR_SIZE,
+  USER_PROFILE_COVER_ASPECT_RATIO
+} from '../constants';
 
 /**
  * Loading skeleton for user profile card
@@ -9,36 +13,22 @@ import { USER_PROFILE_COVER_ASPECT_RATIO } from '@/app/[lang]/(shell)/profile/co
 export function UserProfileLoadingSkeleton() {
   return (
     <Card>
-      <Box
-        sx={{
-          position: 'relative',
-          aspectRatio: USER_PROFILE_COVER_ASPECT_RATIO
-        }}
-      >
+      <AspectRatio ratio={USER_PROFILE_COVER_ASPECT_RATIO}>
         <Skeleton
           variant="rectangular"
-          sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: '100%'
-          }}
+          animation="wave"
+          height="100%"
+          width="100%"
         />
-      </Box>
+      </AspectRatio>
       <Stack
         direction={{ xs: 'column', md: 'row' }}
+        alignItems={{ xs: 'center', md: 'flex-end' }}
         spacing={0}
         sx={{
           position: 'relative',
           marginTop: `-${USER_PROFILE_AVATAR_SIZE / 2}px`,
-          flexDirection: { xs: 'column', md: 'row' },
-          alignItems: { xs: 'flex-start', md: 'flex-end' },
-          marginLeft: {
-            xs: `calc(50% - ${USER_PROFILE_AVATAR_SIZE / 2}px)`,
-            md: 2
-          }
+          marginLeft: { md: 2 }
         }}
       >
         <Skeleton
@@ -52,12 +42,10 @@ export function UserProfileLoadingSkeleton() {
         />
         <Box
           width={180}
-          mb={2}
-          sx={{
-            ml: {
-              xs: 0,
-              md: 1
-            }
+          mb={1}
+          ml={{
+            xs: 0,
+            md: 1
           }}
         >
           <Skeleton variant="text" height={40} />

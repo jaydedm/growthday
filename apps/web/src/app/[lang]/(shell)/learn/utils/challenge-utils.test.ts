@@ -1,19 +1,19 @@
 import { EntityImageType, EntityType } from '@/__generated__/API';
+import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 import { ParentEntityItem } from '@/api/entities/types';
 import { findEntityImages } from '@/utils/find-entity';
 import {
-  isChallengeComplete,
-  getChallengePath,
-  calculateChallengeStartTime,
-  getChallengeImage,
   calculateChallengeCounts,
-  challengeUtils
+  calculateChallengeStartTime,
+  challengeUtils,
+  getChallengeImage,
+  getChallengePath,
+  isChallengeComplete
 } from './challenge-utils';
-import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
 
+import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import dayjs from 'dayjs';
 
 dayjs.extend(timezone);
 dayjs.extend(utc);
@@ -56,7 +56,7 @@ describe('Challenge Utils', () => {
     ): ListChallengeItem | ParentEntityItem =>
       ({
         entityType: EntityType.CHALLENGE,
-        slugId: 'mock-challenge',
+        id: 'mock-challenge',
         ...props
       }) as ListChallengeItem | ParentEntityItem;
 
@@ -84,8 +84,8 @@ describe('Challenge Utils', () => {
     it('should handle challenge day entity type', () => {
       const mockEntity = createMockEntity({
         entityType: EntityType.CHALLENGE_DAY,
-        rootSlugId: 'parent-challenge',
-        slugId: 'day-1'
+        rootEntityId: 'parent-challenge',
+        id: 'day-1'
       });
       const result = getChallengePath(mockEntity);
       expect(result).toEqual({
@@ -96,8 +96,8 @@ describe('Challenge Utils', () => {
     it('should handle challenge task item entity type', () => {
       const mockEntity = createMockEntity({
         entityType: EntityType.CHALLENGE_TASK_ITEM,
-        rootSlugId: 'parent-challenge',
-        slugId: 'task-1'
+        rootEntityId: 'parent-challenge',
+        id: 'task-1'
       });
       const result = getChallengePath(mockEntity);
       expect(result).toEqual({
@@ -105,27 +105,27 @@ describe('Challenge Utils', () => {
       });
     });
 
-    it('should handle entity without rootSlugId', () => {
+    it('should handle entity without rootEntityId', () => {
       const mockEntity = createMockEntity({
-        rootSlugId: undefined
+        rootEntityId: undefined
       });
       const result = getChallengePath(mockEntity);
       expect(result).toEqual({ href: '/learn/challenges/mock-challenge' });
     });
 
-    it('should handle entity with rootSlugId same as slugId', () => {
+    it('should handle entity with rootEntityId same as id', () => {
       const mockEntity = createMockEntity({
-        rootSlugId: 'mock-challenge',
-        slugId: 'mock-challenge'
+        rootEntityId: 'mock-challenge',
+        id: 'mock-challenge'
       });
       const result = getChallengePath(mockEntity);
       expect(result).toEqual({ href: '/learn/challenges/mock-challenge' });
     });
 
-    it('should handle entity with different rootSlugId and slugId', () => {
+    it('should handle entity with different rootEntityId and id', () => {
       const mockEntity = createMockEntity({
-        rootSlugId: 'parent-challenge',
-        slugId: 'child-challenge'
+        rootEntityId: 'parent-challenge',
+        id: 'child-challenge'
       });
       const result = getChallengePath(mockEntity);
       expect(result).toEqual({
@@ -276,7 +276,7 @@ describe('Challenge Utils', () => {
     const createMockEntity = (props: any = {}): ListChallengeItem =>
       ({
         entityType: EntityType.CHALLENGE,
-        slugId: 'mock-challenge',
+        id: 'mock-challenge',
         startTime: dayjs().add(1, 'day').toISOString(),
         images: [],
         children: { entities: [] },

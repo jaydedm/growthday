@@ -1,24 +1,16 @@
-import { DashboardCardWrapper } from './card-wrapper';
-import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
 import type { EntityItem } from '@/api/entities/types';
-import { act, render, screen, waitFor } from '@/jest/test-utils';
+import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comments/read';
+import { render } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
-import userEvent from '@testing-library/user-event';
-import { QueryClient } from '@tanstack/react-query';
 import { getQueryClient } from '@/libs/react-query/client';
 import { authStore } from '@/stores/auth-store';
-import { Editor } from '@tiptap/core';
-import { v4 as uuidV4 } from 'uuid';
-import { GraphQLError } from 'graphql';
 import { User } from '@/types';
+import { QueryClient } from '@tanstack/react-query';
+import { Editor } from '@tiptap/core';
 import { Session } from 'next-auth';
 import { ReactNode } from 'react';
-import {
-  CommentType,
-  ListCommentByTypeQueryVariables
-} from '@/__generated__/API';
-import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comments/read';
-import { commentCreateSubscription } from '@/app/[lang]/(shell)/learn/api/comments/graphql';
+import { v4 as uuidV4 } from 'uuid';
+import { DashboardCardWrapper } from './card-wrapper';
 
 jest.mock('@aws-amplify/storage', () => ({
   getUrl: jest.fn()
@@ -120,7 +112,6 @@ jest.mock('@/libs/editor', () => {
 const parentType = 'ENTITY';
 
 const entity = {
-  slugId: 'test-entity-id',
   id: 'test-entity-id'
   // other entity properties
 } as unknown as EntityItem;
@@ -141,7 +132,7 @@ async function renderUI({ children }: RenderUIProps = {}) {
   const result = render(
     <DashboardCardWrapper
       disableComments={false}
-      parentId={entity.slugId}
+      parentId={entity.id}
       parentType={parentType as CommentSelectionSetResponse['parentType']}
     >
       {children}

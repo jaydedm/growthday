@@ -26,6 +26,7 @@ export function useUpdateSocialProofInStore() {
         (old) => {
           return {
             parentId,
+            entityId: parentId,
             likesCount: old?.likesCount ?? 0,
             joinCount: old?.joinCount ?? 0,
             commentsCount: old?.commentsCount ?? 0,

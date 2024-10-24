@@ -23,7 +23,7 @@ export function filterEntityRelationship(
   if (
     input &&
     (!filter.entityType || input.entityType === filter.entityType) &&
-    (!filter.slugId || input.slugId === filter.slugId) &&
+    (!filter.slugId || input.id === filter.slugId) &&
     (!filter.withoutChildren || !isParentEntityItem(input))
   ) {
     result.push(input as EntityItem);

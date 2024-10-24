@@ -16,6 +16,7 @@ export const socialProofSelectionSet = [
   'viewerCount',
   'rsvpCount',
   'parentId',
+  'entityId',
   'version'
 ] as const;
 

@@ -1,10 +1,15 @@
 'use client';
 
-import { EntityType, NotePinnedState, NoteParentType } from '@/__generated__/API';
+import {
+  EntityType,
+  NoteParentType,
+  NotePinnedState
+} from '@/__generated__/API';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useDeleteNote } from '@/api/notes/delete';
 import { NoteItem } from '@/api/notes/types';
 import { useUpdateNote } from '@/api/notes/update';
+import { authStore } from '@/stores/auth-store';
 import { getEntityPath } from '@/utils/get-entity-path';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -23,7 +28,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
-import { authStore } from '@/stores/auth-store';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -73,11 +77,11 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
   const userId = authStore.useTracked.userId();
 
   const { data: entity } = useGetEntity({
-    slugId: note.entityId
+    id: note.entityId
   });
 
   const { data: course } = useGetEntity({
-    slugId: entity?.rootSlugId || ''
+    id: entity?.rootEntityId || ''
   });
 
   const getUrl = () => getEntityPath(entity);
@@ -89,7 +93,10 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
     });
     await updateNote({
       ...note,
-      pinnedState: note.pinnedState === NotePinnedState.PINNED ? NotePinnedState.UNPINNED : NotePinnedState.PINNED,
+      pinnedState:
+        note.pinnedState === NotePinnedState.PINNED
+          ? NotePinnedState.UNPINNED
+          : NotePinnedState.PINNED,
       entityType: note.entityType as EntityType,
       parentType: note.parentType as NoteParentType
     });

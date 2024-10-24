@@ -1,12 +1,12 @@
-import dayjs from 'dayjs';
-import { authStore } from '@/stores/auth-store';
-import { usePathname, useRouter } from 'next/navigation';
-import { v4 as uuidV4 } from 'uuid';
-import { useEffect } from 'react';
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
+import { authStore } from '@/stores/auth-store';
 import { challengesStore } from '@/stores/challenges-store';
+import dayjs from 'dayjs';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { v4 as uuidV4 } from 'uuid';
 import {
   calculateChallengeStartTime,
   getSortedChallengeDays,
@@ -27,7 +27,7 @@ export function useJoinChallenge({
   const router = useRouter();
   const pathname = usePathname();
   const currentProgressId =
-    challengesStore.useTracked.challenge()[entity.slugId]?.progressId;
+    challengesStore.useTracked.challenge()[entity.id]?.progressId;
   const setCurrentProgressId = challengesStore.set.setProgressId;
   const setWelcomeModalVisible = challengesStore.set.setWelcomeVideoVisible;
 
@@ -36,8 +36,8 @@ export function useJoinChallenge({
     useJoinChallengeMutation();
 
   useEffect(() => {
-    setCurrentProgressId(entity.slugId, progressIdProp);
-  }, [entity.slugId, progressIdProp, setCurrentProgressId]);
+    setCurrentProgressId(entity.id, progressIdProp);
+  }, [entity.id, progressIdProp, setCurrentProgressId]);
 
   const handleJoin = useStableCallback(async () => {
     if (!isSignedIn) {
@@ -63,17 +63,17 @@ export function useJoinChallenge({
       id: uuidV4(),
       startTime: startTime.add(index, 'days').toISOString(),
       completeTime: null,
-      entityId: day.slugId,
+      entityId: day.id,
       coinsEarned: 0,
       children: day.children.entities.map((task) => ({
         id: uuidV4(),
         completeTime: null,
-        entityId: task.slugId
+        entityId: task.id
       }))
     }));
 
     const newProgress = await joinChallenge({
-      entityId: entity.slugId,
+      entityId: entity.id,
       startTime: startTime.toISOString(),
       endTime: endTime.toISOString(),
       coinsEarned: 0,
@@ -82,8 +82,8 @@ export function useJoinChallenge({
       children
     });
 
-    setCurrentProgressId(entity.slugId, newProgress.id);
-    setWelcomeModalVisible(entity.slugId, true);
+    setCurrentProgressId(entity.id, newProgress.id);
+    setWelcomeModalVisible(entity.id, true);
     router.replace(`${pathname}?ref=${newProgress.id}`);
     router.refresh();
   });

@@ -1,5 +1,6 @@
 'use client';
-import { UserProfileProps } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-card';
+
+import { UserProfileProps } from '../types';
 import { Box, Typography } from '@mui/material';
 import { useLingui } from '@lingui/react';
 import {
@@ -13,7 +14,7 @@ import { useEffect, useMemo } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDebounceCallback } from 'usehooks-ts';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
+import { useUpdateUserProfile } from '../api/user-profile/update';
 import { snackbarStore } from '@/stores/snackbar-store';
 
 type UserProfileBioEditProps = {

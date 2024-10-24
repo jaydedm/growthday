@@ -1,3 +1,4 @@
+import { MessagePinnedState } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
   useInfiniteQuery,
@@ -6,13 +7,13 @@ import {
   useQueryClient
 } from '@tanstack/react-query';
 import { GraphQLResult } from 'aws-amplify/api';
-import { useEffect, useState } from 'react';
+import { produce } from 'immer';
+import { useEffect } from 'react';
 import {
   listMessageByRoomIdAndMediaPositionQuery,
   onCreateMessageSubscription
 } from './graphql';
 import { EventChatMessage, OnCreateMessageSubscriptionResponse } from './types';
-import { produce } from 'immer';
 
 export const useChatRoomDetails = (slugId: string) => {
   const graphqlClient = useGraphqlClient();
@@ -137,13 +138,15 @@ export const useMessageSubscription = (roomId: string) => {
 interface ChatMessage {
   roomId: string;
   type: string;
-  mediaPosition: number;
-  content: string;
-  createdAt: string;
+  mediaPosition?: number;
+  content?: string;
+  createdAt?: string;
+  metadata?: string;
+  pinnedState?: MessagePinnedState;
   author: {
     displayName: string;
     profileImage: {
-      s3Key: string;
+      url: string;
     };
   };
 }

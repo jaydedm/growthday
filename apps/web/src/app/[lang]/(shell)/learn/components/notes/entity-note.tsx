@@ -14,9 +14,9 @@ import { NoteEditor } from '@/app/[lang]/(shell)/notes/components/note-editor';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
 import { authStore } from '@/stores/auth-store';
+import Skeleton from '@mui/material/Skeleton';
 import { useCallback, useRef } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-import Skeleton from '@mui/material/Skeleton';
 
 export type EntityNoteProps = {
   entity: EntityItem | ParentEntityItem;
@@ -34,8 +34,8 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
 
   // Fetch note data for the entity
   const { data: noteData, isLoading } = useGetNote({
-    entityId: entity.slugId,
-    parentId: entity.slugId
+    entityId: entity.id,
+    parentId: entity.id
   });
 
   // Always keep the ref up-to-date with the latest note
@@ -66,9 +66,9 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
           } else if (newValue.length > 0) {
             // Create new note
             createNote({
-              entityId: entity.slugId,
+              entityId: entity.id,
               entityType: entity.entityType as EntityType,
-              parentId: entity.slugId,
+              parentId: entity.id,
               parentType: NoteParentType.ENTITY,
               content: newValue,
               pinnedState: NotePinnedState.UNPINNED
@@ -79,7 +79,7 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
         }
       }
     },
-    [userId, noteRef, updateNote, createNote, entity.slugId, entity.entityType]
+    [userId, noteRef, updateNote, createNote, entity.id, entity.entityType]
   );
 
   // Memoized debounced handle change function
@@ -93,9 +93,7 @@ export function EntityNote({ entity, fill }: EntityNoteProps) {
 
   return (
     <>
-      {isLoading && (
-        <Skeleton variant="rounded" width={'100%'} height={110} />
-      )}
+      {isLoading && <Skeleton variant="rounded" width={'100%'} height={110} />}
       {!isLoading && (
         <>
           <NoteEditor

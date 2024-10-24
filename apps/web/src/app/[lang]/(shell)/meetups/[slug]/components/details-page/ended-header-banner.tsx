@@ -1,8 +1,7 @@
 'use client';
 
-import { EntityItem } from '@/api/entities/types';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { hasMeetupEnded } from '../../../utils/meetup-state';
+import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
+import { appStore } from '@/stores/app-store';
 import { Trans } from '@lingui/macro';
 import {
   Button,
@@ -11,11 +10,10 @@ import {
   CardMedia,
   Typography
 } from '@mui/material';
-import { isAttending } from '../../../utils/attendee-status';
-import { appStore } from '@/stores/app-store';
-import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
-import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { useGetMeetup } from '../../../api/get/get-client';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { isAttending } from '../../../utils/attendee-status';
+import { hasMeetupEnded } from '../../../utils/meetup-state';
 
 export type EndedHeaderBannerProps = {
   meetupSlug: MeetupSelectedSet['slugId'];

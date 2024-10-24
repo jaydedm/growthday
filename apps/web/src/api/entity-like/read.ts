@@ -1,11 +1,11 @@
-import { Entity, EntityLike } from '@/__generated__/API';
-import { useQuery } from '@tanstack/react-query';
+import { Entity } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
 import type { Schema } from '@/schema';
+import { authStore } from '@/stores/auth-store';
+import { useQuery } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/data';
 
-export const getUserEntityLikeQueryKey = (entityId: Entity['slugId']) => [
+export const getUserEntityLikeQueryKey = (entityId: Entity['id']) => [
   'entity-like',
   'user-entity-like',
   entityId
@@ -24,7 +24,7 @@ export type EntityLikeSelectionSetResponse = SelectionSet<
  * @param entityId - The ID of the entity.
  * @returns The entry like object for current entity Id and user Id
  */
-export function useGetUserEntityLike(entityId: Entity['slugId']) {
+export function useGetUserEntityLike(entityId: Entity['id']) {
   const graphql = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 

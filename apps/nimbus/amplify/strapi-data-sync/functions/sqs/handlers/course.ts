@@ -34,14 +34,14 @@ export class CourseHandler extends SyncHandler {
       ...entry
     };
 
-    const rootSlugId = this.getSlugId(course);
+    const rootEntityId = this.getSlugId(course);
 
     const chapters: Record<number, any> = {};
     const lessons: Record<number, any> = {};
 
     course.course_chapters?.forEach((chapter: any) => {
       chapters[chapter.id] = {
-        rootSlugId,
+        rootEntityId,
         ...chapter,
         lessons: {}
       };
@@ -54,19 +54,19 @@ export class CourseHandler extends SyncHandler {
         if (chapter) {
           if (!chapters[chapter.id]) {
             chapters[chapter.id] = {
-              rootSlugId,
+              rootEntityId,
               ...chapter,
               lessons: {}
             };
           }
           chapters[chapter.id].lessons[lesson.id] = {
-            rootSlugId,
+            rootEntityId,
             rootKeywordGroups: course.keywordGroups,
             ...lesson
           };
         } else {
           lessons[lesson.id] = {
-            rootSlugId,
+            rootEntityId,
             rootKeywordGroups: course.keywordGroups,
             ...lesson
           };
@@ -80,7 +80,7 @@ export class CourseHandler extends SyncHandler {
     const transformedEntry = {
       ...course,
       relations: {
-        parentId: rootSlugId,
+        parentId: rootEntityId,
         chapters: Object.values(chapters),
         lessons: Object.values(lessons)
       }
@@ -96,8 +96,8 @@ export class CourseHandler extends SyncHandler {
     super.transform(entry);
 
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       title: entry.title,
       order: entry.order || 0,
       description: toHTML(entry.description),

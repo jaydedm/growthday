@@ -5,7 +5,7 @@ import { Typography } from '@mui/material';
 import { useGetMeetup } from '../../../api/get/get-client';
 
 export type RsvpCountProps = {
-  meetupSlug: EntityItem['slugId'];
+  meetupSlug: EntityItem['id'];
 };
 
 export function RsvpCount({ meetupSlug }: RsvpCountProps) {

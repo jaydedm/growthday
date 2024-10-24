@@ -2,9 +2,9 @@ import { AppSyncModel } from '../types';
 
 export const EntityModel: AppSyncModel = {
   name: 'Entity',
-  primaryKey: 'slugId',
+  primaryKey: 'id',
   selectionSet: [
-    'slugId',
+    'id',
     'entityType',
     'title',
     'description',
@@ -26,8 +26,10 @@ export const EntityModel: AppSyncModel = {
     'images.imageType',
     'images.url',
     'order',
-    'rootSlugId',
-    'parentId'
+    'rootEntityId',
+    'parentId',
+    'requiredEntitlements',
+    'enforceEntitlementsAt'
   ]
 };
 

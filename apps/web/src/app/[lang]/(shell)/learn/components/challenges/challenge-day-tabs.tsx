@@ -1,23 +1,23 @@
-import { ParentEntityItem } from '@/api/entities/types';
-import {
-  Box,
-  Tabs,
-  Tab,
-  Card,
-  Typography,
-  tabsClasses,
-  Chip,
-  buttonClasses
-} from '@mui/material';
 import { ChallengeDayProgress } from '@/__generated__/API';
+import { ParentEntityItem } from '@/api/entities/types';
 import { Trans } from '@lingui/macro';
 import { CheckCircle } from '@mui/icons-material';
+import {
+  Box,
+  Card,
+  Chip,
+  Tab,
+  Tabs,
+  Typography,
+  buttonClasses,
+  tabsClasses
+} from '@mui/material';
 
 export type ChallengeDayTabs = {
   tab: number;
   onChange(newTab: number): void;
   days: ParentEntityItem['children']['entities'];
-  progressMap: Record<ParentEntityItem['slugId'], ChallengeDayProgress>;
+  progressMap: Record<ParentEntityItem['id'], ChallengeDayProgress>;
 };
 
 export function ChallengeDayTabs({
@@ -48,7 +48,7 @@ export function ChallengeDayTabs({
       >
         {days.map((day, index) => {
           const completedTasks =
-            progressMap[day.slugId]?.children?.filter(
+            progressMap[day.id]?.children?.filter(
               (child) => !!child?.completeTime
             )?.length ?? 0;
 
@@ -58,7 +58,7 @@ export function ChallengeDayTabs({
 
           return (
             <Tab
-              key={day.slugId}
+              key={day.id}
               disableRipple
               sx={{ px: 1 }}
               label={

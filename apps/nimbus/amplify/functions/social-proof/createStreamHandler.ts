@@ -1,9 +1,10 @@
+import { Logger } from '@aws-lambda-powertools/logger';
+import { GraphQLResult } from 'aws-amplify/api';
 import type {
   DynamoDBBatchResponse,
   DynamoDBRecord,
   DynamoDBStreamHandler
 } from 'aws-lambda';
-import { Logger } from '@aws-lambda-powertools/logger';
 import { GraphQLError } from 'graphql/error/GraphQLError';
 import { appsyncClient } from '../utils/appsync-client';
 import {
@@ -12,7 +13,6 @@ import {
   updateSocialProofMutation
 } from './graphql';
 import { SocialProofSelectedSet, SocialProofUpdate } from './types';
-import { GraphQLResult } from 'aws-amplify/api';
 
 /**
  * Generalized handler function for processing DynamoDB stream events and updating social proof data.
@@ -45,7 +45,12 @@ export const createStreamHandler = (
 
     for (const record of event.Records) {
       try {
-        await processSocialProofRecord(record, countField, getEntityIdFn, logger);
+        await processSocialProofRecord(
+          record,
+          countField,
+          getEntityIdFn,
+          logger
+        );
       } catch (e) {
         logger.error(
           `Could not process record ${JSON.stringify(record)} due to error: ${
@@ -90,7 +95,9 @@ export async function processSocialProofRecord(
     return;
   }
 
-  logger.info(`Updating ${parentId} by adding ${increment} to ${countField}`);
+  logger.info(
+    `Updating social proof ${parentId} by adding ${increment} to ${countField}`
+  );
 
   await updateSocialProof(parentId, logger, (old) => ({
     [countField]: (old?.[countField] ?? 0) + increment
@@ -128,7 +135,7 @@ export async function updateSocialProof(
     const updatedSocialProof = updater(socialProof);
 
     if (!socialProof) {
-      logger.info(`Creating new social proof for parentId: ${parentId}`);
+      logger.info(`Creating new social proof for entityId: ${parentId}`);
       await createSocialProof(parentId, updatedSocialProof);
     } else {
       await updateExistingSocialProof(
@@ -140,7 +147,7 @@ export async function updateSocialProof(
     }
   } catch (error) {
     logger.error(
-      `Error updating social proof for parentId: ${parentId}: ${error}`
+      `Error updating social proof for entityId: ${parentId}: ${error}`
     );
     throw error;
   }
@@ -191,7 +198,9 @@ async function createSocialProof(
 ) {
   const createResult = (await appsyncClient.graphql({
     query: createSocialProofMutation,
-    variables: { input: { parentId, ...updatedSocialProof } }
+    variables: {
+      input: { parentId, entityId: parentId, ...updatedSocialProof }
+    }
   })) as GraphQLResult<any>;
 
   if (createResult?.errors?.length) {
@@ -220,7 +229,7 @@ export function getDynamoDBEntry(record: DynamoDBRecord) {
 /**
  * Generic function to get the value of a specified field from a DynamoDB record.
  * @param record - The DynamoDB record.
- * @param fieldName - The name of the field to retrieve (e.g., 'entityId', 'parentId', 'commentId').
+ * @param fieldName - The name of the field to retrieve (e.g., 'entityId', 'entityId', 'commentId').
  * @returns The value of the specified field or null if not found.
  */
 export function getFieldId(

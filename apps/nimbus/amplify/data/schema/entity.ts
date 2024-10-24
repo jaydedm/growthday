@@ -48,7 +48,8 @@ export const entitySchema = {
   }),
   Entity: a
     .model({
-      slugId: a.id().required(),
+      // EntityId is a slug id or uuid
+      id: a.id().required(),
       entityType: a.ref('EntityType').required(),
       title: a.string().required(),
       description: a.string(),
@@ -63,17 +64,17 @@ export const entitySchema = {
       images: a.ref('EntityImage').array(),
       assets: a.hasMany('Asset', 'entityId'),
       tags: a.string().array(),
+      requiredEntitlements: a.string().array(),
+      enforceEntitlementsAt: a.integer().default(0),
       order: a.integer().default(0),
-      // ID of the root entity of a CourseLesson and Chapter
-      rootSlugId: a.id(),
+      // This is the Course in the case of a Course Lesson or Course Chapter
+      rootEntityId: a.id(),
       children: a.hasOne('EntityRelations', 'childId'),
+      // The direct parent of this entity.  In the case of a Course Lesson that would be either a Chapter or a Course.
       parentId: a.id(),
       parent: a.belongsTo('EntityRelations', 'parentId'),
-      // Creator of the entity. Can be used to find the host for meetups
-      // No relationship since entities can be cached
-      authorPublicProfileId: a.string()
+      socialProof: a.hasOne('SocialProof', 'entityId')
     })
-    .identifier(['slugId'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -100,10 +101,10 @@ export const entitySchema = {
     _source: a.customType({
       createdAt: a.datetime(),
       images: a.ref('EntityImage').array(),
-      slugId: a.string(),
+      id: a.string(),
       visibility: a.string(),
       entityType: a.string(),
-      rootSlugId: a.string(),
+      rootEntityId: a.string(),
       description: a.string(),
       liveState: a.ref('EntityLiveState'),
       startTime: a.datetime(),
@@ -115,7 +116,9 @@ export const entitySchema = {
       publishAt: a.date(),
       validUntil: a.datetime(),
       redirectId: a.string(),
-      tags: a.string().array()
+      tags: a.string().array(),
+      requiredEntitlements: a.string().array(),
+      enforceEntitlementsAt: a.integer()
     })
   }),
   searchResults: a.customType({
@@ -190,10 +193,10 @@ export const entitySchema = {
   RecommendedItem: a.customType({
     createdAt: a.datetime(),
     images: a.ref('EntityImage').array(),
-    slugId: a.string(),
+    id: a.string(),
     visibility: a.string(),
     entityType: a.string(),
-    rootSlugId: a.string(),
+    rootEntityId: a.string(),
     description: a.string(),
     liveState: a.ref('EntityLiveState'),
     startTime: a.datetime(),
@@ -204,7 +207,10 @@ export const entitySchema = {
     updatedAt: a.datetime(),
     publishAt: a.date(),
     validUntil: a.datetime(),
-    redirectId: a.string()
+    redirectId: a.string(),
+    tags: a.string().array(),
+    requiredEntitlements: a.string().array(),
+    enforceEntitlementsAt: a.integer()
   }),
   RecommendedResult: a.customType({
     items: a.ref('RecommendedItem').array(),

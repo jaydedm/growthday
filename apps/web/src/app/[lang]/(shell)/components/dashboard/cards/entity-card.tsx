@@ -1,24 +1,24 @@
 'use client';
 
-import { useCallback } from 'react';
 import { EntityType } from '@/__generated__/API';
-import { ReadMore } from '@/components/read-more';
-import { RenderHTML } from '@/libs/editor/html';
-import { CardHeader } from '@mui/material';
-import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
-import { DashboardCardProps } from './types';
 import {
   getEntityQuery,
   getParentEntityQuery
 } from '@/api/entities/get-entity';
 import { EntityPlayback } from '@/app/[lang]/(shell)/learn/components/playback/entity-playback';
 import { isMediaComplete } from '@/app/[lang]/(shell)/learn/utils/is-media-complete';
+import { ReadMore } from '@/components/read-more';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { DashboardEntityWrapper } from './entity-wrapper';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { RenderHTML } from '@/libs/editor/html';
+import { CardHeader } from '@mui/material';
+import Typography from '@mui/material/Typography';
+import { useQuery } from '@tanstack/react-query';
+import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
+import { useCallback } from 'react';
 import { DashboardLoading } from './card-loading';
+import { DashboardEntityWrapper } from './entity-wrapper';
+import { DashboardCardProps } from './types';
 
 // Media play time needed to be played by the user to mark the
 // task as completed
@@ -31,13 +31,13 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
 
   const { data: entity, isLoading: isEntityLoading } = useQuery(
     getEntityQuery(graphqlClient, {
-      slugId: entityId
+      id: entityId
     })
   );
 
   const { data: parentEntity, isLoading: isParentLoading } = useQuery(
     getParentEntityQuery(graphqlClient, {
-      slugId: entity?.rootSlugId ?? ''
+      id: entity?.rootEntityId ?? ''
     })
   );
 
@@ -72,9 +72,7 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
   return (
     <>
       {isLoading ? (
-        <DashboardLoading
-          card={card}
-        />
+        <DashboardLoading card={card} />
       ) : (
         entity && (
           <DashboardEntityWrapper entity={entity}>
@@ -99,8 +97,7 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
             )}
           </DashboardEntityWrapper>
         )
-      )
-      }
+      )}
     </>
   );
 }

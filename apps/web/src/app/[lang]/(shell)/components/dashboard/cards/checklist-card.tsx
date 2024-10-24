@@ -1,9 +1,8 @@
 'use client';
 
-
+import { CardContent } from '@mui/material';
 import { useCallback } from 'react';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
@@ -47,47 +46,41 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
     });
   }, [card, createComment, parentId]);
 
+  const title = (
+    <CardHeader
+      sx={{ paddingBottom: 0 }}
+      title={
+        <Typography variant="h6" fontWeight={600}>
+          <Trans id="dashboard.checklistCommentsTitle">
+            Today&apos;s Checklist Comments
+          </Trans>
+        </Typography>
+      }
+    />
+  );
+
   return (
-    <>
-      {/* disabled until after initial 3.0 launch */}
-      {/* <DashboardCardWrapper
-        parentId={parentId}
-        parentType={CommentParentType.CHECKLIST}
-        disableShowMore={false}
-        commentsTitle={
-          <CardHeader
-            sx={{ paddingBottom: 0 }}
-            title={
-              <Typography variant="h6" fontWeight={600}>
-                <Trans id="dashboard.checklistCommentsTitle">
-                  Today&apos;s Checklist Comments
-                </Trans>
-              </Typography>
-            }
-          />
-        }
-      > */}
-      <Card>
-        <CardHeader
-          sx={{ paddingBottom: 0 }}
-          title={
-            <Typography variant="h6" fontWeight={600}>
-              <Trans id="dashboard.checklistTitle">
-                Today&apos;s Checklist
-              </Trans>
-            </Typography>
-          }
-        />
+    <DashboardCardWrapper
+      parentId={parentId}
+      parentType={CommentParentType.CHECKLIST}
+      commentsTitle={<CardHeader title={title} />}
+    >
+      <CardHeader title={title} />
+      <CardContent>
         <Box
           sx={{
             width: '100%',
             px: '1rem',
             pt: 1,
             display: 'flex',
-            flexDirection: 'column',
+            flexDirection: 'column'
           }}
         >
-          <Box position="relative" width="100%" minHeight={user ? '180px' : '140px'}>
+          <Box
+            position="relative"
+            width="100%"
+            minHeight={user ? '180px' : '140px'}
+          >
             <ChecklistList
               onComplete={onComplete}
               onShare={onShareClicked}
@@ -96,7 +89,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
             />
           </Box>
         </Box>
-      </Card>
-    </>
+      </CardContent>
+    </DashboardCardWrapper>
   );
 }

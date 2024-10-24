@@ -3,12 +3,12 @@ import {
   EntityLiveState,
   StartMeetupMutationVariables
 } from '@/__generated__/API';
-import { getEntityQueryKey } from '@/api/entities/query-options';
 import { EntityItem } from '@/api/entities/types';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { v4 } from 'uuid';
+import { getMeetupQueryKey } from './get/query-options';
 
 /**
  * Hook for starting a meetup
@@ -39,12 +39,12 @@ export function useStartMeetup() {
     onSuccess: async (data, input) => {
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({
-        queryKey: getEntityQueryKey({ slugId: input.slugId })
+        queryKey: getMeetupQueryKey(input.slugId)
       });
 
       // Optimistically update to the new value
       queryClient.setQueryData<EntityItem>(
-        getEntityQueryKey({ slugId: input.slugId }),
+        getMeetupQueryKey(input.slugId),
         (old) =>
           produce(old, (draft) => {
             if (draft) {

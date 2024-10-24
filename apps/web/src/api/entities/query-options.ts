@@ -82,12 +82,12 @@ export function listEntitiesQueryKey(filterInput: ListEntitiesFilterInput) {
 }
 
 export type GetEntityFilterInput = {
-  slugId: string;
+  id: string;
 };
 
-export function getEntityVariables({ slugId }: GetEntityFilterInput) {
+export function getEntityVariables({ id }: GetEntityFilterInput) {
   return {
-    slugId
+    id
   };
 }
 

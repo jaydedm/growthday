@@ -110,20 +110,20 @@ export function RecentlyPlayedCarousel({
               ? orderBy(item.children, 'lastPlayedAt', 'desc')[0]
               : undefined;
 
-          const rootSlugId = childEntity?.entityId ? item.entityId : null;
-          const slugId = childEntity?.entityId
+          const rootEntityId = childEntity?.entityId ? item.entityId : null;
+          const id = childEntity?.entityId
             ? childEntity.entityId
             : item.entityId;
 
           return (
             <EntityCard
-              key={slugId}
+              key={id}
               entity={{
-                title: slugId,
+                title: id,
                 entityType: item.entityType,
                 images: (item.images as any) || [],
-                slugId,
-                rootSlugId,
+                id,
+                rootEntityId,
                 order: index
               }}
             >

@@ -69,7 +69,7 @@ describe('EntityHandler', () => {
 
       const entityInput = handler.transform(transformedEntry);
 
-      expect(entityInput.slugId).toBe('entity-ultra');
+      expect(entityInput.id).toBe('entity-ultra');
       expect(entityInput.entityType).toBe('REPLAY');
       expect(entityInput.title).toBe('Entity Ultra');
       expect(entityInput.description).toBe(

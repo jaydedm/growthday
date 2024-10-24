@@ -1,20 +1,20 @@
 import { getEntity } from '@/api/entities/get-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
-import { LiveEventView } from '../../components/live-events/live-event-view';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { LiveEventSidebar } from '../../components/live-events/live-event-sidebar';
+import { LiveEventView } from '../../components/live-events/live-event-view';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const event = await getEntity({ slugId });
+  const event = await getEntity({ id: slugId });
   if (event) {
     return generateEntityMetadata(event);
   }
@@ -23,7 +23,7 @@ export async function generateMetadata(
 
 export default async function EventPage(props: PageProps<{ slug: string }>) {
   const slugId = props.params.slug;
-  const event = await getEntity({ slugId });
+  const event = await getEntity({ id: slugId });
 
   if (!event) {
     return notFound();

@@ -4,19 +4,19 @@ import {
   useListChallengeProgress,
   useListChallenges
 } from '@/api/challenges/list';
-import { isChallengeComplete } from '../../utils/challenge-utils';
 import { EmptyState, EmptyStateProps } from '@/components/empty-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import Stack from '@mui/material/Stack';
 import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
 import dayjs from 'dayjs';
-import orderBy from 'lodash-es/orderBy';
 import keyBy from 'lodash-es/keyBy';
-import { useMemo } from 'react';
-import { ChallengeCard } from './challenge-card';
-import sortBy from 'lodash-es/sortBy';
+import orderBy from 'lodash-es/orderBy';
 import partition from 'lodash-es/partition';
+import sortBy from 'lodash-es/sortBy';
+import { useMemo } from 'react';
+import { isChallengeComplete } from '../../utils/challenge-utils';
+import { ChallengeCard } from './challenge-card';
 
 export type ChallengeGridProps = {
   variant: 'active' | 'completed';
@@ -68,9 +68,9 @@ export function ChallengeGrid({
       // the same challenge multiple times. Therefore, we loop over the user's progress data
       // to account for all instances of challenge completion.
 
-      // Create a map of challenges using their slugId as the key.
+      // Create a map of challenges using their id as the key.
       // This map allows for quick lookup of challenges based on the progress data.
-      const challengeMap = keyBy(challengeResult.data, 'slugId');
+      const challengeMap = keyBy(challengeResult.data, 'id');
 
       // Map through the user's challenge progress data:
       // - For each progress entry, find the corresponding challenge using the entityId.
@@ -103,7 +103,7 @@ export function ChallengeGrid({
     // - Challenges without progress data will be placed at the end of the list.
     return sortBy(
       challengeResult.data?.map((challenge) => ({
-        progress: challengeProgressMap[challenge.slugId],
+        progress: challengeProgressMap[challenge.id],
         challenge
       })) ?? [],
       // Sorting criteria: endTime of the progress.
@@ -124,7 +124,7 @@ export function ChallengeGrid({
       <Grid container spacing={2}>
         {challengeWithProgress?.map(({ challenge, progress }) => (
           <Grid
-            key={`${challenge.slugId}${progress ? `-${progress.id}` : ''}`}
+            key={`${challenge.id}${progress ? `-${progress.id}` : ''}`}
             xs={12}
             sm={6}
             md={4}

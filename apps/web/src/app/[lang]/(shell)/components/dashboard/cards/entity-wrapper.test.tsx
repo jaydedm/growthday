@@ -117,7 +117,6 @@ jest.mock('@/libs/editor', () => {
 });
 
 const entity = {
-  slugId: 'test-entity-id',
   id: 'test-entity-id'
   // other entity properties
 } as unknown as EntityItem;
@@ -187,7 +186,7 @@ describe('Entity Wrapper Card', () => {
       mockCreateEntityLike.mockResolvedValue({
         data: {
           id: 'like-id',
-          entityId: entity.slugId,
+          entityId: entity.id,
           userProfileId: 'user-id'
         }
       });
@@ -282,7 +281,7 @@ describe('Entity Wrapper Card', () => {
 
       const entityLike = {
         id: 'like-id',
-        entityId: entity.slugId,
+        entityId: entity.id,
         userProfileId: 'user-id'
       };
 

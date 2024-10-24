@@ -2,7 +2,7 @@ import {
   ImageAdd,
   ImageAddProps
 } from '@/components/image-upload-list/image-add';
-import { PropsWithChildren, useState } from 'react';
+import { useState } from 'react';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { ImageFile } from '@/utils/compress-image';
 import {
@@ -10,7 +10,6 @@ import {
   ImageResizeDialogProps
 } from '@/components/image-resize/image-resize-dialog';
 import { ButtonProps } from '@mui/material';
-import ButtonBase from '@mui/material/ButtonBase';
 
 export type UploadResizeImageProps = {
   onImageSelected?(image: ImageFile): void;

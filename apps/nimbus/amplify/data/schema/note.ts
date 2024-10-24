@@ -48,12 +48,13 @@ export const noteSchema = {
         .string()
         .required()
         .authorization((allow) => [
-          allow.owner().to(['create', 'read', 'update', 'delete'])
+          allow.owner().to(['create', 'read', 'delete'])
         ])
     })
     .identifier(['owner', 'parentId', 'entityId'])
     .secondaryIndexes((index) => [
-      index('owner').sortKeys(['createdAt']).queryField('listNotesByOwner')
+      index('owner').sortKeys(['createdAt']).queryField('listNotesByOwner'),
+      index('owner').sortKeys(['pinnedState'])
     ])
     .authorization((allow) => [allow.owner()]),
   /**

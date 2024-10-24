@@ -2,7 +2,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getEventRsvpQueryKey } from './query-options';
-import { DeleteEventRsvpInput, EventRsvp as EventRSVP } from '@/__generated__/API';
+import { DeleteEventRsvpInput } from '@/__generated__/API';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import {
   getSocialProofQueryKey,
@@ -13,6 +13,9 @@ import {
   MeetupSelectedSet
 } from '@/app/[lang]/(shell)/meetups/api/get/query-options';
 import { produce } from 'immer';
+import type { Schema } from '@/schema';
+
+type EventRSVP = Schema['EventRsvp']['type'];
 
 export type DeleteRSVPInput = Pick<DeleteEventRsvpInput, 'parentId'> & {
   parentId: string;

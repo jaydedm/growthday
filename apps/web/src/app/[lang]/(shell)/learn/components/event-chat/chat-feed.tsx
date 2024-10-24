@@ -11,7 +11,7 @@ import {
 
 export function ChatFeed() {
   const params = useParams<{ slug: string }>();
-  const slugId = params.slug
+  const slugId = params.slug;
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const roomId = chatRoomDetails?.[0]?.id ?? '';
   const { data: initialChatMessages } = useGetInitialChatRoomMessages(roomId);
@@ -28,7 +28,12 @@ export function ChatFeed() {
     >
       <Stack direction="column" spacing={2} sx={{ my: 1 }}>
         {initialChatMessages?.pages[0].items.map((message) => {
-          return <ChatMessage key={`${message?.author?.displayName}-${message?.createdAt}`} message={message} />;
+          return (
+            <ChatMessage
+              key={`${message?.author?.displayName}-${message?.createdAt}`}
+              message={message}
+            />
+          );
         })}
       </Stack>
     </Box>

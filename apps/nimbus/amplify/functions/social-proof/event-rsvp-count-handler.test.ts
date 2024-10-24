@@ -1,12 +1,12 @@
-import { handler } from './event-rsvp-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
+import { updateMeetupMutation } from '../mutations/meetups/graphql/graphql-mutations';
+import { getMeetupQuery } from '../mutations/meetups/graphql/graphql-queries';
+import { handler } from './event-rsvp-count-handler';
 import {
   createSocialProofMutation,
   getSocialProofQuery,
   updateSocialProofMutation
 } from './graphql';
-import { getMeetupQuery } from '../mutations/meetups/graphql/graphql-queries';
-import { updateMeetupMutation } from '../mutations/meetups/graphql/graphql-mutations';
 
 // Mocking the AppSync client to simulate GraphQL responses.
 jest.mock('../utils/appsync-client', () => {
@@ -82,7 +82,13 @@ describe('Social Proof Event RSVP Count Handler', () => {
     // Verify that the creates a new social proof with 1 like count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', rsvpCount: 1 } }
+      variables: {
+        input: {
+          parentId: 'entity-id-1',
+          entityId: 'entity-id-1',
+          rsvpCount: 1
+        }
+      }
     });
 
     // Verify that the handler returns an empty batchItemFailures array

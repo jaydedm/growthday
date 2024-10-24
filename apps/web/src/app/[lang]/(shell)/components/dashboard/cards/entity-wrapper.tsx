@@ -86,14 +86,14 @@ export function DashboardEntityWrapper({
   };
 
   // Get social proof
-  const { data: entitySocialProof } = useGetSocialProof(entity.slugId);
+  const { data: entitySocialProof } = useGetSocialProof(entity.id);
 
   // Likes count
   const LIKES_COUNT = entitySocialProof?.likesCount ?? 0;
   const COMMENTS_COUNT = entitySocialProof?.commentsCount ?? 0;
 
   // Check if the user has liked this entity
-  const { data: entityLike } = useGetUserEntityLike(entity.slugId);
+  const { data: entityLike } = useGetUserEntityLike(entity.id);
 
   // Add or remove entity like
   const { mutate: createLike, isPending: creatingEntityLike } =
@@ -105,19 +105,19 @@ export function DashboardEntityWrapper({
     if (entityLike) {
       analytics.track('Click', {
         element_id: 'unlike-button',
-        parent_id: entity.slugId,
+        parent_id: entity.id,
         type: 'BUTTON'
       });
-      deleteLike({ id: entityLike.id, entityId: entity.slugId });
+      deleteLike({ id: entityLike.id, entityId: entity.id });
     } else {
       analytics.track('Click', {
         element_id: 'like-button',
-        parent_id: entity.slugId,
+        parent_id: entity.id,
         type: 'BUTTON'
       });
-      createLike({ entityId: entity.slugId });
+      createLike({ entityId: entity.id });
     }
-  }, [entityLike, entity.slugId, deleteLike, createLike]);
+  }, [entityLike, entity.id, deleteLike, createLike]);
 
   return (
     <CardToModal isExpanded={isExpanded} onClose={close}>
@@ -179,8 +179,8 @@ export function DashboardEntityWrapper({
         </TabPanel>
         <TabPanel sx={{ p: { sm: 1, xs: 0.5 } }} value={TabsEnum.Comments}>
           <EntityComments
-            parentId={entity.slugId}
-            threadId={entity.slugId}
+            parentId={entity.id}
+            threadId={entity.id}
             parentType={CommentParentType.ENTITY}
             onShowMore={open}
             displayTopComments={!isExpanded}
@@ -188,7 +188,7 @@ export function DashboardEntityWrapper({
           >
             <CreateComment
               parentType={CommentParentType.ENTITY}
-              parentId={entity.slugId}
+              parentId={entity.id}
               // Enable images for challenge comments
               enableImageUpload={entity.entityType === EntityType.CHALLENGE}
             />

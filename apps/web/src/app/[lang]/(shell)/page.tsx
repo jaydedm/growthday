@@ -8,21 +8,21 @@ import { getEntityQuery } from '@/api/entities/get-entity';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
+import { PageProps } from '@/types';
+import { isUserDev } from '@/utils/acl';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
 import sortBy from 'lodash-es/sortBy';
+import dynamic from 'next/dynamic';
 import { DashboardCards } from './components/dashboard/dashboard-cards';
 import { DashboardTabs } from './components/dashboard/dashboard-tabs';
 import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
 import { DashboardStreakCard } from './components/dashboard/streak/dashboard-streak-card';
 import { createWeekDates } from './components/dashboard/utils/week-dates';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import { PageProps } from '@/types';
-import { isUserDev } from '@/utils/acl';
-import dynamic from 'next/dynamic';
 
 const DashboardDatepicker = dynamic(
   () =>
@@ -73,7 +73,7 @@ export default async function Dashboard({
     dashboardCard?.children?.forEach((card) => {
       if (card.entityId) {
         queryClient.prefetchQuery(
-          getEntityQuery(graphqlClient, { slugId: card.entityId })
+          getEntityQuery(graphqlClient, { id: card.entityId })
         );
       }
     });

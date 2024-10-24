@@ -80,15 +80,15 @@ export class ImprovementRecommendationHandler extends SyncHandler {
    *
    * @param entry - The entry object.
    * @param assets - The assets array to be populated.
-   * @param slugId - The slug ID of the entry.
+   * @param entityId - The slug ID of the entry.
    */
   getMediaAssets(
     entry: IImprovementRecommendations,
     assets: any[],
-    slugId: string
+    entityId: string
   ): void {
     if (entry.wistiaLink) {
-      assets.push({ wistiaId: entry.wistiaLink, parentId: slugId });
+      assets.push({ wistiaId: entry.wistiaLink, parentId: entityId });
     }
     if (entry.improvementTypeLink) {
       const entryType =
@@ -98,7 +98,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
           : 'AUDIO_URL';
       assets.push({
         url: entry.improvementTypeLink,
-        parentId: slugId,
+        parentId: entityId,
         entryType: entryType
       });
     }
@@ -185,8 +185,8 @@ export class ImprovementRecommendationHandler extends SyncHandler {
   async transformRawEntry(entry: IImprovementRecommendations): Promise<any> {
     super.transformRawEntry(entry);
     const assets: any[] = [];
-    const slugId = this.getSlugId(entry);
-    this.getMediaAssets(entry, assets, slugId);
+    const entityId = this.getSlugId(entry);
+    this.getMediaAssets(entry, assets, entityId);
 
     const data = await this.fetchWistiaData(entry);
 
@@ -195,7 +195,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
       for (const hlsUrl of data.hlsUrls) {
         assets.push({
           url: hlsUrl,
-          parentId: slugId,
+          parentId: entityId,
           entryType: 'VIDEO_URL'
         });
       }
@@ -203,7 +203,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
 
     const transformedEntry = {
       ...entry,
-      slugId,
+      entityId,
       images: data?.images,
       duration: data?.duration,
       stats: data?.stats,
@@ -248,8 +248,8 @@ export class ImprovementRecommendationHandler extends SyncHandler {
     }
 
     const transformedEntry: CreateEntityInput = {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       entityType: 'GROWTH_REC',
       title: title,
       description: toHTML(entry.improvementDescription),

@@ -1,7 +1,7 @@
 import { Grid, Stack } from '@mui/material';
 import Button from '@mui/material/Button';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import { UserProfileProps } from '@/app/[lang]/(shell)/profile/components/user-profile/user-profile-card';
+import { UserProfileProps } from '../types';
 import { useLingui } from '@lingui/react';
 import { ReactNode, useMemo, useState } from 'react';
 import useStableCallback from '@/hooks/use-stable-callback';
@@ -26,7 +26,7 @@ import XIcon from '@mui/icons-material/X';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LanguageIcon from '@mui/icons-material/Language';
 import { SocialMediaLinks } from '@/__generated__/API';
-import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
+import { useUpdateUserProfile } from '../api/user-profile/update';
 import { snackbarStore } from '@/stores/snackbar-store';
 
 export type UserProfileEditSocialLinkProps = {

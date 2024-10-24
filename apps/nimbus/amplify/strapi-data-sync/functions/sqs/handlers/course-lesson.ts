@@ -30,8 +30,8 @@ export class CourseLessonHandler extends SyncHandler {
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
 
-    const slugId = this.getSlugId(entry);
-    const assets: any[] = new AssetsBuilder(entry, slugId)
+    const entityId = this.getSlugId(entry);
+    const assets: any[] = new AssetsBuilder(entry, entityId)
       .transform()
       .transformOldAudioAssets()
       .build();
@@ -40,7 +40,7 @@ export class CourseLessonHandler extends SyncHandler {
       ...(sheet.link ? { url: sheet.link } : {}),
       ...(sheet.file ? sheet.file : {}),
       ...(sheet.name ? { name: sheet.name } : {}),
-      parentId: slugId
+      parentId: entityId
     }));
 
     // Backward compatibility
@@ -50,7 +50,7 @@ export class CourseLessonHandler extends SyncHandler {
         (worksheet) => worksheet.url === entry.worksheetContents.url
       )
     ) {
-      worksheets.push({ ...entry.worksheetContents, parentId: slugId });
+      worksheets.push({ ...entry.worksheetContents, parentId: entityId });
     }
 
     worksheets = worksheets.filter((worksheet) => worksheet.url);
@@ -71,8 +71,8 @@ export class CourseLessonHandler extends SyncHandler {
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: entry.rootSlugId,
+      id: this.getSlugId(entry),
+      rootEntityId: entry.rootEntityId,
       title: entry.title,
       order: entry.order || 0,
       description: toHTML(entry.description),

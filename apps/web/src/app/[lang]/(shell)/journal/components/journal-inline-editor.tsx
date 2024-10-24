@@ -1,21 +1,21 @@
 'use client';
 
-import Skeleton from '@mui/material/Skeleton';
-import dayjs from 'dayjs';
-import { JournalActions } from './journal-actions';
+import { CdnImage } from '@/__generated__/API';
 import { calculateEditorHeight } from '@/libs/editor';
-import { RenderJournal } from './render-journal';
-import { UpdateJournal } from './update-journal';
-import { useBoolean } from 'usehooks-ts';
-import { CreateJournalInput } from '../api/create';
-import { CreateJournal } from './create-journal';
-import type { UploadedImage } from '@/components/image-upload-list/image-upload-item';
-import { S3Image } from '@/components/s3-image';
 import { absoluteFill } from '@/utils/styles';
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import { useListJournalsByParentId } from '../api/list';
+import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import dayjs from 'dayjs';
+import Image from 'next/image';
+import { useBoolean } from 'usehooks-ts';
+import { CreateJournalInput } from '../api/create';
+import { useListJournalsByParentId } from '../api/list';
+import { CreateJournal } from './create-journal';
+import { JournalActions } from './journal-actions';
+import { RenderJournal } from './render-journal';
+import { UpdateJournal } from './update-journal';
 
 export type JournalInlineEditorProps = {
   readOnly?: boolean;
@@ -27,7 +27,7 @@ export type JournalInlineEditorProps = {
   hideJournalCustomPrompt?: boolean;
   parentId: string;
   customPrompt?: string | null;
-  customPromptImage?: UploadedImage | null;
+  customPromptImage?: Partial<CdnImage> | null;
   onCreate?(): void;
   onBeforeCreate?(): Promise<Partial<CreateJournalInput> | void | false>;
 };
@@ -64,10 +64,13 @@ export function JournalInlineEditor({
             p: 3
           }}
         >
-          {customPromptImage?.s3Key && (
+          {customPromptImage?.url && (
             <>
-              <S3Image
-                s3Key={customPromptImage.s3Key}
+              <Image
+                alt="cover image"
+                src={customPromptImage.url}
+                width={customPromptImage.width ?? undefined}
+                height={customPromptImage.height ?? undefined}
                 fill
                 style={{ objectFit: 'cover', zIndex: 0 }}
               />

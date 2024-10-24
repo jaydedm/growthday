@@ -3,21 +3,21 @@
 import { useGetChallengeProgress } from '@/api/challenges/get';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
-import { ChallengeCompletedOn } from './challenge-completed-on';
-import { ChallengeProgressBar } from './challenge-progress-bar';
-import { ChallengeSocialProof } from './challenge-social-proof';
-import { challengeUtils } from '../../utils/challenge-utils';
 import { PageTitle } from '@/components/page-title';
 import { RenderHTML } from '@/libs/editor/html';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Paper from '@mui/material/Paper';
+import { challengeUtils } from '../../utils/challenge-utils';
+import { ChallengeCompletedOn } from './challenge-completed-on';
 import { ChallengeDays } from './challenge-days';
+import { ChallengeProgressBar } from './challenge-progress-bar';
+import { ChallengeSocialProof } from './challenge-social-proof';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
-import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
 import { ChallengeWelcomeModal } from './challenge-welcome-modal';
 
 export type ChallengeViewProps = {
@@ -40,7 +40,7 @@ export function ChallengeView({
 
   const { data: progress, isLoading } =
     useGetChallengeProgress(currentProgressId);
-  const { data: socialProof } = useGetSocialProof(entity.slugId);
+  const { data: socialProof } = useGetSocialProof(entity.id);
   const {
     totalDaysCount,
     totalTasksCount,

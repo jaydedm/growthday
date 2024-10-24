@@ -1,11 +1,11 @@
 import { v5 as uuidV5 } from 'uuid';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
-import { UUID_NAMESPACE } from '../utils/uuid-namespace';
-import { toShareContent } from '../custom-types/share-content';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput } from '../types';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
 
 export class FeaturedVideoHandler extends SyncHandler {
@@ -26,10 +26,10 @@ export class FeaturedVideoHandler extends SyncHandler {
 
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
-    const slugId = this.getSlugId(entry);
+    const entityId = this.getSlugId(entry);
     const asset = entry?.media;
     if (asset) {
-      asset['parentId'] = slugId;
+      asset['parentId'] = entityId;
     }
     const transformedEntry = {
       ...entry,
@@ -45,8 +45,8 @@ export class FeaturedVideoHandler extends SyncHandler {
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       entityType: 'FEATURED_VIDEO',
       title: entry.title,
       order: entry.order || 0,

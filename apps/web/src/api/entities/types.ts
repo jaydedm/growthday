@@ -6,12 +6,12 @@ import { SelectionSet } from 'aws-amplify/data';
 // This entity type itself does not contain any media, and is called as parent entity, while the children may have assets
 export const parentEntitySelectionSet = [
   // entity fields
-  'slugId',
+  'id',
   'entityType',
   'title',
   'description',
   'order',
-  'rootSlugId',
+  'rootEntityId',
   'startTime',
   'validUntil',
   'images.*',
@@ -23,12 +23,12 @@ export const parentEntitySelectionSet = [
   'assets.assetType',
 
   // entity children relations fields
-  'children.entities.slugId',
+  'children.entities.id',
   'children.entities.entityType',
   'children.entities.title',
   'children.entities.description',
   'children.entities.order',
-  'children.entities.rootSlugId',
+  'children.entities.rootEntityId',
   'children.entities.images.*',
   'children.entities.shareContent.*',
   'children.entities.assets.id',
@@ -38,12 +38,12 @@ export const parentEntitySelectionSet = [
   'children.entities.assets.assetType',
 
   // entity children - children relations fields
-  'children.entities.children.entities.slugId',
+  'children.entities.children.entities.id',
   'children.entities.children.entities.entityType',
   'children.entities.children.entities.title',
   'children.entities.children.entities.description',
   'children.entities.children.entities.order',
-  'children.entities.children.entities.rootSlugId',
+  'children.entities.children.entities.rootEntityId',
   'children.entities.children.entities.images.*',
   'children.entities.children.entities.shareContent.*',
   'children.entities.children.entities.assets.id',
@@ -70,20 +70,19 @@ export type ParentEntityItem = OverridePathToArray<
 // Entity selection set and types is used for all entities with media, like lessons, replays, daily fire,
 // featured video etc.
 export const entitySelectionSet = [
-  'slugId',
+  'id',
   'entityType',
   'title',
   'description',
   'duration',
   'order',
-  'rootSlugId',
+  'rootEntityId',
   'images.*',
   'shareContent.*',
   'assets.id',
   'assets.locator',
   'assets.title',
   'assets.assetType',
-  'authorPublicProfileId',
   'startTime',
   'liveState'
 ] as const;
@@ -95,11 +94,11 @@ export type EntityItem = OverridePathToArray<
 
 // List selection set and types is used for listing entity cards
 export const listEntitySelectionSet = [
-  'slugId',
+  'id',
   'entityType',
   'title',
   'order',
-  'rootSlugId',
+  'rootEntityId',
   'images.*'
 ] as const;
 export type ListEntityItem = OverridePathToArray<

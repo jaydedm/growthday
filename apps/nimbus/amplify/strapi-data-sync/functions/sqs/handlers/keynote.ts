@@ -123,18 +123,18 @@ export class KeynoteHandler extends SyncHandler {
    *
    * @param entry - The entry object.
    * @param assets - The assets array to be populated.
-   * @param slugId - The slug ID of the entry.
+   * @param entityId - The slug ID of the entry.
    */
-  getMediaAssets(entry: IKeynote, assets: any[], slugId: string): void {
+  getMediaAssets(entry: IKeynote, assets: any[], entityId: string): void {
     const { wistiaId, vimeoId, file, url } = entry.liveMedia || {};
     if (wistiaId) {
-      assets.push({ wistiaId, parentId: slugId });
+      assets.push({ wistiaId, parentId: entityId });
     }
     if (vimeoId) {
-      assets.push({ vimeoId, parentId: slugId });
+      assets.push({ vimeoId, parentId: entityId });
     }
     if (url) {
-      assets.push({ url, parentId: slugId, entryType: 'VIDEO_URL' });
+      assets.push({ url, parentId: entityId, entryType: 'VIDEO_URL' });
     }
   }
 
@@ -146,18 +146,18 @@ export class KeynoteHandler extends SyncHandler {
    */
   transformRawEntry(entry: IKeynote): any {
     super.transformRawEntry(entry);
-    const slugId = this.getSlugId(entry);
+    const entityId = this.getSlugId(entry);
 
     // Collect Assets
     const assets: any[] = [];
     if (entry.liveMedia) {
-      this.getMediaAssets(entry, assets, slugId);
+      this.getMediaAssets(entry, assets, entityId);
     }
     // TODO: handle the Replay Assets
 
     // Add a chatroom entry to trigger creation of a new one.
     const chatroom = {
-      entityId: slugId
+      entityId: entityId
     };
 
     const transformedEntry = { ...entry, assets, chatroom };
@@ -190,8 +190,8 @@ export class KeynoteHandler extends SyncHandler {
     ];
 
     const transformedEntry: CreateEntityInput = {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       entityType: 'EVENT',
       title: entry.title,
       description: toHTML(entry.agenda),

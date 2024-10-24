@@ -1,4 +1,3 @@
-import { useS3Images } from '@/hooks/use-s3-images';
 import { Avatar, Box } from '@mui/material';
 import { EntityCommentProps } from './entity-comment';
 
@@ -13,14 +12,12 @@ export type EntityCommentAuthorProps = Pick<EntityCommentProps, 'comment'>;
 export function EntityCommentAuthorAvatar({
   comment
 }: EntityCommentAuthorProps) {
-  const [{ data: profileImage }] = useS3Images(
-    comment.author?.profileImage?.s3Key
-  );
+  const src = comment.author?.profileImage?.url;
 
   return (
     <Box>
       <Avatar
-        src={profileImage?.url.href}
+        src={src}
         alt={comment.author?.displayName ?? ''}
         sx={{
           mr: 1,

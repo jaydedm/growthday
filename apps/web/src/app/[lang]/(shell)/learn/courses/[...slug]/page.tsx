@@ -3,14 +3,14 @@ import { getParentEntity } from '@/api/entities/get-server';
 
 import { EntityItem } from '@/api/entities/types';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
-import { PageProps } from '@/types';
-import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { getServerQueryClient } from '@/libs/react-query/server';
+import { PageProps } from '@/types';
+import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
+import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound, redirect, RedirectType } from 'next/navigation';
-import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { EntitySidebar } from '../../components/entities/entity-sidebar';
 import { EntityView } from '../../components/entities/entity-view';
 
@@ -18,7 +18,7 @@ async function getCourseAndLesson(
   courseSlugId: string,
   courseLessonSlugId?: string
 ) {
-  const course = await getParentEntity({ slugId: courseSlugId });
+  const course = await getParentEntity({ id: courseSlugId });
 
   let lesson: EntityItem | undefined;
 
@@ -70,9 +70,9 @@ export default async function CoursePage(
     return notFound();
   }
 
-  if (lesson.slugId !== courseLessonSlugId) {
+  if (lesson.id !== courseLessonSlugId) {
     return redirect(
-      `/learn/courses/${courseSlugId}/${lesson.slugId}`,
+      `/learn/courses/${courseSlugId}/${lesson.id}`,
       RedirectType.replace
     );
   }
@@ -95,7 +95,7 @@ export default async function CoursePage(
             },
             {
               label: course.title,
-              href: `/learn/courses/${course.slugId}`
+              href: `/learn/courses/${course.id}`
             }
           ]
         }}

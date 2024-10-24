@@ -1,12 +1,12 @@
 import dayjs from 'dayjs';
 import { v5 as uuidV5 } from 'uuid';
-import { EntityModel } from '../appsync-models/entity';
-import { IChallenges } from '../strapi';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { toShareContent } from '../custom-types/share-content';
+import { IChallenges } from '../strapi';
 import { SyncHandler } from '../sync-handler';
+import { CreateEntityInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
 import { ChallengeDay } from './challenge-day';
@@ -50,7 +50,7 @@ export class ChallengeHandler extends SyncHandler {
      * This is useful for generating consistent, reproducible unique identifiers.
      *
      */
-    const slugId =
+    const entityId =
       entry.titleUid || uuidV5('challenges' + entry.id, UUID_NAMESPACE);
 
     /**
@@ -85,7 +85,7 @@ export class ChallengeHandler extends SyncHandler {
       : null;
 
     return {
-      slugId,
+      entityId,
       startTime,
       validUntil,
       publishAt
@@ -124,17 +124,17 @@ export class ChallengeHandler extends SyncHandler {
   transformRawEntry(entry: IChallenges): any {
     super.transformRawEntry(entry);
 
-    const { slugId, publishAt, startTime } = this.getChallengeProps(entry);
+    const { entityId, publishAt, startTime } = this.getChallengeProps(entry);
 
     const days: ChallengeDay[] = entry.customChallenge.map((day, dayIndex) => ({
       ...day,
-      rootSlugId: slugId,
+      rootEntityId: entityId,
       order: dayIndex,
       tasks: day.customChallengeTasks.map(
         (task, taskIndex): ChallengeTask => ({
           ...task,
           order: taskIndex,
-          rootSlugId: slugId,
+          rootEntityId: entityId,
           publishAt
         })
       ),
@@ -147,7 +147,7 @@ export class ChallengeHandler extends SyncHandler {
     if (entry.welcomeVideoUrl) {
       assets.push({
         url: entry.welcomeVideoUrl,
-        parentId: slugId,
+        parentId: entityId,
         title: entry.welcomeTitle,
         description: entry.welcomeDescription
       });
@@ -156,7 +156,7 @@ export class ChallengeHandler extends SyncHandler {
     if (!assets.length && entry.welcomeImage) {
       assets.push({
         url: entry.welcomeImage.url,
-        parentId: slugId,
+        parentId: entityId,
         title: entry.welcomeTitle,
         description: entry.welcomeDescription
       });
@@ -166,7 +166,7 @@ export class ChallengeHandler extends SyncHandler {
       ...entry,
       assets,
       relations: {
-        parentId: slugId,
+        parentId: entityId,
         days
       }
     };
@@ -188,12 +188,12 @@ export class ChallengeHandler extends SyncHandler {
   transform(entry: IChallenges): CreateEntityInput {
     super.transform(entry);
 
-    const { slugId, startTime, validUntil, publishAt } =
+    const { entityId, startTime, validUntil, publishAt } =
       this.getChallengeProps(entry);
 
     return {
-      slugId,
-      rootSlugId: null,
+      id: entityId,
+      rootEntityId: null,
       title: entry.title || '',
       order: 0,
       description: toHTML(entry.description),

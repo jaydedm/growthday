@@ -1,16 +1,14 @@
 'use client';
-import { EntityItem } from '@/api/entities/types';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { Trans } from '@lingui/macro';
-import { isAttending, isHost } from '../../../utils/attendee-status';
-import { Chip } from '@mui/material';
-import { AccountCircle, CheckCircle } from '@mui/icons-material';
 import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
 import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { Trans } from '@lingui/macro';
+import { AccountCircle, CheckCircle } from '@mui/icons-material';
+import { Chip } from '@mui/material';
 import { useGetMeetup } from '../../../api/get/get-client';
+import { isAttending, isHost } from '../../../utils/attendee-status';
 
 export type RsvpStatusProps = {
-  meetupSlug: EntityItem['slugId'];
+  meetupSlug: string;
 };
 
 export function RsvpStatus({ meetupSlug }: RsvpStatusProps) {

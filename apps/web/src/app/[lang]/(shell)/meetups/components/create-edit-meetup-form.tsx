@@ -1,38 +1,30 @@
+import { EntityVisibility } from '@/__generated__/API';
 import { ImageAddElement } from '@/components/forms/image-add-element/image-add-element';
 import { RichTextElement } from '@/components/forms/rich-text-element';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { ImageFile } from '@/utils/compress-image';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import {
-  Backdrop,
-  Box,
-  Card,
-  CardContent,
-  Grid,
-  LinearProgress
-} from '@mui/material';
+import { Box, Card, CardContent, Grid } from '@mui/material';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import Link from 'next/link';
+import { useEffect, useMemo } from 'react';
 import {
   FormContainer,
-  TextFieldElement,
   SelectElement,
+  TextFieldElement,
   useForm
 } from 'react-hook-form-mui';
 import { DateTimePickerElement } from 'react-hook-form-mui/date-pickers';
+import * as yup from 'yup';
+import { MeetupSelectedSet } from '../api/get/query-options';
 import { AgendaTemplateSelector } from '../create/components/agenda-template-selector';
 import { VisibilityToggleElement } from '../create/components/visibility-toggle-element';
 import { TimezoneLabel } from './timezone-label';
-import { EntityVisibility } from '@/__generated__/API';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useLingui } from '@lingui/react';
-import dayjs, { Dayjs } from 'dayjs';
-import { useMemo, useEffect } from 'react';
-import * as yup from 'yup';
-import { ImageFile } from '@/utils/compress-image';
-import { EntityItem } from '@/api/entities/types';
-import { MeetupSelectedSet } from '../api/get/query-options';
 
 const TITLE_MAX_LENGTH = 100;
 const AGENDA_MAX_LENGTH = 2000;

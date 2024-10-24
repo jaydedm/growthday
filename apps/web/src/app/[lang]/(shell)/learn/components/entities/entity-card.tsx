@@ -65,7 +65,7 @@ export function EntityCard({
     onChange: (isIntersecting, entry) => {
       if (isIntersecting) {
         analytics.track('Element Visible', {
-          element_id: entity.slugId,
+          element_id: entity.id,
           type: 'CARD',
           ...trackingProps
         });
@@ -75,7 +75,7 @@ export function EntityCard({
 
   const handleClick = () => {
     analytics.track('Click', {
-      element_id: entity.slugId,
+      element_id: entity.id,
       type: 'CARD',
       ...trackingProps
     });

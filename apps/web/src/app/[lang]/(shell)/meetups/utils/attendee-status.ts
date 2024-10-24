@@ -1,5 +1,8 @@
-import { EventRsvp as EventRSVP, UserProfile } from '@/__generated__/API';
 import { MeetupSelectedSet } from '../api/get/query-options';
+import type { Schema } from '@/schema';
+
+type EventRSVP = Schema['EventRsvp']['type'];
+type UserProfile = Schema['UserProfile']['type'];
 
 export function isHost(
   meetup: MeetupSelectedSet | null | undefined,

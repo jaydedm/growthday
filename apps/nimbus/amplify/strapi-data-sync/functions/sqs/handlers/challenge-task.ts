@@ -9,7 +9,7 @@ import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
 
 export type ChallengeTask = ICustomChallengeItems & {
-  rootSlugId: string;
+  rootEntityId: string;
   order: number;
   publishAt: string | null;
 };
@@ -31,7 +31,7 @@ export class ChallengeTaskHandler extends SyncHandler {
    *
    * UUID version 5 generates a unique identifier based on a namespace identifier and a name.
    * In this context, the namespace is a constant value defined by `UUID_NAMESPACE`, and the name is
-   * a combination of the `rootSlugId` of the challenge and the `id` of the task.
+   * a combination of the `rootEntityId` of the challenge and the `id` of the task.
    *
    * The UUID namespace ensures that the same inputs (namespace and name) will always produce the same output UUID.
    * This is useful for generating consistent, reproducible unique identifiers.
@@ -40,7 +40,7 @@ export class ChallengeTaskHandler extends SyncHandler {
    * @returns The generated slug ID as a string.
    */
   getSlugId(entry: ChallengeTask): string {
-    return uuidV5(entry.rootSlugId + 'task' + entry.id, UUID_NAMESPACE);
+    return uuidV5(entry.rootEntityId + 'task' + entry.id, UUID_NAMESPACE);
   }
 
   /**
@@ -52,9 +52,9 @@ export class ChallengeTaskHandler extends SyncHandler {
   transformRawEntry(entry: ChallengeTask): any {
     super.transformRawEntry(entry);
 
-    const slugId = this.getSlugId(entry);
+    const entityId = this.getSlugId(entry);
 
-    const assets = entry.url ? [{ url: entry.url, parentId: slugId }] : [];
+    const assets = entry.url ? [{ url: entry.url, parentId: entityId }] : [];
 
     const transformedEntry = {
       ...entry,
@@ -92,8 +92,8 @@ export class ChallengeTaskHandler extends SyncHandler {
     }
 
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: entry.rootSlugId,
+      id: this.getSlugId(entry),
+      rootEntityId: entry.rootEntityId,
       title: entry.title ?? '',
       order: entry.order || 0,
       description: toHTML(entry.text),

@@ -80,7 +80,7 @@ export function CardToModal({
   }, [isExpanded]);
 
   return (
-    <Box ref={rootRef} onKeyUp={console.log}>
+    <Box ref={rootRef}>
       <Modal
         open
         disablePortal

@@ -1,7 +1,6 @@
 'use client';
 
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { useS3Images } from '@/hooks/use-s3-images';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { appStore } from '@/stores/app-store';
@@ -236,8 +235,8 @@ export function NavbarPopoverMenu() {
   const { i18n } = useLingui();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { data: profile } = useGetCurrentUserProfile();
-  const [{ data: image }] = useS3Images(profile?.profileImage?.s3Key);
-  const src = image?.url.href;
+
+  const src = profile?.profileImage?.url;
 
   const isDarkMode = appStore.useTracked.isDarkMode();
   const AppearanceIcon = isDarkMode

@@ -31,8 +31,8 @@ export class ReplayHandler extends SyncHandler {
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
 
-    const slugId = this.getSlugId(entry);
-    const assets: any[] = new AssetsBuilder(entry, slugId)
+    const entityId = this.getSlugId(entry);
+    const assets: any[] = new AssetsBuilder(entry, entityId)
       .transform()
       .transformOldWistiaAssets()
       .build();
@@ -68,8 +68,8 @@ export class ReplayHandler extends SyncHandler {
     super.transform(entry);
 
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: null,
+      id: this.getSlugId(entry),
+      rootEntityId: null,
       title: entry.name,
       order: entry.order || 0,
       description: toHTML(entry.description),

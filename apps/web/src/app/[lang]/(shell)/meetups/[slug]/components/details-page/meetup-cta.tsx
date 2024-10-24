@@ -1,25 +1,24 @@
 'use client';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { hasMeetupEnded, isMeetupLive } from '../../../utils/meetup-state';
-import { Trans } from '@lingui/macro';
-import { authStore } from '@/stores/auth-store';
-import { useStartMeetup } from '../../../api/start';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { useLingui } from '@lingui/react';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useJoinMeetup } from '../../../api/join';
-import { meetupsStore } from '../../../store/meetups-store';
-import { useGetEntity } from '@/api/entities/use-get-entity';
-import { isAttending, isHost } from '../../../utils/attendee-status';
+import { EventRsvpParentType } from '@/__generated__/API';
 import { useCreateRsvp } from '@/api/events/rsvp/create';
-import { useRouter } from 'next/navigation';
-import urlJoin from 'proper-url-join';
+import { useDeleteRsvp } from '@/api/events/rsvp/delete';
 import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
 import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { MeetupSelectedSet } from '../../../api/get/query-options';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import LoadingButton from '@mui/lab/LoadingButton';
+import { useRouter } from 'next/navigation';
+import urlJoin from 'proper-url-join';
 import { useGetMeetup } from '../../../api/get/get-client';
-import { useDeleteRsvp } from '@/api/events/rsvp/delete';
-import { EventRsvpParentType } from '@/__generated__/API';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useJoinMeetup } from '../../../api/join';
+import { useStartMeetup } from '../../../api/start';
+import { meetupsStore } from '../../../store/meetups-store';
+import { isAttending, isHost } from '../../../utils/attendee-status';
+import { hasMeetupEnded, isMeetupLive } from '../../../utils/meetup-state';
 
 type CancelRsvpButtonProps = Pick<MeetupsCtaWithEntityProps, 'meetup'>;
 
@@ -231,9 +230,6 @@ export function MeetupCtaWithEntity({
   } else {
     return <CancelRsvpButton meetup={meetup} />;
   }
-
-  // Return null if neither condition is met
-  return null;
 }
 
 /**

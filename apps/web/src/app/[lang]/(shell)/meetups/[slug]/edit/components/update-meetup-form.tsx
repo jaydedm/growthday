@@ -2,15 +2,14 @@
 
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { useRouter } from 'next/navigation';
 import { useLingui } from '@lingui/react';
-import {
-  CreateEditMeetupRoomFormValues,
-  CreateEditMeetupForm
-} from '../../../components/create-edit-meetup-form';
-import { EntityItem } from '@/api/entities/types';
-import { useUpdateMeetup } from '../../../api/update';
+import { useRouter } from 'next/navigation';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { useUpdateMeetup } from '../../../api/update';
+import {
+  CreateEditMeetupForm,
+  CreateEditMeetupRoomFormValues
+} from '../../../components/create-edit-meetup-form';
 
 export type UpdateMeetupFormProps = {
   meetup: MeetupSelectedSet;

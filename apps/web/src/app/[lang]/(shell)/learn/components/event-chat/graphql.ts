@@ -9,13 +9,19 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
     ) {
       nextToken
       items {
-        content
+        id
         createdAt
+        content
         mediaPosition
+        metadata
+        pinnedState
+        type
         author {
           displayName
           profileImage {
-            s3Key
+            url
+            height
+            width
           }
         }
       }
@@ -27,12 +33,18 @@ export const onCreateMessageSubscription = /* GraphQL */ `
   subscription MySubscription($roomId: ID!) {
     onCreateMessage(filter: { roomId: { eq: $roomId } }) {
       id
-      content
       createdAt
+      content
+      mediaPosition
+      metadata
+      pinnedState
+      type
       author {
         displayName
         profileImage {
-          s3Key
+          url
+          height
+          width
         }
       }
     }

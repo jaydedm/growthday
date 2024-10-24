@@ -70,15 +70,16 @@ export async function getLatestFeed(
             authorId: comment?.author?.owner,
             displayName: comment.author.displayName,
             profileImage: {
+              cdnId: comment.author?.profileImage?.cdnId,
               height: comment.author?.profileImage?.height,
-              s3Key: comment.author?.profileImage?.s3Key,
+              url: comment.author?.profileImage?.url,
               width: comment.author?.profileImage?.width
             },
             entityInfo: {
-              slugId: entity?.slugId || comment.parentId,
+              entityId: entity?.id || comment.parentId,
               entityType: entity?.entityType || comment.parentType,
               images: entity?.images || [],
-              rootSlugId: entity?.rootSlugId || '',
+              rootEntityId: entity?.rootEntityId || '',
               description: entity?.description || '',
               liveState: entity?.liveState || null,
               startTime: entity?.startTime || null,
@@ -88,7 +89,7 @@ export async function getLatestFeed(
             content: comment?.content,
             parentId: comment?.parentId,
             parentType: comment?.parentType,
-            isPinned: comment?.isPinned,
+            pinnedState: comment?.pinnedState,
             createdAt: comment?.createdAt,
             likesCount: comment?.likesCount || 0,
             commentsCount: comment?.commentsCount || 0
@@ -162,14 +163,15 @@ query ListCommentByType ($nextToken: String = null, $limit: Int = 10) {
       content
       commentsCount
       likesCount
-      isPinned
+      pinnedState
       author {
         owner
         displayName
         profileImage {
           height
-          s3Key
+          url
           width
+          cdnId
         }
       }
     }
@@ -185,15 +187,15 @@ query ListCommentByType ($nextToken: String = null, $limit: Int = 10) {
  */
 async function fetchEntity(slugId: string): Promise<any> {
   try {
-    logger.debug(`Fetching entity with slugId: ${slugId}`);
+    logger.debug(`Fetching entity with id: ${slugId}`);
 
     const result = (await appsyncClient.graphql({
       query: getEntityQuery,
-      variables: { slugId }
+      variables: { id: slugId }
     })) as GraphQLResult<any>;
 
     if (!result.data?.getEntity) {
-      throw new Error(`Entity with slugId ${slugId} was not found`);
+      throw new Error(`Entity with id: ${slugId} was not found`);
     }
 
     return result.data.getEntity;
@@ -207,17 +209,17 @@ async function fetchEntity(slugId: string): Promise<any> {
 }
 
 const getEntityQuery = `
-query GetEntity($slugId: ID!) {
-  getEntity(slugId: $slugId) {
+query GetEntity($id: ID!) {
+  getEntity(id: $id) {
     images {
       height
       imageType
       url
       width
     }
-    slugId
+    id
     entityType
-    rootSlugId
+    rootEntityId
     description
     liveState
     startTime

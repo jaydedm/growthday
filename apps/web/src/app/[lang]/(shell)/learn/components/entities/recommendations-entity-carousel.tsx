@@ -70,7 +70,7 @@ export function RecommendationsEntityCarousel<T extends RecommendedItem>({
       <Carousel {...CarouselProps}>
         {items.map((item: T, index: number) => (
           <Component
-            key={item.slugId}
+            key={item.id}
             entity={item}
             trackingProps={{
               interactionSessionId,

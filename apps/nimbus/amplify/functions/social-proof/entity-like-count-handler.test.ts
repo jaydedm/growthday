@@ -1,5 +1,5 @@
-import { handler } from './entity-like-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
+import { handler } from './entity-like-count-handler';
 import {
   createSocialProofMutation,
   getSocialProofQuery,
@@ -80,7 +80,13 @@ describe('Social Proof Entity Like Count Handler', () => {
     // Verify that the creates a new social proof with 1 like count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', likesCount: 1 } }
+      variables: {
+        input: {
+          parentId: 'entity-id-1',
+          entityId: 'entity-id-1',
+          likesCount: 1
+        }
+      }
     });
 
     // Verify that the handler returns an empty batchItemFailures array
@@ -110,7 +116,7 @@ describe('Social Proof Entity Like Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              parentId: 'entity-id-2',
+              entityId: 'entity-id-2',
               commentsCount: 0,
               likesCount: 1,
               version: 1
@@ -173,7 +179,7 @@ describe('Social Proof Entity Like Count Handler', () => {
         return {
           data: {
             getSocialProof: {
-              entityId: 'entity-id-4',
+              parentId: 'entity-id-4',
               likesCount: 1,
               commentsCount: 0,
               version: 1

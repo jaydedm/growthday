@@ -1,5 +1,5 @@
-import { handler } from './challenge-join-count-handler';
 import type { Context, DynamoDBStreamEvent } from 'aws-lambda';
+import { handler } from './challenge-join-count-handler';
 import {
   createSocialProofMutation,
   getSocialProofQuery,
@@ -80,7 +80,13 @@ describe('Social Proof Join Count Handler', () => {
     // Verify that the creates a new social proof with 1 comment count
     expect(mockGraphql).toHaveBeenCalledWith({
       query: createSocialProofMutation,
-      variables: { input: { parentId: 'entity-id-1', joinCount: 1 } }
+      variables: {
+        input: {
+          parentId: 'entity-id-1',
+          entityId: 'entity-id-1',
+          joinCount: 1
+        }
+      }
     });
 
     // Verify that the handler returns an empty batchItemFailures array

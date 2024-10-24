@@ -133,7 +133,7 @@ describe('KeynoteHandler', () => {
     const transformedEntry: CreateEntityInput =
       handler.transform(sampleKeynote);
 
-    expect(transformedEntry.slugId).toBe('how-to-use-growth-day-w2');
+    expect(transformedEntry.id).toBe('how-to-use-growth-day-w2');
     expect(transformedEntry.title).toBe('How to use GrowthDay');
     expect(transformedEntry.description).toContain('Sample agenda content');
     expect(transformedEntry.startTime).toBe('2024-07-18T17:00:00.000Z');

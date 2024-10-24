@@ -1,17 +1,16 @@
-import { useGraphqlClient } from '@/libs/amplify/client';
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { DefaultError } from '@tanstack/query-core';
-import { useQuery, UseSuspenseQueryOptions } from '@tanstack/react-query';
+import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
-  getDashboardProgressQueryKey,
   getDashboardCardQueryKey,
   GetDashboardCardQueryKey,
+  getDashboardProgressQueryKey,
   GetDashboardProgressQueryKey
 } from './query-options';
 import {
-  DashboardProgress,
   DashboardCard,
-  dashboardCardSelectionSet
+  dashboardCardSelectionSet,
+  DashboardProgress
 } from './types';
 
 export function getDashboardCardQuery(

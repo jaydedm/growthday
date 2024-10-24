@@ -73,7 +73,7 @@ export function EntityGrid({
       <Grid container spacing={2}>
         {entities.map((entity) => (
           <Grid
-            key={entity?._source?.slugId}
+            key={entity?._source?.id}
             xs={12}
             sm={6}
             md={4}

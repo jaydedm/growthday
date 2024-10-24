@@ -1,3 +1,8 @@
+import { Asset } from '@/__generated__/API';
+import { ParentEntityItem } from '@/api/entities/types';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { challengesStore } from '@/stores/challenges-store';
+import { Trans } from '@lingui/macro';
 import {
   Button,
   Dialog,
@@ -6,11 +11,6 @@ import {
   Typography
 } from '@mui/material';
 import { EntityPlayback } from '../playback/entity-playback';
-import { EntityItem, ParentEntityItem } from '@/api/entities/types';
-import { Asset } from '@/__generated__/API';
-import { challengesStore } from '@/stores/challenges-store';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { Trans } from '@lingui/macro';
 
 type ChallengeWelcomeModalBaseProps = {
   asset: Asset;
@@ -51,12 +51,11 @@ export function ChallengeWelcomeModal({
 }: ChallengeWelcomeModalProps) {
   const asset = challenge.assets.at(0);
   const isOpen =
-    challengesStore.useTracked.challenge()[challenge.slugId]
-      ?.welcomeVideoVisible;
+    challengesStore.useTracked.challenge()[challenge.id]?.welcomeVideoVisible;
   const setIsOpen = challengesStore.set.setWelcomeVideoVisible;
 
   const onClose = useStableCallback(() => {
-    setIsOpen(challenge.slugId, false);
+    setIsOpen(challenge.id, false);
   });
 
   if (!asset) {

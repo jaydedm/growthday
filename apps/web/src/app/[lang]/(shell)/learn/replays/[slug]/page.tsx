@@ -1,8 +1,8 @@
 import { getEntity } from '@/api/entities/get-server';
 import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { generateEntityMetadata } from '@/utils/generate-entity-metadata';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
@@ -14,7 +14,7 @@ export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const replay = await getEntity({ slugId });
+  const replay = await getEntity({ id: slugId });
   if (replay) {
     return generateEntityMetadata(replay);
   }
@@ -23,7 +23,7 @@ export async function generateMetadata(
 
 export default async function ReplayPage(props: PageProps<{ slug: string }>) {
   const slugId = props.params.slug;
-  const replay = await getEntity({ slugId });
+  const replay = await getEntity({ id: slugId });
 
   if (!replay) {
     return notFound();

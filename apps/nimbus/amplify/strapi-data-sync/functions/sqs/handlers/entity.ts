@@ -32,8 +32,8 @@ export class EntityHandler extends SyncHandler {
   transformRawEntry(entry: any): any {
     super.transformRawEntry(entry);
 
-    const slugId = this.getSlugId(entry);
-    const assets = new AssetsBuilder(entry, slugId).transform().build();
+    const entityId = this.getSlugId(entry);
+    const assets = new AssetsBuilder(entry, entityId).transform().build();
 
     const transformedEntry = {
       ...entry,
@@ -54,7 +54,7 @@ export class EntityHandler extends SyncHandler {
     this.validateVisibility(entry.visibility);
 
     const transformedEntry: CreateEntityInput = {
-      slugId: this.getSlugId(entry),
+      id: this.getSlugId(entry),
       title: entry.title,
       description: toHTML(entry.description),
       entityType: entry.entityType,

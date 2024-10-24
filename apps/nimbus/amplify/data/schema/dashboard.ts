@@ -1,11 +1,6 @@
 import { a } from '@aws-amplify/backend';
 
 export const dashboardSchema = {
-  DashboardCardImage: a.customType({
-    width: a.integer(),
-    height: a.integer(),
-    s3Key: a.string().required()
-  }),
   DashboardCard: a
     .model({
       date: a.date().required(),
@@ -22,7 +17,7 @@ export const dashboardSchema = {
     .model({
       order: a.integer().required(),
       type: a.enum(['ENTITY', 'CHECKLIST', 'JOURNAL', 'LIFESCORE']),
-      image: a.ref('DashboardCardImage'),
+      image: a.ref('CdnImage'),
       date: a.date().required(),
       parent: a.belongsTo('DashboardCard', 'date'),
 

@@ -20,7 +20,7 @@ export class CourseChapterHandler extends SyncHandler {
   }
 
   getSlugId(entry: any) {
-    return uuidV5(entry.rootSlugId + entry.name, UUID_NAMESPACE);
+    return uuidV5(entry.rootEntityId + entry.name, UUID_NAMESPACE);
   }
 
   transformRawEntry(entry: any): any {
@@ -38,8 +38,8 @@ export class CourseChapterHandler extends SyncHandler {
   transform(entry: any): CreateEntityInput {
     super.transform(entry);
     return {
-      slugId: this.getSlugId(entry),
-      rootSlugId: entry.rootSlugId,
+      id: this.getSlugId(entry),
+      rootEntityId: entry.rootEntityId,
       title: entry.name,
       order: entry.order || 0,
       description: toHTML(entry.description),

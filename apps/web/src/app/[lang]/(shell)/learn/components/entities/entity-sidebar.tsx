@@ -1,15 +1,15 @@
 'use client';
 
+import { CommentParentType, EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
-import dynamic from 'next/dynamic';
 import { Trans } from '@lingui/macro';
+import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
-import TabContext from '@mui/lab/TabContext';
+import dynamic from 'next/dynamic';
 import { SyntheticEvent, useState } from 'react';
-import { CommentParentType, EntityType } from '@/__generated__/API';
 
 const EntityOutline = dynamic(
   () => import('../outline/entity-outline').then((mod) => mod.EntityOutline),
@@ -107,14 +107,14 @@ export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
       </TabPanel>
       <TabPanel sx={{ p: 2 }} value={EntityTabsEnum.Comments}>
         <EntityComments
-          threadId={entity.slugId}
+          threadId={entity.id}
           parentType={CommentParentType.ENTITY}
-          parentId={entity.slugId}
+          parentId={entity.id}
           enableImageUpload={entity.entityType === EntityType.CHALLENGE}
         >
           <CreateComment
             parentType={CommentParentType.ENTITY}
-            parentId={entity.slugId}
+            parentId={entity.id}
             showAvatar={false}
             // Enable images for challenge comments
             enableImageUpload={entity.entityType === EntityType.CHALLENGE}
