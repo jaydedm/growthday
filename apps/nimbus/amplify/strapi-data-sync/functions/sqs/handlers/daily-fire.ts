@@ -3,6 +3,7 @@ import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toShareContent } from '../custom-types/share-content';
+import { IDailyFires } from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
@@ -20,14 +21,14 @@ export class DailyFireHandler extends SyncHandler {
     });
   }
 
-  getSlugId(entry: any) {
+  getSlugId(entry: IDailyFires) {
     return uuidV5('DAILYFIRE' + entry.publish_at, UUID_NAMESPACE);
   }
 
-  transformRawEntry(entry: any): any {
+  transformRawEntry(entry: IDailyFires): any {
     super.transformRawEntry(entry);
     const entityId = this.getSlugId(entry);
-    let asset = entry?.audioContent;
+    let asset = entry?.audioContent as any;
     if (!asset) {
       const url = entry?.audioLink?.trim();
       if (url) {
@@ -52,13 +53,13 @@ export class DailyFireHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: any): CreateEntityInput {
+  transform(entry: IDailyFires): CreateEntityInput {
     super.transform(entry);
 
     return {
       id: this.getSlugId(entry),
       rootEntityId: null,
-      title: entry.title,
+      title: entry.title ?? '',
       order: entry.order || 0,
       description: toHTML(entry.subTitle),
       entityType: 'DAILYFIRE',

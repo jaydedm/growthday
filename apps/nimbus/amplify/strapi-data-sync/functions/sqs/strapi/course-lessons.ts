@@ -3,7 +3,6 @@ import {ICourseChapters} from './course-chapters';
 import {ICourses} from './courses';
 import {IFile} from './file';
 import {IImprovementRecommendations} from './improvement-recommendations';
-import {IKeywordGroup} from './keyword-group';
 import {IMedia} from './media';
 import {IRecommendedResources} from './recommended-resources';
 import {IWorksheets} from './worksheets';
@@ -36,7 +35,6 @@ export interface ICourseLessons {
   content_tags?: IContentTags[];
   recommended_resources?: IRecommendedResources[];
   worksheets: IWorksheets[];
-  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;

@@ -12,10 +12,14 @@ export class SyncHandler {
   appSyncModel: AppSyncModel;
   relationships: Relationships;
   primaryKey: string;
+  primaryKeyType: string = 'ID';
 
   constructor(appSyncModel: AppSyncModel, relationships: Relationships = {}) {
     this.appSyncModel = appSyncModel;
     this.primaryKey = appSyncModel.primaryKey;
+    if (appSyncModel.primaryKeyType) {
+      this.primaryKeyType = appSyncModel.primaryKeyType;
+    }
     this.modelName = appSyncModel.name;
     this.relationships = relationships;
   }
@@ -619,12 +623,12 @@ export class SyncHandler {
   get queryReturnFields() {
     return generateGraphQLQuery([
       this.primaryKey,
-      ...this.appSyncModel.selectionSet
+      ...(this.appSyncModel.selectionSet ?? [])
     ]);
   }
 
   get queryForGet() {
-    return `query get${this.modelName}($${this.primaryKey}: ID!) {
+    return `query get${this.modelName}($${this.primaryKey}: ${this.primaryKeyType}!) {
       get${this.modelName}(${this.primaryKey}: $${this.primaryKey}) {
         ${this.queryReturnFields}
       }

@@ -2,6 +2,7 @@ import { SyncHandler } from '../sync-handler';
 import { ChallengeHandler } from './challenge';
 import { CourseHandler } from './course';
 import { DailyFireHandler } from './daily-fire';
+import { DashboardCardHandler } from './dashboard-card';
 import { EntityHandler } from './entity';
 import { FeaturedVideoHandler } from './featured-video';
 import { ImprovementRecommendationHandler } from './improvement-recommendation';
@@ -21,5 +22,6 @@ export const handlers: Record<string, SyncHandler> = {
   keynote: new KeynoteHandler(),
   'improvement-recommendation': new ImprovementRecommendationHandler(),
   product: new ProductHandler(),
-  offering: new OfferingHandler()
+  offering: new OfferingHandler(),
+  dashboard: new DashboardCardHandler()
 };

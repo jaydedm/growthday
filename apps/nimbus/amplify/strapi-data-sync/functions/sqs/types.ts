@@ -59,7 +59,8 @@ export type Relationships = {
 export type AppSyncModel = {
   name: keyof Schema;
   primaryKey: string;
-  selectionSet: string[];
+  primaryKeyType?: string;
+  selectionSet?: string[];
 };
 
 // Schema Types
@@ -88,3 +89,8 @@ export type CreateProductInput = Schema['Product']['createType'];
 export type CreateOfferingInput = Schema['Offering']['createType'];
 export type CreateOfferingProductInput =
   Schema['OfferingProduct']['createType'];
+
+export type CreateDashboardCardInput = Schema['DashboardCard']['createType'];
+
+export type CreateDashboardItemCardInput =
+  Schema['DashboardCardItem']['createType'];

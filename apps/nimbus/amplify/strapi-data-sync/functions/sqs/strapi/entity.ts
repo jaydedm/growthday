@@ -1,6 +1,5 @@
 import {ICommonShare} from './common-share';
 import {IEntityImage} from './entity-image';
-import {IKeywordGroup} from './keyword-group';
 import {IMedia} from './media';
 
 /**
@@ -18,7 +17,6 @@ export interface IEntity {
   shareContent?: ICommonShare;
   images: IEntityImage[];
   media?: IMedia;
-  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;

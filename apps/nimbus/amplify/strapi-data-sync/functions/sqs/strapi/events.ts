@@ -1,7 +1,6 @@
 import {IAuthors} from './authors';
 import {ICourses} from './courses';
 import {IFile} from './file';
-import {IKeywordGroup} from './keyword-group';
 import {IMedia} from './media';
 import {ISignup} from './signup';
 
@@ -37,7 +36,6 @@ export interface IEvents {
   unlisted?: boolean;
   retiredCourse?: ICourses;
   media?: IMedia;
-  keywordGroups?: IKeywordGroup[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
