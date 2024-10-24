@@ -1,36 +1,36 @@
-# AWS_ACCOUNT_ID below is set via a variable in each
-# environment configured in the repo
-name: Web Release Pipeline
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'apps/web/**'
-      - '.github/workflows/web-release.yaml'
-      - '.github/workflows/amplify-gen2-deploy.yaml'
-jobs:
-  web-deploy-dev:
-    name: Deploy Web Dev
-    concurrency:
-        group: dev-web-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/web
-      environment: dev
-      amplify-app-name: 'nimbus'
-      webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
-  web-deploy-prod:
-    name: Prod Nimbus Deploy
-    needs: [web-deploy-dev]
-    concurrency:
-        group: prod-web-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/amplify-gen2-deploy.yaml
-    with:
-      project-path: apps/web
-      environment: prod
-      amplify-app-name: 'nimbus'
-      webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
-# trigger build
+# # AWS_ACCOUNT_ID below is set via a variable in each
+# # environment configured in the repo
+# name: Web Release Pipeline
+# on:
+#   push:
+#     branches:
+#       - main
+#     paths:
+#       - 'apps/web/**'
+#       - '.github/workflows/web-release.yaml'
+#       - '.github/workflows/amplify-gen2-deploy.yaml'
+# jobs:
+#   web-deploy-dev:
+#     name: Deploy Web Dev
+#     concurrency:
+#         group: dev-web-deploy
+#         cancel-in-progress: false
+#     uses: ./.github/workflows/amplify-gen2-deploy.yaml
+#     with:
+#       project-path: apps/web
+#       environment: dev
+#       amplify-app-name: 'nimbus'
+#       webhook-url: ${{vars.WEB_DEV_WEBHOOK_URL}}
+#   web-deploy-prod:
+#     name: Prod Nimbus Deploy
+#     needs: [web-deploy-dev]
+#     concurrency:
+#         group: prod-web-deploy
+#         cancel-in-progress: false
+#     uses: ./.github/workflows/amplify-gen2-deploy.yaml
+#     with:
+#       project-path: apps/web
+#       environment: prod
+#       amplify-app-name: 'nimbus'
+#       webhook-url: ${{vars.WEB_PROD_WEBHOOK_URL}}
+# # trigger build
