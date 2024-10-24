@@ -11,6 +11,7 @@ export type Author = {
     url?: string;
     height?: number;
     width?: number;
+    cdnId?: string
   };
 };
 

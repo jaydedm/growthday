@@ -22,6 +22,7 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
             url
             height
             width
+            cdnId
           }
         }
       }
@@ -45,6 +46,7 @@ export const onCreateMessageSubscription = /* GraphQL */ `
           url
           height
           width
+          cdnId
         }
       }
     }

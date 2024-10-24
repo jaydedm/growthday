@@ -42,7 +42,8 @@ export const createMessage = /* GraphQL */ `
         publicProfileId
         profileImage {
           height
-          s3Key
+          url
+          cdnId
           width
         }
       }

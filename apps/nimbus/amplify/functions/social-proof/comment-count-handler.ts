@@ -213,7 +213,8 @@ export const updateCommentMutation = /* GraphQL */ `
         displayName
         profileImage {
           height
-          s3Key
+          url
+          cdnId
           width
         }
       }

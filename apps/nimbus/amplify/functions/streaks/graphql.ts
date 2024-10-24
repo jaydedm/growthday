@@ -157,7 +157,8 @@ export const updateUserProfileMutation = /* GraphQL */ `
       totalCoinsCount
       profileImage {
         height
-        s3Key
+        url
+        cdnId
         width
       }
       cover {
