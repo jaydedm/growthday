@@ -47,6 +47,8 @@ Resources:
                   - sqs:*
                   - ssm:GetParameter*
                   - ssm:PutParameter
+                  - logs:*
+                  - dynamodb:*
                 Resource: '*'
   AmplifyPipelinePullRole:
     Type: AWS::IAM::Role
