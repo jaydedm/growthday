@@ -1,22 +1,21 @@
-import { EntityItem } from '@/api/entities/types';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { getEventRsvpQueryKey } from './query-options';
-import { v4 } from 'uuid';
-import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
+import { CreateEventRsvpInput, EventRsvpParentType } from '@/__generated__/API';
 import {
   getSocialProofQueryKey,
   SocialProofQueryResponse
 } from '@/api/social-proof/query-options';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import {
   getMeetupQueryKey,
   MeetupSelectedSet
 } from '@/app/[lang]/(shell)/meetups/api/get/query-options';
-import { produce } from 'immer';
-import dayjs from 'dayjs';
-import { CreateEventRsvpInput, EventRsvpParentType } from '@/__generated__/API';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
+import { authStore } from '@/stores/auth-store';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import { produce } from 'immer';
+import { v4 } from 'uuid';
+import { getEventRsvpQueryKey } from './query-options';
 
 type EventRsvp = Schema['EventRsvp']['type'];
 
@@ -43,16 +42,20 @@ export function useCreateRsvp() {
         return null;
       }
 
+      const socialProofId =
+        parentType === EventRsvpParentType.EVENT ? parentId : undefined;
+      const meetupId =
+        parentType === EventRsvpParentType.MEETUP ? parentId : undefined;
+
       const response = await graphqlClient.models.EventRsvp.create({
         parentId,
-        socialProofId:
-          parentType !== EventRsvpParentType.MEETUP ? parentId : '',
+        socialProofId,
         parentType,
         owner,
         userProfileId: owner,
         eventStartTime,
         createdAt: dayjs.tz().toISOString(),
-        meetupId: parentType === EventRsvpParentType.MEETUP ? parentId : null
+        meetupId
       });
 
       if (response.errors?.length) {
