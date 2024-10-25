@@ -16,11 +16,11 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 
 
 @Composable
-fun RecentlyPlayedShelf(recentlyPlayed: List<RecentlyPlayed>) {
+fun RecentlyPlayedShelf(recentlyPlayed: List<RecentlyPlayed>, modifier: Modifier = Modifier) {
     val playerModel = rememberPlayerViewModel()
     val context = LocalContext.current
     LazyRow(
-        Modifier
+        modifier = modifier
             .height(180.dp)
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(15.dp)

@@ -12,6 +12,7 @@ import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.extensions.getOwner
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
 import com.growthday.models.state.ParticipantsState

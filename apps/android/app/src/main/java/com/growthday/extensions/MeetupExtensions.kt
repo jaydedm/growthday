@@ -1,4 +1,4 @@
-package com.growthday.models
+package com.growthday.extensions
 
 import android.content.Context
 import com.amplifyframework.core.model.LoadedModelList

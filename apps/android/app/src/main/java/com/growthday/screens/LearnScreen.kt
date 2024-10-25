@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -56,6 +57,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
+import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
@@ -70,10 +72,15 @@ val LocalLearnModel =
 
 @Preview
 @Composable
-fun LearnScreen() {
+fun LearnScreen(
+    entityId: String? = null,
+    childEntityId: String? = null
+) {
+    val context = LocalContext.current
     val learnModel: LearnScreenModel = viewModel()
     val recentlyPlayedModel = LocalRecentlyPlayedModel.current
     val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
+    val playerModel = rememberPlayerViewModel()
     val courses by learnModel.courses.observeAsState()
     val replays by learnModel.replays.observeAsState()
     val challenges by learnModel.challenges.observeAsState()
@@ -81,6 +88,24 @@ fun LearnScreen() {
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val challengesFetchStatus by learnModel.challengesFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val authNavController = LocalAuthNavController.current
+
+    // Handle deeplinks to playable entities
+    LaunchedEffect(entityId, childEntityId) {
+        val entity = if (!childEntityId.isNullOrBlank()) {
+            getEntity(childEntityId)
+        } else if (!entityId.isNullOrBlank()) {
+            getEntity(entityId)
+        } else
+            null
+        entity?.apply {
+            act(
+                ActionContext(
+                    appContext = context,
+                    playerModel = playerModel
+                )
+            )
+        }
+    }
 
     CompositionLocalProvider(
         LocalLearnModel provides learnModel,

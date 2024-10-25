@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
-import com.growthday.models.hasStartsInMessage
+import com.growthday.extensions.hasStartsInMessage
 import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.styles.TextVariant

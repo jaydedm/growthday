@@ -32,11 +32,11 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
+import com.growthday.extensions.getDateColor
+import com.growthday.extensions.getDisplayName
+import com.growthday.extensions.getOwner
+import com.growthday.extensions.getProfileImage
 import com.growthday.models.MeetupDetails
-import com.growthday.models.getDateColor
-import com.growthday.models.getDisplayName
-import com.growthday.models.getOwner
-import com.growthday.models.getProfileImage
 import com.growthday.styles.Error400
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography

@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,25 +55,35 @@ import com.growthday.styles.Success
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.ExpandableCard
-import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.journal.CreateJournal
+import com.growthday.views.lifescores.LifescoreChart
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.round
 
 @Composable
-fun LifescoreHistoryScreen() {
+fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
 
     val viewModel = LocalLifescoreViewModel.current
-    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    var lifescoreType = viewModel.lifescoreType.collectAsState()
     val dailyLifescores by viewModel.dailyLifescores.collectAsState()
     val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
-    val lifescores = if (lifescoreType == LifescoreType.DAILY) {
+    val lifescores = if (lifescoreType.value == LifescoreType.DAILY) {
         dailyLifescores.map { Lifescore.Daily(it) }
     } else {
         wholeLifeLifescores.map { Lifescore.WholeLife(it) }
+    }
+
+    LaunchedEffect(frequencyFromDeeplink) {
+        viewModel.setLifescoreType(
+            if (frequencyFromDeeplink == "daily") {
+                LifescoreType.DAILY
+            } else {
+                LifescoreType.WHOLE_LIFE
+            }
+        )
     }
 
     Box(
@@ -85,7 +96,7 @@ fun LifescoreHistoryScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             LifescoreTabs(
-                selectedTab = lifescoreType,
+                selectedTab = lifescoreType.value,
                 onClick = { lifescoreType ->
                     viewModel.setLifescoreType(lifescoreType)
                     viewModel.setLifescoreMetricFilter(AssessmentPrompt.ALL)
@@ -430,9 +441,11 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
         is Lifescore.Daily -> {
             previousLifescore.dailyLifescore.getScorePercentages()
         }
+
         is Lifescore.WholeLife -> {
             previousLifescore.wholeLifeLifescore.getScorePercentages()
         }
+
         else -> {
             emptyMap()
         }
@@ -467,6 +480,7 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
                 listOf(metricLabel, metricScorePercentage, percentDifference)
             }
         }
+
         is Lifescore.WholeLife -> {
             val percentages = lifescore.wholeLifeLifescore.getScorePercentages()
 

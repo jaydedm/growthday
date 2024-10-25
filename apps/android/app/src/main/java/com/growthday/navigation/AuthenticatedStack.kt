@@ -77,6 +77,7 @@ import com.growthday.screens.MeetupDetailsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.PublicProfileScreen
+import com.growthday.screens.ReferralScreen
 import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllChallenges
 import com.growthday.screens.ViewAllScreen
@@ -204,15 +205,70 @@ fun AuthenticatedStack() {
                 navController = navController,
                 startDestination = Screen.Dashboard.route
             ) {
-                composable(Screen.Dashboard.route) { DashboardScreen() }
-                composable(Screen.Learn.route) { LearnScreen() }
-                composable(Screen.Journal.route) { JournalScreen() }
-                composable(Screen.Community.route) { CommunityScreen() }
                 composable(Screen.You.route) { YouStack() }
-                composable(Screen.LifeScores.route) { LifescoreStack() }
+                composable(
+                    route = Screen.Dashboard.route,
+                    deepLinks = Screen.Dashboard.deepLinks,
+                    arguments = Screen.Dashboard.navArgs
+                ) { backStackEntry ->
+                    var startDailyFire = false
+                    var startFeaturedVideo = false
+                    backStackEntry.arguments?.let {
+                        it.getString("autoplay")?.let { test ->
+                            if (test == "dailyfire") {
+                                startDailyFire = true
+                            } else if (test == "featured") {
+                                startFeaturedVideo = true
+                            }
+                        }
+                    }
+                    DashboardScreen(
+                        startDailyFire = startDailyFire,
+                        startFeaturedVideo = startFeaturedVideo
+                    )
+                }
+                composable(
+                    route = Screen.Learn.route,
+                    deepLinks = Screen.Learn.deepLinks,
+                    arguments = Screen.Learn.navArgs
+                ) { backStackEntry ->
+                    var entityId: String? = null
+                    var childEntityId: String? = null
+                    backStackEntry.arguments?.let {
+                        it.getString("entityId")?.let { id -> entityId = id }
+                        it.getString("childEntityId")?.let { id -> childEntityId = id }
+                    }
+                    LearnScreen(
+                        entityId = entityId,
+                        childEntityId = childEntityId
+                    )
+                }
+                composable(
+                    route = Screen.Journal.route,
+                    deepLinks = Screen.Journal.deepLinks
+                ) { JournalScreen() }
+                composable(
+                    route = Screen.Community.route,
+                    deepLinks = Screen.Community.deepLinks
+                ) {
+                    CommunityScreen()
+                }
+                composable(
+                    route = Screen.LifeScores.route,
+                    deepLinks = Screen.LifeScores.deepLinks,
+                    arguments = Screen.LifeScores.navArgs
+                ) { backStackEntry ->
+                    val assessments = backStackEntry.arguments?.getString("assessments")
+                    val history = backStackEntry.arguments?.getString("history")
+                    val frequency = backStackEntry.arguments?.getString("frequency")
+                    LifescoreStack(assessments, history, frequency)
+                }
                 composable(Screen.Notifications.route) { NotificationsScreen() }
                 composable(Screen.ForgotPassword.route) { ForgotPasswordScreen() }
-                composable(Screen.MyProfile.route) { MyProfileScreen() }
+                composable(
+                    route = Screen.MyProfile.route,
+                    deepLinks = Screen.MyProfile.deepLinks
+                ) { MyProfileScreen() }
                 composable(
                     route = "${Screen.PublicProfile.route}/{owner}",
                     arguments = listOf(navArgument("owner") { type = NavType.StringType })
@@ -225,7 +281,8 @@ fun AuthenticatedStack() {
                 }
                 composable(
                     route = "${Screen.Challenge.route}/{challengeId}",
-                    arguments = listOf(navArgument("challengeId") { type = NavType.StringType })
+                    deepLinks = Screen.Challenge.deepLinks,
+                    arguments = Screen.Challenge.navArgs
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("challengeId")?.let { challengeId ->
@@ -243,29 +300,51 @@ fun AuthenticatedStack() {
                         }
                     }
                 }
+                composable(
+                    route = Screen.ReferralProgram.route,
+                    deepLinks = Screen.ReferralProgram.deepLinks
+                ) {
+                    ReferralScreen()
+                }
                 dialog(
                     route = "${Screen.ViewAll.route}/{entityType}",
                     dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
-                    arguments = listOf(navArgument("entityType") { type = NavType.StringType })
+                    deepLinks = Screen.ViewAll.deepLinks,
+                    arguments = Screen.ViewAll.navArgs
                 ) { backStackEntry ->
+                    fun determineEntityType(typeString: String): EntityType? {
+                        return when (typeString) {
+                            "courses" -> EntityType.COURSE
+                            "replays" -> EntityType.REPLAY
+                            else -> null
+                        }
+                    }
                     backStackEntry.arguments?.let {
                         it.getString("entityType")?.let { typeString ->
-                            ViewAllScreen(EntityType.valueOf(typeString))
+                            determineEntityType(typeString)?.let { entityType ->
+                                ViewAllScreen(entityType)
+                            }
                         }
                     }
                 }
-                composable(Screen.ViewAllChallenges.route) { ViewAllChallenges() }
+                composable(
+                    route = Screen.ViewAllChallenges.route,
+                    deepLinks = Screen.ViewAllChallenges.deepLinks
+                ) {
+                    ViewAllChallenges()
+                }
                 dialog(
                     route = Screen.Search.route,
                     dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
                 ) { SearchScreen() }
                 dialog(
                     route = Screen.BrendonAIWebView.route,
+                    deepLinks = Screen.BrendonAIWebView.deepLinks,
                     dialogProperties = DialogProperties(
                         usePlatformDefaultWidth = false,
                         decorFitsSystemWindows = false
                     )
-                ) {
+                ) { backStackEntry ->
                     BrendonAIWebView()
                 }
                 composable(

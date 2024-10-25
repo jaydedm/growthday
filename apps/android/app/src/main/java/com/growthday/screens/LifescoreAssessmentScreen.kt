@@ -68,8 +68,9 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun LifescoreAssessmentScreen() {
-
+fun LifescoreAssessmentScreen(
+    frequencyFromDeeplink: String? = null
+) {
     val coroutineScope = rememberCoroutineScope()
     val viewModel = LocalLifescoreViewModel.current
     val navController = LocalLifescoreNavController.current
@@ -79,7 +80,7 @@ fun LifescoreAssessmentScreen() {
     val questions by viewModel.currentPrompts.collectAsState()
     val currentQuestionIndex by viewModel.currentAssessmentQuestionIndex.collectAsState()
     val currentScores by viewModel.assessmentScores.collectAsState()
-    val lifescoreType by viewModel.lifescoreType.collectAsState()
+    var lifescoreType = viewModel.lifescoreType.collectAsState()
     val assessmentScores by viewModel.assessmentScores.collectAsState()
 
     val currentQuestion = remember(questions, currentQuestionIndex) {
@@ -129,6 +130,16 @@ fun LifescoreAssessmentScreen() {
         }
     }
 
+    LaunchedEffect(frequencyFromDeeplink) {
+        viewModel.setLifescoreType(
+            if (frequencyFromDeeplink == "daily") {
+                LifescoreType.DAILY
+            } else {
+                LifescoreType.WHOLE_LIFE
+            }
+        )
+    }
+
     DisposableEffect(Unit) {
         onDispose {
             viewModel.resetAssessmentState()
@@ -161,7 +172,7 @@ fun LifescoreAssessmentScreen() {
             StepTracker(
                 currentQuestionIndex = currentQuestionIndex,
                 assessmentScores = assessmentScores,
-                lifescoreType = lifescoreType,
+                lifescoreType = lifescoreType.value,
                 modifier = Modifier
                     .padding(vertical = 16.dp)
                     .weight(0.2f)
@@ -195,7 +206,7 @@ fun LifescoreAssessmentScreen() {
 
                 if (!lifescoreCreating) {
                     ButtonGroup(
-                        lifescoreType = lifescoreType,
+                        lifescoreType = lifescoreType.value,
                         currentScore = currentScore,
                         enabled = !lifescoreCreating,
                         onClick = { score ->
@@ -204,7 +215,7 @@ fun LifescoreAssessmentScreen() {
                                 currentScore = currentScore,
                                 viewModel = viewModel,
                                 currentQuestion = currentQuestion,
-                                lifescoreType = lifescoreType,
+                                lifescoreType = lifescoreType.value,
                                 navController = navController,
                                 coroutineScope = coroutineScope,
                                 state = state

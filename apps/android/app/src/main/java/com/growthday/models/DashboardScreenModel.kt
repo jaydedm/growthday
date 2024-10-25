@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.growthday.domain.usecase.GetDailyFireUseCase
 import com.growthday.domain.usecase.GetFeaturedVideoUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.domain.usecase.IdentifyBrazeUserUseCase
 import com.growthday.models.state.DailyFireState
 import com.growthday.models.state.DashboardState
 import com.growthday.models.state.FeaturedVideoState
@@ -24,6 +25,7 @@ class DashboardScreenModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val getDailyFireUseCase: GetDailyFireUseCase,
     private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
+    private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
 ) : ViewModel() {
 
     private val profileState = MutableStateFlow<ProfileState>(ProfileState.Initial.Loading)
@@ -63,7 +65,11 @@ class DashboardScreenModel @Inject constructor(
         getUserProfileUseCase.invoke().collect { response ->
             profileState.value = when (response) {
                 is Response.Loading -> ProfileState.Initial.Loading
-                is Response.Success -> ProfileState.Data(profile = response.data)
+                is Response.Success -> {
+                    identifyBrazeUserUseCase.invoke(response.data.owner) // TODO: Should be done in auth model
+                    ProfileState.Data(profile = response.data)
+                }
+
                 is Response.Error -> ProfileState.Initial.Error
             }
         }

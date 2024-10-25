@@ -21,7 +21,7 @@ android {
 
   defaultConfig {
     applicationId = "com.growthday"
-    minSdk = 26
+    minSdk = 29
     targetSdk = 34
     versionCode = 5
     versionName = "3.0.0"
@@ -153,6 +153,11 @@ dependencies {
   implementation("co.daily:client:0.24.0")
   implementation("com.google.accompanist:accompanist-permissions:0.36.0")
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
+
+  // Braze deps
+  implementation("com.braze:android-sdk-ui:32.1.0")
+  implementation("com.braze:android-sdk-jetpack-compose:32.1.0")
+  implementation("com.braze:android-sdk-location:32.1.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")

@@ -20,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -27,28 +28,29 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.growthday.R
+import com.growthday.models.LifescoreTimeRange
+import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.screens.LifeScoreScreen
 import com.growthday.screens.LifescoreAssessmentScreen
+import com.growthday.screens.LifescoreHistoryScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
 import com.growthday.utils.Identifiers
 import com.growthday.utils.ShareUrls
 import com.growthday.views.ShareButton
-import com.growthday.models.LifescoreTimeRange
-import com.growthday.models.LifescoreType
-import com.growthday.screens.LifescoreHistoryScreen
 import com.growthday.views.player.MediaPlayerUIState
 
 val LocalLifescoreNavController =
@@ -57,7 +59,11 @@ val LocalLifescoreViewModel =
     compositionLocalOf<LifescoresViewModel> { error("No LifescoreViewModel provided") }
 
 @Composable
-fun LifescoreStack() {
+fun LifescoreStack(
+    assessments: String? = null,
+    history: String? = null,
+    frequency: String? = null
+) {
     val navController = rememberNavController()
     val authNavController = LocalAuthNavController.current
     val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
@@ -75,7 +81,7 @@ fun LifescoreStack() {
         {
             val currentRoute = navBackStackEntry?.destination?.route
 
-            if (currentRoute != "lifescores_landing") {
+            if (currentRoute != "lifescores_landing" && assessments.isNullOrEmpty()) {
                 navController.popBackStack()
             } else {
                 authNavController.popBackStack()
@@ -127,11 +133,38 @@ fun LifescoreStack() {
                 composable("lifescores_landing") {
                     LifeScoreScreen()
                 }
-                composable("lifescores_assessment") {
-                    LifescoreAssessmentScreen()
+                composable(
+                    route = "lifescores_assessment{frequency}",
+                    arguments = listOf(
+                        navArgument("frequency") {
+                            type = NavType.StringType
+                            nullable = true
+                        }
+                    )
+                ) { backStackEntry ->
+                    val frequency = backStackEntry.arguments?.getString("frequency")
+                    LifescoreAssessmentScreen(frequency)
                 }
-                composable("lifescores_history") {
-                    LifescoreHistoryScreen()
+                composable(
+                    route = "lifescores_history/{frequency}",
+                    arguments = listOf(
+                        navArgument("frequency") {
+                            type = NavType.StringType
+                            nullable = true
+                        }
+                    )
+                ) { backStackEntry ->
+                    val frequency = backStackEntry.arguments?.getString("frequency")
+                    LifescoreHistoryScreen(frequency)
+                }
+            }
+            LaunchedEffect(assessments) {
+                assessments?.let {
+                    handleDeepLink(
+                        navController = navController,
+                        toHistory = !history.isNullOrEmpty(),
+                        frequency = frequency
+                    )
                 }
             }
         }
@@ -146,7 +179,7 @@ fun LifescoreTimeRangeFilter() {
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val expanded = remember { mutableStateOf(false) }
 
-    val onMenuItemClick = fun (timeRange: LifescoreTimeRange) {
+    val onMenuItemClick = fun(timeRange: LifescoreTimeRange) {
         viewModel.setTimeRangeFilter(timeRange)
         expanded.value = false
 
@@ -162,7 +195,10 @@ fun LifescoreTimeRangeFilter() {
     Box {
         Row(
             modifier = Modifier
-                .border(BorderStroke(1.dp, color = MaterialTheme.colorScheme.surface), RoundedCornerShape(10.dp))
+                .border(
+                    BorderStroke(1.dp, color = MaterialTheme.colorScheme.surface),
+                    RoundedCornerShape(10.dp)
+                )
                 .padding(6.dp)
                 .clickable {
                     expanded.value = true
@@ -188,5 +224,17 @@ fun LifescoreTimeRangeFilter() {
                 )
             }
         }
+    }
+}
+
+private fun handleDeepLink(
+    navController: NavHostController,
+    toHistory: Boolean,
+    frequency: String?
+) {
+    if (toHistory) {
+        navController.navigate("lifescores_history/$frequency")
+    } else {
+        navController.navigate("lifescores_assessment$frequency")
     }
 }

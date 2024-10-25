@@ -2,6 +2,8 @@ package com.growthday
 
 import android.app.Application
 import android.util.Log
+import com.braze.BrazeActivityLifecycleCallbackListener
+import com.growthday.services.BrazeService
 import com.growthday.services.DataDogService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
@@ -29,6 +31,8 @@ class MainApplication : Application() {
             RevenueCatService.configure(application = this@MainApplication)
             AnalyticsService.configure(application = this@MainApplication)
             DataDogService.configure(application = this@MainApplication)
+            BrazeService.configure(application = this@MainApplication)
+            registerActivityLifecycleCallbacks(BrazeActivityLifecycleCallbackListener())
         }
     }
 }

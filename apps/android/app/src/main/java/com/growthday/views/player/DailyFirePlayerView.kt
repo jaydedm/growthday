@@ -67,7 +67,7 @@ import kotlinx.coroutines.launch
 val LocalDailyFire = compositionLocalOf<Entity?> { error("No Daily Fire provided") }
 
 @Composable
-fun DailyFirePlayer(dailyFire: Entity) {
+fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
     val playerModel = rememberPlayerViewModel()
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
@@ -132,7 +132,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                         .height(30.dp)
                 ) {
-                    PlayPauseButton(mediaItemType, isPlaying)
+                    PlayPauseButton(mediaItemType, isPlaying, autoplay)
                     DurationIndicator(mediaItemType, mediaItemDuration)
                 }
 
@@ -298,7 +298,11 @@ private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
 }
 
 @Composable
-private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
+private fun PlayPauseButton(
+    mediaItemType: EntityType?,
+    isPlaying: Boolean,
+    autoplay: Boolean = false
+) {
     val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
     val scope = rememberCoroutineScope()
@@ -315,6 +319,12 @@ private fun PlayPauseButton(mediaItemType: EntityType?, isPlaying: Boolean) {
             return
         } else {
             playerModel.togglePlayPause()
+        }
+    }
+
+    LaunchedEffect(autoplay) {
+        if (autoplay) {
+            handlePlayPause()
         }
     }
 
@@ -388,9 +398,11 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = {  scope.launch {
-            expand()
-        } }) {
+        IconButton(onClick = {
+            scope.launch {
+                expand()
+            }
+        }) {
             Icon(
                 painterResource(id = R.drawable.comment),
                 contentDescription = "Comment on Daily Fire Icon",

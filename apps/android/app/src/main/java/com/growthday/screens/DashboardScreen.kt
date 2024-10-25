@@ -86,6 +86,7 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
+import com.growthday.views.dashboard.RecommendedShelf
 import com.growthday.views.learn.RecentlyPlayedShelf
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
@@ -95,7 +96,9 @@ import java.time.LocalTime
 
 @Composable
 fun DashboardScreen(
-    viewModel: DashboardScreenModel = hiltViewModel()
+    viewModel: DashboardScreenModel = hiltViewModel(),
+    startDailyFire: Boolean = false,
+    startFeaturedVideo: Boolean = false
 ) {
     val recentlyPlayedModel = LocalRecentlyPlayedModel.current
     val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
@@ -123,7 +126,6 @@ fun DashboardScreen(
                 topBar = { TopBar(topBarAlpha) },
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp)
             ) { innerPadding ->
                 Column(
                     verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -134,7 +136,9 @@ fun DashboardScreen(
                 ) {
                     Spacer(modifier = Modifier.padding(top = 2.dp))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.Start,
                     ) {
                         DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
@@ -146,40 +150,49 @@ fun DashboardScreen(
 
                     currentShelf.value.View()
 
-                    when (dailyFireState) {
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {when (dailyFireState) {
                         is DailyFireState.Data -> {
-                            DailyFirePlayer(dailyFire = dailyFireState.dailyFire)
-                        }
-
-                        is DailyFireState.Loading -> {
-                            SkeletonView(
-                                color = Color.Gray.copy(alpha = 0.4f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(200.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                            DailyFirePlayer(
+                                dailyFire = dailyFireState.dailyFire,
+                                autoplay = startDailyFire
                             )
                         }
 
-                        else -> {}
+                            is DailyFireState.Loading -> {
+                                SkeletonView(
+                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(200.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            }
+
+                            else -> {}
+                        }
                     }
 
-                    when (featuredVideoState) {
-                        is FeaturedVideoState.Data -> {
-                            FeaturedVideoCard(featuredVideoState.featuredVideo)
-                        }
 
-                        is FeaturedVideoState.Loading -> {
-                            SkeletonView(
-                                color = Color.Gray.copy(alpha = 0.4f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(115.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {                    when (featuredVideoState) {
+                        is FeaturedVideoState.Data -> {
+                            FeaturedVideoCard(
+                                featuredVideo = featuredVideoState.featuredVideo,
+                                autoplay = startFeaturedVideo
                             )
                         }
 
-                        else -> {}
+                            is FeaturedVideoState.Loading -> {
+                                SkeletonView(
+                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(115.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            }
+
+                            else -> {}
+                        }
                     }
                 }
             }
@@ -231,6 +244,7 @@ private fun TopBar(alpha: Float) {
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxWidth()
+            .padding(top = 20.dp)
             .background(
                 MaterialTheme.colorScheme.background.copy(
                     alpha = alpha
@@ -267,7 +281,7 @@ private fun TopBar(alpha: Float) {
 }
 
 @Composable
-fun FeaturedVideoCard(featuredVideo: Entity) {
+fun FeaturedVideoCard(featuredVideo: Entity, autoplay: Boolean = false) {
     val density = LocalDensity.current
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
@@ -303,6 +317,16 @@ fun FeaturedVideoCard(featuredVideo: Entity) {
                     name = featuredVideo.title
                 )
             )
+        }
+
+        LaunchedEffect(autoplay) {
+            if (autoplay) {
+                featuredVideo.act(
+                    ActionContext(
+                        playerModel = playerModel, appContext = context
+                    )
+                )
+            }
         }
 
         Card(
@@ -417,11 +441,14 @@ private enum class DashboardShelf {
     @Composable
     fun View() {
         when (this) {
-            RECOMMENDED_VIDEOS -> {}
+            RECOMMENDED_VIDEOS -> {
+                RecommendedShelf()
+            }
+
             CONTINUE_WATCHING -> {
                 val recentlyPlayedModel = LocalRecentlyPlayedModel.current
                 val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
-                RecentlyPlayedShelf(recentlyPlayed)
+                RecentlyPlayedShelf(recentlyPlayed, modifier = Modifier.padding(start = 16.dp))
             }
         }
     }

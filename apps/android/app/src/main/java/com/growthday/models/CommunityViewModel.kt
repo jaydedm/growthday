@@ -8,6 +8,8 @@ import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
+import com.growthday.extensions.getOwner
+import com.growthday.extensions.hasRsvp
 import com.growthday.models.state.CommunityState
 import com.growthday.models.state.RSVPActionState
 import com.growthday.models.state.Tab
