@@ -1,6 +1,11 @@
 'use client';
 
-import { CommentType, CreateCommentInput, Entity } from '@/__generated__/API';
+import {
+  CommentPinnedState,
+  CommentType,
+  CreateCommentInput,
+  Entity
+} from '@/__generated__/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
@@ -94,6 +99,7 @@ export function useCreateCommentMutation(
         {
           owner: userId,
           visibility: 'VISIBLE',
+          pinnedState: CommentPinnedState.UNPINNED,
           createdAt: dayjs().toISOString(),
           ...variables
         },
