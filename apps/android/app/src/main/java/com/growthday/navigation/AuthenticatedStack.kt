@@ -119,7 +119,7 @@ fun AuthenticatedStack() {
         Screen.ViewAllChallenges.route,
         Screen.Community.route,
         "${Screen.Challenge.route}/{challengeId}",
-        "${Screen.MeetupDetails.route}/{slugId}",
+        "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}"
     )
@@ -128,7 +128,7 @@ fun AuthenticatedStack() {
         Screen.MyProfile.route,
         Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}",
-        "${Screen.MeetupDetails.route}/{slugId}",
+        "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}"
     )
@@ -136,7 +136,7 @@ fun AuthenticatedStack() {
         Screen.MyProfile.route,
         Screen.Dashboard.route,
         "${Screen.PublicProfile.route}/{owner}",
-        "${Screen.MeetupDetails.route}/{slugId}"
+        "${Screen.MeetupDetails.route}/{id}"
     )
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
