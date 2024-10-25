@@ -17,9 +17,12 @@ import { ChecklistList } from './components/checklist-list';
 import { ChecklistPageHeader } from './components/checklist-page-header';
 import { isUserDev } from '@/utils/acl';
 import { ChecklistDevTools } from './components/dev-tools';
-import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 
-const { APP_URL } = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 interface GenerateMetadataProps {
   params: {
@@ -63,18 +66,20 @@ export default async function ChecklistsPage() {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-
       <ChecklistPageHeader />
       <ChecklistCalendar />
 
       <Paper sx={{ mt: 2, borderRadius: 1, padding: '20px' }}>
-        <Box position="relative" width="100%" minHeight={user ? '180px' : '130px'}>
+        <Box
+          position="relative"
+          width="100%"
+          minHeight={user ? '180px' : '130px'}
+        >
           <ChecklistList />
         </Box>
       </Paper>
 
       {userIsDev && <ChecklistDevTools />}
-
     </HydrationBoundary>
   );
 }

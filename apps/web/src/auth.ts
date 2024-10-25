@@ -17,10 +17,13 @@ import omit from 'lodash-es/omit';
 import NextAuth, { AuthError, Session } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 
-const {
-  APP_URL,
-  AUTH_SECRET = 'U2DqTNCnyKqU/CGB8GR5aZsptbFT5QpVhubXU0q46GA='
-} = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+const AUTH_SECRET =
+  process.env.AUTH_SECRET || 'U2DqTNCnyKqU/CGB8GR5aZsptbFT5QpVhubXU0q46GA=';
 
 if (APP_URL) {
   process.env.AUTH_URL = APP_URL;

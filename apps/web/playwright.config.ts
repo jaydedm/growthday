@@ -76,7 +76,9 @@ export default defineConfig({
     baseURL:
       process.env.NODE_ENV === 'test'
         ? 'https://main.d1okir3iopxxtu.amplifyapp.com/'
-        : process.env.APP_URL || 'http://127.0.0.1:3000',
+        : process.env.APP_URL ||
+          process.env.NEXT_PUBLIC_APP_URL ||
+          'http://127.0.0.1:3000',
     /* Set locale for browser */
     locale: 'en',
     /* Set browser headers for i18n */
@@ -155,4 +157,3 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI
   }
 });
-

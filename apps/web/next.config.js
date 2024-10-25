@@ -178,6 +178,7 @@ const nextConfig = {
   },
 
   experimental: {
+    instrumentationHook: true,
     swcPlugins: [['@lingui/swc-plugin', {}]],
     turbo: {
       resolveAlias: {
@@ -198,7 +199,11 @@ const nextConfig = {
       }
     }
   },
-  webpack: (config) => {
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      // Reference: https://github.com/open-telemetry/opentelemetry-js/issues/4173#issuecomment-1822938936
+      config.ignoreWarnings = [{ module: /opentelemetry/ }];
+    }
     config.module.rules.push({
       test: /\.(graphql|gql)/,
       exclude: /node_modules/,

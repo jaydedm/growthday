@@ -4,6 +4,7 @@ import { AppLoadingBar } from '@/components/app-loading-bar';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
+import { register } from '@/instrumentation';
 import { configureAmplifyServer } from '@/libs/amplify/server';
 import { setupDayjsLocale } from '@/libs/dayjs';
 import { FirstPromoterScript } from '@/libs/firstpromoter';
@@ -16,7 +17,11 @@ import Script from 'next/script';
 import './global.scss';
 import { Providers } from './providers';
 
-const { APP_URL } = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
@@ -31,6 +36,7 @@ export const viewport = async (): Promise<Viewport> => {
   };
 };
 
+register();
 configureAmplifyServer();
 
 export async function generateMetadata({

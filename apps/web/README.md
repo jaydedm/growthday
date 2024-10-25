@@ -67,13 +67,6 @@ AWS_REGION=us-east-1
 AWS_PROFILE=elrond-dev/gd-elrond
 
 
-# App environment and url where it is hosted.
-# - App environment is used to differentiate between dev vs prod env, for services like datadog, statsig etc.  
-# - Next.js server needs static host name for generating metadata, as well as the auth sdk needs it for generating redirect url for social logins
-APP_ENV=dev
-APP_URL=http://localhost:3000
-
-
 # Amplify APP Id to pull ampify config for dev environment. DO NOT USE THIS if you wanna use your own sandbox account. As well, only use this if you wanna override the default dev env set
 AMPLIFY_APP_ID=
 
@@ -82,9 +75,16 @@ AMPLIFY_APP_ID=
 AMPLIFY_SANDBOX_STACK_ID=
 
 
+# App environment and url where it is hosted.
+# - App environment is used to differentiate between dev vs prod env, for services like datadog, statsig etc.  
+# - Next.js server needs static host name for generating metadata, as well as the auth sdk needs it for generating redirect url for social logins
+NEXT_PUBLIC_APP_ENV=dev
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+
 # Please add rudderstack environment variables here
-RUDDERSTACK_DATA_PLANE_URL=
-RUDDERSTACK_WRITE_KEY=
+NEXT_PUBLIC_RUDDERSTACK_DATA_PLANE_URL=
+NEXT_PUBLIC_RUDDERSTACK_WRITE_KEY=
 
 
 # Recaptcha site key to enable recaptcha during signup
@@ -98,6 +98,14 @@ NEXT_PUBLIC_BRAZE_SDK_ENDPOINT=
 
 # Stripe publishable key for payments, credit card collection etc.
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+
+
+# Datadog env variables for RUM web client for client side metrics
+NEXT_PUBLIC_DATADOG_APPLICATION_ID=
+NEXT_PUBLIC_DATADOG_CLIENT_TOKEN=
+
+# Datadog agent URL for collecting traces and metrics for serverside
+DATADOG_AGENT_URL=
 
 # Branch key for setting up deep linking, event tracking, user attribution and analytics.
 NEXT_PUBLIC_BRANCH_KEY=

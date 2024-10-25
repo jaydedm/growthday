@@ -65,7 +65,10 @@ export const test = baseTest.extend<{}, { workerStorageState: string }>({
       tracker.addAccount(account);
 
       // Authenticate the user.
-      const baseURL = process.env.APP_URL || 'http://127.0.0.1:3000';
+      const baseURL =
+        process.env.APP_URL ||
+        process.env.NEXT_PUBLIC_APP_URL ||
+        'http://127.0.0.1:3000';
       await page.goto(`${baseURL}/sign-in`);
       await page.waitForURL(`${baseURL}/sign-in`);
       await page.evaluate(() =>

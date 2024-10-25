@@ -18,7 +18,11 @@ import { getLifescoreHistory } from './api/get-lifescore-history';
 import { lifescoreDayRanges } from './assessments/constants/labels';
 import { LifescoreHistorySummary } from './components/lifescore-history-summary';
 
-const { APP_URL } = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 export async function generateMetadata({
   params

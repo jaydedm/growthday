@@ -8,10 +8,15 @@ import { PageProps } from '@/types';
 import type { Metadata } from 'next';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+
 export async function generateMetadata({
   params
 }: PageProps): Promise<Metadata> {
-  const { APP_URL } = process.env;
   const i18n = await getI18nServer(params.lang);
   const title = i18n.t({
     id: 'settings.sign-in-and-security.meta.title',

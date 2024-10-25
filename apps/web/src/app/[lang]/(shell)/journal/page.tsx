@@ -14,7 +14,11 @@ import Stack from '@mui/material/Stack';
 import { Trans } from '@lingui/macro';
 import Typography from '@mui/material/Typography';
 
-const { APP_URL } = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 export async function generateMetadata({
   params

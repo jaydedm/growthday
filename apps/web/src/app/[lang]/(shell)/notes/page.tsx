@@ -5,7 +5,11 @@ import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { NoteList } from './components/note-list';
 
-const { APP_URL } = process.env;
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 interface GenerateMetadataProps {
   params: {

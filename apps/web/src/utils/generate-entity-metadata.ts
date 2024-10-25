@@ -4,6 +4,12 @@ import { staticImages } from '@/utils/static-images';
 import { findEntityImages } from './find-entity';
 import { htmlToText } from 'html-to-text';
 
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+
 export function generateEntityMetadata(entity: EntityItem | ParentEntityItem) {
   const title = entity.shareContent?.title || entity.title;
 
@@ -23,8 +29,6 @@ export function generateEntityMetadata(entity: EntityItem | ParentEntityItem) {
   if (!image) {
     image = (staticImages.socialShare as any)[entity.entityType];
   }
-
-  const APP_URL = process.env.APP_URL ?? '';
 
   return {
     title,

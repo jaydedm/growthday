@@ -49,6 +49,12 @@ const FilledInput = styled(InputBase)(({ theme }) => ({
   }
 }));
 
+// Note that environment variables cannot be destructured for client-side usage
+// due to the way Next.js handles environment variable exposure. Client-side
+// environment variables must be explicitly accessed through `process.env`
+// with the appropriate `NEXT_PUBLIC_` prefix.
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+
 export function SocialShareBar({
   entityId,
   title,
@@ -62,12 +68,7 @@ export function SocialShareBar({
   const { i18n } = useLingui();
   const pathname = usePathname();
   const [, copyToClipboard] = useCopyToClipboard();
-  const url =
-    inputUrl ||
-    urlJoin(
-      typeof window !== 'undefined' ? window.location.origin : '',
-      inputPathname || pathname
-    );
+  const url = inputUrl || urlJoin(APP_URL, inputPathname || pathname);
 
   let content =
     (title ? `${title}\n` : '') + (description ? `${description}\n\n` : '');
