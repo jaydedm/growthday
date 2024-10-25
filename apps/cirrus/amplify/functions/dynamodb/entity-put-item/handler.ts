@@ -102,16 +102,16 @@ function toEntityFromImage(
     return null;
   }
 
-  const slugId = dbImage.slugId.S;
+  const id = dbImage.id.S;
   const entityType = dbImage.entityType.S;
 
-  if (!slugId || !entityType) {
-    logger.info(`Slug ID or entity type is empty, cannot process`);
+  if (!id || !entityType) {
+    logger.info(`Entity id or entity type is empty, cannot process`);
     return null;
   }
 
   return {
-    slugId,
+    id: id,
     entityType,
     title: dbImage.title?.S,
     tags: joinTags(dbImage.tags?.L),
@@ -122,9 +122,7 @@ function toEntityFromImage(
 }
 
 function logEvent(eventName: string, entity: Entity | null) {
-  logger.info(
-    `${eventName} entity ${entity?.entityType} slugId: ${entity?.slugId}`
-  );
+  logger.info(`${eventName} entity ${entity?.entityType} id: ${entity?.id}`);
 }
 
 function joinTags(tags: AttributeValue[] | undefined): string | null {
@@ -148,7 +146,7 @@ async function putItemsToDataset(
       datasetArn,
       items: entities.map((entity) => {
         return {
-          itemId: entity.slugId,
+          itemId: entity.id,
           properties: JSON.stringify({
             genres: entity.entityType,
             title: entity.title,
@@ -164,13 +162,13 @@ async function putItemsToDataset(
 
     logger.info(
       `Successfully imported ${entities.length} items`,
-      JSON.stringify(entities.map((it) => it.slugId))
+      JSON.stringify(entities.map((it) => it.id))
     );
 
     return response;
   } catch (err: any) {
     logger.error(
-      `Error while importing items ${entities.map((it) => it.slugId)}`,
+      `Error while importing items ${entities.map((it) => it.id)}`,
       err
     );
     throw err;

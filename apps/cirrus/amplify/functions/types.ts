@@ -29,7 +29,7 @@ export enum EntityType {
  * Represents an `Entity` schema defined in `nimbus`.
  */
 export type Entity = {
-  slugId: string;
+  id: string;
   entityType: EntityType | string;
   title?: string | null;
   tags: string | null;

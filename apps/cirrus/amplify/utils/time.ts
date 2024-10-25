@@ -21,6 +21,7 @@ export function toTimestamp(
   const timestamp = new Date(timeInIso).getTime();
   if (!timestamp) {
     logger.error(`Time string ${timeInIso} is in invalid format`);
+    return null;
   }
-  return timestamp ?? null;
+  return timestamp;
 }

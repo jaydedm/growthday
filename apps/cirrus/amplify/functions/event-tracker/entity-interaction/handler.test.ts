@@ -202,7 +202,7 @@ function createRudderStackEvent(
           version: '1.24.0'
         },
         locale: 'en-US',
-        sessionId: 1725371706
+        sessionId: '1725371706'
       },
       event: EVENT_CLICK,
       messageId: faker.string.uuid(),

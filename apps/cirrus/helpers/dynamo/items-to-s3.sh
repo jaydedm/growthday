@@ -38,18 +38,20 @@ aws dynamodb scan \
       ":replay":{"S":"REPLAY"},
       ":publishAt":{"S":""}
     }' \
-  --projection-expression "slugId, entityType, title, tags, createdAt" \
+  --projection-expression "id, entityType, title, tags, createdAt" \
   --no-paginate \
   | jq -r '.Items[] | [
-    .slugId.S,
-    .entityType.S,
-    .title.S,
-    "",
-    "True",
-    (.createdAt.S | sub("\\.[0-9]+Z$"; "Z") | fromdate )
-  ] | @csv' >> temp/items.csv
-
-#  (reduce .tags.L[] as $t (""; if ((. + $t.S) | length) < 999 then . + (if length > 0 then "|" else "" end) + $t.S else . end)),
+      .id.S,
+      .entityType.S,
+      .title.S,
+      (reduce (.tags.L // [])[] as $t ("";
+        if ((. + $t.S) | length) < 999
+        then . + (if length > 0 then "|" else "" end) + $t.S
+        else .
+        end)),
+      "True",
+      (.createdAt.S | sub("\\.[0-9]+Z$"; "Z") | fromdate )
+    ] | @csv' >> temp/items.csv
 
 echo ""
 echo "⏩ Uploading ITEMS dataset to S3"

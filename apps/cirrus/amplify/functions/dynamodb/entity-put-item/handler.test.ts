@@ -67,7 +67,7 @@ describe('handler', () => {
     expect(personalizeClientMock).toHaveReceivedCommandWith(PutItemsCommand, {
       datasetArn: '',
       items: new Array(recordsCount).fill({
-        itemId: 'entity-slug',
+        itemId: 'entity-id',
         properties: JSON.stringify({
           genres: entityType,
           title: 'Entity Title',
@@ -97,7 +97,7 @@ describe('handler', () => {
       datasetArn: '',
       items: [
         {
-          itemId: 'entity-slug',
+          itemId: 'entity-id',
           properties: JSON.stringify({
             genres: 'REPLAY',
             title: 'Entity Title',
@@ -123,7 +123,7 @@ describe('handler', () => {
       datasetArn: '',
       items: [
         {
-          itemId: 'entity-slug',
+          itemId: 'entity-id',
           properties: JSON.stringify({
             genres: 'REPLAY',
             title: 'Entity Title',
@@ -174,7 +174,7 @@ function mockDynamoStreamRecord(
 ): DynamoDBRecord {
   const nowISO = now.toISOString();
   let record: any = {
-    slugId: { S: 'entity-slug' },
+    id: { S: 'entity-id' },
     entityType: { S: entityType },
     title: { S: 'Entity Title' },
     createdAt: { S: nowISO },
