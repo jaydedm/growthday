@@ -1,4 +1,5 @@
 import SwiftUI
+import BranchSDK
 
 @main
 struct GrowthDayApp: App {
@@ -12,6 +13,7 @@ struct GrowthDayApp: App {
             DatadogService.configure()
             Analytics.configure()
             BrazeService.configure()
+            BranchService.configure()
         }
         
         try? AmplifyConfiguration.configure()
@@ -22,6 +24,7 @@ struct GrowthDayApp: App {
         WindowGroup {
             AppNavigator()
                 .environment(authSession)
+                .onOpenURL(perform: BranchService.handleDeeplink)
         }
     }
 }

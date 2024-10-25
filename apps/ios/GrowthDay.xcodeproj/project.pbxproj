@@ -370,6 +370,7 @@
 		52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */; };
 		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
 		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
+		52BBA5ED2CCC18C80097FE02 /* BranchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EC2CCC18C10097FE02 /* BranchService.swift */; };
 		52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */; };
 		52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */; };
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
@@ -627,6 +628,15 @@
 		7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */; };
 		83B119E12CC5CB1100317E55 /* DashboardProgressExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B119E02CC5CB0A00317E55 /* DashboardProgressExtension.swift */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
+		C04519DF2CC895C400E12C48 /* BranchSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C04519DE2CC895C400E12C48 /* BranchSDK */; };
+		C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E02CC8960F00E12C48 /* LinkPresentation.framework */; };
+		C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E22CC8962100E12C48 /* AdSupport.framework */; };
+		C04519E52CC8962D00E12C48 /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E42CC8962D00E12C48 /* AdServices.framework */; };
+		C04519E72CC8963900E12C48 /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E62CC8963900E12C48 /* CoreTelephony.framework */; };
+		C04519E92CC8964400E12C48 /* CoreSpotlight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E82CC8964400E12C48 /* CoreSpotlight.framework */; };
+		C04519EB2CC8964E00E12C48 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519EA2CC8964E00E12C48 /* WebKit.framework */; };
+		C04519ED2CC8965900E12C48 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519EC2CC8965900E12C48 /* SystemConfiguration.framework */; };
+		C04519EF2CC8966700E12C48 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519EE2CC8966700E12C48 /* CoreServices.framework */; };
 		C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C056EA952C5C6AB600833031 /* RevenueCat.swift */; };
 		C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1D2C5C65E800930C26 /* RevenueCat */; };
 		C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1F2C5C65E800930C26 /* RevenueCatUI */; };
@@ -1026,6 +1036,7 @@
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
+		52BBA5EC2CCC18C10097FE02 /* BranchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchService.swift; sourceTree = "<group>"; };
 		52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresAssessmentViewModel.swift; sourceTree = "<group>"; };
 		52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentPromptView.swift; sourceTree = "<group>"; };
 		52CC8B852B584A9C00530B76 /* AuthSessionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTest.swift; sourceTree = "<group>"; };
@@ -1273,6 +1284,14 @@
 		7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avatar.swift; sourceTree = "<group>"; };
 		83B119E02CC5CB0A00317E55 /* DashboardProgressExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardProgressExtension.swift; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		C04519E02CC8960F00E12C48 /* LinkPresentation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LinkPresentation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/LinkPresentation.framework; sourceTree = DEVELOPER_DIR; };
+		C04519E22CC8962100E12C48 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/AdSupport.framework; sourceTree = DEVELOPER_DIR; };
+		C04519E42CC8962D00E12C48 /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/AdServices.framework; sourceTree = DEVELOPER_DIR; };
+		C04519E62CC8963900E12C48 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CoreTelephony.framework; sourceTree = DEVELOPER_DIR; };
+		C04519E82CC8964400E12C48 /* CoreSpotlight.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreSpotlight.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CoreSpotlight.framework; sourceTree = DEVELOPER_DIR; };
+		C04519EA2CC8964E00E12C48 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/WebKit.framework; sourceTree = DEVELOPER_DIR; };
+		C04519EC2CC8965900E12C48 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
+		C04519EE2CC8966700E12C48 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CoreServices.framework; sourceTree = DEVELOPER_DIR; };
 		C056EA952C5C6AB600833031 /* RevenueCat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCat.swift; sourceTree = "<group>"; };
 		C0782B212C5C668B00930C26 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
 		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1310,6 +1329,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C04519EF2CC8966700E12C48 /* CoreServices.framework in Frameworks */,
+				C04519ED2CC8965900E12C48 /* SystemConfiguration.framework in Frameworks */,
+				C04519EB2CC8964E00E12C48 /* WebKit.framework in Frameworks */,
+				C04519E92CC8964400E12C48 /* CoreSpotlight.framework in Frameworks */,
+				C04519E72CC8963900E12C48 /* CoreTelephony.framework in Frameworks */,
+				C04519E52CC8962D00E12C48 /* AdServices.framework in Frameworks */,
+				C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */,
+				C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */,
+				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
 				5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */,
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
 				7C4CBF242CB008EC008D0F00 /* DailySystemBroadcast in Frameworks */,
@@ -1319,8 +1347,8 @@
 				52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */,
 				52B5F3F82BB5AF7C0028FE5D /* DatadogCrashReporting in Frameworks */,
 				7C0C34072C524F6400AAD8B4 /* SwiftUIMasonry in Frameworks */,
+				C04519DF2CC895C400E12C48 /* BranchSDK in Frameworks */,
 				7C4CBF222CB008EC008D0F00 /* Daily in Frameworks */,
-				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
 				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
@@ -1597,6 +1625,14 @@
 		4C40E9D22BA38C9400F4BA33 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C04519EE2CC8966700E12C48 /* CoreServices.framework */,
+				C04519EC2CC8965900E12C48 /* SystemConfiguration.framework */,
+				C04519EA2CC8964E00E12C48 /* WebKit.framework */,
+				C04519E82CC8964400E12C48 /* CoreSpotlight.framework */,
+				C04519E62CC8963900E12C48 /* CoreTelephony.framework */,
+				C04519E42CC8962D00E12C48 /* AdServices.framework */,
+				C04519E22CC8962100E12C48 /* AdSupport.framework */,
+				C04519E02CC8960F00E12C48 /* LinkPresentation.framework */,
 				C0782B212C5C668B00930C26 /* StoreKit.framework */,
 			);
 			name = Frameworks;
@@ -1849,6 +1885,7 @@
 		528E43492BAB651F00A9207D /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				52BBA5EC2CCC18C10097FE02 /* BranchService.swift */,
 				7C0C34082C524F7400AAD8B4 /* AmplifyImageService.swift */,
 				528E43472BAB651F00A9207D /* AnalyticsService.swift */,
 				526008982BACE57300960968 /* AnalyticsEvents.swift */,
@@ -2463,6 +2500,7 @@
 				525898BC2CAACD7400885102 /* BrazeUI */,
 				7C4CBF212CB008EC008D0F00 /* Daily */,
 				7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */,
+				C04519DE2CC895C400E12C48 /* BranchSDK */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -2572,6 +2610,7 @@
 				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 				525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
+				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -2954,6 +2993,7 @@
 				7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */,
 				7C0C340D2C524F7E00AAD8B4 /* ImagePicker.swift in Sources */,
 				52E1B2102C6C02520036BB02 /* PlaybackMediaRequests.swift in Sources */,
+				52BBA5ED2CCC18C80097FE02 /* BranchService.swift in Sources */,
 				52F7A7832C4020F7003ED3F8 /* DashboardCardView.swift in Sources */,
 				7C4CBF292CB0097A008D0F00 /* DailyCallPreviewScreen.swift in Sources */,
 				524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */,
@@ -3554,6 +3594,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrowthDay/Info.plist;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "This app uses calendar access to add event";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses access to camera access for audio/video live calls";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses access to microphone access for audio/video live calls";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app uses access to photo gallery to upload pictures";
@@ -3609,6 +3650,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrowthDay/Info.plist;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "This app uses calendar access to add event";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses access to camera access for audio/video live calls";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses access to microphone access for audio/video live calls";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app uses access to photo gallery to upload pictures";
@@ -3635,7 +3677,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.growthday.app 1723560700";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.growthday.app";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -3933,6 +3975,14 @@
 				kind = branch;
 			};
 		};
+		C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/BranchMetrics/ios-branch-sdk-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.6.4;
+			};
+		};
 		C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
@@ -4063,6 +4113,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */;
 			productName = WordPressEditor;
+		};
+		C04519DE2CC895C400E12C48 /* BranchSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */;
+			productName = BranchSDK;
 		};
 		C0782B1D2C5C65E800930C26 /* RevenueCat */ = {
 			isa = XCSwiftPackageProductDependency;

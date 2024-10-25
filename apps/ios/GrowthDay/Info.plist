@@ -5,16 +5,18 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.growthday.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>growthday-elrond</string>
+				<string>growthday</string>
 			</array>
 		</dict>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSCalendarsUsageDescription</key>
-	<string>This app uses calendar access to add event</string>
 	<key>Privacy — Calendars Write Only Usage Description</key>
 	<string></string>
 	<key>UIAppFonts</key>
@@ -34,6 +36,19 @@
 		<string>voip</string>
 		<string>audio</string>
 		<string>remote-notification</string>
+	</array>
+	<key>branch_key</key>
+	<dict>
+		<key>live</key>
+		<string>key_live_jueJI9T6MkeNq9ivlZCDUhlazEbk3sBE</string>
+		<key>test</key>
+		<string>key_test_lEoLV0Q2GfgUB3gteXuD5gokxFanWEwG</string>
+	</dict>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>ucymk.app.link</string>
+		<string>ucymk-alternate.app.link</string>
+		<string>ucymk.test-app.link</string>
 	</array>
 </dict>
 </plist>
