@@ -2,15 +2,12 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.ChallengeDayProgress
 import com.amplifyframework.datastore.generated.model.ChallengeProgress
 import com.amplifyframework.datastore.generated.model.ChallengeTaskProgress
-import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.FetchStatus
-import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createChallengeProgress
 import com.growthday.services.api.requests.getChallenge
 import com.growthday.services.api.requests.listChallengeProgressByOwnerAndEndTime
@@ -41,24 +38,18 @@ class ChallengeViewModel : ViewModel() {
 
             val challenge = getChallenge(challengeId)
             val challengeProgress = loadChallengeProgress(challengeId)
-            val socialProof = getSocialProof(challengeId)
 
             if (challenge != null) {
                 _uiState.value = _uiState.value.copy(
                     challenge = challenge,
                     challengeProgress = challengeProgress,
                     status = FetchStatus.SUCCESS,
-                    joinCount = socialProof?.joinCount,
                     dayStatus = calculateDayStatus(challenge, challengeProgress)
                 )
             } else {
                 _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
             }
         }
-    }
-
-    private suspend fun getSocialProof(challengeId: String): SocialProof? {
-        return GrowthDayAPI.query(ModelQuery.get(SocialProof::class.java, challengeId))
     }
 
     private suspend fun loadChallengeProgress(challengeId: String): ChallengeProgress? {
@@ -84,14 +75,14 @@ class ChallengeViewModel : ViewModel() {
                 val tasks = day.children?.entities?.map { task ->
                     ChallengeTaskProgress.builder()
                         .id(UUID.randomUUID().toString())
-                        .entityId(task.slugId)
+                        .entityId(task.id)
                         .build()
                 }
 
                 ChallengeDayProgress.builder()
                     .id(UUID.randomUUID().toString())
                     .startTime(Temporal.DateTime(startTime.plusDays(index.toLong()).toString()))
-                    .entityId(day.slugId)
+                    .entityId(day.id)
                     .coinsEarned(0)
                     .children(tasks)
                     .build()
@@ -99,7 +90,7 @@ class ChallengeViewModel : ViewModel() {
 
             val user = AuthSessionModel.getUser()
             val newProgress = ChallengeProgress.builder()
-                .entityId(challenge.slugId)
+                .entityId(challenge.id)
                 .startTime(Temporal.DateTime(startTime.toString()))
                 .endTime(Temporal.DateTime(endTime.toString()))
                 .coinsEarned(0)
@@ -147,10 +138,10 @@ class ChallengeViewModel : ViewModel() {
         val now = OffsetDateTime.now()
 
         challenge.days.forEachIndexed { index, day ->
-            val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.slugId }
+            val dayProgress = challengeProgress?.children?.firstOrNull { it.entityId == day.id }
 
             val updatedTasks = day.tasks.map { task ->
-                val taskProgress = dayProgress?.children?.firstOrNull { it.entityId == task.slugId }
+                val taskProgress = dayProgress?.children?.firstOrNull { it.entityId == task.id }
                 task.copy(completeTime = taskProgress?.completeTime)
             }
 

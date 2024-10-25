@@ -64,7 +64,7 @@ class LearnScreenModel : ViewModel() {
                         result.map { challenge ->
                             async {
                                 val days = challenge.children?.entities?.size ?: 0
-                                val socialProof = async { getSocialProof(challenge.slugId) }
+                                val socialProof = async { getSocialProof(challenge.id) }
 
                                 ChallengeWithProof(
                                     challenge = challenge,

@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.UserProfileImage
+import com.amplifyframework.datastore.generated.model.CdnImage
 import com.growthday.R
 import com.growthday.models.INSTAGRAM_BASE_URL
 import com.growthday.models.LINKEDIN_BASE_URL
@@ -98,7 +98,7 @@ fun MyProfileScreen(
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
                     ProfileTopBar(
-                        profileImagePath = data.profile?.profileImage?.s3Key,
+                        profileImagePath = data.profile?.profileImage?.url,
                         displayName = data.profile?.displayName,
                         cover = data.profile?.cover,
                         createdAt = data.profile?.createdAt,
@@ -122,7 +122,15 @@ fun MyProfileScreen(
         }
 
         ProfileState.Initial.Error -> {
-            // todo: show error state
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(R.string.something_went_wrong),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
 
         ProfileState.Initial.Loading -> {
@@ -179,16 +187,16 @@ fun MyProfileScreen(
             onSelect = viewModel::onOpenEditSettingsBottomSheet,
             onRemove = {
                 viewModel.setLoadingState()
-                val url = when (type) {
-                    EditSettingsBottomSheetType.AVATAR -> avatar?.s3Key
-                    EditSettingsBottomSheetType.COVER -> cover?.s3Key
-                    else -> null
+                val (url, id) = when (type) {
+                    EditSettingsBottomSheetType.AVATAR -> Pair(avatar?.url, avatar?.cdnId)
+                    EditSettingsBottomSheetType.COVER -> Pair(cover?.url, avatar?.cdnId)
+                    else -> Pair(null, null)
                 }
-                url?.let {
+                if (url != null && id != null) {
                     coroutineScope.launch {
                         val deferred = async { imageService.remove(url) }
                         deferred.await()
-                        viewModel.onRemoveImage(type)
+                        viewModel.onRemoveImage(type, id)
                     }
                 }
             },
@@ -461,7 +469,7 @@ private fun EditImageItem(
 private fun ProfileTopBar(
     profileImagePath: String?,
     displayName: String?,
-    cover: UserProfileImage?,
+    cover: CdnImage?,
     createdAt: Temporal.DateTime?,
     navigateBack: () -> Unit,
     onOpenSettingsBottomSheet: (EditSettingsBottomSheetType) -> Unit,
@@ -472,7 +480,7 @@ private fun ProfileTopBar(
             .fillMaxWidth()
             .size(270.dp)
     ) {
-        CoverComponent(url = cover?.s3Key, isS3Path = true)
+        CoverComponent(url = cover?.url, isS3Path = true)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(

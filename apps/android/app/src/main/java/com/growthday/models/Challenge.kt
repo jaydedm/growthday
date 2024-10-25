@@ -22,15 +22,16 @@ import java.time.temporal.ChronoUnit
 data class Challenge(
     val title: String?,
     val description: String?,
-    val slugId: String,
+    val id: String,
     val startTime: Temporal.DateTime?,
     val validUntil: Temporal.DateTime?,
-    val rootSlugId: String?,
+    val rootEntityId: String?,
     val images: List<EntityImage>?,
     val children: ChallengeChildrenRelationship? = null,
     val progress: ChallengeProgressModel? = null,
+    val socialProof: SocialProof? = null
 ) {
-    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
+    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$id"
 
     fun hasLockedMessage(context: Context): String? {
         return startTime?.let {
@@ -104,12 +105,12 @@ data class ChallengeChildrenRelationship(
 
 data class ChallengeDayModel(
     val title: String?,
-    val slugId: String,
+    val id: String,
     val description: String?,
     val children: ChallengeTasksRelationship?,
     val order: Int? = null,
     val entityType: EntityType? = null,
-    val rootSlugId: String? = null,
+    val rootEntityId: String? = null,
     val images: List<EntityImage>? = null,
     val visibility: EntityVisibility? = null,
     val assets: List<Asset>? = null,
@@ -126,15 +127,15 @@ data class ChallengeTaskModel(
     val entityType: EntityType? = null,
     val description: String?,
     val order: Int? = null,
-    val rootSlugId: String?,
-    val slugId: String,
+    val rootEntityId: String?,
+    val id: String,
     val title: String?,
     val images: List<EntityImage>? = null,
     val visibility: EntityVisibility? = null,
     val assets: List<Asset>? = null,
     val completeTime: Temporal.DateTime? = null,
 ) {
-    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$slugId"
+    fun getShareUrl(): String = "https://app.growthday.com/learn/challenges/$id"
 
     fun act(context: ActionContext) {
         context.playerModel?.stop()
@@ -151,7 +152,7 @@ data class ChallengeTaskModel(
     fun getMediaItem(): MediaItem? {
         assets?.firstOrNull().let {
             val customMetadata = Bundle().apply {
-                putString("parentId", rootSlugId)
+                putString("parentId", rootEntityId)
                 putString("entityType", entityType?.name)
                 putString("assetType", it?.assetType?.name)
                 putString("shareUrl", getShareUrl())
@@ -167,7 +168,7 @@ data class ChallengeTaskModel(
                 .build()
 
             val mediaItem = it?.asMediaItem()?.buildUpon()
-                ?.setMediaId(slugId)
+                ?.setMediaId(id)
                 ?.setMediaMetadata(metadata)
                 ?.build()
             return mediaItem

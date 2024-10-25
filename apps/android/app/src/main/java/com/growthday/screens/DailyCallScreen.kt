@@ -82,7 +82,7 @@ import kotlinx.coroutines.launch
 fun DailyCallScreen(
     url: String,
     token: String,
-    slugId: String,
+    id: String,
     viewModel: DailyCallViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -107,7 +107,7 @@ fun DailyCallScreen(
     }
 
     LaunchedEffect(Unit) {
-        viewModel.initialize(slugId)
+        viewModel.initialize(id)
     }
 
     BackHandler(enabled = true) {
@@ -304,7 +304,7 @@ fun DailyCallScreen(
             secondDialogButton = DialogButton(
                 text = stringResource(R.string.end_meetup),
                 onClick = {
-                    viewModel.endCall(slugId)
+                    viewModel.endCall(id)
                 }
             )
         )
@@ -362,7 +362,7 @@ fun DailyCallScreen(
             },
             sheetState = notesSheetState
         ) {
-            NotesBottomSheet(slugId = slugId)
+            NotesBottomSheet(slugId = id)
         }
     }
 
@@ -377,7 +377,7 @@ fun DailyCallScreen(
             },
             sheetState = chatSheetState
         ) {
-            ChatBottomSheet(slugId = slugId)
+            ChatBottomSheet(slugId = id)
         }
     }
 }

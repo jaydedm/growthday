@@ -62,7 +62,7 @@ class ViewAllChallengesViewModel : ViewModel() {
                 async {
                     ChallengeDetails(
                         challenge = challenge,
-                        socialProof = getSocialProof(challenge.slugId),
+                        socialProof = getSocialProof(challenge.id),
                         days = calculateDays(challenge),
                         imageUrl = challenge.images?.firstOrNull()?.url.orEmpty()
                     )
@@ -77,7 +77,7 @@ class ViewAllChallengesViewModel : ViewModel() {
         challengeDetails: List<ChallengeDetails>,
         inProgressChallenges: List<ChallengeProgress>,
     ): List<ChallengeUiModel> {
-        val challengeMap = challengeDetails.associateBy { it.challenge.slugId }.toMutableMap()
+        val challengeMap = challengeDetails.associateBy { it.challenge.id }.toMutableMap()
 
         val challengeUiModels = inProgressChallenges.map { inProgressChallenge ->
             val challengeWithDetails = challengeMap.remove(inProgressChallenge.entityId)

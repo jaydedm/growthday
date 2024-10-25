@@ -15,10 +15,10 @@ import com.growthday.services.api.GrowthDayAPI
 suspend fun createRecentlyPlayed(input: CreateRecentlyPlayedInput): RecentlyPlayed? {
     try {
         val recentlyPlayed: RecentlyPlayed = RecentlyPlayed.builder()
+            .entityId(input.entityId)
+            .entityType(input.entityType)
             .lastPlayedAt(input.lastPlayedAt)
             .playbackPercentage(input.playbackPercentage)
-            .entityType(input.entityType)
-            .entityId(input.entityId)
             .images(input.images)
             .children(input.children)
             .owner(input.owner)

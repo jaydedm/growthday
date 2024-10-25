@@ -14,7 +14,6 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.extensions.getChildList
-import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.mutations.CreateRecentlyPlayedInput
 import com.growthday.services.api.mutations.createRecentlyPlayed
 import com.growthday.services.api.queries.listUserRecentlyPlayed
@@ -95,7 +94,7 @@ class RecentlyPlayedModel : ViewModel() {
                         RecentlyPlayedChild.builder()
                             .lastPlayedAt(computeLastPlayedAt())
                             .playbackPercentage(0.0)
-                            .entityId(it.slugId)
+                            .entityId(it.id)
                             .build()
                     )
                 }
@@ -104,7 +103,7 @@ class RecentlyPlayedModel : ViewModel() {
                     children = children,
                     entityType = course.entityType,
                     playbackPercentage = 0.0,
-                    entityId = course.slugId,
+                    entityId = course.id,
                     owner = owner,
                     lastPlayedAt = computeLastPlayedAt(),
                 )
@@ -125,13 +124,13 @@ class RecentlyPlayedModel : ViewModel() {
                 val lesson = course.getChildList()
                     .flatMap { it.getChildList() }
                     .filter { it.entityType == EntityType.COURSE_LESSON }
-                    .firstOrNull { it.slugId == selectedLesson.slugId }
+                    .firstOrNull { it.id == selectedLesson.id }
                 lesson?.let {
                     children = listOf(
                         RecentlyPlayedChild.builder()
                             .lastPlayedAt(computeLastPlayedAt())
                             .playbackPercentage(0.0)
-                            .entityId(it.slugId)
+                            .entityId(it.id)
                             .build()
                     )
                 }
@@ -140,7 +139,7 @@ class RecentlyPlayedModel : ViewModel() {
                     children = children,
                     entityType = course.entityType,
                     playbackPercentage = 0.0,
-                    entityId = course.slugId,
+                    entityId = course.id,
                     owner = owner,
                     lastPlayedAt = computeLastPlayedAt(),
                 )
@@ -160,7 +159,7 @@ class RecentlyPlayedModel : ViewModel() {
                 val input = CreateRecentlyPlayedInput(
                     images = replay.images,
                     entityType = EntityType.REPLAY,
-                    entityId = replay.slugId,
+                    entityId = replay.id,
                     owner = owner,
                     lastPlayedAt =  computeLastPlayedAt(),
                     playbackPercentage = 0.0
@@ -181,7 +180,7 @@ class RecentlyPlayedModel : ViewModel() {
                 val input = CreateRecentlyPlayedInput(
                     images = featuredVideo.images ?: emptyList(),
                     entityType = EntityType.FEATURED_VIDEO,
-                    entityId = featuredVideo.slugId,
+                    entityId = featuredVideo.id,
                     owner = owner,
                     lastPlayedAt =  computeLastPlayedAt(),
                     playbackPercentage = 0.0

@@ -51,7 +51,7 @@ fun MeetupDetailsBottomBar(
     guidelinesSheetState: SheetState,
     attendingState: SheetState,
     data: MeetupDetailsState.Data,
-    slugId: String,
+    id: String,
     onShowNotes: () -> Unit,
     onShowGuidelines: () -> Unit,
     onShowAttending: () -> Unit,
@@ -166,7 +166,7 @@ fun MeetupDetailsBottomBar(
                                 }
 
                                 else -> {
-                                    onMeetupAction(action, slugId)
+                                    onMeetupAction(action, id)
                                 }
                             }
                         }

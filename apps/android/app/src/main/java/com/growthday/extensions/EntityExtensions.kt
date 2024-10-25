@@ -40,7 +40,7 @@ suspend fun Entity.act(context: ActionContext) {
         EntityType.REPLAY -> {
             try {
                 val recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
                 if (recentlyPlayed == null) {
                     RecentlyPlayedModel.createReplayRecentlyPlayed(this)
                 }
@@ -55,7 +55,7 @@ suspend fun Entity.act(context: ActionContext) {
         EntityType.FEATURED_VIDEO -> {
             try {
                 val recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
                 if (recentlyPlayed == null) {
                     RecentlyPlayedModel.createFeaturedVideoRecentlyPlayed(this)
                 }
@@ -70,11 +70,11 @@ suspend fun Entity.act(context: ActionContext) {
         EntityType.COURSE_LESSON -> {
             try {
                 getEntity(
-                    slugId = rootSlugId,
+                    slugId = rootEntityId,
                     withChildren = true
                 )?.let { course ->
                     var recentlyPlayed: RecentlyPlayed? =
-                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == course.slugId }
+                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == course.id }
 
                     course.getChildList().let { childList ->
                         if (recentlyPlayed == null) {
@@ -92,9 +92,9 @@ suspend fun Entity.act(context: ActionContext) {
                         }
 
                         val startIndex =
-                            mediaItems.indexOfFirst { it.mediaId == slugId }.coerceAtLeast(0)
+                            mediaItems.indexOfFirst { it.mediaId == id }.coerceAtLeast(0)
                         mediaItems.subList(startIndex, mediaItems.size)
-                            .filter { it.mediaId !in completedLessonIds || it.mediaId == slugId }
+                            .filter { it.mediaId !in completedLessonIds || it.mediaId == id }
                     }
                 }
             } catch (e: Exception) {
@@ -107,11 +107,11 @@ suspend fun Entity.act(context: ActionContext) {
         EntityType.COURSE -> {
             try {
                 getEntity(
-                    slugId = slugId,
+                    slugId = id,
                     withChildren = true
                 )?.let { course ->
                     var recentlyPlayed: RecentlyPlayed? =
-                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == slugId }
+                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
                     course.getChildList().sortedBy { it.order }.let { childList ->
                         if (recentlyPlayed == null) {
                             recentlyPlayed = RecentlyPlayedModel.createCourseRecentlyPlayed(course)
@@ -162,8 +162,8 @@ fun Challenge.getImageUrl(): String? = images?.firstOrNull()?.url
 
 fun Entity.getShareUrl(): String {
     return when (entityType) {
-        EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$slugId"
-        EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootSlugId/$slugId"
+        EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$id"
+        EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootEntityId/$id"
         EntityType.DAILYFIRE -> "https://app.growthday.com/dailyfire"
         EntityType.FEATURED_VIDEO -> {
             try {
@@ -264,7 +264,7 @@ suspend fun Entity.fetchAssets(): List<Asset> {
  * Builds and Attaches the [MediaMetadata] and [CustomMetadata] to a [MediaItem]
  */
 fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
-    val parentId = if (entityType == EntityType.COURSE_LESSON) rootSlugId else null
+    val parentId = if (entityType == EntityType.COURSE_LESSON) rootEntityId else null
 
     val customMetadata = Bundle().apply {
         putString("parentId", parentId)
@@ -283,7 +283,7 @@ fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
         .build()
 
     val mediaItem = asset.asMediaItem()?.buildUpon()
-        ?.setMediaId(slugId)
+        ?.setMediaId(id)
         ?.setMediaMetadata(metadata)
         ?.build()
     return mediaItem
@@ -291,7 +291,7 @@ fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
 
 fun Entity.prepareTextLessonMediaItem(): MediaItem {
     val customMetadata = Bundle().apply {
-        putString("parentId", rootSlugId)
+        putString("parentId", rootEntityId)
         putString("entityType", entityType.name)
         putString("shareUrl", getShareUrl())
     }
@@ -309,7 +309,7 @@ fun Entity.prepareTextLessonMediaItem(): MediaItem {
     val mediaItem = MediaItem.Builder()
         .setUri(Uri.parse(TEXT_LESSON_URL))
         .setMimeType(MimeTypes.APPLICATION_M3U8)
-        .setMediaId(slugId)
+        .setMediaId(id)
         .setMediaMetadata(metadata)
         .build()
     return mediaItem

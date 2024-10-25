@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MeetupDetailsScreen(
-    slugId: String,
+    id: String,
     viewModel: MeetupDetailsViewModel = hiltViewModel(),
 ) {
     val authNavController = LocalAuthNavController.current
@@ -67,7 +67,7 @@ fun MeetupDetailsScreen(
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        viewModel.initialize(slugId)
+        viewModel.initialize(id)
     }
 
     DisposableEffect(Unit) {
@@ -111,7 +111,7 @@ fun MeetupDetailsScreen(
                         guidelinesSheetState = guidelinesState,
                         attendingState = attendingState,
                         data = data,
-                        slugId = slugId,
+                        id = id,
                         onShowNotes = {
                             showNotes = true
                         },
@@ -120,7 +120,7 @@ fun MeetupDetailsScreen(
                         },
                         onShowAttending = {
                             showAttending = true
-                            viewModel.onMeetupAction(MeetupAction.RSVP, slugId)
+                            viewModel.onMeetupAction(MeetupAction.RSVP, id)
                         },
                         onMeetupAction = viewModel::onMeetupAction,
                         navigateToCameraPreview = {
@@ -152,7 +152,7 @@ fun MeetupDetailsScreen(
         is MeetupActionState.NavigateToDailyScreen -> {
             val data = meetupState as MeetupActionState.NavigateToDailyScreen
             authNavController.navigate(
-                route = "${Screen.DailyCall.route}/${Uri.encode(data.url)}/${Uri.encode(data.token)}/$slugId"
+                route = "${Screen.DailyCall.route}/${Uri.encode(data.url)}/${Uri.encode(data.token)}/$id"
             )
         }
 
@@ -192,7 +192,7 @@ fun MeetupDetailsScreen(
             },
             sheetState = notesSheetState
         ) {
-            NotesBottomSheet(slugId = slugId)
+            NotesBottomSheet(id = id)
         }
     }
 
@@ -210,7 +210,7 @@ fun MeetupDetailsScreen(
             val hasRSVP = (state as? MeetupDetailsState.Data)?.rsvpState?.hasRSVP == true
             MeetupOptionsBottomSheet(
                 hasRSVP = hasRSVP,
-                onCancelRSVP = { viewModel.onCancelRSVP(slugId) }
+                onCancelRSVP = { viewModel.onCancelRSVP(id) }
             )
         }
     }
@@ -227,7 +227,7 @@ fun MeetupDetailsScreen(
             sheetState = guidelinesState
         ) {
             CommunityGuidelinesBottomSheet {
-                viewModel.onMeetupAction(MeetupAction.RSVP, slugId)
+                viewModel.onMeetupAction(MeetupAction.RSVP, id)
                 scope.launch {
                     guidelinesState.hide()
                     showGuidelines = false
@@ -308,12 +308,12 @@ private fun CommunityGuidelinesBottomSheet(onRSVP: () -> Unit) {
 }
 
 @Composable
-private fun NotesBottomSheet(slugId: String) {
+private fun NotesBottomSheet(id: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        MediaNote(slugId, NoteParentType.MEETUP, null)
+        MediaNote(id, NoteParentType.MEETUP, null)
     }
 }
 

@@ -269,7 +269,7 @@ private fun NotStartedChallengeCard(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
+                handleClick(challengeUiModel.challenge?.id.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(
@@ -329,7 +329,7 @@ private fun StartedChallengeCard(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
+                handleClick(challengeUiModel.challenge?.id.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(
@@ -461,7 +461,7 @@ private fun CompletedChallengeCard(
         contentAlignment = Alignment.BottomStart,
         modifier = Modifier
             .clickable {
-                handleClick(challengeUiModel.challenge?.slugId.orEmpty())
+                handleClick(challengeUiModel.challenge?.id.orEmpty())
             }
     ) {
         SubcomposeAsyncImage(

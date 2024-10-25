@@ -120,7 +120,7 @@ fun AuthenticatedStack() {
         Screen.Community.route,
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
-        "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+        "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}"
     )
     val routesWithoutBottomBar = listOf(
@@ -129,7 +129,7 @@ fun AuthenticatedStack() {
         Screen.ViewAllChallenges.route,
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{slugId}",
-        "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+        "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}"
     )
     val routesWithoutStatusBar = listOf(
@@ -234,12 +234,12 @@ fun AuthenticatedStack() {
                     }
                 }
                 composable(
-                    route = "${Screen.MeetupDetails.route}/{slugId}",
-                    arguments = listOf(navArgument("slugId") { type = NavType.StringType })
+                    route = "${Screen.MeetupDetails.route}/{id}",
+                    arguments = listOf(navArgument("id") { type = NavType.StringType })
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
-                        it.getString("slugId")?.let { slugId ->
-                            MeetupDetailsScreen(slugId)
+                        it.getString("id")?.let { id ->
+                            MeetupDetailsScreen(id)
                         }
                     }
                 }
@@ -269,19 +269,19 @@ fun AuthenticatedStack() {
                     BrendonAIWebView()
                 }
                 composable(
-                    route = "${Screen.DailyCall.route}/{url}/{token}/{slugId}",
+                    route = "${Screen.DailyCall.route}/{url}/{token}/{id}",
                     arguments = listOf(
                         navArgument("url") { type = NavType.StringType },
                         navArgument("token") { type = NavType.StringType },
-                        navArgument("slugId") { type = NavType.StringType },
+                        navArgument("id") { type = NavType.StringType },
                     )
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         val url = it.getString("url")?.let { url -> Uri.decode(url) }
                         val token = it.getString("token")?.let { token -> Uri.decode(token) }
-                        val slugId = it.getString("slugId")
-                        if (url != null && token != null && slugId != null) {
-                            DailyCallScreen(url, token, slugId)
+                        val id = it.getString("id")
+                        if (url != null && token != null && id != null) {
+                            DailyCallScreen(url, token, id)
                         }
                     }
                 }

@@ -77,7 +77,7 @@ fun ChallengeIntroductionTab(
                 ) {
                     ChallengeStatsIndicator(
                         days = it.days.size,
-                        joinCount = uiState.joinCount,
+                        joinCount = it.socialProof?.joinCount ?: 0,
                         lightColors = false
                     )
                 }

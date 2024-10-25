@@ -32,7 +32,7 @@ fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
                 detectTapGestures(onLongPress = { onLongPress() })
             }
     ) {
-        ProfileImageComponent(message.author?.profileImage?.s3Key, 36)
+        ProfileImageComponent(message.author?.profileImage?.url, 36)
 
         Spacer(modifier = Modifier.width(8.dp))
 

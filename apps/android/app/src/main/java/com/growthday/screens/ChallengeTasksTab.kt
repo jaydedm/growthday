@@ -96,7 +96,7 @@ fun ChallengeTasksTab(
         else -> null
     }
 
-    val challengeId = uiState.challenge?.slugId
+    val challengeId = uiState.challenge?.id
     val progressId = uiState.challengeProgress?.id
 
     val isEnabled = restrictionMessage == null
@@ -133,12 +133,12 @@ fun ChallengeTasksTab(
                             imageUrl = task.images?.firstOrNull()?.url,
                             challengeId = challengeId,
                             progressId = progressId,
-                            dayId = selectedDayStatus.day.slugId,
+                            dayId = selectedDayStatus.day.id,
                             onMarkCompleteClick = {
-                                onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
+                                onMarkCompleteClick(selectedDayStatus.day.id, task.id)
                             },
                             onShareClick = {
-                                onMarkCompleteClick(selectedDayStatus.day.slugId, task.slugId)
+                                onMarkCompleteClick(selectedDayStatus.day.id, task.id)
                             },
                             isEnabled = isEnabled
                         )
@@ -339,7 +339,7 @@ fun TaskItem(
                 }
 
                 EntityType.CHALLENGE_TASK_JOURNAL -> {
-                    val parentId = "$challengeId#$dayId#${task.slugId}#$progressId"
+                    val parentId = "$challengeId#$dayId#${task.id}#$progressId"
                     val question = task.description
 
                     JournalTask(

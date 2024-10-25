@@ -12,6 +12,7 @@ import com.amplifyframework.core.model.ModelSchema
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Comment
 import com.amplifyframework.datastore.generated.model.CommentParentType
+import com.amplifyframework.datastore.generated.model.CommentPinnedState
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.datastore.generated.model.CommentVisibility
 import com.growthday.models.AuthSessionModel
@@ -32,7 +33,9 @@ object CommentRequests {
             parentType = parentType,
             visibility = CommentVisibility.VISIBLE,
             type = CommentType.COMMENT,
-            owner = user.userId
+            owner = user.userId,
+            threadId = parentId,
+            pinnedState = CommentPinnedState.UNPINNED
         )
 
         val req = AppSyncGraphQLRequest.builder()
@@ -99,33 +102,44 @@ object CommentRequests {
                         SelectionSet("nextToken"),
                         SelectionSet(
                             "items", hashSetOf(
-                                SelectionSet("content"),
                                 SelectionSet("id"),
+                                SelectionSet("content"),
+                                SelectionSet("owner"),
                                 SelectionSet("createdAt"),
+                                SelectionSet("updatedAt"),
+                                SelectionSet("threadId"),
                                 SelectionSet("parentId"),
                                 SelectionSet("parentType"),
                                 SelectionSet("type"),
-                                SelectionSet("updatedAt"),
-                                SelectionSet("owner"),
+                                SelectionSet("likesCount"),
+                                SelectionSet("commentsCount"),
                                 SelectionSet("version"),
                                 SelectionSet("visibility"),
+                                SelectionSet("pinnedState"),
                                 SelectionSet(
                                     "author",
                                     hashSetOf(
+                                        SelectionSet("owner"),
                                         SelectionSet("publicProfileId"),
                                         SelectionSet("displayName"),
-                                        SelectionSet("owner"),
-                                        SelectionSet("bio"),
-                                        SelectionSet("createdAt"),
-                                        SelectionSet("updatedAt"),
                                         SelectionSet(
                                             "profileImage",
                                             hashSetOf(
-                                                SelectionSet("s3Key"),
+                                                SelectionSet("url"),
+                                                SelectionSet("cdnId"),
                                                 SelectionSet("height"),
                                                 SelectionSet("width"),
                                             )
                                         ),
+                                    ),
+                                ),
+                                SelectionSet(
+                                    "images",
+                                    hashSetOf(
+                                        SelectionSet("url"),
+                                        SelectionSet("cdnId"),
+                                        SelectionSet("width"),
+                                        SelectionSet("height"),
                                     ),
                                 )
                             )
@@ -148,32 +162,44 @@ object CommentRequests {
                 SelectionSet(
                     "",
                     hashSetOf(
-                        SelectionSet("content"),
                         SelectionSet("id"),
+                        SelectionSet("content"),
+                        SelectionSet("owner"),
                         SelectionSet("createdAt"),
+                        SelectionSet("updatedAt"),
+                        SelectionSet("parentId"),
                         SelectionSet("parentId"),
                         SelectionSet("parentType"),
                         SelectionSet("type"),
-                        SelectionSet("updatedAt"),
-                        SelectionSet("owner"),
+                        SelectionSet("likesCount"),
+                        SelectionSet("commentsCount"),
                         SelectionSet("version"),
                         SelectionSet("visibility"),
+                        SelectionSet("pinnedState"),
                         SelectionSet(
                             "author",
                             hashSetOf(
-                                SelectionSet("displayName"),
-                                SelectionSet("bio"),
                                 SelectionSet("owner"),
                                 SelectionSet("publicProfileId"),
-                                SelectionSet("createdAt"),
+                                SelectionSet("displayName"),
                                 SelectionSet(
                                     "profileImage",
                                     hashSetOf(
-                                        SelectionSet("s3Key"),
+                                        SelectionSet("url"),
+                                        SelectionSet("cdnId"),
                                         SelectionSet("height"),
                                         SelectionSet("width"),
                                     )
                                 ),
+                            ),
+                        ),
+                        SelectionSet(
+                            "images",
+                            hashSetOf(
+                                SelectionSet("url"),
+                                SelectionSet("cdnId"),
+                                SelectionSet("width"),
+                                SelectionSet("height"),
                             ),
                         )
                     )
@@ -184,7 +210,7 @@ object CommentRequests {
 }
 
 data class CommentSubscriptionInput(
-    val parentId: BeginsWithFilter,
+    val threadId: BeginsWithFilter,
 )
 
 data class BeginsWithFilter(
@@ -194,14 +220,15 @@ data class BeginsWithFilter(
 data class CreateCommentInput(
     val content: String,
     val parentId: String,
+    val threadId: String,
     val createdAt: String,
     val id: String,
     val type: CommentType,
     val parentType: CommentParentType,
     val visibility: CommentVisibility,
     val owner: String,
+    val pinnedState: CommentPinnedState,
 )
-
 
 
 data class ModelCommentByTypeInput(

@@ -203,7 +203,7 @@ private fun ChallengeShelf(
                     contentDescription = challengeWithProof.challenge.description.orEmpty(),
                     days = challengeWithProof.days,
                     joinCount = challengeWithProof.socialProof?.joinCount,
-                    challengeId = challengeWithProof.challenge.slugId
+                    challengeId = challengeWithProof.challenge.id
                 )
             }
         }

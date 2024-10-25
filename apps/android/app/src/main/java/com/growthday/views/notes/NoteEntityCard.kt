@@ -72,7 +72,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
             entity?.images?.firstOrNull()?.url?.let {
                 imageUrl = it
             }
-            entity?.rootSlugId?.let {
+            entity?.rootEntityId?.let {
                 course = getEntity(slugId = it, withChildren = false)
             }
             isLoading = false

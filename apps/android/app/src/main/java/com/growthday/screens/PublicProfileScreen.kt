@@ -42,7 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.UserProfileImage
+import com.amplifyframework.datastore.generated.model.CdnImage
 import com.growthday.R
 import com.growthday.models.PublicProfileViewModel
 import com.growthday.models.state.PublicProfileState
@@ -75,7 +75,7 @@ fun PublicProfileScreen(
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
                     PublicProfileTopBar(
-                        profileImagePath = data.profile?.profileImage?.s3Key,
+                        profileImagePath = data.profile?.profileImage?.url,
                         displayName = data.profile?.displayName,
                         cover = data.profile?.cover,
                         createdAt = data.profile?.createdAt,
@@ -311,7 +311,7 @@ private fun EditImageItem(
 private fun PublicProfileTopBar(
     profileImagePath: String?,
     displayName: String?,
-    cover: UserProfileImage?,
+    cover: CdnImage?,
     createdAt: Temporal.DateTime?,
     navigateBack: () -> Unit,
 ) {
@@ -321,7 +321,7 @@ private fun PublicProfileTopBar(
             .fillMaxWidth()
             .size(270.dp)
     ) {
-        CoverComponent(url = cover?.s3Key, isS3Path = true)
+        CoverComponent(url = cover?.url, isS3Path = true)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(

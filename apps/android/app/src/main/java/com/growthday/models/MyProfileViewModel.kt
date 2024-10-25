@@ -3,9 +3,9 @@ package com.growthday.models
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.datastore.generated.model.CdnImage
 import com.amplifyframework.datastore.generated.model.SocialMediaLinks
 import com.amplifyframework.datastore.generated.model.UserProfile
-import com.amplifyframework.datastore.generated.model.UserProfileImage
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.UpdateUserProfileUseCase
 import com.growthday.models.state.EditSettingsBottomSheetState
@@ -246,19 +246,19 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    fun onRemoveImage(type: EditSettingsBottomSheetType) {
+    fun onRemoveImage(type: EditSettingsBottomSheetType, cdnId: String) {
         when (type) {
-            EditSettingsBottomSheetType.AVATAR -> onRemoveAvatarImage()
-            EditSettingsBottomSheetType.COVER -> onRemoveCoverImage()
+            EditSettingsBottomSheetType.AVATAR -> onRemoveAvatarImage(cdnId)
+            EditSettingsBottomSheetType.COVER -> onRemoveCoverImage(cdnId)
             else -> {}
         }
     }
 
-    private fun onRemoveCoverImage() {
+    private fun onRemoveCoverImage(cdnId: String) {
         viewModelScope.launch {
             val profile = userProfile.value
             val updatedProfile = profile?.copyOfBuilder()
-                ?.cover(UserProfileImage.builder().s3Key("").build())
+                ?.cover(CdnImage.builder().url("").cdnId(cdnId).build())
                 ?.build()
 
             updatedProfile?.let {
@@ -269,11 +269,11 @@ class MyProfileViewModel @Inject constructor(
         }
     }
 
-    private fun onRemoveAvatarImage() {
+    private fun onRemoveAvatarImage(cdnId: String) {
         viewModelScope.launch {
             val profile = userProfile.value
             val updatedProfile = profile?.copyOfBuilder()
-                ?.profileImage(UserProfileImage.builder().s3Key("").build())
+                ?.profileImage(CdnImage.builder().url("").cdnId(cdnId).build())
                 ?.build()
 
             updatedProfile?.let {
@@ -306,8 +306,9 @@ class MyProfileViewModel @Inject constructor(
             val profile = userProfile.value
             val updatedProfile = profile?.copyOfBuilder()
                 ?.cover(
-                    UserProfileImage.builder()
-                        .s3Key(image.url)
+                    CdnImage.builder()
+                        .url(image.url)
+                        .cdnId("") // call create cdn mutation
                         .width(image.width)
                         .height(image.height)
                         .build()
@@ -326,8 +327,9 @@ class MyProfileViewModel @Inject constructor(
             val profile = userProfile.value
             val updatedProfile = profile?.copyOfBuilder()
                 ?.profileImage(
-                    UserProfileImage.builder()
-                        .s3Key(image.url)
+                    CdnImage.builder()
+                        .url(image.url)
+                        .cdnId("") // call create cdn mutation
                         .width(image.width)
                         .height(image.height)
                         .build()

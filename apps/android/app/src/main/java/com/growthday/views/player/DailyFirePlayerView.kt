@@ -77,8 +77,8 @@ fun DailyFirePlayer(dailyFire: Entity) {
     val socialProofViewModel: SocialProofViewModel = viewModel()
     val socialProof by socialProofViewModel.socialProof.collectAsState()
 
-    LaunchedEffect(dailyFire.slugId) {
-        socialProofViewModel.getOrCreate(dailyFire.slugId)
+    LaunchedEffect(dailyFire.id) {
+        socialProofViewModel.getOrCreate(dailyFire.id)
     }
 
     val colors = CardColors(
@@ -164,7 +164,7 @@ fun DailyFirePlayer(dailyFire: Entity) {
                             onClick = {
                                 AnalyticsService.track(
                                     Click(
-                                        elementId = dailyFire.slugId,
+                                        elementId = dailyFire.id,
                                         type = ElementType.BUTTON,
                                         name = "Share"
                                     )

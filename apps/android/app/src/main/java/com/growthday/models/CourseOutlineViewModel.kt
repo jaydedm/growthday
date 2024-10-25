@@ -89,20 +89,20 @@ class CourseOutlineViewModel : ViewModel() {
                         .sortedBy { it.order }
                         .map { lesson ->
                             val progress = recentlyPlayed?.children
-                                ?.firstOrNull { it.entityId == lesson.slugId }
+                                ?.firstOrNull { it.entityId == lesson.id }
                                 ?.playbackPercentage ?: 0.0
 
-                            newProgressUpdates[lesson.slugId] = progress
+                            newProgressUpdates[lesson.id] = progress
 
                             Lesson(
-                                lessonId = lesson.slugId,
+                                lessonId = lesson.id,
                                 title = lesson.title,
                                 progress = progress
                             )
                         }
                     chapters.add(
                         Chapter(
-                            chapterId = child.slugId,
+                            chapterId = child.id,
                             title = child.title,
                             lessons = chapterLessons,
                             progress = chapterLessons.sumOf { it.progress }
@@ -113,14 +113,14 @@ class CourseOutlineViewModel : ViewModel() {
 
                 EntityType.COURSE_LESSON -> {
                     val progress = recentlyPlayed?.children
-                        ?.firstOrNull { it.entityId == child.slugId }
+                        ?.firstOrNull { it.entityId == child.id }
                         ?.playbackPercentage ?: 0.0
 
-                    newProgressUpdates[child.slugId] = progress
+                    newProgressUpdates[child.id] = progress
 
                     courseLessons.add(
                         Lesson(
-                            lessonId = child.slugId,
+                            lessonId = child.id,
                             title = child.title,
                             progress = progress
                         )
@@ -139,7 +139,7 @@ class CourseOutlineViewModel : ViewModel() {
 
         outline.update {
             CourseOutline(
-                courseId = children.first().rootSlugId,
+                courseId = children.first().rootEntityId,
                 lessons = courseLessons,
                 chapters = chapters,
                 progress = recentlyPlayed?.playbackPercentage ?: 0.0

@@ -81,19 +81,19 @@ class DailyCallViewModel @Inject constructor(
             DailyCallState.Initial.Loading
         )
 
-    fun initialize(slugId: String) {
+    fun initialize(id: String) {
         viewModelScope.launch {
-            subscribe(slugId)
-            loadData(slugId)
+            subscribe(id)
+            loadData(id)
         }
     }
 
-    private fun subscribe(slugId: String) {
+    private fun subscribe(id: String) {
         if (onMeetupUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(meetupSubscription(slugId))
+            GrowthDayAPI.subscribe(meetupSubscription(id))
                 ?.catch {
                     Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
                 }
@@ -107,9 +107,9 @@ class DailyCallViewModel @Inject constructor(
         }
     }
 
-    private suspend fun loadData(slugId: String) {
+    private suspend fun loadData(id: String) {
         getUserProfileUseCase.invoke().collect { userResponse ->
-            getMeetup(slugId)?.let { entityResponse ->
+            getMeetup(id)?.let { entityResponse ->
                 userState.update { userResponse }
                 meetupDetailsState.update { entityResponse }
             }
@@ -183,10 +183,10 @@ class DailyCallViewModel @Inject constructor(
         settingsState.update { it.copy(isHostLeaving = !it.isHostLeaving) }
     }
 
-    fun endCall(slugId: String) {
+    fun endCall(id: String) {
         viewModelScope.launch {
             endCallState.value = EndCallState.Initial.Loading
-            endMeetup(slugId)?.let {
+            endMeetup(id)?.let {
                 toggleIsHostLeaving()
                 endCallState.value = EndCallState.Success
             } ?: kotlin.run {

@@ -18,14 +18,15 @@ suspend fun searchMeetups(): List<Meetup> {
                     owner
                     displayName
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
                 liveState
                 duration
                 owner
                 roomUrl
-                slugId
+                id
                 rsvpCount
                 rsvps {
                     items {
@@ -53,10 +54,10 @@ suspend fun searchMeetups(): List<Meetup> {
     return GrowthDayAPI.query(request) ?: emptyList()
 }
 
-suspend fun joinMeetup(slugId: String): JoinMeetupResponse? {
+suspend fun joinMeetup(id: String): JoinMeetupResponse? {
     val document = """
-            mutation JoinMeetup(${'$'}slugId: String!) {
-                joinMeetup(slugId: ${'$'}slugId) {
+            mutation JoinMeetup(${'$'}id: String!) {
+                joinMeetup(id: ${'$'}id) {
                     token
                 }
             }
@@ -65,7 +66,7 @@ suspend fun joinMeetup(slugId: String): JoinMeetupResponse? {
     val responseType = object : TypeToken<JoinResponse>() {}.type
     val request = SimpleGraphQLRequest<JoinResponse>(
         document,
-        mapOf("slugId" to slugId),
+        mapOf("id" to id),
         responseType,
         GsonVariablesSerializer()
     )
@@ -73,10 +74,10 @@ suspend fun joinMeetup(slugId: String): JoinMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.joinMeetup
 }
 
-suspend fun startMeetup(slugId: String): StartMeetupResponse? {
+suspend fun startMeetup(id: String): StartMeetupResponse? {
     val document = """
-            mutation StartMeetup(${'$'}slugId: String!) {
-                startMeetup(slugId: ${'$'}slugId) {
+            mutation StartMeetup(${'$'}id: String!) {
+                startMeetup(slugId: ${'$'}id) {
                     token,
                     url
                 }
@@ -86,7 +87,7 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     val responseType = object : TypeToken<StartResponse>() {}.type
     val request = SimpleGraphQLRequest<StartResponse>(
         document,
-        mapOf("slugId" to slugId),
+        mapOf("id" to id),
         responseType,
         GsonVariablesSerializer()
     )
@@ -94,7 +95,7 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
-suspend fun endMeetup(slugId: String): Meetup? {
+suspend fun endMeetup(id: String): Meetup? {
     val document = """
             mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
                 updateMeetup(input: ${'$'}input) {
@@ -104,7 +105,7 @@ suspend fun endMeetup(slugId: String): Meetup? {
         """.trimIndent()
 
     val input = mapOf(
-        "slugId" to slugId,
+        "id" to id,
         "liveState" to "ENDED"
     )
     val request = SimpleGraphQLRequest<MeetupLiveStateResponse>(
@@ -129,16 +130,16 @@ data class JoinResponse(
     val joinMeetup: JoinMeetupResponse,
 )
 
-suspend fun getMeetup(slugId: String): Meetup? {
+suspend fun getMeetup(id: String): Meetup? {
     val queryDocument = """
         query GetMeetup {
-            getMeetup(slugId: "$slugId") {
+            getMeetup(id: "$id") {
                 agenda
                 duration
                 liveState
                 owner
                 roomUrl
-                slugId
+                id
                 startTime
                 title
                 author {
@@ -146,7 +147,8 @@ suspend fun getMeetup(slugId: String): Meetup? {
                     owner
                     displayName
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
                 thumbnail {
@@ -177,11 +179,11 @@ data class GetMeetupResponse(
     val getMeetup: Meetup,
 )
 
-fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
+fun meetupSubscription(id: String): SimpleGraphQLRequest<Meetup> {
     val operationName = "onUpdateMeetup"
     val document = """
-        subscription UpdateMeetup(${'$'}slugId: ID!) {
-            $operationName(filter: {slugId: {eq: ${'$'}slugId}}) {
+        subscription UpdateMeetup(${'$'}id: ID!) {
+            $operationName(filter: {id: {eq: ${'$'}id}}) {
                 liveState
                 rsvpCount
                 rsvps {
@@ -195,7 +197,7 @@ fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
 
     return SimpleGraphQLRequest<Meetup>(
         document,
-        mapOf("slugId" to slugId),
+        mapOf("id" to id),
         object : TypeToken<Meetup>() {}.type,
         GsonVariablesSerializer()
     )

@@ -35,7 +35,7 @@ class ProfileSettingsViewModel @Inject constructor(
 
                     ProfileSettingsState.Data(
                         username = data?.displayName,
-                        avatar = data?.profileImage?.s3Key,
+                        avatar = data?.profileImage?.url,
                         hasUpdateName = nameState is Response.Success
                     )
                 }

@@ -81,7 +81,7 @@ fun ChatListView(
                 ChatMessageInput(
                     messageText = messageText,
                     onMessageTextChanged = { messageText = it },
-                    profileAvatar = viewModel.userProfile?.profileImage?.s3Key,
+                    profileAvatar = viewModel.userProfile?.profileImage?.url,
                     onSend = {
                         viewModel.create(messageText)
                         messageText = ""

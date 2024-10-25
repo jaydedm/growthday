@@ -2,9 +2,9 @@ package com.growthday.models
 
 import com.amplifyframework.core.model.Model
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.CdnImage
 import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.MessageType
-import com.amplifyframework.datastore.generated.model.UserProfileImage
 
 data class ChatMessage(
     val id: String,
@@ -23,5 +23,5 @@ data class ChatMessageUserProfile(
     val owner: String? = null,
     val displayName: String? = null,
     val publicProfileId: String? = null,
-    val profileImage: UserProfileImage? = null,
+    val profileImage: CdnImage? = null,
 ) : Model

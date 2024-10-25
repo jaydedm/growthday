@@ -16,8 +16,8 @@ fun searchEntitiesRequest(limit: Int, query: String, offset: Int): SimpleGraphQL
                         "entityType," +
                         "description," +
                         "visibility," +
-                        "slugId," +
-                        "rootSlugId," +
+                        "id," +
+                        "rootEntityId," +
                         "order," +
                         "images {" +
                             "height," +

@@ -61,7 +61,8 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
                     displayName
                     publicProfileId
                     profileImage {
-                      s3Key
+                      cdnId
+                      url
                     }
                   }
                 }
@@ -120,7 +121,8 @@ suspend fun listChatMessageByRoomIdAndPinnedState(
                     displayName
                     publicProfileId
                     profileImage {
-                      s3Key
+                      cdnId
+                      url
                     }
                   }
                 }
@@ -177,7 +179,8 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                     displayName
                     publicProfileId
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
             }
@@ -235,7 +238,8 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                     owner
                     publicProfileId
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
             }
@@ -273,7 +277,8 @@ suspend fun updateChatMessage(
                     publicProfileId
                     owner
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
             }
@@ -360,7 +365,8 @@ suspend fun createChatMessage(
                     displayName
                     publicProfileId
                     profileImage {
-                        s3Key
+                        cdnId
+                        url
                     }
                 }
             }

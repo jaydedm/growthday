@@ -40,10 +40,10 @@ suspend fun listChallenges(nextToken: String? = null, limit: Int = 20): List<Cha
                 nextToken
                 items {
                   description
-                  rootSlugId
+                  rootEntityId
                   entityType
                   publishAt
-                  slugId
+                  id
                   title
                   order
                   visibility
@@ -63,12 +63,12 @@ suspend fun listChallenges(nextToken: String? = null, limit: Int = 20): List<Cha
                   children {
                   entities {
                     items {
-                      slugId
+                      id
                       entityType
                       title
                       description
                       order
-                      rootSlugId
+                      rootEntityId
                       visibility
                       images {
                         height
@@ -85,15 +85,19 @@ suspend fun listChallenges(nextToken: String? = null, limit: Int = 20): List<Cha
                           assetType
                         }
                       }
+                      socialProof {
+                        parentId
+                        joinCount
+                      }
                       children {
                         entities {
                           items {
-                            slugId
+                            id
                             entityType
                             title
                             description
                             order
-                            rootSlugId
+                            rootEntityId
                             visibility
                             images {
                               height
@@ -116,7 +120,7 @@ suspend fun listChallenges(nextToken: String? = null, limit: Int = 20): List<Cha
                     }
                   }
                 }
-                }
+               }
             }
         }
     """.trimIndent()
@@ -192,15 +196,15 @@ suspend fun listChallengeProgressByOwnerAndEndTime(
     return GrowthDayAPI.query(req)
 }
 
-suspend fun getChallenge(slugId: String): Challenge? {
+suspend fun getChallenge(id: String): Challenge? {
     val queryDocument = """
         query GetChallenge {
-            getEntity(slugId: "$slugId") {
-                slugId
+            getEntity(id: "$id") {
+                id
                 entityType
                 title
                 description
-                rootSlugId
+                rootEntityId
                 startTime
                 order
                 validUntil
@@ -211,15 +215,19 @@ suspend fun getChallenge(slugId: String): Challenge? {
                     imageType
                     url
                 }
+                socialProof {
+                    parentId
+                    joinCount
+                }
                 children {
                   entities {
                     items {
-                      slugId
+                      id
                       entityType
                       title
                       description
                       order
-                      rootSlugId
+                      rootEntityId
                       visibility
                       images {
                         height
@@ -239,12 +247,12 @@ suspend fun getChallenge(slugId: String): Challenge? {
                       children {
                         entities {
                           items {
-                            slugId
+                            id
                             entityType
                             title
                             description
                             order
-                            rootSlugId
+                            rootEntityId
                             visibility
                             images {
                               height

@@ -194,7 +194,7 @@ fun CommentView(
             name.value = it
         }
 
-        author?.profileImage?.s3Key?.let {
+        author?.profileImage?.url?.let {
             imageKey.value = it
         }
     }

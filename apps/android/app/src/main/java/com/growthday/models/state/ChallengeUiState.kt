@@ -11,6 +11,5 @@ data class ChallengeUiState(
     val challengeProgress: ChallengeProgress? = null,
     val status: FetchStatus,
     val selectedTab: ChallengeTab = ChallengeTab.INTRODUCTION,
-    val joinCount: Int? = 0,
     val dayStatus: List<DayStatus>? = null
 )

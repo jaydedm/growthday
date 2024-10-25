@@ -43,7 +43,7 @@ private fun Meetup.getRsvpList() = (rsvps as? LoadedModelList)?.items
 private fun getProfile(event: ModelReference<UserProfile>) =
     (event as? LoadedModelReference<UserProfile>)?.value
 
-fun Meetup.getProfileImage() = (author as? LoadedModelReference)?.value?.profileImage?.s3Key
+fun Meetup.getProfileImage() = (author as? LoadedModelReference)?.value?.profileImage?.url
 
 fun Temporal.DateTime?.hasStartsInMessage(context: Context): String? {
     return this?.let {
