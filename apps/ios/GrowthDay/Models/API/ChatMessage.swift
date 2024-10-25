@@ -17,8 +17,7 @@ public struct ChatMessageUserProfile: Model{
     public let owner: String?
     public var displayName: String?
     public var publicProfileId: String?
-    public var profileImage: UserProfileImage?
-    
+    public var profileImage: CdnImage?
 }
 
 extension ChatMessage: Equatable {

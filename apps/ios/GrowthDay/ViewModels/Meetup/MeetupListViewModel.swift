@@ -119,8 +119,9 @@ class MeetupListViewModel {
                     owner: owner,
                     createdAt: Temporal.DateTime.now().iso8601String,
                     parentType: EventRsvpParentType.meetup.rawValue,
-                    socialProofId: meetup.id,
-                    userProfileId: publicProfileId
+                    userProfileId: owner,
+                    eventStartTime: meetup.startTime.iso8601String,
+                    meetupId: meetup.id
                 ))) != nil{
             goingMeetupIds.insert(meetup.id)
             rsvpMeetup = meetup

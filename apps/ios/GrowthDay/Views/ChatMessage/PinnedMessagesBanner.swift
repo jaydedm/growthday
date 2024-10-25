@@ -3,7 +3,7 @@ import SwiftUI
 struct PinnedMessagesBanner: View {
     var pinnedMessages: [ChatMessage]
     @State private var isExpanded: Bool = false
-    
+
     var body: some View {
         VStack {
             bannerHeader
@@ -12,7 +12,7 @@ struct PinnedMessagesBanner: View {
                 }
                 .background(Color.dailyFireLightOrange)
                 .foregroundColor(.white)
-            
+
             if isExpanded {
                 MessagesScrollView
                     .padding(.horizontal)
@@ -22,7 +22,7 @@ struct PinnedMessagesBanner: View {
         }
         .background(Color.neutral100)
     }
-    
+
     @ViewBuilder
     private var bannerHeader: some View {
         HStack {
@@ -30,24 +30,25 @@ struct PinnedMessagesBanner: View {
                 .frame(width: 14, height: 14)
                 .foregroundColor(.white)
                 .rotationEffect(.degrees(45))
-            
+
             Text("\(pinnedMessages.count)")
                 .typography(.body)
                 .foregroundColor(.white)
-            
+
             Spacer()
-            
+
             Text(isExpanded ? "View less" : "View pinned messages")
                 .font(.subheadline)
-            
+
             Spacer()
-            
+
             Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                 .foregroundColor(.white)
         }
-        .padding()
+        .padding(.horizontal)
+        .padding(.vertical, 8)
     }
-    
+
     private var MessagesScrollView: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading) {
@@ -56,15 +57,15 @@ struct PinnedMessagesBanner: View {
                         RichTextReaderView(.constant(message.content))
                             .typography(.body)
                             .padding(.vertical, 4)
-                        
+
                         Divider()
                     }
                 }
             }
             .padding(.vertical)
         }
-        .frame(maxHeight: 250)
+        .frame(maxHeight: 180)
     }
-    
-    
+
+
 }

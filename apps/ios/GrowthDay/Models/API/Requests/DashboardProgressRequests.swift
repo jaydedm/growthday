@@ -6,11 +6,12 @@ extension GraphQLRequest {
     static func getDashboardProgress() async -> GraphQLRequest<DashboardProgress> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         let date = Temporal.Date.now().formattedAsYYYYMMDD
-        
+        let operationName = "getDashboardProgress"
+
         var document: String {
           """
-              query MyQuery($owner: String!, $date: AWSDate!) {
-                getDashboardProgress(date: $date, owner: $owner) {
+              query GetDashboardProgress($owner: String!, $date: AWSDate!) {
+                \(operationName)(date: $date, owner: $owner) {
                   completeTime
                   date
                   children {
@@ -29,16 +30,18 @@ extension GraphQLRequest {
             document: document,
             variables: ["date": date, "owner": owner ?? ""],
             responseType: DashboardProgress.self,
-            decodePath: "getDashboardProgress",
+            decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
     static func createDashboardProgress(_ dashboardProgress: DashboardProgress) async -> GraphQLRequest<DashboardProgress>? {
+        let operationName = "createDashboardProgress"
+
         var document: String {
           """
-              mutation MyMutation($input: CreateDashboardProgressInput!) {
-                createDashboardProgress(input: $input) {
+              mutation CreateDashboardProgress($input: CreateDashboardProgressInput!) {
+                \(createDashboardProgress)(input: $input) {
                   owner
                   date
                   createdAt
@@ -67,16 +70,18 @@ extension GraphQLRequest {
             document: document,
             variables: ["input": input as Any],
             responseType: DashboardProgress.self,
-            decodePath: "createDashboardProgress",
+            decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
     static func updateDashboardProgress(_ dashboardProgress: DashboardProgress) async -> GraphQLRequest<DashboardProgress>? {
+        let operationName = "updateDashboardProgress"
+
         var document: String {
           """
-              mutation MyMutation($input: UpdateDashboardProgressInput!) {
-                updateDashboardProgress(input: $input) {
+              mutation UpdateDashboardProgress($input: UpdateDashboardProgressInput!) {
+                \(operationName)(input: $input) {
                   owner
                   date
                   createdAt
@@ -105,7 +110,7 @@ extension GraphQLRequest {
             document: document,
             variables: ["input": input as Any],
             responseType: DashboardProgress.self,
-            decodePath: "updateDashboardProgress",
+            decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }

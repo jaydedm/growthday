@@ -3,9 +3,11 @@ import Amplify
 
 extension GraphQLRequest {
     static func getEntity(id: String) -> GraphQLRequest<EntityWithoutChildren> {
+        let operationName = "getEntity"
+
         let document = """
-            query MyQuery($id: ID!) {
-              getEntity(id: $id) {
+            query GetEntity($id: ID!) {
+              \(operationName)(id: $id) {
                 entityType
                 description
                 order
@@ -34,7 +36,7 @@ extension GraphQLRequest {
             document: document,
             variables: ["id": id],
             responseType: EntityWithoutChildren.self,
-            decodePath: "getEntity"
+            decodePath: operationName
         )
     }
 }

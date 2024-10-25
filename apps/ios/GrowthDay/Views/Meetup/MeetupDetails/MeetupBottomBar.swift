@@ -52,7 +52,7 @@ struct MeetupBottomBar: View {
     @ViewBuilder
     private var shareButton: some View {
         VStack {
-            ShareButton(url: ShareUrls.meetup, title: "Meetup")
+            ShareButton(url: viewModel.meetup?.shareUrl ?? ShareUrls.meetup, title: "Meetup")
             Text("Share")
                 .typography(.bodySmall)
         }

@@ -6,10 +6,10 @@ struct MeetupScreen: View {
     @State private var viewModel = MeetupViewModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     var body: some View {
         ZStack {
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 meetupContentView
             }
             VStack {
@@ -39,7 +39,7 @@ struct MeetupScreen: View {
         }
         .environment(viewModel)
     }
-    
+
     @ViewBuilder
     private var meetupContentView: some View {
         if viewModel.isLoading {
@@ -56,16 +56,16 @@ struct MeetupScreen: View {
             }
         }
     }
-    
+
     private func loadMeetupData() async {
         guard let userProfile = userProfileViewModel.userProfile else { return }
-        
+
         await viewModel.loadMeetup(
             meetupId: meetupId,
             owner: userProfile.owner,
             publicProfileId: userProfile.publicProfileId
         )
-        
+
         if viewModel.meetup != nil {
             await viewModel.getMeetupRSVP()
         }

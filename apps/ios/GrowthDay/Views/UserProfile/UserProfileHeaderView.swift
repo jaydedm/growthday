@@ -1,5 +1,6 @@
 import SwiftUI
 import Amplify
+import Kingfisher
 
 struct UserProfileHeaderView: View {
     var disabled = true
@@ -10,13 +11,12 @@ struct UserProfileHeaderView: View {
             if let profile = viewModel.userProfile {
                 // Cover Image
                 if let coverImage = profile.cover {
-                    ImageViewer(
-                        imageInput: ImageInput(height: coverImage.height, width: coverImage.width, URL: coverImage.url),
-                        height: 220,
-                        width: UIScreen.main.bounds.width,
-                        enableFullScreen: false,
-                        cornerRadius: 0
-                    )
+                    KFImage(URL(string: coverImage.url) )
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: UIScreen.main.bounds.width, height: 220)
+                        .clipped()
+                    
                 } else {
                     Image("UserProfileCover")
                         .resizable()

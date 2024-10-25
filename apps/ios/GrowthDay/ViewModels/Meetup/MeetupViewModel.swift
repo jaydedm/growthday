@@ -77,7 +77,7 @@ class MeetupViewModel {
     }
 
     func createMeetupRSVP() async {
-        guard let owner = owner , let publicProfileId = publicProfileId,  let meetupId = meetup?.id else { return }
+        guard let owner = owner , let publicProfileId = publicProfileId,  let meetupId = meetup?.id, let startTime = meetup?.startTime.iso8601String else { return }
         rsvpLoading = true
         defer { rsvpLoading = false }
         meetupRSPV = await GrowthDayAPI.query(request:
@@ -86,8 +86,9 @@ class MeetupViewModel {
                     owner: owner,
                     createdAt: Temporal.DateTime.now().iso8601String,
                     parentType: EventRsvpParentType.meetup.rawValue,
-                    socialProofId: meetupId,
-                    userProfileId: publicProfileId
+                    userProfileId: owner,
+                    eventStartTime: startTime,
+                    meetupId: meetupId
                 ))
 
         self.meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))

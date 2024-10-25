@@ -94,7 +94,8 @@ extension GraphQLRequest {
                         publicProfileId
                         profileImage {
                             height
-                            s3Key
+                            cdnId
+                            url
                             width
                         }
                     }
@@ -150,7 +151,8 @@ extension GraphQLRequest {
                         publicProfileId
                         profileImage {
                             height
-                            s3Key
+                            cdnId
+                            url
                             width
                         }
                     }
@@ -195,7 +197,8 @@ extension GraphQLRequest {
                     publicProfileId
                     profileImage {
                         height
-                        s3Key
+                        cdnId
+                        url
                         width
                     }
                 }
@@ -232,7 +235,8 @@ extension GraphQLRequest {
                     publicProfileId
                     profileImage {
                         height
-                        s3Key
+                        cdnId
+                        url
                         width
                     }
                 }
@@ -298,7 +302,8 @@ extension GraphQLRequest {
                     publicProfileId
                     profileImage {
                         height
-                        s3Key
+                        cdnId
+                        url
                         width
                     }
                 }
@@ -344,7 +349,8 @@ extension GraphQLRequest {
                     publicProfileId
                     profileImage {
                         height
-                        s3Key
+                        cdnId
+                        url
                         width
                     }
                 }

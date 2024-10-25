@@ -5,10 +5,12 @@ import AWSPluginsCore
 extension GraphQLRequest {
     static func listRecentlyPlayed() async -> GraphQLRequest<Items<RecentlyPlayed>> {
         let user = await AuthSessionModel.getCurrentUser()
+        let operationName = "listRecentlyPlayedByOwnerAndLastPlayedAt"
+
         var recentlyPlayedDocument: String {
           """
-            query MyQuery($owner: String!) {
-              listRecentlyPlayedByOwnerAndLastPlayedAt(owner: $owner, sortDirection: DESC) {
+            query ListRecentlyPlayedByOwnerAndLastPlayedAt($owner: String!) {
+              \(operationName)(owner: $owner, sortDirection: DESC) {
                 items {
                   id
                   owner
@@ -35,7 +37,7 @@ extension GraphQLRequest {
             document: recentlyPlayedDocument,
             variables: ["owner": "\(user?.userId ?? "")" as Any],
             responseType: Items<RecentlyPlayed>.self,
-            decodePath: "listRecentlyPlayedByOwnerAndLastPlayedAt",
+            decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }

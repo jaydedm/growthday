@@ -6,7 +6,7 @@ extension GraphQLRequest {
     static func onSocialProofUpdate(_ parentId: String) -> GraphQLRequest<SocialProof> {
         let operationName = "onUpdateSocialProof"
         let document = """
-            subscription MySubscription {
+            subscription onUpdateSocialProof {
               \(operationName)(filter: {parentId: {beginsWith: "\(parentId)"}}) {
                 version
                 sharesCount

@@ -3,10 +3,11 @@ import Amplify
 
 extension GraphQLRequest {
     static func listEntitiesByEntityTypeAndPublishAt(entityType: EntityType, nextToken: String?) -> GraphQLRequest<Items<EntityWithoutChildren>> {
-        
+        let operationName = "listEntityByEntityTypeAndPublishAt"
+
         let document = """
-            query MyQuery($entityType: EntityType!, $nextToken: String = null) {
-              listEntityByEntityTypeAndPublishAt(entityType: $entityType, sortDirection: DESC, limit: 20, nextToken: $nextToken) {
+            query ListEntityByEntityTypeAndPublishAt($entityType: EntityType!, $nextToken: String = null) {
+              \(operationName)(entityType: $entityType, sortDirection: DESC, limit: 20, nextToken: $nextToken) {
                 nextToken
                 items {
                   description
@@ -37,7 +38,7 @@ extension GraphQLRequest {
             document: document,
             variables: ["entityType": entityType.rawValue, "nextToken": nextToken as Any],
             responseType: Items<EntityWithoutChildren>.self,
-            decodePath: "listEntityByEntityTypeAndPublishAt"
+            decodePath: operationName
         )
     }
 }

@@ -46,6 +46,10 @@ extension GraphQLRequest {
                 url
                 imageType
               }
+              socialProof {
+                parentId
+                joinCount
+              }  
               startTime
               validUntil
               children {

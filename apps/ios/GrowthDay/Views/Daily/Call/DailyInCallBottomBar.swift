@@ -27,8 +27,8 @@ struct DailyInCallBottomBar: View {
             .background(Color.neutral50)
             .cornerRadius(8)
             .sheet(isPresented: $isCommentsModalPresented) {
-                if let entityId = model.entity?.id {
-                    CommentListView(entityId: entityId)
+                if let entityId = model.entity?.id ?? model.meetup?.id {
+                    ChatListView(entityId: entityId)
                         .presentationDragIndicator(.visible)
                 } else {
                     ProgressView().padding(.top, 40)

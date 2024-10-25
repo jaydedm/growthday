@@ -25,10 +25,12 @@ struct UpdateRecentlyPlayedInput: Encodable {
 extension GraphQLRequest {
     static func updateRecentlyPlayed(_ recentlyPlayed: RecentlyPlayed) async -> GraphQLRequest<RecentlyPlayed> {
         let user = await AuthSessionModel.getCurrentUser()
+        let operationName = "updateRecentlyPlayed"
+
         var recentlyPlayedDocument: String {
           """
-            mutation MyMutation($input: UpdateRecentlyPlayedInput!) {
-              updateRecentlyPlayed(input: $input) {
+            mutation UpdateRecentlyPlayed($input: UpdateRecentlyPlayedInput!) {
+              \(operationName)(input: $input) {
                 id
                 entityType
                 entityId
@@ -62,7 +64,7 @@ extension GraphQLRequest {
             document: recentlyPlayedDocument,
             variables: ["input": jsonObject as Any],
             responseType: RecentlyPlayed.self,
-            decodePath: "updateRecentlyPlayed",
+            decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }

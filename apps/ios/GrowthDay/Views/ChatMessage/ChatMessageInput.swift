@@ -6,7 +6,7 @@ struct ChatMessageInput: View {
 
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     var onSend: (_ messageText: String) -> Void
-    
+
     var body: some View {
         Divider()
         HStack {
@@ -20,18 +20,19 @@ struct ChatMessageInput: View {
                     showBorder: false
                 ).padding(.trailing, 8)
             }
-            
+
             HStack(alignment: .center) {
-                ZStack(alignment: .leading) {
+                ZStack(alignment: .topLeading) {
                     TextEditor(text: $messageText)
                         .typography(.body)
                         .focused($focused)
                         .frame(minHeight: 32, maxHeight: 64)
-                    
+
                     if !focused && messageText.isEmpty {
                         Text("Add a message...")
                             .typography(.body)
                             .padding(.leading, 4)
+                            .padding(.top, 8)
                     }
                 }
                 .background(
@@ -44,7 +45,7 @@ struct ChatMessageInput: View {
                         .stroke(focused ? Color.blue : Color.clear, lineWidth: 1)
                 )
                 .cornerRadius(10)
-                
+
                 Button(action: {
                     withAnimation {
                         onSend(messageText)

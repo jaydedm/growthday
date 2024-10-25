@@ -1,4 +1,5 @@
 import SwiftUI
+import Kingfisher
 
 struct AvatarView: View {
     var name: String
@@ -12,13 +13,14 @@ struct AvatarView: View {
 
     var body: some View {
         ZStack {
-            if let imageInput = imageInput {
-                ImageViewer(
-                    imageInput: imageInput,
-                    height: size,
-                    width: size,
-                    enableFullScreen: false
-                ).frame(width: size, height: size)
+            if let url = imageInput?.URL {
+                KFImage(URL(string: url) )
+                    .placeholder {
+                        ProgressView()
+                    }
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size)
                     .clipShape(Circle())
                     .padding(showBorder ? 4 : 0)
                     .background(Circle().stroke(borderColor, lineWidth: showBorder ? borderWidth : 0))

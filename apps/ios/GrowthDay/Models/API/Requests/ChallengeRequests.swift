@@ -21,6 +21,10 @@ extension GraphQLRequest {
                     url
                     imageType
                   }
+                  socialProof {
+                    parentId
+                    joinCount
+                  }        
                   startTime
                   validUntil
                   assets {
@@ -121,6 +125,10 @@ extension GraphQLRequest {
                   width
                   imageType
                   url
+                }
+                socialProof {
+                  parentId
+                  joinCount
                 }
                 children {
                   entities {

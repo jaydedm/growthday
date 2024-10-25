@@ -3,9 +3,11 @@ import Amplify
 
 extension GraphQLRequest {
     static func getNoteEntity(id: String) -> GraphQLRequest<NoteEntity> {
+        let operationName = "getEntity"
+
         let document = """
-            query MyQuery($id: ID!) {
-              getEntity(id: $id) {
+            query GetEntity($id: ID!) {
+              \(operationName)(id: $id) {
                 entityType
                 rootEntityId
                 id
@@ -22,7 +24,7 @@ extension GraphQLRequest {
             document: document,
             variables: ["id": id],
             responseType: NoteEntity.self,
-            decodePath: "getEntity"
+            decodePath: operationName
         )
     }
 }

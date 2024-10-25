@@ -4,10 +4,10 @@ extension GraphQLRequest {
     static func getDashboardCard() -> GraphQLRequest<DashboardCard> {
         let operationName = "getDashboardCard"
         let date = Temporal.Date.now().formattedAsYYYYMMDD
-        
+
         var document: String {
           """
-              query MyQuery($date: AWSDate!) {
+              query GetDashboardCard($date: AWSDate!) {
                 \(operationName)(date: $date) {
                   date
                   children {

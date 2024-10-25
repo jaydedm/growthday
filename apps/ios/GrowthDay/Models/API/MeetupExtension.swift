@@ -4,7 +4,7 @@ import AVFoundation
 import Amplify
 
 extension Meetup: Identifiable{
-    public var id: String { id }
+    public var id: String { slugId }
 
     static func == (lhs: Meetup, rhs: Meetup) -> Bool {
         return lhs.id == rhs.id

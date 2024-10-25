@@ -14,7 +14,7 @@ import Amplify
         guard parentId != nil else { return }
         
         if let response = await GrowthDayAPI.query(request: .listCommentsForEntity(entityId: parentId!)) {
-            list = response.elements
+            list = response.items
         }
     }
     
@@ -40,7 +40,7 @@ import Amplify
         Task {
             let htmlContent = "<p>\(content)</p>"
             await GrowthDayAPI.mutate(
-                request: .createComment(content: htmlContent, parentId: parentId)
+                request: .createComment(content: htmlContent, parentId: parentId, threadId: parentId)
             )
         }
     }

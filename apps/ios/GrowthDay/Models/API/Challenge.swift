@@ -18,7 +18,7 @@ struct Challenge: Searchable {
     var rootEntityId: String?
     var children: ChallengeDaysRelationship?
     var progress: ChallengeProgress?
-
+    var socialProof: SocialProof?
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {

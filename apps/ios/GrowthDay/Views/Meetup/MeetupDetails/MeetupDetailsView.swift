@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MeetupDetailsView: View {
     @Environment(MeetupViewModel.self) var viewModel
+    @Environment(AlertPopupModel.self) private var alertPopup
 
     var body: some View {
         HStack {
@@ -31,6 +32,15 @@ struct MeetupDetailsView: View {
                             .foregroundColor(.textSecondary)
                             .font(.system(size: 16))
                             .fontWeight(.light)
+                            .onTapGesture {
+                                Task{
+                                    if await CalendarEvent(id: meetup.id, title: meetup.title, startDate: meetup.startTime.foundationDate, endDate:  meetup.startTime.foundationDate.addingTimeInterval(TimeInterval(meetup.duration * 60.0)), description: meetup.agenda).requestCalendarAccess(){
+                                        alertPopup.message = "Event Added"
+                                    }else{
+                                        alertPopup.message = "Enable calendar access in Settings."
+                                    }
+                                }
+                            }
 
                     }
 
