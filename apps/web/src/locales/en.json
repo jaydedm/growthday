@@ -211,7 +211,7 @@
     "lifescoreTitle": "Evening Reflection",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
     "recommendedTab": "Recommended for you",
-    "show-more-comments": "Show More Comments",
+    "show-more-comments": "Show more comments",
     "streak-celebration-continue": "Continue",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Growth Coins}}",
     "streak-celebration-subtitle": "Keep building the momentum",
