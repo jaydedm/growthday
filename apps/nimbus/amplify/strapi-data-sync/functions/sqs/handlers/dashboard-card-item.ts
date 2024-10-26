@@ -7,31 +7,29 @@ import { FeaturedVideoHandler } from './featured-video';
 
 export class DashboardCardItemHandler extends SyncHandler {
   constructor() {
-    super(DashboardCardItemModel, {
-      hasMany: {
-        dailyFire: {
-          modelKey: 'entityId',
-          handler: new DailyFireHandler()
-        },
-        featuredVideo: {
-          modelKey: 'entityId',
-          handler: new FeaturedVideoHandler()
-        }
-      }
-    });
+    super(DashboardCardItemModel);
   }
 
-  transform({
+  async transformRawEntry({
     dailyFire,
     featuredVideo,
     ...entry
   }: CreateDashboardItemCardInput & {
     dailyFire?: IDailyFires;
     featuredVideo?: IFeaturedVideo;
-  }): CreateDashboardItemCardInput {
-    super.transform(entry);
+  }): Promise<CreateDashboardItemCardInput> {
+    if (dailyFire) {
+      const dfHandler = new DailyFireHandler();
+      const dfResponse = await dfHandler.upsert(dailyFire);
+      entry.entityId = dfResponse.id;
+    }
 
-    this.logger.info('Final transformed entry', { entry });
+    if (featuredVideo) {
+      const fvHandler = new FeaturedVideoHandler();
+      const fvResponse = await fvHandler.upsert(featuredVideo);
+      entry.entityId = fvResponse.id;
+    }
+    this.logger.info('Final transformed raw entry', { entry });
 
     return entry;
   }
