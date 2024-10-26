@@ -17,6 +17,7 @@ if (NODE_ENV === 'production' && DATADOG_AGENT_URL) {
       [ATTR_SERVICE_VERSION]: process.env.npm_package_version
     }),
     spanProcessors: [
+      // @ts-ignore
       new SimpleSpanProcessor(new OTLPTraceExporter({ url: DATADOG_AGENT_URL }))
     ]
   });
