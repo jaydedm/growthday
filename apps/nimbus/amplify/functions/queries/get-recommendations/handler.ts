@@ -235,7 +235,7 @@ async function fetchEntities(itemList: PredictedItem[]): Promise<Entity[]> {
 async function getEntity(slugId: string): Promise<Entity> {
   const result = (await appsyncClient.graphql({
     query: getEntityQuery,
-    variables: { slugId }
+    variables: { id: slugId }
   })) as GraphQLResult<{ getEntity: Entity }>;
 
   if (!result.data?.getEntity) {
@@ -250,26 +250,29 @@ export const getEntityQuery = `
 query GetEntity($id: ID!) {
   getEntity(id: $id) {
     createdAt
+    description
+    duration
+    enforceEntitlementsAt
+    entityType
+    id
     images {
       height
       imageType
       url
       width
     }
-    id
-    visibility
-    entityType
-    rootEntityId
-    description
     liveState
-    startTime
-    duration
-    title
-    parentId
     order
+    parentId
+    publishAt
+    redirectId
+    requiredEntitlements
+    rootEntityId
+    startTime
+    tags
+    title
     updatedAt
     validUntil
-    redirectId
-    publishAt
+    visibility
   }
 }`;
