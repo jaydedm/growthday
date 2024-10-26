@@ -66,7 +66,12 @@ export const commentSchema = {
     // Author information
     authorId: a.id(),
     displayName: a.string(),
-    profileImage: a.ref('CdnImage'),
+    profileImage: a.customType({
+      url: a.url(),
+      cdnId: a.id(),
+      width: a.integer(),
+      height: a.integer()
+    }),
     // If the comment is for an entity the following info will be provided
     entityInfo: a.customType({
       entityId: a.string(),

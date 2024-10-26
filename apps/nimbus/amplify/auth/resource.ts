@@ -14,6 +14,7 @@ import { getEntitlementsHandler } from '../functions/payment/queries/get-entitle
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
+import { getCommunityFeedHandler } from '../functions/queries/community/resource';
 import { getDelphiJWTHandler } from '../functions/queries/get-delphi-jwt/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
@@ -145,6 +146,7 @@ export const auth = defineAuth({
     allow.resource(getStripeSubscriptionsHandler).to(['getUser']),
     allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),
-    allow.resource(getDelphiJWTHandler).to(['getUser'])
+    allow.resource(getDelphiJWTHandler).to(['getUser']),
+    allow.resource(getCommunityFeedHandler).to(['getUser'])
   ]
 });
