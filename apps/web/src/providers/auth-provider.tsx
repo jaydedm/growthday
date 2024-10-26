@@ -42,17 +42,9 @@ function AuthProviderListener() {
     switch (status) {
       case 'authenticated':
         if (session) {
-          const updateIdentity = session.user.id !== authStore.get.userId();
+          console.log('authentication status change, identifying user');
           authStore.set.session(session);
-          if (updateIdentity) {
-            console.log(
-              'analytics::identify user.id:',
-              session.user.id,
-              ' email: ',
-              session.user.email
-            );
-            analytics.identify(session.user.id, { email: session.user.email });
-          }
+          analytics.identify(session.user.id, { email: session.user.email });
         }
         break;
       case 'unauthenticated':

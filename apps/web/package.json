@@ -6,7 +6,7 @@
     "amplify-pull": "npx tsx tools/amplify-pull.ts",
     "build": "next build",
     "build:debug": "next build -d",
-    "dev": "next dev --turbo",
+    "dev": "next dev",
     "e2e": "npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",
     "e2e:dev": "APP_URL=https://web.elrond-dev.gday-stack.com npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",
     "e2e:prod": "APP_URL=https://web.elrond-prod.gday-stack.com npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",
