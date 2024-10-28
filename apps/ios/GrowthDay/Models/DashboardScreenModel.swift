@@ -7,11 +7,14 @@ class DashboardScreenModel {
     var dailyFire: DailyFire? = nil
     var featuredVideo: FeaturedVideo? = nil
 
-    func fetchDailyFire() async {
-        let response = await GrowthDayAPI.query(request: .getDailyFire())
-        
-        if let dailyFireResponse = response?.items.first {
-            self.dailyFire = dailyFireResponse
+    @MainActor
+    func fetchDailyFire(_ dashboardCards: [DashboardCardItemModel]) {
+        Task {
+            if let dfCard = dashboardCards.first(where: { $0.order == 1 }),
+               let response = await GrowthDayAPI.query(request: .getDailyFire(id: dfCard.entityId ?? ""))
+            {
+                self.dailyFire = response
+            }
         }
     }
 

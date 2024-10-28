@@ -46,6 +46,7 @@ extension Temporal.Date {
     var formattedAsYYYYMMDD: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
+        formatter.timeZone = TimeZone.gmt
         return formatter.string(from: self.foundationDate)
     }
 

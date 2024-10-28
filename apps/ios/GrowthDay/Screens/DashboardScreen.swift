@@ -85,6 +85,7 @@ struct DashboardScreen: View {
             }
             .onChange(of: dashboardCards) {
                 growthLoop.dashboardCards = dashboardCards
+                dashboardScreenModel.fetchDailyFire(dashboardCards)
             }
             .toolbar {
                 Toolbars.dashboardToolbar(
@@ -94,7 +95,6 @@ struct DashboardScreen: View {
             }
             .toolbarBackground(.neutral50)
             .task {
-                await dashboardScreenModel.fetchDailyFire()
                 await dashboardScreenModel.fetchFeaturedVideo()
                 await growthLoop.syncDashboardCards(context: modelContext)
                 await growthLoop.syncDashboardProgress(context: modelContext)

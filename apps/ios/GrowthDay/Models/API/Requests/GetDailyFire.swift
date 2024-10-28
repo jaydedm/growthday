@@ -3,23 +3,24 @@ import Amplify
 
 extension GraphQLRequest {
     /// Query extension to fetch the latest Daily Fire.
-    static func getDailyFire() -> GraphQLRequest<Items<DailyFire>> {
-        let operationName = "listEntityByEntityTypeAndPublishAt"
+    static func getDailyFire(id: String) -> GraphQLRequest<DailyFire> {
+        let operationName = "getEntity"
         var document: String {
           """
-              query GetDailyFire {
-                listEntityByEntityTypeAndPublishAt(entityType: DAILYFIRE, sortDirection: DESC, limit: 5) {
-                  items {
-                    description
-                    entityType
-                    id
-                    title
-                    assets {
-                      items {
-                        locator
-                        id
-                        assetType
-                      }
+              query MyQuery($id: ID!) {
+                getEntity(id: $id) {
+                  id
+                  entityType
+                  description
+                  duration
+                  enforceEntitlementsAt
+                  requiredEntitlements
+                  title
+                  assets(filter: {assetType: {eq: AUDIO_URL}}) {
+                    items {
+                      locator
+                      id
+                      assetType
                     }
                   }
                 }
@@ -27,9 +28,10 @@ extension GraphQLRequest {
           """
         }
         
-        return GraphQLRequest<Items<DailyFire>>(
+        return GraphQLRequest<DailyFire>(
             document: document,
-            responseType: Items<DailyFire>.self,
+            variables: ["id": id],
+            responseType: DailyFire.self,
             decodePath: operationName
         )
     }
