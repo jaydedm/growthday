@@ -18,6 +18,7 @@ export type EntityInteractionEvent = {
 
 export enum RudderStackEventType {
   CLICK = 'click',
+  ELEMENT_VISIBLE = 'element visible',
   PAGE = 'page'
 }
 
@@ -46,6 +47,7 @@ export type RudderStackEventContext = {
 export type RudderStackEventProps = {
   element_id?: string | undefined;
   entity_type?: string | undefined;
+  interactionSessionId?: string | undefined;
   path?: string | undefined;
   parent_id?: string | undefined;
   title?: string | undefined;

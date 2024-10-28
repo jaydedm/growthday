@@ -1,4 +1,5 @@
-import { Stack } from 'aws-cdk-lib';
+import { Names, Stack } from 'aws-cdk-lib';
+import { Construct } from 'constructs';
 
 /**
  * Generates a unique resource name on a stack level, by appending stack name
@@ -15,4 +16,16 @@ export function nameUniquePerStack(stack: Stack, resourceName: string): string {
   return lastIndex === -1 || lastIndex === stack.stackName.length - 1
     ? `${resourceName}-${stack.stackName}`
     : `${resourceName}-${stack.stackName.substring(lastIndex + 1)}`;
+}
+
+/**
+ * Generates a unique resource name by appending a unique suffix to
+ * a given resource name prefix. IT's a simple wrapper on
+ * CDK `Names.uniqueResourceName`.
+ */
+export function uniqueResourceName(
+  scope: Construct,
+  namePrefix: string
+): string {
+  return `${namePrefix}-${Names.uniqueId(scope)}`;
 }

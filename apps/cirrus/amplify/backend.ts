@@ -92,7 +92,7 @@ configureDynamoStreamUserLifescoreSync(
 configureEventTrackerEntityInteractions(
   backend,
   personalizeStack.eventTracker,
-  eventStack.interactionsQueue
+  eventStack
 );
 
 addBaselineTagsToFunctions(

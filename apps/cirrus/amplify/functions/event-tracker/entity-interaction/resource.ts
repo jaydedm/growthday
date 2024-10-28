@@ -2,8 +2,8 @@ import { defineFunction } from '@aws-amplify/backend';
 import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { Backend } from '../../../backend';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
 import { EventTracker } from '../../../personalize/types';
+import { EventStack } from '../../../events/resource';
 
 export const eventTrackerEntityInteractions = defineFunction({
   name: 'event-tracker-entity-interactions',
@@ -13,17 +13,33 @@ export const eventTrackerEntityInteractions = defineFunction({
 export function configureEventTrackerEntityInteractions(
   backend: Backend,
   eventTracker: EventTracker,
-  queue: sqs.IQueue
+  eventStack: EventStack
 ) {
   const lambda = backend.eventTrackerEntityInteractions.resources.lambda;
+  const entityInteractionTable = eventStack.interactionEventTable;
 
   lambda.addEventSource(
-    new lambdaEventSources.SqsEventSource(queue, {
+    new lambdaEventSources.SqsEventSource(eventStack.interactionsQueue, {
       batchSize: 10
     })
   );
 
-  // Add policy statement for making updates in interaction dataset
+  // Add policy for read/write on Dynamo table
+  lambda.addToRolePolicy(
+    new iam.PolicyStatement({
+      effect: iam.Effect.ALLOW,
+      actions: [
+        'dynamodb:GetItem',
+        'dynamodb:PutItem',
+        'dynamodb:Query',
+        'dynamodb:Scan',
+        'dynamodb:UpdateItem'
+      ],
+      resources: [entityInteractionTable.tableArn]
+    })
+  );
+
+  // Add policy for making updates in interaction dataset
   lambda.addToRolePolicy(
     new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
@@ -35,5 +51,10 @@ export function configureEventTrackerEntityInteractions(
   backend.eventTrackerEntityInteractions.addEnvironment(
     'ENTITY_TRACKING_ID',
     eventTracker.trackingId
+  );
+
+  backend.eventTrackerEntityInteractions.addEnvironment(
+    'ENTITY_INTERACTION_TABLE',
+    entityInteractionTable.tableName
   );
 }

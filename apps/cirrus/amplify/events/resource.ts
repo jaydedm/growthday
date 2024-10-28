@@ -2,12 +2,11 @@ import * as constructs from 'constructs';
 import * as cdk from 'aws-cdk-lib';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
-import {
-  getResourceName,
-  getResourceNameWithContextPrefix
-} from '../utils/resource';
+import { getResourceNameWithContextPrefix } from '../utils/resource';
 import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
 import { SsmParameterResolver } from '../utils/parameter-store';
+import { TableV2 } from 'aws-cdk-lib/aws-dynamodb';
+import { createEntityInteractionEventTable } from './data/entity-interaction-table';
 
 /**
  * Event bus is created as a shared resource, defined in `apps/shared/`.
@@ -26,6 +25,7 @@ export class EventStack extends constructs.Construct {
   readonly id: string;
   readonly stack: cdk.Stack;
 
+  readonly interactionEventTable: TableV2;
   readonly eventBusRule: Rule;
   readonly interactionsQueue: sqs.Queue;
   readonly ssmParamResolver: SsmParameterResolver;
@@ -39,6 +39,9 @@ export class EventStack extends constructs.Construct {
     this.id = id;
     this.ssmParamResolver = ssmParamResolver;
     this.stack = cdk.Stack.of(this);
+
+    // Initialize Dynamo tables
+    this.interactionEventTable = createEntityInteractionEventTable(this);
 
     // Initialize SQS
     this.interactionsQueue = this.createSqsResources();
@@ -81,7 +84,7 @@ export class EventStack extends constructs.Construct {
     );
 
     // Create a rule to catch RudderStack events
-    return new Rule(this, getResourceName('AllRudderStackEventsRule'), {
+    return new Rule(this, 'AllRudderStackEventsRule', {
       enabled: true,
       eventBus: eventBus,
       eventPattern: {

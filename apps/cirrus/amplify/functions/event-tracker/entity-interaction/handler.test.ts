@@ -7,10 +7,10 @@ import {
 import { mockClient } from 'aws-sdk-client-mock';
 import * as lambda from './handler';
 import { faker } from '@faker-js/faker';
-import { RudderStackEvent, RudderStackEventProps } from '../types';
+import { RudderStackEvent } from '../types';
 import { Context } from 'aws-lambda';
+import { createRudderStackEvent } from '../../../tests/fixtures/rudderstack-fixture';
 
-const EVENT_CLICK = 'click';
 const USER_ID = 'user-id';
 
 const personalizeMock = mockClient(PersonalizeEventsClient);
@@ -109,7 +109,6 @@ describe('handle()', () => {
         ? JSON.parse(paramsEvent.properties.toString())
         : undefined;
 
-      // Verify
       expect(params.userId).toBe(USER_ID);
       expect(params.sessionId).toBe(event.detail.context.sessionId);
       expect(paramsEvent?.eventType).toBe(expectedEventType);
@@ -175,44 +174,6 @@ describe('handle()', () => {
     }
   );
 });
-
-function createRudderStackEvent(
-  channel: string,
-  properties: RudderStackEventProps,
-  type: string
-): RudderStackEvent {
-  const rudderId = faker.string.uuid();
-  const timestampISO = new Date().toISOString();
-
-  return {
-    id: rudderId,
-    source: 'rudderstack',
-    time: '2024-09-03T13:56:11Z',
-    detail: {
-      channel,
-      context: {
-        app: {
-          build: '5',
-          name: 'GrowthDay',
-          namespace: 'com.growthday',
-          version: '3.0.0'
-        },
-        library: {
-          name: 'com.rudderstack.android.sdk.core',
-          version: '1.24.0'
-        },
-        locale: 'en-US',
-        sessionId: '1725371706'
-      },
-      event: EVENT_CLICK,
-      messageId: faker.string.uuid(),
-      properties,
-      timestamp: timestampISO,
-      type,
-      userId: USER_ID
-    }
-  };
-}
 
 function createSQSEvent(event: RudderStackEvent) {
   const sqsEvent: SQSEvent = {
