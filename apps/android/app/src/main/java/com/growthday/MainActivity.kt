@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -23,6 +24,7 @@ import com.growthday.models.AuthSessionModel
 import com.growthday.models.mediaPlayer.CastPlayerViewModel
 import com.growthday.models.mediaPlayer.ExoPlayerViewModel
 import com.growthday.navigation.AppNavigator
+import com.growthday.services.BranchService
 import com.growthday.services.MediaPlayerService
 import com.growthday.styles.GrowthDayTheme
 import com.growthday.utils.CustomOrientationListener
@@ -79,9 +81,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        BranchService.init(this)
+    }
+
     override fun onResume() {
         super.onResume()
         orientationListener.enable()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        BranchService.handleNewIntent(this, intent)
     }
 
     override fun onPause() {

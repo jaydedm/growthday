@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import com.braze.BrazeActivityLifecycleCallbackListener
 import com.growthday.services.BrazeService
+import com.growthday.services.BranchService
 import com.growthday.services.DataDogService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
@@ -24,9 +25,11 @@ class MainApplication : Application() {
             Log.e("GlobalExceptionHandler", "Uncaught exception: ", throwable)
         }
         AmplifyConfig.initialize(this)
+        BranchService.load(this)
 
         CoroutineScope(Dispatchers.Default).launch {
-            val statsigDeferred = async { StatsigService.configure(application = this@MainApplication) }
+            val statsigDeferred =
+                async { StatsigService.configure(application = this@MainApplication) }
             statsigDeferred.await()
             RevenueCatService.configure(application = this@MainApplication)
             AnalyticsService.configure(application = this@MainApplication)

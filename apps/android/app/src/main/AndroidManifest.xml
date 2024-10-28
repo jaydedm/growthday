@@ -26,9 +26,21 @@
     android:supportsRtl="true"
     android:theme="@style/Theme.GrowthDay"
     tools:targetApi="33">
+    <!-- Google Cast Framework -->
     <meta-data
       android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
       android:value="com.growthday.CastOptionsProvider" />
+    <!-- Branch init -->
+    <meta-data
+      android:name="io.branch.sdk.BranchKey"
+      android:value="key_live_jueJI9T6MkeNq9ivlZCDUhlazEbk3sBE" />
+    <meta-data
+      android:name="io.branch.sdk.BranchKey.test"
+      android:value="key_test_lEoLV0Q2GfgUB3gteXuD5gokxFanWEwG" />
+    <meta-data
+      android:name="io.branch.sdk.TestMode"
+      android:value="true" />
+
     <activity
       android:name=".MainActivity"
       android:exported="true"
@@ -39,6 +51,46 @@
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
+      <intent-filter>
+        <data
+          android:host="app"
+          android:scheme="growthday" />
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+      </intent-filter>
+
+      <!-- Branch App Links - Live App -->
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data
+          android:host="ucymk.app.link"
+          android:scheme="https" />
+        <data
+          android:host="ucymk-alternate.app.link"
+          android:scheme="https" />
+      </intent-filter>
+
+      <!-- Branch App Links - Test App -->
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data
+          android:host="ucymk.test-app.link"
+          android:scheme="https" />
+        <data
+          android:host="ucymk-alternate.test-app.link"
+          android:scheme="https" />
+      </intent-filter>
+
       <intent-filter>
         <data
           android:scheme="https"

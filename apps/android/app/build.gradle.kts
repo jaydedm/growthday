@@ -91,6 +91,10 @@ dependencies {
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
 
+  // Branch IO
+  implementation("io.branch.sdk.android:library:5.8.0")
+  implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
+
   // Hilt deps
   implementation("com.google.dagger:hilt-android:$hiltVersion")
   ksp("com.google.dagger:hilt-android-compiler:$hiltVersion")
