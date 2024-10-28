@@ -7,12 +7,12 @@ import co.daily.model.ParticipantId
 
 data class ParticipantDetails(
     val id: Id,
-    val username: String,
-    val videoTrack: MediaStreamTrack?,
-    val camEnabled: Boolean,
-    val micEnabled: Boolean,
-    val isSharingEnabled: Boolean,
-    val screenTrack: MediaStreamTrack?,
+    var username: String,
+    var videoTrack: MediaStreamTrack?,
+    var camEnabled: Boolean,
+    var micEnabled: Boolean,
+    var isSharingEnabled: Boolean,
+    var screenTrack: MediaStreamTrack?,
 ) {
     sealed class Id : Comparable<Id> {
         data object Local : Id()

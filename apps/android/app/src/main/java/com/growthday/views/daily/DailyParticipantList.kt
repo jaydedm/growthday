@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -23,6 +24,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import co.daily.model.MediaStreamTrack
 import co.daily.view.VideoView
 import com.growthday.R
 import com.growthday.models.ParticipantDetails
@@ -46,6 +51,7 @@ fun DailyParticipantList(
 ) {
     val sharingParticipant = allParticipants.firstOrNull { it.isSharingEnabled }
     val otherParticipants = allParticipants.filter { !it.isSharingEnabled }
+
     Box(
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -55,7 +61,7 @@ fun DailyParticipantList(
                 otherParticipants = otherParticipants.take(4)
             )
         } ?: run {
-            DefaultParticipantLayout(allParticipants = allParticipants)
+            DefaultParticipantLayout(allParticipants = otherParticipants.take(8))
         }
     }
 }
@@ -67,30 +73,256 @@ fun ScreenSharingLayout(
 ) {
     val sharingHeightLimit = if (otherParticipants.size > 2) 2.50 else 2.0
     val participantHeightLimit = if (otherParticipants.size > 2) 4.0 else 3.0
+
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp)
+        modifier = Modifier.fillMaxSize()
+
     ) {
         ParticipantScreenItem(
             participant = sharingParticipant,
             modifier = Modifier
+                .padding(horizontal = 8.dp)
                 .fillMaxWidth()
                 .height(getParticipantItemHeight(sharingHeightLimit))
                 .clip(RoundedCornerShape(16.dp))
         )
-        Row(
-            horizontalArrangement = Arrangement.Center,
+
+        GridParticipantsView(
+            participants = otherParticipants,
+            rowsLimit = participantHeightLimit
+        )
+    }
+}
+
+@Composable
+fun DefaultParticipantLayout(allParticipants: List<ParticipantDetails>) {
+    val numberOfParticipants = allParticipants.size
+
+    val layoutType = when (numberOfParticipants) {
+        1 -> LayoutType.SINGLE
+        2 -> LayoutType.TWO
+        in 3..4 -> LayoutType.GRID_TWO
+        in 5..6 -> LayoutType.GRID_THREE
+        else -> LayoutType.GRID_FOUR
+    }
+
+    when (layoutType) {
+        LayoutType.SINGLE -> SingleParticipantView(participant = allParticipants)
+        LayoutType.TWO -> TwoParticipantsView(participants = allParticipants)
+        LayoutType.GRID_TWO -> GridParticipantsView(
+            participants = allParticipants,
+            rowsLimit = 2.0
+        )
+
+        LayoutType.GRID_THREE -> GridParticipantsView(
+            participants = allParticipants,
+            rowsLimit = 3.0
+        )
+
+        LayoutType.GRID_FOUR -> GridParticipantsView(
+            participants = allParticipants,
+            rowsLimit = 4.0
+        )
+    }
+}
+
+@Composable
+private fun SingleParticipantView(participant: List<ParticipantDetails>) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        val participantDetails = participant[0]
+        ParticipantVideoItem(
+            micEnabled = participantDetails.micEnabled,
+            camEnabled = participantDetails.camEnabled,
+            videoTrack = participantDetails.videoTrack,
+            username = participantDetails.username,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Composable
+private fun TwoParticipantsView(participants: List<ParticipantDetails>) {
+    val localParticipant = participants.find { it.id is ParticipantDetails.Id.Local }
+    val remoteParticipant = participants.find { it.id !is ParticipantDetails.Id.Local }
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        ParticipantVideoItem(
+            camEnabled = remoteParticipant?.camEnabled ?: false,
+            micEnabled = remoteParticipant?.micEnabled ?: false,
+            videoTrack = remoteParticipant?.videoTrack,
+            username = remoteParticipant?.username.orEmpty(),
+            modifier = Modifier.fillMaxSize()
+        )
+        ParticipantVideoItem(
+            camEnabled = localParticipant?.camEnabled ?: false,
+            micEnabled = localParticipant?.micEnabled ?: false,
+            videoTrack = remoteParticipant?.videoTrack,
+            username = localParticipant?.username.orEmpty(),
             modifier = Modifier
-                .fillMaxWidth()
+                .padding(16.dp)
+                .fillMaxHeight(0.4f)
+                .fillMaxWidth(0.4f)
+                .aspectRatio(9 / 16f)
                 .clip(RoundedCornerShape(16.dp))
-        ) {
-            GridParticipantsView(
-                participants = otherParticipants,
-                rowsLimit = participantHeightLimit
+                .align(Alignment.BottomEnd)
+        )
+    }
+}
+
+@Composable
+fun GridParticipantsView(
+    participants: List<ParticipantDetails>,
+    rowsLimit: Double,
+) {
+    val listState = rememberLazyListState()
+    val rows = participants.chunked(2)
+
+    val participantStates = remember {
+        mutableStateMapOf<String, Triple<Boolean, Boolean, MediaStreamTrack?>>().apply {
+            participants.forEach { participant ->
+                put(
+                    participant.id.toString(),
+                    Triple(participant.camEnabled, participant.micEnabled, participant.videoTrack)
+                )
+            }
+        }
+    }
+
+    val localParticipantState = remember {
+        mutableStateOf(
+            Triple(
+                participants.find { it.id is ParticipantDetails.Id.Local }?.camEnabled ?: true,
+                participants.find { it.id is ParticipantDetails.Id.Local }?.micEnabled ?: true,
+                participants.find { it.id is ParticipantDetails.Id.Local }?.videoTrack
             )
+        )
+    }
+
+    LaunchedEffect(participants) {
+        participants.forEach { participant ->
+            if (participant.id is ParticipantDetails.Id.Local) {
+                localParticipantState.value = Triple(
+                    participant.camEnabled,
+                    participant.micEnabled,
+                    participant.videoTrack
+                )
+            } else {
+                participantStates[participant.id.toString()] = Triple(
+                    participant.camEnabled,
+                    participant.micEnabled,
+                    participant.videoTrack
+                )
+            }
+        }
+    }
+
+    LazyColumn(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxSize(),
+        state = listState
+    ) {
+        items(
+            items = rows,
+            key = { rowParticipants -> rowParticipants.joinToString { it.id.toString() } }
+        ) { rowParticipants ->
+            LazyRow(
+                horizontalArrangement = if (rowParticipants.size == 1) {
+                    Arrangement.Center
+                } else {
+                    Arrangement.SpaceEvenly
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(
+                    items = rowParticipants,
+                    key = { participant -> participant.id.toString() }
+                ) { participant ->
+                    val (isCameraOn, isMicOn, videoTrack) = if (participant.id is ParticipantDetails.Id.Local) {
+                        localParticipantState.value
+                    } else {
+                        participantStates[participant.id.toString()] ?: Triple(true, true, null)
+                    }
+
+                    ParticipantVideoItem(
+                        modifier = Modifier
+                            .height(getParticipantItemHeight(rowsLimit))
+                            .width(getParticipantItemWidth())
+                            .padding(4.dp)
+                            .clip(RoundedCornerShape(16.dp)),
+                        camEnabled = isCameraOn,
+                        micEnabled = isMicOn,
+                        videoTrack = videoTrack,
+                        username = participant.username
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ParticipantVideoItem(
+    modifier: Modifier,
+    camEnabled: Boolean,
+    micEnabled: Boolean,
+    videoTrack: MediaStreamTrack?,
+    username: String,
+) {
+    Box(modifier = modifier) {
+        if (camEnabled && videoTrack != null) {
+            AndroidView(
+                factory = { context ->
+                    VideoView(context).apply {
+                        track = videoTrack
+                    }
+                },
+                modifier = modifier.fillMaxSize()
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clip(RoundedCornerShape(16.dp))
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    InitialsView(username, 80.dp)
+
+                    Text(
+                        text = username,
+                        modifier = Modifier.padding(top = 4.dp),
+                        color = Color.White
+                    )
+                }
+            }
+        }
+
+        if (!micEnabled) {
+            Box(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .size(40.dp)
+                    .background(MaterialTheme.colorScheme.error, shape = CircleShape)
+                    .align(Alignment.TopEnd)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MicOff,
+                    contentDescription = "mic off",
+                    tint = Color.White,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .align(Alignment.Center)
+                )
+            }
         }
     }
 }
@@ -124,111 +356,8 @@ fun ParticipantScreenItem(participant: ParticipantDetails, modifier: Modifier = 
     }
 }
 
-@Composable
-fun DefaultParticipantLayout(allParticipants: List<ParticipantDetails>) {
-    val chunks = remember(allParticipants) { allParticipants.chunked(8) }
-    LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        state = rememberLazyListState()
-    ) {
-        items(
-            items = chunks,
-            key = { chunk -> chunk.hashCode() }
-        ) { participants ->
-            Box(modifier = Modifier.fillParentMaxSize()) {
-                when (participants.size) {
-                    1 -> SingleParticipantView(
-                        participant = participants
-                    )
-
-                    2 -> TwoParticipantsView(
-                        participants = participants
-                    )
-
-                    3, 4 -> GridParticipantsView(
-                        participants = participants,
-                        rowsLimit = 2.0
-                    )
-
-                    5, 6 -> GridParticipantsView(
-                        participants = participants,
-                        rowsLimit = 3.0
-                    )
-
-                    7, 8 -> GridParticipantsView(
-                        participants = participants,
-                        rowsLimit = 4.0
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SingleParticipantView(participant: List<ParticipantDetails>) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        ParticipantVideoItem(
-            participant = participant[0],
-            modifier = Modifier.fillMaxSize()
-        )
-    }
-}
-
-@Composable
-private fun TwoParticipantsView(participants: List<ParticipantDetails>) {
-    Box(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        ParticipantVideoItem(
-            participant = participants[0],
-            modifier = Modifier.fillMaxSize()
-        )
-        ParticipantVideoItem(
-            participant = participants[1],
-            modifier = Modifier
-                .padding(12.dp)
-                .fillMaxHeight(0.4f)
-                .fillMaxWidth(0.4f)
-                .clip(RoundedCornerShape(16.dp))
-                .align(Alignment.BottomEnd)
-        )
-    }
-}
-
-@Composable
-fun GridParticipantsView(
-    participants: List<ParticipantDetails>,
-    rowsLimit: Double,
-) {
-    val rows = participants.chunked(2)
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize()
-    ) {
-        rows.forEach { rowParticipants ->
-            Row(
-                horizontalArrangement = if (rowParticipants.size == 1) {
-                    Arrangement.Center
-                } else {
-                    Arrangement.SpaceEvenly
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                rowParticipants.forEach { participant ->
-                    ParticipantVideoItem(
-                        participant = participant,
-                        modifier = Modifier
-                            .height(getParticipantItemHeight(rowsLimit))
-                            .width(getParticipantItemWidth())
-                            .padding(4.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                    )
-                }
-            }
-        }
-    }
+enum class LayoutType {
+    SINGLE, TWO, GRID_TWO, GRID_THREE, GRID_FOUR
 }
 
 @Composable
@@ -241,62 +370,4 @@ private fun getParticipantItemWidth(): Dp {
 private fun getParticipantItemHeight(limit: Double): Dp {
     val context = LocalContext.current
     return context.getScreenHeightByLimit(limit)
-}
-
-@Composable
-fun ParticipantVideoItem(participant: ParticipantDetails?, modifier: Modifier) {
-    Box(modifier = modifier) {
-        if (participant != null) {
-            if (participant.camEnabled && participant.videoTrack != null) {
-                AndroidView(
-                    factory = { context ->
-                        VideoView(context).apply {
-                            track = participant.videoTrack
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Black)
-                        .clip(RoundedCornerShape(16.dp))
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        InitialsView(participant.username, 80.dp)
-
-                        Text(
-                            text = participant.username,
-                            modifier = Modifier.padding(top = 4.dp),
-                            color = Color.White
-                        )
-                    }
-                }
-            }
-
-            if (!participant.micEnabled) {
-                Box(
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .size(40.dp)
-                        .background(MaterialTheme.colorScheme.error, shape = CircleShape)
-                        .align(Alignment.TopEnd)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.MicOff,
-                        contentDescription = "mic off",
-                        tint = Color.White,
-                        modifier = Modifier
-                            .size(24.dp)
-                            .align(Alignment.Center)
-                    )
-                }
-            }
-        }
-    }
 }
