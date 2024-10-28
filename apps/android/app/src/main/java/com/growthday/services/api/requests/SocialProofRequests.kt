@@ -20,3 +20,7 @@ object SocialProofRequests {
 data class SocialProofSubscriptionInput(
     val parentId: BeginsWithFilter
 )
+
+data class BeginsWithFilter(
+    val beginsWith: String,
+)

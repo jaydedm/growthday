@@ -43,9 +43,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.amplifyframework.core.model.LoadedModelReference
-import com.amplifyframework.datastore.generated.model.Comment
-import com.amplifyframework.datastore.generated.model.CommentParentType
+import com.growthday.models.CommentItem
 import com.growthday.models.CommentViewModel
 import com.growthday.models.ImageInput
 import com.growthday.utils.Formatters
@@ -72,7 +70,6 @@ fun CommentListView(
 
     LaunchedEffect(parentId) {
         commentViewModel.getCommentList(parentId)
-        commentViewModel.subscribe(parentId)
     }
 
     LaunchedEffect(comments) {
@@ -97,8 +94,7 @@ fun CommentListView(
     fun createComment() {
         commentViewModel.create(
             content = textState.text,
-            parentId = parentId,
-            parentType = CommentParentType.ENTITY
+            parentId = parentId
         )
         focusManager.clearFocus()
         textState = TextFieldValue("")
@@ -182,12 +178,12 @@ fun CommentListView(
 
 @Composable
 fun CommentView(
-    comment: Comment,
+    comment: CommentItem,
     navigateToPublicProfile: (String) -> Unit,
 ) {
     val name = remember { mutableStateOf("GrowthDay Striver") }
     val imageKey: MutableState<String?> = remember { mutableStateOf(null) }
-    val author = (comment.author as? LoadedModelReference)?.value
+    val author = comment.author
 
     LaunchedEffect(comment) {
         author?.displayName?.let {

@@ -1,33 +1,30 @@
 package com.growthday.models
 
-import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.amplifyframework.api.ApiException
-import com.amplifyframework.datastore.generated.model.Comment
-import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
-import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.services.api.requests.CommentRequests
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
+import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.requests.createComment
+import com.growthday.services.api.requests.listCommentsByType
+import com.growthday.services.api.requests.onCreateSubscription
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-private const val TAG = "CommentsViewModel"
-
 class CommentViewModel : ViewModel() {
-    private val _comments = MutableStateFlow<List<Comment>>(emptyList())
-    val comments: StateFlow<List<Comment>> = _comments
+    private val _comments = MutableStateFlow<List<CommentItem>>(emptyList())
+    val comments: StateFlow<List<CommentItem>> = _comments
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
 
     private var isFirstLoad = true
 
+    private var onCreateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onCreateSubscription: Job? = null
 
     fun getCommentList(parentId: String) {
@@ -37,7 +34,7 @@ class CommentViewModel : ViewModel() {
             }
 
             try {
-                CommentRequests.listCommentsByType(CommentType.COMMENT, parentId)?.let { comments ->
+                listCommentsByType(CommentType.COMMENT, parentId)?.let { comments ->
                     _comments.value = comments.toMutableList()
                 }
             } finally {
@@ -46,49 +43,37 @@ class CommentViewModel : ViewModel() {
                     isFirstLoad = false
                 }
             }
+
+            subscribe(parentId)
         }
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    fun subscribe(parentId: String) {
-        onCreateSubscription?.cancel()
+    private fun subscribe(parentId: String) {
+        if (onCreateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
+        onCreateSubscription?.cancel()
         onCreateSubscription = viewModelScope.launch {
-            val req = CommentRequests.onCreate(parentId)
-            try {
-                Amplify.API.subscribe(req)
-                    .catch { error ->
-                        Log.e(TAG, "Failed to process Subscription event", error)
-                    }
-                    .collect { response ->
-                        val newComment = response.data
-                        newComment?.let { comment ->
-                            if (_comments.value.none {
-                                    it.createdAt == comment.createdAt && it.content == comment.content
-                                }) {
-                                _comments.value += comment
-                            }
-                        }
-                    }
-            } catch (notEstablished: ApiException) {
-                Log.e(TAG, "Subscription not established", notEstablished)
-            } catch (e: NullPointerException) {
-                Log.e(TAG, "NullPointerException", e)
-            } catch (e: Exception) {
-                Log.e(TAG, "Unknown Exception", e)
+            GrowthDayAPI.subscribe(onCreateSubscription(parentId))?.collect { event ->
+                _comments.value = _comments.value.toMutableList().apply {
+                    add(event.data)
+                }
             }
+            onCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
 
-    fun create(content: String, parentId: String, parentType: CommentParentType) {
+    fun create(content: String, parentId: String) {
         viewModelScope.launch {
-            val htmlContent = "<p>${content}</p>"
-            CommentRequests.create(htmlContent, parentId, parentType)
+            createComment(
+                content = "<p>${content}</p>",
+                parentId = parentId,
+                threadId = parentId
+            )
         }
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        onCreateSubscription?.cancel()
+    enum class SubscriptionConnectionState {
+        CONNECTED,
+        DISCONNECTED
     }
 }

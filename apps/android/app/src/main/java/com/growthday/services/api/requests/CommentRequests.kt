@@ -1,235 +1,193 @@
 package com.growthday.services.api.requests
 
-import com.amplifyframework.api.aws.ApiGraphQLRequestOptions
-import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
+import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.aws.SelectionSet
-import com.amplifyframework.api.graphql.GraphQLRequest
-import com.amplifyframework.api.graphql.MutationType
 import com.amplifyframework.api.graphql.PaginatedResult
-import com.amplifyframework.api.graphql.model.ModelSubscription
-import com.amplifyframework.core.model.ModelSchema
-import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.Comment
-import com.amplifyframework.datastore.generated.model.CommentParentType
+import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.datastore.generated.model.CommentPinnedState
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.datastore.generated.model.CommentVisibility
+import com.google.common.reflect.TypeToken
 import com.growthday.models.AuthSessionModel
+import com.growthday.models.CommentItem
 import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.ModelSortDirection
-import java.time.Instant
-import java.util.UUID
 
-object CommentRequests {
-    suspend fun create(content: String, parentId: String, parentType: CommentParentType): Comment? {
-        val user = AuthSessionModel.getUser()
-        val input = CreateCommentInput(
-            content = content,
-            createdAt = Temporal.DateTime(Instant.now().toString()).format(),
-            id = UUID.randomUUID().toString(),
-            parentId = parentId,
-            parentType = parentType,
-            visibility = CommentVisibility.VISIBLE,
-            type = CommentType.COMMENT,
-            owner = user.userId,
-            threadId = parentId,
-            pinnedState = CommentPinnedState.UNPINNED
-        )
+suspend fun createComment(
+    content: String,
+    parentId: String,
+    threadId: String,
+): CommentItem? {
+    val owner = AuthSessionModel.getUser().userId
+    val operationName = "createComment"
+    val document = """
+        mutation CreateComment(${'$'}input: CreateCommentInput!) {
+            $operationName(input: ${'$'}input) {
+                id
+                content
+                owner
+                createdAt
+                updatedAt
+                threadId
+                parentId
+                parentType
+                type
+                likesCount
+                commentsCount
+                version
+                visibility
+                pinnedState
+                author {
+                    displayName
+                    publicProfileId
+                    profileImage {
+                        cdnId
+                        url
+                    }
+                }
+                images {
+                  url
+                  cdnId
+                  width
+                  height
+                }
+            }
+        }
+    """.trimIndent()
 
-        val req = AppSyncGraphQLRequest.builder()
-            .modelSchema(ModelSchema.fromModelClass(Comment::class.java))
-            .modelClass(Comment::class.java)
-            .operation(MutationType.CREATE)
-            .requestOptions(ApiGraphQLRequestOptions())
-            .responseType(Comment::class.java)
-            .variable("input", "CreateCommentInput!", input)
-            .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .selectionSet(
-                SelectionSet(
-                    "",
-                    hashSetOf(
-                        SelectionSet("id"),
-                        SelectionSet("content"),
-                        SelectionSet("createdAt"),
-                        SelectionSet("owner"),
-                        SelectionSet("parentId"),
-                        SelectionSet("parentType"),
-                        SelectionSet("type"),
-                        SelectionSet("updatedAt"),
-                        SelectionSet("version"),
-                        SelectionSet("visibility"),
-                        SelectionSet(
-                            "author",
-                            hashSetOf(
-                                SelectionSet("publicProfileId"),
-                                SelectionSet("displayName"),
-                                SelectionSet("owner"),
-                                SelectionSet("bio"),
-                                SelectionSet("createdAt"),
-                                SelectionSet("updatedAt"),
-                                SelectionSet(
-                                    "profileImage",
-                                    hashSetOf(
-                                        SelectionSet("s3Key"),
-                                        SelectionSet("height"),
-                                        SelectionSet("width"),
-                                    )
-                                ),
-                            ),
-                        )
-                    )
-                )
-            )
-            .build<Comment>()
-        return GrowthDayAPI.mutate(req)
-    }
+    val input = mapOf(
+        "content" to content,
+        "parentId" to parentId,
+        "threadId" to threadId,
+        "owner" to owner,
+        "visibility" to CommentVisibility.VISIBLE.name,
+        "type" to CommentType.COMMENT.name,
+        "pinnedState" to CommentPinnedState.UNPINNED.name
+    )
 
-    suspend fun listCommentsByType(type: CommentType, parentId: String): List<Comment>? {
-        val parentIdHash = ParentIdHash(parentId)
-        val input = ModelCommentByTypeInput(beginsWith = parentIdHash)
-        val req = GrowthDayAPI.buildBaseCustomListRequest<Comment>().newBuilder()
-            .operation(CustomQueryOperation.LIST_COMMENT_BY_TYPE)
-            .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .variable("type", "CommentType!", type)
-            .variable("parentIdCreatedAt", "ModelCommentByTypeCompositeKeyConditionInput", input)
-            .variable("sortDirection", "ModelSortDirection", ModelSortDirection.ASC)
-            .selectionSet(
-                SelectionSet(
-                    "",
-                    hashSetOf(
-                        SelectionSet("nextToken"),
-                        SelectionSet(
-                            "items", hashSetOf(
-                                SelectionSet("id"),
-                                SelectionSet("content"),
-                                SelectionSet("owner"),
-                                SelectionSet("createdAt"),
-                                SelectionSet("updatedAt"),
-                                SelectionSet("threadId"),
-                                SelectionSet("parentId"),
-                                SelectionSet("parentType"),
-                                SelectionSet("type"),
-                                SelectionSet("likesCount"),
-                                SelectionSet("commentsCount"),
-                                SelectionSet("version"),
-                                SelectionSet("visibility"),
-                                SelectionSet("pinnedState"),
-                                SelectionSet(
-                                    "author",
-                                    hashSetOf(
-                                        SelectionSet("owner"),
-                                        SelectionSet("publicProfileId"),
-                                        SelectionSet("displayName"),
-                                        SelectionSet(
-                                            "profileImage",
-                                            hashSetOf(
-                                                SelectionSet("url"),
-                                                SelectionSet("cdnId"),
-                                                SelectionSet("height"),
-                                                SelectionSet("width"),
-                                            )
-                                        ),
-                                    ),
-                                ),
-                                SelectionSet(
-                                    "images",
-                                    hashSetOf(
-                                        SelectionSet("url"),
-                                        SelectionSet("cdnId"),
-                                        SelectionSet("width"),
-                                        SelectionSet("height"),
-                                    ),
-                                )
-                            )
-                        ),
-                    )
-                )
-            )
-            .build<PaginatedResult<Comment>>()
+    val request = SimpleGraphQLRequest<CreateCommentResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<CreateCommentResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
 
-        return GrowthDayAPI.query(req)?.items?.toList()
-    }
-
-    fun onCreate(parentId: String): GraphQLRequest<Comment> {
-        val filter = BeginsWithFilter(parentId)
-        val input = CommentSubscriptionInput(filter)
-        return (ModelSubscription.onCreate(Comment::class.java) as AppSyncGraphQLRequest).newBuilder()
-            .variable("filter", "ModelSubscriptionCommentFilterInput", input)
-            .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-            .selectionSet(
-                SelectionSet(
-                    "",
-                    hashSetOf(
-                        SelectionSet("id"),
-                        SelectionSet("content"),
-                        SelectionSet("owner"),
-                        SelectionSet("createdAt"),
-                        SelectionSet("updatedAt"),
-                        SelectionSet("parentId"),
-                        SelectionSet("parentId"),
-                        SelectionSet("parentType"),
-                        SelectionSet("type"),
-                        SelectionSet("likesCount"),
-                        SelectionSet("commentsCount"),
-                        SelectionSet("version"),
-                        SelectionSet("visibility"),
-                        SelectionSet("pinnedState"),
-                        SelectionSet(
-                            "author",
-                            hashSetOf(
-                                SelectionSet("owner"),
-                                SelectionSet("publicProfileId"),
-                                SelectionSet("displayName"),
-                                SelectionSet(
-                                    "profileImage",
-                                    hashSetOf(
-                                        SelectionSet("url"),
-                                        SelectionSet("cdnId"),
-                                        SelectionSet("height"),
-                                        SelectionSet("width"),
-                                    )
-                                ),
-                            ),
-                        ),
-                        SelectionSet(
-                            "images",
-                            hashSetOf(
-                                SelectionSet("url"),
-                                SelectionSet("cdnId"),
-                                SelectionSet("width"),
-                                SelectionSet("height"),
-                            ),
-                        )
-                    )
-                )
-            )
-            .build()
-    }
+    return GrowthDayAPI.mutate(request)?.createComment
 }
 
-data class CommentSubscriptionInput(
-    val threadId: BeginsWithFilter,
+data class CreateCommentResponse(
+    val createComment: CommentItem,
 )
 
-data class BeginsWithFilter(
-    val beginsWith: String,
-)
+suspend fun listCommentsByType(type: CommentType, parentId: String): List<CommentItem>? {
+    val parentIdHash = ParentIdHash(parentId)
+    val input = ModelCommentByTypeInput(beginsWith = parentIdHash)
+    val req = GrowthDayAPI.buildBaseCustomListRequest<CommentItem>().newBuilder()
+        .operation(CustomQueryOperation.LIST_COMMENT_BY_TYPE)
+        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+        .variable("type", "CommentType!", type)
+        .variable("parentIdCreatedAt", "ModelCommentByTypeCompositeKeyConditionInput", input)
+        .variable("sortDirection", "ModelSortDirection", ModelSortDirection.ASC)
+        .selectionSet(
+            SelectionSet(
+                "",
+                hashSetOf(
+                    SelectionSet("nextToken"),
+                    SelectionSet(
+                        "items", hashSetOf(
+                            SelectionSet("id"),
+                            SelectionSet("content"),
+                            SelectionSet("createdAt"),
+                            SelectionSet("updatedAt"),
+                            SelectionSet("threadId"),
+                            SelectionSet("parentId"),
+                            SelectionSet("parentType"),
+                            SelectionSet("type"),
+                            SelectionSet("likesCount"),
+                            SelectionSet("commentsCount"),
+                            SelectionSet("version"),
+                            SelectionSet("visibility"),
+                            SelectionSet("pinnedState"),
+                            SelectionSet(
+                                "author",
+                                hashSetOf(
+                                    SelectionSet("publicProfileId"),
+                                    SelectionSet("displayName"),
+                                    SelectionSet(
+                                        "profileImage",
+                                        hashSetOf(
+                                            SelectionSet("url"),
+                                            SelectionSet("cdnId"),
+                                            SelectionSet("height"),
+                                            SelectionSet("width"),
+                                        )
+                                    ),
+                                ),
+                            ),
+                            SelectionSet(
+                                "images",
+                                hashSetOf(
+                                    SelectionSet("url"),
+                                    SelectionSet("cdnId"),
+                                    SelectionSet("width"),
+                                    SelectionSet("height"),
+                                ),
+                            )
+                        )
+                    ),
+                )
+            )
+        )
+        .build<PaginatedResult<CommentItem>>()
 
-data class CreateCommentInput(
-    val content: String,
-    val parentId: String,
-    val threadId: String,
-    val createdAt: String,
-    val id: String,
-    val type: CommentType,
-    val parentType: CommentParentType,
-    val visibility: CommentVisibility,
-    val owner: String,
-    val pinnedState: CommentPinnedState,
-)
+    return GrowthDayAPI.query(req)?.items?.toList()
+}
 
+fun onCreateSubscription(parentId: String): SimpleGraphQLRequest<CommentItem> {
+    val operationName = "onCreateComment"
+    val document = """
+            subscription OnCreateComment(${'$'}threadId: String!) {
+                $operationName(filter: {threadId: {eq: ${'$'}threadId}}) {
+                    id
+                    content
+                    author {
+                        publicProfileId
+                        displayName
+                        profileImage {
+                            cdnId
+                            url
+                        }
+                    }
+                    images {
+                        url
+                        cdnId
+                        width
+                        height
+                    }
+                    createdAt
+                    updatedAt
+                    threadId
+                    parentId
+                    parentType
+                    type
+                    likesCount
+                    commentsCount
+                    version
+                    visibility
+                    pinnedState
+                }
+            }
+        """.trimIndent()
+
+    return SimpleGraphQLRequest<CommentItem>(
+        document,
+        mapOf("threadId" to parentId),
+        object : TypeToken<CommentItem>() {}.type,
+        GsonVariablesSerializer()
+    )
+}
 
 data class ModelCommentByTypeInput(
     val beginsWith: ParentIdHash,
