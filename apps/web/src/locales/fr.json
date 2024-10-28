@@ -685,7 +685,17 @@
     "title": "Apprenez",
     "topPicks": "Les meilleurs choix pour vous",
     "trending": "Tendance",
-    "viewAll": "Afficher tout"
+    "viewAll": "Afficher tout",
+    "event": {
+      "rsvp": {
+        "attending": "Tu vas",
+        "cancel": "Annuler RSVP",
+        "errors": {
+          "create": "Erreur lors de l'envoi du RSVP. Veuillez réessayer plus tard!",
+          "delete": "Erreur lors de l'annulation du RSVP. Veuillez réessayer plus tard!"
+        }
+      }
+    }
   },
   "left-nav": {
     "aria": {

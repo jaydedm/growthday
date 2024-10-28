@@ -685,7 +685,17 @@
     "title": "Aprenda",
     "topPicks": "Melhores escolhas para você",
     "trending": "Tendências",
-    "viewAll": "Ver Todos"
+    "viewAll": "Ver Todos",
+    "event": {
+      "rsvp": {
+        "attending": "Você está indo",
+        "cancel": "Cancelar RSVP",
+        "errors": {
+          "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
+          "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
+        }
+      }
+    }
   },
   "left-nav": {
     "aria": {

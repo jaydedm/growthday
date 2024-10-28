@@ -13,12 +13,20 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, MouseEvent } from 'react';
 import { LiveEventDatetime } from './live-event-datetime';
 import { RSVPDialog } from './rsvp-dialog';
+import {
+  bindTrigger,
+  bindMenu,
+  usePopupState
+} from 'material-ui-popup-state/hooks';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -33,6 +41,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
   const { mutateAsync: createRSVP } = useCreateRsvp();
   const { mutateAsync: deleteRSVP } = useDeleteRsvp();
   const { i18n } = useLingui();
+  const popupState = usePopupState({ variant: 'popover' });
 
   useOnUpdateEntity({ id: entity.id });
 
@@ -40,23 +49,54 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
     setRSVPDialogOpen(false);
   }, [setRSVPDialogOpen]);
 
-  const handleRSVPClick = async () => {
+  const handleClickCancelRSVP = async () => {
+    popupState.close();
     analytics.track('Click', {
       element_id: 'event-rsvp-button',
       parent_id: 'Events',
       type: 'BUTTON',
       context: {
-        state: eventRSVP ? 'CANCEL' : 'CONFIRM'
+        state: 'CANCEL'
       }
     });
-    if (!eventRSVP) {
-      // create RSVP
-      const createInput: CreateRSVPInput = {
-        parentId: entity.id,
-        parentType: EventRsvpParentType.EVENT,
-        eventStartTime: entity.startTime ?? ''
-      };
+    const deleteInput: DeleteRSVPInput = {
+      parentId: entity.id
+    };
+    try {
+      await deleteRSVP(deleteInput);
+    } catch (e) {
+      snackbarStore.set.create(
+        'error',
+        i18n.t({
+          id: 'learn.event.rsvp.errors.delete',
+          message: 'Error canceling RSVP. Please try again later!'
+        })
+      );
+    }
+  }
+
+  const handleClickRSVP = async (event: MouseEvent<HTMLButtonElement>) => {
+    analytics.track('Click', {
+      element_id: 'event-rsvp-button',
+      parent_id: 'Events',
+      type: 'BUTTON',
+      context: {
+        state: 'CONFIRM'
+      }
+    });
+    if (eventRSVP) {
+      // RSVP exists
+      // trigger popover showing cancel option
+      bindTrigger(popupState).onClick(event);
+    } else {
+      // RSVP does not exist
+      // Create RSVP and display snackbar on error
       try {
+        const createInput: CreateRSVPInput = {
+          parentId: entity.id,
+          parentType: EventRsvpParentType.EVENT,
+          eventStartTime: entity.startTime ?? ''
+        };
         await createRSVP(createInput);
         // open dialog
         setRSVPDialogOpen(true);
@@ -69,29 +109,13 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
         snackbarStore.set.create(
           'error',
           i18n.t({
-            id: 'rsvp.errors.create',
+            id: 'learn.event.rsvp.errors.create',
             message: 'Error sending RSVP. Please try again later!'
           })
         );
       }
-    } else {
-      // remove RSVP
-      const deleteInput: DeleteRSVPInput = {
-        parentId: entity.id
-      };
-      try {
-        await deleteRSVP(deleteInput);
-      } catch (e) {
-        snackbarStore.set.create(
-          'error',
-          i18n.t({
-            id: 'rsvp.errors.delete',
-            message: 'Error canceling RSVP. Please try again later!'
-          })
-        );
-      }
     }
-  };
+  }
 
   return (
     <>
@@ -105,17 +129,51 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
           <PageTitle title={liveEvent?.title} />
 
           {liveEvent?.liveState === EntityLiveState.UPCOMING && (
-            <Button
-              id="event-rsvp-button"
-              variant="contained"
-              onClick={handleRSVPClick}
-            >
-              {!eventRSVP ? (
-                <Trans id="common.rsvp">RSVP</Trans>
-              ) : (
-                <Trans id="common.cancel">Cancel</Trans>
-              )}
-            </Button>
+            <>
+              <Button
+                id="event-rsvp-button"
+                onClick={handleClickRSVP}
+                startIcon={
+                  eventRSVP ? (
+                    <Box
+                      sx={{
+                        position: 'relative',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 14,
+                        height: 14,
+                        backgroundColor: 'white',
+                        borderRadius: '50%',
+                      }}
+                    >
+                      <CheckCircleIcon
+                        sx={{
+                          position: 'absolute',
+                          color: 'green',
+                          fontSize: 18,
+                        }}
+                      />
+                    </Box>
+                  ) : null
+                }
+              >
+                {!eventRSVP ? (
+                  <Trans id="common.rsvp">RSVP</Trans>
+                ) : (
+                  <Trans id="learn.event.rsvp.attending">
+                    You are going
+                  </Trans>
+                )}
+              </Button>
+              <Menu {...bindMenu(popupState)}>
+                <MenuItem onClick={handleClickCancelRSVP}>
+                  <Trans id="learn.event.rsvp.cancel">
+                    Cancel RSVP
+                  </Trans>
+                </MenuItem>
+              </Menu>
+            </>
           )}
         </Box>
 

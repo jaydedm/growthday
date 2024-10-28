@@ -667,6 +667,16 @@
     "continueLearningTitle": "Continue Learning",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
+    "event": {
+      "rsvp": {
+        "attending": "You are going",
+        "cancel": "Cancel RSVP",
+        "errors": {
+          "create": "Error sending RSVP. Please try again later!",
+          "delete": "Error canceling RSVP. Please try again later!"
+        }
+      }
+    },
     "events": "Events",
     "eventsTitle": "Upcoming Event",
     "join-event": "Join Event",
