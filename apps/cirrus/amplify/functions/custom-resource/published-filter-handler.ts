@@ -24,24 +24,23 @@ import {
 const FILTER_INCLUDE_PUBLISHED =
   'INCLUDE ItemID WHERE Items.PUBLISHED IN ("True") AND Items.GENRES IN ($entityType)';
 
-export const FILTER_NAME = 'PublishedFilter';
-
 const {
   AWS_REGION = 'us-east-1',
   CONTEXT_NAME = 'main',
   DATASET_GROUP_ARN = ''
 } = process.env;
 
+export const FILTER_NAME = 'PublishedFilter';
+export const FILTER_SSM_PREFIX = `/amplify/cirrus/${CONTEXT_NAME}/personalize-filter`;
+
 const personalizeClient = new PersonalizeClient({
   region: AWS_REGION
 });
 
-function getParamKey() {
-  return `/amplify/cirrus/${CONTEXT_NAME}/personalize-filter/${FILTER_NAME}`;
-}
+const physicalResourceId = `${DATASET_GROUP_ARN}-${FILTER_NAME}-EventHandler`;
 
-function getPhysicalResourceId() {
-  return `${DATASET_GROUP_ARN}-${FILTER_NAME}-EventHandler`;
+function getParamKey(logicalResourceId: string): string {
+  return `${FILTER_SSM_PREFIX}/${logicalResourceId}`;
 }
 
 const callCreate =
@@ -64,9 +63,11 @@ const callCreate =
       : null;
   };
 
-const callDelete = async (): Promise<void> => {
+const callDelete = async (
+  event: CloudFormationCustomResourceEvent
+): Promise<void> => {
   const params = {
-    filterArn: await getParameter(getParamKey())
+    filterArn: await getParameter(getParamKey(event.LogicalResourceId))
   };
 
   await personalizeClient.send(new DeleteFilterCommand(params));
@@ -77,8 +78,8 @@ export const handler = (
 ): Promise<CloudFormationCustomResourceResponse> => {
   return new CustomResourceEventHandler(
     FILTER_NAME,
-    getPhysicalResourceId(),
-    getParamKey(),
+    FILTER_SSM_PREFIX,
+    physicalResourceId,
     callCreate,
     callDelete
   ).handle(event);

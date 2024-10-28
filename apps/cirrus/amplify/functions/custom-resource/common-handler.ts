@@ -29,25 +29,27 @@ export type CustomResourceEventHandlerResponse = {
 export class CustomResourceEventHandler {
   readonly resourceName: string;
   readonly physicalResourceId: string;
-  readonly ssmParamKey: string;
+  readonly ssmParamKeyPrefix: string;
 
   readonly callCreate: () => Promise<{
     resourceArn: string;
     payload: any;
   } | null>;
 
-  readonly callDelete: () => Promise<void>;
+  readonly callDelete: (
+    event: CloudFormationCustomResourceEvent
+  ) => Promise<void>;
 
   constructor(
     resourceName: string,
+    ssmParamKeyPrefix: string,
     physicalResourceId: string,
-    ssmParamKey: string,
     callCreate: () => Promise<CustomResourceEventHandlerResponse | null>,
-    callDelete: () => Promise<void>
+    callDelete: (event: CloudFormationCustomResourceEvent) => Promise<void>
   ) {
     this.resourceName = resourceName;
+    this.ssmParamKeyPrefix = ssmParamKeyPrefix;
     this.physicalResourceId = physicalResourceId;
-    this.ssmParamKey = ssmParamKey;
 
     this.callCreate = callCreate;
     this.callDelete = callDelete;
@@ -80,7 +82,21 @@ export class CustomResourceEventHandler {
         return this.sendEventHandlerResponse(event, 'FAILED');
       }
 
-      await setParameter(this.ssmParamKey, {
+      // This parameter is stored for internal use by the custom resource.
+      // We need to retain the ARN for the custom resource so we can reference
+      // it for "Update" and "Delete" events. The "Delete" event
+      // does not include the `Data` part.
+      await setParameter(
+        `${this.ssmParamKeyPrefix}/${event.LogicalResourceId}`,
+        {
+          description: `${this.resourceName} ARN`,
+          overwrite: true,
+          value: response.resourceArn
+        }
+      );
+
+      // This param is for external usage (lambdas / nimbus)
+      await setParameter(`${this.ssmParamKeyPrefix}/${this.resourceName}`, {
         description: `${this.resourceName} ARN`,
         overwrite: true,
         value: response.resourceArn
@@ -101,9 +117,9 @@ export class CustomResourceEventHandler {
   async deleteCustomResource(event: CloudFormationCustomResourceDeleteEvent) {
     logger.info(`Deleting ${this.resourceName}`);
     try {
-      await this.callDelete();
-      await deleteSsmParam(this.ssmParamKey);
-      logger.info(`Successfully deleted ${this.resourceName}`);
+      await this.callDelete(event);
+      await deleteSsmParam(`${this.ssmParamKeyPrefix}/${this.resourceName}`);
+      logger.info(`Called delete on ${this.resourceName}`);
       return this.sendEventHandlerResponse(event, 'SUCCESS');
     } catch (err) {
       logger.info(`Failed to delete ${this.resourceName}`, err as any);

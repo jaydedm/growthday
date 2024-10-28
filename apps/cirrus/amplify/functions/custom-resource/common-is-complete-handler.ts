@@ -1,5 +1,6 @@
 import { CloudFormationCustomResourceEvent } from 'aws-lambda/trigger/cloudformation-custom-resource';
 import { Logger } from '@aws-lambda-powertools/logger';
+import { deleteSsmParam } from '../../utils/parameter-store';
 
 const logger = new Logger({
   serviceName: 'IsCompleteHandler',
@@ -15,24 +16,24 @@ const logger = new Logger({
  */
 export class CustomResourceIsCompleteHandler {
   readonly resourceName: string;
+  readonly ssmParamKeyPrefix: string;
   readonly physicalResourceId: string;
-  readonly ssmParamKey: string;
 
   readonly callGetStatus: (
-    event: CloudFormationCustomResourceEvent | null
+    event: CloudFormationCustomResourceEvent
   ) => Promise<string | null>;
 
   constructor(
     resourceName: string,
+    ssmParamKeyPrefix: string,
     physicalResourceId: string,
-    ssmParamKey: string,
     callGetStatus: (
-      event: CloudFormationCustomResourceEvent | null
+      event: CloudFormationCustomResourceEvent
     ) => Promise<string | null>
   ) {
     this.resourceName = resourceName;
+    this.ssmParamKeyPrefix = ssmParamKeyPrefix;
     this.physicalResourceId = physicalResourceId;
-    this.ssmParamKey = ssmParamKey;
 
     this.callGetStatus = callGetStatus;
   }
@@ -52,6 +53,13 @@ export class CustomResourceIsCompleteHandler {
           IsComplete: true
         };
       case 'Delete':
+        const isComplete = !status;
+        if (isComplete) {
+          //Can be removed only after resource is successfully deleted
+          await deleteSsmParam(
+            `${this.ssmParamKeyPrefix}/${event.LogicalResourceId}`
+          );
+        }
         return {
           IsComplete: !status
         };
@@ -59,7 +67,7 @@ export class CustomResourceIsCompleteHandler {
   }
 
   async getStatus(
-    event: CloudFormationCustomResourceEvent | null
+    event: CloudFormationCustomResourceEvent
   ): Promise<string | null | undefined> {
     logger.info(`Getting ${this.resourceName} status`);
 

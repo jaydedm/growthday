@@ -61,11 +61,18 @@ export class PersonalizeStack extends constructs.Construct {
     this.datasetItems = this.createEntityItemsDataSet();
     this.datasetUserLifescores = this.createUserLifescoresDataSet();
 
+    const datasets = [
+      this.datasetItems,
+      this.datasetItemInteractions,
+      this.datasetUserLifescores
+    ];
+
     // Initialize event tracker
     this.eventTracker = new EventTrackerProviderConstruct(
       this.stack,
       this.datasetGroup,
-      this.customResourceLogGroup
+      this.customResourceLogGroup,
+      datasets
     ).create();
 
     // Create a recommender filter for unpublished entities
@@ -73,7 +80,7 @@ export class PersonalizeStack extends constructs.Construct {
       this.stack,
       this.datasetGroup,
       this.customResourceLogGroup,
-      [this.datasetItems]
+      datasets
     ).create();
   }
 

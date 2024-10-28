@@ -15,24 +15,23 @@ import {
   CloudFormationCustomResourceResponse
 } from 'aws-lambda/trigger/cloudformation-custom-resource';
 
-const EVENT_TRACKER_NAME = 'PublicFilter';
-
 const {
   AWS_REGION = 'us-east-1',
   CONTEXT_NAME = 'main',
   DATASET_GROUP_ARN = ' '
 } = process.env;
 
+export const EVENT_TRACKER_NAME = 'EntityEventTracker';
+export const EVENT_TRACKER_SSM_PREFIX = `/amplify/cirrus/${CONTEXT_NAME}/personalize-event-tracker`;
+
 const personalizeClient = new PersonalizeClient({
   region: AWS_REGION
 });
 
-function getParamKey() {
-  return `/amplify/cirrus/${CONTEXT_NAME}/personalize-event-tracker/${EVENT_TRACKER_NAME}`;
-}
+const physicalResourceId = `${DATASET_GROUP_ARN}-${EVENT_TRACKER_NAME}-EventHandler`;
 
-function getPhysicalResourceId() {
-  return `${DATASET_GROUP_ARN}-${EVENT_TRACKER_NAME}-EventHandler`;
+function getParamKey(logicalResourceId: string): string {
+  return `${EVENT_TRACKER_SSM_PREFIX}/${logicalResourceId}`;
 }
 
 const callCreate =
@@ -55,9 +54,11 @@ const callCreate =
       : null;
   };
 
-const callDelete = async (): Promise<void> => {
+const callDelete = async (
+  event: CloudFormationCustomResourceEvent
+): Promise<void> => {
   const params = {
-    eventTrackerArn: await getParameter(getParamKey())
+    eventTrackerArn: await getParameter(getParamKey(event.LogicalResourceId))
   };
 
   await personalizeClient.send(new DeleteEventTrackerCommand(params));
@@ -68,8 +69,8 @@ export const handler = (
 ): Promise<CloudFormationCustomResourceResponse> => {
   return new CustomResourceEventHandler(
     EVENT_TRACKER_NAME,
-    getPhysicalResourceId(),
-    getParamKey(),
+    EVENT_TRACKER_SSM_PREFIX,
+    physicalResourceId,
     callCreate,
     callDelete
   ).handle(event);

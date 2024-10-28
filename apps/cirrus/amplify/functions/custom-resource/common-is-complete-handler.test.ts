@@ -83,8 +83,8 @@ function createHandler(
 ) {
   return new CustomResourceIsCompleteHandler(
     'resourceName',
+    'ssmParamKeyPrefix',
     'physicalResourceId',
-    'ssmParamKey',
     callGetStatus
   );
 }

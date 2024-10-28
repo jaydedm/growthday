@@ -7,30 +7,28 @@ import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 
 import { CustomResourceIsCompleteHandler } from './common-is-complete-handler';
 import { CloudFormationCustomResourceEvent } from 'aws-lambda/trigger/cloudformation-custom-resource';
+import {
+  EVENT_TRACKER_NAME,
+  EVENT_TRACKER_SSM_PREFIX
+} from './event-tracker-handler';
 
-const EVENT_TRACKER_NAME = 'PublicFilter';
-
-const {
-  AWS_REGION = 'us-east-1',
-  CONTEXT_NAME = 'main',
-  DATASET_GROUP_ARN = ''
-} = process.env;
+const { AWS_REGION = 'us-east-1', DATASET_GROUP_ARN = '' } = process.env;
 
 const personalizeClient = new PersonalizeClient({
   region: AWS_REGION
 });
 
-function getParamKey() {
-  return `/amplify/cirrus/${CONTEXT_NAME}/personalize-event-tracker/${EVENT_TRACKER_NAME}`;
+const physicalResourceId = `${DATASET_GROUP_ARN}-${EVENT_TRACKER_NAME}-IsCompleteHandler`;
+
+function getParamKey(logicalResourceId: string): string {
+  return `${EVENT_TRACKER_SSM_PREFIX}/${logicalResourceId}`;
 }
 
-function getPhysicalResourceId() {
-  return `${DATASET_GROUP_ARN}-${EVENT_TRACKER_NAME}-IsCompleteHandler`;
-}
-
-const callGetStatus = async (): Promise<string | null> => {
+const callGetStatus = async (
+  event: CloudFormationCustomResourceEvent
+): Promise<string | null> => {
   const params = {
-    eventTrackerArn: await getParameter(getParamKey())
+    eventTrackerArn: await getParameter(getParamKey(event.LogicalResourceId))
   };
   const response = await personalizeClient.send(
     new DescribeEventTrackerCommand(params)
@@ -41,8 +39,8 @@ const callGetStatus = async (): Promise<string | null> => {
 export const handler = async (event: CloudFormationCustomResourceEvent) => {
   return new CustomResourceIsCompleteHandler(
     EVENT_TRACKER_NAME,
-    getPhysicalResourceId(),
-    getParamKey(),
+    EVENT_TRACKER_SSM_PREFIX,
+    physicalResourceId,
     callGetStatus
   ).handle(event);
 };
