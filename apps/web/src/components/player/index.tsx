@@ -19,6 +19,7 @@ export type PlayerProps = VidstackPlayerProps & {
   locator: string;
   initialProgress?: number | null;
   disableMiniPlayer?: boolean;
+  viewerCount?: number;
 };
 
 export function Player(props: PlayerProps) {

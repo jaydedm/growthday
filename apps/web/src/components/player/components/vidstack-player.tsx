@@ -32,6 +32,7 @@ import { TimeControl } from './controls/time-control';
 import { DragHandle } from './controls/drag-handle';
 import { OpenLink } from './controls/open-link';
 import { CloseButton } from './controls/close-button';
+import { UserCount } from './controls/user-count';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -41,6 +42,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   playerRef?: MediaPlayerProps['ref'];
   pathname?: string;
   footer?: string | null;
+  viewerCount?: number;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -81,6 +83,7 @@ export function VidstackPlayer({
   subtitle,
   pathname,
   footer,
+  viewerCount,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -143,7 +146,10 @@ export function VidstackPlayer({
             </>
           ),
           smallLayout: {
-            settingsMenu: <SettingsMenu placement="bottom end" />
+            settingsMenu: <SettingsMenu placement="bottom end" />,
+            afterLiveButton: (
+              <UserCount viewerCount={viewerCount} />
+            )
           },
           largeLayout: {
             settingsMenu: <SettingsMenu />,
@@ -153,6 +159,9 @@ export function VidstackPlayer({
                 <BackwardSeekButton />
                 <ForwardSeekButton />
               </>
+            ),
+            topControlsGroupEnd: (
+              <UserCount viewerCount={viewerCount} />
             )
           }
         }}

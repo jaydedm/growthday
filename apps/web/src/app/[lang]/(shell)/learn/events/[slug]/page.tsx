@@ -49,7 +49,7 @@ export default async function EventPage(props: PageProps<{ slug: string }>) {
         SocialShareButtonProps={{ title, description }}
         drawerContent={<LiveEventSidebar entity={event} />}
       >
-        <LiveEventView entity={event} />
+        <LiveEventView />
       </DrawerLayout>
     </HydrationBoundary>
   );

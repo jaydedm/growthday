@@ -53,6 +53,9 @@
 
     &[data-size='lg'] {
       .vds-controls {
+        .vds-user-group {
+          background-color: rgba(0, 0, 0, 0.6)
+        }
         .vds-controls-group:last-child {
           .vds-volume[data-active] .vds-volume-slider {
             margin-left: 0;

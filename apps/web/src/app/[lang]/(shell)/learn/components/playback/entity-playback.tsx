@@ -1,6 +1,6 @@
 'use client';
 
-import { AssetType, EntityImageType, EntityType } from '@/__generated__/API';
+import { AssetType, EntityImageType, EntityLiveState, EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
@@ -30,11 +30,13 @@ type EntityPlaybackChildProps = Pick<
   | 'assetType'
   | 'onTimeUpdate'
   | 'disableMiniPlayer'
+  | 'viewerCount'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
   entityId: string;
   entityType: EntityType;
+  entityLiveState?: EntityLiveState;
   images: EntityItem['images'];
 };
 
@@ -43,6 +45,7 @@ function EntityPlaybackChild({
   parentEntityId,
   entityId,
   entityType,
+  entityLiveState,
   images,
   ...playerProps
 }: EntityPlaybackChildProps) {
@@ -87,6 +90,8 @@ function EntityPlaybackChild({
 
   const isAudioPlayback = playerProps.assetType === AssetType.AUDIO_URL;
 
+  const isLive = entityLiveState && entityLiveState === EntityLiveState.LIVE;
+
   return (
     <AspectRatio
       disabled={isAudioPlayback}
@@ -119,6 +124,7 @@ function EntityPlaybackChild({
           initialProgress={progressPercentage}
           onPlay={handlePlay}
           onPause={handlePause}
+          streamType={isLive ? 'live' : 'on-demand'}
         />
       </RestrictAuthenticated>
     </AspectRatio>
@@ -127,7 +133,7 @@ function EntityPlaybackChild({
 
 export type EntityPlaybackProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'onTimeUpdate' | 'disableMiniPlayer'
+  'title' | 'subtitle' | 'className' | 'onTimeUpdate' | 'disableMiniPlayer' | 'viewerCount'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;
@@ -205,6 +211,7 @@ export function EntityPlayback({
       )}
       images={parentEntity?.images || entity.images}
       entityType={entityType}
+      entityLiveState={'liveState' in entity ? entity.liveState as EntityLiveState || undefined : undefined}
       entityId={entity.id}
       childrenEntityIds={childrenEntityIds}
       parentEntityId={parentEntity?.id}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { AssetType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { RenderHTML } from '@/libs/editor/html';
@@ -14,31 +15,49 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
 import { LiveEventHeader } from './live-event-header';
+import { useGetEntity } from '@/api/entities/use-get-entity';
+import { useParams } from 'next/navigation';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
-  entity: EntityItem;
+  entity?: EntityItem;
 };
 
 export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
-  const resources = findEntityAssets(entity, AssetType.PDF_URL);
+  const params = useParams<{ slug: string }>();
+  const { data: entityData } = useGetEntity({ id: params.slug });
+
+  const resources = useMemo(() => {
+    if (entityData) {
+      return findEntityAssets(entityData, AssetType.PDF_URL);
+    } else {
+      return [];
+    }
+  }, [
+    entityData
+  ]);
 
   return (
     <>
-      <LiveEventHeader entity={entity} />
+      {entityData && (
+        <LiveEventHeader entity={entityData} />
+      )}
 
       <Card sx={{ overflow: 'visible' }}>
-        <EntityPlayback
-          title={entity.title}
-          subtitle={parentEntity?.title}
-          entity={entity}
-          parentEntity={parentEntity}
-        />
+        {entityData && (
+          <EntityPlayback
+            title={entityData.title}
+            subtitle={parentEntity?.title}
+            entity={entityData || entity}
+            parentEntity={parentEntity}
+            viewerCount={entityData.socialProof?.viewerCount || undefined }
+          />
+        )}
         <CardContent>
           <Stack direction={{ xs: 'column', lg: 'row' }}>
             <Box flex="1">
               <RenderHTML color="text.secondary">
-                {entity.description}
+                {entityData?.description}
               </RenderHTML>
             </Box>
             {resources.length > 0 && (

@@ -84,7 +84,8 @@ export const entitySelectionSet = [
   'assets.title',
   'assets.assetType',
   'startTime',
-  'liveState'
+  'liveState',
+  'socialProof.*'
 ] as const;
 
 export type EntityItem = OverridePathToArray<
@@ -99,6 +100,7 @@ export const listEntitySelectionSet = [
   'title',
   'order',
   'rootEntityId',
+  'liveState',
   'images.*'
 ] as const;
 export type ListEntityItem = OverridePathToArray<

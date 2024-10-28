@@ -106,6 +106,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
           type: 'MODAL'
         });
       } catch (e) {
+        console.error(e);
         snackbarStore.set.create(
           'error',
           i18n.t({
