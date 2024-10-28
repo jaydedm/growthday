@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -367,9 +367,11 @@
 		52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FB2BB5AF7C0028FE5D /* DatadogObjc */; };
 		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
 		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
-		52BBA5ED2CCC18C80097FE02 /* BranchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EC2CCC18C10097FE02 /* BranchService.swift */; };
 		52BBA5EB2CCBFD250097FE02 /* amplify_outputs_dev.json in Resources */ = {isa = PBXBuildFile; fileRef = 52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */; };
+		52BBA5ED2CCC18C80097FE02 /* BranchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EC2CCC18C10097FE02 /* BranchService.swift */; };
 		52BBA5EF2CCC3DD40097FE02 /* HeroCarouselViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */; };
+		52BBA5F22CCFD3E80097FE02 /* BrazeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 52BBA5F12CCFD3E80097FE02 /* BrazeKit */; };
+		52BBA5F42CCFD3E80097FE02 /* BrazeNotificationService in Frameworks */ = {isa = PBXBuildFile; productRef = 52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */; };
 		52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */; };
 		52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */; };
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
@@ -1042,8 +1044,8 @@
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
-		52BBA5EC2CCC18C10097FE02 /* BranchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchService.swift; sourceTree = "<group>"; };
 		52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = amplify_outputs_dev.json; sourceTree = "<group>"; };
+		52BBA5EC2CCC18C10097FE02 /* BranchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchService.swift; sourceTree = "<group>"; };
 		52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCarouselViewModel.swift; sourceTree = "<group>"; };
 		52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresAssessmentViewModel.swift; sourceTree = "<group>"; };
 		52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentPromptView.swift; sourceTree = "<group>"; };
@@ -1352,6 +1354,8 @@
 				C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */,
 				C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */,
 				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
+				52BBA5F22CCFD3E80097FE02 /* BrazeKit in Frameworks */,
+				52BBA5F42CCFD3E80097FE02 /* BrazeNotificationService in Frameworks */,
 				52F37BBF2CB994B000BA0064 /* BrazeKit in Frameworks */,
 				5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */,
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
@@ -2522,6 +2526,8 @@
 				C04519DE2CC895C400E12C48 /* BranchSDK */,
 				52F37BBE2CB994B000BA0064 /* BrazeKit */,
 				52F37BC02CB994B000BA0064 /* BrazeUI */,
+				52BBA5F12CCFD3E80097FE02 /* BrazeKit */,
+				52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -2631,7 +2637,7 @@
 				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
-				52F37BBD2CB994B000BA0064 /* XCLocalSwiftPackageReference "../../../braze-swift-sdk" */,
+				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -3906,13 +3912,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		52F37BBD2CB994B000BA0064 /* XCLocalSwiftPackageReference "../../../braze-swift-sdk" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../braze-swift-sdk";
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
 		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -3944,6 +3943,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 2.17.0;
+			};
+		};
+		52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/braze-inc/braze-swift-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.1.1;
 			};
 		};
 		52FBD4CD2BB49EE3002EECCB /* XCRemoteSwiftPackageReference "ios-sdk" */ = {
@@ -4080,6 +4087,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
 			productName = DatadogRUM;
+		};
+		52BBA5F12CCFD3E80097FE02 /* BrazeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */;
+			productName = BrazeKit;
+		};
+		52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */;
+			productName = BrazeNotificationService;
 		};
 		52F37BBE2CB994B000BA0064 /* BrazeKit */ = {
 			isa = XCSwiftPackageProductDependency;
