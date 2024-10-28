@@ -40,7 +40,9 @@ async function renderUI() {
 describe('DifferentTimezoneDetectDialog', () => {
   beforeEach(() => {
     authStore.set.session(createSessionFromUser(user));
-    (dayjs.tz.guess as jest.Mock) = jest.fn().mockReturnValue('Europe/London');
+    (dayjs.tz.guess as jest.Mock) = jest
+      .fn()
+      .mockReturnValue('Pacific/Honolulu'); // Use Pacific/Honolulu timezone
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
       data: { accessToken: 'mock-user-access-token' },
@@ -66,7 +68,7 @@ describe('DifferentTimezoneDetectDialog', () => {
     expect(
       screen.queryByText("We currently detect that you're in", { exact: false })
     ).toHaveTextContent(
-      "We currently detect that you're in (GMT+1:00) Edinburgh, London (BST)Your GrowthDay account is set in (GMT-4:00) Eastern Time (EDT)Would you like to change your timezone to (GMT+1:00) Edinburgh, London (BST)?"
+      "We currently detect that you're in (GMT-10:00) Hawaii (HAST)Your GrowthDay account is set in (GMT-4:00) Eastern Time (EDT)Would you like to change your timezone to (GMT-10:00) Hawaii (HAST)?"
     );
     expect(screen.queryByText('Yes, Change my settings')).toBeInTheDocument();
     expect(
@@ -128,7 +130,9 @@ describe('DifferentTimezoneDetectDialog', () => {
 
     expect(updateCall).toMatchObject(
       expect.objectContaining({
-        userAttributes: expect.objectContaining({ zoneinfo: 'Europe/London' })
+        userAttributes: expect.objectContaining({
+          zoneinfo: 'Pacific/Honolulu'
+        })
       })
     );
     expect(
