@@ -13,13 +13,25 @@ extension Calendar {
         return self.isDateInToday(date)
     }
     
-    static func isDaytime() -> Bool {
+    static func dayPart() -> DayPart {
         let now = Date()
         let calendar = Calendar.current
         let currentHour = calendar.component(.hour, from: now)
-        let eveningHour = 18
         
-        return currentHour < eveningHour
+        switch currentHour {
+        case 0..<12:
+            return .morning
+        case 12..<17:
+            return .afternoon
+        default:
+            return .evening
+        }
+    }
+    
+    enum DayPart: String {
+        case morning
+        case afternoon
+        case evening
     }
 }
 

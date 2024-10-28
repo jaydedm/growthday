@@ -10,7 +10,8 @@ extension Toolbars {
                 return name?.givenName ?? "Striver"
             }
             
-            let greeting = Calendar.isDaytime() ? "Good morning" : "Good evening"
+            let dayPart = Calendar.dayPart()
+            let greeting = "Good \(dayPart)"
             
             NavigationLink {
                 UserProfileView()

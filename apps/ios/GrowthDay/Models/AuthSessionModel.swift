@@ -3,7 +3,7 @@ import Amplify
 import AWSCognitoAuthPlugin
 import JWTDecode
 
-@Observable 
+@Observable
 class AuthSessionModel {
     private var authService: AuthCategoryBehavior {
         return TestingHelper.isTesting ? MockAuthService() : Amplify.Auth
@@ -39,6 +39,7 @@ class AuthSessionModel {
         if signInResult.isSignedIn {
             authStatus = .signedIn
             await fetchAndPopulateUserAttributes()
+            await identifyUser()
         }
     }
 
@@ -209,6 +210,18 @@ class AuthSessionModel {
         } catch {
             print("Error fetching user: \(error)")
             return nil
+        }
+    }
+    
+    func identifyUser() async {
+        if let user,
+            let userId = user.userId,
+            authStatus == .signedIn {
+            await RevenueCatService.signIn(userId)
+            StatsigService.identify(user)
+            DatadogService.identify(user)
+            Analytics.identify(userId: userId)
+            BrazeService.Identify(user)
         }
     }
 }

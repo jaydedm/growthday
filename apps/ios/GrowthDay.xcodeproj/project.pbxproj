@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -85,8 +85,6 @@
 		52491E792C25F3CE00300158 /* CourseOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52491E782C25F3CE00300158 /* CourseOutlineView.swift */; };
 		524A58A12BA9E02D00009493 /* TextFieldModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524A58A02BA9E02D00009493 /* TextFieldModifier.swift */; };
 		524C4B742BC09F7100CBE815 /* GDImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524C4B732BC09F7100CBE815 /* GDImage.swift */; };
-		525898BB2CAACD7400885102 /* BrazeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 525898BA2CAACD7400885102 /* BrazeKit */; };
-		525898BD2CAACD7400885102 /* BrazeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 525898BC2CAACD7400885102 /* BrazeUI */; };
 		525898BF2CAAD22900885102 /* BrazeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525898BE2CAAD22900885102 /* BrazeService.swift */; };
 		525C67912C459EC700C06569 /* WholeLifeScoresHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525C67902C459EC700C06569 /* WholeLifeScoresHistoryView.swift */; };
 		525C67932C459EF200C06569 /* DailyLifeScoresHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525C67922C459EF200C06569 /* DailyLifeScoresHistoryView.swift */; };
@@ -311,7 +309,6 @@
 		526546252CCA93D100DB5A89 /* ItemCompletion+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544E12CCA93D100DB5A89 /* ItemCompletion+Schema.swift */; };
 		526546262CCA93D100DB5A89 /* DashboardStreak.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544BB2CCA93D100DB5A89 /* DashboardStreak.swift */; };
 		526546272CCA93D100DB5A89 /* Entity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544C02CCA93D100DB5A89 /* Entity.swift */; };
-		5265462B2CCACF8E00DB5A89 /* amplify_outputs_dev.json in Resources */ = {isa = PBXBuildFile; fileRef = 5265462A2CCACF8E00DB5A89 /* amplify_outputs_dev.json */; };
 		5269439B2B4F077900F83856 /* AuthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439A2B4F077900F83856 /* AuthenticatedStack.swift */; };
 		5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */; };
 		5269439F2B4F09C900F83856 /* WelcomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5269439E2B4F09C900F83856 /* WelcomeScreen.swift */; };
@@ -371,6 +368,8 @@
 		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
 		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
 		52BBA5ED2CCC18C80097FE02 /* BranchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EC2CCC18C10097FE02 /* BranchService.swift */; };
+		52BBA5EB2CCBFD250097FE02 /* amplify_outputs_dev.json in Resources */ = {isa = PBXBuildFile; fileRef = 52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */; };
+		52BBA5EF2CCC3DD40097FE02 /* HeroCarouselViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */; };
 		52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */; };
 		52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */; };
 		52CC8B8A2B5EC09100530B76 /* AppNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CC8B892B5EC09100530B76 /* AppNavigator.swift */; };
@@ -408,6 +407,10 @@
 		52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52EE48B12BC58C54007368D1 /* PlaybackContents.swift */; };
 		52F1494A2C3CC48D00FFC7CB /* EntityLikesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F149492C3CC48D00FFC7CB /* EntityLikesView.swift */; };
 		52F1494C2C3CD68B00FFC7CB /* SocialProofRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F1494B2C3CD68B00FFC7CB /* SocialProofRequests.swift */; };
+		52F37BBA2CB8445A00BA0064 /* HeroCarousel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F37BB92CB8445100BA0064 /* HeroCarousel.swift */; };
+		52F37BBC2CB9707700BA0064 /* BrazeShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F37BBB2CB9706700BA0064 /* BrazeShelf.swift */; };
+		52F37BBF2CB994B000BA0064 /* BrazeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 52F37BBE2CB994B000BA0064 /* BrazeKit */; };
+		52F37BC12CB994B000BA0064 /* BrazeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 52F37BC02CB994B000BA0064 /* BrazeUI */; };
 		52F3928A2BB30C040001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52F3928C2BB311600001885A /* SignInUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F3928B2BB311600001885A /* SignInUITests.swift */; };
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
@@ -992,7 +995,6 @@
 		5265454F2CCA93D100DB5A89 /* UserProfileImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserProfileImage+Schema.swift"; path = "amplify/generated/models/UserProfileImage+Schema.swift"; sourceTree = "<group>"; };
 		526545502CCA93D100DB5A89 /* ViewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ViewSession.swift; path = amplify/generated/models/ViewSession.swift; sourceTree = "<group>"; };
 		526545512CCA93D100DB5A89 /* ViewSession+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ViewSession+Schema.swift"; path = "amplify/generated/models/ViewSession+Schema.swift"; sourceTree = "<group>"; };
-		5265462A2CCACF8E00DB5A89 /* amplify_outputs_dev.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = amplify_outputs_dev.json; sourceTree = "<group>"; };
 		5269439A2B4F077900F83856 /* AuthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnauthenticatedStack.swift; sourceTree = "<group>"; };
 		5269439E2B4F09C900F83856 /* WelcomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeScreen.swift; sourceTree = "<group>"; };
@@ -1041,6 +1043,8 @@
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
 		52BBA5EC2CCC18C10097FE02 /* BranchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BranchService.swift; sourceTree = "<group>"; };
+		52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = amplify_outputs_dev.json; sourceTree = "<group>"; };
+		52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCarouselViewModel.swift; sourceTree = "<group>"; };
 		52C60D6D2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresAssessmentViewModel.swift; sourceTree = "<group>"; };
 		52C60D6F2C52F4A200B8180E /* AssessmentPromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentPromptView.swift; sourceTree = "<group>"; };
 		52CC8B852B584A9C00530B76 /* AuthSessionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTest.swift; sourceTree = "<group>"; };
@@ -1079,6 +1083,8 @@
 		52EE48B12BC58C54007368D1 /* PlaybackContents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackContents.swift; sourceTree = "<group>"; };
 		52F149492C3CC48D00FFC7CB /* EntityLikesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityLikesView.swift; sourceTree = "<group>"; };
 		52F1494B2C3CD68B00FFC7CB /* SocialProofRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofRequests.swift; sourceTree = "<group>"; };
+		52F37BB92CB8445100BA0064 /* HeroCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCarousel.swift; sourceTree = "<group>"; };
+		52F37BBB2CB9706700BA0064 /* BrazeShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrazeShelf.swift; sourceTree = "<group>"; };
 		52F392892BB30C040001885A /* Tattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tattle.swift; sourceTree = "<group>"; };
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		52F415FC2C595DC200BE8E11 /* AttributedString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedString.swift; sourceTree = "<group>"; };
@@ -1346,6 +1352,7 @@
 				C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */,
 				C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */,
 				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
+				52F37BBF2CB994B000BA0064 /* BrazeKit in Frameworks */,
 				5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */,
 				52B5F3FC2BB5AF7C0028FE5D /* DatadogObjc in Frameworks */,
 				7C4CBF242CB008EC008D0F00 /* DailySystemBroadcast in Frameworks */,
@@ -1361,15 +1368,14 @@
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
 				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
-				525898BD2CAACD7400885102 /* BrazeUI in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
 				7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */,
+				52F37BC12CB994B000BA0064 /* BrazeUI in Frameworks */,
 				52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */,
 				C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */,
-				525898BB2CAACD7400885102 /* BrazeKit in Frameworks */,
 				52B5F3FA2BB5AF7C0028FE5D /* DatadogLogs in Frameworks */,
 				52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */,
 				52B1D2962B46F7590021E93F /* AWSDataStorePlugin in Frameworks */,
@@ -1705,8 +1711,8 @@
 			children = (
 				4C728AE62B6AFC8800F5719E /* Localizable.xcstrings */,
 				4C2F3B3D2B69B4F100B34956 /* GrowthDay.xctestplan */,
-				5265462A2CCACF8E00DB5A89 /* amplify_outputs_dev.json */,
 				52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */,
+				52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */,
 				5229A68B2B3B35DE005FE8B4 /* GrowthDay */,
 				5229A69D2B3B35DF005FE8B4 /* GrowthDayTests */,
 				5229A6A72B3B35DF005FE8B4 /* GrowthDayUITests */,
@@ -1780,6 +1786,7 @@
 		5236E0F12C53BC9500041A2D /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */,
 				7C4CBF272CB0092E008D0F00 /* Daily */,
 				7C3AEB762CAD658800B1AF5C /* Meetup */,
 				7C1C20EF2C89D6F700F55C44 /* Challenge */,
@@ -2122,6 +2129,8 @@
 				52E0BC012CBDBE7700EBFC01 /* MindsetJournalCard.swift */,
 				4C4B5EB22C3CC6A300902164 /* FeaturedVideoCard.swift */,
 				52E0BBFD2CBD9B6300EBFC01 /* StreakIndicator.swift */,
+				52F37BBB2CB9706700BA0064 /* BrazeShelf.swift */,
+				52F37BB92CB8445100BA0064 /* HeroCarousel.swift */,
 				52E0802B2CB597F10056B4B8 /* DashboardBackgroundImage.swift */,
 			);
 			path = Dashboard;
@@ -2508,11 +2517,11 @@
 				7C9E667C2C63AA4A0064541C /* PopupView */,
 				7C9BC30F2C787C4600B7670B /* iPhoneNumberField */,
 				5219E8CE2CA2F8D700FF579B /* JWTDecode */,
-				525898BA2CAACD7400885102 /* BrazeKit */,
-				525898BC2CAACD7400885102 /* BrazeUI */,
 				7C4CBF212CB008EC008D0F00 /* Daily */,
 				7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */,
 				C04519DE2CC895C400E12C48 /* BranchSDK */,
+				52F37BBE2CB994B000BA0064 /* BrazeKit */,
+				52F37BC02CB994B000BA0064 /* BrazeUI */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -2620,9 +2629,9 @@
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
 				7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */,
 				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
-				525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
+				52F37BBD2CB994B000BA0064 /* XCLocalSwiftPackageReference "../../../braze-swift-sdk" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -2648,7 +2657,7 @@
 				5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */,
 				5203D72F2B98E50C009101A6 /* Inter-Black.ttf in Resources */,
 				5203D72C2B98E50C009101A6 /* Inter-Bold.ttf in Resources */,
-				5265462B2CCACF8E00DB5A89 /* amplify_outputs_dev.json in Resources */,
+				52BBA5EB2CCBFD250097FE02 /* amplify_outputs_dev.json in Resources */,
 				C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */,
 				4C728AE82B6B08D400F5719E /* Localizable.xcstrings in Resources */,
 				52601BE12C4B038E0094A5D1 /* amplify_outputs_prod.json in Resources */,
@@ -2798,6 +2807,7 @@
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				7C1C20F52C89D75000F55C44 /* ChallengeViewAllScreen.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				52F37BBC2CB9707700BA0064 /* BrazeShelf.swift in Sources */,
 				4CB269782C7CBEAB00638041 /* CalendarExtensions.swift in Sources */,
 				7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
@@ -2882,6 +2892,7 @@
 				7C3AEB9C2CAD98D900B1AF5C /* TimerView.swift in Sources */,
 				7C2FA0382C804DD1009DE413 /* UserProfileView.swift in Sources */,
 				5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */,
+				52F37BBA2CB8445A00BA0064 /* HeroCarousel.swift in Sources */,
 				52E1F5752BDAA7490054493C /* ShareIcon.swift in Sources */,
 				52CC8B922B5F040600530B76 /* JournalStack.swift in Sources */,
 				7CCDCBF52C8F316000B93AA0 /* ChallengeTasksView.swift in Sources */,
@@ -3281,6 +3292,7 @@
 				526545DC2CCA93D100DB5A89 /* Entity+Schema.swift in Sources */,
 				526545DD2CCA93D100DB5A89 /* JoinMeetupResponse+Schema.swift in Sources */,
 				526545DE2CCA93D100DB5A89 /* StripeTransactionsResponse.swift in Sources */,
+				52BBA5EF2CCC3DD40097FE02 /* HeroCarouselViewModel.swift in Sources */,
 				526545DF2CCA93D100DB5A89 /* JournalType.swift in Sources */,
 				526545E02CCA93D100DB5A89 /* OfferingImage+Schema.swift in Sources */,
 				526545E12CCA93D100DB5A89 /* searchHitEntity.swift in Sources */,
@@ -3894,6 +3906,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		52F37BBD2CB994B000BA0064 /* XCLocalSwiftPackageReference "../../../braze-swift-sdk" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../../braze-swift-sdk";
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -3901,14 +3920,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 3.2.0;
-			};
-		};
-		525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/braze-inc/braze-swift-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.0.0;
 			};
 		};
 		527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */ = {
@@ -4015,16 +4026,6 @@
 			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */;
 			productName = JWTDecode;
 		};
-		525898BA2CAACD7400885102 /* BrazeKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */;
-			productName = BrazeKit;
-		};
-		525898BC2CAACD7400885102 /* BrazeUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 525898B92CAACD7400885102 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */;
-			productName = BrazeUI;
-		};
 		527405952BB371EB00E1AEE9 /* Rudder */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
@@ -4079,6 +4080,14 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 52B5F3F42BB5AF7C0028FE5D /* XCRemoteSwiftPackageReference "dd-sdk-ios" */;
 			productName = DatadogRUM;
+		};
+		52F37BBE2CB994B000BA0064 /* BrazeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BrazeKit;
+		};
+		52F37BC02CB994B000BA0064 /* BrazeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BrazeUI;
 		};
 		52FBD4CE2BB49EE3002EECCB /* Statsig */ = {
 			isa = XCSwiftPackageProductDependency;

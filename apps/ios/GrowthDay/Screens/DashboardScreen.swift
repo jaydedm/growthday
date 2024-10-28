@@ -25,11 +25,17 @@ struct DashboardScreen: View {
                 Spacer(minLength: proxy.safeAreaInsets.top + 24)
                 
                 ScrollViewReader { _ in
+                    HeroCarousel()
+                    Spacer(minLength: 24)
+                    
                     LazyVGrid(columns: columns) {
-                       
+                        
                         /// Daily Fire
                         if let dailyFire = dashboardScreenModel.dailyFire {
-                            StreakIndicator(dots: 21, status: growthLoop.dailyFireStatus)
+                            StreakIndicator(
+                                dots: 21,
+                                status: growthLoop.dailyFireStatus
+                            )
                             DailyFirePlayer(dailyFire: dailyFire)
                                 .padding(.bottom, 20)
                         }
@@ -58,7 +64,12 @@ struct DashboardScreen: View {
                     Spacer(minLength: 32)
                 }
                 .onScrolled(coordinateSpace: "dashboardList") {
-                    backgroundOpacity = AnimationUtils.linearInterpolation(input: $0, inputRange: (0, 150), outputRange: (1, 0))
+                    backgroundOpacity = AnimationUtils
+                        .linearInterpolation(
+                            input: $0,
+                            inputRange: (0, 150),
+                            outputRange: (1, 0)
+                        )
                 }
             }
             .trackScrolling(for: "dashboardList")
@@ -82,11 +93,11 @@ struct DashboardScreen: View {
                 )
             }
             .toolbarBackground(.neutral50)
-            .onAppear {
-                Task {
-                    await growthLoop.syncDashboardCards(context: modelContext)
-                    await growthLoop.syncDashboardProgress(context: modelContext)
-                }
+            .task {
+                await dashboardScreenModel.fetchDailyFire()
+                await dashboardScreenModel.fetchFeaturedVideo()
+                await growthLoop.syncDashboardCards(context: modelContext)
+                await growthLoop.syncDashboardProgress(context: modelContext)
             }
         }
     }

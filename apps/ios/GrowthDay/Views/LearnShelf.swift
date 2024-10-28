@@ -2,15 +2,19 @@ import SwiftUI
 
 struct LearnShelf: View {
     var items: [any Searchable]
-    var title: String
+    var title: String? = nil
     var showAll: Bool = true
     var height: Double = 161
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                Text(title)
-                    .typography(.heading5)
-                Spacer()
+                if let title {
+                    Text(title)
+                        .typography(.heading5)
+                    
+                    Spacer()
+                }
+                
                 
                 if showAll, let entityType = items.first?.entityType {
                     NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType)) {
@@ -20,18 +24,18 @@ struct LearnShelf: View {
             }.padding([.leading, .trailing])
             
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: .none) {
-                    Spacer().frame(width: 12)
+                HStack {
                     ForEach(items.indices, id: \.self) { index in
-                        if items[index].entityType == .challenge{
+                        if items[index].entityType == .challenge {
                             ChallengeCard(item: items[index] as! Challenge)
                         } else {
                             LearnCard(item: items[index])
                         }
                     }
-                    Spacer().frame(width: 12)
                 }
-            }.frame(height: height)
-        }.padding(.bottom, 36)
+                .padding(.horizontal, 16)
+            }
+            .frame(height: height)
+        }
     }
 }

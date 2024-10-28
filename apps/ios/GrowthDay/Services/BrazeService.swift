@@ -1,7 +1,8 @@
 import Foundation
 import BrazeKit
 
-struct BrazeService {
+@Observable
+class BrazeService {
     static var shared: Braze? = nil
     
     static func configure() {
@@ -13,7 +14,15 @@ struct BrazeService {
             endpoint: endpoint
         )
         
+        configuration.logger.level = .info
+        
         let braze = Braze(configuration: configuration)
         shared = braze
+    }
+    
+    static func Identify(_ user: User) {
+        if let userId = user.userId {
+            BrazeService.shared?.changeUser(userId: userId)            
+        }
     }
 }

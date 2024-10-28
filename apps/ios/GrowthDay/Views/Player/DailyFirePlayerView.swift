@@ -40,6 +40,8 @@ struct DailyFirePlayer: View {
                             .frame(width: 350, height: 350)
                             .offset(x: geometry.size.width / 2, y: geometry.size.height * 0.65)
                     }
+                    .clipped()
+                    .contentShape(Rectangle())
             }
             
             VStack(alignment: .leading) {
@@ -86,6 +88,7 @@ struct DailyFirePlayer: View {
                     Spacer(minLength: 14)
                     
                 }
+                .clipped()
                 .contentShape(Rectangle())
                 .onTapGesture {
                     handlePlayPause()
@@ -103,6 +106,7 @@ struct DailyFirePlayer: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .clipped()
+        .contentShape(Rectangle())
         .onChange(of: player.currentPosition) {
             let shouldComplete = player.currentPosition.rounded(.down).truncatingRemainder(dividingBy: 120) == 0
             
@@ -110,6 +114,7 @@ struct DailyFirePlayer: View {
                 growthLoop.complete(.dailyFire, context: modelContext)
             }
         }
+        .contentShape(Rectangle())
         .onDisappear {
             if player.currentItem?.entityType == .dailyfire && player.isPlaying && player.mode == .hidden {
                 player.mode =  .minimized
