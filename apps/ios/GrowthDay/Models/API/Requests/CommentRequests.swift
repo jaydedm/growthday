@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func listCommentsForEntity(entityId: String) -> GraphQLRequest<Items<Comment>> {
+    static func listCommentsForEntity(entityId: String) -> GraphQLRequest<Items<CommentItem>> {
         let operationName = "listCommentByType"
         let document = """
             query ListCommentsByType($parentId: ID) {
@@ -13,7 +13,6 @@ extension GraphQLRequest {
                 id
                 content
                 author {
-                  owner
                   publicProfileId
                   displayName
                   profileImage {
@@ -45,17 +44,17 @@ extension GraphQLRequest {
               }
             }
             """
-        
-        return GraphQLRequest<Items<Comment>>(
+
+        return GraphQLRequest<Items<CommentItem>>(
             document: document,
             variables: ["parentId": entityId],
-            responseType: Items<Comment>.self,
+            responseType: Items<CommentItem>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
-    static func createComment(content: String, parentId: String, threadId: String) async -> GraphQLRequest<Comment> {
+
+    static func createComment(content: String, parentId: String, threadId: String) async -> GraphQLRequest<CommentItem> {
         let user = await AuthSessionModel.getCurrentUser()
         let operationName = "createComment"
         let document = """
@@ -64,13 +63,13 @@ extension GraphQLRequest {
                 id
                 content
                 author {
-                  owner
                   publicProfileId
                   displayName
                   profileImage {
                     height
                     width
                     cdnId
+                    url
                   }
                 }
                 images {
@@ -94,17 +93,17 @@ extension GraphQLRequest {
               }
             }
             """
-        
-        return GraphQLRequest<Comment>(
+
+        return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["content": content, "parentId": parentId, "threadId": threadId, "owner": user?.userId as Any],
-            responseType: Comment.self,
+            responseType: CommentItem.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
-    static func onCreateSubscription(parentId: String) -> GraphQLRequest<Comment> {
+
+    static func onCreateSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onCreateComment"
         let document = """
             subscription OnCreateComment($threadId: String!) {
@@ -112,7 +111,6 @@ extension GraphQLRequest {
                 id
                 content
                 author {
-                  owner
                   publicProfileId
                   displayName
                   profileImage {
@@ -143,11 +141,11 @@ extension GraphQLRequest {
                 }
               }
         """
-        
-        return GraphQLRequest<Comment>(
+
+        return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["threadId": parentId],
-            responseType: Comment.self,
+            responseType: CommentItem.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )

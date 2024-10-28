@@ -537,6 +537,10 @@
 		7C71CC042C41151D00C1A8D9 /* JournalSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CC032C41151D00C1A8D9 /* JournalSearchBar.swift */; };
 		7C71CC062C4115D900C1A8D9 /* JournalPrivacyModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CC052C4115D900C1A8D9 /* JournalPrivacyModal.swift */; };
 		7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */; };
+		7C7653AB2CCF704100106DA3 /* CdnImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */; };
+		7C7653AD2CCF707800106DA3 /* CdnImageRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */; };
+		7C7653AF2CCF708B00106DA3 /* CdnImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AE2CCF708B00106DA3 /* CdnImageService.swift */; };
+		7C7653B12CCF767B00106DA3 /* CommentItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653B02CCF767B00106DA3 /* CommentItem.swift */; };
 		7C96E37F2C6A2FBF002241F1 /* FeedbackScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */; };
 		7C96E3822C6A311A002241F1 /* FeedbackTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */; };
 		7C96E3842C6A312A002241F1 /* SupportTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C96E3832C6A312A002241F1 /* SupportTabView.swift */; };
@@ -1198,6 +1202,10 @@
 		7C71CC032C41151D00C1A8D9 /* JournalSearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalSearchBar.swift; sourceTree = "<group>"; };
 		7C71CC052C4115D900C1A8D9 /* JournalPrivacyModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPrivacyModal.swift; sourceTree = "<group>"; };
 		7C7234FF2C23345D00119E3A /* AmplifyConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplifyConfiguration.swift; sourceTree = "<group>"; };
+		7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImagePicker.swift; sourceTree = "<group>"; };
+		7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImageRequest.swift; sourceTree = "<group>"; };
+		7C7653AE2CCF708B00106DA3 /* CdnImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImageService.swift; sourceTree = "<group>"; };
+		7C7653B02CCF767B00106DA3 /* CommentItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentItem.swift; sourceTree = "<group>"; };
 		7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackScreen.swift; sourceTree = "<group>"; };
 		7C96E3812C6A311A002241F1 /* FeedbackTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTabView.swift; sourceTree = "<group>"; };
 		7C96E3832C6A312A002241F1 /* SupportTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportTabView.swift; sourceTree = "<group>"; };
@@ -1937,6 +1945,7 @@
 			isa = PBXGroup;
 			children = (
 				7CD326AD2CC25FC5002053FC /* ChatMessage.swift */,
+				7C7653B02CCF767B00106DA3 /* CommentItem.swift */,
 				7C3AEB792CAD65FD00B1AF5C /* MeetupExtension.swift */,
 				7C1C20F22C89D72000F55C44 /* ChallengeTask.swift */,
 				7C0CE1C52C81C8C0001682DD /* CourseChapter.swift */,
@@ -3325,6 +3334,7 @@
 				526546162CCA93D100DB5A89 /* Comment+Schema.swift in Sources */,
 				526546172CCA93D100DB5A89 /* CommentLike+Schema.swift in Sources */,
 				526546182CCA93D100DB5A89 /* Note.swift in Sources */,
+				7C7653B12CCF767B00106DA3 /* CommentItem.swift in Sources */,
 				526546192CCA93D100DB5A89 /* ViewSession+Schema.swift in Sources */,
 				5265461A2CCA93D100DB5A89 /* ReferralTransactionDetail+Schema.swift in Sources */,
 				5265461B2CCA93D100DB5A89 /* StripeTransactionLineItem.swift in Sources */,

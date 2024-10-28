@@ -7,6 +7,7 @@ struct CommentListView: View {
     @State private var commentModel = CommentList()
     @State private var commentText = ""
     var entityId: String
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
     
     var body: some View {
         VStack(spacing: 0) {
@@ -41,9 +42,17 @@ struct CommentListView: View {
     func CommentInput() -> some View {
         Divider()
         HStack {
-            Circle()
-                .frame(width: 36)
-                .padding(.trailing, 8)
+            if let userProfile = userProfileViewModel.userProfile {
+                AvatarView(
+                    name: userProfile.displayName ?? "",
+                    imageInput: userProfile.profileImage.map {
+                        ImageInput(height: $0.height, width: $0.width, URL: $0.url ?? "")
+                    },
+                    size: 26,
+                    showBorder: false
+                ).padding(.trailing, 8)
+                
+            }
             
             HStack {
                 if let focusedField = focusedField {

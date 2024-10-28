@@ -2,32 +2,32 @@ import Foundation
 import Amplify
 
 @Observable class CommentList {
-    var list: [Comment] = []
-    var onCreateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<Comment>>? = nil
+    var list: [CommentItem] = []
+    var onCreateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<CommentItem>>? = nil
     var onCreateSubscriptionState: SubscriptionConnectionState = .disconnected
-    
+
     deinit {
         onCreateSubscription?.cancel()
     }
-    
+
     func getCommentList(parentId: String?) async {
         guard parentId != nil else { return }
-        
+
         if let response = await GrowthDayAPI.query(request: .listCommentsForEntity(entityId: parentId!)) {
             list = response.items
         }
     }
-    
+
     func subscribeToCommentCreateEvents(parentId: String?) {
         guard parentId != nil else { return }
         if onCreateSubscriptionState != .disconnected { return }
-        
+
         Task {
             onCreateSubscription = await GrowthDayAPI.subscribe(
                 request: .onCreateSubscription(parentId: parentId!)
             )
-            
-            
+
+
             if let onCreateSubscription {
                 for try await subscriptionEvent in onCreateSubscription {
                     handleCreationEvent(subscriptionEvent)
@@ -35,7 +35,7 @@ import Amplify
             }
         }
     }
-    
+
     func create(content: String, parentId: String) {
         Task {
             let htmlContent = "<p>\(content)</p>"
@@ -44,19 +44,19 @@ import Amplify
             )
         }
     }
-    
-    func delete(_ comment: Comment) {
+
+    func delete(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
         Task {
             let response = await GrowthDayAPI.mutate(
                 request: .delete(comment, authMode: .amazonCognitoUserPools)
             )
-            
+
             list.remove(atOffsets: [index])
         }
     }
-    
-    func handleCreationEvent(_ event: GraphQLSubscriptionEvent<Comment>) {
+
+    func handleCreationEvent(_ event: GraphQLSubscriptionEvent<CommentItem>) {
         switch event {
         case .connection(let connectionState):
             self.onCreateSubscriptionState = connectionState
