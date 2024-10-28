@@ -7,7 +7,7 @@ plugins {
   id("org.jetbrains.kotlin.plugin.compose")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
   id("com.google.dagger.hilt.android") version "2.52"
-  id("com.google.devtools.ksp") version "2.0.21-1.0.25"
+  id("com.google.devtools.ksp") version "2.0.21-1.0.26"
 }
 
 val statsigPropertiesFile = rootProject.file("statsig.properties")
@@ -92,7 +92,7 @@ dependencies {
   val androidxHiltVersion = "1.2.0"
 
   // Branch IO
-  implementation("io.branch.sdk.android:library:5.8.0")
+  implementation("io.branch.sdk.android:library:5.12.4")
   implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
 
   // Hilt deps
@@ -159,9 +159,9 @@ dependencies {
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
 
   // Braze deps
-  implementation("com.braze:android-sdk-ui:32.1.0")
-  implementation("com.braze:android-sdk-jetpack-compose:32.1.0")
-  implementation("com.braze:android-sdk-location:32.1.0")
+  implementation("com.braze:android-sdk-ui:33.0.0")
+  implementation("com.braze:android-sdk-jetpack-compose:33.0.0")
+  implementation("com.braze:android-sdk-location:33.0.0")
 
   // Unit test deps
   testImplementation("junit:junit:4.13.2")
