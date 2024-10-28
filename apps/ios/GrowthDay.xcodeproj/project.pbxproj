@@ -1893,6 +1893,7 @@
 		528E43492BAB651F00A9207D /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				7C7653AE2CCF708B00106DA3 /* CdnImageService.swift */,
 				52BBA5EC2CCC18C10097FE02 /* BranchService.swift */,
 				7C0C34082C524F7400AAD8B4 /* AmplifyImageService.swift */,
 				528E43472BAB651F00A9207D /* AnalyticsService.swift */,
@@ -1909,6 +1910,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */,
 				7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */,
 				52E0BC0D2CC08D8F00EBFC01 /* DashboardProgressRequests.swift */,
 				52E0BC0B2CC01E4C00EBFC01 /* DashboardCardRequests.swift */,
@@ -1966,6 +1968,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */,
 				7CA7D3AE2CC683F400495667 /* ChatMessage */,
 				52E0802C2CB597F10056B4B8 /* Dashboard */,
 				7C4CBF252CB00905008D0F00 /* Daily */,
@@ -3144,6 +3147,7 @@
 				526545582CCA93D100DB5A89 /* StripeSubscriptionLineItem+Schema.swift in Sources */,
 				526545592CCA93D100DB5A89 /* DashboardProgress.swift in Sources */,
 				5265455A2CCA93D100DB5A89 /* EntityViews.swift in Sources */,
+				7C7653AF2CCF708B00106DA3 /* CdnImageService.swift in Sources */,
 				5265455B2CCA93D100DB5A89 /* Meetup.swift in Sources */,
 				5265455C2CCA93D100DB5A89 /* GetRecommendationsRecommenderType.swift in Sources */,
 				5265455D2CCA93D100DB5A89 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */,
@@ -3244,6 +3248,7 @@
 				526545BC2CCA93D100DB5A89 /* Product+Schema.swift in Sources */,
 				526545BD2CCA93D100DB5A89 /* searchResults.swift in Sources */,
 				526545BE2CCA93D100DB5A89 /* AmplifyModels.swift in Sources */,
+				7C7653AB2CCF704100106DA3 /* CdnImagePicker.swift in Sources */,
 				526545BF2CCA93D100DB5A89 /* Journal.swift in Sources */,
 				526545C02CCA93D100DB5A89 /* DayOfWeek.swift in Sources */,
 				526545C12CCA93D100DB5A89 /* DashboardCardItemType.swift in Sources */,
@@ -3336,6 +3341,7 @@
 				526546182CCA93D100DB5A89 /* Note.swift in Sources */,
 				7C7653B12CCF767B00106DA3 /* CommentItem.swift in Sources */,
 				526546192CCA93D100DB5A89 /* ViewSession+Schema.swift in Sources */,
+				7C7653AD2CCF707800106DA3 /* CdnImageRequest.swift in Sources */,
 				5265461A2CCA93D100DB5A89 /* ReferralTransactionDetail+Schema.swift in Sources */,
 				5265461B2CCA93D100DB5A89 /* StripeTransactionLineItem.swift in Sources */,
 				5265461C2CCA93D100DB5A89 /* DashboardCardImage.swift in Sources */,

@@ -20,7 +20,13 @@ extension Date {
 
         return dateFormatter.string(from: self)
     }
+    
+    func formattedAsYYYYMM() -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM"
 
+        return dateFormatter.string(from: self)
+    }
 
 }
 

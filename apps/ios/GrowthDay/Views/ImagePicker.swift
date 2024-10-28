@@ -54,15 +54,16 @@ struct ImagePicker: View {
             for item in newItems {
                 if let data = try? await item.loadTransferable(type: Data.self),
                    let uiImage = UIImage(data: data) {
-                    let images = [uiImage]
-                    if let urls = await AmplifyImageService.upload(images: images, featureName: featureName, access: access) {
-                        for url in urls {
-                            let imageInput = ImageInput(
-                                height: Int(uiImage.size.height),
-                                width: Int(uiImage.size.width),
-                                URL: url.absoluteString
-                            )
-                            imageInputs.append(imageInput)
+                    if let resizedImage = ResizeImage(image: uiImage, maxDimension: 1080){
+                        if let urls = await AmplifyImageService.upload(images: [resizedImage], featureName: featureName, access: access) {
+                            for url in urls {
+                                let imageInput = ImageInput(
+                                    height: Int(resizedImage.size.height),
+                                    width: Int(resizedImage.size.width),
+                                    URL: url.absoluteString
+                                )
+                                imageInputs.append(imageInput)
+                            }
                         }
                     }
                 }
@@ -76,10 +77,11 @@ struct ImagePicker: View {
 }
 
 struct ImageInput: Identifiable, Codable {
-    var id: String { URL }
+    var id: String { cdnId ?? URL }
     var height: Int?
     var width: Int?
     var URL: String
+    var cdnId: String?
 }
 
 struct ImagePicker_Previews: PreviewProvider {

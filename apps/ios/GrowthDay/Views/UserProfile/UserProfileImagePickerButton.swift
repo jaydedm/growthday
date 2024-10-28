@@ -5,14 +5,13 @@ struct UserProfileImagePickerButton: View {
     var onChange: (ImageInput) -> Void
 
     var body: some View {
-        ImagePicker(
+        CdnImagePicker(
             onChange: { inputs in
                 if let input = inputs.first {
                     onChange(input)
                 }
             },
             featureName: imageType == .cover ? "profile" : "user-profile",
-            access: .protected,
             maxSelectionCount: 1,
             label: AnyView(HStack {
                 Image(systemName: imageType == .cover ? "photo.badge.plus" : "person.crop.circle.fill")

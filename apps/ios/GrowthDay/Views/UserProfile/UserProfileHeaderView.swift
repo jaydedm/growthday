@@ -65,7 +65,7 @@ struct UserProfileHeaderView: View {
     }
 
     private func profileImageOverlay() -> some View {
-        ImagePicker(
+        CdnImagePicker(
             onChange: { inputs in
                 if let profile = viewModel.userProfile, let input = inputs.first {
                     Task {
@@ -81,7 +81,6 @@ struct UserProfileHeaderView: View {
                 }
             },
             featureName: "user-profile",
-            access: .protected,
             maxSelectionCount: 1,
             label: AnyView(Image(systemName: "camera").padding(.leading, 2))
         )
