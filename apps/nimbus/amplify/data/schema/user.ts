@@ -147,7 +147,7 @@ export const userSchema = {
     })
     .identifier(['owner', 'parentId'])
     .secondaryIndexes((index) => [
-      index('owner').sortKeys(['eventStartTime', 'createdAt'])
+      index('owner').sortKeys(['parentType', 'eventStartTime', 'createdAt'])
     ])
     .authorization((allow) => [
       allow.authenticated().to(['read']),

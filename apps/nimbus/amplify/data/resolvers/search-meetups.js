@@ -1,8 +1,16 @@
 import { util } from '@aws-appsync/utils';
 
 function getSearchParams(ctx) {
-  const { query, liveState, visibility, hosting, from, size, sortField, sortDirection } =
-    ctx.arguments || {};
+  const {
+    query,
+    liveState,
+    visibility,
+    hosting,
+    from,
+    size,
+    sortField,
+    sortDirection
+  } = ctx.arguments || {};
 
   const getSearchQuery = (query) => ({
     multi_match: {
@@ -30,7 +38,14 @@ function getSearchParams(ctx) {
   }
 
   if (hosting) {
-    filter.push({ terms: { owner: ctx.identity.sub } });
+    filter.push({
+      terms: {
+        owner: [
+          ctx.identity.sub,
+          `${ctx.identity.sub}::${ctx.identity.username}`
+        ]
+      }
+    });
   }
 
   const params = {
