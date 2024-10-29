@@ -101,7 +101,7 @@ struct MediaPlayerView: View {
                 guard newOrientation.rawValue != 2 else { return }
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
-                } else if newOrientation.isPortrait {
+                } else if newOrientation.isPortrait && player.mode == .landscapeFocused {
                     player.mode = .portraitFocused
                 }
             }
