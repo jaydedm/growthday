@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { Plural, Trans } from '@lingui/macro';
 import {
   Grid,
@@ -7,7 +7,8 @@ import {
   Chip,
   Link,
   Skeleton,
-  Divider} from '@mui/material';
+  Divider
+} from '@mui/material';
 import dayjs from 'dayjs';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
 import { UserAvatar } from '../../../profile/components/user-avatar';
@@ -15,14 +16,10 @@ import Image from 'next/image';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { MeetupLiveState } from '@/__generated__/API';
 import urlJoin from 'proper-url-join';
-import {
-  MeetupCtaWithEntity
-} from '../../../meetups/[slug]/components/details-page/meetup-cta';
+import { MeetupCtaWithEntity } from '../../../meetups/[slug]/components/details-page/meetup-cta';
 import { useRouter } from 'next-nprogress-bar';
 import { Suspense } from 'react';
-import {
-  RsvpStatusWithMeetup
-} from '../../../meetups/[slug]/components/details-page/rsvp-status';
+import { RsvpStatusWithMeetup } from '../../../meetups/[slug]/components/details-page/rsvp-status';
 import { TimezoneLabel } from '../../../meetups/components/timezone-label';
 import { staticImages } from '@/utils/static-images';
 
@@ -93,7 +90,7 @@ export function MeetupCommunityCard({
     <>
       <Box
         py={2}
-        px={{xs: 2, sm: 3}}
+        px={{ xs: 2, sm: 3 }}
         onClick={handleClick}
         sx={{ cursor: 'pointer' }}
       >
@@ -128,7 +125,7 @@ export function MeetupCommunityCard({
                 </Box>
               </Grid>
               <Grid item xs={12} sm="auto">
-                <Box display="flex" alignItems="center" gap={2}>
+                <Box display="flex" alignItems="center" gap={2} minHeight={40}>
                   <Typography color="text.secondary" variant="body2">
                     <Plural
                       id="community.meetups.card.rsvpCount"
