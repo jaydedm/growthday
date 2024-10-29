@@ -6,6 +6,7 @@ import Amplify
     var replays: [Replay] = []
     var recentlyPlayed: [RecentlyPlayed] = []
     var challenges: [Challenge] = []
+    var events: [EventEntity] = []
     
     init() {
         Task {
@@ -33,13 +34,17 @@ import Amplify
         if let challengeResults = response?.challenges.items {
             challenges = challengeResults
         }
+        
+        if let eventResults = response?.events.items {
+            events = eventResults
+        }
     }
     
     func fetchRecentlyPlayed() async {
         let response = await GrowthDayAPI.query(request: .listRecentlyPlayed())
         
         if let recentlyPlayedEntities = response {
-            recentlyPlayed = recentlyPlayedEntities.items
+            recentlyPlayed = recentlyPlayedEntities.items.filter({item in item.entityType != .event})
         }
     }
 }

@@ -4918,6 +4918,9 @@
     "Evening Reflection" : {
 
     },
+    "Event starts in" : {
+
+    },
     "Expired" : {
 
     },
@@ -8082,6 +8085,9 @@
         }
       }
     },
+    "Overview" : {
+
+    },
     "Paid rewards" : {
       "localizations" : {
         "de" : {
@@ -10490,6 +10496,9 @@
       }
     },
     "Test video" : {
+
+    },
+    "The event has ended" : {
 
     },
     "The meetup has %@" : {

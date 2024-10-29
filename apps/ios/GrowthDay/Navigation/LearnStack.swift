@@ -14,12 +14,17 @@ struct LearnStack: View {
                     case .viewAll(let entityType):
                         if entityType == .challenge {
                             ChallengeViewAllScreen()
-                        } else {
+                        }else if entityType == .event {
+                            EventViewAllScreen()
+                        }  else {
                             ViewAllScreen(entityType: entityType)
                         }
                     case .challengeDetail(let challengeId):
                         ChallengeScreen(challengeId: challengeId)
-
+                            .toolbar(.hidden, for: .tabBar)
+                    case .eventDetail(eventId: let eventId):
+                        EventScreen(eventId: eventId)
+                            .toolbar(.hidden, for: .tabBar)
                     }
                 }
         }
@@ -29,6 +34,7 @@ struct LearnStack: View {
 enum LearnStackNavigationPath: Hashable {
     case viewAll(entityType: EntityType)
     case challengeDetail(challengeId: String)
+    case eventDetail(eventId: String)
 
     var rawValue: String {
         switch self {
@@ -36,6 +42,8 @@ enum LearnStackNavigationPath: Hashable {
             return "viewAll"
         case .challengeDetail:
             return "challengeDetail"
+        case .eventDetail:
+            return "eventDetail"
         }
     }
 }

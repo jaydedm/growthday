@@ -10,6 +10,7 @@ struct LearnScreen: View {
                 LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
                     .padding(.bottom, 36)
             }
+            LearnShelf(items: learnData.events, title: "Workshops", height: 300)
             LearnShelf(items: learnData.courses, title: "Courses")
                 .padding(.bottom, 36)
             LearnShelf(items: learnData.replays, title: "Replays")

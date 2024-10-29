@@ -34,6 +34,24 @@ extension GraphQLRequest {
               }
             }
           }
+          events: listEntityByEntityTypeAndPublishAt(entityType: EVENT, sortDirection: DESC, limit: 20) {
+            items {
+              description
+              rootEntityId
+              entityType
+              id
+              title
+              visibility
+              images {
+                url
+                imageType
+              }
+              startTime
+              validUntil
+              liveState
+              duration            
+            }
+          }
           challenges: listEntityByEntityTypeAndPublishAt(entityType: CHALLENGE, sortDirection: DESC, limit: 20) {
             items {
               description
@@ -75,4 +93,5 @@ struct LearnScreenResponse: Codable {
     var courses: Items<Course>
     var replays: Items<Replay>
     var challenges: Items<Challenge>
+    var events: Items<EventEntity>
 }

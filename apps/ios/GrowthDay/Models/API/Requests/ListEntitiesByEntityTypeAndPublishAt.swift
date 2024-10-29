@@ -29,6 +29,10 @@ extension GraphQLRequest {
                       locator
                     }
                   }
+                  startTime
+                  validUntil
+                  liveState
+                  duration  
                 }
               }
             }

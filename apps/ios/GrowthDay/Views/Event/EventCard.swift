@@ -1,0 +1,185 @@
+import SwiftUI
+import Amplify
+import Kingfisher
+
+struct EventCard: View {
+    var item: EventEntity
+    var width: CGFloat?
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @State var eventRSPV: EventRsvp? = nil
+    @State var isRSVPLoading: Bool = true
+
+    private var cardWidth: CGFloat {
+        width ?? UIScreen.main.bounds.width
+    }
+
+    private var cardHeight: CGFloat {
+        cardWidth * (300 / 286)
+    }
+
+    private var imageHeight: CGFloat {
+        cardWidth * (161 / 286)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            if let url = item.imageUrl {
+                ZStack {
+                    NavigationLink(value: LearnStackNavigationPath.eventDetail(eventId: item.id)) {
+                        VStack(alignment: .leading){
+                            eventHeader(url: url)
+                            eventDetails
+                                .padding(.horizontal, 8)
+                        }
+                    }
+                }
+
+                Spacer()
+
+                rsvpAndShareSection
+                    .frame(width: cardWidth)
+                    .onFirstAppear {
+                        Task { await getEventRsvp() }
+                    }
+            }
+        }
+        .frame(width: cardWidth, height: cardHeight)
+        .background(Color.neutral50)
+        .cornerRadius(8)
+        .padding(.trailing, 4)
+    }
+
+    @ViewBuilder
+    private func eventHeader(url: URL) -> some View {
+        KFImage(url)
+            .resizable()
+            .placeholder { ProgressView() }
+            .aspectRatio(contentMode: .fill)
+            .frame(width: cardWidth, height: imageHeight)
+    }
+
+    private var eventDetails: some View {
+        VStack(alignment: .leading) {
+            HStack {
+                if item.liveState == .live {
+                    Text("Live")
+                        .typography(.caption)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.red)
+                }
+                Text(item.formattedTime)
+                    .typography(.body)
+                    .foregroundColor(item.dateTextColor)
+            }
+            .padding(.vertical, 4)
+
+            Text(item.title)
+                .typography(.heading5)
+                .foregroundColor(.textPrimary)
+                .multilineTextAlignment(.leading)
+        }
+    }
+
+    private var rsvpAndShareSection: some View {
+        VStack {
+            Divider()
+            HStack {
+                if item.liveState == .upcoming && !isRSVPLoading {
+                    if eventRSPV != nil {
+                        goingBadge
+                    } else {
+                        rsvpButton
+                    }
+                }
+                Spacer()
+                if item.shareUrl != nil {
+                    shareButton
+                }
+            }
+        }
+        .padding(.all)
+    }
+
+    @ViewBuilder
+    private var goingBadge: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(Color.green)
+                .frame(width: 16, height: 16)
+            Text("Going")
+                .foregroundColor(.textPrimary)
+                .typography(.caption)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(Color.neutral50))
+    }
+
+    @ViewBuilder
+    private var rsvpButton: some View {
+        Button(action: {
+            Task { await createEventRsvp() }
+        }) {
+            Text("RSVP")
+        }
+        .buttonStyle(.primarySmall)
+    }
+
+    @ViewBuilder
+    private var shareButton: some View {
+        if let shareUrl = item.shareUrl {
+            Button(action: shareEventLink) {
+                HStack {
+                    ShareIcon()
+                        .stroke(.textSecondary)
+                        .frame(width: 14, height: 14)
+                    Text("Share")
+                }
+                .typography(.caption)
+                .foregroundStyle(.textSecondary)
+            }
+            .buttonStyle(.inline)
+        }
+    }
+
+    // MARK: - Functions
+    private func shareEventLink() {
+        guard let shareUrl = item.shareUrl, let url = URL(string: shareUrl) else { return }
+
+        let activityViewController = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let rootViewController = windowScene.windows.first?.rootViewController {
+            rootViewController.present(activityViewController, animated: true, completion: nil)
+        }
+    }
+
+    private func getEventRsvp() async {
+        guard let owner = userProfileViewModel.userProfile?.owner else {
+            isRSVPLoading = false
+            return }
+        eventRSPV = await GrowthDayAPI.query(request: .getEventRsvp(owner: owner, parentId: item.id))
+        isRSVPLoading = false
+    }
+
+    private func createEventRsvp() async {
+        guard let owner = userProfileViewModel.userProfile?.owner,
+              let publicProfileId = userProfileViewModel.userProfile?.publicProfileId else { return }
+        isRSVPLoading = true
+        eventRSPV = await GrowthDayAPI.query(
+            request: .createEventRsvp(
+                parentId: item.id,
+                owner: owner,
+                createdAt: Temporal.DateTime.now().iso8601String,
+                parentType: EventRsvpParentType.event.rawValue,
+                userProfileId: publicProfileId,
+                eventStartTime: item.startTime?.iso8601String ?? "",
+                socialProofId: item.id
+            )
+        )
+                
+        isRSVPLoading = false
+    }
+}

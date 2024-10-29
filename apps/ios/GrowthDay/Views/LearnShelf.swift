@@ -28,6 +28,8 @@ struct LearnShelf: View {
                     ForEach(items.indices, id: \.self) { index in
                         if items[index].entityType == .challenge {
                             ChallengeCard(item: items[index] as! Challenge)
+                        } else if items[index].entityType == .event{
+                            EventCard(item: items[index] as! EventEntity, width: 286)
                         } else {
                             LearnCard(item: items[index])
                         }

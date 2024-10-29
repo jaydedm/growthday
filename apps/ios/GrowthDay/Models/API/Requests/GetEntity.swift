@@ -28,6 +28,9 @@ extension GraphQLRequest {
                 }
                 startTime
                 validUntil
+                liveState
+                duration
+                redirectId        
               }
             }
         """
@@ -54,5 +57,8 @@ struct EntityWithoutChildren: Codable {
     var assets: Items<Asset>?
     var startTime: Temporal.DateTime?
     var validUntil: Temporal.DateTime?
+    var liveState: EntityLiveState?
+    var duration: Double?
+    var redirectId: String?
 }
 
