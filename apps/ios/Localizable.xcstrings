@@ -299,6 +299,9 @@
     "%@'s screen" : {
 
     },
+    "%@%%" : {
+
+    },
     "%lld" : {
       "localizations" : {
         "de" : {
@@ -665,6 +668,9 @@
         }
       }
     },
+    "+%@%%" : {
+
+    },
     "+%lld" : {
       "localizations" : {
         "de" : {
@@ -712,6 +718,7 @@
       }
     },
     "+%lld%%" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

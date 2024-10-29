@@ -14,6 +14,7 @@ struct LifeScoreChart: View {
                 .interpolationMethod(.linear)
                 .foregroundStyle(.blue)
                 
+                
                 AreaMark(
                     x: .value("Date", item.date),
                     y: .value("Lifescore", item.score)
@@ -24,6 +25,14 @@ struct LifeScoreChart: View {
                                    startPoint: .top, endPoint: .bottom
                                   )
                 )
+                
+                if data.count == 1 {
+                    PointMark(
+                        x: .value("Date", item.date),
+                        y: .value("Lifescore", item.score)
+                    )
+                    .foregroundStyle(.blue)
+                }
             }
         }
         .chartXAxis {

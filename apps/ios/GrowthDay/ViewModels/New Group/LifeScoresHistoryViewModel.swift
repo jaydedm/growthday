@@ -31,11 +31,15 @@ extension LifeScoresHistoryScreen {
             let monthlyResponse = await GrowthDayAPI.query(request: .listMonthlyLifeScoresByOwnerAndCreatedAt(365, nextToken: nil))
             
             if let newScores = dailyResponse {
-                dailyScores.append(contentsOf: newScores)
+                withAnimation {
+                    dailyScores.append(contentsOf: newScores)                    
+                }
             }
             
             if let newMonthlyScores = monthlyResponse {
-                monthlyScores.append(contentsOf: newMonthlyScores)
+                withAnimation {
+                    monthlyScores.append(contentsOf: newMonthlyScores)                    
+                }
             }
         }
         

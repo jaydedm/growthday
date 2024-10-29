@@ -30,14 +30,16 @@ struct DailyLifeScoresHistoryView: View {
                     )
                     
                     Spacer(minLength: 32)
-                    
-                    HStack {
-                        Text("Score Activity")
-                        Spacer()
-                    }
-                    .typography(.heading3)
-                    DailyActivityScores(dailyLifeScores: viewModel.dailyScores)
                 }
+                
+                HStack {
+                    Text("Score Activity")
+                    Spacer()
+                }
+                .typography(.heading3)
+                
+                DailyActivityScores(dailyLifeScores: $viewModelBinding.dailyScores)
+                    .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
             .padding([.leading, .trailing], 16)
@@ -55,7 +57,7 @@ struct DailyLifeScoresHistoryView: View {
 }
 
 struct DailyActivityScores: View {
-    @State var dailyLifeScores: [DailyLifescore] = []
+    @Binding var dailyLifeScores: [DailyLifescore]
     @State private var expandedSections: [Int:Bool] = [:]
     
     var body: some View {
@@ -63,7 +65,7 @@ struct DailyActivityScores: View {
             let mostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - index)
             let secondMostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - (index + 1))
             
-            if let mostRecentScore, let secondMostRecentScore {
+            if let mostRecentScore {
                 Section(
                     isExpanded: isSectionExpanded(id: index),
                     content: {
@@ -74,7 +76,7 @@ struct DailyActivityScores: View {
                                     text: "Clarity",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.clarityScore,
-                                        score2: secondMostRecentScore.clarityScore
+                                        score2: secondMostRecentScore?.clarityScore
                                     )
                                 )
                                 ScoresListItem(
@@ -82,7 +84,7 @@ struct DailyActivityScores: View {
                                     text: "Energy",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.energyScore,
-                                        score2: secondMostRecentScore.energyScore
+                                        score2: secondMostRecentScore?.energyScore
                                     )
                                 )
                                 ScoresListItem(
@@ -90,7 +92,7 @@ struct DailyActivityScores: View {
                                     text: "Necessity",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.necessityScore,
-                                        score2: secondMostRecentScore.necessityScore
+                                        score2: secondMostRecentScore?.necessityScore
                                     )
                                 )
                                 ScoresListItem(
@@ -98,7 +100,7 @@ struct DailyActivityScores: View {
                                     text: "Productivity",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.productivityScore,
-                                        score2: secondMostRecentScore.productivityScore
+                                        score2: secondMostRecentScore?.productivityScore
                                     )
                                 )
                                 ScoresListItem(
@@ -106,7 +108,7 @@ struct DailyActivityScores: View {
                                     text: "Influence",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.influenceScore,
-                                        score2: secondMostRecentScore.influenceScore
+                                        score2: secondMostRecentScore?.influenceScore
                                     )
                                 )
                                 ScoresListItem(
@@ -114,7 +116,7 @@ struct DailyActivityScores: View {
                                     text: "Courage",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.courageScore,
-                                        score2: secondMostRecentScore.courageScore
+                                        score2: secondMostRecentScore?.courageScore
                                     )
                                 )
                                 ScoresListItem(
@@ -122,7 +124,7 @@ struct DailyActivityScores: View {
                                     text: "Movement",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.movementScore,
-                                        score2: secondMostRecentScore.movementScore
+                                        score2: secondMostRecentScore?.movementScore
                                     )
                                 )
                                 ScoresListItem(
@@ -130,7 +132,7 @@ struct DailyActivityScores: View {
                                     text: "Mood",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.moodScore,
-                                        score2: secondMostRecentScore.moodScore
+                                        score2: secondMostRecentScore?.moodScore
                                     )
                                 )
                                 ScoresListItem(
@@ -138,7 +140,7 @@ struct DailyActivityScores: View {
                                     text: "Sleep",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.sleepScore,
-                                        score2: secondMostRecentScore.sleepScore
+                                        score2: secondMostRecentScore?.sleepScore
                                     )
                                 )
                                 ScoresListItem(
@@ -146,7 +148,7 @@ struct DailyActivityScores: View {
                                     text: "Nutrition",
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.nutritionScore,
-                                        score2: secondMostRecentScore.nutritionScore
+                                        score2: secondMostRecentScore?.nutritionScore
                                     )
                                 )
                             }
@@ -184,8 +186,10 @@ struct DailyActivityScores: View {
         }
     }
     
-    func getScoreDelta(score1: Int, score2: Int) -> Int {
-        let delta = Double(score1) / Double(score2)
+    func getScoreDelta(score1: Int, score2: Int?) -> Int {
+        guard score2 != nil else { return 0 }
+        
+        let delta = Double(score1) / Double(score2!)
         return Int((delta - 1) * 100)
     }
     
@@ -226,13 +230,14 @@ struct ScoresListItem: View {
                     .padding(.horizontal, 4)
                     .padding(.bottom, 2)
                 
-                
-                if delta > 0 {
-                    Text("+\(delta)%")
+                if delta == 0 {
+                    EmptyView()
+                } else if delta > 0 {
+                    Text("+\(String(describing: delta))%")
                         .foregroundStyle(.green)
                         .typography(.bodySmall)
                 } else {
-                    Text("\(delta)%")
+                    Text("\(String(describing: delta))%")
                         .foregroundStyle(.red)
                         .typography(.bodySmall)
                 }

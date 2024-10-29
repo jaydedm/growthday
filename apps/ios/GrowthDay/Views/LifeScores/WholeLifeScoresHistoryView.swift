@@ -30,15 +30,16 @@ struct WholeLifeScoresHistoryView: View {
                     )
                     
                     Spacer(minLength: 32)
-                    
-                    HStack {
-                        Text("Score Activity")
-                        Spacer()
-                    }
-                    .typography(.heading3)
-                    
-                    MonthlyActivityScores(monthlyLifeScores: viewModel.monthlyScores)
                 }
+                
+                HStack {
+                    Text("Score Activity")
+                    Spacer()
+                }
+                .typography(.heading3)
+                
+                MonthlyActivityScores(monthlyLifeScores: $viewModelBinding.monthlyScores)
+                    .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
             .padding([.leading, .trailing], 16)
@@ -56,7 +57,7 @@ struct WholeLifeScoresHistoryView: View {
 }
 
 struct MonthlyActivityScores: View {
-    @State var monthlyLifeScores: [MonthlyLifescore] = []
+    @Binding var monthlyLifeScores: [MonthlyLifescore]
     @State private var expandedSections: [Int:Bool] = [:]
     
     var body: some View {
@@ -64,7 +65,7 @@ struct MonthlyActivityScores: View {
             let mostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index)
             let secondMostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - (index + 1))
             
-            if let mostRecentScore, let secondMostRecentScore {
+            if let mostRecentScore {
                 Section(
                     isExpanded: isSectionExpanded(id: index),
                     content: {
@@ -75,7 +76,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.health.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.healthScore,
-                                        score2: secondMostRecentScore.healthScore
+                                        score2: secondMostRecentScore?.healthScore
                                     )
                                 )
                                 ScoresListItem(
@@ -83,7 +84,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.mentalAndEmotional.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.mentalAndEmotionalScore,
-                                        score2: secondMostRecentScore.mentalAndEmotionalScore
+                                        score2: secondMostRecentScore?.mentalAndEmotionalScore
                                     )
                                 )
                                 ScoresListItem(
@@ -91,7 +92,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.partnerAndLove.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.partnerAndLoveScore,
-                                        score2: secondMostRecentScore.partnerAndLoveScore
+                                        score2: secondMostRecentScore?.partnerAndLoveScore
                                     )
                                 )
                                 ScoresListItem(
@@ -99,7 +100,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.family.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.familyScore,
-                                        score2: secondMostRecentScore.familyScore
+                                        score2: secondMostRecentScore?.familyScore
                                     )
                                 )
                                 ScoresListItem(
@@ -107,7 +108,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.friends.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.friendScore,
-                                        score2: secondMostRecentScore.friendScore
+                                        score2: secondMostRecentScore?.friendScore
                                     )
                                 )
                                 ScoresListItem(
@@ -115,7 +116,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.mission.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.missionScore,
-                                        score2: secondMostRecentScore.missionScore
+                                        score2: secondMostRecentScore?.missionScore
                                     )
                                 )
                                 ScoresListItem(
@@ -123,7 +124,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.experience.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.experienceScore,
-                                        score2: secondMostRecentScore.experienceScore
+                                        score2: secondMostRecentScore?.experienceScore
                                     )
                                 )
                                 ScoresListItem(
@@ -131,7 +132,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.spirit.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.spiritScore,
-                                        score2: secondMostRecentScore.spiritScore
+                                        score2: secondMostRecentScore?.spiritScore
                                     )
                                 )
                                 ScoresListItem(
@@ -139,7 +140,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.finance.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.financeScore,
-                                        score2: secondMostRecentScore.financeScore
+                                        score2: secondMostRecentScore?.financeScore
                                     )
                                 )
                                 ScoresListItem(
@@ -147,7 +148,7 @@ struct MonthlyActivityScores: View {
                                     text: AssessmentPrompt.learning.text,
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.learningScore,
-                                        score2: secondMostRecentScore.learningScore
+                                        score2: secondMostRecentScore?.learningScore
                                     )
                                 )
                             }
@@ -185,8 +186,10 @@ struct MonthlyActivityScores: View {
         }
     }
     
-    func getScoreDelta(score1: Int, score2: Int) -> Int {
-        let delta = Double(score1) / Double(score2)
+    func getScoreDelta(score1: Int, score2: Int?) -> Int {
+        guard score2 != nil else { return 0 }
+        
+        let delta = Double(score1) / Double(score2!)
         return Int((delta - 1) * 100)
     }
     
