@@ -1228,6 +1228,12 @@
   "rsvp-dialog": {
     "title": "Você está participando de <0>{0}</0>!"
   },
+  "rsvp": {
+    "errors": {
+      "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
+      "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
+    }
+  },
   "search": {
     "inputPlaceholder": "Pesquisar Tópicos ou Professores",
     "noQueryTitle": "Tem de digitar um termo de pesquisa",
@@ -1417,14 +1423,20 @@
       "upload-error": "Falha ao carregar a imagem. Por favor, tente novamente mais tarde!"
     },
     "cover-picture": {
-      "edit-title": "Editar foto da capa"
+      "edit-title": "Editar foto da capa",
+      "edit": {
+        "remove": "Remover",
+        "upload": "Carregar imagem"
+      },
+      "view-image": "Exibir imagem"
     },
     "edit-menu": {
       "edit-cover-photo": "Editar foto da capa",
       "edit-name": "Editar nome",
       "edit-profile-photo": "Editar foto do perfil",
       "upload-cover-photo": "Carregar foto de capa",
-      "upload-profile-photo": "Carregar foto do perfil"
+      "upload-profile-photo": "Carregar foto do perfil",
+      "view-profile": "Exibir perfil público"
     },
     "edit-name": {
       "cancel": "Cancelar",
@@ -1442,7 +1454,8 @@
       "edit-title": "Editar foto do perfil",
       "edit": {
         "remove": "Remover",
-        "upload": "Carregar imagem"
+        "upload": "Carregar imagem",
+        "view": ""
       }
     },
     "profile-preview": {
@@ -1474,5 +1487,6 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
 }

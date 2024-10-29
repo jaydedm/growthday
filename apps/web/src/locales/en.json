@@ -1223,6 +1223,12 @@
   "rsvp-dialog": {
     "title": "You are attending <0>{0}</0>!"
   },
+  "rsvp": {
+    "errors": {
+      "create": "Error sending RSVP. Please try again later!",
+      "delete": "Error canceling RSVP. Please try again later!"
+    }
+  },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",
     "noQueryTitle": "You have to type a search term",
@@ -1412,14 +1418,20 @@
       "upload-error": "Failed to upload image. Please try again later!"
     },
     "cover-picture": {
-      "edit-title": "Edit Cover Photo"
+      "edit-title": "Edit Cover Photo",
+      "edit": {
+        "remove": "Remove",
+        "upload": "Upload image"
+      },
+      "view-image": "View image"
     },
     "edit-menu": {
       "edit-cover-photo": "Edit Cover Photo",
       "edit-name": "Edit Name",
       "edit-profile-photo": "Edit Profile Photo",
       "upload-cover-photo": "Upload Cover Photo",
-      "upload-profile-photo": "Upload Profile Photo"
+      "upload-profile-photo": "Upload Profile Photo",
+      "view-profile": "View Public Profile"
     },
     "edit-name": {
       "cancel": "Cancel",
@@ -1437,7 +1449,8 @@
       "edit-title": "Edit Profile Photo",
       "edit": {
         "remove": "Remove",
-        "upload": "Upload image"
+        "upload": "Upload image",
+        "view": ""
       }
     },
     "profile-preview": {
@@ -1469,5 +1482,6 @@
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  }
+  },
+  "wBeBxp": "{0, plural, one {1 {1} ago} other {# {2} ago}}"
 }

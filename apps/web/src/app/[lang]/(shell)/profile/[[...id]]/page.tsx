@@ -30,7 +30,11 @@ export default async function UserProfilePage({
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout>
         <Suspense fallback={<UserProfileLoadingSkeleton />}>
-          <UserProfilePageContent publicProfileId={publicProfileId} />
+          <UserProfilePageContent
+            publicProfileId={publicProfileId}
+            // If URL does not contain public profile ID
+            ownerView={!publicProfileId}
+          />
         </Suspense>
       </PageLayout>
     </HydrationBoundary>

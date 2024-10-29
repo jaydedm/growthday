@@ -17,7 +17,6 @@ import { useDeleteCdnImage } from '@/api/cdn/delete';
 import { CdnImage } from '@/__generated__/API';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { Trans } from '@lingui/macro';
 
 const ImageLightbox = dynamic(
   () => import('./cdn-image-lightbox').then((mod) => mod.CdnImageLightbox),

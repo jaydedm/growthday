@@ -9,10 +9,12 @@ import { UserProfileLoadingSkeleton } from './skeleton';
 
 export type ProfilePageContentWithQueryProps = {
   publicProfileId: string | null | undefined;
+  ownerView?: boolean;
 };
 
 export function UserProfilePageContent({
-  publicProfileId
+  publicProfileId,
+  ownerView: isOwner
 }: ProfilePageContentWithQueryProps) {
   const { data: publicProfile, isLoading: loadingProfile } =
     useStreamUserProfileById(publicProfileId);
@@ -24,9 +26,7 @@ export function UserProfilePageContent({
     return <UserProfileLoadingSkeleton />;
   }
 
-  const isOwner =
-    !publicProfileId || publicProfileId === currentUserProfile?.publicProfileId;
-
+  // Choose the correct data store so that local mutation updates are subscribed to
   const profile = isOwner ? currentUserProfile : publicProfile;
 
   if (!profile) {

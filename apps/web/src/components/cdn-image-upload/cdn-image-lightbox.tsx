@@ -1,4 +1,4 @@
-import { CdnImage } from '@/__generated__/API';
+import { CdnImage } from '@/api/cdn/types';
 import { useMemo } from 'react';
 import {
   Lightbox,

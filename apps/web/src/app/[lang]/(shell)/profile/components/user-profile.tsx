@@ -10,17 +10,41 @@ import {
   USER_PROFILE_COVER_ASPECT_RATIO,
   USER_PROFILE_AVATAR_SIZE
 } from '../constants';
-import { UserProfileAvatar } from './user-profile-avatar';
-import { UserProfileCover } from './user-profile-cover';
+import { UserProfileAvatar, UserProfileAvatarRef } from './user-profile-avatar';
+import { UserProfileCover, UserProfileCoverRef } from './user-profile-cover';
 import { UserProfileBio } from './user-profile-bio';
 import { UserProfileSocialLinks } from './user-profile-social-links';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { useRef } from 'react';
+import { UserProfileEditMenu } from './user-profile-edit-menu';
 
 export function UserProfile({ profile, isOwner }: UserProfileProps) {
+  const avatarRef = useRef<UserProfileAvatarRef>(null);
+  const editAvatar = useStableCallback(() => {
+    avatarRef.current?.edit();
+  });
+
+  const coverRef = useRef<UserProfileCoverRef>(null);
+  const editCover = useStableCallback(() => {
+    coverRef.current?.edit();
+  });
+
   return (
     <Card>
       <Box position="relative">
+        {isOwner && (
+          <UserProfileEditMenu
+            profile={profile}
+            onEditProfilePicture={editAvatar}
+            onEditCover={editCover}
+          />
+        )}
         <AspectRatio ratio={USER_PROFILE_COVER_ASPECT_RATIO}>
-          <UserProfileCover profile={profile} isOwner={isOwner} />
+          <UserProfileCover
+            ref={coverRef}
+            profile={profile}
+            isOwner={isOwner}
+          />
         </AspectRatio>
         <Stack
           direction={{ xs: 'column', md: 'row' }}
@@ -28,12 +52,17 @@ export function UserProfile({ profile, isOwner }: UserProfileProps) {
           spacing={0}
           position="relative"
           sx={{
+            zIndex: 1,
             marginTop: `-${USER_PROFILE_AVATAR_SIZE / 2}px`,
             marginLeft: { md: 2 }
           }}
         >
           <Box position="relative">
-            <UserProfileAvatar profile={profile} isOwner={isOwner} />
+            <UserProfileAvatar
+              ref={avatarRef}
+              profile={profile}
+              isOwner={isOwner}
+            />
           </Box>
           <Box
             mt={{ xs: 1, md: 0 }}
