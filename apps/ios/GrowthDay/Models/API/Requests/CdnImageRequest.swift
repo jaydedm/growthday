@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-  
+    
     static func createCdnImage(
         filename: String,
         partitionId: String
@@ -11,7 +11,7 @@ extension GraphQLRequest {
         let operationName = "createCdnImage"
         let document = """
         mutation CreateCdnImage($filename: String!, $partitionId: String!) {
-          createCdnImage(filename: $filename, partitionId: $partitionId) {
+          \(operationName)(filename: $filename, partitionId: $partitionId) {
             cdnUrl
             id
             uploadUrl
@@ -20,7 +20,7 @@ extension GraphQLRequest {
           }
         }
         """
-
+        
         return GraphQLRequest<CdnAssetUploadResponse>(
             document: document,
             variables: [
@@ -32,7 +32,35 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
+    
+    static func deleteCdnImage(
+        id: String
+    ) async -> GraphQLRequest<DeleteCdnImageResponse> {
+        let operationName = "deleteCdnImage"
+        let document = """
+        mutation CreateCdnImage($id: String!) {
+           \(operationName)(id: $id) {
+             id
+           }
+        }        
+        """
+        
+        return GraphQLRequest<DeleteCdnImageResponse>(
+            document: document,
+            variables: [
+                "id": id
+            ],
+            responseType: DeleteCdnImageResponse.self,
+            decodePath: operationName,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
+    
+}
 
 
+struct DeleteCdnImageResponse: Codable, Model {
+    var id: String
 }
 

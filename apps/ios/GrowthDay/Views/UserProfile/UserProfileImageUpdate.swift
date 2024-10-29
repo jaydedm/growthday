@@ -67,9 +67,13 @@ struct UserProfileProfileImageUpload: View {
                 Divider()
                 Button(action: {
                     if var profile = viewModel.userProfile {
-                        profile.profileImage = nil
                         Task {
+                            if let cdnId = profile.profileImage?.cdnId{
+                                await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
+                            }
+                            profile.profileImage = nil
                             await viewModel.save(profile)
+                            
                         }
                     }
                 }) {
