@@ -21,9 +21,9 @@ struct JournalList: View {
                     JournalCard(journal: $journal)
                         .applyListRowStyling()
                         .onAppear {
-                            if journal == viewModel.journals.last {
-                                viewModel.loadMore()
-                            }
+                            if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
+                                    viewModel.loadMore()
+                                }
                         }
                 }
                 if viewModel.isLoadingMore {

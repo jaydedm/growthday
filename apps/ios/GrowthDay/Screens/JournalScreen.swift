@@ -10,6 +10,15 @@ struct JournalScreen: View {
             .onFirstAppear{
                 viewModel.search()
             }
+            .onAppear{
+                guard let refetchJournal = UserDefaults.standard.bool(forKey: "refetch-journal") as? Bool else {
+                    return
+                }
+                if refetchJournal {
+                    viewModel.search()
+                    UserDefaults.standard.removeObject(forKey: "refetch-journal")
+                }
+            }
             .environment(viewModel)
             .toolbar { Toolbars.journalToolBar(isPrivacyModalPresented: $isPrivacyModalPresented) }
     }

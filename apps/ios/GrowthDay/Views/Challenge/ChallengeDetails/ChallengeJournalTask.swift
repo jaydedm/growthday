@@ -37,7 +37,10 @@ struct ChallengeJournalTask: View {
             }
             
             if !isReadOnly {
-                NavigationLink(destination: JournalCreate(viewModel: viewModel, isPromptSelectable: false, label: question, onCreate: onCreate)) {
+                NavigationLink(destination: JournalCreate(viewModel: viewModel, isPromptSelectable: false, label: question, onCreate: {
+                    UserDefaults.standard.set(true, forKey: "refetch-journal")
+                    onCreate()
+                })) {
                     Text("Write Journal Entry")
                 }
                 .buttonStyle(.primary)
