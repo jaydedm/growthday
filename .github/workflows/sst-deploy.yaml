@@ -6,10 +6,6 @@ on:
         type: string
         description: Environment to deploy to
         required: true
-      app-url:
-        type: string
-        description: URL of the deployed app
-        required: true
 
 jobs:
   sst-deploy:

@@ -18,7 +18,6 @@ jobs:
     uses: ./.github/workflows/sst-deploy.yaml
     with:
       environment: dev
-      app-url: https://web.elrond-dev.gday-stack.com
   web-deploy-prod:
     name: Deploy Web Prod
     needs: [web-deploy-dev]
@@ -28,4 +27,4 @@ jobs:
     uses: ./.github/workflows/sst-deploy.yaml
     with:
       environment: prod
-      app-url: https://web.elrond-prod.gday-stack.com
+    secrets: inherit
