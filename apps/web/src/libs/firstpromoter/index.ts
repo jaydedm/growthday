@@ -5,10 +5,14 @@
 // environment variables must be explicitly accessed through `process.env`
 // with the appropriate `NEXT_PUBLIC_` prefix.
 const FIRSTPROMOTER_PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY || '4lrh8cqc';
+  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY;
 
 const FIRSTPROMOTER_PUBLIC_DOMAIN =
-  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN || '.growthday.com';
+  process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN;
+
+const isFirstpromoterEnabled = Boolean(
+  FIRSTPROMOTER_PUBLIC_KEY && FIRSTPROMOTER_PUBLIC_DOMAIN
+);
 
 type FirstPromoterData = {
   cid: string;
@@ -57,7 +61,7 @@ export const FirstPromoterScript = `
     script.src = 'https://cdn.firstpromoter.com/fprom.js';
     script.onload = script.onreadystatechange = function() {
         var readyState = this.readyState;
-        if (!readyState || readyState === "complete" || readyState === "loaded") {
+        if (${isFirstpromoterEnabled} && (!readyState || readyState === "complete" || readyState === "loaded")) {
             try {
                 $FPROM.init("${FIRSTPROMOTER_PUBLIC_KEY}", "${FIRSTPROMOTER_PUBLIC_DOMAIN}");
             } catch (e) {

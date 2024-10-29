@@ -4,9 +4,7 @@
 // due to the way Next.js handles environment variable exposure. Client-side
 // environment variables must be explicitly accessed through `process.env`
 // with the appropriate `NEXT_PUBLIC_` prefix.
-const BRANCH_KEY =
-  process.env.NEXT_PUBLIC_BRANCH_KEY ||
-  'key_test_lEoLV0Q2GfgUB3gteXuD5gokxFanWEwG';
+const BRANCH_KEY = process.env.NEXT_PUBLIC_BRANCH_KEY;
 
 export async function initializeBranchIO() {
   if (BRANCH_KEY && typeof window !== 'undefined') {

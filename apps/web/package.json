@@ -7,6 +7,7 @@
     "build": "next build",
     "build:debug": "next build -d",
     "dev": "next dev",
+    "dev:turbo": "next dev --turbo",
     "e2e": "npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",
     "e2e:dev": "APP_URL=https://web.elrond-dev.gday-stack.com npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",
     "e2e:prod": "APP_URL=https://web.elrond-prod.gday-stack.com npx playwright test --project=\"chromium\" --project=\"mobile chromium\"",

@@ -3,9 +3,9 @@
 export default $config({
   app(input) {
     return {
-      name: "web",
-      removal: input?.stage === "production" ? "retain" : "remove",
-      home: "aws",
+      name: 'web',
+      removal: input?.stage === 'production' ? 'retain' : 'remove',
+      home: 'aws'
     };
   },
   async run() {
@@ -13,44 +13,47 @@ export default $config({
     let numProvisionedLambdas = 0;
     let deployedEnv = '';
     switch ($app.stage) {
-      case "prod":
+      case 'prod':
         numProvisionedLambdas = 5;
-        deployedEnv = "prod";
+        deployedEnv = 'prod';
       default:
         numProvisionedLambdas = 2;
-        deployedEnv = "non-prod";
+        deployedEnv = 'non-prod';
     }
     const taggedProvider = new aws.Provider('DefaultTaggedProvider', {
       defaultTags: {
         tags: {
-          "billing": "GrowthDay 3.0",
-          "managedBy": "OpenNext",
-          "project": $app.name,
-          "repo": "https://github.com/GrowthDay/client/tree/main/apps/web",
-          "env": $app.stage,
-          "deployedEnv": deployedEnv
+          billing: 'GrowthDay 3.0',
+          managedBy: 'OpenNext',
+          project: $app.name,
+          repo: 'https://github.com/GrowthDay/client/tree/main/apps/web',
+          env: $app.stage,
+          deployedEnv: deployedEnv
         }
       }
     });
-    new sst.aws.Nextjs("GrowthDay",
-        {
-          domain: process.env.APP_URL?.replace("https://", ""),
-          transform: {
-            cdn: {
-              transform: {
-                distribution: {
-                  httpVersion: 'http2and3'
-                }
+    new sst.aws.Nextjs(
+      'GrowthDay',
+      {
+        domain: process.env.NEXT_PUBLIC_APP_URL?.replace('https://', ''),
+        transform: {
+          cdn: {
+            transform: {
+              distribution: {
+                httpVersion: 'http2and3'
               }
-            },
-            server: {
-              concurrency: {
-                provisioned: numProvisionedLambdas,
-                reserved: 20
-              },
-              versioning: true,
             }
+          },
+          server: {
+            concurrency: {
+              provisioned: numProvisionedLambdas,
+              reserved: 20
+            },
+            versioning: true
           }
-        }, {provider: taggedProvider});
-  },
+        }
+      },
+      { provider: taggedProvider }
+    );
+  }
 });
