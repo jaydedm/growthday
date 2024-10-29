@@ -17,6 +17,7 @@ struct AuthenticatedStack: View {
     @Environment(\.modelContext) private var modelContext
     @State var navigationPath = NavigationPath()
     @State var growthLoop: GrowthLoop = GrowthLoop()
+    @Environment(\.colorScheme) var colorScheme
 
 
     var body: some View {
@@ -58,7 +59,7 @@ struct AuthenticatedStack: View {
                         }.tag(4)
                 }
                 .modelContainer(for: [DashboardCardItemModel.self, UnsavedJournal.self, DashboardProgressItemModel.self])
-                .toolbarBackground(.white, for: .tabBar)
+                .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
                 .toolbarBackground(.visible, for: .tabBar)
             }
             .accentColor(.accent)
