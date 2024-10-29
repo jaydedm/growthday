@@ -43,7 +43,7 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
           variables: {
             roomId,
             sortDirection: 'ASC',
-            nextToken: pageParam || null // Use pageParam for pagination
+            nextToken: pageParam || null 
           }
         })) as GraphQLResult<{
           listMessageByRoomIdAndMediaPosition: {
@@ -76,7 +76,8 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
   });
 };
 
-export const useMessageSubscription = (roomId: string) => {
+
+export const useMessageSubscription = (roomId: string, onNewMessage: (newMessage: EventChatMessage) => void) => {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
 
@@ -105,11 +106,10 @@ export const useMessageSubscription = (roomId: string) => {
           (oldData: any) => {
             if (!oldData) return;
 
-            //TODO: will refactor to refer to owner/author id ideally
             const messageAlreadyExists = oldData.pages[0].items.some(
               (msg: any) =>
                 msg.content === newMessage.content &&
-                msg.author?.displayName === newMessage.author?.displayName
+                msg.owner === newMessage.owner
             );
 
             if (messageAlreadyExists) {
@@ -117,12 +117,13 @@ export const useMessageSubscription = (roomId: string) => {
             }
 
             const updatedData = produce(oldData, (draft: any) => {
-              draft.pages[0].items.push(newMessage);
+              draft.pages[0].items = [...draft.pages[0].items, newMessage];
             });
 
             return updatedData;
           }
         );
+        onNewMessage(newMessage);
       },
       error: (error) => {
         console.error('Error with message subscription:', error);
@@ -132,8 +133,9 @@ export const useMessageSubscription = (roomId: string) => {
     return () => {
       sub.unsubscribe();
     };
-  }, [roomId, graphqlClient, queryClient]);
+  }, [roomId, graphqlClient, queryClient, onNewMessage]);
 };
+
 
 interface ChatMessage {
   roomId: string;
@@ -143,6 +145,7 @@ interface ChatMessage {
   createdAt?: string;
   metadata?: string;
   pinnedState?: MessagePinnedState;
+  owner: string | undefined;
   author: {
     displayName: string;
     profileImage: {
@@ -167,11 +170,6 @@ export function useAddChatMessageMutation(
         queryKey: ['chatRoomMessages', roomId]
       });
 
-      const previousMessages = queryClient.getQueryData([
-        'chatRoomMessages',
-        roomId
-      ]);
-
       queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
         if (!old) return old;
 
@@ -179,6 +177,11 @@ export function useAddChatMessageMutation(
           draft.pages[0].items.push(chatMessage);
         });
       });
+
+      const previousMessages = queryClient.getQueryData([
+        'chatRoomMessages',
+        roomId
+      ]);
 
       return { previousMessages };
     },

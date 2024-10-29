@@ -1,41 +1,108 @@
 'use client';
-
-import { Box, Stack } from '@mui/material';
+import { chatStore } from '@/stores/chat-store';
+import { Box } from '@mui/material';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { useParams } from 'next/navigation';
+import {
+  forwardRef,
+  useImperativeHandle,
+  useMemo,
+  useRef
+} from 'react';
 import { ChatMessage } from './chat-message';
 import {
   useChatRoomDetails,
   useGetInitialChatRoomMessages,
   useMessageSubscription
-} from './event-chat-hooks';
+} from './event-chat-async-hooks';
+import {
+  useAutoScrollOnNewMessageAtBottom,
+  useScrollListenerToTrackIfAtBottom,
+  useScrollToBottomOnInitialLoad
+} from './event-chat-util-hooks';
 
-export function ChatFeed() {
+interface ChatFeedRef {
+  scrollToIndex: () => void;
+}
+
+export const ChatFeed = forwardRef<ChatFeedRef>(({}, ref) => {
   const params = useParams<{ slug: string }>();
   const slugId = params.slug;
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const roomId = chatRoomDetails?.[0]?.id ?? '';
   const { data: initialChatMessages } = useGetInitialChatRoomMessages(roomId);
-  useMessageSubscription(roomId);
+
+  const parentRef = useRef<HTMLDivElement>(null);
+
+  const messages = useMemo(() => {
+    return (
+      initialChatMessages?.pages
+        .flatMap((page) =>
+          page.items
+        ) || []
+    );
+  }, [initialChatMessages]);
+
+  const virtualizer = useVirtualizer({
+    count: messages.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 100
+  });
+
+  useImperativeHandle(ref, () => ({
+    scrollToIndex: () => {
+      virtualizer.scrollToIndex(messages.length - 1, { behavior: 'auto' });
+    }
+  }));
+
+  const handleNewMessage = () => {
+    if (!chatStore.get.isAtBottom()) {
+      chatStore.set.hasPendingNewMessage(true);
+    }
+  };
+
+  useMessageSubscription(roomId, handleNewMessage);
+  useScrollToBottomOnInitialLoad(virtualizer, messages.length);
+  useScrollListenerToTrackIfAtBottom(parentRef);
+  useAutoScrollOnNewMessageAtBottom(virtualizer, messages);
+
+  const items = virtualizer.getVirtualItems();
+
+
   return (
     <Box
+      ref={parentRef}
       sx={{
         px: 2,
-        pt: 8,
-        overflowY: 'scroll',
+        mt: 8,
+        overflowY: 'auto',
+        contain: 'strict',
         overscrollBehavior: 'contain',
         height: '100%'
       }}
     >
-      <Stack direction="column" spacing={2} sx={{ my: 1 }}>
-        {initialChatMessages?.pages[0].items.map((message) => {
-          return (
-            <ChatMessage
-              key={`${message?.author?.displayName}-${message?.createdAt}`}
-              message={message}
-            />
-          );
-        })}
-      </Stack>
+      {items.map((virtualRow) => {
+        const message = messages[virtualRow.index];
+        if (!message) return null;
+        return (
+          <Box
+            key={virtualRow.key}
+            ref={virtualizer.measureElement}
+            data-index={virtualRow.index}
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              transform: `translateY(${virtualRow.start}px)`,
+              width: '100%'
+            }}
+          >
+            <ChatMessage message={message} />
+          </Box>
+        );
+      })}
     </Box>
   );
-}
+});
+
+ChatFeed.displayName = 'ChatFeed';

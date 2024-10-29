@@ -11,7 +11,8 @@ import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read
 import {
   useAddChatMessageMutation,
   useChatRoomDetails
-} from './event-chat-hooks';
+} from './event-chat-async-hooks';
+import { authStore } from '@/stores/auth-store';
 
 interface ChatInputProps {
   slugId: string;
@@ -24,6 +25,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   const roomId = chatRoomDetails?.[0]?.id ?? '';
+  const user = authStore.useTracked.user();
 
   const { data: currentUserProfile, isLoading: loadingCurrentProfile } =
     useGetCurrentUserProfile();
@@ -47,11 +49,12 @@ export function ChatInput({ slugId }: ChatInputProps) {
           playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
         ),
         content: value,
+        owner: user?.id,
         author: {
           displayName: currentUserProfile?.displayName ?? '',
           profileImage: {
             url: currentUserProfile?.profileImage?.url ?? ''
-          }
+          },
         }
       });
     }
@@ -99,6 +102,7 @@ export function ChatInput({ slugId }: ChatInputProps) {
                 playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
               ),
               content: value,
+              owner: user?.id,
               author: {
                 displayName: currentUserProfile?.displayName ?? '',
                 profileImage: {

@@ -1,8 +1,10 @@
 export type EventChatMessage = {
+  id: string; 
+  owner: string;
   content: string;
   createdAt: string;
   author: Author;
-  mediaPosition: number;
+  mediaPosition?: number;
 };
 
 export type Author = {
@@ -17,14 +19,7 @@ export type Author = {
 
 export const onCreateMessageSubSelectionSet = ['content'] as const;
 
-export interface Message {
-  id: string;
-  content: string;
-  author: {
-    displayName: string;
-  };
-}
 
 export interface OnCreateMessageSubscriptionResponse {
-  onCreateMessage: Message;
+  onCreateMessage: EventChatMessage;
 }

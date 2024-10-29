@@ -6,8 +6,8 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
     listMessageByRoomIdAndMediaPosition(
       roomId: $roomId
       sortDirection: $sortDirection
+      limit: 500
     ) {
-      nextToken
       items {
         id
         createdAt
@@ -40,6 +40,7 @@ export const onCreateMessageSubscription = /* GraphQL */ `
       metadata
       pinnedState
       type
+      owner
       author {
         displayName
         profileImage {

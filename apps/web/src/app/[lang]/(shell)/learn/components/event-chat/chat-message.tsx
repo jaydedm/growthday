@@ -1,4 +1,5 @@
 'use client';
+import { authStore } from '@/stores/auth-store';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -12,9 +13,17 @@ interface ChatMessageProps {
 
 export function ChatMessage({ message }: ChatMessageProps) {
   const profileImageUrl = message?.author?.profileImage?.url;
+  const user = authStore.useTracked.user();
 
   return (
-    <Box id="chat-message-container">
+    <Box
+      id="chat-message-container"
+      sx={{
+        pt: 1,
+        pb: 1,
+        pl: 1
+      }}
+    >
       <Stack spacing={'10px'}>
         <Box>
           <Avatar sx={{ width: 28, height: 28 }} src={profileImageUrl} />
@@ -49,10 +58,12 @@ export function ChatMessage({ message }: ChatMessageProps) {
                 color: 'text.secondary'
               }}
             >
-              {dayjs.utc(message.createdAt).tz().format('LT')}
+              {dayjs.utc(message?.createdAt).tz().format('LT')}
             </Typography>
           </Box>
-          <Box>
+          <Box
+          sx={{pt: .5}}
+          >
             <Typography
               sx={{
                 fontSize: '14px',
