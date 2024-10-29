@@ -50,17 +50,21 @@ export default async function MeetupDetails({
     // Get the current user profile - used to check for host
     streamCurrentUserProfile(graphqlClient, session),
     // Start fetching rsvp status
-    streamEventRsvp(meetup.slugId, graphqlClient)
+    streamEventRsvp(slug, graphqlClient)
   ]);
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
         PageTitleProps={{ title: meetup.title }}
+        SocialShareButtonProps={{
+          title: meetup.title,
+          description: meetup.agenda
+        }}
         PageBreadcrumbsProps={{
           breadcrumbs: [
             {
-              href: '/meetups',
+              href: '/community/meetups',
               label: (
                 <Trans id={'meetups.create.breadcrumb.meetups'}>Meetups</Trans>
               )

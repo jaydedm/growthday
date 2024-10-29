@@ -6,30 +6,38 @@ import { useCurrentLocale } from '@/i18n';
 import { snackbarStore } from '@/stores/snackbar-store';
 import Daily, {
   DailyCallOptions,
+  DailyCustomTrayButtons,
   DailyLanguageSetting,
   DailyTheme
 } from '@daily-co/daily-js';
 import { useLingui } from '@lingui/react';
 import { Box, rgbToHex, useTheme } from '@mui/material';
 import { Theme } from '@mui/material/styles';
-import XMarkIcon from 'media-icons/raw/x-mark.svg';
 import { useRouter } from 'next/navigation';
 import urlJoin from 'proper-url-join';
 import { useEffect, useRef } from 'react';
-import { useEndMeetup } from '../../../api/end';
 import { useGetMeetup } from '../../../api/get/get-client';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { meetupsStore } from '../../../store/meetups-store';
 import { isHost } from '../../../utils/attendee-status';
 import { isMeetupLive } from '../../../utils/meetup-state';
 import { MeetupUpdater } from '../../components/details-page/meetup-updater';
+import { EndMeetupDialog } from './end-meetup-dialog';
+import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
+import endBlackIcon from '../assets/end-icon-black.svg';
+import endWhiteIcon from '../assets/end-icon-white.svg';
 
 export type MeetingBaseProps = {
   meetup: MeetupSelectedSet;
   userProfile: UserProfileSelectionSetResponse | null | undefined;
+  onEndMeetup?(): void;
 };
 
-export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
+export function MeetingBase({
+  meetup,
+  userProfile,
+  onEndMeetup
+}: MeetingBaseProps) {
   const parentRef = useRef<HTMLDivElement>(null);
 
   const token = meetupsStore.useTracked.token(meetup.slugId);
@@ -43,7 +51,11 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
   const getTheme = useStableCallback((theme: Theme): DailyTheme => {
     return {
       colors: {
-        accent: rgbToHex(theme.palette.primary.main),
+        accent: rgbToHex(
+          theme.palette.mode === 'dark'
+            ? theme.palette.secondary.main
+            : theme.palette.primary.main
+        ),
         accentText: rgbToHex(theme.palette.primary.contrastText),
         background: rgbToHex(theme.palette.background.paper),
         backgroundAccent: rgbToHex(theme.palette.background.default),
@@ -65,14 +77,32 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
 
   const lingui = useLingui();
 
-  const { mutate: endMeetup } = useEndMeetup();
   const hosting = isHost(meetup, userProfile?.publicProfileId);
 
-  const handleEndMeeting = useStableCallback(() => {
-    if (hosting && call) {
-      endMeetup({ slugId: meetup.slugId });
+  const getCustomTrayButtons = useStableCallback(
+    (theme: Theme): DailyCustomTrayButtons => {
+      const endIcon = urlJoin(
+        window.location.origin,
+        theme.palette.mode === 'dark' ? endWhiteIcon.src : endBlackIcon.src
+      );
+      return hosting
+        ? {
+            endMeeting: {
+              iconPath: endIcon,
+              iconPathDarkMode: endIcon,
+              label: lingui.i18n.t({
+                id: 'meetup.meeting.end-label',
+                message: 'End Meeting'
+              }),
+              tooltip: lingui.i18n.t({
+                id: 'meetup.meeting.end-tooltip',
+                message: 'End the meeting for all participants'
+              })
+            }
+          }
+        : {};
     }
-  });
+  );
 
   const joinMeeting = useStableCallback(() => {
     if (!isMeetupLive(meetup)) {
@@ -88,8 +118,6 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
       return;
     }
 
-    const endIcon = urlJoin(window.location.origin, XMarkIcon.src);
-
     // Show leave button for host
     const newCall = Daily.createFrame(parentRef.current, {
       iframeStyle: {
@@ -102,16 +130,7 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
       },
       showLeaveButton: true,
       showUserNameChangeUI: false,
-      customTrayButtons: hosting
-        ? {
-            endMeeting: {
-              iconPath: endIcon,
-              iconPathDarkMode: endIcon,
-              label: lingui.i18n.t('End Meeting'),
-              tooltip: lingui.i18n.t('End the meeting for all participants')
-            }
-          }
-        : {}
+      customTrayButtons: getCustomTrayButtons(currentTheme)
     });
 
     const callOptions: DailyCallOptions = {
@@ -154,7 +173,7 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
     // Handle end meeting button click
     newCall.on('custom-button-click', (event) => {
       if (event.button_id === 'endMeeting') {
-        handleEndMeeting();
+        onEndMeetup?.();
       }
     });
   });
@@ -170,9 +189,18 @@ export function MeetingBase({ meetup, userProfile }: MeetingBaseProps) {
     if (call) {
       call.setTheme(getTheme(theme));
     }
+    if (call?.meetingState() === 'joined-meeting') {
+      call.updateCustomTrayButtons(getCustomTrayButtons(theme));
+    }
   });
+
+  const didRunOnMount = useRef(false);
   useEffect(() => {
-    updateTheme(currentTheme);
+    if (!didRunOnMount.current) {
+      didRunOnMount.current = true;
+    } else {
+      updateTheme(currentTheme);
+    }
   }, [currentTheme, updateTheme]);
 
   // Meeting call frame
@@ -206,14 +234,27 @@ export function Meeting({ meetupSlug }: MeetingProps) {
     }
   }, [isJoined, meetupSlug, router]);
 
+  const endDialogState = usePopupState({
+    variant: 'dialog'
+  });
+
+  const onEnd = useStableCallback(() => {
+    endDialogState.open();
+  });
+
   if (!meetup || !isMeetupLive(meetup) || !isJoined) {
     return null;
   }
 
   return (
-    <>
+    <Box height={'100%'} position={'relative'}>
       <MeetupUpdater slug={meetupSlug} />
-      <MeetingBase meetup={meetup} userProfile={currentUserProfile} />
-    </>
+      <EndMeetupDialog meetup={meetup} {...bindDialog(endDialogState)} />
+      <MeetingBase
+        meetup={meetup}
+        userProfile={currentUserProfile}
+        onEndMeetup={onEnd}
+      />
+    </Box>
   );
 }

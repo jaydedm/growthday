@@ -29,7 +29,7 @@ const CreateMeetupRoom = async (props: PageProps) => {
       PageBreadcrumbsProps={{
         breadcrumbs: [
           {
-            href: '/meetups',
+            href: '/community/meetups',
             label: (
               <Trans id={'meetups.create.breadcrumb.meetups'}>Meetups</Trans>
             )

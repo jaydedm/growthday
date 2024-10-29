@@ -4,15 +4,14 @@ import { UpdateMeetupMutationVariables } from '@/__generated__/API';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import dayjs from 'dayjs';
-import { useRouter } from 'next/navigation';
 import {
   CreateEditMeetupForm,
   CreateEditMeetupRoomFormValues
 } from '../../components/create-edit-meetup-form';
 import { useCreateAndUploadCdnImage } from '@/api/cdn/create';
-import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read/client';
 import { useCreateMeetup } from '../../api/create';
 import { useLingui } from '@lingui/react';
+import { useRouter } from 'next-nprogress-bar';
 
 export function CreateMeetupForm() {
   const lingui = useLingui();

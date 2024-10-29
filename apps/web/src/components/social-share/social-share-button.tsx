@@ -4,31 +4,26 @@ import {
   SocialShareBar,
   SocialShareBarProps
 } from '@/components/social-share/social-share-bar';
-import { Trans } from '@lingui/macro';
-import ReplyRoundedIcon from '@mui/icons-material/ReplyRounded';
-import { Button } from '@mui/material';
+import { ButtonProps } from '@mui/material';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
 import { SxProps, Theme } from '@mui/material/styles';
 import {
   bindDialog,
   bindTrigger,
   usePopupState
 } from 'material-ui-popup-state/hooks';
-import { useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { ShareButton } from './share-button';
 
-export type SocialShareButtonProps = SocialShareBarProps & {
-  sx?: SxProps<Theme>;
-  isTextButton?: boolean;
+export type SocialShareButtonDialogProps = SocialShareBarProps & {
+  children(props: ButtonProps): ReactNode;
 };
 
-export function SocialShareButton({
-  sx,
-  isTextButton,
-  ...socialShareBarProps
-}: SocialShareButtonProps) {
+export function SocialShareDialogTrigger({
+  children,
+  ...props
+}: SocialShareButtonDialogProps) {
   const dialogState = usePopupState({
     variant: 'dialog'
   });
@@ -44,17 +39,31 @@ export function SocialShareButton({
 
   return (
     <>
-      <ShareButton
-        isTextButton={isTextButton}
-        sx={sx}
-        {...bindTrigger(dialogState)}
-      />
-
       <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>
         <DialogContent>
-          <SocialShareBar {...socialShareBarProps} />
+          <SocialShareBar {...props} />
         </DialogContent>
       </Dialog>
+      {children(bindTrigger(dialogState))}
     </>
+  );
+}
+
+export type SocialShareButtonProps = SocialShareBarProps & {
+  sx?: SxProps<Theme>;
+  isTextButton?: boolean;
+};
+
+export function SocialShareButton({
+  sx,
+  isTextButton,
+  ...socialShareBarProps
+}: SocialShareButtonProps) {
+  return (
+    <SocialShareDialogTrigger {...socialShareBarProps}>
+      {(props) => (
+        <ShareButton isTextButton={isTextButton} sx={sx} {...props} />
+      )}
+    </SocialShareDialogTrigger>
   );
 }

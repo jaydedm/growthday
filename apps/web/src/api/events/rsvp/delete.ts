@@ -14,6 +14,7 @@ import {
 } from '@/app/[lang]/(shell)/meetups/api/get/query-options';
 import { produce } from 'immer';
 import type { Schema } from '@/schema';
+import { useUpdateMeetupInStore } from '@/app/[lang]/(shell)/meetups/api/use-update-meetup-in-store';
 
 type EventRSVP = Schema['EventRsvp']['type'];
 
@@ -27,6 +28,7 @@ export function useDeleteRsvp() {
   const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const updateSocialProof = useUpdateSocialProofInStore();
+  const updateMeetup = useUpdateMeetupInStore();
 
   return useMutation({
     async mutationFn({ parentId }: DeleteRSVPInput) {
@@ -52,13 +54,13 @@ export function useDeleteRsvp() {
 
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
-      const meetupQueryKey = getMeetupQueryKey(parentId);
 
       await Promise.allSettled([
         queryClient.cancelQueries({ queryKey: rsvpQueryKey }),
-        queryClient.cancelQueries({
-          queryKey: isMeetup ? meetupQueryKey : socialProofQueryKey
-        })
+        !isMeetup &&
+          queryClient.cancelQueries({
+            queryKey: socialProofQueryKey
+          })
       ]);
       const previousRsvp = queryClient.getQueryData<EventRSVP | undefined>(
         rsvpQueryKey
@@ -66,35 +68,26 @@ export function useDeleteRsvp() {
       const previousSocialProof = queryClient.getQueryData<
         SocialProofQueryResponse | undefined
       >(socialProofQueryKey);
-      const previousMeetup = queryClient.getQueryData<
-        MeetupSelectedSet | undefined
-      >(meetupQueryKey);
 
+      let onMeetupUpdateError = null;
       queryClient.setQueryData<EventRSVP | null>(rsvpQueryKey, null);
 
       if (isMeetup) {
-        queryClient.setQueryData<MeetupSelectedSet | undefined>(
-          meetupQueryKey,
-          produce((old) => {
-            if (!old) {
-              return old;
-            }
-
-            old.rsvpCount = (old.rsvpCount ?? 0) - 1;
-          })
-        );
+        const result = await updateMeetup(parentId, (old) => {
+          old.rsvpCount = (old?.rsvpCount ?? 0) + 1;
+        });
+        onMeetupUpdateError = result.onError;
       } else {
         updateSocialProof(parentId, (old) => ({
           rsvpCount: Math.max((old?.rsvpCount ?? 0) - 1, 0)
         }));
       }
 
-      return { previousRsvp, previousMeetup, previousSocialProof };
+      return { previousRsvp, onMeetupUpdateError, previousSocialProof };
     },
     onError(_, { parentId, isMeetup }, context) {
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
-      const meetupQueryKey = getMeetupQueryKey(parentId);
 
       if (context?.previousRsvp) {
         queryClient.setQueryData<EventRSVP | undefined>(
@@ -104,12 +97,7 @@ export function useDeleteRsvp() {
       }
 
       if (isMeetup) {
-        if (context?.previousMeetup) {
-          queryClient.setQueryData<MeetupSelectedSet | undefined>(
-            meetupQueryKey,
-            context.previousMeetup
-          );
-        }
+        context?.onMeetupUpdateError?.();
       } else if (context?.previousSocialProof) {
         queryClient.setQueryData<SocialProofQueryResponse | undefined>(
           socialProofQueryKey,

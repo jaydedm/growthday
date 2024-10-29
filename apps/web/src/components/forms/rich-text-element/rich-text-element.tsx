@@ -17,6 +17,7 @@ export function EditorWrapper({
 
   const setContent = useStableCallback((content: string) => {
     const editor = ref.current?.editor;
+
     if (editor) {
       setEditorContent(editor, content);
       props.onChange?.(content, editor);

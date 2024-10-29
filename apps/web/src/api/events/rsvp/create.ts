@@ -4,18 +4,14 @@ import {
   SocialProofQueryResponse
 } from '@/api/social-proof/query-options';
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
-import {
-  getMeetupQueryKey,
-  MeetupSelectedSet
-} from '@/app/[lang]/(shell)/meetups/api/get/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { produce } from 'immer';
 import { v4 } from 'uuid';
 import { getEventRsvpQueryKey } from './query-options';
+import { useUpdateMeetupInStore } from '@/app/[lang]/(shell)/meetups/api/use-update-meetup-in-store';
 
 type EventRsvp = Schema['EventRsvp']['type'];
 
@@ -26,11 +22,17 @@ export type CreateRSVPInput = Pick<
   'parentId' | 'parentType' | 'eventStartTime'
 >;
 
-export function useCreateRsvp() {
+export type CreateRsvpOptions = {
+  onSuccess?(): void;
+  onError?(): void;
+};
+
+export function useCreateRsvp({ onSuccess, onError }: CreateRsvpOptions = {}) {
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const updateSocialProof = useUpdateSocialProofInStore();
+  const updateMeetup = useUpdateMeetupInStore();
 
   return useMutation({
     async mutationFn({
@@ -71,14 +73,14 @@ export function useCreateRsvp() {
 
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
-      const meetupQueryKey = getMeetupQueryKey(parentId);
       const isMeetup = parentType === EventRsvpParentType.MEETUP;
 
       await Promise.allSettled([
         queryClient.cancelQueries({ queryKey: rsvpQueryKey }),
-        queryClient.cancelQueries({
-          queryKey: isMeetup ? meetupQueryKey : socialProofQueryKey
-        })
+        !isMeetup &&
+          queryClient.cancelQueries({
+            queryKey: socialProofQueryKey
+          })
       ]);
       const previousRsvp = queryClient.getQueryData<EventRsvp | undefined>(
         rsvpQueryKey
@@ -86,9 +88,7 @@ export function useCreateRsvp() {
       const previousSocialProof = queryClient.getQueryData<
         SocialProofQueryResponse | undefined
       >(socialProofQueryKey);
-      const previousMeetup = queryClient.getQueryData<
-        MeetupSelectedSet | undefined
-      >(meetupQueryKey);
+      let onMeetupUpdateError = null;
 
       queryClient.setQueryData<EventRsvp | undefined>(rsvpQueryKey, {
         parentId,
@@ -99,28 +99,22 @@ export function useCreateRsvp() {
       } as unknown as EventRsvp);
 
       if (isMeetup) {
-        queryClient.setQueryData<MeetupSelectedSet | undefined>(
-          meetupQueryKey,
-          produce((old) => {
-            if (!old) {
-              return old;
-            }
-
-            old.rsvpCount = (old.rsvpCount ?? 0) + 1;
-          })
-        );
+        const result = await updateMeetup(parentId, (old) => {
+          old.rsvpCount = (old?.rsvpCount ?? 0) + 1;
+        });
+        onMeetupUpdateError = result.onError;
       } else {
         updateSocialProof(parentId, (old) => ({
           rsvpCount: (old?.rsvpCount ?? 0) + 1
         }));
       }
 
-      return { previousRsvp, previousMeetup, previousSocialProof };
+      return { previousRsvp, onMeetupUpdateError, previousSocialProof };
     },
     onError(_, { parentId, parentType }, context) {
+      onError?.();
       const rsvpQueryKey = getEventRsvpQueryKey(parentId, owner);
       const socialProofQueryKey = getSocialProofQueryKey(parentId);
-      const meetupQueryKey = getMeetupQueryKey(parentId);
       const isMeetup = parentType === EventRsvpParentType.MEETUP;
 
       if (context?.previousRsvp) {
@@ -131,12 +125,7 @@ export function useCreateRsvp() {
       }
 
       if (isMeetup) {
-        if (context?.previousMeetup) {
-          queryClient.setQueryData<MeetupSelectedSet | undefined>(
-            meetupQueryKey,
-            context.previousMeetup
-          );
-        }
+        context?.onMeetupUpdateError?.();
       } else if (context?.previousSocialProof) {
         queryClient.setQueryData<SocialProofQueryResponse | undefined>(
           socialProofQueryKey,
@@ -146,6 +135,7 @@ export function useCreateRsvp() {
     },
 
     onSuccess(data, { parentId }) {
+      onSuccess?.();
       if (!data) {
         return;
       }

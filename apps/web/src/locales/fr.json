@@ -171,7 +171,38 @@
       "title": "Messages"
     },
     "feed": "Feed",
-    "meetups": "Meetups"
+    "meetups": {
+      "card": {
+        "duration": "{duration, plural, one {# minute} other {# minutes}}",
+        "liveBadge": "EN DIRECT",
+        "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVP}}"
+      },
+      "explore-label": "Explorez",
+      "explore": {
+        "title": "Explorez"
+      },
+      "going-label": "En route",
+      "going": {
+        "title": "En route"
+      },
+      "hosting-label": "Hébergement",
+      "hosting": {
+        "title": "Hébergement"
+      },
+      "schedule": "Calendrier",
+      "searchEmpty": {
+        "alt": "Aucun meetup n'a été trouvé",
+        "explore": "Découvrez les Meetups",
+        "exploreSubtitle": "Suivez l'étape la plus simple et lancez-vous!",
+        "exploreTitle": "Vous souhaitez organiser votre propre Meetup?",
+        "goingSubtitle": "Découvrez ce que nous avons ou créez le vôtre!",
+        "goingTitle": "Vous n'avez pas de Meetups à venir",
+        "hostingSubtitle": "Suivez l'étape la plus simple et lancez-vous!",
+        "hostingTitle": "Vous souhaitez organiser votre propre Meetup?",
+        "schedule": "Calendrier"
+      },
+      "title": "Meetups"
+    }
   },
   "country-select-element": {
     "no-selection": "Sélectionnez un pays"
@@ -827,6 +858,31 @@
   "lifescore": {
     "recommedations": "Recommandé pour vous"
   },
+  "meetup": {
+    "details": {
+      "communityGuidelines": {
+        "accept": "Accepter",
+        "cancel": "Annuler",
+        "conditions": "J'ai lu et j'accepte les Règles de la communauté"
+      },
+      "menu": {
+        "cancelMeetup": "Annuler Meetup",
+        "cancelRsvp": "Annuler RSVP",
+        "communityGuidelines": "Directives communautaires",
+        "report": "Signaler une réunion"
+      }
+    },
+    "end": {
+      "dialogCancelText": "Annuler",
+      "dialogConfirmText": "Confirmer",
+      "dialogContent": "Cette action mettra immédiatement fin à la réunion et supprimera tous les participants. Êtes-vous sûr de vouloir mettre fin à cette rencontre? Cela ne peut pas être annulé.",
+      "dialogTitle": "Fin de la rencontre?"
+    },
+    "meeting": {
+      "end-label": "Fin de la réunion",
+      "end-tooltip": "Fin de la réunion pour tous les participants"
+    }
+  },
   "meetups": {
     "create-edit": {
       "agenda": {
@@ -960,6 +1016,12 @@
         "title": "Ordre du jour"
       },
       "cancel-rsvp-button": "Annuler RSVP",
+      "canceled-header-banner": {
+        "rsvp": {
+          "title": "Ce meetup est annulé"
+        }
+      },
+      "canceled-thumbnail-banner": "Le meetup est annulé",
       "duration": "{duration, plural, one {# minute} other {# minutes}}",
       "ended-header-banner": {
         "non-rsvp": {
@@ -982,6 +1044,11 @@
         "host": "Hôte"
       },
       "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVP}}",
+      "rsvpSuccess": {
+        "addToCalendar": "Ajouter au calendrier",
+        "invite": "Invitez plus d'amis",
+        "title": "Vous participez à <0>{0}</0>"
+      },
       "start-button": "Démarrer Meetup"
     },
     "edit": {
@@ -1186,6 +1253,12 @@
   },
   "rsvp-dialog": {
     "title": "Vous participez à <0>{0}</0>!"
+  },
+  "rsvp": {
+    "errors": {
+      "create": "Erreur lors de l'envoi du RSVP. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de l'annulation du RSVP. Veuillez réessayer plus tard!"
+    }
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets pour les enseignants",
@@ -1435,5 +1508,6 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  }
+  },
+  "wBeBxp": ""
 }

@@ -1,7 +1,10 @@
 import { GetNoteQueryVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
 import { QueryKey, useQuery } from '@tanstack/react-query';
+
+export type Note = Schema['Note']['type'];
 
 // Type for useGetNote variables, restricting it to only 'entityId' and 'parentId'
 type UseGetNoteVariables = Pick<GetNoteQueryVariables, 'entityId' | 'parentId'>;

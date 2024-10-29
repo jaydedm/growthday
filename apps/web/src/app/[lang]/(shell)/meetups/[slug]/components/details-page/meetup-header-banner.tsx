@@ -13,13 +13,13 @@ import {
 import { useGetMeetup } from '../../../api/get/get-client';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { isAttending } from '../../../utils/attendee-status';
-import { hasMeetupEnded } from '../../../utils/meetup-state';
+import { hasMeetupEnded, isMeetupCanceled } from '../../../utils/meetup-state';
 
-export type EndedHeaderBannerProps = {
+export type MeetupHeaderBannerProps = {
   meetupSlug: MeetupSelectedSet['slugId'];
 };
 
-export function EndedHeaderBanner({ meetupSlug }: EndedHeaderBannerProps) {
+export function MeetupHeaderBanner({ meetupSlug }: MeetupHeaderBannerProps) {
   const { data: meetup } = useGetMeetup(meetupSlug);
 
   const { data: eventRsvp } = useStreamEventRsvp(meetupSlug);
@@ -78,12 +78,49 @@ export function EndedHeaderBanner({ meetupSlug }: EndedHeaderBannerProps) {
               </Trans>
             </Button>
           ) : (
-            <Button sx={{ minWidth: 130 }}>
+            <Button href="/community/meetups" sx={{ minWidth: 130 }}>
               <Trans id="meetups.details.ended-header-banner.non-rsvp.explore-button">
                 Explore Meetups
               </Trans>
             </Button>
           )}
+        </CardMedia>
+      </Card>
+    );
+  } else if (isMeetupCanceled(meetup)) {
+    return (
+      <Card
+        variant="outlined"
+        sx={{
+          p: 1,
+          mt: 3,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexDirection: {
+            md: 'row',
+            xs: 'column'
+          }
+        }}
+      >
+        <CardContent>
+          <Typography variant="h6">
+            <Trans id="meetups.details.canceled-header-banner.rsvp.title">
+              This meetup is canceled
+            </Trans>
+          </Typography>
+          <Typography>
+            <Trans id="meetups.details.ended-header-banner.non-rsvp.subtitle">
+              We have more meetups for you to explore
+            </Trans>
+          </Typography>
+        </CardContent>
+        <CardMedia>
+          <Button href="/community/meetups" sx={{ minWidth: 130 }}>
+            <Trans id="meetups.details.ended-header-banner.non-rsvp.explore-button">
+              Explore Meetups
+            </Trans>
+          </Button>
         </CardMedia>
       </Card>
     );

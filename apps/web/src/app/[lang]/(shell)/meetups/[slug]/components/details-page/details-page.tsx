@@ -14,14 +14,15 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { TimezoneLabel } from '../../../components/timezone-label';
-import { EndedHeaderBanner } from './ended-header-banner';
-import { EndedThumbnailBanner } from './ended-thumbnail-banner';
+import { MeetupHeaderBanner } from './meetup-header-banner';
+import { EndedCanceledThumbnailBanner } from './ended-canceled-thumbnail-banner';
 import { HostInformation } from './host-information';
 import { RsvpCountSkeleton } from './loading/rsvp-count-skeleton';
 import { MeetupCta } from './meetup-cta';
 import { MeetupUpdater } from './meetup-updater';
 import { RsvpCount } from './rsvp-count';
 import { RsvpStatus } from './rsvp-status';
+import { HostMeetupMenu } from './meetup-menu';
 
 type MeetupHeaderProps = Pick<DetailsPageProps, 'serverMeetup'>;
 
@@ -70,10 +71,13 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
           <Suspense fallback={null}>
             <MeetupCta meetupSlug={serverMeetup.slugId} />
           </Suspense>
+          <Suspense fallback={null}>
+            <HostMeetupMenu meetupSlug={serverMeetup.slugId} />
+          </Suspense>
         </Grid>
       </Grid>
       <Suspense fallback={null}>
-        <EndedHeaderBanner meetupSlug={serverMeetup.slugId} />
+        <MeetupHeaderBanner meetupSlug={serverMeetup.slugId} />
       </Suspense>
     </>
   );
@@ -87,15 +91,13 @@ function MeetupContentCard({ serverMeetup }: MeetupContentCardProps) {
   return (
     <Card sx={{ mt: 3 }}>
       <AspectRatio sx={{ position: 'relative' }}>
-        {thumbnail && (
-          <Image
-            src={thumbnail.url}
-            alt={serverMeetup.title}
-            fill
-            style={{ objectFit: 'cover' }}
-            blurDataURL={staticImages.blurhash}
-          />
-        )}
+        <Image
+          src={thumbnail?.url ?? staticImages.blurhash}
+          alt={serverMeetup.title}
+          fill
+          style={{ objectFit: 'cover' }}
+          blurDataURL={staticImages.blurhash}
+        />
         <Suspense fallback={null}>
           <Box
             sx={{
@@ -109,7 +111,7 @@ function MeetupContentCard({ serverMeetup }: MeetupContentCardProps) {
           </Box>
         </Suspense>
 
-        <EndedThumbnailBanner meetupSlug={serverMeetup.slugId} />
+        <EndedCanceledThumbnailBanner meetupSlug={serverMeetup.slugId} />
       </AspectRatio>
       <CardContent>
         <Grid

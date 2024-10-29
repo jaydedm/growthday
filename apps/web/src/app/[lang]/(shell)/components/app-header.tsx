@@ -21,6 +21,7 @@ import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
+import { APP_HEADER_HEIGHT } from './constants';
 
 const NavbarPopoverMenu = dynamic(
   () => import('./navbar-popover-menu').then((mod) => mod.NavbarPopoverMenu),
@@ -55,7 +56,7 @@ export function AppHeader() {
         elevation={0}
         enableColorOnDark
       >
-        <Toolbar sx={{ height: 64, px: { xs: 1 } }}>
+        <Toolbar sx={{ height: APP_HEADER_HEIGHT, px: { xs: 1 } }}>
           <Stack width="100%" alignItems="center" spacing={{ xs: 0, sm: 1 }}>
             <IconButton
               data-testid="nav-drawer-toggle"

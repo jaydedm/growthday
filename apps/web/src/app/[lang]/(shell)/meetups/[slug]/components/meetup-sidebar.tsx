@@ -11,11 +11,12 @@ import { SyntheticEvent, useState } from 'react';
 import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
 import { MeetupSelectedSet } from '../../api/get/query-options';
 import { useGetMeetup } from '../../api/get/get-client';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 
-const EntityNote = dynamic(
+const NotesEditorWithApi = dynamic(
   () =>
-    import('../../../learn/components/notes/entity-note').then(
-      (mod) => mod.EntityNote
+    import('../../../learn/components/notes/note-editor-with-api').then(
+      (mod) => mod.NotesEditorWithApi
     ),
   {
     ssr: false
@@ -66,7 +67,13 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         </TabList>
       </Box>
       <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Notes}>
-        {/* <EntityNote fill entity={meetup} /> */}
+        <NotesEditorWithApi
+          parentType={NoteParentType.MEETUP}
+          parentId={meetup.slugId}
+          entityId=""
+          entityType={EntityType.EVENT}
+          fill
+        />
       </TabPanel>
       {isLive && (
         <TabPanel sx={{ p: 2 }} value={MeetupsTabEnum.Chat}></TabPanel>

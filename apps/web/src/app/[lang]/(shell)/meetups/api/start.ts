@@ -9,6 +9,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { v4 } from 'uuid';
 import { getMeetupQueryKey } from './get/query-options';
+import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
 
 /**
  * Hook for starting a meetup
@@ -17,6 +18,7 @@ import { getMeetupQueryKey } from './get/query-options';
 export function useStartMeetup() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
+  const updateMeetup = useUpdateMeetupInStore();
 
   return useMutation({
     /**
@@ -37,31 +39,9 @@ export function useStartMeetup() {
      * @param input - Input variables used for the mutation
      */
     onSuccess: async (data, input) => {
-      // Cancel any outgoing refetches
-      await queryClient.cancelQueries({
-        queryKey: getMeetupQueryKey(input.slugId)
+      updateMeetup(input.slugId, (old) => {
+        old.roomUrl = data?.url ?? null;
       });
-
-      // Optimistically update to the new value
-      queryClient.setQueryData<EntityItem>(
-        getMeetupQueryKey(input.slugId),
-        (old) =>
-          produce(old, (draft) => {
-            if (draft) {
-              // Update the liveState of the entity to LIVE
-              draft.liveState = EntityLiveState.LIVE;
-              if (!draft.assets) {
-                draft.assets = [];
-              }
-              draft.assets.push({
-                assetType: AssetType.LIVE_ROOM_URL,
-                locator: data?.url ?? '',
-                title: '',
-                id: v4()
-              });
-            }
-          })
-      );
     }
   });
 }

@@ -171,7 +171,38 @@
       "title": "Chat"
     },
     "feed": "Feed",
-    "meetups": "Meetups"
+    "meetups": {
+      "card": {
+        "duration": "{duration, plural, one {# minute} other {# minutes}}",
+        "liveBadge": "LIVE",
+        "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}"
+      },
+      "explore-label": "Explore",
+      "explore": {
+        "title": "Explore"
+      },
+      "going-label": "Going",
+      "going": {
+        "title": "Going"
+      },
+      "hosting-label": "Hosting",
+      "hosting": {
+        "title": "Hosting"
+      },
+      "schedule": "Schedule",
+      "searchEmpty": {
+        "alt": "No meetups found",
+        "explore": "Explore Meetups",
+        "exploreSubtitle": "Follow the easy step and get started!",
+        "exploreTitle": "Want to host your own Meetup?",
+        "goingSubtitle": "Explore what we have or start your own!",
+        "goingTitle": "You don't have any upcoming Meetups",
+        "hostingSubtitle": "Follow the easy step and get started!",
+        "hostingTitle": "Want to host your own Meetup?",
+        "schedule": "Schedule"
+      },
+      "title": "Meetups"
+    }
   },
   "country-select-element": {
     "no-selection": "Select a country"
@@ -827,6 +858,31 @@
   "lifescore": {
     "recommedations": "Recommended For You"
   },
+  "meetup": {
+    "details": {
+      "communityGuidelines": {
+        "accept": "Accept",
+        "cancel": "Cancel",
+        "conditions": "I have read and agree to the Community Guidelines"
+      },
+      "menu": {
+        "cancelMeetup": "Cancel Meetup",
+        "cancelRsvp": "Cancel RSVP",
+        "communityGuidelines": "Community Guidelines",
+        "report": "Report Meetup"
+      }
+    },
+    "end": {
+      "dialogCancelText": "Cancel",
+      "dialogConfirmText": "Confirm",
+      "dialogContent": "This action will immediately end the meeting and remove all participants. Are you sure you want to end this meetup? This cannot be undone.",
+      "dialogTitle": "End meetup?"
+    },
+    "meeting": {
+      "end-label": "End Meeting",
+      "end-tooltip": "End the meeting for all participants"
+    }
+  },
   "meetups": {
     "create-edit": {
       "agenda": {
@@ -960,6 +1016,12 @@
         "title": "Agenda"
       },
       "cancel-rsvp-button": "Cancel RSVP",
+      "canceled-header-banner": {
+        "rsvp": {
+          "title": "This meetup is canceled"
+        }
+      },
+      "canceled-thumbnail-banner": "The meetup is canceled",
       "duration": "{duration, plural, one {# minute} other {# minutes}}",
       "ended-header-banner": {
         "non-rsvp": {
@@ -975,14 +1037,19 @@
       },
       "ended-thumbnail-banner": "The meetup has ended",
       "hosted-by": "Hosted by <0>{0}</0>",
-      "join-button": "Join Meetup",
+      "join-button": "Join",
       "rsvp-button": "RSVP",
       "rsvp-status": {
-        "attending": "You are going!",
+        "attending": "Going",
         "host": "Host"
       },
       "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}",
-      "start-button": "Start Meetup"
+      "rsvpSuccess": {
+        "addToCalendar": "Add to calendar",
+        "invite": "Invite more friends",
+        "title": "You are attending <0>{0}</0>"
+      },
+      "start-button": "Start"
     },
     "edit": {
       "breadcrumb": {
@@ -1186,6 +1253,12 @@
   },
   "rsvp-dialog": {
     "title": "You are attending <0>{0}</0>!"
+  },
+  "rsvp": {
+    "errors": {
+      "create": "Error sending RSVP. Please try again later!",
+      "delete": "Error canceling RSVP. Please try again later!"
+    }
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",

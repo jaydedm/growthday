@@ -3,7 +3,7 @@
 import { useOnMeetupUpdate } from '@/app/[lang]/(shell)/meetups/api/update';
 
 export type MeetupUpdaterProps = {
-  slug: string;
+  slug?: string;
 };
 
 export function MeetupUpdater({ slug }: MeetupUpdaterProps) {

@@ -26,7 +26,7 @@ export function useCreateMeetup() {
         'owner' | 'liveState' | 'slugId'
       >
     ) => {
-      const slugId = createSlug(input.title);
+      const slugId = createSlug(input.title, true);
       if (!slugId) {
         throw new Error('Title slug is empty');
       }

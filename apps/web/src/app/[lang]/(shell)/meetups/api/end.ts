@@ -3,6 +3,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
+import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
 
 /**
  * Hook for ending a meetup
@@ -10,6 +11,7 @@ import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
 export function useEndMeetup() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
+  const updateMeetup = useUpdateMeetupInStore();
 
   return useMutation({
     /**
@@ -28,22 +30,9 @@ export function useEndMeetup() {
       return response.data;
     },
     onSuccess: async (_, variables) => {
-      const queryKey = getMeetupQueryKey(variables.slugId);
-      // Cancel any outgoing refetches
-      await queryClient.cancelQueries({
-        queryKey
+      updateMeetup(variables.slugId, (old) => {
+        old.liveState = MeetupLiveState.ENDED;
       });
-
-      // Update the meetup's liveState to 'ended' in the cache
-      queryClient.setQueryData<MeetupSelectedSet | undefined>(
-        queryKey,
-        (oldData) =>
-          produce(oldData, (draft) => {
-            if (draft) {
-              draft.liveState = MeetupLiveState.ENDED;
-            }
-          })
-      );
     }
   });
 }

@@ -4,10 +4,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { produce } from 'immer';
 import { useEffect } from 'react';
 import { getMeetupQueryKey, MeetupSelectedSet } from './get/query-options';
+import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
 
 export function useUpdateMeetup() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const updateMeetup = useUpdateMeetupInStore();
 
   return useMutation({
     mutationFn: async (input: Schema['Meetup']['updateType']) => {
@@ -20,48 +22,18 @@ export function useUpdateMeetup() {
     },
     // Optimistic update configuration
     onMutate: async (input) => {
-      // Create a query key once and reuse it
-      const queryKey = getMeetupQueryKey(input.slugId);
-
-      // Cancel any outgoing refetches for the `meetup` query
-      await queryClient.cancelQueries({ queryKey });
-
-      // Snapshot the previous value so we can rollback if the mutation fails
-      const previousData =
-        queryClient.getQueryData<MeetupSelectedSet>(queryKey);
-
-      // Optimistically update the cache with the new data
-      queryClient.setQueryData<MeetupSelectedSet | undefined>(
-        queryKey,
-        (oldData) => {
-          if (!oldData) return oldData;
-
-          return produce(oldData, (draft) => {
-            draft.title = input.title ?? draft.title;
-            draft.agenda = input.agenda ?? draft.agenda;
-            draft.duration = input.duration ?? draft.duration;
-          });
-        }
-      );
-
+      const result = await updateMeetup(input.slugId, (old) => {
+        old.title = input.title ?? old.title;
+        old.agenda = input.agenda ?? old.agenda;
+        old.duration = input.duration ?? old.duration;
+        old.liveState = input.liveState ?? old.liveState;
+      });
       // Return the snapshot of the previous value for potential rollback
-      return { previousData };
+      return { onError: result.onError };
     },
     // On failure, rollback to the previous state
-    onError: (_, input, context) => {
-      if (!context) {
-        return;
-      }
-
-      const { previousData } = context;
-      const queryKey = getMeetupQueryKey(input.slugId);
-      // Rollback to the previous data if the mutation fails
-      queryClient.setQueryData(queryKey, previousData);
-    },
-    // After mutation is settled (either success or error), refetch the query
-    onSettled: (_, __, input) => {
-      const queryKey = getMeetupQueryKey(input.slugId);
-      queryClient.invalidateQueries({ queryKey });
+    onError: (_, __, context) => {
+      context?.onError;
     }
   });
 }
@@ -70,9 +42,10 @@ export function useUpdateMeetup() {
  * Hook to subscribe to updates for a specific meetup
  * @param slugId - The unique identifier for the meetup
  */
-export function useOnMeetupUpdate(slugId: string) {
+export function useOnMeetupUpdate(slugId?: string) {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
+  const updateMeetup = useUpdateMeetupInStore();
 
   // Create a subscription to listen for changes to the assets
   // Needs a separate subscription since the meetup update mutation does not contain asset
@@ -80,28 +53,19 @@ export function useOnMeetupUpdate(slugId: string) {
   useEffect(() => {
     const subscription = graphqlClient.models.Meetup.onUpdate({
       selectionSet: ['liveState', 'slugId', 'roomUrl'],
-      filter: {
-        slugId: {
-          eq: slugId
-        }
-      }
+      filter: slugId
+        ? {
+            slugId: {
+              eq: slugId
+            }
+          }
+        : undefined
     }).subscribe({
       next: async (data) => {
-        const queryKey = getMeetupQueryKey(slugId);
-        await queryClient.cancelQueries({ queryKey });
-        // Update the query cache with the new data
-        queryClient.setQueryData<MeetupSelectedSet | undefined>(
-          queryKey,
-          (old) => {
-            if (!old) {
-              return old;
-            }
-            // Use Immer to create a new immutable state
-            return produce(old, (draft) => {
-              draft.liveState = data.liveState;
-            });
-          }
-        );
+        await updateMeetup(data.slugId, (old) => {
+          old.liveState = data?.liveState ?? old.liveState;
+          old.roomUrl = data?.liveState ?? old.roomUrl;
+        });
       }
     });
 
@@ -109,5 +73,5 @@ export function useOnMeetupUpdate(slugId: string) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [graphqlClient.models.Meetup, queryClient, slugId]);
+  }, [graphqlClient.models.Meetup, slugId, updateMeetup]);
 }

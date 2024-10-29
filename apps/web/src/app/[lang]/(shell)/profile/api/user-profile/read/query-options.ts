@@ -15,7 +15,7 @@ export const userProfileSelectionSet = [
 ] as const;
 
 export type UserProfileSelectionSetResponse = SelectionSet<
-  UserProfile,
+  Schema['UserProfile']['type'],
   typeof userProfileSelectionSet
 >;
 
