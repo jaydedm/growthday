@@ -88,13 +88,6 @@
       "previous-week": "Semana anterior"
     }
   },
-  "checklist-full-calendar": {
-    "modal": {
-      "cancel": "Cancelar",
-      "confirm": "Hecho",
-      "heading": "Selecciona una fecha"
-    }
-  },
   "checklist-item": {
     "celebration-dialog-description": "¡Has hecho un gran progreso hoy!",
     "celebration-dialog-image-alt": "celebración",
@@ -103,12 +96,6 @@
     "completed": "Elemento de la lista de verificación completado",
     "daily": "Diariamente",
     "delete": "Borrar",
-    "errors": {
-      "create": "Error al crear el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
-      "delete": "Error al eliminar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
-      "list": "Error al publicar los elementos de la lista de verificación. ¡Vuelve a intentarlo más tarde!",
-      "update": "Error al actualizar el elemento de la lista de verificación. ¡Vuelve a intentarlo más tarde!"
-    },
     "placeholder": "Elemento de la lista de verificación",
     "recurrence": {
       "daily": "Repite todos los días"
@@ -126,8 +113,6 @@
       "create": "Error al crear la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar la lista de verificación. ¡Vuelve a intentarlo más tarde!",
       "generic": "¡Uy! Algo salió mal.",
-      "get": "Error al obtener la lista de verificación. ¡Vuelve a intentarlo más tarde!",
-      "list": "Error al enumerar las listas de verificación. ¡Vuelve a intentarlo más tarde!",
       "tryAgain": "Inténtalo de nuevo",
       "update": "Error al actualizar la lista de verificación. ¡Vuelve a intentarlo más tarde!"
     },
@@ -170,13 +155,13 @@
     "save": "Guardar",
     "search": "Búsqueda",
     "share": "Compartir",
-    "shareOn": "Compartir en:"
+    "shareOn": "Compartir en:",
+    "timeAgo": "hace {0}"
   },
   "community": {
     "chat": {
       "link": "Saber mas",
       "lockedCHCP": "Este es un espacio privado solo para miembros del CHPC",
-      "lockedCHPC": "Este es un espacio privado sólo para miembros del CHPC",
       "lockedUltra": "Este es un espacio privado solo para miembros ULTRA",
       "tabs": {
         "CHPC": "CHPC",
@@ -196,12 +181,7 @@
       "video-progress": "Progreso del vídeo"
     }
   },
-  "courses": {
-    "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
-    "emptyStateTitle": "No se ha encontrado ningún curso"
-  },
   "dashboard": {
-    "checklistCommentsTitle": "Comentarios de Lista de verificación",
     "checklistTitle": "Lista de verificación de hoy",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
     "continueWatchingTab": "Seguir viendo",
@@ -264,7 +244,6 @@
       "tooltipLabel": "Enlace"
     },
     "menuButtonHorizontalRule": {
-      "addImage": "Añadir imagen",
       "tooltipLabel": "Línea horizontal"
     },
     "menuButtonItalic": {
@@ -291,12 +270,6 @@
   "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentar",
-    "created-at-days-ago": "{0, plural, one {hace 1 día} other {hace # días}}",
-    "created-at-hours-ago": "{0, plural, one {hace 1 hora} other {hace # horas}}",
-    "created-at-minutes-ago": "{0, plural, one {hace 1 minuto} other {hace # minutos}}",
-    "created-at-months-ago": "{0, plural, one {hace 1 mes} other {hace # meses}}",
-    "created-at-seconds-ago": "{0, plural, one {hace 1 segundo} other {hace # segundos}}",
-    "created-at-years-ago": "{0, plural, one {hace 1 año} other {hace # años}}",
     "delete": "Borrar",
     "edit": "Editar",
     "editor-placeholder": "Añade un comentario público.",
@@ -310,7 +283,6 @@
     "something-went-wrong": "¡Algo salió mal! Por favor, inténtelo de nuevo."
   },
   "events": {
-    "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
     "emptyStateTitle": "No se encontró ningún evento",
     "emptyStateTitleAlt": "No se ha encontrado ningún evento"
   },
@@ -667,6 +639,16 @@
     "continueLearningTitle": "Continúe aprendiendo",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
+    "event": {
+      "rsvp": {
+        "attending": "¿Vas a ir?",
+        "cancel": "Cancelar RSVP",
+        "errors": {
+          "create": "Error al enviar RSVP. ¡Vuelve a intentarlo más tarde!",
+          "delete": "Error al cancelar la confirmación de asistencia. ¡Vuelve a intentarlo más tarde!"
+        }
+      }
+    },
     "events": "Eventos",
     "eventsTitle": "Próximo evento",
     "join-event": "Unirse al evento",
@@ -677,7 +659,6 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
     "resourcesTitle": "Recursos",
-    "showMoreComments": "Mostrar más comentarios",
     "tabChat": "Charla",
     "tabComments": "Comentarios",
     "tabNotes": "Notas",
@@ -685,17 +666,7 @@
     "title": "Aprenda",
     "topPicks": "Las mejores opciones para ti",
     "trending": "Tendencias",
-    "viewAll": "Ver todos",
-    "event": {
-      "rsvp": {
-        "attending": "¿Vas a ir?",
-        "cancel": "Cancelar RSVP",
-        "errors": {
-          "create": "Error al enviar RSVP. ¡Vuelve a intentarlo más tarde!",
-          "delete": "Error al cancelar la confirmación de asistencia. ¡Vuelve a intentarlo más tarde!"
-        }
-      }
-    }
+    "viewAll": "Ver todos"
   },
   "left-nav": {
     "aria": {
@@ -855,11 +826,6 @@
   },
   "lifescore": {
     "recommedations": "Recomendado para ti"
-  },
-  "live-events": {
-    "rsvp-modal": {
-      "title": "¡Estás asistiendo a {0}!"
-    }
   },
   "meetups": {
     "create-edit": {
@@ -1041,15 +1007,12 @@
     "all": "Todas las notas",
     "challenge": "Desafío",
     "course": "Curso",
-    "course-chapter": "Capítulo del curso",
-    "course-lesson": "Lección del curso",
     "courses": "Cursos",
     "createPlaceholder": "Escribe tus notas personales...",
     "daily-fire": "Fuego diario",
     "event": "Evento",
     "events": "Eventos",
     "featured": "Vídeos destacados",
-    "featured-video": "Vídeo destacado",
     "lesson": "Lección",
     "loading": "Cargando más notas...",
     "meta": {
@@ -1059,10 +1022,7 @@
     "no-notes": "En este momento no tienes notas.",
     "no-results": "No hay resultados de búsqueda para <0>\"{query}\"</0>",
     "pinned": "Inmovilizado",
-    "replay": "Reproducción",
     "search-label": "Notas de búsqueda",
-    "show-less": "Mostrar menos",
-    "show-more": "Mostrar más",
     "submit": "Enviar",
     "title": "Notas"
   },
@@ -1217,7 +1177,6 @@
     }
   },
   "replays": {
-    "emptyStateSubtitle": "Explore nuestros temas y cursos populares a continuación",
     "emptyStateTitle": "No se han encontrado repeticiones"
   },
   "restrict": {
@@ -1227,12 +1186,6 @@
   },
   "rsvp-dialog": {
     "title": "¡Estás asistiendo a <0>{0}</0>!"
-  },
-  "rsvp": {
-    "errors": {
-      "create": "Error al enviar RSVP. ¡Vuelve a intentarlo más tarde!",
-      "delete": "Error al cancelar la confirmación de asistencia. ¡Vuelve a intentarlo más tarde!"
-    }
   },
   "search": {
     "inputPlaceholder": "Buscar temas para profesores",
@@ -1244,24 +1197,19 @@
   "settings": {
     "gift-title": "Regala un regalo",
     "membership-and-billing": {
-      "availableOffersTitle": "Ofertas disponibles",
       "cardAdd": "Añadir nueva tarjeta",
       "cardEnding": "{cardType} que termina en <0>{cardLastFour}</0>",
       "cardExpires": "Caduca <0>{cardExpiry}</0>",
       "cardUpdate": "Actualización",
       "creditCardInfoTitle": "Información de tarjeta de crédito",
       "description": "Si tiene preguntas sobre el servicio de atención al cliente, envíenos un correo electrónico en cualquier momento a <0>support@growthday.com</0>",
-      "nextPaymentDue": "Próximo pago pendiente",
-      "paymentFrequency": "{frequency} Pago",
       "purchaseHistory": {
         "emptyState": "¡Aún no hay transacciones!"
       },
       "purchaseHistoryAmount": "Monto",
       "purchaseHistoryDescription": "Descripción",
       "purchaseHistoryInvoices": "Facturas",
-      "purchaseHistoryPaymentMethod": "Método de pago",
       "purchaseHistoryTitle": "Historial de compras",
-      "subscription": "Suscripción",
       "title": "Membresía y facturación"
     },
     "menu": {
@@ -1487,6 +1435,5 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
+  }
 }

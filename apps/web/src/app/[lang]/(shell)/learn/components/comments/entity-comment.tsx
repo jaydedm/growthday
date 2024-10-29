@@ -3,6 +3,7 @@
 import { CdnImage, CommentType } from '@/__generated__/API';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { ReadMore } from '@/components/read-more';
+import { TimeAgo } from '@/components/time-ago';
 import { RenderHTML } from '@/libs/editor/html';
 import { authStore } from '@/stores/auth-store';
 import { Plural, Trans } from '@lingui/macro';
@@ -20,7 +21,6 @@ import { useDeleteCommentMutation } from '../../api/comments/delete';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentAddReply } from './entity-comment-add-reply';
 import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
-import { EntityCommentCreatedAtTime } from './entity-comment-created-at-time';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
 import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
@@ -140,13 +140,15 @@ export function EntityComment({
               >
                 {comment.author?.displayName}
               </Typography>
-              <Box my={2}>
-                <CdnImageUploadList
-                  partitionId={`comments-${dayjs.tz().format('YYYY-MM')}`}
-                  value={compact(comment.images as CdnImage[])}
-                  preserveRatio
-                />
-              </Box>
+              {!!comment.images?.length && (
+                <Box my={2}>
+                  <CdnImageUploadList
+                    partitionId={`comments-${dayjs.tz().format('YYYY-MM')}`}
+                    value={compact(comment.images as CdnImage[])}
+                    preserveRatio
+                  />
+                </Box>
+              )}
               <ReadMore lines={4}>
                 <RenderHTML>{comment.content}</RenderHTML>
               </ReadMore>
@@ -268,9 +270,9 @@ export function EntityComment({
               )}
               &middot;
               <Box sx={{ paddingLeft: '4px' }}>
-                <EntityCommentCreatedAtTime
-                  commentCreatedAt={comment.createdAt}
-                />
+                <Typography variant="body1" sx={{ fontSize: '0.75rem' }}>
+                  <TimeAgo time={comment.createdAt} />
+                </Typography>
               </Box>
             </Box>
           </>

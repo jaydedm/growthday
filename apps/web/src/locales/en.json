@@ -88,13 +88,6 @@
       "previous-week": "Previous week"
     }
   },
-  "checklist-full-calendar": {
-    "modal": {
-      "cancel": "Cancel",
-      "confirm": "Done",
-      "heading": "Select a date"
-    }
-  },
   "checklist-item": {
     "celebration-dialog-description": "You made great progress today!",
     "celebration-dialog-image-alt": "celebration",
@@ -103,12 +96,6 @@
     "completed": "Checklist item completed",
     "daily": "Daily",
     "delete": "Delete",
-    "errors": {
-      "create": "Error creating Checklist Item. Please try again later!",
-      "delete": "Error deleting Checklist Item. Please try again later!",
-      "list": "Error listing Checklist Items. Please try again later!",
-      "update": "Error updating Checklist Item. Please try again later!"
-    },
     "placeholder": "Checklist item",
     "recurrence": {
       "daily": "Repeat Daily"
@@ -126,8 +113,6 @@
       "create": "Error creating Checklist. Please try again later!",
       "delete": "Error deleting Checklist. Please try again later!",
       "generic": "Oops! Something went wrong.",
-      "get": "Error fetching Checklist. Please try again later!",
-      "list": "Error listing Checklists. Please try again later!",
       "tryAgain": "Try Again",
       "update": "Error updating Checklist. Please try again later!"
     },
@@ -170,13 +155,13 @@
     "save": "Save",
     "search": "Search",
     "share": "Share",
-    "shareOn": "Share On:"
+    "shareOn": "Share On:",
+    "timeAgo": "{0} ago"
   },
   "community": {
     "chat": {
       "link": "Learn more",
       "lockedCHCP": "This is a private space for CHPC members only",
-      "lockedCHPC": "This is a private space for CHPC members only",
       "lockedUltra": "This is a private space for ULTRA members only",
       "tabs": {
         "CHPC": "CHPC",
@@ -196,12 +181,7 @@
       "video-progress": "Video progress"
     }
   },
-  "courses": {
-    "emptyStateSubtitle": "Browse from our popular topics and courses below",
-    "emptyStateTitle": "No courses found"
-  },
   "dashboard": {
-    "checklistCommentsTitle": "Today's Checklist Comments",
     "checklistTitle": "Today's Checklist",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "continueWatchingTab": "Continue Watching",
@@ -211,7 +191,7 @@
     "lifescoreTitle": "Evening Reflection",
     "likeCount": "{LIKES_COUNT, plural, one {# Like} other {# Likes}}",
     "recommendedTab": "Recommended for you",
-    "show-more-comments": "Show more comments",
+    "show-more-comments": "Show More Comments",
     "streak-celebration-continue": "Continue",
     "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Growth Coins}}",
     "streak-celebration-subtitle": "Keep building the momentum",
@@ -264,7 +244,6 @@
       "tooltipLabel": "Link"
     },
     "menuButtonHorizontalRule": {
-      "addImage": "Add Image",
       "tooltipLabel": "Horizontal line"
     },
     "menuButtonItalic": {
@@ -291,12 +270,6 @@
   "entity-comment": {
     "cancel": "Cancel",
     "comment": "Comment",
-    "created-at-days-ago": "{0, plural, one {1 day ago} other {# days ago}}",
-    "created-at-hours-ago": "{0, plural, one {1 hour ago} other {# hours ago}}",
-    "created-at-minutes-ago": "{0, plural, one {1 minute ago} other {# minutes ago}}",
-    "created-at-months-ago": "{0, plural, one {1 month ago} other {# months ago}}",
-    "created-at-seconds-ago": "{0, plural, one {1 second ago} other {# seconds ago}}",
-    "created-at-years-ago": "{0, plural, one {1 year ago} other {# years ago}}",
     "delete": "Delete",
     "edit": "Edit",
     "editor-placeholder": "Add a public comment.",
@@ -310,7 +283,6 @@
     "something-went-wrong": "Something went wrong! Please try again."
   },
   "events": {
-    "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No event found",
     "emptyStateTitleAlt": "No events found"
   },
@@ -687,7 +659,6 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% completed",
     "resourcesTitle": "Resources",
-    "showMoreComments": "Show More Comments",
     "tabChat": "Chat",
     "tabComments": "Comments",
     "tabNotes": "Notes",
@@ -1036,15 +1007,12 @@
     "all": "All Notes",
     "challenge": "Challenge",
     "course": "Course",
-    "course-chapter": "Course Chapter",
-    "course-lesson": "Course Lesson",
     "courses": "Courses",
     "createPlaceholder": "Write your personal notes...",
     "daily-fire": "Daily Fire",
     "event": "Event",
     "events": "Events",
     "featured": "Featured Videos",
-    "featured-video": "Featured Video",
     "lesson": "Lesson",
     "loading": "Loading more notes...",
     "meta": {
@@ -1054,10 +1022,7 @@
     "no-notes": "You currently have no notes.",
     "no-results": "No search results for <0>\"{query}\"</0>",
     "pinned": "Pinned",
-    "replay": "Replay",
     "search-label": "Search Notes",
-    "show-less": "Show Less",
-    "show-more": "Show More",
     "submit": "Submit",
     "title": "Notes"
   },
@@ -1212,7 +1177,6 @@
     }
   },
   "replays": {
-    "emptyStateSubtitle": "Browse from our popular topics and courses below",
     "emptyStateTitle": "No replays found"
   },
   "restrict": {
@@ -1222,12 +1186,6 @@
   },
   "rsvp-dialog": {
     "title": "You are attending <0>{0}</0>!"
-  },
-  "rsvp": {
-    "errors": {
-      "create": "Error sending RSVP. Please try again later!",
-      "delete": "Error canceling RSVP. Please try again later!"
-    }
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",
@@ -1239,24 +1197,19 @@
   "settings": {
     "gift-title": "Give a gift",
     "membership-and-billing": {
-      "availableOffersTitle": "Available Offers",
       "cardAdd": "Add new card",
       "cardEnding": "{cardType} ending in <0>{cardLastFour}</0>",
       "cardExpires": "Expires <0>{cardExpiry}</0>",
       "cardUpdate": "Update",
       "creditCardInfoTitle": "Credit Card Info",
       "description": "For customer support questions, email us anytime at <0>support@growthday.com</0>",
-      "nextPaymentDue": "Next Payment Due",
-      "paymentFrequency": "{frequency} Payment",
       "purchaseHistory": {
         "emptyState": "No transactions yet!"
       },
       "purchaseHistoryAmount": "Amount",
       "purchaseHistoryDescription": "Description",
       "purchaseHistoryInvoices": "Invoices",
-      "purchaseHistoryPaymentMethod": "Payment Method",
       "purchaseHistoryTitle": "Purchase History",
-      "subscription": "Subscription",
       "title": "Membership and Billing"
     },
     "menu": {
@@ -1482,6 +1435,5 @@
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} ago} other {# {2} ago}}"
+  }
 }

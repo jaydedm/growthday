@@ -75,7 +75,7 @@ export function RestrictChallengeTask({
         >
           <ChallengeUnlocksIn
             color={'inherit'}
-            secondsToStart={challengeRestriction.timeToUnlock.asSeconds()}
+            startTime={challengeRestriction.startTime.toISOString()}
           />
         </Button>
       );

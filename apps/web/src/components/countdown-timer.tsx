@@ -1,59 +1,54 @@
-import React, { useState, useEffect, useRef } from 'react';
 import dayjs from 'dayjs';
-import { formatDuration } from '@/utils/format-duration';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  formatDuration,
+  calculateNextUpdate,
+  DurationFormat
+} from '@/utils/format-duration';
 import { useCurrentLocale } from '@/i18n';
-import { Duration } from 'dayjs/plugin/duration';
-import useStableCallback from '@/hooks/use-stable-callback';
 
-type CountdownTimerProps = {
-  timeLeft: Duration;
+export type CountdownTimerProps = {
+  time: dayjs.ConfigType;
+  format?: DurationFormat;
 };
 
-export const CountdownTimer = ({ timeLeft }: CountdownTimerProps) => {
-  const [remainingTime, setRemainingTime] = useState(timeLeft);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+export function CountdownTimer({
+  time,
+  format = 'HH:mm:ss'
+}: CountdownTimerProps) {
+  const timerRef = useRef<NodeJS.Timeout>();
   const locale = useCurrentLocale();
 
-  const updateTimer = useStableCallback(() => {
-    {
-      if (remainingTime.asSeconds() <= 0) {
-        setRemainingTime(dayjs.duration(0));
-        return;
-      }
+  const getRemainingSeconds = useCallback(() => {
+    const now = dayjs();
+    const endTime = dayjs(time);
+    return Math.max(0, endTime.diff(now, 'second'));
+  }, [time]);
 
-      let nextUpdate: Duration;
-
-      const now = dayjs.tz();
-
-      if (remainingTime.asDays() >= 1) {
-        nextUpdate = dayjs.duration(now.endOf('day').diff(now));
-      } else {
-        nextUpdate = dayjs.duration(1, 'second');
-      }
-
-      timerRef.current = setTimeout(() => {
-        // When next update time has passed
-        const newRemainingTime = remainingTime.subtract(nextUpdate);
-        setRemainingTime(
-          newRemainingTime.asMilliseconds() > 0
-            ? newRemainingTime
-            : dayjs.duration(0)
-        );
-        updateTimer();
-      }, nextUpdate.asMilliseconds());
-    }
-  });
+  const [remainingSeconds, setRemainingSeconds] = useState(getRemainingSeconds);
 
   useEffect(() => {
-    setRemainingTime(timeLeft);
-    updateTimer();
+    setRemainingSeconds(getRemainingSeconds());
+  }, [getRemainingSeconds, time]);
+
+  useEffect(() => {
+    if (remainingSeconds <= 0) {
+      return;
+    }
+
+    const updateInterval = calculateNextUpdate(remainingSeconds);
+
+    timerRef.current = setTimeout(() => {
+      const newRemaining = getRemainingSeconds();
+      setRemainingSeconds(newRemaining);
+    }, updateInterval);
 
     return () => {
       if (timerRef.current) {
         clearTimeout(timerRef.current);
       }
     };
-  }, [timeLeft, updateTimer]);
+  }, [getRemainingSeconds, remainingSeconds]);
 
-  return <>{formatDuration(remainingTime.asSeconds(), locale)}</>;
-};
+  return <>{formatDuration(remainingSeconds, locale, format)}</>;
+}

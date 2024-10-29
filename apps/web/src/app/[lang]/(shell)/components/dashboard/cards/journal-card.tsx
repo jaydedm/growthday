@@ -23,7 +23,11 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
       parentType={CommentParentType.JOURNAL}
       commentsTitle={<CardHeader title={title} />}
     >
-      <CardHeader title={title} action={<JournalPrivacy />} />
+      <CardHeader
+        sx={{ paddingBottom: 0 }}
+        title={title}
+        action={<JournalPrivacy />}
+      />
       <CardContent>
         <JournalInlineEditor
           parentId={parentId}

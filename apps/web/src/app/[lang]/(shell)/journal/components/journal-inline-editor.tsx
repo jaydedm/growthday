@@ -69,8 +69,6 @@ export function JournalInlineEditor({
               <Image
                 alt="cover image"
                 src={customPromptImage.url}
-                width={customPromptImage.width ?? undefined}
-                height={customPromptImage.height ?? undefined}
                 fill
                 style={{ objectFit: 'cover', zIndex: 0 }}
               />

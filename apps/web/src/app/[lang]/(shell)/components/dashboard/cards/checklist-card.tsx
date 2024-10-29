@@ -2,7 +2,6 @@
 
 import { CardContent } from '@mui/material';
 import { useCallback } from 'react';
-import Box from '@mui/material/Box';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
@@ -47,16 +46,11 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   }, [card, createComment, parentId]);
 
   const title = (
-    <CardHeader
-      sx={{ paddingBottom: 0 }}
-      title={
-        <Typography variant="h6" fontWeight={600}>
-          <Trans id="dashboard.checklistCommentsTitle">
-            Today&apos;s Checklist Comments
-          </Trans>
-        </Typography>
-      }
-    />
+    <Typography variant="h6" fontWeight={600}>
+      <Trans id="dashboard.checklistTitle">
+        Today&apos;s Checklist Comments
+      </Trans>
+    </Typography>
   );
 
   return (
@@ -65,30 +59,14 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
       parentType={CommentParentType.CHECKLIST}
       commentsTitle={<CardHeader title={title} />}
     >
-      <CardHeader title={title} />
-      <CardContent>
-        <Box
-          sx={{
-            width: '100%',
-            px: '1rem',
-            pt: 1,
-            display: 'flex',
-            flexDirection: 'column'
-          }}
-        >
-          <Box
-            position="relative"
-            width="100%"
-            minHeight={user ? '180px' : '140px'}
-          >
-            <ChecklistList
-              onComplete={onComplete}
-              onShare={onShareClicked}
-              todayDate={card.date}
-              // showShareButton // disabled until after initial 3.0 launch
-            />
-          </Box>
-        </Box>
+      <CardHeader sx={{ paddingBottom: 0 }} title={title} />
+      <CardContent sx={{ '&:last-child': { paddingBottom: 0 } }}>
+        <ChecklistList
+          onComplete={onComplete}
+          onShare={onShareClicked}
+          todayDate={card.date}
+          // showShareButton // disabled until after initial 3.0 launch
+        />
       </CardContent>
     </DashboardCardWrapper>
   );

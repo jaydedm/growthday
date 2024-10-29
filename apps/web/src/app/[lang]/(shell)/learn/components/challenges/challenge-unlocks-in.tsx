@@ -6,20 +6,15 @@ import { useMemo } from 'react';
 import dayjs from 'dayjs';
 
 export type ChallengeUnlocksInProps = TypographyProps & {
-  secondsToStart: number;
+  startTime: dayjs.ConfigType;
 };
 
 export function ChallengeUnlocksIn({
-  secondsToStart,
+  startTime,
   variant = 'body2',
   color = 'secondary.light',
   ...typographyProps
 }: ChallengeUnlocksInProps) {
-  const durationLeft = useMemo(
-    () => dayjs.duration({ seconds: secondsToStart }),
-    [secondsToStart]
-  );
-
   return (
     // Display the time remaining until the challenge unlocks
     <Typography
@@ -30,7 +25,7 @@ export function ChallengeUnlocksIn({
     >
       <LockOutlinedIcon sx={{ fontSize: 15, verticalAlign: 'text-top' }} />{' '}
       <Trans id="challenge.locked">
-        Unlocks in <CountdownTimer timeLeft={durationLeft} />
+        Unlocks in <CountdownTimer time={startTime} />
       </Trans>
     </Typography>
   );

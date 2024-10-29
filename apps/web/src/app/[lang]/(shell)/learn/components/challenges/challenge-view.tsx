@@ -46,7 +46,7 @@ export function ChallengeView({
     totalTasksCount,
     completedTasksCount,
     isInFuture,
-    secondsToStart,
+    startTime,
     isComplete,
     completionTime
   } = challengeUtils(entity, progress);
@@ -86,7 +86,7 @@ export function ChallengeView({
           isInFuture && (
             // This block renders when the challenge will start in the future
             <ChallengeUnlocksIn
-              secondsToStart={secondsToStart}
+              startTime={startTime.toISOString()}
               color="inherit"
             />
           )

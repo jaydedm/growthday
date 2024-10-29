@@ -35,9 +35,9 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
     totalTasksCount,
     totalDaysCount,
     isInFuture,
-    secondsToStart,
     isComplete,
-    completionTime
+    completionTime,
+    startTime
   } = challengeUtils(entity, progress);
 
   return (
@@ -83,7 +83,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
             {isInFuture && (
               // This block renders when the challenge will start in the future
               <ChallengeUnlocksIn
-                secondsToStart={secondsToStart}
+                startTime={startTime.toISOString()}
                 variant="caption"
                 justifyContent="center"
               />

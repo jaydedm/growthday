@@ -2,7 +2,7 @@ import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { calculateChallengeStartTime } from '@/app/[lang]/(shell)/learn/utils/challenge-utils';
 import { ChallengeProgress } from '@/api/challenges/types';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Duration } from 'dayjs/plugin/duration';
 import { ChallengeDayProgress } from '@/__generated__/API';
@@ -19,6 +19,7 @@ type RestrictionState =
         | ChallengeRestrictionType.NOT_STARTED
         | ChallengeRestrictionType.LOCKED_DAY;
       timeToUnlock: Duration;
+      startTime: Dayjs;
     }
   | {
       type: ChallengeRestrictionType.NONE | ChallengeRestrictionType.NOT_JOINED;
@@ -48,7 +49,8 @@ export function useRestrictionState(
           type: ChallengeRestrictionType.NOT_STARTED,
           timeToUnlock: dayjs.duration(
             startTime.add(dayIndex, 'days').diff(currentTime)
-          )
+          ),
+          startTime
         };
       }
 
@@ -67,7 +69,8 @@ export function useRestrictionState(
       if (dayStartTime.isAfter(currentTime)) {
         return {
           type: ChallengeRestrictionType.LOCKED_DAY,
-          timeToUnlock: dayjs.duration(dayStartTime.diff(currentTime))
+          timeToUnlock: dayjs.duration(dayStartTime.diff(currentTime)),
+          startTime: dayStartTime
         };
       }
 

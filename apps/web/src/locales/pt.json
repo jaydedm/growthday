@@ -88,13 +88,6 @@
       "previous-week": "Semana anterior"
     }
   },
-  "checklist-full-calendar": {
-    "modal": {
-      "cancel": "Cancelar",
-      "confirm": "Feito",
-      "heading": "Selecione uma data"
-    }
-  },
   "checklist-item": {
     "celebration-dialog-description": "Você fez um grande progresso hoje!",
     "celebration-dialog-image-alt": "comemoração",
@@ -103,12 +96,6 @@
     "completed": "Item da lista de verificação concluído",
     "daily": "Diariamente",
     "delete": "Excluir",
-    "errors": {
-      "create": "Erro ao criar o item da lista de verificação. Por favor, tente novamente mais tarde!",
-      "delete": "Erro ao excluir o item da lista de verificação. Por favor, tente novamente mais tarde!",
-      "list": "Erro ao listar itens da lista de verificação. Tente novamente mais tarde!",
-      "update": "Erro ao atualizar o item da lista de verificação. Por favor, tente novamente mais tarde!"
-    },
     "placeholder": "Item da lista de verificação",
     "recurrence": {
       "daily": "Repita diariamente"
@@ -126,8 +113,6 @@
       "create": "Erro ao criar a lista de verificação. Por favor, tente novamente mais tarde!",
       "delete": "Erro ao excluir a Lista de Verificação. Por favor, tente novamente mais tarde!",
       "generic": "Opa! Algo deu errado.",
-      "get": "Erro ao obter a lista de verificação. Por favor, tente novamente mais tarde!",
-      "list": "Erro ao listar listas de verificação. Por favor, tente novamente mais tarde!",
       "tryAgain": "Tente novamente",
       "update": "Erro ao atualizar a lista de verificação. Por favor, tente novamente mais tarde!"
     },
@@ -170,13 +155,13 @@
     "save": "Salvar",
     "search": "Pesquisar",
     "share": "Compartilhar",
-    "shareOn": "Compartilhar em:"
+    "shareOn": "Compartilhar em:",
+    "timeAgo": "{0} atrás"
   },
   "community": {
     "chat": {
       "link": "Saber mais",
       "lockedCHCP": "Este é um espaço privado apenas para membros do CHPC",
-      "lockedCHPC": "Este é um espaço privado apenas para membros do CHPC",
       "lockedUltra": "Este é um espaço privado apenas para membros ULTRA",
       "tabs": {
         "CHPC": "CHPC",
@@ -196,12 +181,7 @@
       "video-progress": "Progresso do vídeo"
     }
   },
-  "courses": {
-    "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
-    "emptyStateTitle": "Não foram encontrados cursos"
-  },
   "dashboard": {
-    "checklistCommentsTitle": "Comentários da lista de verificação",
     "checklistTitle": "Lista de verificação de hoje",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
     "continueWatchingTab": "Continue assistindo",
@@ -264,7 +244,6 @@
       "tooltipLabel": "Link"
     },
     "menuButtonHorizontalRule": {
-      "addImage": "Adicionar imagem",
       "tooltipLabel": "Linha horizontal"
     },
     "menuButtonItalic": {
@@ -291,12 +270,6 @@
   "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentário",
-    "created-at-days-ago": "{0, plural, one {1 dia atrás} other {# dias atrás}}",
-    "created-at-hours-ago": "{0, plural, one {1 hora atrás} other {# horas atrás}}",
-    "created-at-minutes-ago": "{0, plural, one {1 minuto atrás} other {# minutos atrás}}",
-    "created-at-months-ago": "{0, plural, one {1 mês atrás} other {# meses atrás}}",
-    "created-at-seconds-ago": "{0, plural, one {1 segundo atrás} other {# segundos atrás}}",
-    "created-at-years-ago": "{0, plural, one {1 ano atrás} other {# anos atrás}}",
     "delete": "Excluir",
     "edit": "Editar",
     "editor-placeholder": "Adicionar um comentário público.",
@@ -310,7 +283,6 @@
     "something-went-wrong": "Algo correu mal! Por favor, tente novamente."
   },
   "events": {
-    "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Nenhum evento encontrado",
     "emptyStateTitleAlt": "Nenhum evento encontrado"
   },
@@ -667,6 +639,16 @@
     "continueLearningTitle": "Continue aprendendo",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
+    "event": {
+      "rsvp": {
+        "attending": "Você está indo",
+        "cancel": "Cancelar RSVP",
+        "errors": {
+          "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
+          "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
+        }
+      }
+    },
     "events": "Eventos",
     "eventsTitle": "Próximo evento",
     "join-event": "Participe do evento",
@@ -677,7 +659,6 @@
     "popular": "Popular",
     "recentlyPlayedProgress": "{playbackPercentage}% concluído",
     "resourcesTitle": "Recursos",
-    "showMoreComments": "Mostrar mais comentários",
     "tabChat": "Bate-papo",
     "tabComments": "Comentários",
     "tabNotes": "Notas",
@@ -685,17 +666,7 @@
     "title": "Aprenda",
     "topPicks": "Melhores escolhas para você",
     "trending": "Tendências",
-    "viewAll": "Ver Todos",
-    "event": {
-      "rsvp": {
-        "attending": "Você está indo",
-        "cancel": "Cancelar RSVP",
-        "errors": {
-          "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
-          "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
-        }
-      }
-    }
+    "viewAll": "Ver Todos"
   },
   "left-nav": {
     "aria": {
@@ -855,11 +826,6 @@
   },
   "lifescore": {
     "recommedations": "Recomendado para você"
-  },
-  "live-events": {
-    "rsvp-modal": {
-      "title": "Você está participando de {0}!"
-    }
   },
   "meetups": {
     "create-edit": {
@@ -1041,15 +1007,12 @@
     "all": "All Notes",
     "challenge": "Desafio",
     "course": "Curso",
-    "course-chapter": "Capítulo da Unidade Curricular",
-    "course-lesson": "Aula do Curso",
     "courses": "Cursos",
     "createPlaceholder": "Escreva suas notas pessoais...",
     "daily-fire": "Fogo Diário",
     "event": "Evento",
     "events": "Eventos",
     "featured": "Vídeos em destaque",
-    "featured-video": "Vídeo em destaque",
     "lesson": "Lição",
     "loading": "Carregando mais notas...",
     "meta": {
@@ -1059,10 +1022,7 @@
     "no-notes": "Neste momento não tem notas.",
     "no-results": "Nenhum resultado de pesquisa para <0>\"{query}\"</0>",
     "pinned": "Afixado",
-    "replay": "Replay",
     "search-label": "Notas de Pesquisa",
-    "show-less": "Mostrar menos",
-    "show-more": "Mostrar mais",
     "submit": "Enviar",
     "title": "Notas"
   },
@@ -1217,7 +1177,6 @@
     }
   },
   "replays": {
-    "emptyStateSubtitle": "Navegue pelos nossos tópicos e cursos populares abaixo",
     "emptyStateTitle": "Não foram encontrados repetições"
   },
   "restrict": {
@@ -1227,12 +1186,6 @@
   },
   "rsvp-dialog": {
     "title": "Você está participando de <0>{0}</0>!"
-  },
-  "rsvp": {
-    "errors": {
-      "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
-      "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
-    }
   },
   "search": {
     "inputPlaceholder": "Pesquisar Tópicos ou Professores",
@@ -1244,24 +1197,19 @@
   "settings": {
     "gift-title": "Dê um presente",
     "membership-and-billing": {
-      "availableOffersTitle": "Ofertas disponíveis",
       "cardAdd": "Adicionar novo cartão",
       "cardEnding": "{cardType} terminando em <0>{cardLastFour}</0>",
       "cardExpires": "Expira <0>{cardExpiry}</0>",
       "cardUpdate": "Atualizar",
       "creditCardInfoTitle": "Informações do cartão de crédito",
       "description": "Para perguntas de suporte ao cliente, envie um e-mail a qualquer momento em <0>support@growthday.com</0>",
-      "nextPaymentDue": "Próximo pagamento devido",
-      "paymentFrequency": "{frequency} Pagamento",
       "purchaseHistory": {
         "emptyState": "Ainda não há transações!"
       },
       "purchaseHistoryAmount": "Quantia",
       "purchaseHistoryDescription": "Descrição",
       "purchaseHistoryInvoices": "Faturas",
-      "purchaseHistoryPaymentMethod": "Método de pagamento",
       "purchaseHistoryTitle": "Histórico de compras",
-      "subscription": "Assinatura",
       "title": "Associação e cobrança"
     },
     "menu": {
@@ -1487,6 +1435,5 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
-  },
-  "wBeBxp": "{0, plural, one {1 {1} other {# {2}}"
+  }
 }

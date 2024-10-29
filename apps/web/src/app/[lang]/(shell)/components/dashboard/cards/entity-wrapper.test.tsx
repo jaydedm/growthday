@@ -18,10 +18,12 @@ import { Session } from 'next-auth';
 import { ReactNode } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import { DashboardEntityWrapper } from './entity-wrapper';
+import { useCurrentLocale } from '@/i18n/client/use-current-locale';
 
 jest.mock('@aws-amplify/storage', () => ({
   getUrl: jest.fn()
 }));
+jest.mock('@/i18n/client/use-current-locale');
 
 jest.mock('@rudderstack/analytics-js', () => ({
   RudderAnalytics: jest.fn().mockImplementation(() => ({
@@ -147,6 +149,7 @@ describe('Entity Wrapper Card', () => {
   beforeEach(() => {
     authStore.set.session(createSessionFromUser(user));
     queryClient = getQueryClient();
+    (useCurrentLocale as jest.Mock).mockReturnValue('en');
   });
 
   afterEach(() => {
