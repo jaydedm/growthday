@@ -81,8 +81,10 @@ struct AuthenticatedStack: View {
                 player.errorMessage = ""
             }
         }
+        .sensoryFeedback(.success, trigger: isFeedbackModalPresented)
         .sheet(isPresented: $isFeedbackModalPresented) {
             FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
+                .environment(growthCoinSnackbar)
         }
         .sheet(isPresented:  Binding(
             get: { publicProfileId != "" },
@@ -126,9 +128,12 @@ struct AuthenticatedStack: View {
             // User tapped on the currently active tab icon, clear the navigation paths if needed
             if tappedTab == self.selectedTab {
                 navigationPath.removeLast(navigationPath.count)
+            }else{
+                // Set the current tab to the user selected tab
+                self.selectedTab = tappedTab
+                navigationPath.removeLast(navigationPath.count)
             }
-            // Set the current tab to the user selected tab
-            self.selectedTab = tappedTab
+           
         }
     }
 
