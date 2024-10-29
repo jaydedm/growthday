@@ -21,8 +21,14 @@ struct SearchNotesView: View {
         VStack() {
             SearchBar()
                 .padding(.horizontal, 16)
+                    .onTapGesture {
+                        dismissKeyboard()
+                    }
             
             EntityTypeSelector()
+                .onTapGesture {
+                    dismissKeyboard()
+                }
             
             if isEmptyState {
                 VStack(alignment: .center) {
@@ -69,10 +75,7 @@ struct SearchNotesView: View {
         }
         .toolbar { Toolbars.basic("Notes", dismiss: dismiss) }
         .environmentObject(viewModel)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            dismissKeyboard()
-        }.onAppear{
+        .onAppear{
             guard let refetchNote = UserDefaults.standard.bool(forKey: "refetch-note") as? Bool else {
                 return
             }
@@ -147,8 +150,8 @@ struct EntityTypeSelector: View {
                         Text("All")
                             .padding(10)
                             .font(.subheadline)
-                            .background(viewModel.selectedEntityType == nil ? Color.black : Color(.systemGray6))
-                            .foregroundColor(viewModel.selectedEntityType == nil ? .white : .textPrimary)
+                            .background(viewModel.selectedEntityType == nil ? .blue : .neutral50)
+                            .foregroundColor(viewModel.selectedEntityType == nil ? Color(UIColor.systemBackground) : .primary)
                             .cornerRadius(6)
                     }
                     
@@ -160,8 +163,8 @@ struct EntityTypeSelector: View {
                             Text(entityTypeMap[entityType] ?? entityType.rawValue)
                                 .padding(10)
                                 .font(.subheadline)
-                                .background(viewModel.selectedEntityType == entityType ? Color.black : Color(.systemGray6))
-                                .foregroundColor(viewModel.selectedEntityType == entityType ? .white : .textPrimary)
+                                .background(viewModel.selectedEntityType == entityType ? .blue : .neutral50)
+                                .foregroundColor(viewModel.selectedEntityType == entityType ? Color(UIColor.systemBackground) : .primary)
                                 .cornerRadius(6)
                         }
                     }
