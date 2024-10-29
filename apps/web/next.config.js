@@ -49,8 +49,8 @@ const nextConfig = {
       },
       {
         source: '/sign-up',
-        destination: 'https://www.growthday.com',
-        permanent: true,
+        destination: 'https://www.growthday.com/',
+        permanent: false,
         missing: [
           {
             type: 'query',
