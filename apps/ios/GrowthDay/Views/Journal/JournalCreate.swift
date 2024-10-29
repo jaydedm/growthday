@@ -66,7 +66,7 @@ struct JournalCreate: View {
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
         .toolbar {
-            Toolbars.journalEditToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented, dismiss: {dismiss()})
+            Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
         }
     }
     func currentDateFormatted() -> String {

@@ -15,16 +15,29 @@ extension Toolbars {
     }
     
     static func backButton(dismiss: @escaping () -> Void) -> ToolbarItem<Void, some View> {
-        ToolbarItem(placement: .navigationBarLeading) {
-            Button(action: { dismiss() }) {
-                SwiftUI.Image(systemName: "chevron.left")
-                    .fontWeight(.light)
-                    .frame(width: 24, height: 24)
+        ToolbarItem(placement: .topBarLeading) {
+            HStack {
+                Button(action: { dismiss() }) {
+                    SwiftUI.Image(systemName: "chevron.left")
+                        .fontWeight(.light)
+                        .frame(width: 24, height: 24)
+                }
+                .foregroundColor(.textPrimary)
+                .navigationBarBackButtonHidden()
             }
-            .foregroundColor(.textPrimary)
-            .navigationBarBackButtonHidden()
         }
     }
+    
+    @ToolbarContentBuilder
+    static func journalCreateToolbar(title: String, isPrivacyModalPresented: Binding<Bool>) -> some ToolbarContent {
+                
+        self.title(content: title)
+        
+        ToolbarItem(placement: .topBarTrailing) {
+            JournalEditActions(isPrivacyModalPresented: isPrivacyModalPresented)
+        }
+    }
+    
 }
 
 struct JournalEditActions: View {

@@ -6,7 +6,7 @@ struct JournalInput: View {
     @Binding var currentQuestionIndex: Int
     var saveToLocalStorage: (() -> Void)?
     var label: String? = nil
-
+    
     init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil, label: String? = nil) {
         self.questions = questions
         self._responses = responses
@@ -14,23 +14,24 @@ struct JournalInput: View {
         self.saveToLocalStorage = saveToLocalStorage
         self.label = label
     }
-
+    
     var body: some View {
         VStack(alignment: .leading) {
-            TabView(selection: $currentQuestionIndex) {
-                ForEach(Array(questions.enumerated()), id: \.offset) { index, question in
-                    VStack(alignment: .leading) {
-                        if let label {
-                            RichTextReaderView(Binding(get: { label }, set: { _ in }))
-                                .lineLimit(10)
-                                .truncationMode(.tail)
-                        } else {
-                            Text(question)
-                                .typography(.subHeading2)
-                        }
-                      
-
-                        ZStack(alignment: .topLeading) {
+            ZStack {
+                
+                TabView(selection: $currentQuestionIndex) {
+                    ForEach(Array(questions.enumerated()), id: \.offset) { index, question in
+                        VStack(alignment: .leading) {
+                            if let label {
+                                RichTextReaderView(Binding(get: { label }, set: { _ in }))
+                                    .lineLimit(10)
+                                    .truncationMode(.tail)
+                            } else {
+                                Text(question)
+                                    .typography(.subHeading2)
+                            }
+                            
+                            ZStack(alignment: .topLeading) {
                                 RichTextEditorView(
                                     content: Binding(
                                         get: { responses[safe: index] ?? "" },
@@ -53,16 +54,31 @@ struct JournalInput: View {
                                         .allowsHitTesting(false)
                                         .opacity(0.3)
                                 }
-                            }.padding(.bottom, 32)
-
+                            }
+                            .padding(.bottom, 32)
+                        }
+                        .tag(index)
                     }
-                    .tag(index)
                 }
-            }
-            .tabViewStyle(PageTabViewStyle(indexDisplayMode: questions.count > 1 ? .always : .never))
-            .onAppear {
-                UIPageControl.appearance().currentPageIndicatorTintColor = UIColor.orange
-                UIPageControl.appearance().pageIndicatorTintColor = UIColor.lightGray
+                .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
+                .padding(.bottom, 24)
+            
+                if questions.count > 1{
+                    VStack {
+                        Spacer()
+                        // Circle indicators
+                        HStack(spacing: 8) {
+                            ForEach(0..<questions.count, id: \.self) { index in
+                                Circle()
+                                    .fill(responses[safe: index]?.isEmpty == false ? Color.orange : Color.gray)
+                                    .frame(width: 6, height: 6)
+                                    .scaleEffect(index == currentQuestionIndex ? 1.5 : 1.0)
+                                    .animation(.easeInOut, value: currentQuestionIndex)
+                            }
+                        }
+                        .padding(.bottom, 20)
+                    }
+                }
             }
         }
     }
