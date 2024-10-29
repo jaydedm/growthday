@@ -152,7 +152,7 @@ export const authStore = createStore('auth')<AuthStore>({
      * 3. Tracks the signup event using `trackSignup`.
      * 4. Checks if the next step in the signup process is `COMPLETE_AUTO_SIGN_IN`.
      * 5. If auto sign-in is complete, attempts to sign in the user with the provided input (omitting options).
-     * 6. If sign-in is successful, sets the redirect URL to '/plan'.
+     * 6. If sign-in is successful, sets the redirect URL to '/'.
      * 7. If sign-in fails, sets the redirect URL to '/sign-in'.
      * 8. Redirects the user to the determined redirect URL.
      * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
@@ -169,7 +169,7 @@ export const authStore = createStore('auth')<AuthStore>({
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {
           await set.signIn(omit(input, 'options'), true);
-          redirectUrl = '/plan';
+          redirectUrl = '/';
         } catch {
           redirectUrl = '/sign-in';
         }

@@ -1,19 +1,21 @@
 'use client';
 
-import { AssetType, EntityImageType, EntityLiveState, EntityType } from '@/__generated__/API';
+import {
+  AssetType,
+  EntityImageType,
+  EntityLiveState,
+  EntityType
+} from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Player, PlayerProps } from '@/components/player';
-import { RestrictAuthenticated } from '@/components/restrict-authenticated';
 import { useRunBeforeUnload } from '@/hooks/use-run-before-unload';
 import { playerStore } from '@/stores/player-store';
 import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
-import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { clsx } from 'clsx';
 import round from 'lodash-es/round';
-import Image from 'next/image';
 import { useCallback, useMemo } from 'react';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
@@ -97,43 +99,26 @@ function EntityPlaybackChild({
       disabled={isAudioPlayback}
       minHeight={isAudioPlayback ? 164 : undefined}
     >
-      <RestrictAuthenticated
-        fallback={
-          playerProps.poster && (
-            <Image
-              fill
-              alt={playerProps.title ?? ''}
-              src={playerProps.poster}
-              style={{
-                borderRadius: 'inherit'
-              }}
-            />
-          )
-        }
-        buttonText={
-          isAudioPlayback ? (
-            <Trans id="restrict.loginToListen">Login to listen</Trans>
-          ) : (
-            <Trans id="restrict.loginToWatch">Login to watch</Trans>
-          )
-        }
-      >
-        <Player
-          {...playerProps}
-          entityId={entityId}
-          initialProgress={progressPercentage}
-          onPlay={handlePlay}
-          onPause={handlePause}
-          streamType={isLive ? 'live' : 'on-demand'}
-        />
-      </RestrictAuthenticated>
+      <Player
+        {...playerProps}
+        entityId={entityId}
+        initialProgress={progressPercentage}
+        onPlay={handlePlay}
+        onPause={handlePause}
+        streamType={isLive ? 'live' : 'on-demand'}
+      />
     </AspectRatio>
   );
 }
 
 export type EntityPlaybackProps = Pick<
   PlayerProps,
-  'title' | 'subtitle' | 'className' | 'onTimeUpdate' | 'disableMiniPlayer' | 'viewerCount'
+  | 'title'
+  | 'subtitle'
+  | 'className'
+  | 'onTimeUpdate'
+  | 'disableMiniPlayer'
+  | 'viewerCount'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;
@@ -211,7 +196,11 @@ export function EntityPlayback({
       )}
       images={parentEntity?.images || entity.images}
       entityType={entityType}
-      entityLiveState={'liveState' in entity ? entity.liveState as EntityLiveState || undefined : undefined}
+      entityLiveState={
+        'liveState' in entity
+          ? (entity.liveState as EntityLiveState) || undefined
+          : undefined
+      }
       entityId={entity.id}
       childrenEntityIds={childrenEntityIds}
       parentEntityId={parentEntity?.id}

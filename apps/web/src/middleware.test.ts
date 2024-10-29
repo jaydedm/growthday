@@ -30,7 +30,7 @@ describe('Next Middleware', () => {
 
     mockRequest = {
       nextUrl: new URL('http://example.com'),
-      auth: null
+      auth: { user: {} }
     } as AuthRequest;
   });
 
@@ -47,7 +47,7 @@ describe('Next Middleware', () => {
 
   test('should allow authenticated user to access protected routes', async () => {
     mockRequest.nextUrl.pathname = '/settings';
-    mockRequest.auth = { user: {} };
+
     const result = await middleware(mockRequest, {});
 
     expect(result).toBe(mockNextResponse);
@@ -56,7 +56,6 @@ describe('Next Middleware', () => {
 
   test('should redirect authenticated user from auth routes', async () => {
     mockRequest.nextUrl.pathname = '/sign-in';
-    mockRequest.auth = { user: {} };
 
     await middleware(mockRequest, {});
 
@@ -68,6 +67,7 @@ describe('Next Middleware', () => {
 
   test('should allow unauthenticated user to access auth routes', async () => {
     mockRequest.nextUrl.pathname = '/sign-in';
+    mockRequest.auth = null;
 
     const result = await middleware(mockRequest, {});
 

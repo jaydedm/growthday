@@ -15,11 +15,11 @@ function checkIfSignupRequestMade(
 
 test.describe('User Signup Flow', () => {
   test('user can sign up successfully', async ({ page, userAccount }) => {
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByPlaceholder('Email Address').fill(userAccount.email);
     await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();
-    await page.waitForURL('/plan');
+    await page.waitForURL('/');
   });
 
   test('sign-up with missing email and password shows error', async ({
@@ -28,7 +28,7 @@ test.describe('User Signup Flow', () => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
 
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByTestId('sign-up-button').click();
 
     await page.waitForTimeout(1000); // wait for making sure no network request is made
@@ -42,7 +42,7 @@ test.describe('User Signup Flow', () => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
 
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByPlaceholder('Email Address').fill('invalid-email');
     await page.getByTestId('sign-up-button').click();
 
@@ -60,7 +60,7 @@ test.describe('User Signup Flow', () => {
     const requestMade = { current: false };
     checkIfSignupRequestMade(page, requestMade);
 
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByPlaceholder('Email Address').fill(userAccount.email);
     await page.getByPlaceholder('Password').fill('invalid-password');
     await page.getByTestId('sign-up-button').click();
@@ -80,7 +80,7 @@ test.describe('User Signup Flow', () => {
   }) => {
     await signUp(userAccount.email, userAccount.password);
 
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByPlaceholder('Email Address').fill(userAccount.email);
     await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();

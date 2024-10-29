@@ -48,6 +48,18 @@ const nextConfig = {
         permanent: false
       },
       {
+        source: '/sign-up',
+        destination: 'https://www.growthday.com',
+        permanent: true,
+        missing: [
+          {
+            type: 'query',
+            key: 'forced',
+            value: 'true'
+          }
+        ]
+      },
+      {
         source: '/challenges/available',
         destination: '/learn/challenges/active',
         permanent: false

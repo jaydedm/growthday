@@ -39,7 +39,6 @@ import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
 import { ChecklistNewRecurringItem } from './checklist-new-recurring-item';
 import { ChecklistCelebrationDialog } from './dialogs/checklist-celebration-dialog';
-import { RestrictAuthenticatedChecklist } from './restrict-authenticated-checklist';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -521,7 +520,7 @@ export function ChecklistList({
   useEffect(() => setIsClient(true), [isClient]);
 
   return (
-    <RestrictAuthenticatedChecklist>
+    <>
       {isClient && (
         <>
           {recurringChecklistItems}
@@ -551,6 +550,6 @@ export function ChecklistList({
         {showShareButton && <ShareButton isTextButton onClick={onShare} />}
       </Box>
       <ChecklistCelebrationDialog />
-    </RestrictAuthenticatedChecklist>
+    </>
   );
 }

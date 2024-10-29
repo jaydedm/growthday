@@ -1,23 +1,29 @@
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
 import { i18nRouter } from 'next-i18n-router';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
-const protectedRoutes = ['/settings', '/profile'];
+const publicRoutes = ['/campaign'];
 
 export default auth(async (request) => {
-  const isAuth = !!request.auth?.user;
+  const isUserLoggedIn = !!request.auth?.user;
 
-  const isAuthPage = authRoutes.includes(request.nextUrl.pathname);
-  const isProtectedPage = protectedRoutes.includes(request.nextUrl.pathname);
+  const isPublicPage = publicRoutes.includes(request.nextUrl.pathname);
 
-  if (!isAuth && isProtectedPage) {
-    return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
-  }
+  if (!isPublicPage) {
+    const isAuthPage = authRoutes.includes(request.nextUrl.pathname);
 
-  if (isAuth && isAuthPage) {
-    return NextResponse.redirect(new URL('/', request.nextUrl));
+    // If user lands on auth page, and is logged in, redirect them to dashboard
+    if (isUserLoggedIn && isAuthPage) {
+      return NextResponse.redirect(new URL('/', request.nextUrl));
+    }
+
+    // If user lands on any app page other than auth or public page, and is
+    // not logged in, redirect them to login
+    if (!isUserLoggedIn && !isAuthPage) {
+      return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
+    }
   }
 
   const nextResponse = i18nRouter(request, i18nConfig);

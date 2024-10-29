@@ -252,7 +252,7 @@ const pages: PageTestParams[] = [
   },
   {
     description: 'Sign Up',
-    url: '/sign-up',
+    url: '/sign-up?forced=true',
     signOut: true,
     accessibilityViolations: 2
   },

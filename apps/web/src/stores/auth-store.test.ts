@@ -93,7 +93,7 @@ describe('authStore', () => {
         password: 'password123'
       });
       expect(trackSignup).toHaveBeenCalledWith('testuser');
-      expect(window.location.pathname).toBe('/plan');
+      expect(window.location.pathname).toBe('/');
     });
     it('should reset the authentication state', () => {
       authStore.store.setState(() => ({

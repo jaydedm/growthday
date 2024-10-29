@@ -2,11 +2,11 @@ import { test, expect } from './fixtures-unauth';
 
 test.describe('Profile Flow', () => {
   test.beforeEach(async ({ page, userAccount }) => {
-    await page.goto('/sign-up');
+    await page.goto('/sign-up?forced=true');
     await page.getByPlaceholder('Email Address').fill(userAccount.email);
     await page.getByPlaceholder('Password').fill(userAccount.password);
     await page.getByTestId('sign-up-button').click();
-    await page.waitForURL('/plan');
+    await page.waitForURL('/');
   });
 
   test.skip('should show error for empty fields', async ({ page }) => {
