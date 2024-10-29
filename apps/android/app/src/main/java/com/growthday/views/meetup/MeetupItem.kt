@@ -153,7 +153,7 @@ private fun MeetupItemContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ProfileImageComponent(
-                        profilePath = item.meetup.getProfileImage(),
+                        url = item.meetup.getProfileImage(),
                         dimension = 24
                     )
                     Text(
@@ -178,7 +178,6 @@ private fun MeetupItemContent(
 
         CoverComponent(
             url = item.meetup.thumbnail?.url.orEmpty(),
-            isS3Path = false,
             size = 104.dp,
             isFullSize = false,
             hasRadius = true

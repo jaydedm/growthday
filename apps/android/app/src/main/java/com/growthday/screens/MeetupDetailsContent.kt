@@ -97,7 +97,7 @@ private fun HostSection(
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ProfileImageComponent(profilePath = hostAvatar, dimension = 40)
+            ProfileImageComponent(url = hostAvatar, dimension = 40)
             Column(modifier = Modifier.padding(start = 8.dp)) {
                 Text(
                     text = stringResource(R.string.hosted_by),

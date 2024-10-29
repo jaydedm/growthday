@@ -13,6 +13,7 @@ import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialBottomSheetState
 import com.growthday.models.state.EditSocialMediaBottomSheetType
 import com.growthday.models.state.ProfileState
+import com.growthday.services.api.requests.removeCdnImage
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -181,9 +182,14 @@ class MyProfileViewModel @Inject constructor(
                             is Response.Success -> {
                                 userResponse.value = state
                             }
+
                             is Response.Error -> {
-                                Log.e("UpdateProfile", "Error updating profile: ${state.exception.message}")
+                                Log.e(
+                                    "UpdateProfile",
+                                    "Error updating profile: ${state.exception.message}"
+                                )
                             }
+
                             Response.Loading -> {}
                         }
                     }
@@ -256,14 +262,14 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onRemoveCoverImage(cdnId: String) {
         viewModelScope.launch {
-            val profile = userProfile.value
-            val updatedProfile = profile?.copyOfBuilder()
-                ?.cover(CdnImage.builder().url("").cdnId(cdnId).build())
-                ?.build()
+            removeCdnImage(cdnId)?.let {
+                val profile = userProfile.value
+                val updatedProfile = profile?.copyOfBuilder()?.cover(null)?.build()
 
-            updatedProfile?.let {
-                updateUserProfileUseCase.invoke(it).collect { state ->
-                    userResponse.value = state
+                updatedProfile?.let {
+                    updateUserProfileUseCase.invoke(it).collect { state ->
+                        userResponse.value = state
+                    }
                 }
             }
         }
@@ -271,14 +277,14 @@ class MyProfileViewModel @Inject constructor(
 
     private fun onRemoveAvatarImage(cdnId: String) {
         viewModelScope.launch {
-            val profile = userProfile.value
-            val updatedProfile = profile?.copyOfBuilder()
-                ?.profileImage(CdnImage.builder().url("").cdnId(cdnId).build())
-                ?.build()
+            removeCdnImage(cdnId)?.let {
+                val profile = userProfile.value
+                val updatedProfile = profile?.copyOfBuilder()?.profileImage(null)?.build()
 
-            updatedProfile?.let {
-                updateUserProfileUseCase.invoke(it).collect { state ->
-                    userResponse.value = state
+                updatedProfile?.let {
+                    updateUserProfileUseCase.invoke(it).collect { state ->
+                        userResponse.value = state
+                    }
                 }
             }
         }
@@ -308,7 +314,7 @@ class MyProfileViewModel @Inject constructor(
                 ?.cover(
                     CdnImage.builder()
                         .url(image.url)
-                        .cdnId("") // call create cdn mutation
+                        .cdnId(image.cdnId)
                         .width(image.width)
                         .height(image.height)
                         .build()
@@ -329,7 +335,7 @@ class MyProfileViewModel @Inject constructor(
                 ?.profileImage(
                     CdnImage.builder()
                         .url(image.url)
-                        .cdnId("") // call create cdn mutation
+                        .cdnId(image.cdnId)
                         .width(image.width)
                         .height(image.height)
                         .build()

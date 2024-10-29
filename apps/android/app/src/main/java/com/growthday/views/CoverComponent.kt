@@ -16,15 +16,13 @@ import com.growthday.R
 @Composable
 fun CoverComponent(
     url: String?,
-    isS3Path: Boolean,
     size: Dp = 200.dp,
     isFullSize: Boolean = true,
     hasRadius: Boolean = false,
 ) {
     if (!url.isNullOrEmpty()) {
-        CoverViewer(
-            url = url,
-            isS3Path = isS3Path,
+        ImageComponent(
+            imageUrl = url,
             size = size,
             isFullSize = isFullSize,
             hasRadius = hasRadius

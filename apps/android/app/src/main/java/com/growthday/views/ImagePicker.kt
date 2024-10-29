@@ -1,5 +1,7 @@
 package com.growthday.views
 
+import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
@@ -29,8 +31,11 @@ import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.R
 import com.growthday.models.ImageInput
 import com.growthday.services.AmplifyImageService
+import com.growthday.services.CdnImageService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
 
 @Composable
 fun ImagePicker(
@@ -43,7 +48,8 @@ fun ImagePicker(
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val imageService = remember { AmplifyImageService(context) }
+    val amplifyImageService = remember { AmplifyImageService(context) }
+    val cdnImageService = remember { CdnImageService(context) }
 
     var selectedUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
     var isLoading by remember { mutableStateOf(false) }
@@ -94,9 +100,20 @@ fun ImagePicker(
             val imageInputs = mutableListOf<ImageInput>()
             coroutineScope.launch(Dispatchers.IO) {
                 for (uri in selectedUris) {
-                    val file = imageService.getFileFromUri(uri)
-                    file?.let {
-                        val uploadUrls = imageService.upload(listOf(uri), featureName, access)
+                    val originalFile = amplifyImageService.getFileFromUri(uri)
+                    val resizedFile = originalFile?.let {
+                        val resizedBitmap = cdnImageService.resizeImage(
+                            image = BitmapFactory.decodeFile(it.path),
+                            maxDimension = 1080f
+                        )
+                        val tempFile = File(context.cacheDir, "file_${System.currentTimeMillis()}.jpg")
+                        FileOutputStream(tempFile).use { out ->
+                            resizedBitmap.compress(Bitmap.CompressFormat.JPEG, 70, out)
+                        }
+                        tempFile
+                    }
+                    resizedFile?.let {
+                        val uploadUrls = amplifyImageService.upload(listOf(uri), featureName, access)
                         uploadUrls?.forEach { url ->
                             val inputStream = context.contentResolver.openInputStream(uri)
                             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }

@@ -321,7 +321,7 @@ private fun PublicProfileTopBar(
             .fillMaxWidth()
             .size(270.dp)
     ) {
-        CoverComponent(url = cover?.url, isS3Path = true)
+        CoverComponent(url = cover?.url)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(

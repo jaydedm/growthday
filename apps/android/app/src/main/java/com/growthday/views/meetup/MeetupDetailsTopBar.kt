@@ -47,7 +47,7 @@ fun MeetupDetailsTopBar(
             .fillMaxWidth()
             .size(200.dp)
     ) {
-        CoverComponent(url = data.meetupCover, isS3Path = false)
+        CoverComponent(url = data.meetupCover)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(16.dp)) {
                 Box(

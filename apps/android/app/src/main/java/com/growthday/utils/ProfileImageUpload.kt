@@ -1,6 +1,7 @@
 package com.growthday.utils
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.MediaStore
@@ -15,13 +16,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
-import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.models.ImageInput
 import com.growthday.models.state.EditSettingsBottomSheetType
-import com.growthday.services.AmplifyImageService
+import com.growthday.services.CdnImageService
+import com.growthday.services.api.requests.createCdnImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.FileOutputStream
 import java.util.UUID
 
 @Composable
@@ -33,7 +35,7 @@ fun ProfileImageUpload(
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val imageService = remember { AmplifyImageService(context) }
+    val cdnImageService = remember { CdnImageService(context) }
 
     var selectedUri by remember { mutableStateOf<Uri?>(null) }
     var photoUri by remember { mutableStateOf<Uri?>(null) }
@@ -87,25 +89,42 @@ fun ProfileImageUpload(
         if (selectedUri != null) {
             onLoading()
             coroutineScope.launch(Dispatchers.IO) {
-                val file = imageService.getFileFromUri(selectedUri!!)
-                file?.let {
-                    val uploadUrls = imageService.upload(
-                        images = listOf(selectedUri!!),
-                        featureName = "user-profile",
-                        accessLevel = StorageAccessLevel.PROTECTED
-                    )
-                    uploadUrls?.firstOrNull()?.let { url ->
-                        val inputStream = context.contentResolver.openInputStream(selectedUri!!)
-                        val options = BitmapFactory.Options().apply {
-                            inJustDecodeBounds = true
+                val inputStream = context.contentResolver.openInputStream(selectedUri!!)
+                val originalBitmap = BitmapFactory.decodeStream(inputStream)
+                inputStream?.close()
+
+                originalBitmap?.let {
+                    val resizedBitmap = cdnImageService.resizeImage(it, maxDimension = 720f)
+                    val tempFile =
+                        File(context.cacheDir, "resized_${System.currentTimeMillis()}.jpg")
+                    FileOutputStream(tempFile).use { out ->
+                        resizedBitmap.compress(Bitmap.CompressFormat.JPEG, 70, out)
+                    }
+
+                    val filename = "${UUID.randomUUID()}.jpeg"
+                    val partitionId = "user-profile-${System.currentTimeMillis() / 1000}"
+                    val createCdnImageResponse = createCdnImage(filename, partitionId)
+
+                    if (createCdnImageResponse != null) {
+                        val uploadUrl = createCdnImageResponse.uploadUrl
+                        val cdnUrl = createCdnImageResponse.cdnUrl
+
+                        val uploadSuccess =
+                            cdnImageService.uploadImage(Uri.fromFile(tempFile), uploadUrl)
+
+                        if (uploadSuccess) {
+                            val options =
+                                BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                            BitmapFactory.decodeFile(tempFile.path, options)
+
+                            val imageInput = ImageInput(
+                                height = options.outHeight,
+                                width = options.outWidth,
+                                url = cdnUrl,
+                                cdnId = createCdnImageResponse.id
+                            )
+                            onUpload(imageInput)
                         }
-                        BitmapFactory.decodeStream(inputStream, null, options)
-                        val imageInput = ImageInput(
-                            height = options.outHeight,
-                            width = options.outWidth,
-                            url = url
-                        )
-                        onUpload(imageInput)
                     }
                 }
             }

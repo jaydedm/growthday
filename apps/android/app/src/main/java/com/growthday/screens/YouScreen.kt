@@ -40,12 +40,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.BuildConfig
 import com.growthday.LocalAuthSession
 import com.growthday.R
-import com.growthday.models.ImageInput
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.state.ProfileSettingsState
 import com.growthday.utils.Identifiers
-import com.growthday.views.Avatar
-import com.growthday.views.ImageViewer
+import com.growthday.views.ProfileImageComponent
 
 @Composable
 fun YouScreen(
@@ -101,9 +99,9 @@ private fun YouScreenContent(avatar: String?, username: String?) {
                 .fillMaxWidth()
                 .padding(vertical = 12.dp)
         ) {
-            AvatarComponent(
-                name = name,
-                avatar = avatar
+            ProfileImageComponent(
+                url = avatar,
+                dimension = 70
             )
             Text(
                 text = name,
@@ -205,26 +203,5 @@ fun MenuItem(item: MenuItemData) {
                 .fillMaxWidth(),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         )
-    }
-}
-
-@Composable
-private fun AvatarComponent(avatar: String?, name: String) {
-    val size = 71
-    val imageSize = size.dp
-    if (!avatar.isNullOrEmpty()) {
-        ImageViewer(
-            imageInput = ImageInput(
-                height = size,
-                width = size,
-                url = avatar
-            ),
-            height = imageSize,
-            width = imageSize,
-            enableFullScreen = false,
-            cornerRadius = 100.dp
-        )
-    } else {
-        Avatar(name = name, size = imageSize)
     }
 }

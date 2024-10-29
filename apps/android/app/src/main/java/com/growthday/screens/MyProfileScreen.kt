@@ -34,14 +34,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -61,7 +59,6 @@ import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialMediaBottomSheetType
 import com.growthday.models.state.ProfileState
 import com.growthday.navigation.LocalAuthNavController
-import com.growthday.services.AmplifyImageService
 import com.growthday.styles.Neutral300
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -69,8 +66,6 @@ import com.growthday.utils.Formatters.extractYear
 import com.growthday.utils.ProfileImageUpload
 import com.growthday.views.CoverComponent
 import com.growthday.views.ProfileImageComponent
-import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
 
 @Composable
 fun MyProfileScreen(
@@ -79,11 +74,6 @@ fun MyProfileScreen(
     val authNavController = LocalAuthNavController.current
     val state by viewModel.state.collectAsState()
     val loadingState by viewModel.loadingState.collectAsState()
-
-    val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
-    val imageService = remember { AmplifyImageService(context) }
-
     val isSubmitting = (state as? ProfileState.Data)?.isSubmitting == true
     val editProfileBottomSheetState = (state as? ProfileState.Data)?.editSocialBottomSheetState
     val editSettingsBottomSheetType = (state as? ProfileState.Data)?.editSettingsBottomSheetState
@@ -98,7 +88,7 @@ fun MyProfileScreen(
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
                     ProfileTopBar(
-                        profileImagePath = data.profile?.profileImage?.url,
+                        imageUrl = data.profile?.profileImage?.url,
                         displayName = data.profile?.displayName,
                         cover = data.profile?.cover,
                         createdAt = data.profile?.createdAt,
@@ -187,17 +177,13 @@ fun MyProfileScreen(
             onSelect = viewModel::onOpenEditSettingsBottomSheet,
             onRemove = {
                 viewModel.setLoadingState()
-                val (url, id) = when (type) {
-                    EditSettingsBottomSheetType.AVATAR -> Pair(avatar?.url, avatar?.cdnId)
-                    EditSettingsBottomSheetType.COVER -> Pair(cover?.url, avatar?.cdnId)
-                    else -> Pair(null, null)
+                val id = when (type) {
+                    EditSettingsBottomSheetType.AVATAR -> avatar?.cdnId
+                    EditSettingsBottomSheetType.COVER -> cover?.cdnId
+                    else -> null
                 }
-                if (url != null && id != null) {
-                    coroutineScope.launch {
-                        val deferred = async { imageService.remove(url) }
-                        deferred.await()
-                        viewModel.onRemoveImage(type, id)
-                    }
+                id?.let {
+                    viewModel.onRemoveImage(type, id)
                 }
             },
             onCreateImage = {
@@ -467,7 +453,7 @@ private fun EditImageItem(
 
 @Composable
 private fun ProfileTopBar(
-    profileImagePath: String?,
+    imageUrl: String?,
     displayName: String?,
     cover: CdnImage?,
     createdAt: Temporal.DateTime?,
@@ -480,7 +466,7 @@ private fun ProfileTopBar(
             .fillMaxWidth()
             .size(270.dp)
     ) {
-        CoverComponent(url = cover?.url, isS3Path = true)
+        CoverComponent(url = cover?.url)
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 IconButton(
@@ -530,7 +516,7 @@ private fun ProfileTopBar(
             Box(
                 modifier = Modifier.size(100.dp)
             ) {
-                ProfileImageComponent(profileImagePath)
+                ProfileImageComponent(imageUrl)
                 IconButton(
                     modifier = Modifier.align(Alignment.BottomEnd),
                     onClick = {

@@ -1,6 +1,5 @@
 package com.growthday.views
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.models.CommentItem
 import com.growthday.models.CommentViewModel
-import com.growthday.models.ImageInput
 import com.growthday.utils.Formatters
 import com.growthday.views.modifiers.TextField
 import com.growthday.views.modifiers.TextFieldType
@@ -181,20 +178,7 @@ fun CommentView(
     comment: CommentItem,
     navigateToPublicProfile: (String) -> Unit,
 ) {
-    val name = remember { mutableStateOf("GrowthDay Striver") }
-    val imageKey: MutableState<String?> = remember { mutableStateOf(null) }
     val author = comment.author
-
-    LaunchedEffect(comment) {
-        author?.displayName?.let {
-            name.value = it
-        }
-
-        author?.profileImage?.url?.let {
-            imageKey.value = it
-        }
-    }
-
     Row(
         horizontalArrangement = Arrangement.Start,
         modifier = Modifier
@@ -208,30 +192,17 @@ fun CommentView(
             }
     ) {
         Column(modifier = Modifier.padding(end = 12.dp)) {
-            if (imageKey.value != null) {
-                ImageViewer(
-                    imageInput = ImageInput(
-                        height = 40,
-                        width = 40,
-                        url = imageKey.value ?: ""
-                    ),
-                    height = 40.dp,
-                    width = 40.dp,
-                    enableFullScreen = false,
-                    cornerRadius = 100.dp
-                )
-            } else {
-                Canvas(modifier = Modifier.size(40.dp)) {
-                    drawCircle(
-                        color = Color.LightGray,
-                        radius = size.minDimension / 2
-                    )
-                }
-            }
+            ProfileImageComponent(
+                url = author?.profileImage?.url,
+                dimension = 40,
+            )
         }
         Column {
             Row(modifier = Modifier.padding(bottom = 8.dp)) {
-                Text(text = name.value, modifier = Modifier.padding(end = 8.dp))
+                Text(
+                    text = author?.displayName.orEmpty(),
+                    modifier = Modifier.padding(end = 8.dp)
+                )
                 Text(text = Formatters.howLongAgo(comment.createdAt))
             }
             MarkdownText(markdown = comment.content, modifier = Modifier.padding(bottom = 8.dp))
