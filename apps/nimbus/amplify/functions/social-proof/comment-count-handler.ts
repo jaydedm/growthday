@@ -201,7 +201,7 @@ export const updateCommentMutation = /* GraphQL */ `
       parentId
       parentType
       type
-      isPinned
+      pinnedState
       version
       owner
       visibility
