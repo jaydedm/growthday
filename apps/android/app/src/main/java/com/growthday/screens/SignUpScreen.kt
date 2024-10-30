@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,15 +57,17 @@ private val LocalFormState = compositionLocalOf { SignUpState() }
 
 @Composable
 fun SignUpScreen() {
+    val scrollState = rememberScrollState()
     Box(
         modifier = Modifier
             .screenDefault()
+            .imePadding()
             .testTag(Identifiers.Screens.SignUp.title),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             modifier = Modifier
-                .fillMaxHeight(),
+                .verticalScroll(scrollState)
         ) {
             Text("⚠\uFE0F The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations.")
             SignUpForm()

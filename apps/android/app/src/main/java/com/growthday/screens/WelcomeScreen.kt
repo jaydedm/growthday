@@ -11,13 +11,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,7 +41,6 @@ import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.growthday.R
-import com.growthday.navigation.LocalLogoOffset
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
@@ -54,37 +56,25 @@ import com.growthday.utils.kebabToTitleCase
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
-import kotlinx.coroutines.launch
 import org.jetbrains.annotations.NonNls
 
 val tag = "WelcomeScreen"
 
 @Composable
 fun WelcomeScreen() {
-    val logoVerticalOffset = LocalLogoOffset.current
+    val scrollState = rememberScrollState()
 
-    LaunchedEffect(Unit) {
-        if (logoVerticalOffset.value != 0.dp) {
-            logoVerticalOffset.value = 0.dp
-        }
-    }
-
-    Box(
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
         modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 10.dp)
-            .testTag(Identifiers.Screens.Welcome.title),
-        contentAlignment = Alignment.Center,
+            .fillMaxHeight()
+            .verticalScroll(scrollState)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            WelcomeCarousel()
-            Spacer(Modifier.padding(20.dp))
-            PickPlanButton()
-            SignInButton()
-        }
+        WelcomeCarousel()
+        Spacer(Modifier.padding(14.dp))
+        PickPlanButton()
+        SignInButton()
     }
 }
 
@@ -131,16 +121,15 @@ private fun WelcomeCarousel() {
         }
     }
 
-    val beyondBoundsPageCount = 1
     Box(
         Modifier
             .fillMaxWidth()
+            .height(500.dp)
             .padding(horizontal = 8.dp)
     )
     {
         HorizontalPager(
             modifier = Modifier
-                .fillMaxHeight(0.70f)
                 .testTag(Identifiers.Screens.Welcome.carousel),
             state = pagerState
         ) {
@@ -172,7 +161,8 @@ private fun WelcomeCarousel() {
 private fun WelcomeCard(card: WelcomeCard) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
     ) {
         Row {
             Box(
@@ -222,7 +212,6 @@ private fun WelcomeCard(card: WelcomeCard) {
 @Composable
 private fun PickPlanButton() {
     val navController = LocalUnauthNavController.current
-    val logoVerticalOffset = LocalLogoOffset.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
@@ -242,10 +231,7 @@ private fun PickPlanButton() {
                         name = context.getString(R.string.pick_your_plan),
                     )
                 )
-                scope.launch {
-                    logoVerticalOffset.value = (-50.dp)
-                    navController.navigate(Screen.SignUp.route)
-                }
+                navController.navigate(Screen.SignUp.route)
             })
         {
             Text(
@@ -259,9 +245,7 @@ private fun PickPlanButton() {
 @Composable
 private fun SignInButton() {
     val navController = LocalUnauthNavController.current
-    val logoVerticalOffset = LocalLogoOffset.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     Row(
         Modifier.fillMaxWidth()
     ) {
@@ -279,10 +263,7 @@ private fun SignInButton() {
                         name = context.getString(R.string.sign_in)
                     )
                 )
-                scope.launch {
-                    logoVerticalOffset.value = (-50).dp
-                    navController.navigate(Screen.SignIn.route)
-                }
+                navController.navigate(Screen.SignIn.route)
             })
         {
             Text(

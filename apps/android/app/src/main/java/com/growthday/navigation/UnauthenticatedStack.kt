@@ -2,27 +2,22 @@ package com.growthday.navigation
 
 import android.os.Bundle
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -77,9 +72,7 @@ val LocalUnauthNavController =
 fun UnauthenticatedStack() {
     val navController = rememberNavController()
 
-    navController.addOnDestinationChangedListener { _: NavController,
-                                                    navDestination: NavDestination,
-                                                    _: Bundle? ->
+    navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, _: Bundle? ->
         navDestination.route?.let { AnalyticsService.screen(it) }
     }
 
@@ -89,15 +82,14 @@ fun UnauthenticatedStack() {
         LocalLogoOffset provides remember { mutableStateOf(0.dp) },
     ) {
         Scaffold(
-            topBar = { UnauthenticatedAppBar() }
+            topBar = { UnauthenticatedAppBar() },
+            modifier = Modifier.statusBarsPadding()
         ) { paddingValues ->
-            NavHost(
-                modifier = Modifier
-                    .testTag(Identifiers.Nav.UnauthenticatedStack.title)
-                    .padding(paddingValues),
-                navController = navController,
-                exitTransition = { ExitTransition.None },
-                startDestination = Screen.Welcome.route
+            NavHost(modifier = Modifier
+                .testTag(Identifiers.Nav.UnauthenticatedStack.title)
+                .padding(paddingValues), navController = navController, enterTransition = { ->
+                fadeIn()
+            }, exitTransition = { fadeOut() }, startDestination = Screen.Welcome.route
             ) {
                 composable(
                     route = Screen.Welcome.route,
@@ -125,31 +117,23 @@ private fun UnauthenticatedAppBar(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = modifier
             .fillMaxWidth()
-            .height(140.dp)
+            .height(75.dp)
             .padding(horizontal = 16.dp)
     ) {
         Box(
             modifier = Modifier
-                .weight(.2f)
-                .fillMaxHeight(),
+                .width(35.dp)
+                .height(40.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             BackNavButton()
         }
-        Box(
-            modifier = Modifier
-                .weight(.6f)
-                .fillMaxHeight(),
-            contentAlignment = Alignment.BottomCenter
-        ) {
-            GrowthDayLogo()
-        }
-        Spacer(
-            modifier = Modifier
-                .weight(.2f)
-        )
+        GrowthDayLogo()
+        Spacer(Modifier.width(35.dp))
     }
 }
 
@@ -159,16 +143,12 @@ private fun BackNavButton() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val canPop = backStackEntry != null && navController.previousBackStackEntry != null
     AnimatedVisibility(
-        visible = canPop,
-        enter = expandVertically(),
-        exit = shrinkVertically()
+        visible = canPop, enter = slideInHorizontally(), exit = fadeOut()
     ) {
-        IconButton(
-            modifier = Modifier.testTag(Identifiers.Nav.UnauthenticatedStack.backNavButton),
+        IconButton(modifier = Modifier.testTag(Identifiers.Nav.UnauthenticatedStack.backNavButton),
             onClick = {
                 navController.popBackStack()
-            }
-        ) {
+            }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = stringResource(R.string.back_nav_content_desc)
@@ -179,13 +159,8 @@ private fun BackNavButton() {
 
 @Composable
 private fun GrowthDayLogo() {
-    val logoVerticalOffset = LocalLogoOffset.current
-    val animatedOffsetY by animateDpAsState(targetValue = logoVerticalOffset.value)
     Image(
-        modifier = Modifier
-            .fillMaxWidth()
-            .size(width = 242.dp, height = 40.dp)
-            .offset(y = animatedOffsetY),
+        modifier = Modifier.height(40.dp),
         painter = painterResource(id = R.drawable.logo_growthday),
         contentDescription = stringResource(R.string.logo_content_description),
     )
