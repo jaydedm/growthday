@@ -57,9 +57,9 @@ fun DailyBottomControls(
         ) {
             Icon(
                 imageVector = if (micEnabled) {
-                    Icons.Default.MicOff
-                } else {
                     Icons.Default.Mic
+                } else {
+                    Icons.Default.MicOff
                 },
                 contentDescription = "mic button",
                 modifier = Modifier.size(28.dp),
@@ -79,9 +79,9 @@ fun DailyBottomControls(
         ) {
             Icon(
                 imageVector = if (camEnabled) {
-                    Icons.Default.VideocamOff
-                } else {
                     Icons.Default.Videocam
+                } else {
+                    Icons.Default.VideocamOff
                 },
                 contentDescription = "cam button",
                 modifier = Modifier.size(28.dp),
