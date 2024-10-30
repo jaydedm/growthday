@@ -51,13 +51,11 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
 
   const handleClickCancelRSVP = async () => {
     popupState.close();
-    analytics.track('Click', {
-      element_id: 'event-rsvp-button',
-      parent_id: 'Events',
-      type: 'BUTTON',
-      context: {
-        state: 'CANCEL'
-      }
+    analytics.track('Remove_RSVP', {
+      event_name: entity.id,
+      event_topic: 'unknown', // TODO: Determine mapping from entity
+      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
     });
     const deleteInput: DeleteRSVPInput = {
       parentId: entity.id
@@ -76,13 +74,11 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
   }
 
   const handleClickRSVP = async (event: MouseEvent<HTMLButtonElement>) => {
-    analytics.track('Click', {
-      element_id: 'event-rsvp-button',
-      parent_id: 'Events',
-      type: 'BUTTON',
-      context: {
-        state: 'CONFIRM'
-      }
+    analytics.track('RSVP', {
+      event_name: entity.id,
+      event_topic: 'unknown', // TODO: Determine mapping from entity
+      event_type: entity.liveState === EntityLiveState.LIVE ? 'live' : 'virtual',
+      event_start_date: dayjs.tz(entity.startTime).format('YYYYMMDD')
     });
     if (eventRSVP) {
       // RSVP exists
