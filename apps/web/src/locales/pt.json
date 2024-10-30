@@ -170,7 +170,6 @@
       },
       "title": "Mensagens"
     },
-    "feed": "Feed",
     "meetups": {
       "card": {
         "duration": "{duration, plural, one {# minuto} other {# minutos}}",
@@ -202,6 +201,11 @@
         "schedule": "Cronograma"
       },
       "title": "Encontros"
+    },
+    "feed": {
+      "error": "Erro ao carregar o feed da comunidade",
+      "title": "Alimentação",
+      "watch-video": "Assista ao vídeo"
     }
   },
   "country-select-element": {

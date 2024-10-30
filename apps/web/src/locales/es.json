@@ -170,7 +170,6 @@
       },
       "title": "Mensajes"
     },
-    "feed": "Feed",
     "meetups": {
       "card": {
         "duration": "{duration, plural, one {# minuto} other {# minutos}}",
@@ -202,6 +201,11 @@
         "schedule": "Programar"
       },
       "title": "Meetups"
+    },
+    "feed": {
+      "error": "Error al cargar el feed comunitario",
+      "title": "Alimentar",
+      "watch-video": "Ver vídeo"
     }
   },
   "country-select-element": {

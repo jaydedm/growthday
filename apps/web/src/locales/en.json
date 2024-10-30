@@ -172,7 +172,8 @@
     },
     "feed": {
       "error": "Error loading Community feed",
-      "title": "Feed"
+      "title": "Feed",
+      "watch-video": "Watch video"
     },
     "meetups": {
       "card": {
