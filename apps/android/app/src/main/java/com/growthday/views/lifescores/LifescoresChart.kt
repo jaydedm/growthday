@@ -1,6 +1,8 @@
 package com.growthday.views.lifescores
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -134,6 +136,8 @@ internal fun LifescoreChart(
             modelProducer = modelProducer,
             zoomState = rememberVicoZoomState(zoomEnabled = false),
             modifier = modifierCallback(lifescoreData)
+                .height(175.dp)
+                .padding(0.dp)
         )
     }
 }
@@ -280,7 +284,7 @@ fun getChartMarkerData(
     // This component is responsible for displaying the label that renders when
     // a user interacts with a point to view lifescore data for a particular day.
     val markerComponent = rememberDefaultCartesianMarker(
-        labelPosition = DefaultCartesianMarker.LabelPosition.AbovePoint,
+        labelPosition = DefaultCartesianMarker.LabelPosition.AroundPoint,
         indicator = { indicator },
         label = rememberTextComponent(
             lineCount = 2,

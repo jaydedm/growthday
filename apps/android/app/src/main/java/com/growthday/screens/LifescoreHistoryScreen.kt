@@ -101,8 +101,7 @@ fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
                     viewModel.setLifescoreType(lifescoreType)
                     viewModel.setLifescoreMetricFilter(AssessmentPrompt.ALL)
                     viewModel.setTimeRangeFilter(LifescoreTimeRange.THIRTY_DAYS)
-                },
-                modifier = Modifier
+                }
             )
             LifescoreMetricFilter()
             LifescoreChart(

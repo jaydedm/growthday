@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -27,25 +28,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.zIndex
 import com.growthday.R
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
-import com.growthday.services.Entitlement
 import com.growthday.services.OfferPlacement
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
@@ -81,88 +76,77 @@ fun LifeScoreScreen() {
         viewModel.getWholeLifeLifescores(30 * 6)
     }
 
-    Box(
-        modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+    Column(
+        modifier = Modifier.fillMaxSize()
     ) {
-        Column(
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .align(Alignment.TopStart)
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.background)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-            ) {
-                LifescoreTabs(
-                    lifescoreType,
-                    { lifescoreType -> viewModel.setLifescoreType(lifescoreType) },
-                    Modifier.weight(1f)
-                )
+            LifescoreTabs(
+                lifescoreType,
+                { lifescoreType -> viewModel.setLifescoreType(lifescoreType) })
+        }
+
+        HorizontalDivider(color = MaterialTheme.colorScheme.primary)
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        ) {
+            Text(
+                text = formattedDate,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
+        ) {
+            if (lifescores.isEmpty() && !lifescoreLoading) {
+                FirstLifescoreTipSheet()
             }
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.primary)
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-            ) {
-                Text(
-                    text = formattedDate, modifier = Modifier.padding(16.dp)
-                )
-            }
-            Column(
-                verticalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Column {
-                    if (lifescores.isEmpty() && !lifescoreLoading) {
-                        FirstLifescoreTipSheet()
-                    }
-                    GrowthCoinSnackbar(
-                        title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
-                        coinCount = 1,
-                        visible = growthCoin != null,
-                        onDismiss = { viewModel.resetGrowthCoin() }
-                    )
-
-                    LifescoreCard()
-                    LifescoreChart(
-                        lifescoreLoading = lifescoreLoading,
-                        modifierCallback = { lifescoreData ->
-                            Modifier
-                                .padding(horizontal = 24.dp)
-                        }
-                    )
-                }
-
-                Button(
-                    modifier = Modifier
-                        .padding(vertical = 24.dp)
-                        .buttonDefault()
-                        .fillMaxWidth(),
-                    type = ButtonType.Primary,
-                    locked = true,
-                    placement = OfferPlacement.LIFESCORES,
-                    onClick = { navController.navigate("lifescores_assessment") }) {
-                    Text(stringResource(R.string.lifescores_take_assessment_button_text))
-                }
+            LifescoreCard()
+            LifescoreChart(
+                lifescoreLoading = lifescoreLoading,
+                modifierCallback = { lifescoreData ->
+                    Modifier.padding(horizontal = 16.dp)
+                })
+            Button(modifier = Modifier
+                .padding(vertical = 0.dp)
+                .buttonDefault()
+                .fillMaxWidth(),
+                type = ButtonType.Primary,
+                locked = false,
+                placement = OfferPlacement.LIFESCORES,
+                onClick = { navController.navigate("lifescores_assessment") }) {
+                Text(stringResource(R.string.lifescores_take_assessment_button_text))
             }
         }
+        GrowthCoinSnackbar(title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
+            coinCount = 1,
+            visible = growthCoin != null,
+            onDismiss = { viewModel.resetGrowthCoin() })
+
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LifescoreTabs(
-    selectedTab: LifescoreType, onClick: (lifescoreType: LifescoreType) -> Unit, modifier: Modifier
+    selectedTab: LifescoreType,
+    onClick: (lifescoreType: LifescoreType) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     PrimaryTabRow(
         selectedTab.value,
-        modifier = modifier,
+        modifier = modifier.height(40.dp),
         divider = { HorizontalDivider(color = MaterialTheme.colorScheme.tertiary) },
         containerColor = MaterialTheme.colorScheme.background
     ) {
@@ -183,80 +167,56 @@ fun LifescoreCard() {
     val navController = LocalLifescoreNavController.current
     val (averagePercent, pastDaysStringId, scores) = getLifescoreCardData(viewModel)
 
-    var parentSize by remember { mutableStateOf(Size.Zero) }
+    val scoreText = "$scores " + if (scores != 1) stringResource(R.string.lifescore_plural_score)
+    else stringResource(R.string.lifescore_singular_score)
 
-    val scoreText =
-        "$scores " + if (scores != 1) stringResource(R.string.lifescore_plural_score)
-        else stringResource(R.string.lifescore_singular_score)
-
-    val modifier = if (scores > 0) {
-        Modifier
-            .padding(top = 24.dp)
-            .padding(horizontal = 24.dp)
-    } else {
-        Modifier.padding(24.dp)
-    }
-
-    Box(
-        modifier = modifier
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp)
     ) {
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = Modifier,
+            contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier
-                    .weight(0.3f)
-                    .onGloballyPositioned { coordinates ->
-                        parentSize = coordinates.size.toSize()
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(text = "${averagePercent}%")
-                CircularProgressIndicator(
-                    progress = { averagePercent.toFloat() / 100 },
-                    modifier = Modifier.size(100.dp),
-                    trackColor = MaterialTheme.colorScheme.tertiary
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(0.7f)
-                    .padding(start = 12.dp),
-            ) {
-                Text(stringResource(pastDaysStringId), color = Color.Gray)
-                Text(
-                    fontWeight = FontWeight.Bold, text = scoreText
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .clickable {
-                            navController.navigate("lifescores_history")
-                        }
-                        .zIndex(1f)
-                ) {
-                    Text(
-                        text = stringResource(R.string.lifescore_view_history),
-                        modifier = Modifier.zIndex(1f)
-                    )
-                    Icon(
-                        imageVector = Icons.Outlined.ChevronRight,
-                        contentDescription = stringResource(R.string.lifescores_history_link_content_description),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
+            Text(text = "${averagePercent}%")
+            CircularProgressIndicator(
+                progress = { averagePercent.toFloat() / 100 },
+                modifier = Modifier.size(100.dp),
+                trackColor = MaterialTheme.colorScheme.tertiary
+            )
         }
 
+        Column(
+            modifier = Modifier.padding(start = 12.dp),
+        ) {
+            Text(stringResource(pastDaysStringId), color = Color.Gray)
+            Text(
+                fontWeight = FontWeight.Bold, text = scoreText
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
+                .clickable {
+                    navController.navigate("lifescores_history")
+                }
+                .zIndex(1f)) {
+                Text(
+                    text = stringResource(R.string.lifescore_view_history),
+                    modifier = Modifier.zIndex(1f)
+                )
+                Icon(
+                    imageVector = Icons.Outlined.ChevronRight,
+                    contentDescription = stringResource(R.string.lifescores_history_link_content_description),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 }
 
 data class LifescoreCardData(
-    val averagePercent: Int,
-    val pastDaysStringId: Int,
-    val scores: Int
+    val averagePercent: Int, val pastDaysStringId: Int, val scores: Int
 )
 
 @Composable
@@ -267,11 +227,9 @@ fun getLifescoreCardData(viewModel: LifescoresViewModel): LifescoreCardData {
 
     val averagePercent = remember(dailyLifescores, wholeLifeLifescores, lifescoreType) {
         when {
-            lifescoreType == LifescoreType.DAILY && dailyLifescores.isNotEmpty() ->
-                dailyLifescores.first().averageScorePercentage
+            lifescoreType == LifescoreType.DAILY && dailyLifescores.isNotEmpty() -> dailyLifescores.first().averageScorePercentage
 
-            lifescoreType == LifescoreType.WHOLE_LIFE && wholeLifeLifescores.isNotEmpty() ->
-                wholeLifeLifescores.first().averageScorePercentage
+            lifescoreType == LifescoreType.WHOLE_LIFE && wholeLifeLifescores.isNotEmpty() -> wholeLifeLifescores.first().averageScorePercentage
 
             else -> 0
         }
@@ -292,8 +250,6 @@ fun getLifescoreCardData(viewModel: LifescoresViewModel): LifescoreCardData {
     }
 
     return LifescoreCardData(
-        averagePercent,
-        pastDaysStringId,
-        scores
+        averagePercent, pastDaysStringId, scores
     )
 }

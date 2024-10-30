@@ -50,7 +50,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -62,6 +61,8 @@ import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -93,9 +94,6 @@ fun LifescoreAssessmentScreen(
 
     val screenWidthDp = configuration.screenWidthDp.dp
     val screenWidthPx = with(density) { screenWidthDp.toPx() }
-
-    val boldFontSize = if (screenWidthDp <= 360.dp) 20.sp else 28.sp
-    val fontSize = if (screenWidthDp <= 360.dp) 12.sp else 20.sp
 
     val anchors = remember(screenWidthPx) {
         DraggableAnchors {
@@ -131,6 +129,7 @@ fun LifescoreAssessmentScreen(
     }
 
     LaunchedEffect(frequencyFromDeeplink) {
+        if (frequencyFromDeeplink.isNullOrBlank()) return@LaunchedEffect
         viewModel.setLifescoreType(
             if (frequencyFromDeeplink == "daily") {
                 LifescoreType.DAILY
@@ -146,123 +145,106 @@ fun LifescoreAssessmentScreen(
         }
     }
 
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxSize()
+    Column(
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxSize()
+            .offset {
+                IntOffset(
+                    x = state
+                        .requireOffset()
+                        .roundToInt(),
+                    y = 0
+                )
+            }
+            .anchoredDraggable(
+                state = state,
+                Orientation.Horizontal,
+                enabled = currentScore != null
+            )
     ) {
+        StepTracker(
+            currentQuestionIndex = currentQuestionIndex,
+            assessmentScores = assessmentScores,
+            lifescoreType = lifescoreType.value,
+        )
+
         Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
-                .fillMaxSize()
-                .offset {
-                    IntOffset(
-                        x = state
-                            .requireOffset()
-                            .roundToInt(),
-                        y = 0
-                    )
-                }
-                .anchoredDraggable(
-                    state = state,
-                    Orientation.Horizontal,
-                    enabled = currentScore != null
-                )
         ) {
-            StepTracker(
-                currentQuestionIndex = currentQuestionIndex,
-                assessmentScores = assessmentScores,
-                lifescoreType = lifescoreType.value,
-                modifier = Modifier
-                    .padding(vertical = 16.dp)
-                    .weight(0.2f)
+            Icon(
+                painter = painterResource(id = currentQuestion.icon),
+                contentDescription = "${currentQuestion.displayName} icon",
             )
+            Text(
+                text = currentQuestion.displayName,
+                style = typography(TextVariant.Heading2)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = stringResource(currentQuestion.questionId),
+                style = typography(TextVariant.Heading4),
+                textAlign = TextAlign.Center,
+                color = Color.Gray,
+                modifier = Modifier.padding(horizontal = 40.dp)
+            )
+        }
 
-            if (currentQuestion != null) {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.weight(0.6f)
-                ) {
-                    Icon(
-                        painter = painterResource(id = currentQuestion.icon),
-                        contentDescription = "${currentQuestion.displayName} icon",
-                        modifier = Modifier.padding(bottom = 16.dp)
-                    )
-                    Text(
-                        text = currentQuestion.displayName,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = boldFontSize
-                    )
-                    Text(
-                        text = stringResource(currentQuestion.questionId),
-                        textAlign = TextAlign.Center,
-                        color = Color.Gray,
-                        fontSize = fontSize,
-                        lineHeight = if (screenWidthDp <= 360.dp) 16.sp else 26.sp,
-                        modifier = Modifier.padding(vertical = 16.dp, horizontal = 40.dp)
-                    )
-                }
-
-                if (!lifescoreCreating) {
-                    ButtonGroup(
-                        lifescoreType = lifescoreType.value,
+        if (!lifescoreCreating) {
+            ButtonGroup(
+                lifescoreType = lifescoreType.value,
+                currentScore = currentScore,
+                enabled = !lifescoreCreating,
+                onClick = { score ->
+                    onScoringLifescore(
+                        score = score,
                         currentScore = currentScore,
-                        enabled = !lifescoreCreating,
-                        onClick = { score ->
-                            onScoringLifescore(
-                                score = score,
-                                currentScore = currentScore,
-                                viewModel = viewModel,
-                                currentQuestion = currentQuestion,
-                                lifescoreType = lifescoreType.value,
-                                navController = navController,
-                                coroutineScope = coroutineScope,
-                                state = state
-                            )
-                        },
-                        modifier = Modifier.weight(0.2f)
+                        viewModel = viewModel,
+                        currentQuestion = currentQuestion,
+                        lifescoreType = lifescoreType.value,
+                        navController = navController,
+                        coroutineScope = coroutineScope,
+                        state = state
                     )
-                } else {
-                    CircularProgressIndicator(
-                        modifier = Modifier
-                            .width(64.dp)
-                            .weight(0.3f)
-                            .padding(vertical = 16.dp),
-                        color = MaterialTheme.colorScheme.secondary,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    )
-                }
-            }
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Bottom,
+                },
+            )
+        } else {
+            CircularProgressIndicator(
                 modifier = Modifier
-                    .weight(0.2f)
-                    .padding(bottom = 24.dp)
+                    .width(64.dp),
+                color = MaterialTheme.colorScheme.secondary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Bottom,
+            modifier = Modifier
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "Low",
-                        fontSize = fontSize,
-                    )
-                    Image(
-                        painter = painterResource(id = R.drawable.double_arrow),
-                        contentDescription = "Low to high icon",
-                        modifier = Modifier
-                            .scale(1.5f)
-                            .padding(horizontal = 16.dp)
-                    )
-                    Text(
-                        text = "High",
-                        fontSize = fontSize,
-                    )
-                }
+                Text(
+                    text = "Low",
+                    style = typography(TextVariant.Body),
+                )
+                Image(
+                    painter = painterResource(id = R.drawable.double_arrow),
+                    contentDescription = "Low to high icon",
+                    modifier = Modifier
+                        .scale(1.5f)
+                        .padding(horizontal = 16.dp)
+                )
+                Text(
+                    text = "High",
+                    style = typography(TextVariant.Body),
+                )
             }
         }
+
     }
 }
 
@@ -303,7 +285,7 @@ fun StepTracker(
     currentQuestionIndex: Int,
     assessmentScores: Map<AssessmentPrompt, Int>,
     lifescoreType: LifescoreType,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
 ) {
     val prompts = if (lifescoreType == LifescoreType.DAILY) {
         AssessmentPrompt.dailyPrompts
@@ -318,8 +300,8 @@ fun StepTracker(
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .width(12.dp)
-                    .height(12.dp)
+                    .width(10.dp)
+                    .height(10.dp)
                     .border(
                         width = if (currentQuestionIndex + 1 == number) {
                             1.dp
@@ -350,7 +332,7 @@ fun ButtonGroup(
     lifescoreType: LifescoreType,
     onClick: (score: Int) -> Unit,
     enabled: Boolean,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     currentScore: Int?,
 ) {
     Box(modifier = modifier) {
@@ -400,19 +382,6 @@ fun ScoreButton(
     isSelected: Boolean,
     enabled: Boolean,
 ) {
-    val configuration = LocalConfiguration.current
-    val screenWidth = configuration.screenWidthDp.dp
-
-    val buttonSize = when {
-        screenWidth <= 360.dp -> 37.5.dp
-        else -> 50.dp
-    }
-
-    val scoreFontSize = when {
-        screenWidth <= 360.dp -> 15.sp
-        else -> 20.sp
-    }
-
     Button(
         shape = CircleShape,
         onClick = { onClick(score) },
@@ -429,8 +398,8 @@ fun ScoreButton(
             disabledContentColor = Color.Black
         ),
         modifier = Modifier
-            .width(buttonSize)
-            .height(buttonSize)
+            .width(45.dp)
+            .height(45.dp)
     ) {
         Box(
             contentAlignment = Alignment.Center,
@@ -438,7 +407,7 @@ fun ScoreButton(
         ) {
             Text(
                 text = "$score",
-                fontSize = scoreFontSize
+                fontSize = 18.sp
             )
         }
     }

@@ -61,7 +61,10 @@ fun FirstLifescoreTipSheet() {
             }
         }
 
-        Column {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        ) {
             if (lifescoreType == LifescoreType.DAILY) {
                 FirstLifescoreTipHeader(stringResource(R.string.lifescore_first_daily_assessment_title))
             } else {
@@ -72,7 +75,7 @@ fun FirstLifescoreTipSheet() {
                 text = stringResource(R.string.lifescore_first_lifescore_assessment_description),
                 style = typography(textVariant = TextVariant.BodySmall),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(vertical = 16.dp)
+                modifier = Modifier.padding(vertical = 12.dp)
             )
 
             Text(
@@ -81,7 +84,6 @@ fun FirstLifescoreTipSheet() {
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
-                    .fillMaxWidth()
                     .clickable {
                         isActionSheetPresented = true
                     }
@@ -94,9 +96,8 @@ fun FirstLifescoreTipSheet() {
 fun FirstLifescoreTipHeader(header: String) {
     Text(
         text = header,
-        style = typography(textVariant = TextVariant.Heading2),
+        style = typography(textVariant = TextVariant.Heading3),
         textAlign = TextAlign.Center,
-        modifier = Modifier.padding(top = 16.dp)
     )
 }
 
