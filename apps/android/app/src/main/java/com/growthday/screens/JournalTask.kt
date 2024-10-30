@@ -3,16 +3,11 @@ package com.growthday.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -29,16 +24,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Journal
+import com.growthday.R
 import com.growthday.models.SearchJournalModel
 import com.growthday.models.formattedDate
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.ui.components.JournalCard
-import com.growthday.utils.HtmlTextComponent
+import com.growthday.utils.removeHtmlTagsAndEntities
 import com.growthday.views.journal.CreateJournal
 import kotlinx.coroutines.launch
 
@@ -145,18 +143,19 @@ fun JournalBottomSheet(
             .background(MaterialTheme.colorScheme.background)
     ) {
         Text(
-            text = selectedJournal?.formattedDate ?: "Create Entry",
+            text = selectedJournal?.formattedDate ?: stringResource(R.string.create_entry),
             style = typography(textVariant = TextVariant.Heading5),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
         )
 
-        Box(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .heightIn(max = 190.dp)
-                .verticalScroll(rememberScrollState())
-        ) {
-            HtmlTextComponent(html = question.orEmpty(), textVariant = TextVariant.SubHeading2)
+        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Text(
+                text = question?.removeHtmlTagsAndEntities().orEmpty(),
+                style = typography(TextVariant.SubHeading2),
+                color = MaterialTheme.colorScheme.onBackground,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 8,
+            )
         }
 
         selectedJournal?.let {
@@ -168,10 +167,9 @@ fun JournalBottomSheet(
                     .padding(16.dp)
                     .fillMaxWidth(),
             )
-            Spacer(modifier = Modifier.height(200.dp))
         } ?: kotlin.run {
             CreateJournal(
-                modifier = Modifier.fillMaxHeight(0.65f),
+                modifier = Modifier.fillMaxHeight(),
                 viewModel = viewModel,
                 isPromptSelected = false,
                 onJournalCreated = onJournalCreated

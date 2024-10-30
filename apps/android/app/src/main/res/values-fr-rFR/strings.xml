@@ -136,7 +136,7 @@
   <string name="journal_label">Journal</string>
   <string name="journal_submitted">Journal soumis</string>
   <string name="journal_type_warning">En changeant votre demande, tout le contenu écrit sera supprimé. Voulez-vous continuer?</string>
-  <string name="journals_write_placeholder">Écrivez vos pensées...</string>
+  <string name="journals_write_placeholder">Écrivez vos pensées…</string>
   <string name="keep_editing">Continuez à modifier</string>
   <string name="last_name_label">Nom</string>
   <string name="last_name_placeholder">Doe</string>
@@ -160,7 +160,7 @@
   <string name="lifescore_first_daily_lifescore_info_icon">Informations sur le score de vie quotidienne</string>
   <string name="lifescore_first_daily_lifescore_tip">Donnez-vous une note de 1 à 5 sur les énoncés suivants concernant les habitudes du livre High Performance Habits. Un « 1 » est faible et un « 5 » est élevé. L\'objectif n\'est pas d\'être parfait, mais de prendre davantage conscience chaque jour des habitudes les plus importantes pour vous aider à réussir à long terme.</string>
   <string name="lifescore_first_lifescore_assessment_description">L\'objectif n\'est pas d\'être parfait ; il s\'agit de prendre chaque jour davantage conscience des habitudes les plus importantes pour vous aider à réussir à long terme.</string>
-  <string name="lifescore_first_lifescore_cta">En savoir plus...</string>
+  <string name="lifescore_first_lifescore_cta">En savoir plus…</string>
   <string name="lifescore_first_whole_life_assessment_title">Faisons votre première évaluation complète de votre vie</string>
   <string name="lifescore_first_whole_life_lifescore_info">À propos de Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info_icon">Informations sur le score de vie entière</string>
@@ -396,4 +396,15 @@
   <string name="meetup_has_ended">Le Meetup est terminé</string>
   <string name="today_pst">Aujourd\'hui • %1$s - %2$s PST</string>
   <string name="live">En Direct</string>
+  <string name="chat_room_not_active">Salle de chat inactive</string>
+  <string name="unpin">Détacher</string>
+  <string name="pin">Épingler</string>
+  <string name="chat_save_message">Modifiez le message ci-dessus. Cliquez sur Enregistrer lorsque vous avez terminé.</string>
+  <string name="add_a_comment">Ajouter un commentaire…</string>
+  <string name="ban_user">Bannir l\'utilisateur</string>
+  <string name="view_less">Voir moins</string>
+  <string name="view_pinned_messages">Voir les messages épinglés</string>
+  <string name="community">Communauté</string>
+  <string name="sharing">Partage en cours…</string>
+  <string name="create_entry">Créer une Entrée</string>
 </resources>

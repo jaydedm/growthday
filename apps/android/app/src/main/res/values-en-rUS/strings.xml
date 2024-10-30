@@ -133,7 +133,7 @@
   <string name="journal_label">Journal</string>
   <string name="journal_submitted">Journal Submitted</string>
   <string name="journal_type_warning">By switching your prompt, all written content will be removed. Would you like to proceed?</string>
-  <string name="journals_write_placeholder">Write your thoughts...</string>
+  <string name="journals_write_placeholder">Write your thoughts…</string>
   <string name="keep_editing">Keep Editing</string>
   <string name="last_name_label">Last Name</string>
   <string name="last_name_placeholder">Doe</string>
@@ -157,7 +157,7 @@
   <string name="lifescore_first_daily_lifescore_info_icon">Daily Life Score Info</string>
   <string name="lifescore_first_daily_lifescore_tip">Give yourself a score of 1 to 5 on the following statements related to the habits in the . book High Performance Habits. A “1” is low, and a “5” is high. The goal isn’t to be perfect it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
   <string name="lifescore_first_lifescore_assessment_description">The goal isn’t to be perfect; it’s to become more self-aware every day about the habits that matter most in helping you reach long-term success.</string>
-  <string name="lifescore_first_lifescore_cta">Read more...</string>
+  <string name="lifescore_first_lifescore_cta">Read more…</string>
   <string name="lifescore_first_whole_life_assessment_title">Let\'s do your first Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info">About Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info_icon">Whole Life Life Score Info</string>
@@ -397,4 +397,15 @@
   <string name="meetup_has_ended">Meetup has ended</string>
   <string name="today_pst">Today • %1$s - %2$s PST</string>
   <string name="live">Live</string>
+  <string name="chat_room_not_active">Chat Room not active</string>
+  <string name="unpin">UnPin</string>
+  <string name="pin">Pin</string>
+  <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
+  <string name="add_a_comment">Add a comment…</string>
+  <string name="ban_user">Ban user</string>
+  <string name="view_less">View less</string>
+  <string name="view_pinned_messages">View pinned messages</string>
+  <string name="community">Community</string>
+  <string name="sharing">Sharing…</string>
+  <string name="create_entry">Create Entry</string>
 </resources>

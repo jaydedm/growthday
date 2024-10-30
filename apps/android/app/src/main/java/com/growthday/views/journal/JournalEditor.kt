@@ -98,14 +98,15 @@ fun JournalEditor(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(Color.Transparent)
-                                .padding(bottom = 50.dp),
+                                .padding(bottom = 40.dp),
                             onTextChanged = { newValue ->
                                 onTextChanged(index, newValue)
                                             println(newValue)
                                             },
                             autoFocus = index > 0,
                             showToolbarAlways = true,
-                            autoBlur = false
+                            autoBlur = false,
+                            removeSuggestions = !isPromptSelected
                         )
                     }
                 }
@@ -154,7 +155,7 @@ fun JournalEditorFooter(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(46.dp),
+                .height(40.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -179,7 +180,7 @@ fun JournalEditorFooter(
             Button(
                 onClick = onNextClick,
                 enabled = currentQuestionIndex < (questions.size - 1) || !isSaveDisabled,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                modifier = Modifier,
                 type = ButtonType.Primary,
                 locked = true,
                 placement = OfferPlacement.JOURNAL

@@ -132,7 +132,7 @@
   <string name="journal_label">Diario</string>
   <string name="journal_submitted">Revista enviada</string>
   <string name="journal_type_warning">Al cambiar tu solicitud, todo el contenido escrito será eliminado. ¿Te gustaría proceder?</string>
-  <string name="journals_write_placeholder">Escribe tus pensamientos...</string>
+  <string name="journals_write_placeholder">Escribe tus pensamientos…</string>
   <string name="keep_editing">Sigue editando</string>
   <string name="last_name_label">Apellido</string>
   <string name="last_name_placeholder">Doe</string>
@@ -156,7 +156,7 @@
   <string name="lifescore_first_daily_lifescore_info_icon">Información sobre la puntuación de la vida diaria</string>
   <string name="lifescore_first_daily_lifescore_tip">Dése una puntuación del 1 al 5 en las siguientes afirmaciones relacionadas con los hábitos del libro Hábitos de alto rendimiento. Un «1» es bajo y un «5» es alto. El objetivo no es ser perfecto, sino ser cada día más consciente de los hábitos que más importan para alcanzar el éxito a largo plazo.</string>
   <string name="lifescore_first_lifescore_assessment_description">El objetivo no es ser perfecto; es ser cada día más consciente de los hábitos que más importan para ayudarte a alcanzar el éxito a largo plazo.</string>
-  <string name="lifescore_first_lifescore_cta">Leer más...</string>
+  <string name="lifescore_first_lifescore_cta">Leer más…</string>
   <string name="lifescore_first_whole_life_assessment_title">Hagamos su primera evaluación de toda la vida</string>
   <string name="lifescore_first_whole_life_lifescore_info">Acerca de Whole Life Assessment</string>
   <string name="lifescore_first_whole_life_lifescore_info_icon">Información sobre la puntuación de Whole Life</string>
@@ -396,4 +396,15 @@
   <string name="meetup_has_ended">El Meetup ha terminado</string>
   <string name="today_pst">Hoy • %1$s - %2$s PST</string>
   <string name="live">En Vivo</string>
+  <string name="chat_room_not_active">Sala de chat inactiva</string>
+  <string name="unpin">Desfijar</string>
+  <string name="pin">Fijar</string>
+  <string name="chat_save_message">Edita el mensaje arriba. Haz clic en Guardar cuando hayas terminado.</string>
+  <string name="add_a_comment">Añadir un comentario…</string>
+  <string name="ban_user">Prohibir usuario</string>
+  <string name="view_less">Ver menos</string>
+  <string name="view_pinned_messages">Ver mensajes fijados</string>
+  <string name="community">Comunidad</string>
+  <string name="sharing">Compartiendo…</string>
+  <string name="create_entry">Crear Entrada</string>
 </resources>

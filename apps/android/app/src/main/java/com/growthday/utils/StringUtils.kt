@@ -10,3 +10,25 @@ fun String.initials(): String {
         parts.firstOrNull()?.take(2) ?: ""
     }
 }
+
+fun String.removeHtmlTagsAndEntities(): String {
+    val entityMap = mapOf(
+        "&nbsp;" to " ",
+        "&amp;" to "&",
+        "&lt;" to "<",
+        "&gt;" to ">",
+        "&quot;" to "\"",
+        "&#39;" to "'",
+        "&#8211;" to "–",
+        "&#8212;" to "—",
+        "&#8230;" to "..."
+    )
+    return entityMap.entries.fold(
+        this.replace(
+            Regex("<[^>]*>"),
+            ""
+        )
+    ) { text, (entity, replacement) ->
+        text.replace(entity, replacement)
+    }
+}

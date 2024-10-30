@@ -1,14 +1,10 @@
-
-import android.graphics.Color
-import android.graphics.PorterDuff
-import android.graphics.drawable.Drawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.RectShape
-import android.os.Build
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import android.view.inputmethod.EditorInfo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +33,7 @@ fun RichTextEditor(
     showToolbarAlways: Boolean = false,
     autoFocus: Boolean = false,
     autoBlur: Boolean = true,
+    removeSuggestions: Boolean = false
 ) {
     var isTextSet by remember { mutableStateOf(false) }
     val keyboardState by keyboardAsState()
@@ -52,7 +49,17 @@ fun RichTextEditor(
             val toolbar = view.findViewById<AztecToolbar>(R.id.formatting_toolbar)
 
             setupToolbar(toolbar, toolbarBackgroundColor)
-            setupVisualEditor(visualEditor, toolbar, initialText, isTextSet, onTextChanged, cursorColor, cursorColor, 12)
+            setupVisualEditor(
+                visualEditor,
+                toolbar,
+                initialText,
+                isTextSet,
+                onTextChanged,
+                cursorColor,
+                cursorColor,
+                12,
+                removeSuggestions
+            )
 
             isTextSet = true
             if (autoFocus) {
@@ -65,7 +72,8 @@ fun RichTextEditor(
         update = { view ->
             val visualEditor = view.findViewById<AztecText>(R.id.aztec)
             val toolbar = view.findViewById<AztecToolbar>(R.id.formatting_toolbar)
-            toolbar.visibility = if (keyboardState == Keyboard.Opened || showToolbarAlways) View.VISIBLE else View.GONE
+            toolbar.visibility =
+                if (keyboardState == Keyboard.Opened || showToolbarAlways) View.VISIBLE else View.GONE
 
             if (autoBlur && keyboardState == Keyboard.Closed) {
                 visualEditor.clearFocus()
@@ -81,16 +89,18 @@ fun RichTextEditor(
 private fun setupToolbar(toolbar: AztecToolbar, backgroundColor: Int) {
     toolbar.enableMediaMode(false)
     toolbar.setBackgroundColor(backgroundColor)
-    toolbar.setToolbarItems(ToolbarItems.BasicLayout(
-        ToolbarAction.HEADING,
-        ToolbarAction.BOLD,
-        ToolbarAction.ITALIC,
-        ToolbarAction.UNDERLINE,
-        ToolbarAction.LINK,
-        ToolbarAction.ORDERED_LIST,
-        ToolbarAction.UNORDERED_LIST,
-        ToolbarAction.HORIZONTAL_RULE
-    ))
+    toolbar.setToolbarItems(
+        ToolbarItems.BasicLayout(
+            ToolbarAction.HEADING,
+            ToolbarAction.BOLD,
+            ToolbarAction.ITALIC,
+            ToolbarAction.UNDERLINE,
+            ToolbarAction.LINK,
+            ToolbarAction.ORDERED_LIST,
+            ToolbarAction.UNORDERED_LIST,
+            ToolbarAction.HORIZONTAL_RULE
+        )
+    )
 }
 
 fun setupVisualEditor(
@@ -101,14 +111,28 @@ fun setupVisualEditor(
     onTextChanged: (String) -> Unit,
     cursorColor: Int, // Color resource
     textColor: Int,
-    cursorHeight: Int // Height in pixels
+    cursorHeight: Int, // Height in pixels
+    removeSuggestions: Boolean
 ) {
     visualEditor.enableSamsungPredictiveBehaviorOverride()
+
+    if (removeSuggestions) {
+        visualEditor.inputType = InputType.TYPE_CLASS_TEXT or
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
+            InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+
+        visualEditor.imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+    }
 
     Aztec.with(visualEditor, toolbar, object : IAztecToolbarClickListener {
         override fun onToolbarCollapseButtonClicked() {}
         override fun onToolbarExpandButtonClicked() {}
-        override fun onToolbarFormatButtonClicked(format: ITextFormat, isKeyboardShortcut: Boolean) {}
+        override fun onToolbarFormatButtonClicked(
+            format: ITextFormat,
+            isKeyboardShortcut: Boolean,
+        ) {
+        }
+
         override fun onToolbarHeadingButtonClicked() {}
         override fun onToolbarHtmlButtonClicked() {}
         override fun onToolbarListButtonClicked() {}
@@ -130,12 +154,7 @@ fun setupVisualEditor(
         onTextChanged(visualEditor.toPlainHtml())
     }
 
-    // Change cursor color
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        visualEditor.textCursorDrawable = createCursorDrawable(cursorColor, cursorHeight)
-    } else {
-        setCursorDrawableColor(visualEditor, cursorColor)
-    }
+    visualEditor.textCursorDrawable = createCursorDrawable(cursorColor, cursorHeight)
 }
 
 private fun createCursorDrawable(cursorColor: Int, cursorHeight: Int): ShapeDrawable {
@@ -144,20 +163,4 @@ private fun createCursorDrawable(cursorColor: Int, cursorHeight: Int): ShapeDraw
     shapeDrawable.intrinsicWidth = 4
     shapeDrawable.paint.color = cursorColor
     return shapeDrawable
-}
-
-private fun setCursorDrawableColor(aztecText: AztecText, color: Int) {
-    try {
-        val fEditor = TextView::class.java.getDeclaredField("mEditor")
-        fEditor.isAccessible = true
-        val editor = fEditor.get(aztecText)
-
-        val fCursorDrawable = editor.javaClass.getDeclaredField("mCursorDrawable")
-        fCursorDrawable.isAccessible = true
-
-        val drawables = fCursorDrawable.get(editor) as Array<Drawable>
-        drawables.forEach { it.setColorFilter(color, PorterDuff.Mode.SRC_IN) }
-    } catch (e: Exception) {
-        e.printStackTrace()
-    }
 }
