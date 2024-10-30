@@ -7,7 +7,6 @@ struct MeetupAuthorAndJoinCount: View {
     var showHostLabel =  false
     var avatarSize: CGFloat = 24
     var foregroundColor: Color = .textPrimary
-    @State private var animatedRSVPCount: Int? = nil
     @State private var authorProfile: UserProfile? = nil
     
     var body: some View {
@@ -41,7 +40,7 @@ struct MeetupAuthorAndJoinCount: View {
                 Spacer()
                 
                 HStack(spacing: 4) {
-                    if let rsvpCount = animatedRSVPCount, rsvpCount > 0 {
+                    if let rsvpCount = item.rsvpCount, rsvpCount > 0 {
                         Text("\(rsvpCount.formatted()) going")
                             .transition(.opacity)
                             .typography(.body)
@@ -51,25 +50,13 @@ struct MeetupAuthorAndJoinCount: View {
                 .padding(.trailing, ((item.thumbnail?.url.isEmpty) != nil) ? 0: 8)
             }.onFirstAppear{
                 Task {
-                    await getSocialProofData()
                     await getAuthorData()
                 }
             }
         }
     }
     
-    @MainActor
-    func getSocialProofData() async {
-        let data = await GrowthDayAPI.query(request: GraphQLRequest<SocialProof>.get(SocialProof.self, byIdentifier: .identifier(parentId: item.id)))
-        
-        if let rsvpCount = data??.rsvpCount {
-            withAnimation(.easeInOut(duration: 0.5)) {
-                animatedRSVPCount = rsvpCount
-            }
-        }
-
-    }
-    
+   
     @MainActor
     func getAuthorData() async {
         do {

@@ -1,16 +1,16 @@
 import SwiftUI
 
 struct MeetupGuidelinesView: View {
-    
+
     @State var isGuidelinesModelPresented = false
-    
+
     var body: some View {
         VStack(alignment: .center) {
             Button(action: {
                 isGuidelinesModelPresented = true
             }){
                 HStack {
-                    Image(systemName: "book.fill")
+                    Image(systemName: "book")
                     Text("Community Guidelines")
                 }
                 .frame(maxWidth: .infinity)
@@ -33,16 +33,16 @@ struct MeetupGuidelinesView: View {
 
 
 struct AcceptMeetupGuidelinesView: View {
-    
+
     @AppStorage("MeetupGuidelinesAccepted") private var guidelinesAccepted = false
-    
+
     var isGuidelinesModelPresented: Binding<Bool>
     var label = "Agree"
     var onAccept: (() -> Void)
-    
+
     var body: some View {
         VStack{
-            
+
         }
         .sheet(isPresented: isGuidelinesModelPresented){
             VStack {
@@ -56,13 +56,13 @@ struct AcceptMeetupGuidelinesView: View {
                         .typography(.bodySmall)
                         .multilineTextAlignment(.leading)
                     Spacer()
-                    
+
                 }
                 .onTapGesture {
                     guidelinesAccepted.toggle()
                 }
                 .padding(8)
-                
+
                 Button(action: {
                     onAccept()
                 }) {
@@ -70,13 +70,13 @@ struct AcceptMeetupGuidelinesView: View {
                 }
                 .buttonStyle(.primary, isDisabled: !guidelinesAccepted)
                 .disabled(!guidelinesAccepted)
-                
-                
+
+
             }
             .presentationDragIndicator(.visible)
             .padding()
         }
-        
+
     }
 }
 
@@ -108,7 +108,7 @@ var MeetupGuidelinesContent = """
 </li>
 </ul>
 <h4 id="growth-group-community-guidelines-rules">Growth Group Community Guidelines &amp; Rules</h4>
-<p>When you participate in Meetups, you agree to abide by the following 
+<p>When you participate in Meetups, you agree to abide by the following
 guidelines and you also agree to not encourage others to violate these guidelines. </p>
 <ol>
 <li>You must use your real name, including both first and last name. We don’t allow fake names to hide behind.</li>
