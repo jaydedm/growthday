@@ -1,12 +1,12 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { Trans } from '@lingui/macro';
-import Typography from '@mui/material/Typography';
+import { Typography } from '@mui/material';
+import Box from '@mui/material/Box';
 import styled from '@mui/material/styles/styled';
 import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
+import { usePathname } from 'next/navigation';
 import { APP_HEADER_HEIGHT } from '../../components/constants';
 
 enum TabsEnum {
@@ -52,7 +52,7 @@ export function CommunityTabs({}) {
               variant="h6"
               component="h1"
             >
-              <Trans id="community.feed">Feed</Trans>
+              <Trans id="community.feed.title">Feed</Trans>
             </Typography>
           }
           value={TabsEnum.Feed}

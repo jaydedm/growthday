@@ -13,15 +13,17 @@ import {
 import compact from 'lodash-es/compact';
 import sortBy from 'lodash-es/sortBy';
 
+export type FindEntityImagesEntityType =
+  | ListEntityItem
+  | ParentEntityItem
+  | EntityItem
+  | SearchEntityItem
+  | RecommendedItem
+  | undefined
+  | null;
+
 export function findEntityImages(
-  entity:
-    | ListEntityItem
-    | ParentEntityItem
-    | EntityItem
-    | SearchEntityItem
-    | RecommendedItem
-    | undefined
-    | null,
+  entity: FindEntityImagesEntityType,
   ...imageTypes: EntityImageType[]
 ) {
   if (entity?.images && Array.isArray(entity.images)) {

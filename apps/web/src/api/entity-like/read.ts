@@ -5,11 +5,9 @@ import { authStore } from '@/stores/auth-store';
 import { useQuery } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/data';
 
-export const getUserEntityLikeQueryKey = (entityId: Entity['id']) => [
-  'entity-like',
-  'user-entity-like',
-  entityId
-];
+export const getUserEntityLikeQueryKey = (
+  entityId: Entity['id'] | null | undefined
+) => ['entity-like', 'user-entity-like', entityId];
 
 const entityLikeSelectionSet = ['userProfileId', 'entityId', 'id'] as const;
 
@@ -24,22 +22,24 @@ export type EntityLikeSelectionSetResponse = SelectionSet<
  * @param entityId - The ID of the entity.
  * @returns The entry like object for current entity Id and user Id
  */
-export function useGetUserEntityLike(entityId: Entity['id']) {
+export function useGetUserEntityLike(
+  entityId: Entity['id'] | null | undefined
+) {
   const graphql = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 
   return useQuery<EntityLikeSelectionSetResponse | null>({
     queryKey: getUserEntityLikeQueryKey(entityId),
-    enabled: !!userId,
+    enabled: !!userId && !!entityId,
     queryFn: async () => {
-      if (!userId) {
+      if (!userId && !entityId) {
         return null;
       }
 
       const response =
         await graphql.models.EntityLike.listEntityLikeByEntityIdAndUserProfileId(
           {
-            entityId,
+            entityId: entityId ?? '',
             userProfileId: { eq: userId }
           },
           {
