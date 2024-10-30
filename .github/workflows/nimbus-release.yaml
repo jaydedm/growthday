@@ -13,25 +13,23 @@ jobs:
   nimbus-deploy-dev:
     name: Dev Nimbus Deploy
     concurrency:
-        group: dev-nimbus-deploy
-        cancel-in-progress: false
+      group: dev-nimbus-deploy
+      cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/nimbus
       environment: dev
-      amplify-app-name: 'nimbus'
-      build-backend: 'true'
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
   nimbus-deploy-prod:
     name: Prod Nimbus Deploy
     needs: [nimbus-deploy-dev]
     concurrency:
-        group: prod-nimbus-deploy
-        cancel-in-progress: false
+      group: prod-nimbus-deploy
+      cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/nimbus
       environment: prod
-      amplify-app-name: 'nimbus'
-      build-backend: 'true'
+      amplify-app-id: ${{vars.AMPLIFY_APP_ID}}
       webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}

@@ -13,11 +13,10 @@ jobs:
   cirrus-deploy-dev:
     name: Dev Cirrus Deploy
     concurrency:
-        group: dev-cirrus-deploy
-        cancel-in-progress: false
+      group: dev-cirrus-deploy
+      cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
       project-path: apps/cirrus
       environment: dev
-      amplify-app-name: 'cirrus'
-      build-backend: 'true'
+      amplify-app-id: ${{vars.CIRRUS_APP_ID}}

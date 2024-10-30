@@ -1,0 +1,20 @@
+name: Stratus Release Pipeline
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/stratus/**'
+      - '.github/workflows/stratus-release.yaml'
+      - '.github/workflows/amplify-gen2-deploy.yaml'
+jobs:
+  stratus-deploy-dev:
+    name: Dev Stratus Deploy
+    concurrency:
+      group: dev-stratus-deploy
+      cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/stratus
+      environment: dev
+      amplify-app-id: ${{vars.STRATUS_APP_ID}}

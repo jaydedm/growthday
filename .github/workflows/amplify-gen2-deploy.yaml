@@ -9,21 +9,16 @@ on:
         type: string
         description: Environment to deploy to
         required: true
+      amplify-app-id:
+        type: string
+        description: Amplify app ID to determine which app to build
+        required: true
       webhook-url:
         type: string
         description: Webhook URL to trigger frontend builds
         required: false
         default: ''
-      build-backend:
-        type: string
-        description: Flag to build the project backend resources
-        required: false
-        default: 'false'
-      amplify-app-name:
-        type: string
-        description: Amplify app name to determine which amplify app id for build
-        required: false
-        default: 'nimbus'
+
 jobs:
   amplify-deploy:
     name: Amplify Gen2 Deploy
@@ -40,47 +35,42 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
       - name: Setup Node
-        if: ${{inputs.build-backend == 'true'}}
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache-dependency-path: ${{inputs.project-path}}/package-lock.json
+
       - name: Assume Lookup Exports Role
-        if: ${{inputs.build-backend == 'true'}}
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
           aws-region: us-east-1
+
       - name: Lookup Amplify Build Role
         id: get-amplify-pipeline-role
-        if: ${{inputs.build-backend == 'true'}}
         run: |
           AMPLIFY_BUILD_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:AmplifyBuildPipelineRoleArn`].Value' --output text)
           echo "amplify-pipeline-role=${AMPLIFY_BUILD_ROLE}" >> $GITHUB_OUTPUT
           echo "$AMPLIFY_BUILD_ROLE"
+
       - name: Assume Amplify Pipeline Role
         id: assume-pipeline-role
-        if: ${{inputs.build-backend == 'true'}}
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
+
       - name: Install dependencies
-        if: ${{inputs.build-backend == 'true'}}
         run: npm ci
-      - name: Deploy Nimbus Backend Resources
-        if: ${{ inputs.build-backend == 'true' && inputs.amplify-app-name == 'nimbus' }}
+
+      - name: Deploy Amplify Backend Resources
         env:
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.AMPLIFY_APP_ID}}
-      - name: Deploy Cirrus Backend Resources
-        if: ${{ inputs.build-backend == 'true' && inputs.amplify-app-name == 'cirrus' }}
-        env:
-          APP_URL: ${{vars.APP_URL}}
-          APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{vars.CIRRUS_APP_ID}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{input.amplify-app-id}}
+
       - name: Deploy Frontend Resources
         if: ${{inputs.webhook-url != ''}}
         run: |
