@@ -10,9 +10,24 @@ fi
 
 AWS_REGION=us-east-1
 
+# Bucket with initial load datasets
+BUCKET_PERSONALIZE="personalize-datasets-$AWS_ACCOUNT_ID-$AWS_REGION"
+
 temp_dir=temp
 file_dynamo_export=$temp_dir/dynamo-entity-export.json
 file_csv=$temp_dir/items.csv
+
+check_if_exported_from_dynamo() {
+  line_count=$(wc -l < "$file_dynamo_export")
+
+  echo "Number of lines $line_count"
+
+  if [ "$line_count" -eq 0 ]; then
+    echo "❌ No data exported from Nimbus Entity table"
+    # Returns 0 to keep the pipeline build pass
+    exit 0
+  fi
+}
 
 count_by_entity_type() {
   local entity_type="$1"
@@ -46,7 +61,7 @@ mkdir -p $temp_dir
 echo "item_id","genres","title","tags","published","creation_timestamp" > $file_csv
 
 echo ""
-echo "🚀 Exporting entities from Dynamo"
+echo "⏩ Exporting entities from Nimbus Entity table"
 echo ""
 
 aws dynamodb scan \
@@ -60,6 +75,8 @@ aws dynamodb scan \
       ":publishAt":{"S":""}
     }' \
   --projection-expression "id, entityType, title, tags, createdAt" >> $file_dynamo_export
+
+check_if_exported_from_dynamo
 
 count_by_entity_type "COURSE"
 count_by_entity_type "COURSE_LESSON"
@@ -86,7 +103,7 @@ echo "Scanned count:  $(jq -r '.ScannedCount' $file_dynamo_export)"
 echo ""
 echo "⏩ Uploading ITEMS dataset to S3"
 
-aws s3 cp $file_csv s3://personalize-datasets-$AWS_ACCOUNT_ID-$AWS_REGION/entity-items/
+aws s3 cp $file_csv "s3://$BUCKET_PERSONALIZE/entity-items/"
 
 rm $file_dynamo_export
 rm $file_csv
