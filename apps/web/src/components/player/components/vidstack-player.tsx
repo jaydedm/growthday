@@ -3,17 +3,28 @@
 import './vidstack-player.scss';
 import { RenderHTML } from '@/libs/editor/html';
 import { useTheme } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { usePlayerTranslations } from '../utils/use-player-translations';
 import {
   isHLSProvider,
+  MediaPlayEvent,
+  MediaPauseEvent,
+  MediaWaitingEvent,
+  MediaPlayingEvent,
+  MediaStalledEvent,
+  MediaEndedEvent,
+  MediaAbortEvent,
+  MediaErrorEvent,
+  MediaErrorDetail,
+  MediaSeekingEvent,
+  MediaSeekedEvent,
   MediaPlayer,
   MediaPlayerProps,
   MediaPlayerQuery,
   MediaProvider,
   MediaProviderAdapter,
   Track,
-  TrackProps
+  TrackProps,
 } from '@vidstack/react';
 import {
   DefaultAudioLayout,
@@ -33,6 +44,8 @@ import { DragHandle } from './controls/drag-handle';
 import { OpenLink } from './controls/open-link';
 import { CloseButton } from './controls/close-button';
 import { UserCount } from './controls/user-count';
+import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
+import { useGraphqlClient } from '@/libs/amplify/client';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -43,6 +56,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   pathname?: string;
   footer?: string | null;
   viewerCount?: number;
+  entityId?: string;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -84,10 +98,14 @@ export function VidstackPlayer({
   pathname,
   footer,
   viewerCount,
+  entityId,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
   const translations = usePlayerTranslations();
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const graphqlClient = useGraphqlClient();
+  const sessionIdRef = useRef<string>();
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -99,6 +117,158 @@ export function VidstackPlayer({
     },
     []
   );
+
+  /* This event fires on every count of the interval. */
+  const onHeartbeat = async () => {
+    if (entityId) {
+      const response = await graphqlClient.mutations.sendViewHeartbeat({
+        sessionId: sessionIdRef.current,
+        entityId
+      });
+      if (response.errors) {
+        console.error('heartbeat error: ', response.errors);
+      }
+      if (response.data?.sessionId) {
+        sessionIdRef.current = response.data.sessionId
+      }
+    }
+  }
+
+  /** 
+   * This event is fired when a play button is clicked.
+   */
+  const handlePlay = (event: MediaPlayEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Resumed', entityId);
+    }
+    if (props.onPlay) {
+      props.onPlay(event);
+    }
+    if (!intervalRef.current) {
+      onHeartbeat();
+      intervalRef.current = setInterval(onHeartbeat, 15000);
+    }
+  }
+
+  /** 
+   * This event is fired when buffering ends and playback starts/resumes.
+   */
+  const handlePlaying = (event: MediaPlayingEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Buffer Completed', entityId);
+      sendPlaybackMetrics('Video Playback Started', entityId);
+    }
+    if (props.onPlaying) {
+      props.onPlaying(event);
+    }
+  };
+
+  /** 
+   * This event is fired when the pause button is clicked.
+   */
+  const handlePause = (event: MediaPauseEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Paused', entityId);
+    }
+    if (props.onPause) {
+      props.onPause(event);
+    }
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+  }
+
+  /** 
+   * This event is fired when buffering starts.
+   */
+  const handleWaiting = (event: MediaWaitingEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Buffer Started', entityId);
+    }
+    if (props.onWaiting) {
+      props.onWaiting(event);
+    }
+  };
+
+  /** 
+   * This event is fired when the browser is trying to fetch data but is not receiving it.
+   */
+  const handleStalled = (event: MediaStalledEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Interrupted', entityId);
+    }
+    if (props.onStalled) {
+      props.onStalled(event);
+    }
+  };
+
+  /**
+   * This event fires at the start of seeking a new position in the media timeline.
+   */
+  const handleSeeking = (detail: number, event: MediaSeekingEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Seek Started', entityId);
+    }
+    if (props.onSeeking) {
+      props.onSeeking(detail, event);
+    }
+  };
+
+  /**
+   * This event fires at the end of seeking a new position in the media timeline.
+   */
+  const handleSeeked = (detail: number, event: MediaSeekedEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Seek Completed', entityId);
+    }
+    if (props.onSeeked) {
+      props.onSeeked(detail, event);
+    }
+  };
+
+  /**
+   * This event fires when playback reaches the end of the media.
+   */
+  const handleEnded = (event: MediaEndedEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Completed', entityId);
+    }
+    if (props.onEnded) {
+      props.onEnded(event);
+    }
+  };
+
+  /**
+   * This event is fired when media loading has been aborted, 
+   * as when a user navigates away from the page.
+   */
+  const handleAbort = (event: MediaAbortEvent) => {
+    if (entityId) {
+      sendPlaybackMetrics('Video Playback Interrupted', entityId);
+    }
+    if (props.onAbort) {
+      props.onAbort(event);
+    }
+  };
+
+  /**
+   * This event is fired when an error occues while loading or playing media.
+   */
+  const handleError = (detail: MediaErrorDetail, event: MediaErrorEvent) => {
+    console.error('playback error: ', event.target, detail);
+    if (props.onError) {
+      props.onError(detail, event);
+    }
+  };
+
+  /**
+   * This event is fired when the component unmounts, and clears interval if one exists.
+   */
+  const handleUnmount = () => () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+  }
 
   const layoutProps: DefaultVideoLayoutProps | DefaultAudioLayoutProps = {
     icons: defaultLayoutIcons,
@@ -123,6 +293,8 @@ export function VidstackPlayer({
     )
   };
 
+  useEffect(handleUnmount, []);
+
   return (
     <MediaPlayer
       src=""
@@ -131,6 +303,16 @@ export function VidstackPlayer({
       playsInline
       {...props}
       ref={playerRef}
+      onPlay={handlePlay}
+      onPause={handlePause}
+      onWaiting={handleWaiting}
+      onPlaying={handlePlaying}
+      onStalled={handleStalled}
+      onSeeking={handleSeeking}
+      onSeeked={handleSeeked}
+      onEnded={handleEnded}
+      onAbort={handleAbort}
+      onError={handleError}
     >
       <MediaProvider />
       {tracks?.map((track) => <Track key={track.lang} {...track} />)}

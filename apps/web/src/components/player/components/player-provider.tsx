@@ -12,7 +12,7 @@ export function PlayerProvider() {
       {Object.entries(playerInstancesMap).map(
         ([key, { ref, props, node, pathname }]) => (
           <InPortal key={key} node={node}>
-            <VidstackPlayer {...props} playerRef={ref} pathname={pathname} />
+            <VidstackPlayer {...props} playerRef={ref} pathname={pathname} entityId={key}/>
           </InPortal>
         )
       )}
