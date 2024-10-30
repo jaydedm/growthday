@@ -25,6 +25,9 @@ struct CommunityScreen: View {
       .onAppear {
             UIScrollView.appearance().isScrollEnabled = false
       }
+      .onDisappear{
+          UIScrollView.appearance().isScrollEnabled = true
+      }
       .tabViewStyle(.page(indexDisplayMode: .never))
       .onChange(of: selectedTab){ _ in
         dismissKeyboard()

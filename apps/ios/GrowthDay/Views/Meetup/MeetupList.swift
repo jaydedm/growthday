@@ -66,6 +66,11 @@ struct MeetupList: View {
         .refreshable {
             await viewModel.search()
         }
+        .onAppear{
+            Task{
+                await viewModel.search()
+            }
+        }
         .listStyle(.plain)
         .onFirstAppear {
             Task {

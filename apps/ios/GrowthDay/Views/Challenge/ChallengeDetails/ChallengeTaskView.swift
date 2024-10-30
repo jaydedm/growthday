@@ -74,6 +74,7 @@ struct ChallengeTaskView: View {
             .foregroundColor(isComplete ? .green : .gray)
             .font(.system(size: 20))
             .onTapGesture {
+                if task.entityType == .challengeTaskJournal { return }
                 guard !(viewModel.challengeProgress?.isComplete ?? false) else { return }
                 isComplete ? handleUncompleteClick() : handleCompleteClick()
             }

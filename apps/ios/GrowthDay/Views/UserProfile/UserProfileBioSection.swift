@@ -6,7 +6,7 @@ struct UserProfileBioSection: View {
     var disabled: Bool = true
 
     private var isSaveButtonEnabled: Bool {
-        bio != viewModel.userProfile?.bio
+        bio != (viewModel.userProfile?.bio ?? "")
     }
 
     var body: some View {
