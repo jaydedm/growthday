@@ -1,5 +1,5 @@
-import {IAssessmentQuestions} from './assessment-questions';
-import {IImprovementRecommendations} from './improvement-recommendations';
+import { IAssessmentQuestions } from './assessment-questions';
+import { IImprovementRecommendations } from './improvement-recommendations';
 
 /**
  * Model definition for assessment-category
@@ -37,7 +37,7 @@ export enum EnumAssessmentCategoriesType {
   Weekly = 'Weekly',
   Daily = 'Daily',
   Main = 'Main',
-  TeamAssessment = 'TeamAssessment',
+  TeamAssessment = 'TeamAssessment'
 }
 
 export enum EnumAssessmentCategoriesSubType {
@@ -46,5 +46,5 @@ export enum EnumAssessmentCategoriesSubType {
   JobPerformance = 'JobPerformance',
   WellbeingMood = 'WellbeingMood',
   ManagerRelationship = 'ManagerRelationship',
-  JobSatisfaction = 'JobSatisfaction',
+  JobSatisfaction = 'JobSatisfaction'
 }

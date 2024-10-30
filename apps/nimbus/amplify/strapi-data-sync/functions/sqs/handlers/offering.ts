@@ -1,7 +1,9 @@
+import { v5 as uuidV5 } from 'uuid';
 import { OfferingModel } from '../appsync-models/offering';
 import { IOffering } from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateOfferingInput, CreateOfferingProductInput } from '../types';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { OfferingProductHandler } from './offering-product';
 
 type OfferingAndOfferingProduct = IOffering & {
@@ -20,6 +22,10 @@ export class OfferingHandler extends SyncHandler {
     });
   }
 
+  getId(entry: IOffering) {
+    return uuidV5('Offering' + entry.id, UUID_NAMESPACE);
+  }
+
   async transformRawEntry(
     entry: IOffering
   ): Promise<OfferingAndOfferingProduct> {
@@ -28,9 +34,9 @@ export class OfferingHandler extends SyncHandler {
     const offeringProducts: CreateOfferingProductInput[] = [];
 
     entry.products?.forEach((product) => {
-      if (entry.slugId && product.stripePriceId) {
+      if (entry.id && product.stripePriceId) {
         offeringProducts.push({
-          offeringId: entry.slugId,
+          offeringId: this.getId(entry),
           productId: product.stripePriceId
         });
       }
@@ -44,11 +50,6 @@ export class OfferingHandler extends SyncHandler {
 
   transform(entry: IOffering): CreateOfferingInput {
     super.transform(entry);
-
-    if (!entry.slugId) {
-      this.logger.error('Invalid entry: slug is required', { entry });
-      throw new Error('Invalid entry: slug is required');
-    }
 
     const features = (entry.features || [])
       .filter((feature) => feature)
@@ -72,14 +73,14 @@ export class OfferingHandler extends SyncHandler {
     };
 
     return {
+      id: this.getId(entry),
       title: entry.title,
-      slugId: entry.slugId,
-      isDefault: entry.isDefault,
       image: entry.image
         ? {
             height: entry.image.height,
             width: entry.image.width,
-            url: entry.image.url
+            url: entry.image.url,
+            cdnId: ''
           }
         : null,
       description: entry.description,

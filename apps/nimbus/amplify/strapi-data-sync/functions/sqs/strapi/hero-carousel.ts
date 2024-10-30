@@ -1,4 +1,4 @@
-import {ICarouselSlide} from './carousel-slide';
+import { ICarouselSlide } from './carousel-slide';
 
 /**
  * Model definition for hero-carousel
@@ -15,7 +15,7 @@ export interface IHeroCarousel {
 
 export enum EnumHeroCarouselType {
   DASHBOARD = 'DASHBOARD',
-  COURSE = 'COURSE',
+  COURSE = 'COURSE'
 }
 
 export enum EnumHeroCarouselLevel {
@@ -29,5 +29,5 @@ export enum EnumHeroCarouselLevel {
   CHALLENGE = 'CHALLENGE',
   ENTERPRISE = 'ENTERPRISE',
   ENTERPRISE_STARTER = 'ENTERPRISE_STARTER',
-  ALL_ACCESS = 'ALL_ACCESS',
+  ALL_ACCESS = 'ALL_ACCESS'
 }

@@ -1,4 +1,4 @@
-import {IShareWithType} from './share-with-type';
+import { IShareWithType } from './share-with-type';
 
 /**
  * Model definition for share

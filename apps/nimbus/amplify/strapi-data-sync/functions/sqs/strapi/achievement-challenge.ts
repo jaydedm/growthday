@@ -1,5 +1,5 @@
-import {IAchievementCelebration} from './achievement-celebration';
-import {IChallenges} from './challenges';
+import { IAchievementCelebration } from './achievement-celebration';
+import { IChallenges } from './challenges';
 
 /**
  * Model definition for achievement-challenge
@@ -15,5 +15,5 @@ export interface IAchievementChallenge {
 }
 
 export enum EnumAchievementChallengeType {
-  COMPLETION = 'COMPLETION',
+  COMPLETION = 'COMPLETION'
 }

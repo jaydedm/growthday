@@ -1,5 +1,5 @@
-import {IIntent} from './intent';
-import {IIntentCategory} from './intent-category';
+import { IIntent } from './intent';
+import { IIntentCategory } from './intent-category';
 
 /**
  * Model definition for IntentList

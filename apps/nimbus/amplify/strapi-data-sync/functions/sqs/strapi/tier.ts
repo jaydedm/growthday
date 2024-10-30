@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for tier
@@ -17,5 +17,5 @@ export interface ITier {
 export enum EnumTierName {
   Gold = 'Gold',
   Silver = 'Silver',
-  Bronze = 'Bronze',
+  Bronze = 'Bronze'
 }

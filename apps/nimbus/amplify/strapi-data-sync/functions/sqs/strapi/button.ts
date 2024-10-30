@@ -12,5 +12,5 @@ export interface IButton {
 
 export enum EnumButtonOnClick {
   nextStep = 'nextStep',
-  endFlow = 'endFlow',
+  endFlow = 'endFlow'
 }

@@ -1,4 +1,4 @@
-import {IAchievementJournalTier} from './achievement-journal-tier';
+import { IAchievementJournalTier } from './achievement-journal-tier';
 
 /**
  * Model definition for achievement-journal
@@ -15,11 +15,11 @@ export interface IAchievementJournal {
 }
 
 export enum EnumAchievementJournalType {
-  STREAK = 'STREAK',
+  STREAK = 'STREAK'
 }
 
 export enum EnumAchievementJournalInterval {
   DAILY = 'DAILY',
   WEEKLY = 'WEEKLY',
-  MONTHLY = 'MONTHLY',
+  MONTHLY = 'MONTHLY'
 }

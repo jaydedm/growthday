@@ -1,7 +1,7 @@
-import {ICommonShare} from './common-share';
-import {ICourseLessons} from './course-lessons';
-import {IFile} from './file';
-import {INotification} from './notification';
+import { ICommonShare } from './common-share';
+import { ICourseLessons } from './course-lessons';
+import { IFile } from './file';
+import { INotification } from './notification';
 
 /**
  * Model definition for daily-fire

@@ -1,13 +1,13 @@
-import {IDowngradeContent} from './downgrade-content';
-import {IFile} from './file';
-import {ILicenses} from './licenses';
-import {IOffers} from './offers';
-import {IOnboardFlow} from './onboard-flow';
-import {IOnboarding} from './onboarding';
-import {IOnboardingUpsells} from './onboarding-upsells';
-import {ISocialEvents} from './social-events';
-import {ITooltips} from './tooltips';
-import {IWebhooks} from './webhooks';
+import { IDowngradeContent } from './downgrade-content';
+import { IFile } from './file';
+import { ILicenses } from './licenses';
+import { IOffers } from './offers';
+import { IOnboardFlow } from './onboard-flow';
+import { IOnboarding } from './onboarding';
+import { IOnboardingUpsells } from './onboarding-upsells';
+import { ISocialEvents } from './social-events';
+import { ITooltips } from './tooltips';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for subscription-plan
@@ -64,8 +64,8 @@ export interface ISubscriptionPlans {
   partnerId?: string;
   partnerAccountUrl?: string;
   partnerLogo?: IFile;
-  partnerMonthlySKUs?: {[key: string]: any};
-  partnerYearlySKUs?: {[key: string]: any};
+  partnerMonthlySKUs?: { [key: string]: any };
+  partnerYearlySKUs?: { [key: string]: any };
   isPurchasable: boolean;
   isGiftable: boolean;
   createdAt?: string | null;
@@ -79,5 +79,5 @@ export enum EnumSubscriptionPlansLevel {
   MASTERY = 'MASTERY',
   ALL_ACCESS = 'ALL_ACCESS',
   ENTERPRISE = 'ENTERPRISE',
-  ENTERPRISE_STARTER = 'ENTERPRISE_STARTER',
+  ENTERPRISE_STARTER = 'ENTERPRISE_STARTER'
 }

@@ -1,5 +1,5 @@
-import {IMarketingCampaigns} from './marketing-campaigns';
-import {ISteps} from './steps';
+import { IMarketingCampaigns } from './marketing-campaigns';
+import { ISteps } from './steps';
 
 /**
  * Model definition for Signup-flow
@@ -27,5 +27,5 @@ export enum EnumSignupFlowType {
   PARTNER_FLOW = 'PARTNER_FLOW',
   PARTNER_REFERRAL_FLOW = 'PARTNER_REFERRAL_FLOW',
   DEFAULT_BUY_FLOW = 'DEFAULT_BUY_FLOW',
-  TEAM = 'TEAM',
+  TEAM = 'TEAM'
 }

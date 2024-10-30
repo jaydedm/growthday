@@ -2,14 +2,14 @@ import { AppSyncModel } from '../types';
 
 export const OfferingModel: AppSyncModel = {
   name: 'Offering',
-  primaryKey: 'slugId',
+  primaryKey: 'id',
   selectionSet: [
+    'id',
     'title',
-    'slugId',
-    'isDefault',
     'image.height',
     'image.width',
     'image.url',
+    'image.cdnId',
     'description',
     'cta',
     'features.title',

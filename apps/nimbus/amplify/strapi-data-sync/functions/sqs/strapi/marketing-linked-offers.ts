@@ -1,4 +1,4 @@
-import {IOffers} from './offers';
+import { IOffers } from './offers';
 
 /**
  * Model definition for marketing-linked-offers

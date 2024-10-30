@@ -1,10 +1,10 @@
-import {IGrowthGroupEvents} from './growth-group-events';
-import {IGrowthGroupWebhooks} from './growth-group-webhooks';
-import {IGrowthgroupsBanner} from './growthgroups-banner';
-import {IGrowthgroupsCourseBanner} from './growthgroups-course-banner';
-import {IGrowthgroupsModal} from './growthgroups-modal';
-import {IGrowthgroupsTooltips} from './growthgroups-tooltips';
-import {IGrowthgroupsUpsellContent} from './growthgroups-upsell-content';
+import { IGrowthGroupEvents } from './growth-group-events';
+import { IGrowthGroupWebhooks } from './growth-group-webhooks';
+import { IGrowthgroupsBanner } from './growthgroups-banner';
+import { IGrowthgroupsCourseBanner } from './growthgroups-course-banner';
+import { IGrowthgroupsModal } from './growthgroups-modal';
+import { IGrowthgroupsTooltips } from './growthgroups-tooltips';
+import { IGrowthgroupsUpsellContent } from './growthgroups-upsell-content';
 
 /**
  * Model definition for growth-group-content

@@ -1,7 +1,7 @@
-import {IMarketingLinkedOffers} from './marketing-linked-offers';
-import {IMarketingPlanTrial} from './marketing-plan-trial';
-import {IOffers} from './offers';
-import {ISubscriptionPlans} from './subscription-plans';
+import { IMarketingLinkedOffers } from './marketing-linked-offers';
+import { IMarketingPlanTrial } from './marketing-plan-trial';
+import { IOffers } from './offers';
+import { ISubscriptionPlans } from './subscription-plans';
 
 /**
  * Model definition for marketing-plan
@@ -21,5 +21,5 @@ export interface IMarketingPlan {
 
 export enum EnumMarketingPlanFrequency {
   YEAR = 'YEAR',
-  MONTH = 'MONTH',
+  MONTH = 'MONTH'
 }

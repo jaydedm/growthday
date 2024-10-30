@@ -1,6 +1,6 @@
-import {IFile} from './file';
-import {IReferralGuidelines} from './referral-guidelines';
-import {IReferralStep} from './referral-step';
+import { IFile } from './file';
+import { IReferralGuidelines } from './referral-guidelines';
+import { IReferralStep } from './referral-step';
 
 /**
  * Model definition for Referral Content

@@ -1,6 +1,7 @@
-import {ICommonShare} from './common-share';
-import {IEntityImage} from './entity-image';
-import {IMedia} from './media';
+import { ICommonShare } from './common-share';
+import { IEntitlementCheck } from './entitlement-check';
+import { IEntityImage } from './entity-image';
+import { IMedia } from './media';
 
 /**
  * Model definition for Entity
@@ -17,6 +18,7 @@ export interface IEntity {
   shareContent?: ICommonShare;
   images: IEntityImage[];
   media?: IMedia;
+  entitlement?: IEntitlementCheck;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
@@ -26,11 +28,11 @@ export enum EnumEntityEntityType {
   DAILYFIRE = 'DAILYFIRE',
   REPLAY = 'REPLAY',
   FEATURED_VIDEO = 'FEATURED_VIDEO',
-  GROWTH_REC = 'GROWTH_REC',
+  GROWTH_REC = 'GROWTH_REC'
 }
 
 export enum EnumEntityVisibility {
   PUBLIC = 'PUBLIC',
   PRIVATE = 'PRIVATE',
-  UNLISTED = 'UNLISTED',
+  UNLISTED = 'UNLISTED'
 }

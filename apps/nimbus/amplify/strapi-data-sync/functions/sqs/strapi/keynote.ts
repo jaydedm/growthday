@@ -1,9 +1,10 @@
-import {IAccess} from './access';
-import {IFile} from './file';
-import {IKeynoteModerator} from './keynote-moderator';
-import {IMedia} from './media';
-import {INotification} from './notification';
-import {IVideoOverlay} from './video-overlay';
+import { IAccess } from './access';
+import { IEntitlementCheck } from './entitlement-check';
+import { IFile } from './file';
+import { IKeynoteModerator } from './keynote-moderator';
+import { IMedia } from './media';
+import { INotification } from './notification';
+import { IVideoOverlay } from './video-overlay';
 
 /**
  * Model definition for Keynote
@@ -32,6 +33,7 @@ export interface IKeynote {
   rsvpNotification?: INotification;
   reminderNotification?: INotification;
   videoOverlay?: IVideoOverlay;
+  entitlement?: IEntitlementCheck;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
@@ -39,11 +41,11 @@ export interface IKeynote {
 
 export enum EnumKeynoteType {
   PUBLIC = 'PUBLIC',
-  PRIVATE = 'PRIVATE',
+  PRIVATE = 'PRIVATE'
 }
 
 export enum EnumKeynoteChannel {
-  VIDEO = 'VIDEO',
+  VIDEO = 'VIDEO'
 }
 
 export enum EnumKeynoteState {
@@ -51,5 +53,5 @@ export enum EnumKeynoteState {
   LIVE = 'LIVE',
   ENDED = 'ENDED',
   REPLAY = 'REPLAY',
-  REDIRECT_TO_EVENT = 'REDIRECT_TO_EVENT',
+  REDIRECT_TO_EVENT = 'REDIRECT_TO_EVENT'
 }

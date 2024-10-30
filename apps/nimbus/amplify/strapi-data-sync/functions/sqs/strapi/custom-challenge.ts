@@ -1,4 +1,4 @@
-import {ICustomChallengeItems} from './custom-challenge-items';
+import { ICustomChallengeItems } from './custom-challenge-items';
 
 /**
  * Model definition for custom_challenge

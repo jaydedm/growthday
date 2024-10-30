@@ -7,15 +7,14 @@
 - ### [DataSync Development Mode](#datasync-development-mode-1)
 - ### [Amplify Data Modeling - Known Limitations](#amplify-data-modeling---known-limitations-1)
 - ### Learn More
-    - [AWS Amplify](#aws-amplify)
-    - [AWS AppSync](#aws-appsync)
-    - [AWS Cognito](#aws-cognito)
-    - [AWS CDK](#aws-cdk)
-    - [AWS Lambda](#aws-lambda)
-    - [AWS OpenSearch](#amazon-opensearch-service)
-    - [AWS DynamoDb](#dynamodb)
-    - [AWS GraphQL](#graphql)
-
+  - [AWS Amplify](#aws-amplify)
+  - [AWS AppSync](#aws-appsync)
+  - [AWS Cognito](#aws-cognito)
+  - [AWS CDK](#aws-cdk)
+  - [AWS Lambda](#aws-lambda)
+  - [AWS OpenSearch](#amazon-opensearch-service)
+  - [AWS DynamoDb](#dynamodb)
+  - [AWS GraphQL](#graphql)
 
 ## Overview
 
@@ -98,6 +97,18 @@ Or you can set the secrets in one go using the steps below:
 
 You should be good to go now 🚀
 
+#### Setup strapi typings
+
+You can grab the latest strapi collection typings using the script below. These are used in strapi sync handler lambdas
+
+**Run the script to download latest strapi typings**:
+
+```bash
+npm run fetch-strapi-typings
+```
+
+You should be good to go now 🚀
+
 ## Deploy Sandbox
 
 Then, utilize Amplify to create the sandbox environments where necessary:
@@ -149,9 +160,11 @@ or via the Postman Collection defined here: `/apps/nimbus/DataSync.postman_colle
 ## Amplify Data Modeling - Known Limitations
 
 ### Using the Primary Identifier in a `belongsTo` Relationship.
+
 When the mobile clients generate models, if the primary identifier for `Model B` is used with `belongsTo()` to indicate that `Model A`, the mobile SDKs will not correctly generate the associations. The application will compile, but GraphQL queries will fail when trying to persist data to the backend.
 
 Here's an example of what **NOT** to do:
+
 ```js
 ModelA: a
   .model({
@@ -210,5 +223,3 @@ To deepen your understanding of the tools and technologies used in Nimbus, explo
 
 - [GraphQL Documentation](https://graphql.org/learn/): Official documentation and learning resources for GraphQL.
 - [GraphQL Best Practices](https://graphql.org/learn/best-practices/): Recommended practices for building efficient and scalable GraphQL APIs.
-
-

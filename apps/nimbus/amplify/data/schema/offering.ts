@@ -1,11 +1,6 @@
 import { a } from '@aws-amplify/backend';
 
-export const productSchema = {
-  OfferingImage: a.customType({
-    height: a.integer(),
-    width: a.integer(),
-    url: a.url().required()
-  }),
+export const offeringSchema = {
   OfferingFeature: a.customType({
     title: a.string().required(),
     icon: a.enum([
@@ -41,16 +36,19 @@ export const productSchema = {
   Offering: a
     .model({
       title: a.string(),
-      slugId: a.id().required(),
-      isDefault: a.boolean().default(false),
-      image: a.ref('OfferingImage'),
+      image: a.ref('CdnImage'),
       description: a.string(),
       cta: a.string().default('Continue'),
       products: a.hasMany('OfferingProduct', 'offeringId'),
       features: a.ref('OfferingFeature').array(),
-      overrides: a.ref('OfferingOverrides')
+      overrides: a.ref('OfferingOverrides'),
+      offeringStackOfferings: a.hasMany('OfferingStack', 'offeringId'),
+      offeringStackOrderBumps: a.hasMany('OfferingStack', 'orderBumpId'),
+      offeringStackUpsellOfferings: a.hasMany(
+        'OfferingStackUpsell',
+        'offeringId'
+      )
     })
-    .identifier(['slugId'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -64,6 +62,43 @@ export const productSchema = {
       productId: a.id().required(),
       offering: a.belongsTo('Offering', 'offeringId'),
       product: a.belongsTo('Product', 'productId')
+    })
+    .authorization((allow) => [
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
+    ]),
+
+  OfferingStack: a
+    .model({
+      title: a.string(),
+      offeringId: a.id().required(),
+      offering: a.belongsTo('Offering', 'offeringId'),
+      orderBumpId: a.id(),
+      orderBump: a.belongsTo('Offering', 'orderBumpId'),
+      upsell: a.hasOne('OfferingStackUpsell', 'offeringStackId'),
+      campaign: a.hasMany('Campaign', 'offeringStackId')
+    })
+    .authorization((allow) => [
+      allow.guest().to(['read']),
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read']),
+      allow.group('content')
+    ]),
+
+  OfferingStackUpsell: a
+    .model({
+      offeringId: a.id().required(),
+      offering: a.belongsTo('Offering', 'offeringId'),
+      upsellYesId: a.id(),
+      upsellYes: a.belongsTo('OfferingStackUpsell', 'upsellYesId'),
+      upsellYesParent: a.hasOne('OfferingStackUpsell', 'upsellYesId'),
+      upsellNoId: a.id(),
+      upsellNo: a.belongsTo('OfferingStackUpsell', 'upsellNoId'),
+      upsellNoParent: a.hasOne('OfferingStackUpsell', 'upsellNoId'),
+      offeringStackId: a.id().required(),
+      offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')
     })
     .authorization((allow) => [
       allow.guest().to(['read']),

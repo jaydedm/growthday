@@ -13,12 +13,12 @@ export interface IGrowthGroupWebhooks {
 
 export enum EnumGrowthGroupWebhooksType {
   KAJABI = 'KAJABI',
-  PROOF = 'PROOF',
+  PROOF = 'PROOF'
 }
 
 export enum EnumGrowthGroupWebhooksTrigger {
   SIGNUP = 'SIGNUP',
   JOINED = 'JOINED',
   CREATED = 'CREATED',
-  STARTED = 'STARTED',
+  STARTED = 'STARTED'
 }

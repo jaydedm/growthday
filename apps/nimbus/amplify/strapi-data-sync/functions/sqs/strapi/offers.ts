@@ -1,13 +1,13 @@
-import {IBulletListItem} from './bullet-list-item';
-import {IChallenges} from './challenges';
-import {ICourses} from './courses';
-import {IFile} from './file';
-import {ILicenses} from './licenses';
-import {IOnboarding} from './onboarding';
-import {IPlan} from './plan';
-import {ISocialEvents} from './social-events';
-import {ITooltips} from './tooltips';
-import {IWebhooks} from './webhooks';
+import { IBulletListItem } from './bullet-list-item';
+import { IChallenges } from './challenges';
+import { ICourses } from './courses';
+import { IFile } from './file';
+import { ILicenses } from './licenses';
+import { IOnboarding } from './onboarding';
+import { IPlan } from './plan';
+import { ISocialEvents } from './social-events';
+import { ITooltips } from './tooltips';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for offer
@@ -68,13 +68,13 @@ export enum EnumOffersType {
   PLAN_SUBSCRIPTION_UPGRADE = 'PLAN_SUBSCRIPTION_UPGRADE',
   CHALLENGE_SUBSCRIPTION_UPGRADE = 'CHALLENGE_SUBSCRIPTION_UPGRADE',
   ONE_TIME_OFFERS = 'ONE_TIME_OFFERS',
-  GROWTH_GROUP_SUBSCRIPTION_UPGRADE = 'GROWTH_GROUP_SUBSCRIPTION_UPGRADE',
+  GROWTH_GROUP_SUBSCRIPTION_UPGRADE = 'GROWTH_GROUP_SUBSCRIPTION_UPGRADE'
 }
 
 export enum EnumOffersInterval {
   ONE_TIME = 'ONE_TIME',
   MONTH = 'MONTH',
-  YEAR = 'YEAR',
+  YEAR = 'YEAR'
 }
 
 export enum EnumOffersChangeToPlan {
@@ -85,5 +85,5 @@ export enum EnumOffersChangeToPlan {
   BASIC_MONTH = 'BASIC_MONTH',
   STARTER_MONTH = 'STARTER_MONTH',
   MASTERY_MONTH = 'MASTERY_MONTH',
-  ALL_ACCESS_MONTH = 'ALL_ACCESS_MONTH',
+  ALL_ACCESS_MONTH = 'ALL_ACCESS_MONTH'
 }

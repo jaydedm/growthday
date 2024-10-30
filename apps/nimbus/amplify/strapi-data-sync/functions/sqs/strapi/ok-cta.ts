@@ -14,5 +14,5 @@ export enum EnumOkCtaOnClick {
   ok = 'ok',
   cancel = 'cancel',
   closeModal = 'closeModal',
-  nextModal = 'nextModal',
+  nextModal = 'nextModal'
 }

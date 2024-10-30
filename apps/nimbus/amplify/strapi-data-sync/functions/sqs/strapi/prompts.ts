@@ -1,4 +1,4 @@
-import {IPromptsCategories} from './prompts-categories';
+import { IPromptsCategories } from './prompts-categories';
 
 /**
  * Model definition for prompt

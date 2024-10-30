@@ -1,5 +1,5 @@
-import {IOptionList} from './option-list';
-import {IWebhooks} from './webhooks';
+import { IOptionList } from './option-list';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for Radio

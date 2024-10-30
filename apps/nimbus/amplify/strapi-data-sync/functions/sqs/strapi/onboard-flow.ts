@@ -1,6 +1,6 @@
-import {IMarketingCampaigns} from './marketing-campaigns';
-import {IOnboardModal} from './onboard-modal';
-import {ISubscriptionPlans} from './subscription-plans';
+import { IMarketingCampaigns } from './marketing-campaigns';
+import { IOnboardModal } from './onboard-modal';
+import { ISubscriptionPlans } from './subscription-plans';
 
 /**
  * Model definition for Onboard-flow
@@ -26,5 +26,5 @@ export enum EnumOnboardFlowType {
   CAMPAIGN = 'CAMPAIGN',
   GROWTH_GROUP = 'GROWTH_GROUP',
   FREE_CHALLENGE = 'FREE_CHALLENGE',
-  INTENTS_ONLY = 'INTENTS_ONLY',
+  INTENTS_ONLY = 'INTENTS_ONLY'
 }

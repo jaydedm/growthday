@@ -1,4 +1,4 @@
-import {IPlanSelect} from './plan-select';
+import { IPlanSelect } from './plan-select';
 
 /**
  * Model definition for PlanTabs

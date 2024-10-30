@@ -1,4 +1,4 @@
-import {ICommonShare} from './common-share';
+import { ICommonShare } from './common-share';
 
 /**
  * Model definition for shareWithType
@@ -23,5 +23,5 @@ export enum EnumShareWithTypeType {
   CHALLENGE_COMPLETE = 'CHALLENGE_COMPLETE',
   CHALLENGE_JOIN = 'CHALLENGE_JOIN',
   DAILY_FIRE = 'DAILY_FIRE',
-  COURSE = 'COURSE',
+  COURSE = 'COURSE'
 }

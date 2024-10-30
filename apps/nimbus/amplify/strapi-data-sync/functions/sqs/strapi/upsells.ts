@@ -1,4 +1,4 @@
-import {IMarketingLinkedOffers} from './marketing-linked-offers';
+import { IMarketingLinkedOffers } from './marketing-linked-offers';
 
 /**
  * Model definition for upsells
@@ -19,5 +19,5 @@ export enum EnumUpsellsType {
   PLAN_DOWNGRADE_ALL_ACCESS = 'PLAN_DOWNGRADE_ALL_ACCESS',
   PLAN_CANCEL_BASIC = 'PLAN_CANCEL_BASIC',
   PLAN_CANCEL_MASTERY = 'PLAN_CANCEL_MASTERY',
-  PLAN_CANCEL_ALL_ACCESS = 'PLAN_CANCEL_ALL_ACCESS',
+  PLAN_CANCEL_ALL_ACCESS = 'PLAN_CANCEL_ALL_ACCESS'
 }

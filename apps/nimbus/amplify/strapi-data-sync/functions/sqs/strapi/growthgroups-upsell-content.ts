@@ -1,5 +1,5 @@
-import {IGrowthgroupsUpsellContentLevel} from './growthgroups-upsell-content-level';
-import {IGrowthgroupsUpsellContentRole} from './growthgroups-upsell-content-role';
+import { IGrowthgroupsUpsellContentLevel } from './growthgroups-upsell-content-level';
+import { IGrowthgroupsUpsellContentRole } from './growthgroups-upsell-content-role';
 
 /**
  * Model definition for Growthgroups-upsell-content

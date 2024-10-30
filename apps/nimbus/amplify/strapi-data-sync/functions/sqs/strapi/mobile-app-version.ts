@@ -5,7 +5,7 @@ export interface IMobileAppVersion {
   id: number;
   androidVersion?: string;
   force?: boolean;
-  user?: {[key: string]: any};
+  user?: { [key: string]: any };
   iosVersion?: string;
   title?: string;
   subTitle?: string;

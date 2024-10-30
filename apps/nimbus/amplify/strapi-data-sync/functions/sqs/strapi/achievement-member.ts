@@ -1,4 +1,4 @@
-import {IAchievementMemberTier} from './achievement-member-tier';
+import { IAchievementMemberTier } from './achievement-member-tier';
 
 /**
  * Model definition for achievement-member
@@ -14,11 +14,11 @@ export interface IAchievementMember {
 }
 
 export enum EnumAchievementMemberType {
-  STREAK = 'STREAK',
+  STREAK = 'STREAK'
 }
 
 export enum EnumAchievementMemberInterval {
   DAILY = 'DAILY',
   WEEKLY = 'WEEKLY',
-  MONTHLY = 'MONTHLY',
+  MONTHLY = 'MONTHLY'
 }

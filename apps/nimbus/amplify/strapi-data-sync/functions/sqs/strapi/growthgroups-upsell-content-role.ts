@@ -14,5 +14,5 @@ export enum EnumGrowthgroupsUpsellContentRoleValue {
   CO_HOST = 'CO_HOST',
   ATTENDEE = 'ATTENDEE',
   SPEAKER = 'SPEAKER',
-  WAITING_ROOM = 'WAITING_ROOM',
+  WAITING_ROOM = 'WAITING_ROOM'
 }

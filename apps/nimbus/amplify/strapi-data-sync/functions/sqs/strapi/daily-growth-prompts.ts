@@ -20,5 +20,5 @@ export enum EnumDailyGrowthPromptsType {
   dailyHistory = 'dailyHistory',
   weeklyHistory = 'weeklyHistory',
   monthlyHistory = 'monthlyHistory',
-  default = 'default',
+  default = 'default'
 }

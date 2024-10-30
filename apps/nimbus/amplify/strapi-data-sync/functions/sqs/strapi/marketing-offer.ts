@@ -1,5 +1,5 @@
-import {IMarketingLinkedOffers} from './marketing-linked-offers';
-import {IOffers} from './offers';
+import { IMarketingLinkedOffers } from './marketing-linked-offers';
+import { IOffers } from './offers';
 
 /**
  * Model definition for marketing-offer

@@ -28,5 +28,5 @@ export enum EnumCancelledMembershipType {
   POPUP_EVENT = 'POPUP_EVENT',
   BANNER_EVENT = 'BANNER_EVENT',
   POPUP_PLAN = 'POPUP_PLAN',
-  BANNER_PLAN = 'BANNER_PLAN',
+  BANNER_PLAN = 'BANNER_PLAN'
 }

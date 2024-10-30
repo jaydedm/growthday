@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for notification-template
@@ -37,5 +37,5 @@ export enum EnumNotificationTemplatesType {
   DAILY_FIRE = 'DAILY_FIRE',
   KEYNOTE = 'KEYNOTE',
   WORKSHOP = 'WORKSHOP',
-  STREAK = 'STREAK',
+  STREAK = 'STREAK'
 }

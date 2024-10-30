@@ -1,4 +1,4 @@
-import {IEvents} from './events';
+import { IEvents } from './events';
 
 /**
  * Model definition for marketing-live-event

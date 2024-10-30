@@ -15,12 +15,12 @@ export enum EnumGrowthGroupEventsType {
   FACEBOOK = 'FACEBOOK',
   BING = 'BING',
   GOOGLE = 'GOOGLE',
-  MIXPANEL = 'MIXPANEL',
+  MIXPANEL = 'MIXPANEL'
 }
 
 export enum EnumGrowthGroupEventsTrigger {
   SIGNUP = 'SIGNUP',
   CREATED = 'CREATED',
   JOINED = 'JOINED',
-  STARTED = 'STARTED',
+  STARTED = 'STARTED'
 }

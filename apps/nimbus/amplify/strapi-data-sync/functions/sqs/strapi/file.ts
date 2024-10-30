@@ -1,4 +1,4 @@
-import {IFolder} from './folder';
+import { IFolder } from './folder';
 
 /**
  * Model definition for File
@@ -10,7 +10,7 @@ export interface IFile {
   caption?: string;
   width?: number;
   height?: number;
-  formats?: {[key: string]: any};
+  formats?: { [key: string]: any };
   hash: string;
   ext?: string;
   mime: string;
@@ -18,7 +18,7 @@ export interface IFile {
   url: string;
   previewUrl?: string;
   provider: string;
-  provider_metadata?: {[key: string]: any};
+  provider_metadata?: { [key: string]: any };
   related?: any;
   folder?: IFolder;
   folderPath: string;

@@ -1,4 +1,4 @@
-import {ICancelFlowModal} from './cancel-flow-modal';
+import { ICancelFlowModal } from './cancel-flow-modal';
 
 /**
  * Model definition for Cancel-flow-scenario

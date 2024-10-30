@@ -1,4 +1,4 @@
-import {IFields} from './fields';
+import { IFields } from './fields';
 
 /**
  * Model definition for SingleField

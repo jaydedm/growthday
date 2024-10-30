@@ -1,7 +1,7 @@
-import {IAchievementBadge} from './achievement-badge';
-import {IAchievementCelebration} from './achievement-celebration';
-import {IAchievementCertificate} from './achievement-certificate';
-import {IAchievementCoin} from './achievement-coin';
+import { IAchievementBadge } from './achievement-badge';
+import { IAchievementCelebration } from './achievement-celebration';
+import { IAchievementCertificate } from './achievement-certificate';
+import { IAchievementCoin } from './achievement-coin';
 
 /**
  * Model definition for achievement-member-tier

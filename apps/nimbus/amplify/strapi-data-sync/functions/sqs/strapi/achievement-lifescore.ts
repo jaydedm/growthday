@@ -1,4 +1,4 @@
-import {IAchievementLifescoreTier} from './achievement-lifescore-tier';
+import { IAchievementLifescoreTier } from './achievement-lifescore-tier';
 
 /**
  * Model definition for achievement-lifescore
@@ -15,11 +15,11 @@ export interface IAchievementLifescore {
 }
 
 export enum EnumAchievementLifescoreType {
-  STREAK = 'STREAK',
+  STREAK = 'STREAK'
 }
 
 export enum EnumAchievementLifescoreInterval {
   DAILY = 'DAILY',
   WEEKLY = 'WEEKLY',
-  MONTHLY = 'MONTHLY',
+  MONTHLY = 'MONTHLY'
 }

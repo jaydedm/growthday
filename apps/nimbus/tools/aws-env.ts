@@ -9,5 +9,5 @@ export const {
   AMPLIFY_APP_ID = 'd9hho3eated2o',
   AMPLIFY_BRANCH = 'main',
   AMPLIFY_SANDBOX_STACK_ID = '',
-  SANDBOX_IDENTIFER
+  SANDBOX_IDENTIFIER
 } = process.env;

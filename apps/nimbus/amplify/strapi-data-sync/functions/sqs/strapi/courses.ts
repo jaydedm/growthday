@@ -1,10 +1,11 @@
-import {IBanner} from './banner';
-import {ICommonShare} from './common-share';
-import {IContentTags} from './content-tags';
-import {ICourseChapters} from './course-chapters';
-import {ICourseLessons} from './course-lessons';
-import {IFile} from './file';
-import {IRecommendedResources} from './recommended-resources';
+import { IBanner } from './banner';
+import { ICommonShare } from './common-share';
+import { IContentTags } from './content-tags';
+import { ICourseChapters } from './course-chapters';
+import { ICourseLessons } from './course-lessons';
+import { IEntitlementCheck } from './entitlement-check';
+import { IFile } from './file';
+import { IRecommendedResources } from './recommended-resources';
 
 /**
  * Model definition for course
@@ -29,6 +30,7 @@ export interface ICourses {
   isFree?: boolean;
   shareContent?: ICommonShare;
   banner?: IBanner;
+  entitlement?: IEntitlementCheck;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;

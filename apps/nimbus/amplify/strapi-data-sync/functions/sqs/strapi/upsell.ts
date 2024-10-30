@@ -1,4 +1,4 @@
-import {IUpsells} from './upsells';
+import { IUpsells } from './upsells';
 
 /**
  * Model definition for upsell

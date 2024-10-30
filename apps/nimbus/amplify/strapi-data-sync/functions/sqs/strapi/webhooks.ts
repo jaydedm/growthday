@@ -13,7 +13,7 @@ export interface IWebhooks {
 
 export enum EnumWebhooksType {
   KAJABI = 'KAJABI',
-  PROOF = 'PROOF',
+  PROOF = 'PROOF'
 }
 
 export enum EnumWebhooksTrigger {
@@ -24,5 +24,5 @@ export enum EnumWebhooksTrigger {
   CANCELLATION = 'CANCELLATION',
   TRIAL_CANCELLATION = 'TRIAL_CANCELLATION',
   TRIAL_REFERRAL = 'TRIAL_REFERRAL',
-  TRIAL_REFERRAL_CANCELLATION = 'TRIAL_REFERRAL_CANCELLATION',
+  TRIAL_REFERRAL_CANCELLATION = 'TRIAL_REFERRAL_CANCELLATION'
 }

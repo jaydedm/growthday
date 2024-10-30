@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for EntityImage
@@ -20,5 +20,5 @@ export enum EnumEntityImageImageType {
   PORTRAIT = 'PORTRAIT',
   REPLAY_BANNER = 'REPLAY_BANNER',
   THUMBNAIL = 'THUMBNAIL',
-  TITLE = 'TITLE',
+  TITLE = 'TITLE'
 }

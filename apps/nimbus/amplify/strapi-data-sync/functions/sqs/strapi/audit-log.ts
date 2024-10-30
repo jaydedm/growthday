@@ -4,9 +4,9 @@
 export interface IAuditLog {
   id: number;
   uid?: string;
-  params?: {[key: string]: any};
-  result?: {[key: string]: any};
-  user?: {[key: string]: any};
+  params?: { [key: string]: any };
+  result?: { [key: string]: any };
+  user?: { [key: string]: any };
   actionType?: string;
   changedId?: string;
   createdAt?: string | null;

@@ -1,4 +1,4 @@
-import {IWebhooks} from './webhooks';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for ShortAnswer

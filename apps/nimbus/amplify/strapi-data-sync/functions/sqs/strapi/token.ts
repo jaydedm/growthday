@@ -1,4 +1,4 @@
-import {IUser} from './user';
+import { IUser } from './user';
 
 /**
  * Model definition for token

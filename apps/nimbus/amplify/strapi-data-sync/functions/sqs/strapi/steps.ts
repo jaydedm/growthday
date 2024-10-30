@@ -1,6 +1,6 @@
-import {IFile} from './file';
-import {ISignupComponent} from './signup-component';
-import {IWebhooks} from './webhooks';
+import { IFile } from './file';
+import { ISignupComponent } from './signup-component';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for Steps
@@ -23,7 +23,7 @@ export interface ISteps {
 
 export enum EnumStepsComponentLayout {
   ROW = 'ROW',
-  COLUMN = 'COLUMN',
+  COLUMN = 'COLUMN'
 }
 
 export enum EnumStepsStepType {
@@ -31,5 +31,5 @@ export enum EnumStepsStepType {
   PAYMENT = 'PAYMENT',
   UPSELL = 'UPSELL',
   PROFILE = 'PROFILE',
-  OTHER = 'OTHER',
+  OTHER = 'OTHER'
 }

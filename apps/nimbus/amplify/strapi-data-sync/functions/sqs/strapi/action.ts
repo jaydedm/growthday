@@ -13,5 +13,5 @@ export interface IAction {
 export enum EnumActionAction {
   SIGNUP = 'SIGNUP',
   PAYMENT = 'PAYMENT',
-  UPSELL_PURCHASE = 'UPSELL_PURCHASE',
+  UPSELL_PURCHASE = 'UPSELL_PURCHASE'
 }

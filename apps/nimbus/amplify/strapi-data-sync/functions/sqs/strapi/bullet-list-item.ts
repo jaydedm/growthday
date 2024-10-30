@@ -1,5 +1,5 @@
-import {IChallenges} from './challenges';
-import {ICourses} from './courses';
+import { IChallenges } from './challenges';
+import { ICourses } from './courses';
 
 /**
  * Model definition for Bullet-List-Item
@@ -27,5 +27,5 @@ export enum EnumBulletListItemType {
   NOTES = 'NOTES',
   COURSE = 'COURSE',
   MEMBERSHIP_AND_BILLING = 'MEMBERSHIP_AND_BILLING',
-  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION',
+  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION'
 }

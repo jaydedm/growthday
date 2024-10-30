@@ -1,5 +1,5 @@
-import {ICourses} from './courses';
-import {IFile} from './file';
+import { ICourses } from './courses';
+import { IFile } from './file';
 
 /**
  * Model definition for recommended-resource

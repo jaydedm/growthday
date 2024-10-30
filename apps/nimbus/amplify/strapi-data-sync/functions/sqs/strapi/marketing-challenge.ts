@@ -1,5 +1,5 @@
-import {IChallenges} from './challenges';
-import {IMarketingLinkedOffers} from './marketing-linked-offers';
+import { IChallenges } from './challenges';
+import { IMarketingLinkedOffers } from './marketing-linked-offers';
 
 /**
  * Model definition for marketing-challenge

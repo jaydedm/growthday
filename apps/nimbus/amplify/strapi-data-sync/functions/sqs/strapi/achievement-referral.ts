@@ -1,4 +1,4 @@
-import {IAchievementReferralTier} from './achievement-referral-tier';
+import { IAchievementReferralTier } from './achievement-referral-tier';
 
 /**
  * Model definition for achievement-referral
@@ -13,5 +13,5 @@ export interface IAchievementReferral {
 }
 
 export enum EnumAchievementReferralType {
-  COUNT = 'COUNT',
+  COUNT = 'COUNT'
 }

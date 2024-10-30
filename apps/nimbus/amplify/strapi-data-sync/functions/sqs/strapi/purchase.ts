@@ -1,5 +1,5 @@
-import {IDiscountTier} from './discount-tier';
-import {IFile} from './file';
+import { IDiscountTier } from './discount-tier';
+import { IFile } from './file';
 
 /**
  * Model definition for purchase
@@ -29,5 +29,5 @@ export interface IPurchase {
 
 export enum EnumPurchaseMessageLimitType {
   WORD = 'WORD',
-  CHARACTER = 'CHARACTER',
+  CHARACTER = 'CHARACTER'
 }

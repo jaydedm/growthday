@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for Tooltip-Item
@@ -21,5 +21,5 @@ export enum EnumTooltipItemPosition {
   BOTTOM = 'BOTTOM',
   LEFT = 'LEFT',
   RIGHT = 'RIGHT',
-  TOP = 'TOP',
+  TOP = 'TOP'
 }

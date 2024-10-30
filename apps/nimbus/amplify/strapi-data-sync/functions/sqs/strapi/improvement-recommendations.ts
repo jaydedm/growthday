@@ -1,7 +1,7 @@
-import {IAssessmentCategories} from './assessment-categories';
-import {ICourseLessons} from './course-lessons';
-import {IFile} from './file';
-import {IKeywordGroup} from './keyword-group';
+import { IAssessmentCategories } from './assessment-categories';
+import { ICourseLessons } from './course-lessons';
+import { IFile } from './file';
+import { IKeywordGroup } from './keyword-group';
 
 /**
  * Model definition for improvement-recommendation
@@ -26,5 +26,5 @@ export interface IImprovementRecommendations {
 export enum EnumImprovementRecommendationsImprovementType {
   Video = 'Video',
   Audio = 'Audio',
-  Text = 'Text',
+  Text = 'Text'
 }

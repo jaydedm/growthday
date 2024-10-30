@@ -1,6 +1,6 @@
-import {IAchievementBadge} from './achievement-badge';
-import {IAchievementCelebration} from './achievement-celebration';
-import {IAchievementCoin} from './achievement-coin';
+import { IAchievementBadge } from './achievement-badge';
+import { IAchievementCelebration } from './achievement-celebration';
+import { IAchievementCoin } from './achievement-coin';
 
 /**
  * Model definition for achievement-referral-tier

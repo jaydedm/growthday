@@ -21,5 +21,5 @@ export enum EnumFieldsType {
   FIRST_NAME = 'FIRST_NAME',
   LAST_NAME = 'LAST_NAME',
   FULL_NAME = 'FULL_NAME',
-  PASSWORD = 'PASSWORD',
+  PASSWORD = 'PASSWORD'
 }

@@ -1,5 +1,5 @@
-import {IBulletListItem} from './bullet-list-item';
-import {IFile} from './file';
+import { IBulletListItem } from './bullet-list-item';
+import { IFile } from './file';
 
 /**
  * Model definition for no-membership-message
@@ -35,7 +35,7 @@ export enum EnumNoMembershipMessagesType {
   POPUP_EVENT = 'POPUP_EVENT',
   BANNER_EVENT = 'BANNER_EVENT',
   POPUP_PLAN = 'POPUP_PLAN',
-  BANNER_PLAN = 'BANNER_PLAN',
+  BANNER_PLAN = 'BANNER_PLAN'
 }
 
 export enum EnumNoMembershipMessagesPrimaryLinkTo {
@@ -49,7 +49,7 @@ export enum EnumNoMembershipMessagesPrimaryLinkTo {
   NOTES = 'NOTES',
   COURSE = 'COURSE',
   MEMBERSHIP_AND_BILLING = 'MEMBERSHIP_AND_BILLING',
-  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION',
+  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION'
 }
 
 export enum EnumNoMembershipMessagesSecondaryLinkTo {
@@ -63,5 +63,5 @@ export enum EnumNoMembershipMessagesSecondaryLinkTo {
   NOTES = 'NOTES',
   COURSE = 'COURSE',
   MEMBERSHIP_AND_BILLING = 'MEMBERSHIP_AND_BILLING',
-  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION',
+  CHANGE_SUBSCRIPTION = 'CHANGE_SUBSCRIPTION'
 }

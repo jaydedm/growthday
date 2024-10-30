@@ -15,12 +15,12 @@ export enum EnumSocialEventsType {
   FACEBOOK = 'FACEBOOK',
   BING = 'BING',
   GOOGLE = 'GOOGLE',
-  MIXPANEL = 'MIXPANEL',
+  MIXPANEL = 'MIXPANEL'
 }
 
 export enum EnumSocialEventsTrigger {
   SIGNUP_LOAD = 'SIGNUP_LOAD',
   SIGNUP = 'SIGNUP',
   PAYMENT_LOAD = 'PAYMENT_LOAD',
-  PAYMENT = 'PAYMENT',
+  PAYMENT = 'PAYMENT'
 }

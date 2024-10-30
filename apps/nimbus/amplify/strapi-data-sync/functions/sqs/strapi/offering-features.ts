@@ -16,5 +16,5 @@ export enum EnumOfferingFeaturesIcon {
   ADD = 'ADD',
   ADD_CIRCLE = 'ADD_CIRCLE',
   MINUS = 'MINUS',
-  MINUS_CIRCLE = 'MINUS_CIRCLE',
+  MINUS_CIRCLE = 'MINUS_CIRCLE'
 }

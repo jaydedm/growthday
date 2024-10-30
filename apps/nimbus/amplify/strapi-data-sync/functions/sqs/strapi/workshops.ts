@@ -1,6 +1,6 @@
-import {IFile} from './file';
-import {INotification} from './notification';
-import {IWorkshopHosts} from './workshop-hosts';
+import { IFile } from './file';
+import { INotification } from './notification';
+import { IWorkshopHosts } from './workshop-hosts';
 
 /**
  * Model definition for workshop
@@ -27,9 +27,9 @@ export interface IWorkshops {
 
 export enum EnumWorkshopsType {
   PUBLIC = 'PUBLIC',
-  PRIVATE = 'PRIVATE',
+  PRIVATE = 'PRIVATE'
 }
 
 export enum EnumWorkshopsChannel {
-  VIDEO = 'VIDEO',
+  VIDEO = 'VIDEO'
 }

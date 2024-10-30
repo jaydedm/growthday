@@ -1,4 +1,4 @@
-import {ISignup} from './signup';
+import { ISignup } from './signup';
 
 /**
  * Model definition for signup-page

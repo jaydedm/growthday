@@ -1,4 +1,4 @@
-import {IContent} from './content';
+import { IContent } from './content';
 
 /**
  * Model definition for videoOverlay
@@ -15,11 +15,11 @@ export interface IVideoOverlay {
 
 export enum EnumVideoOverlayUpgradeLevel {
   ALL_ACCESS_MONTH = 'ALL_ACCESS_MONTH',
-  ALL_ACCESS_YEAR = 'ALL_ACCESS_YEAR',
+  ALL_ACCESS_YEAR = 'ALL_ACCESS_YEAR'
 }
 
 export enum EnumVideoOverlayStatus {
   NOT_VISIBLE = 'NOT_VISIBLE',
   ONLY_AUDIO = 'ONLY_AUDIO',
-  STOP_STREAM = 'STOP_STREAM',
+  STOP_STREAM = 'STOP_STREAM'
 }

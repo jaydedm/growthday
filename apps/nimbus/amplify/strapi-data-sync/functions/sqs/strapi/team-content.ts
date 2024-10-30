@@ -1,4 +1,4 @@
-import {ISubscriptionPlans} from './subscription-plans';
+import { ISubscriptionPlans } from './subscription-plans';
 
 /**
  * Model definition for Team-content

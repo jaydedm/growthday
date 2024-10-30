@@ -1,4 +1,4 @@
-import {ISingleField} from './single-field';
+import { ISingleField } from './single-field';
 
 /**
  * Model definition for FormFields

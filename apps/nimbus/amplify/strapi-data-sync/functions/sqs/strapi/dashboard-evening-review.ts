@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for dashboard-evening-review
@@ -15,5 +15,5 @@ export interface IDashboardEveningReview {
 
 export enum EnumDashboardEveningReviewAssessment {
   DAILY = 'DAILY',
-  MONTHLY = 'MONTHLY',
+  MONTHLY = 'MONTHLY'
 }

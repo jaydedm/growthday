@@ -1,10 +1,11 @@
-import {ICommonShare} from './common-share';
-import {ICustomChallenge} from './custom-challenge';
-import {IFile} from './file';
-import {ILicenses} from './licenses';
-import {ITier} from './tier';
-import {ITooltips} from './tooltips';
-import {IWebhooks} from './webhooks';
+import { ICommonShare } from './common-share';
+import { ICustomChallenge } from './custom-challenge';
+import { IEntitlementCheck } from './entitlement-check';
+import { IFile } from './file';
+import { ILicenses } from './licenses';
+import { ITier } from './tier';
+import { ITooltips } from './tooltips';
+import { IWebhooks } from './webhooks';
 
 /**
  * Model definition for challenge
@@ -48,6 +49,7 @@ export interface IChallenges {
   searchThumbnail?: IFile;
   desktopThumbnail: IFile;
   mobileThumbnail: IFile;
+  entitlement?: IEntitlementCheck;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
@@ -58,11 +60,11 @@ export enum EnumChallengesType {
   DailyHabit = 'DailyHabit',
   Custom = 'Custom',
   MonthlyHabit = 'MonthlyHabit',
-  WeeklyHabit = 'WeeklyHabit',
+  WeeklyHabit = 'WeeklyHabit'
 }
 
 export enum EnumChallengesUpgradeOffer {
   BASIC = 'BASIC',
   MASTERY = 'MASTERY',
-  ALL_ACCESS = 'ALL_ACCESS',
+  ALL_ACCESS = 'ALL_ACCESS'
 }

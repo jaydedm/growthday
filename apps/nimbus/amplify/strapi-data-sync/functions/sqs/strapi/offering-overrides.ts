@@ -14,5 +14,5 @@ export interface IOfferingOverrides {
 export enum EnumOfferingOverridesTrialFrequency {
   DAY = 'DAY',
   MONTH = 'MONTH',
-  YEAR = 'YEAR',
+  YEAR = 'YEAR'
 }

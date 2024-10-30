@@ -14,5 +14,5 @@ export interface IMarketingPlanTrial {
 export enum EnumMarketingPlanTrialFrequency {
   day = 'day',
   month = 'month',
-  year = 'year',
+  year = 'year'
 }

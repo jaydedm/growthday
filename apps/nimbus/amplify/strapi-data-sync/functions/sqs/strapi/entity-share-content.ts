@@ -1,4 +1,4 @@
-import {IEntityImage} from './entity-image';
+import { IEntityImage } from './entity-image';
 
 /**
  * Model definition for EntityShareContent

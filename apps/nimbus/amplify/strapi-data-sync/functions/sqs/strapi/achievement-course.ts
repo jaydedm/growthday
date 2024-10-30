@@ -1,8 +1,8 @@
-import {IAchievementBadge} from './achievement-badge';
-import {IAchievementCelebration} from './achievement-celebration';
-import {IAchievementCertificate} from './achievement-certificate';
-import {IAchievementCoin} from './achievement-coin';
-import {ICourses} from './courses';
+import { IAchievementBadge } from './achievement-badge';
+import { IAchievementCelebration } from './achievement-celebration';
+import { IAchievementCertificate } from './achievement-certificate';
+import { IAchievementCoin } from './achievement-coin';
+import { ICourses } from './courses';
 
 /**
  * Model definition for achievement-course
@@ -21,5 +21,5 @@ export interface IAchievementCourse {
 }
 
 export enum EnumAchievementCourseType {
-  COMPLETION = 'COMPLETION',
+  COMPLETION = 'COMPLETION'
 }

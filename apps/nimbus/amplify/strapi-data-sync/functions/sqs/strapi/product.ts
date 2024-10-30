@@ -15,5 +15,5 @@ export interface IProduct {
 export enum EnumProductFrequency {
   MONTH = 'MONTH',
   YEAR = 'YEAR',
-  ONE_TIME = 'ONE_TIME',
+  ONE_TIME = 'ONE_TIME'
 }

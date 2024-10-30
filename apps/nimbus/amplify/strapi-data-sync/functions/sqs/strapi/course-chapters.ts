@@ -1,5 +1,5 @@
-import {ICourseLessons} from './course-lessons';
-import {ICourses} from './courses';
+import { ICourseLessons } from './course-lessons';
+import { ICourses } from './courses';
 
 /**
  * Model definition for course-chapter

@@ -15,5 +15,5 @@ export enum EnumLifeScoresType {
   Weekly = 'Weekly',
   Daily = 'Daily',
   Main = 'Main',
-  TeamAssessment = 'TeamAssessment',
+  TeamAssessment = 'TeamAssessment'
 }

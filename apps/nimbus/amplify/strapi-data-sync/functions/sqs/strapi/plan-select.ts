@@ -1,4 +1,4 @@
-import {ISubscriptionPlans} from './subscription-plans';
+import { ISubscriptionPlans } from './subscription-plans';
 
 /**
  * Model definition for PlanSelect
@@ -21,5 +21,5 @@ export interface IPlanSelect {
 
 export enum EnumPlanSelectFrequency {
   YEARLY = 'YEARLY',
-  MONTHLY = 'MONTHLY',
+  MONTHLY = 'MONTHLY'
 }

@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for growth-group-package
@@ -31,5 +31,5 @@ export interface IGrowthGroupPackage {
 
 export enum EnumGrowthGroupPackagePlanFrequency {
   MONTH = 'MONTH',
-  YEAR = 'YEAR',
+  YEAR = 'YEAR'
 }

@@ -18,6 +18,7 @@ import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { getParamStoreName } from '../utils/parameter-store';
 import { assetSchema } from './schema/asset';
+import { campaignSchema } from './schema/campaign';
 import { cdnSchema } from './schema/cdn';
 import { challengeProgressSchema } from './schema/challenge-progress';
 import { chatSchema } from './schema/chat';
@@ -35,7 +36,7 @@ import { meetupSchema } from './schema/meetup';
 import { noteSchema } from './schema/note';
 import { paymentSchema } from './schema/payment';
 import { playbackMediaSchema } from './schema/playback-media';
-import { productSchema } from './schema/product';
+import { offeringSchema } from './schema/offering';
 import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
@@ -44,6 +45,7 @@ import { userSchema } from './schema/user';
 const schema = a
   .schema({
     ...assetSchema,
+    ...campaignSchema,
     ...cdnSchema,
     ...challengeProgressSchema,
     ...cognitoUserSchema,
@@ -63,7 +65,7 @@ const schema = a
     ...referralSchema,
     ...paymentSchema,
     ...leaderboardSchema,
-    ...productSchema,
+    ...offeringSchema,
     ...meetupSchema,
     ...delphiSchema
   })

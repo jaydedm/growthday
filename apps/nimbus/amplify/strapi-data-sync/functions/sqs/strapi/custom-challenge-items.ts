@@ -1,4 +1,4 @@
-import {IFile} from './file';
+import { IFile } from './file';
 
 /**
  * Model definition for custom_challenge_items
@@ -22,5 +22,5 @@ export enum EnumCustomChallengeItemsType {
   Image = 'Image',
   Journal = 'Journal',
   Plan = 'Plan',
-  Goal = 'Goal',
+  Goal = 'Goal'
 }

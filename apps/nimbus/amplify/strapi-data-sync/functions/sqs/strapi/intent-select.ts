@@ -1,4 +1,4 @@
-import {IIntentList} from './intent-list';
+import { IIntentList } from './intent-list';
 
 /**
  * Model definition for IntentSelect

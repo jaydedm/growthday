@@ -1,5 +1,5 @@
-import {IPermission} from './permission';
-import {IUser} from './user';
+import { IPermission } from './permission';
+import { IUser } from './user';
 
 /**
  * Model definition for role
