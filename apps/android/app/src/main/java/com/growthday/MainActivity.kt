@@ -33,8 +33,8 @@ import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    private val authSession: AuthSessionModel = AuthSessionModel()
     private lateinit var orientationListener: CustomOrientationListener
+    private val authSession: AuthSessionModel by viewModels()
     private val exoPlayerViewModel: ExoPlayerViewModel by viewModels()
     private val castPlayerViewModel: CastPlayerViewModel by viewModels()
 

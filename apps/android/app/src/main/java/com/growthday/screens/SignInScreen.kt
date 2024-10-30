@@ -10,11 +10,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import aws.sdk.kotlin.services.cognitoidentityprovider.model.NotAuthorizedException
 import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
 import com.growthday.LocalAuthSession
@@ -62,6 +68,14 @@ private val LocalFormState = compositionLocalOf { SignInState() }
 @Composable
 // TODO: enable scroll on landscape view
 fun SignInScreen() {
+    val authSessionModel: AuthSessionModel = LocalAuthSession.current
+
+    DisposableEffect(Unit) {
+        onDispose {
+            authSessionModel.clearErrors()
+        }
+    }
+
     Box(
         modifier = Modifier
             .screenDefault()
@@ -84,10 +98,23 @@ fun SignInScreen() {
 
 @Composable
 private fun SignInForm() {
-    CompositionLocalProvider(
-        LocalFormState provides remember {
-            SignInState()
+    val formState = remember { SignInState() }
+    val authSessionModel: AuthSessionModel = LocalAuthSession.current
+    val authError = authSessionModel.error.collectAsState()
+
+    LaunchedEffect(authError.value) {
+        authError.value?.let {
+            when (it) {
+                is InvalidPasswordException, NotAuthorizedException -> formState.passwordError.value =
+                    it.cause?.localizedMessage
+
+                else -> formState.emailError.value = it.cause?.localizedMessage
+            }
         }
+    }
+
+    CompositionLocalProvider(
+        LocalFormState provides formState
     ) {
         EmailField()
         PasswordField()
@@ -224,9 +251,11 @@ private fun ForgotPasswordButton() {
 
 @Composable
 private fun LogInButton() {
-    val (email, password, emailError, passwordError) = LocalFormState.current
+    val formState = LocalFormState.current
     val authSession: AuthSessionModel = LocalAuthSession.current
-    val context = LocalContext.current
+    val isSubmitting = authSession.isAuthenticating.collectAsState()
+    val (email, password) = formState
+
     val scope = rememberCoroutineScope()
     Button(
         modifier = Modifier
@@ -234,37 +263,36 @@ private fun LogInButton() {
             .fillMaxWidth()
             .testTag(Identifiers.Screens.SignIn.submitButton),
         enabled = (
-            email.value.isNotBlank() &&
+            !isSubmitting.value &&
+                email.value.isNotBlank() &&
                 password.value.isNotBlank()
             ),
         type = ButtonType.Primary,
         onClick = {
             scope.launch {
-                when (val error = authSession.signIn(email.value, password.value)) {
-                    null -> {
-                        AnalyticsService.track(
-                            Click(
-                                elementId = Identifiers.Screens.SignIn.submitButton,
-                                type = ElementType.BUTTON,
-                                name = context.getString(R.string.sign_in)
-                            )
-                        )
-                        emailError.value = null
-                        passwordError.value = null
-                    }
-
-                    is InvalidPasswordException -> passwordError.value =
-                        error.cause?.localizedMessage
-
-                    else -> emailError.value = error.cause?.localizedMessage
-                }
+                authSession.signIn(email.value, password.value)
             }
         },
     ) {
-        Text(
-            text = stringResource(id = R.string.sign_in_title),
-            style = typography(TextVariant.ButtonSmall)
-        )
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (isSubmitting.value) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .size(20.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(
+                    stringResource(R.string.sign_in_title),
+                    style = typography(TextVariant.ButtonSmall)
+                )
+            }
+        }
     }
 }
 

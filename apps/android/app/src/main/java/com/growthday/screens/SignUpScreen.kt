@@ -2,6 +2,7 @@ package com.growthday.screens
 
 import SocialSignInButton
 import TextDivider
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,17 +11,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -28,7 +33,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.auth.AuthProvider
-import com.amplifyframework.auth.cognito.exceptions.service.UsernameExistsException
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
@@ -44,7 +48,6 @@ import com.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.views.modifiers.TextField
 import com.growthday.views.modifiers.TextFieldModifiers.textFieldDefault
 import com.growthday.views.modifiers.TextFieldType
-import kotlinx.coroutines.launch
 
 private data class SignUpState(
     val email: MutableState<String> = mutableStateOf(""),
@@ -53,11 +56,20 @@ private data class SignUpState(
     val passwordError: MutableState<String?> = mutableStateOf(null)
 )
 
-private val LocalFormState = compositionLocalOf { SignUpState() }
+private val LocalFormState =
+    compositionLocalOf<SignUpState> { error("No SignUp form state provided") }
 
 @Composable
 fun SignUpScreen() {
+    val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val scrollState = rememberScrollState()
+
+    DisposableEffect(Unit) {
+        onDispose {
+            authSessionModel.clearErrors()
+        }
+    }
+    
     Box(
         modifier = Modifier
             .screenDefault()
@@ -77,10 +89,20 @@ fun SignUpScreen() {
 
 @Composable
 private fun SignUpForm() {
+    val authSessionModel: AuthSessionModel = LocalAuthSession.current
+    val authError = authSessionModel.error.collectAsState()
+    val formState = remember { SignUpState() }
+
+    LaunchedEffect(authError.value) {
+        authError.value?.let {
+            formState.emailError.value = it.cause?.localizedMessage
+        }
+    }
+
     Spacer(modifier = Modifier.padding(vertical = 40.dp))
     SignUpTitle()
     CompositionLocalProvider(
-        LocalFormState provides remember { SignUpState() }
+        LocalFormState provides formState
     ) {
         EmailField()
         PasswordField()
@@ -193,9 +215,11 @@ private fun PasswordField() {
 
 @Composable
 fun SignUpButton() {
-    val scope = rememberCoroutineScope()
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
-    val (email, password, emailError, passwordError) = LocalFormState.current
+    val isSubmitting = authSessionModel.isAuthenticating.collectAsState()
+    val formState = LocalFormState.current
+    val (email, password) = formState
+
     Button(
         modifier = Modifier
             .buttonDefault()
@@ -203,27 +227,33 @@ fun SignUpButton() {
             .testTag(Identifiers.Screens.SignUp.submitButton),
         type = ButtonType.Primary,
         enabled = (
-            email.value.isNotEmpty() &&
+            !isSubmitting.value &&
+                email.value.isNotEmpty() &&
                 password.value.isNotEmpty() &&
                 isValidPassword(password.value)
             ),
         onClick = {
-            scope.launch {
-                when (val error = authSessionModel.signUp(email.value, password.value)) {
-                    null -> {}
-                    is UsernameExistsException -> {
-                        passwordError.value = null
-                        emailError.value = error.cause?.localizedMessage
-                    }
-
-                    else -> emailError.value = error.cause?.localizedMessage
-                }
-            }
+            authSessionModel.signUp(email.value, password.value)
         },
     ) {
-        Text(
-            stringResource(R.string.sign_up),
-            style = typography(TextVariant.ButtonSmall)
-        )
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (isSubmitting.value) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .size(20.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(
+                    stringResource(R.string.sign_up),
+                    style = typography(TextVariant.ButtonSmall)
+                )
+            }
+        }
     }
 }

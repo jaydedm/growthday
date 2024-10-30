@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -28,14 +29,10 @@ import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
 @Composable
 fun AppNavigator() {
     val authSession = LocalAuthSession.current
-    val authStatus = authSession.authStatus.observeAsState()
-    val userId = authSession.userId.observeAsState()
+    val authStatus = authSession.authStatus.collectAsState()
+    val userId = authSession.userId.collectAsState()
     val email = authSession.email.observeAsState()
     var isShowingPaywall by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        authSession.initialize()
-    }
 
     LaunchedEffect(userId.value) {
         if (userId.value != null) {
