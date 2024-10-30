@@ -6,14 +6,15 @@ import * as url from 'node:url';
 import { ILogGroup } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
 import { CfnDatasetGroup } from 'aws-cdk-lib/aws-personalize';
-import { IRole } from 'aws-cdk-lib/aws-iam';
+import { Role } from 'aws-cdk-lib/aws-iam';
 import { getCdkContext } from '../../utils/context';
 import {
   ApplicationLogLevel,
+  IFunction,
   LoggingFormat,
   SystemLogLevel
 } from 'aws-cdk-lib/aws-lambda';
-import { addBaselineTagsToFunctions } from '../../utils/tags';
+import { addBaselineTags } from '../../utils/tags';
 
 /** Event handler lambda timeout. */
 const LAMBDA_TIMEOUT = 10;
@@ -35,18 +36,18 @@ const PROVIDER_TIMEOUT_SECONDS = 3 * 60;
  * - custom resource instance
  */
 export abstract class CustomResourceProviderConstruct<T> extends Construct {
-  readonly datasetGroup: CfnDatasetGroup;
+  readonly datasetGroup: CfnDatasetGroup | null;
   readonly lambdaOnEventHandler: string;
   readonly lambdaIsCompleteHandler: string;
 
   readonly logGroup: ILogGroup;
   readonly resourceName: string;
-  readonly role: IRole;
+  readonly role: Role;
   readonly stack: Stack;
 
   protected constructor(
     scope: Construct,
-    datasetGroup: CfnDatasetGroup,
+    datasetGroup: CfnDatasetGroup | null,
     lambdaOnEventHandler: string,
     lambdaIsCompleteHandler: string,
     logGroup: ILogGroup,
@@ -66,14 +67,19 @@ export abstract class CustomResourceProviderConstruct<T> extends Construct {
 
   abstract create(): T;
 
-  abstract createRole(): IRole;
+  abstract createRole(): Role;
+
+  abstract configureHandlers(
+    onEventHandler: IFunction,
+    isCompleteHandler: IFunction
+  ): void;
 
   createCustomResource(
     env: Record<string, string> | null = null
   ): CustomResource {
     const environment = env ?? {
       CONTEXT_NAME: getCdkContext().name,
-      DATASET_GROUP_ARN: this.datasetGroup.attrDatasetGroupArn
+      DATASET_GROUP_ARN: this.datasetGroup?.attrDatasetGroupArn ?? ''
     };
 
     const onEventHandler = this.createHandler(
@@ -88,7 +94,9 @@ export abstract class CustomResourceProviderConstruct<T> extends Construct {
       environment
     );
 
-    addBaselineTagsToFunctions(onEventHandler, isCompleteHandler);
+    addBaselineTags(onEventHandler, isCompleteHandler);
+
+    this.configureHandlers(onEventHandler, isCompleteHandler);
 
     const provider = new Provider(this, 'Provider', {
       disableWaiterStateMachineLogging: false,

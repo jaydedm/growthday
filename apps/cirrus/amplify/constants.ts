@@ -15,3 +15,9 @@ export const LIMIT_DATASET_PUT_ITEMS = 10;
  * Categorical values in datasets can have at most 1000 characters
  */
 export const LIMIT_CATEGORICAL_DATA = 1000;
+
+/**
+ * SSM key param key holding Nimbus Entity table name
+ */
+export const ENTITY_TABLE_SSM_KEY =
+  '/amplify/nimbus/main-branch/dynamo-table/Entity';

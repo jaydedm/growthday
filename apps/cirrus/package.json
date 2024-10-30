@@ -36,6 +36,7 @@
     "@aws-sdk/client-s3": "^3.621.0",
     "@aws-sdk/client-ssm": "^3.670.0",
     "aws-amplify": "^6.4.1",
-    "dayjs": "^1.11.13"
+    "dayjs": "^1.11.13",
+    "s3-sync-client": "^4.3.1"
   }
 }

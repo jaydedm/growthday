@@ -1,12 +1,11 @@
 import { defineBackend } from '@aws-amplify/backend';
-import { storage } from './storage/resource';
+import { configureStorage, storage } from './storage/resource';
 import { addPersonalizePolicy } from './storage/policy';
 import {
   copyDatasetsFromBucket,
   configureCopyDatasetsFromBucket
 } from './functions/datasets/copy-from-bucket/resource';
 import { PersonalizeStack } from './personalize/resource';
-import { PERSONALIZE_DATASETS_BUCKET_PREFIX } from './constants';
 import {
   configureRecommenderCreator,
   recommenderCreator
@@ -25,7 +24,7 @@ import {
   configureEventTrackerEntityInteractions,
   eventTrackerEntityInteractions
 } from './functions/event-tracker/entity-interaction/resource';
-import { addBaselineTagsToFunctions } from './utils/tags';
+import { addBaselineTags } from './utils/tags';
 
 /**
  * Creates the root stack for `cirrus` app
@@ -52,6 +51,8 @@ export type Backend = typeof backend;
 // SSM custom parameter resolver
 const ssmParamResolver = new SsmParameterResolver(backend.createStack('ssm'));
 
+configureStorage(backend);
+
 // Define access
 addPersonalizePolicy(backend);
 
@@ -69,7 +70,8 @@ const eventStack = new EventStack(
 const personalizeStack = new PersonalizeStack(
   backend.createStack('personalize'),
   'PersonalizeStack',
-  PERSONALIZE_DATASETS_BUCKET_PREFIX
+  backend.storage.resources.bucket,
+  ssmParamResolver
 );
 
 // Configure recommender lambda
@@ -95,7 +97,7 @@ configureEventTrackerEntityInteractions(
   eventStack
 );
 
-addBaselineTagsToFunctions(
+addBaselineTags(
   backend.copyDatasetsFromBucket.resources.lambda,
   backend.dynamoStreamEntityPutItem.resources.lambda,
   backend.dynamoStreamUserLifescoreSync.resources.lambda,

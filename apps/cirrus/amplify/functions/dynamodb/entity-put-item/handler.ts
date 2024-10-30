@@ -7,10 +7,7 @@ import { PutItemsCommandInput } from '@aws-sdk/client-personalize-events/dist-ty
 
 import { toTimestamp } from '../../../utils/time';
 
-import {
-  AttributeValue,
-  DynamoDBRecord
-} from 'aws-lambda/trigger/dynamodb-stream';
+import { DynamoDBRecord } from 'aws-lambda/trigger/dynamodb-stream';
 import { Entity, EntityType } from '../../types';
 
 import type {
@@ -18,11 +15,9 @@ import type {
   DynamoDBStreamEvent,
   DynamoDBStreamHandler
 } from 'aws-lambda';
-import { chunks, joinToString } from '../../../utils/common';
-import {
-  LIMIT_CATEGORICAL_DATA,
-  LIMIT_DATASET_PUT_ITEMS
-} from '../../../constants';
+import { chunks } from '../../../utils/common';
+import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
+import { toEntityFromDbItem } from '../mapping';
 
 const logger = new Logger({
   logLevel: 'INFO',
@@ -68,17 +63,17 @@ function toEntity(record: DynamoDBRecord) {
   let entity: Entity | null = null;
   switch (record.eventName) {
     case 'INSERT':
-      entity = toEntityFromImage(record.dynamodb?.NewImage);
+      entity = toEntityFromDbItem(record.dynamodb?.NewImage);
       logEvent(record.eventName, entity);
       break;
     case 'MODIFY':
-      entity = toEntityFromImage(record.dynamodb?.NewImage);
+      entity = toEntityFromDbItem(record.dynamodb?.NewImage);
       logEvent(record.eventName, entity);
       break;
     case 'REMOVE':
       // AWS Personalise doesn't support item deletion
       // Therefore, we handle deleted items as unpublished
-      entity = toEntityFromImage(record.dynamodb?.OldImage, true);
+      entity = toEntityFromDbItem(record.dynamodb?.OldImage, true);
       logEvent(record.eventName, entity);
       break;
     default:
@@ -94,45 +89,8 @@ function toEntity(record: DynamoDBRecord) {
   return entity;
 }
 
-function toEntityFromImage(
-  dbImage: { [key: string]: AttributeValue } | undefined,
-  unpublish: boolean = false
-): Entity | null {
-  if (!dbImage) {
-    return null;
-  }
-
-  const id = dbImage.id.S;
-  const entityType = dbImage.entityType.S;
-
-  if (!id || !entityType) {
-    logger.info(`Entity id or entity type is empty, cannot process`);
-    return null;
-  }
-
-  return {
-    id: id,
-    entityType,
-    title: dbImage.title?.S,
-    tags: joinTags(dbImage.tags?.L),
-    createdAt: dbImage.createdAt?.S,
-    updatedAt: dbImage.updatedAt?.S,
-    publishAt: unpublish ? null : dbImage.publishAt?.S
-  };
-}
-
 function logEvent(eventName: string, entity: Entity | null) {
   logger.info(`${eventName} entity ${entity?.entityType} id: ${entity?.id}`);
-}
-
-function joinTags(tags: AttributeValue[] | undefined): string | null {
-  if (!tags) {
-    return null;
-  }
-  return joinToString(
-    tags.map((it) => it?.S).filter((it) => it) as string[],
-    LIMIT_CATEGORICAL_DATA
-  );
 }
 
 async function putItemsToDataset(

@@ -3,6 +3,7 @@ import { DEFAULT_TAGS } from '../../utils/tags';
 import { TableV2 } from 'aws-cdk-lib/aws-dynamodb';
 import { Construct } from 'constructs';
 import { uniqueResourceName } from '../../utils/naming';
+import { RemovalPolicy } from 'aws-cdk-lib';
 
 /**
  * Creates a DynamoDB table that temporarily (TTL) stores interaction events.
@@ -10,7 +11,7 @@ import { uniqueResourceName } from '../../utils/naming';
  * These events are used as impressions for Entity-interaction dataset.
  */
 export function createEntityInteractionEventTable(scope: Construct): TableV2 {
-  return new dynamodb.TableV2(scope, 'EntityInteractionTable', {
+  const table = new dynamodb.TableV2(scope, 'EntityInteractionTable', {
     billing: dynamodb.Billing.onDemand(),
     partitionKey: {
       name: 'sessionId',
@@ -21,4 +22,9 @@ export function createEntityInteractionEventTable(scope: Construct): TableV2 {
     tags: DEFAULT_TAGS,
     timeToLiveAttribute: 'ttl'
   });
+
+  // Set the removal policy to destroy on stack deletion
+  table.applyRemovalPolicy(RemovalPolicy.DESTROY);
+
+  return table;
 }

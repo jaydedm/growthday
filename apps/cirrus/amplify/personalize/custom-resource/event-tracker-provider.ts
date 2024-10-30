@@ -2,7 +2,7 @@ import { Stack } from 'aws-cdk-lib';
 import { ILogGroup } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
 import { CfnDatasetGroup } from 'aws-cdk-lib/aws-personalize';
-import { IRole, Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
+import { Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { getResourceName } from '../../utils/resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { CustomResourceProviderConstruct } from './custom-resource-provider';
@@ -44,7 +44,7 @@ export class EventTrackerProviderConstruct extends CustomResourceProviderConstru
     };
   }
 
-  createRole(): IRole {
+  createRole(): Role {
     const role = new Role(this, `${this.node.id}Role`, {
       assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
       roleName: getResourceName(`${this.node.id}Role`)
@@ -83,4 +83,6 @@ export class EventTrackerProviderConstruct extends CustomResourceProviderConstru
 
     return role;
   }
+
+  configureHandlers() {}
 }

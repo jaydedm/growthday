@@ -2,20 +2,19 @@ import * as personalize from 'aws-cdk-lib/aws-personalize';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as cdk from 'aws-cdk-lib';
 import * as constructs from 'constructs';
-import { CfnDatasetGroup, CfnDataset } from 'aws-cdk-lib/aws-personalize';
-import {
-  getLowercaseResourceName,
-  getResourceName,
-  getResourceNameWithAccountSuffix
-} from '../utils/resource';
+import { getLowercaseResourceName, getResourceName } from '../utils/resource';
+import { ILogGroup, LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
+import { getCdkContext } from '../utils/context';
+import { nameUniquePerStack } from '../utils/naming';
+import { InitialDatasetsProviderConstruct } from './custom-resource/initial-datasets-provider';
+import { IBucket } from 'aws-cdk-lib/aws-s3';
+import { SsmParameterResolver } from '../utils/parameter-store';
+import { CfnDataset, CfnDatasetGroup } from 'aws-cdk-lib/aws-personalize';
 import { EventTracker, Filter } from './types';
 import { createEntityInterationSchema } from './schema/entity-interactions';
 import { createEntityItemsSchema } from './schema/entity-items';
 import { createUserLifeScoresSchema } from './schema/user-life-scores';
-import { ILogGroup, LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
-import { getCdkContext } from '../utils/context';
 import { EventTrackerProviderConstruct } from './custom-resource/event-tracker-provider';
-import { nameUniquePerStack } from '../utils/naming';
 import { PublishedFilterProviderConstruct } from './custom-resource/published-filter-provider';
 
 /**
@@ -24,7 +23,7 @@ import { PublishedFilterProviderConstruct } from './custom-resource/published-fi
  */
 export class PersonalizeStack extends constructs.Construct {
   readonly id: string;
-  readonly bucket: string;
+  readonly bucket: IBucket;
   readonly stack: cdk.Stack;
   readonly customResourceLogGroup: ILogGroup;
   readonly datasetGroup: CfnDatasetGroup;
@@ -40,21 +39,29 @@ export class PersonalizeStack extends constructs.Construct {
   constructor(
     scope: constructs.Construct,
     id: string,
-    bucketWithDatasets: string
+    bucket: IBucket,
+    ssmParameterResolver: SsmParameterResolver
   ) {
     super(scope, id);
     this.id = id;
+    this.bucket = bucket;
     this.stack = cdk.Stack.of(this);
-    this.bucket = getResourceNameWithAccountSuffix(
-      bucketWithDatasets,
-      this.stack
-    );
 
     this.customResourceLogGroup = this.createCustomResourceLogGroup();
+
+    // Initialize datasets
+    const initialDatasets = new InitialDatasetsProviderConstruct(
+      this,
+      this.bucket,
+      ssmParameterResolver,
+      this.customResourceLogGroup
+    ).create();
 
     // Initialize dataset group
     this.datasetGroup = this.createDatasetGroup();
     this.datasetRole = this.createDatasetRole();
+
+    this.datasetGroup.node.addDependency(initialDatasets.customResource);
 
     // Initialize datasets
     this.datasetItemInteractions = this.createEntityInteractionsDataSet();
@@ -115,7 +122,7 @@ export class PersonalizeStack extends constructs.Construct {
         datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
         datasetImportJob: {
           dataSource: {
-            DataLocation: `s3://${this.bucket}/entity-interactions/`
+            DataLocation: `s3://${this.bucket.bucketName}/entity-interactions/`
           },
           jobName: getLowercaseResourceName('entity-interactions-import-job'),
           roleArn: this.datasetRole.roleArn
@@ -144,7 +151,7 @@ export class PersonalizeStack extends constructs.Construct {
         datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
         datasetImportJob: {
           dataSource: {
-            DataLocation: `s3://${this.bucket}/entity-items/`
+            DataLocation: `s3://${this.bucket.bucketName}/entity-items/`
           },
           jobName: getLowercaseResourceName('entity-import-job'),
           roleArn: this.datasetRole.roleArn
@@ -183,7 +190,7 @@ export class PersonalizeStack extends constructs.Construct {
         datasetGroupArn: this.datasetGroup.attrDatasetGroupArn,
         datasetImportJob: {
           dataSource: {
-            DataLocation: `s3://${this.bucket}/user-life-scores/`
+            DataLocation: `s3://${this.bucket.bucketName}/user-life-scores/`
           },
           jobName: getLowercaseResourceName('user-life-scores-import-job'),
           roleArn: this.datasetRole.roleArn

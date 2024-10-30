@@ -9,6 +9,35 @@ import {
 } from 'aws-cdk-lib/custom-resources';
 
 /**
+ * Extracts the DynamoDB table name from the given ARN (Amazon Resource Name),
+ * where Dynamo ARN is in the form:
+ * arn:aws:dynamodb:us-west-2:1234567890:table/ExampleTable-123
+ *
+ * @param tableArn - The Amazon Resource Name (ARN) string from which to extract the DynamoDB table name.
+ * @return The DynamoDB table name if the ARN references a DynamoDB table, or null if the ARN format is invalid.
+ * @throws Error if the ARN format is invalid or does not reference a DynamoDB table.
+ */
+export function getDynamoTableNameFromArn(tableArn: string): string {
+  const arnParts = tableArn.split(':');
+
+  if (arnParts.length < 6) {
+    throw new Error(`Invalid ARN format. ${tableArn}`);
+  }
+
+  const resource = arnParts[5].split('/');
+
+  if (resource[0] !== 'table') {
+    throw new Error(`ARN does not reference a DynamoDB table: ${tableArn}`);
+  }
+
+  if (!resource[1]) {
+    throw new Error('Table name is empty');
+  }
+
+  return resource[1];
+}
+
+/**
  * Retrieves the name of the DynamoDB stream associated with the given table ARN.
  *
  * It is a helper function when attaching Dynamo stream as a lambda function source.
