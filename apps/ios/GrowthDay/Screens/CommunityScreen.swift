@@ -22,12 +22,6 @@ struct CommunityScreen: View {
         MeetupList()
           .tag(tabBarItems[2])
       }
-      .onAppear {
-            UIScrollView.appearance().isScrollEnabled = false
-      }
-      .onDisappear{
-          UIScrollView.appearance().isScrollEnabled = true
-      }
       .tabViewStyle(.page(indexDisplayMode: .never))
       .onChange(of: selectedTab){ _ in
         dismissKeyboard()
