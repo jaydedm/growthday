@@ -34,12 +34,12 @@ struct MediaPlayerView: View {
                         if player.currentItem?.mediaType != .text {
                             PlayerControls()
                                 .zIndex(5)
-                            
-                       
+
+
                             PlayerBottomControls()
                                 .zIndex(5)
                         }
-                      
+
                     }
                     .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
@@ -98,6 +98,7 @@ struct MediaPlayerView: View {
                 viewState.updateMode(playerMode: player.mode)
             })
             .onRotate { newOrientation in
+                viewState.orientation = newOrientation
                 guard newOrientation.rawValue != 2 else { return }
                 if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
@@ -304,6 +305,7 @@ struct PlayerBottomControls: View {
     )
     var isShowingSettings = false
 
+    var orientation = UIDeviceOrientation.unknown
 
     let dailyFireCTAHeight = CGFloat(44)
     var initialDragOffset: CGFloat? = nil
@@ -427,7 +429,7 @@ struct PlayerBottomControls: View {
                 )
                 playerContainerOffset = CGSize(
                     width: 0,
-                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - 36
+                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - (orientation.isLandscape ? 36 : 42)
                 )
                 playerViewDimensions = CGSize(
                     width: 128,
