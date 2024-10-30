@@ -73,7 +73,10 @@ struct AssessmentPromptView: View {
         .frame(width: 44, height: 44)
         .highPriorityGesture(
             TapGesture().onEnded {
+                let impactMed = UIImpactFeedbackGenerator(style: .medium)
+                   impactMed.impactOccurred()
                 handleTap([prompt: option])
+                
             }
         )
     }
