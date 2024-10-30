@@ -89,6 +89,10 @@ export type CreateProductInput = Schema['Product']['createType'];
 export type CreateOfferingInput = Schema['Offering']['createType'];
 export type CreateOfferingProductInput =
   Schema['OfferingProduct']['createType'];
+export type CreateOfferingStackInput = Schema['OfferingStack']['createType'];
+export type CreateOfferingStackUpsellInput =
+  Schema['OfferingStackUpsell']['createType'];
+export type CreateCampaignInput = Schema['Campaign']['createType'];
 
 export type CreateDashboardCardInput = Schema['DashboardCard']['createType'];
 

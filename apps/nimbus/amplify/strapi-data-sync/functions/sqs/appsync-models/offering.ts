@@ -25,3 +25,21 @@ export const OfferingProductModel: AppSyncModel = {
   primaryKey: 'id',
   selectionSet: ['offeringId', 'productId']
 };
+
+export const OfferingStackModel: AppSyncModel = {
+  name: 'OfferingStack',
+  primaryKey: 'id',
+  selectionSet: ['id', 'title', 'offeringId', 'orderBumpId']
+};
+
+export const OfferingStackUpsellModel: AppSyncModel = {
+  name: 'OfferingStackUpsell',
+  primaryKey: 'id',
+  selectionSet: [
+    'id',
+    'offeringId',
+    'upsellYesId',
+    'upsellNoId',
+    'offeringStackId'
+  ]
+};

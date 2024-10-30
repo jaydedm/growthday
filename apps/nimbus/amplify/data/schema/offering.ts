@@ -97,7 +97,7 @@ export const offeringSchema = {
       upsellNoId: a.id(),
       upsellNo: a.belongsTo('OfferingStackUpsell', 'upsellNoId'),
       upsellNoParent: a.hasOne('OfferingStackUpsell', 'upsellNoId'),
-      offeringStackId: a.id().required(),
+      offeringStackId: a.id(),
       offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')
     })
     .authorization((allow) => [

@@ -67,6 +67,7 @@ export const strapiModelMap = {
     'audit-log',
     'author',
     'banner-event',
+    'campaign',
     'cancel-flow-modal',
     'cancel-flow-scenario',
     'cancelled-membership',
@@ -101,6 +102,7 @@ export const strapiModelMap = {
     'notification-template',
     'offer',
     'offering',
+    'offering-stack',
     'onboard-flow',
     'onboard-modal',
     'onboarding-modal',
@@ -187,11 +189,14 @@ async function fetchPaginatedStrapiItems(
   return data.data;
 }
 
-async function fetchSingleStrapiItem(url: string): Promise<any> {
+async function fetchSingleStrapiItem(
+  url: string,
+  depth?: number | null
+): Promise<any> {
   const strapiAxios = await getStrapiAxiosInstance();
   const { data } = await strapiAxios.get(url, {
     params: {
-      populate: 'deep,4'
+      populate: `deep,${depth || 4}`
     }
   });
   return data.data;
@@ -219,8 +224,12 @@ export async function getStrapiEvents(
   );
 }
 
+const modelDepthMap: Record<string, number> = {
+  'offering-stack': 6
+};
+
 export async function getStrapiItem(model: string, id: string | number) {
   const isSingleType = isSingleCollectionType(model);
   const url = isSingleType ? singular(model) : `${plural(model)}/${id}`;
-  return fetchSingleStrapiItem(url);
+  return fetchSingleStrapiItem(url, modelDepthMap[model]);
 }

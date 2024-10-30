@@ -22,7 +22,7 @@ export class OfferingHandler extends SyncHandler {
     });
   }
 
-  getId(entry: IOffering) {
+  static getId(entry: IOffering) {
     return uuidV5('Offering' + entry.id, UUID_NAMESPACE);
   }
 
@@ -36,7 +36,7 @@ export class OfferingHandler extends SyncHandler {
     entry.products?.forEach((product) => {
       if (entry.id && product.stripePriceId) {
         offeringProducts.push({
-          offeringId: this.getId(entry),
+          offeringId: OfferingHandler.getId(entry),
           productId: product.stripePriceId
         });
       }
@@ -73,7 +73,7 @@ export class OfferingHandler extends SyncHandler {
     };
 
     return {
-      id: this.getId(entry),
+      id: OfferingHandler.getId(entry),
       title: entry.title,
       image: entry.image
         ? {
