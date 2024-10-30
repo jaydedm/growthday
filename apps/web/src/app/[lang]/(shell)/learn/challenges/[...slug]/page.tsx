@@ -78,7 +78,7 @@ export default async function ChallengePage({
             progressId={progressId}
             activeProgressId={activeProgressId}
           >
-            <EntitySidebar entity={challenge} />
+            <EntitySidebar entity={challenge} noteParentId={activeProgressId} />
           </RestrictChallengeSidebar>
         }
       >

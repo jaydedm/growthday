@@ -1,6 +1,6 @@
 import { EntityImageType } from '@/__generated__/API';
 import { ChallengeProgress, ListChallengeItem } from '@/api/challenges/types';
-import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { ParentEntityItem } from '@/api/entities/types';
 import { findEntityImages } from '@/utils/find-entity';
 import { getEntityPath } from '@/utils/get-entity-path';
 import dayjs from 'dayjs';
@@ -67,14 +67,14 @@ export function isChallengeEvergreen(challenge: ParentEntityItem) {
  */
 export function getChallengePath(
   entity: ListChallengeItem | ParentEntityItem,
-  challengeProgress?: ChallengeProgress | null | undefined
+  challengeProgressId?: ChallengeProgress['id'] | null | undefined
 ) {
   if (!entity) {
     return { href: undefined };
   }
 
-  const pathParams = challengeProgress
-    ? { ref: challengeProgress.id }
+  const pathParams = challengeProgressId
+    ? { ref: challengeProgressId }
     : undefined;
 
   return { href: getEntityPath(entity, pathParams) };
@@ -158,7 +158,7 @@ export function challengeUtils(
     ...calculateChallengeCounts(entity, challengeProgress),
     ...getChallengeImage(entity),
     ...calculateChallengeStartTime(entity),
-    ...getChallengePath(entity, challengeProgress),
+    ...getChallengePath(entity, challengeProgress?.id),
     ...isChallengeComplete(challengeProgress)
   };
 }

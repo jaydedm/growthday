@@ -2,6 +2,7 @@
 
 import { CommentParentType, EntityType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
+import { Note } from '@/api/notes/get';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
@@ -46,6 +47,7 @@ const EntityNote = dynamic(
 export type EntitySidebarProps = {
   parentEntity?: ParentEntityItem;
   entity: EntityItem | ParentEntityItem;
+  noteParentId?: Note['parentId']
 };
 
 enum EntityTabsEnum {
@@ -54,7 +56,7 @@ enum EntityTabsEnum {
   Comments = 'comments'
 }
 
-export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
+export function EntitySidebar({ entity, parentEntity, noteParentId }: EntitySidebarProps) {
   const hasOutline = Boolean(
     parentEntity?.entityType === EntityType.COURSE &&
       parentEntity?.children?.entities?.length
@@ -103,7 +105,7 @@ export function EntitySidebar({ entity, parentEntity }: EntitySidebarProps) {
         </TabPanel>
       )}
       <TabPanel sx={{ p: 0 }} value={EntityTabsEnum.Notes}>
-        <EntityNote fill entity={entity} />
+        <EntityNote fill entity={entity} noteParentId={noteParentId} />
       </TabPanel>
       <TabPanel sx={{ p: 2 }} value={EntityTabsEnum.Comments}>
         <EntityComments

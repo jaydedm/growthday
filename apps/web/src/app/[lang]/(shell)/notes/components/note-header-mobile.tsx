@@ -28,6 +28,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+import { getChallengePath } from '../../learn/utils/challenge-utils';
+import { ParentEntityItem } from '@/api/entities/types';
 
 export type NoteHeaderProps = {
   note: NoteItem;
@@ -84,7 +86,11 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
     id: entity?.rootEntityId || ''
   });
 
-  const getUrl = () => getEntityPath(entity);
+  const getUrl = () =>
+    entity?.entityType === EntityType.CHALLENGE
+      ? getChallengePath(entity as unknown as ParentEntityItem, note.parentId)
+          .href
+      : getEntityPath(entity);
 
   const togglePinned = async () => {
     analytics.track('Click', {

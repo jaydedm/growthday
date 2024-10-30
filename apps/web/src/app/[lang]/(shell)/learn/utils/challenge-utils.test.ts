@@ -75,7 +75,7 @@ describe('Challenge Utils', () => {
       const mockProgress: ChallengeProgress = {
         id: 'progress-123'
       } as ChallengeProgress;
-      const result = getChallengePath(mockEntity, mockProgress);
+      const result = getChallengePath(mockEntity, mockProgress.id);
       expect(result).toEqual({
         href: '/learn/challenges/mock-challenge?ref=progress-123'
       });

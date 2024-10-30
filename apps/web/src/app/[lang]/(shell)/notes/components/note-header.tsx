@@ -33,6 +33,8 @@ import utc from 'dayjs/plugin/utc';
 import Image from 'next/image';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+import { ParentEntityItem } from '@/api/entities/types';
+import { getChallengePath } from '../../learn/utils/challenge-utils';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -93,7 +95,11 @@ export function NoteHeader({ note }: NoteHeaderProps) {
 
   const entitiesLoading = entityLoading || rootEntityLoading;
 
-  const getUrl = () => getEntityPath(entity);
+  const getUrl = () =>
+    entity?.entityType === EntityType.CHALLENGE
+      ? getChallengePath(entity as unknown as ParentEntityItem, note.parentId)
+          .href
+      : getEntityPath(entity);
 
   const togglePinned = async () => {
     analytics.track('Click', {
