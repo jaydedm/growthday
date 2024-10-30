@@ -19,4 +19,4 @@ jobs:
     with:
       project-path: apps/cirrus
       environment: dev
-      amplify-app-id: ${{vars.CIRRUS_APP_ID}}
+      amplify-app-id: ${{vars.DEV_CIRRUS_APP_ID}}

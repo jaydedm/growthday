@@ -17,4 +17,4 @@ jobs:
     with:
       project-path: apps/stratus
       environment: dev
-      amplify-app-id: ${{vars.STRATUS_APP_ID}}
+      amplify-app-id: ${{vars.DEV_STRATUS_APP_ID}}
