@@ -11,7 +11,7 @@ sealed interface DailyCallState {
 
     data class Data(
         val meetup: Meetup? = null,
-        val displayName: String,
+        val displayName: String?,
         val participantsState: ParticipantsState,
         val settingsState: SettingsState,
         val isHost: Boolean,

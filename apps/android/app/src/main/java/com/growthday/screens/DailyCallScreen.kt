@@ -464,7 +464,7 @@ private fun ParticipantsBottomSheet(
 private fun DailyCallContent(
     token: String,
     url: String,
-    displayName: String,
+    displayName: String?,
     callState: ParticipantsState,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,

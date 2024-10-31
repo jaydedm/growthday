@@ -32,6 +32,7 @@ import co.daily.settings.subscription.Unsubscribed
 import co.daily.settings.subscription.VideoReceiveSettingsUpdate
 import co.daily.settings.subscription.VideoSubscriptionSettingsUpdate
 import co.daily.settings.subscription.base
+import com.growthday.R
 import com.growthday.models.ParticipantDetails
 import com.growthday.models.state.ParticipantsState
 
@@ -46,7 +47,7 @@ fun InitializeCallClient(
     context: Context,
     token: String,
     url: String,
-    displayName: String,
+    displayName: String?,
     isCallClientInitialized: MutableState<Boolean>,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,
@@ -120,7 +121,7 @@ fun InitializeCallClient(
 private fun joinClient(
     token: String,
     url: String,
-    displayName: String,
+    displayName: String?,
     context: Context,
     isCallClientInitialized: MutableState<Boolean>,
     listener: CallClientListener,
@@ -129,7 +130,7 @@ private fun joinClient(
     addListener(listener)
     setupParticipantSubscriptionProfiles(this)
     setInputsEnabled(camera = true, microphone = true)
-    setUserName(displayName)
+    setUserName(displayName ?: context.getString(R.string.guest))
 
     join(
         url = url,

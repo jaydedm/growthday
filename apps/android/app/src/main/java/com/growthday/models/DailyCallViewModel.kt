@@ -64,7 +64,7 @@ class DailyCallViewModel @Inject constructor(
                 is Response.Success -> {
                     DailyCallState.Data(
                         meetup = meetupEvent,
-                        displayName = userEvent.data?.displayName.orEmpty(),
+                        displayName = userEvent.data?.displayName,
                         participantsState = participantsEvent.copy(
                             allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
                         ),
