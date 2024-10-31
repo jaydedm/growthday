@@ -40,18 +40,20 @@ Resources:
                       - edgelambda.amazonaws.com
               - Effect: Allow
                 Action:
-                  - s3:*
+                  - acm:*
+                  - application-autoscaling:*
                   - cloudfront:*
-                  - lambda:*
+                  - cloudwatch:*
+                  - dynamodb:*
+                  - ecr:*
                   - iam:*
+                  - lambda:*
+                  - logs:*
+                  - route53:*
+                  - s3:*
                   - sqs:*
                   - ssm:GetParameter*
                   - ssm:PutParameter
-                  - logs:*
-                  - dynamodb:*
-                  - acm:*
-                  - route53:*
-                  - ecr:*
                 Resource: '*'
   AmplifyPipelinePullRole:
     Type: AWS::IAM::Role
