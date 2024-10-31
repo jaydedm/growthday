@@ -16,11 +16,19 @@ fun HtmlTextComponent(
     html: String,
     textVariant: TextVariant = TextVariant.BodySmall,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
+    showHyphen: Boolean = false
 ) {
-    val spannedText = HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY)
+    val modifiedHtml = if (showHyphen) {
+        html.replace("<li>", "<li> - ")
+    } else {
+        html
+    }
+
+    val spannedText = HtmlCompat.fromHtml(modifiedHtml, HtmlCompat.FROM_HTML_MODE_LEGACY)
     val annotatedString = buildAnnotatedString {
         append(spannedText.toString())
     }
+
     Text(
         text = annotatedString,
         style = typography(textVariant),

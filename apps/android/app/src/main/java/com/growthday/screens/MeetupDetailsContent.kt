@@ -77,7 +77,8 @@ private fun AgendaSection(meetupDescription: String) {
     HtmlTextComponent(
         html = meetupDescription,
         textVariant = TextVariant.Body,
-        modifier = Modifier.padding(top = 16.dp),
+        showHyphen = true,
+        modifier = Modifier.padding(top = 16.dp, start = 6.dp),
     )
 }
 
