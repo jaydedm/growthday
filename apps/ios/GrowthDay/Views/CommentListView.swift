@@ -88,6 +88,7 @@ struct CommentListView: View {
                             .resizable()
                             .frame(width: 24, height: 24)
                     }
+                    .disabled(commentText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .padding(.leading, 6)
                     .padding(.trailing, 8)
                 }
