@@ -22,6 +22,7 @@ import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
 import com.growthday.navigation.LocalLifescoreViewModel
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
+import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
 import com.patrykandpatrick.vico.compose.cartesian.layer.point
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
@@ -33,9 +34,11 @@ import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
 import com.patrykandpatrick.vico.compose.common.dimensions
 import com.patrykandpatrick.vico.compose.common.shape.markerCorneredShape
+import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianLayerRangeProvider
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
 import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.core.cartesian.marker.DefaultCartesianMarker
@@ -43,6 +46,7 @@ import com.patrykandpatrick.vico.core.common.Dimensions
 import com.patrykandpatrick.vico.core.common.Fill
 import com.patrykandpatrick.vico.core.common.component.LineComponent
 import com.patrykandpatrick.vico.core.common.component.ShapeComponent
+import com.patrykandpatrick.vico.core.common.data.ExtraStore
 import com.patrykandpatrick.vico.core.common.shape.Corner
 import com.patrykandpatrick.vico.core.common.shape.CorneredShape
 import com.patrykandpatrick.vico.core.common.shape.Shape
@@ -68,18 +72,23 @@ internal fun LifescoreChart(
     val (x, y, xToYs, xToDates) = getChartXYData(lifescoreData)
     val (markerComponent) = getChartMarkerData(x, xToYs, xToDates)
     val lineColor = MaterialTheme.colorScheme.primary.toArgb()
+    val xToDateMapKey = ExtraStore.Key<Map<Float, LocalDate>>()
+    val dateTimeFormatter =
 
-    LaunchedEffect(lifescoreData) {
-        withContext(Dispatchers.Default) {
-            modelProducer.runTransaction {
-                /* Learn more:
-                https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
-                lineSeries {
-                    series(x, y)
+        LaunchedEffect(lifescoreData) {
+            withContext(Dispatchers.Default) {
+                modelProducer.runTransaction {
+                    /* Learn more:
+                    https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
+                    lineSeries {
+                        series(x, y)
+                    }
+                    extras {
+                        it[xToDateMapKey] = xToDates
+                    }
                 }
             }
         }
-    }
 
     Box {
         if (lifescoreLoading) {
@@ -130,6 +139,19 @@ internal fun LifescoreChart(
                     guideline = LineComponent(
                         color = Color.Gray.toArgb(), shape = Shape.Rectangle
                     )
+                ),
+                bottomAxis = HorizontalAxis.rememberBottom(
+                    valueFormatter = CartesianValueFormatter { context, x, _ ->
+                        val xFloat = x.toFloat()  // Explicitly convert to Float
+                        val currentLocalDate = LocalDate.now()
+                        val attachedDate = xToDates[xFloat]
+                        val date = if (attachedDate != null) {
+                            attachedDate
+                        } else {
+                            currentLocalDate
+                        }
+                        date.format(DateTimeFormatter.ofPattern("MMM d"))
+                    },
                 ),
                 marker = markerComponent,
             ),
