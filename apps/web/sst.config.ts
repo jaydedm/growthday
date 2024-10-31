@@ -42,11 +42,30 @@ export default $config({
             }
           },
           server: {
+            permissions: [
+              {
+                actions: [
+                  'xray:PutTraceSegments',
+                  'xray:PutTelemetryRecords',
+                  'xray:GetSamplingRules',
+                  'xray:GetSamplingTargets',
+                  'xray:GetSamplingStatisticSummaries'
+                ],
+                resources: ['*']
+              }
+            ],
             concurrency: {
               provisioned: numProvisionedLambdas,
               reserved: 100
             },
-            versioning: true
+            versioning: true,
+            transform: {
+              function: {
+                tracingConfig: {
+                  mode: 'Active'
+                }
+              }
+            }
           }
         }
       },
