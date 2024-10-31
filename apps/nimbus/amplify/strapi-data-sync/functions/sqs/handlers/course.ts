@@ -2,12 +2,12 @@ import dayjs from 'dayjs';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { flattenTags } from '../utils/flatten-tags';
 import { CourseRelationshipsHandler } from './course-relations';
-import { ICourses } from '../strapi';
 
 export class CourseHandler extends SyncHandler {
   constructor() {
@@ -104,6 +104,8 @@ export class CourseHandler extends SyncHandler {
       entityType: 'COURSE',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,

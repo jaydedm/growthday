@@ -3,6 +3,7 @@ import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { toShareContent } from '../custom-types/share-content';
 import { IChallenges } from '../strapi';
 import { SyncHandler } from '../sync-handler';
@@ -203,6 +204,8 @@ export class ChallengeHandler extends SyncHandler {
       startTime,
       validUntil,
       publishAt,
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

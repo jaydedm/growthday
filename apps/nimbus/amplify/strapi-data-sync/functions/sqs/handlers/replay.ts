@@ -2,6 +2,7 @@ import dayjs from 'dayjs';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
@@ -83,6 +84,8 @@ export class ReplayHandler extends SyncHandler {
         : entry.unlisted
           ? 'UNLISTED'
           : 'PUBLIC',
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

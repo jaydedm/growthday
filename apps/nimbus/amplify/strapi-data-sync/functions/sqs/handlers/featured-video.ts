@@ -2,6 +2,7 @@ import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { toShareContent } from '../custom-types/share-content';
 import { IFeaturedVideo } from '../strapi';
 import { SyncHandler } from '../sync-handler';
@@ -55,6 +56,8 @@ export class FeaturedVideoHandler extends SyncHandler {
       publishAt: entry.publish_at,
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,

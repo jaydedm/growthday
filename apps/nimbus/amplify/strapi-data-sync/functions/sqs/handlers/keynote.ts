@@ -4,6 +4,7 @@ import utc from 'dayjs/plugin/utc';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { EnumKeynoteState, EnumKeynoteType, IKeynote } from '../strapi/keynote';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput, EntityLiveState, EntityVisibility } from '../types';
@@ -195,6 +196,8 @@ export class KeynoteHandler extends SyncHandler {
       entityType: 'EVENT',
       title: entry.title,
       description: toHTML(entry.agenda),
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt,
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,
