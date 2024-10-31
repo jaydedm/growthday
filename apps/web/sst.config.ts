@@ -9,15 +9,12 @@ export default $config({
     };
   },
   async run() {
-    let domainName = '';
-    let numProvisionedLambdas = 0;
+    const numProvisionedLambdas = 1;
     let deployedEnv = '';
     switch ($app.stage) {
       case 'prod':
-        numProvisionedLambdas = 5;
         deployedEnv = 'prod';
       default:
-        numProvisionedLambdas = 2;
         deployedEnv = 'non-prod';
     }
     const taggedProvider = new aws.Provider('DefaultTaggedProvider', {
@@ -32,7 +29,7 @@ export default $config({
         }
       }
     });
-    new sst.aws.Nextjs(
+    const webApp = new sst.aws.Nextjs(
       'GrowthDay',
       {
         domain: process.env.NEXT_PUBLIC_APP_URL?.replace('https://', ''),
@@ -47,7 +44,7 @@ export default $config({
           server: {
             concurrency: {
               provisioned: numProvisionedLambdas,
-              reserved: 20
+              reserved: 100
             },
             versioning: true
           }
@@ -55,5 +52,35 @@ export default $config({
       },
       { provider: taggedProvider }
     );
+    // resources to configure autoscaling for the
+    // provisioned concurrency config
+    const functionAlias = new aws.lambda.Alias('LambdaAlias', {
+      functionName: webApp.nodes.server?.arn as any,
+      functionVersion: '$LATEST',
+      name: `${$app.stage}-web`
+    });
+    const scalableTarget = new aws.appautoscaling.Target(
+      'LambdaScalableTarget',
+      {
+        maxCapacity: 20,
+        minCapacity: 1,
+        resourceId: $interpolate`function:${webApp.nodes.server?.name}:${functionAlias.name}`,
+        scalableDimension: 'lambda:function:ProvisionedConcurrency',
+        serviceNamespace: 'lambda'
+      },
+      { dependsOn: webApp }
+    );
+    new aws.appautoscaling.Policy('LambdaScalingPolicy', {
+      policyType: 'TargetTrackingScaling',
+      resourceId: scalableTarget.resourceId,
+      scalableDimension: scalableTarget.scalableDimension,
+      serviceNamespace: scalableTarget.serviceNamespace,
+      targetTrackingScalingPolicyConfiguration: {
+        targetValue: 0.7,
+        predefinedMetricSpecification: {
+          predefinedMetricType: 'LambdaProvisionedConcurrencyUtilization'
+        }
+      }
+    });
   }
 });

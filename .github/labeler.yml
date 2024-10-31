@@ -1,18 +1,24 @@
 Mobile:
   - changed-files:
-    - any-glob-to-any-file: ['apps/ios/**', 'apps/android/**']
+      - any-glob-to-any-file: ["apps/ios/**", "apps/android/**"]
 Web:
   - changed-files:
-    - any-glob-to-any-file: ['apps/web/**']
+      - any-glob-to-any-file: ["apps/web/**"]
 Nimbus:
   - changed-files:
-    - any-glob-to-any-file: ['apps/nimbus/**']
+      - any-glob-to-any-file: ["apps/nimbus/**"]
 Cirrus:
   - changed-files:
-    - any-glob-to-any-file: ['apps/cirrus/**']
+      - any-glob-to-any-file: ["apps/cirrus/**"]
 Payment:
   - changed-files:
-    - any-glob-to-any-file: ['apps/payment/**']
+      - any-glob-to-any-file: ["apps/payment/**"]
 DevOps:
   - changed-files:
-    - any-glob-to-any-file: ['apps/shared/**', 'pipeline-infrastructure/**', '.github/workflows/**']
+      - any-glob-to-any-file:
+          [
+            "apps/shared/**",
+            "pipeline-infrastructure/**",
+            ".github/workflows/**",
+            "apps/web/sst.config.ts",
+          ]

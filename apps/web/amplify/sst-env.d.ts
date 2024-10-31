@@ -6,5 +6,9 @@ import "sst"
 export {}
 declare module "sst" {
   export interface Resource {
+    "GrowthDay": {
+      "type": "sst.aws.Nextjs"
+      "url": string
+    }
   }
 }

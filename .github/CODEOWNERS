@@ -4,3 +4,4 @@
 pipeline-infrastructure/ @GrowthDay/devops-team
 cdn/ @GrowthDay/devops-team
 apps/nimbus @ngmeyer
+apps/web/sst.config.ts @GrowthDay/devops-team
