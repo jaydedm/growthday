@@ -125,7 +125,7 @@ fun LifeScoreScreen() {
                 type = ButtonType.Primary,
                 locked = false,
                 placement = OfferPlacement.LIFESCORES,
-                onClick = { navController.navigate("lifescores_assessment") }) {
+                onClick = { navController.navigate("lifescores_assessment/") }) {
                 Text(stringResource(R.string.lifescores_take_assessment_button_text))
             }
         }
@@ -198,7 +198,7 @@ fun LifescoreCard() {
             )
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
                 .clickable {
-                    navController.navigate("lifescores_history")
+                    navController.navigate("lifescores_history/")
                 }
                 .zIndex(1f)) {
                 Text(

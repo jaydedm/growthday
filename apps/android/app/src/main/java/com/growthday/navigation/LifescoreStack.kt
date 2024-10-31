@@ -81,7 +81,7 @@ fun LifescoreStack(
         {
             val currentRoute = navBackStackEntry?.destination?.route
 
-            if (currentRoute != "lifescores_landing" && assessments.isNullOrEmpty()) {
+            if (currentRoute != "lifescores_landing") {
                 navController.popBackStack()
             } else {
                 authNavController.popBackStack()
@@ -134,7 +134,7 @@ fun LifescoreStack(
                     LifeScoreScreen()
                 }
                 composable(
-                    route = "lifescores_assessment{frequency}",
+                    route = "lifescores_assessment/{frequency}",
                     arguments = listOf(
                         navArgument("frequency") {
                             type = NavType.StringType

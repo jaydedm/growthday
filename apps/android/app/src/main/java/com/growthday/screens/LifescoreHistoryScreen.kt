@@ -77,6 +77,7 @@ fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
     }
 
     LaunchedEffect(frequencyFromDeeplink) {
+        if (frequencyFromDeeplink.isNullOrBlank()) return@LaunchedEffect
         viewModel.setLifescoreType(
             if (frequencyFromDeeplink == "daily") {
                 LifescoreType.DAILY
