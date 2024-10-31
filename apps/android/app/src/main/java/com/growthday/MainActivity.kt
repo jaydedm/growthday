@@ -27,13 +27,11 @@ import com.growthday.navigation.AppNavigator
 import com.growthday.services.BranchService
 import com.growthday.services.MediaPlayerService
 import com.growthday.styles.GrowthDayTheme
-import com.growthday.utils.CustomOrientationListener
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    private lateinit var orientationListener: CustomOrientationListener
     private val authSession: AuthSessionModel by viewModels()
     private val exoPlayerViewModel: ExoPlayerViewModel by viewModels()
     private val castPlayerViewModel: CastPlayerViewModel by viewModels()
@@ -41,8 +39,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
         super.onCreate(savedInstanceState)
-        orientationListener = CustomOrientationListener(this)
-
         // Create the mediaController and attach it to the MediaPlayerViewModel
         val mediaSessionToken =
             SessionToken(
@@ -86,19 +82,9 @@ class MainActivity : AppCompatActivity() {
         BranchService.init(this)
     }
 
-    override fun onResume() {
-        super.onResume()
-        orientationListener.enable()
-    }
-
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         BranchService.handleNewIntent(this, intent)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        orientationListener.disable()
     }
 }
 
