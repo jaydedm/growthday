@@ -28,21 +28,18 @@ struct MediaActionsTabView: View {
             TabBar()
 
             TabView(selection: viewState.activeTabBinding) {
-                NotesView()
-                    .tag(MediaActions.notes)
                 if (player.currentItem?.entityType == .courseLesson) {
                     CourseOutlineView()
                         .tag(MediaActions.outline)
                 }
                 MediaCommentView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
+                NotesView()
+                    .tag(MediaActions.notes)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .presentationDetents([.height(viewState.detailsViewHeight)])
-            .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
-            .interactiveDismissDisabled()
-            .onChange(of: viewState.activeTab, perform: { handleTabChange($0) })
-            .onChange(of: focusedField, perform: { handleFocusChange($0) })
+            .onChange(of: viewState.activeTab) { handleTabChange(viewState.activeTab) }
+            .onChange(of: focusedField) { handleFocusChange(focusedField) }
         }
     }
 
@@ -52,14 +49,13 @@ struct MediaActionsTabView: View {
             if let currentItem = player.currentItem,
                let entityId = currentItem.entityId,
                let entityType = currentItem.entityType {
-                MediaNoteView(parentId: entityId, parentType: .entity, entityType: entityType, detailsViewHeight : viewState.detailsViewHeight, interactiveDismissDisabled: true) { isFocused in
+                MediaNoteView(parentId: entityId, parentType: .entity, entityType: entityType, interactiveDismissDisabled: true) { isFocused in
                     if isFocused {
                         focusedField = .notes
                         handleFocusChange(.notes)
                     } else {
-                        focusedField = nil
+                        focusedField = .none
                         handleFocusChange(nil)
-
                     }
                 }
             }
@@ -110,6 +106,7 @@ struct MediaActionsTabView: View {
                                     .onTapGesture {
                                         withAnimation(.snappy) {
                                             viewState.activeTab = tab
+                                            focusedField = nil
                                         }
                                     }
                             }

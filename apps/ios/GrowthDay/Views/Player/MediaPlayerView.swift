@@ -2,92 +2,110 @@ import SwiftUI
 
 struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(\.safeAreaInsets) private var safeAreaInsets
     @State private var viewState = MediaPlayerViewState()
 
     var body: some View {
         GeometryReader { geometry in
-
             // Background for Focused Modes
             ZStack {
-                Rectangle()
-                    .fill(Color.black)
-                    .ignoresSafeArea(.all)
-                    .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-                    .opacity(player.mode == .minimized ? 0 : 1)
-                    .offset(y: 10)
-                    .zIndex(2)
-
                 PlayerContainer {
-                    Group {
-                        Rectangle()
-                            .fill(.black.opacity(player.currentItem?.entityType == EntityType.dailyfire ? 0 : 0.6))
-                            .frame(
-                                width: viewState.playerViewDimensions.width,
-                                height: viewState.playerViewDimensions.height
-                            )
-                            .offset(x: viewState.playerViewOffset.width)
-                            .zIndex(4)
-
-                        PlayerTopControls()
-                            .zIndex(5)
-
-                        if player.currentItem?.mediaType != .text {
-                            PlayerControls()
+                    ZStack {
+                        Group {
+                            Rectangle()
+                                .fill(.black.opacity(player.currentItem?.entityType == EntityType.dailyfire ? 0 : 0.6))
+                                .frame(
+                                    width: viewState.playerViewDimensions.width,
+                                    height: viewState.playerViewDimensions.height
+                                )
+                                .offset(x: viewState.playerViewOffset.width)
+                                .zIndex(4)
+                            
+                            PlayerTopControls()
                                 .zIndex(5)
-
-
-                            PlayerBottomControls()
-                                .zIndex(5)
+                            
+                            if player.currentItem?.mediaType != .text {
+                                PlayerControls()
+                                    .zIndex(5)
+                                
+                                
+                                PlayerBottomControls()
+                                    .zIndex(5)
+                            }
                         }
+                        .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
-                    }
-                    .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
-
-                    if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
-                        HStack {
-                            Text("🔥")
-                            Spacer()
+                        if player.currentItem?.entityType == .dailyfire && player.mode == .minimized {
+                            HStack {
+                                Text("🔥")
+                                Spacer()
+                            }
+                            .padding(.leading, 24)
                         }
-                        .padding(.leading, 24)
-                    }
-
-                    if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
-                        DailyFireBackground()
-                            .ignoresSafeArea(edges: .top)
+                        
+                        if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
+                            DailyFireBackground()
+                                .ignoresSafeArea(edges: .top)
+                                .zIndex(3)
+                        }
+                        
+                        if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire {
+                            VideoPlayerView()
+                                .zIndex(2)
+                        }
+                        
+                        if player.currentItem?.mediaType == .text && player.mode != .minimized {
+                            ScrollView {
+                                RichTextReaderView(Binding(
+                                    get: { player.currentItem?.description ?? "" },
+                                    set: { _ in }
+                                ), foregroundColor: .white)
+                                .background(.black)
+                                .padding(.horizontal, 4)
+                                .truncationMode(.tail)
+                                .typography(.caption)
+                                .border(.white, width: 4)
+                            }
                             .zIndex(3)
-                    }
-
-                    if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire {
-                        VideoPlayerView()
-                            .zIndex(2)
-                    }
-
-                    if player.currentItem?.mediaType == .text && player.mode != .minimized {
-                        ScrollView {
-                            RichTextReaderView(Binding(
-                                get: { player.currentItem?.description ?? "" },
-                                set: { _ in }
-                            ), foregroundColor: .white)
-                            .background(.black)
-                            .padding(.horizontal, 4)
-                            .truncationMode(.tail)
-                            .typography(.caption)
                         }
-                        .zIndex(3)
+                        
+                        MiniplayerControls()
+                            .zIndex(1)
                     }
-
-                    MiniplayerControls()
-                        .zIndex(1)
                 }
                 .zIndex(3)
+                .frame(
+                    width: viewState.playerContainerDimensions.width,
+                    height: viewState.playerContainerDimensions.height
+                )
+                .background(.background.opacity(player.mode == .minimized ? 1 : 0))                
+                .offset(
+                    x: viewState.playerContainerOffset.width,
+                    y: viewState.playerContainerOffset.height
+                )
+                
+                
+                /// Player Details
+                ZStack(alignment: .top) {
+                    VStack {
+                        PlayerSettings()
+                        MediaDetails()
+                        MediaActionsTabView()
+                    }
+                }
+                .zIndex(3)
+                .frame(
+                    width: viewState.detailsContainerDimensions.width,
+                    height: viewState.detailsContainerDimensions.height
+                )
+                .background(.background)
+                .offset(
+                    x: viewState.detailsContainerOffset.width,
+                    y: viewState.detailsContainerOffset.height
+                )
             }
             .statusBarHidden(false)
             .ignoresSafeArea(edges: .top)
-            .sheet(isPresented: $viewState.isPlayerDetailPresented) {
-                PlayerSettings()
-                MediaDetails()
-                MediaActionsTabView()
-            }
             .environment(viewState)
             .frame(
                 width: viewState.safeAreaDimensions.width,
@@ -95,6 +113,7 @@ struct MediaPlayerView: View {
             )
             .onAppear(perform: {
                 viewState.safeAreaDimensions = geometry.size
+                viewState.safeAreaInsets = safeAreaInsets
                 viewState.updateMode(playerMode: player.mode)
             })
             .onRotate { newOrientation in
@@ -115,7 +134,17 @@ struct MediaPlayerView: View {
                     viewState.activeTab = .outline
                 }
             }
-            .transition(.move(edge: .bottom))
+            .background {
+                var backgroundOpacity: Double {
+                    player.mode == .minimized || player.mode == .hidden ? 0 : 1
+                }
+                
+                Rectangle()
+                    .fill(Color.black)
+                    .ignoresSafeArea(.all)
+                    .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+                    .opacity(backgroundOpacity)
+            }
         }
     }
 }
@@ -290,7 +319,8 @@ struct PlayerBottomControls: View {
     }
 }
 
-@Observable class MediaPlayerViewState {
+@Observable
+class MediaPlayerViewState {
     var activeTab: MediaActions = .comments
     var activeTabBinding: Binding<MediaActions> {
         Binding(
@@ -299,6 +329,7 @@ struct PlayerBottomControls: View {
         )
     }
     var isShowingControls = false
+    var safeAreaInsets: EdgeInsets = .init()
     var safeAreaDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
@@ -314,6 +345,12 @@ struct PlayerBottomControls: View {
     var playerContainerOffset = CGSize.zero
     var playerContainerRotation = Double(0)
     var playerContainerDimensions = CGSize(
+        width: UIScreen.main.bounds.width,
+        height: UIScreen.main.bounds.height
+    )
+    
+    var detailsContainerOffset = CGSize.zero
+    var detailsContainerDimensions = CGSize(
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
@@ -372,6 +409,15 @@ struct PlayerBottomControls: View {
                     )
                     isShowingDetails = true
                 }
+                
+                detailsContainerDimensions = CGSize(
+                    width: safeAreaDimensions.width,
+                    height: safeAreaDimensions.height - playerContainerDimensions.height
+                )
+                detailsContainerOffset = CGSize(
+                    width: 0,
+                    height: playerContainerDimensions.height / 2
+                )
 
                 isPlayerDetailPresented = true
             }
@@ -384,7 +430,7 @@ struct PlayerBottomControls: View {
                 )
                 playerContainerOffset = CGSize(
                     width: 0,
-                    height: 0
+                    height: safeAreaInsets.top
                 )
                 playerViewDimensions = CGSize(
                     width: UIScreen.main.bounds.width,
@@ -393,6 +439,14 @@ struct PlayerBottomControls: View {
                 playerViewOffset = CGSize(
                     width: 0,
                     height: 0
+                )
+                detailsContainerDimensions = CGSize(
+                    width: safeAreaDimensions.width,
+                    height: 0
+                )
+                detailsContainerOffset = CGSize(
+                    width: 0,
+                    height: safeAreaDimensions.height
                 )
                 isShowingDetails = false
                 isPlayerDetailPresented = false
@@ -415,6 +469,14 @@ struct PlayerBottomControls: View {
                 playerViewOffset = CGSize(
                     width: 0,
                     height: 0
+                )
+                detailsContainerDimensions = CGSize(
+                    width: safeAreaDimensions.height,
+                    height: 0
+                )
+                detailsContainerOffset = CGSize(
+                    width: 0,
+                    height: safeAreaDimensions.width
                 )
                 isShowingDetails = false
                 isPlayerDetailPresented = false
@@ -439,14 +501,45 @@ struct PlayerBottomControls: View {
                     width: -safeAreaDimensions.width / 2 + playerViewDimensions.width / 2,
                     height: 0
                 )
+                detailsContainerDimensions = CGSize(
+                    width: safeAreaDimensions.width,
+                    height: 0
+                )
+                detailsContainerOffset = CGSize(
+                    width: 0,
+                    height: safeAreaDimensions.height
+                )
                 isShowingDetails = false
                 isPlayerDetailPresented = false
             }
-        default:
+        case .hidden:
             playerContainerDimensions = CGSize(
-                width: UIScreen.main.bounds.width,
-                height: UIScreen.main.bounds.height
+                width: safeAreaDimensions.width,
+                height: 0
             )
+            playerContainerOffset = CGSize(
+                width: 0,
+                height: safeAreaDimensions.height
+            )
+            playerViewDimensions = CGSize(
+                width: safeAreaDimensions.width,
+                height: 0
+            )
+            playerViewOffset = CGSize(
+                width: 0,
+                height: safeAreaDimensions.height
+            )
+            detailsContainerDimensions = CGSize(
+                width: safeAreaDimensions.width,
+                height: 0
+            )
+            detailsContainerOffset = CGSize(
+                width: 0,
+                height: safeAreaDimensions.height
+            )
+            isShowingControls = false
+            isShowingDetails = false
+            isPlayerDetailPresented = false
         }
     }
 }
@@ -510,22 +603,9 @@ struct PlayerContainer<Content: View>: View {
     }
 
     var body: some View {
-        ZStack(alignment: .center) {
-            content
-        }
-        .onAppear(perform: onAppear)
-        .rotationEffect(Angle(degrees: viewState.playerContainerRotation))
-        .background(.backgroundSecondary.opacity(player.mode == .minimized ? 1 : 0))
-        .frame(
-            width: viewState.playerContainerDimensions.width,
-            height: viewState.playerContainerDimensions.height
-        )
-        .offset(
-            x: viewState.playerContainerOffset.width,
-            y: viewState.playerContainerOffset.height
-        )
-        .onTapGesture(perform: handlePlayerTap)
-        .foregroundStyle(.white)
+        content
+            .onTapGesture(perform: handlePlayerTap)
+            .foregroundStyle(.white)
     }
 }
 struct PlayerSettings: View {

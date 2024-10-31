@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MediaNoteView: View {
     @State private var noteViewModel: NoteModel
-    var detailsViewHeight: Double?
     var interactiveDismissDisabled: Bool
     @State private var isFocused = false
     var onFocusChange: (Bool) -> Void
@@ -10,12 +9,17 @@ struct MediaNoteView: View {
     let parentType: NoteParentType
     let entityType: EntityType?
 
-    init(parentId: String, parentType: NoteParentType, entityType: EntityType? = nil,  detailsViewHeight: Double? = nil,  interactiveDismissDisabled: Bool? = false , onFocusChange: @escaping (Bool) -> Void) {
+    init(
+        parentId: String,
+        parentType: NoteParentType,
+        entityType: EntityType? = nil,
+        interactiveDismissDisabled: Bool? = false,
+        onFocusChange: @escaping (Bool) -> Void)
+    {
         _noteViewModel = State(wrappedValue: NoteModel(parentId: parentId, parentType: parentType, entityType: entityType))
         self.parentId = parentId
         self.entityType = entityType
         self.parentType = parentType
-        self.detailsViewHeight = detailsViewHeight
         self.interactiveDismissDisabled = interactiveDismissDisabled ?? false
         self.onFocusChange = onFocusChange
     }
@@ -33,7 +37,7 @@ struct MediaNoteView: View {
                 .padding(.horizontal, 4)
 
 
-            }else{
+            } else {
                 RichTextEditorView(content: $noteViewModel.noteContent.text, isDisabled: noteViewModel.isLoading, isFocused: $isFocused)
                     .onChange(of: isFocused) { newValue in
                         onFocusChange(newValue)
@@ -51,17 +55,7 @@ struct MediaNoteView: View {
             }
         }
         .scrollDismissesKeyboard(.immediately)
-        .presentationDetents(
-            detailsViewHeight != nil
-            ? [.height(isFocused ? 200 : detailsViewHeight!)]
-            : [.large]
-        )
         .interactiveDismissDisabled(interactiveDismissDisabled)
-        .presentationBackgroundInteraction(.enabled(upThrough:
-            detailsViewHeight != nil
-            ? .height(isFocused ? 200 : detailsViewHeight!)
-            : .large
-        ))
         .padding(.horizontal, 4)
         .onAppear {
             noteViewModel.updateParentId(parentId)

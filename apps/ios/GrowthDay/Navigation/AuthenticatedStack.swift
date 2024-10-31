@@ -22,10 +22,8 @@ struct AuthenticatedStack: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            if (player.mode != .hidden) {
-                MediaPlayerView()
-                    .zIndex(100)
-            }
+            MediaPlayerView()
+                .zIndex(100)
 
             TabView(selection: tabSelection()) {
                 Group {
@@ -33,7 +31,6 @@ struct AuthenticatedStack: View {
                         .tabItem {
                             Label("Home", systemImage: "house.fill")
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
-
                         }
                         .tag(0)
                     LearnStack(navigationPath: $navigationPath)

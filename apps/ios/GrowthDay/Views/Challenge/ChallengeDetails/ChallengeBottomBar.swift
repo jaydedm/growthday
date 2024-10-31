@@ -3,6 +3,7 @@ import SwiftUI
 struct ChallengeBottomBar: View {
     @State private var isCommentsModalPresented: Bool = false
     @State private var isNotesModalPresented: Bool = false
+    @FocusState private var focusedField: MediaActionsTextInputs?
     @Environment(ChallengeViewModel.self) var viewModel
     
     var body: some View {
@@ -23,7 +24,7 @@ struct ChallengeBottomBar: View {
             .padding(.trailing, 48)
             .sheet(isPresented: $isCommentsModalPresented) {
                 if let entityId = viewModel.challenge?.id {
-                    CommentListView(entityId: entityId)
+                    CommentListView(focusedField: $focusedField, entityId: entityId)
                         .presentationDragIndicator(.visible)
                 } else {
                     ProgressView().padding(.top, 40)
