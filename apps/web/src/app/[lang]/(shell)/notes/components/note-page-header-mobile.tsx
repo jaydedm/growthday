@@ -1,8 +1,8 @@
 'use client';
 
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { SearchInput } from '@/components/search-input';
-import { noteStore } from '@/stores/note-store';
+import { NoteFilterType, noteStore } from '@/stores/note-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
@@ -41,7 +41,20 @@ export function NotePageHeaderMobile() {
   };
 
   const handleChangeFilter = (event: SelectChangeEvent) => {
-    noteStore.set.filter(event.target.value as EntityType);
+    const value = event.target.value;
+    if (value === 'all') {
+      noteStore.set.filter(undefined);
+    } else if (value === 'meetup') {
+      noteStore.set.filter({
+        entityType: undefined,
+        parentType: NoteParentType.MEETUP
+      });
+    } else {
+      noteStore.set.filter({
+        entityType: value as EntityType,
+        parentType: NoteParentType.ENTITY
+      });
+    }
   };
 
   return (
@@ -76,11 +89,11 @@ export function NotePageHeaderMobile() {
           <Select
             id="notes-filter"
             displayEmpty
-            value={filter}
+            value={filter?.entityType || filter?.parentType || 'all'}
             onChange={handleChangeFilter}
             sx={{ height: '30px', mt: 2 }}
           >
-            <MenuItem value={undefined}>
+            <MenuItem value={'all'}>
               <Trans id="notes.all">All Notes</Trans>
             </MenuItem>
             <MenuItem value={EntityType.DAILYFIRE}>
@@ -89,11 +102,14 @@ export function NotePageHeaderMobile() {
             <MenuItem value={EntityType.COURSE}>
               <Trans id="notes.courses">Courses</Trans>
             </MenuItem>
-            <MenuItem value={EntityType.EVENT}>
+            <MenuItem value={EntityType.REPLAY}>
               <Trans id="notes.events">Events</Trans>
             </MenuItem>
             <MenuItem value={EntityType.FEATURED_VIDEO}>
               <Trans id="notes.featured">Featured Videos</Trans>
+            </MenuItem>
+            <MenuItem value={NoteParentType.MEETUP}>
+              <Trans id="notes.meetups">Meetups</Trans>
             </MenuItem>
           </Select>
         </Box>

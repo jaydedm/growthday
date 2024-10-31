@@ -1,9 +1,8 @@
 'use client';
 
-import { EntityType } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { noteStore } from '@/stores/note-store';
+import { NoteFilterType, noteStore } from '@/stores/note-store';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
 import {
@@ -13,7 +12,7 @@ import {
 
 export function useSearchNotesQueryKey(
   query: string,
-  filter: EntityType | undefined,
+  filter: NoteFilterType | undefined,
   pinned: boolean
 ) {
   const queryKey = searchNotesQueryKey(query, filter, pinned);
@@ -25,13 +24,13 @@ export function useSearchNotesQueryKey(
  */
 export function useSearchNotes() {
   const query = noteStore.use.query();
-  const entityType = noteStore.use.filter();
+  const noteFilterType = noteStore.use.filter();
   const isPinned = noteStore.use.pinned();
   const isSignedIn = authStore.useTracked.isSignedIn();
-  const queryKey = useSearchNotesQueryKey(query, entityType, isPinned);
+  const queryKey = useSearchNotesQueryKey(query, noteFilterType, isPinned);
   const searchQueryVariables = searchNotesQueryVariables(
     query,
-    entityType,
+    noteFilterType,
     isPinned
   );
 
@@ -43,7 +42,7 @@ export function useSearchNotes() {
     queryFn: async ({ pageParam = 0 }) => {
       const { data: notes, errors } = await graphqlClient.queries.searchNotes({
         ...searchQueryVariables,
-        entityType: entityType as any,
+        entityType: noteFilterType?.entityType as any,
         from: pageParam
       });
 

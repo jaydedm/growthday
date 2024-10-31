@@ -1,8 +1,8 @@
 'use client';
 
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { SearchInput } from '@/components/search-input';
-import { noteStore } from '@/stores/note-store';
+import { NoteFilterType, noteStore } from '@/stores/note-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
@@ -12,7 +12,18 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import FormGroup from '@mui/material/FormGroup';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { renderEditBooleanCell } from '@mui/x-data-grid';
 import { ChangeEvent, KeyboardEvent, useRef } from 'react';
+
+function isEntityType(
+  filter: NoteFilterType | null | undefined,
+  entityType: EntityType
+) {
+  return !!(
+    filter?.parentType === NoteParentType.ENTITY &&
+    filter?.entityType === entityType
+  );
+}
 
 export function NotePageHeader() {
   const searchRef = useRef<HTMLInputElement>(null);
@@ -94,13 +105,18 @@ export function NotePageHeader() {
             id="notes-filter-by-daily-fire-button"
             disableElevation
             variant="filter"
-            className={filter === EntityType.DAILYFIRE ? 'Mui-selected' : ''}
+            className={
+              isEntityType(filter, EntityType.DAILYFIRE) ? 'Mui-selected' : ''
+            }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-daily-fire-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.DAILYFIRE);
+              noteStore.set.filter({
+                entityType: EntityType.DAILYFIRE,
+                parentType: NoteParentType.ENTITY
+              });
             }}
           >
             {i18n.t('notes.daily-fire')}
@@ -111,14 +127,19 @@ export function NotePageHeader() {
             disableElevation
             variant="filter"
             className={
-              filter === EntityType.FEATURED_VIDEO ? 'Mui-selected' : ''
+              isEntityType(filter, EntityType.FEATURED_VIDEO)
+                ? 'Mui-selected'
+                : ''
             }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-featured-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.FEATURED_VIDEO);
+              noteStore.set.filter({
+                entityType: EntityType.FEATURED_VIDEO,
+                parentType: NoteParentType.ENTITY
+              });
             }}
           >
             {i18n.t({ id: 'notes.featured', message: 'Featured Videos' })}
@@ -129,22 +150,23 @@ export function NotePageHeader() {
             disableElevation
             variant="filter"
             className={
-              filter
-                ? [
-                    EntityType.COURSE,
-                    EntityType.COURSE_CHAPTER,
-                    EntityType.COURSE_LESSON
-                  ].includes(filter)
-                  ? 'Mui-selected'
-                  : ''
-                : undefined
+              [
+                isEntityType(filter, EntityType.COURSE),
+                isEntityType(filter, EntityType.COURSE_CHAPTER),
+                isEntityType(filter, EntityType.COURSE_LESSON)
+              ].some(Boolean)
+                ? 'Mui-selected'
+                : ''
             }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-courses-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.COURSE_LESSON);
+              noteStore.set.filter({
+                entityType: EntityType.COURSE_LESSON,
+                parentType: NoteParentType.ENTITY
+              });
             }}
           >
             {i18n.t('notes.courses')}
@@ -155,21 +177,46 @@ export function NotePageHeader() {
             disableElevation
             variant="filter"
             className={
-              filter
-                ? [EntityType.EVENT, EntityType.REPLAY].includes(filter)
-                  ? 'Mui-selected'
-                  : ''
-                : undefined
+              [
+                isEntityType(filter, EntityType.EVENT),
+                isEntityType(filter, EntityType.REPLAY)
+              ].some(Boolean)
+                ? 'Mui-selected'
+                : ''
             }
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'notes-filter-by-event-button',
                 type: 'BUTTON'
               });
-              noteStore.set.filter(EntityType.REPLAY);
+              noteStore.set.filter({
+                entityType: EntityType.REPLAY,
+                parentType: NoteParentType.ENTITY
+              });
             }}
           >
             {i18n.t('notes.events')}
+          </Button>
+          <Button
+            data-testid="notes-filter-by-meetup-button"
+            id="notes-filter-by-meetup-button"
+            disableElevation
+            variant="filter"
+            className={
+              filter?.parentType === NoteParentType.MEETUP ? 'Mui-selected' : ''
+            }
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'notes-filter-by-event-button',
+                type: 'BUTTON'
+              });
+              noteStore.set.filter({
+                entityType: undefined,
+                parentType: NoteParentType.MEETUP
+              });
+            }}
+          >
+            {i18n.t('notes.meetups')}
           </Button>
         </Stack>
         <Box sx={{ mt: 2 }}>

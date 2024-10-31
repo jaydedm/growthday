@@ -28,6 +28,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MouseEvent, useState } from 'react';
 import { getNoteEntityTypeText } from '../notes-util';
+import { useGetMeetup } from '../../meetups/api/get/get-client';
+import urlJoin from 'proper-url-join';
 import { getChallengePath } from '../../learn/utils/challenge-utils';
 import { ParentEntityItem } from '@/api/entities/types';
 
@@ -42,7 +44,7 @@ const TruncatedTypography = styled(Typography)({
   width: '100%'
 });
 
-const Badge = ({ entityType }: { entityType: string }) => {
+const Badge = ({ type }: { type: string }) => {
   return (
     <Box
       sx={{
@@ -65,7 +67,7 @@ const Badge = ({ entityType }: { entityType: string }) => {
           color: 'text.secondary'
         }}
       >
-        {entityType}
+        {type}
       </Typography>
     </Box>
   );
@@ -78,19 +80,27 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const userId = authStore.useTracked.userId();
 
-  const { data: entity } = useGetEntity({
+  const { data: entity, isLoading: entityLoading } = useGetEntity({
     id: note.entityId
   });
 
-  const { data: course } = useGetEntity({
+  const { data: course, isLoading: rootEntityLoading } = useGetEntity({
     id: entity?.rootEntityId || ''
   });
 
+  const { data: meetup, isLoading: meetupLoading } = useGetMeetup(
+    note.parentType === NoteParentType.MEETUP ? note.parentId : ''
+  );
+
+  const loading = entityLoading || rootEntityLoading || meetupLoading;
+
   const getUrl = () =>
-    entity?.entityType === EntityType.CHALLENGE
-      ? getChallengePath(entity as unknown as ParentEntityItem, note.parentId)
+    note.parentType === NoteParentType.MEETUP
+      ? urlJoin('meetups', note.parentId)
+      : entity?.entityType === EntityType.CHALLENGE
+        ? getChallengePath(entity as unknown as ParentEntityItem, note.parentId)
           .href
-      : getEntityPath(entity);
+        : getEntityPath(entity);
 
   const togglePinned = async () => {
     analytics.track('Click', {
@@ -130,10 +140,18 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
   const image =
     entity && ((entity?.images as any) || []).length
       ? (entity?.images as any)[0]
-      : null;
+      : meetup
+        ? meetup.thumbnail
+        : null;
 
-  const title = entity && course ? course.title : entity?.title || null;
+  const title =
+    entity && course
+      ? course.title
+      : entity
+        ? entity?.title
+        : meetup?.title || null;
   const subtitle = entity && course ? entity.title : null;
+  const linkHref = getUrl()!;
 
   return (
     <>
@@ -145,11 +163,12 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
             overflow="hidden"
             sx={{ justifyContent: 'space-between' }}
           >
-            {entity && (
+            {(entity || meetup) && (
               <Badge
-                entityType={getNoteEntityTypeText(
+                type={getNoteEntityTypeText(
                   i18n,
-                  (course ? course : entity).entityType as any
+                  (course ? course : entity)?.entityType as any,
+                  note.parentType as NoteParentType
                 )}
               />
             )}
@@ -186,7 +205,7 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
           </Box>
           <Box sx={{ mt: 1 }}>
             <Tooltip title={title}>
-              <Link href={getUrl()!}>
+              <Link href={linkHref}>
                 <TruncatedTypography variant="body1">
                   {title}
                 </TruncatedTypography>
@@ -194,7 +213,7 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
             </Tooltip>
             {subtitle && (
               <Tooltip title={subtitle}>
-                <Link href={getUrl()!}>
+                <Link href={linkHref}>
                   <TruncatedTypography variant="body1">
                     {subtitle}
                   </TruncatedTypography>
@@ -205,14 +224,14 @@ export function NoteHeaderMobile({ note }: NoteHeaderProps) {
         </Box>
       </Box>
 
-      {note.entityId && image && (
+      {!loading && image && (
         <Box flexGrow={1} sx={{ mt: 1 }}>
-          <Link href={getUrl()!} passHref>
+          <Link href={linkHref}>
             <Image
               src={image?.url}
               width={image?.width}
               height={image?.height}
-              alt={`${entity?.title}`}
+              alt={`${title}`}
               style={{ width: '100%', height: 'auto' }}
             />
           </Link>

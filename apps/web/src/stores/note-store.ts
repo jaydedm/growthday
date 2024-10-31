@@ -1,12 +1,17 @@
-import { EntityType } from '@/__generated__/API';
+import { EntityType, NoteParentType } from '@/__generated__/API';
 import { createStore } from 'zustand-x';
 import { NoteItem } from '@/api/notes/types';
+
+export type NoteFilterType = {
+  entityType: EntityType | undefined;
+  parentType: NoteParentType | undefined;
+};
 
 type NoteStore = {
   /** The Search Query string */
   query: string;
   /** Stores the list/search notes query filter for entityType. */
-  filter: EntityType | undefined;
+  filter: NoteFilterType | undefined;
   /** Stores the list/search notes query filter for pinned. */
   pinned: boolean;
   /** Stores which note is currently selected for editing. */

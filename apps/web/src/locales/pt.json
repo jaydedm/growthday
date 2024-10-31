@@ -1,6 +1,4 @@
 {
-  "End Meeting": "",
-  "End the meeting for all participants": "",
   "app-header": {
     "aria": {
       "home": "Início",
@@ -1086,6 +1084,8 @@
     "featured": "Vídeos em destaque",
     "lesson": "Lição",
     "loading": "Carregando mais notas...",
+    "meetup": "Encontro",
+    "meetups": "Encontros",
     "meta": {
       "description": "Apresentando o GrowthDay, o primeiro aplicativo completo de desenvolvimento pessoal do mundo para alcançar todo o seu potencial! Todo o seu monitoramento de hábitos, diário, planejamento de metas, cursos e coaching de vida em um só lugar. Porque o autoaperfeiçoamento deve ser um estilo de vida!",
       "title": "Notas | GrowthDay Personal Development"

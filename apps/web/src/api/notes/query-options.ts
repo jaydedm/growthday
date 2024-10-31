@@ -1,17 +1,18 @@
 import {
   EntityType,
   ListNotesByOwnerQueryVariables,
+  NoteParentType,
   SearchNotesQueryVariables
 } from '@/__generated__/API';
 import { authStore } from '@/stores/auth-store';
-import { noteStore } from '@/stores/note-store';
+import { NoteFilterType, noteStore } from '@/stores/note-store';
 
 /**
  * Returns the search notes query variables.
  */
 export function searchNotesQueryVariables(
   query: string,
-  filter: EntityType | undefined,
+  filter: NoteFilterType | undefined,
   pinned: boolean
 ) {
   const queryVariables: SearchNotesQueryVariables = {
@@ -19,7 +20,8 @@ export function searchNotesQueryVariables(
     sortFields: ['createdAt'],
     sortDirections: ['desc'],
     ...(query ? { query } : {}),
-    ...(filter ? { entityType: [filter] } : {}),
+    ...(filter?.entityType ? { entityType: [filter.entityType] } : {}),
+    ...(filter?.parentType ? { parentType: [filter.parentType] } : {}),
     pinned: pinned ? true : undefined
   };
 
@@ -31,7 +33,7 @@ export function searchNotesQueryVariables(
  */
 export function searchNotesQueryKey(
   query: string,
-  filter: EntityType | undefined,
+  filter: NoteFilterType | undefined,
   pinned: boolean
 ) {
   const queryVariables = searchNotesQueryVariables(query, filter, pinned);
@@ -51,7 +53,7 @@ export function listNotesByOwnerQueryKey(
  * Returns the list notes by owner query variables.
  */
 export function listNotesByOwnerQueryVariables(
-  filter: EntityType | undefined = noteStore.get.filter() || undefined,
+  filter: NoteFilterType | undefined = noteStore.get.filter() || undefined,
   pinned: boolean = noteStore.get.pinned()
 ) {
   let variables: ListNotesByOwnerQueryVariables = {
@@ -59,8 +61,12 @@ export function listNotesByOwnerQueryVariables(
     filter: {}
   };
 
-  if (filter) {
-    variables.filter!.entityType = { eq: filter as EntityType };
+  if (filter?.entityType) {
+    variables.filter!.entityType = { eq: filter.entityType };
+  }
+
+  if (filter?.parentType) {
+    variables.filter!.parentType = { eq: filter.parentType };
   }
   // if (pinned === true) {
   //   variables.filter!.pinned = { eq: pinned };
