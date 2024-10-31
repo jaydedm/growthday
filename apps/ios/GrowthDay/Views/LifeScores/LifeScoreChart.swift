@@ -36,9 +36,15 @@ struct LifeScoreChart: View {
             }
         }
         .chartXAxis {
-            AxisMarks(
-                stroke: StrokeStyle(lineWidth: 0)
-            )
+            AxisMarks(values: .automatic) { value in
+                if let dateValue = value.as(Date.self) {
+                    AxisGridLine()
+                    AxisValueLabel {
+                        Text(dateValue, format: Date.FormatStyle().day().month(.abbreviated))
+                    }
+                }
+            }
+            
         }
         .chartYAxis {
             AxisMarks(
