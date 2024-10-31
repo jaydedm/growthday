@@ -65,6 +65,7 @@ import com.growthday.styles.Error400
 import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.KeepScreenOn
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.MediaNote
@@ -98,6 +99,8 @@ fun DailyCallScreen(
     val chatSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     var hasNavigatedUp by remember { mutableStateOf(false) }
+
+    KeepScreenOn()
 
     fun checkNavigateUp() {
         if (!hasNavigatedUp) {
