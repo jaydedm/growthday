@@ -27,11 +27,11 @@ struct MediaPlayerView: View {
                             if player.currentItem?.mediaType != .text {
                                 PlayerControls()
                                     .zIndex(5)
-                                
-                                
-                                PlayerBottomControls()
-                                    .zIndex(5)
                             }
+                                
+                            PlayerBottomControls()
+                                .zIndex(5)
+                            
                         }
                         .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
@@ -245,7 +245,26 @@ struct PlayerBottomControls: View {
     }
 
     var body: some View {
-        if player.mode == .minimized { EmptyView() } else {
+        if player.mode == .minimized { EmptyView() }
+        else if player.currentItem?.mediaType == .text {
+            VStack {
+                Spacer()
+                HStack {
+                    Spacer()
+                    Button(action: toggleFullscreen) {
+                        SwiftUI.Image(systemName: "viewfinder")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                            .fontWeight(.thin)
+                            .tint(.iconPrimary)
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+            .padding(.vertical, 8)
+            .zIndex(10)
+        } else {
             VStack {
                 Spacer()
                 HStack {
@@ -434,7 +453,7 @@ class MediaPlayerViewState {
                 )
                 playerViewDimensions = CGSize(
                     width: UIScreen.main.bounds.width,
-                    height: UIScreen.main.bounds.width * (9/16)
+                    height:  currentItem?.mediaType == .text ? safeAreaDimensions.height : UIScreen.main.bounds.width * (9/16)
                 )
                 playerViewOffset = CGSize(
                     width: 0,
