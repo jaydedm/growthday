@@ -15,7 +15,8 @@ import AVKit
     var progress = Progress()
     private var speed: Float = 1.0
     var errorMessage: String = ""
-    init() {
+    
+    func onAppear() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
         initializeAudioSession()
@@ -194,7 +195,8 @@ import AVKit
     }
 }
 
-@Observable class CurrentItem {
+@Observable
+class CurrentItem {
     var title: String? = nil
     var description: String? = nil
     var duration = Double(1)
@@ -203,10 +205,11 @@ import AVKit
     var entityType: EntityType? = nil
     var mediaType: AVMediaType = .video
 
+    @MainActor
     init(playerItem: AVPlayerItem) {
         Task {
             do {
-                let metadata = await playerItem.externalMetadata
+                let metadata = playerItem.externalMetadata
                 let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
                 let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
                 let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
@@ -220,10 +223,9 @@ import AVKit
                 if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
                 if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String) }
 
-                self.mediaType = await playerItem.tracks.first?.assetTrack?.mediaType ?? .video
+                self.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
 
                 if let mediaType = try await mediaTypeItems.first?.load(.value) { self.mediaType =  AVMediaType(rawValue: mediaType as! String) }
-
             } catch {}
         }
     }

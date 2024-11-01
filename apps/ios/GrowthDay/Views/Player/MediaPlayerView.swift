@@ -64,7 +64,6 @@ struct MediaPlayerView: View {
                                 .padding(.horizontal, 4)
                                 .truncationMode(.tail)
                                 .typography(.caption)
-                                .border(.white, width: 4)
                             }
                             .zIndex(3)
                         }

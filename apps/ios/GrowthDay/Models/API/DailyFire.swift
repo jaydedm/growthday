@@ -43,6 +43,20 @@ struct DailyFire: Searchable, Playable {
         return playerItem
     }
     
+    func externalMetadata() -> [AVMetadataItem] {
+        var metadata = defaultMetadata()
+        
+        let mediaTypeMetadataItem = AVMutableMetadataItem()
+        mediaTypeMetadataItem.key = "mediaType" as (NSCopying & NSObjectProtocol)?
+        mediaTypeMetadataItem.keySpace = .common
+        mediaTypeMetadataItem.value = "audio" as (NSCopying & NSObjectProtocol)?
+        mediaTypeMetadataItem.locale = Locale.current
+       
+        metadata.append(mediaTypeMetadataItem)
+        
+        return metadata
+    }
+    
     func action(context: SearchContext) {
         guard let player = context.player else { return }
 
