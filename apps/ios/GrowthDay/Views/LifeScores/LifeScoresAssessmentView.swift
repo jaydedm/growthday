@@ -4,6 +4,7 @@ struct LifeScoresAssessmentView: View {
     let isAssessmentDaily: Bool
     let assessmentViewModel = LifeScoresAssessmentViewModel()
     
+    @State var isSubmitting: Bool = false
     @State var selectedTab: AssessmentPrompt = .clarity
     @State var currentPromptIndex = 0
     @State var currentScores: [AssessmentPrompt: Int] = [:]
@@ -74,6 +75,10 @@ struct LifeScoresAssessmentView: View {
         
         let isAssessmentComplete = currentScores.keys.count == assessmentPrompts.count
         if isAssessmentComplete {
+            
+            guard !isSubmitting else { return }
+            
+            isSubmitting = true
             Task {
                 await assessmentViewModel.createLifeScore(from: currentScores)
                 
@@ -85,7 +90,8 @@ struct LifeScoresAssessmentView: View {
                     growthCoinSnackBar.title = "Life Score Submitted"
                     growthCoinSnackBar.transaction = coinTransaction
                 }
-                return
+                
+                isSubmitting = false
             }
             
             return
