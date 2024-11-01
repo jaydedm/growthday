@@ -19,6 +19,12 @@ struct MeetupScreen: View {
                     .frame(maxWidth: .infinity)
             }
         }
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
         .sheet(isPresented: $viewModel.isOptionsModalPresented) {
             if viewModel.meetup != nil {
                 MeetupOptionsSheet()
