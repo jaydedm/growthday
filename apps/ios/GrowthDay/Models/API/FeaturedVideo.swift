@@ -45,6 +45,8 @@ struct FeaturedVideo: Searchable, Playable {
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
         
+        player.mode = .portrait
+        
         if let locator = assets?.items.first?.locator {
             player.add([self.asAVPlayerItem()])
         }

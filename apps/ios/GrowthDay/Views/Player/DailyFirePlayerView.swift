@@ -11,6 +11,7 @@ struct DailyFirePlayer: View {
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
     @State private var duration: Double? = nil
+    @State private var playbackIcon: String = "play.fill"
     
     var body: some View {
         ZStack {
@@ -65,7 +66,7 @@ struct DailyFirePlayer: View {
                     
                     HStack {
                         Button(action: handlePlayPause) {
-                            SwiftUI.Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                            SwiftUI.Image(systemName: playbackIcon)
                                 .padding(.leading, 4)
                                 .frame(width: 16, height: 16)
                                 .tint(.iconPrimary)
@@ -107,6 +108,8 @@ struct DailyFirePlayer: View {
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .clipped()
         .contentShape(Rectangle())
+        .onChange(of: player.isPlaying) { updatePlaybackIcon() }
+        .onChange(of: player.currentItem?.entityType) { updatePlaybackIcon() }
         .onChange(of: player.currentPosition) {
             let shouldComplete = player.currentPosition.rounded(.down).truncatingRemainder(dividingBy: 120) == 0
             
@@ -213,6 +216,14 @@ struct DailyFirePlayer: View {
         .frame(height: 44)
         .clipped()
         
+    }
+    
+    private func updatePlaybackIcon() {
+        if player.isPlaying && player.currentItem?.entityType == .dailyfire {
+            playbackIcon =  "pause.fill"
+        } else {
+            playbackIcon = "play.fill"
+        }
     }
     
     
