@@ -156,6 +156,17 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ]),
+  UserAttributes: a.customType({
+    intents: a.string().array(),
+    surveyCustCategory: a.enum([
+      'ENTREPRENEUR',
+      'EMPLOYEE',
+      'STUDENT',
+      'EXECUTIVE',
+      'OTHER'
+    ]),
+    surveyInterests: a.string().array()
+  }),
   UserProfile: a
     .model({
       owner: a
@@ -174,6 +185,9 @@ export const userSchema = {
       profileImage: a.ref('CdnImage'),
       cover: a.ref('CdnImage'),
       publicProfileId: a.string().required(),
+      attributes: a
+        .ref('UserAttributes')
+        .authorization((allow) => [allow.owner()]),
       socialMediaLinks: a.ref('SocialMediaLinks'),
       entityLikes: a.hasMany('EntityLike', 'userProfileId'),
       commentLikes: a.hasMany('CommentLike', 'userProfileId'),
