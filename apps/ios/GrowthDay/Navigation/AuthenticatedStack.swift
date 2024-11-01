@@ -14,7 +14,6 @@ struct AuthenticatedStack: View {
     @State var subscriptionPlan = SubscriptionPlan()
     @State var publicProfileId: String = ""
     @Environment(AlertPopupModel.self) private var alertPopup
-    @Environment(\.modelContext) private var modelContext
     @State var navigationPath = NavigationPath()
     @State var growthLoop: GrowthLoop = GrowthLoop()
     @Environment(\.colorScheme) var colorScheme
@@ -55,7 +54,6 @@ struct AuthenticatedStack: View {
                                 .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
                         }.tag(4)
                 }
-                .modelContainer(for: [DashboardCardItemModel.self, UnsavedJournal.self, DashboardProgressItemModel.self])
                 .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
                 .toolbarBackground(.visible, for: .tabBar)
             }

@@ -3,6 +3,7 @@ import Rudder
 
 struct AppNavigator: View {
     @Environment(AuthSessionModel.self) private var authSession
+    @Environment(\.modelContext) private var modelContext
     @State var alertPopup = AlertPopupModel()
     
     private func handleUserChange() {
@@ -34,6 +35,7 @@ struct AppNavigator: View {
         .onAppear { handleUserChange() }
         .onChange(of: authSession.user?.userId, handleUserChange)
         .environment(alertPopup)
+        .modelContainer(for: [DashboardCardItemModel.self, UnsavedJournal.self, DashboardProgressItemModel.self])
         .popup(isPresented:  Binding(
             get: { alertPopup.message != nil },
             set: { _ in
