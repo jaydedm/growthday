@@ -1,35 +1,14 @@
-import { brazeAxios } from '../../utils/braze';
-import { createUserProfileQuery } from '../utils';
+import { PostConfirmationTriggerEvent, Context } from 'aws-lambda';
+import { appsyncClient } from '../../utils/appsync-client';
+import { updateUserAttributes } from '../../utils/cognito';
+import {
+  createUserProfile,
+  setBrazeUserAttributes,
+  setupFirstpromoterAccount
+} from '../utils';
 import { handler } from './handler';
-import { Context, PostConfirmationTriggerEvent } from 'aws-lambda';
-import { v4 as uuidv4 } from 'uuid';
 
-// Mock the UUID generation
-jest.mock('uuid', () => ({
-  v4: jest.fn()
-}));
-
-jest.mock('../../utils/braze');
-
-// Mock the AppSync client
-jest.mock('../../utils/appsync-client', () => ({
-  appsyncClient: {
-    graphql: jest.fn()
-  }
-}));
-
-// Mock the Cognito Identity Provider
-jest.mock('@aws-sdk/client-cognito-identity-provider', () => {
-  const mCognitoClient = {
-    send: jest.fn().mockResolvedValue('mocked response')
-  };
-  return {
-    CognitoIdentityProviderClient: jest.fn(() => mCognitoClient),
-    AdminUpdateUserAttributesCommand: jest.fn()
-  };
-});
-
-// Mock the Logger
+// Mock all dependencies
 jest.mock('@aws-lambda-powertools/logger', () => ({
   Logger: jest.fn().mockImplementation(() => ({
     info: jest.fn(),
@@ -37,110 +16,123 @@ jest.mock('@aws-lambda-powertools/logger', () => ({
     error: jest.fn()
   }))
 }));
+jest.mock('../../utils/appsync-client');
+jest.mock('../../utils/cognito');
+jest.mock('../utils');
 
-describe('Post Confirmation Lambda Handler', () => {
-  let mockGraphql: jest.Mock;
-  const mockUuid = 'mocked-uuid';
+describe('Post Confirmation Handler', () => {
+  const baseEvent: PostConfirmationTriggerEvent = {
+    version: '1',
+    region: 'us-west-2',
+    userPoolId: 'test-pool-id',
+    userName: 'test-user',
+    callerContext: {
+      awsSdkVersion: '1.0',
+      clientId: 'test-client'
+    },
+    triggerSource: 'PostConfirmation_ConfirmSignUp',
+    request: {
+      userAttributes: {
+        sub: 'test-sub-123',
+        email: 'test@example.com',
+        given_name: 'John',
+        family_name: 'Doe'
+      }
+    },
+    response: {}
+  };
 
   beforeEach(() => {
-    const mockAppSyncClient = jest.requireMock('../../utils/appsync-client');
-    mockGraphql = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
-    mockGraphql.mockReset();
-    (brazeAxios.post as jest.Mock).mockResolvedValue({ data: 'success' });
-    (uuidv4 as jest.Mock).mockReturnValue(mockUuid);
+    jest.clearAllMocks();
+    (setupFirstpromoterAccount as jest.Mock).mockResolvedValue('fp-123');
+    (updateUserAttributes as jest.Mock).mockResolvedValue({});
+    (setBrazeUserAttributes as jest.Mock).mockResolvedValue({});
+    (createUserProfile as jest.Mock).mockResolvedValue({
+      data: { createUserProfile: { id: 'profile-123' } }
+    });
   });
 
-  it('should create a user profile successfully', async () => {
-    const event: PostConfirmationTriggerEvent = {
-      version: '1',
-      region: 'us-west-2',
-      userPoolId: 'us-west-2_123456789',
-      userName: 'testuser',
-      callerContext: {
-        awsSdkVersion: '1.0',
-        clientId: 'abcdefghijklmnop'
+  it('should successfully process a complete signup event', async () => {
+    const result = await handler(baseEvent, {} as Context, () => {});
+
+    expect(setupFirstpromoterAccount).toHaveBeenCalledWith(
+      {
+        email: 'test@example.com',
+        firstName: 'John',
+        lastName: 'Doe',
+        customUuid: 'test-sub-123'
       },
-      triggerSource: 'PostConfirmation_ConfirmSignUp',
-      request: {
-        userAttributes: {
-          sub: 'user-sub-123',
-          email: 'test@example.com'
-        }
+      expect.any(Object)
+    );
+
+    expect(updateUserAttributes).toHaveBeenCalledWith(
+      {
+        userPoolId: 'test-pool-id',
+        username: 'test-sub-123'
       },
-      response: {}
-    };
-
-    mockGraphql.mockResolvedValue({
-      data: { createUserProfile: { id: 'user-profile-id' } }
-    });
-
-    const result = await handler(event, {} as Context, jest.fn());
-
-    expect(mockGraphql).toHaveBeenCalledWith({
-      query: createUserProfileQuery,
-      variables: {
-        input: {
-          owner: 'user-sub-123',
-          publicProfileId: mockUuid,
-          displayName: ''
-        }
+      {
+        'custom:uuid': 'test-sub-123',
+        'custom:first_promoter_id': 'fp-123'
       }
-    });
+    );
 
-    expect(result).toEqual(event);
+    expect(setBrazeUserAttributes).toHaveBeenCalledWith(
+      {
+        username: 'test-sub-123',
+        firstName: 'John',
+        lastName: 'Doe',
+        email: 'test@example.com'
+      },
+      expect.any(Object)
+    );
+
+    expect(createUserProfile).toHaveBeenCalledWith(
+      'test-sub-123',
+      { displayName: 'John Doe' },
+      appsyncClient,
+      expect.any(Object)
+    );
+
+    expect(result).toBe(baseEvent);
   });
 
-  it('should throw an error if GraphQL mutation fails', async () => {
-    const event: PostConfirmationTriggerEvent = {
-      version: '1',
-      region: 'us-west-2',
-      userPoolId: 'us-west-2_123456789',
-      userName: 'testuser',
-      callerContext: {
-        awsSdkVersion: '1.0',
-        clientId: 'abcdefghijklmnop'
-      },
-      triggerSource: 'PostConfirmation_ConfirmSignUp',
-      request: {
-        userAttributes: {
-          sub: 'user-sub-123',
-          email: 'test@example.com'
-        }
-      },
-      response: {}
-    };
+  it('should handle multiple service failures gracefully', async () => {
+    const brazeError = new Error('Braze API error');
+    const firstPromoterError = new Error('FirstPromoter API error');
 
-    const mockError = [{ message: 'GraphQL error' }];
-    mockGraphql.mockResolvedValue({ errors: mockError });
+    (setBrazeUserAttributes as jest.Mock).mockRejectedValue(brazeError);
+    (setupFirstpromoterAccount as jest.Mock).mockRejectedValue(
+      firstPromoterError
+    );
 
-    await expect(handler(event, {} as Context, jest.fn())).rejects.toThrow();
+    await expect(handler(baseEvent, {} as Context, () => {})).rejects.toThrow(
+      'FirstPromoter API error'
+    );
   });
 
-  it('should throw an error if an exception occurs', async () => {
-    const event: PostConfirmationTriggerEvent = {
-      version: '1',
-      region: 'us-west-2',
-      userPoolId: 'us-west-2_123456789',
-      userName: 'testuser',
-      callerContext: {
-        awsSdkVersion: '1.0',
-        clientId: 'abcdefghijklmnop'
-      },
-      triggerSource: 'PostConfirmation_ConfirmSignUp',
-      request: {
-        userAttributes: {
-          sub: 'user-sub-123',
-          email: 'test@example.com'
-        }
-      },
-      response: {}
-    };
+  it('should handle Cognito attribute update failure', async () => {
+    const error = new Error('Cognito update failed');
+    (updateUserAttributes as jest.Mock).mockRejectedValue(error);
 
-    const mockError = new Error('Network error');
-    mockGraphql.mockRejectedValue(mockError);
+    await expect(handler(baseEvent, {} as Context, () => {})).rejects.toThrow(
+      'Cognito update failed'
+    );
+  });
 
-    await expect(handler(event, {} as Context, jest.fn())).rejects.toEqual(
-      mockError
+  it('should handle empty FirstPromoter response', async () => {
+    (setupFirstpromoterAccount as jest.Mock).mockResolvedValue('');
+
+    await handler(baseEvent, {} as Context, () => {});
+
+    expect(updateUserAttributes).toHaveBeenCalledWith(
+      {
+        userPoolId: 'test-pool-id',
+        username: 'test-sub-123'
+      },
+      {
+        'custom:uuid': 'test-sub-123',
+        'custom:first_promoter_id': ''
+      }
     );
   });
 });

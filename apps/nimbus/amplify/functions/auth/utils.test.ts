@@ -7,6 +7,7 @@ import {
   setUserPassword,
   updateUserAttributes
 } from '../utils/cognito';
+import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
 import { checkKeycloakUserExists } from '../utils/keycloak';
 import {
@@ -17,10 +18,12 @@ import {
   setCustomUUID,
   setPassword,
   createUserProfile,
-  setBrazeUserAttributes
+  setBrazeUserAttributes,
+  setupFirstpromoterAccount
 } from './utils';
 
 jest.mock('../utils/braze');
+jest.mock('../utils/first-promoter');
 jest.mock('../utils/cognito');
 jest.mock('../utils/generate-password');
 jest.mock('../utils/keycloak');
@@ -146,11 +149,18 @@ describe('Auth Utility Functions', () => {
     it('should update user attributes to set a custom UUID', async () => {
       (updateUserAttributes as jest.Mock).mockResolvedValue('success');
 
-      await setCustomUUID('test-pool-id', 'test-user', mockLogger);
+      await setCustomUUID(
+        {
+          userPoolId: 'test-pool-id',
+          username: 'test-user',
+          customUuid: 'custom-uuid'
+        },
+        mockLogger
+      );
 
       expect(updateUserAttributes).toHaveBeenCalledWith(
         { userPoolId: 'test-pool-id', username: 'test-user' },
-        { 'custom:uuid': 'test-user' }
+        { 'custom:uuid': 'custom-uuid' }
       );
     });
 
@@ -160,7 +170,14 @@ describe('Auth Utility Functions', () => {
       );
 
       await expect(
-        setCustomUUID('test-pool-id', 'test-user', mockLogger)
+        setCustomUUID(
+          {
+            userPoolId: 'test-pool-id',
+            username: 'test-user',
+            customUuid: 'custom-uuid'
+          },
+          mockLogger
+        )
       ).rejects.toThrow('Update failed');
     });
   });
@@ -208,7 +225,7 @@ describe('Auth Utility Functions', () => {
 
       const result = await createUserProfile(
         'user-id',
-        '',
+        { displayName: '' },
         mockAppsyncClient as any,
         mockLogger
       );
@@ -235,7 +252,12 @@ describe('Auth Utility Functions', () => {
       };
 
       await expect(
-        createUserProfile('user-id', '', mockAppsyncClient as any, mockLogger)
+        createUserProfile(
+          'user-id',
+          { displayName: '' },
+          mockAppsyncClient as any,
+          mockLogger
+        )
       ).rejects.toThrow('Some error');
     });
   });
@@ -245,13 +267,24 @@ describe('Auth Utility Functions', () => {
       (brazeAxios.post as jest.Mock).mockResolvedValue({ data: 'success' });
 
       const result = await setBrazeUserAttributes(
-        'user-id',
-        { attr: 'value' },
+        {
+          firstName: 'first name',
+          lastName: 'last name',
+          email: 'email',
+          username: 'user-id'
+        },
         mockLogger
       );
 
       expect(brazeAxios.post).toHaveBeenCalledWith('/users/track', {
-        attributes: [{ external_id: 'user-id', attr: 'value' }]
+        attributes: [
+          {
+            external_id: 'user-id',
+            first_name: 'first name',
+            last_name: 'last name',
+            email: 'email'
+          }
+        ]
       });
       expect(result).toBe('success');
     });
@@ -262,8 +295,109 @@ describe('Auth Utility Functions', () => {
       );
 
       await expect(
-        setBrazeUserAttributes('user-id', { attr: 'value' }, mockLogger)
+        setBrazeUserAttributes(
+          {
+            firstName: 'first name',
+            lastName: 'last name',
+            email: 'email',
+            username: 'user-id'
+          },
+          mockLogger
+        )
       ).rejects.toThrow('Braze API failed');
+    });
+  });
+
+  describe('setupFirstpromoterAccount', () => {
+    const input = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@example.com',
+      customUuid: '12345'
+    };
+
+    it('should create a new firstpromoter user if none exists', async () => {
+      (firstPromoterAxios.get as jest.Mock).mockRejectedValueOnce({});
+      (firstPromoterAxios.post as jest.Mock).mockResolvedValueOnce({
+        data: { id: 1 }
+      });
+
+      const result = await setupFirstpromoterAccount(input, mockLogger);
+
+      expect(firstPromoterAxios.get).toHaveBeenCalledWith('/promoters/show', {
+        params: { promoter_email: input.email }
+      });
+      expect(firstPromoterAxios.post).toHaveBeenCalledWith(
+        '/promoters/create',
+        {
+          cust_id: input.customUuid,
+          email: input.email,
+          first_name: input.lastName,
+          last_name: input.firstName
+        }
+      );
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        'Firstpromoter account not found, creating new user in firstpromoter'
+      );
+      expect(result).toBe('1');
+    });
+
+    it('should update an existing firstpromoter user with missing properties', async () => {
+      (firstPromoterAxios.get as jest.Mock).mockResolvedValueOnce({
+        data: {
+          id: 1,
+          profile: { first_name: '', last_name: '' },
+          cust_id: ''
+        }
+      });
+      (firstPromoterAxios.put as jest.Mock).mockResolvedValueOnce({
+        data: { id: 1 }
+      });
+
+      const result = await setupFirstpromoterAccount(input, mockLogger);
+
+      expect(firstPromoterAxios.get).toHaveBeenCalledWith('/promoters/show', {
+        params: { promoter_email: input.email }
+      });
+      expect(firstPromoterAxios.put).toHaveBeenCalledWith('/promoters/update', {
+        id: 1,
+        first_name: 'John',
+        last_name: 'Doe',
+        new_cust_id: '12345'
+      });
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        'Updating firstpromoter account with missing properties'
+      );
+      expect(result).toBe('1');
+    });
+
+    it('should return the ID of an existing firstpromoter user if no update is needed', async () => {
+      (firstPromoterAxios.get as jest.Mock).mockResolvedValueOnce({
+        data: {
+          id: 1,
+          profile: { first_name: 'John', last_name: 'Doe' },
+          cust_id: '12345'
+        }
+      });
+
+      const result = await setupFirstpromoterAccount(input, mockLogger);
+
+      expect(firstPromoterAxios.get).toHaveBeenCalledWith('/promoters/show', {
+        params: { promoter_email: input.email }
+      });
+      expect(firstPromoterAxios.put).not.toHaveBeenCalled();
+      expect(result).toBe('1');
+    });
+
+    it('should throw an error if the user creation fails', async () => {
+      (firstPromoterAxios.get as jest.Mock).mockRejectedValueOnce({});
+      (firstPromoterAxios.post as jest.Mock).mockRejectedValueOnce(
+        new Error('Firstpromoter API failed')
+      );
+
+      await expect(
+        setupFirstpromoterAccount(input, mockLogger)
+      ).rejects.toThrow('Firstpromoter API failed');
     });
   });
 });

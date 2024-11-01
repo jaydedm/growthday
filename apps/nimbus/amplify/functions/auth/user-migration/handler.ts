@@ -2,11 +2,11 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { UserMigrationTriggerHandler } from 'aws-lambda';
 import { env } from '$amplify/env/user-migration';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { firstPromoterAxios } from '../../utils/first-promoter';
 import {
   authenticateKeycloakUser,
   checkKeycloakUserExists
 } from '../../utils/keycloak';
+import { setupFirstpromoterAccount } from '../utils';
 
 const logger = new Logger({
   serviceName: 'UserMigrationTrigger',
@@ -23,6 +23,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
   const { userName } = event;
 
   let shouldMigrateFirstpromoter = false;
+  let fullName = '';
 
   event.response.userAttributes = event.response.userAttributes || {};
 
@@ -32,10 +33,11 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
         userName
       });
       try {
-        const { userExists, userId } = await authenticateKeycloakUser(
+        const { userExists, name, userId } = await authenticateKeycloakUser(
           userName,
           event.request.password
         );
+        fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
         logger.debug('authenticateKeycloakUser result:', {
           userExists,
@@ -75,7 +77,9 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
         userName
       });
       try {
-        const { userExists, userId } = await checkKeycloakUserExists(userName);
+        const { userExists, name, userId } =
+          await checkKeycloakUserExists(userName);
+        fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
         logger.debug('checkKeycloakUserExists result:', {
           userExists,
@@ -110,21 +114,19 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
   }
 
   if (shouldMigrateFirstpromoter) {
-    logger.info('Check existing user in firstpromoter');
+    const [firstName, ...parts] = fullName.split(' ');
+    const lastName = parts.join(' ');
+    const firstpromoterId = await setupFirstpromoterAccount(
+      {
+        firstName,
+        lastName,
+        email: userName,
+        customUuid: event.response.userAttributes['custom:uuid']
+      },
+      logger
+    );
 
-    try {
-      const { data } = await firstPromoterAxios.get('/promoters/show', {
-        params: {
-          promoter_email: userName
-        }
-      });
-
-      logger.info('User found in firstpromoter ', data);
-      event.response.userAttributes['custom:first_promoter_id'] =
-        data.id.toString();
-    } catch (error) {
-      logger.info('User not found in firstpromoter, skipping');
-    }
+    event.response.userAttributes['custom:first_promoter_id'] = firstpromoterId;
   }
 
   logger.info('User migration event processed', { userName });

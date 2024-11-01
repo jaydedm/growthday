@@ -1,6 +1,7 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Backend } from '../backend';
+import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
 import {
@@ -71,6 +72,7 @@ const schema = a
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
+    allow.resource(preSignUp),
     allow.resource(postSignupConfirmation),
     allow.resource(getRecommendationsHandler),
     allow.resource(addMessageHandler),

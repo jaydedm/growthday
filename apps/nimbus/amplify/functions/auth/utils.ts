@@ -1,17 +1,26 @@
 import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
+import { Client } from 'aws-amplify/api';
+import { v4 as uuidv4 } from 'uuid';
+import type { Schema } from '../../data/resource';
 import { brazeAxios } from '../utils/braze';
 import {
   linkSocialAccount,
   setUserPassword,
   updateUserAttributes
 } from '../utils/cognito';
+import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
 import { checkKeycloakUserExists } from '../utils/keycloak';
-import { v4 as uuidv4 } from 'uuid';
-import { Client } from 'aws-amplify/api';
-import type { Schema } from '../../data/resource';
+import {
+  CreateUserProfileInput,
+  CreateUserProfileResponse,
+  FirstpromoterUser,
+  SetupBrazeAttributesInput,
+  SetupCustomUuidInput,
+  SetupFirstpromoterAccountInput
+} from './pre-signup/types';
 
 /**
  * Retrieves the profile picture URL from the given input.
@@ -157,31 +166,30 @@ export async function linkUserSocialAccount(
 /**
  * Sets a custom UUID attribute for the specified user in Cognito.
  *
- * @param userPoolId - The ID of the user pool where the user resides.
- * @param username - The Cognito username for which the UUID will be set.
+ * @param input - The input object to setup custom uuid
  * @param logger - An instance of Logger used to log debug information during processing.
  * @throws Will throw an error if setting the custom UUID attribute fails.
  */
 export async function setCustomUUID(
-  userPoolId: string,
-  username: string,
+  input: SetupCustomUuidInput,
   logger: Logger
 ) {
   logger.debug('Setting custom UUID attribute for user', {
-    userPoolId,
-    username
+    input
   });
+  const { userPoolId, customUuid, username } = input;
   try {
     await updateUserAttributes(
       { userPoolId, username },
-      { 'custom:uuid': username }
+      { 'custom:uuid': customUuid }
     );
-    logger.info('Custom UUID attribute set', { username });
+    logger.info('Custom UUID attribute set', { username, customUuid });
   } catch (error: any) {
     logger.error('Error setting custom UUID attribute', {
       errorMessage: error.message,
       errorStack: error.stack,
-      username
+      username,
+      customUuid
     });
     throw error;
   }
@@ -231,14 +239,6 @@ export const createUserProfileQuery = /* GraphQL */ `
   }
 `;
 
-type CreateUserProfileMutationResponse = {
-  createUserProfile?: {
-    createdAt: string;
-    displayName: string;
-    owner: string;
-  };
-};
-
 /**
  * Creates a user profile in the AppSync backend using the provided AppSync client.
  *
@@ -247,28 +247,28 @@ type CreateUserProfileMutationResponse = {
  * the GraphQL request and response.
  *
  * @param userId - The unique identifier of the user for whom the profile is being created.
- * @param displayName - The display name of the user to be set in the profile.
+ * @param input - Input object to create user profile.
  * @param appsyncClient - An instance of the AppSync client used to execute GraphQL operations.
  * @param logger - An instance of `Logger` used to log informational, debug, and error messages.
  *
  * @returns A promise that resolves to the GraphQL response containing details of the created user profile.
- * The response includes information such as `createdAt`, `displayName`, and `owner`.
+ * The response includes information such as `createdAt`, `displayName`, `profileImage` and `owner`.
  *
  * @throws Will throw an error if the GraphQL mutation fails, if the response contains errors, or if there
  * is an issue during the operation.
  */
 export async function createUserProfile(
   userId: string,
-  displayName: string,
+  input: CreateUserProfileInput,
   appsyncClient: Client<Schema>,
   logger: Logger
-): Promise<GraphQLResult<CreateUserProfileMutationResponse>> {
+): Promise<GraphQLResult<CreateUserProfileResponse>> {
   logger.info(`Starting to create user profile for userId: ${userId}`);
 
   const graphqlMutation = {
     query: createUserProfileQuery,
     variables: {
-      input: { owner: userId, publicProfileId: uuidv4(), displayName }
+      input: { ...input, owner: userId, publicProfileId: uuidv4() }
     }
   };
 
@@ -277,7 +277,7 @@ export async function createUserProfile(
   try {
     const response = (await appsyncClient.graphql(
       graphqlMutation
-    )) as GraphQLResult<CreateUserProfileMutationResponse>;
+    )) as GraphQLResult<CreateUserProfileResponse>;
 
     logger.info('GraphQL mutation executed successfully');
     logger.debug('GraphQL mutation response', { response });
@@ -312,8 +312,7 @@ export async function createUserProfile(
  * This function sends a POST request to Braze's `/users/track` endpoint to update user attributes.
  * It logs various stages of the operation, including the request details, success, and any errors encountered.
  *
- * @param userId - The unique identifier of the user whose attributes are being set.
- * @param attributes - A record of attributes to set for the user in Braze, with each attribute represented as a key-value pair.
+ * @param input - User attributes input to be set in braze.
  * @param logger - An instance of Logger used to log informational and debug messages.
  *
  * @returns A promise that resolves to the response data from Braze's API, which includes details of the operation's success or failure.
@@ -321,19 +320,28 @@ export async function createUserProfile(
  * @throws Will throw an error if the API request fails.
  */
 export async function setBrazeUserAttributes(
-  userId: string,
-  attributes: Record<string, string>,
+  input: SetupBrazeAttributesInput,
   logger: Logger
 ) {
-  logger.info(`Setting Braze user attributes for userId: ${userId}`);
-  logger.debug('Braze attributes to be set', { userId, attributes });
+  const { username, firstName, lastName, email } = input;
+
+  logger.info(`Setting Braze user attributes for userId: ${username}`);
+  logger.debug('Braze attributes to be set', { username, input });
+
+  const attributes = {
+    ...(firstName ? { first_name: firstName } : {}),
+    ...(lastName ? { last_name: lastName } : {}),
+    email
+  };
 
   try {
     const response = await brazeAxios.post('/users/track', {
-      attributes: [{ external_id: userId, ...attributes }]
+      attributes: [{ external_id: username, ...attributes }]
     });
 
-    logger.info(`Successfully set Braze user attributes for userId: ${userId}`);
+    logger.info(
+      `Successfully set Braze user attributes for userId: ${username}`
+    );
     logger.debug('Braze response', { response: response.data });
 
     return response.data;
@@ -341,9 +349,106 @@ export async function setBrazeUserAttributes(
     logger.error('Error setting Braze user attributes', {
       errorMessage: error.message,
       errorStack: error.stack,
-      userId,
+      username,
       attributes
     });
     throw error;
   }
+}
+
+/**
+ * Setup firstpromoter profile for user
+ *
+ * This function checks for existing firstpromoter account with given email.
+ * If account exists, return firstpromoter id otherwise create one and return firstpromoter id
+ *
+ * @param input - Input object to setup firstpromoter account.
+ * @param logger - An instance of Logger used to log informational and debug messages.
+ *
+ * @returns A promise that resolves firstpromoter account id.
+ *
+ * @throws Will throw an error if the API request fails.
+ */
+export async function setupFirstpromoterAccount(
+  input: SetupFirstpromoterAccountInput,
+  logger: Logger
+) {
+  const { firstName, lastName, customUuid, email } = input;
+
+  logger.info(`Setting Firstpromoter account for email: ${email}`);
+  logger.debug('Firstpromoter account to be setup', { email, input });
+
+  let firstPromoterUser: FirstpromoterUser | undefined;
+
+  try {
+    logger.info('Attempting to find existing promoter with email');
+    const { data: existingUser } = await firstPromoterAxios.get(
+      '/promoters/show',
+      {
+        params: { promoter_email: email }
+      }
+    );
+    firstPromoterUser = existingUser;
+    logger.debug(`Firstpromoter account found with user email: ${email}`, {
+      firstPromoterUser
+    });
+  } catch {}
+
+  if (firstPromoterUser) {
+    const needsUpdate =
+      (!firstPromoterUser.profile?.first_name && firstName) ||
+      (!firstPromoterUser.profile?.last_name && lastName) ||
+      (!firstPromoterUser.cust_id && customUuid);
+
+    if (needsUpdate) {
+      logger.info('Updating firstpromoter account with missing properties');
+      const { data: updatedUser } = await firstPromoterAxios.put(
+        '/promoters/update',
+        {
+          id: firstPromoterUser.id,
+          ...(!firstPromoterUser.profile?.first_name &&
+            firstName && {
+              first_name: firstName
+            }),
+          ...(!firstPromoterUser.profile?.last_name &&
+            lastName && {
+              last_name: lastName
+            }),
+          ...(!firstPromoterUser.cust_id &&
+            customUuid && {
+              new_cust_id: customUuid
+            })
+        }
+      );
+
+      firstPromoterUser = updatedUser;
+      logger.debug(`Firstpromoter account updated`, {
+        firstPromoterUser
+      });
+    }
+  } else {
+    logger.info(
+      'Firstpromoter account not found, creating new user in firstpromoter'
+    );
+    const { data: newUser } = await firstPromoterAxios.post(
+      '/promoters/create',
+      {
+        cust_id: customUuid,
+        email,
+        first_name: lastName,
+        last_name: firstName
+      }
+    );
+    firstPromoterUser = newUser;
+    logger.debug(`Firstpromoter account created with user email: ${email}`, {
+      firstPromoterUser
+    });
+  }
+
+  if (!firstPromoterUser?.id) {
+    logger.error('Referral program cannot be joined right now');
+    throw new Error('REFERRAL_JOIN_ERROR');
+  }
+
+  return firstPromoterUser.id.toString();
 }

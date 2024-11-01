@@ -54,7 +54,13 @@ function decodeJWT(token: string) {
 export async function authenticateKeycloakUser(
   username: string,
   password: string
-): Promise<{ userId: string | null; userExists: boolean }> {
+): Promise<{
+  userId: string | null;
+  name: string;
+  firstName: string;
+  lastName: string;
+  userExists: boolean;
+}> {
   const parameters = await getKeycloakParameters();
   const tokenEndpoint = `${parameters['keycloak-url']}/realms/${parameters['keycloak-realm']}/protocol/openid-connect/token`;
   const response = await axios.post(
@@ -68,12 +74,27 @@ export async function authenticateKeycloakUser(
     })
   );
   let userId = null;
+  let name = '';
+  let firstName = '';
+  let lastName = '';
   if (response.data?.access_token) {
     const jwt = decodeJWT(response.data.access_token);
-    userId = jwt?.userId || null;
+    if (jwt) {
+      userId = jwt.userId || null;
+      name = jwt.name || '';
+      firstName = jwt.given_name || '';
+      lastName = jwt.family_name || '';
+
+      if (!name && (firstName || lastName)) {
+        name = [firstName, lastName].join(' ').trim();
+      }
+    }
   }
   return {
     userId,
+    name,
+    firstName,
+    lastName,
     userExists: !!response.data?.access_token
   };
 }
@@ -103,9 +124,13 @@ export async function getKeycloakAdminToken(): Promise<string> {
  * @param email - The email address of the user to check.
  * @returns A promise that resolves to an object containing the user's UUID as a string if the user exists, or `null` if the user does not exist, and a boolean indicating if the user exists.
  */
-export async function checkKeycloakUserExists(
-  email: string
-): Promise<{ userId: string | null; userExists: boolean }> {
+export async function checkKeycloakUserExists(email: string): Promise<{
+  userId: string | null;
+  name: string;
+  firstName: string;
+  lastName: string;
+  userExists: boolean;
+}> {
   const parameters = await getKeycloakParameters();
   const adminToken = await getKeycloakAdminToken();
   const usersEndpoint = `${parameters['keycloak-url']}/admin/realms/${parameters['keycloak-realm']}/users`;
@@ -115,11 +140,24 @@ export async function checkKeycloakUserExists(
   });
   const user = response.data?.[0];
   let userId = null;
+  let name = '';
+  let firstName = '';
+  let lastName = '';
   if (user) {
     userId = user.attributes?.userId?.[0] || null;
+    name = user.name || '';
+    firstName = user.firstName || '';
+    lastName = user.lastName || '';
+
+    if (!name && (firstName || lastName)) {
+      name = [firstName, lastName].join(' ').trim();
+    }
   }
   return {
     userId,
+    name,
+    firstName,
+    lastName,
     userExists: !!user
   };
 }

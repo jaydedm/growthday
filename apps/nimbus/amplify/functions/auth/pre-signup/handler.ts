@@ -4,15 +4,19 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { PreSignUpTriggerHandler } from 'aws-lambda';
 import { PreSignUpTriggerEvent } from 'aws-lambda/trigger/cognito-user-pool-trigger/pre-signup';
 import { appsyncClient } from '../../utils/appsync-client';
-import { createUser, findUserByEmail } from '../../utils/cognito';
+import {
+  createUser,
+  findUserByEmail,
+  updateUserAttributes
+} from '../../utils/cognito';
 import {
   checkUserExistenceInKeycloak,
   createUserProfile,
   linkUserSocialAccount,
   parseProviderInfo,
   setBrazeUserAttributes,
-  setCustomUUID,
-  setPassword
+  setPassword,
+  setupFirstpromoterAccount
 } from '../utils';
 
 const logger = new Logger({
@@ -34,8 +38,7 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
     userPoolId,
     userName,
     request: {
-      /* TODO: Parse profile picture and setup in user profile */
-      userAttributes: { email, given_name, family_name /* picture */ }
+      userAttributes: { email, given_name, family_name }
     }
   } = event;
   logger.debug('Handling external provider sign-up', {
@@ -93,10 +96,22 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       }
       logger.info('New user account created', { newUser });
 
-      const displayName = `${given_name ?? ''} ${family_name ?? ''}`.trim();
+      const username = newUser.Username;
+      const firstName = (given_name || '').trim();
+      const lastName = (family_name || '').trim();
+      const name = [firstName, lastName].join(' ').trim();
+
+      const firstpromoterId = await setupFirstpromoterAccount(
+        {
+          email,
+          firstName,
+          lastName,
+          customUuid: username
+        },
+        logger
+      );
 
       await Promise.all([
-        setPassword(userPoolId, newUser.Username, logger),
         linkUserSocialAccount(
           userPoolId,
           newUser,
@@ -104,17 +119,30 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
           providerUserId,
           logger
         ),
-        setCustomUUID(userPoolId, newUser.Username, logger),
-        setBrazeUserAttributes(
-          newUser.Username,
+        setPassword(userPoolId, username, logger),
+
+        updateUserAttributes(
+          { userPoolId, username },
           {
-            ...(given_name ? { first_name: given_name } : {}),
-            ...(family_name ? { last_name: family_name } : {}),
+            'custom:uuid': username,
+            'custom:first_promoter_id': firstpromoterId
+          }
+        ),
+        setBrazeUserAttributes(
+          {
+            username,
+            firstName,
+            lastName,
             email
           },
           logger
         ),
-        createUserProfile(newUser.Username, displayName, appsyncClient, logger)
+        createUserProfile(
+          username,
+          { displayName: name },
+          appsyncClient,
+          logger
+        )
       ]);
     } catch (error: any) {
       logger.error('Error processing new user', { error: error.message });
