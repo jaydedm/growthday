@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
@@ -150,6 +151,7 @@ private fun MeetupItemContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ProfileImageComponent(
@@ -160,15 +162,16 @@ private fun MeetupItemContent(
                         text = item.meetup.getDisplayName().orEmpty(),
                         style = typography(textVariant = TextVariant.Caption),
                         modifier = Modifier.padding(start = 8.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
-
-                Spacer(modifier = Modifier.weight(1f))
 
                 item.meetup.rsvpCount?.let {
                     Text(
                         text = stringResource(R.string.rsvp_going, it),
                         style = typography(textVariant = TextVariant.Caption),
+                        modifier = Modifier.padding(start = 8.dp)
                     )
                 }
             }
