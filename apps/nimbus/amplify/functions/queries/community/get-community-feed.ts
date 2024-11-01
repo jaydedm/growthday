@@ -86,6 +86,7 @@ export async function getLatestFeed(
               duration: entity?.duration || 0,
               title: entity?.title || ''
             },
+            commentId: comment.id,
             content: comment?.content,
             parentId: comment?.parentId,
             parentType: comment?.parentType,

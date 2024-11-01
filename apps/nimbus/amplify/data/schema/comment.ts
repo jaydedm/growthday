@@ -84,8 +84,9 @@ export const commentSchema = {
       duration: a.float(),
       title: a.string()
     }),
-    content: a.string().required(),
-    parentId: a.id().required(),
+    commentId: a.id().required(),
+    content: a.string(),
+    parentId: a.id(),
     parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
     /** Indicates if the comment is pinned. */
     pinnedState: a.enum(['PINNED', 'UNPINNED']),

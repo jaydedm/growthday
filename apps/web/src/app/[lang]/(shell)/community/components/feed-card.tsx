@@ -1,8 +1,5 @@
 'use client';
 
-import { useCreateEntityLike } from '@/api/entity-like/create';
-import { useDeleteEntityLike } from '@/api/entity-like/delete';
-import { useGetUserEntityLike } from '@/api/entity-like/read';
 import { ReadMore } from '@/components/read-more';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { RenderHTML } from '@/libs/editor/html';
@@ -26,7 +23,11 @@ import {
   Theme,
   useMediaQuery
 } from '@mui/material';
+import { useCallback, useState } from 'react';
 import { EntityCardImage } from '../../components/entity/entity-card-image';
+import { useCreateCommentLike } from '../../learn/api/comment-likes/create';
+import { useDeleteCommentLike } from '../../learn/api/comment-likes/delete';
+import { useGetUserCommentLike } from '../../learn/api/comment-likes/read';
 import { CommunityFeedCardHeader } from './feed-card-header';
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
@@ -42,41 +43,53 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
   );
   const entityCardDirection = isMobileView ? 'column' : 'row';
   const href = item.entityInfo ? getEntityPath(item.entityInfo) : '/';
-
+  const [likesCount, setLikesCount] = useState<number>(item.likesCount ?? 0);
   /************************************************************************ */
   /** Like Support */
-  const entityId = item.entityInfo?.entityId;
-  // Check if the user has liked this entity
-  const { data: entityLike } = useGetUserEntityLike(entityId);
-  // Add or remove entity like
-  const { mutate: createLike, isPending: creatingEntityLike } =
-    useCreateEntityLike();
-  const { mutate: deleteLike, isPending: deletingEntityLike } =
-    useDeleteEntityLike();
+  // Check if the user has liked this comment already
+  const commentId = item.commentId;
+  const threadId = item.entityInfo?.entityId;
+  const { data: commentLike } = useGetUserCommentLike(commentId);
+  const { mutate: createLike, isPending: creatingLike } =
+    useCreateCommentLike();
+  const { mutate: deleteLike, isPending: deletingLike } =
+    useDeleteCommentLike();
 
-  const handleLikeToggle = async () => {
-    if (!entityId) return;
-  };
+  const handleLikeToggle = useCallback(async () => {
+    if (!commentId || !threadId) return;
 
-  // This code below basically works, but doesn't update the count optimistically
-  // if (entityLike) {
-  //   analytics.track('Click', {
-  //     element_id: 'unlike-button',
-  //     parent_id: entityId,
-  //     type: 'BUTTON'
-  //   });
-  //   deleteLike({ id: entityLike.id, entityId });
-  // } else {
-  //   analytics.track('Click', {
-  //     element_id: 'like-button',
-  //     parent_id: entityId,
-  //     type: 'BUTTON'
-  //   });
-  //   createLike({ entityId });
-  // }
-  //}, [entityLike, entityId, deleteLike, createLike]);
+    if (commentLike) {
+      analytics.track('Click', {
+        element_id: 'community-card-unlike-button',
+        parent_id: commentId,
+        type: 'BUTTON'
+      });
+      deleteLike({
+        id: commentLike.id,
+        commentId,
+        likesCount: likesCount,
+        parentId: threadId,
+        type: 'COMMENT'
+      });
+      setLikesCount(likesCount - 1);
+    } else {
+      analytics.track('Click', {
+        element_id: 'community-card-like-button',
+        parent_id: commentId,
+        type: 'BUTTON'
+      });
+      createLike({
+        commentId,
+        threadId,
+        likesCount: likesCount,
+        parentId: threadId,
+        type: 'COMMENT'
+      });
+      setLikesCount(likesCount + 1);
+    }
+  }, [commentId, threadId, commentLike, deleteLike, likesCount, createLike]);
 
-  const LIKES_COUNT = item.likesCount ?? 0;
+  const LIKES_COUNT = likesCount ?? 0;
   const COMMENTS_COUNT = item.commentsCount ?? 0;
   /************************************************************************ */
 
@@ -163,10 +176,10 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
             color="inherit"
             role={undefined}
             tabIndex={-1}
-            disabled={creatingEntityLike || deletingEntityLike}
+            disabled={creatingLike || deletingLike}
             onClick={handleLikeToggle}
             startIcon={
-              entityLike ? (
+              commentLike ? (
                 <FavoriteOutlined color="secondary" fontSize="small" />
               ) : (
                 <FavoriteBorderOutlined fontSize="small" />
@@ -188,7 +201,6 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
             color="inherit"
             role={undefined}
             tabIndex={-1}
-            disabled={creatingEntityLike || deletingEntityLike}
             // onClick={handleCommentClick}
             startIcon={<ChatBubbleOutlineOutlined fontSize="small" />}
           >
@@ -212,7 +224,7 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'watch-video-button',
-                parent_id: entityId,
+                parent_id: item.entityInfo?.entityId,
                 type: 'BUTTON'
               });
             }}
