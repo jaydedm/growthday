@@ -1,8 +1,8 @@
 import Foundation
 import AVFoundation
 
-struct ChallengeTask: Codable, Identifiable, Playable {
 
+struct ChallengeTask: Codable, Identifiable, Playable {
     var entityType: EntityType
     var description: String?
     var order: Int?
@@ -15,6 +15,20 @@ struct ChallengeTask: Codable, Identifiable, Playable {
     var playbackPercentage: Double?
     var imageUrl: URL?
     var shareUrl: String?
+    
+    var mediaAsset: Asset? {
+        guard let assets = self.assets?.items else { return nil }
+        
+        if let audioAsset = assets.first(where: { $0.assetType == .audioUrl }) {
+            return audioAsset
+        }
+
+        if let videoAsset = assets.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {
+            return videoAsset
+        }
+        
+        return nil
+    }
 
     func externalMetadata(challengeId: String?) -> [AVMetadataItem] {
         var metadataItems = defaultMetadata()
@@ -30,33 +44,42 @@ struct ChallengeTask: Codable, Identifiable, Playable {
 
         return metadataItems
     }
+    
+    func asAVPlayerItem(_ playbackMedia: PlaybackMedia) async -> AVPlayerItem? {
+        if let url = URL(string: playbackMedia.src)
+        {
+            return AVPlayerItem(url: url)
+        }
+        
+        return nil
+    }
+    
+    func getPlaybackMedia() async -> PlaybackMedia? {
+        guard let mediaAsset else { return nil }
+        
+        return await GrowthDayAPI.query(request: .getPlaybackMedia(
+            locator: mediaAsset.locator,
+            assetType: mediaAsset.assetType
+        ))
+    }
 
-    func action(context: SearchContext, challengeId: String?, mediaUrl: String?) async {
+    @MainActor
+    func action(context: SearchContext, challengeId: String?, playbackMedia: PlaybackMedia?) async {
         guard let player = context.player else { return }
+        guard let playbackMedia else { return }
 
         player.mode = .portrait
 
-        guard let mediaUrl else {
-            if let playerItem = asAVPlayerItem(){
-                player.add([playerItem])
-            }
-            return
-        }
-
-        if let url = URL(string: mediaUrl) {
-            let playerItem = AVPlayerItem(url: url)
-            let metadataItems = externalMetadata(challengeId: challengeId)
-            playerItem.externalMetadata = metadataItems
+        if let playerItem = await asAVPlayerItem(playbackMedia) {
+            playerItem.externalMetadata = externalMetadata(challengeId: challengeId)
             player.add([playerItem])
         }
-
     }
 }
 
 struct ChallengeTasksRelationship: Codable {
     var entities: Items<ChallengeTask>
 }
-
 
 extension ChallengeTask {
     var bannerImage: EntityImage? {

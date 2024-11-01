@@ -18,7 +18,7 @@ struct ChallengeDayView: View {
                         taskIndex: index,
                         content: AnyView( 
                             ChallengeTaskView(
-                                task: task,
+                                challengeTask: task,
                                 taskIndex: index,
                                 day: day,
                                 taskProgress: dayProgress?.children?.first(where: { $0?.entityId == task.id }) ?? nil

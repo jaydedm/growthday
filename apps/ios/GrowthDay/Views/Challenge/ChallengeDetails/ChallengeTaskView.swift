@@ -2,16 +2,15 @@ import SwiftUI
 import Kingfisher
 
 struct ChallengeTaskView: View {
-    var task: ChallengeTask
+    var challengeTask: ChallengeTask
     var taskIndex: Int
     var day: ChallengeDay
     var taskProgress: ChallengeTaskProgress?
     @Environment(ChallengeViewModel.self) var viewModel
     @Environment(MediaPlayerModel.self) private var player
 
+    @State private var playbackMedia: PlaybackMedia?
     @State private var isLoading = false
-    @State private var playbackContent: PlaybackMedia?
-    @State private var isPlaybackImageLoading = false
     let width = UIScreen.main.bounds.width - 32
 
     var body: some View {
@@ -23,7 +22,7 @@ struct ChallengeTaskView: View {
             taskTypeSpecificContent
         }
         .task {
-            await loadPlaybackContent()
+            playbackMedia = await challengeTask.getPlaybackMedia()
         }
         .padding(.vertical)
         .background(Color(.systemBackground))
@@ -38,7 +37,7 @@ struct ChallengeTaskView: View {
 
             Spacer()
 
-            if task.entityType != .challengeTaskJournal {
+            if challengeTask.entityType != .challengeTaskJournal {
                 completeButton
             }
         }
@@ -49,7 +48,7 @@ struct ChallengeTaskView: View {
             } else {
                 completionStatusIcon
             }
-            Text(task.title).typography(.subHeading2)
+            Text(challengeTask.title).typography(.subHeading2)
         }
     }
 
@@ -74,7 +73,7 @@ struct ChallengeTaskView: View {
             .foregroundColor(isComplete ? .green : .gray)
             .font(.system(size: 20))
             .onTapGesture {
-                if task.entityType == .challengeTaskJournal { return }
+                if challengeTask.entityType == .challengeTaskJournal { return }
                 guard !(viewModel.challengeProgress?.isComplete ?? false) else { return }
                 isComplete ? handleUncompleteClick() : handleCompleteClick()
             }
@@ -82,52 +81,58 @@ struct ChallengeTaskView: View {
 
     @ViewBuilder
     private var taskDescription: some View {
-        if let description = task.description {
+        if let description = challengeTask.description {
             RichTextReaderView(Binding(get: { description }, set: { _ in }))
         }
     }
 
     @ViewBuilder
     private var playbackImage: some View {
-            if let imageUrl = playbackContent?.poster {
-                ZStack {
-                    KFImage(URL(string: imageUrl))
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .cornerRadius(8)
-                        .padding(.vertical, 8)
-                    Image(systemName: "play.circle.fill")
-                        .font(.system(size: 60))
-                        .foregroundColor(.white)
-                        .shadow(radius: 10)
+        switch challengeTask.mediaAsset?.assetType {
+        case .audioUrl:
+            Button(action: {
+                Task {
+                    await challengeTask.action(
+                        context: SearchContext(player: player),
+                        challengeId: viewModel.challenge?.id,
+                        playbackMedia: playbackMedia
+                    )
                 }
-                .onTapGesture {
-                    Task {
-                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.id, mediaUrl: playbackContent?.src )
-                    }
-                }
-            } else if isPlaybackImageLoading {
-                SkeletonView(color: .neutral200)
-                    .frame(width: width, height: width * 0.5625)
-                    .cornerRadius(8)
-                    .padding(.vertical, 8)
-            } else if playbackContent != nil {
-                Button(action: {
-                    Task {
-                        await task.action(context: SearchContext(player: player),  challengeId: viewModel.challenge?.id, mediaUrl: playbackContent?.src )
-                    }
-                }){
-                    HStack {
-                        Image(systemName: "waveform")
-                        Text("Play")
-                    }
+            }){
+                HStack {
+                    Image(systemName: "waveform")
+                    Text("Play")
                 }
             }
+        case .videoUrl, .wistiaId:
+            ZStack {
+                KFImage(URL(string: playbackMedia?.poster ?? ""))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .cornerRadius(8)
+                    .padding(.vertical, 8)
+                Image(systemName: "play.circle.fill")
+                    .font(.system(size: 60))
+                    .foregroundColor(.white)
+                    .shadow(radius: 10)
+            }
+            .onTapGesture {
+                Task {
+                    await challengeTask.action(
+                        context: SearchContext(player: player),
+                        challengeId: viewModel.challenge?.id,
+                        playbackMedia: playbackMedia
+                    )
+                }
+            }
+        default:
+            EmptyView()
+        }
     }
 
     @ViewBuilder
     private var bannerImage: some View {
-        if let imageUrl = task.bannerImage?.url {
+        if let imageUrl = challengeTask.bannerImage?.url {
             KFImage(URL(string: imageUrl))
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -138,21 +143,21 @@ struct ChallengeTaskView: View {
 
     @ViewBuilder
     private var taskTypeSpecificContent: some View {
-        if task.entityType == .challengeTaskJournal,
+        if challengeTask.entityType == .challengeTaskJournal,
            let challengeId = viewModel.challenge?.id,
            let dayId = day.id,
            let progressId = viewModel.challengeProgress?.id {
             
-            let parentId = "\(challengeId)#\(dayId)#\(task.id)#\(progressId)"
+            let parentId = "\(challengeId)#\(dayId)#\(challengeTask.id)#\(progressId)"
             
             ChallengeJournalTask(
                 parentId: parentId,
-                question: task.description,
+                question: challengeTask.description,
                 isReadOnly: viewModel.challengeProgress?.isComplete ?? false
             ) {
                 handleCompleteClick()
             }
-        } else if task.entityType == .challengeTaskShare {
+        } else if challengeTask.entityType == .challengeTaskShare {
             Button(action: shareChallengeLink) {
                 Text("Share")
             }.buttonStyle(.primary)
@@ -162,7 +167,7 @@ struct ChallengeTaskView: View {
     private func handleCompleteClick() {
         isLoading = true
         Task {
-            await viewModel.completeChallengeTask(dayId: day.id ?? "", taskId: task.id)
+            await viewModel.completeChallengeTask(dayId: day.id ?? "", taskId: challengeTask.id)
             isLoading = false
         }
     }
@@ -170,21 +175,8 @@ struct ChallengeTaskView: View {
     private func handleUncompleteClick() {
         isLoading = true
         Task {
-            await viewModel.uncompleteChallengeTask(dayId: day.id ?? "", taskId: task.id)
+            await viewModel.uncompleteChallengeTask(dayId: day.id ?? "", taskId: challengeTask.id)
             isLoading = false
-        }
-    }
-
-    private func loadPlaybackContent() async {
-        if let asset = task.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }){
-            isPlaybackImageLoading = true
-            if let playbackContents = await GrowthDayAPI.query(request: .getPlaybackMedia(locator: asset.locator, assetType: asset.assetType)) {
-                playbackContent = playbackContents
-            }
-            isPlaybackImageLoading = false
-            
-        } else if let asset = task.assets?.items.first(where: { $0.assetType == .audioUrl  }){
-            playbackContent = PlaybackMedia(src: asset.locator)
         }
     }
 
