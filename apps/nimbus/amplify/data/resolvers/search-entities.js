@@ -80,7 +80,14 @@ function getSearchParams(ctx) {
   const getCommonFilters = () => [
     {
       terms: {
-        entityType: ['CHALLENGE', 'EVENT', 'COURSE', 'COURSE_LESSON', 'REPLAY', 'GROWTH_REC']
+        entityType: [
+          'CHALLENGE',
+          'EVENT',
+          'COURSE',
+          'COURSE_LESSON',
+          'REPLAY',
+          'GROWTH_REC'
+        ]
       }
     },
     {
@@ -91,6 +98,22 @@ function getSearchParams(ctx) {
     {
       bool: {
         should: [
+          {
+            bool: {
+              must: [
+                {
+                  terms: {
+                    entityType: ['EVENT']
+                  }
+                },
+                {
+                  term: {
+                    liveState: 'LIVE'
+                  }
+                }
+              ]
+            }
+          },
           {
             bool: {
               must: [

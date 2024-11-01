@@ -41,6 +41,59 @@ function getSearchParams(ctx) {
     filters.push({
       term: { entityType }
     });
+
+    if (entityType === 'EVENT') {
+      // For events we filter out any events that happened already or are not live.
+      filters.push({
+        bool: {
+          should: [
+            {
+              bool: {
+                must: [
+                  {
+                    terms: {
+                      entityType: ['EVENT']
+                    }
+                  },
+                  {
+                    term: {
+                      liveState: 'LIVE'
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              bool: {
+                must: [
+                  {
+                    terms: {
+                      entityType: ['EVENT']
+                    }
+                  },
+                  {
+                    range: {
+                      startTime: {
+                        gt: 'now'
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              bool: {
+                must_not: {
+                  terms: {
+                    entityType: ['EVENT']
+                  }
+                }
+              }
+            }
+          ]
+        }
+      });
+    }
   }
 
   if (isValidString(liveState)) {
