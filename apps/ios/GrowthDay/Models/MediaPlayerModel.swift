@@ -2,7 +2,8 @@ import SwiftUI
 import Amplify
 import AVKit
 
-@Observable class MediaPlayerModel {
+@Observable
+class MediaPlayerModel {
     var AVPlayerInstance = AVQueuePlayer()
     var currentItem: CurrentItem?
     var isPlaying = false
@@ -49,12 +50,14 @@ import AVKit
             })
     }
 
+    @MainActor
     func play() {
         AVPlayerInstance.play()
         isPlaying = true
         addPlaybackIntervalObserver()
     }
 
+    @MainActor
     func pause() {
         AVPlayerInstance.pause()
         isPlaying = false
@@ -86,6 +89,7 @@ import AVKit
         return AVPlayerInstance.currentTime().seconds
     }
 
+    @MainActor
     func togglePlayPause() {
         if isPlaying {
             pause()
@@ -102,9 +106,9 @@ import AVKit
             self.mode = playerMode
             speed = 1.0
           if autoPlay {
-            self.play()
+              await self.play()
           } else {
-            self.pause()
+              await self.pause()
           }
         }
     }
