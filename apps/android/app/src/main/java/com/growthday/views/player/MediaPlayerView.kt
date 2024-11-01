@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -505,3 +506,20 @@ private fun Player() {
 @Composable
 private fun isPlayerMinimized(currentMode: PlayerMode?) =
     (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
+
+@Composable
+fun HideMiniPlayer() {
+    val wasInitiallyVisible = MediaPlayerUIState.isVisible.value == true
+
+    DisposableEffect(Unit) {
+        if (wasInitiallyVisible) {
+            MediaPlayerUIState.isVisible.value = false
+        }
+
+        onDispose {
+            if (wasInitiallyVisible) {
+                MediaPlayerUIState.isVisible.value = true
+            }
+        }
+    }
+}

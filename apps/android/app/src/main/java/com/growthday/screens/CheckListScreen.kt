@@ -95,6 +95,7 @@ import com.growthday.views.WeeklyCalendarView
 import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
+import com.growthday.views.player.HideMiniPlayer
 import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialog
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
@@ -125,6 +126,8 @@ fun CheckListScreen() {
     LaunchedEffect(selectedDate) {
         checkListViewModel.setDate(selectedDate)
     }
+
+    HideMiniPlayer()
 
     CompositionLocalProvider(
         LocalCalendarViewModelProvider provides calendarViewModel,

@@ -44,6 +44,7 @@ import com.growthday.views.meetup.CommunityGuidelinesSheet
 import com.growthday.views.meetup.MeetupDetailsBottomBar
 import com.growthday.views.meetup.MeetupDetailsTopBar
 import com.growthday.views.meetup.MeetupOptionsSheet
+import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,6 +76,8 @@ fun MeetupDetailsScreen(
             viewModel.reset()
         }
     }
+
+    HideMiniPlayer()
 
     when (state) {
         is MeetupDetailsState.Data -> {
