@@ -1,7 +1,5 @@
 'use client';
 import Box from '@mui/material/Box';
-import { ChatFeed } from './chat-feed';
-import { ChatInput } from './chat-input';
 import { PinnedChatMessages } from './chat-pinned';
 import { Chip, useTheme } from '@mui/material';
 import { useEffect, useRef } from 'react';

@@ -86,7 +86,7 @@ const Header: VirtuosoProps['Header'] = ({ context }) => {
 function VirtuosoChatFeed() {
   const messageListRef =
     useRef<VirtuosoMessageListMethods<EventChatMessage, {}>>(null);
-  const firstMessageId = useRef<string | null>(null);
+  const firstMessageId = useRef<string | null | undefined>(null);
   const params = useParams<{ slug: string }>();
   const slugId = params.slug;
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
