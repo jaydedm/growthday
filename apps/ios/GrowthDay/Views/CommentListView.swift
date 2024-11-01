@@ -3,7 +3,7 @@ import SwiftUI
 import Amplify
 
 struct CommentListView: View {
-    @FocusState.Binding var focusedField: MediaActionsTextInputs?
+    var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
     @State private var commentModel = CommentList()
     @State private var commentText = ""
     var entityId: String
@@ -42,6 +42,36 @@ struct CommentListView: View {
                 }
         }
     }
+    @ViewBuilder
+        func CommentTextInput() -> some View {
+            ZStack(alignment: .topLeading) {
+                if let focusedField = focusedField {
+                    TextEditor(text: $commentText)
+                        .typography(.body)
+                        .focused(focusedField, equals: .comments)
+                        .frame(height: 40)
+                }else{
+                    TextField("Add a comment...", text: $commentText)
+                }
+                if !(focusedField?.wrappedValue == .comments) && $commentText.wrappedValue.isEmpty {
+                    Text("Add a comment...")
+                        .typography(.body)
+                        .padding(.leading, 4)
+                        .padding(.top, 8)
+                }
+            }
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.gray.opacity(0.2))
+            )
+            .padding(.horizontal, 4)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(focusedField?.wrappedValue == .comments ? Color.blue : Color.clear, lineWidth: 1)
+            )
+            .cornerRadius(10)
+            
+        }
     
     @ViewBuilder
     func CommentInput() -> some View {
@@ -62,26 +92,13 @@ struct CommentListView: View {
                         Spacer()
                     }
                     
-                    HStack {
-                        TextField("Add a comment...", text: $commentText)
-                            .focused($focusedField, equals: .comments)
-                    }
-                    .padding([.top, .bottom], 10)
-                    .padding([.leading, .trailing], 12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(.neutral100)
-                            .strokeBorder()
-                            .foregroundStyle($focusedField.wrappedValue == .comments ? .accent : .neutral200)
-                    )
-                    
-                    Spacer()
+                    CommentTextInput()
                     
                     Button(action: {
                         withAnimation(.snappy) {
                             commentModel.create(content: commentText, parentId: entityId)
                             commentText = ""
-                            $focusedField.wrappedValue = .none
+                            focusedField?.wrappedValue = .none
                         }
                     }) {
                         Image(systemName: "paperplane.fill")

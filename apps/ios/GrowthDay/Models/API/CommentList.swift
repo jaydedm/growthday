@@ -6,6 +6,8 @@ import Amplify
     var onCreateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<CommentItem>>? = nil
     var onCreateSubscriptionState: SubscriptionConnectionState = .disconnected
 
+    var createdCommentIds : Set<String> = []
+
     deinit {
         onCreateSubscription?.cancel()
     }
@@ -38,10 +40,14 @@ import Amplify
 
     func create(content: String, parentId: String) {
         Task {
-            let htmlContent = "<p>\(content)</p>"
-            await GrowthDayAPI.mutate(
+           let htmlContent = "<p>\(content)</p>"
+           if let response = await GrowthDayAPI.mutate(
                 request: .createComment(content: htmlContent, parentId: parentId, threadId: parentId)
-            )
+           ){
+               createdCommentIds.insert(response.id)
+               list.append(response)
+           }
+            
         }
     }
 
@@ -63,7 +69,11 @@ import Amplify
         case .data(let result):
             switch result {
             case .success(let comment):
-                list.append(comment)
+                if createdCommentIds.contains(comment.id){
+                    createdCommentIds.remove(comment.id)
+                }else{
+                    list.append(comment)
+                }
             case .failure(let error):
                 print("error with onCreate Subscription event: \(error)")
             }
