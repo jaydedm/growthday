@@ -42,8 +42,8 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
           query: listMessageByRoomIdAndMediaPositionQuery,
           variables: {
             roomId,
-            sortDirection: 'ASC',
-            nextToken: pageParam || null 
+            sortDirection: 'DESC',
+            nextToken: pageParam || null
           }
         })) as GraphQLResult<{
           listMessageByRoomIdAndMediaPosition: {
@@ -62,22 +62,26 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
         if (!messageData) {
           throw new Error('No message data returned from GraphQL query.');
         }
-
-        return messageData;
+        return {
+          items: messageData.items.reverse(),
+          nextToken: messageData.nextToken
+        };
       } catch (e: any) {
         console.error(e);
         throw new Error(`Failed to fetch messages: ${e.message}`);
       }
     },
-    getNextPageParam: (lastPage) => lastPage.nextToken,
+    getNextPageParam: (lastPage) => lastPage?.nextToken ?? null,
     staleTime: 1000 * 60 * 5,
     enabled: !!roomId,
     initialPageParam: null
   });
 };
 
-
-export const useMessageSubscription = (roomId: string, onNewMessage: (newMessage: EventChatMessage) => void) => {
+export const useMessageSubscription = (
+  roomId: string,
+  onNewMessage: (newMessage: EventChatMessage) => void
+) => {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
 
@@ -136,7 +140,6 @@ export const useMessageSubscription = (roomId: string, onNewMessage: (newMessage
   }, [roomId, graphqlClient, queryClient, onNewMessage]);
 };
 
-
 interface ChatMessage {
   roomId: string;
   type: string;
@@ -157,13 +160,25 @@ interface ChatMessage {
 export function useAddChatMessageMutation(
   graphQl: any,
   roomId: string,
-  setValue: (value: string) => void
+  setValue: (value: string) => void,
+  messageListRef: any
 ) {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: async (chatMessage: ChatMessage) => {
-      await graphQl.mutations.addMessage(chatMessage);
+      const response = await graphQl.mutations.addMessage(chatMessage);
+      return response;
+    },
+    onSettled: ({ data: incomingProcessedNewMessage }) => {
+      setValue('');
+      if (messageListRef.current?.data) {
+        messageListRef.current.data.map((currentItem: EventChatMessage) =>
+          currentItem.owner === incomingProcessedNewMessage.owner &&
+          currentItem.content === incomingProcessedNewMessage.content
+            ? { ...incomingProcessedNewMessage, author: currentItem.author }
+            : currentItem
+        );
+      }
     },
     onMutate: async (chatMessage) => {
       await queryClient.cancelQueries({
@@ -172,6 +187,7 @@ export function useAddChatMessageMutation(
 
       queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
         if (!old) return old;
+        console.log('about to return');
 
         return produce(old, (draft: any) => {
           draft.pages[0].items.push(chatMessage);
@@ -184,9 +200,6 @@ export function useAddChatMessageMutation(
       ]);
 
       return { previousMessages };
-    },
-    onSettled: async () => {
-      setValue('');
     }
   });
 }

@@ -1,33 +1,36 @@
 export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
-  query listMessageByRoomIdAndMediaPositionQuery(
-    $roomId: ID!
-    $sortDirection: ModelSortDirection
+query listMessageByRoomIdAndMediaPositionQuery(
+  $roomId: ID!
+  $sortDirection: ModelSortDirection
+  $nextToken: String
+) {
+  listMessageByRoomIdAndMediaPosition(
+    roomId: $roomId
+    sortDirection: $sortDirection
+    limit: 50
+    nextToken: $nextToken
   ) {
-    listMessageByRoomIdAndMediaPosition(
-      roomId: $roomId
-      sortDirection: $sortDirection
-      limit: 500
-    ) {
-      items {
-        id
-        createdAt
-        content
-        mediaPosition
-        metadata
-        pinnedState
-        type
-        author {
-          displayName
-          profileImage {
-            url
-            height
-            width
-            cdnId
-          }
+    nextToken
+    items {
+      id
+      createdAt
+      content
+      mediaPosition
+      metadata
+      pinnedState
+      type
+      author {
+        displayName
+        profileImage {
+          url
+          height
+          width
+          cdnId
         }
       }
     }
   }
+}
 `;
 
 export const onCreateMessageSubscription = /* GraphQL */ `

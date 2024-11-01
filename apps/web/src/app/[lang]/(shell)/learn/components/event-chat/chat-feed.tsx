@@ -55,13 +55,13 @@ export const ChatFeed = forwardRef<ChatFeedRef>(({}, ref) => {
     }
   }));
 
-  const handleNewMessage = () => {
+  const onNewMessage = () => {
     if (!chatStore.get.isAtBottom()) {
       chatStore.set.hasPendingNewMessage(true);
     }
   };
 
-  useMessageSubscription(roomId, handleNewMessage);
+  useMessageSubscription(roomId, onNewMessage);
   useScrollToBottomOnInitialLoad(virtualizer, messages.length);
   useScrollListenerToTrackIfAtBottom(parentRef);
   useAutoScrollOnNewMessageAtBottom(virtualizer, messages);

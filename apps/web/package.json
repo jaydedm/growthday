@@ -89,6 +89,7 @@
     "@tiptap/react": "^2.5.9",
     "@userback/widget": "^0.3.4",
     "@vidstack/react": "^1.12.9",
+    "@virtuoso.dev/message-list": "^1.9.2",
     "add-to-calendar-button-react": "^2.7.3",
     "amazon-cognito-identity-js": "^6.3.12",
     "autosuggest-highlight": "^3.3.4",

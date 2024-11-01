@@ -7,6 +7,7 @@ import { Chip, useTheme } from '@mui/material';
 import { useEffect, useRef } from 'react';
 import { chatStore } from '@/stores/chat-store';
 import { useLingui } from '@lingui/react';
+import VirtuosoChatFeed from './virtuoso-chat-feed';
 
 interface LiveChatProps {
   slugId: string;
@@ -69,9 +70,10 @@ export function LiveChat({ slugId }: LiveChatProps) {
       }}
     >
       <PinnedChatMessages />
-      <ChatFeed ref={scrollToIndexRef} />
-      <RenderChip />
-      <ChatInput slugId={slugId} />
+      {/* <ChatFeed ref={scrollToIndexRef} /> */}
+      <VirtuosoChatFeed/>
+      {/* <RenderChip /> */}
+      {/* <ChatInput slugId={slugId} /> */}
     </Box>
   );
 }

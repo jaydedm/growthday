@@ -5,13 +5,13 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { EventChatMessage } from './types';
+import { EventChatMessage, VirtuosoProps } from './types';
 
 interface ChatMessageProps {
   message: EventChatMessage;
 }
 
-export function ChatMessage({ message }: ChatMessageProps) {
+export const ChatMessage: VirtuosoProps['ItemContent'] = ({ data: message, context }) => {
   const profileImageUrl = message?.author?.profileImage?.url;
   const user = authStore.useTracked.user();
 
