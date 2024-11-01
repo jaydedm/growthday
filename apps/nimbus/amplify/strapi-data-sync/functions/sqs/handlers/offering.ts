@@ -1,4 +1,5 @@
 import { v5 as uuidV5 } from 'uuid';
+import { toHTML } from '../../../../utils/html';
 import { OfferingModel } from '../appsync-models/offering';
 import { IOffering } from '../strapi';
 import { SyncHandler } from '../sync-handler';
@@ -54,7 +55,7 @@ export class OfferingHandler extends SyncHandler {
     const features = (entry.features || [])
       .filter((feature) => feature)
       .map((feature): NonNullable<CreateOfferingInput['features']>[number] => ({
-        title: feature.title,
+        title: toHTML(feature.title),
         icon: feature.icon
       }));
 
@@ -83,7 +84,7 @@ export class OfferingHandler extends SyncHandler {
             cdnId: ''
           }
         : null,
-      description: entry.description,
+      description: toHTML(entry.description),
       cta: entry.cta,
       features,
       overrides
