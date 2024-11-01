@@ -27,3 +27,12 @@ fun isToday(startTime: Temporal.DateTime?): Boolean {
 
     return startLocalDateTime == currentDate
 }
+
+fun remainingFormatTime(millis: Long): String =
+    if (millis > 0) {
+        val minutes = (millis / 1000) / 60
+        val seconds = (millis / 1000) % 60
+        String.format("%02d:%02d", minutes, seconds)
+    } else {
+        "00:00"
+    }

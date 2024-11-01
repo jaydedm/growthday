@@ -29,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +46,7 @@ import co.daily.model.Participant
 import co.daily.model.RemoteInputsEnabledUpdate
 import co.daily.model.RemoteParticipantUpdate
 import co.daily.settings.InputSettings
+import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
@@ -65,6 +67,7 @@ import com.growthday.styles.Error400
 import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.remainingFormatTime
 import com.growthday.utils.LockInPortraitMode
 import com.growthday.utils.KeepScreenOn
 import com.growthday.views.DialogButton
@@ -77,6 +80,7 @@ import com.growthday.views.daily.DailyParticipantsIcon
 import com.growthday.views.daily.DailyParticipantsSheet
 import com.growthday.views.daily.DailyPermissionDialog
 import com.growthday.views.meetup.MeetupOptionsSheet
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -239,6 +243,8 @@ fun DailyCallScreen(
                         url = url,
                         displayName = data.displayName,
                         callState = data.participantsState,
+                        startTime = data.meetup?.startTime,
+                        duration = data.meetup?.duration,
                         addParticipant = viewModel::addParticipant,
                         removeParticipant = viewModel::removeParticipant,
                         updateRemoteParticipant = viewModel::updateRemoteParticipant,
@@ -472,6 +478,8 @@ private fun DailyCallContent(
     url: String,
     displayName: String?,
     callState: ParticipantsState,
+    startTime: Temporal.DateTime?,
+    duration: Double?,
     addParticipant: (Participant) -> Unit,
     removeParticipant: (Participant) -> Unit,
     updateRemoteParticipant: (Participant) -> Unit,
@@ -487,6 +495,19 @@ private fun DailyCallContent(
     if (permissionsState.allPermissionsGranted) {
         val isCallClientInitialized = remember { mutableStateOf(false) }
         val allParticipants = callState.allParticipants
+        var remainingTime by remember { mutableLongStateOf(0L) }
+
+        LaunchedEffect(Unit) {
+            val startTimeDate = startTime?.toDate()?.time ?: 0L
+            val durationMillis = (duration ?: 0.0) * 60 * 1000
+            remainingTime = startTimeDate + durationMillis.toLong() - System.currentTimeMillis()
+
+            while (remainingTime > 0) {
+                delay(1000L)
+                remainingTime -= 1000L
+            }
+        }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -500,10 +521,26 @@ private fun DailyCallContent(
                 )
         ) {
             Column {
-                Box(modifier = Modifier.padding(start = 12.dp, bottom = 12.dp)) {
-                    DailyParticipantsIcon(
-                        participants = allParticipants,
-                        openParticipantsList = { showParticipants(allParticipants) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp)
+                ) {
+                    Box(modifier = Modifier.padding(start = 12.dp)) {
+                        DailyParticipantsIcon(
+                            participants = allParticipants,
+                            openParticipantsList = { showParticipants(allParticipants) }
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Text(
+                        text = remainingFormatTime(remainingTime),
+                        style = typography(textVariant = TextVariant.BodySmall),
+                        color = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.padding(end = 12.dp)
                     )
                 }
 
