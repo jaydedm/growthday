@@ -29,10 +29,7 @@ struct LifeScoresScreen: View {
         }
         .task { viewModel.onAppear() }
         .toolbar {
-            Toolbars.lifeScoresLandingToolbar(
-                "Life Scores",
-                dismiss: dismiss
-            )
+            Toolbars.basic("Life Scores", dismiss: dismiss)
         }
         .listStyle(PlainListStyle())
         .padding(.top)
