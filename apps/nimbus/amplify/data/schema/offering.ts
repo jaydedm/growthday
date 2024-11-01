@@ -92,11 +92,11 @@ export const offeringSchema = {
       offeringId: a.id().required(),
       offering: a.belongsTo('Offering', 'offeringId'),
       upsellYesId: a.id(),
-      upsellYes: a.belongsTo('OfferingStackUpsell', 'upsellYesId'),
-      upsellYesParent: a.hasOne('OfferingStackUpsell', 'upsellYesId'),
+      upsellYesParent: a.belongsTo('OfferingStackUpsell', 'upsellYesId'),
+      upsellYes: a.hasOne('OfferingStackUpsell', 'upsellYesId'),
       upsellNoId: a.id(),
-      upsellNo: a.belongsTo('OfferingStackUpsell', 'upsellNoId'),
-      upsellNoParent: a.hasOne('OfferingStackUpsell', 'upsellNoId'),
+      upsellNoParent: a.belongsTo('OfferingStackUpsell', 'upsellNoId'),
+      upsellNo: a.hasOne('OfferingStackUpsell', 'upsellNoId'),
       offeringStackId: a.id(),
       offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')
     })
