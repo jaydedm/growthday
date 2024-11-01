@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { EntityLiveState, EventRsvpParentType } from '@/__generated__/API';
 import { EntityItem } from '@/api/entities/types';
 import { useGetEntity } from '@/api/entities/use-get-entity';
@@ -20,7 +21,6 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { useCallback, useState, MouseEvent } from 'react';
-import { LiveEventDatetime } from './live-event-datetime';
 import { RSVPDialog } from './rsvp-dialog';
 import {
   bindTrigger,
@@ -29,6 +29,11 @@ import {
 } from 'material-ui-popup-state/hooks';
 dayjs.extend(utc);
 dayjs.extend(timezone);
+
+const LiveEventDatetime = dynamic(
+  () => import('./live-event-datetime').then((mod) => mod.LiveEventDatetime),
+  { ssr: false }
+);
 
 export type LiveEventHeaderProps = {
   entity: EntityItem;

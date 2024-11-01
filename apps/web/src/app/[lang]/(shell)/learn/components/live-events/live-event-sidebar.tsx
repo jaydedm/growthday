@@ -12,10 +12,16 @@ import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import dynamic from 'next/dynamic';
 import { SyntheticEvent, useEffect, useState } from 'react';
-import { LiveChat } from '../event-chat/chat';
 
 const EntityNote = dynamic(
   () => import('../notes/entity-note').then((mod) => mod.EntityNote),
+  {
+    ssr: false
+  }
+);
+
+const LiveChat = dynamic(
+  () => import('../event-chat/chat').then((mod) => mod.LiveChat),
   {
     ssr: false
   }
