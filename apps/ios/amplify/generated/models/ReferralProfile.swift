@@ -4,5 +4,5 @@ import Foundation
 
 public struct ReferralProfile: Embeddable {
   var referralCode: String
-  var paypalEmail: String
+  var paypalEmail: String?
 }

@@ -20,7 +20,7 @@ extension ReferralProfile {
     
     model.fields(
       .field(referralProfile.referralCode, is: .required, ofType: .string),
-      .field(referralProfile.paypalEmail, is: .required, ofType: .string)
+      .field(referralProfile.paypalEmail, is: .optional, ofType: .string)
     )
     }
 }

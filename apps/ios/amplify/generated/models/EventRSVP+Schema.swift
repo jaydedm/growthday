@@ -35,7 +35,7 @@ extension EventRsvp {
     
     model.attributes(
       .index(fields: ["owner", "parentId"], name: nil),
-      .index(fields: ["owner", "eventStartTime", "createdAt"], name: "eventRsvpsByOwnerAndEventStartTimeAndCreatedAt"),
+      .index(fields: ["owner", "parentType", "eventStartTime", "createdAt"], name: "eventRsvpsByOwnerAndParentTypeAndEventStartTimeAndCreatedAt"),
       .primaryKey(fields: [eventRsvp.owner, eventRsvp.parentId])
     )
     

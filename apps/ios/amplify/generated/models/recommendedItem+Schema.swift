@@ -40,7 +40,7 @@ extension RecommendedItem {
       .field(recommendedItem.createdAt, is: .optional, ofType: .dateTime),
       .field(recommendedItem.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
       .field(recommendedItem.id, is: .optional, ofType: .string),
-      .field(recommendedItem.visibility, is: .optional, ofType: .string),
+      .field(recommendedItem.visibility, is: .optional, ofType: .enum(type: EntityVisibility.self)),
       .field(recommendedItem.entityType, is: .optional, ofType: .string),
       .field(recommendedItem.rootEntityId, is: .optional, ofType: .string),
       .field(recommendedItem.description, is: .optional, ofType: .string),

@@ -10,6 +10,7 @@ public struct UserProfile: Model {
   public var profileImage: CdnImage?
   public var cover: CdnImage?
   public var publicProfileId: String
+  public var attributes: UserAttributes?
   public var socialMediaLinks: SocialMediaLinks?
   public var entityLikes: List<EntityLike>?
   public var commentLikes: List<CommentLike>?
@@ -29,6 +30,7 @@ public struct UserProfile: Model {
       profileImage: CdnImage? = nil,
       cover: CdnImage? = nil,
       publicProfileId: String,
+      attributes: UserAttributes? = nil,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
@@ -45,6 +47,7 @@ public struct UserProfile: Model {
       profileImage: profileImage,
       cover: cover,
       publicProfileId: publicProfileId,
+      attributes: attributes,
       socialMediaLinks: socialMediaLinks,
       entityLikes: entityLikes,
       commentLikes: commentLikes,
@@ -64,6 +67,7 @@ public struct UserProfile: Model {
       profileImage: CdnImage? = nil,
       cover: CdnImage? = nil,
       publicProfileId: String,
+      attributes: UserAttributes? = nil,
       socialMediaLinks: SocialMediaLinks? = nil,
       entityLikes: List<EntityLike>? = [],
       commentLikes: List<CommentLike>? = [],
@@ -82,6 +86,7 @@ public struct UserProfile: Model {
       self.profileImage = profileImage
       self.cover = cover
       self.publicProfileId = publicProfileId
+      self.attributes = attributes
       self.socialMediaLinks = socialMediaLinks
       self.entityLikes = entityLikes
       self.commentLikes = commentLikes

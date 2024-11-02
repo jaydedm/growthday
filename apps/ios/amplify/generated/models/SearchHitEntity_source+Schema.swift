@@ -40,7 +40,7 @@ extension SearchHitEntity_source {
       .field(searchHitEntity_source.createdAt, is: .optional, ofType: .dateTime),
       .field(searchHitEntity_source.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
       .field(searchHitEntity_source.id, is: .optional, ofType: .string),
-      .field(searchHitEntity_source.visibility, is: .optional, ofType: .string),
+      .field(searchHitEntity_source.visibility, is: .optional, ofType: .enum(type: EntityVisibility.self)),
       .field(searchHitEntity_source.entityType, is: .optional, ofType: .string),
       .field(searchHitEntity_source.rootEntityId, is: .optional, ofType: .string),
       .field(searchHitEntity_source.description, is: .optional, ofType: .string),

@@ -662,6 +662,231 @@
 		C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1D2C5C65E800930C26 /* RevenueCat */; };
 		C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1F2C5C65E800930C26 /* RevenueCatUI */; };
 		C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0782B212C5C668B00930C26 /* StoreKit.framework */; };
+		C08B2C202CD6D6A0006FF1D7 /* CommunityItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B692CD6D6A0006FF1D7 /* CommunityItem+Schema.swift */; };
+		C08B2C212CD6D6A0006FF1D7 /* CancelSubscriptionResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4A2CD6D6A0006FF1D7 /* CancelSubscriptionResult+Schema.swift */; };
+		C08B2C222CD6D6A0006FF1D7 /* ChallengeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B542CD6D6A0006FF1D7 /* ChallengeProgress.swift */; };
+		C08B2C232CD6D6A0006FF1D7 /* CdnAssetUploadResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4E2CD6D6A0006FF1D7 /* CdnAssetUploadResponse+Schema.swift */; };
+		C08B2C242CD6D6A0006FF1D7 /* MessagePinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBC2CD6D6A0006FF1D7 /* MessagePinnedState.swift */; };
+		C08B2C252CD6D6A0006FF1D7 /* StripeSubscriptionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C072CD6D6A0006FF1D7 /* StripeSubscriptionLineItem+Schema.swift */; };
+		C08B2C262CD6D6A0006FF1D7 /* GrowthCoinTransactionSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA22CD6D6A0006FF1D7 /* GrowthCoinTransactionSource.swift */; };
+		C08B2C272CD6D6A0006FF1D7 /* searchHitEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF32CD6D6A0006FF1D7 /* searchHitEntity.swift */; };
+		C08B2C282CD6D6A0006FF1D7 /* CommunityItemEntityInfo+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6B2CD6D6A0006FF1D7 /* CommunityItemEntityInfo+Schema.swift */; };
+		C08B2C292CD6D6A0006FF1D7 /* LeaderboardDashboardStreak.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB32CD6D6A0006FF1D7 /* LeaderboardDashboardStreak.swift */; };
+		C08B2C2A2CD6D6A0006FF1D7 /* ReferralProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE72CD6D6A0006FF1D7 /* ReferralProfile.swift */; };
+		C08B2C2B2CD6D6A0006FF1D7 /* CommunityItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B682CD6D6A0006FF1D7 /* CommunityItem.swift */; };
+		C08B2C2C2CD6D6A0006FF1D7 /* CreateMeetupResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B712CD6D6A0006FF1D7 /* CreateMeetupResponse+Schema.swift */; };
+		C08B2C2D2CD6D6A0006FF1D7 /* DashboardProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7E2CD6D6A0006FF1D7 /* DashboardProgress.swift */; };
+		C08B2C2E2CD6D6A0006FF1D7 /* ChallengeDayProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B522CD6D6A0006FF1D7 /* ChallengeDayProgress.swift */; };
+		C08B2C2F2CD6D6A0006FF1D7 /* ItemCompletion+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA82CD6D6A0006FF1D7 /* ItemCompletion+Schema.swift */; };
+		C08B2C302CD6D6A0006FF1D7 /* DashboardCardItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B792CD6D6A0006FF1D7 /* DashboardCardItem.swift */; };
+		C08B2C312CD6D6A0006FF1D7 /* EndMeetupResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B862CD6D6A0006FF1D7 /* EndMeetupResponse+Schema.swift */; };
+		C08B2C322CD6D6A0006FF1D7 /* EntityLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8D2CD6D6A0006FF1D7 /* EntityLike+Schema.swift */; };
+		C08B2C332CD6D6A0006FF1D7 /* DashboardProgressItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B802CD6D6A0006FF1D7 /* DashboardProgressItem.swift */; };
+		C08B2C342CD6D6A0006FF1D7 /* MonthlyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBF2CD6D6A0006FF1D7 /* MonthlyLifescore+Schema.swift */; };
+		C08B2C352CD6D6A0006FF1D7 /* OfferingStackUpsell+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD32CD6D6A0006FF1D7 /* OfferingStackUpsell+Schema.swift */; };
+		C08B2C362CD6D6A0006FF1D7 /* UserAttributes+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C182CD6D6A0006FF1D7 /* UserAttributes+Schema.swift */; };
+		C08B2C372CD6D6A0006FF1D7 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C112CD6D6A0006FF1D7 /* Tag.swift */; };
+		C08B2C382CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE92CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift */; };
+		C08B2C392CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C052CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift */; };
+		C08B2C3A2CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C142CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift */; };
+		C08B2C3B2CD6D6A0006FF1D7 /* StripeIntentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C022CD6D6A0006FF1D7 /* StripeIntentResponse.swift */; };
+		C08B2C3C2CD6D6A0006FF1D7 /* CreateMeetupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B702CD6D6A0006FF1D7 /* CreateMeetupResponse.swift */; };
+		C08B2C3D2CD6D6A0006FF1D7 /* EndMeetupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B852CD6D6A0006FF1D7 /* EndMeetupResponse.swift */; };
+		C08B2C3E2CD6D6A0006FF1D7 /* ReferralProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE82CD6D6A0006FF1D7 /* ReferralProfile+Schema.swift */; };
+		C08B2C3F2CD6D6A0006FF1D7 /* ViewSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1E2CD6D6A0006FF1D7 /* ViewSession.swift */; };
+		C08B2C402CD6D6A0006FF1D7 /* DashboardProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7F2CD6D6A0006FF1D7 /* DashboardProgress+Schema.swift */; };
+		C08B2C412CD6D6A0006FF1D7 /* HasNewFeedItemsFeedType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA42CD6D6A0006FF1D7 /* HasNewFeedItemsFeedType.swift */; };
+		C08B2C422CD6D6A0006FF1D7 /* ChecklistItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5D2CD6D6A0006FF1D7 /* ChecklistItem+Schema.swift */; };
+		C08B2C432CD6D6A0006FF1D7 /* EntityRelations+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B902CD6D6A0006FF1D7 /* EntityRelations+Schema.swift */; };
+		C08B2C442CD6D6A0006FF1D7 /* OfferingOverridesTrialFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCD2CD6D6A0006FF1D7 /* OfferingOverridesTrialFrequency.swift */; };
+		C08B2C452CD6D6A0006FF1D7 /* Tag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C122CD6D6A0006FF1D7 /* Tag+Schema.swift */; };
+		C08B2C462CD6D6A0006FF1D7 /* DayOfWeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B842CD6D6A0006FF1D7 /* DayOfWeek.swift */; };
+		C08B2C472CD6D6A0006FF1D7 /* ActiveViewSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B3F2CD6D6A0006FF1D7 /* ActiveViewSession.swift */; };
+		C08B2C482CD6D6A0006FF1D7 /* Checklist+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5B2CD6D6A0006FF1D7 /* Checklist+Schema.swift */; };
+		C08B2C492CD6D6A0006FF1D7 /* CommunityItemParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6C2CD6D6A0006FF1D7 /* CommunityItemParentType.swift */; };
+		C08B2C4A2CD6D6A0006FF1D7 /* DashboardCard+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B762CD6D6A0006FF1D7 /* DashboardCard+Schema.swift */; };
+		C08B2C4B2CD6D6A0006FF1D7 /* ChallengeTaskProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B562CD6D6A0006FF1D7 /* ChallengeTaskProgress.swift */; };
+		C08B2C4C2CD6D6A0006FF1D7 /* searchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF82CD6D6A0006FF1D7 /* searchResults.swift */; };
+		C08B2C4D2CD6D6A0006FF1D7 /* StripeTransactionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C102CD6D6A0006FF1D7 /* StripeTransactionStatus.swift */; };
+		C08B2C4E2CD6D6A0006FF1D7 /* NoteParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC22CD6D6A0006FF1D7 /* NoteParentType.swift */; };
+		C08B2C4F2CD6D6A0006FF1D7 /* Entity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B882CD6D6A0006FF1D7 /* Entity+Schema.swift */; };
+		C08B2C502CD6D6A0006FF1D7 /* OfferingFeature+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC72CD6D6A0006FF1D7 /* OfferingFeature+Schema.swift */; };
+		C08B2C512CD6D6A0006FF1D7 /* JoinMeetupResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAB2CD6D6A0006FF1D7 /* JoinMeetupResponse+Schema.swift */; };
+		C08B2C522CD6D6A0006FF1D7 /* searchResults+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF92CD6D6A0006FF1D7 /* searchResults+Schema.swift */; };
+		C08B2C532CD6D6A0006FF1D7 /* RenewOfferResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BEB2CD6D6A0006FF1D7 /* RenewOfferResponse.swift */; };
+		C08B2C542CD6D6A0006FF1D7 /* CommunityFeedResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B672CD6D6A0006FF1D7 /* CommunityFeedResponse+Schema.swift */; };
+		C08B2C552CD6D6A0006FF1D7 /* StripeSubscriptionLineItemInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C082CD6D6A0006FF1D7 /* StripeSubscriptionLineItemInterval.swift */; };
+		C08B2C562CD6D6A0006FF1D7 /* Message+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBB2CD6D6A0006FF1D7 /* Message+Schema.swift */; };
+		C08B2C572CD6D6A0006FF1D7 /* ChatRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B582CD6D6A0006FF1D7 /* ChatRoom.swift */; };
+		C08B2C582CD6D6A0006FF1D7 /* StartMeetupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C002CD6D6A0006FF1D7 /* StartMeetupResponse.swift */; };
+		C08B2C592CD6D6A0006FF1D7 /* JoinMeetupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAA2CD6D6A0006FF1D7 /* JoinMeetupResponse.swift */; };
+		C08B2C5A2CD6D6A0006FF1D7 /* DailyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B732CD6D6A0006FF1D7 /* DailyLifescore.swift */; };
+		C08B2C5B2CD6D6A0006FF1D7 /* StripeTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0B2CD6D6A0006FF1D7 /* StripeTransaction+Schema.swift */; };
+		C08B2C5C2CD6D6A0006FF1D7 /* HasNewFeedItemsResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA62CD6D6A0006FF1D7 /* HasNewFeedItemsResponse+Schema.swift */; };
+		C08B2C5D2CD6D6A0006FF1D7 /* EntityVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B982CD6D6A0006FF1D7 /* EntityVisibility.swift */; };
+		C08B2C5E2CD6D6A0006FF1D7 /* GrowthCoinTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA02CD6D6A0006FF1D7 /* GrowthCoinTransaction.swift */; };
+		C08B2C5F2CD6D6A0006FF1D7 /* RecentlyPlayedChild+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE02CD6D6A0006FF1D7 /* RecentlyPlayedChild+Schema.swift */; };
+		C08B2C602CD6D6A0006FF1D7 /* OfferingOverrides+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCC2CD6D6A0006FF1D7 /* OfferingOverrides+Schema.swift */; };
+		C08B2C612CD6D6A0006FF1D7 /* CommunityItemProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6F2CD6D6A0006FF1D7 /* CommunityItemProfileImage+Schema.swift */; };
+		C08B2C622CD6D6A0006FF1D7 /* CommunityItemEntityInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6A2CD6D6A0006FF1D7 /* CommunityItemEntityInfo.swift */; };
+		C08B2C632CD6D6A0006FF1D7 /* Note+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC12CD6D6A0006FF1D7 /* Note+Schema.swift */; };
+		C08B2C642CD6D6A0006FF1D7 /* ChallengeTaskProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B572CD6D6A0006FF1D7 /* ChallengeTaskProgress+Schema.swift */; };
+		C08B2C652CD6D6A0006FF1D7 /* EntityRelations.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8F2CD6D6A0006FF1D7 /* EntityRelations.swift */; };
+		C08B2C662CD6D6A0006FF1D7 /* Campaign.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B472CD6D6A0006FF1D7 /* Campaign.swift */; };
+		C08B2C672CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4C2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift */; };
+		C08B2C682CD6D6A0006FF1D7 /* Comment+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5F2CD6D6A0006FF1D7 /* Comment+Schema.swift */; };
+		C08B2C692CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BED2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift */; };
+		C08B2C6A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift */; };
+		C08B2C6B2CD6D6A0006FF1D7 /* ChatRoom+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B592CD6D6A0006FF1D7 /* ChatRoom+Schema.swift */; };
+		C08B2C6C2CD6D6A0006FF1D7 /* EntityImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8A2CD6D6A0006FF1D7 /* EntityImage+Schema.swift */; };
+		C08B2C6D2CD6D6A0006FF1D7 /* GrowthCoinTransaction+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA12CD6D6A0006FF1D7 /* GrowthCoinTransaction+Schema.swift */; };
+		C08B2C6E2CD6D6A0006FF1D7 /* SocialProof+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFF2CD6D6A0006FF1D7 /* SocialProof+Schema.swift */; };
+		C08B2C6F2CD6D6A0006FF1D7 /* CancelSubscriptionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B492CD6D6A0006FF1D7 /* CancelSubscriptionResult.swift */; };
+		C08B2C702CD6D6A0006FF1D7 /* SocialProof.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFE2CD6D6A0006FF1D7 /* SocialProof.swift */; };
+		C08B2C712CD6D6A0006FF1D7 /* EntityImageType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8B2CD6D6A0006FF1D7 /* EntityImageType.swift */; };
+		C08B2C722CD6D6A0006FF1D7 /* RevenueCatSubscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF12CD6D6A0006FF1D7 /* RevenueCatSubscriber.swift */; };
+		C08B2C732CD6D6A0006FF1D7 /* DashboardProgressItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B812CD6D6A0006FF1D7 /* DashboardProgressItem+Schema.swift */; };
+		C08B2C742CD6D6A0006FF1D7 /* JournalType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB02CD6D6A0006FF1D7 /* JournalType.swift */; };
+		C08B2C752CD6D6A0006FF1D7 /* DashboardCardImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B772CD6D6A0006FF1D7 /* DashboardCardImage.swift */; };
+		C08B2C762CD6D6A0006FF1D7 /* ChecklistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5C2CD6D6A0006FF1D7 /* ChecklistItem.swift */; };
+		C08B2C772CD6D6A0006FF1D7 /* GetRecommendationsRecommenderType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9F2CD6D6A0006FF1D7 /* GetRecommendationsRecommenderType.swift */; };
+		C08B2C782CD6D6A0006FF1D7 /* PurchaseResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDB2CD6D6A0006FF1D7 /* PurchaseResult.swift */; };
+		C08B2C792CD6D6A0006FF1D7 /* OfferingStackUpsell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD22CD6D6A0006FF1D7 /* OfferingStackUpsell.swift */; };
+		C08B2C7A2CD6D6A0006FF1D7 /* PlaybackMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD62CD6D6A0006FF1D7 /* PlaybackMedia.swift */; };
+		C08B2C7B2CD6D6A0006FF1D7 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBA2CD6D6A0006FF1D7 /* Message.swift */; };
+		C08B2C7C2CD6D6A0006FF1D7 /* RecentlyPlayed+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDE2CD6D6A0006FF1D7 /* RecentlyPlayed+Schema.swift */; };
+		C08B2C7D2CD6D6A0006FF1D7 /* CreateMeetupVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B722CD6D6A0006FF1D7 /* CreateMeetupVisibility.swift */; };
+		C08B2C7E2CD6D6A0006FF1D7 /* SearchHitEntity_source+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF52CD6D6A0006FF1D7 /* SearchHitEntity_source+Schema.swift */; };
+		C08B2C7F2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFB2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType+Schema.swift */; };
+		C08B2C802CD6D6A0006FF1D7 /* Campaign+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B482CD6D6A0006FF1D7 /* Campaign+Schema.swift */; };
+		C08B2C812CD6D6A0006FF1D7 /* JournalImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAE2CD6D6A0006FF1D7 /* JournalImage.swift */; };
+		C08B2C822CD6D6A0006FF1D7 /* UserProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1C2CD6D6A0006FF1D7 /* UserProfileImage.swift */; };
+		C08B2C832CD6D6A0006FF1D7 /* OfferingImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC92CD6D6A0006FF1D7 /* OfferingImage.swift */; };
+		C08B2C842CD6D6A0006FF1D7 /* NotePinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC32CD6D6A0006FF1D7 /* NotePinnedState.swift */; };
+		C08B2C852CD6D6A0006FF1D7 /* EntityViews+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B972CD6D6A0006FF1D7 /* EntityViews+Schema.swift */; };
+		C08B2C862CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4B2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift */; };
+		C08B2C872CD6D6A0006FF1D7 /* UserAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C172CD6D6A0006FF1D7 /* UserAttributes.swift */; };
+		C08B2C882CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0E2CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift */; };
+		C08B2C892CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6D2CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift */; };
+		C08B2C8A2CD6D6A0006FF1D7 /* Offering.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC42CD6D6A0006FF1D7 /* Offering.swift */; };
+		C08B2C8B2CD6D6A0006FF1D7 /* Leaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB12CD6D6A0006FF1D7 /* Leaderboard.swift */; };
+		C08B2C8C2CD6D6A0006FF1D7 /* PlaybackMedia+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD72CD6D6A0006FF1D7 /* PlaybackMedia+Schema.swift */; };
+		C08B2C8D2CD6D6A0006FF1D7 /* ReferralEarningsSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE52CD6D6A0006FF1D7 /* ReferralEarningsSummary.swift */; };
+		C08B2C8E2CD6D6A0006FF1D7 /* CommentParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B622CD6D6A0006FF1D7 /* CommentParentType.swift */; };
+		C08B2C8F2CD6D6A0006FF1D7 /* SocialMediaLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFC2CD6D6A0006FF1D7 /* SocialMediaLinks.swift */; };
+		C08B2C902CD6D6A0006FF1D7 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAC2CD6D6A0006FF1D7 /* Journal.swift */; };
+		C08B2C912CD6D6A0006FF1D7 /* CommentLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B602CD6D6A0006FF1D7 /* CommentLike.swift */; };
+		C08B2C922CD6D6A0006FF1D7 /* UserProfile+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1B2CD6D6A0006FF1D7 /* UserProfile+Schema.swift */; };
+		C08B2C932CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BEF2CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse.swift */; };
+		C08B2C942CD6D6A0006FF1D7 /* AssetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B462CD6D6A0006FF1D7 /* AssetType.swift */; };
+		C08B2C952CD6D6A0006FF1D7 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD82CD6D6A0006FF1D7 /* Product.swift */; };
+		C08B2C962CD6D6A0006FF1D7 /* HasNewFeedItemsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA52CD6D6A0006FF1D7 /* HasNewFeedItemsResponse.swift */; };
+		C08B2C972CD6D6A0006FF1D7 /* PurchaseResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDC2CD6D6A0006FF1D7 /* PurchaseResult+Schema.swift */; };
+		C08B2C982CD6D6A0006FF1D7 /* ChallengeProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B552CD6D6A0006FF1D7 /* ChallengeProgress+Schema.swift */; };
+		C08B2C992CD6D6A0006FF1D7 /* RecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDD2CD6D6A0006FF1D7 /* RecentlyPlayed.swift */; };
+		C08B2C9A2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9E2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType+Schema.swift */; };
+		C08B2C9B2CD6D6A0006FF1D7 /* DashboardCardItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7D2CD6D6A0006FF1D7 /* DashboardCardItemType.swift */; };
+		C08B2C9C2CD6D6A0006FF1D7 /* recommendedItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE12CD6D6A0006FF1D7 /* recommendedItem.swift */; };
+		C08B2C9D2CD6D6A0006FF1D7 /* MessageType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBD2CD6D6A0006FF1D7 /* MessageType.swift */; };
+		C08B2C9E2CD6D6A0006FF1D7 /* StripeSubscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C042CD6D6A0006FF1D7 /* StripeSubscription.swift */; };
+		C08B2C9F2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BEC2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift */; };
+		C08B2CA02CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1D2CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift */; };
+		C08B2CA12CD6D6A0006FF1D7 /* AmplifyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B432CD6D6A0006FF1D7 /* AmplifyModels.swift */; };
+		C08B2CA22CD6D6A0006FF1D7 /* GrowthCoinTransactionSourceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA32CD6D6A0006FF1D7 /* GrowthCoinTransactionSourceEvent.swift */; };
+		C08B2CA32CD6D6A0006FF1D7 /* OfferingFeatureIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC82CD6D6A0006FF1D7 /* OfferingFeatureIcon.swift */; };
+		C08B2CA42CD6D6A0006FF1D7 /* recommendedResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE32CD6D6A0006FF1D7 /* recommendedResult.swift */; };
+		C08B2CA52CD6D6A0006FF1D7 /* DailyLifescore+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B742CD6D6A0006FF1D7 /* DailyLifescore+Schema.swift */; };
+		C08B2CA62CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF02CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse+Schema.swift */; };
+		C08B2CA72CD6D6A0006FF1D7 /* StripeSubscriptionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C092CD6D6A0006FF1D7 /* StripeSubscriptionStatus.swift */; };
+		C08B2CA82CD6D6A0006FF1D7 /* ItemFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA92CD6D6A0006FF1D7 /* ItemFrequency.swift */; };
+		C08B2CA92CD6D6A0006FF1D7 /* EntityLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8C2CD6D6A0006FF1D7 /* EntityLike.swift */; };
+		C08B2CAA2CD6D6A0006FF1D7 /* Offering+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC52CD6D6A0006FF1D7 /* Offering+Schema.swift */; };
+		C08B2CAB2CD6D6A0006FF1D7 /* ThumbPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C132CD6D6A0006FF1D7 /* ThumbPreview.swift */; };
+		C08B2CAC2CD6D6A0006FF1D7 /* EntityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B962CD6D6A0006FF1D7 /* EntityViews.swift */; };
+		C08B2CAD2CD6D6A0006FF1D7 /* DashboardCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B752CD6D6A0006FF1D7 /* DashboardCard.swift */; };
+		C08B2CAE2CD6D6A0006FF1D7 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C152CD6D6A0006FF1D7 /* Track.swift */; };
+		C08B2CAF2CD6D6A0006FF1D7 /* OfferingFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC62CD6D6A0006FF1D7 /* OfferingFeature.swift */; };
+		C08B2CB02CD6D6A0006FF1D7 /* OfferingStack+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD12CD6D6A0006FF1D7 /* OfferingStack+Schema.swift */; };
+		C08B2CB12CD6D6A0006FF1D7 /* ReferralTransactionDetail+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BEA2CD6D6A0006FF1D7 /* ReferralTransactionDetail+Schema.swift */; };
+		C08B2CB22CD6D6A0006FF1D7 /* StripeSubscriptionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C062CD6D6A0006FF1D7 /* StripeSubscriptionLineItem.swift */; };
+		C08B2CB32CD6D6A0006FF1D7 /* Asset.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B442CD6D6A0006FF1D7 /* Asset.swift */; };
+		C08B2CB42CD6D6A0006FF1D7 /* EntityTag+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B942CD6D6A0006FF1D7 /* EntityTag+Schema.swift */; };
+		C08B2CB52CD6D6A0006FF1D7 /* ReferralEarningsSummary+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE62CD6D6A0006FF1D7 /* ReferralEarningsSummary+Schema.swift */; };
+		C08B2CB62CD6D6A0006FF1D7 /* EntityImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B892CD6D6A0006FF1D7 /* EntityImage.swift */; };
+		C08B2CB72CD6D6A0006FF1D7 /* EntityShareContent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B922CD6D6A0006FF1D7 /* EntityShareContent+Schema.swift */; };
+		C08B2CB82CD6D6A0006FF1D7 /* CdnImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B512CD6D6A0006FF1D7 /* CdnImage+Schema.swift */; };
+		C08B2CB92CD6D6A0006FF1D7 /* Meetup+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB62CD6D6A0006FF1D7 /* Meetup+Schema.swift */; };
+		C08B2CBA2CD6D6A0006FF1D7 /* OfferingStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD02CD6D6A0006FF1D7 /* OfferingStack.swift */; };
+		C08B2CBB2CD6D6A0006FF1D7 /* EventRSVPParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9B2CD6D6A0006FF1D7 /* EventRSVPParentType.swift */; };
+		C08B2CBC2CD6D6A0006FF1D7 /* CommunityFeedResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B662CD6D6A0006FF1D7 /* CommunityFeedResponse.swift */; };
+		C08B2CBD2CD6D6A0006FF1D7 /* CdnAssetUploadResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4D2CD6D6A0006FF1D7 /* CdnAssetUploadResponse.swift */; };
+		C08B2CBE2CD6D6A0006FF1D7 /* CommentVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B652CD6D6A0006FF1D7 /* CommentVisibility.swift */; };
+		C08B2CBF2CD6D6A0006FF1D7 /* Track+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C162CD6D6A0006FF1D7 /* Track+Schema.swift */; };
+		C08B2CC02CD6D6A0006FF1D7 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B4F2CD6D6A0006FF1D7 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */; };
+		C08B2CC12CD6D6A0006FF1D7 /* StartMeetupResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C012CD6D6A0006FF1D7 /* StartMeetupResponse+Schema.swift */; };
+		C08B2CC22CD6D6A0006FF1D7 /* GetDelphiJWTReturnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9D2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType.swift */; };
+		C08B2CC32CD6D6A0006FF1D7 /* CommentLike+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B612CD6D6A0006FF1D7 /* CommentLike+Schema.swift */; };
+		C08B2CC42CD6D6A0006FF1D7 /* searchHitEntity+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF62CD6D6A0006FF1D7 /* searchHitEntity+Schema.swift */; };
+		C08B2CC52CD6D6A0006FF1D7 /* ViewSession+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1F2CD6D6A0006FF1D7 /* ViewSession+Schema.swift */; };
+		C08B2CC62CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BEE2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent+Schema.swift */; };
+		C08B2CC72CD6D6A0006FF1D7 /* OfferingOverrides.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCB2CD6D6A0006FF1D7 /* OfferingOverrides.swift */; };
+		C08B2CC82CD6D6A0006FF1D7 /* OfferingProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCE2CD6D6A0006FF1D7 /* OfferingProduct.swift */; };
+		C08B2CC92CD6D6A0006FF1D7 /* EventRSVP.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B992CD6D6A0006FF1D7 /* EventRSVP.swift */; };
+		C08B2CCA2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7A2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift */; };
+		C08B2CCB2CD6D6A0006FF1D7 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BC02CD6D6A0006FF1D7 /* Note.swift */; };
+		C08B2CCC2CD6D6A0006FF1D7 /* SearchHitEntity_source.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF42CD6D6A0006FF1D7 /* SearchHitEntity_source.swift */; };
+		C08B2CCD2CD6D6A0006FF1D7 /* EntityLiveState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B8E2CD6D6A0006FF1D7 /* EntityLiveState.swift */; };
+		C08B2CCE2CD6D6A0006FF1D7 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5E2CD6D6A0006FF1D7 /* Comment.swift */; };
+		C08B2CCF2CD6D6A0006FF1D7 /* EntityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B952CD6D6A0006FF1D7 /* EntityType.swift */; };
+		C08B2CD02CD6D6A0006FF1D7 /* MeetupThumbnail+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB92CD6D6A0006FF1D7 /* MeetupThumbnail+Schema.swift */; };
+		C08B2CD12CD6D6A0006FF1D7 /* ProductFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDA2CD6D6A0006FF1D7 /* ProductFrequency.swift */; };
+		C08B2CD22CD6D6A0006FF1D7 /* StripeTransactionsResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0F2CD6D6A0006FF1D7 /* StripeTransactionsResponse+Schema.swift */; };
+		C08B2CD32CD6D6A0006FF1D7 /* StripeTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0A2CD6D6A0006FF1D7 /* StripeTransaction.swift */; };
+		C08B2CD42CD6D6A0006FF1D7 /* LeaderboardDashboardStreak+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB42CD6D6A0006FF1D7 /* LeaderboardDashboardStreak+Schema.swift */; };
+		C08B2CD52CD6D6A0006FF1D7 /* DashboardCardItemAssessmentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7B2CD6D6A0006FF1D7 /* DashboardCardItemAssessmentType.swift */; };
+		C08B2CD62CD6D6A0006FF1D7 /* recommendedItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE22CD6D6A0006FF1D7 /* recommendedItem+Schema.swift */; };
+		C08B2CD72CD6D6A0006FF1D7 /* recommendedResult+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BE42CD6D6A0006FF1D7 /* recommendedResult+Schema.swift */; };
+		C08B2CD82CD6D6A0006FF1D7 /* RevenueCatSubscriber+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF22CD6D6A0006FF1D7 /* RevenueCatSubscriber+Schema.swift */; };
+		C08B2CD92CD6D6A0006FF1D7 /* StripeTransactionLineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0C2CD6D6A0006FF1D7 /* StripeTransactionLineItem.swift */; };
+		C08B2CDA2CD6D6A0006FF1D7 /* JournalImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAF2CD6D6A0006FF1D7 /* JournalImage+Schema.swift */; };
+		C08B2CDB2CD6D6A0006FF1D7 /* EntityShareContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B912CD6D6A0006FF1D7 /* EntityShareContent.swift */; };
+		C08B2CDC2CD6D6A0006FF1D7 /* CommunityItemProfileImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B6E2CD6D6A0006FF1D7 /* CommunityItemProfileImage.swift */; };
+		C08B2CDD2CD6D6A0006FF1D7 /* Journal+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BAD2CD6D6A0006FF1D7 /* Journal+Schema.swift */; };
+		C08B2CDE2CD6D6A0006FF1D7 /* Entity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B872CD6D6A0006FF1D7 /* Entity.swift */; };
+		C08B2CDF2CD6D6A0006FF1D7 /* MeetupLiveState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB72CD6D6A0006FF1D7 /* MeetupLiveState.swift */; };
+		C08B2CE02CD6D6A0006FF1D7 /* Address.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B412CD6D6A0006FF1D7 /* Address.swift */; };
+		C08B2CE12CD6D6A0006FF1D7 /* MonthlyLifescore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BBE2CD6D6A0006FF1D7 /* MonthlyLifescore.swift */; };
+		C08B2CE22CD6D6A0006FF1D7 /* ActiveViewSession+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B402CD6D6A0006FF1D7 /* ActiveViewSession+Schema.swift */; };
+		C08B2CE32CD6D6A0006FF1D7 /* StripeIntentResponse+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C032CD6D6A0006FF1D7 /* StripeIntentResponse+Schema.swift */; };
+		C08B2CE42CD6D6A0006FF1D7 /* EntityTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B932CD6D6A0006FF1D7 /* EntityTag.swift */; };
+		C08B2CE52CD6D6A0006FF1D7 /* DashboardCardImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B782CD6D6A0006FF1D7 /* DashboardCardImage+Schema.swift */; };
+		C08B2CE62CD6D6A0006FF1D7 /* RecentlyPlayedChild.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BDF2CD6D6A0006FF1D7 /* RecentlyPlayedChild.swift */; };
+		C08B2CE72CD6D6A0006FF1D7 /* MeetupThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB82CD6D6A0006FF1D7 /* MeetupThumbnail.swift */; };
+		C08B2CE82CD6D6A0006FF1D7 /* PaymentMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD42CD6D6A0006FF1D7 /* PaymentMethod.swift */; };
+		C08B2CE92CD6D6A0006FF1D7 /* Address+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B422CD6D6A0006FF1D7 /* Address+Schema.swift */; };
+		C08B2CEA2CD6D6A0006FF1D7 /* GetCommunityFeedFeedType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B9C2CD6D6A0006FF1D7 /* GetCommunityFeedFeedType.swift */; };
+		C08B2CEB2CD6D6A0006FF1D7 /* Meetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB52CD6D6A0006FF1D7 /* Meetup.swift */; };
+		C08B2CEC2CD6D6A0006FF1D7 /* ChallengeDayProgress+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B532CD6D6A0006FF1D7 /* ChallengeDayProgress+Schema.swift */; };
+		C08B2CED2CD6D6A0006FF1D7 /* Asset+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B452CD6D6A0006FF1D7 /* Asset+Schema.swift */; };
+		C08B2CEE2CD6D6A0006FF1D7 /* OfferingProduct+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCF2CD6D6A0006FF1D7 /* OfferingProduct+Schema.swift */; };
+		C08B2CEF2CD6D6A0006FF1D7 /* SearchMeetupsSortDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BF72CD6D6A0006FF1D7 /* SearchMeetupsSortDirection.swift */; };
+		C08B2CF02CD6D6A0006FF1D7 /* ItemCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BA72CD6D6A0006FF1D7 /* ItemCompletion.swift */; };
+		C08B2CF12CD6D6A0006FF1D7 /* Checklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B5A2CD6D6A0006FF1D7 /* Checklist.swift */; };
+		C08B2CF22CD6D6A0006FF1D7 /* CommentPinnedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B632CD6D6A0006FF1D7 /* CommentPinnedState.swift */; };
+		C08B2CF32CD6D6A0006FF1D7 /* PaymentMethod+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD52CD6D6A0006FF1D7 /* PaymentMethod+Schema.swift */; };
+		C08B2CF42CD6D6A0006FF1D7 /* StripeTransactionLineItem+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C0D2CD6D6A0006FF1D7 /* StripeTransactionLineItem+Schema.swift */; };
+		C08B2CF52CD6D6A0006FF1D7 /* SocialMediaLinks+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFD2CD6D6A0006FF1D7 /* SocialMediaLinks+Schema.swift */; };
+		C08B2CF62CD6D6A0006FF1D7 /* DashboardStreak.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B822CD6D6A0006FF1D7 /* DashboardStreak.swift */; };
+		C08B2CF72CD6D6A0006FF1D7 /* DashboardStreak+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B832CD6D6A0006FF1D7 /* DashboardStreak+Schema.swift */; };
+		C08B2CF82CD6D6A0006FF1D7 /* Product+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BD92CD6D6A0006FF1D7 /* Product+Schema.swift */; };
+		C08B2CF92CD6D6A0006FF1D7 /* OfferingImage+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BCA2CD6D6A0006FF1D7 /* OfferingImage+Schema.swift */; };
+		C08B2CFA2CD6D6A0006FF1D7 /* DashboardCardItemStreakType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B7C2CD6D6A0006FF1D7 /* DashboardCardItemStreakType.swift */; };
+		C08B2CFB2CD6D6A0006FF1D7 /* CdnImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B502CD6D6A0006FF1D7 /* CdnImage.swift */; };
+		C08B2CFC2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BFA2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType.swift */; };
+		C08B2CFD2CD6D6A0006FF1D7 /* Leaderboard+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2BB22CD6D6A0006FF1D7 /* Leaderboard+Schema.swift */; };
+		C08B2CFE2CD6D6A0006FF1D7 /* UserAttributesSurveyCustCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C192CD6D6A0006FF1D7 /* UserAttributesSurveyCustCategory.swift */; };
+		C08B2CFF2CD6D6A0006FF1D7 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2C1A2CD6D6A0006FF1D7 /* UserProfile.swift */; };
+		C08B2D002CD6D6A0006FF1D7 /* CommentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08B2B642CD6D6A0006FF1D7 /* CommentType.swift */; };
 		F9CC59922BBF466600A98343 /* TestUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAC10D12B66F91F002403B2 /* TestUtils.swift */; };
 		F9FFC8832C10CFF100B15F07 /* FeedbackE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FFC8822C10CFF100B15F07 /* FeedbackE2ETests.swift */; };
 		F9FFC8852C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FFC8842C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift */; };
@@ -1334,6 +1559,231 @@
 		C04519EE2CC8966700E12C48 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CoreServices.framework; sourceTree = DEVELOPER_DIR; };
 		C056EA952C5C6AB600833031 /* RevenueCat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCat.swift; sourceTree = "<group>"; };
 		C0782B212C5C668B00930C26 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
+		C08B2B3F2CD6D6A0006FF1D7 /* ActiveViewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ActiveViewSession.swift; path = amplify/generated/models/ActiveViewSession.swift; sourceTree = "<group>"; };
+		C08B2B402CD6D6A0006FF1D7 /* ActiveViewSession+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActiveViewSession+Schema.swift"; path = "amplify/generated/models/ActiveViewSession+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B412CD6D6A0006FF1D7 /* Address.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Address.swift; path = amplify/generated/models/Address.swift; sourceTree = "<group>"; };
+		C08B2B422CD6D6A0006FF1D7 /* Address+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Address+Schema.swift"; path = "amplify/generated/models/Address+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B432CD6D6A0006FF1D7 /* AmplifyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AmplifyModels.swift; path = amplify/generated/models/AmplifyModels.swift; sourceTree = "<group>"; };
+		C08B2B442CD6D6A0006FF1D7 /* Asset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Asset.swift; path = amplify/generated/models/Asset.swift; sourceTree = "<group>"; };
+		C08B2B452CD6D6A0006FF1D7 /* Asset+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Asset+Schema.swift"; path = "amplify/generated/models/Asset+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B462CD6D6A0006FF1D7 /* AssetType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AssetType.swift; path = amplify/generated/models/AssetType.swift; sourceTree = "<group>"; };
+		C08B2B472CD6D6A0006FF1D7 /* Campaign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Campaign.swift; path = amplify/generated/models/Campaign.swift; sourceTree = "<group>"; };
+		C08B2B482CD6D6A0006FF1D7 /* Campaign+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Campaign+Schema.swift"; path = "amplify/generated/models/Campaign+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B492CD6D6A0006FF1D7 /* CancelSubscriptionResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CancelSubscriptionResult.swift; path = amplify/generated/models/CancelSubscriptionResult.swift; sourceTree = "<group>"; };
+		C08B2B4A2CD6D6A0006FF1D7 /* CancelSubscriptionResult+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CancelSubscriptionResult+Schema.swift"; path = "amplify/generated/models/CancelSubscriptionResult+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B4B2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnAssetDeleteResponse.swift; path = amplify/generated/models/CdnAssetDeleteResponse.swift; sourceTree = "<group>"; };
+		C08B2B4C2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CdnAssetDeleteResponse+Schema.swift"; path = "amplify/generated/models/CdnAssetDeleteResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B4D2CD6D6A0006FF1D7 /* CdnAssetUploadResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnAssetUploadResponse.swift; path = amplify/generated/models/CdnAssetUploadResponse.swift; sourceTree = "<group>"; };
+		C08B2B4E2CD6D6A0006FF1D7 /* CdnAssetUploadResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CdnAssetUploadResponse+Schema.swift"; path = "amplify/generated/models/CdnAssetUploadResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B4F2CD6D6A0006FF1D7 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnAssetUploadResponseUploadUrlRequestMethod.swift; path = amplify/generated/models/CdnAssetUploadResponseUploadUrlRequestMethod.swift; sourceTree = "<group>"; };
+		C08B2B502CD6D6A0006FF1D7 /* CdnImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CdnImage.swift; path = amplify/generated/models/CdnImage.swift; sourceTree = "<group>"; };
+		C08B2B512CD6D6A0006FF1D7 /* CdnImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CdnImage+Schema.swift"; path = "amplify/generated/models/CdnImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B522CD6D6A0006FF1D7 /* ChallengeDayProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChallengeDayProgress.swift; path = amplify/generated/models/ChallengeDayProgress.swift; sourceTree = "<group>"; };
+		C08B2B532CD6D6A0006FF1D7 /* ChallengeDayProgress+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChallengeDayProgress+Schema.swift"; path = "amplify/generated/models/ChallengeDayProgress+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B542CD6D6A0006FF1D7 /* ChallengeProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChallengeProgress.swift; path = amplify/generated/models/ChallengeProgress.swift; sourceTree = "<group>"; };
+		C08B2B552CD6D6A0006FF1D7 /* ChallengeProgress+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChallengeProgress+Schema.swift"; path = "amplify/generated/models/ChallengeProgress+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B562CD6D6A0006FF1D7 /* ChallengeTaskProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChallengeTaskProgress.swift; path = amplify/generated/models/ChallengeTaskProgress.swift; sourceTree = "<group>"; };
+		C08B2B572CD6D6A0006FF1D7 /* ChallengeTaskProgress+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChallengeTaskProgress+Schema.swift"; path = "amplify/generated/models/ChallengeTaskProgress+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B582CD6D6A0006FF1D7 /* ChatRoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChatRoom.swift; path = amplify/generated/models/ChatRoom.swift; sourceTree = "<group>"; };
+		C08B2B592CD6D6A0006FF1D7 /* ChatRoom+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatRoom+Schema.swift"; path = "amplify/generated/models/ChatRoom+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B5A2CD6D6A0006FF1D7 /* Checklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Checklist.swift; path = amplify/generated/models/Checklist.swift; sourceTree = "<group>"; };
+		C08B2B5B2CD6D6A0006FF1D7 /* Checklist+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Checklist+Schema.swift"; path = "amplify/generated/models/Checklist+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B5C2CD6D6A0006FF1D7 /* ChecklistItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChecklistItem.swift; path = amplify/generated/models/ChecklistItem.swift; sourceTree = "<group>"; };
+		C08B2B5D2CD6D6A0006FF1D7 /* ChecklistItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChecklistItem+Schema.swift"; path = "amplify/generated/models/ChecklistItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B5E2CD6D6A0006FF1D7 /* Comment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Comment.swift; path = amplify/generated/models/Comment.swift; sourceTree = "<group>"; };
+		C08B2B5F2CD6D6A0006FF1D7 /* Comment+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Comment+Schema.swift"; path = "amplify/generated/models/Comment+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B602CD6D6A0006FF1D7 /* CommentLike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommentLike.swift; path = amplify/generated/models/CommentLike.swift; sourceTree = "<group>"; };
+		C08B2B612CD6D6A0006FF1D7 /* CommentLike+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommentLike+Schema.swift"; path = "amplify/generated/models/CommentLike+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B622CD6D6A0006FF1D7 /* CommentParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommentParentType.swift; path = amplify/generated/models/CommentParentType.swift; sourceTree = "<group>"; };
+		C08B2B632CD6D6A0006FF1D7 /* CommentPinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommentPinnedState.swift; path = amplify/generated/models/CommentPinnedState.swift; sourceTree = "<group>"; };
+		C08B2B642CD6D6A0006FF1D7 /* CommentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommentType.swift; path = amplify/generated/models/CommentType.swift; sourceTree = "<group>"; };
+		C08B2B652CD6D6A0006FF1D7 /* CommentVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommentVisibility.swift; path = amplify/generated/models/CommentVisibility.swift; sourceTree = "<group>"; };
+		C08B2B662CD6D6A0006FF1D7 /* CommunityFeedResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityFeedResponse.swift; path = amplify/generated/models/CommunityFeedResponse.swift; sourceTree = "<group>"; };
+		C08B2B672CD6D6A0006FF1D7 /* CommunityFeedResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityFeedResponse+Schema.swift"; path = "amplify/generated/models/CommunityFeedResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B682CD6D6A0006FF1D7 /* CommunityItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItem.swift; path = amplify/generated/models/CommunityItem.swift; sourceTree = "<group>"; };
+		C08B2B692CD6D6A0006FF1D7 /* CommunityItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityItem+Schema.swift"; path = "amplify/generated/models/CommunityItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B6A2CD6D6A0006FF1D7 /* CommunityItemEntityInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemEntityInfo.swift; path = amplify/generated/models/CommunityItemEntityInfo.swift; sourceTree = "<group>"; };
+		C08B2B6B2CD6D6A0006FF1D7 /* CommunityItemEntityInfo+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityItemEntityInfo+Schema.swift"; path = "amplify/generated/models/CommunityItemEntityInfo+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B6C2CD6D6A0006FF1D7 /* CommunityItemParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemParentType.swift; path = amplify/generated/models/CommunityItemParentType.swift; sourceTree = "<group>"; };
+		C08B2B6D2CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemPinnedState.swift; path = amplify/generated/models/CommunityItemPinnedState.swift; sourceTree = "<group>"; };
+		C08B2B6E2CD6D6A0006FF1D7 /* CommunityItemProfileImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CommunityItemProfileImage.swift; path = amplify/generated/models/CommunityItemProfileImage.swift; sourceTree = "<group>"; };
+		C08B2B6F2CD6D6A0006FF1D7 /* CommunityItemProfileImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CommunityItemProfileImage+Schema.swift"; path = "amplify/generated/models/CommunityItemProfileImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B702CD6D6A0006FF1D7 /* CreateMeetupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CreateMeetupResponse.swift; path = amplify/generated/models/CreateMeetupResponse.swift; sourceTree = "<group>"; };
+		C08B2B712CD6D6A0006FF1D7 /* CreateMeetupResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CreateMeetupResponse+Schema.swift"; path = "amplify/generated/models/CreateMeetupResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B722CD6D6A0006FF1D7 /* CreateMeetupVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CreateMeetupVisibility.swift; path = amplify/generated/models/CreateMeetupVisibility.swift; sourceTree = "<group>"; };
+		C08B2B732CD6D6A0006FF1D7 /* DailyLifescore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DailyLifescore.swift; path = amplify/generated/models/DailyLifescore.swift; sourceTree = "<group>"; };
+		C08B2B742CD6D6A0006FF1D7 /* DailyLifescore+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DailyLifescore+Schema.swift"; path = "amplify/generated/models/DailyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B752CD6D6A0006FF1D7 /* DashboardCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCard.swift; path = amplify/generated/models/DashboardCard.swift; sourceTree = "<group>"; };
+		C08B2B762CD6D6A0006FF1D7 /* DashboardCard+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardCard+Schema.swift"; path = "amplify/generated/models/DashboardCard+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B772CD6D6A0006FF1D7 /* DashboardCardImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCardImage.swift; path = amplify/generated/models/DashboardCardImage.swift; sourceTree = "<group>"; };
+		C08B2B782CD6D6A0006FF1D7 /* DashboardCardImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardCardImage+Schema.swift"; path = "amplify/generated/models/DashboardCardImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B792CD6D6A0006FF1D7 /* DashboardCardItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCardItem.swift; path = amplify/generated/models/DashboardCardItem.swift; sourceTree = "<group>"; };
+		C08B2B7A2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardCardItem+Schema.swift"; path = "amplify/generated/models/DashboardCardItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B7B2CD6D6A0006FF1D7 /* DashboardCardItemAssessmentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCardItemAssessmentType.swift; path = amplify/generated/models/DashboardCardItemAssessmentType.swift; sourceTree = "<group>"; };
+		C08B2B7C2CD6D6A0006FF1D7 /* DashboardCardItemStreakType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCardItemStreakType.swift; path = amplify/generated/models/DashboardCardItemStreakType.swift; sourceTree = "<group>"; };
+		C08B2B7D2CD6D6A0006FF1D7 /* DashboardCardItemType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardCardItemType.swift; path = amplify/generated/models/DashboardCardItemType.swift; sourceTree = "<group>"; };
+		C08B2B7E2CD6D6A0006FF1D7 /* DashboardProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardProgress.swift; path = amplify/generated/models/DashboardProgress.swift; sourceTree = "<group>"; };
+		C08B2B7F2CD6D6A0006FF1D7 /* DashboardProgress+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardProgress+Schema.swift"; path = "amplify/generated/models/DashboardProgress+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B802CD6D6A0006FF1D7 /* DashboardProgressItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardProgressItem.swift; path = amplify/generated/models/DashboardProgressItem.swift; sourceTree = "<group>"; };
+		C08B2B812CD6D6A0006FF1D7 /* DashboardProgressItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardProgressItem+Schema.swift"; path = "amplify/generated/models/DashboardProgressItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B822CD6D6A0006FF1D7 /* DashboardStreak.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DashboardStreak.swift; path = amplify/generated/models/DashboardStreak.swift; sourceTree = "<group>"; };
+		C08B2B832CD6D6A0006FF1D7 /* DashboardStreak+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardStreak+Schema.swift"; path = "amplify/generated/models/DashboardStreak+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B842CD6D6A0006FF1D7 /* DayOfWeek.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DayOfWeek.swift; path = amplify/generated/models/DayOfWeek.swift; sourceTree = "<group>"; };
+		C08B2B852CD6D6A0006FF1D7 /* EndMeetupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EndMeetupResponse.swift; path = amplify/generated/models/EndMeetupResponse.swift; sourceTree = "<group>"; };
+		C08B2B862CD6D6A0006FF1D7 /* EndMeetupResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EndMeetupResponse+Schema.swift"; path = "amplify/generated/models/EndMeetupResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B872CD6D6A0006FF1D7 /* Entity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Entity.swift; path = amplify/generated/models/Entity.swift; sourceTree = "<group>"; };
+		C08B2B882CD6D6A0006FF1D7 /* Entity+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Entity+Schema.swift"; path = "amplify/generated/models/Entity+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B892CD6D6A0006FF1D7 /* EntityImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityImage.swift; path = amplify/generated/models/EntityImage.swift; sourceTree = "<group>"; };
+		C08B2B8A2CD6D6A0006FF1D7 /* EntityImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityImage+Schema.swift"; path = "amplify/generated/models/EntityImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B8B2CD6D6A0006FF1D7 /* EntityImageType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityImageType.swift; path = amplify/generated/models/EntityImageType.swift; sourceTree = "<group>"; };
+		C08B2B8C2CD6D6A0006FF1D7 /* EntityLike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityLike.swift; path = amplify/generated/models/EntityLike.swift; sourceTree = "<group>"; };
+		C08B2B8D2CD6D6A0006FF1D7 /* EntityLike+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityLike+Schema.swift"; path = "amplify/generated/models/EntityLike+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B8E2CD6D6A0006FF1D7 /* EntityLiveState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityLiveState.swift; path = amplify/generated/models/EntityLiveState.swift; sourceTree = "<group>"; };
+		C08B2B8F2CD6D6A0006FF1D7 /* EntityRelations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityRelations.swift; path = amplify/generated/models/EntityRelations.swift; sourceTree = "<group>"; };
+		C08B2B902CD6D6A0006FF1D7 /* EntityRelations+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityRelations+Schema.swift"; path = "amplify/generated/models/EntityRelations+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B912CD6D6A0006FF1D7 /* EntityShareContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityShareContent.swift; path = amplify/generated/models/EntityShareContent.swift; sourceTree = "<group>"; };
+		C08B2B922CD6D6A0006FF1D7 /* EntityShareContent+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityShareContent+Schema.swift"; path = "amplify/generated/models/EntityShareContent+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B932CD6D6A0006FF1D7 /* EntityTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityTag.swift; path = amplify/generated/models/EntityTag.swift; sourceTree = "<group>"; };
+		C08B2B942CD6D6A0006FF1D7 /* EntityTag+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityTag+Schema.swift"; path = "amplify/generated/models/EntityTag+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B952CD6D6A0006FF1D7 /* EntityType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityType.swift; path = amplify/generated/models/EntityType.swift; sourceTree = "<group>"; };
+		C08B2B962CD6D6A0006FF1D7 /* EntityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityViews.swift; path = amplify/generated/models/EntityViews.swift; sourceTree = "<group>"; };
+		C08B2B972CD6D6A0006FF1D7 /* EntityViews+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EntityViews+Schema.swift"; path = "amplify/generated/models/EntityViews+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B982CD6D6A0006FF1D7 /* EntityVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EntityVisibility.swift; path = amplify/generated/models/EntityVisibility.swift; sourceTree = "<group>"; };
+		C08B2B992CD6D6A0006FF1D7 /* EventRSVP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EventRSVP.swift; path = amplify/generated/models/EventRSVP.swift; sourceTree = "<group>"; };
+		C08B2B9A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EventRSVP+Schema.swift"; path = "amplify/generated/models/EventRSVP+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B9B2CD6D6A0006FF1D7 /* EventRSVPParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EventRSVPParentType.swift; path = amplify/generated/models/EventRSVPParentType.swift; sourceTree = "<group>"; };
+		C08B2B9C2CD6D6A0006FF1D7 /* GetCommunityFeedFeedType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GetCommunityFeedFeedType.swift; path = amplify/generated/models/GetCommunityFeedFeedType.swift; sourceTree = "<group>"; };
+		C08B2B9D2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GetDelphiJWTReturnType.swift; path = amplify/generated/models/GetDelphiJWTReturnType.swift; sourceTree = "<group>"; };
+		C08B2B9E2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GetDelphiJWTReturnType+Schema.swift"; path = "amplify/generated/models/GetDelphiJWTReturnType+Schema.swift"; sourceTree = "<group>"; };
+		C08B2B9F2CD6D6A0006FF1D7 /* GetRecommendationsRecommenderType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GetRecommendationsRecommenderType.swift; path = amplify/generated/models/GetRecommendationsRecommenderType.swift; sourceTree = "<group>"; };
+		C08B2BA02CD6D6A0006FF1D7 /* GrowthCoinTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransaction.swift; path = amplify/generated/models/GrowthCoinTransaction.swift; sourceTree = "<group>"; };
+		C08B2BA12CD6D6A0006FF1D7 /* GrowthCoinTransaction+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthCoinTransaction+Schema.swift"; path = "amplify/generated/models/GrowthCoinTransaction+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BA22CD6D6A0006FF1D7 /* GrowthCoinTransactionSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSource.swift; path = amplify/generated/models/GrowthCoinTransactionSource.swift; sourceTree = "<group>"; };
+		C08B2BA32CD6D6A0006FF1D7 /* GrowthCoinTransactionSourceEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GrowthCoinTransactionSourceEvent.swift; path = amplify/generated/models/GrowthCoinTransactionSourceEvent.swift; sourceTree = "<group>"; };
+		C08B2BA42CD6D6A0006FF1D7 /* HasNewFeedItemsFeedType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HasNewFeedItemsFeedType.swift; path = amplify/generated/models/HasNewFeedItemsFeedType.swift; sourceTree = "<group>"; };
+		C08B2BA52CD6D6A0006FF1D7 /* HasNewFeedItemsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HasNewFeedItemsResponse.swift; path = amplify/generated/models/HasNewFeedItemsResponse.swift; sourceTree = "<group>"; };
+		C08B2BA62CD6D6A0006FF1D7 /* HasNewFeedItemsResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HasNewFeedItemsResponse+Schema.swift"; path = "amplify/generated/models/HasNewFeedItemsResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BA72CD6D6A0006FF1D7 /* ItemCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ItemCompletion.swift; path = amplify/generated/models/ItemCompletion.swift; sourceTree = "<group>"; };
+		C08B2BA82CD6D6A0006FF1D7 /* ItemCompletion+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ItemCompletion+Schema.swift"; path = "amplify/generated/models/ItemCompletion+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BA92CD6D6A0006FF1D7 /* ItemFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ItemFrequency.swift; path = amplify/generated/models/ItemFrequency.swift; sourceTree = "<group>"; };
+		C08B2BAA2CD6D6A0006FF1D7 /* JoinMeetupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = JoinMeetupResponse.swift; path = amplify/generated/models/JoinMeetupResponse.swift; sourceTree = "<group>"; };
+		C08B2BAB2CD6D6A0006FF1D7 /* JoinMeetupResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JoinMeetupResponse+Schema.swift"; path = "amplify/generated/models/JoinMeetupResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BAC2CD6D6A0006FF1D7 /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Journal.swift; path = amplify/generated/models/Journal.swift; sourceTree = "<group>"; };
+		C08B2BAD2CD6D6A0006FF1D7 /* Journal+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Journal+Schema.swift"; path = "amplify/generated/models/Journal+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BAE2CD6D6A0006FF1D7 /* JournalImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = JournalImage.swift; path = amplify/generated/models/JournalImage.swift; sourceTree = "<group>"; };
+		C08B2BAF2CD6D6A0006FF1D7 /* JournalImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JournalImage+Schema.swift"; path = "amplify/generated/models/JournalImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BB02CD6D6A0006FF1D7 /* JournalType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = JournalType.swift; path = amplify/generated/models/JournalType.swift; sourceTree = "<group>"; };
+		C08B2BB12CD6D6A0006FF1D7 /* Leaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Leaderboard.swift; path = amplify/generated/models/Leaderboard.swift; sourceTree = "<group>"; };
+		C08B2BB22CD6D6A0006FF1D7 /* Leaderboard+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Leaderboard+Schema.swift"; path = "amplify/generated/models/Leaderboard+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BB32CD6D6A0006FF1D7 /* LeaderboardDashboardStreak.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LeaderboardDashboardStreak.swift; path = amplify/generated/models/LeaderboardDashboardStreak.swift; sourceTree = "<group>"; };
+		C08B2BB42CD6D6A0006FF1D7 /* LeaderboardDashboardStreak+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeaderboardDashboardStreak+Schema.swift"; path = "amplify/generated/models/LeaderboardDashboardStreak+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BB52CD6D6A0006FF1D7 /* Meetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Meetup.swift; path = amplify/generated/models/Meetup.swift; sourceTree = "<group>"; };
+		C08B2BB62CD6D6A0006FF1D7 /* Meetup+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Meetup+Schema.swift"; path = "amplify/generated/models/Meetup+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BB72CD6D6A0006FF1D7 /* MeetupLiveState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MeetupLiveState.swift; path = amplify/generated/models/MeetupLiveState.swift; sourceTree = "<group>"; };
+		C08B2BB82CD6D6A0006FF1D7 /* MeetupThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MeetupThumbnail.swift; path = amplify/generated/models/MeetupThumbnail.swift; sourceTree = "<group>"; };
+		C08B2BB92CD6D6A0006FF1D7 /* MeetupThumbnail+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MeetupThumbnail+Schema.swift"; path = "amplify/generated/models/MeetupThumbnail+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BBA2CD6D6A0006FF1D7 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Message.swift; path = amplify/generated/models/Message.swift; sourceTree = "<group>"; };
+		C08B2BBB2CD6D6A0006FF1D7 /* Message+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Message+Schema.swift"; path = "amplify/generated/models/Message+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BBC2CD6D6A0006FF1D7 /* MessagePinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MessagePinnedState.swift; path = amplify/generated/models/MessagePinnedState.swift; sourceTree = "<group>"; };
+		C08B2BBD2CD6D6A0006FF1D7 /* MessageType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MessageType.swift; path = amplify/generated/models/MessageType.swift; sourceTree = "<group>"; };
+		C08B2BBE2CD6D6A0006FF1D7 /* MonthlyLifescore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MonthlyLifescore.swift; path = amplify/generated/models/MonthlyLifescore.swift; sourceTree = "<group>"; };
+		C08B2BBF2CD6D6A0006FF1D7 /* MonthlyLifescore+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MonthlyLifescore+Schema.swift"; path = "amplify/generated/models/MonthlyLifescore+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BC02CD6D6A0006FF1D7 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Note.swift; path = amplify/generated/models/Note.swift; sourceTree = "<group>"; };
+		C08B2BC12CD6D6A0006FF1D7 /* Note+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Note+Schema.swift"; path = "amplify/generated/models/Note+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BC22CD6D6A0006FF1D7 /* NoteParentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NoteParentType.swift; path = amplify/generated/models/NoteParentType.swift; sourceTree = "<group>"; };
+		C08B2BC32CD6D6A0006FF1D7 /* NotePinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotePinnedState.swift; path = amplify/generated/models/NotePinnedState.swift; sourceTree = "<group>"; };
+		C08B2BC42CD6D6A0006FF1D7 /* Offering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Offering.swift; path = amplify/generated/models/Offering.swift; sourceTree = "<group>"; };
+		C08B2BC52CD6D6A0006FF1D7 /* Offering+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Offering+Schema.swift"; path = "amplify/generated/models/Offering+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BC62CD6D6A0006FF1D7 /* OfferingFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingFeature.swift; path = amplify/generated/models/OfferingFeature.swift; sourceTree = "<group>"; };
+		C08B2BC72CD6D6A0006FF1D7 /* OfferingFeature+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingFeature+Schema.swift"; path = "amplify/generated/models/OfferingFeature+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BC82CD6D6A0006FF1D7 /* OfferingFeatureIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingFeatureIcon.swift; path = amplify/generated/models/OfferingFeatureIcon.swift; sourceTree = "<group>"; };
+		C08B2BC92CD6D6A0006FF1D7 /* OfferingImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingImage.swift; path = amplify/generated/models/OfferingImage.swift; sourceTree = "<group>"; };
+		C08B2BCA2CD6D6A0006FF1D7 /* OfferingImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingImage+Schema.swift"; path = "amplify/generated/models/OfferingImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BCB2CD6D6A0006FF1D7 /* OfferingOverrides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingOverrides.swift; path = amplify/generated/models/OfferingOverrides.swift; sourceTree = "<group>"; };
+		C08B2BCC2CD6D6A0006FF1D7 /* OfferingOverrides+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingOverrides+Schema.swift"; path = "amplify/generated/models/OfferingOverrides+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BCD2CD6D6A0006FF1D7 /* OfferingOverridesTrialFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingOverridesTrialFrequency.swift; path = amplify/generated/models/OfferingOverridesTrialFrequency.swift; sourceTree = "<group>"; };
+		C08B2BCE2CD6D6A0006FF1D7 /* OfferingProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingProduct.swift; path = amplify/generated/models/OfferingProduct.swift; sourceTree = "<group>"; };
+		C08B2BCF2CD6D6A0006FF1D7 /* OfferingProduct+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingProduct+Schema.swift"; path = "amplify/generated/models/OfferingProduct+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BD02CD6D6A0006FF1D7 /* OfferingStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingStack.swift; path = amplify/generated/models/OfferingStack.swift; sourceTree = "<group>"; };
+		C08B2BD12CD6D6A0006FF1D7 /* OfferingStack+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingStack+Schema.swift"; path = "amplify/generated/models/OfferingStack+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BD22CD6D6A0006FF1D7 /* OfferingStackUpsell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OfferingStackUpsell.swift; path = amplify/generated/models/OfferingStackUpsell.swift; sourceTree = "<group>"; };
+		C08B2BD32CD6D6A0006FF1D7 /* OfferingStackUpsell+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfferingStackUpsell+Schema.swift"; path = "amplify/generated/models/OfferingStackUpsell+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BD42CD6D6A0006FF1D7 /* PaymentMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PaymentMethod.swift; path = amplify/generated/models/PaymentMethod.swift; sourceTree = "<group>"; };
+		C08B2BD52CD6D6A0006FF1D7 /* PaymentMethod+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PaymentMethod+Schema.swift"; path = "amplify/generated/models/PaymentMethod+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BD62CD6D6A0006FF1D7 /* PlaybackMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlaybackMedia.swift; path = amplify/generated/models/PlaybackMedia.swift; sourceTree = "<group>"; };
+		C08B2BD72CD6D6A0006FF1D7 /* PlaybackMedia+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlaybackMedia+Schema.swift"; path = "amplify/generated/models/PlaybackMedia+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BD82CD6D6A0006FF1D7 /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Product.swift; path = amplify/generated/models/Product.swift; sourceTree = "<group>"; };
+		C08B2BD92CD6D6A0006FF1D7 /* Product+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Product+Schema.swift"; path = "amplify/generated/models/Product+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BDA2CD6D6A0006FF1D7 /* ProductFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProductFrequency.swift; path = amplify/generated/models/ProductFrequency.swift; sourceTree = "<group>"; };
+		C08B2BDB2CD6D6A0006FF1D7 /* PurchaseResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PurchaseResult.swift; path = amplify/generated/models/PurchaseResult.swift; sourceTree = "<group>"; };
+		C08B2BDC2CD6D6A0006FF1D7 /* PurchaseResult+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PurchaseResult+Schema.swift"; path = "amplify/generated/models/PurchaseResult+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BDD2CD6D6A0006FF1D7 /* RecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecentlyPlayed.swift; path = amplify/generated/models/RecentlyPlayed.swift; sourceTree = "<group>"; };
+		C08B2BDE2CD6D6A0006FF1D7 /* RecentlyPlayed+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayed+Schema.swift"; path = "amplify/generated/models/RecentlyPlayed+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BDF2CD6D6A0006FF1D7 /* RecentlyPlayedChild.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecentlyPlayedChild.swift; path = amplify/generated/models/RecentlyPlayedChild.swift; sourceTree = "<group>"; };
+		C08B2BE02CD6D6A0006FF1D7 /* RecentlyPlayedChild+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecentlyPlayedChild+Schema.swift"; path = "amplify/generated/models/RecentlyPlayedChild+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BE12CD6D6A0006FF1D7 /* recommendedItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = recommendedItem.swift; path = amplify/generated/models/recommendedItem.swift; sourceTree = "<group>"; };
+		C08B2BE22CD6D6A0006FF1D7 /* recommendedItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "recommendedItem+Schema.swift"; path = "amplify/generated/models/recommendedItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BE32CD6D6A0006FF1D7 /* recommendedResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = recommendedResult.swift; path = amplify/generated/models/recommendedResult.swift; sourceTree = "<group>"; };
+		C08B2BE42CD6D6A0006FF1D7 /* recommendedResult+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "recommendedResult+Schema.swift"; path = "amplify/generated/models/recommendedResult+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BE52CD6D6A0006FF1D7 /* ReferralEarningsSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReferralEarningsSummary.swift; path = amplify/generated/models/ReferralEarningsSummary.swift; sourceTree = "<group>"; };
+		C08B2BE62CD6D6A0006FF1D7 /* ReferralEarningsSummary+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReferralEarningsSummary+Schema.swift"; path = "amplify/generated/models/ReferralEarningsSummary+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BE72CD6D6A0006FF1D7 /* ReferralProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReferralProfile.swift; path = amplify/generated/models/ReferralProfile.swift; sourceTree = "<group>"; };
+		C08B2BE82CD6D6A0006FF1D7 /* ReferralProfile+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReferralProfile+Schema.swift"; path = "amplify/generated/models/ReferralProfile+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BE92CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReferralTransactionDetail.swift; path = amplify/generated/models/ReferralTransactionDetail.swift; sourceTree = "<group>"; };
+		C08B2BEA2CD6D6A0006FF1D7 /* ReferralTransactionDetail+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReferralTransactionDetail+Schema.swift"; path = "amplify/generated/models/ReferralTransactionDetail+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BEB2CD6D6A0006FF1D7 /* RenewOfferResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RenewOfferResponse.swift; path = amplify/generated/models/RenewOfferResponse.swift; sourceTree = "<group>"; };
+		C08B2BEC2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponse+Schema.swift"; path = "amplify/generated/models/RenewOfferResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BED2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RenewOfferResponsePaymentIntent.swift; path = amplify/generated/models/RenewOfferResponsePaymentIntent.swift; sourceTree = "<group>"; };
+		C08B2BEE2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RenewOfferResponsePaymentIntent+Schema.swift"; path = "amplify/generated/models/RenewOfferResponsePaymentIntent+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BEF2CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RevenueCatEntitlementResponse.swift; path = amplify/generated/models/RevenueCatEntitlementResponse.swift; sourceTree = "<group>"; };
+		C08B2BF02CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RevenueCatEntitlementResponse+Schema.swift"; path = "amplify/generated/models/RevenueCatEntitlementResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BF12CD6D6A0006FF1D7 /* RevenueCatSubscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RevenueCatSubscriber.swift; path = amplify/generated/models/RevenueCatSubscriber.swift; sourceTree = "<group>"; };
+		C08B2BF22CD6D6A0006FF1D7 /* RevenueCatSubscriber+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RevenueCatSubscriber+Schema.swift"; path = "amplify/generated/models/RevenueCatSubscriber+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BF32CD6D6A0006FF1D7 /* searchHitEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = searchHitEntity.swift; path = amplify/generated/models/searchHitEntity.swift; sourceTree = "<group>"; };
+		C08B2BF42CD6D6A0006FF1D7 /* SearchHitEntity_source.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchHitEntity_source.swift; path = amplify/generated/models/SearchHitEntity_source.swift; sourceTree = "<group>"; };
+		C08B2BF52CD6D6A0006FF1D7 /* SearchHitEntity_source+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SearchHitEntity_source+Schema.swift"; path = "amplify/generated/models/SearchHitEntity_source+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BF62CD6D6A0006FF1D7 /* searchHitEntity+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "searchHitEntity+Schema.swift"; path = "amplify/generated/models/searchHitEntity+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BF72CD6D6A0006FF1D7 /* SearchMeetupsSortDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchMeetupsSortDirection.swift; path = amplify/generated/models/SearchMeetupsSortDirection.swift; sourceTree = "<group>"; };
+		C08B2BF82CD6D6A0006FF1D7 /* searchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = searchResults.swift; path = amplify/generated/models/searchResults.swift; sourceTree = "<group>"; };
+		C08B2BF92CD6D6A0006FF1D7 /* searchResults+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "searchResults+Schema.swift"; path = "amplify/generated/models/searchResults+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BFA2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SendViewHeartbeatReturnType.swift; path = amplify/generated/models/SendViewHeartbeatReturnType.swift; sourceTree = "<group>"; };
+		C08B2BFB2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SendViewHeartbeatReturnType+Schema.swift"; path = "amplify/generated/models/SendViewHeartbeatReturnType+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BFC2CD6D6A0006FF1D7 /* SocialMediaLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SocialMediaLinks.swift; path = amplify/generated/models/SocialMediaLinks.swift; sourceTree = "<group>"; };
+		C08B2BFD2CD6D6A0006FF1D7 /* SocialMediaLinks+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SocialMediaLinks+Schema.swift"; path = "amplify/generated/models/SocialMediaLinks+Schema.swift"; sourceTree = "<group>"; };
+		C08B2BFE2CD6D6A0006FF1D7 /* SocialProof.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SocialProof.swift; path = amplify/generated/models/SocialProof.swift; sourceTree = "<group>"; };
+		C08B2BFF2CD6D6A0006FF1D7 /* SocialProof+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SocialProof+Schema.swift"; path = "amplify/generated/models/SocialProof+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C002CD6D6A0006FF1D7 /* StartMeetupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StartMeetupResponse.swift; path = amplify/generated/models/StartMeetupResponse.swift; sourceTree = "<group>"; };
+		C08B2C012CD6D6A0006FF1D7 /* StartMeetupResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartMeetupResponse+Schema.swift"; path = "amplify/generated/models/StartMeetupResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C022CD6D6A0006FF1D7 /* StripeIntentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeIntentResponse.swift; path = amplify/generated/models/StripeIntentResponse.swift; sourceTree = "<group>"; };
+		C08B2C032CD6D6A0006FF1D7 /* StripeIntentResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeIntentResponse+Schema.swift"; path = "amplify/generated/models/StripeIntentResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C042CD6D6A0006FF1D7 /* StripeSubscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscription.swift; path = amplify/generated/models/StripeSubscription.swift; sourceTree = "<group>"; };
+		C08B2C052CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeSubscription+Schema.swift"; path = "amplify/generated/models/StripeSubscription+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C062CD6D6A0006FF1D7 /* StripeSubscriptionLineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionLineItem.swift; path = amplify/generated/models/StripeSubscriptionLineItem.swift; sourceTree = "<group>"; };
+		C08B2C072CD6D6A0006FF1D7 /* StripeSubscriptionLineItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeSubscriptionLineItem+Schema.swift"; path = "amplify/generated/models/StripeSubscriptionLineItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C082CD6D6A0006FF1D7 /* StripeSubscriptionLineItemInterval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionLineItemInterval.swift; path = amplify/generated/models/StripeSubscriptionLineItemInterval.swift; sourceTree = "<group>"; };
+		C08B2C092CD6D6A0006FF1D7 /* StripeSubscriptionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeSubscriptionStatus.swift; path = amplify/generated/models/StripeSubscriptionStatus.swift; sourceTree = "<group>"; };
+		C08B2C0A2CD6D6A0006FF1D7 /* StripeTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransaction.swift; path = amplify/generated/models/StripeTransaction.swift; sourceTree = "<group>"; };
+		C08B2C0B2CD6D6A0006FF1D7 /* StripeTransaction+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransaction+Schema.swift"; path = "amplify/generated/models/StripeTransaction+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C0C2CD6D6A0006FF1D7 /* StripeTransactionLineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionLineItem.swift; path = amplify/generated/models/StripeTransactionLineItem.swift; sourceTree = "<group>"; };
+		C08B2C0D2CD6D6A0006FF1D7 /* StripeTransactionLineItem+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransactionLineItem+Schema.swift"; path = "amplify/generated/models/StripeTransactionLineItem+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C0E2CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionsResponse.swift; path = amplify/generated/models/StripeTransactionsResponse.swift; sourceTree = "<group>"; };
+		C08B2C0F2CD6D6A0006FF1D7 /* StripeTransactionsResponse+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StripeTransactionsResponse+Schema.swift"; path = "amplify/generated/models/StripeTransactionsResponse+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C102CD6D6A0006FF1D7 /* StripeTransactionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StripeTransactionStatus.swift; path = amplify/generated/models/StripeTransactionStatus.swift; sourceTree = "<group>"; };
+		C08B2C112CD6D6A0006FF1D7 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Tag.swift; path = amplify/generated/models/Tag.swift; sourceTree = "<group>"; };
+		C08B2C122CD6D6A0006FF1D7 /* Tag+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Tag+Schema.swift"; path = "amplify/generated/models/Tag+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C132CD6D6A0006FF1D7 /* ThumbPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ThumbPreview.swift; path = amplify/generated/models/ThumbPreview.swift; sourceTree = "<group>"; };
+		C08B2C142CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThumbPreview+Schema.swift"; path = "amplify/generated/models/ThumbPreview+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C152CD6D6A0006FF1D7 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Track.swift; path = amplify/generated/models/Track.swift; sourceTree = "<group>"; };
+		C08B2C162CD6D6A0006FF1D7 /* Track+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Track+Schema.swift"; path = "amplify/generated/models/Track+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C172CD6D6A0006FF1D7 /* UserAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserAttributes.swift; path = amplify/generated/models/UserAttributes.swift; sourceTree = "<group>"; };
+		C08B2C182CD6D6A0006FF1D7 /* UserAttributes+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserAttributes+Schema.swift"; path = "amplify/generated/models/UserAttributes+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C192CD6D6A0006FF1D7 /* UserAttributesSurveyCustCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserAttributesSurveyCustCategory.swift; path = amplify/generated/models/UserAttributesSurveyCustCategory.swift; sourceTree = "<group>"; };
+		C08B2C1A2CD6D6A0006FF1D7 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserProfile.swift; path = amplify/generated/models/UserProfile.swift; sourceTree = "<group>"; };
+		C08B2C1B2CD6D6A0006FF1D7 /* UserProfile+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserProfile+Schema.swift"; path = "amplify/generated/models/UserProfile+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C1C2CD6D6A0006FF1D7 /* UserProfileImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserProfileImage.swift; path = amplify/generated/models/UserProfileImage.swift; sourceTree = "<group>"; };
+		C08B2C1D2CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserProfileImage+Schema.swift"; path = "amplify/generated/models/UserProfileImage+Schema.swift"; sourceTree = "<group>"; };
+		C08B2C1E2CD6D6A0006FF1D7 /* ViewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ViewSession.swift; path = amplify/generated/models/ViewSession.swift; sourceTree = "<group>"; };
+		C08B2C1F2CD6D6A0006FF1D7 /* ViewSession+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ViewSession+Schema.swift"; path = "amplify/generated/models/ViewSession+Schema.swift"; sourceTree = "<group>"; };
 		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9FFC8822C10CFF100B15F07 /* FeedbackE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackE2ETests.swift; sourceTree = "<group>"; };
 		F9FFC8842C10D0A200B15F07 /* BottomBarNavigationE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarNavigationE2ETests.swift; sourceTree = "<group>"; };
@@ -1651,6 +2101,231 @@
 				5265454F2CCA93D100DB5A89 /* UserProfileImage+Schema.swift */,
 				526545502CCA93D100DB5A89 /* ViewSession.swift */,
 				526545512CCA93D100DB5A89 /* ViewSession+Schema.swift */,
+				C08B2B3F2CD6D6A0006FF1D7 /* ActiveViewSession.swift */,
+				C08B2B402CD6D6A0006FF1D7 /* ActiveViewSession+Schema.swift */,
+				C08B2B412CD6D6A0006FF1D7 /* Address.swift */,
+				C08B2B422CD6D6A0006FF1D7 /* Address+Schema.swift */,
+				C08B2B432CD6D6A0006FF1D7 /* AmplifyModels.swift */,
+				C08B2B442CD6D6A0006FF1D7 /* Asset.swift */,
+				C08B2B452CD6D6A0006FF1D7 /* Asset+Schema.swift */,
+				C08B2B462CD6D6A0006FF1D7 /* AssetType.swift */,
+				C08B2B472CD6D6A0006FF1D7 /* Campaign.swift */,
+				C08B2B482CD6D6A0006FF1D7 /* Campaign+Schema.swift */,
+				C08B2B492CD6D6A0006FF1D7 /* CancelSubscriptionResult.swift */,
+				C08B2B4A2CD6D6A0006FF1D7 /* CancelSubscriptionResult+Schema.swift */,
+				C08B2B4B2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift */,
+				C08B2B4C2CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift */,
+				C08B2B4D2CD6D6A0006FF1D7 /* CdnAssetUploadResponse.swift */,
+				C08B2B4E2CD6D6A0006FF1D7 /* CdnAssetUploadResponse+Schema.swift */,
+				C08B2B4F2CD6D6A0006FF1D7 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift */,
+				C08B2B502CD6D6A0006FF1D7 /* CdnImage.swift */,
+				C08B2B512CD6D6A0006FF1D7 /* CdnImage+Schema.swift */,
+				C08B2B522CD6D6A0006FF1D7 /* ChallengeDayProgress.swift */,
+				C08B2B532CD6D6A0006FF1D7 /* ChallengeDayProgress+Schema.swift */,
+				C08B2B542CD6D6A0006FF1D7 /* ChallengeProgress.swift */,
+				C08B2B552CD6D6A0006FF1D7 /* ChallengeProgress+Schema.swift */,
+				C08B2B562CD6D6A0006FF1D7 /* ChallengeTaskProgress.swift */,
+				C08B2B572CD6D6A0006FF1D7 /* ChallengeTaskProgress+Schema.swift */,
+				C08B2B582CD6D6A0006FF1D7 /* ChatRoom.swift */,
+				C08B2B592CD6D6A0006FF1D7 /* ChatRoom+Schema.swift */,
+				C08B2B5A2CD6D6A0006FF1D7 /* Checklist.swift */,
+				C08B2B5B2CD6D6A0006FF1D7 /* Checklist+Schema.swift */,
+				C08B2B5C2CD6D6A0006FF1D7 /* ChecklistItem.swift */,
+				C08B2B5D2CD6D6A0006FF1D7 /* ChecklistItem+Schema.swift */,
+				C08B2B5E2CD6D6A0006FF1D7 /* Comment.swift */,
+				C08B2B5F2CD6D6A0006FF1D7 /* Comment+Schema.swift */,
+				C08B2B602CD6D6A0006FF1D7 /* CommentLike.swift */,
+				C08B2B612CD6D6A0006FF1D7 /* CommentLike+Schema.swift */,
+				C08B2B622CD6D6A0006FF1D7 /* CommentParentType.swift */,
+				C08B2B632CD6D6A0006FF1D7 /* CommentPinnedState.swift */,
+				C08B2B642CD6D6A0006FF1D7 /* CommentType.swift */,
+				C08B2B652CD6D6A0006FF1D7 /* CommentVisibility.swift */,
+				C08B2B662CD6D6A0006FF1D7 /* CommunityFeedResponse.swift */,
+				C08B2B672CD6D6A0006FF1D7 /* CommunityFeedResponse+Schema.swift */,
+				C08B2B682CD6D6A0006FF1D7 /* CommunityItem.swift */,
+				C08B2B692CD6D6A0006FF1D7 /* CommunityItem+Schema.swift */,
+				C08B2B6A2CD6D6A0006FF1D7 /* CommunityItemEntityInfo.swift */,
+				C08B2B6B2CD6D6A0006FF1D7 /* CommunityItemEntityInfo+Schema.swift */,
+				C08B2B6C2CD6D6A0006FF1D7 /* CommunityItemParentType.swift */,
+				C08B2B6D2CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift */,
+				C08B2B6E2CD6D6A0006FF1D7 /* CommunityItemProfileImage.swift */,
+				C08B2B6F2CD6D6A0006FF1D7 /* CommunityItemProfileImage+Schema.swift */,
+				C08B2B702CD6D6A0006FF1D7 /* CreateMeetupResponse.swift */,
+				C08B2B712CD6D6A0006FF1D7 /* CreateMeetupResponse+Schema.swift */,
+				C08B2B722CD6D6A0006FF1D7 /* CreateMeetupVisibility.swift */,
+				C08B2B732CD6D6A0006FF1D7 /* DailyLifescore.swift */,
+				C08B2B742CD6D6A0006FF1D7 /* DailyLifescore+Schema.swift */,
+				C08B2B752CD6D6A0006FF1D7 /* DashboardCard.swift */,
+				C08B2B762CD6D6A0006FF1D7 /* DashboardCard+Schema.swift */,
+				C08B2B772CD6D6A0006FF1D7 /* DashboardCardImage.swift */,
+				C08B2B782CD6D6A0006FF1D7 /* DashboardCardImage+Schema.swift */,
+				C08B2B792CD6D6A0006FF1D7 /* DashboardCardItem.swift */,
+				C08B2B7A2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift */,
+				C08B2B7B2CD6D6A0006FF1D7 /* DashboardCardItemAssessmentType.swift */,
+				C08B2B7C2CD6D6A0006FF1D7 /* DashboardCardItemStreakType.swift */,
+				C08B2B7D2CD6D6A0006FF1D7 /* DashboardCardItemType.swift */,
+				C08B2B7E2CD6D6A0006FF1D7 /* DashboardProgress.swift */,
+				C08B2B7F2CD6D6A0006FF1D7 /* DashboardProgress+Schema.swift */,
+				C08B2B802CD6D6A0006FF1D7 /* DashboardProgressItem.swift */,
+				C08B2B812CD6D6A0006FF1D7 /* DashboardProgressItem+Schema.swift */,
+				C08B2B822CD6D6A0006FF1D7 /* DashboardStreak.swift */,
+				C08B2B832CD6D6A0006FF1D7 /* DashboardStreak+Schema.swift */,
+				C08B2B842CD6D6A0006FF1D7 /* DayOfWeek.swift */,
+				C08B2B852CD6D6A0006FF1D7 /* EndMeetupResponse.swift */,
+				C08B2B862CD6D6A0006FF1D7 /* EndMeetupResponse+Schema.swift */,
+				C08B2B872CD6D6A0006FF1D7 /* Entity.swift */,
+				C08B2B882CD6D6A0006FF1D7 /* Entity+Schema.swift */,
+				C08B2B892CD6D6A0006FF1D7 /* EntityImage.swift */,
+				C08B2B8A2CD6D6A0006FF1D7 /* EntityImage+Schema.swift */,
+				C08B2B8B2CD6D6A0006FF1D7 /* EntityImageType.swift */,
+				C08B2B8C2CD6D6A0006FF1D7 /* EntityLike.swift */,
+				C08B2B8D2CD6D6A0006FF1D7 /* EntityLike+Schema.swift */,
+				C08B2B8E2CD6D6A0006FF1D7 /* EntityLiveState.swift */,
+				C08B2B8F2CD6D6A0006FF1D7 /* EntityRelations.swift */,
+				C08B2B902CD6D6A0006FF1D7 /* EntityRelations+Schema.swift */,
+				C08B2B912CD6D6A0006FF1D7 /* EntityShareContent.swift */,
+				C08B2B922CD6D6A0006FF1D7 /* EntityShareContent+Schema.swift */,
+				C08B2B932CD6D6A0006FF1D7 /* EntityTag.swift */,
+				C08B2B942CD6D6A0006FF1D7 /* EntityTag+Schema.swift */,
+				C08B2B952CD6D6A0006FF1D7 /* EntityType.swift */,
+				C08B2B962CD6D6A0006FF1D7 /* EntityViews.swift */,
+				C08B2B972CD6D6A0006FF1D7 /* EntityViews+Schema.swift */,
+				C08B2B982CD6D6A0006FF1D7 /* EntityVisibility.swift */,
+				C08B2B992CD6D6A0006FF1D7 /* EventRSVP.swift */,
+				C08B2B9A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift */,
+				C08B2B9B2CD6D6A0006FF1D7 /* EventRSVPParentType.swift */,
+				C08B2B9C2CD6D6A0006FF1D7 /* GetCommunityFeedFeedType.swift */,
+				C08B2B9D2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType.swift */,
+				C08B2B9E2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType+Schema.swift */,
+				C08B2B9F2CD6D6A0006FF1D7 /* GetRecommendationsRecommenderType.swift */,
+				C08B2BA02CD6D6A0006FF1D7 /* GrowthCoinTransaction.swift */,
+				C08B2BA12CD6D6A0006FF1D7 /* GrowthCoinTransaction+Schema.swift */,
+				C08B2BA22CD6D6A0006FF1D7 /* GrowthCoinTransactionSource.swift */,
+				C08B2BA32CD6D6A0006FF1D7 /* GrowthCoinTransactionSourceEvent.swift */,
+				C08B2BA42CD6D6A0006FF1D7 /* HasNewFeedItemsFeedType.swift */,
+				C08B2BA52CD6D6A0006FF1D7 /* HasNewFeedItemsResponse.swift */,
+				C08B2BA62CD6D6A0006FF1D7 /* HasNewFeedItemsResponse+Schema.swift */,
+				C08B2BA72CD6D6A0006FF1D7 /* ItemCompletion.swift */,
+				C08B2BA82CD6D6A0006FF1D7 /* ItemCompletion+Schema.swift */,
+				C08B2BA92CD6D6A0006FF1D7 /* ItemFrequency.swift */,
+				C08B2BAA2CD6D6A0006FF1D7 /* JoinMeetupResponse.swift */,
+				C08B2BAB2CD6D6A0006FF1D7 /* JoinMeetupResponse+Schema.swift */,
+				C08B2BAC2CD6D6A0006FF1D7 /* Journal.swift */,
+				C08B2BAD2CD6D6A0006FF1D7 /* Journal+Schema.swift */,
+				C08B2BAE2CD6D6A0006FF1D7 /* JournalImage.swift */,
+				C08B2BAF2CD6D6A0006FF1D7 /* JournalImage+Schema.swift */,
+				C08B2BB02CD6D6A0006FF1D7 /* JournalType.swift */,
+				C08B2BB12CD6D6A0006FF1D7 /* Leaderboard.swift */,
+				C08B2BB22CD6D6A0006FF1D7 /* Leaderboard+Schema.swift */,
+				C08B2BB32CD6D6A0006FF1D7 /* LeaderboardDashboardStreak.swift */,
+				C08B2BB42CD6D6A0006FF1D7 /* LeaderboardDashboardStreak+Schema.swift */,
+				C08B2BB52CD6D6A0006FF1D7 /* Meetup.swift */,
+				C08B2BB62CD6D6A0006FF1D7 /* Meetup+Schema.swift */,
+				C08B2BB72CD6D6A0006FF1D7 /* MeetupLiveState.swift */,
+				C08B2BB82CD6D6A0006FF1D7 /* MeetupThumbnail.swift */,
+				C08B2BB92CD6D6A0006FF1D7 /* MeetupThumbnail+Schema.swift */,
+				C08B2BBA2CD6D6A0006FF1D7 /* Message.swift */,
+				C08B2BBB2CD6D6A0006FF1D7 /* Message+Schema.swift */,
+				C08B2BBC2CD6D6A0006FF1D7 /* MessagePinnedState.swift */,
+				C08B2BBD2CD6D6A0006FF1D7 /* MessageType.swift */,
+				C08B2BBE2CD6D6A0006FF1D7 /* MonthlyLifescore.swift */,
+				C08B2BBF2CD6D6A0006FF1D7 /* MonthlyLifescore+Schema.swift */,
+				C08B2BC02CD6D6A0006FF1D7 /* Note.swift */,
+				C08B2BC12CD6D6A0006FF1D7 /* Note+Schema.swift */,
+				C08B2BC22CD6D6A0006FF1D7 /* NoteParentType.swift */,
+				C08B2BC32CD6D6A0006FF1D7 /* NotePinnedState.swift */,
+				C08B2BC42CD6D6A0006FF1D7 /* Offering.swift */,
+				C08B2BC52CD6D6A0006FF1D7 /* Offering+Schema.swift */,
+				C08B2BC62CD6D6A0006FF1D7 /* OfferingFeature.swift */,
+				C08B2BC72CD6D6A0006FF1D7 /* OfferingFeature+Schema.swift */,
+				C08B2BC82CD6D6A0006FF1D7 /* OfferingFeatureIcon.swift */,
+				C08B2BC92CD6D6A0006FF1D7 /* OfferingImage.swift */,
+				C08B2BCA2CD6D6A0006FF1D7 /* OfferingImage+Schema.swift */,
+				C08B2BCB2CD6D6A0006FF1D7 /* OfferingOverrides.swift */,
+				C08B2BCC2CD6D6A0006FF1D7 /* OfferingOverrides+Schema.swift */,
+				C08B2BCD2CD6D6A0006FF1D7 /* OfferingOverridesTrialFrequency.swift */,
+				C08B2BCE2CD6D6A0006FF1D7 /* OfferingProduct.swift */,
+				C08B2BCF2CD6D6A0006FF1D7 /* OfferingProduct+Schema.swift */,
+				C08B2BD02CD6D6A0006FF1D7 /* OfferingStack.swift */,
+				C08B2BD12CD6D6A0006FF1D7 /* OfferingStack+Schema.swift */,
+				C08B2BD22CD6D6A0006FF1D7 /* OfferingStackUpsell.swift */,
+				C08B2BD32CD6D6A0006FF1D7 /* OfferingStackUpsell+Schema.swift */,
+				C08B2BD42CD6D6A0006FF1D7 /* PaymentMethod.swift */,
+				C08B2BD52CD6D6A0006FF1D7 /* PaymentMethod+Schema.swift */,
+				C08B2BD62CD6D6A0006FF1D7 /* PlaybackMedia.swift */,
+				C08B2BD72CD6D6A0006FF1D7 /* PlaybackMedia+Schema.swift */,
+				C08B2BD82CD6D6A0006FF1D7 /* Product.swift */,
+				C08B2BD92CD6D6A0006FF1D7 /* Product+Schema.swift */,
+				C08B2BDA2CD6D6A0006FF1D7 /* ProductFrequency.swift */,
+				C08B2BDB2CD6D6A0006FF1D7 /* PurchaseResult.swift */,
+				C08B2BDC2CD6D6A0006FF1D7 /* PurchaseResult+Schema.swift */,
+				C08B2BDD2CD6D6A0006FF1D7 /* RecentlyPlayed.swift */,
+				C08B2BDE2CD6D6A0006FF1D7 /* RecentlyPlayed+Schema.swift */,
+				C08B2BDF2CD6D6A0006FF1D7 /* RecentlyPlayedChild.swift */,
+				C08B2BE02CD6D6A0006FF1D7 /* RecentlyPlayedChild+Schema.swift */,
+				C08B2BE12CD6D6A0006FF1D7 /* recommendedItem.swift */,
+				C08B2BE22CD6D6A0006FF1D7 /* recommendedItem+Schema.swift */,
+				C08B2BE32CD6D6A0006FF1D7 /* recommendedResult.swift */,
+				C08B2BE42CD6D6A0006FF1D7 /* recommendedResult+Schema.swift */,
+				C08B2BE52CD6D6A0006FF1D7 /* ReferralEarningsSummary.swift */,
+				C08B2BE62CD6D6A0006FF1D7 /* ReferralEarningsSummary+Schema.swift */,
+				C08B2BE72CD6D6A0006FF1D7 /* ReferralProfile.swift */,
+				C08B2BE82CD6D6A0006FF1D7 /* ReferralProfile+Schema.swift */,
+				C08B2BE92CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift */,
+				C08B2BEA2CD6D6A0006FF1D7 /* ReferralTransactionDetail+Schema.swift */,
+				C08B2BEB2CD6D6A0006FF1D7 /* RenewOfferResponse.swift */,
+				C08B2BEC2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift */,
+				C08B2BED2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift */,
+				C08B2BEE2CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent+Schema.swift */,
+				C08B2BEF2CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse.swift */,
+				C08B2BF02CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse+Schema.swift */,
+				C08B2BF12CD6D6A0006FF1D7 /* RevenueCatSubscriber.swift */,
+				C08B2BF22CD6D6A0006FF1D7 /* RevenueCatSubscriber+Schema.swift */,
+				C08B2BF32CD6D6A0006FF1D7 /* searchHitEntity.swift */,
+				C08B2BF42CD6D6A0006FF1D7 /* SearchHitEntity_source.swift */,
+				C08B2BF52CD6D6A0006FF1D7 /* SearchHitEntity_source+Schema.swift */,
+				C08B2BF62CD6D6A0006FF1D7 /* searchHitEntity+Schema.swift */,
+				C08B2BF72CD6D6A0006FF1D7 /* SearchMeetupsSortDirection.swift */,
+				C08B2BF82CD6D6A0006FF1D7 /* searchResults.swift */,
+				C08B2BF92CD6D6A0006FF1D7 /* searchResults+Schema.swift */,
+				C08B2BFA2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType.swift */,
+				C08B2BFB2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType+Schema.swift */,
+				C08B2BFC2CD6D6A0006FF1D7 /* SocialMediaLinks.swift */,
+				C08B2BFD2CD6D6A0006FF1D7 /* SocialMediaLinks+Schema.swift */,
+				C08B2BFE2CD6D6A0006FF1D7 /* SocialProof.swift */,
+				C08B2BFF2CD6D6A0006FF1D7 /* SocialProof+Schema.swift */,
+				C08B2C002CD6D6A0006FF1D7 /* StartMeetupResponse.swift */,
+				C08B2C012CD6D6A0006FF1D7 /* StartMeetupResponse+Schema.swift */,
+				C08B2C022CD6D6A0006FF1D7 /* StripeIntentResponse.swift */,
+				C08B2C032CD6D6A0006FF1D7 /* StripeIntentResponse+Schema.swift */,
+				C08B2C042CD6D6A0006FF1D7 /* StripeSubscription.swift */,
+				C08B2C052CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift */,
+				C08B2C062CD6D6A0006FF1D7 /* StripeSubscriptionLineItem.swift */,
+				C08B2C072CD6D6A0006FF1D7 /* StripeSubscriptionLineItem+Schema.swift */,
+				C08B2C082CD6D6A0006FF1D7 /* StripeSubscriptionLineItemInterval.swift */,
+				C08B2C092CD6D6A0006FF1D7 /* StripeSubscriptionStatus.swift */,
+				C08B2C0A2CD6D6A0006FF1D7 /* StripeTransaction.swift */,
+				C08B2C0B2CD6D6A0006FF1D7 /* StripeTransaction+Schema.swift */,
+				C08B2C0C2CD6D6A0006FF1D7 /* StripeTransactionLineItem.swift */,
+				C08B2C0D2CD6D6A0006FF1D7 /* StripeTransactionLineItem+Schema.swift */,
+				C08B2C0E2CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift */,
+				C08B2C0F2CD6D6A0006FF1D7 /* StripeTransactionsResponse+Schema.swift */,
+				C08B2C102CD6D6A0006FF1D7 /* StripeTransactionStatus.swift */,
+				C08B2C112CD6D6A0006FF1D7 /* Tag.swift */,
+				C08B2C122CD6D6A0006FF1D7 /* Tag+Schema.swift */,
+				C08B2C132CD6D6A0006FF1D7 /* ThumbPreview.swift */,
+				C08B2C142CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift */,
+				C08B2C152CD6D6A0006FF1D7 /* Track.swift */,
+				C08B2C162CD6D6A0006FF1D7 /* Track+Schema.swift */,
+				C08B2C172CD6D6A0006FF1D7 /* UserAttributes.swift */,
+				C08B2C182CD6D6A0006FF1D7 /* UserAttributes+Schema.swift */,
+				C08B2C192CD6D6A0006FF1D7 /* UserAttributesSurveyCustCategory.swift */,
+				C08B2C1A2CD6D6A0006FF1D7 /* UserProfile.swift */,
+				C08B2C1B2CD6D6A0006FF1D7 /* UserProfile+Schema.swift */,
+				C08B2C1C2CD6D6A0006FF1D7 /* UserProfileImage.swift */,
+				C08B2C1D2CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift */,
+				C08B2C1E2CD6D6A0006FF1D7 /* ViewSession.swift */,
+				C08B2C1F2CD6D6A0006FF1D7 /* ViewSession+Schema.swift */,
 			);
 			name = AmplifyModels;
 			sourceTree = "<group>";
@@ -3144,6 +3819,231 @@
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				7C2FA05E2C805587009DE413 /* EditSocialMediaLinkView.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
+				C08B2C202CD6D6A0006FF1D7 /* CommunityItem+Schema.swift in Sources */,
+				C08B2C212CD6D6A0006FF1D7 /* CancelSubscriptionResult+Schema.swift in Sources */,
+				C08B2C222CD6D6A0006FF1D7 /* ChallengeProgress.swift in Sources */,
+				C08B2C232CD6D6A0006FF1D7 /* CdnAssetUploadResponse+Schema.swift in Sources */,
+				C08B2C242CD6D6A0006FF1D7 /* MessagePinnedState.swift in Sources */,
+				C08B2C252CD6D6A0006FF1D7 /* StripeSubscriptionLineItem+Schema.swift in Sources */,
+				C08B2C262CD6D6A0006FF1D7 /* GrowthCoinTransactionSource.swift in Sources */,
+				C08B2C272CD6D6A0006FF1D7 /* searchHitEntity.swift in Sources */,
+				C08B2C282CD6D6A0006FF1D7 /* CommunityItemEntityInfo+Schema.swift in Sources */,
+				C08B2C292CD6D6A0006FF1D7 /* LeaderboardDashboardStreak.swift in Sources */,
+				C08B2C2A2CD6D6A0006FF1D7 /* ReferralProfile.swift in Sources */,
+				C08B2C2B2CD6D6A0006FF1D7 /* CommunityItem.swift in Sources */,
+				C08B2C2C2CD6D6A0006FF1D7 /* CreateMeetupResponse+Schema.swift in Sources */,
+				C08B2C2D2CD6D6A0006FF1D7 /* DashboardProgress.swift in Sources */,
+				C08B2C2E2CD6D6A0006FF1D7 /* ChallengeDayProgress.swift in Sources */,
+				C08B2C2F2CD6D6A0006FF1D7 /* ItemCompletion+Schema.swift in Sources */,
+				C08B2C302CD6D6A0006FF1D7 /* DashboardCardItem.swift in Sources */,
+				C08B2C312CD6D6A0006FF1D7 /* EndMeetupResponse+Schema.swift in Sources */,
+				C08B2C322CD6D6A0006FF1D7 /* EntityLike+Schema.swift in Sources */,
+				C08B2C332CD6D6A0006FF1D7 /* DashboardProgressItem.swift in Sources */,
+				C08B2C342CD6D6A0006FF1D7 /* MonthlyLifescore+Schema.swift in Sources */,
+				C08B2C352CD6D6A0006FF1D7 /* OfferingStackUpsell+Schema.swift in Sources */,
+				C08B2C362CD6D6A0006FF1D7 /* UserAttributes+Schema.swift in Sources */,
+				C08B2C372CD6D6A0006FF1D7 /* Tag.swift in Sources */,
+				C08B2C382CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift in Sources */,
+				C08B2C392CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift in Sources */,
+				C08B2C3A2CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift in Sources */,
+				C08B2C3B2CD6D6A0006FF1D7 /* StripeIntentResponse.swift in Sources */,
+				C08B2C3C2CD6D6A0006FF1D7 /* CreateMeetupResponse.swift in Sources */,
+				C08B2C3D2CD6D6A0006FF1D7 /* EndMeetupResponse.swift in Sources */,
+				C08B2C3E2CD6D6A0006FF1D7 /* ReferralProfile+Schema.swift in Sources */,
+				C08B2C3F2CD6D6A0006FF1D7 /* ViewSession.swift in Sources */,
+				C08B2C402CD6D6A0006FF1D7 /* DashboardProgress+Schema.swift in Sources */,
+				C08B2C412CD6D6A0006FF1D7 /* HasNewFeedItemsFeedType.swift in Sources */,
+				C08B2C422CD6D6A0006FF1D7 /* ChecklistItem+Schema.swift in Sources */,
+				C08B2C432CD6D6A0006FF1D7 /* EntityRelations+Schema.swift in Sources */,
+				C08B2C442CD6D6A0006FF1D7 /* OfferingOverridesTrialFrequency.swift in Sources */,
+				C08B2C452CD6D6A0006FF1D7 /* Tag+Schema.swift in Sources */,
+				C08B2C462CD6D6A0006FF1D7 /* DayOfWeek.swift in Sources */,
+				C08B2C472CD6D6A0006FF1D7 /* ActiveViewSession.swift in Sources */,
+				C08B2C482CD6D6A0006FF1D7 /* Checklist+Schema.swift in Sources */,
+				C08B2C492CD6D6A0006FF1D7 /* CommunityItemParentType.swift in Sources */,
+				C08B2C4A2CD6D6A0006FF1D7 /* DashboardCard+Schema.swift in Sources */,
+				C08B2C4B2CD6D6A0006FF1D7 /* ChallengeTaskProgress.swift in Sources */,
+				C08B2C4C2CD6D6A0006FF1D7 /* searchResults.swift in Sources */,
+				C08B2C4D2CD6D6A0006FF1D7 /* StripeTransactionStatus.swift in Sources */,
+				C08B2C4E2CD6D6A0006FF1D7 /* NoteParentType.swift in Sources */,
+				C08B2C4F2CD6D6A0006FF1D7 /* Entity+Schema.swift in Sources */,
+				C08B2C502CD6D6A0006FF1D7 /* OfferingFeature+Schema.swift in Sources */,
+				C08B2C512CD6D6A0006FF1D7 /* JoinMeetupResponse+Schema.swift in Sources */,
+				C08B2C522CD6D6A0006FF1D7 /* searchResults+Schema.swift in Sources */,
+				C08B2C532CD6D6A0006FF1D7 /* RenewOfferResponse.swift in Sources */,
+				C08B2C542CD6D6A0006FF1D7 /* CommunityFeedResponse+Schema.swift in Sources */,
+				C08B2C552CD6D6A0006FF1D7 /* StripeSubscriptionLineItemInterval.swift in Sources */,
+				C08B2C562CD6D6A0006FF1D7 /* Message+Schema.swift in Sources */,
+				C08B2C572CD6D6A0006FF1D7 /* ChatRoom.swift in Sources */,
+				C08B2C582CD6D6A0006FF1D7 /* StartMeetupResponse.swift in Sources */,
+				C08B2C592CD6D6A0006FF1D7 /* JoinMeetupResponse.swift in Sources */,
+				C08B2C5A2CD6D6A0006FF1D7 /* DailyLifescore.swift in Sources */,
+				C08B2C5B2CD6D6A0006FF1D7 /* StripeTransaction+Schema.swift in Sources */,
+				C08B2C5C2CD6D6A0006FF1D7 /* HasNewFeedItemsResponse+Schema.swift in Sources */,
+				C08B2C5D2CD6D6A0006FF1D7 /* EntityVisibility.swift in Sources */,
+				C08B2C5E2CD6D6A0006FF1D7 /* GrowthCoinTransaction.swift in Sources */,
+				C08B2C5F2CD6D6A0006FF1D7 /* RecentlyPlayedChild+Schema.swift in Sources */,
+				C08B2C602CD6D6A0006FF1D7 /* OfferingOverrides+Schema.swift in Sources */,
+				C08B2C612CD6D6A0006FF1D7 /* CommunityItemProfileImage+Schema.swift in Sources */,
+				C08B2C622CD6D6A0006FF1D7 /* CommunityItemEntityInfo.swift in Sources */,
+				C08B2C632CD6D6A0006FF1D7 /* Note+Schema.swift in Sources */,
+				C08B2C642CD6D6A0006FF1D7 /* ChallengeTaskProgress+Schema.swift in Sources */,
+				C08B2C652CD6D6A0006FF1D7 /* EntityRelations.swift in Sources */,
+				C08B2C662CD6D6A0006FF1D7 /* Campaign.swift in Sources */,
+				C08B2C672CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift in Sources */,
+				C08B2C682CD6D6A0006FF1D7 /* Comment+Schema.swift in Sources */,
+				C08B2C692CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift in Sources */,
+				C08B2C6A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift in Sources */,
+				C08B2C6B2CD6D6A0006FF1D7 /* ChatRoom+Schema.swift in Sources */,
+				C08B2C6C2CD6D6A0006FF1D7 /* EntityImage+Schema.swift in Sources */,
+				C08B2C6D2CD6D6A0006FF1D7 /* GrowthCoinTransaction+Schema.swift in Sources */,
+				C08B2C6E2CD6D6A0006FF1D7 /* SocialProof+Schema.swift in Sources */,
+				C08B2C6F2CD6D6A0006FF1D7 /* CancelSubscriptionResult.swift in Sources */,
+				C08B2C702CD6D6A0006FF1D7 /* SocialProof.swift in Sources */,
+				C08B2C712CD6D6A0006FF1D7 /* EntityImageType.swift in Sources */,
+				C08B2C722CD6D6A0006FF1D7 /* RevenueCatSubscriber.swift in Sources */,
+				C08B2C732CD6D6A0006FF1D7 /* DashboardProgressItem+Schema.swift in Sources */,
+				C08B2C742CD6D6A0006FF1D7 /* JournalType.swift in Sources */,
+				C08B2C752CD6D6A0006FF1D7 /* DashboardCardImage.swift in Sources */,
+				C08B2C762CD6D6A0006FF1D7 /* ChecklistItem.swift in Sources */,
+				C08B2C772CD6D6A0006FF1D7 /* GetRecommendationsRecommenderType.swift in Sources */,
+				C08B2C782CD6D6A0006FF1D7 /* PurchaseResult.swift in Sources */,
+				C08B2C792CD6D6A0006FF1D7 /* OfferingStackUpsell.swift in Sources */,
+				C08B2C7A2CD6D6A0006FF1D7 /* PlaybackMedia.swift in Sources */,
+				C08B2C7B2CD6D6A0006FF1D7 /* Message.swift in Sources */,
+				C08B2C7C2CD6D6A0006FF1D7 /* RecentlyPlayed+Schema.swift in Sources */,
+				C08B2C7D2CD6D6A0006FF1D7 /* CreateMeetupVisibility.swift in Sources */,
+				C08B2C7E2CD6D6A0006FF1D7 /* SearchHitEntity_source+Schema.swift in Sources */,
+				C08B2C7F2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType+Schema.swift in Sources */,
+				C08B2C802CD6D6A0006FF1D7 /* Campaign+Schema.swift in Sources */,
+				C08B2C812CD6D6A0006FF1D7 /* JournalImage.swift in Sources */,
+				C08B2C822CD6D6A0006FF1D7 /* UserProfileImage.swift in Sources */,
+				C08B2C832CD6D6A0006FF1D7 /* OfferingImage.swift in Sources */,
+				C08B2C842CD6D6A0006FF1D7 /* NotePinnedState.swift in Sources */,
+				C08B2C852CD6D6A0006FF1D7 /* EntityViews+Schema.swift in Sources */,
+				C08B2C862CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift in Sources */,
+				C08B2C872CD6D6A0006FF1D7 /* UserAttributes.swift in Sources */,
+				C08B2C882CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift in Sources */,
+				C08B2C892CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift in Sources */,
+				C08B2C8A2CD6D6A0006FF1D7 /* Offering.swift in Sources */,
+				C08B2C8B2CD6D6A0006FF1D7 /* Leaderboard.swift in Sources */,
+				C08B2C8C2CD6D6A0006FF1D7 /* PlaybackMedia+Schema.swift in Sources */,
+				C08B2C8D2CD6D6A0006FF1D7 /* ReferralEarningsSummary.swift in Sources */,
+				C08B2C8E2CD6D6A0006FF1D7 /* CommentParentType.swift in Sources */,
+				C08B2C8F2CD6D6A0006FF1D7 /* SocialMediaLinks.swift in Sources */,
+				C08B2C902CD6D6A0006FF1D7 /* Journal.swift in Sources */,
+				C08B2C912CD6D6A0006FF1D7 /* CommentLike.swift in Sources */,
+				C08B2C922CD6D6A0006FF1D7 /* UserProfile+Schema.swift in Sources */,
+				C08B2C932CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse.swift in Sources */,
+				C08B2C942CD6D6A0006FF1D7 /* AssetType.swift in Sources */,
+				C08B2C952CD6D6A0006FF1D7 /* Product.swift in Sources */,
+				C08B2C962CD6D6A0006FF1D7 /* HasNewFeedItemsResponse.swift in Sources */,
+				C08B2C972CD6D6A0006FF1D7 /* PurchaseResult+Schema.swift in Sources */,
+				C08B2C982CD6D6A0006FF1D7 /* ChallengeProgress+Schema.swift in Sources */,
+				C08B2C992CD6D6A0006FF1D7 /* RecentlyPlayed.swift in Sources */,
+				C08B2C9A2CD6D6A0006FF1D7 /* GetDelphiJWTReturnType+Schema.swift in Sources */,
+				C08B2C9B2CD6D6A0006FF1D7 /* DashboardCardItemType.swift in Sources */,
+				C08B2C9C2CD6D6A0006FF1D7 /* recommendedItem.swift in Sources */,
+				C08B2C9D2CD6D6A0006FF1D7 /* MessageType.swift in Sources */,
+				C08B2C9E2CD6D6A0006FF1D7 /* StripeSubscription.swift in Sources */,
+				C08B2C9F2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift in Sources */,
+				C08B2CA02CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift in Sources */,
+				C08B2CA12CD6D6A0006FF1D7 /* AmplifyModels.swift in Sources */,
+				C08B2CA22CD6D6A0006FF1D7 /* GrowthCoinTransactionSourceEvent.swift in Sources */,
+				C08B2CA32CD6D6A0006FF1D7 /* OfferingFeatureIcon.swift in Sources */,
+				C08B2CA42CD6D6A0006FF1D7 /* recommendedResult.swift in Sources */,
+				C08B2CA52CD6D6A0006FF1D7 /* DailyLifescore+Schema.swift in Sources */,
+				C08B2CA62CD6D6A0006FF1D7 /* RevenueCatEntitlementResponse+Schema.swift in Sources */,
+				C08B2CA72CD6D6A0006FF1D7 /* StripeSubscriptionStatus.swift in Sources */,
+				C08B2CA82CD6D6A0006FF1D7 /* ItemFrequency.swift in Sources */,
+				C08B2CA92CD6D6A0006FF1D7 /* EntityLike.swift in Sources */,
+				C08B2CAA2CD6D6A0006FF1D7 /* Offering+Schema.swift in Sources */,
+				C08B2CAB2CD6D6A0006FF1D7 /* ThumbPreview.swift in Sources */,
+				C08B2CAC2CD6D6A0006FF1D7 /* EntityViews.swift in Sources */,
+				C08B2CAD2CD6D6A0006FF1D7 /* DashboardCard.swift in Sources */,
+				C08B2CAE2CD6D6A0006FF1D7 /* Track.swift in Sources */,
+				C08B2CAF2CD6D6A0006FF1D7 /* OfferingFeature.swift in Sources */,
+				C08B2CB02CD6D6A0006FF1D7 /* OfferingStack+Schema.swift in Sources */,
+				C08B2CB12CD6D6A0006FF1D7 /* ReferralTransactionDetail+Schema.swift in Sources */,
+				C08B2CB22CD6D6A0006FF1D7 /* StripeSubscriptionLineItem.swift in Sources */,
+				C08B2CB32CD6D6A0006FF1D7 /* Asset.swift in Sources */,
+				C08B2CB42CD6D6A0006FF1D7 /* EntityTag+Schema.swift in Sources */,
+				C08B2CB52CD6D6A0006FF1D7 /* ReferralEarningsSummary+Schema.swift in Sources */,
+				C08B2CB62CD6D6A0006FF1D7 /* EntityImage.swift in Sources */,
+				C08B2CB72CD6D6A0006FF1D7 /* EntityShareContent+Schema.swift in Sources */,
+				C08B2CB82CD6D6A0006FF1D7 /* CdnImage+Schema.swift in Sources */,
+				C08B2CB92CD6D6A0006FF1D7 /* Meetup+Schema.swift in Sources */,
+				C08B2CBA2CD6D6A0006FF1D7 /* OfferingStack.swift in Sources */,
+				C08B2CBB2CD6D6A0006FF1D7 /* EventRSVPParentType.swift in Sources */,
+				C08B2CBC2CD6D6A0006FF1D7 /* CommunityFeedResponse.swift in Sources */,
+				C08B2CBD2CD6D6A0006FF1D7 /* CdnAssetUploadResponse.swift in Sources */,
+				C08B2CBE2CD6D6A0006FF1D7 /* CommentVisibility.swift in Sources */,
+				C08B2CBF2CD6D6A0006FF1D7 /* Track+Schema.swift in Sources */,
+				C08B2CC02CD6D6A0006FF1D7 /* CdnAssetUploadResponseUploadUrlRequestMethod.swift in Sources */,
+				C08B2CC12CD6D6A0006FF1D7 /* StartMeetupResponse+Schema.swift in Sources */,
+				C08B2CC22CD6D6A0006FF1D7 /* GetDelphiJWTReturnType.swift in Sources */,
+				C08B2CC32CD6D6A0006FF1D7 /* CommentLike+Schema.swift in Sources */,
+				C08B2CC42CD6D6A0006FF1D7 /* searchHitEntity+Schema.swift in Sources */,
+				C08B2CC52CD6D6A0006FF1D7 /* ViewSession+Schema.swift in Sources */,
+				C08B2CC62CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent+Schema.swift in Sources */,
+				C08B2CC72CD6D6A0006FF1D7 /* OfferingOverrides.swift in Sources */,
+				C08B2CC82CD6D6A0006FF1D7 /* OfferingProduct.swift in Sources */,
+				C08B2CC92CD6D6A0006FF1D7 /* EventRSVP.swift in Sources */,
+				C08B2CCA2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift in Sources */,
+				C08B2CCB2CD6D6A0006FF1D7 /* Note.swift in Sources */,
+				C08B2CCC2CD6D6A0006FF1D7 /* SearchHitEntity_source.swift in Sources */,
+				C08B2CCD2CD6D6A0006FF1D7 /* EntityLiveState.swift in Sources */,
+				C08B2CCE2CD6D6A0006FF1D7 /* Comment.swift in Sources */,
+				C08B2CCF2CD6D6A0006FF1D7 /* EntityType.swift in Sources */,
+				C08B2CD02CD6D6A0006FF1D7 /* MeetupThumbnail+Schema.swift in Sources */,
+				C08B2CD12CD6D6A0006FF1D7 /* ProductFrequency.swift in Sources */,
+				C08B2CD22CD6D6A0006FF1D7 /* StripeTransactionsResponse+Schema.swift in Sources */,
+				C08B2CD32CD6D6A0006FF1D7 /* StripeTransaction.swift in Sources */,
+				C08B2CD42CD6D6A0006FF1D7 /* LeaderboardDashboardStreak+Schema.swift in Sources */,
+				C08B2CD52CD6D6A0006FF1D7 /* DashboardCardItemAssessmentType.swift in Sources */,
+				C08B2CD62CD6D6A0006FF1D7 /* recommendedItem+Schema.swift in Sources */,
+				C08B2CD72CD6D6A0006FF1D7 /* recommendedResult+Schema.swift in Sources */,
+				C08B2CD82CD6D6A0006FF1D7 /* RevenueCatSubscriber+Schema.swift in Sources */,
+				C08B2CD92CD6D6A0006FF1D7 /* StripeTransactionLineItem.swift in Sources */,
+				C08B2CDA2CD6D6A0006FF1D7 /* JournalImage+Schema.swift in Sources */,
+				C08B2CDB2CD6D6A0006FF1D7 /* EntityShareContent.swift in Sources */,
+				C08B2CDC2CD6D6A0006FF1D7 /* CommunityItemProfileImage.swift in Sources */,
+				C08B2CDD2CD6D6A0006FF1D7 /* Journal+Schema.swift in Sources */,
+				C08B2CDE2CD6D6A0006FF1D7 /* Entity.swift in Sources */,
+				C08B2CDF2CD6D6A0006FF1D7 /* MeetupLiveState.swift in Sources */,
+				C08B2CE02CD6D6A0006FF1D7 /* Address.swift in Sources */,
+				C08B2CE12CD6D6A0006FF1D7 /* MonthlyLifescore.swift in Sources */,
+				C08B2CE22CD6D6A0006FF1D7 /* ActiveViewSession+Schema.swift in Sources */,
+				C08B2CE32CD6D6A0006FF1D7 /* StripeIntentResponse+Schema.swift in Sources */,
+				C08B2CE42CD6D6A0006FF1D7 /* EntityTag.swift in Sources */,
+				C08B2CE52CD6D6A0006FF1D7 /* DashboardCardImage+Schema.swift in Sources */,
+				C08B2CE62CD6D6A0006FF1D7 /* RecentlyPlayedChild.swift in Sources */,
+				C08B2CE72CD6D6A0006FF1D7 /* MeetupThumbnail.swift in Sources */,
+				C08B2CE82CD6D6A0006FF1D7 /* PaymentMethod.swift in Sources */,
+				C08B2CE92CD6D6A0006FF1D7 /* Address+Schema.swift in Sources */,
+				C08B2CEA2CD6D6A0006FF1D7 /* GetCommunityFeedFeedType.swift in Sources */,
+				C08B2CEB2CD6D6A0006FF1D7 /* Meetup.swift in Sources */,
+				C08B2CEC2CD6D6A0006FF1D7 /* ChallengeDayProgress+Schema.swift in Sources */,
+				C08B2CED2CD6D6A0006FF1D7 /* Asset+Schema.swift in Sources */,
+				C08B2CEE2CD6D6A0006FF1D7 /* OfferingProduct+Schema.swift in Sources */,
+				C08B2CEF2CD6D6A0006FF1D7 /* SearchMeetupsSortDirection.swift in Sources */,
+				C08B2CF02CD6D6A0006FF1D7 /* ItemCompletion.swift in Sources */,
+				C08B2CF12CD6D6A0006FF1D7 /* Checklist.swift in Sources */,
+				C08B2CF22CD6D6A0006FF1D7 /* CommentPinnedState.swift in Sources */,
+				C08B2CF32CD6D6A0006FF1D7 /* PaymentMethod+Schema.swift in Sources */,
+				C08B2CF42CD6D6A0006FF1D7 /* StripeTransactionLineItem+Schema.swift in Sources */,
+				C08B2CF52CD6D6A0006FF1D7 /* SocialMediaLinks+Schema.swift in Sources */,
+				C08B2CF62CD6D6A0006FF1D7 /* DashboardStreak.swift in Sources */,
+				C08B2CF72CD6D6A0006FF1D7 /* DashboardStreak+Schema.swift in Sources */,
+				C08B2CF82CD6D6A0006FF1D7 /* Product+Schema.swift in Sources */,
+				C08B2CF92CD6D6A0006FF1D7 /* OfferingImage+Schema.swift in Sources */,
+				C08B2CFA2CD6D6A0006FF1D7 /* DashboardCardItemStreakType.swift in Sources */,
+				C08B2CFB2CD6D6A0006FF1D7 /* CdnImage.swift in Sources */,
+				C08B2CFC2CD6D6A0006FF1D7 /* SendViewHeartbeatReturnType.swift in Sources */,
+				C08B2CFD2CD6D6A0006FF1D7 /* Leaderboard+Schema.swift in Sources */,
+				C08B2CFE2CD6D6A0006FF1D7 /* UserAttributesSurveyCustCategory.swift in Sources */,
+				C08B2CFF2CD6D6A0006FF1D7 /* UserProfile.swift in Sources */,
+				C08B2D002CD6D6A0006FF1D7 /* CommentType.swift in Sources */,
 				4C1109432C7D68D3007C9D75 /* WeekView.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,

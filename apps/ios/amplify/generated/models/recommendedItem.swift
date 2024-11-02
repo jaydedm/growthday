@@ -6,7 +6,7 @@ public struct RecommendedItem: Embeddable {
   var createdAt: Temporal.DateTime?
   var images: [EntityImage?]?
   var id: String?
-  var visibility: String?
+  var visibility: EntityVisibility?
   var entityType: String?
   var rootEntityId: String?
   var description: String?

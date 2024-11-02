@@ -34,6 +34,8 @@ extension Message {
     
     model.attributes(
       .index(fields: ["roomId", "createdAt"], name: "messagesByRoomIdAndCreatedAt"),
+      .index(fields: ["roomId", "mediaPosition"], name: "messagesByRoomIdAndMediaPosition"),
+      .index(fields: ["roomId", "pinnedState"], name: "messagesByRoomIdAndPinnedState"),
       .primaryKey(fields: [message.id])
     )
     

@@ -5,15 +5,17 @@ import Foundation
 extension Offering {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
+    case id
     case title
-    case slugId
-    case isDefault
     case image
     case description
     case cta
     case products
     case features
     case overrides
+    case offeringStackOfferings
+    case offeringStackOrderBumps
+    case offeringStackUpsellOfferings
     case createdAt
     case updatedAt
   }
@@ -35,20 +37,21 @@ extension Offering {
     model.syncPluralName = "Offerings"
     
     model.attributes(
-      .index(fields: ["slugId"], name: nil),
-      .primaryKey(fields: [offering.slugId])
+      .primaryKey(fields: [offering.id])
     )
     
     model.fields(
+      .field(offering.id, is: .required, ofType: .string),
       .field(offering.title, is: .optional, ofType: .string),
-      .field(offering.slugId, is: .required, ofType: .string),
-      .field(offering.isDefault, is: .optional, ofType: .bool),
-      .field(offering.image, is: .optional, ofType: .embedded(type: OfferingImage.self)),
+      .field(offering.image, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(offering.description, is: .optional, ofType: .string),
       .field(offering.cta, is: .optional, ofType: .string),
       .hasMany(offering.products, is: .optional, ofType: OfferingProduct.self, associatedFields: [OfferingProduct.keys.offering]),
       .field(offering.features, is: .optional, ofType: .embeddedCollection(of: OfferingFeature.self)),
       .field(offering.overrides, is: .optional, ofType: .embedded(type: OfferingOverrides.self)),
+      .hasMany(offering.offeringStackOfferings, is: .optional, ofType: OfferingStack.self, associatedFields: [OfferingStack.keys.offering]),
+      .hasMany(offering.offeringStackOrderBumps, is: .optional, ofType: OfferingStack.self, associatedFields: [OfferingStack.keys.orderBump]),
+      .hasMany(offering.offeringStackUpsellOfferings, is: .optional, ofType: OfferingStackUpsell.self, associatedFields: [OfferingStackUpsell.keys.offering]),
       .field(offering.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(offering.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
     )
@@ -59,24 +62,15 @@ extension Offering {
 }
 
 extension Offering: ModelIdentifiable {
-  public typealias IdentifierFormat = ModelIdentifierFormat.Custom
-  public typealias IdentifierProtocol = ModelIdentifier<Self, ModelIdentifierFormat.Custom>
-}
-
-extension Offering.IdentifierProtocol {
-  public static func identifier(slugId: String) -> Self {
-    .make(fields:[(name: "slugId", value: slugId)])
-  }
+  public typealias IdentifierFormat = ModelIdentifierFormat.Default
+  public typealias IdentifierProtocol = DefaultModelIdentifier<Self>
 }
 extension ModelPath where ModelType == Offering {
+  public var id: FieldPath<String>   {
+      string("id") 
+    }
   public var title: FieldPath<String>   {
       string("title") 
-    }
-  public var slugId: FieldPath<String>   {
-      string("slugId") 
-    }
-  public var isDefault: FieldPath<Bool>   {
-      bool("isDefault") 
     }
   public var description: FieldPath<String>   {
       string("description") 
@@ -86,6 +80,15 @@ extension ModelPath where ModelType == Offering {
     }
   public var products: ModelPath<OfferingProduct>   {
       OfferingProduct.Path(name: "products", isCollection: true, parent: self) 
+    }
+  public var offeringStackOfferings: ModelPath<OfferingStack>   {
+      OfferingStack.Path(name: "offeringStackOfferings", isCollection: true, parent: self) 
+    }
+  public var offeringStackOrderBumps: ModelPath<OfferingStack>   {
+      OfferingStack.Path(name: "offeringStackOrderBumps", isCollection: true, parent: self) 
+    }
+  public var offeringStackUpsellOfferings: ModelPath<OfferingStackUpsell>   {
+      OfferingStackUpsell.Path(name: "offeringStackUpsellOfferings", isCollection: true, parent: self) 
     }
   public var createdAt: FieldPath<Temporal.DateTime>   {
       datetime("createdAt") 
