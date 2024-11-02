@@ -105,6 +105,7 @@ struct Course: Searchable, Playable {
         return compactLessons
     }
 
+    @MainActor
     func action(context: SearchContext) async {
         if let player = context.player {
             player.mode = .portrait

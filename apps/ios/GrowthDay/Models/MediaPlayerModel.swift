@@ -17,6 +17,7 @@ class MediaPlayerModel {
     private var speed: Float = 1.0
     var errorMessage: String = ""
     
+    @MainActor
     func onAppear() {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
@@ -98,6 +99,7 @@ class MediaPlayerModel {
         }
     }
 
+    @MainActor
     func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .portrait, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
@@ -106,13 +108,14 @@ class MediaPlayerModel {
             self.mode = playerMode
             speed = 1.0
           if autoPlay {
-              await self.play()
+              self.play()
           } else {
-              await self.pause()
+              self.pause()
           }
         }
     }
 
+    @MainActor
     func reset() {
         AVPlayerInstance.removeAllItems()
         mode = .hidden
@@ -122,7 +125,7 @@ class MediaPlayerModel {
 
     /// Reads the Start Time from metadata. Defaults to 0.
     private func getAVPlayerItemStartTime(item: AVPlayerItem) async -> CMTime {
-        let playbackPercentageItems = item.externalMetadata.filter { $0.key as? String == "playbackPercentage" }
+        let playbackPercentageItems = await item.externalMetadata.filter { $0.key as? String == "playbackPercentage" }
         guard let playbackPercentageValue = try? await playbackPercentageItems.first?.load(.value) as? Double else { return CMTime(seconds: 0, preferredTimescale: 600) }
         let seekTime = item.duration.seconds * (playbackPercentageValue / 100.0)
         return CMTime(seconds: seekTime, preferredTimescale: 600)
@@ -148,20 +151,23 @@ class MediaPlayerModel {
     /// Update the `currentItem` when it changes in the player
     private func addCurrentItemObserver() {
         self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {item, change in
-            guard let newItem = change.newValue as? AVPlayerItem else { return }
-            self.currentItem = CurrentItem(playerItem: newItem)
-            self.createNowPlayingInfo()
-            Task {
-                await self.progress.create(newItem)
-                switch self.currentItem?.mediaType {
-                case .text:
-                    if let entityId = self.currentItem?.entityId{
-                        if !self.progress.isCourseLessonComplete(id: entityId){
-                            await self.progress.update(100.0)
+            DispatchQueue.main.async {
+                guard let newItem = change.newValue as? AVPlayerItem else { return }
+                self.currentItem = CurrentItem(playerItem: newItem)
+                self.createNowPlayingInfo()
+            
+                Task {
+                    await self.progress.create(newItem)
+                    switch self.currentItem?.mediaType {
+                    case .text:
+                        if let entityId = self.currentItem?.entityId{
+                            if !self.progress.isCourseLessonComplete(id: entityId){
+                                await self.progress.update(100.0)
+                            }
                         }
+                    default:
+                        return
                     }
-                default:
-                    return
                 }
             }
         }
@@ -171,23 +177,24 @@ class MediaPlayerModel {
     /// Used to update the current time in the `MediaPlayerView`
     /// Used to update progress every 15 seconds
     private func addPlaybackIntervalObserver() {
-
         let interval = CMTime(seconds: 1, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         intervalObservation = AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             // do not play media in-case of text media
-            if self.currentItem?.mediaType == .text {
-                self.pause()
-                return
-            }
-            guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
-            self.currentItem?.duration = duration.seconds
-            self.currentPosition = time.seconds
-            /// Update progress every 15 seconds
-            guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
-            guard let duration = self.currentItem?.duration else { return }
-
-            Task {
-                await self.progress.update((time.seconds / duration) * 100)
+            DispatchQueue.main.async {
+                Task {
+                    if self.currentItem?.mediaType == .text {
+                        self.pause()
+                        return
+                    }
+                    guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
+                    self.currentItem?.duration = duration.seconds
+                    self.currentPosition = time.seconds
+                    /// Update progress every 15 seconds
+                    guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
+                    guard let duration = self.currentItem?.duration else { return }
+                    
+                    await self.progress.update((time.seconds / duration) * 100)
+                }
             }
         }
     }

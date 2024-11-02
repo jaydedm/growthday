@@ -85,6 +85,7 @@ class CourseLesson: Searchable, Playable {
         return playerItem
     }
     
+    @MainActor
     func action(context: SearchContext) async {
         if let player = context.player, let id = rootEntityId {
             /// Trigger player animation to load state

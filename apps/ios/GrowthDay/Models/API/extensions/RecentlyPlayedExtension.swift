@@ -32,6 +32,7 @@ extension RecentlyPlayed: Searchable {
         }
     }
 
+    @MainActor
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
         player.mode = .portrait

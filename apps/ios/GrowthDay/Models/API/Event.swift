@@ -53,8 +53,7 @@ struct EventEntity: Searchable, Playable {
         return metadataItems
     }
 
-
-
+    @MainActor
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
 

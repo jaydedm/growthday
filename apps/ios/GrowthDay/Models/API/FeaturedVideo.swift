@@ -42,6 +42,7 @@ struct FeaturedVideo: Searchable, Playable {
         self.publishAt = entity.publishAt
     }
     
+    @MainActor
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
         

@@ -28,6 +28,7 @@ struct Replay: Searchable, Playable {
         self.playbackPercentage = playbackPercentage
     }
 
+    @MainActor
     func action(context: SearchContext) async {
         guard let player = context.player else { return }
         

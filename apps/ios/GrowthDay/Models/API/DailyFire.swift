@@ -57,6 +57,7 @@ struct DailyFire: Searchable, Playable {
         return metadata
     }
     
+    @MainActor
     func action(context: SearchContext) {
         guard let player = context.player else { return }
 
