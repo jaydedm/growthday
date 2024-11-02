@@ -4,12 +4,9 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
 import { getResourceName } from '../../utils/get-resource-name';
-import { SsmParameterResolver } from '../utils/parameter-store';
 
-/**
- * Event bus is created as a shared resource, defined in `apps/shared/`.
- */
-const SSM_KEY_EVENT_BUS = '/shared/event-bus/custom-main';
+const firstPromoterEventBusName = 'rudderstack-first-promoter';
+const firstPromoterDetailType = ['first-promoter-events'];
 
 export class LeaderboardEventResource extends constructs.Construct {
   private readonly id: string;
@@ -17,13 +14,11 @@ export class LeaderboardEventResource extends constructs.Construct {
 
   readonly eventBusRule: Rule;
   readonly interactionsQueue: sqs.Queue;
-  readonly ssmParamResolver: SsmParameterResolver;
 
   constructor(scope: constructs.Construct, id: string) {
     super(scope, id);
     this.id = id;
     this.stack = cdk.Stack.of(this);
-    this.ssmParamResolver = new SsmParameterResolver(this.stack);
 
     // Initialize SQS
     this.interactionsQueue = this.createSqsResources();
@@ -56,22 +51,19 @@ export class LeaderboardEventResource extends constructs.Construct {
   }
 
   createEventBusRule(): Rule {
-    const eventBusArn = cdk.Lazy.string({
-      produce: () => this.ssmParamResolver.valueFromLookup(SSM_KEY_EVENT_BUS)
-    });
-    const eventBus = EventBus.fromEventBusArn(
+    const firstPromoterEventBus = EventBus.fromEventBusName(
       this,
-      `${this.id}CustomMainEventBus`,
-      eventBusArn
+      `${this.id}FirstPromoterEventBus`,
+      firstPromoterEventBusName
     );
 
     // Create a rule to catch RudderStack events
-    return new Rule(this, this.createName('RudderStackEvents'), {
+    return new Rule(this, this.createName('FirstPromoterEvents'), {
       enabled: true,
-      eventBus,
+      eventBus: firstPromoterEventBus,
       eventPattern: {
         source: ['rudderstack'],
-        detailType: ['rudderstack-events'],
+        detailType: firstPromoterDetailType,
         detail: {
           event: ['webhook_source_event'],
           type: ['track']

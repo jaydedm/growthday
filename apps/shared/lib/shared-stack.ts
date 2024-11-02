@@ -28,6 +28,11 @@ export class SharedResourcesStack extends cdk.Stack {
         eventBusName: 'rudderstack-daily-ui',
         parameterName: '/shared/event-bus/rudderstack-daily-ui',
         busIdentifier: 'DailyUI'
+      }),
+      new SsmExportedEventBus(this, 'FirstPromoter', {
+        eventBusName: 'rudderstack-first-promoter',
+        parameterName: '/shared/event-bus/rudderstack-first-promoter',
+        busIdentifier: 'FirstPromoter'
       })
     ];
     const rudderStackIntegration = new RudderStackIntegration(
