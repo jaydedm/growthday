@@ -69,9 +69,9 @@ jobs:
         env:
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
-        run: npx ampx pipeline-deploy --branch main --app-id ${{input.amplify-app-id}}
+        run: npx ampx pipeline-deploy --branch main --app-id ${{inputs.amplify-app-id}}
 
-      - name: Deploy Frontend Resources
-        if: ${{inputs.webhook-url != ''}}
-        run: |
-          curl -XPOST -d '{}' -H 'Content-Type: application/json' '${{inputs.webhook-url}}'
+      # - name: Deploy Frontend Resources
+      #   if: ${{inputs.webhook-url != ''}}
+      #   run: |
+      #     curl -XPOST -d '{}' -H 'Content-Type: application/json' '${{inputs.webhook-url}}'
