@@ -7,7 +7,7 @@ import { getReferralProfileHandler } from '../../functions/queries/get-referral-
 export const referralSchema = {
   ReferralProfile: a.customType({
     referralCode: a.string().required(),
-    paypalEmail: a.email().required()
+    paypalEmail: a.email()
   }),
 
   ReferralTransactionDetail: a.customType({

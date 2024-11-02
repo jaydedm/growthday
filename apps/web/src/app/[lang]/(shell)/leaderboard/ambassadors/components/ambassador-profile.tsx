@@ -50,7 +50,8 @@ function validationSchemaResolver(i18n: I18n) {
 export function AmbassadorProfile() {
   const { i18n } = useLingui();
   const [, copyToClipboard] = useCopyToClipboard();
-  const owner = authStore.useTracked.userId() ?? '';
+  const user = authStore.useTracked.user();
+  const owner = user?.id ?? '';
   const graphqlClient = useGraphqlClient();
   const { data: referralProfile } = useQuery(
     getReferralProfileQuery(graphqlClient, owner)
@@ -92,7 +93,7 @@ export function AmbassadorProfile() {
   const handleSuccess = async (values: FormValues) => {
     if (!isPending) {
       try {
-        if (referralProfile) {
+        if (user?.['custom:first_promoter_id']) {
           await updateReferralProfile(values);
         } else {
           await joinReferralProgram(values.paypalEmail);
