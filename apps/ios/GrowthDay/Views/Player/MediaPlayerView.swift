@@ -509,7 +509,7 @@ class MediaPlayerViewState {
                 )
                 playerContainerOffset = CGSize(
                     width: 0,
-                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - (orientation.isLandscape ? 36 : 42)
+                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - (orientation.isLandscape ? 36 : 48)
                 )
                 playerViewDimensions = CGSize(
                     width: 128,
