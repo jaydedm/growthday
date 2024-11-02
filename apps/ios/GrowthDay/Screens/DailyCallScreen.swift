@@ -10,11 +10,11 @@ struct DailyCallScreen: View {
     var meetup: Meetup?
     var duration: Int
     var isHost: Bool
-
-
+    
+    
     private var dailyCallViewModel: DailyCallViewModel
     private var dailyParticipantViewModel: DailyParticipantViewModel
-
+    
     init(entity: Entity? = nil, meetup: Meetup? = nil, url: URL, token: String, duration: Int = 0, isHost: Bool = false,shareUrl: String? = nil, onleave: @escaping (_ endCall: Bool) -> Void) {
         let callManager = DailyCallManager.live
 
@@ -43,6 +43,12 @@ struct DailyCallScreen: View {
         .animation(.easeInOut, value: dailyCallViewModel.isInCall)
         .transition(.opacity)
         .environment(dailyCallViewModel)
-
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        
     }
 }
