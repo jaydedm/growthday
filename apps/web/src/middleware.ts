@@ -1,18 +1,23 @@
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
+import { matchPath } from '@/utils/match-path';
 import { i18nRouter } from 'next-i18n-router';
 import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
-const publicRoutes = ['/campaign'];
+const publicRoutes = ['/campaign', '/campaign/[slug]'];
 
 export default auth(async (request) => {
   const isUserLoggedIn = !!request.auth?.user;
 
-  const isPublicPage = publicRoutes.includes(request.nextUrl.pathname);
+  const isPublicPage = publicRoutes.some((route) =>
+    matchPath(request.nextUrl.pathname, route)
+  );
 
   if (!isPublicPage) {
-    const isAuthPage = authRoutes.includes(request.nextUrl.pathname);
+    const isAuthPage = authRoutes.some((route) =>
+      matchPath(request.nextUrl.pathname, route)
+    );
 
     // If user lands on auth page, and is logged in, redirect them to dashboard
     if (isUserLoggedIn && isAuthPage) {
