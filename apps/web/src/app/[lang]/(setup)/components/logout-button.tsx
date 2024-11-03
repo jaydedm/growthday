@@ -1,21 +1,31 @@
 'use client';
 
+import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
+import { useRouter } from 'next/navigation';
 
 export function LogoutButton() {
+  const isSignedIn = authStore.useTracked.isSignedIn();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    analytics.track('Click', {
+      element_id: 'logout-button',
+      type: 'BUTTON'
+    });
+    await authStore.set.signOut(true);
+    router.refresh();
+  };
+
+  if (!isSignedIn) return null;
+
   return (
     <Button
       id="logout-button"
       data-testid="logout-button"
-      onClick={() => {
-        analytics.track('Click', {
-          element_id: 'logout-button',
-          type: 'BUTTON'
-        });
-      }}
+      onClick={handleLogout}
       variant="outlined"
-      href="/sign-out"
     >
       <Trans id="setup.logoutCta">Logout</Trans>
     </Button>

@@ -6,11 +6,10 @@ import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
-import { signUp, SignUpInput } from 'aws-amplify/auth';
+import { signUp } from 'aws-amplify/auth';
 import jsCookie from 'js-cookie';
-import omit from 'lodash-es/omit';
 import { Session } from 'next-auth';
-import { signIn, SignInOptions, signOut } from 'next-auth/react';
+import { signIn, signOut, getSession } from 'next-auth/react';
 import { createStore } from 'zustand-x';
 
 /**
@@ -21,6 +20,19 @@ export type AuthStore = {
   session: Session | null;
   /** AWS Amplify credentials and identity ID. */
   credentials: CredentialsAndIdentityId | null;
+};
+
+export type SignInInput = {
+  username: string;
+  password: string;
+};
+
+export type SignUpInput = {
+  username: string;
+  password: string;
+  locale: string;
+  captcha: string;
+  isRecaptchaEnabled: boolean;
 };
 
 /**
@@ -102,7 +114,7 @@ export const authStore = createStore('auth')<AuthStore>({
      * @param skipRedirect - Skip redirection props.
      * @throws Will throw an error if login fails.
      */
-    async signIn(input: SignInOptions, skipRedirect?: boolean) {
+    async signIn(input: SignInInput, skipRedirect?: boolean) {
       const response = await signIn('credentials', {
         ...input,
         redirect: false
@@ -110,10 +122,12 @@ export const authStore = createStore('auth')<AuthStore>({
       if (response?.error) {
         throw new Error('login failed');
       }
+      const session = await getSession();
+      set.session(session);
       if (!skipRedirect) {
         window.location.pathname = jsCookie.get('redirect-url') || '/';
       }
-      return response;
+      return session;
     }
   }))
   .extendActions((set) => ({
@@ -128,7 +142,7 @@ export const authStore = createStore('auth')<AuthStore>({
      * 5. Resets the state of `journalStore` and `playerStore`.
      * 6. Redirects the user to the sign-in page.
      */
-    async signOut() {
+    async signOut(skipRedirect?: boolean) {
       try {
         await signOut({ redirect: false });
         analytics.track('Sign Out');
@@ -140,7 +154,9 @@ export const authStore = createStore('auth')<AuthStore>({
       set.reset();
       journalStore.set.reset();
       playerStore.set.reset();
-      window.location.pathname = '/sign-in';
+      if (!skipRedirect) {
+        window.location.pathname = '/sign-in';
+      }
     },
 
     /**
@@ -158,22 +174,48 @@ export const authStore = createStore('auth')<AuthStore>({
      * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
      *
      * @param input - The sign-up input data.
+     * @param skipRedirect - Skip redirection after signing up
      * @throws Will throw an error if signup fails.
      */
-    async signUp(input: SignUpInput) {
+    async signUp(input: SignUpInput, skipRedirect?: boolean) {
       let redirectUrl = jsCookie.get('redirect-url');
-      const signUpOutput = await signUp(input);
+
+      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+      const signUpOutput = await signUp({
+        username: input.username,
+        password: input.password,
+        options: {
+          autoSignIn: true,
+          userAttributes: {
+            email: input.username,
+            zoneinfo,
+            locale: input.locale
+          },
+          validationData: {
+            captcha: input.captcha
+          },
+          clientMetadata: {
+            ...(!input.isRecaptchaEnabled ? { bypassCaptcha: 'true' } : {})
+          }
+        }
+      });
 
       trackSignup(input.username);
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {
-          await set.signIn(omit(input, 'options'), true);
+          await set.signIn(
+            { username: input.username, password: input.password },
+            true
+          );
           redirectUrl = '/';
         } catch {
           redirectUrl = '/sign-in';
         }
-        window.location.pathname = redirectUrl;
+        if (!skipRedirect) {
+          window.location.pathname = redirectUrl;
+        }
       } else {
         throw new Error('signup failed');
       }

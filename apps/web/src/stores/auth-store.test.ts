@@ -1,6 +1,6 @@
 import type { RudderAnalytics } from '@rudderstack/analytics-js';
 import { authStore } from './auth-store';
-import { signIn, signOut } from 'next-auth/react';
+import { getSession, signIn, signOut } from 'next-auth/react';
 import jsCookie from 'js-cookie';
 import { signUp } from 'aws-amplify/auth';
 import { trackSignup } from '@/libs/firstpromoter';
@@ -15,7 +15,8 @@ global.window.analytics = analytics;
 
 jest.mock('next-auth/react', () => ({
   signIn: jest.fn(),
-  signOut: jest.fn()
+  signOut: jest.fn(),
+  getSession: jest.fn()
 }));
 
 jest.mock('js-cookie', () => ({
@@ -85,12 +86,31 @@ describe('authStore', () => {
 
       await authStore.set.signUp({
         username: 'testuser',
-        password: 'password123'
+        password: 'password123',
+        locale: 'en-US',
+        isRecaptchaEnabled: false,
+        captcha: ''
       });
+
+      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
       expect(signUp).toHaveBeenCalledWith({
         username: 'testuser',
-        password: 'password123'
+        password: 'password123',
+        options: {
+          autoSignIn: true,
+          clientMetadata: {
+            bypassCaptcha: 'true'
+          },
+          userAttributes: {
+            email: 'testuser',
+            locale: 'en-US',
+            zoneinfo
+          },
+          validationData: {
+            captcha: ''
+          }
+        }
       });
       expect(trackSignup).toHaveBeenCalledWith('testuser');
       expect(window.location.pathname).toBe('/');
@@ -151,7 +171,13 @@ describe('authStore', () => {
       });
 
       await expect(
-        authStore.set.signUp({ username: 'testuser', password: 'password123' })
+        authStore.set.signUp({
+          username: 'testuser',
+          password: 'password123',
+          locale: 'en-US',
+          isRecaptchaEnabled: false,
+          captcha: ''
+        })
       ).rejects.toThrow('signup failed');
     });
   });

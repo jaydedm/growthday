@@ -39,6 +39,18 @@
       "item": "Image du carrousel d'authentification {number}"
     }
   },
+  "campaign-form": {
+    "account-exists": "Le compte existe déjà. Entrez votre mot de passe pour continuer.",
+    "card-label": "Détails de la carte",
+    "email-label": "Adresse e-mail",
+    "email-placeholder": "Entrez votre adresse e-mail"
+  },
+  "campaign": {
+    "offering": {
+      "confirmOrder": "Confirmez votre commande",
+      "noThanks": "Non, merci"
+    }
+  },
   "cdnImageUpload": {
     "error": "Échec du chargement",
     "remove-error": "Impossible de supprimer l'image. Veuillez réessayer",
@@ -113,8 +125,7 @@
       "generic": "Oups! Quelque chose s'est mal passé.",
       "tryAgain": "Essayez à nouveau",
       "update": "Erreur pendant la mise à jour de la liste Veuillez réessayer plus tard!"
-    },
-    "restrict-login": "Connectez-vous pour créer votre liste de contrôle"
+    }
   },
   "checklistDeleteDialog": {
     "description": "Sélectionnez la manière dont vous souhaitez le supprimer",
@@ -168,6 +179,11 @@
       },
       "title": "Messages"
     },
+    "feed": {
+      "error": "Erreur lors du chargement du fil communautaire",
+      "title": "Nourrir",
+      "watch-video": "Regardez la vidéo"
+    },
     "meetups": {
       "card": {
         "duration": "{duration, plural, one {# minute} other {# minutes}}",
@@ -199,11 +215,6 @@
         "schedule": "Calendrier"
       },
       "title": "Meetups"
-    },
-    "feed": {
-      "error": "Erreur lors du chargement du fil communautaire",
-      "title": "Nourrir",
-      "watch-video": "Regardez la vidéo"
     }
   },
   "country-select-element": {
@@ -680,7 +691,8 @@
           "create": "Erreur lors de l'envoi du RSVP. Veuillez réessayer plus tard!",
           "delete": "Erreur lors de l'annulation du RSVP. Veuillez réessayer plus tard!"
         }
-      }
+      },
+      "view-latest-message": "Afficher le dernier message"
     },
     "events": "Évènements",
     "eventsTitle": "Événement à venir",
@@ -1017,7 +1029,6 @@
       "agenda": {
         "title": "Ordre du jour"
       },
-      "cancel-rsvp-button": "Annuler RSVP",
       "canceled-header-banner": {
         "rsvp": {
           "title": "Ce meetup est annulé"
@@ -1105,6 +1116,9 @@
   "paymentMethod": {
     "addTitle": "Ajouter un mode de paiement",
     "cancelButton": "Annuler",
+    "cardEnding": "{cardType} se terminant par <0>{cardLastFour}</0>",
+    "cardExpires": "Expire <0>{cardExpiry}</0>",
+    "cardUpdate": "Mettre à jour",
     "namePlaceholder": "Nom",
     "phoneNumberPlaceholder": "Numéro de téléphone",
     "saveButton": "Enregistrer",
@@ -1250,19 +1264,8 @@
   "replays": {
     "emptyStateTitle": "Aucune rediffusion n'a été trouvée"
   },
-  "restrict": {
-    "login": "Se connecter",
-    "loginToListen": "Connectez-vous pour écouter",
-    "loginToWatch": "Connectez-vous pour regarder"
-  },
   "rsvp-dialog": {
     "title": "Vous participez à <0>{0}</0>!"
-  },
-  "rsvp": {
-    "errors": {
-      "create": "Erreur lors de l'envoi du RSVP. Veuillez réessayer plus tard!",
-      "delete": "Erreur lors de l'annulation du RSVP. Veuillez réessayer plus tard!"
-    }
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets pour les enseignants",
@@ -1275,9 +1278,6 @@
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
       "cardAdd": "Ajouter une nouvelle carte",
-      "cardEnding": "{cardType} se terminant par <0>{cardLastFour}</0>",
-      "cardExpires": "Expire <0>{cardExpiry}</0>",
-      "cardUpdate": "Mettre à jour",
       "creditCardInfoTitle": "Informations sur les cartes de crédit",
       "description": "Pour les questions relatives au support client, envoyez-nous un e-mail à tout moment à l'adresse <0>support@growthday.com</0>",
       "purchaseHistory": {
@@ -1373,13 +1373,8 @@
   "sign-in": {
     "copyright": "© Journée de la croissance 2024. Tous droits réservés.",
     "email-placeholder": "Adresse e-mail",
-    "facebook-logo": "Logo de Facebook",
-    "facebook-sign-in-button": "Continuez avec Facebook",
     "forgot-password-link": "Vous avez oublié votre mot de passe?",
-    "google-logo": "Logo de Google",
-    "google-sign-in-button": "Continuez avec Google",
     "h1": "Connectez-vous à votre compte",
-    "or": "Ou",
     "password-placeholder": "Mot de passe",
     "sign-in-button": "Connectez-vous",
     "trial-cta": "Vous êtes nouveau à GrowthDay? <0>Commencez votre essai gratuit</0>"
@@ -1392,9 +1387,9 @@
     },
     "email-placeholder": "Adresse e-mail",
     "facebook-logo": "Logo de Facebook",
-    "facebook-sign-up-button": "Continuez avec Facebook",
+    "facebook-sign-up-button": "Continuez avec",
     "google-logo": "Logo de Google",
-    "google-sign-up-button": "Continuez avec Google",
+    "google-sign-up-button": "Continuez avec",
     "h1": "Quel est ton e-mail",
     "login-cta": "Vous avez déjà un compte? <0>Connectez-vous</0>",
     "or": "Ou",
@@ -1512,6 +1507,5 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "wBeBxp": ""
+  }
 }

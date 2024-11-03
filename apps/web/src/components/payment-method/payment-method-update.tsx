@@ -2,6 +2,8 @@ import { useCreatePaymentMethod } from '@/api/payments/create';
 import { PaymentMethod } from '@/api/payments/types';
 import { useUpdatePaymentMethod } from '@/api/payments/update';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { StripeProvider } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
 import { UserInfoAddress } from '@/types';
@@ -24,6 +26,7 @@ import { MuiCardElement } from './mui-card-element';
 
 export type PaymentMethodRef = {
   submit(): Promise<PaymentMethod | undefined | null>;
+  validate(skipUserCheck?: boolean): boolean;
 };
 
 export type CardFormValues = {
@@ -33,6 +36,7 @@ export type CardFormValues = {
 
 export type PaymentMethodUpdateProps = {
   existingPaymentMethod?: PaymentMethod | null;
+  showOnlyCard?: boolean;
   paymentMethodRef: Ref<PaymentMethodRef>;
 };
 
@@ -46,14 +50,16 @@ export function paymentMethodValidationSchema(i18n: I18n) {
   }) as yup.ObjectSchema<CardFormValues>;
 }
 
-export function PaymentMethodForm({
+function PaymentMethodForm({
   paymentMethodRef,
+  showOnlyCard,
   existingPaymentMethod
 }: PaymentMethodUpdateProps) {
   const { i18n } = useLingui();
   const { mutateAsync: createPaymentMethod } = useCreatePaymentMethod();
   const { mutateAsync: updatePaymentMethod } = useUpdatePaymentMethod();
   const user = authStore.useTracked.user();
+  const userRef = useUpdatedValue(user);
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<
@@ -68,32 +74,41 @@ export function PaymentMethodForm({
     [user]
   );
 
+  const handleValidate = useCallback(
+    (skipUserCheck?: boolean) => {
+      if ((!skipUserCheck && !userRef.current) || !stripe || !elements) {
+        return false;
+      }
+
+      const card = elements.getElement(CardElement);
+
+      if (!card || error || !cardComplete) {
+        card?.focus();
+        return false;
+      }
+
+      return true;
+    },
+    [cardComplete, elements, error, stripe, userRef]
+  );
+
   const handleSubmit = useCallback(async () => {
-    if (!user || !stripe || !elements) {
+    if (!handleValidate()) {
       return;
     }
 
-    const card = elements.getElement(CardElement);
+    const card = elements?.getElement(CardElement);
 
-    if (!card) {
-      return;
-    }
-
-    if (error || !cardComplete) {
-      card.focus();
-      return;
-    }
-
-    if (!isLoading) {
+    if (card && stripe && !isLoading) {
       setIsLoading(true);
 
       const payload = await stripe.createPaymentMethod({
         type: 'card',
         card,
         billing_details: {
-          email: user.email,
-          name: formContext.getValues('name'),
-          phone: formContext.getValues('phoneNumber')
+          email: userRef.current?.email ?? '',
+          name: formContext.getValues('name') ?? '',
+          phone: formContext.getValues('phoneNumber') ?? ''
         }
       });
 
@@ -117,11 +132,10 @@ export function PaymentMethodForm({
       }
     }
   }, [
-    user,
+    handleValidate,
+    userRef,
     stripe,
     elements,
-    error,
-    cardComplete,
     isLoading,
     formContext,
     existingPaymentMethod,
@@ -129,19 +143,25 @@ export function PaymentMethodForm({
     updatePaymentMethod
   ]);
 
+  const stableHandleSubmit = useStableCallback(handleSubmit);
+  const stableValidate = useStableCallback(handleValidate);
+
   useImperativeHandle(paymentMethodRef, () => ({
-    submit: () => handleSubmit()
+    submit: stableHandleSubmit,
+    validate: stableValidate
   }));
 
   return (
     <Stack direction="column" spacing={2}>
-      <TextFieldElement
-        placeholder={i18n.t({
-          id: 'paymentMethod.namePlaceholder',
-          message: 'Name'
-        })}
-        name="name"
-      />
+      {!showOnlyCard && (
+        <TextFieldElement
+          placeholder={i18n.t({
+            id: 'paymentMethod.namePlaceholder',
+            message: 'Name'
+          })}
+          name="name"
+        />
+      )}
       <MuiCardElement
         options={{ value: { postalCode: address?.zipcode ?? '' } }}
         error={error}
@@ -150,13 +170,15 @@ export function PaymentMethodForm({
           setCardComplete(event.complete);
         }}
       />
-      <PhoneNumberElement
-        placeholder={i18n.t({
-          id: 'paymentMethod.phoneNumberPlaceholder',
-          message: 'Phone Number'
-        })}
-        name="phoneNumber"
-      />
+      {!showOnlyCard && (
+        <PhoneNumberElement
+          placeholder={i18n.t({
+            id: 'paymentMethod.phoneNumberPlaceholder',
+            message: 'Phone Number'
+          })}
+          name="phoneNumber"
+        />
+      )}
     </Stack>
   );
 }

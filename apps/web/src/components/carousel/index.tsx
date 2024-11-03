@@ -45,6 +45,7 @@ export type CarouselProps = SwiperProps &
     slidesPerViewPerBreakpoint?: number;
     swiperRef?: MutableRefObject<SwiperRef>;
     isLoading?: boolean;
+    hideNavigation?: boolean;
     skeletonAspectRatio?: [number, number];
   };
 
@@ -77,6 +78,7 @@ export function Carousel({
   slidesPerViewPerBreakpoint,
   swiperRef,
   isLoading,
+  hideNavigation,
   skeletonAspectRatio,
   ...props
 }: CarouselProps) {
@@ -141,7 +143,7 @@ export function Carousel({
     if (swiper) {
       updateState(swiper);
     }
-  }, [updateState, props.allowSlideNext, , props.allowSlidePrev]);
+  }, [updateState, props.allowSlideNext, props.allowSlidePrev]);
 
   const swiperProps: SwiperProps = {
     dir: direction,
@@ -174,59 +176,61 @@ export function Carousel({
       {...ContainerProps}
       style={createCarouselStyles(swiperProps)}
     >
-      <Stack
-        direction="row"
-        spacing={1}
-        {...ButtonContainerProps}
-        sx={[
-          {
-            position: 'absolute',
-            zIndex: 2,
-            top: -48,
-            right: 0
-          },
-          ...(Array.isArray(ButtonContainerProps?.sx)
-            ? ButtonContainerProps.sx
-            : [ButtonContainerProps?.sx])
-        ]}
-      >
-        <IconButton
-          size="small"
-          color="primary"
-          onClick={prev}
-          disabled={navigationState.prev === 'disabled'}
-          aria-label={i18n.t('common.previous')}
-          {...ButtonProps}
+      {!hideNavigation && (
+        <Stack
+          direction="row"
+          spacing={1}
+          {...ButtonContainerProps}
           sx={[
             {
-              color: 'primary.dark'
+              position: 'absolute',
+              zIndex: 2,
+              top: -48,
+              right: 0
             },
-            ...(Array.isArray(ButtonProps?.sx)
-              ? ButtonProps.sx
-              : [ButtonProps?.sx])
+            ...(Array.isArray(ButtonContainerProps?.sx)
+              ? ButtonContainerProps.sx
+              : [ButtonContainerProps?.sx])
           ]}
         >
-          <ChevronLeftOutlined />
-        </IconButton>
-        <IconButton
-          size="small"
-          color="primary"
-          onClick={next}
-          disabled={navigationState.next === 'disabled'}
-          aria-label={i18n.t('common.next')}
-          {...ButtonProps}
-          sx={[
-            {
-              color: 'primary.dark'
-            },
-            ...(Array.isArray(ButtonProps?.sx)
-              ? ButtonProps.sx
-              : [ButtonProps?.sx])
-          ]}
-        >
-          <ChevronRightOutlined />
-        </IconButton>
-      </Stack>
+          <IconButton
+            size="small"
+            color="primary"
+            onClick={prev}
+            disabled={navigationState.prev === 'disabled'}
+            aria-label={i18n.t('common.previous')}
+            {...ButtonProps}
+            sx={[
+              {
+                color: 'primary.dark'
+              },
+              ...(Array.isArray(ButtonProps?.sx)
+                ? ButtonProps.sx
+                : [ButtonProps?.sx])
+            ]}
+          >
+            <ChevronLeftOutlined />
+          </IconButton>
+          <IconButton
+            size="small"
+            color="primary"
+            onClick={next}
+            disabled={navigationState.next === 'disabled'}
+            aria-label={i18n.t('common.next')}
+            {...ButtonProps}
+            sx={[
+              {
+                color: 'primary.dark'
+              },
+              ...(Array.isArray(ButtonProps?.sx)
+                ? ButtonProps.sx
+                : [ButtonProps?.sx])
+            ]}
+          >
+            <ChevronRightOutlined />
+          </IconButton>
+        </Stack>
+      )}
       <Swiper {...swiperProps} onInit={init} ref={ref} onSlideChange={change}>
         {Children.toArray(children).map((child, index) => (
           <SwiperSlide key={index}>{child}</SwiperSlide>

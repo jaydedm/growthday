@@ -2,7 +2,11 @@ import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import { useTheme } from '@mui/material/styles';
-import { CardElement, CardElementProps } from '@stripe/react-stripe-js';
+import {
+  CardElement,
+  CardElementProps,
+  useElements
+} from '@stripe/react-stripe-js';
 import { StripeElementChangeEvent, StripeError } from '@stripe/stripe-js';
 import { useState } from 'react';
 
@@ -13,13 +17,21 @@ export type MuiCardElementProps = CardElementProps & {
 export function MuiCardElement({ error, ...props }: MuiCardElementProps) {
   const [focused, setFocused] = useState(false);
   const { palette } = useTheme();
+  const elements = useElements();
+  const card = elements?.getElement(CardElement);
 
   return (
-    <FormControl error={Boolean(error)} variant="outlined">
+    <FormControl
+      onClick={() => card?.focus()}
+      error={Boolean(error)}
+      variant="outlined"
+    >
       <Box
         sx={{
           padding: '18px 14px',
           borderRadius: 1,
+          minHeight: 20,
+          cursor: 'text',
           boxShadow: `0 0 0 1px rgba(${palette.common.onBackgroundChannel} / 0.23) inset`,
           '&:hover': {
             boxShadow: `0 0 0 1px ${palette.text.primary} inset`

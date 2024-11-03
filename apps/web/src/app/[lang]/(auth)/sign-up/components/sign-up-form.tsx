@@ -1,11 +1,9 @@
 'use client';
 
-import outputs from '@/__generated__/amplify_outputs.json';
+import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { authStore } from '@/stores/auth-store';
 import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
-import { signIn } from 'next-auth/react';
-import Image from 'next/image';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -13,20 +11,13 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Link from '@mui/material/Link';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
-import googleLogo from '@/assets/logos/google.webp';
-import facebookLogo from '@/assets/logos/facebook.webp';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
-
-const identityProviders = outputs.auth.oauth.identity_providers;
 
 type SignUpFormInput = {
   email: string;
@@ -64,33 +55,22 @@ export function SignUpForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
+        parent_id: 'sign-up-page'
       });
       snackbarStore.set.close();
 
       const captcha = await executeRecaptcha();
 
-      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
       await authStore.set.signUp({
         username: data.email,
         password: data.password,
-        options: {
-          autoSignIn: true,
-          userAttributes: {
-            email: data.email,
-            zoneinfo,
-            locale
-          },
-          validationData: {
-            captcha
-          },
-          clientMetadata: {
-            ...(!isRecaptchaEnabled ? { bypassCaptcha: 'true' } : {})
-          }
-        }
+        locale,
+        isRecaptchaEnabled,
+        captcha
       });
     } catch (error: any) {
+      console.log('error: ', error);
       const message = getAuthErrorMessage({
         error,
         i18n,
@@ -99,37 +79,6 @@ export function SignUpForm() {
       snackbarStore.set.create('error', message);
     }
   };
-
-  const handleSignUpWithGoogle = async () => {
-    try {
-      snackbarStore.set.close();
-      analytics.track('Click', {
-        element_id: 'google-sign-up-button',
-        type: 'BUTTON'
-      });
-      await signIn('google');
-    } catch (e) {
-      console.log('error: ', e);
-      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
-    }
-  };
-
-  const handleSignUpWithFacebook = async () => {
-    try {
-      snackbarStore.set.close();
-      analytics.track('Click', {
-        element_id: 'facebook-sign-up-button',
-        type: 'BUTTON'
-      });
-      await signIn('facebook');
-    } catch (e) {
-      console.log('error: ', e);
-      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
-    }
-  };
-
-  const isGoogleAuthEnabled = identityProviders.includes('GOOGLE');
-  const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
 
   return (
     <>
@@ -166,7 +115,8 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
+                  parent_id: 'sign-up-page'
                 });
               }}
             />
@@ -181,7 +131,8 @@ export function SignUpForm() {
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'password-input',
-                  type: 'TEXT'
+                  type: 'TEXT',
+                  parent_id: 'sign-up-page'
                 });
               }}
             />
@@ -225,74 +176,7 @@ export function SignUpForm() {
           >
             <Trans id="sign-up.sign-up-button">Sign Up</Trans>
           </LoadingButton>
-          {(isGoogleAuthEnabled || isFacebookAuthEnabled) && (
-            <Stack direction="row" spacing={1} my={3}>
-              <Box py={1.25} flex={1}>
-                <Divider />
-              </Box>
-              <Typography color="text.secondary" px={1} variant="body2">
-                <Trans id="sign-up.or">Or</Trans>
-              </Typography>
-              <Box py={1.25} flex={1}>
-                <Divider />
-              </Box>
-            </Stack>
-          )}
-          {isGoogleAuthEnabled && (
-            <Button
-              data-testid="google-sign-up-button"
-              id="google-sign-up-button"
-              variant="outlined"
-              size="large"
-              fullWidth
-              startIcon={
-                <Image
-                  width={20}
-                  height={20}
-                  src={googleLogo}
-                  alt={i18n.t('sign-up.google-logo')}
-                />
-              }
-              sx={{
-                borderColor: 'action.disabled',
-                color: 'text.primary'
-              }}
-              onClick={handleSignUpWithGoogle}
-              aria-label={i18n.t('sign-up.google-sign-up-button')}
-            >
-              <Trans id="sign-up.google-sign-up-button">
-                Continue With Google
-              </Trans>
-            </Button>
-          )}
-
-          {isFacebookAuthEnabled && (
-            <Button
-              data-testid="facebook-sign-up-button"
-              id="facebook-sign-up-button"
-              variant="outlined"
-              size="large"
-              fullWidth
-              startIcon={
-                <Image
-                  width={20}
-                  height={20}
-                  src={facebookLogo}
-                  alt={i18n.t('sign-up.facebook-logo')}
-                />
-              }
-              sx={{
-                borderColor: 'action.disabled',
-                color: 'text.primary'
-              }}
-              onClick={handleSignUpWithFacebook}
-              aria-label={i18n.t('sign-up.facebook-sign-up-button')}
-            >
-              <Trans id="sign-up.facebook-sign-up-button">
-                Continue With Facebook
-              </Trans>
-            </Button>
-          )}
+          <SocialSignup analyticsParentId="sign-up-page" />
         </Stack>
         {recaptchaElement}
       </FormContainer>

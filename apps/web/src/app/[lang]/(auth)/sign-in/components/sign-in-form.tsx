@@ -3,31 +3,29 @@
 import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
+import * as yup from 'yup';
+import { SocialSignup } from '../../components/social-signup';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { signIn } from 'next-auth/react';
-import Image from 'next/image';
-import Link from '@mui/material/Link';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
+import Link, { LinkProps } from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
-import facebookLogo from '@/assets/logos/facebook.webp';
-import googleLogo from '@/assets/logos/google.webp';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
-import * as yup from 'yup';
 import { authStore } from '@/stores/auth-store';
-import outputs from '@/__generated__/amplify_outputs.json';
-
-const identityProviders = outputs.auth.oauth.identity_providers;
 
 type SignInFormInput = {
   email: string;
   password: string;
+};
+
+export type SignInFormProps = {
+  ForgotPasswordProps?: LinkProps;
+  hideSocialSignup?: boolean;
+  skipRedirect?: boolean;
+  afterSubmit?: () => void | Promise<void>;
+  defaultValues?: Partial<SignInFormInput>;
 };
 
 function validationSchemaResolver(i18n: I18n) {
@@ -44,13 +42,19 @@ function validationSchemaResolver(i18n: I18n) {
   return yupResolver(schema);
 }
 
-export function SignInForm() {
+export function SignInForm({
+  ForgotPasswordProps,
+  hideSocialSignup,
+  skipRedirect,
+  afterSubmit,
+  defaultValues
+}: SignInFormProps) {
   const { i18n } = useLingui();
 
   const formContext = useForm<SignInFormInput>({
     defaultValues: {
-      email: '',
-      password: ''
+      email: defaultValues?.email || '',
+      password: defaultValues?.password || ''
     },
     resolver: validationSchemaResolver(i18n)
   });
@@ -59,18 +63,20 @@ export function SignInForm() {
     try {
       analytics.track('Click', {
         element_id: 'sign-in-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
+        parent_id: 'sign-in-page'
       });
       snackbarStore.set.close();
 
-      try {
-        await authStore.set.signIn({
+      await authStore.set.signIn(
+        {
           username: data.email,
           password: data.password
-        });
-      } catch {
-        throw new Error('login failed');
-      }
+        },
+        skipRedirect
+      );
+
+      await afterSubmit?.();
     } catch (e) {
       console.log('error: ', e);
       snackbarStore.set.create(
@@ -80,198 +86,82 @@ export function SignInForm() {
     }
   };
 
-  const handleSignInWithGoogle = async () => {
-    try {
-      snackbarStore.set.close();
-      analytics.track('Click', {
-        element_id: 'google-sign-in-button',
-        type: 'BUTTON'
-      });
-      await signIn('google');
-    } catch (e) {
-      console.log('error: ', e);
-      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
-    }
-  };
-
-  const handleSignInWithFacebook = async () => {
-    try {
-      snackbarStore.set.close();
-      analytics.track('Click', {
-        element_id: 'facebook-sign-in-button',
-        type: 'BUTTON'
-      });
-      await signIn('facebook');
-    } catch (e) {
-      console.log('error: ', e);
-      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
-    }
-  };
-
-  const isGoogleAuthEnabled = identityProviders.includes('GOOGLE');
-  const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
-
   return (
-    <>
-      <Stack spacing={0.5} direction="column">
-        <Typography fontWeight="500" variant="h6">
-          <Trans id="sign-in.h1">Log into your account</Trans>
-        </Typography>
-        <Typography color="text.secondary" variant="body2">
-          <Trans id="sign-in.trial-cta">
-            New to GrowthDay?{' '}
-            <Link
-              id="free-trial-button"
-              data-testid="free-trial-button"
-              href="/sign-up"
-              color="text.secondary"
-              underline="always"
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'free-trial-button',
-                  type: 'BUTTON'
-                });
-              }}
-            >
-              Start your free trial
-            </Link>
-          </Trans>
-        </Typography>
-      </Stack>
-      <FormContainer formContext={formContext} onSuccess={handleSignIn}>
-        <Stack spacing={4} direction="column">
-          <Stack spacing={0} direction="column">
-            <TextFieldElement
-              id="email-input"
-              data-testid="email-input"
-              name="email"
-              type="email"
-              placeholder={i18n.t('sign-in.email-placeholder')}
-              margin="normal"
-              aria-label={i18n.t('sign-in.email-placeholder')}
-              required
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'email-input',
-                  type: 'TEXT'
-                });
-              }}
-            />
-            <PasswordElement
-              id="password-input"
-              data-testid="password-input"
-              name="password"
-              placeholder={i18n.t('sign-in.password-placeholder')}
-              margin="normal"
-              required
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'password-input',
-                  type: 'TEXT'
-                });
-              }}
-            />
-            <Link
-              variant="body2"
-              color="text.secondary"
-              underline="always"
-              href="/forgot-password"
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'forgot-password-button',
-                  type: 'BUTTON'
-                });
-              }}
-              sx={{ alignSelf: 'flex-start' }}
-            >
-              <Trans id="sign-in.forgot-password-link">
-                Forgot your password?
-              </Trans>
-            </Link>
-          </Stack>
-          <LoadingButton
-            id="sign-in-button"
-            data-testid="sign-in-button"
-            loading={formContext.formState.isSubmitting}
-            type="submit"
-            size="large"
-            fullWidth
-            sx={{ borderRadius: 6 }}
+    <FormContainer formContext={formContext} onSuccess={handleSignIn}>
+      <Stack spacing={4} direction="column">
+        <Stack spacing={0} direction="column">
+          <TextFieldElement
+            id="email-input"
+            data-testid="email-input"
+            name="email"
+            type="email"
+            placeholder={i18n.t('sign-in.email-placeholder')}
+            margin="normal"
+            aria-label={i18n.t('sign-in.email-placeholder')}
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'email-input',
+                type: 'TEXT',
+                parent_id: 'sign-in-page'
+              });
+            }}
+          />
+          <PasswordElement
+            id="password-input"
+            data-testid="password-input"
+            name="password"
+            placeholder={i18n.t('sign-in.password-placeholder')}
+            margin="normal"
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'password-input',
+                type: 'TEXT',
+                parent_id: 'sign-in-page'
+              });
+            }}
+          />
+          <Link
+            variant="body2"
+            color="text.secondary"
+            underline="always"
+            href="/forgot-password"
+            {...ForgotPasswordProps}
+            onClick={(event) => {
+              analytics.track('Click', {
+                element_id: 'forgot-password-button',
+                type: 'BUTTON',
+                parent_id: 'sign-in-page'
+              });
+              ForgotPasswordProps?.onClick?.(event);
+            }}
+            sx={[
+              { alignSelf: 'flex-start' },
+              ...(Array.isArray(ForgotPasswordProps?.sx)
+                ? ForgotPasswordProps?.sx
+                : [ForgotPasswordProps?.sx])
+            ]}
           >
-            <Trans id="sign-in.sign-in-button">Log In</Trans>
-          </LoadingButton>
-
-          {(isGoogleAuthEnabled || isFacebookAuthEnabled) && (
-            <Stack direction="row" spacing={1} my={3}>
-              <Box py={1.25} flex={1}>
-                <Divider />
-              </Box>
-              <Typography color="text.secondary" px={1} variant="body2">
-                <Trans id="sign-in.or">Or</Trans>
-              </Typography>
-              <Box py={1.25} flex={1}>
-                <Divider />
-              </Box>
-            </Stack>
-          )}
-
-          {isGoogleAuthEnabled && (
-            <Button
-              id="google-sign-in-button"
-              data-testid="google-sign-in-button"
-              variant="outlined"
-              size="large"
-              fullWidth
-              startIcon={
-                <Image
-                  width={20}
-                  height={20}
-                  src={googleLogo}
-                  alt={i18n.t('sign-in.google-logo')}
-                />
-              }
-              sx={{
-                borderColor: 'action.disabled',
-                color: 'text.primary'
-              }}
-              onClick={handleSignInWithGoogle}
-              aria-label={i18n.t('sign-in.google-sign-in-button')}
-            >
-              <Trans id="sign-in.google-sign-in-button">
-                Continue With Google
-              </Trans>
-            </Button>
-          )}
-
-          {isFacebookAuthEnabled && (
-            <Button
-              id="facebook-sign-in-button"
-              data-testid="facebook-sign-in-button"
-              variant="outlined"
-              size="large"
-              fullWidth
-              startIcon={
-                <Image
-                  width={20}
-                  height={20}
-                  src={facebookLogo}
-                  alt={i18n.t('sign-in.facebook-logo')}
-                />
-              }
-              sx={{
-                borderColor: 'action.disabled',
-                color: 'text.primary'
-              }}
-              onClick={handleSignInWithFacebook}
-              aria-label={i18n.t('sign-in.facebook-sign-in-button')}
-            >
-              <Trans id="sign-in.facebook-sign-in-button">
-                Continue With Facebook
-              </Trans>
-            </Button>
-          )}
+            <Trans id="sign-in.forgot-password-link">
+              Forgot your password?
+            </Trans>
+          </Link>
         </Stack>
-      </FormContainer>
-    </>
+        <LoadingButton
+          id="sign-in-button"
+          data-testid="sign-in-button"
+          loading={formContext.formState.isSubmitting}
+          type="submit"
+          size="large"
+          fullWidth
+          sx={{ borderRadius: 6 }}
+        >
+          <Trans id="sign-in.sign-in-button">Log In</Trans>
+        </LoadingButton>
+
+        {!hideSocialSignup && <SocialSignup analyticsParentId="sign-in-page" />}
+      </Stack>
+    </FormContainer>
   );
 }

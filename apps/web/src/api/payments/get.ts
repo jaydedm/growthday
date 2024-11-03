@@ -18,7 +18,7 @@ export function getPaymentMethodQuery(
   PaymentMethod | null,
   GetPaymentMethodQueryKey
 > {
-  const queryKey = getPaymentMethodQueryKey();
+  const queryKey = getPaymentMethodQueryKey(owner);
   return {
     queryKey,
     queryFn: async () => {
@@ -47,7 +47,7 @@ export function getSubscriberInfoQuery(
   SubscriberInfo | null,
   GetSubscriberInfoQueryKey
 > {
-  const queryKey = getSubscriberInfoQueryKey();
+  const queryKey = getSubscriberInfoQueryKey(owner);
   return {
     queryKey,
     queryFn: async () => {

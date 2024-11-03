@@ -39,6 +39,18 @@
       "item": "Auth carousel image {number}"
     }
   },
+  "campaign-form": {
+    "account-exists": "Account already exists. Please enter your password to continue.",
+    "card-label": "Card details",
+    "email-label": "Email address",
+    "email-placeholder": "Enter email address"
+  },
+  "campaign": {
+    "offering": {
+      "confirmOrder": "Confirm your order",
+      "noThanks": "No, Thanks"
+    }
+  },
   "cdnImageUpload": {
     "error": "Upload Failed",
     "remove-error": "Could not remove image. Please try again",
@@ -113,8 +125,7 @@
       "generic": "Oops! Something went wrong.",
       "tryAgain": "Try Again",
       "update": "Error updating Checklist. Please try again later!"
-    },
-    "restrict-login": "Login to create your checklist"
+    }
   },
   "checklistDeleteDialog": {
     "description": "Select how you would like to delete this",
@@ -680,7 +691,8 @@
           "create": "Error sending RSVP. Please try again later!",
           "delete": "Error canceling RSVP. Please try again later!"
         }
-      }
+      },
+      "view-latest-message": "View Latest Message"
     },
     "events": "Events",
     "eventsTitle": "Upcoming Event",
@@ -1017,7 +1029,6 @@
       "agenda": {
         "title": "Agenda"
       },
-      "cancel-rsvp-button": "Cancel RSVP",
       "canceled-header-banner": {
         "rsvp": {
           "title": "This meetup is canceled"
@@ -1105,6 +1116,9 @@
   "paymentMethod": {
     "addTitle": "Add Payment Method",
     "cancelButton": "Cancel",
+    "cardEnding": "{cardType} ending in <0>{cardLastFour}</0>",
+    "cardExpires": "Expires <0>{cardExpiry}</0>",
+    "cardUpdate": "Update",
     "namePlaceholder": "Name",
     "phoneNumberPlaceholder": "Phone Number",
     "saveButton": "Save",
@@ -1250,19 +1264,8 @@
   "replays": {
     "emptyStateTitle": "No replays found"
   },
-  "restrict": {
-    "login": "Login",
-    "loginToListen": "Login to listen",
-    "loginToWatch": "Login to watch"
-  },
   "rsvp-dialog": {
     "title": "You are attending <0>{0}</0>!"
-  },
-  "rsvp": {
-    "errors": {
-      "create": "Error sending RSVP. Please try again later!",
-      "delete": "Error canceling RSVP. Please try again later!"
-    }
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",
@@ -1275,9 +1278,6 @@
     "gift-title": "Give a gift",
     "membership-and-billing": {
       "cardAdd": "Add new card",
-      "cardEnding": "{cardType} ending in <0>{cardLastFour}</0>",
-      "cardExpires": "Expires <0>{cardExpiry}</0>",
-      "cardUpdate": "Update",
       "creditCardInfoTitle": "Credit Card Info",
       "description": "For customer support questions, email us anytime at <0>support@growthday.com</0>",
       "purchaseHistory": {
@@ -1373,13 +1373,8 @@
   "sign-in": {
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",
     "email-placeholder": "Email Address",
-    "facebook-logo": "Facebook Logo",
-    "facebook-sign-in-button": "Continue With Facebook",
     "forgot-password-link": "Forgot your password?",
-    "google-logo": "Google Logo",
-    "google-sign-in-button": "Continue With Google",
     "h1": "Log into your account",
-    "or": "Or",
     "password-placeholder": "Password",
     "sign-in-button": "Log In",
     "trial-cta": "New to GrowthDay? <0>Start your free trial</0>"
@@ -1392,9 +1387,9 @@
     },
     "email-placeholder": "Email Address",
     "facebook-logo": "Facebook Logo",
-    "facebook-sign-up-button": "Continue With Facebook",
+    "facebook-sign-up-button": "Continue With",
     "google-logo": "Google Logo",
-    "google-sign-up-button": "Continue With Google",
+    "google-sign-up-button": "Continue With",
     "h1": "What's your email",
     "login-cta": "Already have an account? <0>Log in</0>",
     "or": "Or",

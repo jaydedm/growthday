@@ -1,5 +1,5 @@
-import { SignInForm } from './components/sign-in-form';
+import { SignInPageContent } from './components/sign-in-page-content';
 
-export default async function SignIn() {
-  return <SignInForm />;
+export default async function SignInPage() {
+  return <SignInPageContent />;
 }

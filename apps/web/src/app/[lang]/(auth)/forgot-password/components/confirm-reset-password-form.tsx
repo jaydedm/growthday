@@ -99,7 +99,7 @@ export function ConfirmResetPasswordForm({
         confirmationCode: data.confirmationCode
       });
       await authStore.set.signIn({
-        email,
+        username: email,
         password: data.newPassword
       });
       router.push(jsCookie.get('redirect-url') || '/');

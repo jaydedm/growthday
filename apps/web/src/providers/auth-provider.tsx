@@ -42,7 +42,6 @@ function AuthProviderListener() {
     switch (status) {
       case 'authenticated':
         if (session) {
-          console.log('authentication status change, identifying user');
           authStore.set.session(session);
           analytics.identify(session.user.id, { email: session.user.email });
         }

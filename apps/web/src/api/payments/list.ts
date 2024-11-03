@@ -27,7 +27,7 @@ export function listStripeTransactionsQuery(
   ListStripeTransactionsQueryKey,
   ListStripeTransactionPage['pageParam']
 > {
-  const queryKey = listStripeTransactionsQueryKey();
+  const queryKey = listStripeTransactionsQueryKey(owner);
   return {
     initialPageParam: undefined,
     queryKey,
