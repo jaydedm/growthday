@@ -33,8 +33,11 @@ export type User = {
   sub: string;
 
   // custom attributes
-  'custom:profile_completed'?: string;
   'custom:uuid'?: string;
+  'custom:profile_completed'?: string;
+  'custom:first_promoter_id'?: string;
+  'custom:stripe_payment_id'?: string;
+  'custom:stripe_customer_id'?: string;
 
   // standard mandatory attributes
   email: string;
