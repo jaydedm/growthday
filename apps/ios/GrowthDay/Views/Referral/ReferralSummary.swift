@@ -45,9 +45,9 @@ struct ReferralSummary: View {
     private func loadReferralProfile() async {
         let response = await GrowthDayAPI.query(request: .getReferralProfile())
         if let profile = response {
-            self.paypalEmail = profile.paypalEmail
+            self.paypalEmail = profile.paypalEmail!
             self.referralCode = profile.referralCode
-            self.initialPaypalEmail = profile.paypalEmail
+            self.initialPaypalEmail = profile.paypalEmail!
         }
     }
 }
