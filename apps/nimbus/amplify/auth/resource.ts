@@ -3,7 +3,7 @@ import { postSignupConfirmation } from '../functions/auth/post-signup-confirmati
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
-import { updateCognitoUserHandler } from '../functions/mutations/update-cognito-user/resource';
+import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
@@ -121,7 +121,7 @@ export const auth = defineAuth({
   },
   access: (allow) => [
     allow
-      .resource(updateCognitoUserHandler)
+      .resource(completeProfileHandler)
       .to(['updateUserAttributes', 'managePasswordRecovery']),
     allow
       .resource(preSignUp)

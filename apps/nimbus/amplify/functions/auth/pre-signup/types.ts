@@ -1,14 +1,23 @@
-export type CreateUserProfileResponse = {
-  createUserProfile?: {
-    createdAt: string;
-    displayName: string;
-    owner: string;
-  };
+export type GetUserProfileResponse = {
+  displayName: string;
+  owner: string;
+  profileImage?: {
+    cdnId: string;
+    url: string;
+    height?: number | null;
+    width?: number | null;
+  } | null;
 };
 
-export type CreateUserProfileInput = {
-  displayName: string;
+export type CreateUserProfileResponse = {
+  createUserProfile?: Pick<GetUserProfileResponse, 'displayName' | 'owner'>;
 };
+
+export type UpdateUserProfileResponse = {
+  updateUserProfile?: Pick<GetUserProfileResponse, 'displayName' | 'owner'>;
+};
+
+export type CreateUserProfileInput = Omit<GetUserProfileResponse, 'owner'>;
 
 export type SetupCustomUuidInput = {
   userPoolId: string;

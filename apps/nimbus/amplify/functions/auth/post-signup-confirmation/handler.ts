@@ -1,16 +1,19 @@
+import { env } from '$amplify/env/post-signup-confirmation';
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { PostConfirmationTriggerHandler } from 'aws-lambda';
 import { appsyncClient } from '../../utils/appsync-client';
 import { updateUserAttributes } from '../../utils/cognito';
 import {
-  createUserProfile,
+  upsertUserProfile,
+  formatUserName,
   setBrazeUserAttributes,
   setupFirstpromoterAccount
 } from '../utils';
 
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
-  logLevel: 'INFO',
+  logLevel: env.LOG_LEVEL as LogLevel,
   serviceName: 'post-confirmation-trigger-handler'
 });
 
@@ -28,20 +31,21 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
   const {
     userPoolId,
     request: {
-      userAttributes: { sub, email, given_name, family_name }
+      userAttributes: { sub, email, given_name, family_name, name }
     }
   } = event;
 
   const username = sub;
-  const firstName = (given_name || '').trim();
-  const lastName = (family_name || '').trim();
-  const name = [firstName, lastName].join(' ').trim();
+  const formattedName = formatUserName(
+    { given_name, family_name, name },
+    logger
+  );
 
   const firstpromoterId = await setupFirstpromoterAccount(
     {
       email,
-      firstName,
-      lastName,
+      firstName: formattedName.given_name,
+      lastName: formattedName.family_name,
       customUuid: username
     },
     logger
@@ -58,13 +62,18 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
     setBrazeUserAttributes(
       {
         username,
-        firstName,
-        lastName,
+        firstName: formattedName.given_name,
+        lastName: formattedName.family_name,
         email
       },
       logger
     ),
-    createUserProfile(username, { displayName: name }, appsyncClient, logger)
+    upsertUserProfile(
+      username,
+      { displayName: formattedName.name },
+      appsyncClient,
+      logger
+    )
   ]);
   return event;
 };

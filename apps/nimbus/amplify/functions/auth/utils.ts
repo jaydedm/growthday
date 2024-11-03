@@ -17,9 +17,11 @@ import {
   CreateUserProfileInput,
   CreateUserProfileResponse,
   FirstpromoterUser,
+  GetUserProfileResponse,
   SetupBrazeAttributesInput,
   SetupCustomUuidInput,
-  SetupFirstpromoterAccountInput
+  SetupFirstpromoterAccountInput,
+  UpdateUserProfileResponse
 } from './pre-signup/types';
 
 /**
@@ -232,77 +234,197 @@ export const createUserProfileQuery = /* GraphQL */ `
     $input: CreateUserProfileInput!
   ) {
     createUserProfile(condition: $condition, input: $input) {
-      createdAt
-      displayName
       owner
+      displayName
     }
   }
 `;
 
+export const updateUserProfileQuery = /* GraphQL */ `
+  mutation UpdateUserProfile(
+    $condition: ModelUserProfileConditionInput
+    $input: UpdateUserProfileInput!
+  ) {
+    updateUserProfile(condition: $condition, input: $input) {
+      owner
+      displayName
+    }
+  }
+`;
+
+const getUserProfileQuery = /* GraphQL */ `
+  query GetUserProfile($owner: String!) {
+    getUserProfile(owner: $owner) {
+      owner
+      displayName
+      profileImage {
+        cdnId
+        height
+        url
+        width
+      }
+    }
+  }
+`;
+
+type UpsertUserProfileResponse = {
+  operation: 'CREATE' | 'UPDATE';
+  data: GraphQLResult<CreateUserProfileResponse | UpdateUserProfileResponse>;
+};
+
 /**
- * Creates a user profile in the AppSync backend using the provided AppSync client.
+ * Creates or updates a user profile in AppSync.
  *
- * This function sends a GraphQL mutation to create a user profile with a unique public profile ID
- * based on the given `userId` and `displayName`. It logs the operation details, including
- * the GraphQL request and response.
+ * First checks if the user already has a profile. If they do, we'll update it
+ * with the new info. If not, we'll create a new one with a random public ID.
+ * Keeps track of what's happening through logs.
  *
- * @param userId - The unique identifier of the user for whom the profile is being created.
- * @param input - Input object to create user profile.
- * @param appsyncClient - An instance of the AppSync client used to execute GraphQL operations.
- * @param logger - An instance of `Logger` used to log informational, debug, and error messages.
+ * @param userId - User's ID we're setting up the profile for
+ * @param input - New profile info we want to save
+ * @param appsyncClient - AppSync client to talk to the backend
+ * @param logger - Logger to keep track of what's happening
  *
- * @returns A promise that resolves to the GraphQL response containing details of the created user profile.
- * The response includes information such as `createdAt`, `displayName`, `profileImage` and `owner`.
+ * @returns Promise with:
+ * - operation: Either 'CREATE' (new profile) or 'UPDATE' (existing profile)
+ * - data: The saved profile info like:
+ *   - when it was created/updated
+ *   - display name
+ *   - profile picture
+ *   - who owns it
+ *   If it's a new profile, you'll also get the public profile ID we generated
  *
- * @throws Will throw an error if the GraphQL mutation fails, if the response contains errors, or if there
- * is an issue during the operation.
+ * @throws Throws an error (FAILED_TO_UPSERT_USER_PROFILE) if something goes wrong, like:
+ * - Can't reach the backend
+ * - Profile check fails
+ * - Database issues
+ * - Any other problems saving the data
+ *
+ * @example
+ * ```typescript
+ * try {
+ *   const result = await upsertUserProfile(
+ *     'user123',
+ *     { displayName: 'John Doe' },
+ *     appsyncClient,
+ *     logger
+ *   );
+ *
+ *   if (result.operation === 'CREATE') {
+ *     // Do something with the new profile
+ *   } else {
+ *     // Handle the updated profile
+ *   }
+ * } catch (error) {
+ *   // Deal with any errors
+ * }
+ * ```
  */
-export async function createUserProfile(
+export async function upsertUserProfile(
   userId: string,
   input: CreateUserProfileInput,
   appsyncClient: Client<Schema>,
   logger: Logger
-): Promise<GraphQLResult<CreateUserProfileResponse>> {
-  logger.info(`Starting to create user profile for userId: ${userId}`);
-
-  const graphqlMutation = {
-    query: createUserProfileQuery,
-    variables: {
-      input: { ...input, owner: userId, publicProfileId: uuidv4() }
-    }
-  };
-
-  logger.debug('GraphQL mutation details', graphqlMutation);
+): Promise<UpsertUserProfileResponse> {
+  logger.info(`Starting to upsert user profile for userId: ${userId}`);
 
   try {
-    const response = (await appsyncClient.graphql(
-      graphqlMutation
-    )) as GraphQLResult<CreateUserProfileResponse>;
+    // First, check if profile exists
+    const getUserResult = (await appsyncClient.graphql({
+      query: getUserProfileQuery,
+      variables: { owner: userId }
+    })) as GraphQLResult<{ getUserProfile: GetUserProfileResponse | null }>;
 
-    logger.info('GraphQL mutation executed successfully');
-    logger.debug('GraphQL mutation response', { response });
-
-    if (response.errors?.length) {
-      logger.error('GraphQL mutation returned errors', {
-        errors: response.errors
-      });
-      throw new Error(response.errors.map((error) => error.message).join(', '));
-    }
-
-    logger.info(`User profile created successfully for userId: ${userId}`, {
-      createdAt: response.data?.createUserProfile?.createdAt,
-      displayName: response.data?.createUserProfile?.displayName,
-      owner: response.data?.createUserProfile?.owner
+    const profileExists = !!getUserResult.data?.getUserProfile;
+    logger.debug('Profile existence check', {
+      userId,
+      profileExists
     });
 
-    return response;
+    if (profileExists) {
+      // Update existing profile
+      logger.info('Updating existing user profile', { userId });
+
+      const updateMutation = {
+        query: updateUserProfileQuery,
+        variables: {
+          input: {
+            owner: userId,
+            ...input
+          }
+        }
+      };
+
+      logger.debug('GraphQL update mutation details', updateMutation);
+
+      const updateResponse = (await appsyncClient.graphql(
+        updateMutation
+      )) as GraphQLResult<UpdateUserProfileResponse>;
+
+      if (updateResponse.errors?.length) {
+        logger.error('GraphQL update mutation returned errors', {
+          errors: updateResponse.errors
+        });
+        throw new Error(
+          updateResponse.errors.map((error) => error.message).join(', ')
+        );
+      }
+
+      logger.info(`User profile updated successfully for userId: ${userId}`, {
+        displayName: updateResponse.data?.updateUserProfile?.displayName,
+        owner: updateResponse.data?.updateUserProfile?.owner
+      });
+
+      return {
+        operation: 'UPDATE',
+        data: updateResponse
+      };
+    } else {
+      // Create new profile
+      logger.info('Creating new user profile', { userId });
+
+      const createMutation = {
+        query: createUserProfileQuery,
+        variables: {
+          input: {
+            ...input,
+            owner: userId,
+            publicProfileId: uuidv4()
+          }
+        }
+      };
+
+      logger.debug('GraphQL create mutation details', createMutation);
+
+      const createResponse = (await appsyncClient.graphql(
+        createMutation
+      )) as GraphQLResult<CreateUserProfileResponse>;
+
+      if (createResponse.errors?.length) {
+        logger.error('GraphQL create mutation returned errors', {
+          errors: createResponse.errors
+        });
+        throw new Error(
+          createResponse.errors.map((error) => error.message).join(', ')
+        );
+      }
+
+      logger.info(`User profile created successfully for userId: ${userId}`, {
+        displayName: createResponse.data?.createUserProfile?.displayName,
+        owner: createResponse.data?.createUserProfile?.owner
+      });
+
+      return {
+        operation: 'CREATE',
+        data: createResponse
+      };
+    }
   } catch (error: any) {
-    logger.error('Error occurred while creating user profile', {
+    logger.error('Error occurred while upserting user profile', {
       errorMessage: error.message,
       errorStack: error.stack,
       userId
     });
-    throw error;
+    throw new Error('FAILED_TO_UPDATE_USER_PROFILE');
   }
 }
 
@@ -451,4 +573,42 @@ export async function setupFirstpromoterAccount(
   }
 
   return firstPromoterUser.id.toString();
+}
+
+/**
+ * Formats user name information into standardized formats
+ *
+ * @param params Object containing name components
+ * @param params.given_name - The user's given (first) name
+ * @param params.family_name - The user's family (last) name
+ * @param params.name - Optional full name string that takes precedence if provided
+ * @param logger - An instance of Logger used to log debug information during processing
+ * @returns An object containing formatted name fields
+ */
+export function formatUserName(
+  params: {
+    given_name?: string | null;
+    family_name?: string | null;
+    name?: string | null;
+  },
+  logger: Logger
+) {
+  const { given_name, family_name, name } = params;
+
+  try {
+    const firstName = (given_name || '').trim();
+    const lastName = (family_name || '').trim();
+    const fullName = name?.trim() || [firstName, lastName].join(' ').trim();
+
+    return {
+      family_name: lastName,
+      given_name: firstName,
+      name: fullName
+    };
+  } catch (error: any) {
+    logger.error('Error formatting user name', {
+      error: error.message
+    });
+    throw error;
+  }
 }

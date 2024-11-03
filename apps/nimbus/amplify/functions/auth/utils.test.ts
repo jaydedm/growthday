@@ -17,9 +17,10 @@ import {
   linkUserSocialAccount,
   setCustomUUID,
   setPassword,
-  createUserProfile,
+  upsertUserProfile,
   setBrazeUserAttributes,
-  setupFirstpromoterAccount
+  setupFirstpromoterAccount,
+  formatUserName
 } from './utils';
 
 jest.mock('../utils/braze');
@@ -207,58 +208,174 @@ describe('Auth Utility Functions', () => {
     });
   });
 
-  describe('createUserProfile', () => {
-    it('should create a user profile and return response data', async () => {
-      const mockAppsyncClient = {
-        graphql: jest.fn().mockResolvedValue({
-          data: {
-            createUserProfile: {
-              createdAt: '2023-01-01',
-              displayName: 'John Doe',
-              owner: 'user-id'
-            }
-          }
-        })
-      };
+  describe('upsertUserProfile', () => {
+    const mockLogger = new Logger();
 
-      (uuidv4 as jest.Mock).mockReturnValue('unique-public-profile-id');
+    describe('create flow', () => {
+      it('should create a new profile when profile does not exist', async () => {
+        const mockAppsyncClient = {
+          graphql: jest
+            .fn()
+            // First call - check if profile exists
+            .mockResolvedValueOnce({
+              data: { getUserProfile: null }
+            })
+            // Second call - create profile
+            .mockResolvedValueOnce({
+              data: {
+                createUserProfile: {
+                  createdAt: '2023-01-01',
+                  displayName: 'John Doe',
+                  owner: 'user-id'
+                }
+              }
+            })
+        };
 
-      const result = await createUserProfile(
-        'user-id',
-        { displayName: '' },
-        mockAppsyncClient as any,
-        mockLogger
-      );
+        (uuidv4 as jest.Mock).mockReturnValue('unique-public-profile-id');
 
-      expect(mockAppsyncClient.graphql).toHaveBeenCalledWith({
-        query: expect.any(String),
-        variables: {
-          input: {
-            owner: 'user-id',
-            displayName: '',
-            publicProfileId: 'unique-public-profile-id'
-          }
-        }
-      });
-
-      expect(result.data?.createUserProfile?.owner).toBe('user-id');
-    });
-
-    it('should throw an error if the GraphQL mutation returns errors', async () => {
-      const mockAppsyncClient = {
-        graphql: jest.fn().mockResolvedValue({
-          errors: [{ message: 'Some error' }]
-        })
-      };
-
-      await expect(
-        createUserProfile(
+        const result = await upsertUserProfile(
           'user-id',
-          { displayName: '' },
+          { displayName: 'John Doe' },
           mockAppsyncClient as any,
           mockLogger
-        )
-      ).rejects.toThrow('Some error');
+        );
+
+        // Check that getUserProfile was called first
+        expect(mockAppsyncClient.graphql).toHaveBeenNthCalledWith(1, {
+          query: expect.stringContaining('getUserProfile'),
+          variables: { owner: 'user-id' }
+        });
+
+        // Check that createUserProfile was called with correct params
+        expect(mockAppsyncClient.graphql).toHaveBeenNthCalledWith(2, {
+          query: expect.stringContaining('createUserProfile'),
+          variables: {
+            input: {
+              owner: 'user-id',
+              displayName: 'John Doe',
+              publicProfileId: 'unique-public-profile-id'
+            }
+          }
+        });
+
+        expect(result).toEqual({
+          operation: 'CREATE',
+          data: expect.objectContaining({
+            data: {
+              createUserProfile: {
+                createdAt: '2023-01-01',
+                displayName: 'John Doe',
+                owner: 'user-id'
+              }
+            }
+          })
+        });
+      });
+    });
+
+    describe('update flow', () => {
+      it('should update existing profile when profile exists', async () => {
+        const mockAppsyncClient = {
+          graphql: jest
+            .fn()
+            // First call - check if profile exists
+            .mockResolvedValueOnce({
+              data: {
+                getUserProfile: {
+                  owner: 'user-id',
+                  displayName: 'Old Name'
+                }
+              }
+            })
+            // Second call - update profile
+            .mockResolvedValueOnce({
+              data: {
+                updateUserProfile: {
+                  updatedAt: '2023-01-02',
+                  displayName: 'John Doe',
+                  owner: 'user-id'
+                }
+              }
+            })
+        };
+
+        const result = await upsertUserProfile(
+          'user-id',
+          { displayName: 'John Doe' },
+          mockAppsyncClient as any,
+          mockLogger
+        );
+
+        // Check that getUserProfile was called first
+        expect(mockAppsyncClient.graphql).toHaveBeenNthCalledWith(1, {
+          query: expect.stringContaining('getUserProfile'),
+          variables: { owner: 'user-id' }
+        });
+
+        // Check that updateUserProfile was called with correct params
+        expect(mockAppsyncClient.graphql).toHaveBeenNthCalledWith(2, {
+          query: expect.stringContaining('updateUserProfile'),
+          variables: {
+            input: {
+              owner: 'user-id',
+              displayName: 'John Doe'
+            }
+          }
+        });
+
+        expect(result).toEqual({
+          operation: 'UPDATE',
+          data: expect.objectContaining({
+            data: {
+              updateUserProfile: {
+                updatedAt: '2023-01-02',
+                displayName: 'John Doe',
+                owner: 'user-id'
+              }
+            }
+          })
+        });
+      });
+    });
+
+    describe('error handling', () => {
+      it('should throw an error if the profile check fails', async () => {
+        const mockAppsyncClient = {
+          graphql: jest.fn().mockRejectedValue(new Error('Network error'))
+        };
+
+        await expect(
+          upsertUserProfile(
+            'user-id',
+            { displayName: 'John Doe' },
+            mockAppsyncClient as any,
+            mockLogger
+          )
+        ).rejects.toThrow('FAILED_TO_UPDATE_USER_PROFILE');
+      });
+
+      it('should throw an error if the mutation returns error', async () => {
+        const mockAppsyncClient = {
+          graphql: jest
+            .fn()
+            .mockResolvedValueOnce({
+              data: { getUserProfile: null }
+            })
+            .mockResolvedValueOnce({
+              errors: [{ message: 'GraphQL error' }]
+            })
+        };
+
+        await expect(
+          upsertUserProfile(
+            'user-id',
+            { displayName: 'John Doe' },
+            mockAppsyncClient as any,
+            mockLogger
+          )
+        ).rejects.toThrow('FAILED_TO_UPDATE_USER_PROFILE');
+      });
     });
   });
 
@@ -398,6 +515,110 @@ describe('Auth Utility Functions', () => {
       await expect(
         setupFirstpromoterAccount(input, mockLogger)
       ).rejects.toThrow('Firstpromoter API failed');
+    });
+  });
+
+  describe('formatUserName', () => {
+    it('should format names correctly when all fields are provided', () => {
+      const result = formatUserName(
+        {
+          given_name: 'John',
+          family_name: 'Doe',
+          name: 'John Doe'
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: 'Doe',
+        name: 'John Doe'
+      });
+    });
+
+    it('should handle missing fullName by combining first and last names', () => {
+      const result = formatUserName(
+        {
+          given_name: 'John',
+          family_name: 'Doe',
+          name: null
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: 'Doe',
+        name: 'John Doe'
+      });
+    });
+
+    it('should handle missing first or last names', () => {
+      const result = formatUserName(
+        {
+          given_name: 'John',
+          family_name: null,
+          name: null
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: '',
+        name: 'John'
+      });
+    });
+
+    it('should trim whitespace from all fields', () => {
+      const result = formatUserName(
+        {
+          given_name: '  John  ',
+          family_name: '  Doe  ',
+          name: '  John Doe  '
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: 'Doe',
+        name: 'John Doe'
+      });
+    });
+
+    it('should handle all null values', () => {
+      const result = formatUserName(
+        {
+          given_name: null,
+          family_name: null,
+          name: null
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: '',
+        family_name: '',
+        name: ''
+      });
+    });
+
+    it('should handle undefined values', () => {
+      const result = formatUserName(
+        {
+          given_name: undefined,
+          family_name: undefined,
+          name: undefined
+        },
+        mockLogger
+      );
+
+      expect(result).toEqual({
+        given_name: '',
+        family_name: '',
+        name: ''
+      });
     });
   });
 });

@@ -30,8 +30,8 @@ async function setSecret(name: string, value: string) {
     });
 
     // Write the secret value to stdin when prompted
-    process.stdin.write(`${value}`);
-    process.stdin.end();
+    process.stdin?.write(`${value}`);
+    process.stdin?.end();
   });
 }
 

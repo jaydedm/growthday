@@ -1,14 +1,23 @@
 import { a } from '@aws-amplify/backend';
-import { updateCognitoUserHandler } from '../../functions/mutations/update-cognito-user/resource';
+import { completeProfileHandler } from '../../functions/auth/complete-profile/resource';
 
 export const cognitoUserSchema = {
-  updateCognitoUser: a
+  completeProfile: a
     .mutation()
     .arguments({
-      phoneNumber: a.phone(),
-      password: a.string().required()
+      given_name: a.string(),
+      family_name: a.string(),
+      phone_number: a.string(),
+      password: a.string()
     })
-    .returns(a.boolean())
+    .returns(
+      a.customType({
+        given_name: a.string(),
+        family_name: a.string(),
+        name: a.string(),
+        phone_number: a.string()
+      })
+    )
     .authorization((allow) => [allow.authenticated()])
-    .handler(a.handler.function(updateCognitoUserHandler))
+    .handler(a.handler.function(completeProfileHandler))
 };

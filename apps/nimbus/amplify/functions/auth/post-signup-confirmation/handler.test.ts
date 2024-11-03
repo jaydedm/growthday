@@ -2,7 +2,7 @@ import { PostConfirmationTriggerEvent, Context } from 'aws-lambda';
 import { appsyncClient } from '../../utils/appsync-client';
 import { updateUserAttributes } from '../../utils/cognito';
 import {
-  createUserProfile,
+  upsertUserProfile,
   setBrazeUserAttributes,
   setupFirstpromoterAccount
 } from '../utils';
@@ -18,7 +18,24 @@ jest.mock('@aws-lambda-powertools/logger', () => ({
 }));
 jest.mock('../../utils/appsync-client');
 jest.mock('../../utils/cognito');
-jest.mock('../utils');
+// In the mock setup section
+jest.mock('../utils', () => ({
+  ...jest.requireActual('../utils'),
+  setupFirstpromoterAccount: jest.fn(),
+  updateUserAttributes: jest.fn(),
+  setBrazeUserAttributes: jest.fn(),
+  upsertUserProfile: jest.fn()
+}));
+
+jest.mock(
+  '$amplify/env/post-signup-confirmation',
+  () => ({
+    env: {
+      LOG_LEVEL: 'INFO'
+    }
+  }),
+  { virtual: true }
+);
 
 describe('Post Confirmation Handler', () => {
   const baseEvent: PostConfirmationTriggerEvent = {
@@ -47,8 +64,17 @@ describe('Post Confirmation Handler', () => {
     (setupFirstpromoterAccount as jest.Mock).mockResolvedValue('fp-123');
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (setBrazeUserAttributes as jest.Mock).mockResolvedValue({});
-    (createUserProfile as jest.Mock).mockResolvedValue({
-      data: { createUserProfile: { id: 'profile-123' } }
+    (upsertUserProfile as jest.Mock).mockResolvedValue({
+      operation: 'CREATE',
+      data: {
+        data: {
+          createUserProfile: {
+            id: 'profile-123',
+            owner: 'test-sub-123',
+            displayName: 'John Doe'
+          }
+        }
+      }
     });
   });
 
@@ -86,13 +112,32 @@ describe('Post Confirmation Handler', () => {
       expect.any(Object)
     );
 
-    expect(createUserProfile).toHaveBeenCalledWith(
+    expect(upsertUserProfile).toHaveBeenCalledWith(
       'test-sub-123',
       { displayName: 'John Doe' },
       appsyncClient,
       expect.any(Object)
     );
 
+    expect(result).toBe(baseEvent);
+  });
+
+  it('should handle profile update scenario', async () => {
+    (upsertUserProfile as jest.Mock).mockResolvedValue({
+      operation: 'UPDATE',
+      data: {
+        data: {
+          updateUserProfile: {
+            id: 'profile-123',
+            owner: 'test-sub-123',
+            displayName: 'John Doe',
+            updatedAt: '2024-01-01'
+          }
+        }
+      }
+    });
+
+    const result = await handler(baseEvent, {} as Context, () => {});
     expect(result).toBe(baseEvent);
   });
 

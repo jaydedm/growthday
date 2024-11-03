@@ -11,7 +11,8 @@ import {
 } from '../../utils/cognito';
 import {
   checkUserExistenceInKeycloak,
-  createUserProfile,
+  upsertUserProfile,
+  formatUserName,
   linkUserSocialAccount,
   parseProviderInfo,
   setBrazeUserAttributes,
@@ -38,7 +39,7 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
     userPoolId,
     userName,
     request: {
-      userAttributes: { email, given_name, family_name }
+      userAttributes: { email, given_name, family_name, name }
     }
   } = event;
   logger.debug('Handling external provider sign-up', {
@@ -83,11 +84,18 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
 
     logger.info('User does not exist in Keycloak, creating new user');
     try {
+      const formattedName = formatUserName(
+        { given_name, family_name, name },
+        logger
+      );
+
       const newUser = await createUser(
         { userPoolId, email },
         {
+          ...formattedName,
           email,
-          email_verified: 'true'
+          email_verified: 'true',
+          'custom:profile_completed': 'true'
         }
       );
 
@@ -97,15 +105,12 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       logger.info('New user account created', { newUser });
 
       const username = newUser.Username;
-      const firstName = (given_name || '').trim();
-      const lastName = (family_name || '').trim();
-      const name = [firstName, lastName].join(' ').trim();
 
       const firstpromoterId = await setupFirstpromoterAccount(
         {
           email,
-          firstName,
-          lastName,
+          firstName: formattedName.given_name,
+          lastName: formattedName.family_name,
           customUuid: username
         },
         logger
@@ -131,15 +136,15 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
         setBrazeUserAttributes(
           {
             username,
-            firstName,
-            lastName,
+            firstName: formattedName.given_name,
+            lastName: formattedName.family_name,
             email
           },
           logger
         ),
-        createUserProfile(
+        upsertUserProfile(
           username,
-          { displayName: name },
+          { displayName: formattedName.name },
           appsyncClient,
           logger
         )
