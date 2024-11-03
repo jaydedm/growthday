@@ -1,0 +1,109 @@
+import Amplify
+import SwiftUI
+
+struct EmailSignupScreen: View {
+    var onAccountCreated: () -> Void = {}
+    var onLogin: () -> Void = {}
+
+    @Environment(AuthSessionModel.self) private var authSession
+    @State private var email = ""
+    @State private var password = ""
+    @State private var hasError = false
+    @State private var errorMessage = ""
+    @State private var shouldShowPassword = false
+
+    var body: some View {
+        VStack {
+            Spacer()
+
+            VStack(spacing: 16) {
+                LogoView()
+                TitleView(
+                    title: "Create your account", subtitle: nil
+                )
+                EmailInputField(email: $email, placeholder: "Email Address")
+                PasswordInputField(
+                    password: $password,
+                    shouldShowPassword: $shouldShowPassword,
+                    placeholder: "Password"
+                )
+
+                if hasError {
+                    ErrorTextView(errorMessage: errorMessage)
+                }
+                AlreadyHaveAccountView(
+                    parentId: Identifiers.Screens.SignUp.emailSignupPage)
+            }
+            .padding(.horizontal, 30)
+            .padding(.bottom, 30)
+
+            Button(action: {
+                handleCreateAccount()
+            }) {
+                Text("Create Account")
+                    .foregroundColor(.white)
+                    .fontWeight(.semibold)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.orange)
+                    .cornerRadius(30)
+            }
+            .padding(.horizontal, 30)
+            .padding(.bottom, 20)
+            SignupDisclaimerTextView()
+
+            Spacer()
+
+        }
+        .background(
+            Image("background-step1")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+        )
+    }
+
+    private func handleCreateAccount() {
+        guard !email.isEmpty, !password.isEmpty else {
+            errorMessage = "Please enter both email and password."
+            hasError = true
+            return
+        }
+        if !Validators.validateEmail(email) {
+            withAnimation { hasError = true }
+            errorMessage = "Please enter a valid email address"
+            return
+        }
+        if !Validators.validatePassword(password) {
+            withAnimation { hasError = true }
+            errorMessage =
+                "Password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
+            return
+        }
+
+        Analytics.track(
+            event: Click(
+                id: Identifiers.Screens.SignUp.submitButton,
+                type: .button,
+                parentId: Identifiers.Screens.SignUp.emailSignupPage,
+                name: "Create Account"
+            ))
+
+        Task {
+            do {
+                try await authSession.signUp(email: email, password: password)
+
+            } catch let error as AuthError {
+                withAnimation { hasError = true }
+                errorMessage = error.errorDescription
+                return
+            }
+        }
+        onAccountCreated()
+    }
+}
+
+// Preview
+#Preview {
+    EmailSignupScreen().environment(AuthSessionModel())
+}

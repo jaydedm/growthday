@@ -46,6 +46,7 @@ struct Identifiers {
             static let googleSignInButton = "google-sign-in-button"
             static let facebookSignInButton = "facebook-sign-in-button"
             static let freeTrialButton = "free-trial-button"
+            static let emailSigninPage = "email-signup-page"
         }
         
         enum SignUp {
@@ -54,6 +55,13 @@ struct Identifiers {
             static let submitButton = "sign-up-button"
             static let emailField = "sign-up-email-input"
             static let passwordField = "sign-up-password-input"
+            static let googleSignInButton = "google-sign-in-button"
+            static let facebookSignInButton = "facebook-sign-in-button"
+            static let appleSignInButton = "apple-sign-in-button"
+            static let emailSignInButton = "email-sign-in-button"
+            static let emailSignUpButton = "email-sign-up-button"
+            static let signupPage = "signup-page"
+            static let emailSignupPage = "email-signup-page"
         }
         
         enum Dashboard {

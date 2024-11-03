@@ -9,3 +9,21 @@ Next, generate models (Like amplifyconfiguration.json, these will also need to b
 ```
 npx amplify generate graphql-client-code --format=modelgen --model-target=swift --out=apps/ios
 ```
+
+### Sandbox Development
+
+First you want to generate the config that points at your backend:
+
+```
+mkdir -p ./dev && npx ampx generate outputs --out-dir ./dev --stack {{amplify-nextamplifygen2-josef-sandbox-ca85e1081b}}
+```
+
+open the `./dev` dir and copy the file contents of `amplify_outputs.json` to: `amplify_outputs_dev.json` in xcode
+
+Generate the models with the following command replacing the placeholder with your sandbox information
+
+```
+npx ampx generate graphql-client-code --out ./amplify/generated/models --format modelgen --model-target swift --stack {{amplify-nextamplifygen2-josef-sandbox-ca85e1081b}}
+```
+
+open the `./amplify/generated/models` directory and copy models into the `AmplifyModels` directory in xcode.

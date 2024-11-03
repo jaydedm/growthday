@@ -765,6 +765,7 @@
       }
     },
     "⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1134,6 +1135,7 @@
       }
     },
     "6 Digit-Code" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1178,6 +1180,9 @@
           }
         }
       }
+    },
+    "6-Digit Code" : {
+
     },
     "9 min" : {
       "localizations" : {
@@ -1788,6 +1793,9 @@
           }
         }
       }
+    },
+    "Already have an account?" : {
+
     },
     "Are you sure you want to discard your changes?" : {
       "localizations" : {
@@ -2594,6 +2602,7 @@
 
     },
     "Check %@ for a verification code." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3058,6 +3067,7 @@
       }
     },
     "Confirm Password" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3196,6 +3206,7 @@
       }
     },
     "Continue to App" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3473,6 +3484,9 @@
           }
         }
       }
+    },
+    "Create Account" : {
+
     },
     "Create your checklist for today" : {
 
@@ -4219,7 +4233,11 @@
         }
       }
     },
+    "Don't have an account?" : {
+
+    },
     "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4637,6 +4655,7 @@
       }
     },
     "Email" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4732,6 +4751,7 @@
 
     },
     "Enter the 6-digit code" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5162,6 +5182,7 @@
       }
     },
     "Forgot your Password?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6302,6 +6323,7 @@
 
     },
     "It's also possible that the email may arrive in your spam folder. If you still are having problems accessing your account please reach out to support@growthday.com." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7101,6 +7123,9 @@
     "Loading challenge..." : {
 
     },
+    "Log in" : {
+
+    },
     "Log In" : {
       "localizations" : {
         "de" : {
@@ -7435,6 +7460,7 @@
       }
     },
     "New to GrowthDay?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8185,6 +8211,7 @@
 
     },
     "Password" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9836,6 +9863,7 @@
       }
     },
     "Sign Up" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9880,6 +9908,9 @@
           }
         }
       }
+    },
+    "Signup" : {
+
     },
     "Sorry to see you go..." : {
 
@@ -9934,6 +9965,7 @@
       }
     },
     "Start your free trial" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10496,6 +10528,9 @@
       }
     },
     "Test video" : {
+
+    },
+    "The email may arrive in your spam folder. If you still have trouble accessing your account, please reach out to support@growthday.com." : {
 
     },
     "The event has ended" : {
@@ -11682,6 +11717,7 @@
       }
     },
     "Your Password Has Been Changed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

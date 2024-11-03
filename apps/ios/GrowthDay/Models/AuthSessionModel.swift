@@ -10,6 +10,7 @@ class AuthSessionModel {
     }
     var authStatus: authStatusEnum = .initializing
     var user: User? = nil
+    var userProfile: UserProfileViewModel? = nil
 
 
     init() {
@@ -21,6 +22,7 @@ class AuthSessionModel {
                 let user = try await authService.getCurrentUser()
                 authStatus = .signedIn
                 await fetchAndPopulateUserAttributes()
+                await userProfile!.refetch()
             } else {
                 authStatus = .signedOut
             }
@@ -29,7 +31,6 @@ class AuthSessionModel {
 
     func signIn(email: String, password: String) async throws -> () {
         let option = AWSAuthSignInOptions(authFlowType: .userPassword)
-
         let signInResult = try await authService.signIn(
             username: email,
             password: password,
@@ -222,6 +223,7 @@ class AuthSessionModel {
             DatadogService.identify(user)
             Analytics.identify(userId: userId)
             BrazeService.Identify(user)
+
         }
     }
 }

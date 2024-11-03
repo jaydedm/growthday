@@ -3,8 +3,13 @@ import SwiftUI
 
 struct UnauthenticatedStack: View {
     var body: some View {
-        NavigationStack() {
-            WelcomeScreen()
+        NavigationStack {
+            SignUpScreen()
         }
     }
+}
+
+// Preview
+#Preview {
+    UnauthenticatedStack()
 }
