@@ -1,12 +1,14 @@
 package com.growthday.models.state
 
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 
 sealed interface DashboardState {
     data class Data(
         val profileState: ProfileState,
         val dailyFireState: DailyFireState,
-        val featuredVideoState: FeaturedVideoState
+        val featuredVideoState: FeaturedVideoState,
+        val recentlyPlayed: List<RecentlyPlayed>? = emptyList()
     ) : DashboardState
 
     sealed interface Initial : DashboardState {

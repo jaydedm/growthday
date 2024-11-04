@@ -78,7 +78,7 @@ fun EntityInfiniteScrollCard(entity: Entity) {
                         entity.act(
                             ActionContext(
                                 playerModel = playerModel,
-                                appContext = context
+                                appContext = context,
                             )
                         )
                         navController.popBackStack()

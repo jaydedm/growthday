@@ -8,6 +8,8 @@ import kotlinx.datetime.toLocalDateTime
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Calendar
 
 fun getCurrentLocalDate(): LocalDate {
@@ -17,7 +19,8 @@ fun getCurrentLocalDate(): LocalDate {
 
 fun isToday(startTime: Temporal.DateTime?): Boolean {
     val startTimeFormatted = Instant.parse(startTime?.format())
-    val startLocalDateTime = LocalDateTime.ofInstant(startTimeFormatted, ZoneId.systemDefault()).toLocalDate()
+    val startLocalDateTime =
+        LocalDateTime.ofInstant(startTimeFormatted, ZoneId.systemDefault()).toLocalDate()
 
     val currentDate = Calendar.getInstance().apply {
         timeZone = java.util.TimeZone.getDefault()
@@ -36,3 +39,10 @@ fun remainingFormatTime(millis: Long): String =
     } else {
         "00:00"
     }
+
+fun isoTemporalDateTime(): Temporal.DateTime {
+    val zonedDateTime = ZonedDateTime.now().withZoneSameInstant(ZoneId.of("UTC"))
+    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSX")
+    val formattedDateTime = zonedDateTime.format(formatter)
+    return Temporal.DateTime(formattedDateTime)
+}

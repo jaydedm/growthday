@@ -40,7 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
@@ -54,7 +54,6 @@ import com.growthday.models.ChallengeWithProof
 import com.growthday.models.LearnScreenModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
-import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.queries.getEntity
@@ -77,9 +76,8 @@ fun LearnScreen(
     childEntityId: String? = null
 ) {
     val context = LocalContext.current
-    val learnModel: LearnScreenModel = viewModel()
-    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
-    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
+    val learnModel: LearnScreenModel = hiltViewModel()
+    val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
     val playerModel = rememberPlayerViewModel()
     val courses by learnModel.courses.observeAsState()
     val replays by learnModel.replays.observeAsState()
@@ -121,25 +119,27 @@ fun LearnScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                if (recentlyPlayed.isNotEmpty()) {
-                    item {
-                        Column(
-                            modifier = Modifier.padding(horizontal = 8.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 6.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
+                recentlyPlayed?.let {
+                    if (it.isNotEmpty()) {
+                        item {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 8.dp)
                             ) {
-                                Text(
-                                    text = stringResource(R.string.continue_watching),
-                                    style = typography(TextVariant.Heading3),
-                                    textAlign = TextAlign.Left
-                                )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(bottom = 6.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.continue_watching),
+                                        style = typography(TextVariant.Heading3),
+                                        textAlign = TextAlign.Left
+                                    )
+                                }
+                                RecentlyPlayedShelf(recentlyPlayed = it)
                             }
-                            RecentlyPlayedShelf(recentlyPlayed = recentlyPlayed)
                         }
                     }
                 }

@@ -14,16 +14,22 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.android.gms.cast.framework.CastContext
 import com.growthday.MainActivity
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.models.mediaPlayer.CastPlayerStatusListener
 import com.growthday.models.mediaPlayer.ExoPlayerProgressListener
 import com.growthday.models.mediaPlayer.ExoPlayerStatusListener
 import com.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
+import dagger.hilt.android.AndroidEntryPoint
 import java.util.UUID
+import javax.inject.Inject
 
 private const val TAG = "MediaPlayerService"
 
+@AndroidEntryPoint
 class MediaPlayerService : MediaSessionService() {
+    @Inject
+    lateinit var recentlyPlayedRepository: RecentlyPlayedRepository
     private var exoPlayer: Player? = null
     private var castPlayer: Player? = null
     private var currentPlayer: Player? = null
@@ -74,7 +80,10 @@ class MediaPlayerService : MediaSessionService() {
     private fun initExoPlayer() {
         try {
             val player = ExoPlayer.Builder(this).build()
-            exoPlayerProgressListener = ExoPlayerProgressListener(player)
+            exoPlayerProgressListener = ExoPlayerProgressListener(
+                recentlyPlayedRepository = recentlyPlayedRepository,
+                player = player
+            )
             exoPlayerStatusListener = ExoPlayerStatusListener()
             player.addListener(exoPlayerStatusListener)
             player.addListener(exoPlayerProgressListener)
@@ -94,7 +103,10 @@ class MediaPlayerService : MediaSessionService() {
         try {
             val castContext = CastContext.getSharedInstance(this)
             val player = CastPlayer(castContext).apply {
-                castPlayerProgressListener = CastPlayerProgressListener(this@apply)
+                castPlayerProgressListener = CastPlayerProgressListener(
+                    recentlyPlayedRepository = recentlyPlayedRepository,
+                    player = this@apply
+                )
                 castPlayerStatusListener = CastPlayerStatusListener()
                 addListener(castPlayerStatusListener)
                 addListener(castPlayerProgressListener)
@@ -130,7 +142,6 @@ class MediaPlayerService : MediaSessionService() {
         // TODO: Pass all currentMediaItems between players; prune completed items
         currentPlayer?.let { oldPlayer ->
             if (oldPlayer is CastPlayer) {
-                castPlayerProgressListener.reset()
                 newPlayer.playWhenReady = false
             } else {
                 // SWITCHING TO CAST PLAYER
@@ -139,7 +150,6 @@ class MediaPlayerService : MediaSessionService() {
                 }
                 newPlayer.playWhenReady = oldPlayer.playWhenReady
                 oldPlayer.stop()
-                exoPlayerProgressListener.reset()
             }
 
             newPlayer.prepare()

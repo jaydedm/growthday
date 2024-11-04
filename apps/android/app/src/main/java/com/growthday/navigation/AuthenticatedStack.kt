@@ -61,7 +61,6 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.models.DeveloperOptionsModel
 import com.growthday.models.LocalDeveloperOptionsProvider
-import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.SnackbarManager
 import com.growthday.models.SubscriptionPlan
 import com.growthday.screens.BrendonAIWebView
@@ -96,15 +95,12 @@ import kotlinx.coroutines.launch
 
 val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
-val LocalRecentlyPlayedModel =
-    compositionLocalOf<RecentlyPlayedModel> { error("No RecentlyPlayedModel provided to AppNavigator") }
 val LocalSubscriptionPlan =
     compositionLocalOf<SubscriptionPlan> { error("No SubscriptionPlan provided to AppNavigator") }
 
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
-    val recentlyPlayedModel: RecentlyPlayedModel = viewModel()
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
@@ -175,7 +171,6 @@ fun AuthenticatedStack() {
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
         LocalUnauthNavController provides navController,
-        LocalRecentlyPlayedModel provides recentlyPlayedModel,
         LocalDeveloperOptionsProvider provides developerOptionsModel,
         LocalSubscriptionPlan provides subscriptionPlan
     ) {

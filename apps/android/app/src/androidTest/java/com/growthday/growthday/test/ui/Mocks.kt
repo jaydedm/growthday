@@ -11,7 +11,6 @@ import com.growthday.LocalAuthSession
 import com.growthday.LocalCastPlayerViewModel
 import com.growthday.LocalExoPlayerViewModel
 import com.growthday.models.AuthSessionModel
-import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.mediaPlayer.CastPlayerViewModel
 import com.growthday.models.mediaPlayer.ExoPlayerViewModel
 import com.growthday.styles.GrowthDayTheme
@@ -21,7 +20,6 @@ object Mock {
     val authModel = mockk<AuthSessionModel>(relaxed = true)
     val exoPlayerModel = mockk<ExoPlayerViewModel>(relaxed = true)
     val castPlayerModel = mockk<CastPlayerViewModel>(relaxed = true)
-    val recentlyPlayedModel = mockk<RecentlyPlayedModel>(relaxed = true)
 }
 
 /**
@@ -31,7 +29,10 @@ object Mock {
  * @param content Composable you want to provide the values to
  * */
 @Composable
-fun MockWithThemeAndProviders(providers: List<ProvidedValue<*>>? = emptyList(), content: @Composable () -> Unit) {
+fun MockWithThemeAndProviders(
+    providers: List<ProvidedValue<*>>? = emptyList(),
+    content: @Composable () -> Unit
+) {
     val defaultProviders = listOf(
         LocalAuthSession provides Mock.authModel,
         LocalExoPlayerViewModel provides Mock.exoPlayerModel,

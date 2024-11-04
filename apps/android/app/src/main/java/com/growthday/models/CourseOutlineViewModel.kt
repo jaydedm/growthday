@@ -5,11 +5,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getChildList
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.state.CourseOutlineState
 import com.growthday.services.api.queries.getEntity
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,13 +20,24 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CourseOutlineViewModel : ViewModel() {
+@HiltViewModel
+class CourseOutlineViewModel @Inject constructor(
+    private val recentlyPlayedRepository: RecentlyPlayedRepository
+) : ViewModel() {
 
     private val outline = MutableStateFlow<CourseOutline?>(null)
     private val progressUpdates = MutableStateFlow<Map<String, Double>>(emptyMap())
     private val isLoading = MutableStateFlow(false)
     private val courseEntity = MutableStateFlow<Entity?>(null)
+    private val recentlyPlayed = recentlyPlayedRepository.lastUpdatedRecentlyPlayed
+
+    init {
+        viewModelScope.launch {
+            updateOutlineWithProgress()
+        }
+    }
 
     val state: StateFlow<CourseOutlineState> =
         combine(outline, progressUpdates, isLoading) { courseOutline, progressMap, loading ->
@@ -51,7 +63,7 @@ class CourseOutlineViewModel : ViewModel() {
             CourseOutlineState(null, null)
         )
 
-    fun fetchCourseOutline(currentMediaItem: MediaItem?, recentlyPlayed: RecentlyPlayed?) {
+    fun fetchCourseOutline(currentMediaItem: MediaItem?) {
         viewModelScope.launch {
             val newParentId = currentMediaItem?.getCustomMetadata()?.parentId
             if (newParentId != null && newParentId != state.value.parentId) {
@@ -62,21 +74,20 @@ class CourseOutlineViewModel : ViewModel() {
                 }.collect { course ->
                     course?.let {
                         courseEntity.value = course
-                        buildCourseOutline(it.getChildList(), recentlyPlayed)
+                        buildCourseOutline(it.getChildList())
                     }
                     isLoading.value = false
                 }
             } else {
                 courseEntity.value?.getChildList()?.let {
-                    buildCourseOutline(it, recentlyPlayed)
+                    buildCourseOutline(it)
                 }
             }
         }
     }
 
     private suspend fun buildCourseOutline(
-        children: List<Entity>,
-        recentlyPlayed: RecentlyPlayed? = null,
+        children: List<Entity>
     ) {
         val chapters = mutableListOf<Chapter>()
         val courseLessons = mutableListOf<Lesson>()
@@ -88,7 +99,7 @@ class CourseOutlineViewModel : ViewModel() {
                     val chapterLessons = child.getChildList()
                         .sortedBy { it.order }
                         .map { lesson ->
-                            val progress = recentlyPlayed?.children
+                            val progress = recentlyPlayed.value?.children
                                 ?.firstOrNull { it.entityId == lesson.id }
                                 ?.playbackPercentage ?: 0.0
 
@@ -112,7 +123,7 @@ class CourseOutlineViewModel : ViewModel() {
                 }
 
                 EntityType.COURSE_LESSON -> {
-                    val progress = recentlyPlayed?.children
+                    val progress = recentlyPlayed.value?.children
                         ?.firstOrNull { it.entityId == child.id }
                         ?.playbackPercentage ?: 0.0
 
@@ -142,7 +153,7 @@ class CourseOutlineViewModel : ViewModel() {
                 courseId = children.first().rootEntityId,
                 lessons = courseLessons,
                 chapters = chapters,
-                progress = recentlyPlayed?.playbackPercentage ?: 0.0
+                progress = recentlyPlayed.value?.playbackPercentage ?: 0.0
             )
         }
     }
@@ -151,6 +162,20 @@ class CourseOutlineViewModel : ViewModel() {
         progressUpdates.update { currentProgressMap ->
             currentProgressMap.toMutableMap().apply {
                 this[lessonId] = newProgress
+            }
+        }
+    }
+
+    // Whenever the last-updated RecentlyPlayed object receives an update,
+    // update the course outline with the new progress
+    private suspend fun updateOutlineWithProgress() {
+        recentlyPlayed.collect {
+            it?.let { recentlyPlayed ->
+                courseEntity.value?.let { course ->
+                    if (course.id == recentlyPlayed.entityId) {
+                        buildCourseOutline(course.getChildList())
+                    }
+                }
             }
         }
     }

@@ -21,8 +21,8 @@ import com.amplifyframework.datastore.generated.model.EntityImageType
 import com.amplifyframework.datastore.generated.model.EntityRelations
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.Challenge
-import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.services.api.queries.getEntity
 import com.growthday.views.player.MediaPlayerUIState
@@ -39,11 +39,7 @@ suspend fun Entity.act(context: ActionContext) {
     when (entityType) {
         EntityType.REPLAY -> {
             try {
-                val recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
-                if (recentlyPlayed == null) {
-                    RecentlyPlayedModel.createReplayRecentlyPlayed(this)
-                }
+                context.playerModel?.recordRecentlyPlayed(this)
                 getMediaItems()
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Replay: ${e.message}")
@@ -54,11 +50,7 @@ suspend fun Entity.act(context: ActionContext) {
 
         EntityType.FEATURED_VIDEO -> {
             try {
-                val recentlyPlayed: RecentlyPlayed? =
-                    RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
-                if (recentlyPlayed == null) {
-                    RecentlyPlayedModel.createFeaturedVideoRecentlyPlayed(this)
-                }
+                context.playerModel?.recordRecentlyPlayed(this)
                 getMediaItems()
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing MediaItems for Featured Video: ${e.message}")
@@ -73,17 +65,13 @@ suspend fun Entity.act(context: ActionContext) {
                     slugId = rootEntityId,
                     withChildren = true
                 )?.let { course ->
-                    var recentlyPlayed: RecentlyPlayed? =
-                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == course.id }
-
+                    val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(
+                        this,
+                        course
+                    )
                     course.getChildList().let { childList ->
-                        if (recentlyPlayed == null) {
-                            recentlyPlayed =
-                                RecentlyPlayedModel.createLessonRecentlyPlayed(course, this)
-                        }
-
                         val completedLessonIds = recentlyPlayed?.children
-                            ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
                             ?.map { it.entityId }
                             .orEmpty()
 
@@ -110,12 +98,9 @@ suspend fun Entity.act(context: ActionContext) {
                     slugId = id,
                     withChildren = true
                 )?.let { course ->
-                    var recentlyPlayed: RecentlyPlayed? =
-                        RecentlyPlayedModel.getItems().firstOrNull { it.entityId == id }
                     course.getChildList().sortedBy { it.order }.let { childList ->
-                        if (recentlyPlayed == null) {
-                            recentlyPlayed = RecentlyPlayedModel.createCourseRecentlyPlayed(course)
-                        }
+
+                        val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(course)
 
                         // Create a map of entityId to RecentlyPlayedChild for quick lookup
                         val recentlyPlayedMap =
@@ -123,7 +108,7 @@ suspend fun Entity.act(context: ActionContext) {
 
                         // Build list of completed lesson ids
                         val completedLessonIds = recentlyPlayed?.children
-                            ?.filter { it.playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                            ?.filter { it.playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD }
                             ?.map { it.entityId }
                             .orEmpty()
 

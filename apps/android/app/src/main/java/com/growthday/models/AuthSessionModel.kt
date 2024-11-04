@@ -16,13 +16,17 @@ import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
-import com.amplifyframework.kotlin.auth.KotlinAuthFacade
 import com.amplifyframework.kotlin.core.Amplify
+import com.growthday.domain.repository.RecentlyPlayedRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-
-class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : ViewModel() {
+@HiltViewModel
+class AuthSessionModel @Inject constructor(
+    private val recentlyPlayedRepository: RecentlyPlayedRepository,
+) : ViewModel() {
     companion object {
         suspend fun getUser(): AuthUser {
             return Amplify.Auth.getCurrentUser()
@@ -50,9 +54,9 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
     init {
         viewModelScope.launch {
             try {
-                val session = auth.fetchAuthSession()
+                val session = Amplify.Auth.fetchAuthSession()
                 if (session.isSignedIn) {
-                    val user = auth.getCurrentUser()
+                    val user = Amplify.Auth.getCurrentUser()
                     getGroups()
                     getZipCode()
                     getTimeZone()
@@ -78,9 +82,9 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
                 val options = AWSCognitoAuthSignInOptions.builder()
                     .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
                     .build()
-                val signInResult = auth.signIn(email, password, options)
+                val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
-                    val user = auth.getCurrentUser()
+                    val user = Amplify.Auth.getCurrentUser()
                     authStatus.value = AuthStatus.SIGNED_IN
                     userId.value = user.userId
                     getGroups()
@@ -104,9 +108,9 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
     ): AuthException? {
         var error: AuthException? = null
         try {
-            val signInResult = auth.signInWithSocialWebUI(authProvider, callingActivity)
+            val signInResult = Amplify.Auth.signInWithSocialWebUI(authProvider, callingActivity)
             if (signInResult.isSignedIn) {
-                val user = auth.getCurrentUser()
+                val user = Amplify.Auth.getCurrentUser()
                 authStatus.value = AuthStatus.SIGNED_IN
                 userId.value = user.userId
             }
@@ -130,7 +134,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
                 .build()
 
             try {
-                val signUpResult = auth.signUp(email, password, options)
+                val signUpResult = Amplify.Auth.signUp(email, password, options)
                 if (signUpResult.isSignUpComplete) {
                     signIn(email, password)
                 }
@@ -144,7 +148,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
 
     private suspend fun getEmail() {
         try {
-            val attributesResult = auth.fetchUserAttributes()
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
             val emailAttribute =
                 attributesResult.firstOrNull { it.key == AuthUserAttributeKey.email() }
             email.value = emailAttribute?.value
@@ -155,7 +159,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
 
     private suspend fun getZipCode() {
         try {
-            val attributesResult = auth.fetchUserAttributes()
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
 
             val zipCodeAttribute =
                 attributesResult.firstOrNull { it.key == AuthUserAttributeKey.locale() }
@@ -167,7 +171,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
 
     private suspend fun getTimeZone() {
         try {
-            val attributesResult = auth.fetchUserAttributes()
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
 
             val timeZoneAttribute =
                 attributesResult.firstOrNull { it.key == AuthUserAttributeKey.zoneInfo() }
@@ -179,7 +183,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
 
     private suspend fun getPhone() {
         try {
-            val attributesResult = auth.fetchUserAttributes()
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
 
             val phoneAttribute =
                 attributesResult.firstOrNull { it.key == AuthUserAttributeKey.phoneNumber() }
@@ -191,7 +195,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
 
     private suspend fun getGroups() {
         try {
-            val session = auth.fetchAuthSession() as AWSCognitoAuthSession
+            val session = Amplify.Auth.fetchAuthSession() as AWSCognitoAuthSession
             session.accessToken?.let { token ->
                 val payload = CognitoJWTParser.getPayload(token)
                 val groups = payload.optJSONArray("cognito:groups")
@@ -211,7 +215,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
     suspend fun sendVerificationCode(email: String): AuthException? {
         var error: AuthException? = null
         try {
-            auth.resetPassword(email)
+            Amplify.Auth.resetPassword(email)
         } catch (e: AuthException) {
             Log.e(tag, "Password reset failed: $e") // NON-NLS
             error = e
@@ -226,7 +230,7 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
     ): AuthException? {
         var error: AuthException? = null
         try {
-            auth.confirmResetPassword(
+            Amplify.Auth.confirmResetPassword(
                 email,
                 password,
                 confirmationCode
@@ -239,7 +243,8 @@ class AuthSessionModel(private val auth: KotlinAuthFacade = Amplify.Auth) : View
     }
 
     suspend fun signOut() {
-        auth.signOut()
+        recentlyPlayedRepository.reset()
+        Amplify.Auth.signOut()
         authStatus.value = AuthStatus.SIGNED_OUT
         userId.value = null
     }

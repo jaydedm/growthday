@@ -36,10 +36,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.Chapter
 import com.growthday.models.CourseOutlineViewModel
 import com.growthday.models.Lesson
-import com.growthday.models.RecentlyPlayedModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -51,14 +51,12 @@ fun CourseOutlineView(
 ) {
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val recentlyPlayed by playerModel.recentlyPlayed.observeAsState(null)
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(currentMediaItem, recentlyPlayed) {
+    LaunchedEffect(currentMediaItem) {
         viewModel.fetchCourseOutline(
-            currentMediaItem = currentMediaItem,
-            recentlyPlayed = recentlyPlayed
+            currentMediaItem = currentMediaItem
         )
     }
 
@@ -197,7 +195,7 @@ private fun LessonProgressIndicator(progress: Double) {
             .size(30.dp)
     ) {
         when (progress) {
-            in 0.0..RecentlyPlayedModel.COMPLETION_THRESHOLD -> {
+            in 0.0..RecentlyPlayedRepository.COMPLETION_THRESHOLD -> {
                 CircularProgressIndicator(
                     progress = { progress.toFloat() / 100f },
                     strokeWidth = 3.dp,
@@ -205,7 +203,7 @@ private fun LessonProgressIndicator(progress: Double) {
                 )
             }
 
-            in RecentlyPlayedModel.COMPLETION_THRESHOLD..100.0 -> {
+            in RecentlyPlayedRepository.COMPLETION_THRESHOLD..100.0 -> {
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = "Lesson complete",

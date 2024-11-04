@@ -3,7 +3,7 @@ package com.growthday.extensions
 import android.util.Log
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
-import com.growthday.models.RecentlyPlayedModel
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.services.api.queries.getEntity
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
@@ -28,7 +28,7 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
 
                     // Build list of completed lesson ids
                     val completedLessonIds = this.children
-                        .filter { it.playbackPercentage > RecentlyPlayedModel.COMPLETION_THRESHOLD }
+                        .filter { it.playbackPercentage > RecentlyPlayedRepository.COMPLETION_THRESHOLD }
                         .map { it.entityId }
 
                     // Filter out completed media items, sort remaining lessons by lastPlayedAt

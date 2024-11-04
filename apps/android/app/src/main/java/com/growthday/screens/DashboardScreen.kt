@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.TimeOfDay
@@ -70,7 +71,6 @@ import com.growthday.models.state.DashboardState
 import com.growthday.models.state.FeaturedVideoState
 import com.growthday.models.state.ProfileState
 import com.growthday.navigation.LocalAuthNavController
-import com.growthday.navigation.LocalRecentlyPlayedModel
 import com.growthday.navigation.Screen
 import com.growthday.navigation.handleNavigation
 import com.growthday.services.analytics.AnalyticsService
@@ -100,9 +100,8 @@ fun DashboardScreen(
     startDailyFire: Boolean = false,
     startFeaturedVideo: Boolean = false
 ) {
-    val recentlyPlayedModel = LocalRecentlyPlayedModel.current
-    val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
     val state by viewModel.state.collectAsState()
+    val recentlyPlayed = (state as? DashboardState.Data)?.recentlyPlayed
     val dailyFireState = (state as? DashboardState.Data)?.dailyFireState
     val featuredVideoState = (state as? DashboardState.Data)?.featuredVideoState
     val currentShelf = remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
@@ -142,21 +141,24 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.Start,
                     ) {
                         DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
-                        if (recentlyPlayed.isNotEmpty()) {
-                            Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-                            DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
+                        recentlyPlayed?.let {
+                            if (it.isNotEmpty()) {
+                                Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+                                DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
+                            }
                         }
                     }
 
-                    currentShelf.value.View()
+                    currentShelf.value.View(recentlyPlayed)
 
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {when (dailyFireState) {
-                        is DailyFireState.Data -> {
-                            DailyFirePlayer(
-                                dailyFire = dailyFireState.dailyFire,
-                                autoplay = startDailyFire
-                            )
-                        }
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        when (dailyFireState) {
+                            is DailyFireState.Data -> {
+                                DailyFirePlayer(
+                                    dailyFire = dailyFireState.dailyFire,
+                                    autoplay = startDailyFire
+                                )
+                            }
 
                             is DailyFireState.Loading -> {
                                 SkeletonView(
@@ -173,13 +175,14 @@ fun DashboardScreen(
                     }
 
 
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {                    when (featuredVideoState) {
-                        is FeaturedVideoState.Data -> {
-                            FeaturedVideoCard(
-                                featuredVideo = featuredVideoState.featuredVideo,
-                                autoplay = startFeaturedVideo
-                            )
-                        }
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        when (featuredVideoState) {
+                            is FeaturedVideoState.Data -> {
+                                FeaturedVideoCard(
+                                    featuredVideo = featuredVideoState.featuredVideo,
+                                    autoplay = startFeaturedVideo
+                                )
+                            }
 
                             is FeaturedVideoState.Loading -> {
                                 SkeletonView(
@@ -439,16 +442,16 @@ private enum class DashboardShelf {
     CONTINUE_WATCHING;
 
     @Composable
-    fun View() {
+    fun View(recentlyPlayed: List<RecentlyPlayed>? = null) {
         when (this) {
             RECOMMENDED_VIDEOS -> {
                 RecommendedShelf()
             }
 
             CONTINUE_WATCHING -> {
-                val recentlyPlayedModel = LocalRecentlyPlayedModel.current
-                val recentlyPlayed by recentlyPlayedModel.recentlyPlayed.collectAsState()
-                RecentlyPlayedShelf(recentlyPlayed, modifier = Modifier.padding(start = 16.dp))
+                recentlyPlayed?.let {
+                    RecentlyPlayedShelf(it, modifier = Modifier.padding(start = 16.dp))
+                }
             }
         }
     }

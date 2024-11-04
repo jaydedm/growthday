@@ -101,7 +101,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
                                     it.act(
                                         ActionContext(
                                             playerModel = playerModel,
-                                            appContext = context
+                                            appContext = context,
                                         )
                                     )
                                 }

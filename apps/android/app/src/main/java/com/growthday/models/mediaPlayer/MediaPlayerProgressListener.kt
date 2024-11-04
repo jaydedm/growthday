@@ -2,8 +2,6 @@ package com.growthday.models.mediaPlayer
 
 import android.util.Log
 import androidx.annotation.OptIn
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.media3.cast.CastPlayer
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
@@ -12,40 +10,38 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isTextLesson
-import com.growthday.models.RecentlyPlayedModel
 import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.services.api.mutations.updateRecentlyPlayed
+import com.growthday.utils.isoTemporalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
+import javax.inject.Inject
 
 /**
  * [MediaPlayerProgressListener] is responsible for recording updates to [RecentlyPlayed] items
  * while the media is playing.
  * */
-abstract class MediaPlayerProgressListener : Player.Listener {
+abstract class MediaPlayerProgressListener(
+    private val recentlyPlayedRepository: RecentlyPlayedRepository
+) : Player.Listener {
     private val TAG = "MediaPlayerProgressListener"
     abstract val player: Player
     private val _isPlaying get() = player.isPlaying
     private var _updateProgressJob: Job? = null
-    private val _recentlyPlayed = MutableLiveData<RecentlyPlayed?>(null)
-    private val _currentRecentlyPlayed
-        get() = RecentlyPlayedModel.getItems().firstOrNull {
+    private val _recentlyPlayedForCurrentMedia
+        get() = recentlyPlayedRepository.items.value?.firstOrNull {
             it.entityId == currentMediaItem?.mediaId || it.entityId == currentMediaItem?.getCustomMetadata()?.parentId
         }
     private val _currentPosition get() = player.currentPosition
     private val _mediaItemDuration get() = player.duration
     val currentMediaItem get() = player.currentMediaItem
-    val recentlyPlayed: LiveData<RecentlyPlayed?> = _recentlyPlayed
-
-    fun reset() {
-        _recentlyPlayed.postValue(null)
-    }
 
     /***
      * Called when the playback state changes.
@@ -92,20 +88,20 @@ abstract class MediaPlayerProgressListener : Player.Listener {
 
     /**
      * @see [Player.Listener.onTracksChanged]
-     * Use the [_currentRecentlyPlayed] to resume playback from the previous position
+     * Use the [_recentlyPlayedForCurrentMedia] to resume playback from the previous position
      * */
     override fun onTracksChanged(tracks: Tracks) {
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
         try {
-            _currentRecentlyPlayed?.let { recentlyPlayed ->
+            _recentlyPlayedForCurrentMedia?.let { recentlyPlayed ->
                 val playbackPercentage = recentlyPlayed.children
                     ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
                     ?.playbackPercentage
                     ?: recentlyPlayed.playbackPercentage
 
                 val targetPosition =
-                    if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex) && playbackPercentage >= RecentlyPlayedModel.COMPLETION_THRESHOLD) {
+                    if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex) && playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD) {
                         0L
                     } else {
                         (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
@@ -123,7 +119,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
     private fun startProgressUpdateJob(isTextLesson: Boolean): Job {
         return CoroutineScope(Dispatchers.Main).launch {
             while (_isPlaying || isTextLesson) {
-                _currentRecentlyPlayed?.entityType?.let {
+                _recentlyPlayedForCurrentMedia?.entityType?.let {
                     when (it) {
                         EntityType.REPLAY -> updateReplayPlaybackProgress()
                         EntityType.COURSE -> updateCoursePlaybackProgress()
@@ -144,18 +140,16 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      */
     private suspend fun updateReplayPlaybackProgress() {
         try {
-            _currentRecentlyPlayed?.let {
+            _recentlyPlayedForCurrentMedia?.let {
                 val input = UpdateRecentlyPlayedInput(
                     images = it.images ?: emptyList(),
                     entityType = it.entityType,
                     entityId = it.entityId,
-                    lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
+                    lastPlayedAt = isoTemporalDateTime(),
                     playbackPercentage = getCurrentPlaybackPercentage(),
                     id = it.id
                 )
-                updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                    _recentlyPlayed.postValue(updatedRecentlyPlayed)
-                }
+                updateRecentlyPlayed(it, input)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error while updating replay progress: ${e.message}")
@@ -169,18 +163,16 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      * Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateFeaturedVideoPlaybackProgress() {
-        _currentRecentlyPlayed?.let {
+        _recentlyPlayedForCurrentMedia?.let {
             val input = UpdateRecentlyPlayedInput(
                 images = it.images ?: emptyList(),
                 entityType = it.entityType,
                 entityId = it.entityId,
-                lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt(),
+                lastPlayedAt = isoTemporalDateTime(),
                 playbackPercentage = getCurrentPlaybackPercentage(),
                 id = it.id
             )
-            updateRecentlyPlayed(it, input)?.let { updatedRecentlyPlayed ->
-                _recentlyPlayed.postValue(updatedRecentlyPlayed)
-            }
+            updateRecentlyPlayed(it, input)
         }
     }
 
@@ -192,8 +184,8 @@ abstract class MediaPlayerProgressListener : Player.Listener {
      */
     private suspend fun updateCoursePlaybackProgress() {
         try {
-            val lastPlayedAt = RecentlyPlayedModel.computeLastPlayedAt()
-            _currentRecentlyPlayed?.let { recentlyPlayed ->
+            val lastPlayedAt = isoTemporalDateTime()
+            _recentlyPlayedForCurrentMedia?.let { recentlyPlayed ->
                 recentlyPlayed.children?.let { children ->
                     val updatedLessons = updateRecentlyPlayedCourseLessons(children).toMutableList()
                     val isTextLesson = currentMediaItem?.isTextLesson()
@@ -236,9 +228,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
                         playbackPercentage = courseProgress,
                         id = recentlyPlayed.id
                     )
-                    updateRecentlyPlayed(recentlyPlayed, input)?.let { updatedRecentlyPlayed ->
-                        _recentlyPlayed.postValue(updatedRecentlyPlayed)
-                    }
+                    updateRecentlyPlayed(recentlyPlayed, input)
                 }
             }
         } catch (e: Exception) {
@@ -262,7 +252,7 @@ abstract class MediaPlayerProgressListener : Player.Listener {
                 if (recentLesson.entityId == currentMediaItem?.mediaId) {
                     // Update the existing lesson
                     recentLesson.copyOfBuilder()
-                        .lastPlayedAt(RecentlyPlayedModel.computeLastPlayedAt())
+                        .lastPlayedAt(isoTemporalDateTime())
                         .playbackPercentage(getCurrentPlaybackPercentage())
                         .build()
                 } else {
@@ -311,5 +301,12 @@ abstract class MediaPlayerProgressListener : Player.Listener {
 }
 
 @OptIn(UnstableApi::class)
-class CastPlayerProgressListener(override val player: CastPlayer) : MediaPlayerProgressListener()
-class ExoPlayerProgressListener(override val player: ExoPlayer) : MediaPlayerProgressListener()
+class CastPlayerProgressListener @Inject constructor(
+    recentlyPlayedRepository: RecentlyPlayedRepository,
+    override val player: CastPlayer
+) : MediaPlayerProgressListener(recentlyPlayedRepository)
+
+class ExoPlayerProgressListener @Inject constructor(
+    recentlyPlayedRepository: RecentlyPlayedRepository,
+    override val player: ExoPlayer
+) : MediaPlayerProgressListener(recentlyPlayedRepository)

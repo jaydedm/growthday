@@ -6,17 +6,26 @@ import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.SocialProof
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listEntitiesByType
 import com.growthday.services.api.requests.listChallenges
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LearnScreenModel : ViewModel() {
+@HiltViewModel
+class LearnScreenModel @Inject constructor(
+    private val recentlyPlayedRepository: RecentlyPlayedRepository
+) : ViewModel() {
+    val recentlyPlayed: StateFlow<List<RecentlyPlayed>?> = recentlyPlayedRepository.items
     val courses = MutableLiveData(emptyList<Entity>())
     val replays = MutableLiveData(emptyList<Entity>())
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())

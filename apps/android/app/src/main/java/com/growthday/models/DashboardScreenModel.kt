@@ -2,6 +2,7 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetDailyFireUseCase
 import com.growthday.domain.usecase.GetFeaturedVideoUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
@@ -23,11 +24,13 @@ import javax.inject.Inject
 @HiltViewModel
 class DashboardScreenModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val getDailyFireUseCase: GetDailyFireUseCase,
     private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
 ) : ViewModel() {
 
+    private val recentlyPlayed = recentlyPlayedRepository.items
     private val profileState = MutableStateFlow<ProfileState>(ProfileState.Initial.Loading)
     private val dailyFireState = MutableStateFlow<DailyFireState>(DailyFireState.Loading)
     private val featuredVideoState =
@@ -35,13 +38,15 @@ class DashboardScreenModel @Inject constructor(
 
     val state: StateFlow<DashboardState> = combine(
         profileState,
+        recentlyPlayed,
         dailyFireState,
         featuredVideoState
-    ) { profile, dailyFire, featuredVideo ->
+    ) { profile, recentlyPlayed, dailyFire, featuredVideo ->
         DashboardState.Data(
             profileState = profile,
             dailyFireState = dailyFire,
-            featuredVideoState = featuredVideo
+            featuredVideoState = featuredVideo,
+            recentlyPlayed = recentlyPlayed
         )
     }.stateIn(
         viewModelScope,
@@ -49,12 +54,16 @@ class DashboardScreenModel @Inject constructor(
         DashboardState.Data(
             profileState = ProfileState.Initial.Loading,
             dailyFireState = DailyFireState.Loading,
-            featuredVideoState = FeaturedVideoState.Loading
+            featuredVideoState = FeaturedVideoState.Loading,
+            recentlyPlayed = null
         )
     )
 
     init {
         viewModelScope.launch {
+            if (recentlyPlayed.value == null) {
+                recentlyPlayedRepository.prepare()
+            }
             fetchUserProfile()
             fetchDailyFire()
             fetchFeaturedVideo()
