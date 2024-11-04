@@ -33,52 +33,44 @@ public struct DailyCallParticipants: Equatable {
     /// ```
     public let visible: [Int: DailyCallParticipant]
     public let screenSharingParticipant: DailyCallParticipant?
-
-    /// Makes a stabilized copy of the newly visible participants.
+    
+    /// Makes a stabilized copy of the new visible participants.
     ///
-    /// Existing participants from the previous value will maintain a stable position in the UI, with new and
-    /// existing participants that were displaced by the total number of visible participants decreasing will
-    /// be placed in available positions in priority order.
+    /// This method ensures existing participants from the current `visible` dictionary maintain a stable
+    /// position in the UI. Newly joined participants are added in available positions in priority order.
     ///
-    /// - Parameter other: the new participants.
-    /// - Returns: a stabilized copy of the new participants.
-    public func stabilize(_ other: DailyCallParticipants) -> DailyCallParticipants {
-        // We need to know the max index to determine which existing participants will be displaced.
-        let maxExistingIndex = min(visible.count, other.visible.count) - 1
-
-        // Make a dictionary that can be used to filter and access the newly visible participants.
-        let otherParticipantsByID = other.visible
-            .reduce(into: [:]) { $0[$1.value.id] = $1.value }
-
-        // Filter the existing participants to remove those that will be displaced and also exist in the newly
-        // visible participants.
-        let existingParticipantEntries = visible
+    /// - Parameters:
+    ///   - currentVisible: The current visible participants dictionary.
+    ///   - newVisible: The newly built visible participants dictionary.
+    /// - Returns: A stabilized visible dictionary.
+    public static func stabilize(
+        currentVisible: [Int: DailyCallParticipant],
+        newVisible: [Int: DailyCallParticipant]
+    ) -> [Int: DailyCallParticipant] {
+        let maxExistingIndex = min(currentVisible.count, newVisible.count) - 1
+        
+        // Create a dictionary of the new visible participants by their ID
+        let newVisibleByID = newVisible.reduce(into: [:]) { $0[$1.value.id] = $1.value }
+        
+        // Filter current participants to retain stable positions for those who still exist in newVisible
+        let existingEntries = currentVisible
             .filter { $0.key <= maxExistingIndex }
-            .filter { otherParticipantsByID.keys.contains($0.value.id) }
-            .compactMapValues { otherParticipantsByID[$0.id] }
-
-        // Make a set to filter existing participants from the newly visible participants.
-        let existingParticipantIDs = Set(existingParticipantEntries.values.map(\.id))
-
-        // Make an iterator for the unplaced participants, so they can be placed in new positions not already
-        // occupied by existing participants, in priority order. The values from `other.visible` *must* be
-        // used because the values in `visible` will be stale when this method is called.
-        var unplacedParticipants = (0 ..< other.visible.count)
-            .compactMap { other.visible[$0] }
-            .filter { existingParticipantIDs.contains($0.id) == false }
+            .filter { newVisibleByID.keys.contains($0.value.id) }
+            .compactMapValues { newVisibleByID[$0.id] }
+        
+        // Create a set of IDs to track which participants are already placed in existing positions
+        let placedParticipantIDs = Set(existingEntries.values.map(\.id))
+        
+        // Iterator for new participants that were not in existing positions
+        var unplacedParticipants = (0 ..< newVisible.count)
+            .compactMap { newVisible[$0] }
+            .filter { !placedParticipantIDs.contains($0.id) }
             .makeIterator()
-
-        // Collect all participants, placing existing participants by their previous index and using the next
-        // participant from the `unplacedParticipants` iterator for indices that are not yet occupied.
-        let newVisible = (0 ..< other.visible.count)
-            .reduce(into: [:]) { $0[$1] = existingParticipantEntries[$1] ?? unplacedParticipants.next() }
-
-        return DailyCallParticipants(
-            local: other.local,
-            remote: other.remote,
-            visible: newVisible,
-            screenSharingParticipant: other.screenSharingParticipant
-        )
+        
+        // Build stabilized visible dictionary, retaining existing positions and filling gaps
+        return (0 ..< newVisible.count).reduce(into: [:]) { result, index in
+            result[index] = existingEntries[index] ?? unplacedParticipants.next()
+        }
     }
 }
 

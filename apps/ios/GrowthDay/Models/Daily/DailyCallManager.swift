@@ -15,6 +15,7 @@ public final class DailyCallManager: DailyCallManageable {
 
     private let callClient: CallClient
     private var participantsBuilder: DailyCallParticipants.Builder
+    private var previousVisibleParticipants: [Int: DailyCallParticipant]
     private let notificationCenter: NotificationCenter = .default
 
     public convenience init() {
@@ -24,17 +25,41 @@ public final class DailyCallManager: DailyCallManageable {
     required init(callClient: CallClient) {
         self.callClient = callClient
         self.participantsBuilder = DailyCallParticipants.Builder(callClient)
+        
+        let initialParticipants = participantsBuilder.build()
         self.store = DailyCallClientState(
             url: callClient.url,
             callState: callClient.callState,
             camera: DailyCallCamera(callClient.inputs.camera),
             microphone: DailyCallMicrophone(callClient.inputs.microphone),
-            participants: participantsBuilder.build()
+            participants: initialParticipants
         )
+        
+        self.previousVisibleParticipants = initialParticipants.visible
         callClient.delegate = self
 
         Task { await applyDefaults() }
         setupNotificationObservers()
+    }
+
+    // Stabilize only `visible` participants after building
+    private func buildAndStabilizeVisibleParticipants() {
+        let newParticipants = participantsBuilder.build()
+        let stabilizedVisible = DailyCallParticipants.stabilize(
+            currentVisible: previousVisibleParticipants,
+            newVisible: newParticipants.visible
+        )
+
+        // Update store with the new stabilized visible participants
+        store.participants = DailyCallParticipants(
+            local: newParticipants.local,
+            remote: newParticipants.remote,
+            visible: stabilizedVisible,
+            screenSharingParticipant: newParticipants.screenSharingParticipant
+        )
+
+        // Update previous visible participants for the next stabilization
+        previousVisibleParticipants = stabilizedVisible
     }
 
     private func applyDefaults() async {
@@ -83,11 +108,9 @@ public final class DailyCallManager: DailyCallManageable {
         }
     }
 
-
     public func toggleMicrophone(_ microphone: DailyCallMicrophone) {
         callClient.setInputsEnabled([.microphone: microphone.isMuted], completion: nil)
     }
-
 
     public func setUsername(_ username: String?) {
         callClient.set(username: username, completion: nil)
@@ -104,25 +127,24 @@ public final class DailyCallManager: DailyCallManageable {
         store.callState = .left
     }
 
-    public func muteRemoteParticipant(_ id:  Daily.ParticipantID) async {
-            do {
-                try await callClient.updateRemoteParticipants([
-                    id: .init(
-                        inputsEnabled: .init(
-                            microphone: false
-                        )
-                    ) ])
-            } catch {
-                print("Failed to update remote participant: \(error)")
-            }
+    public func muteRemoteParticipant(_ id: Daily.ParticipantID) async {
+        do {
+            try await callClient.updateRemoteParticipants([
+                id: .init(inputsEnabled: .init(microphone: false))
+            ])
+            buildAndStabilizeVisibleParticipants()
+        } catch {
+            print("Failed to update remote participant: \(error)")
+        }
     }
 
-    public func removeRemoteParticipant(_ id:  Daily.ParticipantID) async {
-            do {
-                try await callClient.ejectRemoteParticipants([id])
-            } catch {
-                print("Failed to remove remote participant: \(error)")
-            }
+    public func removeRemoteParticipant(_ id: Daily.ParticipantID) async {
+        do {
+            try await callClient.ejectRemoteParticipants([id])
+            buildAndStabilizeVisibleParticipants()
+        } catch {
+            print("Failed to remove remote participant: \(error)")
+        }
     }
 }
 
@@ -145,27 +167,27 @@ extension DailyCallManager: CallClientDelegate {
         store.camera = DailyCallCamera(inputs.camera)
         store.microphone = DailyCallMicrophone(inputs.microphone)
         participantsBuilder.handleUpdated(DailyCallParticipant(callClient.participants.local, camera: inputs.camera))
-        store.participants = participantsBuilder.build()
+        buildAndStabilizeVisibleParticipants()
     }
 
     public func callClient(_ callClient: CallClient, participantJoined participant: Participant) {
         participantsBuilder.handleJoined(DailyCallParticipant(participant, camera: callClient.inputs.camera))
-        store.participants = participantsBuilder.build()
+        buildAndStabilizeVisibleParticipants()
     }
 
     public func callClient(_ callClient: CallClient, participantLeft participant: Participant, withReason reason: ParticipantLeftReason) {
         participantsBuilder.handleLeft(DailyCallParticipant(participant, camera: callClient.inputs.camera))
-        store.participants = participantsBuilder.build()
+        buildAndStabilizeVisibleParticipants()
     }
 
     public func callClient(_ callClient: CallClient, participantUpdated participant: Participant) {
         participantsBuilder.handleUpdated(DailyCallParticipant(participant, camera: callClient.inputs.camera))
-        store.participants = participantsBuilder.build()
+        buildAndStabilizeVisibleParticipants()
     }
 
     public func callClient(_ callClient: CallClient, activeSpeakerChanged activeSpeaker: Participant?) {
         participantsBuilder.activeSpeaker = activeSpeaker.map { DailyCallParticipant($0, camera: callClient.inputs.camera) }
-        store.participants = participantsBuilder.build()
+        buildAndStabilizeVisibleParticipants()
     }
 }
 
