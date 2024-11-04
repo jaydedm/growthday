@@ -17,6 +17,7 @@ import { RecommendationsEntityCarousel } from './components/entities/recommendat
 import { SuspenseCarousel } from './components/entities/suspense-carousel';
 import LiveInlinePlayback from './components/playback/live-inline-playback';
 import { RecentlyPlayedCarousel } from './components/recently-played/recently-played-carousel';
+import { LiveEventCard } from './components/live-events/live-event-card';
 
 const NUMBER_OF_ITEMS = 16;
 export default async function LearnPage(
@@ -74,6 +75,16 @@ export default async function LearnPage(
                   Continue Learning
                 </Trans>
               }
+            />
+            <SuspenseCarousel
+              component={EntityCarousel}
+              title={<Trans id="learn.eventsTitle">Upcoming Workshops</Trans>}
+              data-testid="events-carousel"
+              path="/learn/events"
+              entityType={EntityType.EVENT}
+              sortField="publishAt"
+              sortDirection="DESC"
+              Component={LiveEventCard}
             />
             <SuspenseCarousel
               component={EntityCarousel}

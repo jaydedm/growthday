@@ -42,18 +42,22 @@ export default async function EventsPage(
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout
         PageTitleProps={{
-          title: <Trans id="learn.eventsTitle">Upcoming Event</Trans>
+          title: <Trans id="learn.eventsTitle">Upcoming Workshops</Trans>
         }}
         PageBreadcrumbsProps={{
           breadcrumbs: [
             {
               label: <Trans id="learn.title">Learn</Trans>,
               href: '/learn'
+            },
+            {
+              label: <Trans id="learn.events">Events</Trans>,
+              href: '/learn/events'
             }
           ]
         }}
       >
-        <Suspense fallback={<GridSkeleton skeletonAspectRatio={[16, 9]} />}>
+        <Suspense fallback={<GridSkeleton skeletonAspectRatio={[1, 1]} />}>
           <EntityGrid
             entityType={ENTITY_TYPE}
             options={options}

@@ -151,6 +151,7 @@
     "page-heading": "Checklists"
   },
   "common": {
+    "attending": "attending",
     "backLink": "Back",
     "breadcrumbs": "Breadcrumbs",
     "brendonAI": "Brendon AI",
@@ -165,6 +166,7 @@
     "search": "Search",
     "share": "Share",
     "shareOn": "Share On:",
+    "shares": "shares",
     "timeAgo": "{0} ago"
   },
   "community": {
@@ -695,7 +697,7 @@
       "view-latest-message": "View Latest Message"
     },
     "events": "Events",
-    "eventsTitle": "Upcoming Event",
+    "eventsTitle": "Upcoming Workshops",
     "join-event": "Join Event",
     "latestClasses": "Latest Classes",
     "live": "Live",

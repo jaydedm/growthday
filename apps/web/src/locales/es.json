@@ -151,6 +151,7 @@
     "page-heading": "Listas de verificación"
   },
   "common": {
+    "attending": "asistiendo",
     "backLink": "Atrás",
     "breadcrumbs": "Pan rallado",
     "brendonAI": "Brendon AI",
@@ -165,6 +166,7 @@
     "search": "Búsqueda",
     "share": "Compartir",
     "shareOn": "Compartir en:",
+    "shares": "comparte",
     "timeAgo": "hace {0}"
   },
   "community": {

@@ -151,6 +151,7 @@
     "page-heading": "Listes de contrôle"
   },
   "common": {
+    "attending": "assistant",
     "backLink": "Retour",
     "breadcrumbs": "Chapelure",
     "brendonAI": "Brendon AI",
@@ -165,6 +166,7 @@
     "search": "Rechercher",
     "share": "Partagez",
     "shareOn": "Partagez sur:",
+    "shares": "partage",
     "timeAgo": "il y a {0}"
   },
   "community": {

@@ -2,7 +2,6 @@
 import dayjs from 'dayjs';
 import { AddToCalendarButton as AddToCalendar } from 'add-to-calendar-button-react';
 import { EntityItem } from '@/api/entities/types';
-import Box from '@mui/material/Box';
 
 export type AddToCalendarButtonProps = {
   entity: EntityItem;

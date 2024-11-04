@@ -15,6 +15,8 @@ import Stack from '@mui/material/Stack';
 import Grid, { Grid2Props } from '@mui/material/Unstable_Grid2';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { EntityCard, EntityCardProps } from './entity-card';
+import { LiveEventCard } from '../live-events/live-event-card';
+import { ReactNode } from 'react';
 
 export type EntityGridProps = {
   entityType: EntityType;
@@ -75,15 +77,21 @@ export function EntityGrid({
           <Grid
             key={entity?._source?.id}
             xs={12}
-            sm={6}
             md={4}
             lg={3}
             {...GridProps}
           >
-            <EntityCard
-              entity={entity?._source as SearchEntityItem}
-              {...entityCardProps}
-            />
+            {entityType === EntityType.EVENT ? (
+              <LiveEventCard
+                entity={entity?._source as SearchEntityItem}
+                {...entityCardProps}
+              />
+            ) : (
+              <EntityCard
+                entity={entity?._source as SearchEntityItem}
+                {...entityCardProps}
+              />
+            )}
           </Grid>
         ))}
       </Grid>
