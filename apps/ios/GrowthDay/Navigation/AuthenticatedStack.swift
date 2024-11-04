@@ -68,6 +68,7 @@ struct AuthenticatedStack: View {
         .environment(subscriptionPlan)
         .environment(growthLoop)
         .task {
+            await userProfileViewModel.get()
             await subscriptionPlan.get()
             await subscriptionPlan.listen()
         }

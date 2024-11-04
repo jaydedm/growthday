@@ -6,12 +6,6 @@ class UserProfileViewModel {
     var userProfile: UserProfile?
     var isEditModalPresented: Bool = false
     
-    init() {
-        Task {
-            await get()
-        }
-    }
-    
     // Fetch the current user's profile from the server
     @MainActor
     func get(userId: String? = nil) async {

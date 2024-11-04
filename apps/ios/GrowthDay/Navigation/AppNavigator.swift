@@ -6,12 +6,12 @@ struct AppNavigator: View {
     @Environment(\.modelContext) private var modelContext
     @State var alertPopup = AlertPopupModel()
  
-    // This is also being done in the AuthSessionModel
+
     private func handleUserChange() {
         Task {
             if let user = authSession.user,
-                let userId = user.userId,
-                authSession.authStatus == .signedIn
+               let userId = user.userId,
+               authSession.authStatus == .signedIn
             {
                 await RevenueCatService.signIn(userId)
                 StatsigService.identify(user)
@@ -36,6 +36,7 @@ struct AppNavigator: View {
                 AuthenticatedStack()
             }
         }
+        .task { await authSession.onAppear() }
         .onAppear { handleUserChange() }
         .onChange(of: authSession.user?.userId, handleUserChange)
         .environment(alertPopup)

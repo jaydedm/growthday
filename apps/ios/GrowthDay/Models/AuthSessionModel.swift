@@ -10,10 +10,9 @@ class AuthSessionModel {
     }
     var authStatus: authStatusEnum = .initializing
     var user: User? = nil
-    var userProfile: UserProfileViewModel? = nil
 
 
-    init() {
+    func onAppear() async {
         self.user = User()
 
         Task {
@@ -22,7 +21,6 @@ class AuthSessionModel {
                 let user = try await authService.getCurrentUser()
                 authStatus = .signedIn
                 await fetchAndPopulateUserAttributes()
-                await userProfile!.refetch()
             } else {
                 authStatus = .signedOut
             }
@@ -40,7 +38,6 @@ class AuthSessionModel {
         if signInResult.isSignedIn {
             authStatus = .signedIn
             await fetchAndPopulateUserAttributes()
-            await identifyUser()
         }
     }
 
@@ -211,19 +208,6 @@ class AuthSessionModel {
         } catch {
             print("Error fetching user: \(error)")
             return nil
-        }
-    }
-    
-    func identifyUser() async {
-        if let user,
-            let userId = user.userId,
-            authStatus == .signedIn {
-            await RevenueCatService.signIn(userId)
-            StatsigService.identify(user)
-            DatadogService.identify(user)
-            Analytics.identify(userId: userId)
-            BrazeService.Identify(user)
-
         }
     }
 }
