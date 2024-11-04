@@ -642,8 +642,6 @@
 		7CFCDD3D2C33CA82005AD7DB /* Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */; };
 		83B119E12CC5CB1100317E55 /* DashboardProgressExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B119E02CC5CB0A00317E55 /* DashboardProgressExtension.swift */; };
 		C0206F962BB64129000B987F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0206F952BB64129000B987F /* LaunchScreen.storyboard */; };
-		C02DC9CC2CD72DA7002E255E /* ValueScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9CA2CD72DA7002E255E /* ValueScreen.swift */; };
-		C02DC9CD2CD72DA7002E255E /* NotificationsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9C92CD72DA7002E255E /* NotificationsScreen.swift */; };
 		C02DC9D72CD72DB1002E255E /* ConfirmPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9CF2CD72DB1002E255E /* ConfirmPasswordScreen.swift */; };
 		C02DC9D92CD72DB1002E255E /* ChangePasswordCompleteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9CE2CD72DB1002E255E /* ChangePasswordCompleteScreen.swift */; };
 		C02DC9DA2CD72DB1002E255E /* EmailSignupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9D12CD72DB1002E255E /* EmailSignupScreen.swift */; };
@@ -1549,8 +1547,6 @@
 		7CFCDD3C2C33CA82005AD7DB /* Avatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avatar.swift; sourceTree = "<group>"; };
 		83B119E02CC5CB0A00317E55 /* DashboardProgressExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardProgressExtension.swift; sourceTree = "<group>"; };
 		C0206F952BB64129000B987F /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
-		C02DC9C92CD72DA7002E255E /* NotificationsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsScreen.swift; sourceTree = "<group>"; };
-		C02DC9CA2CD72DA7002E255E /* ValueScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueScreen.swift; sourceTree = "<group>"; };
 		C02DC9CE2CD72DB1002E255E /* ChangePasswordCompleteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordCompleteScreen.swift; sourceTree = "<group>"; };
 		C02DC9CF2CD72DB1002E255E /* ConfirmPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmPasswordScreen.swift; sourceTree = "<group>"; };
 		C02DC9D02CD72DB1002E255E /* EmailLoginScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailLoginScreen.swift; sourceTree = "<group>"; };
@@ -2810,7 +2806,6 @@
 				7C96E37E2C6A2FBF002241F1 /* FeedbackScreen.swift */,
 				7C2A768C2C7319B600A9786C /* ReferralScreen.swift */,
 				4CB2697C2C7CC2AA00638041 /* ChecklistScreen.swift */,
-				C02DC9CB2CD72DA7002E255E /* Onboarding */,
 				C02DC9D62CD72DB1002E255E /* Signup */,
 			);
 			path = Screens;
@@ -3182,15 +3177,6 @@
 				7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */,
 			);
 			path = RichTextEditor;
-			sourceTree = "<group>";
-		};
-		C02DC9CB2CD72DA7002E255E /* Onboarding */ = {
-			isa = PBXGroup;
-			children = (
-				C02DC9C92CD72DA7002E255E /* NotificationsScreen.swift */,
-				C02DC9CA2CD72DA7002E255E /* ValueScreen.swift */,
-			);
-			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		C02DC9D62CD72DB1002E255E /* Signup */ = {
@@ -3806,8 +3792,6 @@
 				7C2FA0582C80525E009DE413 /* UserProfileHeaderView.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
 				7C4CBF372CB00C3E008D0F00 /* CallControlsView.swift in Sources */,
-				C02DC9CC2CD72DA7002E255E /* ValueScreen.swift in Sources */,
-				C02DC9CD2CD72DA7002E255E /* NotificationsScreen.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7C1C20F92C89D90500F55C44 /* ChallengeRequests.swift in Sources */,
