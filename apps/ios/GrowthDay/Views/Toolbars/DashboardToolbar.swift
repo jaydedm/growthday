@@ -39,14 +39,14 @@ extension Toolbars {
                 .foregroundColor(.textPrimary)
                 .fullScreenCover(isPresented: isShowingBrendonAI) { BrendonAIWebView() }
                 
-                NavigationLink {
-                    NotificationsScreen()
-                } label: {
-                    Image(systemName: "bell")
-                        .fontWeight(.thin)
-                        .frame(width: 24, height: 24)
-                        .foregroundStyle(.textPrimary)
-                }
+//                NavigationLink {
+//                    NotificationsScreen()
+//                } label: {
+//                    Image(systemName: "bell")
+//                        .fontWeight(.thin)
+//                        .frame(width: 24, height: 24)
+//                        .foregroundStyle(.textPrimary)
+//                }
             }
         }
     }
