@@ -1,10 +1,7 @@
 import { defineBackend } from '@aws-amplify/backend';
-import { addBaselineTags } from './utils/tags';
 import { storage } from './storage/resource';
-import {
-  configureStratusExample,
-  stratusExample
-} from './functions/example/resource';
+import { stratusExample } from './functions/example/resource';
+import { PaymentWebhooks } from './resources/paymentResource';
 
 /**
  * Creates the root stack for `stratus` app
@@ -24,7 +21,12 @@ const backend = defineBackend({
 
 export type Backend = typeof backend;
 
-// Configure lambdas (in nimbus it's called override)
-configureStratusExample(backend);
+const paymentWebhook = new PaymentWebhooks(
+  backend.createStack('PaymentWebhooks'),
+  'PaymentWebhooks'
+);
 
-addBaselineTags(backend.stratusExample.resources.lambda);
+// // Configure lambdas (in nimbus it's called override)
+// configureStratusExample(backend);
+//
+// addBaselineTags(backend.stratusExample.resources.lambda);

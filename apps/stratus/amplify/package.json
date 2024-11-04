@@ -1,3 +1,7 @@
 {
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@aws-amplify/backend": "^1.6.0",
+    "aws-cdk-lib": "^2.165.0"
+  }
 }
