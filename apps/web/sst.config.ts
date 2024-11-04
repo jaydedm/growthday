@@ -29,6 +29,7 @@ export default $config({
         }
       }
     });
+    const logsBucket = await createLoggingBucket(taggedProvider);
     const webApp = new sst.aws.Nextjs(
       'GrowthDay',
       {
@@ -37,7 +38,11 @@ export default $config({
           cdn: {
             transform: {
               distribution: {
-                httpVersion: 'http2and3'
+                httpVersion: 'http2and3',
+                loggingConfig: {
+                  bucket: logsBucket.bucketDomainName,
+                  includeCookies: true
+                }
               }
             }
           },
@@ -103,3 +108,51 @@ export default $config({
     });
   }
 });
+
+async function createLoggingBucket(
+  provider: aws.Provider
+): Promise<aws.s3.BucketV2> {
+  const accountInfo = await aws.getCallerIdentity({}, { provider });
+  const logsBucket = new aws.s3.BucketV2(
+    'LoggingBucket',
+    {
+      bucket: `cloudfront-logs-${accountInfo.accountId}-${$app.name}-${$app.stage}`,
+      forceDestroy: true // delete all objects in the bucket on 'sst remove'
+    },
+    { provider }
+  );
+  new aws.s3.BucketLifecycleConfigurationV2(
+    'LoggingBucket',
+    {
+      bucket: logsBucket.id,
+      rules: [
+        {
+          id: 'standard',
+          transitions: [
+            {
+              days: 1,
+              storageClass: 'INTELLIGENT_TIERING'
+            }
+          ],
+          status: 'Enabled',
+          abortIncompleteMultipartUpload: {
+            daysAfterInitiation: 1
+          },
+          expiration: {
+            days: 90
+          }
+        }
+      ]
+    },
+    { provider }
+  );
+  new aws.s3.BucketAclV2(
+    'LoggingBucket',
+    {
+      bucket: logsBucket.id,
+      acl: 'private'
+    },
+    { provider }
+  );
+  return logsBucket;
+}
