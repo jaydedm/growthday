@@ -28,14 +28,104 @@ extension GraphQLRequest {
         )
     }
 
-    static func listEventRsvpByOwner(
+    static func listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt(
+        parentType: EventRsvpParentType,
+        sortDirection: String? = "ASC",
+        limit: Int? = 10,
+        nextToken: String?
+    ) async -> GraphQLRequest<Items<EventRsvp>> {
+        let user = await AuthSessionModel.getCurrentUser()
+
+        let operationName = "listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt"
+        let document = """
+        query ($owner: String!, $parentTypeEventStartTimeCreatedAt: ModelEventRsvpEventRsvpsByOwnerAndParentTypeAndEventStartTimeAndCreatedAtCompositeKeyConditionInput, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String, $filter: ModelEventRsvpFilterInput) {
+          \(operationName)(
+            owner: $owner,
+            parentTypeEventStartTimeCreatedAt: $parentTypeEventStartTimeCreatedAt,
+            sortDirection: $sortDirection,
+            limit: $limit,
+            nextToken: $nextToken,
+            filter: $filter
+          ) {
+            items {
+              meetupId
+              createdAt
+              parentId
+              owner
+              userProfileId
+              socialProofId
+              eventStartTime
+              meetup {
+                agenda
+                createdAt
+                duration
+                liveState
+                owner
+                roomUrl
+                slugId
+                startTime
+                title
+                updatedAt
+                visibility
+                author {
+                  publicProfileId
+                  owner
+                  displayName
+                  profileImage {
+                      height
+                      cdnId
+                      url
+                      width
+                  }
+                }
+                rsvpCount
+                thumbnail {
+                  height
+                  url
+                  width
+                }
+              }
+            }
+            nextToken
+          }
+        }
+        """
+
+        let variables: [String: Any] = [
+            "owner": "\(user?.userId ?? "")",
+            "parentTypeEventStartTimeCreatedAt": [
+                "ge": [
+                    "parentType": parentType.rawValue,
+                    "eventStartTime": ISO8601DateFormatter().string(from: Date().addingTimeInterval(-3600)),
+                    "createdAt": ""
+                ]
+            ],
+            "sortDirection": sortDirection as Any,
+            "limit": limit as Any,
+            "nextToken": nextToken as Any,
+            "filter": [
+                "parentType": ["eq": parentType.rawValue]
+            ]
+        ]
+
+        return GraphQLRequest<Items<EventRsvp>>(
+            document: document,
+            variables: variables,
+            responseType: Items<EventRsvp>.self,
+            decodePath: operationName,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+
+    static func listEventRsvpByOwnerAndParentType(
+        parentType: EventRsvpParentType,
         sortDirection: String? = "DESC",
         limit: Int? = 10,
         nextToken: String?
     ) async -> GraphQLRequest<Items<EventRsvp>> {
         let user = await AuthSessionModel.getCurrentUser()
 
-        let operationName = "listEventRsvpByOwnerAndEventStartTimeAndCreatedAt"
+        let operationName = "listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt"
             let document = """
             query ($owner: String!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String) {
               \(operationName)(
@@ -89,6 +179,7 @@ extension GraphQLRequest {
             """
 
         let variables: [String: Any] = [
+            "parentType": parentType as Any,
             "owner":  "\(user?.userId ?? "")" as Any,
             "sortDirection": sortDirection as Any,
             "limit": limit as Any,

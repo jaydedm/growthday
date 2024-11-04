@@ -37,6 +37,7 @@ class MeetupListViewModel {
         self.hasMoreData = true
         self.isLoading = true
         self.nextToken = nil
+        self.goingMeetupIds = []
     }
 
     func search() async {
@@ -49,6 +50,32 @@ class MeetupListViewModel {
         guard !isFetching && hasMoreData else { return }
         isFetching = true
         isLoadingMore = true
+
+        if selectedTab as! MeetupListTabs == .going{
+
+            if let response = await GrowthDayAPI.query(request: .listEventRsvpByOwnerAndParentTypeAndEventStartTimeAndCreatedAt( parentType: .meetup, limit: pageSize, nextToken: nextToken )){
+
+                for meetupRsvp in response.items {
+                    do {
+                        guard let meetup = try await meetupRsvp.meetup else {
+                            continue
+                        }
+                        self.meetupItems.append(meetup)
+
+                    } catch {
+                        print("Failed to get meetup data from rsvp: \(error)")
+                    }
+                }
+                self.nextToken = response.nextToken
+                self.hasMoreData = self.nextToken != nil
+
+            }
+
+            isLoading = false
+            isFetching  = false
+            isLoadingMore = false
+
+        }else{
 
         let isHostingTab = selectedTab as! MeetupListTabs == .hosting
 
@@ -66,21 +93,7 @@ class MeetupListViewModel {
         self.hasMoreData = meetupItems.count == self.pageSize
         self.currentFrom += meetupItems.count
 
-        if selectedTab as! MeetupListTabs == .going{
-            await processRSVPs(for: meetups)
 
-            let goingMeetups = meetups.filter { meetup in
-                goingMeetupIds.contains(meetup.id)
-            }
-            if goingMeetups.count < pageSize && hasMoreData {
-                await loadMeetups()
-            }
-            self.meetupItems.append(contentsOf: goingMeetups)
-            isLoading = false
-            isFetching  = false
-            isLoadingMore = false
-
-        }else{
             self.meetupItems.append(contentsOf: meetups)
             isLoading = false
             isFetching  = false
