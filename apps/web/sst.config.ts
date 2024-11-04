@@ -121,6 +121,16 @@ async function createLoggingBucket(
     },
     { provider }
   );
+  const ownershipControls = new aws.s3.BucketOwnershipControls(
+    'LoggingBucket',
+    {
+      bucket: logsBucket.id,
+      rule: {
+        objectOwnership: 'BucketOwnerPreferred'
+      }
+    },
+    { provider }
+  );
   new aws.s3.BucketLifecycleConfigurationV2(
     'LoggingBucket',
     {
@@ -152,7 +162,7 @@ async function createLoggingBucket(
       bucket: logsBucket.id,
       acl: 'private'
     },
-    { provider }
+    { provider, dependsOn: ownershipControls }
   );
   return logsBucket;
 }
