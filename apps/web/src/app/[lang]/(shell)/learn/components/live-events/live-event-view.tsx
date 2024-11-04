@@ -17,6 +17,7 @@ import { EntityPlayback } from '../playback/entity-playback';
 import { LiveEventHeader } from './live-event-header';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useParams } from 'next/navigation';
+import { useOnUpdateSocialProof } from '@/api/social-proof/use-on-update-social-proof';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -26,6 +27,8 @@ export type EntityViewProps = {
 export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
   const params = useParams<{ slug: string }>();
   const { data: entityData } = useGetEntity({ id: params.slug });
+
+  useOnUpdateSocialProof(params.slug);
 
   const resources = useMemo(() => {
     if (entityData) {

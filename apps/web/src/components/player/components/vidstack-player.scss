@@ -7,6 +7,11 @@
 }
 
 .vds-controls {
+  // for development - keeps the controls visible for UI design
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: none !important; /* Disable transitions */
+
   .vds-controls-group:last-child {
     .vds-chapter-title {
       opacity: 0;
@@ -79,51 +84,55 @@
             order: 3;
           }
 
-          .vds-time-group {
+          .vds-user-group {
             order: 4;
           }
 
-          .vds-chapter-title {
+          .vds-time-group {
             order: 5;
           }
 
-          .vds-volume-slider.vds-slider {
+          .vds-chapter-title {
             order: 6;
           }
 
-          .vds-mute-button.vds-button {
+          .vds-volume-slider.vds-slider {
             order: 7;
+          }
+
+          .vds-mute-button.vds-button {
+            order: 8;
 
             margin-left: -5px;
             margin-right: 2.5px;
           }
 
           .vds-caption-button.vds-button {
-            order: 8;
-          }
-
-          .vds-chapters-menu.vds-menu .vds-menu-button.vds-button {
             order: 9;
           }
 
-          .vds-settings-menu.vds-menu .vds-menu-button.vds-button {
+          .vds-chapters-menu.vds-menu .vds-menu-button.vds-button {
             order: 10;
           }
 
-          .vds-airplay-button.vds-button {
+          .vds-settings-menu.vds-menu .vds-menu-button.vds-button {
             order: 11;
           }
 
-          .vds-google-cast-button.vds-button {
+          .vds-airplay-button.vds-button {
             order: 12;
           }
 
-          .vds-pip-button.vds-button {
+          .vds-google-cast-button.vds-button {
             order: 13;
           }
 
-          .vds-fullscreen-button.vds-button {
+          .vds-pip-button.vds-button {
             order: 14;
+          }
+
+          .vds-fullscreen-button.vds-button {
+            order: 15;
           }
         }
 
@@ -360,6 +369,11 @@
       .vds-time {
         margin-inline: 0;
       }
+
+      .vds-user-group {
+        margin-left: 12px;
+        margin-right: 12px;
+      }
     }
 
     &[data-size='sm'] {
@@ -377,7 +391,8 @@
 
       &[data-scrubbing] {
         .vds-button,
-        .vds-time {
+        .vds-time,
+        .vds-user-group {
           max-width: initial !important;
           margin: initial !important;
           padding: initial !important;
