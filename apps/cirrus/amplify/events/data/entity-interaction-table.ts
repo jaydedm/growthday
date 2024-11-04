@@ -2,8 +2,8 @@ import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import { DEFAULT_TAGS } from '../../utils/tags';
 import { TableV2 } from 'aws-cdk-lib/aws-dynamodb';
 import { Construct } from 'constructs';
+import { uniqueResourceName } from '../../utils/naming';
 import { RemovalPolicy } from 'aws-cdk-lib';
-import { getResourceName } from '../../utils/resource';
 
 /**
  * Creates a DynamoDB table that temporarily (TTL) stores interaction events.
@@ -18,7 +18,7 @@ export function createEntityInteractionEventTable(scope: Construct): TableV2 {
       type: dynamodb.AttributeType.STRING
     },
     sortKey: { name: 'messageId', type: dynamodb.AttributeType.STRING },
-    tableName: getResourceName('CirrusEntityInteraction'),
+    tableName: uniqueResourceName(scope, 'CirrusEntityInteraction'),
     tags: DEFAULT_TAGS,
     timeToLiveAttribute: 'ttl'
   });

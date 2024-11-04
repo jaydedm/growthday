@@ -74,6 +74,8 @@ const personalizeStack = new PersonalizeStack(
   ssmParamResolver
 );
 
+personalizeStack.node.addDependency(eventStack);
+
 // Configure recommender lambda
 configureRecommenderCreator(
   backend,

@@ -18,8 +18,7 @@ const logger = new Logger({
   serviceName: 'EntityEventTrackerHandler'
 });
 
-const { AWS_REGION = 'us-east-1', ENTITY_INTERACTIONS_TABLE = '' } =
-  process.env;
+const { AWS_REGION = 'us-east-1', ENTITY_INTERACTION_TABLE = '' } = process.env;
 
 const dynamodbClient = new DynamoDBClient({ region: AWS_REGION });
 
@@ -38,7 +37,7 @@ export async function getElementIdsForSession(
       }
     },
     KeyConditionExpression: `sessionId = :sessionId`,
-    TableName: ENTITY_INTERACTIONS_TABLE
+    TableName: ENTITY_INTERACTION_TABLE
   };
 
   logger.info(`Get all params: ${JSON.stringify(params)}`);
@@ -68,7 +67,7 @@ export async function putInteractionEventToDynamo(
 
     const params = {
       Item: toDynamoItem(event),
-      TableName: ENTITY_INTERACTIONS_TABLE
+      TableName: ENTITY_INTERACTION_TABLE
     };
 
     logger.info(`Store params: ${JSON.stringify(params)}`);
