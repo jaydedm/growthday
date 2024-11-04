@@ -4,8 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -160,13 +159,12 @@ private fun TwoParticipantsView(participants: List<ParticipantDetails>) {
         ParticipantVideoItem(
             camEnabled = localParticipant?.camEnabled ?: false,
             micEnabled = localParticipant?.micEnabled ?: false,
-            videoTrack = remoteParticipant?.videoTrack,
+            videoTrack = localParticipant?.videoTrack,
             username = localParticipant?.username.orEmpty(),
             modifier = Modifier
-                .padding(16.dp)
-                .fillMaxHeight(0.4f)
-                .fillMaxWidth(0.4f)
-                .aspectRatio(9 / 16f)
+                .padding(4.dp)
+                .height(getParticipantItemHeight(2.5))
+                .width(getParticipantItemWidth())
                 .clip(RoundedCornerShape(16.dp))
                 .align(Alignment.BottomEnd)
         )
@@ -285,7 +283,7 @@ fun ParticipantVideoItem(
             )
         } else {
             Box(
-                modifier = Modifier
+                modifier = modifier
                     .fillMaxSize()
                     .background(Color.Black)
                     .clip(RoundedCornerShape(16.dp))
@@ -300,7 +298,8 @@ fun ParticipantVideoItem(
                     Text(
                         text = username,
                         modifier = Modifier.padding(top = 4.dp),
-                        color = Color.White
+                        color = Color.White,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
