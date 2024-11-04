@@ -20,3 +20,15 @@ jobs:
       project-path: apps/cirrus
       environment: dev
       amplify-app-id: ${{vars.DEV_CIRRUS_APP_ID}}
+
+  cirrus-deploy-prod:
+    name: Prod Cirrus Deploy
+    needs: [cirrus-deploy-dev]
+    concurrency:
+      group: prod-cirrus-deploy
+      cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/cirrus
+      environment: prod
+      amplify-app-id: ${{vars.PROD_CIRRUS_APP_ID}}
