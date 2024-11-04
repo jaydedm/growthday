@@ -650,6 +650,12 @@
 		C02DC9DC2CD72DB1002E255E /* EmailLoginScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9D02CD72DB1002E255E /* EmailLoginScreen.swift */; };
 		C02DC9DD2CD72DB1002E255E /* ForgotPasswordScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9D22CD72DB1002E255E /* ForgotPasswordScreen.swift */; };
 		C02DC9DE2CD72DB1002E255E /* SignupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DC9D42CD72DB1002E255E /* SignupScreen.swift */; };
+		C02DCA132CD88F7F002E255E /* AlreadyHaveAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA0C2CD88F7F002E255E /* AlreadyHaveAccountView.swift */; };
+		C02DCA142CD88F7F002E255E /* EmailInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA0D2CD88F7F002E255E /* EmailInputField.swift */; };
+		C02DCA152CD88F7F002E255E /* ErrorTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA0E2CD88F7F002E255E /* ErrorTextView.swift */; };
+		C02DCA162CD88F7F002E255E /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA0F2CD88F7F002E255E /* LogoView.swift */; };
+		C02DCA172CD88F7F002E255E /* PasswordInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA102CD88F7F002E255E /* PasswordInputField.swift */; };
+		C02DCA182CD88F7F002E255E /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02DCA112CD88F7F002E255E /* TitleView.swift */; };
 		C04519DF2CC895C400E12C48 /* BranchSDK in Frameworks */ = {isa = PBXBuildFile; productRef = C04519DE2CC895C400E12C48 /* BranchSDK */; };
 		C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E02CC8960F00E12C48 /* LinkPresentation.framework */; };
 		C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519E22CC8962100E12C48 /* AdSupport.framework */; };
@@ -1551,6 +1557,12 @@
 		C02DC9D12CD72DB1002E255E /* EmailSignupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailSignupScreen.swift; sourceTree = "<group>"; };
 		C02DC9D22CD72DB1002E255E /* ForgotPasswordScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordScreen.swift; sourceTree = "<group>"; };
 		C02DC9D42CD72DB1002E255E /* SignupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupScreen.swift; sourceTree = "<group>"; };
+		C02DCA0C2CD88F7F002E255E /* AlreadyHaveAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlreadyHaveAccountView.swift; sourceTree = "<group>"; };
+		C02DCA0D2CD88F7F002E255E /* EmailInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailInputField.swift; sourceTree = "<group>"; };
+		C02DCA0E2CD88F7F002E255E /* ErrorTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorTextView.swift; sourceTree = "<group>"; };
+		C02DCA0F2CD88F7F002E255E /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
+		C02DCA102CD88F7F002E255E /* PasswordInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordInputField.swift; sourceTree = "<group>"; };
+		C02DCA112CD88F7F002E255E /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
 		C04519E02CC8960F00E12C48 /* LinkPresentation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LinkPresentation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/LinkPresentation.framework; sourceTree = DEVELOPER_DIR; };
 		C04519E22CC8962100E12C48 /* AdSupport.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdSupport.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/AdSupport.framework; sourceTree = DEVELOPER_DIR; };
 		C04519E42CC8962D00E12C48 /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/AdServices.framework; sourceTree = DEVELOPER_DIR; };
@@ -1815,10 +1827,6 @@
 		F9FFC8B42C10DDAF00B15F07 /* UserSettingsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettingsE2ETests.swift; sourceTree = "<group>"; };
 		F9FFC8B82C10DE8800B15F07 /* WorkshopsE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsE2ETests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		C02DC9DF2CD74C41002E255E /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5229A6862B3B35DE005FE8B4 /* Frameworks */ = {
@@ -3188,7 +3196,7 @@
 		C02DC9D62CD72DB1002E255E /* Signup */ = {
 			isa = PBXGroup;
 			children = (
-				C02DC9DF2CD74C41002E255E /* Views */,
+				C02DCA122CD88F7F002E255E /* Views */,
 				C02DC9CE2CD72DB1002E255E /* ChangePasswordCompleteScreen.swift */,
 				C02DC9CF2CD72DB1002E255E /* ConfirmPasswordScreen.swift */,
 				C02DC9D02CD72DB1002E255E /* EmailLoginScreen.swift */,
@@ -3197,6 +3205,19 @@
 				C02DC9D42CD72DB1002E255E /* SignupScreen.swift */,
 			);
 			path = Signup;
+			sourceTree = "<group>";
+		};
+		C02DCA122CD88F7F002E255E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C02DCA0C2CD88F7F002E255E /* AlreadyHaveAccountView.swift */,
+				C02DCA0D2CD88F7F002E255E /* EmailInputField.swift */,
+				C02DCA0E2CD88F7F002E255E /* ErrorTextView.swift */,
+				C02DCA0F2CD88F7F002E255E /* LogoView.swift */,
+				C02DCA102CD88F7F002E255E /* PasswordInputField.swift */,
+				C02DCA112CD88F7F002E255E /* TitleView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		F9CC59882BBF418800A98343 /* GrowthDayE2ETests */ = {
@@ -3247,9 +3268,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				C02DC9DF2CD74C41002E255E /* Views */,
 			);
 			name = GrowthDay;
 			packageProductDependencies = (
@@ -3973,6 +3991,12 @@
 				C08B2C9C2CD6D6A0006FF1D7 /* recommendedItem.swift in Sources */,
 				C08B2C9D2CD6D6A0006FF1D7 /* MessageType.swift in Sources */,
 				C08B2C9E2CD6D6A0006FF1D7 /* StripeSubscription.swift in Sources */,
+				C02DCA132CD88F7F002E255E /* AlreadyHaveAccountView.swift in Sources */,
+				C02DCA142CD88F7F002E255E /* EmailInputField.swift in Sources */,
+				C02DCA152CD88F7F002E255E /* ErrorTextView.swift in Sources */,
+				C02DCA162CD88F7F002E255E /* LogoView.swift in Sources */,
+				C02DCA172CD88F7F002E255E /* PasswordInputField.swift in Sources */,
+				C02DCA182CD88F7F002E255E /* TitleView.swift in Sources */,
 				C08B2C9F2CD6D6A0006FF1D7 /* RenewOfferResponse+Schema.swift in Sources */,
 				C08B2CA02CD6D6A0006FF1D7 /* UserProfileImage+Schema.swift in Sources */,
 				C08B2CA12CD6D6A0006FF1D7 /* AmplifyModels.swift in Sources */,
