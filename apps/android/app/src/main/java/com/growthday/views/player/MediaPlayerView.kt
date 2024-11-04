@@ -259,6 +259,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
             )
             .background(MaterialTheme.colorScheme.background)
             .clickable(
+                enabled = isPlayerMinimized(currentMode),
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }) {
                 updatePlayerMode(
