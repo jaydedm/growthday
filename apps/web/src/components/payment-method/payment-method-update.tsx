@@ -3,7 +3,6 @@ import { PaymentMethod } from '@/api/payments/types';
 import { useUpdatePaymentMethod } from '@/api/payments/update';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { StripeProvider } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
 import { UserInfoAddress } from '@/types';
@@ -59,7 +58,6 @@ function PaymentMethodForm({
   const { mutateAsync: createPaymentMethod } = useCreatePaymentMethod();
   const { mutateAsync: updatePaymentMethod } = useUpdatePaymentMethod();
   const user = authStore.useTracked.user();
-  const userRef = useUpdatedValue(user);
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<
@@ -76,7 +74,8 @@ function PaymentMethodForm({
 
   const handleValidate = useCallback(
     (skipUserCheck?: boolean) => {
-      if ((!skipUserCheck && !userRef.current) || !stripe || !elements) {
+      const latestUser = authStore.get.user();
+      if ((!skipUserCheck && !latestUser) || !stripe || !elements) {
         return false;
       }
 
@@ -89,7 +88,7 @@ function PaymentMethodForm({
 
       return true;
     },
-    [cardComplete, elements, error, stripe, userRef]
+    [cardComplete, elements, error, stripe]
   );
 
   const handleSubmit = useCallback(async () => {
@@ -99,14 +98,16 @@ function PaymentMethodForm({
 
     const card = elements?.getElement(CardElement);
 
-    if (card && stripe && !isLoading) {
+    const latestUser = authStore.get.user();
+
+    if (card && stripe && !isLoading && latestUser) {
       setIsLoading(true);
 
       const payload = await stripe.createPaymentMethod({
         type: 'card',
         card,
         billing_details: {
-          email: userRef.current?.email ?? '',
+          email: latestUser.email,
           name: formContext.getValues('name') ?? '',
           phone: formContext.getValues('phoneNumber') ?? ''
         }
@@ -133,7 +134,6 @@ function PaymentMethodForm({
     }
   }, [
     handleValidate,
-    userRef,
     stripe,
     elements,
     isLoading,

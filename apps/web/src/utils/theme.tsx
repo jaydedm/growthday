@@ -164,10 +164,30 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
+    MuiFormLabel: {
+      styleOverrides: {
+        asterisk: ({ theme }) => ({
+          color: theme.palette.error.light
+        })
+      }
+    },
     MuiInputBase: {
       styleOverrides: {
         root: {
           fontFamily: 'inherit'
+        }
+      }
+    },
+    MuiInputLabel: {
+      defaultProps: {
+        shrink: true
+      },
+      styleOverrides: {
+        root: {
+          fontFamily: 'inherit',
+          fontWeight: 500,
+          position: 'static',
+          transform: 'scale(0.75)'
         }
       }
     },
@@ -198,6 +218,17 @@ const baseThemeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           fontFamily: 'inherit'
+        }
+      }
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: {
+          legend: {
+            maxWidth: 0,
+            visibility: 'hidden',
+            opacity: 0
+          }
         }
       }
     },

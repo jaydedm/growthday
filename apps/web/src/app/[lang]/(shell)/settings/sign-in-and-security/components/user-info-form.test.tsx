@@ -29,7 +29,7 @@ const user: User = {
   email: 'test@example.com',
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York',
+  zoneinfo: 'Asia/Kolkata',
   phone_number: '+1234567890',
   address: {
     formatted: JSON.stringify({
@@ -93,7 +93,7 @@ describe('UserInfoForm', () => {
       expect(screen.getByLabelText('Country')).toHaveValue('🇺🇸 United States');
       expect(screen.getByLabelText('State')).toHaveValue('New York');
       expect(screen.getByLabelText('Timezone')).toHaveValue(
-        '(GMT-4:00) Eastern Time (EDT)'
+        '(GMT+5:30) Chennai, Kolkata, Mumbai, New Delhi (IST)'
       );
 
       expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
@@ -158,8 +158,8 @@ describe('UserInfoForm', () => {
       await user.type(screen.getByLabelText('State'), 'California');
       await user.click(screen.getByText('California'));
 
-      await user.type(screen.getByLabelText('Timezone'), 'Pacific');
-      await user.click(screen.getByText('(GMT-7:00) Pacific Time (PDT)'));
+      await user.type(screen.getByLabelText('Timezone'), 'Hawaii');
+      await user.click(screen.getByText('(GMT-10:00) Hawaii (HAST)'));
 
       await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -173,7 +173,7 @@ describe('UserInfoForm', () => {
       expect(updateCommand).toMatchObject({
         userAttributes: expect.objectContaining({
           phone_number: '+12345678900',
-          zoneinfo: 'America/Los_Angeles',
+          zoneinfo: 'Pacific/Honolulu',
           address: expect.stringContaining('')
         })
       });

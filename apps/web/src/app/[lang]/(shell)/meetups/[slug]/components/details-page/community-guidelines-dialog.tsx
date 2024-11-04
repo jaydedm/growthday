@@ -36,7 +36,7 @@ const guidelines = `
 </li>
 </ul>
 <h4 id="growth-group-community-guidelines-rules">Growth Group Community Guidelines &amp; Rules</h4>
-<p>When you participate in Meetups, you agree to abide by the following 
+<p>When you participate in Meetups, you agree to abide by the following
 guidelines and you also agree to not encourage others to violate these guidelines. </p>
 <ol>
 <li>You must use your real name, including both first and last name. We don't allow fake names to hide behind.</li>
@@ -57,7 +57,7 @@ guidelines and you also agree to not encourage others to violate these guideline
 <li>In some cases, we may monitor or record Meetups for quality assurance, spam checks, technical data, or to observe or capture any information as required by law enforcement. </li>
 <li>By using GrowthDay Groups or any feature in GrowthDay, you agree that you are solely responsible for your interactions with other Growth Group participants and you agree that GrowthDay has no liability or responsibility regarding those interactions or any interaction in GrowthDay platform or Groups. </li>
 <li>We reserve the right to change these guidelines at any time. </li>
-<li>All use of GrowthGroups guidelines and interactions fall under our general <a href="https://growthday.com/terms">terms of use and privacy policies</a>.</li>
+<li>All use of GrowthGroups guidelines and interactions fall under our general <a target="_blank" href="https://www.growthday.com/terms">terms of use and privacy policies</a>.</li>
 </ul>
 `;
 

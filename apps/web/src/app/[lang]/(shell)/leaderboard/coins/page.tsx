@@ -1,7 +1,7 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getLeaderboardQuery } from '@/api/leaderboard/get-leaderboard';
 import { listLeaderboardCoinsQuery } from '@/api/leaderboard/list-leaderboard';
-import { getUserProfileQuery } from '@/api/user-profile/get';
+import { getCurrentUserProfileQuery } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import Stack from '@mui/material/Stack';
 import { LeaderboardTotalCoinsCard } from './components/leaderboard-total-coins-card';
 import { LeaderboardCoinSummary } from './components/leaderboard-coin-summary';
@@ -33,7 +33,9 @@ export default async function CoinsPage() {
     queryClient.prefetchQuery(
       getLeaderboardQuery(graphqlClient, user.id, month)
     );
-    queryClient.prefetchQuery(getUserProfileQuery(graphqlClient, user.id));
+    queryClient.prefetchQuery(
+      getCurrentUserProfileQuery(user.id, graphqlClient)
+    );
   }
 
   return (

@@ -18,7 +18,7 @@ const user = {
   email: 'mock-user-email@mail.com',
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York'
+  zoneinfo: 'Asia/Kolkata'
 };
 
 const closeDialog = jest.fn();

@@ -1108,6 +1108,57 @@
     "submit": "Enviar",
     "title": "Notas"
   },
+  "onboarding": {
+    "customer-category": {
+      "list": {
+        "employee": "Empregado ou indivíduo",
+        "entrepreneur": "Empreendedor ou pequena empresa",
+        "executive": "Executiva",
+        "other": "Outros",
+        "student": "Estudante"
+      },
+      "next": "PRÓXIMO",
+      "title": "Você é:"
+    },
+    "intent": {
+      "list": {
+        "communication": "Comunicação",
+        "confidence": "Confiança",
+        "discipline": "A disciplina",
+        "emotions": "Emoções",
+        "entrepreneurship": "Empreendedorismo",
+        "family": "Família",
+        "finances": "Finanças",
+        "goals": "Objetivos",
+        "habits": "Hábitos",
+        "health": "Saúde",
+        "leadership": "Liderança",
+        "mindset": "Mentalidade",
+        "motivation": "Motivação",
+        "productivity": "Produtividade",
+        "stress": "Estresse"
+      },
+      "next": "PRÓXIMO",
+      "title": "Vamos criar seu plano de crescimento pessoal agora - é rápido! Selecione as áreas nas quais você mais deseja trabalhar!"
+    },
+    "mobile-app-download": {
+      "continue-button": "Continuar no navegador",
+      "download-button": "Baixe o aplicativo",
+      "subtitle": "A associação #1 do mundo para crescimento pessoal avançado e sucesso",
+      "title": "Aumente o nível de sua experiência com o aplicativo"
+    },
+    "survey-interest": {
+      "list": {
+        "1:1": "Recebendo treinamento individual personalizado",
+        "coach": "Tornando-se um coach certificado",
+        "mastermind": "Juntando-se ao mentor privado de Brendon",
+        "meetups": "Hospedando encontros comunitários",
+        "workshops": "Participando de eventos e workshops ao vivo"
+      },
+      "next": "Próximo",
+      "title": "Em qual das seguintes opções você está interessado:"
+    }
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Alternar a visibilidade da senha"
@@ -1186,6 +1237,18 @@
     "track": "Rastreio",
     "unmute": "Inmudo",
     "volume": "Volume"
+  },
+  "profile-complete-form": {
+    "complete-profile-cta": "Sim! Entre no GrowthDay!",
+    "first-name-label": "Primeiro nome",
+    "first-name-placeholder": "Insira o primeiro nome",
+    "last-name-label": "Último nome",
+    "last-name-placeholder": "Insira o sobrenome",
+    "password-label": "Senha",
+    "password-placeholder": "Digite a senha",
+    "phone-number-label": "Número de telefone",
+    "phone-number-placeholder": "Insira o número de telefone",
+    "title": "Complete seu perfil para entrar no aplicativo e acessar sua associação e bônus!!"
   },
   "referral": {
     "customizeLink": {
@@ -1357,18 +1420,7 @@
     "teams-title": "Equipes"
   },
   "setup": {
-    "complete-profile-cta": "Sim! Entre no GrowthDay!",
-    "credit-card-placeholder": "Cartão de Crédito",
-    "email-placeholder": "Endereço de correio electrónico",
-    "free-trail-cta": "Iniciar Avaliação Gratuita",
-    "logoutCta": "Terminar sessão",
-    "name-placeholder": "Nome Completo",
-    "password-placeholder": "Criar Palavra-passe",
-    "phone-number-placeholder": "Número de telefone",
-    "step-2-subtitle": "Junte-se à associação #1 do mundo para crescimento pessoal e sucesso!",
-    "step-2-title": "Passo 2",
-    "step-3-subtitle": "Agora preencha o seu perfil para entrar na aplicação e aceder à sua adesão e bónus!",
-    "step-3-title": "Passo 3"
+    "logoutCta": "Terminar sessão"
   },
   "sign-in": {
     "copyright": "© 2024 Dia do Crescimento. Todos os Direitos Reservados.",

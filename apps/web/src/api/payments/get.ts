@@ -11,7 +11,8 @@ import { PaymentMethod, SubscriberInfo } from './types';
 
 export function getPaymentMethodQuery(
   graphqlClient: GraphqlClient,
-  owner: string
+  owner: string,
+  paymentMethodId?: string
 ): UseSuspenseQueryOptions<
   PaymentMethod | null,
   DefaultError,
@@ -22,7 +23,7 @@ export function getPaymentMethodQuery(
   return {
     queryKey,
     queryFn: async () => {
-      if (!owner) {
+      if (!owner || !paymentMethodId) {
         return null;
       }
       const { data, errors } = await graphqlClient.queries.getPaymentMethod();

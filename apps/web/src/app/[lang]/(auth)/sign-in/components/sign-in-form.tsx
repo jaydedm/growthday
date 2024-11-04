@@ -99,6 +99,7 @@ export function SignInForm({
             margin="normal"
             aria-label={i18n.t('sign-in.email-placeholder')}
             required
+            autoComplete="email"
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',

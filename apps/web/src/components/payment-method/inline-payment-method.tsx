@@ -18,11 +18,12 @@ export function InlinePaymentMethod(props: InlinePaymentMethodProps) {
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
+  const paymentMethodId = user?.['custom:stripe_payment_id'];
   const { data: paymentMethod, isLoading } = useQuery(
-    getPaymentMethodQuery(graphqlClient, userId)
+    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
   );
 
-  if (!user?.['custom:stripe_payment_id']) {
+  if (!paymentMethodId) {
     return <PaymentMethodUpdate {...props} />;
   }
 

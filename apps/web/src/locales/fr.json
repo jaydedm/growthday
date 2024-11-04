@@ -1108,6 +1108,57 @@
     "submit": "Soumettre",
     "title": "Remarques"
   },
+  "onboarding": {
+    "customer-category": {
+      "list": {
+        "employee": "Employé ou individu",
+        "entrepreneur": "Entrepreneur ou petite entreprise",
+        "executive": "Exécutif",
+        "other": "Autres",
+        "student": "Étudiant"
+      },
+      "next": "SUIVANT",
+      "title": "Es-tu:"
+    },
+    "intent": {
+      "list": {
+        "communication": "Communiquer",
+        "confidence": "Confiance",
+        "discipline": "La discipline",
+        "emotions": "Émotions",
+        "entrepreneurship": "Esprit d'entreprise",
+        "family": "Famille",
+        "finances": "Finances",
+        "goals": "Objectifs",
+        "habits": "Habitudes",
+        "health": "Santé",
+        "leadership": "Leadership",
+        "mindset": "État d'esprit",
+        "motivation": "Motivation",
+        "productivity": "Productivité",
+        "stress": "Stress"
+      },
+      "next": "SUIVANT",
+      "title": "Laissez-nous élaborer votre plan de croissance personnel dès maintenant, c'est rapide! Sélectionnez les domaines sur lesquels vous souhaitez travailler le PLUS !"
+    },
+    "mobile-app-download": {
+      "continue-button": "Continuer dans le navigateur",
+      "download-button": "Téléchargez l'application",
+      "subtitle": "L'adhésion #1 au monde pour une croissance personnelle avancée et une réussite",
+      "title": "Améliorez votre expérience avec l'application"
+    },
+    "survey-interest": {
+      "list": {
+        "1:1": "Recevoir un coaching personnalisé en tête-à-tête",
+        "coach": "Devenir coach certifié",
+        "mastermind": "Rejoindre le cerveau privé de Brendon",
+        "meetups": "Organisation de rencontres communautaires",
+        "workshops": "Participation à des événements et à des ateliers en direct"
+      },
+      "next": "Suivant",
+      "title": "Parmi les propositions suivantes, laquelle vous intéresse:"
+    }
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
@@ -1186,6 +1237,18 @@
     "track": "Piste",
     "unmute": "Désactiver le son",
     "volume": "Volume"
+  },
+  "profile-complete-form": {
+    "complete-profile-cta": "Oui! Participez à GrowthDay !",
+    "first-name-label": "Prénom",
+    "first-name-placeholder": "Entrez votre prénom",
+    "last-name-label": "Nom de famille",
+    "last-name-placeholder": "Entrez votre nom de famille",
+    "password-label": "Mot de passe",
+    "password-placeholder": "Entrez le mot de passe",
+    "phone-number-label": "Numéro de téléphone",
+    "phone-number-placeholder": "Entrez le numéro de téléphone",
+    "title": "Complétez votre profil pour accéder à l'application et accéder à votre adhésion et à vos bonus!"
   },
   "referral": {
     "customizeLink": {
@@ -1357,18 +1420,7 @@
     "teams-title": "Équipes"
   },
   "setup": {
-    "complete-profile-cta": "Oui! Participez à GrowthDay!",
-    "credit-card-placeholder": "Carte de crédit",
-    "email-placeholder": "Adresse e-mail",
-    "free-trail-cta": "Commencez l'essai gratuit",
-    "logoutCta": "Déconnexion",
-    "name-placeholder": "Nom complet",
-    "password-placeholder": "Créer un mot de passe",
-    "phone-number-placeholder": "Numéro de téléphone",
-    "step-2-subtitle": "Devenez membre #1 au monde pour votre croissance personnelle et votre réussite!",
-    "step-2-title": "Étape 2",
-    "step-3-subtitle": "Complétez maintenant votre profil pour accéder à l'application et accéder à votre adhésion et à vos bonus!",
-    "step-3-title": "Étape 3"
+    "logoutCta": "Déconnexion"
   },
   "sign-in": {
     "copyright": "© Journée de la croissance 2024. Tous droits réservés.",

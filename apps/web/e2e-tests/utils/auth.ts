@@ -82,7 +82,8 @@ export async function signUp(
           email,
           zoneinfo: 'America/New_York',
           locale: 'en',
-          'custom:uuid': uuidV4()
+          'custom:uuid': uuidV4(),
+          'custom:profile_completed': 'true'
         },
         validationData: {},
         clientMetadata: {

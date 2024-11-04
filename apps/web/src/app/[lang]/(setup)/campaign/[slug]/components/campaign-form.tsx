@@ -5,7 +5,6 @@ import { SignInDialog } from '@/app/[lang]/(auth)/sign-in/components/sign-in-dia
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { PaymentMethodSkeleton } from '@/components/payment-method/payment-method-skeleton';
-import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
 import { campaignStore } from '../store/campaign-store';
@@ -73,7 +72,6 @@ export function CampaignForm({
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const user = authStore.useTracked.user();
-  const userRef = useUpdatedValue(user);
   const router = useRouter();
 
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
@@ -89,7 +87,7 @@ export function CampaignForm({
   }, [form, user?.email]);
 
   const adjustSlideHeight = useCallback(() => {
-    setTimeout(() => swiper.updateAutoHeight(300), 100);
+    setTimeout(() => swiper.updateAutoHeight(), 200);
   }, [swiper]);
 
   useEffect(() => {
@@ -99,10 +97,9 @@ export function CampaignForm({
   const handleSubmit = async (data: CampaignFormInput) => {
     // Step 1: Set campaign loading to true
     campaignStore.set.loading(true);
-
     // Step 2: Validate payment method if card doesn't exist
     if (!skipPaymentMethod && paymentMethodRef.current) {
-      const isValid = paymentMethodRef.current.validate(!userRef.current);
+      const isValid = paymentMethodRef.current.validate(!user);
       if (!isValid) {
         campaignStore.set.loading(false);
         return;
@@ -110,7 +107,7 @@ export function CampaignForm({
     }
 
     // Step 3: If user is not logged in, create a new account
-    if (!userRef.current) {
+    if (!user) {
       try {
         const captcha = await executeRecaptcha();
         await authStore.set.signUp(
@@ -153,10 +150,12 @@ export function CampaignForm({
       }
     }
 
+    const latestUser = authStore.get.user();
+
     // Step 5: If card doesn't exist, create new payment method
     if (
       !skipPaymentMethod &&
-      !userRef.current?.['custom:stripe_payment_id'] &&
+      !latestUser?.['custom:stripe_payment_id'] &&
       paymentMethodRef.current
     ) {
       const isValid = paymentMethodRef.current.validate();
@@ -217,7 +216,7 @@ export function CampaignForm({
               gap: 0.5
             }}
           >
-            <FormLabel sx={{ fontSize: '0.875rem' }}>
+            <FormLabel required sx={{ fontSize: '0.875rem' }}>
               <Trans id="campaign-form.email-label">Email address</Trans>
             </FormLabel>
             <TextFieldElement
@@ -235,6 +234,7 @@ export function CampaignForm({
                 message: 'Enter email address'
               })}
               required
+              autoComplete="email"
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
@@ -253,7 +253,7 @@ export function CampaignForm({
                 gap: 0.5
               }}
             >
-              <FormLabel sx={{ fontSize: '0.875rem' }}>
+              <FormLabel required sx={{ fontSize: '0.875rem' }}>
                 <Trans id="campaign-form.card-label">Card details</Trans>
               </FormLabel>
               <InlinePaymentMethod

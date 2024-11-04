@@ -112,6 +112,7 @@ export function SignUpForm() {
               margin="normal"
               aria-label={i18n.t('sign-up.email-placeholder')}
               required
+              autoComplete="email"
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'email-input',
@@ -145,18 +146,16 @@ export function SignUpForm() {
                 You&apos;re one step away from extraordinary growth in your
                 life. Unsubscribe anytime. By registering, you agree to our{' '}
                 <Link
-                  color="text.secondary"
-                  underline="always"
-                  href="https://growthday.com/terms"
+                  target="_blank"
+                  href="https://www.growthday.com/terms"
                   aria-label={i18n.t('sign-up.aria.terms-of-use')}
                 >
                   terms of use
                 </Link>{' '}
                 and{' '}
                 <Link
-                  color="text.secondary"
-                  underline="always"
-                  href="https://growthday.com/privacy"
+                  target="_blank"
+                  href="https://www.growthday.com/privacy"
                   aria-label={i18n.t('sign-up.aria.privacy-policy')}
                 >
                   privacy policy

@@ -1,9 +1,9 @@
 'use client';
 
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { authStore } from '@/stores/auth-store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
-import { useQuery } from '@tanstack/react-query';
 import { useForm, FormContainer } from 'react-hook-form-mui';
 import {
   PaymentMethodUpdate,
@@ -20,8 +20,6 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import DialogContent from '@mui/material/DialogContent';
 import { PaymentMethod } from '@/api/payments/types';
-import { getUserProfileQuery } from '@/api/user-profile/get';
-import { useGraphqlClient } from '@/libs/amplify/client';
 import LoadingButton from '@mui/lab/LoadingButton';
 
 type PaymentMethodUpdateDialogProps = DialogProps & {
@@ -44,10 +42,7 @@ export function PaymentMethodUpdateDialog({
     },
     resolver: yupResolver(paymentMethodValidationSchema(i18n))
   });
-  const graphqlClient = useGraphqlClient();
-  const { data: profile } = useQuery(
-    getUserProfileQuery(graphqlClient, user?.id ?? '')
-  );
+  const { data: profile } = useGetCurrentUserProfile();
 
   const handleClose = (event: MouseEvent<HTMLButtonElement> | {}) => {
     props.onClose?.(event, 'backdropClick');

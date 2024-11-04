@@ -24,7 +24,7 @@ const user = {
   email: currentEmail,
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York'
+  zoneinfo: 'Asia/Kolkata'
 };
 
 const closeDialog = jest.fn();

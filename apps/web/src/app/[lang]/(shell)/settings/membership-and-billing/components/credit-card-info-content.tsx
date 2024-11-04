@@ -32,9 +32,11 @@ export function CreditCardInfoContent() {
     variant: 'dialog'
   });
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.useTracked.userId() ?? '';
+  const user = authStore.useTracked.user();
+  const userId = user?.id ?? '';
+  const paymentMethodId = user?.['custom:stripe_payment_id'];
   const { data } = useSuspenseQuery(
-    getPaymentMethodQuery(graphqlClient, userId)
+    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
   );
 
   if (!data) {

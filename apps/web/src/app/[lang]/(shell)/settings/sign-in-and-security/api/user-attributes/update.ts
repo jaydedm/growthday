@@ -1,4 +1,4 @@
-import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
+import { setBrazeUserAttributesFromSession } from '@/libs/braze/set-user-attributes';
 import { useMutation } from '@tanstack/react-query';
 import {
   updateUserAttributes,
@@ -23,19 +23,15 @@ export function useUpdateUserAttributes() {
       _,
       { userAttributes: { email: __, address, ...attributes } }
     ) {
-      const updatedSession = { ...attributes } as Partial<User>;
+      const updatedUser = { ...attributes } as Partial<User>;
+
       if (address) {
-        updatedSession['address'] = { formatted: address };
+        updatedUser['address'] = { formatted: address };
       }
 
-      if (
-        attributes.phoneNumber &&
-        existingSession?.user?.phone_number !== attributes.phoneNumber
-      ) {
-        setBrazeUserAttributes({ phoneNumber: attributes.phoneNumber });
-      }
+      setBrazeUserAttributesFromSession(updatedUser, existingSession?.user);
 
-      await updateSession(updatedSession);
+      await updateSession(updatedUser);
     }
   });
 }

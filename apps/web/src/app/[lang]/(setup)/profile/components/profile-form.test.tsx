@@ -7,20 +7,19 @@ import english from '@/locales/en.json';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 
-const mockUpdateCognitoUser = jest.fn().mockResolvedValue({ data: {} });
-const mockUpdateUserProfile = jest
-  .fn()
-  .mockResolvedValue({ data: {}, errors: null });
+const mockCompleteProfile = jest.fn().mockResolvedValue({
+  data: {
+    given_name: 'John',
+    family_name: 'Doe',
+    name: 'John Doe',
+    phone_number: '+12345678900'
+  }
+});
 
 jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: () => ({
     mutations: {
-      updateCognitoUser: mockUpdateCognitoUser
-    },
-    models: {
-      UserProfile: {
-        update: mockUpdateUserProfile
-      }
+      completeProfile: mockCompleteProfile
     }
   })
 }));
@@ -37,7 +36,7 @@ describe('ProfileForm', () => {
       email: 'mock-user-email@mail.com',
       identities: [],
       name: 'Test User',
-      zoneinfo: 'America/New_York'
+      zoneinfo: 'Asia/Kolkata'
     };
     authStore.set.session({ user, idToken: '', expires: '', accessToken: '' });
   });
@@ -50,16 +49,22 @@ describe('ProfileForm', () => {
       update: mockUpdateSession
     });
 
-    const mockPush = jest.fn();
+    const mockRefresh = jest.fn();
+    const mockReplace = jest.fn();
     (useRouter as jest.Mock).mockReturnValue({
-      push: mockPush
+      replace: mockReplace,
+      refresh: mockRefresh
     });
 
     render(<ProfileForm />, { catalog: english });
 
     await user.type(
-      within(screen.getByTestId('name-input')).getByRole('textbox'),
-      'John Doe'
+      within(screen.getByTestId('first-name-input')).getByRole('textbox'),
+      'John'
+    );
+    await user.type(
+      within(screen.getByTestId('last-name-input')).getByRole('textbox'),
+      'Doe'
     );
     await user.type(
       within(screen.getByTestId('password-input')).getByDisplayValue(''),
@@ -73,23 +78,23 @@ describe('ProfileForm', () => {
     await user.click(screen.getByTestId('complete-profile-button'));
 
     await waitFor(() => {
-      expect(mockUpdateCognitoUser).toHaveBeenCalledWith({
-        phoneNumber: '+12345678900',
+      expect(mockCompleteProfile).toHaveBeenCalledWith({
+        given_name: 'John',
+        family_name: 'Doe',
+        phone_number: '+12345678900',
         password: 'Password123!'
       });
 
-      expect(mockUpdateUserProfile).toHaveBeenCalledWith(
-        expect.objectContaining({
-          displayName: 'John Doe'
-        })
-      );
-
       expect(mockUpdateSession).toHaveBeenCalledWith({
-        phone_number_verified: true,
-        phone_number: '+12345678900'
+        given_name: 'John',
+        family_name: 'Doe',
+        name: 'John Doe',
+        phone_number: '+12345678900',
+        'custom:profile_completed': 'true'
       });
     });
 
-    expect(mockPush).toHaveBeenCalledWith('/');
+    expect(mockRefresh).toHaveBeenCalled();
+    expect(mockReplace).toHaveBeenCalledWith('/');
   });
 });

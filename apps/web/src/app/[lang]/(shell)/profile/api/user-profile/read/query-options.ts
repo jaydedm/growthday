@@ -9,9 +9,11 @@ export const userProfileSelectionSet = [
   'createdAt',
   'displayName',
   'profileImage.*',
+  'totalCoinsCount',
   'cover.*',
   'publicProfileId',
-  'socialMediaLinks.*'
+  'socialMediaLinks.*',
+  'attributes.*'
 ] as const;
 
 export type UserProfileSelectionSetResponse = SelectionSet<

@@ -12,12 +12,21 @@ const DifferentTimezoneDetectDialog = dynamic(
   { ssr: false }
 );
 
+const OnboardingProvider = dynamic(
+  () =>
+    import('@/components/onboarding/onboarding-provider').then(
+      (mod) => mod.OnboardingProvider
+    ),
+  { ssr: false }
+);
+
 export default async function ShellLayout({ children }: LayoutProps) {
   return (
     <Box display={'flex'} flexDirection={'column'} minHeight={'100%'}>
       <AppHeader />
       <LeftNav />
       <DifferentTimezoneDetectDialog />
+      <OnboardingProvider />
       <Box
         component={'main'}
         sx={{ ml: { xs: '0px', sm: '200px' } }}

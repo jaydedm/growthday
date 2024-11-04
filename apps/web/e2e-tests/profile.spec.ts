@@ -19,7 +19,7 @@ test.describe('Profile Flow', () => {
     page
   }) => {
     await page.goto('/profile/complete');
-    await page.getByPlaceholder('Create Password').fill('123'); // Assuming this is an invalid password format
+    await page.getByPlaceholder('Enter Password').fill('123'); // Assuming this is an invalid password format
     await page.getByTestId('complete-profile-button').click();
     await expect(
       page.getByText(
@@ -32,7 +32,7 @@ test.describe('Profile Flow', () => {
     page
   }) => {
     await page.goto('/profile/complete');
-    await page.getByPlaceholder('Phone Number').fill('12345');
+    await page.getByPlaceholder('Enter Phone Number').fill('12345');
     await page.getByTestId('complete-profile-button').click();
     await expect(
       page.getByText('Should be a valid phone number')
@@ -44,9 +44,10 @@ test.describe('Profile Flow', () => {
     userAccount
   }) => {
     await page.goto('/profile');
-    await page.getByPlaceholder('Full Name').fill('Test User');
-    await page.getByPlaceholder('Create Password').fill(userAccount.password);
-    await page.getByPlaceholder('Phone Number').fill('+12345678900');
+    await page.getByPlaceholder('Enter First Name').fill('Test');
+    await page.getByPlaceholder('Enter Last Name').fill('User');
+    await page.getByPlaceholder('Enter Password').fill(userAccount.password);
+    await page.getByPlaceholder('Enter Phone Number').fill('+12345678900');
     await page.getByTestId('complete-profile-button').click();
     await expect(page).toHaveURL('/');
   });

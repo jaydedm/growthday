@@ -1,5 +1,6 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getPaymentMethodQuery } from '@/api/payments/get';
+import { authStore } from '@/stores/auth-store';
 import { PurchaseHistory } from './components/purchase-history';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -18,14 +19,14 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
   await getI18nServer(params.lang);
   const user = await getCurrentUserServer();
 
-  if (!user) {
-    redirect('/');
-  }
-
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  queryClient.prefetchQuery(getPaymentMethodQuery(graphqlClient, user.id));
+  const userId = user?.id ?? '';
+  const paymentMethodId = user?.['custom:stripe_payment_id'];
+  queryClient.prefetchQuery(
+    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
+  );
 
   const frequency = 'Yearly';
 

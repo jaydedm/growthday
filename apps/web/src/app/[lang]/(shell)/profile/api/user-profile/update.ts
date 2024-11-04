@@ -1,4 +1,3 @@
-import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { UpdateUserProfileInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -21,7 +20,12 @@ export function useUpdateUserProfile() {
     async mutationFn(
       input: Pick<
         UpdateUserProfileInput,
-        'displayName' | 'bio' | 'profileImage' | 'cover' | 'socialMediaLinks'
+        | 'displayName'
+        | 'bio'
+        | 'profileImage'
+        | 'cover'
+        | 'socialMediaLinks'
+        | 'attributes'
       >
     ) {
       if (!userId) {
@@ -66,14 +70,6 @@ export function useUpdateUserProfile() {
           UserProfileQueryKey({ owner: userId }),
           context.previousUserProfile
         );
-      }
-    },
-    onSuccess(data, _variables, context) {
-      if (
-        data?.displayName &&
-        context?.previousUserProfile?.displayName !== data.displayName
-      ) {
-        setBrazeUserAttributes({ name: data.displayName });
       }
     }
   });

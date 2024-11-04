@@ -1108,6 +1108,57 @@
     "submit": "Submit",
     "title": "Notes"
   },
+  "onboarding": {
+    "customer-category": {
+      "list": {
+        "employee": "Employee or individual",
+        "entrepreneur": "Entrepreneur or small business",
+        "executive": "Executive",
+        "other": "Other",
+        "student": "Student"
+      },
+      "next": "NEXT",
+      "title": "Are you:"
+    },
+    "intent": {
+      "list": {
+        "communication": "Communication",
+        "confidence": "Confidence",
+        "discipline": "Discipline",
+        "emotions": "Emotions",
+        "entrepreneurship": "Entrepreneurship",
+        "family": "Family",
+        "finances": "Finances",
+        "goals": "Goals",
+        "habits": "Habits",
+        "health": "Health",
+        "leadership": "Leadership",
+        "mindset": "Mindset",
+        "motivation": "Motivation",
+        "productivity": "Productivity",
+        "stress": "Stress"
+      },
+      "next": "NEXT",
+      "title": "Let us build your personal growth plan now - it's fast! Select the areas you want to work on the MOST!"
+    },
+    "mobile-app-download": {
+      "continue-button": "Continue in browser",
+      "download-button": "Get the app",
+      "subtitle": "The World's #1 Membership for advanced personal growth and success",
+      "title": "Level up your experience with the app"
+    },
+    "survey-interest": {
+      "list": {
+        "1:1": "Receiving Personalized 1:1 Coaching",
+        "coach": "Becoming a Certified Coach",
+        "mastermind": "Joining Brendon's Private Mastermind",
+        "meetups": "Hosting Community Meetups",
+        "workshops": "Attending Live Events & Workshops"
+      },
+      "next": "Next",
+      "title": "Which of the following are you interested in:"
+    }
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Toggle password visibility"
@@ -1186,6 +1237,18 @@
     "track": "Track",
     "unmute": "Unmute",
     "volume": "Volume"
+  },
+  "profile-complete-form": {
+    "complete-profile-cta": "Yes! Enter GrowthDay!",
+    "first-name-label": "First Name",
+    "first-name-placeholder": "Enter First Name",
+    "last-name-label": "Last Name",
+    "last-name-placeholder": "Enter Last Name",
+    "password-label": "Password",
+    "password-placeholder": "Enter Password",
+    "phone-number-label": "Phone Number",
+    "phone-number-placeholder": "Enter Phone Number",
+    "title": "Complete your profile to enter the app and access your membership and bonuses!!"
   },
   "referral": {
     "customizeLink": {
@@ -1357,18 +1420,7 @@
     "teams-title": "Teams"
   },
   "setup": {
-    "complete-profile-cta": "Yes! Enter GrowthDay!",
-    "credit-card-placeholder": "Credit Card",
-    "email-placeholder": "Email Address",
-    "free-trail-cta": "Start Free Trial",
-    "logoutCta": "Logout",
-    "name-placeholder": "Full Name",
-    "password-placeholder": "Create Password",
-    "phone-number-placeholder": "Phone Number",
-    "step-2-subtitle": "Join the world's #1 membership for personal growth and success!",
-    "step-2-title": "Step 2",
-    "step-3-subtitle": "Now complete your profile to enter the app and access your membership and bonuses!!",
-    "step-3-title": "Step 3"
+    "logoutCta": "Logout"
   },
   "sign-in": {
     "copyright": "© 2024 GrowthDay. All Rights Reserved.",

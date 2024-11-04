@@ -1,17 +1,18 @@
 'use client';
 
-import { useUpdateCognitoUser } from '@/api/cognito-user/update';
+import { CompleteProfileInput, useCompleteProfile } from '../api/complete';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
+import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { User } from '@/types';
-import { useGraphqlClient } from '@/libs/amplify/client';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
 import { useRouter } from 'next/navigation';
 import {
   FormContainer,
@@ -20,26 +21,18 @@ import {
   useForm
 } from 'react-hook-form-mui';
 import Stack from '@mui/material/Stack';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import * as yup from 'yup';
-import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
-
-type ProfileFormInput = {
-  name: string;
-  password: string;
-  phoneNumber: string;
-};
 
 function validationSchemaResolver(i18n: I18n) {
   // @ts-ignore
-  const schema: yup.ObjectSchema<ProfileFormInput> = yup.object().shape({
-    name: yup.string().required(i18n.t('validations.required')),
+  const schema: yup.ObjectSchema<CompleteProfileInput> = yup.object().shape({
+    given_name: yup.string().required(i18n.t('validations.required')),
+    family_name: yup.string().required(i18n.t('validations.required')),
     password: yup
       .string()
       .required(i18n.t('validations.required'))
       .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password')),
-    phoneNumber: yup
+    phone_number: yup
       .string()
       .required(i18n.t('validations.required'))
       .phone(i18n.t('validations.invalid-phone-number'))
@@ -47,44 +40,31 @@ function validationSchemaResolver(i18n: I18n) {
   return yupResolver(schema);
 }
 
-type ProfileFormProps = {
-  user?: User | null;
-};
-
-export function ProfileForm({ user }: ProfileFormProps) {
-  const graphqlClient = useGraphqlClient();
+export function ProfileForm() {
+  const user = authStore.get.user();
   const { i18n } = useLingui();
   const router = useRouter();
-  const formContext = useForm<ProfileFormInput>({
+  const formContext = useForm<CompleteProfileInput>({
     defaultValues: {
-      name: user?.name ?? '',
-      phoneNumber: user?.phone_number ?? '',
+      given_name: user?.given_name ?? '',
+      family_name: user?.family_name ?? '',
+      phone_number: user?.phone_number ?? '',
       password: ''
     },
     resolver: validationSchemaResolver(i18n)
   });
-  const { mutateAsync: updateCognitoUser } = useUpdateCognitoUser();
-  const { mutateAsync: updateUserProfile } = useUpdateUserProfile();
+  const { mutateAsync: completeProfile } = useCompleteProfile();
 
-  const handleSubmit = async (data: ProfileFormInput) => {
+  const handleSubmit = async (data: CompleteProfileInput) => {
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
         type: 'BUTTON'
       });
       snackbarStore.set.close();
-      await updateCognitoUser({
-        phoneNumber: data.phoneNumber,
-        password: data.password
-      });
-      try {
-        await updateUserProfile({
-          displayName: data.name
-        });
-      } catch (e) {
-        // Silently fail
-      }
-      router.push('/');
+      await completeProfile(data);
+      router.refresh();
+      router.replace('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,
@@ -96,48 +76,139 @@ export function ProfileForm({ user }: ProfileFormProps) {
   };
 
   return (
-    <Card
-      sx={{
-        boxShadow: { xs: 0, sm: 2 },
-        overflow: 'visible'
-      }}
-    >
-      <CardContent sx={{ padding: { xs: 0, sm: 2, md: 3 } }}>
-        <FormContainer formContext={formContext} onSuccess={handleSubmit}>
-          <Stack direction="column" spacing={3}>
-            <TextFieldElement
-              data-testid="name-input"
-              id="name-input"
-              placeholder={i18n.t('setup.name-placeholder')}
-              name="name"
-            />
-            <PasswordElement
-              data-testid="password-input"
-              id="password-input"
-              placeholder={i18n.t('setup.password-placeholder')}
-              name="password"
-            />
-            <PhoneNumberElement
-              data-testid="phone-number-input"
-              id="phone-number-input"
-              placeholder={i18n.t('setup.phone-number-placeholder')}
-              name="phoneNumber"
-            />
-            <LoadingButton
-              loading={formContext.formState.isSubmitting}
-              type="submit"
-              id="complete-profile-button"
-              data-testid="complete-profile-button"
-              size="large"
-              fullWidth
-            >
-              <Trans id="setup.complete-profile-cta">
-                Yes! Enter GrowthDay!
+    <FormContainer formContext={formContext} onSuccess={handleSubmit}>
+      <Stack direction="column" spacing={3}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3}>
+          <TextFieldElement
+            id="first-name-input"
+            data-testid="first-name-input"
+            name="given_name"
+            label={
+              <Trans id="profile-complete-form.first-name-label">
+                First Name
               </Trans>
-            </LoadingButton>
-          </Stack>
-        </FormContainer>
-      </CardContent>
-    </Card>
+            }
+            placeholder={i18n.t({
+              id: 'profile-complete-form.first-name-placeholder',
+              message: 'Enter First Name'
+            })}
+            margin="none"
+            aria-label={i18n.t({
+              id: 'profile-complete-form.first-name-placeholder',
+              message: 'Enter First Name'
+            })}
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'first-name-input',
+                type: 'TEXT',
+                parent_id: 'profile-complete-page'
+              });
+            }}
+            sx={{
+              flex: 1
+            }}
+          />
+
+          <TextFieldElement
+            id="last-name-input"
+            data-testid="last-name-input"
+            name="family_name"
+            label={
+              <Trans id="profile-complete-form.last-name-label">
+                Last Name
+              </Trans>
+            }
+            placeholder={i18n.t({
+              id: 'profile-complete-form.last-name-placeholder',
+              message: 'Enter Last Name'
+            })}
+            margin="none"
+            aria-label={i18n.t({
+              id: 'profile-complete-form.last-name-placeholder',
+              message: 'Enter Last Name'
+            })}
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'last-name-input',
+                type: 'TEXT',
+                parent_id: 'profile-complete-page'
+              });
+            }}
+            sx={{
+              flex: 1
+            }}
+          />
+        </Stack>
+
+        <PasswordElement
+          id="password-input"
+          data-testid="password-input"
+          name="password"
+          type="password"
+          label={
+            <Trans id="profile-complete-form.password-label">Password</Trans>
+          }
+          placeholder={i18n.t({
+            id: 'profile-complete-form.password-placeholder',
+            message: 'Enter Password'
+          })}
+          margin="none"
+          aria-label={i18n.t({
+            id: 'profile-complete-form.password-placeholder',
+            message: 'Enter Password'
+          })}
+          required
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'password-input',
+              type: 'TEXT',
+              parent_id: 'profile-complete-page'
+            });
+          }}
+        />
+
+        <PhoneNumberElement
+          id="phone-number-input"
+          data-testid="phone-number-input"
+          name="phone_number"
+          label={
+            <Trans id="profile-complete-form.phone-number-label">
+              Phone Number
+            </Trans>
+          }
+          placeholder={i18n.t({
+            id: 'profile-complete-form.phone-number-placeholder',
+            message: 'Enter Phone Number'
+          })}
+          margin="none"
+          aria-label={i18n.t({
+            id: 'profile-complete-form.phone-number-placeholder',
+            message: 'Enter Phone Number'
+          })}
+          required
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'phone-number-input',
+              type: 'TEXT',
+              parent_id: 'profile-complete-page'
+            });
+          }}
+        />
+        <LoadingButton
+          loading={formContext.formState.isSubmitting}
+          type="submit"
+          id="complete-profile-button"
+          data-testid="complete-profile-button"
+          size="large"
+          fullWidth
+        >
+          <Trans id="profile-complete-form.complete-profile-cta">
+            Yes! Enter GrowthDay!
+          </Trans>
+        </LoadingButton>
+      </Stack>
+    </FormContainer>
   );
 }

@@ -6,9 +6,10 @@ import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
 const publicRoutes = ['/campaign', '/campaign/[slug]'];
+const profileCompleteRoute = '/profile/complete';
 
 export default auth(async (request) => {
-  const isUserLoggedIn = !!request.auth?.user;
+  const user = request.auth?.user;
 
   const isPublicPage = publicRoutes.some((route) =>
     matchPath(request.nextUrl.pathname, route)
@@ -20,14 +21,35 @@ export default auth(async (request) => {
     );
 
     // If user lands on auth page, and is logged in, redirect them to dashboard
-    if (isUserLoggedIn && isAuthPage) {
+    if (user && isAuthPage) {
       return NextResponse.redirect(new URL('/', request.nextUrl));
     }
 
     // If user lands on any app page other than auth or public page, and is
     // not logged in, redirect them to login
-    if (!isUserLoggedIn && !isAuthPage) {
+    if (!user && !isAuthPage) {
       return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
+    }
+
+    const isProfileCompletePage = matchPath(
+      request.nextUrl.pathname,
+      profileCompleteRoute
+    );
+
+    const isProfileComplete = user?.['custom:profile_completed'] === 'true';
+
+    // If user hasn't completed the profile and is logged in,
+    // redirect them back to profile complete page
+    if (user && !isProfileComplete && !isProfileCompletePage) {
+      return NextResponse.redirect(
+        new URL(profileCompleteRoute, request.nextUrl)
+      );
+    }
+
+    // If user has completed the profile and is logged in,
+    // redirect them back to home page
+    if (user && isProfileComplete && isProfileCompletePage) {
+      return NextResponse.redirect(new URL('/', request.nextUrl));
     }
   }
 

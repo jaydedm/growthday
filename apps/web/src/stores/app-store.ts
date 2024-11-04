@@ -6,6 +6,7 @@ export type ColorMode = 'light' | 'dark';
 export type AppStore = {
   colorModeState: ColorMode;
   feedbackOpen: boolean;
+  onboardingOpen: boolean;
 };
 
 /**
@@ -17,6 +18,7 @@ export type AppStore = {
  * State:
  * - `colorModeState`: Represents the current color mode of the application, initialized to 'light'.
  * - `feedbackOpen`: Represents the feedback modal state.
+ * - `onboardingOpen`: Represents the onboarding modal state.
  *
  * Selectors:
  * - `colorMode()`: Returns the current color mode state.
@@ -38,7 +40,8 @@ export type AppStore = {
  */
 export const appStore = createStore('app')<AppStore>({
   colorModeState: 'light',
-  feedbackOpen: false
+  feedbackOpen: false,
+  onboardingOpen: false
 })
   .extendSelectors((store, get) => ({
     colorMode() {

@@ -26,7 +26,7 @@ const user: User = {
   email: 'mock-user-email@mail.com',
   identities: [],
   name: 'Test User',
-  zoneinfo: 'America/New_York'
+  zoneinfo: 'Asia/Kolkata'
 };
 
 function createSessionFromUser(inputUser: User): Session {
@@ -68,7 +68,7 @@ describe('DifferentTimezoneDetectDialog', () => {
     expect(
       screen.queryByText("We currently detect that you're in", { exact: false })
     ).toHaveTextContent(
-      "We currently detect that you're in (GMT-10:00) Hawaii (HAST)Your GrowthDay account is set in (GMT-4:00) Eastern Time (EDT)Would you like to change your timezone to (GMT-10:00) Hawaii (HAST)?"
+      "We currently detect that you're in (GMT-10:00) Hawaii (HAST)Your GrowthDay account is set in (GMT+5:30) Chennai, Kolkata, Mumbai, New Delhi (IST)Would you like to change your timezone to (GMT-10:00) Hawaii (HAST)?"
     );
     expect(screen.queryByText('Yes, Change my settings')).toBeInTheDocument();
     expect(

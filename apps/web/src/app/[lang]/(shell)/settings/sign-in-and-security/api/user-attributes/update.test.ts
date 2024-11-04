@@ -3,7 +3,10 @@ import { useUpdateUserAttributes } from './update';
 import { useSession } from 'next-auth/react';
 import { useMutation } from '@tanstack/react-query';
 import { updateUserAttributes } from '@aws-amplify/auth';
-import { setBrazeUserAttributes } from '@/libs/braze/set-user-attributes';
+import {
+  setBrazeUserAttributes,
+  setBrazeUserAttributesFromSession
+} from '@/libs/braze/set-user-attributes';
 
 jest.mock('next-auth/react', () => ({
   useSession: jest.fn()
@@ -18,8 +21,15 @@ jest.mock('@tanstack/react-query', () => ({
 }));
 
 jest.mock('@/libs/braze/set-user-attributes', () => ({
-  setBrazeUserAttributes: jest.fn()
+  setBrazeUserAttributes: jest.fn(),
+  setBrazeUserAttributesFromSession: jest.fn()
 }));
+
+const defaultSession = {
+  user: {
+    phone_number: '1234567890'
+  }
+};
 
 describe('useUpdateUserAttributes', () => {
   const mockUpdateSession = jest.fn();
@@ -28,7 +38,7 @@ describe('useUpdateUserAttributes', () => {
     jest.clearAllMocks();
     (useSession as jest.Mock).mockReturnValue({
       update: mockUpdateSession,
-      data: { user: { phone_number: '1234567890' } }
+      data: defaultSession
     });
   });
 
@@ -47,12 +57,15 @@ describe('useUpdateUserAttributes', () => {
 
     await act(async () => {
       await result.current.mutateAsync({
-        userAttributes: { phoneNumber: '0987654321', email: 'test@example.com' }
+        userAttributes: {
+          phone_number: '0987654321',
+          email: 'test@example.com'
+        }
       });
     });
 
     expect(updateUserAttributes).toHaveBeenCalledWith({
-      userAttributes: { phoneNumber: '0987654321', email: 'test@example.com' }
+      userAttributes: { phone_number: '0987654321', email: 'test@example.com' }
     });
   });
 
@@ -73,16 +86,20 @@ describe('useUpdateUserAttributes', () => {
 
     await act(async () => {
       await result.current.mutateAsync({
-        userAttributes: { phoneNumber: '0987654321', address: '123 Main St' }
+        userAttributes: { phone_number: '0987654321', address: '123 Main St' }
       });
     });
 
-    expect(setBrazeUserAttributes).toHaveBeenCalledWith({
-      phoneNumber: '0987654321'
-    });
+    expect(setBrazeUserAttributesFromSession).toHaveBeenCalledWith(
+      {
+        phone_number: '0987654321',
+        address: { formatted: '123 Main St' }
+      },
+      defaultSession.user
+    );
     expect(mockUpdateSession).toHaveBeenCalledWith(
       expect.objectContaining({
-        phoneNumber: '0987654321',
+        phone_number: '0987654321',
         address: { formatted: '123 Main St' }
       })
     );
@@ -105,14 +122,21 @@ describe('useUpdateUserAttributes', () => {
 
     await act(async () => {
       await result.current.mutateAsync({
-        userAttributes: { phoneNumber: '1234567890', address: '123 Main St' }
+        userAttributes: { phone_number: '1234567890', address: '123 Main St' }
       });
     });
 
+    expect(setBrazeUserAttributesFromSession).toHaveBeenCalledWith(
+      {
+        phone_number: '1234567890',
+        address: { formatted: '123 Main St' }
+      },
+      defaultSession.user
+    );
     expect(setBrazeUserAttributes).not.toHaveBeenCalled();
     expect(mockUpdateSession).toHaveBeenCalledWith(
       expect.objectContaining({
-        phoneNumber: '1234567890',
+        phone_number: '1234567890',
         address: { formatted: '123 Main St' }
       })
     );

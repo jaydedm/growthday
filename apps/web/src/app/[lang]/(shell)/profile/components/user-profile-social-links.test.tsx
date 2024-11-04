@@ -22,7 +22,7 @@ describe('UserProfileSocialLinks', () => {
       email: 'mock-user-email@mail.com',
       identities: [],
       name: 'Test User',
-      zoneinfo: 'America/New_York'
+      zoneinfo: 'Asia/Kolkata'
     };
     authStore.set.session({ user, idToken: '', expires: '', accessToken: '' });
   });

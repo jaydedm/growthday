@@ -1108,6 +1108,57 @@
     "submit": "Enviar",
     "title": "Notas"
   },
+  "onboarding": {
+    "customer-category": {
+      "list": {
+        "employee": "Empleado o individuo",
+        "entrepreneur": "Empresario o pequeña empresa",
+        "executive": "Ejecutiva",
+        "other": "Otros",
+        "student": "Estudiante"
+      },
+      "next": "SIGUIENTE",
+      "title": "Eres:"
+    },
+    "intent": {
+      "list": {
+        "communication": "Comunicación",
+        "confidence": "Confianza",
+        "discipline": "DISCIPLINA",
+        "emotions": "Emociones",
+        "entrepreneurship": "Emprendimiento",
+        "family": "Familia",
+        "finances": "Finanzas",
+        "goals": "Metas",
+        "habits": "Hábitos",
+        "health": "Salud",
+        "leadership": "Liderazgo",
+        "mindset": "Mentalidad",
+        "motivation": "Motivación",
+        "productivity": "Productividad",
+        "stress": "Estrés"
+      },
+      "next": "SIGUIENTE",
+      "title": "Permítanos crear su plan de crecimiento personal ahora, ¡es rápido! ¡Selecciona las áreas en las que más quieres trabajar!"
+    },
+    "mobile-app-download": {
+      "continue-button": "Continuar en el navegador",
+      "download-button": "Obtenga la aplicación",
+      "subtitle": "La membresía #1 del mundo para un crecimiento personal avanzado y éxito",
+      "title": "Mejora tu experiencia con la aplicación"
+    },
+    "survey-interest": {
+      "list": {
+        "1:1": "Recibir un entrenamiento personalizado 1 a 1",
+        "coach": "Convertirse en un entrenador certificado",
+        "mastermind": "Unirse a la mente maestra privada de Brendon",
+        "meetups": "Organizar reuniones de la comunidad",
+        "workshops": "Asistir a eventos y talleres en vivo"
+      },
+      "next": "Próxima",
+      "title": "¿Cuál de las siguientes opciones le interesa?"
+    }
+  },
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Alternar la visibilidad de la contraseña"
@@ -1186,6 +1237,18 @@
     "track": "Pista",
     "unmute": "Dejar de silenciar",
     "volume": "Volumen"
+  },
+  "profile-complete-form": {
+    "complete-profile-cta": "¡Sí! ¡Entra en GrowthDay!",
+    "first-name-label": "Primer nombre",
+    "first-name-placeholder": "Ingresa tu primer nombre",
+    "last-name-label": "Apellido",
+    "last-name-placeholder": "Ingresa tu apellido",
+    "password-label": "Contraseña",
+    "password-placeholder": "Ingresa la contraseña",
+    "phone-number-label": "Número de teléfono",
+    "phone-number-placeholder": "Ingresa el número de teléfono",
+    "title": "¡Complete su perfil para ingresar a la aplicación y acceder a su membresía y bonificaciones!"
   },
   "referral": {
     "customizeLink": {
@@ -1357,18 +1420,7 @@
     "teams-title": "Equipos"
   },
   "setup": {
-    "complete-profile-cta": "¡Sí! ¡Entra en GrowthDay!",
-    "credit-card-placeholder": "Tarjeta de crédito",
-    "email-placeholder": "Dirección de correo electrónico",
-    "free-trail-cta": "Comience la prueba gratuita",
-    "logoutCta": "Cerrar sesión",
-    "name-placeholder": "Nombre completo",
-    "password-placeholder": "Crear contraseña",
-    "phone-number-placeholder": "Número de teléfono",
-    "step-2-subtitle": "¡Únase a la membresía #1 del mundo para lograr el crecimiento personal y el éxito!",
-    "step-2-title": "Paso 2",
-    "step-3-subtitle": "¡Ahora complete su perfil para ingresar a la aplicación y acceder a su membresía y bonificaciones!",
-    "step-3-title": "Paso 3"
+    "logoutCta": "Cerrar sesión"
   },
   "sign-in": {
     "copyright": "© Día del Crecimiento de 2024. Todos los derechos reservados.",

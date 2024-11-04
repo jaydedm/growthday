@@ -14,6 +14,9 @@ const StyledPhoneInput = styled(PhoneInput)<PhoneNumberElementProps>(
       height: size === 'small' ? 40 : 56,
       marginRight: -56,
       paddingLeft: 12
+    },
+    '& .PhoneInputCountry:has(+ .PhoneInputInput > .MuiFormLabel-root)': {
+      top: 22
     }
   })
 );
