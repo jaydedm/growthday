@@ -1,13 +1,18 @@
 import { getColorModeServer } from '@/actions/get-color-mode-server';
+import { getSubscriberInfoQuery } from '@/api/payments/get';
 import { auth } from '@/auth';
 import { AppLoadingBar } from '@/components/app-loading-bar';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
 import { dir } from '@/i18n/utils/dir';
 import { register } from '@/instrumentation';
-import { configureAmplifyServer } from '@/libs/amplify/server';
+import {
+  configureAmplifyServer,
+  getServerGraphqlClient
+} from '@/libs/amplify/server';
 import { setupDayjsLocale } from '@/libs/dayjs';
 import { FirstPromoterScript } from '@/libs/firstpromoter';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { RudderStackScript } from '@/libs/rudderstack';
 import { BranchIOScript } from '@/libs/branch.io';
 import { LayoutProps } from '@/types';
@@ -78,6 +83,15 @@ export default async function RootLayout({
   ]);
 
   const i18nSetupData = getI18nServerData(i18n);
+
+  const graphqlClient = await getServerGraphqlClient();
+  const queryClient = getServerQueryClient();
+
+  if (session?.user) {
+    queryClient.prefetchQuery(
+      getSubscriberInfoQuery(graphqlClient, session.user.id)
+    );
+  }
 
   return (
     <html
