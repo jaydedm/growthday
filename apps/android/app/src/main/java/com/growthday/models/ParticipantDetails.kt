@@ -39,7 +39,7 @@ data class ParticipantDetails(
                 true -> Id.Local
                 false -> Id.Remote(participant.id)
             },
-            username = participant.info.userName ?: defaultUsername,
+            username = participant.info.userName.takeIf { !it.isNullOrEmpty() } ?: defaultUsername,
             videoTrack = when (isMediaEnabled(participant.media?.camera?.state)) {
                 false -> null
                 true -> participant.media?.camera?.track
