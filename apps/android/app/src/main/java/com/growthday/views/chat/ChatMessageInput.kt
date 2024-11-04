@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.views.ProfileImageComponent
@@ -76,6 +77,7 @@ fun ChatMessageInput(
                             shape = RoundedCornerShape(5.dp)
                         )
                         .padding(vertical = 10.dp, horizontal = 14.dp),
+                    textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface),
                     decorationBox = { innerTextField ->
                         Box {
                             if (messageText.isEmpty() && !isFocused) {

@@ -58,7 +58,7 @@ fun SettingsDialog() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(horizontal = 16.dp, vertical = 24.dp)
+                    .padding(horizontal = 16.dp, vertical = 44.dp)
                     .clickable(enabled = false) {}
             ) {
                 Column(
