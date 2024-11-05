@@ -1,12 +1,13 @@
 'use client';
 
-import {
-  CommentType,
-  UpdateCommentInput
-} from '@/__generated__/API';
+import { CommentType, UpdateCommentInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient
+} from '@tanstack/react-query';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
 import {
@@ -15,6 +16,10 @@ import {
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
+import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
 
 // Type definition for the input of the update comment mutation
 export type UpdateCommentMutationInput = Pick<
@@ -27,26 +32,37 @@ export type UpdateCommentMutationInput = Pick<
  * Custom hook to update the content of a comment in the local store.
  * It uses Immer to immutably update the comment content in the store.
  */
-export function useUpdateCommentContentInStore() {
+export function useUpdateCommentInStore() {
   const queryClient = useQueryClient();
 
   return useCallback(
-    (variables: UpdateCommentMutationInput) => {
+    async (variables: UpdateCommentMutationInput) => {
       const parentId = variables.parentId;
       const type = variables.type ?? CommentType.COMMENT;
 
       if (!parentId) {
-        return;
+        return null;
       }
 
-      const queryKeyPrefix = listCommentsQueryKey({
+      const commentsQueryKeyPrefix = listCommentsQueryKey({
         parentId,
         type
       });
 
+      const communityFeedQueryKeyPrefix = getCommunityFeedInfiniteQueryKey();
+
+      await Promise.all([
+        queryClient.cancelQueries({
+          queryKey: commentsQueryKeyPrefix
+        }),
+        queryClient.cancelQueries({
+          queryKey: communityFeedQueryKeyPrefix
+        })
+      ]);
+
       const previousCommentsData =
         queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey: queryKeyPrefix
+          queryKey: commentsQueryKeyPrefix
         });
 
       previousCommentsData.forEach(([queryKey, previousComments]) => {
@@ -80,6 +96,53 @@ export function useUpdateCommentContentInStore() {
           );
         }
       });
+
+      const previousCommunityFeed = queryClient.getQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >({
+        queryKey: communityFeedQueryKeyPrefix
+      });
+
+      queryClient.setQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >(
+        {
+          queryKey: communityFeedQueryKeyPrefix
+        },
+        (old) => {
+          if (!old) {
+            return old;
+          }
+          return produce(old, (draft) => {
+            for (const page of draft.pages) {
+              const comment = page.itemsMap?.[variables.id];
+              if (comment) {
+                if (variables.content) {
+                  comment.content = variables.content;
+                }
+                if (variables.likesCount != null) {
+                  comment.likesCount = variables.likesCount;
+                }
+                if (variables.commentsCount != null) {
+                  comment.commentsCount = variables.commentsCount;
+                }
+              }
+            }
+          });
+        }
+      );
+
+      return () => {
+        // Revert comments state
+        for (const [key, data] of previousCommentsData) {
+          queryClient.setQueryData(key, data);
+        }
+
+        // Revert community feed
+        for (const [key, data] of previousCommunityFeed) {
+          queryClient.setQueryData(key, data);
+        }
+      };
     },
     [queryClient]
   );
@@ -93,7 +156,7 @@ export function useUpdateCommentContentInStore() {
 export function useUpdateCommentMutation() {
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
-  const updateCommentContentInStore = useUpdateCommentContentInStore();
+  const updateCommentContentInStore = useUpdateCommentInStore();
 
   return useMutation({
     async mutationFn(variables: UpdateCommentMutationInput) {
@@ -114,35 +177,12 @@ export function useUpdateCommentMutation() {
       if (!parentId) {
         return;
       }
-      const queryKey = listCommentsQueryKey({ parentId, type });
-
-      // Cancel ongoing queries related to comments list to prevent race conditions
-      await queryClient.cancelQueries({ queryKey });
-
-      const previousCommentData =
-        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey
-        });
-
       // Optimistically update the comment content in the local store
-      updateCommentContentInStore(variables);
-      return { previousCommentData };
+      const onError = await updateCommentContentInStore(variables);
+      return { onError };
     },
-    onError: (_, variables, context) => {
-      const parentId = variables.parentId;
-
-      if (!context || !parentId) {
-        return;
-      }
-
-      context.previousCommentData.forEach(([queryKey, previousComments]) => {
-        if (previousComments) {
-          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-            queryKey,
-            previousComments
-          );
-        }
-      });
+    onError: (_, __, context) => {
+      context?.onError?.();
     }
   });
 }
@@ -160,7 +200,7 @@ export function useOnUpdateCommentSubscription(
     disabled?: boolean;
   }
 ) {
-  const updateCommentContentInStore = useUpdateCommentContentInStore();
+  const updateCommentContentInStore = useUpdateCommentInStore();
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
 
@@ -177,10 +217,10 @@ export function useOnUpdateCommentSubscription(
         }
       }
     }).subscribe({
-      next: (data) => {
+      next: async (data) => {
         const comment = data as UpdateCommentMutationInput;
         // Update the comment content in the local store
-        updateCommentContentInStore(comment);
+        await updateCommentContentInStore(comment);
       }
     });
 

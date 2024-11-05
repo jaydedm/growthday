@@ -3,13 +3,14 @@ import { Plural } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import compact from 'lodash-es/compact';
-import { useListComments } from '../../api/comments/read';
+import { CommentSelectionSetResponse, useListComments } from '../../api/comments/read';
 import { EntityComment, EntityCommentProps } from './entity-comment';
 
 export type EntityCommentRepliesProps = Pick<
   EntityCommentProps,
-  'comment' | 'enableImageUpload'
+   'enableImageUpload'
 > & {
+  comment: Pick<CommentSelectionSetResponse, 'id'>,
   replyCount: number;
 };
 

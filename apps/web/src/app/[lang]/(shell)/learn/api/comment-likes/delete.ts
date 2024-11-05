@@ -2,7 +2,7 @@ import { CommentLike, DeleteCommentLikeInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CommentSelectionSetResponse } from '../comments/read';
-import { useUpdateCommentContentInStore } from '../comments/update';
+import { useUpdateCommentInStore } from '../comments/update';
 import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
@@ -24,7 +24,7 @@ export type DeleteCommentLikeVariables = DeleteCommentLikeInput &
 export function useDeleteCommentLike() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
-  const updateCommentContentInStore = useUpdateCommentContentInStore();
+  const updateCommentContentInStore = useUpdateCommentInStore();
 
   /**
    * Mutation function to delete a comment like.
@@ -61,7 +61,6 @@ export function useDeleteCommentLike() {
         queryClient.getQueryData<CommentLikeSelectionSetResponse | null>(
           commentLikeQueryKey
         );
-
       // Optimistically remove comment like
       queryClient.setQueryData<CommentLikeSelectionSetResponse | null>(
         commentLikeQueryKey,
@@ -69,7 +68,7 @@ export function useDeleteCommentLike() {
       );
 
       // Optimistically update the cache for the comment like count
-      updateCommentContentInStore({
+      const revertCommentsCache = await updateCommentContentInStore({
         id: payload.commentId,
         likesCount: (payload.likesCount ?? 0) - 1,
         commentsCount: null,
@@ -78,7 +77,7 @@ export function useDeleteCommentLike() {
         type: payload.type
       });
 
-      return { previousCommentLike };
+      return { previousCommentLike, revertCommentsCache };
     },
     /**
      * Function to handle errors during the mutation.
@@ -98,15 +97,8 @@ export function useDeleteCommentLike() {
           commentLikeQueryKey,
           context.previousCommentLike
         );
-        // Rollback the likeCount change
-        updateCommentContentInStore({
-          id: payload.commentId,
-          likesCount: payload.likesCount,
-          commentsCount: null,
-          content: null,
-          parentId: payload.parentId,
-          type: payload.type
-        });
+
+        context.revertCommentsCache?.();
       }
     }
   });

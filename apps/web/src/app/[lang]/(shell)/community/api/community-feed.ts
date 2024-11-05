@@ -1,6 +1,8 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
-import { QueryKey } from '@tanstack/react-query';
+import { InfiniteData, QueryKey } from '@tanstack/react-query';
+import { compact, keyBy } from 'lodash-es';
+import { CommunityFeedItem } from '../components/feed-card';
 
 export type GetCommunityFeedArgs = Pick<
   Schema['getCommunityFeed']['args'],
@@ -8,19 +10,22 @@ export type GetCommunityFeedArgs = Pick<
 >;
 
 export function getCommunityFeedInfiniteQueryKey(
-  options: GetCommunityFeedArgs = {
-    feedType: 'LATEST',
-    limit: 12
-  }
+  options?: GetCommunityFeedArgs
 ): QueryKey {
-  return ['getCommunityFeed', options];
+  return compact(['getCommunityFeed', options]);
 }
+export type FlattenedCommunityFeedData = {
+  itemsMap: Record<string, CommunityFeedItem>;
+  itemIds: string[];
+  interactionId: string;
+  pageParam: string | null | undefined;
+};
 
 export function getCommunityFeedInfiniteQueryFn(
   graphqlClient: GraphqlClient,
   options: GetCommunityFeedArgs
 ) {
-  return async ({ pageParam = '' }) => {
+  return async ({ pageParam = '' }): Promise<FlattenedCommunityFeedData> => {
     const { data, errors } = await graphqlClient.queries.getCommunityFeed({
       feedType: options.feedType ?? 'LATEST',
       limit: options.limit ?? 12,
@@ -33,10 +38,27 @@ export function getCommunityFeedInfiniteQueryFn(
       throw new Error(errorMsg);
     }
 
+    const entries = data?.items ?? [];
+    const itemsMap = keyBy(
+      entries,
+      (entry) => entry?.commentId
+    ) as FlattenedCommunityFeedData['itemsMap'];
+
     return {
-      items: data?.items || [],
+      itemsMap,
+      itemIds: entries.map((e) => e?.commentId ?? ''),
       interactionId: data?.interactionId || '',
       pageParam: data?.nextToken
     };
   };
+}
+
+export function selectCommunityFeedInfiniteQueryData(
+  data: InfiniteData<FlattenedCommunityFeedData>
+) {
+  return compact(
+    data.pages.flatMap((page) =>
+      page.itemIds.map((feedId) => page.itemsMap[feedId])
+    )
+  );
 }

@@ -9,7 +9,11 @@ import {
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient
+} from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
@@ -20,6 +24,10 @@ import {
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
+import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,
@@ -36,21 +44,32 @@ function useAddCommentToStore() {
   const queryClient = useQueryClient();
 
   return useCallback(
-    (newComment: CommentSelectionSetResponse) => {
+    async (newComment: CommentSelectionSetResponse) => {
       const parentId = newComment.parentId;
       const type = newComment.type ?? CommentType.COMMENT;
       if (!parentId) {
         return;
       }
 
-      const queryKeyPrefix = listCommentsQueryKey({
+      const commentsQueryKeyPrefix = listCommentsQueryKey({
         parentId,
         type
       });
 
+      const communityFeedQueryKeyPrefix = getCommunityFeedInfiniteQueryKey();
+
+      await Promise.all([
+        queryClient.cancelQueries({
+          queryKey: commentsQueryKeyPrefix
+        }),
+        queryClient.cancelQueries({
+          queryKey: communityFeedQueryKeyPrefix
+        })
+      ]);
+
       const previousCommentsData =
         queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey: queryKeyPrefix
+          queryKey: commentsQueryKeyPrefix
         });
 
       previousCommentsData.forEach(([queryKey, previousComments]) => {
@@ -61,6 +80,15 @@ function useAddCommentToStore() {
             () => {
               // Add the new comment to the beginning of the comments list
               return produce(previousComments, (draft) => {
+                // Increment parent reply count
+                for (const page of draft.pages) {
+                  for (const comment of page.comments) {
+                    if (comment.id === parentId) {
+                      comment.commentsCount = (comment.commentsCount ?? 0) + 1;
+                    }
+                  }
+                }
+
                 const firstPage = draft.pages.at(0);
                 if (firstPage) {
                   firstPage.comments.unshift(newComment);
@@ -70,6 +98,45 @@ function useAddCommentToStore() {
           );
         }
       });
+
+      const previousCommunityFeed = queryClient.getQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >({
+        queryKey: communityFeedQueryKeyPrefix
+      });
+
+      queryClient.setQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >(
+        {
+          queryKey: communityFeedQueryKeyPrefix
+        },
+        (old) => {
+          if (!old) {
+            return old;
+          }
+          return produce(old, (draft) => {
+            for (const page of draft.pages) {
+              const comment = page.itemsMap?.[parentId];
+              if (comment) {
+                comment.commentsCount = (comment.commentsCount ?? 0) + 1;
+              }
+            }
+          });
+        }
+      );
+
+      return () => {
+        // Revert comments state
+        for (const [key, data] of previousCommentsData) {
+          queryClient.setQueryData(key, data);
+        }
+
+        // Revert community feed
+        for (const [key, data] of previousCommunityFeed) {
+          queryClient.setQueryData(key, data);
+        }
+      };
     },
     [queryClient]
   );
@@ -115,12 +182,12 @@ export function useCreateCommentMutation(
       }
       return response.data as unknown as CommentSelectionSetResponse;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       if (!data) {
         return;
       }
       // Update the store with the new comment data if the mutation succeeds
-      addCommentToStore(data);
+      await addCommentToStore(data);
       options.onSuccess?.();
     }
   });
@@ -177,7 +244,7 @@ export function useOnCreateCommentSubscription(
           }
           if (canAddToStore) {
             // Add the new comment to the store
-            addCommentToStore(comment);
+            await addCommentToStore(comment);
           }
         }
       });

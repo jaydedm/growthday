@@ -3,33 +3,45 @@
 import { Loading } from '@/components/loading';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Trans } from '@lingui/macro';
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
-import { Virtuoso } from 'react-virtuoso';
+import { Virtuoso, VirtuosoProps } from 'react-virtuoso';
 import {
   GetCommunityFeedArgs,
   getCommunityFeedInfiniteQueryFn,
-  getCommunityFeedInfiniteQueryKey
+  getCommunityFeedInfiniteQueryKey,
+  selectCommunityFeedInfiniteQueryData
 } from '../api/community-feed';
 import { CommunityFeedCard } from './feed-card';
+import { compact } from 'lodash-es';
 
 interface CommunityFeedListProps {
   queryOptions: GetCommunityFeedArgs;
 }
+
+const Footer: NonNullable<
+  VirtuosoProps<unknown, { hasNextPage?: boolean }>['components']
+>['Footer'] = ({ context }) => {
+  if (context?.hasNextPage) {
+    return <Loading />;
+  }
+};
 
 export const CommunityFeedList: React.FC<CommunityFeedListProps> = ({
   queryOptions
 }) => {
   const graphqlClient = useGraphqlClient();
 
-  const { data, error, isFetchingNextPage, hasNextPage, fetchNextPage } =
+  const { data, error, hasNextPage, fetchNextPage } =
     useSuspenseInfiniteQuery({
       initialPageParam: '',
       queryKey: getCommunityFeedInfiniteQueryKey(queryOptions),
       queryFn: getCommunityFeedInfiniteQueryFn(graphqlClient, queryOptions),
       getNextPageParam: (lastPage) => {
         return lastPage.pageParam;
-      }
+      },
+      select: selectCommunityFeedInfiniteQueryData,
+      refetchOnMount: true
     });
 
   if (error) {
@@ -40,17 +52,12 @@ export const CommunityFeedList: React.FC<CommunityFeedListProps> = ({
     );
   }
 
-  const Footer = () => {
-    if (hasNextPage) {
-      return <Loading />;
-    }
-  };
-
   return (
     <>
       <Virtuoso
+        context={{ hasNextPage }}
         useWindowScroll
-        data={data?.pages.flatMap((page) => page.items) || []}
+        data={data || []}
         itemContent={(index, item) =>
           item ? (
             <CommunityFeedCard
@@ -58,7 +65,10 @@ export const CommunityFeedList: React.FC<CommunityFeedListProps> = ({
               item={item}
               priority={index === 0 ? true : false}
             />
-          ) : null
+          ) : (
+            // Cannot have zero sized items
+            <Box minHeight={0.1} />
+          )
         }
         endReached={() => {
           if (hasNextPage) {

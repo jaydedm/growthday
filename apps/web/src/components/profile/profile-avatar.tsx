@@ -55,7 +55,6 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
           <Image
             src={profileImage.url ?? ''}
             alt={displayName}
-            layout="fill"
             height={40}
             width={40}
             objectFit="cover"

@@ -168,14 +168,16 @@ export function EntityCommentsEditor({
 
       {mode === 'REPLY' && (
         <StyledActionsContainer isSecondary>
-          <Button
-            variant="text"
-            onClick={() => onCancelHandler?.()}
-            color="inherit"
-            size="small"
-          >
-            <Trans id="entity-comment.cancel">Cancel</Trans>
-          </Button>
+          {!!onCancelHandler && (
+            <Button
+              variant="text"
+              onClick={() => onCancelHandler()}
+              color="inherit"
+              size="small"
+            >
+              <Trans id="entity-comment.cancel">Cancel</Trans>
+            </Button>
+          )}
           <StyledActionButton
             loading={onSubmitLoading}
             disabled={!userProfileId || isEmpty}

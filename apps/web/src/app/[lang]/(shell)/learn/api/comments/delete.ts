@@ -8,7 +8,11 @@ import {
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  InfiniteData,
+  useMutation,
+  useQueryClient
+} from '@tanstack/react-query';
 import { produce } from 'immer';
 import compact from 'lodash-es/compact';
 import { useCallback, useEffect } from 'react';
@@ -18,38 +22,41 @@ import {
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
+import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
 
 function useRemoveCommentFromStore() {
   const queryClient = useQueryClient();
-  const updateSocialProof = useUpdateSocialProofInStore();
 
   return useCallback(
-    ({ comment }: DeleteCommentMutationInput) => {
+    async ({ comment }: DeleteCommentMutationInput) => {
       const parentId = comment.parentId;
       const type = comment.type ?? CommentType.COMMENT;
 
       if (!parentId) {
         return;
       }
-
-      // Only update the Social Proof for Comments, which is on the entity.
-      if (type == CommentType.COMMENT) {
-        updateSocialProof(parentId, (old) => ({
-          commentsCount: (old?.commentsCount ?? 0) - 1
-        }));
-      } else {
-        // For Replies the count is maintained on the comment itself
-        // TODO: Optimisticly update the count?
-      }
-
-      const queryKeyPrefix = listCommentsQueryKey({
+      const commentsQueryKeyPrefix = listCommentsQueryKey({
         parentId,
         type
       });
 
+      const communityFeedQueryKeyPrefix = getCommunityFeedInfiniteQueryKey();
+
+      await Promise.all([
+        queryClient.cancelQueries({
+          queryKey: commentsQueryKeyPrefix
+        }),
+        queryClient.cancelQueries({
+          queryKey: communityFeedQueryKeyPrefix
+        })
+      ]);
+
       const previousCommentsData =
         queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey: queryKeyPrefix
+          queryKey: commentsQueryKeyPrefix
         });
 
       previousCommentsData.forEach(([queryKey, previousComments]) => {
@@ -59,6 +66,15 @@ function useRemoveCommentFromStore() {
             queryKey,
             () => {
               return produce(previousComments, (draft) => {
+                // decrement parent reply count
+                for (const page of draft.pages) {
+                  for (const comment of page.comments) {
+                    if (comment.id === parentId) {
+                      comment.commentsCount = (comment.commentsCount ?? 0) - 1;
+                    }
+                  }
+                }
+
                 for (const page of draft.pages) {
                   const index = page.comments.findIndex(
                     (pageComment) => pageComment.id === comment.id
@@ -73,8 +89,47 @@ function useRemoveCommentFromStore() {
           );
         }
       });
+
+      const previousCommunityFeed = queryClient.getQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >({
+        queryKey: communityFeedQueryKeyPrefix
+      });
+
+      queryClient.setQueriesData<
+        InfiniteData<FlattenedCommunityFeedData> | undefined
+      >(
+        {
+          queryKey: communityFeedQueryKeyPrefix
+        },
+        (old) => {
+          if (!old) {
+            return old;
+          }
+          return produce(old, (draft) => {
+            for (const page of draft.pages) {
+              const comment = page.itemsMap?.[parentId];
+              if (comment) {
+                comment.commentsCount = (comment.commentsCount ?? 0) - 1;
+              }
+            }
+          });
+        }
+      );
+
+      return () => {
+        // Revert comments state
+        for (const [key, data] of previousCommentsData) {
+          queryClient.setQueryData(key, data);
+        }
+
+        // Revert community feed
+        for (const [key, data] of previousCommunityFeed) {
+          queryClient.setQueryData(key, data);
+        }
+      };
     },
-    [queryClient, updateSocialProof]
+    [queryClient]
   );
 }
 
@@ -98,62 +153,11 @@ export function useDeleteCommentMutation() {
       return response.data;
     },
     onMutate: async ({ comment }) => {
-      const parentId = comment.parentId;
-      const type = comment.type ?? CommentType.COMMENT;
-
-      if (!parentId) {
-        return;
-      }
-      const commentsListQueryKey = listCommentsQueryKey({ parentId, type });
-      const socialProofQueryKey = getSocialProofQueryKey(parentId);
-
-      const listQueryCancel = queryClient.cancelQueries({
-        queryKey: commentsListQueryKey
-      });
-      const socialProofQueryCancel = queryClient.cancelQueries({
-        queryKey: socialProofQueryKey
-      });
-
-      // Wait for all cancellations to settle
-      await Promise.allSettled(
-        compact([listQueryCancel, socialProofQueryCancel])
-      );
-
-      const previousCommentsList =
-        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey: commentsListQueryKey
-        });
-
-      const previousSocialProof =
-        queryClient.getQueryData<SocialProofQueryResponse>(socialProofQueryKey);
-
-      removeCommentFromStore({ comment });
-
-      return { previousCommentsList, previousSocialProof };
+      const onError = await removeCommentFromStore({ comment });
+      return { onError };
     },
-    onError: (_, { comment }, context) => {
-      const parentId = comment.parentId;
-
-      if (!context || !parentId) {
-        return;
-      }
-
-      const { previousCommentsList, previousSocialProof } = context;
-      const socialProofQueryKey = getSocialProofQueryKey(parentId);
-
-      previousCommentsList.forEach(([queryKey, previousComments]) => {
-        if (previousComments) {
-          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-            queryKey,
-            previousComments
-          );
-        }
-      });
-
-      queryClient.setQueryData<SocialProofQueryResponse>(
-        socialProofQueryKey,
-        previousSocialProof
-      );
+    onError: (_, __, context) => {
+      context?.onError?.();
     }
   });
 }
@@ -191,9 +195,9 @@ export function useOnDeleteCommentSubscription(
         }
       }
     }).subscribe({
-      next: (payload) => {
+      next: async (payload) => {
         const comment = payload as unknown as CommentSelectionSetResponse;
-        removeCommentFromStore({ comment });
+        await removeCommentFromStore({ comment });
       }
     });
 

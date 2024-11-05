@@ -5,7 +5,7 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CommentSelectionSetResponse } from '../comments/read';
-import { useUpdateCommentContentInStore } from '../comments/update';
+import { useUpdateCommentInStore } from '../comments/update';
 import {
   CommentLikeSelectionSetResponse,
   getUserCommentLikeQueryKey
@@ -26,7 +26,7 @@ export function useCreateCommentLike() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
   const userProfileId = authStore.useTracked.userId();
-  const updateCommentContentInStore = useUpdateCommentContentInStore();
+  const updateCommentContentInStore = useUpdateCommentInStore();
 
   /**
    * Mutation function to create a comment like.
@@ -81,7 +81,7 @@ export function useCreateCommentLike() {
       );
 
       // Optimistically update the cache for the comment like count
-      updateCommentContentInStore({
+      const revertCommentsCache = await updateCommentContentInStore({
         id: payload.commentId,
         likesCount: (payload.likesCount ?? 0) + 1,
         commentsCount: null,
@@ -90,7 +90,7 @@ export function useCreateCommentLike() {
         type: payload.type
       });
 
-      return { previousCommentLike };
+      return { previousCommentLike, revertCommentsCache };
     },
     /**
      * Rollback the cache updates in case of an error.
@@ -110,15 +110,7 @@ export function useCreateCommentLike() {
           commentLikeQueryKey,
           context.previousCommentLike
         );
-        // Rollback the likeCount change
-        updateCommentContentInStore({
-          id: payload.commentId,
-          likesCount: payload.likesCount,
-          commentsCount: null,
-          content: null,
-          parentId: payload.parentId,
-          type: payload.type
-        });
+        context.revertCommentsCache?.();
       }
     },
     /**

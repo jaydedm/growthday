@@ -6,8 +6,8 @@ import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentsEditor } from './entity-comment-editor';
 
 export type EntityCommentAddReplyProps = {
-  comment: CommentSelectionSetResponse;
-  onCancel(): void;
+  comment: Pick<CommentSelectionSetResponse, 'id' | 'threadId'>;
+  onCancel?(): void;
   enableImageUpload?: boolean;
 };
 
@@ -31,14 +31,18 @@ export function EntityCommentAddReply({
       parentId={comment.id ?? ''}
       commentParentType={CommentParentType.COMMENT}
       mode="REPLY"
-      onCancelHandler={() => {
-        analytics.track('Click', {
-          element_id: 'reply-cancel',
-          parent_id: comment.id,
-          type: 'BUTTON'
-        });
-        onCancel();
-      }}
+      onCancelHandler={
+        onCancel
+          ? () => {
+              analytics.track('Click', {
+                element_id: 'reply-cancel',
+                parent_id: comment.id,
+                type: 'BUTTON'
+              });
+              onCancel?.();
+            }
+          : undefined
+      }
       onSubmitHandler={(commentReply, images) => {
         analytics.track('Click', {
           element_id: 'reply-submit',
