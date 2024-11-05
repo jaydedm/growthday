@@ -15,7 +15,7 @@ type MeetupsStore = {
 /**
  * A local state store for meetups.
  */
-export const meetupsStore = createStore('challenges')<MeetupsStore>({
+export const meetupsStore = createStore('meetups')<MeetupsStore>({
   meetups: {}
 })
   .extendSelectors((_, get) => ({

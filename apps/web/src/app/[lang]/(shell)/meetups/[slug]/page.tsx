@@ -1,19 +1,18 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { streamEventRsvp } from '@/api/events/rsvp/read-server';
-import { MeetupSidebar } from '@/app/[lang]/(shell)/meetups/[slug]/components/meetup-sidebar';
 import { auth } from '@/auth';
-import { DrawerLayout } from '@/components/layouts/drawer-layout';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
-import { Trans } from '@lingui/macro';
-import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { streamCurrentUserProfile } from '../../profile/api/user-profile/read/server';
 import { getMeetup } from '../api/get/get-server';
 import { DetailsPage } from './components/details-page/details-page';
+import { PageLayout } from '@/components/layouts/page-layout';
+import { Trans } from '@lingui/macro';
+import { getServerQueryClient } from '@/libs/react-query/server';
+import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 
 export async function generateMetadata(
   props: PageProps<{ slug: string }>
@@ -53,9 +52,10 @@ export default async function MeetupDetails({
     streamEventRsvp(slug, graphqlClient)
   ]);
 
+  // Hydration on layout
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <DrawerLayout
+      <PageLayout
         PageTitleProps={{ title: meetup.title }}
         SocialShareButtonProps={{
           title: meetup.title,
@@ -71,10 +71,9 @@ export default async function MeetupDetails({
             }
           ]
         }}
-        drawerContent={<MeetupSidebar slug={slug} />}
       >
         <DetailsPage serverMeetup={meetup} />
-      </DrawerLayout>
+      </PageLayout>
     </HydrationBoundary>
   );
 }

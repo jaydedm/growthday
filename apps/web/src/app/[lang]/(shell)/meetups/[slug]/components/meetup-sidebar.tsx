@@ -10,7 +10,7 @@ import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
 import { MeetupSelectedSet } from '../../api/get/query-options';
-import { useGetMeetup } from '../../api/get/get-client';
+import { useGetMeetup, useStreamMeetup } from '../../api/get/get-client';
 import { EntityType, NoteParentType } from '@/__generated__/API';
 
 const NotesEditorWithApi = dynamic(
@@ -87,7 +87,7 @@ export type MeetupSidebarProps = {
 };
 
 export function MeetupSidebar({ slug }: MeetupSidebarProps) {
-  const { data: meetup } = useGetMeetup(slug);
+  const { data: meetup } = useStreamMeetup(slug);
 
   if (!meetup) {
     return null;

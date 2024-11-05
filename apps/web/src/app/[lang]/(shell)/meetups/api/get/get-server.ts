@@ -17,3 +17,15 @@ export async function getMeetup(
 
   return queryClient.fetchQuery(getMeetupQuery(slugId, graphqlClient));
 }
+
+export async function streamMeetup(
+  slugId: MeetupSelectedSet['slugId'],
+  externalGraphqlClient?: V6Client<Schema>
+) {
+  const graphqlClient =
+    externalGraphqlClient || (await getServerGraphqlClient());
+
+  const queryClient = getServerQueryClient();
+
+  queryClient.prefetchQuery(getMeetupQuery(slugId, graphqlClient));
+}

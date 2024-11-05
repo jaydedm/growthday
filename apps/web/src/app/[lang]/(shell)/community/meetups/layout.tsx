@@ -1,7 +1,7 @@
 import { LayoutProps } from '@/types';
 import Grid from '@mui/material/Unstable_Grid2';
 import { MeetupsTabs } from './components/meetups-tabs';
-import { Box, Card, CardContent } from '@mui/material';
+import { Box } from '@mui/material';
 
 export default function MeetupsFeedLayout({ children }: LayoutProps) {
   return (

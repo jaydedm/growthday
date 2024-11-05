@@ -128,6 +128,7 @@ export type DrawerLayoutProps = PageLayoutProps &
   Pick<DrawerProps, 'anchor' | 'onClose'> & {
     DrawerProps?: Omit<DrawerProps, 'open' | 'anchor' | 'onClose'>;
     drawerContent?: ReactNode;
+    disablePageLayout?: boolean;
   };
 
 export function DrawerLayout({
@@ -136,6 +137,7 @@ export function DrawerLayout({
   children,
   drawerContent,
   DrawerProps,
+  disablePageLayout,
   ...pageLayoutProps
 }: DrawerLayoutProps) {
   // Check if the screen size is above the specified breakpoint
@@ -176,7 +178,11 @@ export function DrawerLayout({
       position="relative"
     >
       <StyledContent open={open} anchor={anchor}>
-        <PageLayout {...pageLayoutProps}>{children}</PageLayout>
+        {disablePageLayout ? (
+          children
+        ) : (
+          <PageLayout {...pageLayoutProps}>{children}</PageLayout>
+        )}
       </StyledContent>
       <Box
         sx={{
