@@ -14,10 +14,11 @@ extension GraphQLRequest {
                 owner
                 likesCount
                 commentsCount
+                viewerCount
               }
             }
         """
-        
+
         return GraphQLRequest<SocialProof>(
             document: document,
             responseType: SocialProof.self,

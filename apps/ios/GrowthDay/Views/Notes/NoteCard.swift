@@ -21,7 +21,12 @@ struct NoteCard: View {
             }.opacity(0)
             
             VStack(alignment: .leading) {
-                NoteEntityCard(note: note, showPin: true, showChevron: false, isTappable: false)
+                if note.parentType == .meetup{
+                    NoteMeetupCard(note: note, showPin: true, showChevron: false, isTappable: false)
+                }else{
+                    NoteEntityCard(note: note, showPin: true, showChevron: false, isTappable: false)
+                }
+                
                 RichTextReaderView($note.content)
                     .lineLimit(4)
                     .truncationMode(.tail)

@@ -21,7 +21,12 @@ struct NoteDetailView: View {
     
     var body: some View {
         VStack(alignment: .leading) {
-            NoteEntityCard(note: note, showPin: false, showChevron: false, isTappable: true)
+            if note.parentType == .meetup{
+                NoteMeetupCard(note: note, showPin: false, showChevron: false, isTappable: true)
+            }else{
+                NoteEntityCard(note: note, showPin: false, showChevron: false, isTappable: true)
+            }
+            
             HStack {
                 Spacer()
                 Button(action: {

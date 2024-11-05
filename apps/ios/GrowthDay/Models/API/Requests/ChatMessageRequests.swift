@@ -281,7 +281,7 @@ extension GraphQLRequest {
         content: String,
         roomId: String,
         type: String = "TEXT",
-        mediaPosition: Int = 0
+        mediaPosition: Double = 0
     ) async -> GraphQLRequest<ChatMessage> {
         let operationName = "addMessage"
         let document = """
