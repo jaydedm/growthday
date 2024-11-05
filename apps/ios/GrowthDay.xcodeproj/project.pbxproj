@@ -602,6 +602,7 @@
 		7CD326AE2CC25FC5002053FC /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AD2CC25FC5002053FC /* ChatMessage.swift */; };
 		7CD326B02CC25FD5002053FC /* ChatMessageRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */; };
 		7CD326B62CC26055002053FC /* ChatMessageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */; };
+		7CD9DDD82CDA284600B875F3 /* NoteMeetupCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDD72CDA284600B875F3 /* NoteMeetupCard.swift */; };
 		7CDE984B2CB3BC0900221F6A /* DailyCallScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */; };
 		7CDE984D2CB3BC7B00221F6A /* DailyCallToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */; };
 		7CDE98532CB3BCED00221F6A /* CallParticipantListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */; };
@@ -1509,6 +1510,7 @@
 		7CD326AD2CC25FC5002053FC /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageRequests.swift; sourceTree = "<group>"; };
 		7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageViewModel.swift; sourceTree = "<group>"; };
+		7CD9DDD72CDA284600B875F3 /* NoteMeetupCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteMeetupCard.swift; sourceTree = "<group>"; };
 		7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallScreen.swift; sourceTree = "<group>"; };
 		7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallToolbar.swift; sourceTree = "<group>"; };
 		7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallParticipantListView.swift; sourceTree = "<group>"; };
@@ -3144,6 +3146,7 @@
 		7CA846A62C3582BB0071FA9E /* Notes */ = {
 			isa = PBXGroup;
 			children = (
+				7CD9DDD72CDA284600B875F3 /* NoteMeetupCard.swift */,
 				7CA8469A2C3515D90071FA9E /* NoteCard.swift */,
 				7CA846A72C3582E10071FA9E /* NoteEntityCard.swift */,
 				7CA846A92C35831B0071FA9E /* NoteDetailView.swift */,
@@ -4211,6 +4214,7 @@
 				5265458D2CCA93D100DB5A89 /* EntityImage.swift in Sources */,
 				5265458E2CCA93D100DB5A89 /* EntityRelations+Schema.swift in Sources */,
 				5265458F2CCA93D100DB5A89 /* SocialMediaLinks+Schema.swift in Sources */,
+				7CD9DDD82CDA284600B875F3 /* NoteMeetupCard.swift in Sources */,
 				526545902CCA93D100DB5A89 /* ReferralProfile.swift in Sources */,
 				526545912CCA93D100DB5A89 /* SearchHitEntity_source+Schema.swift in Sources */,
 				526545922CCA93D100DB5A89 /* Tag.swift in Sources */,
