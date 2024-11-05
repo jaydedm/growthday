@@ -6,7 +6,7 @@ function getSearchParams(ctx) {
     size,
     sortDirections,
     from,
-    pinned,
+    pinnedState,
     sortFields,
     entityType,
     parentType
@@ -52,12 +52,8 @@ function getSearchParams(ctx) {
     if (parentType) {
       filter.push({ terms: { parentType } });
     }
-    if (pinned != undefined) {
-      if (pinned) {
-        filter.push({ term: { pinned: true } });
-      } else {
-        filter.push({ term: { pinned: false } });
-      }
+    if (pinnedState) {
+      filter.push({ terms: { pinnedState }})
     }
 
     return filter;

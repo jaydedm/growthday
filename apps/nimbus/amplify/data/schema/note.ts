@@ -79,7 +79,7 @@ export const noteSchema = {
       query: a.string(),
       entityType: a.string().array(),
       parentType: a.string().array(),
-      pinned: a.boolean(),
+      pinnedState: a.enum(['PINNED', 'UNPINNED']),
       sortFields: a.string().array(),
       sortDirections: a.string().array(),
       from: a.integer(),

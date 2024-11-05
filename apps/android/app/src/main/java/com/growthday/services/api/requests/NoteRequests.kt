@@ -3,6 +3,7 @@ package com.growthday.services.api.requests
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.datastore.generated.model.Note
+import com.amplifyframework.datastore.generated.model.NotePinnedState
 import com.google.gson.reflect.TypeToken
 import com.growthday.models.AuthSessionModel
 import com.growthday.services.api.GrowthDayAPI
@@ -61,7 +62,7 @@ suspend fun searchNotes(
             ${'$'}size: Int,
             ${'$'}sortFields: [String],
             ${'$'}sortDirections: [String],
-            ${'$'}pinned: Boolean,
+            ${'$'}pinnedState: SearchNotesPinnedState,
         ) {
             $operationName(
                 query: ${'$'}query,
@@ -70,7 +71,7 @@ suspend fun searchNotes(
                 size: ${'$'}size,
                 sortFields: ${'$'}sortFields,
                 sortDirections: ${'$'}sortDirections,
-                pinned: ${'$'}pinned,
+                pinnedState: ${'$'}pinnedState,
             ) {
                 parentId
                 parentType
@@ -95,7 +96,7 @@ suspend fun searchNotes(
             this["entityType"] = listOf(it)
         }
         if (pinned) {
-            this["pinned"] = true
+            this["pinnedState"] = NotePinnedState.PINNED
         }
     }
     val listType = object : TypeToken<List<Note>>() {}.type
@@ -111,7 +112,7 @@ suspend fun searchNotes(
 }
 
 suspend fun listNotesByOwner(
-    sortDirections: List<String> = listOf("DESC"),
+    sortDirection: String = "DESC",
     limit: Int? = 10,
     nextToken: String?
 ): ListNotesResponse? {
@@ -119,14 +120,14 @@ suspend fun listNotesByOwner(
     val operationName = "listNotesByOwner"
     val document = """
         query ListNotesByOwner(
-            ${'$'}owner: String,
-            ${'$'}sortDirections: [String],
+            ${'$'}owner: String!,
+            ${'$'}sortDirection: ModelSortDirection,
             ${'$'}limit: Int,
             ${'$'}nextToken: String = null,
         ) {
             $operationName(
                 owner: ${'$'}owner,
-                sortDirections: ${'$'}sortDirections,
+                sortDirection: ${'$'}sortDirection,
                 limit: ${'$'}limit,
                 nextToken: ${'$'}nextToken
             ) {
@@ -146,9 +147,9 @@ suspend fun listNotesByOwner(
         }
     """.trimIndent()
 
-    val variables = mutableMapOf(
+    val variables = mutableMapOf<String, Any?>(
         "owner" to owner,
-        "sortDirections" to sortDirections,
+        "sortDirection" to sortDirection,
         "limit" to limit,
         "nextToken" to nextToken,
     )
