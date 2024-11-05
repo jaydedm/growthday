@@ -156,11 +156,7 @@ fun LearnScreen(
                 item {
                     events?.let { eventsList ->
                         Column(Modifier.padding(horizontal = 8.dp)) {
-                            EventsShelfHeader(
-                                events = eventsList,
-                                title = stringResource(id = R.string.upcoming_workshops),
-                                status = challengesFetchStatus
-                            )
+                            EventsShelfHeader()
                             when (eventsFetchStatus) {
                                 FetchStatus.LOADING_DATA -> LoadingIndicator()
                                 FetchStatus.SUCCESS -> EventShelf(events = eventsList)
@@ -302,7 +298,7 @@ fun EventShelf(
             EventCard(
                 event = event,
                 rsvpState = rsvpState,
-                onRsvp =  viewModel::rsvpEvent
+                onRsvp = viewModel::rsvpEvent
             )
         }
     }
@@ -378,7 +374,7 @@ private fun ChallengeShelfHeader(challenges: List<Challenge>, title: String, sta
 }
 
 @Composable
-private fun EventsShelfHeader(events: List<Event>, title: String, status: FetchStatus) {
+private fun EventsShelfHeader() {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
@@ -389,24 +385,20 @@ private fun EventsShelfHeader(events: List<Event>, title: String, status: FetchS
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = title,
+            text = stringResource(id = R.string.upcoming_workshops),
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )
-        if (status == FetchStatus.SUCCESS && events.isNotEmpty()) {
-            Button(
-                modifier = Modifier.height(35.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/${EntityType.EVENT}"
-                        )
-                    }
+        Button(
+            modifier = Modifier.height(35.dp),
+            type = ButtonType.Ghost,
+            onClick = {
+                scope.launch {
+                    navController.navigate(Screen.ViewAllEvents.route)
                 }
-            ) {
-                Text(text = stringResource(R.string.view_all))
             }
+        ) {
+            Text(text = stringResource(R.string.view_all))
         }
     }
 }

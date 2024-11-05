@@ -79,6 +79,7 @@ import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.ReferralScreen
 import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllChallenges
+import com.growthday.screens.ViewAllEventsScreen
 import com.growthday.screens.ViewAllScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.ui.screens.JournalScreen
@@ -118,7 +119,8 @@ fun AuthenticatedStack() {
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
-        "${Screen.DailyCameraPreview.route}/{displayName}"
+        "${Screen.DailyCameraPreview.route}/{displayName}",
+        Screen.ViewAllEvents.route
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -328,6 +330,12 @@ fun AuthenticatedStack() {
                     deepLinks = Screen.ViewAllChallenges.deepLinks
                 ) {
                     ViewAllChallenges()
+                }
+                composable(
+                    route = Screen.ViewAllEvents.route,
+                    deepLinks = Screen.ViewAllEvents.deepLinks
+                ) {
+                    ViewAllEventsScreen()
                 }
                 dialog(
                     route = Screen.Search.route,

@@ -49,6 +49,7 @@ import java.util.Calendar
 
 @Composable
 fun EventCard(
+    isHorizontalList: Boolean = true,
     event: Event,
     rsvpState: EventRSVPState,
     onRsvp: (event: Event) -> Unit,
@@ -64,6 +65,15 @@ fun EventCard(
     }
 
     Surface(
+        modifier = Modifier.then(
+            if (isHorizontalList) {
+                Modifier.width(300.dp)
+            } else {
+                Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            }
+        ),
         modifier = Modifier.width(300.dp),
         shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.onPrimary,

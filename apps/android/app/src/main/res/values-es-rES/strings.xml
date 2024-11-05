@@ -410,4 +410,6 @@
   <string name="guest">Invitado</string>
   <string name="upcoming_workshops">Próximos Talleres</string>
   <string name="view_all_events">Ver Todos los Eventos</string>
+  <string name="all_workshops">Todos los talleres</string>
+  <string name="no_items_available">No hay elementos disponibles</string>
 </resources>

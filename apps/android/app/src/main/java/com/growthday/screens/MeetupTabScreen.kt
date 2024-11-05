@@ -127,6 +127,6 @@ private fun EmptyScreenState() {
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxSize()
     ) {
-        Text("No items available")
+        Text(stringResource(R.string.no_items_available))
     }
 }

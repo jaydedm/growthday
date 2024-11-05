@@ -427,4 +427,6 @@
   <string name="guest">Guest</string>
   <string name="upcoming_workshops">Upcoming Workshops</string>
   <string name="view_all_events">View All Events</string>
+  <string name="all_workshops">All Workshops</string>
+  <string name="no_items_available">No items available</string>
 </resources>

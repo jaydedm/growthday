@@ -409,4 +409,6 @@
   <string name="guest">Convidado</string>
   <string name="upcoming_workshops">Próximos Workshops</string>
   <string name="view_all_events">Ver Todos os Eventos</string>
+  <string name="all_workshops">Todos os Workshops</string>
+  <string name="no_items_available">Sem itens disponíveis</string>
 </resources>
