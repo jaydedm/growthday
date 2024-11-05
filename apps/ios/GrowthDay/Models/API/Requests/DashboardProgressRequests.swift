@@ -41,7 +41,7 @@ extension GraphQLRequest {
         var document: String {
           """
               mutation CreateDashboardProgress($input: CreateDashboardProgressInput!) {
-                \(createDashboardProgress)(input: $input) {
+                \(operationName)(input: $input) {
                   owner
                   date
                   createdAt

@@ -31,7 +31,7 @@ struct GrowthDayAPI {
                     logger.info("Successful mutation for \(String(describing: responseData.self))")
                     return responseData
                 case .failure(let errorMessage):
-                    logger.error("Error mutating API data: \(errorMessage)")
+                    logger.error("Failed mutation for \(String(describing: request.decodePath)): \(errorMessage)")
                     return nil
                 }
             } catch {

@@ -110,13 +110,6 @@ struct DailyFirePlayer: View {
         .contentShape(Rectangle())
         .onChange(of: player.isPlaying) { updatePlaybackIcon() }
         .onChange(of: player.currentItem?.entityType) { updatePlaybackIcon() }
-        .onChange(of: player.currentPosition) {
-            let shouldComplete = player.currentPosition.rounded(.down).truncatingRemainder(dividingBy: 120) == 0
-            
-            if shouldComplete {
-                growthLoop.complete(.dailyFire, context: modelContext)
-            }
-        }
         .contentShape(Rectangle())
         .onDisappear {
             if player.currentItem?.entityType == .dailyfire && player.isPlaying && player.mode == .hidden {

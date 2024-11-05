@@ -6,6 +6,7 @@ struct DashboardScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(MediaPlayerModel.self) private var player
     @Environment(\.modelContext) private var modelContext
     @Query private var dashboardCards: [DashboardCardItemModel]
     @Query private var dashboardProgressItems: [DashboardProgressItemModel]
@@ -34,28 +35,31 @@ struct DashboardScreen: View {
                         if let dailyFire = dashboardScreenModel.dailyFire {
                             StreakIndicator(
                                 dots: 21,
-                                status: growthLoop.dailyFireStatus
+                                status: growthLoop.completionStatus[.dailyFire]
                             )
                             DailyFirePlayer(dailyFire: dailyFire)
                                 .padding(.bottom, 20)
                         }
                         
                         /// Journal Prompt
-                        StreakIndicator(dots: 13, status: .onDeck)
+                        StreakIndicator(dots: 13, status: growthLoop.completionStatus[.journal])
                         MindsetJournalCard()
                         
                         /// Checklist
-                        StreakIndicator(dots: 12)
+                        StreakIndicator(dots: 12, status: growthLoop.completionStatus[.checklist])
                         ChecklistCard()
                         
                         /// Featured Vid
                         if let featuredVideo = dashboardScreenModel.featuredVideo {
-                            StreakIndicator(dots: 13)
+                            StreakIndicator(
+                                dots: 13,
+                                status: growthLoop.completionStatus[.featuredVideo]
+                            )
                             FeaturedVideoCard(featuredVideo: featuredVideo)
                         }
                         
                         /// Evening Reflection
-                        StreakIndicator(dots: 10)
+                        StreakIndicator(dots: 10, status: growthLoop.completionStatus[.evening])
                         EveningReflectionCard()
                     }
                     .padding(.horizontal, 16)
@@ -81,11 +85,16 @@ struct DashboardScreen: View {
             .ignoresSafeArea(edges: .top)
             .onChange(of: dashboardProgressItems) {
                 growthLoop.dashboardProgressItems = dashboardProgressItems
-                growthLoop.checkDailyFireStatus()
+                Task {
+                    await growthLoop.syncCompletionStatus()
+                }
             }
             .onChange(of: dashboardCards) {
                 growthLoop.dashboardCards = dashboardCards
                 dashboardScreenModel.fetchDailyFire(dashboardCards)
+                Task {
+                    await growthLoop.syncCompletionStatus()
+                }
             }
             .toolbar {
                 Toolbars.dashboardToolbar(
@@ -96,8 +105,7 @@ struct DashboardScreen: View {
             .toolbarBackground(.neutral50)
             .task {
                 await dashboardScreenModel.fetchFeaturedVideo()
-                await growthLoop.syncDashboardCards(context: modelContext)
-                await growthLoop.syncDashboardProgress(context: modelContext)
+                await growthLoop.configure(modelContext, player: player)
             }
         }
     }

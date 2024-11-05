@@ -1,74 +1,122 @@
 import SwiftUI
 import SwiftData
 import Amplify
+import AVFoundation
+import OSLog
+
 
 @Observable
 class GrowthLoop {
-    var dailyFireStatus: StreakIndicatorStatus = .onDeck
+    var completionStatus: [GrowthLoopStep: StreakIndicatorStatus] = [:]
     var dashboardCards: [DashboardCardItemModel] = []
     var dashboardProgressItems: [DashboardProgressItemModel] = []
-    
-    func complete(_ step: GrowthLoopStep, context: ModelContext) {
-        switch step {
-        case .dailyFire:
-            Task {
-                await completeDailyFire(context)
-            }
-        default:
-           return
-        }
-    }
-    
-    private func completeDailyFire(_ context: ModelContext) async {
-        let dailyFireCard = dashboardCards.first(where: { $0.order == 1 })
-        var dashboardProgress = await newDashboardProgress()
-        let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == dailyFireCard?.id })
-        if let index {
-            dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
-            _ = await DashboardProgress.update(dashboardProgress)
-            dailyFireStatus = .complete
-        }
-    }
+    var mediaObserver: Any?
+    var modelContext: ModelContext?
+    var player: MediaPlayerModel?
+    let logger = Logger(subsystem: "App Code", category: "Growth Loop")
     
     @MainActor
-    func checkDailyFireStatus() {
-        guard let dfCard = dashboardCards.first(where: { $0.order == 1 }) else { return }
-        let progressItem = dashboardProgressItems.first(where: {
-            return dfCard.id == $0.parentId
-        })
+    func complete(_ step: GrowthLoopStep) {
+        guard completionStatus[step] != nil else { return }
         
-        if progressItem?.completeTime != nil {
-            dailyFireStatus = .complete
-        } else {
-            dailyFireStatus = .onDeck
+        switch step {
+        case .dailyFire, .featuredVideo:
+            completeMedia(step)
+        default:
+            return
         }
     }
     
     @MainActor
-    func syncDashboardCards(context: ModelContext) async {
+    private func completeMedia(_ step: GrowthLoopStep) {
+        let cardItem = dashboardCards.first(where: { $0.order == step.order })
+        
+        Task {
+            var dashboardProgress = await newDashboardProgress()
+            let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == cardItem?.id })
+            
+            if let index {
+                dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
+                _ = await DashboardProgress.update(dashboardProgress)
+                completionStatus[step] = .complete
+            }
+        }
+    }
+    
+    @MainActor
+    func configure(_ modelContext: ModelContext, player: MediaPlayerModel) async {
+        self.modelContext = modelContext
+        self.player = player
+        await syncDashboardCards()
+        await syncDashboardProgress()
+        addMediaListener()
+    }
+    
+    @MainActor
+    func syncDashboardCards() async {
+        guard let modelContext else {
+            return logger.error("Tried to update the progress cache without a model context. Call configure() first.")
+        }
+        
         let dashboardCard: DashboardCard? = await GrowthDayAPI.query(request: .getDashboardCard())
         let dashboardCards: [DashboardCardItemModel] = dashboardCard?.children?.elements.map {
             DashboardCardItemModel(from: $0)
         } ?? []
         
         if !dashboardCards.isEmpty {
-            try? context.delete(model: DashboardCardItemModel.self)
+            try? modelContext.delete(model: DashboardCardItemModel.self)
             
             dashboardCards.forEach {
-                context.insert($0)
+                modelContext.insert($0)
             }
         }
     }
     
     @MainActor
-    func syncDashboardProgress(context: ModelContext) async {
+    func syncDashboardProgress() async {
         let dashboardProgress = await DashboardProgress.get()
         
         if dashboardProgress != nil {
-            updateProgressCache(dashboardProgress?.children, context: context)
+            updateProgressCache(dashboardProgress?.children)
         } else {
             let newDashboardProgress = await newDashboardProgress()
             _ = await DashboardProgress.create(newDashboardProgress)
+        }
+    }
+    
+    @MainActor
+    func syncCompletionStatus() async {
+        let sortedStatus: [GrowthLoopStep: StreakIndicatorStatus] = Dictionary(uniqueKeysWithValues: dashboardCards.map { (card) in
+            let key = GrowthLoopStep(from: card.order)
+            let progress = dashboardProgressItems.first(where: { $0.parentId == card.id })?.completeTime ?? nil
+            let value: StreakIndicatorStatus = progress == nil ? .inComplete : .complete
+
+            return (key, value)
+        })
+        
+        self.completionStatus = sortedStatus
+    }
+    
+    func addMediaListener() {
+        guard let player else {
+            return logger.error("Tried to add growth loop media listeners without a player instance. Call configure() first.")
+        }
+        
+        let interval = CMTime(seconds: 30, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
+        self.mediaObserver = player.AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
+            let entityType = player.currentItem?.entityType
+            guard time.seconds > 120 else { return }
+            
+            DispatchQueue.main.async {
+                switch entityType {
+                case .dailyfire:
+                    self.complete(.dailyFire)
+                case .featuredVideo:
+                    self.complete(.featuredVideo)
+                default:
+                    return
+                }
+            }
         }
     }
     
@@ -87,7 +135,9 @@ class GrowthLoop {
         return progress
     }
     
-    private func updateProgressCache(_ progressItems: [DashboardProgressItem]?, context: ModelContext) {
+    private func updateProgressCache(_ progressItems: [DashboardProgressItem]?) {
+        guard let modelContext else { return logger.error("Tried to update the progress cache without a model context. Call configure() first.") }
+        
         let dashboardProgressItems = progressItems.map {
             return $0.map {
                 DashboardProgressItemModel(from: $0)
@@ -95,10 +145,10 @@ class GrowthLoop {
         } ?? []
         
         if !dashboardProgressItems.isEmpty {
-            try? context.delete(model: DashboardProgressItemModel.self)
-            dashboardProgressItems.forEach { context.insert($0) }
+            try? modelContext.delete(model: DashboardProgressItemModel.self)
+            dashboardProgressItems.forEach { modelContext.insert($0) }
         } else {
-            try? context.delete(model: DashboardProgressItemModel.self)
+            try? modelContext.delete(model: DashboardProgressItemModel.self)
         }
     }
 }
