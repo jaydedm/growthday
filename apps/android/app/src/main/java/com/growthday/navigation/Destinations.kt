@@ -211,6 +211,16 @@ sealed class Screen(
         ),
     )
 
+    data object ViewAllEvents : Screen(
+        "View All Events",
+        R.string.view_all_events,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URL/learn/events"
+            },
+        ),
+    )
+
     data object MyProfile : Screen(
         "My Profile",
         R.string.my_profile_label,

@@ -311,6 +311,7 @@ fun AuthenticatedStack() {
                         return when (typeString) {
                             "courses" -> EntityType.COURSE
                             "replays" -> EntityType.REPLAY
+                            "event" -> EntityType.EVENT
                             else -> null
                         }
                     }

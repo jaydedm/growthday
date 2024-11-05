@@ -100,7 +100,7 @@ fun MeetupDetailsTopBar(
             Box(modifier = Modifier.padding(16.dp)) {
                 when {
                     data.isHost -> {
-                        MeetupPresenceView(
+                        PresenceView(
                             text = stringResource(R.string.host),
                             icon = Icons.Outlined.Person,
                             bgColor = DayBreak
@@ -108,7 +108,7 @@ fun MeetupDetailsTopBar(
                     }
 
                     data.rsvpState.hasRSVP == true -> {
-                        MeetupPresenceView(
+                        PresenceView(
                             text = stringResource(R.string.going),
                             icon = Icons.Outlined.Check,
                             bgColor = Success

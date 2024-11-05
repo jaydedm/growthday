@@ -406,4 +406,7 @@
   <string name="community">Comunidade</string>
   <string name="sharing">A partilhar…</string>
   <string name="create_entry">Criar Entrada</string>
+  <string name="guest">Convidado</string>
+  <string name="upcoming_workshops">Próximos Workshops</string>
+  <string name="view_all_events">Ver Todos os Eventos</string>
 </resources>

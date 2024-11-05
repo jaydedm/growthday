@@ -425,4 +425,6 @@
   <string name="sharing">Sharing…</string>
   <string name="create_entry">Create Entry</string>
   <string name="guest">Guest</string>
+  <string name="upcoming_workshops">Upcoming Workshops</string>
+  <string name="view_all_events">View All Events</string>
 </resources>

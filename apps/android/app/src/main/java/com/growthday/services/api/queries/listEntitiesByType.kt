@@ -8,7 +8,11 @@ import com.growthday.services.api.CustomQueryOperation
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.ModelSortDirection
 
-suspend fun listEntitiesByType(type: EntityType, limit: Int, sortDirection: ModelSortDirection = ModelSortDirection.DESC): PaginatedResult<Entity>? {
+suspend fun listEntitiesByType(
+    type: EntityType,
+    limit: Int,
+    sortDirection: ModelSortDirection = ModelSortDirection.DESC,
+): PaginatedResult<Entity>? {
     val req = GrowthDayAPI.buildBaseCustomListRequest<Entity>().newBuilder()
         .operation(CustomQueryOperation.LIST_ENTITY_BY_ENTITY_TYPE_AND_PUBLISH_AT)
         .variable("entityType", "EntityType!", type)
@@ -30,6 +34,8 @@ suspend fun listEntitiesByType(type: EntityType, limit: Int, sortDirection: Mode
                             SelectionSet("id"),
                             SelectionSet("startTime"),
                             SelectionSet("validUntil"),
+                            SelectionSet("liveState"),
+                            SelectionSet("duration"),
                             SelectionSet(
                                 "assets",
                                 hashSetOf(

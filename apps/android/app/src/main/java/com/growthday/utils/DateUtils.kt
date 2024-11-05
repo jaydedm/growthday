@@ -5,12 +5,16 @@ import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDateTime
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 fun getCurrentLocalDate(): LocalDate {
     val currentMoment = Clock.System.now()
@@ -45,4 +49,30 @@ fun isoTemporalDateTime(): Temporal.DateTime {
     val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSX")
     val formattedDateTime = zonedDateTime.format(formatter)
     return Temporal.DateTime(formattedDateTime)
+}
+
+fun Calendar.formattedAsHMM(): String {
+    val formatter = SimpleDateFormat("h:mm a", Locale.getDefault())
+    return formatter.format(this.time)
+}
+
+val Temporal.DateTime.formattedAsDateAndTime: String
+    get() {
+        val formatter = SimpleDateFormat("E, MMM d • h:mm a", Locale.getDefault())
+        return formatter.format(this.toFoundationDate())
+    }
+
+
+fun Temporal.DateTime.toFoundationDate(): Date {
+    val formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+    val offsetDateTime = OffsetDateTime.parse(this.format(), formatter)
+    return Date.from(offsetDateTime.toInstant())
+}
+
+fun Calendar.isToday(date: Date?): Boolean {
+    if (date == null) return false
+    val today = Calendar.getInstance()
+    val target = Calendar.getInstance().apply { time = date }
+    return today.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+        today.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)
 }

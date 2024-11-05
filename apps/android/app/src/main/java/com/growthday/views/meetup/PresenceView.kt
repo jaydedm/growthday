@@ -22,7 +22,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
-fun MeetupPresenceView(text: String, icon: ImageVector, bgColor: Color) {
+fun PresenceView(text: String, icon: ImageVector, bgColor: Color) {
     Box(
         modifier = Modifier
             .width(76.dp)

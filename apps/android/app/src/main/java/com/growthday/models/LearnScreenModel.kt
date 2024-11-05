@@ -3,35 +3,50 @@ package com.growthday.models
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.api.graphql.model.ModelQuery
+import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.models.state.EventRSVPState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.listEntitiesByType
+import com.growthday.services.api.requests.createEventRsvp
+import com.growthday.services.api.requests.getEventRsvp
 import com.growthday.services.api.requests.listChallenges
+import com.growthday.services.api.requests.listEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class LearnScreenModel @Inject constructor(
-    private val recentlyPlayedRepository: RecentlyPlayedRepository
+    recentlyPlayedRepository: RecentlyPlayedRepository,
 ) : ViewModel() {
     val recentlyPlayed: StateFlow<List<RecentlyPlayed>?> = recentlyPlayedRepository.items
+
     val courses = MutableLiveData(emptyList<Entity>())
     val replays = MutableLiveData(emptyList<Entity>())
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
+    val events = MutableLiveData(emptyList<Event>())
+
     val courseFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val replayFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val challengesFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val eventsFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+
+    private val _eventRSVPStates = MutableStateFlow<Map<String, EventRSVPState>>(emptyMap())
+    val eventRSVPStates: StateFlow<Map<String, EventRSVPState>> = _eventRSVPStates
 
     init {
         viewModelScope.launch {
@@ -57,7 +72,9 @@ class LearnScreenModel @Inject constructor(
                     }
 
                     else -> {
-                        replays.postValue(it.items.toList())
+                        replays.postValue(
+                            it.items.toList().filter { item -> item.entityType != EntityType.EVENT }
+                        )
                         replayFetchStatus.postValue(FetchStatus.SUCCESS)
                     }
                 }
@@ -92,8 +109,64 @@ class LearnScreenModel @Inject constructor(
                 }
             } ?: challengesFetchStatus.postValue(FetchStatus.ERROR)
         }
+
+        viewModelScope.launch {
+            listEvents()?.let {
+                when {
+                    it.isEmpty() -> {
+                        eventsFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        events.postValue(it)
+                        eventsFetchStatus.postValue(FetchStatus.SUCCESS)
+
+                        loadRSVPStatuses(it)
+                    }
+                }
+            } ?: eventsFetchStatus.postValue(FetchStatus.ERROR)
+        }
     }
 
+    private fun loadRSVPStatuses(eventList: List<Event>) {
+        eventList.forEach { event ->
+            viewModelScope.launch {
+                val rsvpStatus = getEventRsvp(event.id) != null
+                updateEventRSVPState(event.id, rsvpStatus, isRSVPLoading = false)
+            }
+        }
+    }
+
+    fun rsvpEvent(event: Event) {
+        updateEventRSVPState(event.id, isRSVPLoading = true)
+
+        viewModelScope.launch {
+            val response = createEventRsvp(
+                createdAt = Temporal.DateTime(Instant.now().toString()).format(),
+                parentType = EventRsvpParentType.MEETUP.name,
+                socialProofId = event.id,
+                parentId = event.id,
+                eventStartTime = event.startTime?.format().orEmpty()
+            )
+
+            updateEventRSVPState(event.id, isRSVPed = response != null, isRSVPLoading = false)
+        }
+    }
+
+    private fun updateEventRSVPState(eventId: String, isRSVPed: Boolean? = null, isRSVPLoading: Boolean = false) {
+        val updatedStates = _eventRSVPStates.value.toMutableMap()
+        val currentState = updatedStates[eventId]?.copy(
+            isRSVPed = (isRSVPed ?: updatedStates[eventId]?.isRSVPed) == true,
+            isRSVPLoading = isRSVPLoading
+        ) ?: EventRSVPState(
+            eventId = eventId,
+            isRSVPed = isRSVPed ?: false,
+            isRSVPLoading = isRSVPLoading
+        )
+
+        updatedStates[eventId] = currentState
+        _eventRSVPStates.value = updatedStates.toMap()
+    }
 
     private suspend fun getSocialProof(parentId: String): SocialProof? =
         GrowthDayAPI.query(ModelQuery[SocialProof::class.java, parentId])

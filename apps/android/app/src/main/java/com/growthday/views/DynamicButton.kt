@@ -1,7 +1,6 @@
 package com.growthday.views
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -28,7 +27,6 @@ fun DynamicButton(
             enabled = isEnabled,
             modifier = modifier
                 .width(180.dp)
-                .padding(vertical = 4.dp)
                 .clip(RoundedCornerShape(10.dp)),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
         ) {
@@ -43,7 +41,6 @@ fun DynamicButton(
             enabled = isEnabled,
             modifier = modifier
                 .width(180.dp)
-                .padding(vertical = 4.dp)
                 .clip(RoundedCornerShape(10.dp)),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,

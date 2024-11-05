@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
@@ -44,6 +45,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
@@ -51,8 +53,10 @@ import com.growthday.extensions.getImageUrl
 import com.growthday.extensions.getPortraitImageUrl
 import com.growthday.models.Challenge
 import com.growthday.models.ChallengeWithProof
+import com.growthday.models.Event
 import com.growthday.models.LearnScreenModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.EventRSVPState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
@@ -60,6 +64,7 @@ import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.event.EventCard
 import com.growthday.views.learn.EntityCard
 import com.growthday.views.learn.RecentlyPlayedShelf
 import com.growthday.views.modifiers.Button
@@ -73,18 +78,23 @@ val LocalLearnModel =
 @Composable
 fun LearnScreen(
     entityId: String? = null,
-    childEntityId: String? = null
+    childEntityId: String? = null,
 ) {
     val context = LocalContext.current
     val learnModel: LearnScreenModel = hiltViewModel()
     val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
     val playerModel = rememberPlayerViewModel()
+
     val courses by learnModel.courses.observeAsState()
     val replays by learnModel.replays.observeAsState()
     val challenges by learnModel.challenges.observeAsState()
+    val events by learnModel.events.observeAsState()
+
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val challengesFetchStatus by learnModel.challengesFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val eventsFetchStatus by learnModel.eventsFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+
     val authNavController = LocalAuthNavController.current
 
     // Handle deeplinks to playable entities
@@ -139,6 +149,22 @@ fun LearnScreen(
                                     )
                                 }
                                 RecentlyPlayedShelf(recentlyPlayed = it)
+                            }
+                        }
+                    }
+                }
+                item {
+                    events?.let { eventsList ->
+                        Column(Modifier.padding(horizontal = 8.dp)) {
+                            EventsShelfHeader(
+                                events = eventsList,
+                                title = stringResource(id = R.string.upcoming_workshops),
+                                status = challengesFetchStatus
+                            )
+                            when (eventsFetchStatus) {
+                                FetchStatus.LOADING_DATA -> LoadingIndicator()
+                                FetchStatus.SUCCESS -> EventShelf(events = eventsList)
+                                else -> NoContentView()
                             }
                         }
                     }
@@ -264,6 +290,24 @@ private fun EntityShelf(entities: List<Entity>) {
     }
 }
 
+@Composable
+fun EventShelf(
+    events: List<Event>,
+    viewModel: LearnScreenModel = hiltViewModel(),
+) {
+    val rsvpStates by viewModel.eventRSVPStates.collectAsState()
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
+        items(events) { event ->
+            val rsvpState = rsvpStates[event.id] ?: EventRSVPState(eventId = event.id)
+            EventCard(
+                event = event,
+                rsvpState = rsvpState,
+                onRsvp =  viewModel::rsvpEvent
+            )
+        }
+    }
+}
+
 
 @Composable
 private fun EntityShelfHeader(entities: List<Entity>, title: String, status: FetchStatus) {
@@ -324,6 +368,40 @@ private fun ChallengeShelfHeader(challenges: List<Challenge>, title: String, sta
                 onClick = {
                     scope.launch {
                         navController.navigate(Screen.ViewAllChallenges.route)
+                    }
+                }
+            ) {
+                Text(text = stringResource(R.string.view_all))
+            }
+        }
+    }
+}
+
+@Composable
+private fun EventsShelfHeader(events: List<Event>, title: String, status: FetchStatus) {
+    val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
+        if (status == FetchStatus.SUCCESS && events.isNotEmpty()) {
+            Button(
+                modifier = Modifier.height(35.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/${EntityType.EVENT}"
+                        )
                     }
                 }
             ) {
