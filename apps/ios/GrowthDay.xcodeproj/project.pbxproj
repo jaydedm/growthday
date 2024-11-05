@@ -603,6 +603,13 @@
 		7CD326B02CC25FD5002053FC /* ChatMessageRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */; };
 		7CD326B62CC26055002053FC /* ChatMessageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */; };
 		7CD9DDD82CDA284600B875F3 /* NoteMeetupCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDD72CDA284600B875F3 /* NoteMeetupCard.swift */; };
+		7CD9DDDA2CDA28E200B875F3 /* PlayerCurrentTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDD92CDA28E200B875F3 /* PlayerCurrentTime.swift */; };
+		7CD9DDDC2CDA2A3500B875F3 /* MediaChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDDB2CDA2A3500B875F3 /* MediaChatView.swift */; };
+		7CD9DDDE2CDA2CB300B875F3 /* KeyboardAware.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDDD2CDA2CB300B875F3 /* KeyboardAware.swift */; };
+		7CD9DDE02CDA321400B875F3 /* ViewerHearbeatRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDDF2CDA321400B875F3 /* ViewerHearbeatRequests.swift */; };
+		7CD9DDE22CDA322E00B875F3 /* PlayerViewerCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDE12CDA322E00B875F3 /* PlayerViewerCount.swift */; };
+		7CD9DDE52CDA327300B875F3 /* ViewerCountViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDE42CDA327300B875F3 /* ViewerCountViewModel.swift */; };
+		7CD9DDE62CDA327300B875F3 /* ViewerHeartbeat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD9DDE32CDA327300B875F3 /* ViewerHeartbeat.swift */; };
 		7CDE984B2CB3BC0900221F6A /* DailyCallScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */; };
 		7CDE984D2CB3BC7B00221F6A /* DailyCallToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */; };
 		7CDE98532CB3BCED00221F6A /* CallParticipantListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */; };
@@ -1511,6 +1518,13 @@
 		7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageRequests.swift; sourceTree = "<group>"; };
 		7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageViewModel.swift; sourceTree = "<group>"; };
 		7CD9DDD72CDA284600B875F3 /* NoteMeetupCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteMeetupCard.swift; sourceTree = "<group>"; };
+		7CD9DDD92CDA28E200B875F3 /* PlayerCurrentTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerCurrentTime.swift; sourceTree = "<group>"; };
+		7CD9DDDB2CDA2A3500B875F3 /* MediaChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaChatView.swift; sourceTree = "<group>"; };
+		7CD9DDDD2CDA2CB300B875F3 /* KeyboardAware.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardAware.swift; sourceTree = "<group>"; };
+		7CD9DDDF2CDA321400B875F3 /* ViewerHearbeatRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerHearbeatRequests.swift; sourceTree = "<group>"; };
+		7CD9DDE12CDA322E00B875F3 /* PlayerViewerCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewerCount.swift; sourceTree = "<group>"; };
+		7CD9DDE32CDA327300B875F3 /* ViewerHeartbeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerHeartbeat.swift; sourceTree = "<group>"; };
+		7CD9DDE42CDA327300B875F3 /* ViewerCountViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerCountViewModel.swift; sourceTree = "<group>"; };
 		7CDE984A2CB3BC0900221F6A /* DailyCallScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallScreen.swift; sourceTree = "<group>"; };
 		7CDE984C2CB3BC7B00221F6A /* DailyCallToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallToolbar.swift; sourceTree = "<group>"; };
 		7CDE984F2CB3BCED00221F6A /* CallParticipantListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallParticipantListView.swift; sourceTree = "<group>"; };
@@ -2411,6 +2425,8 @@
 		5222C88A2B6C4D04003C2A0E /* Player */ = {
 			isa = PBXGroup;
 			children = (
+				7CD9DDE12CDA322E00B875F3 /* PlayerViewerCount.swift */,
+				7CD9DDD92CDA28E200B875F3 /* PlayerCurrentTime.swift */,
 				52CC8B952B614B9B00530B76 /* MediaPlayerView.swift */,
 				52CC8B972B614C4F00530B76 /* VideoPlayerView.swift */,
 				52CC8B9C2B63129900530B76 /* AVPlayerView.swift */,
@@ -2633,6 +2649,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				7CD9DDDF2CDA321400B875F3 /* ViewerHearbeatRequests.swift */,
 				7C7653B42CCF87BD00106DA3 /* EventRequests.swift */,
 				7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */,
 				7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */,
@@ -2693,6 +2710,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7CD9DDDB2CDA2A3500B875F3 /* MediaChatView.swift */,
 				7C7653B82CCF882000106DA3 /* Event */,
 				7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */,
 				7CA7D3AE2CC683F400495667 /* ChatMessage */,
@@ -2747,6 +2765,8 @@
 		52B1D28C2B46F4360021E93F /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				7CD9DDE32CDA327300B875F3 /* ViewerHeartbeat.swift */,
+				7CD9DDE42CDA327300B875F3 /* ViewerCountViewModel.swift */,
 				52F62FB12CC7AA6C00CC1176 /* GrowthLoopModel.swift */,
 				52E0BC092CBFF26500EBFC01 /* DashboardProgressModel.swift */,
 				7C4CBF442CB00D58008D0F00 /* Daily */,
@@ -2934,6 +2954,7 @@
 				4CB269772C7CBEAB00638041 /* CalendarExtensions.swift */,
 				7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */,
 				7C4F3D1D2CBE975C0063397A /* Calendar.swift */,
+				7CD9DDDD2CDA2CB300B875F3 /* KeyboardAware.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -3556,6 +3577,7 @@
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				7C2A76812C72F31800A9786C /* ReferralHeader.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
+				7CD9DDE02CDA321400B875F3 /* ViewerHearbeatRequests.swift in Sources */,
 				525C67992C45A1C500C06569 /* AssessmentPromptsEnum.swift in Sources */,
 				7C1C20EB2C89D6C000F55C44 /* ChallengeProgressBar.swift in Sources */,
 				7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */,
@@ -3727,6 +3749,8 @@
 				7CA7D3AB2CC683E200495667 /* EditMessageModal.swift in Sources */,
 				7CA7D3AC2CC683E200495667 /* MessageItemView.swift in Sources */,
 				7CA7D3AD2CC683E200495667 /* PinnedMessagesBanner.swift in Sources */,
+				7CD9DDE52CDA327300B875F3 /* ViewerCountViewModel.swift in Sources */,
+				7CD9DDE62CDA327300B875F3 /* ViewerHeartbeat.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				52C60D6E2C52B8FA00B8180E /* LifeScoresAssessmentViewModel.swift in Sources */,
 				7CF0F94C2C4E4EB20054AFB1 /* RTEFormatBarDelegate.swift in Sources */,
@@ -3743,6 +3767,7 @@
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				7CD9DDE22CDA322E00B875F3 /* PlayerViewerCount.swift in Sources */,
 				527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */,
 				4C2F3B402B6AB00300B34956 /* MockCredentials.swift in Sources */,
 				526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */,
@@ -3755,6 +3780,7 @@
 				52855F8C2C73CDC900492EF3 /* AlertPopupView.swift in Sources */,
 				7C9BC30A2C786D3C00B7670B /* ChangeTimezoneScreen.swift in Sources */,
 				52144F862C405C1500B2F364 /* TabBar.swift in Sources */,
+				7CD9DDDA2CDA28E200B875F3 /* PlayerCurrentTime.swift in Sources */,
 				521536862C32F19600B4FE0C /* CommentList.swift in Sources */,
 				7CA846972C35158C0071FA9E /* NotesScreen.swift in Sources */,
 				52767D5D2BBF46E400E04C96 /* LearnShelf.swift in Sources */,
@@ -3954,6 +3980,7 @@
 				C08B2C842CD6D6A0006FF1D7 /* NotePinnedState.swift in Sources */,
 				C08B2C852CD6D6A0006FF1D7 /* EntityViews+Schema.swift in Sources */,
 				C08B2C862CD6D6A0006FF1D7 /* CdnAssetDeleteResponse.swift in Sources */,
+				7CD9DDDE2CDA2CB300B875F3 /* KeyboardAware.swift in Sources */,
 				C08B2C872CD6D6A0006FF1D7 /* UserAttributes.swift in Sources */,
 				C08B2C882CD6D6A0006FF1D7 /* StripeTransactionsResponse.swift in Sources */,
 				C08B2C892CD6D6A0006FF1D7 /* CommunityItemPinnedState.swift in Sources */,
@@ -4028,6 +4055,7 @@
 				C08B2CC82CD6D6A0006FF1D7 /* OfferingProduct.swift in Sources */,
 				C08B2CC92CD6D6A0006FF1D7 /* EventRSVP.swift in Sources */,
 				C08B2CCA2CD6D6A0006FF1D7 /* DashboardCardItem+Schema.swift in Sources */,
+				7CD9DDDC2CDA2A3500B875F3 /* MediaChatView.swift in Sources */,
 				C08B2CCB2CD6D6A0006FF1D7 /* Note.swift in Sources */,
 				C08B2CCC2CD6D6A0006FF1D7 /* SearchHitEntity_source.swift in Sources */,
 				C08B2CCD2CD6D6A0006FF1D7 /* EntityLiveState.swift in Sources */,

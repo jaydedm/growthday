@@ -20,18 +20,18 @@ struct MediaPlayerView: View {
                                 )
                                 .offset(x: viewState.playerViewOffset.width)
                                 .zIndex(4)
-                            
+
                             PlayerTopControls()
                                 .zIndex(5)
-                            
+
                             if player.currentItem?.mediaType != .text {
                                 PlayerControls()
                                     .zIndex(5)
                             }
-                                
+
                             PlayerBottomControls()
                                 .zIndex(5)
-                            
+
                         }
                         .opacity(player.currentItem?.entityType == .dailyfire || viewState.isShowingControls ? 1 : 0)
 
@@ -42,18 +42,18 @@ struct MediaPlayerView: View {
                             }
                             .padding(.leading, 24)
                         }
-                        
+
                         if player.currentItem?.entityType == .dailyfire && player.mode != .minimized {
                             DailyFireBackground()
                                 .ignoresSafeArea(edges: .top)
                                 .zIndex(3)
                         }
-                        
+
                         if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire {
                             VideoPlayerView()
                                 .zIndex(2)
                         }
-                        
+
                         if player.currentItem?.mediaType == .text && player.mode != .minimized {
                             ScrollView {
                                 RichTextReaderView(Binding(
@@ -67,7 +67,7 @@ struct MediaPlayerView: View {
                             }
                             .zIndex(3)
                         }
-                        
+
                         MiniplayerControls()
                             .zIndex(1)
                     }
@@ -77,13 +77,13 @@ struct MediaPlayerView: View {
                     width: viewState.playerContainerDimensions.width,
                     height: viewState.playerContainerDimensions.height
                 )
-                .background(.background.opacity(player.mode == .minimized ? 1 : 0))                
+                .background(.background.opacity(player.mode == .minimized ? 1 : 0))
                 .offset(
                     x: viewState.playerContainerOffset.width,
                     y: viewState.playerContainerOffset.height
                 )
-                
-                
+
+
                 /// Player Details
                 ZStack(alignment: .top) {
                     VStack {
@@ -133,11 +133,19 @@ struct MediaPlayerView: View {
                     viewState.activeTab = .outline
                 }
             }
+            .onChange(of: player.currentItem?.entityType) {
+                if player.currentItem?.entityType == .event
+                    && (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
+                        player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
+                        player.currentItem?.liveState == EntityLiveState.ended.rawValue) {
+                    viewState.activeTab = .chats
+                }
+            }
             .background {
                 var backgroundOpacity: Double {
                     player.mode == .minimized || player.mode == .hidden ? 0 : 1
                 }
-                
+
                 Rectangle()
                     .fill(Color.black)
                     .ignoresSafeArea(.all)
@@ -231,6 +239,10 @@ struct PlayerBottomControls: View {
     @Environment(MediaPlayerModel.self) var player
     @Environment(MediaPlayerViewState.self) var viewState
 
+    var isLiveEvent: Bool {
+       return player.currentItem?.entityType == .event && player.currentItem?.liveState == EntityLiveState.live.rawValue
+    }
+
     func toggleFullscreen() {
         if player.mode == .portrait {
             withAnimation {
@@ -267,26 +279,35 @@ struct PlayerBottomControls: View {
             VStack {
                 Spacer()
                 HStack {
-                    Text(
-                        Formatters.toPlaybackTime(seconds: player.currentPosition)
-                    )
-                    Text("/")
-                        .foregroundStyle(.white.opacity(0.5))
-
-                    if let duration = player.currentItem?.duration {
-                        Text(Formatters.toPlaybackTime(seconds: duration))
+                    if isLiveEvent {
+                        HStack(spacing:16){
+                            PlayerCurrentTime(currentTime: Formatters.toPlaybackTime(seconds: player.currentPosition))
+                            PlayerViewerCount()
+                        }
+                    }else{
+                        Text(
+                            Formatters.toPlaybackTime(seconds: player.currentPosition)
+                        )
+                        Text("/")
                             .foregroundStyle(.white.opacity(0.5))
+
+                        if let duration = player.currentItem?.duration {
+                            Text(Formatters.toPlaybackTime(seconds: duration))
+                                .foregroundStyle(.white.opacity(0.5))
+                        }
                     }
                     Spacer()
+                    if !isLiveEvent {
+                        Button(action: { viewState.isShowingSettings.toggle() }) {
+                            SwiftUI.Image(systemName: "gearshape")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .fontWeight(.thin)
+                                .padding(.trailing, 20)
+                                .tint(.iconPrimary)
+                        }
 
-                    Button(action: { viewState.isShowingSettings.toggle() }) {
-                        SwiftUI.Image(systemName: "gearshape")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .fontWeight(.thin)
-                            .padding(.trailing, 20)
-                            .tint(.iconPrimary)
                     }
                     Button(action: toggleFullscreen) {
                         SwiftUI.Image(systemName: "viewfinder")
@@ -366,7 +387,7 @@ class MediaPlayerViewState {
         width: UIScreen.main.bounds.width,
         height: UIScreen.main.bounds.height
     )
-    
+
     var detailsContainerOffset = CGSize.zero
     var detailsContainerDimensions = CGSize(
         width: UIScreen.main.bounds.width,
@@ -427,7 +448,7 @@ class MediaPlayerViewState {
                     )
                     isShowingDetails = true
                 }
-                
+
                 detailsContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
                     height: safeAreaDimensions.height - playerContainerDimensions.height

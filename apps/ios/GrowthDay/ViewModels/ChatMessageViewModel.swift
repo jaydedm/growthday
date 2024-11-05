@@ -72,7 +72,7 @@ class ChatMessageViewModel {
             print("Error: Failed to fetch pinned chat messages.")
             return
         }
-        
+
         pinnedMessageList.insert(contentsOf: messageResponse.items, at: 0)
 
     }
@@ -100,10 +100,10 @@ class ChatMessageViewModel {
         isLoading = false
     }
 
-    func create(content: String, parentId: String) {
+    func create(content: String, parentId: String, mediaPosition: Double = 0) {
         guard let roomId = chatRoom?.id else { return }
         Task {
-            await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId))
+            await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId, mediaPosition: mediaPosition))
         }
     }
 

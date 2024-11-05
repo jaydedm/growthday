@@ -2127,6 +2127,7 @@
       }
     },
     "Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3677,6 +3678,7 @@
       }
     },
     "Daily Motivation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4379,6 +4381,7 @@
       }
     },
     "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5229,6 +5232,7 @@
       }
     },
     "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6466,6 +6470,7 @@
 
     },
     "Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7028,6 +7033,7 @@
 
     },
     "LIVE Classes Every Week" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7266,6 +7272,9 @@
       }
     },
     "Manage" : {
+
+    },
+    "MEETUP" : {
 
     },
     "Meetup starts in" : {
@@ -7927,6 +7936,7 @@
       }
     },
     "Notification Center" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8305,6 +8315,7 @@
       }
     },
     "Personal Growth Tools" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8351,6 +8362,7 @@
       }
     },
     "Pick Your Plan" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9817,6 +9829,7 @@
       }
     },
     "Sign In" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

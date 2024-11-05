@@ -11,7 +11,6 @@ extension GraphQLRequest {
                 version
                 sharesCount
                 parentId
-                owner
                 likesCount
                 commentsCount
                 viewerCount

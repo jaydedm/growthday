@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ChatMessageInput: View {
     @State var messageText: String = ""
-    @FocusState.Binding var focused: Bool
+    var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
 
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     var onSend: (_ messageText: String) -> Void
@@ -23,12 +23,18 @@ struct ChatMessageInput: View {
 
             HStack(alignment: .center) {
                 ZStack(alignment: .topLeading) {
+                    if let focusedField = focusedField {
                     TextEditor(text: $messageText)
                         .typography(.body)
-                        .focused($focused)
-                        .frame(minHeight: 32, maxHeight: 64)
+                            .focused(focusedField, equals: .chats)
+                            .frame(minHeight: 32, maxHeight: 56)
+                    } else {
+                        TextEditor(text: $messageText)
+                            .typography(.body)
+                        .frame(minHeight: 32, maxHeight: 56)
+                    }
 
-                    if !focused && messageText.isEmpty {
+                    if focusedField?.wrappedValue != .chats && messageText.isEmpty {
                         Text("Add a message...")
                             .typography(.body)
                             .padding(.leading, 4)
@@ -42,7 +48,7 @@ struct ChatMessageInput: View {
                 .padding(.horizontal, 4)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(focused ? Color.blue : Color.clear, lineWidth: 1)
+                        .stroke(focusedField?.wrappedValue == .chats ? Color.blue : Color.clear, lineWidth: 1)
                 )
                 .cornerRadius(10)
 
@@ -50,7 +56,7 @@ struct ChatMessageInput: View {
                     withAnimation {
                         onSend(messageText)
                         messageText = ""
-                        focused = false
+                        focusedField?.wrappedValue = .none
                     }
                 }) {
                     Image(systemName: "paperplane.fill")
@@ -60,8 +66,7 @@ struct ChatMessageInput: View {
                 .padding(.leading, 8)
             }
         }
-        .padding([.leading, .trailing], 12)
-        .padding(.top, 20)
+        .padding( 12)
         .background(Color.neutral50)
     }
 }

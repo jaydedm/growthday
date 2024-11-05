@@ -14,6 +14,8 @@ struct MediaActionsTabView: View {
             viewState.isShowingDetails = false
         case .notes:
             viewState.isShowingDetails = false
+        case .chats:
+            viewState.isShowingDetails = false
         default:
             viewState.isShowingDetails = true
         }
@@ -36,6 +38,8 @@ struct MediaActionsTabView: View {
                     .tag(MediaActions.comments)
                 NotesView()
                     .tag(MediaActions.notes)
+                MediaChatView(focusedField: $focusedField)
+                    .tag(MediaActions.chats)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .onChange(of: viewState.activeTab) { handleTabChange(viewState.activeTab) }
@@ -74,18 +78,28 @@ struct MediaActionsTabView: View {
                 VStack {
                     Spacer()
                     HStack(spacing: 0) {
-                        ForEach(MediaActions.allCases, id: \.rawValue) {tab in
-                            let isSelected = viewState.activeTab == tab
-                            let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
-                            let shouldShowLikeButton = tab == .outline && player.currentItem?.entityType != .courseLesson
+                        ForEach(MediaActions.allCases, id: \.rawValue) { tab in
+                            let isSelected: Bool = viewState.activeTab == tab
+                            let textColor: Color = isSelected ? Color(.textPrimary) : Color(.textSecondary)
+
+                            let isChatVisible: Bool = player.currentItem?.entityType == .event &&
+                                (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
+                                 player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
+                                 player.currentItem?.liveState == EntityLiveState.ended.rawValue)
+                            let isCommentVisible: Bool = !isChatVisible
+                            let isLikeButtonVisible: Bool = player.currentItem?.entityType != .courseLesson
+                            let isOutlineVisible: Bool = player.currentItem?.entityType == .courseLesson
 
                             Spacer()
 
-                            if shouldShowLikeButton {
-                                EntityLikesView(
-                                    socialProofModel: socialProofModel,
-                                    entityLikesViewModel: entityLikesModel
-                                )
+                            if tab == .outline {
+                                if isOutlineVisible {
+                                    tabItemView(tab: tab, textColor: textColor)
+                                } else if isLikeButtonVisible {
+                                    EntityLikesView(
+                                        socialProofModel: socialProofModel,
+                                        entityLikesViewModel: entityLikesModel
+                                    )
                                     .frame(maxWidth: .infinity)
                                     .onAppear {
                                         if let parentId = player.currentItem?.entityId {
@@ -97,18 +111,18 @@ struct MediaActionsTabView: View {
                                             Task { await socialProofModel.getOrCreate(parentId) }
                                         }
                                     }
-                            } else {
-                                Text(tab.rawValue)
-                                    .typography(.heading5)
-                                    .foregroundStyle(textColor)
-                                    .padding(.vertical, 12)
-                                    .frame(maxWidth: .infinity)
-                                    .onTapGesture {
-                                        withAnimation(.snappy) {
-                                            viewState.activeTab = tab
-                                            focusedField = nil
-                                        }
-                                    }
+                                }
+
+                            } else if tab == .chats {
+                                if isChatVisible {
+                                    tabItemView(tab: tab, textColor: textColor)
+                                }
+                            } else if tab == .comments {
+                                if isCommentVisible {
+                                    tabItemView(tab: tab, textColor: textColor)
+                                }
+                            } else if tab == .notes {
+                                tabItemView(tab: tab, textColor: textColor)
                             }
 
                             Spacer()
@@ -149,14 +163,31 @@ struct MediaActionsTabView: View {
             }
         }.frame(height: 60)
     }
+
+    @ViewBuilder
+    private func tabItemView(tab: MediaActions, textColor: Color) -> some View {
+        Text(tab.rawValue)
+            .typography(.heading5)
+            .foregroundStyle(textColor)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .onTapGesture {
+                withAnimation(.snappy) {
+                    viewState.activeTab = tab
+                    focusedField = nil
+                }
+            }
+    }
+
 }
 
 enum MediaActions: String, CaseIterable {
     case outline = "Outline"
     case comments = "Comments"
+    case chats = "Chats"
     case notes = "Notes"
 }
 
 enum MediaActionsTextInputs {
-    case comments, notes
+    case comments, notes, chats
 }

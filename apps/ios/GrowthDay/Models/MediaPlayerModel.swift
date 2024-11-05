@@ -14,9 +14,10 @@ class MediaPlayerModel {
     var currentItemStatusObservation: NSKeyValueObservation?
     var intervalObservation: Any?
     var progress = Progress()
+    var viewHeartbeat = ViewerHeartbeat()
     private var speed: Float = 1.0
     var errorMessage: String = ""
-    
+
     @MainActor
     func onAppear() {
         addCurrentItemObserver()
@@ -155,18 +156,18 @@ class MediaPlayerModel {
                 guard let newItem = change.newValue as? AVPlayerItem else { return }
                 self.currentItem = CurrentItem(playerItem: newItem)
                 self.createNowPlayingInfo()
-            
+
                 Task {
-                    await self.progress.create(newItem)
-                    switch self.currentItem?.mediaType {
-                    case .text:
-                        if let entityId = self.currentItem?.entityId{
-                            if !self.progress.isCourseLessonComplete(id: entityId){
-                                await self.progress.update(100.0)
-                            }
+                    if self.currentItem?.liveState == EntityLiveState.live.rawValue {
+                        await self.viewHeartbeat.startHeartbeat(for: newItem)
+                    } else {
+                        await self.progress.create(newItem)
+                        
+                        if self.currentItem?.mediaType == .text,
+                           let entityId = self.currentItem?.entityId,
+                           !self.progress.isCourseLessonComplete(id: entityId) {
+                            await self.progress.update(100.0)
                         }
-                    default:
-                        return
                     }
                 }
             }
@@ -186,14 +187,23 @@ class MediaPlayerModel {
                         self.pause()
                         return
                     }
-                    guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
-                    self.currentItem?.duration = duration.seconds
                     self.currentPosition = time.seconds
-                    /// Update progress every 15 seconds
-                    guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
-                    guard let duration = self.currentItem?.duration else { return }
-                    
-                    await self.progress.update((time.seconds / duration) * 100)
+
+                    if self.currentItem?.liveState == EntityLiveState.live.rawValue{
+                        /// Update heartbeat every 30 seconds
+                        guard Int(time.seconds) % 30 == 0 && Int(time.seconds) > 0 else { return }
+                        Task {
+                            await self.viewHeartbeat.updateHeartbeat()
+                        }
+                    }else{
+                        guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
+                        self.currentItem?.duration = duration.seconds
+                        /// Update progress every 15 seconds
+                        guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
+                        guard let duration = self.currentItem?.duration else { return }
+
+                        await self.progress.update((time.seconds / duration) * 100)
+                    }
                 }
             }
         }
@@ -215,6 +225,7 @@ class CurrentItem {
     var entityId: String? = nil
     var entityType: EntityType? = nil
     var mediaType: AVMediaType = .video
+    var liveState: String? = nil
 
     @MainActor
     init(playerItem: AVPlayerItem) {
@@ -227,17 +238,21 @@ class CurrentItem {
                 let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
                 let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
                 let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
+                let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
 
                 if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
                 if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
                 if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
                 if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
                 if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String) }
+                if let liveState = try await liveStateItems.first?.load(.stringValue) { self.liveState = liveState }
 
                 self.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
 
                 if let mediaType = try await mediaTypeItems.first?.load(.value) { self.mediaType =  AVMediaType(rawValue: mediaType as! String) }
-            } catch {}
+        } catch {
+            print("Error loading metadata: \(error)")
+        }
         }
     }
 }

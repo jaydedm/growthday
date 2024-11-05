@@ -3,7 +3,9 @@ import SwiftUI
 import Amplify
 
 struct ChatListView: View {
-    @FocusState private var focused: Bool
+    var entityId: String
+    var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
+    @Environment(MediaPlayerModel.self) private var player
 
     @State private var viewModel = ChatMessageViewModel()
     @State private var isLoadingOlderMessages = false
@@ -12,7 +14,6 @@ struct ChatListView: View {
     @State private var editedMessageText = ""
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
-    var entityId: String
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,7 +33,7 @@ struct ChatListView: View {
                         if !isUserAtBottom {
                             ChevronButton { scrollToBottom(proxy: proxy) }
                         }
-                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty ? 56: 0)
+                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty ? 40: 0)
                 }
 
                 if !viewModel.pinnedMessageList.isEmpty {
@@ -42,14 +43,16 @@ struct ChatListView: View {
             }
             }
             if viewModel.isBanned == false {
-                ChatMessageInput(focused: $focused) {
+                ChatMessageInput(focusedField: focusedField) {
                     val in sendMessage(messageText: val)
                 }
             }
         }
         .environment(viewModel)
-        .onTapGesture { focused = false }
-        .padding(.top, 16)
+        .onTapGesture {
+            focusedField?.wrappedValue = .none
+            dismissKeyboard()
+        }
         .sheet(isPresented: Binding(get: { selectedMessageForEdit != nil }, set: { _ in selectedMessageForEdit = nil })) {
             if let selectedMessageForEdit {
                 EditMessageModal(message: selectedMessageForEdit, editedText: $editedMessageText, onSave: { saveEditedMessage() })
@@ -140,7 +143,7 @@ struct ChatListView: View {
 
     private func sendMessage(messageText: String) {
         withAnimation {
-            viewModel.create(content: messageText, parentId: entityId)
+            viewModel.create(content: messageText, parentId: entityId, mediaPosition: player.currentPosition)
         }
     }
 
