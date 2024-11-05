@@ -145,6 +145,10 @@ export const { handlers, auth } = NextAuth({
         token = assign(token, session);
       }
 
+      if (token?.error === 'RefreshAccessTokenError') {
+        return null;
+      }
+
       // We'll refresh the token 5 minutes before the expiry
       const tokenExpiry = dayjs(token.expiresAt * 1000);
       const minutesUntilExpiry = tokenExpiry.diff(dayjs(), 'minutes');

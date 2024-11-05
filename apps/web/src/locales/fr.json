@@ -151,6 +151,10 @@
     "page-heading": "Listes de contrôle"
   },
   "common": {
+    "alert": {
+      "cencelText": "Annuler",
+      "confirmText": "Confirmer"
+    },
     "attending": "assistant",
     "backLink": "Retour",
     "breadcrumbs": "Chapelure",
@@ -1342,9 +1346,26 @@
   "settings": {
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
+      "cancelMembership": "Annuler l'adhésion",
       "cardAdd": "Ajouter une nouvelle carte",
       "creditCardInfoTitle": "Informations sur les cartes de crédit",
       "description": "Pour les questions relatives au support client, envoyez-nous un e-mail à tout moment à l'adresse <0>support@growthday.com</0>",
+      "expiredOn": "Expiré le",
+      "expiredSubscription": "Expiré",
+      "giftPurchasesTab": "Achats de cadeaux",
+      "manage": "Gérez",
+      "memberSince": "Membre depuis <0>{memberSince}</0>",
+      "membershipCancelDescription": "Désolée de te voir partir! Vous pourrez toujours participer aux Meetups communautaires et relever des défis gratuits, mais vous ne pourrez pas utiliser les outils de croissance ni accéder à du contenu premium",
+      "membershipCancelTitle": "Avant d'annuler",
+      "membershipTitle": "Adhésion",
+      "myPurchasesTab": "Mes achats",
+      "nextPaymentDue": "Prochain paiement dû",
+      "noSubscription": "Pas d'abonnement",
+      "paymentFrequencyDaily": "Paiement quotidien",
+      "paymentFrequencyMonthly": "Paiement mensuel",
+      "paymentFrequencyOneTime": "Paiement en une seule fois",
+      "paymentFrequencyWeekly": "Paiement hebdomadaire",
+      "paymentFrequencyYearly": "Paiement annuel",
       "purchaseHistory": {
         "emptyState": "Aucune transaction pour l'instant!"
       },
@@ -1352,7 +1373,9 @@
       "purchaseHistoryDescription": "Descriptif",
       "purchaseHistoryInvoices": "Factures",
       "purchaseHistoryTitle": "Historique des achats",
-      "title": "Adhésion et facturation"
+      "subscription": "Abonnement",
+      "title": "Adhésion et facturation",
+      "trialEnds": "Fin de l'essai"
     },
     "menu": {
       "membership-and-billing": "Adhésion et facturation",

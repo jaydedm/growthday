@@ -106,13 +106,13 @@ export const paymentSchema = {
   }),
 
   StripeTransactionStatus: a.enum([
-    'TxDraft', 
-    'TxOpen', 
-    'TxPaid', 
-    'TxUncollectible', 
+    'TxDraft',
+    'TxOpen',
+    'TxPaid',
+    'TxUncollectible',
     'TxVoid'
   ]),
-  
+
   /**
    * Represents the Stripe invoice object
    */
@@ -172,6 +172,8 @@ export const paymentSchema = {
     trialEnd: a.string(),
     canceledAt: a.string(),
     endedAt: a.string(),
+    createdAt: a.string(),
+    startDate: a.string(),
     lineItems: a.ref('StripeSubscriptionLineItem').array().required()
   }),
 

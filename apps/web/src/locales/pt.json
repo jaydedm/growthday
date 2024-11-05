@@ -151,6 +151,10 @@
     "page-heading": "Listas de verificação"
   },
   "common": {
+    "alert": {
+      "cencelText": "Cancelar",
+      "confirmText": "Confirme"
+    },
     "attending": "assistindo",
     "backLink": "Voltar",
     "breadcrumbs": "Pão ralado",
@@ -1342,9 +1346,26 @@
   "settings": {
     "gift-title": "Dê um presente",
     "membership-and-billing": {
+      "cancelMembership": "Cancelar associação",
       "cardAdd": "Adicionar novo cartão",
       "creditCardInfoTitle": "Informações do cartão de crédito",
       "description": "Para perguntas de suporte ao cliente, envie um e-mail a qualquer momento em <0>support@growthday.com</0>",
+      "expiredOn": "Expirado em",
+      "expiredSubscription": "Expirado",
+      "giftPurchasesTab": "Compras de presentes",
+      "manage": "Gerenciar",
+      "memberSince": "Membro desde <0>{memberSince}</0>",
+      "membershipCancelDescription": "Lamento ver você partir! Você ainda terá acesso para participar de encontros comunitários e desafios gratuitos, mas não poderá usar as Ferramentas de Crescimento ou acessar conteúdo premium",
+      "membershipCancelTitle": "Antes de cancelar",
+      "membershipTitle": "Filiação",
+      "myPurchasesTab": "Minhas compras",
+      "nextPaymentDue": "Próximo pagamento devido",
+      "noSubscription": "Sem assinatura",
+      "paymentFrequencyDaily": "Pagamento diário",
+      "paymentFrequencyMonthly": "Pagamento mensal",
+      "paymentFrequencyOneTime": "Pagamento único",
+      "paymentFrequencyWeekly": "Pagamento semanal",
+      "paymentFrequencyYearly": "Pagamento anual",
       "purchaseHistory": {
         "emptyState": "Ainda não há transações!"
       },
@@ -1352,7 +1373,9 @@
       "purchaseHistoryDescription": "Descrição",
       "purchaseHistoryInvoices": "Faturas",
       "purchaseHistoryTitle": "Histórico de compras",
-      "title": "Associação e cobrança"
+      "subscription": "Assinatura",
+      "title": "Associação e cobrança",
+      "trialEnds": "Término do teste"
     },
     "menu": {
       "membership-and-billing": "Associação e cobrança",

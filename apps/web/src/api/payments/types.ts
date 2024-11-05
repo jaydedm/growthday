@@ -1,9 +1,13 @@
 import type { Schema } from '@/schema';
 
 export type PaymentMethod = Schema['PaymentMethod']['type'];
+
 export type StripeTransactionsResponse =
   Schema['StripeTransactionsResponse']['type'];
+
 export type StripeTransaction = Schema['StripeTransaction']['type'];
+
+export type StripeSubscription = Schema['StripeSubscription']['type'];
 
 export type SubscriberInfo = Omit<
   Schema['RevenueCatSubscriber']['type'],

@@ -52,13 +52,14 @@ export function CreditCardInfoContent() {
           bgcolor="background.default"
           borderRadius={1}
           paddingX={2}
-          height={56}
-          gap={{ xs: 1, sm: 2, md: 3, lg: 4 }}
+          paddingY={1.5}
+          gap={{ xs: 1, sm: 2, md: 3 }}
         >
           <Stack alignItems="center" spacing={2}>
             <PaymentIcon type="Generic" format="flatRounded" width={40} />
             <Button
               {...bindTrigger(popupState)}
+              sx={{ lineHeight: '20px' }}
               startIcon={<AddOutlined sx={{ mr: -0.5 }} />}
               variant="text"
             >

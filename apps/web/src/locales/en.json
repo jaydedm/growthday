@@ -151,6 +151,10 @@
     "page-heading": "Checklists"
   },
   "common": {
+    "alert": {
+      "cencelText": "Cancel",
+      "confirmText": "Confirm"
+    },
     "attending": "attending",
     "backLink": "Back",
     "breadcrumbs": "Breadcrumbs",
@@ -1342,9 +1346,26 @@
   "settings": {
     "gift-title": "Give a gift",
     "membership-and-billing": {
+      "cancelMembership": "Cancel Membership",
       "cardAdd": "Add new card",
       "creditCardInfoTitle": "Credit Card Info",
       "description": "For customer support questions, email us anytime at <0>support@growthday.com</0>",
+      "expiredOn": "Expired On",
+      "expiredSubscription": "Expired",
+      "giftPurchasesTab": "Gift Purchases",
+      "manage": "Manage",
+      "memberSince": "Member since <0>{memberSince}</0>",
+      "membershipCancelDescription": "Sorry to see you go! You'll still have access to attend community Meetups and take free challenges, however you won't be able to use Growth Tools or access premium content",
+      "membershipCancelTitle": "Before You Cancel",
+      "membershipTitle": "Membership",
+      "myPurchasesTab": "My Purchases",
+      "nextPaymentDue": "Next Payment Due",
+      "noSubscription": "No Subscription",
+      "paymentFrequencyDaily": "Daily Payment",
+      "paymentFrequencyMonthly": "Monthly Payment",
+      "paymentFrequencyOneTime": "One-Time Payment",
+      "paymentFrequencyWeekly": "Weekly Payment",
+      "paymentFrequencyYearly": "Yearly Payment",
       "purchaseHistory": {
         "emptyState": "No transactions yet!"
       },
@@ -1352,7 +1373,9 @@
       "purchaseHistoryDescription": "Description",
       "purchaseHistoryInvoices": "Invoices",
       "purchaseHistoryTitle": "Purchase History",
-      "title": "Membership and Billing"
+      "subscription": "Subscription",
+      "title": "Membership and Billing",
+      "trialEnds": "Trial Ends"
     },
     "menu": {
       "membership-and-billing": "Membership and billing",

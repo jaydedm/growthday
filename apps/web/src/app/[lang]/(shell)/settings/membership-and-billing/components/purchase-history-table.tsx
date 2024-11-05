@@ -48,7 +48,7 @@ export function PurchaseHistoryTable({
       <Table stickyHeader>
         <TableHead sx={{ '.MuiTableCell-root': { fontWeight: 500 } }}>
           <TableRow>
-            <TableCell>
+            <TableCell sx={{ width: '65%' }}>
               <Trans id="settings.membership-and-billing.purchaseHistoryDescription">
                 Description
               </Trans>
@@ -69,14 +69,14 @@ export function PurchaseHistoryTable({
           {items.length > 0 &&
             items.map((item) => (
               <TableRow key={item.id}>
-                <TableCell>{item.description}</TableCell>
+                <TableCell sx={{ width: '65%' }}>{item.description}</TableCell>
                 <TableCell>
                   <Link href={item.invoicePdfUrl ?? ''} target="_blank">
                     {dayjs.utc(item.date).tz().format('MMM DD, YYYY')}
                   </Link>
                 </TableCell>
                 <TableCell>
-                  {formatCurrency(item.amount, item.currency)}
+                  {formatCurrency(item.amount / 100, item.currency)}
                 </TableCell>
               </TableRow>
             ))}

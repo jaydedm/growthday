@@ -44,6 +44,8 @@ export function mapSubscription(
     trialEnd: toDateString(subscription.trial_end),
     canceledAt: toDateString(subscription.canceled_at),
     endedAt: toDateString(subscription.ended_at),
+    createdAt: toDateString(subscription.created),
+    startDate: toDateString(subscription.start_date),
 
     lineItems: subscription.items.data.map(
       (item): Schema['StripeSubscriptionLineItem']['type'] => {

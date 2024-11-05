@@ -1,11 +1,16 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getPaymentMethodQuery } from '@/api/payments/get';
-import { authStore } from '@/stores/auth-store';
+import {
+  listStripeSubscriptionsQuery,
+  listStripeTransactionsQuery
+} from '@/api/payments/list';
+import { MembershipCancellation } from './components/membership-cancellation';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PurchaseHistory } from './components/purchase-history';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
-import { redirect } from 'next/navigation';
 import { CreditCardInfo } from './components/credit-card-info';
+import { CurrentSubscriptionInfo } from './components/current-subscription-info';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
@@ -22,54 +27,69 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  const userId = user?.id ?? '';
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
-  queryClient.prefetchQuery(
-    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
-  );
+  const userId = user?.id;
+  if (userId) {
+    const paymentMethodId = user['custom:stripe_payment_id'];
 
-  const frequency = 'Yearly';
+    if (paymentMethodId) {
+      queryClient.prefetchQuery(
+        getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
+      );
+    }
+
+    queryClient.prefetchQuery(
+      listStripeSubscriptionsQuery(graphqlClient, userId)
+    );
+
+    queryClient.prefetchInfiniteQuery(
+      listStripeTransactionsQuery(graphqlClient, userId)
+    );
+  }
 
   return (
-    <Stack direction="column" spacing={4}>
-      <Stack direction="column" spacing={2}>
-        <Box>
-          <Typography
-            data-testid="membership-and-billing-title"
-            variant="h5"
-            component="h1"
-            fontWeight={600}
-          >
-            <Trans id="settings.membership-and-billing.title">
-              Membership and Billing
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Stack direction="column" spacing={4}>
+        <Stack direction="column" spacing={2}>
+          <Box>
+            <Typography
+              data-testid="membership-and-billing-title"
+              variant="h5"
+              component="h1"
+              fontWeight={600}
+            >
+              <Trans id="settings.membership-and-billing.title">
+                Membership and Billing
+              </Trans>
+            </Typography>
+            <Typography fontWeight={300} variant="body2">
+              <Trans id="settings.membership-and-billing.description">
+                For customer support questions, email us anytime at{' '}
+                <Link href="mailto:support@growthday.com">
+                  support@growthday.com
+                </Link>
+              </Trans>
+            </Typography>
+          </Box>
+          <CurrentSubscriptionInfo />
+        </Stack>
+        <Stack direction="column">
+          <Typography variant="h6" component="h3" fontWeight={600}>
+            <Trans id="settings.membership-and-billing.creditCardInfoTitle">
+              Credit Card Info
             </Trans>
           </Typography>
-          <Typography fontWeight={300} variant="body2">
-            <Trans id="settings.membership-and-billing.description">
-              For customer support questions, email us anytime at{' '}
-              <Link href="mailto:support@growthday.com">
-                support@growthday.com
-              </Link>
+          <CreditCardInfo />
+        </Stack>
+        <Stack direction="column">
+          <Typography variant="h6" component="h3" fontWeight={600}>
+            <Trans id="settings.membership-and-billing.purchaseHistoryTitle">
+              Purchase History
             </Trans>
           </Typography>
-        </Box>
+          <PurchaseHistory />
+        </Stack>
+        <MembershipCancellation />
       </Stack>
-      <Stack direction="column">
-        <Typography variant="h6" component="h3" fontWeight={600}>
-          <Trans id="settings.membership-and-billing.creditCardInfoTitle">
-            Credit Card Info
-          </Trans>
-        </Typography>
-        <CreditCardInfo />
-      </Stack>
-      <Stack direction="column">
-        <Typography variant="h6" component="h3" fontWeight={600}>
-          <Trans id="settings.membership-and-billing.purchaseHistoryTitle">
-            Purchase History
-          </Trans>
-        </Typography>
-        <PurchaseHistory />
-      </Stack>
-    </Stack>
+    </HydrationBoundary>
   );
 }

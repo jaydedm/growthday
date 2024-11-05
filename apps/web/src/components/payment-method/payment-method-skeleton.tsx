@@ -11,8 +11,8 @@ export function PaymentMethodSkeleton() {
       bgcolor="background.default"
       borderRadius={1}
       paddingX={2}
-      height={56}
-      gap={{ xs: 1, sm: 2, md: 3, lg: 4 }}
+      paddingY={1.5}
+      gap={{ xs: 1, sm: 2, md: 3 }}
     >
       <Stack alignItems="center" spacing={2}>
         <Skeleton
@@ -30,7 +30,7 @@ export function PaymentMethodSkeleton() {
           <Skeleton width={120} />
         </Typography>
       </Stack>
-      <Button disabled variant="text">
+      <Button sx={{ lineHeight: '20px' }} disabled variant="text">
         <Skeleton width={80} />
       </Button>
     </Box>

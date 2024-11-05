@@ -2,14 +2,17 @@ import { GraphqlClient } from '@/libs/amplify/types';
 import type { DefaultError } from '@tanstack/query-core';
 import {
   InfiniteData,
-  UseSuspenseInfiniteQueryOptions
+  UseSuspenseInfiniteQueryOptions,
+  UseSuspenseQueryOptions
 } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
 import {
   ListStripeTransactionsQueryKey,
-  listStripeTransactionsQueryKey
+  listStripeTransactionsQueryKey,
+  listStripeSubscriptionsQueryKey,
+  ListStripeSubscriptionsQueryKey
 } from './query-options';
-import { StripeTransaction } from './types';
+import { StripeTransaction, StripeSubscription } from './types';
 
 type ListStripeTransactionPage = {
   transactions: StripeTransaction[];
@@ -40,7 +43,7 @@ export function listStripeTransactionsQuery(
           nextToken: pageParam
         });
       if (errors?.length) {
-        throw errors;
+        console.error(errors);
       }
       return {
         transactions: compact(data?.items) as unknown as StripeTransaction[],
@@ -52,5 +55,31 @@ export function listStripeTransactionsQuery(
 
     getNextPageParam: (lastPage: ListStripeTransactionPage) =>
       lastPage?.pageParam
+  };
+}
+
+export function listStripeSubscriptionsQuery(
+  graphqlClient: GraphqlClient,
+  owner: string
+): UseSuspenseQueryOptions<
+  StripeSubscription[] | null,
+  DefaultError,
+  StripeSubscription[] | null,
+  ListStripeSubscriptionsQueryKey
+> {
+  const queryKey = listStripeSubscriptionsQueryKey(owner);
+  return {
+    queryKey,
+    queryFn: async () => {
+      if (!owner) {
+        return [];
+      }
+      const { data, errors } =
+        await graphqlClient.queries.getStripeSubscriptions();
+      if (errors?.length) {
+        console.error(errors);
+      }
+      return data as StripeSubscription[];
+    }
   };
 }

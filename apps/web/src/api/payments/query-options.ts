@@ -15,9 +15,17 @@ export type GetSubscriberInfoQueryKey = ReturnType<
 >;
 
 export function listStripeTransactionsQueryKey(owner: string) {
-  return ['listStripeTransactions', owner] as const;
+  return ['ListStripeTransactions', owner] as const;
 }
 
 export type ListStripeTransactionsQueryKey = ReturnType<
   typeof listStripeTransactionsQueryKey
+>;
+
+export function listStripeSubscriptionsQueryKey(owner: string) {
+  return ['ListStripeSubscriptions', owner] as const;
+}
+
+export type ListStripeSubscriptionsQueryKey = ReturnType<
+  typeof listStripeSubscriptionsQueryKey
 >;

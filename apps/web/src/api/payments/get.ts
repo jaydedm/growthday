@@ -34,7 +34,7 @@ export function getPaymentMethodQuery(
         if (errorMessage === 'STRIPE_INFO_NOT_FOUND') {
           return null;
         }
-        throw errors;
+        console.error(errors);
       }
       return data as PaymentMethod;
     }
@@ -60,7 +60,7 @@ export function getSubscriberInfoQuery(
       const { data, errors } = await graphqlClient.queries.getEntitlements();
 
       if (errors?.length) {
-        throw errors;
+        console.error(errors);
       }
 
       const subscriber =

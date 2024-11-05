@@ -38,8 +38,8 @@ export function PaymentMethodInfo({ paymentMethod }: PaymentMethodInfoProps) {
         bgcolor="background.default"
         borderRadius={1}
         paddingX={2}
-        height={56}
-        gap={{ xs: 1, sm: 2, md: 3, lg: 4 }}
+        paddingY={1.5}
+        gap={{ xs: 1, sm: 2, md: 3 }}
       >
         <Stack alignItems="center" spacing={2}>
           <PaymentIcon type={cardType} format="flatRounded" width={40} />
@@ -72,7 +72,11 @@ export function PaymentMethodInfo({ paymentMethod }: PaymentMethodInfoProps) {
             </Trans>
           </Typography>
         </Stack>
-        <Button {...bindTrigger(popupState)} variant="text">
+        <Button
+          {...bindTrigger(popupState)}
+          sx={{ lineHeight: '20px' }}
+          variant="text"
+        >
           <Trans id="paymentMethod.cardUpdate">Update</Trans>
         </Button>
       </Box>
