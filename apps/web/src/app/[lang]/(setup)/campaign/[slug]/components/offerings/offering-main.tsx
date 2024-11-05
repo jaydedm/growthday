@@ -1,3 +1,4 @@
+import { RenderHTML } from '@/libs/editor/html';
 import { campaignStore } from '../../store/campaign-store';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -5,7 +6,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import { CampaignForm } from '../campaign-form';
-import { OfferingFeatures } from './offering-features';
 import { OfferingImage } from './offering-image';
 import { Offering } from '../../api/types';
 
@@ -46,17 +46,14 @@ export function OfferingMain({
       <Typography variant="h6" textAlign="center">
         <Trans id="campaign.offering.confirmOrder">Confirm your order</Trans>
       </Typography>
-      <OfferingImage
-        image={offering.image}
-        description={offering.description}
-      />
+      <OfferingImage image={offering.image} heading={offering.heading} />
       <CampaignForm
         skipPaymentMethod={isFree}
         afterSubmit={afterSubmit}
         formId={formId}
       />
       {isFree && ctaButton}
-      <OfferingFeatures features={offering.features} />
+      {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
       {children}
       {!isFree && ctaButton}
     </Box>

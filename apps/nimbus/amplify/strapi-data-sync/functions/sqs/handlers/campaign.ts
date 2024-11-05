@@ -17,7 +17,7 @@ export class CampaignHandler extends SyncHandler {
       throw new Error('Invalid entry: campaign slugId required');
     }
 
-    if (!entry.offering_stack?.id) {
+    if (!entry.offeringStack?.id) {
       this.logger.error('Invalid entry: campaign offering stack id required', {
         entry
       });
@@ -26,9 +26,9 @@ export class CampaignHandler extends SyncHandler {
 
     return {
       id: entry.slugId,
-      title: entry.title,
+      readableTitle: entry.readableTitle,
       isDefault: entry.isDefault,
-      offeringStackId: OfferingStackHandler.getId(entry.offering_stack)
+      offeringStackId: OfferingStackHandler.getId(entry.offeringStack)
     };
   }
 }

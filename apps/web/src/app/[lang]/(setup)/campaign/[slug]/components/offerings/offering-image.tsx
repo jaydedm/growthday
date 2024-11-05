@@ -6,11 +6,11 @@ import Image from 'next/image';
 
 export type OfferingImageProps = {
   image?: CdnImage | null;
-  description?: string | null;
+  heading?: string | null;
 };
 
-export function OfferingImage({ image, description }: OfferingImageProps) {
-  if (!image && !description) {
+export function OfferingImage({ image, heading }: OfferingImageProps) {
+  if (!image && !heading) {
     return null;
   }
 
@@ -30,12 +30,12 @@ export function OfferingImage({ image, description }: OfferingImageProps) {
       {image?.url && (
         <AspectRatio
           sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
-          ratio={[16, 9]}
+          ratio={[image.width || 16, image.height || 9]}
         >
           <Image style={{ borderRadius: 6 }} src={image.url} alt="" fill />
         </AspectRatio>
       )}
-      {description && <RenderHTML textAlign="center">{description}</RenderHTML>}
+      {heading && <RenderHTML textAlign="center">{heading}</RenderHTML>}
     </Box>
   );
 }

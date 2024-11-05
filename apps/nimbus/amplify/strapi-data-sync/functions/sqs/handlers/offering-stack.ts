@@ -33,7 +33,7 @@ export class OfferingStackHandler extends SyncHandler {
 
     return {
       id: OfferingStackHandler.getId(entry),
-      title: entry.title,
+      readableTitle: entry.readableTitle,
       offeringId: OfferingHandler.getId(entry.offering),
       orderBumpId: entry.orderBump
         ? OfferingHandler.getId(entry.orderBump)

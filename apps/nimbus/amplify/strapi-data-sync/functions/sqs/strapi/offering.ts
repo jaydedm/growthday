@@ -1,5 +1,4 @@
 import { IFile } from './file';
-import { IOfferingFeatures } from './offering-features';
 import { IOfferingOverrides } from './offering-overrides';
 import { IProduct } from './product';
 
@@ -8,13 +7,13 @@ import { IProduct } from './product';
  */
 export interface IOffering {
   id: number;
-  title: string;
+  readableTitle: string;
   type?: EnumOfferingType;
   image: IFile;
+  heading?: string;
   description?: string;
   cta?: string;
   products?: IProduct[];
-  features: IOfferingFeatures[];
   overrides?: IOfferingOverrides;
   createdAt?: string | null;
   updatedAt?: string | null;

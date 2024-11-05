@@ -5,15 +5,14 @@ export const OfferingModel: AppSyncModel = {
   primaryKey: 'id',
   selectionSet: [
     'id',
-    'title',
+    'readableTitle',
+    'heading',
     'image.height',
     'image.width',
     'image.url',
     'image.cdnId',
     'description',
     'cta',
-    'features.title',
-    'features.icon',
     'overrides.skipCreditCard',
     'overrides.trialDuration',
     'overrides.trialFrequency'
@@ -29,7 +28,7 @@ export const OfferingProductModel: AppSyncModel = {
 export const OfferingStackModel: AppSyncModel = {
   name: 'OfferingStack',
   primaryKey: 'id',
-  selectionSet: ['id', 'title', 'offeringId', 'orderBumpId']
+  selectionSet: ['id', 'readableTitle', 'offeringId', 'orderBumpId']
 };
 
 export const OfferingStackUpsellModel: AppSyncModel = {

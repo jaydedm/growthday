@@ -1,17 +1,6 @@
 import { a } from '@aws-amplify/backend';
 
 export const offeringSchema = {
-  OfferingFeature: a.customType({
-    title: a.string().required(),
-    icon: a.enum([
-      'CHECK',
-      'CHECK_CIRCLE',
-      'ADD',
-      'ADD_CIRCLE',
-      'MINUS',
-      'MINUS_CIRCLE'
-    ])
-  }),
   OfferingOverrides: a.customType({
     skipCreditCard: a.boolean(),
     trialDuration: a.integer(),
@@ -19,6 +8,7 @@ export const offeringSchema = {
   }),
   Product: a
     .model({
+      readableTitle: a.string().required(),
       title: a.string(),
       frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
       stripePriceId: a.id().required(),
@@ -35,12 +25,12 @@ export const offeringSchema = {
 
   Offering: a
     .model({
-      title: a.string(),
+      readableTitle: a.string().required(),
+      heading: a.string(),
       image: a.ref('CdnImage'),
       description: a.string(),
       cta: a.string().default('Continue'),
       products: a.hasMany('OfferingProduct', 'offeringId'),
-      features: a.ref('OfferingFeature').array(),
       overrides: a.ref('OfferingOverrides'),
       offeringStackOfferings: a.hasMany('OfferingStack', 'offeringId'),
       offeringStackOrderBumps: a.hasMany('OfferingStack', 'orderBumpId'),
@@ -72,7 +62,7 @@ export const offeringSchema = {
 
   OfferingStack: a
     .model({
-      title: a.string(),
+      readableTitle: a.string().required(),
       offeringId: a.id().required(),
       offering: a.belongsTo('Offering', 'offeringId'),
       orderBumpId: a.id(),

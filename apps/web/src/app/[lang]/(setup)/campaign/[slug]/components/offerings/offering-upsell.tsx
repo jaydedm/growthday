@@ -1,8 +1,8 @@
+import { RenderHTML } from '@/libs/editor/html';
 import { OfferingImage } from './offering-image';
 import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
-import { OfferingFeatures } from './offering-features';
 import { Offering } from '../../api/types';
 
 export type OfferingUpsellProps = {
@@ -23,11 +23,8 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         pb: 4
       }}
     >
-      <OfferingImage
-        image={offering.image}
-        description={offering.description}
-      />
-      <OfferingFeatures features={offering.features} />
+      <OfferingImage image={offering.image} heading={offering.heading} />
+      {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
       <Button size="large" onClick={() => onNext?.(true)}>
         {offering.cta}
       </Button>

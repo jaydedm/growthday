@@ -52,13 +52,6 @@ export class OfferingHandler extends SyncHandler {
   transform(entry: IOffering): CreateOfferingInput {
     super.transform(entry);
 
-    const features = (entry.features || [])
-      .filter((feature) => feature)
-      .map((feature): NonNullable<CreateOfferingInput['features']>[number] => ({
-        title: toHTML(feature.title),
-        icon: feature.icon
-      }));
-
     const overrides: CreateOfferingInput['overrides'] = {
       ...(entry.overrides?.skipCreditCard
         ? { skipCreditCard: entry.overrides.skipCreditCard }
@@ -75,7 +68,8 @@ export class OfferingHandler extends SyncHandler {
 
     return {
       id: OfferingHandler.getId(entry),
-      title: entry.title,
+      readableTitle: entry.readableTitle ?? '',
+      heading: entry.heading,
       image: entry.image
         ? {
             height: entry.image.height,
@@ -86,7 +80,6 @@ export class OfferingHandler extends SyncHandler {
         : null,
       description: toHTML(entry.description),
       cta: entry.cta,
-      features,
       overrides
     };
   }

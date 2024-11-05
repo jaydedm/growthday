@@ -120,7 +120,6 @@ export * from './no-membership-messages';
 export * from './notification';
 export * from './notification-templates';
 export * from './offering';
-export * from './offering-features';
 export * from './offering-overrides';
 export * from './offering-stack';
 export * from './offering-stack-upsell';

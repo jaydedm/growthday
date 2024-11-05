@@ -25,7 +25,8 @@ export class ProductHandler extends SyncHandler {
       frequency: entry.frequency,
       stripePriceId: entry.stripePriceId,
       stripeProductId: entry.stripeProductId,
-      title: entry.title
+      title: entry.title,
+      readableTitle: entry.readableTitle ?? ''
     };
   }
 }

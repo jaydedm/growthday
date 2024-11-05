@@ -3,7 +3,7 @@ import { a } from '@aws-amplify/backend';
 export const campaignSchema = {
   Campaign: a
     .model({
-      title: a.string(),
+      readableTitle: a.string().required(),
       isDefault: a.boolean().default(false),
       offeringStackId: a.id(),
       offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')

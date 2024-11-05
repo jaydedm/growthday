@@ -30,7 +30,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const isMembership = isMembershipCampaign(mainOffering);
 
   const { data: offeringStackUpsell } = useGetOfferingStackUpsell(
-    offeringStack?.id ?? ''
+    campaign?.offeringStackId ?? ''
   );
 
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;

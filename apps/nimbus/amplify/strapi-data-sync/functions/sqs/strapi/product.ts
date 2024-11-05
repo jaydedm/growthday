@@ -3,6 +3,7 @@
  */
 export interface IProduct {
   id: number;
+  readableTitle: string;
   title: string;
   frequency?: EnumProductFrequency;
   stripePriceId: string;

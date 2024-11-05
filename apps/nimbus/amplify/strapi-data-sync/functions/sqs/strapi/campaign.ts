@@ -5,10 +5,10 @@ import { IOfferingStack } from './offering-stack';
  */
 export interface ICampaign {
   id: number;
-  title?: string;
-  slugId?: string;
+  readableTitle: string;
+  slugId: string;
   isDefault?: boolean;
-  offering_stack?: IOfferingStack;
+  offeringStack?: IOfferingStack;
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;

@@ -5,7 +5,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
         # Level 1 - Main Upsell
         offering {
           id
-          title
+          heading
           image {
             url
             width
@@ -24,17 +24,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               }
             }
           }
-          features {
-            title
-            icon
-          }
         }
 
         # Level 1 - Yes Path
         upsellYes {
           offering {
             id
-            title
+            heading
             image {
               url
               width
@@ -53,17 +49,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
               }
             }
-            features {
-              title
-              icon
-            }
           }
 
           # Level 2 - Yes->Yes Path
           upsellYes {
             offering {
               id
-              title
+              heading
               image {
                 url
                 width
@@ -82,17 +74,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                 }
               }
-              features {
-                title
-                icon
-              }
             }
 
             # Level 3 - Yes->Yes->Yes Path
             upsellYes {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -110,10 +98,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -122,7 +106,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             upsellNo {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -140,10 +124,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -153,7 +133,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
           upsellNo {
             offering {
               id
-              title
+              heading
               image {
                 url
                 width
@@ -172,17 +152,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                 }
               }
-              features {
-                title
-                icon
-              }
             }
 
             # Level 3 - No->No->Yes Path
             upsellYes {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -200,10 +176,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -212,7 +184,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             upsellNo {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -230,10 +202,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -244,7 +212,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
         upsellNo {
           offering {
             id
-            title
+            heading
             image {
               url
               width
@@ -263,17 +231,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 }
               }
             }
-            features {
-              title
-              icon
-            }
           }
 
           # Level 2 - No->Yes Path
           upsellYes {
             offering {
               id
-              title
+              heading
               image {
                 url
                 width
@@ -292,17 +256,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                 }
               }
-              features {
-                title
-                icon
-              }
             }
 
             # Level 3 - No->Yes->Yes Path
             upsellYes {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -320,10 +280,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -332,7 +288,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             upsellNo {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -350,10 +306,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -363,7 +315,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
           upsellNo {
             offering {
               id
-              title
+              heading
               image {
                 url
                 width
@@ -382,17 +334,13 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   }
                 }
               }
-              features {
-                title
-                icon
-              }
             }
 
             # Level 3 - No->No->Yes Path
             upsellYes {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -410,10 +358,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }
@@ -422,7 +366,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             upsellNo {
               offering {
                 id
-                title
+                heading
                 image {
                   url
                   width
@@ -440,10 +384,6 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       stripeProductId
                     }
                   }
-                }
-                features {
-                  title
-                  icon
                 }
               }
             }

@@ -2,7 +2,6 @@ import { RenderHTML } from '@/libs/editor/html';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
-import { OfferingFeatures } from './offering-features';
 import { Offering } from '../../api/types';
 
 export type OfferingOrderBumpProps = {
@@ -26,7 +25,6 @@ export function OfferingOrderBump({ offering }: OfferingOrderBumpProps) {
       }}
     >
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <OfferingFeatures features={offering.features} />
       <Alert
         component="label"
         icon={<Checkbox sx={{ margin: -1 }} color="success" />}
