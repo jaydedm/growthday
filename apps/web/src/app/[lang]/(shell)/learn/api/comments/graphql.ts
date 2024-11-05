@@ -21,6 +21,7 @@ export const commentCreateSubscription = /* GraphQL */ `
       owner
       likesCount
       commentsCount
+      threadId
     }
   }
 ` as GeneratedSubscription<

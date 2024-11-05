@@ -58,7 +58,7 @@ export function EntityComments({
   // Listen to create, delete and update for comments
   useOnCreateCommentSubscription(
     threadId,
-    displayTopComments ? { filter: filterReplies } : {}
+    displayTopComments ? {} : { filter: filterReplies }
   );
   useOnUpdateCommentSubscription(threadId);
   useOnDeleteCommentSubscription(threadId);
