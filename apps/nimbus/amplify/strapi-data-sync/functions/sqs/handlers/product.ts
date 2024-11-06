@@ -1,11 +1,17 @@
+import { v5 as uuidV5 } from 'uuid';
 import { ProductModel } from '../appsync-models/product';
 import { IProduct } from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateProductInput } from '../types';
+import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 
 export class ProductHandler extends SyncHandler {
   constructor() {
     super(ProductModel);
+  }
+
+  static getId(entry: IProduct) {
+    return uuidV5('Product' + entry.id, UUID_NAMESPACE);
   }
 
   transform(entry: IProduct): CreateProductInput {
@@ -32,6 +38,7 @@ export class ProductHandler extends SyncHandler {
     }
 
     return {
+      id: ProductHandler.getId(entry),
       readableTitle: entry.readableTitle ?? '',
       title: entry.title,
       source: entry.source,
