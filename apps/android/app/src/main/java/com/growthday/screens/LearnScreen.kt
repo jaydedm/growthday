@@ -45,7 +45,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
@@ -159,7 +158,13 @@ fun LearnScreen(
                             EventsShelfHeader()
                             when (eventsFetchStatus) {
                                 FetchStatus.LOADING_DATA -> LoadingIndicator()
-                                FetchStatus.SUCCESS -> EventShelf(events = eventsList)
+                                FetchStatus.SUCCESS -> EventShelf(
+                                    events = eventsList,
+                                    onNavigateToDetails = {
+                                        authNavController.navigate("${Screen.EventDetails.route}/$it")
+                                    }
+                                )
+
                                 else -> NoContentView()
                             }
                         }
@@ -289,6 +294,7 @@ private fun EntityShelf(entities: List<Entity>) {
 @Composable
 fun EventShelf(
     events: List<Event>,
+    onNavigateToDetails: (String) -> Unit,
     viewModel: LearnScreenModel = hiltViewModel(),
 ) {
     val rsvpStates by viewModel.eventRSVPStates.collectAsState()
@@ -298,7 +304,8 @@ fun EventShelf(
             EventCard(
                 event = event,
                 rsvpState = rsvpState,
-                onRsvp = viewModel::rsvpEvent
+                onRsvp = viewModel::rsvpEvent,
+                onNavigateToDetails = onNavigateToDetails
             )
         }
     }

@@ -33,16 +33,16 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.growthday.R
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Formatters.formatMeetupTime
+import com.growthday.utils.Formatters.formatEventTime
 import com.growthday.utils.addToCalendar
 
 @Composable
-fun AttendingMeetupSheet(
-    meetupTitle: String,
-    meetupShareUrl: String?,
-    meetupStartTime: Temporal.DateTime?,
-    meetupDuration: Double?,
-    meetupAgenda: String,
+fun AttendingSheet(
+    title: String,
+    shareUrl: String?,
+    startTime: Temporal.DateTime?,
+    duration: Double?,
+    description: String,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -68,7 +68,7 @@ fun AttendingMeetupSheet(
         )
 
         Text(
-            text = meetupTitle,
+            text = title,
             style = typography(textVariant = TextVariant.Heading2),
         )
 
@@ -83,7 +83,7 @@ fun AttendingMeetupSheet(
                 contentDescription = "calendar icon"
             )
             Text(
-                text = formatMeetupTime(context, meetupStartTime, meetupDuration),
+                text = formatEventTime(context, startTime, duration),
                 style = typography(textVariant = TextVariant.Button)
             )
         }
@@ -94,10 +94,10 @@ fun AttendingMeetupSheet(
             onClick = {
                 addToCalendar(
                     context = context,
-                    title = meetupTitle,
-                    startTime = meetupStartTime,
-                    duration = meetupDuration,
-                    agenda = meetupAgenda
+                    title = title,
+                    startTime = startTime,
+                    duration = duration,
+                    agenda = description
                 )
                 onClose()
             },
@@ -115,9 +115,9 @@ fun AttendingMeetupSheet(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        meetupShareUrl?.let {
+        shareUrl?.let {
             OutlinedButton(
-                onClick = { shareMeetup(context, it, meetupTitle) },
+                onClick = { shareMeetup(context, it, title) },
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                 modifier = Modifier
                     .fillMaxWidth(0.8f)

@@ -20,12 +20,12 @@ sealed interface MeetupDetailsState {
         val hostName: String,
         val meetupLiveState: MeetupLiveState?,
         val isHost: Boolean,
-        val rsvpState: RSVPState,
+        val rsvpState: MeetupRSVPState,
     ) : MeetupDetailsState
 }
 
-data class RSVPState(
-    val meetupRSVPCount: Int = 0,
+data class MeetupRSVPState(
+    val count: Int = 0,
     val hasRSVP: Boolean? = null,
 )
 

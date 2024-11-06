@@ -47,7 +47,7 @@ import com.growthday.navigation.Screen
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.views.meetup.AttendingMeetupSheet
+import com.growthday.views.meetup.AttendingSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -198,12 +198,12 @@ private fun AttendingMeetupBottomSheet(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        AttendingMeetupSheet(
-            meetupTitle = meetupTitle,
-            meetupStartTime = meetupStartTime,
-            meetupDuration = meetupDuration,
-            meetupAgenda = meetupAgenda,
-            meetupShareUrl = meetupShareUrl,
+        AttendingSheet(
+            title = meetupTitle,
+            startTime = meetupStartTime,
+            duration = meetupDuration,
+            description = meetupAgenda,
+            shareUrl = meetupShareUrl,
             onClose = onClose
         )
     }

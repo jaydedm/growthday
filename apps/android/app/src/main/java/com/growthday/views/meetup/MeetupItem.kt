@@ -41,7 +41,7 @@ import com.growthday.models.MeetupDetails
 import com.growthday.styles.Error400
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Formatters.formatMeetupTime
+import com.growthday.utils.Formatters.formatEventTime
 import com.growthday.views.CoverComponent
 import com.growthday.views.ProfileImageComponent
 
@@ -134,7 +134,7 @@ private fun MeetupItemContent(
                 }
 
                 Text(
-                    text = formatMeetupTime(context, item.meetup.startTime, item.meetup.duration),
+                    text = formatEventTime(context, item.meetup.startTime, item.meetup.duration),
                     style = typography(textVariant = TextVariant.Caption),
                     color = item.meetup.getDateColor() ?: MaterialTheme.colorScheme.onBackground
                 )

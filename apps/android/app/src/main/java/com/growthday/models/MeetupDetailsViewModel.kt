@@ -21,7 +21,7 @@ import com.growthday.models.DailyCallViewModel.SubscriptionConnectionState
 import com.growthday.models.state.MeetupAction
 import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
-import com.growthday.models.state.RSVPState
+import com.growthday.models.state.MeetupRSVPState
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.deleteEventRsvp
@@ -51,7 +51,7 @@ class MeetupDetailsViewModel @Inject constructor(
     private val meetupDetailsState = MutableStateFlow<Meetup?>(null)
     private val currentUserState = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val hostResponse = MutableStateFlow<UserProfile?>(null)
-    private val rsvpState = MutableStateFlow(RSVPState())
+    private val meetupRsvpState = MutableStateFlow(MeetupRSVPState())
     val meetupActionState = MutableStateFlow<MeetupActionState>(MeetupActionState.Idle)
 
     var profile: UserProfile? = null
@@ -65,7 +65,7 @@ class MeetupDetailsViewModel @Inject constructor(
             meetupDetailsState,
             currentUserState,
             hostResponse,
-            rsvpState,
+            meetupRsvpState,
             liveState
         ) { meetupEvent, currentUserEvent, hostEvent, rsvpsEvent, liveStateEvent ->
             when (currentUserEvent) {
@@ -82,9 +82,9 @@ class MeetupDetailsViewModel @Inject constructor(
                         isHost = currentUserEvent.data?.owner == meetupEvent?.getOwner(),
                         hostName = hostEvent?.displayName.orEmpty(),
                         hostAvatar = hostEvent?.profileImage?.url.orEmpty(),
-                        rsvpState = RSVPState(
+                        rsvpState = MeetupRSVPState(
                             hasRSVP = rsvpsEvent.hasRSVP,
-                            meetupRSVPCount = rsvpsEvent.meetupRSVPCount
+                            count = rsvpsEvent.count
                         )
                     )
                 }
@@ -131,9 +131,9 @@ class MeetupDetailsViewModel @Inject constructor(
         meetup: Meetup,
         profile: UserProfile?,
     ) {
-        rsvpState.update {
-            RSVPState(
-                meetupRSVPCount = meetup.rsvpCount,
+        meetupRsvpState.update {
+            MeetupRSVPState(
+                count = meetup.rsvpCount,
                 hasRSVP = meetup.hasRsvp(profile?.publicProfileId)
             )
         }

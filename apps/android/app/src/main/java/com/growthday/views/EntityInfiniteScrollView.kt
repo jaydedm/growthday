@@ -71,17 +71,23 @@ fun EntityInfiniteScrollCard(entity: Entity) {
         modifier = Modifier
             .height(125.dp)
             .clickable {
-                if (entity.entityType == EntityType.CHALLENGE) {
-                    authNavController.navigate("${Screen.Challenge.route}/${entity.id}")
-                } else {
-                    scope.launch {
-                        entity.act(
-                            ActionContext(
-                                playerModel = playerModel,
-                                appContext = context,
+                when (entity.entityType) {
+                    EntityType.CHALLENGE -> {
+                        authNavController.navigate("${Screen.Challenge.route}/${entity.id}")
+                    }
+                    EntityType.EVENT -> {
+                        authNavController.navigate("${Screen.EventDetails.route}/${entity.id}")
+                    }
+                    else -> {
+                        scope.launch {
+                            entity.act(
+                                ActionContext(
+                                    playerModel = playerModel,
+                                    appContext = context,
+                                )
                             )
-                        )
-                        navController.popBackStack()
+                            navController.popBackStack()
+                        }
                     }
                 }
             }

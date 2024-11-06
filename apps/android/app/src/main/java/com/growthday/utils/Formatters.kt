@@ -74,7 +74,7 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatMeetupTime(context: Context, startTime: Temporal.DateTime?, durationMinutes: Double?): String {
+    fun formatEventTime(context: Context, startTime: Temporal.DateTime?, durationMinutes: Double?): String {
         if (startTime != null && durationMinutes != null) {
             val startDateTime = ZonedDateTime.parse(startTime.format())
             val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
@@ -82,17 +82,17 @@ object Formatters {
             val today = ZonedDateTime.now().toLocalDate()
             val eventDay = startDateTime.toLocalDate()
 
-            val timeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
+            val timeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault())
 
             return if (today.isEqual(eventDay)) {
                 val startText = startDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
                 val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
-                context.getString(R.string.today_pst, startText, endText)
+                context.getString(R.string.today_date, startText, endText)
             } else {
                 val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
                 val startText = startDateTime.format(dateFormatter).replace("AM", "am").replace("PM", "pm")
                 val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
-                "$startText - $endText PST"
+                "$startText - $endText"
             }
         } else {
             return ""

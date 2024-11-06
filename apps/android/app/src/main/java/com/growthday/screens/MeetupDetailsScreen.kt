@@ -39,7 +39,7 @@ import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.views.MediaNote
-import com.growthday.views.meetup.AttendingMeetupSheet
+import com.growthday.views.meetup.AttendingSheet
 import com.growthday.views.meetup.CommunityGuidelinesSheet
 import com.growthday.views.meetup.MeetupDetailsBottomBar
 import com.growthday.views.meetup.MeetupDetailsTopBar
@@ -286,12 +286,12 @@ private fun AttendingMeetupBottomSheet(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        AttendingMeetupSheet(
-            meetupTitle = meetupTitle,
-            meetupStartTime = meetupStartTime,
-            meetupDuration = meetupDuration,
-            meetupAgenda = meetupAgenda,
-            meetupShareUrl = meetupShareUrl,
+        AttendingSheet(
+            title = meetupTitle,
+            startTime = meetupStartTime,
+            duration = meetupDuration,
+            description = meetupAgenda,
+            shareUrl = meetupShareUrl,
             onClose = onClose
         )
     }

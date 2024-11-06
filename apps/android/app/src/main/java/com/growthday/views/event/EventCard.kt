@@ -53,6 +53,7 @@ fun EventCard(
     event: Event,
     rsvpState: EventRSVPState,
     onRsvp: (event: Event) -> Unit,
+    onNavigateToDetails: (id: String) -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -65,16 +66,19 @@ fun EventCard(
     }
 
     Surface(
-        modifier = Modifier.then(
-            if (isHorizontalList) {
-                Modifier.width(300.dp)
-            } else {
-                Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-            }
-        ),
-        modifier = Modifier.width(300.dp),
+        modifier = Modifier
+            .then(
+                if (isHorizontalList) {
+                    Modifier.width(300.dp)
+                } else {
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                }
+            )
+            .clickable {
+                onNavigateToDetails(event.id)
+            },
         shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.onPrimary,
         shadowElevation = 2.dp

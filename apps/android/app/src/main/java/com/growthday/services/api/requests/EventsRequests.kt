@@ -2,17 +2,17 @@ package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
+import com.amplifyframework.core.model.Model
 import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.google.gson.reflect.TypeToken
-import com.growthday.models.Challenge
 import com.growthday.models.Event
 import com.growthday.services.api.GrowthDayAPI
 
 suspend fun getEvent(id: String): Event? {
     val queryDocument = """
         query GetEvent {
-            getEntity(slugId: "$id") {
+            getEntity(id: "$id") {
                 entityType
                 description
                 order
@@ -76,7 +76,7 @@ fun eventSubscription(id: String): SimpleGraphQLRequest<UpdateEntityResponse> {
 
 data class UpdateEntityResponse(
     val eventEntityLiveStateResponse: EventEntityLiveStateResponse
-)
+) : Model
 
 data class EventEntityLiveStateResponse(
     val id: String,

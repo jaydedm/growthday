@@ -69,6 +69,7 @@ import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DailyCallScreen
 import com.growthday.screens.DailyCameraPreviewScreen
 import com.growthday.screens.DashboardScreen
+import com.growthday.screens.EventDetailsScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
@@ -120,7 +121,8 @@ fun AuthenticatedStack() {
         "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}",
-        Screen.ViewAllEvents.route
+        Screen.ViewAllEvents.route,
+        "${Screen.EventDetails.route}/{id}",
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -129,13 +131,15 @@ fun AuthenticatedStack() {
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
-        "${Screen.DailyCameraPreview.route}/{displayName}"
+        "${Screen.DailyCameraPreview.route}/{displayName}",
+        "${Screen.EventDetails.route}/{id}",
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
         Screen.Dashboard.route,
         "${Screen.PublicProfile.route}/{owner}",
-        "${Screen.MeetupDetails.route}/{id}"
+        "${Screen.MeetupDetails.route}/{id}",
+        "${Screen.EventDetails.route}/{id}",
     )
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
@@ -348,7 +352,7 @@ fun AuthenticatedStack() {
                         usePlatformDefaultWidth = false,
                         decorFitsSystemWindows = false
                     )
-                ) { backStackEntry ->
+                ) { _ ->
                     BrendonAIWebView()
                 }
                 composable(
@@ -374,6 +378,16 @@ fun AuthenticatedStack() {
                 ) { backStackEntry ->
                     val displayName = backStackEntry.arguments?.getString("displayName")
                     DailyCameraPreviewScreen(displayName)
+                }
+                composable(
+                    route = "${Screen.EventDetails.route}/{id}",
+                    arguments = listOf(navArgument("id") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("id")?.let { id ->
+                            EventDetailsScreen(id)
+                        }
+                    }
                 }
             }
             FeedbackModal()

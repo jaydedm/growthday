@@ -32,6 +32,7 @@ import com.growthday.models.Event
 import com.growthday.models.ViewAllEventsScreenModel
 import com.growthday.models.state.EventRSVPState
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -73,7 +74,10 @@ fun ViewAllEventsScreen(
                         EventsList(
                             events = it,
                             rsvpStates = rsvpStates,
-                            rsvp = viewModel::rsvpEvent
+                            rsvp = viewModel::rsvpEvent,
+                            onNavigateToDetails = {
+                                navController.navigate("${Screen.EventDetails.route}/$it")
+                            }
                         )
                     } ?: run {
                         EmptyScreen()
@@ -127,6 +131,7 @@ fun EventsList(
     events: List<Event>,
     rsvpStates: Map<String, EventRSVPState>,
     rsvp: (Event) -> Unit,
+    onNavigateToDetails: (String) -> Unit,
 ) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -138,7 +143,8 @@ fun EventsList(
                     isHorizontalList = false,
                     event = event,
                     rsvpState = rsvpState,
-                    onRsvp = { rsvp(event) }
+                    onRsvp = { rsvp(event) },
+                    onNavigateToDetails = onNavigateToDetails
                 )
             }
         }

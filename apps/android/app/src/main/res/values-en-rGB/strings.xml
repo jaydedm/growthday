@@ -378,7 +378,7 @@
   <string name="invite_more_friends">Invite more friends</string>
   <string name="host">Host</string>
   <string name="meetup_has_ended">Meetup has ended</string>
-  <string name="today_pst">Today • %1$s - %2$s PST</string>
+  <string name="today_date">Today • %1$s - %2$s PST</string>
   <string name="live">Live</string>
   <string name="chat_room_not_active">Chat Room not active</string>
   <string name="unpin">UnPin</string>
@@ -396,4 +396,25 @@
   <string name="view_all_events">View All Events</string>
   <string name="all_workshops">All Workshops</string>
   <string name="no_items_available">No items available</string>
+  <string name="event_has_ended">Event has ended</string>
+  <string name="watch">Watch</string>
+  <string name="join_live">Join live</string>
+  <plurals name="event_starts_in_weeks">
+    <item quantity="one">Event starts in %d week</item>
+    <item quantity="other">Event starts in %d weeks</item>
+  </plurals>
+  <plurals name="event_starts_in_days">
+    <item quantity="one">Event starts in %d day</item>
+    <item quantity="other">Event starts in %d days</item>
+  </plurals>
+  <plurals name="event_starts_in_hours">
+    <item quantity="one">Event starts in %d hour</item>
+    <item quantity="other">Event starts in %d hours</item>
+  </plurals>
+  <plurals name="event_starts_in_minutes">
+    <item quantity="one">Event starts in %d minute</item>
+    <item quantity="other">Event starts in %d minutes</item>
+  </plurals>
+  <string name="overview">Overview</string>
+  <string name="event_detail_label">Event Details</string>
 </resources>

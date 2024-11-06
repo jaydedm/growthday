@@ -276,4 +276,9 @@ sealed class Screen(
         "Daily Camera Preview",
         R.string.daily_camera_preview
     )
+
+    data object EventDetails : Screen(
+        "Event Details",
+        R.string.event_detail_label
+    )
 }

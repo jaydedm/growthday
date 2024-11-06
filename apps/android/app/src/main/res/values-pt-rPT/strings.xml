@@ -393,7 +393,7 @@
   <string name="invite_more_friends">Convidar mais amigos</string>
   <string name="host">Anfitrião</string>
   <string name="meetup_has_ended">O Meetup terminou</string>
-  <string name="today_pst">Hoje • %1$s - %2$s PST</string>
+  <string name="today_date">Hoje • %1$s - %2$s PST</string>
   <string name="live">Ao Vivo</string>
   <string name="chat_room_not_active">Sala de Chat não ativa</string>
   <string name="unpin">Desafixar</string>
@@ -411,4 +411,25 @@
   <string name="view_all_events">Ver Todos os Eventos</string>
   <string name="all_workshops">Todos os Workshops</string>
   <string name="no_items_available">Sem itens disponíveis</string>
+  <string name="event_has_ended">O evento terminou</string>
+  <string name="watch">Assistir</string>
+  <string name="join_live">Participar ao vivo</string>
+  <plurals name="event_starts_in_weeks">
+    <item quantity="one">O evento começa em %d semana</item>
+    <item quantity="other">O evento começa em %d semanas</item>
+  </plurals>
+  <plurals name="event_starts_in_days">
+    <item quantity="one">O evento começa em %d dia</item>
+    <item quantity="other">O evento começa em %d dias</item>
+  </plurals>
+  <plurals name="event_starts_in_hours">
+    <item quantity="one">O evento começa em %d hora</item>
+    <item quantity="other">O evento começa em %d horas</item>
+  </plurals>
+  <plurals name="event_starts_in_minutes">
+    <item quantity="one">O evento começa em %d minuto</item>
+    <item quantity="other">O evento começa em %d minutos</item>
+  </plurals>
+  <string name="overview">Visão Geral</string>
+  <string name="event_detail_label">Detalhes do Evento</string>
 </resources>
