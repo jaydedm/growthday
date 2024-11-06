@@ -185,6 +185,11 @@ export const userSchema = {
       profileImage: a.ref('CdnImage'),
       cover: a.ref('CdnImage'),
       publicProfileId: a.string().required(),
+      badges: a.customType({
+        growthday: a.boolean(),
+        ultra: a.boolean(),
+        chpc: a.boolean()
+      }),
       attributes: a
         .ref('UserAttributes')
         .authorization((allow) => [allow.owner()]),
