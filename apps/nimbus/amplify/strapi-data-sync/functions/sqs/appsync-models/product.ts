@@ -2,8 +2,9 @@ import { AppSyncModel } from '../types';
 
 export const ProductModel: AppSyncModel = {
   name: 'Product',
-  primaryKey: 'stripePriceId',
+  primaryKey: 'id',
   selectionSet: [
+    'id',
     'readableTitle',
     'title',
     'source',
