@@ -12,7 +12,8 @@ export const chatSchema = {
       roomId: a.id().required(),
       room: a.belongsTo('ChatRoom', 'roomId'),
       type: a.ref('MessageType').required(),
-      pinnedState: a.enum(['PINNED', 'UNPINNED' ]),
+      pinnedState: a.enum(['PINNED', 'UNPINNED']),
+      isEdited: a.boolean().default(false),
       owner: a
         .string()
         .authorization((allow) => [

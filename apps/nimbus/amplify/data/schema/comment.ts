@@ -25,6 +25,7 @@ export const commentSchema = {
       pinnedState: a.enum(['PINNED', 'UNPINNED']),
       // Add versioning for appsync level transaction
       version: a.integer().default(1),
+      isEdited: a.boolean().default(false),
       owner: a
         .string()
         .authorization((allow) => [
