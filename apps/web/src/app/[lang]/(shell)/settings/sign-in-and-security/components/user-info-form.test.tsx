@@ -53,7 +53,7 @@ const emptyUser: User = {
 };
 
 function createSessionFromUser(inputUser: User): Session {
-  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+  return { user: inputUser, idToken: '', expires: '' };
 }
 
 async function renderUI() {
@@ -74,7 +74,7 @@ describe('UserInfoForm', () => {
     beforeEach(() => {
       authStore.set.session(createSessionFromUser(user));
       (useSession as jest.Mock).mockReturnValue({
-        data: { accessToken: 'mock-user-access-token' },
+        data: { idToken: 'mock-user-id-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
           authStore.set.session(
             createSessionFromUser({ ...user, ...attributes })
@@ -104,7 +104,7 @@ describe('UserInfoForm', () => {
     beforeEach(() => {
       authStore.set.session(createSessionFromUser(emptyUser));
       (useSession as jest.Mock).mockReturnValue({
-        data: { accessToken: 'mock-user-access-token' },
+        data: { idToken: 'mock-user-id-token' },
         update: jest.fn((attributes: Partial<typeof user>) => {
           authStore.set.session(
             createSessionFromUser({ ...emptyUser, ...attributes })

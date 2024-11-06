@@ -38,7 +38,7 @@ describe('ProfileForm', () => {
       name: 'Test User',
       zoneinfo: 'Asia/Kolkata'
     };
-    authStore.set.session({ user, idToken: '', expires: '', accessToken: '' });
+    authStore.set.session({ user, idToken: '', expires: '' });
   });
 
   it('updates user display name after form submission', async () => {

@@ -15,11 +15,10 @@ import { ServerCache } from '@/utils/server-cache';
 
 export async function getServerGraphqlClient() {
   const session = await auth();
-  const accessToken = session?.accessToken;
+  const idToken = session?.idToken;
 
   return generateClient<Schema>({
-    authMode: accessToken ? 'userPool' : 'apiKey',
-    authToken: accessToken
+    authMode: idToken ? 'userPool' : 'apiKey'
   });
 }
 
@@ -59,7 +58,7 @@ export function configureAmplifyServer() {
           if (!session) return null;
           return {
             idToken: decodeJWT(session.idToken),
-            accessToken: decodeJWT(session.accessToken)
+            accessToken: decodeJWT(session.idToken)
           };
         }
       },

@@ -15,17 +15,16 @@ import dayjs from 'dayjs';
 import memoize from 'lodash-es/memoize';
 import { useSession } from 'next-auth/react';
 
-const makeGraphqlClient = memoize(function (accessToken?: string) {
+const makeGraphqlClient = memoize(function (idToken?: string) {
   return generateClient<Schema>({
-    authMode: accessToken ? 'userPool' : 'apiKey',
-    authToken: accessToken
+    authMode: idToken ? 'userPool' : 'apiKey'
   });
 });
 
 export function useGraphqlClient() {
   const { data: session } = useSession();
-  const accessToken = session?.accessToken;
-  return makeGraphqlClient(accessToken);
+  const idToken = session?.idToken;
+  return makeGraphqlClient(idToken);
 }
 
 export function configureAmplifyClient() {
@@ -43,7 +42,7 @@ export const libraryOptionsClient: LibraryOptions = {
         if (!session) return null;
         return {
           idToken: decodeJWT(session.idToken),
-          accessToken: decodeJWT(session.accessToken)
+          accessToken: decodeJWT(session.idToken)
         };
       }
     },

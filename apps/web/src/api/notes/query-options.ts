@@ -2,6 +2,7 @@ import {
   EntityType,
   ListNotesByOwnerQueryVariables,
   NoteParentType,
+  SearchNotesPinnedState,
   SearchNotesQueryVariables
 } from '@/__generated__/API';
 import { authStore } from '@/stores/auth-store';
@@ -22,7 +23,7 @@ export function searchNotesQueryVariables(
     ...(query ? { query } : {}),
     ...(filter?.entityType ? { entityType: [filter.entityType] } : {}),
     ...(filter?.parentType ? { parentType: [filter.parentType] } : {}),
-    pinned: pinned ? true : undefined
+    ...(pinned ? { pinnedState: SearchNotesPinnedState.PINNED } : {})
   };
 
   return queryVariables;

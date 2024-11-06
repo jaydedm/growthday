@@ -30,7 +30,7 @@ const user: User = {
 };
 
 function createSessionFromUser(inputUser: User): Session {
-  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+  return { user: inputUser, idToken: '', expires: '' };
 }
 
 async function renderUI() {
@@ -45,7 +45,7 @@ describe('DifferentTimezoneDetectDialog', () => {
       .mockReturnValue('Pacific/Honolulu'); // Use Pacific/Honolulu timezone
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
-      data: { accessToken: 'mock-user-access-token' },
+      data: { idToken: 'mock-user-id-token' },
       update: jest.fn((attributes: Partial<User>) => {
         authStore.set.session(
           createSessionFromUser({ ...user, ...attributes })

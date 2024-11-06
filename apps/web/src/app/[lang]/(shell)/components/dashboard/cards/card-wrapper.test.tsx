@@ -125,7 +125,7 @@ type RenderUIProps = {
 };
 
 function createSessionFromUser(inputUser: User): Session {
-  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+  return { user: inputUser, idToken: '', expires: '' };
 }
 
 async function renderUI({ children }: RenderUIProps = {}) {

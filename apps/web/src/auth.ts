@@ -2,18 +2,17 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { authenticateUser } from '@/libs/cognito/authenticate-user';
 import { refreshToken } from '@/libs/cognito/refresh-token';
 import {
-  jwtFields,
-  sessionToToken,
-  tokenFields
+  getUserFromIdToken,
+  sessionToToken
 } from '@/libs/cognito/session-to-token';
 import { User } from '@/types';
 import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
+import { decodeJWT } from '@aws-amplify/core';
 import upperFirst from 'lodash-es/upperFirst';
 import assign from 'lodash-es/assign';
-import omit from 'lodash-es/omit';
 import NextAuth, { AuthError, Session } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 
@@ -67,16 +66,10 @@ export const { handlers, auth } = NextAuth({
           }
         },
         profile(profile, tokens) {
-          const user = omit(profile, ...jwtFields) as User;
-          user.id = user.sub;
-
           return {
-            ...user,
-            accessToken: tokens.access_token,
             refreshToken: tokens.refresh_token,
-            idToken: tokens.id_token,
-            expiresAt: tokens.expires_at
-          };
+            idToken: tokens.id_token
+          } as unknown as User;
         }
       };
     }),
@@ -104,16 +97,38 @@ export const { handlers, auth } = NextAuth({
     signIn: '/sign-in',
     signOut: '/sign-out'
   },
+  jwt: {
+    encode: (params) => {
+      const idToken = params.token?.idToken ?? '';
+      const refreshToken = params.token?.refreshToken ?? '';
+      const error = params.token?.error ?? '';
+
+      return `${idToken}|${refreshToken}|${error}`;
+    },
+    decode: (params) => {
+      const [idToken, refreshToken, error] = params.token?.split('|') ?? [];
+
+      return idToken && refreshToken
+        ? ({
+            idToken,
+            refreshToken,
+            error
+          } as JWT)
+        : null;
+    }
+  },
   callbacks: {
     async session(args) {
       const { session, token } = args;
       if (token) {
         return produce(session as Session, (draft) => {
           draft.error = token.error;
-          draft.accessToken = token.accessToken;
           draft.idToken = token.idToken;
-          draft.expires = new Date(token.expiresAt * 1000).toISOString();
-          draft.user = omit(token, ...jwtFields, ...tokenFields) as User;
+          draft.user = getUserFromIdToken(draft.idToken);
+          const decodedToken = decodeJWT(draft.idToken);
+          draft.expires = dayjs(
+            (decodedToken.payload.exp ?? 0) * 1000
+          ).toISOString();
         });
       }
       return session;
@@ -149,15 +164,16 @@ export const { handlers, auth } = NextAuth({
         return null;
       }
 
+      const decodedToken = decodeJWT(token.idToken);
       // We'll refresh the token 5 minutes before the expiry
-      const tokenExpiry = dayjs(token.expiresAt * 1000);
+      const tokenExpiry = dayjs((decodedToken.payload.exp ?? 0) * 1000);
       const minutesUntilExpiry = tokenExpiry.diff(dayjs(), 'minutes');
 
       if (minutesUntilExpiry >= 5) {
-        // Subsequent logins, if the `accessToken` is still valid, return the JWT
+        // Subsequent logins, if the `idToken` is still valid, return the JWT
         return token;
       } else {
-        // Subsequent logins, if the `access_token` has expired, try to refresh it
+        // Subsequent logins, if the `idToken` has expired, try to refresh it
         if (!token.refreshToken) {
           console.log(
             '[JWT] Missing refresh token. Cannot refresh access token.'

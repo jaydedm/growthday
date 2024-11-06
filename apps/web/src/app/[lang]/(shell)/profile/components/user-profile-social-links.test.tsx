@@ -24,7 +24,7 @@ describe('UserProfileSocialLinks', () => {
       name: 'Test User',
       zoneinfo: 'Asia/Kolkata'
     };
-    authStore.set.session({ user, idToken: '', expires: '', accessToken: '' });
+    authStore.set.session({ user, idToken: '', expires: '' });
   });
 
   afterEach(() => {

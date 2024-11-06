@@ -33,7 +33,7 @@ async function renderUI() {
 beforeEach(() => {
   (useSession as jest.Mock).mockReturnValue({
     data: {
-      accessToken: 'mock-user-access-token',
+      idToken: 'mock-user-id-token',
       user
     },
     update: jest.fn()
