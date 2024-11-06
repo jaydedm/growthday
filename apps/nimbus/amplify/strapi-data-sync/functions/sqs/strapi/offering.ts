@@ -9,7 +9,7 @@ export interface IOffering {
   id: number;
   readableTitle: string;
   type?: EnumOfferingType;
-  image: IFile;
+  image?: IFile;
   heading?: string;
   description?: string;
   cta?: string;
@@ -25,5 +25,7 @@ export enum EnumOfferingType {
   COURSE = 'COURSE',
   EVENT = 'EVENT',
   FEATURED_VIDEO = 'FEATURED_VIDEO',
-  CHALLENGE = 'CHALLENGE'
+  CHALLENGE = 'CHALLENGE',
+  TEAM = 'TEAM',
+  GIFT = 'GIFT'
 }

@@ -6,8 +6,14 @@ export const ProductModel: AppSyncModel = {
   selectionSet: [
     'readableTitle',
     'title',
+    'source',
     'frequency',
     'stripePriceId',
-    'stripeProductId'
+    'stripeProductId',
+    'productSku',
+    'subscriptionGroup',
+    'subscriptionGroupOrder',
+    'entitlement.identifier',
+    'entitlement.revenueCatEntitlementId'
   ]
 };

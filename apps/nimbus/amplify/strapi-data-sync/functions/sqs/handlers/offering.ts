@@ -70,6 +70,7 @@ export class OfferingHandler extends SyncHandler {
       id: OfferingHandler.getId(entry),
       readableTitle: entry.readableTitle ?? '',
       heading: entry.heading,
+      type: entry.type || null,
       image: entry.image
         ? {
             height: entry.image.height,

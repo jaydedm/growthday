@@ -10,12 +10,25 @@ export const offeringSchema = {
     .model({
       readableTitle: a.string().required(),
       title: a.string(),
+      source: a.enum(['STRIPE_MAIN', 'STRIPE_OLD', 'BODI', 'KAJABI']),
       frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
-      stripePriceId: a.id().required(),
-      stripeProductId: a.string().required(),
+      stripePriceId: a.string(),
+      stripeProductId: a.string(),
+      productSku: a.string(),
+      subscriptionGroup: a.enum(['MEMBERSHIP_PLANS']),
+      subscriptionGroupOrder: a.integer(),
+      entitlement: a.customType({
+        identifier: a.string().required(),
+        revenueCatEntitlementId: a.string()
+      }),
       offerings: a.hasMany('OfferingProduct', 'productId')
     })
-    .identifier(['stripePriceId'])
+    .secondaryIndexes((index) => [
+      index('stripePriceId'),
+      index('source'),
+      index('productSku'),
+      index('subscriptionGroup')
+    ])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -30,6 +43,15 @@ export const offeringSchema = {
       image: a.ref('CdnImage'),
       description: a.string(),
       cta: a.string().default('Continue'),
+      type: a.enum([
+        'DAILYFIRE',
+        'COURSE',
+        'EVENT',
+        'FEATURED_VIDEO',
+        'CHALLENGE',
+        'TEAM',
+        'GIFT'
+      ]),
       products: a.hasMany('OfferingProduct', 'offeringId'),
       overrides: a.ref('OfferingOverrides'),
       offeringStackOfferings: a.hasMany('OfferingStack', 'offeringId'),

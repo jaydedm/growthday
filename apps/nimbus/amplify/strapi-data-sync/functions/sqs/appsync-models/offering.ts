@@ -13,6 +13,7 @@ export const OfferingModel: AppSyncModel = {
     'image.cdnId',
     'description',
     'cta',
+    'type',
     'overrides.skipCreditCard',
     'overrides.trialDuration',
     'overrides.trialFrequency'
