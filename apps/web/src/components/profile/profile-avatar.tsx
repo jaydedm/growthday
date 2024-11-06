@@ -1,3 +1,5 @@
+import { Nullable } from '@/types';
+import { i18n } from '@lingui/core';
 import { Box } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
 import Image from 'next/image';
@@ -6,10 +8,11 @@ import React from 'react';
 interface ProfileAvatarProps {
   profileImage?: {
     url?: string;
-    height?: number;
-    width?: number;
-  };
-  displayName?: string;
+    height?: Nullable<number>;
+    width?: Nullable<number>;
+  } | null;
+  displayName?: Nullable<string>;
+  size?: number;
 }
 
 export const getRandomColor = (title: string) => {
@@ -31,11 +34,12 @@ export const getInitials = (name: string) => {
 
 const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   profileImage,
-  displayName = ''
+  displayName = '',
+  size = 40
 }) => {
   const hasProfileImage = !!profileImage?.url;
-  const initials = getInitials(displayName);
-  const backgroundColor = getRandomColor(displayName);
+  const initials = getInitials(displayName ?? '');
+  const backgroundColor = getRandomColor(displayName ?? '');
 
   return (
     <Box display="flex" alignItems="center">
@@ -43,20 +47,28 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
         sx={{
           position: 'relative',
           overflow: 'hidden',
-          mr: 1,
+          mr: 0.5,
           ml: 0.5,
           bgcolor: hasProfileImage ? 'transparent' : backgroundColor,
           color: hasProfileImage ? 'inherit' : '#ffffff',
-          width: 40,
-          height: 40
+          width: { size },
+          height: { size },
+          display: { xs: 'none', md: 'flex' }
         }}
+        alt={
+          displayName ??
+          i18n.t({
+            id: 'app-header.profile-picture',
+            message: 'Profile picture'
+          })
+        }
       >
         {hasProfileImage ? (
           <Image
             src={profileImage.url ?? ''}
-            alt={displayName}
-            height={40}
-            width={40}
+            alt={displayName ?? ''}
+            height={size}
+            width={size}
             objectFit="cover"
           />
         ) : (

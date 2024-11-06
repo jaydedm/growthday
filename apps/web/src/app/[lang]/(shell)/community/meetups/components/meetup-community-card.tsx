@@ -1,27 +1,27 @@
 'use client';
+import { MeetupLiveState } from '@/__generated__/API';
+import { AspectRatio } from '@/components/aspect-ratio';
+import ProfileAvatar from '@/components/profile/profile-avatar';
+import { staticImages } from '@/utils/static-images';
 import { Plural, Trans } from '@lingui/macro';
 import {
-  Grid,
   Box,
-  Typography,
   Chip,
+  Divider,
+  Grid,
   Link,
   Skeleton,
-  Divider
+  Typography
 } from '@mui/material';
 import dayjs from 'dayjs';
-import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
-import { UserAvatar } from '../../../profile/components/user-avatar';
-import Image from 'next/image';
-import { AspectRatio } from '@/components/aspect-ratio';
-import { MeetupLiveState } from '@/__generated__/API';
-import urlJoin from 'proper-url-join';
-import { MeetupCtaWithEntity } from '../../../meetups/[slug]/components/details-page/meetup-cta';
 import { useRouter } from 'next-nprogress-bar';
+import Image from 'next/image';
+import urlJoin from 'proper-url-join';
 import { Suspense } from 'react';
+import { MeetupCtaWithEntity } from '../../../meetups/[slug]/components/details-page/meetup-cta';
 import { RsvpStatusWithMeetup } from '../../../meetups/[slug]/components/details-page/rsvp-status';
+import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
 import { TimezoneLabel } from '../../../meetups/components/timezone-label';
-import { staticImages } from '@/utils/static-images';
 
 type MeetupCommunityCardDateProps = Pick<MeetupCommunityCardProps, 'meetup'>;
 
@@ -108,10 +108,10 @@ export function MeetupCommunityCard({
             >
               <Grid item xs={12} sm="auto">
                 <Box display="flex" alignItems="center" gap={1}>
-                  <UserAvatar
+                  <ProfileAvatar
                     profileImage={meetup.author?.profileImage}
                     displayName={meetup.author?.displayName}
-                    sx={{ width: 24, height: 24 }}
+                    size={24}
                   />
                   <Link
                     onClick={(e) => e.stopPropagation()}

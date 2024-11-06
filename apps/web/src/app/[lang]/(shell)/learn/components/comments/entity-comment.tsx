@@ -2,6 +2,8 @@
 
 import { CdnImage, CommentType } from '@/__generated__/API';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
+import ProfileAvatar from '@/components/profile/profile-avatar';
 import { ReadMore } from '@/components/read-more';
 import { TimeAgo } from '@/components/time-ago';
 import { RenderHTML } from '@/libs/editor/html';
@@ -13,6 +15,8 @@ import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { styled, Theme } from '@mui/material/styles';
+import dayjs from 'dayjs';
+import { compact } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
 import { useCreateCommentLike } from '../../api/comment-likes/create';
 import { useDeleteCommentLike } from '../../api/comment-likes/delete';
@@ -20,12 +24,8 @@ import { useGetUserCommentLike } from '../../api/comment-likes/read';
 import { useDeleteCommentMutation } from '../../api/comments/delete';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentAddReply } from './entity-comment-add-reply';
-import { EntityCommentAuthorAvatar } from './entity-comment-author-avatar';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
-import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
-import { compact } from 'lodash-es';
-import dayjs from 'dayjs';
 
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
@@ -128,7 +128,12 @@ export function EntityComment({
       }}
     >
       <StyledAvatarContainer isSecondary={editMode}>
-        <EntityCommentAuthorAvatar comment={comment} />
+        <ProfileAvatar
+          displayName={comment.author?.displayName}
+          profileImage={comment.author?.profileImage}
+          size={36}
+          // comment={comment}
+        />
       </StyledAvatarContainer>
       <Box sx={{ width: '100%' }}>
         {!editMode ? (

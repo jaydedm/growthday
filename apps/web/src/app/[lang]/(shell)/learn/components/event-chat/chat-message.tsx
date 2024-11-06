@@ -1,13 +1,15 @@
 'use client';
-import { authStore } from '@/stores/auth-store';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { VirtuosoProps } from './types';
+import ProfileAvatar from '@/components/profile/profile-avatar';
 
-export const ChatMessage: VirtuosoProps['ItemContent'] = ({ data: message, context }) => {
+export const ChatMessage: VirtuosoProps['ItemContent'] = ({
+  data: message,
+  context
+}) => {
   const profileImageUrl = message?.author?.profileImage?.url;
 
   return (
@@ -21,7 +23,11 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({ data: message, conte
     >
       <Stack spacing={'10px'}>
         <Box>
-          <Avatar sx={{ width: 28, height: 28 }} src={profileImageUrl} />
+          <ProfileAvatar
+            size={28}
+            profileImage={message?.author?.profileImage}
+            displayName={message?.author?.displayName}
+          />
         </Box>
         <Box
           display="flex"
@@ -56,9 +62,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({ data: message, conte
               {dayjs.utc(message?.createdAt).tz().format('LT')}
             </Typography>
           </Box>
-          <Box
-          sx={{pt: .5}}
-          >
+          <Box sx={{ pt: 0.5 }}>
             <Typography
               sx={{
                 fontSize: '14px',
@@ -72,4 +76,4 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({ data: message, conte
       </Stack>
     </Box>
   );
-}
+};

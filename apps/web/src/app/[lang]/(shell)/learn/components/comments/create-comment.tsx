@@ -2,8 +2,8 @@
 
 import { CommentParentType } from '@/__generated__/API';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import ProfileAvatar from '@/components/profile/profile-avatar';
 import { useLingui } from '@lingui/react';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import { HTMLAttributes } from 'react';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
@@ -33,21 +33,10 @@ export function CreateComment({
   return (
     <Box sx={{ display: 'flex', width: '100%', padding: '0 4px' }}>
       {showAvatar && (
-        <Avatar
-          alt={
-            profile?.displayName ??
-            i18n.t({
-              id: 'app-header.profile-picture',
-              message: 'Profile picture'
-            })
-          }
-          src={src}
-          sx={{
-            width: 36,
-            height: 36,
-            mr: '0.5rem',
-            display: { xs: 'none', md: 'flex' }
-          }}
+        <ProfileAvatar
+          displayName={profile?.displayName}
+          profileImage={profile?.profileImage}
+          size={36}
         />
       )}
       <EntityCommentsEditor
