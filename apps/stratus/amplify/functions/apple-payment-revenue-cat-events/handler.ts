@@ -22,13 +22,13 @@ const GET_USER_PROFILE_URL =
 
 /** SSM Parameter Store paths for configuration values */
 const SSM_PARAMS = {
-  APPLE_ISSUER_ID: '/stratus/apple.issuer.id',
-  APPLE_KEY_ID: '/stratus/apple.key.id',
-  APPLE_BUNDLE_ID: '/stratus/apple.bundle.id',
-  APPLE_KEY: '/stratus/apple.key',
-  REVENUECAT_APPLE_API_KEY: '/stratus/revenuecat.apple.api.key',
-  REVENUECAT_GENERAL_API_KEY: '/stratus/revenuecat.stripe.key',
-  USER_PROFILE_API_KEY: '/stratus/user.profile.api.key'
+  APPLE_ISSUER_ID: '/amplify/stratus/apple.issuer.id',
+  APPLE_KEY_ID: '/amplify/stratus/apple.key.id',
+  APPLE_BUNDLE_ID: '/amplify/stratus/apple.bundle.id',
+  APPLE_KEY: '/amplify/stratus/apple.key',
+  REVENUECAT_APPLE_API_KEY: '/shared/revenuecat/apple.api.key',
+  REVENUECAT_GENERAL_API_KEY: '/shared/revenuecat/stripe.key',
+  USER_PROFILE_API_KEY: '/amplify/stratus/user.profile.api.key'
 } as const;
 
 /** Start date for transaction history (January 1, 2021) */

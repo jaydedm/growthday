@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc",
-    "test": "jest"
+    "test": "jest",
+    "sandbox": "npx tsx tools/sandbox.ts"
   },
   "keywords": [],
   "author": "",
@@ -32,6 +33,10 @@
     "@aws-lambda-powertools/logger": "^2.10.0",
     "@aws-lambda-powertools/parameters": "^2.10.0",
     "aws-amplify": "^6.6.7",
-    "axios": "^1.7.7"
+    "@aws-amplify/backend": "^1.6.0",
+    "aws-cdk-lib": "^2.165.0",
+    "axios": "^1.7.7",
+    "@apple/app-store-server-library": "^1.4.0",
+    "dotenv": "^16.4.5"
   }
 }
