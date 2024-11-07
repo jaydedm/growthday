@@ -3,13 +3,15 @@ import SwiftUI
 
 struct GridLayoutView: View {
     @Environment(DailyParticipantViewModel.self) private var model
+    @Binding var isParticipantListPresented: Bool
+
     private let animation: Animation = .default
     var body: some View {
         Group {
             if model.screenSharingParticipant != nil {
-                ScreenSharingGridView()
+                ScreenSharingGridView(isParticipantListPresented: $isParticipantListPresented)
             } else {
-                NonScreenSharingGridView()
+                NonScreenSharingGridView(isParticipantListPresented: $isParticipantListPresented)
             }
         }
         .animation(animation)

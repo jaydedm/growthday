@@ -7,12 +7,13 @@ struct DailyInCallView: View {
     @Environment(\.dismiss) private var dismiss
     
     @State var isLeaveActionSheetPresented = false
+    @State var isParticipantListPresented = false
     
     var body: some View {
         VStack(spacing: 8) {
-            DailyInCallHeader()
+            DailyInCallHeader(isParticipantListPresented: $isParticipantListPresented)
             Spacer()
-            GridLayoutView()
+            GridLayoutView(isParticipantListPresented: $isParticipantListPresented)
             Spacer()
             DailyInCallBottomBar()
         }
@@ -26,13 +27,7 @@ struct DailyInCallView: View {
         } message: {
             Text("You'll end the meetup for everyone.")
         }
-        .sheet(isPresented:
-                Binding(
-                    get: { model.isParticipantListPresented},
-                    set: { val in
-                        model.isParticipantListPresented = val
-                    }
-                )) {
+        .sheet(isPresented: $isParticipantListPresented) {
                     CallParticipantListView()
                         .presentationDragIndicator(.visible)
                 }

@@ -3,7 +3,7 @@ import SwiftUI
 
 struct CallOtherParticipantsChip: View {
     var count:Int
-    @Environment(DailyCallViewModel.self) private var model
+    @Binding var isParticipantListPresented: Bool
 
     var body: some View {
         VStack {
@@ -21,7 +21,7 @@ struct CallOtherParticipantsChip: View {
             }
             .padding([.bottom, .trailing], 16)
             .onTapGesture {
-                model.isParticipantListPresented = true
+                isParticipantListPresented = true
             }
         }
     }

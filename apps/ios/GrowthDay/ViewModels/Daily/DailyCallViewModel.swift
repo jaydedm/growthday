@@ -19,7 +19,6 @@ final class DailyCallViewModel {
     private(set) var shareUrl: String?
 
     private(set) var isJoining: Bool = false
-    var isParticipantListPresented = false
 
     init(manager: DailyCallManageable, entity: Entity? = nil,  meetup: Meetup? = nil, roomURL: URL? = nil, token: String = "", duration: Int = 0, isHost: Bool = false, shareUrl: String? = nil) {
         self.manager = manager

@@ -3,7 +3,8 @@ import SwiftUI
 struct ScreenSharingGridView: View {
     @Environment(DailyParticipantViewModel.self) private var model
     @Namespace private var namespace: Namespace.ID
-    
+    @Binding var isParticipantListPresented: Bool
+
     @State private var isFullScreen = false
     private let animation: Animation = .default
     
@@ -19,7 +20,7 @@ struct ScreenSharingGridView: View {
                     gridContent(grid)
                     
                     if model.participantsCount > DailyVisibleParticipantlimit.screenSharing {
-                        CallOtherParticipantsChip(count:  model.participantsCount - DailyVisibleParticipantlimit.screenSharing)
+                        CallOtherParticipantsChip(count:  model.participantsCount - DailyVisibleParticipantlimit.screenSharing, isParticipantListPresented: $isParticipantListPresented)
                     }
                     
                     if grid.shouldOverlayLocalParticipant {

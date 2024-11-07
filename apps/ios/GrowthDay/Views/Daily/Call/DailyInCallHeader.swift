@@ -2,7 +2,7 @@ import SwiftUI
 
 struct DailyInCallHeader: View {
     @Environment(DailyCallViewModel.self) private var model
-    
+    @Binding var isParticipantListPresented: Bool
     var body: some View {
         HStack {
             HStack {
@@ -17,7 +17,7 @@ struct DailyInCallHeader: View {
                     
                 }
                 .onTapGesture {
-                    model.isParticipantListPresented = true
+                    isParticipantListPresented = true
                 }
                 .padding(.horizontal, 8)
                 .frame( height: 40)
