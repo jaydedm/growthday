@@ -8,8 +8,6 @@ import { UserProfilePageContent } from './page-content';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Suspense } from 'react';
 import { UserProfileLoadingSkeleton } from './skeleton';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { auth } from '@/auth';
 
 export default async function UserProfilePage({
   params: { id }
@@ -18,12 +16,9 @@ export default async function UserProfilePage({
 }) {
   const publicProfileId = id?.at(0);
 
-  const graphqlClient = await getServerGraphqlClient();
-  const session = await auth();
-
   await Promise.allSettled([
-    streamUserProfileById(publicProfileId, graphqlClient),
-    streamCurrentUserProfile(graphqlClient, session)
+    streamUserProfileById(publicProfileId),
+    streamCurrentUserProfile()
   ]);
 
   return (

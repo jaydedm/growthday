@@ -1,6 +1,6 @@
 import 'server-only';
 import outputs from '@/__generated__/amplify_outputs.json';
-import { auth } from '@/auth';
+import { getSessionServer } from '@/actions/get-session-server';
 import { getCredentialsAndIdentityId } from '@/libs/amplify/get-credentials-and-identity-id';
 import type { Schema } from '@/schema';
 import {
@@ -14,7 +14,7 @@ import { cache } from 'react';
 import { ServerCache } from '@/utils/server-cache';
 
 export async function getServerGraphqlClient() {
-  const session = await auth();
+  const session = await getSessionServer();
   const accessToken = session?.accessToken;
 
   return generateClient<Schema>({
@@ -55,7 +55,7 @@ export function configureAmplifyServer() {
     Auth: {
       tokenProvider: {
         async getTokens() {
-          const session = await auth();
+          const session = await getSessionServer();
           if (!session) return null;
           return {
             idToken: decodeJWT(session.idToken),

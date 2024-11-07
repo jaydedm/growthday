@@ -100,7 +100,6 @@ export function JournalInlineEditor({
           <Skeleton
             variant="rounded"
             height={calculateEditorHeight(3)}
-            animation="wave"
             sx={{ opacity: 0.5 }}
           />
         </Stack>

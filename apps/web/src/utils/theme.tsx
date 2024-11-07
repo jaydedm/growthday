@@ -221,6 +221,11 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
+    MuiSkeleton: {
+      defaultProps: {
+        animation: 'wave'
+      }
+    },
     MuiOutlinedInput: {
       styleOverrides: {
         notchedOutline: {

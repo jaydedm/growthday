@@ -13,11 +13,7 @@ const InitializeEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <Skeleton
-        variant="rounded"
-        animation="wave"
-        sx={[absoluteFill, { opacity: 0.5 }]}
-      />
+      <Skeleton variant="rounded" sx={[absoluteFill, { opacity: 0.5 }]} />
     )
   }
 );

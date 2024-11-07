@@ -1,5 +1,8 @@
 import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { streamEventRsvp } from '@/api/events/rsvp/read-server';
+import { MeetupSidebar } from '@/app/[lang]/(shell)/meetups/[slug]/components/meetup-sidebar';
+import { DrawerLayout } from '@/components/layouts/drawer-layout';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { auth } from '@/auth';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { PageProps } from '@/types';
@@ -11,7 +14,6 @@ import { getMeetup } from '../api/get/get-server';
 import { DetailsPage } from './components/details-page/details-page';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Trans } from '@lingui/macro';
-import { getServerQueryClient } from '@/libs/react-query/server';
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 
 export async function generateMetadata(
@@ -31,15 +33,12 @@ export type MeetupDetailsPageProps = PageProps<{ slug: string }>;
 export default async function MeetupDetails({
   params: { slug }
 }: MeetupDetailsPageProps) {
-  const graphqlClient = await getServerGraphqlClient();
-  const session = await auth();
-
   // Set dayjs for server rendering of data & time
-  const user = await getCurrentUserServer(session);
+  const user = await getCurrentUserServer();
   dayjs.tz.setDefault(user?.zoneinfo);
 
   // Get meetup
-  const meetup = await getMeetup(slug, graphqlClient);
+  const meetup = await getMeetup(slug);
 
   if (!meetup) {
     notFound();
@@ -47,9 +46,9 @@ export default async function MeetupDetails({
 
   await Promise.allSettled([
     // Get the current user profile - used to check for host
-    streamCurrentUserProfile(graphqlClient, session),
+    streamCurrentUserProfile(),
     // Start fetching rsvp status
-    streamEventRsvp(slug, graphqlClient)
+    streamEventRsvp(slug)
   ]);
 
   // Hydration on layout

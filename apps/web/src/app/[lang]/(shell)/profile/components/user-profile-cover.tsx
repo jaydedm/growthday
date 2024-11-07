@@ -218,18 +218,21 @@ function UserProfileEditCoverDialog({
             onImageSelected={handleImageSelected}
             aspectRatio={4}
           >
-            {(getRootProps) => (
-              <MenuItem {...getRootProps()} sx={{ py: 1.5 }}>
-                <ListItemIcon>
-                  <UploadIcon fontSize="small" />
-                </ListItemIcon>
-                <ListItemText>
-                  <Trans id={'user-profile.cover-picture.edit.upload'}>
-                    Upload image
-                  </Trans>
-                </ListItemText>
-              </MenuItem>
-            )}
+            {(getRootProps) => {
+              const { isDragActive, ...buttonProps } = getRootProps();
+              return (
+                <MenuItem {...buttonProps} sx={{ py: 1.5 }}>
+                  <ListItemIcon>
+                    <UploadIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText>
+                    <Trans id={'user-profile.cover-picture.edit.upload'}>
+                      Upload image
+                    </Trans>
+                  </ListItemText>
+                </MenuItem>
+              );
+            }}
           </UploadResizeImage>
           <MenuItem sx={{ py: 1.5 }} onClick={onRemoveImage}>
             <ListItemIcon>
@@ -407,20 +410,26 @@ const UserProfileEditCover = forwardRef<
           aspectRatio={USER_PROFILE_COVER_ASPECT_RATIO}
           onImageSelected={handleImageSelected}
         >
-          {(getRootProps) => (
-            <>
-              <Button
-                {...(getRootProps() as any)}
-                ref={uploadButton}
-                sx={{ display: 'none' }}
-              >
-                <Trans id={'user-profile.cover-image.hidden-upload'}>
-                  Upload Image
-                </Trans>
-              </Button>
-              <UserProfileCoverImage coverHref={coverHref} profile={profile} />
-            </>
-          )}
+          {(getRootProps) => {
+            const { isDragActive, ...buttonProps } = getRootProps();
+            return (
+              <>
+                <Button
+                  {...(buttonProps as any)}
+                  ref={uploadButton}
+                  sx={{ display: 'none' }}
+                >
+                  <Trans id={'user-profile.cover-image.hidden-upload'}>
+                    Upload Image
+                  </Trans>
+                </Button>
+                <UserProfileCoverImage
+                  coverHref={coverHref}
+                  profile={profile}
+                />
+              </>
+            );
+          }}
         </UploadResizeImage>
       );
     }

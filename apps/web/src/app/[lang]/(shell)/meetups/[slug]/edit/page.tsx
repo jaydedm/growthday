@@ -1,6 +1,4 @@
-import { auth } from '@/auth';
 import { PageLayout } from '@/components/layouts/page-layout';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { updateDayjsServer } from '@/libs/dayjs/update-dayjs-server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
@@ -30,14 +28,11 @@ export type EditMeetupPageProps = PageProps<{ slug: string }>;
 export default async function EditMeetupPage({
   params: { slug, lang }
 }: EditMeetupPageProps) {
-  const session = await auth();
-  await updateDayjsServer(lang, session);
-
-  const graphqlClient = await getServerGraphqlClient();
+  await updateDayjsServer(lang);
 
   const [meetupResponse, userProfileResponse] = await Promise.allSettled([
-    getMeetup(slug, graphqlClient),
-    getCurrentUserProfile(graphqlClient, session)
+    getMeetup(slug),
+    getCurrentUserProfile()
   ]);
 
   if (

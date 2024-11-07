@@ -14,12 +14,7 @@ export function UserProfileLoadingSkeleton() {
   return (
     <Card>
       <AspectRatio ratio={USER_PROFILE_COVER_ASPECT_RATIO}>
-        <Skeleton
-          variant="rectangular"
-          animation="wave"
-          height="100%"
-          width="100%"
-        />
+        <Skeleton variant="rectangular" height="100%" width="100%" />
       </AspectRatio>
       <Stack
         direction={{ xs: 'column', md: 'row' }}

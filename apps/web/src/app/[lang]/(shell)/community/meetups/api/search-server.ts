@@ -1,3 +1,4 @@
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import {
@@ -5,7 +6,6 @@ import {
   searchGoingMeetupsQuery,
   searchHostingMeetupsQuery
 } from './query-options';
-import { auth } from '@/auth';
 
 export async function streamExploreMeetups() {
   const graphqlClient = await getServerGraphqlClient();
@@ -23,10 +23,11 @@ export async function streamHostingMeetups() {
 
 export async function streamGoingMeetups() {
   const graphqlClient = await getServerGraphqlClient();
-  const session = await auth();
+  const user = await getCurrentUserServer();
+  const owner = user?.id ?? '';
   const queryClient = getServerQueryClient();
 
   queryClient.prefetchInfiniteQuery(
-    searchGoingMeetupsQuery(session?.user?.sub ?? '', graphqlClient)
+    searchGoingMeetupsQuery(owner, graphqlClient)
   );
 }

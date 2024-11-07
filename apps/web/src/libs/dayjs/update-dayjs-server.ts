@@ -3,11 +3,8 @@ import { auth } from '@/auth';
 import dayjs from 'dayjs';
 import { Session } from 'next-auth';
 
-export async function updateDayjsServer(
-  locale: string,
-  externalSession?: Session | null
-) {
-  const user = await getCurrentUserServer(externalSession);
+export async function updateDayjsServer(locale: string) {
+  const user = await getCurrentUserServer();
 
   dayjs.locale(locale);
   dayjs.tz.setDefault(user?.zoneinfo);

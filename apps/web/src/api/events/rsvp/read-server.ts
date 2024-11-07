@@ -3,7 +3,6 @@ import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { getEventRsvpQuery } from './query-options';
 import { authStore } from '@/stores/auth-store';
-import { V6Client } from '@aws-amplify/api-graphql';
 import type { Schema } from '@/schema';
 
 type EventRSVP = Schema['EventRsvp']['type'];
@@ -18,21 +17,14 @@ type EventRSVP = Schema['EventRsvp']['type'];
  * The function retrieves the current user's ID from the auth store and uses it
  * along with the provided slug ID to fetch the RSVP information.
  *
- * @param slugId - The slug ID of the event for which to fetch RSVP data.
- *
- * @param [externalGraphqlClient] - Optional external GraphQL client. If provided,
- * this client will be used instead of creating a new one. This allows for reuse
- * of the client across multiple queries, improving performance.
+ * @param parentId - The parent ID of the event for which to fetch RSVP data.
  *
  * @returns A Promise that resolves when the prefetch operation is initiated.
  * Note that this function does not wait for the prefetch to complete.
  */
-export async function streamEventRsvp(
-  parentId: EventRSVP['parentId'],
-  externalGraphqlClient?: V6Client<Schema>
-) {
+export async function streamEventRsvp(parentId: EventRSVP['parentId']) {
   const queryClient = getServerQueryClient();
-  const graphql = externalGraphqlClient || (await getServerGraphqlClient());
+  const graphql = await getServerGraphqlClient();
   const owner = authStore.get.userId();
   queryClient.prefetchQuery(getEventRsvpQuery(parentId, owner, graphql));
 }

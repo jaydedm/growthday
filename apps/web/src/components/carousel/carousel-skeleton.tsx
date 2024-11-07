@@ -69,7 +69,7 @@ export function CarouselSkeleton({
           >
             <Card>
               <AspectRatio ratio={skeletonAspectRatio}>
-                <Skeleton variant="rounded" height="100%" animation="wave" />
+                <Skeleton variant="rounded" height="100%" />
               </AspectRatio>
             </Card>
           </Grid>

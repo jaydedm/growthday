@@ -138,18 +138,21 @@ function ProfilePictureEditDialog({
             onImageSelected={handleImageSelected}
             aspectRatio={USER_PROFILE_AVATAR_ASPECT_RATIO}
           >
-            {(getRootProps) => (
-              <MenuItem {...getRootProps()} sx={{ py: 1.5 }}>
-                <ListItemIcon>
-                  <UploadIcon fontSize="small" />
-                </ListItemIcon>
-                <ListItemText>
-                  <Trans id={'user-profile.profile-picture.edit.upload'}>
-                    Upload image
-                  </Trans>
-                </ListItemText>
-              </MenuItem>
-            )}
+            {(getRootProps) => {
+              const { isDragActive, ...buttonProps } = getRootProps();
+              return (
+                <MenuItem {...buttonProps} sx={{ py: 1.5 }}>
+                  <ListItemIcon>
+                    <UploadIcon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText>
+                    <Trans id={'user-profile.profile-picture.edit.upload'}>
+                      Upload image
+                    </Trans>
+                  </ListItemText>
+                </MenuItem>
+              );
+            }}
           </UploadResizeImage>
           <MenuItem sx={{ py: 1.5 }} onClick={onRemoveImage}>
             <ListItemIcon>
@@ -348,25 +351,29 @@ const OwnerProfilePicture = forwardRef<
           onImageSelected={handleImageSelected}
           aspectRatio={USER_PROFILE_AVATAR_ASPECT_RATIO}
         >
-          {(getRootProps) => (
-            <ButtonBase {...getRootProps()} disableRipple>
-              <Avatar
-                ref={avatarRef}
-                alt={lingui.i18n.t({
-                  id: 'user-profile.profile-image.upload-placeholder',
-                  message: 'Upload profile picture'
-                })}
-                sx={{
-                  width: USER_PROFILE_AVATAR_SIZE,
-                  height: USER_PROFILE_AVATAR_SIZE,
-                  backgroundColor: (theme) => theme.palette.grey[100],
-                  border: (theme) => `1px dashed ${theme.palette.primary.main}`
-                }}
-              >
-                <AddAPhotoOutlinedIcon color={'primary'} fontSize={'large'} />
-              </Avatar>
-            </ButtonBase>
-          )}
+          {(getRootProps) => {
+            const { isDragActive, ...buttonProps } = getRootProps();
+            return (
+              <ButtonBase {...buttonProps} disableRipple>
+                <Avatar
+                  ref={avatarRef}
+                  alt={lingui.i18n.t({
+                    id: 'user-profile.profile-image.upload-placeholder',
+                    message: 'Upload profile picture'
+                  })}
+                  sx={{
+                    width: USER_PROFILE_AVATAR_SIZE,
+                    height: USER_PROFILE_AVATAR_SIZE,
+                    backgroundColor: (theme) => theme.palette.grey[100],
+                    border: (theme) =>
+                      `1px dashed ${theme.palette.primary.main}`
+                  }}
+                >
+                  <AddAPhotoOutlinedIcon color={'primary'} fontSize={'large'} />
+                </Avatar>
+              </ButtonBase>
+            );
+          }}
         </UploadResizeImage>
       );
     }

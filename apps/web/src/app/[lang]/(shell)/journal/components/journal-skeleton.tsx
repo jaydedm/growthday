@@ -34,13 +34,8 @@ export function JournalSkeleton() {
       <CardContent>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
           <Stack spacing={0} direction={{ xs: 'row', md: 'column' }} width={72}>
+            <Skeleton sx={{ fontSize: '0.875rem' }} width="100%" />
             <Skeleton
-              animation="wave"
-              sx={{ fontSize: '0.875rem' }}
-              width="100%"
-            />
-            <Skeleton
-              animation="wave"
               sx={{
                 fontSize: '0.875rem',
                 display: { xs: 'none', md: 'inline-flex' }
@@ -60,29 +55,13 @@ export function JournalSkeleton() {
           />
           <Stack flex={1} spacing={3} direction="column">
             <Stack width={120} direction="column">
-              <Skeleton animation="wave" sx={{ fontSize: '1.5rem' }} />
+              <Skeleton sx={{ fontSize: '1.5rem' }} />
             </Stack>
             <div>
-              <Skeleton
-                animation="wave"
-                sx={{ fontSize: '0.875rem' }}
-                width="100%"
-              />
-              <Skeleton
-                animation="wave"
-                sx={{ fontSize: '0.875rem' }}
-                width="100%"
-              />
-              <Skeleton
-                animation="wave"
-                sx={{ fontSize: '0.875rem' }}
-                width="100%"
-              />
-              <Skeleton
-                animation="wave"
-                sx={{ fontSize: '0.875rem' }}
-                width="80%"
-              />
+              <Skeleton sx={{ fontSize: '0.875rem' }} width="100%" />
+              <Skeleton sx={{ fontSize: '0.875rem' }} width="100%" />
+              <Skeleton sx={{ fontSize: '0.875rem' }} width="100%" />
+              <Skeleton sx={{ fontSize: '0.875rem' }} width="80%" />
             </div>
           </Stack>
         </Stack>
