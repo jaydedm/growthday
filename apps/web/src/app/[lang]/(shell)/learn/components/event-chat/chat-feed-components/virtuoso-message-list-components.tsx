@@ -3,7 +3,7 @@ import {
   useVirtuosoMethods
 } from '@virtuoso.dev/message-list';
 import { VirtuosoMessageListContext, VirtuosoProps } from '../types';
-import { CircularProgress, useTheme } from '@mui/material';
+import { Chip, CircularProgress, useTheme } from '@mui/material';
 
 export const EmptyPlaceholder: VirtuosoProps['EmptyPlaceholder'] = ({
   context
@@ -33,32 +33,35 @@ export const EmptyPlaceholder: VirtuosoProps['EmptyPlaceholder'] = ({
 };
 
 export const StickyFooter: VirtuosoProps['StickyFooter'] = ({
-  context: { unseenMessages }
+  context: { unseenMessages, setUnseenMessages }
 }: {
   context: VirtuosoMessageListContext;
 }) => {
   const location = useVirtuosoLocation();
   const virtuosoMethods = useVirtuosoMethods();
+  const theme = useTheme();
   return (
     <div style={{ position: 'relative' }}>
       <div
         style={{
           position: 'absolute',
           bottom: 10,
-          right: 50
+          left: '50%',
+          transform: 'translateX(-50%)'
         }}
       >
-        {location.bottomOffset > 200 && (
+        {location.bottomOffset > 200 && unseenMessages > 0 && (
           <>
-            {unseenMessages > 0 && <span>{unseenMessages} new messages</span>}
-            <button
-              style={{
-                backgroundColor: 'white',
-                border: '2px solid black',
-                borderRadius: '100%',
-                width: 30,
-                height: 30,
-                color: 'black'
+            <Chip
+              label={
+                (unseenMessages > 0) && <span>{unseenMessages} new messages</span>
+              }
+              sx={{
+                backgroundColor: theme.palette.secondary.main,
+                color: 'white',
+                ':hover': {
+                  backgroundColor: theme.palette.secondary.light
+                }
               }}
               onClick={() => {
                 virtuosoMethods.scrollToItem({
@@ -67,9 +70,8 @@ export const StickyFooter: VirtuosoProps['StickyFooter'] = ({
                   behavior: 'auto'
                 });
               }}
-            >
-              &#9660;
-            </button>
+              onDelete={() => setUnseenMessages(0)}
+            />
           </>
         )}
       </div>

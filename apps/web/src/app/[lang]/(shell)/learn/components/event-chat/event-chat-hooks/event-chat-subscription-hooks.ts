@@ -3,7 +3,7 @@ import { EventChatMessage, OnCreateMessageSubscriptionResponse, OnDeleteMessageS
 import { useQueryClient } from "@tanstack/react-query";
 import { RefObject, useEffect } from "react";
 import { produce } from 'immer';
-import { onCreateMessageSubscription, onDeleteMessageSubscription, onUpdateMessageSubscription } from "../graphql";
+import { onCreateMessageSubscription, onDeleteMessageSubscription, onUpdateMessageSubscription } from "../event-chat-graphql";
 import { VirtuosoMessageListMethods } from "@virtuoso.dev/message-list";
 import { snackbarStore } from "@/stores/snackbar-store";
 import { useLingui } from "@lingui/react";

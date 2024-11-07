@@ -13,7 +13,7 @@ import {
   deleteMessage,
   listMessageByRoomIdAndMediaPositionQuery,
   updateMessage
-} from '../graphql';
+} from '../event-chat-graphql';
 import { EventChatMessage } from '../types';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
@@ -158,6 +158,7 @@ export function useEditMessageMutation(
   roomId: string
 ) {
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
   const { i18n } = useLingui();
   return useMutation({
     mutationFn: async (messageToUpdate: EventChatMessage) => {
@@ -179,6 +180,26 @@ export function useEditMessageMutation(
         );
       }
     },
+    onSettled: (response: any) => {
+      const updatedMessage: EventChatMessage = response?.data?.updateMessage;
+      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
+        if (!old) return old;
+        return {
+          ...old,
+          pages: old.pages.map((page: any) => {
+            return {
+              ...page,
+              items: page.items.map((message: EventChatMessage) => {
+                if (message.id === updatedMessage.id) {
+                  return { ...message, ...updatedMessage };
+                }
+                return message;
+              })
+            };
+          })
+        };
+      });
+    },
     onError: (error) => {
       console.error('error:', error);
       snackbarStore.set.create(
@@ -197,6 +218,7 @@ export function useDeleteMessageMutation(
   roomId: string
 ) {
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
   const { i18n } = useLingui();
   return useMutation({
     mutationFn: async (messageToDeleteId: string) => {
@@ -215,6 +237,21 @@ export function useDeleteMessageMutation(
           (item: EventChatMessage) => item.id === messageToDeleteId
         );
       }
+    },
+    onSettled: (response: any) => {
+      const deletedMessage: EventChatMessage = response?.data?.deleteMessage;
+      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
+        if (!old) return old;
+        return {
+          ...old,
+          pages: old.pages.map((page: any) => {
+            return {
+              ...page,
+              items: page.items.filter((message: EventChatMessage) => message.id !== deletedMessage.id)
+            };
+          })
+        };
+      });
     },
     onError: (error) => {
       console.error('error:', error);

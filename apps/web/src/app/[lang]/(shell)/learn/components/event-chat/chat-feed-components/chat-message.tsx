@@ -141,7 +141,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                 lineHeight: '20px'
               }}
             >
-              {message?.content} {hasBeenEdited &&<span style={{opacity: '.5'}}>{' ' + '(Edited)'} </span>}
+              {message?.content} {message.isEdited &&<span style={{opacity: '.5'}}>{' ' + '(Edited)'} </span>}
             </Typography>
           </Box>
         </Box>

@@ -123,7 +123,7 @@ function ChatFeed() {
   useOnDeleteMessageSubscription(roomId, messageListRef);
 
   useEffect(() => {
-    if (initialChatMessages?.pages[0].items.length && !initiallyLoaded) {
+    if (initialChatMessages?.pages[0]?.items?.length && !initiallyLoaded) {
       messageListRef.current?.data.append(
         initialChatMessages?.pages[0].items as any
       );
@@ -140,7 +140,7 @@ function ChatFeed() {
           StickyFooter={StickyFooter}
           Header={Header}
           onScroll={onScroll}
-          context={{ context, loadingNewer, unseenMessages, messageListRef, initiallyLoaded }}
+          context={{ context, loadingNewer, unseenMessages, messageListRef, initiallyLoaded, setUnseenMessages }}
           style={{
             height: 'calc(100vh - 50px)',
             marginTop: '4rem',

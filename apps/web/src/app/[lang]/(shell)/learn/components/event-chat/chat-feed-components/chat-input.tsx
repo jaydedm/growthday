@@ -39,8 +39,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const [unseenMessages, setUnseenMessages] = useState(0);
 
-  const { data: currentUserProfile } =
-    useGetCurrentUserProfile();
+  const { data: currentUserProfile } = useGetCurrentUserProfile();
 
   const addChatMessageMutation = useAddChatMessageMutation(
     graphQl,
@@ -52,7 +51,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const { mutate: editMutate } = useEditMessageMutation(messageListRef, roomId);
   const isEditing = chatStore.useTracked.isEditing();
 
-  const composeMessage = (id?: string) => {
+  const composeMessage = (id?: string): EventChatMessage => {
     if (id) {
       return {
         roomId,
@@ -64,6 +63,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         content: textInputValue,
         id: isEditing,
         owner: user?.id,
+        isEdited: false,
         author: {
           displayName: currentUserProfile?.displayName ?? '',
           profileImage: {
@@ -81,6 +81,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       ),
       content: textInputValue,
       owner: user?.id,
+      isEdited: false,
       author: {
         displayName: currentUserProfile?.displayName ?? '',
         profileImage: {
@@ -110,6 +111,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       }
     );
     mutate(composeMessage());
+    chatStore.set.chatInput('');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -133,12 +135,21 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     >
       <Stack spacing={1}>
         <StyledTextField
+          multiline
+          maxRows={5}
           id="chat-message-input"
           fullWidth
           size="small"
-          placeholder={i18n.t({ id: 'send-a-message-to-all-event-chat-greeting', message: 'Send a message to all' })}
+          placeholder={i18n.t({
+            id: 'send-a-message-to-all-event-chat-greeting',
+            message: 'Send a message to all'
+          })}
           value={textInputValue}
-          onChange={(e) => chatStore.set.chatInput(e.target.value)}
+          onChange={(e) => {
+            if (!isPending) {
+              chatStore.set.chatInput(e.target.value);
+            }
+          }}
           onKeyDown={handleKeyDown}
           sx={{
             [`.${outlinedInputClasses.root}`]: {
@@ -170,7 +181,10 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
           sx={{
             borderRadius: '4px',
             padding: '4px 6px 6px 10px',
-            minWidth: 'auto'
+            minWidth: 'auto',
+            alignSelf: 'flex-end',
+            height: 40,
+            width: 40
           }}
           disabled={!chatRoomDetails || !chatRoomDetails[0] || isPending}
           onClick={handleMutate}
@@ -180,8 +194,6 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
           ) : (
             <SendIcon
               sx={{
-                height: '22px',
-                width: '22px',
                 transform: 'rotate(-45deg)'
               }}
             />

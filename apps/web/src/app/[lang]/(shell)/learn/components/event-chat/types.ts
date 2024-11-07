@@ -10,6 +10,9 @@ export type EventChatMessage = {
   author: Author;
   mediaPosition?: number;
   key?: string
+  isEdited: boolean
+  roomId?: string
+  type?: string
 };
 
 export type Author = {
@@ -28,6 +31,7 @@ export interface VirtuosoMessageListContext {
   initiallyLoaded: boolean
   unseenMessages: number
   messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>
+  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>
 }
 
 export const onCreateMessageSubSelectionSet = ['content'] as const;

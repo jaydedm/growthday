@@ -19,6 +19,8 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
         metadata
         pinnedState
         updatedAt
+        isEdited
+        roomId
         owner
         type
         author {
@@ -40,14 +42,28 @@ mutation EditMessage(
   $id: ID!
   $content: String
   $roomId: ID!
-  $updatedAt: String
 ) {
-  updateMessage(input: {id: $id, content: $content, roomId: $roomId, updatedAt: $updatedAt}){
-      id
-      content
-      roomId
-      updatedAt
-      createdAt
+  updateMessage(input: {id: $id, content: $content, roomId: $roomId, isEdited: true}){
+        id
+        createdAt
+        content
+        mediaPosition
+        metadata
+        pinnedState
+        updatedAt
+        roomId
+        isEdited
+        owner
+        type
+        author {
+          displayName
+          profileImage {
+            url
+            height
+            width
+            cdnId
+          }
+        }
     }
 }`;
 
@@ -67,13 +83,15 @@ export const onCreateMessageSubscription = /* GraphQL */ `
     onCreateMessage(filter: { roomId: { eq: $roomId } }) {
       id
       createdAt
-      updatedAt
       content
       mediaPosition
       metadata
       pinnedState
-      type
+      updatedAt
+      isEdited
+      roomId
       owner
+      type
       author {
         displayName
         profileImage {
@@ -91,6 +109,7 @@ export const onDeleteMessageSubscription = /* GraphQL */ `
   subscription onDeleteMessageSubscription($roomId: ID!) {
     onDeleteMessage(filter: { roomId: { eq: $roomId } }) {
       id
+      roomId
     }
   }
 `;
@@ -99,10 +118,25 @@ export const onUpdateMessageSubscription = /* GraphQL */ `
   subscription onUpdateMessageSubscription($roomId: ID!) {
     onUpdateMessage(filter: { roomId: { eq: $roomId } }) {
       id
-      content
-      roomId
-      updatedAt
       createdAt
+      content
+      mediaPosition
+      metadata
+      pinnedState
+      updatedAt
+      roomId
+      isEdited
+      owner
+      type
+      author {
+        displayName
+        profileImage {
+          url
+          height
+          width
+          cdnId
+        }
+      }
     }
   }
 `;
