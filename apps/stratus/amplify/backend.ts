@@ -1,7 +1,9 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { storage } from './storage/resource';
 import { stratusExample } from './functions/example/resource';
-import { PaymentWebhooks } from './resources/paymentResource';
+import { revenueCatBrazeEvents } from './functions/revenue-cat-braze-events/resource';
+import { PaymentConstruct } from './resources/payment-construct';
+import { BrazeIntegrationConstruct } from './resources/braze-integration-construct';
 import { applePaymentApiHandler } from './functions/apple-payment-api-events/resource';
 import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
@@ -19,6 +21,7 @@ const backend = defineBackend({
   storage,
 
   // Lambdas
+  revenueCatBrazeEvents,
   stratusExample,
   applePaymentApiHandler,
   applePaymentRevenueCatHandler
@@ -31,10 +34,14 @@ overrideParameterStorePermissions(
 
 export type Backend = typeof backend;
 
-const paymentWebhook = new PaymentWebhooks(
-  backend.createStack('PaymentWebhooks'),
-  'PaymentWebhooks'
-);
+
+
+const integrationStack = backend.createStack('braze');
+const paymentStack = backend.createStack('payment');
+
+const paymentWebhook = new PaymentConstruct(paymentStack, 'PaymentWebhooks');
+
+new BrazeIntegrationConstruct(integrationStack);
 
 // // Configure lambdas (in nimbus it's called override)
 // configureStratusExample(backend);

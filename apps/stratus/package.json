@@ -31,6 +31,7 @@
   "dependencies": {
     "@aws-lambda-powertools/logger": "^2.10.0",
     "@aws-lambda-powertools/parameters": "^2.10.0",
-    "aws-amplify": "^6.6.7"
+    "aws-amplify": "^6.6.7",
+    "axios": "^1.7.7"
   }
 }

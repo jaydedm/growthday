@@ -1,0 +1,7 @@
+{
+  "DetailType": "revenue-cat-event",
+  "Detail": "{{revenueCatEvent}}",
+  "EventBusName": "revenue-cat-bus",
+  "Source": "rudderstack",
+  "Time": "2024-09-18T00:00:00.000Z"
+}
