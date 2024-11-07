@@ -1350,15 +1350,13 @@
       "cardAdd": "Adicionar novo cartão",
       "creditCardInfoTitle": "Informações do cartão de crédito",
       "description": "Para perguntas de suporte ao cliente, envie um e-mail a qualquer momento em <0>support@growthday.com</0>",
+      "errorMessage": "Algo deu errado. Por favor, tente novamente!",
       "expiredOn": "Expirado em",
       "expiredSubscription": "Expirado",
-      "giftPurchasesTab": "Compras de presentes",
-      "manage": "Gerenciar",
       "memberSince": "Membro desde <0>{memberSince}</0>",
       "membershipCancelDescription": "Lamento ver você partir! Você ainda terá acesso para participar de encontros comunitários e desafios gratuitos, mas não poderá usar as Ferramentas de Crescimento ou acessar conteúdo premium",
       "membershipCancelTitle": "Antes de cancelar",
       "membershipTitle": "Filiação",
-      "myPurchasesTab": "Minhas compras",
       "nextPaymentDue": "Próximo pagamento devido",
       "noSubscription": "Sem assinatura",
       "paymentFrequencyDaily": "Pagamento diário",
@@ -1432,6 +1430,12 @@
       "title": "Login e segurança",
       "user-info-form": {
         "countryLabel": "País",
+        "displayNameLabel": "Nome de exibição",
+        "displayNamePlaceholder": "Nome de exibição",
+        "firstNameLabel": "Primeiro nome",
+        "firstNamePlaceholder": "Insira o primeiro nome",
+        "lastNameLabel": "Último nome",
+        "lastNamePlaceholder": "Insira o sobrenome",
         "phoneNumberLabel": "Número de telefone",
         "phoneNumberPlaceholder": "Número de telefone",
         "stateLabel": "Estado",
@@ -1529,7 +1533,7 @@
     },
     "edit-menu": {
       "edit-cover-photo": "Editar foto da capa",
-      "edit-name": "Editar nome",
+      "edit-name": "Editar nome de exibição",
       "edit-profile-photo": "Editar foto do perfil",
       "upload-cover-photo": "Carregar foto de capa",
       "upload-profile-photo": "Carregar foto do perfil",
@@ -1537,9 +1541,9 @@
     },
     "edit-name": {
       "cancel": "Cancelar",
-      "name-label": "Nome completo",
+      "name-label": "Nome de exibição",
       "submit": "Enviar",
-      "title": "Editar nome"
+      "title": "Editar nome de exibição"
     },
     "profile-image": {
       "alt-text": "Foto do perfil",

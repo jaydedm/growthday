@@ -9,6 +9,11 @@ import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import english from '@/locales/en.json';
 import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('@aws-amplify/auth', () => ({
   updateUserAttributes: jest.fn(),
@@ -46,7 +51,15 @@ function createSessionFromUser(inputUser: User): Session {
 }
 
 describe('EmailChangeDialog', () => {
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
+
   beforeEach(() => {
+    jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
     authStore.set.session(createSessionFromUser(user));
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (confirmUserAttribute as jest.Mock).mockResolvedValue({});
@@ -72,7 +85,7 @@ describe('EmailChangeDialog', () => {
     const user = userEvent.setup();
     await renderUI();
 
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     expect(emailInput).toHaveValue(currentEmail);
@@ -91,7 +104,7 @@ describe('EmailChangeDialog', () => {
     const user = userEvent.setup();
     await renderUI();
 
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     expect(emailInput).toHaveValue(currentEmail);
@@ -115,7 +128,7 @@ describe('EmailChangeDialog', () => {
     const user = userEvent.setup();
     await renderUI();
 
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     // Enter a valid email address
@@ -149,7 +162,7 @@ describe('EmailChangeDialog', () => {
     // Render the EmailChangeDialog component without the confirmation code screen initially
     await renderUI();
 
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     // Enter a valid email address
@@ -178,7 +191,7 @@ describe('EmailChangeDialog', () => {
     const user = userEvent.setup();
     await renderUI();
 
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     // Enter a valid email address
@@ -193,7 +206,7 @@ describe('EmailChangeDialog', () => {
     );
     expect(confirmationCodeTitle).toBeVisible();
 
-    const codeInput = screen.getByLabelText('Confirmation code');
+    const codeInput = screen.getByLabelText('Confirmation code *');
 
     await user.type(codeInput, '123'); // Enter a numeric code
     await user.clear(codeInput);
@@ -224,13 +237,13 @@ describe('EmailChangeDialog', () => {
     await renderUI();
 
     // Navigate to the code input screen
-    const emailInput = screen.getByLabelText('Email');
+    const emailInput = screen.getByLabelText('Email *');
     await user.clear(emailInput);
     await user.type(emailInput, 'newemail@example.com');
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     // Enter and submit the confirmation code
-    const codeInput = await screen.findByLabelText('Confirmation code');
+    const codeInput = await screen.findByLabelText('Confirmation code *');
     await user.type(codeInput, '123456');
     await user.click(screen.getByRole('button', { name: 'Confirm' }));
 

@@ -14,6 +14,11 @@ import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('@aws-amplify/auth', () => ({
   updateUserAttributes: jest.fn()
@@ -38,7 +43,15 @@ async function renderUI() {
 }
 
 describe('DifferentTimezoneDetectDialog', () => {
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
+
   beforeEach(() => {
+    jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
     authStore.set.session(createSessionFromUser(user));
     (dayjs.tz.guess as jest.Mock) = jest
       .fn()

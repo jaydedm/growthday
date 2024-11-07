@@ -157,16 +157,14 @@ export const { handlers, auth } = NextAuth({
         return null;
       }
 
-      let shouldRefresh = trigger === 'update';
+      const forcedRefresh = trigger === 'update';
 
-      if (!shouldRefresh) {
-        // We'll refresh the token 5 minutes before the expiry
-        const tokenExpiry = getIdTokenExpiry(token.idToken);
-        const minutesUntilExpiry = dayjs(tokenExpiry).diff(dayjs(), 'minutes');
-        shouldRefresh = minutesUntilExpiry < 5;
-      }
+      // We'll refresh the token 5 minutes before the expiry
+      const tokenExpiry = getIdTokenExpiry(token.idToken);
+      const minutesUntilExpiry = dayjs(tokenExpiry).diff(dayjs(), 'minutes');
+      const sessionExpired = minutesUntilExpiry < 5;
 
-      if (!shouldRefresh) {
+      if (!forcedRefresh && !sessionExpired) {
         // Subsequent logins, if the `idToken` is still valid and user didn't request for session update, return the JWT
         return token;
       }
@@ -182,10 +180,14 @@ export const { handlers, auth } = NextAuth({
       try {
         console.log('[JWT] Attempting to refresh token.');
         const sessionUser = getUserFromIdToken(token.idToken);
-        const session = await refreshToken({
-          email: sessionUser.email,
-          refreshToken: token.refreshToken
-        });
+
+        const session = await refreshToken(
+          {
+            email: sessionUser.email,
+            refreshToken: token.refreshToken
+          },
+          forcedRefresh
+        );
 
         const newToken = sessionToToken(session!);
         console.log('[JWT] Token refreshed successfully.');

@@ -15,6 +15,11 @@ import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('next-auth/react');
 
@@ -28,6 +33,8 @@ const user: User = {
   'cognito:username': 'mock-user-cognito-id',
   email: 'test@example.com',
   identities: [],
+  given_name: 'Test',
+  family_name: 'User',
   name: 'Test User',
   zoneinfo: 'Asia/Kolkata',
   phone_number: '+1234567890',
@@ -46,11 +53,29 @@ const emptyUser: User = {
   'cognito:username': 'mock-user-cognito-id',
   email: 'test@example.com',
   identities: [],
+  given_name: '',
+  family_name: '',
   name: '',
   zoneinfo: '',
   phone_number: '',
   address: { formatted: JSON.stringify({}) }
 };
+
+jest.mock('@/app/[lang]/(shell)/profile/api/user-profile/read/client', () => ({
+  useGetCurrentUserProfile: jest.fn().mockReturnValue({
+    data: {
+      displayName: 'Test User'
+    },
+    isPending: false
+  })
+}));
+
+jest.mock('@/app/[lang]/(shell)/profile/api/user-profile/update', () => ({
+  useUpdateUserProfile: () => ({
+    mutateAsync: jest.fn().mockResolvedValue({}),
+    isPending: false
+  })
+}));
 
 function createSessionFromUser(inputUser: User): Session {
   return { user: inputUser, idToken: '', accessToken: '', expires: '' };
@@ -61,7 +86,15 @@ async function renderUI() {
 }
 
 describe('UserInfoForm', () => {
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
+
   beforeEach(() => {
+    jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
   });
 
@@ -88,14 +121,17 @@ describe('UserInfoForm', () => {
 
     it('renders the form with correct initial values', async () => {
       await renderUI();
-      expect(screen.getByLabelText('Phone number')).toHaveValue(
+      expect(screen.getByLabelText('First Name *')).toHaveValue('Test');
+      expect(screen.getByLabelText('Last Name *')).toHaveValue('User');
+      expect(screen.getByLabelText('Display Name *')).toHaveValue('Test User');
+      expect(screen.getByLabelText('Phone Number *')).toHaveValue(
         '+1 234 567 890'
       );
       expect(screen.getByLabelText('Phone number country')).toHaveValue('US');
       expect(screen.getByLabelText('ZIP/postcode')).toHaveValue('10001');
       expect(screen.getByLabelText('Country')).toHaveValue('🇺🇸 United States');
       expect(screen.getByLabelText('State')).toHaveValue('New York');
-      expect(screen.getByLabelText('Timezone')).toHaveValue(
+      expect(screen.getByLabelText('Timezone *')).toHaveValue(
         '(GMT+5:30) Chennai, Kolkata, Mumbai, New Delhi (IST)'
       );
 
@@ -123,7 +159,10 @@ describe('UserInfoForm', () => {
       const user = userEvent.setup();
       await renderUI();
 
-      const phoneInput = screen.getByLabelText('Phone number');
+      await user.type(screen.getByLabelText('First Name *'), 'Test');
+      await user.type(screen.getByLabelText('Last Name *'), 'User');
+      await user.type(screen.getByLabelText('Display Name *'), 'Test User');
+      const phoneInput = screen.getByLabelText('Phone Number *');
       await user.type(phoneInput, '123');
       await user.clear(phoneInput);
 
@@ -135,15 +174,18 @@ describe('UserInfoForm', () => {
       const user = userEvent.setup();
       await renderUI();
 
-      await user.type(screen.getByLabelText('Phone number'), '852');
+      await user.type(screen.getByLabelText('First Name *'), 'Test');
+      await user.type(screen.getByLabelText('Last Name *'), 'User');
+      await user.type(screen.getByLabelText('Display Name *'), 'Test User');
+      await user.type(screen.getByLabelText('Phone Number *'), '852');
       await user.type(screen.getByLabelText('ZIP/postcode'), 'abc');
 
       await user.click(screen.getByRole('button', { name: 'Save' }));
 
       expect(screen.getByText('Should be a valid phone number')).toBeVisible();
-      expect(screen.getByLabelText('Phone number')).toHaveAccessibleDescription(
-        'Should be a valid phone number'
-      );
+      expect(
+        screen.getByLabelText('Phone Number *')
+      ).toHaveAccessibleDescription('Should be a valid phone number');
 
       expect(screen.getByText('Invalid zipcode')).toBeVisible();
       expect(screen.getByLabelText('ZIP/postcode')).toHaveAccessibleDescription(
@@ -155,7 +197,10 @@ describe('UserInfoForm', () => {
       const user = userEvent.setup({ delay: null });
       await renderUI();
 
-      await user.type(screen.getByLabelText('Phone number'), '+12345678900');
+      await user.type(screen.getByLabelText('First Name *'), 'Test');
+      await user.type(screen.getByLabelText('Last Name *'), 'User');
+      await user.type(screen.getByLabelText('Display Name *'), 'Test User');
+      await user.type(screen.getByLabelText('Phone Number *'), '+12345678900');
       await user.type(screen.getByLabelText('ZIP/postcode'), '12345');
 
       await user.type(screen.getByLabelText('Country'), 'United States');
@@ -164,7 +209,7 @@ describe('UserInfoForm', () => {
       await user.type(screen.getByLabelText('State'), 'California');
       await user.click(screen.getByText('California'));
 
-      await user.type(screen.getByLabelText('Timezone'), 'Hawaii');
+      await user.type(screen.getByLabelText('Timezone *'), 'Hawaii');
       await user.click(screen.getByText('(GMT-10:00) Hawaii (HAST)'));
 
       await user.click(screen.getByRole('button', { name: 'Save' }));

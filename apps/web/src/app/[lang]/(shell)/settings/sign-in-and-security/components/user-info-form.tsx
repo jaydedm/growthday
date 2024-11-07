@@ -1,4 +1,7 @@
 'use client';
+import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
+import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
 import { ZIPCODE_REGEX } from '@/utils/regex';
 import {
   FormContainer,
@@ -29,6 +32,9 @@ import { differentTimezoneDetectStorageKey } from '@/app/[lang]/(shell)/componen
 import '@/components/forms/phone-number-element/validation';
 
 export type UserInfoFormInput = {
+  firstName: string;
+  lastName: string;
+  displayName: string;
   phoneNumber: string;
   timezone: string;
   address: UserInfoAddress;
@@ -37,12 +43,19 @@ export type UserInfoFormInput = {
 /**
  * Function to generate default values from user
  * @param user - user for the form
+ * @param userProfile - user profile for display name
  */
-function getDefaultValues(user: User | null | undefined): UserInfoFormInput {
+function getDefaultValues(
+  user: User | null | undefined,
+  userProfile: UserProfileSelectionSetResponse | null | undefined
+): UserInfoFormInput {
   const address = safeJsonParse<UserInfoAddress>(
     user?.['address']?.formatted ?? ''
   );
   return {
+    firstName: user?.['given_name'] || '',
+    lastName: user?.['family_name'] || '',
+    displayName: userProfile?.['displayName'] || '',
     phoneNumber: user?.['phone_number'] || '',
     timezone: user?.['zoneinfo'] || dayjs.tz.guess(),
     address: {
@@ -69,14 +82,21 @@ export function UserInfoForm() {
   }, [onMount]);
 
   const user = authStore.useTracked.user();
+  const { data: userProfile } = useGetCurrentUserProfile();
 
   // Form default values
-  const defaultValues = getDefaultValues(user);
+  const defaultValues = getDefaultValues(user, userProfile);
 
   const { i18n } = useLingui();
 
   // Validation schema
   const validationSchema: yup.ObjectSchema<UserInfoFormInput> = yup.object({
+    firstName: yup.string().defined().required(i18n.t('validations.required')),
+    lastName: yup.string().defined().required(i18n.t('validations.required')),
+    displayName: yup
+      .string()
+      .defined()
+      .required(i18n.t('validations.required')),
     phoneNumber: yup
       .string()
       .defined()
@@ -102,7 +122,15 @@ export function UserInfoForm() {
     mode: 'all'
   });
 
-  const { mutateAsync: updateAttributes } = useUpdateUserAttributes();
+  const {
+    mutateAsync: updateAttributes,
+    isPending: isPendingUpdateUserAttributes
+  } = useUpdateUserAttributes();
+  const {
+    mutateAsync: updateUserProfile,
+    isPending: isPendingUpdateUserProfile
+  } = useUpdateUserProfile();
+  const isPending = isPendingUpdateUserAttributes || isPendingUpdateUserProfile;
 
   // Reset the warning visiblity if timezone is changed
   const [, setShowDifferentTimezoneWarning] = useLocalStorage(
@@ -121,14 +149,24 @@ export function UserInfoForm() {
     snackbarStore.set.close();
     try {
       const oldTimezone = user?.zoneinfo;
-      // Update attributes
-      await updateAttributes({
-        userAttributes: {
-          phone_number: values.phoneNumber,
-          zoneinfo: values.timezone,
-          address: safeJsonStringify(values.address)
-        }
-      });
+      const oldDisplayName = userProfile?.displayName;
+
+      await Promise.all([
+        // Update attributes
+        updateAttributes({
+          userAttributes: {
+            given_name: values.firstName,
+            family_name: values.lastName,
+            name: `${values.firstName} ${values.lastName}`,
+            phone_number: values.phoneNumber,
+            zoneinfo: values.timezone,
+            address: safeJsonStringify(values.address)
+          }
+        }),
+        // Update display name if changed
+        updateUserProfile({ displayName: values.displayName })
+      ]);
+
       if (values.timezone !== oldTimezone) {
         setShowDifferentTimezoneWarning(true);
       }
@@ -148,24 +186,67 @@ export function UserInfoForm() {
 
   // Whenever the user is updated, change the form values
   const onUserUpdated = useStableCallback((user: User | null | undefined) => {
-    formContext.reset(getDefaultValues(user));
+    formContext.reset(getDefaultValues(user, userProfile));
   });
 
   useEffect(() => {
     onUserUpdated(user);
-  }, [onUserUpdated, user]);
+  }, [onUserUpdated, user, userProfile]);
 
   return (
     <FormContainer formContext={formContext} onSuccess={onSubmit}>
       <Stack direction="column" spacing={3}>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+          <TextFieldElement
+            fullWidth
+            name={'firstName'}
+            required
+            placeholder={i18n.t(
+              'settings.sign-in-and-security.user-info-form.firstNamePlaceholder'
+            )}
+            label={i18n.t(
+              'settings.sign-in-and-security.user-info-form.firstNameLabel'
+            )}
+          />
+          <TextFieldElement
+            fullWidth
+            name={'lastName'}
+            required
+            placeholder={i18n.t(
+              'settings.sign-in-and-security.user-info-form.lastNamePlaceholder'
+            )}
+            label={i18n.t(
+              'settings.sign-in-and-security.user-info-form.lastNameLabel'
+            )}
+          />
+        </Stack>
+        <TextFieldElement
+          fullWidth
+          name={'displayName'}
+          required
+          placeholder={i18n.t(
+            'settings.sign-in-and-security.user-info-form.displayNamePlaceholder'
+          )}
+          label={i18n.t(
+            'settings.sign-in-and-security.user-info-form.displayNameLabel'
+          )}
+        />
         <PhoneNumberElement
           name={'phoneNumber'}
+          required
           placeholder={i18n.t(
             'settings.sign-in-and-security.user-info-form.phoneNumberPlaceholder'
           )}
           label={i18n.t(
             'settings.sign-in-and-security.user-info-form.phoneNumberLabel'
           )}
+        />
+        <TimezoneSelect
+          required
+          label={i18n.t(
+            'settings.sign-in-and-security.user-info-form.timezoneLabel'
+          )}
+          name={'timezone'}
         />
         <TextFieldElement
           name={'address.zipcode'}
@@ -176,27 +257,25 @@ export function UserInfoForm() {
             'settings.sign-in-and-security.user-info-form.zipcodeLabel'
           )}
         />
-        <CountrySelectElement
-          label={i18n.t(
-            'settings.sign-in-and-security.user-info-form.countryLabel'
-          )}
-          name={'address.country'}
-        />
-        <StateSelectFromCountry
-          label={i18n.t(
-            'settings.sign-in-and-security.user-info-form.stateLabel'
-          )}
-          name={'address.state'}
-        />
-        <TimezoneSelect
-          label={i18n.t(
-            'settings.sign-in-and-security.user-info-form.timezoneLabel'
-          )}
-          name={'timezone'}
-        />
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+          <CountrySelectElement
+            autocompleteProps={{ fullWidth: true }}
+            label={i18n.t(
+              'settings.sign-in-and-security.user-info-form.countryLabel'
+            )}
+            name={'address.country'}
+          />
+          <StateSelectFromCountry
+            autocompleteProps={{ fullWidth: true }}
+            label={i18n.t(
+              'settings.sign-in-and-security.user-info-form.stateLabel'
+            )}
+            name={'address.state'}
+          />
+        </Stack>
         <LoadingButton
           disabled={!formContext.formState.isDirty}
-          loading={formContext.formState.isSubmitting}
+          loading={isPending}
           type="submit"
           size="large"
           sx={{

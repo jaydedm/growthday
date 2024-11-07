@@ -6,6 +6,11 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import english from '@/locales/en.json';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import { authStore } from '@/stores/auth-store';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: jest.fn()
@@ -29,7 +34,15 @@ function renderUI() {
 }
 
 describe('UserProfileEditNameDialog', () => {
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
+
   beforeEach(() => {
+    jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
     (authStore.useTracked.userId as jest.Mock).mockReturnValue('testUserId');
 
     (useGraphqlClient as jest.Mock).mockReturnValue({
@@ -44,8 +57,8 @@ describe('UserProfileEditNameDialog', () => {
   it('renders the dialog when open is true', () => {
     renderUI();
 
-    expect(screen.getByText('Edit name')).toBeInTheDocument();
-    expect(screen.getByLabelText('Full name')).toHaveValue('John Doe');
+    expect(screen.getByText('Edit Display Name')).toBeInTheDocument();
+    expect(screen.getByLabelText('Display Name *')).toHaveValue('John Doe');
     expect(screen.getByText('Submit')).toBeDisabled();
   });
 
@@ -54,7 +67,7 @@ describe('UserProfileEditNameDialog', () => {
 
     renderUI();
 
-    const nameInput = screen.getByLabelText('Full name');
+    const nameInput = screen.getByLabelText('Display Name *');
     await user.clear(nameInput);
     await user.type(nameInput, 'Jane Doe');
 
@@ -76,7 +89,7 @@ describe('UserProfileEditNameDialog', () => {
 
     renderUI();
 
-    const nameInput = screen.getByLabelText('Full name');
+    const nameInput = screen.getByLabelText('Display Name *');
     await user.clear(nameInput);
 
     const submitButton = screen.getByText('Submit');

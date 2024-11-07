@@ -1,3 +1,5 @@
+'use client';
+
 import { setBrazeUserAttributesFromSession } from '@/libs/braze/set-user-attributes';
 import { useMutation } from '@tanstack/react-query';
 import {
@@ -6,6 +8,7 @@ import {
 } from '@aws-amplify/auth';
 import { User } from '@/types';
 import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 /**
  * Custom hook for updating user attributes.
@@ -13,6 +16,7 @@ import { useSession } from 'next-auth/react';
  */
 export function useUpdateUserAttributes() {
   const { update: updateSession, data: existingSession } = useSession();
+  const router = useRouter();
 
   return useMutation({
     mutationFn(input: UpdateUserAttributesInput) {
@@ -32,6 +36,7 @@ export function useUpdateUserAttributes() {
       setBrazeUserAttributesFromSession(updatedUser, existingSession?.user);
 
       await updateSession(updatedUser);
+      router.refresh();
     }
   });
 }

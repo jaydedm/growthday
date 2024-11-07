@@ -151,6 +151,7 @@ function PasswordChangeDialogContent({
           >
             <Stack direction={'column'} spacing={3} pt={1}>
               <PasswordElement
+                required
                 fullWidth
                 name={'oldPassword'}
                 label={lingui.i18n.t({
@@ -159,6 +160,7 @@ function PasswordChangeDialogContent({
                 })}
               />
               <PasswordElement
+                required
                 fullWidth
                 name={'newPassword'}
                 label={lingui.i18n.t({
@@ -167,6 +169,7 @@ function PasswordChangeDialogContent({
                 })}
               />
               <PasswordElement
+                required
                 fullWidth
                 name={'confirmPassword'}
                 label={lingui.i18n.t({

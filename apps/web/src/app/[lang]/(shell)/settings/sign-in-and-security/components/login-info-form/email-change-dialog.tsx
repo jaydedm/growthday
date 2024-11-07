@@ -138,6 +138,7 @@ function EmailChangeForm({
             formContext={formContext}
           >
             <TextFieldElement
+              required
               fullWidth
               name={'email'}
               label={lingui.i18n.t({
@@ -331,6 +332,7 @@ function EmailConfirmForm({ closeDialog, newEmail }: EmailConfirmFormProps) {
             formContext={formContext}
           >
             <TextFieldElement
+              required
               fullWidth
               name={'code'}
               label={lingui.i18n.t({

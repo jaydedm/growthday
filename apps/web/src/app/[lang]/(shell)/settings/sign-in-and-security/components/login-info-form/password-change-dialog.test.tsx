@@ -6,6 +6,11 @@ import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import english from '@/locales/en.json';
 import { updatePassword, UpdatePasswordInput } from '@aws-amplify/auth';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('@aws-amplify/auth', () => ({
   updatePassword: jest.fn()
@@ -30,36 +35,44 @@ async function renderUI() {
   );
 }
 
-beforeEach(() => {
-  (useSession as jest.Mock).mockReturnValue({
-    data: {
-      idToken: 'mock-user-id-token',
-      accessToken: 'mock-user-access-token',
-      user
-    },
-    update: jest.fn()
-  });
-  (updatePassword as jest.Mock).mockResolvedValue({});
-});
-
-afterEach(() => {
-  jest.clearAllMocks();
-  testQueryClient.clear();
-});
-
 describe('PasswordChangeDialog', () => {
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
+    (useSession as jest.Mock).mockReturnValue({
+      data: {
+        idToken: 'mock-user-id-token',
+        accessToken: 'mock-user-access-token',
+        user
+      },
+      update: jest.fn()
+    });
+    (updatePassword as jest.Mock).mockResolvedValue({});
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
+    testQueryClient.clear();
+  });
+
   test('renders the PasswordChangeDialog and submits form successfully', async () => {
     await renderUI();
     const user = userEvent.setup();
 
     // Fill in the form fields using userEvent
     await user.type(
-      screen.getByLabelText('Current password'),
+      screen.getByLabelText('Current password *'),
       'OldPassword123!'
     );
-    await user.type(screen.getByLabelText('New password'), 'NewPassword123!');
+    await user.type(screen.getByLabelText('New password *'), 'NewPassword123!');
     await user.type(
-      screen.getByLabelText('Confirm password'),
+      screen.getByLabelText('Confirm password *'),
       'NewPassword123!'
     );
 
@@ -88,9 +101,9 @@ describe('PasswordChangeDialog', () => {
     const user = userEvent.setup();
 
     // Touch the fields by focusing and blurring them to trigger validation
-    const currentPasswordInput = screen.getByLabelText('Current password');
-    const newPasswordInput = screen.getByLabelText('New password');
-    const confirmPasswordInput = screen.getByLabelText('Confirm password');
+    const currentPasswordInput = screen.getByLabelText('Current password *');
+    const newPasswordInput = screen.getByLabelText('New password *');
+    const confirmPasswordInput = screen.getByLabelText('Confirm password *');
 
     await user.click(currentPasswordInput);
     await user.tab();
@@ -114,10 +127,10 @@ describe('PasswordChangeDialog', () => {
 
     // Fill in the form fields using userEvent
     await user.type(
-      screen.getByLabelText('Current password'),
+      screen.getByLabelText('Current password *'),
       'OldPassword123!'
     );
-    await user.type(screen.getByLabelText('New password'), 'short');
+    await user.type(screen.getByLabelText('New password *'), 'short');
 
     // Try to click the submit button (if not disabled), but we expect validation to show error without clicking submit
     const expectedMessage =
@@ -125,7 +138,7 @@ describe('PasswordChangeDialog', () => {
     const errorMessage = await screen.findByText(expectedMessage);
 
     expect(errorMessage).toBeVisible();
-    expect(screen.getByLabelText('New password')).toHaveAccessibleDescription(
+    expect(screen.getByLabelText('New password *')).toHaveAccessibleDescription(
       expectedMessage
     );
   });
@@ -136,12 +149,12 @@ describe('PasswordChangeDialog', () => {
 
     // Fill in the form fields using userEvent
     await user.type(
-      screen.getByLabelText('Current password'),
+      screen.getByLabelText('Current password *'),
       'OldPassword123!'
     );
-    await user.type(screen.getByLabelText('New password'), 'NewPassword123!');
+    await user.type(screen.getByLabelText('New password *'), 'NewPassword123!');
     await user.type(
-      screen.getByLabelText('Confirm password'),
+      screen.getByLabelText('Confirm password *'),
       'DifferentPassword123!'
     );
 
@@ -152,7 +165,7 @@ describe('PasswordChangeDialog', () => {
 
     expect(errorMessage).toBeVisible();
     expect(
-      screen.getByLabelText('Confirm password')
+      screen.getByLabelText('Confirm password *')
     ).toHaveAccessibleDescription(`The passwords you entered don't match`);
   });
 });

@@ -97,7 +97,9 @@ export function UserProfileEditMenu({
             {...bindTrigger(editNameDialogState)}
             onClick={handleNameEditOpen}
           >
-            <Trans id={'user-profile.edit-menu.edit-name'}>Edit Name</Trans>
+            <Trans id={'user-profile.edit-menu.edit-name'}>
+              Edit Display Name
+            </Trans>
           </MenuItem>
           <MenuItem onClick={handleViewPublicProfile}>
             <Trans id={'user-profile.edit-menu.view-profile'}>

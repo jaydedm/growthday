@@ -7,6 +7,11 @@ import {
   setBrazeUserAttributes,
   setBrazeUserAttributesFromSession
 } from '@/libs/braze/set-user-attributes';
+import { useRouter } from 'next/navigation';
+
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn()
+}));
 
 jest.mock('next-auth/react', () => ({
   useSession: jest.fn()
@@ -33,9 +38,15 @@ const defaultSession = {
 
 describe('useUpdateUserAttributes', () => {
   const mockUpdateSession = jest.fn();
+  const mockReplace = jest.fn();
+  const mockRefresh = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
+    (useRouter as jest.Mock).mockImplementation(() => ({
+      replace: mockReplace,
+      refresh: mockRefresh
+    }));
     (useSession as jest.Mock).mockReturnValue({
       update: mockUpdateSession,
       data: defaultSession

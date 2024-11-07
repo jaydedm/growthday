@@ -42,6 +42,7 @@ export function LoginInfoForm() {
     <FormContainer onSuccess={noop}>
       <Stack direction={'column'} spacing={3}>
         <TextField
+          required
           value={user?.email}
           label={lingui.i18n.t(
             `settings.sign-in-and-security.login-info.email-label`
@@ -67,6 +68,7 @@ export function LoginInfoForm() {
           }}
         />
         <TextField
+          required
           value={'1234567890'}
           label={lingui.i18n.t(
             `settings.sign-in-and-security.login-info.password-label`

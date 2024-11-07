@@ -1350,15 +1350,13 @@
       "cardAdd": "Ajouter une nouvelle carte",
       "creditCardInfoTitle": "Informations sur les cartes de crédit",
       "description": "Pour les questions relatives au support client, envoyez-nous un e-mail à tout moment à l'adresse <0>support@growthday.com</0>",
+      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
       "expiredOn": "Expiré le",
       "expiredSubscription": "Expiré",
-      "giftPurchasesTab": "Achats de cadeaux",
-      "manage": "Gérez",
       "memberSince": "Membre depuis <0>{memberSince}</0>",
       "membershipCancelDescription": "Désolée de te voir partir! Vous pourrez toujours participer aux Meetups communautaires et relever des défis gratuits, mais vous ne pourrez pas utiliser les outils de croissance ni accéder à du contenu premium",
       "membershipCancelTitle": "Avant d'annuler",
       "membershipTitle": "Adhésion",
-      "myPurchasesTab": "Mes achats",
       "nextPaymentDue": "Prochain paiement dû",
       "noSubscription": "Pas d'abonnement",
       "paymentFrequencyDaily": "Paiement quotidien",
@@ -1432,6 +1430,12 @@
       "title": "Connexion et sécurité",
       "user-info-form": {
         "countryLabel": "Pays",
+        "displayNameLabel": "Nom d'affichage",
+        "displayNamePlaceholder": "Nom d'affichage",
+        "firstNameLabel": "Prénom",
+        "firstNamePlaceholder": "Entrez votre prénom",
+        "lastNameLabel": "Nom de famille",
+        "lastNamePlaceholder": "Entrez votre nom de famille",
         "phoneNumberLabel": "Numéro de téléphone",
         "phoneNumberPlaceholder": "Numéro de téléphone",
         "stateLabel": "État",
@@ -1529,7 +1533,7 @@
     },
     "edit-menu": {
       "edit-cover-photo": "Modifier la photo de couverture",
-      "edit-name": "Modifier le nom",
+      "edit-name": "Modifier le nom d'affichage",
       "edit-profile-photo": "Modifier la photo de profil",
       "upload-cover-photo": "Télécharger la photo de couverture",
       "upload-profile-photo": "Télécharger une photo de profil",
@@ -1537,9 +1541,9 @@
     },
     "edit-name": {
       "cancel": "Annuler",
-      "name-label": "Nom complet",
+      "name-label": "Nom d'affichage",
       "submit": "Soumettre",
-      "title": "Modifier le nom"
+      "title": "Modifier le nom d'affichage"
     },
     "profile-image": {
       "alt-text": "Photo de profil",

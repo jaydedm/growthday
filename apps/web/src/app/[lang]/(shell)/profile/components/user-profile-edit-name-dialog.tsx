@@ -96,7 +96,7 @@ export function UserProfileEditNameDialogContent({
     <>
       <DialogTitle>
         <Typography>
-          <Trans id={'user-profile.edit-name.title'}>Edit name</Trans>
+          <Trans id={'user-profile.edit-name.title'}>Edit Display Name</Trans>
         </Typography>
       </DialogTitle>
       <DialogContent>
@@ -107,11 +107,12 @@ export function UserProfileEditNameDialogContent({
             onSuccess={onSubmit}
           >
             <TextFieldElement
+              required
               fullWidth
               name={'name'}
               label={lingui.i18n.t({
                 id: `user-profile.edit-name.name-label`,
-                message: 'Full name'
+                message: 'Display Name'
               })}
             />
           </FormContainer>
