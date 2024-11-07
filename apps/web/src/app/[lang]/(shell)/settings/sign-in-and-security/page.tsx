@@ -1,6 +1,4 @@
 import { streamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/server';
-import { auth } from '@/auth';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
@@ -52,9 +50,7 @@ export async function generateMetadata({
 export default async function SignInAndSecurityPage({ params }: PageProps) {
   // Set up server i18n instance to use translation
   await getI18nServer(params.lang);
-  const session = await auth();
-  const graphqlClient = await getServerGraphqlClient();
-  await streamCurrentUserProfile(graphqlClient, session);
+  await streamCurrentUserProfile();
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
