@@ -1,4 +1,4 @@
-import { getResourceName, getResourceNameWithContextPrefix } from './resource';
+import { getResourceName, getResourceNameWithContextPrefix } from './naming';
 
 const originalEnv = process.env;
 

@@ -13,7 +13,7 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
  */
 export function createRudderstackRole(
   scope: Construct,
-  eventBus: EventBus
+  eventBuses: EventBus[]
 ): Role {
   const accountId = ssm.StringParameter.valueForStringParameter(
     scope,
@@ -36,7 +36,7 @@ export function createRudderstackRole(
   role.addToPolicy(
     new PolicyStatement({
       actions: ['events:PutEvents'],
-      resources: [eventBus.eventBusArn]
+      resources: eventBuses.map((it) => it.eventBusArn)
     })
   );
 

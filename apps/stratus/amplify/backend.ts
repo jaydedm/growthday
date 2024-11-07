@@ -7,6 +7,7 @@ import { BrazeIntegrationConstruct } from './resources/braze-integration-constru
 import { applePaymentApiHandler } from './functions/apple-payment-api-events/resource';
 import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
+import { createRudderstackRole } from './resources/rudderstack-role';
 
 /**
  * Creates the root stack for `stratus` app
@@ -34,14 +35,20 @@ overrideParameterStorePermissions(
 
 export type Backend = typeof backend;
 
-
-
 const integrationStack = backend.createStack('braze');
 const paymentStack = backend.createStack('payment');
 
 const paymentWebhook = new PaymentConstruct(paymentStack, 'PaymentWebhooks');
 
-new BrazeIntegrationConstruct(integrationStack);
+const brazeIntegrationConstruct = new BrazeIntegrationConstruct(
+  integrationStack
+);
+
+// Create a shared RudderStack role
+createRudderstackRole(backend.stack, [
+  brazeIntegrationConstruct.revenueCatToBrazeBus,
+  paymentWebhook.eventBus
+]);
 
 // // Configure lambdas (in nimbus it's called override)
 // configureStratusExample(backend);
