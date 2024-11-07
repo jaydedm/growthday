@@ -5,6 +5,7 @@ import Amplify
 extension GraphQLRequest {
     static func searchMeetup(
         query: String,
+        visibility: [EntityVisibility],
         liveState: [MeetupLiveState]? = nil,
         hosting: Bool? = false,
         from: Int? = 0,
@@ -15,7 +16,7 @@ extension GraphQLRequest {
         let operationName = "searchMeetups"
         let document = """
 
-        query ($query: String, $liveState: [String], $hosting: Boolean, $sortField: String, $sortDirection: SearchMeetupsSortDirection, $from: Int, $size: Int) {
+        query ($query: String, $liveState: [String], $hosting: Boolean, $sortField: String, $sortDirection: SearchMeetupsSortDirection, $from: Int, $size: Int, $visibility: [String]) {
          \(operationName)(
             query: $query
             liveState: $liveState
@@ -24,6 +25,7 @@ extension GraphQLRequest {
             sortDirection: $sortDirection
             from: $from
             size: $size
+            visibility: $visibility
           ) {
             agenda
             createdAt
@@ -63,7 +65,8 @@ extension GraphQLRequest {
             "from": from as Any,
             "size": size as Any,
             "sortDirection": sortDirection as Any,
-            "sortField": sortField as Any
+            "sortField": sortField as Any,
+            "visibility": visibility.map({val in val.rawValue}) as Any
         ]
 
         if let liveState {
