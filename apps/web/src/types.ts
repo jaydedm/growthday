@@ -75,6 +75,16 @@ export type User = {
   }>;
 };
 
+export enum UserEntitlement {
+  AUDIO_COURSES = "01_AUDIO_COURSES",
+  VIDEO_COURSES = "01_VIDEO_COURSES",
+  STARTER = "01_STARTER",
+  MASTERY = "01_MASTERY",
+  PRO = "01_PRO",
+  CHPC = "03_CHPC",
+  ULTRA = "06_ULTRA",
+}
+
 export type UserInfoAddress = {
   state?: string | null | undefined;
   country?: string | null | undefined;

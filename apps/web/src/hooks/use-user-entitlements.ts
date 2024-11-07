@@ -4,17 +4,32 @@ import { authStore } from '@/stores/auth-store';
 import { useQuery } from '@tanstack/react-query';
 import { keys } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
+import { isUserDev } from '@/utils/acl';
+import { userEntitlementsStore } from '@/stores/user-entitlements-store';
 
 export function useUserEntitlements() {
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId() ?? '';
+  const user = authStore.useTracked.user();
+  const isDev = isUserDev(user);
+  const devEntitlements = userEntitlementsStore.use.entitlements();
+
   const { data: subscriberInfo } = useQuery(
     getSubscriberInfoQuery(graphqlClient, owner)
   );
 
+  const data = useMemo(() => {
+    if (!isDev) return subscriberInfo;
+    return {...subscriberInfo, entitlements: devEntitlements};
+  }, [
+    subscriberInfo,
+    devEntitlements,
+    isDev
+  ]);
+
   const entitlementKeys = useMemo(
-    () => keys(subscriberInfo?.entitlements),
-    [subscriberInfo]
+    () => keys(data?.entitlements),
+    [data]
   );
 
   const hasEntitlement = useCallback(
@@ -27,9 +42,9 @@ export function useUserEntitlements() {
   return useMemo(
     () => ({
       hasEntitlement,
-      subscriberInfo,
-      entitlements: subscriberInfo?.entitlements ?? {}
+      subscriberInfo: data,
+      entitlements: data?.entitlements ?? {},
     }),
-    [hasEntitlement, subscriberInfo]
+    [hasEntitlement, data]
   );
 }
