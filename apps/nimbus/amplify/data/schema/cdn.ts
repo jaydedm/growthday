@@ -2,8 +2,8 @@ import { a } from '@aws-amplify/backend';
 
 export const cdnSchema = {
   CdnImage: a.customType({
-    url: a.url().required(),
-    cdnId: a.id().required(),
+    url: a.url(),
+    cdnId: a.id(),
     width: a.integer(),
     height: a.integer()
   }),

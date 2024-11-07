@@ -43,11 +43,7 @@ export const commentSchema = {
     })
     .secondaryIndexes((index) => [
       index('type')
-        // Order of keys is important
-        // For query on combined key, parentId is required, createdAt is optional
-        // Can be queried using `beginsWith` operator with parentId = $parentId, createdAt: ""
-        // Only works when createdAt is the last sort key
-        .sortKeys(['parentId', 'createdAt'])
+        .sortKeys(['createdAt'])
         .name('byType')
         .queryField('listCommentByType'),
       index('threadId').sortKeys(['parentId', 'createdAt']),
@@ -67,12 +63,7 @@ export const commentSchema = {
     // Author information
     authorId: a.id(),
     displayName: a.string(),
-    profileImage: a.customType({
-      url: a.url(),
-      cdnId: a.id(),
-      width: a.integer(),
-      height: a.integer()
-    }),
+    profileImage: a.ref('CdnImage'),
     // If the comment is for an entity the following info will be provided
     entityInfo: a.customType({
       entityId: a.string(),
@@ -87,13 +78,15 @@ export const commentSchema = {
     }),
     commentId: a.id().required(),
     content: a.string(),
+    isEdited: a.boolean(),
     parentId: a.id(),
     parentType: a.enum(['ENTITY', 'JOURNAL', 'CHECKLIST', 'COMMENT']),
     /** Indicates if the comment is pinned. */
     pinnedState: a.enum(['PINNED', 'UNPINNED']),
     createdAt: a.datetime().required(),
     likesCount: a.integer(),
-    commentsCount: a.integer()
+    commentsCount: a.integer(),
+    images: a.ref('CdnImage').array()
   }),
 
   /**

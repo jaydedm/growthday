@@ -66,6 +66,8 @@ export async function getLatestFeed(
         try {
           const entity = await fetchEntity(comment.parentId);
 
+          logger.debug('entity', entity);
+
           return {
             authorId: comment?.author?.owner,
             displayName: comment.author.displayName,
@@ -88,12 +90,14 @@ export async function getLatestFeed(
             },
             commentId: comment.id,
             content: comment?.content,
+            isEdited: comment?.isEdited,
             parentId: comment?.parentId,
             parentType: comment?.parentType,
             pinnedState: comment?.pinnedState,
             createdAt: comment?.createdAt,
             likesCount: comment?.likesCount || 0,
-            commentsCount: comment?.commentsCount || 0
+            commentsCount: comment?.commentsCount || 0,
+            images: comment?.images || []
           };
         } catch (entityError) {
           logger.error('Error fetching entity for comment:', {
@@ -141,7 +145,7 @@ async function listCommentByType(
       variables: { limit, nextToken }
     })) as GraphQLResult<any>;
 
-    logger.debug('Fetched listCommentByType result:', JSON.stringify(result));
+    logger.debug('Fetched listCommentByType', { result });
 
     return result;
   } catch (error) {
@@ -155,25 +159,35 @@ query ListCommentByType ($nextToken: String = null, $limit: Int = 10) {
   listCommentByType(type: COMMENT, sortDirection: DESC, nextToken: $nextToken, limit: $limit) {
     nextToken
     items {
-      visibility
-      type
-      parentType
-      parentId
-      id
-      createdAt
-      content
       commentsCount
+      content
+      createdAt
+      id
+      isEdited
       likesCount
+      owner
+      parentId
+      parentType
       pinnedState
+      threadId
+      type
+      updatedAt
+      version
+      visibility
       author {
         owner
         displayName
         profileImage {
-          height
           url
+          height
           width
           cdnId
         }
+      }
+      images {
+        height
+        url
+        width
       }
     }
   }
