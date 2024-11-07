@@ -3,6 +3,7 @@ import { getResourceName } from './naming';
 import { EventBus } from 'aws-cdk-lib/aws-events';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { addBaselineTags } from './tags';
+import { getCdkContext } from './context';
 
 /**
  * Creates an EventBus for handling events and stores event bus ARN in SSM.
@@ -14,7 +15,7 @@ export function createEventBus(scope: Construct, name: string): EventBus {
   });
 
   new ssm.StringParameter(scope, `${name}EventBusArnParameter`, {
-    parameterName: `/amplify/stratus/${name}EventBusArn`,
+    parameterName: `/amplify/stratus/${getCdkContext().name}/${name}EventBusArn`,
     stringValue: eventBus.eventBusArn,
     description: `ARN of the ${name} EventBus`
   });
