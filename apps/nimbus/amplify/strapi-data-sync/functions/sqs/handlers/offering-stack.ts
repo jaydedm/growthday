@@ -35,9 +35,9 @@ export class OfferingStackHandler extends SyncHandler {
       id: OfferingStackHandler.getId(entry),
       readableTitle: entry.readableTitle,
       offeringId: OfferingHandler.getId(entry.offering),
-      orderBumpId: entry.orderBump
-        ? OfferingHandler.getId(entry.orderBump)
-        : null
+      ...(entry.orderBump
+        ? { orderBumpId: OfferingHandler.getId(entry.orderBump) }
+        : {})
     };
   }
 }

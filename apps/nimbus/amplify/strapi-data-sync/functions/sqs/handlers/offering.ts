@@ -6,6 +6,7 @@ import { SyncHandler } from '../sync-handler';
 import { CreateOfferingInput, CreateOfferingProductInput } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { OfferingProductHandler } from './offering-product';
+import { ProductHandler } from './product';
 
 type OfferingAndOfferingProduct = IOffering & {
   offeringProducts: CreateOfferingProductInput[];
@@ -35,10 +36,10 @@ export class OfferingHandler extends SyncHandler {
     const offeringProducts: CreateOfferingProductInput[] = [];
 
     entry.products?.forEach((product) => {
-      if (entry.id && product.stripePriceId) {
+      if (entry.id && (product.productSku || product.stripePriceId)) {
         offeringProducts.push({
           offeringId: OfferingHandler.getId(entry),
-          productId: product.stripePriceId
+          productId: ProductHandler.getId(product)
         });
       }
     });
