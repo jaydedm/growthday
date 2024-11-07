@@ -84,30 +84,35 @@ export function useListComments(input: ListCommentsInput, limit?: number) {
         paginationLimit = limit;
       }
 
-      const response = await graphqlClient.models.Comment.listCommentByType(
-        {
-          type,
-          parentIdCreatedAt: {
-            beginsWith: { parentId, createdAt: '' }
-          }
-        },
-        {
-          nextToken: pageParam,
-          limit: paginationLimit,
-          selectionSet: listCommentsSelectionSet,
-          sortDirection: ModelSortDirection.DESC
-        }
-      );
+      // const response = await graphqlClient.models.Comment.listCommentByType(
+      //   {
+      //     type,
+      //     parentIdCreatedAt: {
+      //       beginsWith: { parentId, createdAt: '' }
+      //     }
+      //   },
+      //   {
+      //     nextToken: pageParam,
+      //     limit: paginationLimit,
+      //     selectionSet: listCommentsSelectionSet,
+      //     sortDirection: ModelSortDirection.DESC
+      //   }
+      // );
 
-      if (response.errors?.length) {
-        throw response.errors;
-      }
+      // if (response.errors?.length) {
+      //   throw response.errors;
+      // }
+      //
+      // return {
+      //   comments: compact(
+      //     response.data
+      //   ) as unknown as CommentSelectionSetResponse[],
+      //   nextToken: response.nextToken
+      // };
 
       return {
-        comments: compact(
-          response.data
-        ) as unknown as CommentSelectionSetResponse[],
-        nextToken: response.nextToken
+        comments: [] as CommentSelectionSetResponse[],
+        nextToken: ''
       };
     },
     select: (infiniteData) => {

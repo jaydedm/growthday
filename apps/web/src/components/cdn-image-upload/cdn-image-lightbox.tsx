@@ -19,7 +19,7 @@ export function CdnImageLightbox({ images, ...props }: CdnImageLightboxProps) {
       (image): SlideImage => ({
         height: image.height ?? 0,
         width: image.width ?? 0,
-        src: image.url,
+        src: image.url ?? '',
         type: 'image',
         imageFit: 'contain',
         alt: ''

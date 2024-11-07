@@ -264,7 +264,7 @@ export function NavbarPopoverMenu() {
               message: 'Profile picture'
             })
           }
-          src={src}
+          src={src ?? undefined}
           sx={{
             width: 36,
             height: 36,

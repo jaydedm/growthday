@@ -70,7 +70,7 @@ function ProfilePictureEditDialog({
       onImageSelected?.(...args);
       closeDialog?.();
       // Remove previous profile picture
-      if (profileImage) {
+      if (profileImage?.cdnId) {
         try {
           await deleteImage({ id: profileImage.cdnId });
         } catch {
@@ -84,7 +84,7 @@ function ProfilePictureEditDialog({
   // Remove the image from storage and update user profile
   const onRemoveImage = useStableCallback(async () => {
     closeDialog?.();
-    if (profileImage?.url) {
+    if (profileImage?.cdnId) {
       updateUserProfile({
         profileImage: null
       });
@@ -452,7 +452,7 @@ export const UserProfileAvatar = forwardRef<
             message: 'Profile picture'
           })
         }
-        src={src}
+        src={src ?? undefined}
         onClick={() => {
           if (canViewImage) {
             openLightbox();

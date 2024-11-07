@@ -93,7 +93,7 @@ export function UserProfilePreview() {
           >
             <Avatar
               alt={profile?.displayName ?? 'Profile picture'}
-              src={profileImageHref}
+              src={profileImageHref ?? undefined}
               sx={{
                 mt: 0,
                 width: USER_PROFILE_PREVIEW_AVATAR_SIZE,

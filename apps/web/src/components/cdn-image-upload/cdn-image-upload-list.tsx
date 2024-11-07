@@ -98,7 +98,7 @@ export const CdnImageUploadList = forwardRef<
     // Handling deleting of uploaded images
     const handleRemove = async (uploadedImage: CdnImage) => {
       try {
-        if (!skipDelete) {
+        if (!skipDelete && uploadedImage.cdnId) {
           await deleteCdnImage({ id: uploadedImage.cdnId });
         }
         onChange?.((existingUploadedImages) =>
@@ -143,7 +143,7 @@ export const CdnImageUploadList = forwardRef<
                     setImageIndex(index);
                     openLightbox();
                   }}
-                  src={image.url}
+                  src={image.url ?? ''}
                   key={image.cdnId}
                   {...(!readOnly && { onRemove: () => handleRemove(image) })}
                   width={itemWidth}

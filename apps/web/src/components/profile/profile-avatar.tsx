@@ -7,7 +7,7 @@ import React from 'react';
 
 interface ProfileAvatarProps {
   profileImage?: {
-    url?: string;
+    url?: Nullable<string>;
     height?: Nullable<number>;
     width?: Nullable<number>;
   } | null;
