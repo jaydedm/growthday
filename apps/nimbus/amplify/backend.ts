@@ -6,6 +6,7 @@ import { auth } from './auth/resource';
 import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
+import { enabledXrayInLambdas } from './enabledXrayInLambdas';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
@@ -183,3 +184,9 @@ addBaselineTagsToFunctions(
 // which are routed to the event bridge on an event bus for daily
 // Then published onto the SQS queue and processed by the lambda handler
 createDailyWebhookResources(backend);
+
+enabledXrayInLambdas(
+  backend.getPaymentMethodHandler.resources.cfnResources.cfnFunction,
+  backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction,
+  backend.updatePaymentMethodHandler.resources.cfnResources.cfnFunction
+);
