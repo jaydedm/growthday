@@ -42,7 +42,7 @@ async function renderUI() {
 }
 
 function createSessionFromUser(inputUser: User): Session {
-  return { user: inputUser, idToken: '', expires: '' };
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
 }
 
 describe('EmailChangeDialog', () => {
@@ -51,7 +51,10 @@ describe('EmailChangeDialog', () => {
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (confirmUserAttribute as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
-      data: { idToken: 'mock-user-id-token' },
+      data: {
+        idToken: 'mock-user-id-token',
+        accessToken: 'mock-user-access-token'
+      },
       update: jest.fn((attributes: Partial<User>) => {
         authStore.set.session(
           createSessionFromUser({ ...user, ...attributes })

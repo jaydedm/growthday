@@ -3,6 +3,7 @@
 import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
+import { useBoolean } from 'usehooks-ts';
 import * as yup from 'yup';
 import { SocialSignup } from '../../components/social-signup';
 import { Trans } from '@lingui/macro';
@@ -50,6 +51,11 @@ export function SignInForm({
   defaultValues
 }: SignInFormProps) {
   const { i18n } = useLingui();
+  const {
+    value: isLoading,
+    setTrue: startLoading,
+    setFalse: endLoading
+  } = useBoolean();
 
   const formContext = useForm<SignInFormInput>({
     defaultValues: {
@@ -60,6 +66,7 @@ export function SignInForm({
   });
 
   const handleSignIn = async (data: SignInFormInput) => {
+    startLoading();
     try {
       analytics.track('Click', {
         element_id: 'sign-in-button',
@@ -83,6 +90,7 @@ export function SignInForm({
         'error',
         i18n.t('auth-errors.incorrect-username-password-error')
       );
+      endLoading();
     }
   };
 
@@ -152,7 +160,7 @@ export function SignInForm({
         <LoadingButton
           id="sign-in-button"
           data-testid="sign-in-button"
-          loading={formContext.formState.isSubmitting}
+          loading={isLoading}
           type="submit"
           size="large"
           fullWidth

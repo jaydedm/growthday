@@ -2,6 +2,7 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import { authenticateUser } from '@/libs/cognito/authenticate-user';
 import { refreshToken } from '@/libs/cognito/refresh-token';
 import {
+  getIdTokenExpiry,
   getUserFromIdToken,
   sessionToToken
 } from '@/libs/cognito/session-to-token';
@@ -10,9 +11,7 @@ import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
-import { decodeJWT } from '@aws-amplify/core';
 import upperFirst from 'lodash-es/upperFirst';
-import assign from 'lodash-es/assign';
 import NextAuth, { AuthError, Session } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 
@@ -68,7 +67,8 @@ export const { handlers, auth } = NextAuth({
         profile(profile, tokens) {
           return {
             refreshToken: tokens.refresh_token,
-            idToken: tokens.id_token
+            idToken: tokens.id_token,
+            accessToken: tokens.access_token
           } as unknown as User;
         }
       };
@@ -101,16 +101,19 @@ export const { handlers, auth } = NextAuth({
     encode: (params) => {
       const idToken = params.token?.idToken ?? '';
       const refreshToken = params.token?.refreshToken ?? '';
+      const accessToken = params.token?.accessToken ?? '';
       const error = params.token?.error ?? '';
 
-      return `${idToken}|${refreshToken}|${error}`;
+      return [idToken, accessToken, refreshToken, error].join('|');
     },
     decode: (params) => {
-      const [idToken, refreshToken, error] = params.token?.split('|') ?? [];
+      const [idToken, accessToken, refreshToken, error] =
+        params.token?.split('|') ?? [];
 
-      return idToken && refreshToken
+      return idToken && accessToken && refreshToken
         ? ({
             idToken,
+            accessToken,
             refreshToken,
             error
           } as JWT)
@@ -124,11 +127,9 @@ export const { handlers, auth } = NextAuth({
         return produce(session as Session, (draft) => {
           draft.error = token.error;
           draft.idToken = token.idToken;
+          draft.accessToken = token.accessToken;
           draft.user = getUserFromIdToken(draft.idToken);
-          const decodedToken = decodeJWT(draft.idToken);
-          draft.expires = dayjs(
-            (decodedToken.payload.exp ?? 0) * 1000
-          ).toISOString();
+          draft.expires = getIdTokenExpiry(draft.idToken);
         });
       }
       return session;
@@ -139,12 +140,11 @@ export const { handlers, auth } = NextAuth({
      * @param params - The parameters for the JWT function.
      * @param params.token - The current JWT token.
      * @param params.user - The user object, available on first login.
-     * @param params.session - The session object, available on session update trigger.
      * @param params.trigger - The trigger event, can be 'update' or other custom triggers.
      * @returns A promise that resolves to a JWT token.
      * @throws If the refresh token is missing or refresh token fails.
      */
-    async jwt({ token, user, session, trigger }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         // First login, use the user object to save token
         console.log(
@@ -153,55 +153,51 @@ export const { handlers, auth } = NextAuth({
         return user as unknown as JWT;
       }
 
-      if (trigger === 'update' && session) {
-        console.log(
-          '[JWT] Session update trigger detected. Merging session data into token.'
-        );
-        token = assign(token, session);
-      }
-
       if (token?.error === 'RefreshAccessTokenError') {
         return null;
       }
 
-      const decodedToken = decodeJWT(token.idToken);
-      // We'll refresh the token 5 minutes before the expiry
-      const tokenExpiry = dayjs((decodedToken.payload.exp ?? 0) * 1000);
-      const minutesUntilExpiry = tokenExpiry.diff(dayjs(), 'minutes');
+      let shouldRefresh = trigger === 'update';
 
-      if (minutesUntilExpiry >= 5) {
-        // Subsequent logins, if the `idToken` is still valid, return the JWT
+      if (!shouldRefresh) {
+        // We'll refresh the token 5 minutes before the expiry
+        const tokenExpiry = getIdTokenExpiry(token.idToken);
+        const minutesUntilExpiry = dayjs(tokenExpiry).diff(dayjs(), 'minutes');
+        shouldRefresh = minutesUntilExpiry < 5;
+      }
+
+      if (!shouldRefresh) {
+        // Subsequent logins, if the `idToken` is still valid and user didn't request for session update, return the JWT
         return token;
-      } else {
-        // Subsequent logins, if the `idToken` has expired, try to refresh it
-        if (!token.refreshToken) {
-          console.log(
-            '[JWT] Missing refresh token. Cannot refresh access token.'
-          );
-          throw new Error('MissingRefreshAccessToken');
-        }
+      }
 
-        try {
-          console.log(
-            '[JWT] Token expired or near expiry. Attempting to refresh token.'
-          );
-          const session = await refreshToken({
-            email: token.email as string,
-            refreshToken: token.refreshToken
-          });
+      if (!token.refreshToken) {
+        console.log(
+          '[JWT] Missing refresh token. Cannot refresh access token.'
+        );
+        throw new Error('MissingRefreshAccessToken');
+      }
 
-          const newToken = sessionToToken(session!);
-          console.log('[JWT] Token refreshed successfully.');
+      // Subsequent logins, if the `idToken` has expired or user requested for session update, try to refresh it
+      try {
+        console.log('[JWT] Attempting to refresh token.');
+        const sessionUser = getUserFromIdToken(token.idToken);
+        const session = await refreshToken({
+          email: sessionUser.email,
+          refreshToken: token.refreshToken
+        });
 
-          return {
-            ...token,
-            ...newToken
-          };
-        } catch (error: any) {
-          console.log(`[JWT] Error refreshing token: ${error.message}`);
-          // The error property can be used client-side to handle the refresh token error
-          return { ...token, error: 'RefreshAccessTokenError' as const };
-        }
+        const newToken = sessionToToken(session!);
+        console.log('[JWT] Token refreshed successfully.');
+
+        return {
+          ...token,
+          ...newToken
+        };
+      } catch (error: any) {
+        console.log(`[JWT] Error refreshing token: ${error.message}`);
+        // The error property can be used client-side to handle the refresh token error
+        return { ...token, error: 'RefreshAccessTokenError' as const };
       }
     }
   }

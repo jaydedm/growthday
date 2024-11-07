@@ -34,6 +34,7 @@ beforeEach(() => {
   (useSession as jest.Mock).mockReturnValue({
     data: {
       idToken: 'mock-user-id-token',
+      accessToken: 'mock-user-access-token',
       user
     },
     update: jest.fn()

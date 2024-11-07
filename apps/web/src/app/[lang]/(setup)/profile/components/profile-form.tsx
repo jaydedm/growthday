@@ -1,5 +1,6 @@
 'use client';
 
+import { useBoolean } from 'usehooks-ts';
 import { CompleteProfileInput, useCompleteProfile } from '../api/complete';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
@@ -11,8 +12,6 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import Link from '@mui/material/Link';
-import Typography from '@mui/material/Typography';
 import { useRouter } from 'next/navigation';
 import {
   FormContainer,
@@ -44,6 +43,11 @@ export function ProfileForm() {
   const user = authStore.get.user();
   const { i18n } = useLingui();
   const router = useRouter();
+  const {
+    value: isLoading,
+    setTrue: startLoading,
+    setFalse: endLoading
+  } = useBoolean();
   const formContext = useForm<CompleteProfileInput>({
     defaultValues: {
       given_name: user?.given_name ?? '',
@@ -56,6 +60,7 @@ export function ProfileForm() {
   const { mutateAsync: completeProfile } = useCompleteProfile();
 
   const handleSubmit = async (data: CompleteProfileInput) => {
+    startLoading();
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
@@ -72,6 +77,7 @@ export function ProfileForm() {
         defaultMessage: i18n.t('auth-errors.profile-complete-error')
       });
       snackbarStore.set.create('error', message);
+      endLoading();
     }
   };
 
@@ -197,7 +203,7 @@ export function ProfileForm() {
           }}
         />
         <LoadingButton
-          loading={formContext.formState.isSubmitting}
+          loading={isLoading}
           type="submit"
           id="complete-profile-button"
           data-testid="complete-profile-button"

@@ -1,5 +1,6 @@
 'use client';
 
+import { useBoolean } from 'usehooks-ts';
 import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { authStore } from '@/stores/auth-store';
@@ -43,6 +44,11 @@ export function SignUpForm() {
     useRecaptcha();
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
+  const {
+    value: isLoading,
+    setTrue: startLoading,
+    setFalse: endLoading
+  } = useBoolean();
 
   const formContext = useForm<SignUpFormInput>({
     defaultValues: {
@@ -52,6 +58,7 @@ export function SignUpForm() {
   });
 
   const handleSignUp = async (data: SignUpFormInput) => {
+    startLoading();
     try {
       analytics.track('Click', {
         element_id: 'sign-up-button',
@@ -77,6 +84,7 @@ export function SignUpForm() {
         defaultMessage: i18n.t('auth-errors.signup-error')
       });
       snackbarStore.set.create('error', message);
+      endLoading();
     }
   };
 
@@ -165,7 +173,7 @@ export function SignUpForm() {
             </Typography>
           </Stack>
           <LoadingButton
-            loading={formContext.formState.isSubmitting}
+            loading={isLoading}
             id="sign-up-button"
             data-testid="sign-up-button"
             type="submit"
