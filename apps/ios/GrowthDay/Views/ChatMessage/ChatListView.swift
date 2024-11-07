@@ -105,6 +105,7 @@ struct ChatListView: View {
                     viewModel.subscribeToChatRoomUpdateEvents()
                     viewModel.subscribeToMessageCreateEvents()
                     viewModel.subscribeToMessageUpdateEvents()
+                    viewModel.subscribeToMessageDeleteEvents()
 
                     // Mark the user as at the bottom initially
                     isUserAtBottom = true

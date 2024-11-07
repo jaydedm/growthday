@@ -399,6 +399,44 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
+    
+    static func onChatMessageDeleteSubscription(roomId: String) -> GraphQLRequest<ChatMessage> {
+            let operationName = "onDeleteMessage"
+            let document = """
+            subscription OnDeleteMessageSubscription($roomId: ID!) {
+                \(operationName)(filter: {roomId: {eq: $roomId}}) {
+                    type
+                    content
+                    createdAt
+                    id
+                    pinnedState
+                    owner
+                    roomId
+                    updatedAt
+                    mediaPosition
+                    owner
+                    author {
+                        displayName
+                        publicProfileId
+                        profileImage {
+                            height
+                            cdnId
+                            url
+                            width
+                        }
+                    }
+                }
+            }
+            """
+
+            return GraphQLRequest<ChatMessage>(
+                document: document,
+                variables: ["roomId": roomId],
+                responseType: ChatMessage.self,
+                decodePath: operationName,
+                authMode: AWSAuthorizationType.amazonCognitoUserPools
+            )
+        }
 
 }
 

@@ -13,6 +13,10 @@ class ChatMessageViewModel {
 
     var onMessageUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<ChatMessage>>?
     var onMessageUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
+    
+    var onMessageDeleteSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<ChatMessage>>?
+    var onMessageDeleteSubscriptionState: SubscriptionConnectionState = .disconnected
+
     var isLoading: Bool = true
 
     var isAtBottom: Bool = true
@@ -22,12 +26,15 @@ class ChatMessageViewModel {
     var isModerator: Bool = false
     var isBanned: Bool = false
     var pinnedMessageList: [ChatMessage] = []
-
+    var hasMoreData: Bool = true
+    private var isFetching: Bool = false
 
     deinit {
         onChatRoomUpdateSubscription?.cancel()
         onMessageCreateSubscription?.cancel()
         onMessageUpdateSubscription?.cancel()
+        onMessageDeleteSubscription?.cancel()
+
     }
 
     func getMessageList(selfPublicProfileId: String, parentId: String?) async {
@@ -79,12 +86,16 @@ class ChatMessageViewModel {
 
     func loadMoreMessages() async {
         guard let roomId = chatRoom?.id else { return }
-
+        guard !isFetching && hasMoreData else { return }
+        isFetching = true
+        
         // Fetch more messages using pagination
         guard let messageResponse = await GrowthDayAPI.query(
             request: .listChatMessageByRoomIdAndCreatedAt(roomId: roomId, limit: 50, nextToken: nextToken)
         ) else {
             print("Error: Failed to fetch chat messages.")
+            self.hasMoreData = false
+            self.isFetching = false
             return
         }
 
@@ -96,8 +107,9 @@ class ChatMessageViewModel {
 
         // Update the pagination token for the next batch of older messages
         nextToken = messageResponse.nextToken
-
+        hasMoreData = messageResponse.nextToken != nil
         isLoading = false
+        self.isFetching = false
     }
 
     func create(content: String, parentId: String, mediaPosition: Double = 0) {
@@ -224,6 +236,37 @@ class ChatMessageViewModel {
             switch result {
             case .success(let room):
                 chatRoom = room
+            default:
+                break
+            }
+        default:
+            break
+        }
+    }
+    
+    func subscribeToMessageDeleteEvents() {
+        guard let roomId = chatRoom?.id else { return }
+        if onMessageDeleteSubscriptionState != .disconnected { return }
+        
+        Task {
+            onMessageDeleteSubscription = await GrowthDayAPI.subscribe(request: .onChatMessageDeleteSubscription(roomId: roomId))
+            
+            if let onMessageDeleteSubscription {
+                for try await subscriptionEvent in onMessageDeleteSubscription {
+                    handleMessageDeletionEvent(subscriptionEvent)
+                }
+            }
+        }
+    }
+    
+    private func handleMessageDeletionEvent(_ event: GraphQLSubscriptionEvent<ChatMessage>) {
+        switch event {
+        case .data(let result):
+            switch result {
+            case .success(let message):
+                if let index = list.firstIndex(where: { $0.id == message.id }) {
+                    list.remove(at: index)
+                }
             default:
                 break
             }
