@@ -31,7 +31,10 @@ export function searchExploreMeetupsQuery(graphqlClient: GraphqlClient) {
       const { errors, data } = await graphqlClient.graphql({
         query: searchMeetups,
         variables: {
-          liveState: [MeetupLiveState.UPCOMING, MeetupLiveState.LIVE],
+          liveState: [
+            MeetupLiveState.UPCOMING,
+            MeetupLiveState.LIVE
+          ],
           visibility: [EntityVisibility.PUBLIC],
           from: pageParam || undefined,
           size: pageSize,
@@ -73,7 +76,12 @@ export function searchHostingMeetupsQuery(graphqlClient: GraphqlClient) {
       const { errors, data } = await graphqlClient.graphql({
         query: searchMeetups,
         variables: {
-          liveState: [MeetupLiveState.UPCOMING, MeetupLiveState.LIVE],
+          liveState: [
+            MeetupLiveState.UPCOMING,
+            MeetupLiveState.LIVE,
+            MeetupLiveState.CANCELED,
+            MeetupLiveState.ENDED
+          ],
           visibility: [EntityVisibility.PRIVATE, EntityVisibility.PUBLIC],
           from: pageParam || undefined,
           size: pageSize,

@@ -192,7 +192,9 @@
     },
     "meetups": {
       "card": {
+        "canceledBadge": "CANCELED",
         "duration": "{duration, plural, one {# minute} other {# minutes}}",
+        "endedBadge": "ENDED",
         "liveBadge": "LIVE",
         "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}"
       },

@@ -14,11 +14,11 @@ import {
   Typography
 } from '@mui/material';
 import dayjs from 'dayjs';
-import { useRouter } from 'next-nprogress-bar';
 import Image from 'next/image';
 import urlJoin from 'proper-url-join';
-import { Suspense } from 'react';
 import { MeetupCtaWithEntity } from '../../../meetups/[slug]/components/details-page/meetup-cta';
+import { useRouter } from 'next-nprogress-bar';
+import { Suspense, useMemo } from 'react';
 import { RsvpStatusWithMeetup } from '../../../meetups/[slug]/components/details-page/rsvp-status';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
 import { TimezoneLabel } from '../../../meetups/components/timezone-label';
@@ -27,8 +27,60 @@ type MeetupCommunityCardDateProps = Pick<MeetupCommunityCardProps, 'meetup'>;
 
 function MeetupCommunityCardDate({ meetup }: MeetupCommunityCardDateProps) {
   const duration = meetup.duration ?? 0;
-  const isLive = meetup.liveState === MeetupLiveState.LIVE;
   const isToday = dayjs.utc(meetup.startTime).tz().isToday();
+
+  const liveStateBadge = useMemo(() => {
+    switch (meetup.liveState) {
+      case MeetupLiveState.LIVE:
+        return (
+          <Grid>
+            <Chip
+              color="error"
+              size="small"
+              sx={{
+                borderRadius: 1
+              }}
+              label={<Trans id="community.meetups.card.liveBadge">LIVE</Trans>}
+            />
+          </Grid>
+        );
+      case MeetupLiveState.ENDED:
+        return (
+          <Grid>
+            <Chip
+              color="default"
+              size="small"
+              sx={{
+                borderRadius: 1
+              }}
+              label={
+                <Trans id="community.meetups.card.endedBadge">ENDED</Trans>
+              }
+            />
+          </Grid>
+        );
+      case MeetupLiveState.CANCELED:
+        return (
+          <Grid>
+            <Chip
+              color="default"
+              size="small"
+              sx={{
+                borderRadius: 1
+              }}
+              label={
+                <Trans id="community.meetups.card.canceledBadge">
+                  CANCELED
+                </Trans>
+              }
+            />
+          </Grid>
+        );
+      default:
+        return null;
+    }
+  }, [meetup.liveState]);
+
   const isCurrentYear = dayjs
     .utc(meetup.startTime)
     .tz()
@@ -36,22 +88,17 @@ function MeetupCommunityCardDate({ meetup }: MeetupCommunityCardDateProps) {
 
   return (
     <Grid container alignItems="center" gap={1}>
-      {isLive && (
-        <Grid>
-          <Chip
-            color="error"
-            size="small"
-            sx={{
-              borderRadius: 1
-            }}
-            label={<Trans id="community.meetups.card.liveBadge">LIVE</Trans>}
-          />
-        </Grid>
-      )}
+      {liveStateBadge}
       <Grid>
         <Typography
           variant="body2"
-          color={isLive ? 'error' : isToday ? 'secondary' : 'text.secondary'}
+          color={
+            meetup.liveState === MeetupLiveState.LIVE
+              ? 'error'
+              : isToday && meetup.liveState === MeetupLiveState.UPCOMING
+                ? 'secondary'
+                : 'text.secondary'
+          }
         >
           {dayjs
             .utc(meetup.startTime)

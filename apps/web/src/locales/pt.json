@@ -192,7 +192,9 @@
     },
     "meetups": {
       "card": {
+        "canceledBadge": "CANCELADO",
         "duration": "{duration, plural, one {# minuto} other {# minutos}}",
+        "endedBadge": "TERMINOU",
         "liveBadge": "AO VIVO",
         "rsvpCount": "{rsvpCount, plural, one {# CONFIRMAR} other {# Confirmações de presença}}"
       },
