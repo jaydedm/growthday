@@ -26,6 +26,7 @@ export function LogoutButton() {
       data-testid="logout-button"
       onClick={handleLogout}
       variant="outlined"
+      size="small"
     >
       <Trans id="setup.logoutCta">Logout</Trans>
     </Button>

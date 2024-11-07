@@ -5,6 +5,7 @@ import { SignInDialog } from '@/app/[lang]/(auth)/sign-in/components/sign-in-dia
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { PaymentMethodSkeleton } from '@/components/payment-method/payment-method-skeleton';
+import { InputLabel } from '@mui/material';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
 import { campaignStore } from '../store/campaign-store';
@@ -206,56 +207,45 @@ export function CampaignForm({
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            gap: 2
+            gap: { xs: 1.5, sm: 2, md: 3 }
           }}
         >
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 0.5
+          <TextFieldElement
+            id="email-input"
+            data-testid="email-input"
+            name="email"
+            type="email"
+            label={<Trans id="campaign-form.email-label">Email address</Trans>}
+            placeholder={i18n.t({
+              id: 'campaign-form.email-placeholder',
+              message: 'Enter email address'
+            })}
+            margin="none"
+            aria-label={i18n.t({
+              id: 'campaign-form.email-placeholder',
+              message: 'Enter email address'
+            })}
+            required
+            autoComplete="email"
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'email-input',
+                type: 'TEXT',
+                parent_id: 'campaign-page'
+              });
             }}
-          >
-            <FormLabel required sx={{ fontSize: '0.875rem' }}>
-              <Trans id="campaign-form.email-label">Email address</Trans>
-            </FormLabel>
-            <TextFieldElement
-              id="email-input"
-              data-testid="email-input"
-              name="email"
-              type="email"
-              placeholder={i18n.t({
-                id: 'campaign-form.email-placeholder',
-                message: 'Enter email address'
-              })}
-              margin="none"
-              aria-label={i18n.t({
-                id: 'campaign-form.email-placeholder',
-                message: 'Enter email address'
-              })}
-              required
-              autoComplete="email"
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'email-input',
-                  type: 'TEXT',
-                  parent_id: 'campaign-page'
-                });
-              }}
-              InputProps={{ readOnly: !!user?.email }}
-            />
-          </Box>
+            InputProps={{ readOnly: !!user?.email }}
+          />
           {!skipPaymentMethod && (
             <Box
               sx={{
                 display: 'flex',
-                flexDirection: 'column',
-                gap: 0.5
+                flexDirection: 'column'
               }}
             >
-              <FormLabel required sx={{ fontSize: '0.875rem' }}>
+              <InputLabel required>
                 <Trans id="campaign-form.card-label">Card details</Trans>
-              </FormLabel>
+              </InputLabel>
               <InlinePaymentMethod
                 showOnlyCard
                 paymentMethodRef={paymentMethodRef}

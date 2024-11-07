@@ -20,7 +20,7 @@ export default async function AuthLayout({ children }: LayoutProps) {
           lg={4}
         >
           <Stack
-            spacing={4}
+            spacing={{ xs: 1.5, sm: 2, md: 3 }}
             margin="auto"
             width={372}
             maxWidth="100%"
@@ -29,7 +29,7 @@ export default async function AuthLayout({ children }: LayoutProps) {
             <GrowthDayLogo />
             {children}
           </Stack>
-          <Box py={2} />
+          <Box py={{ xs: 1, sm: 2 }} />
           <AuthFooter />
         </Grid>
         <Grid

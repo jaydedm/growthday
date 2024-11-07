@@ -96,67 +96,63 @@ export function SignInForm({
 
   return (
     <FormContainer formContext={formContext} onSuccess={handleSignIn}>
-      <Stack spacing={4} direction="column">
-        <Stack spacing={0} direction="column">
-          <TextFieldElement
-            id="email-input"
-            data-testid="email-input"
-            name="email"
-            type="email"
-            placeholder={i18n.t('sign-in.email-placeholder')}
-            margin="normal"
-            aria-label={i18n.t('sign-in.email-placeholder')}
-            required
-            autoComplete="email"
-            onClick={() => {
-              analytics.track('Click', {
-                element_id: 'email-input',
-                type: 'TEXT',
-                parent_id: 'sign-in-page'
-              });
-            }}
-          />
-          <PasswordElement
-            id="password-input"
-            data-testid="password-input"
-            name="password"
-            placeholder={i18n.t('sign-in.password-placeholder')}
-            margin="normal"
-            required
-            onClick={() => {
-              analytics.track('Click', {
-                element_id: 'password-input',
-                type: 'TEXT',
-                parent_id: 'sign-in-page'
-              });
-            }}
-          />
-          <Link
-            variant="body2"
-            color="text.secondary"
-            underline="always"
-            href="/forgot-password"
-            {...ForgotPasswordProps}
-            onClick={(event) => {
-              analytics.track('Click', {
-                element_id: 'forgot-password-button',
-                type: 'BUTTON',
-                parent_id: 'sign-in-page'
-              });
-              ForgotPasswordProps?.onClick?.(event);
-            }}
-            sx={[
-              { alignSelf: 'flex-start' },
-              ...(Array.isArray(ForgotPasswordProps?.sx)
-                ? ForgotPasswordProps?.sx
-                : [ForgotPasswordProps?.sx])
-            ]}
-          >
-            <Trans id="sign-in.forgot-password-link">
-              Forgot your password?
-            </Trans>
-          </Link>
-        </Stack>
+      <Stack spacing={{ xs: 1.5, sm: 2, md: 3 }} direction="column">
+        <TextFieldElement
+          id="email-input"
+          data-testid="email-input"
+          name="email"
+          type="email"
+          placeholder={i18n.t('sign-in.email-placeholder')}
+          margin="none"
+          aria-label={i18n.t('sign-in.email-placeholder')}
+          required
+          autoComplete="email"
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'email-input',
+              type: 'TEXT',
+              parent_id: 'sign-in-page'
+            });
+          }}
+        />
+        <PasswordElement
+          id="password-input"
+          data-testid="password-input"
+          name="password"
+          placeholder={i18n.t('sign-in.password-placeholder')}
+          margin="none"
+          required
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'password-input',
+              type: 'TEXT',
+              parent_id: 'sign-in-page'
+            });
+          }}
+        />
+        <Link
+          variant="body2"
+          color="text.secondary"
+          underline="always"
+          href="/forgot-password"
+          {...ForgotPasswordProps}
+          onClick={(event) => {
+            analytics.track('Click', {
+              element_id: 'forgot-password-button',
+              type: 'BUTTON',
+              parent_id: 'sign-in-page'
+            });
+            ForgotPasswordProps?.onClick?.(event);
+          }}
+          sx={[
+            { alignSelf: 'flex-start' },
+            ...(Array.isArray(ForgotPasswordProps?.sx)
+              ? ForgotPasswordProps?.sx
+              : [ForgotPasswordProps?.sx])
+          ]}
+        >
+          <Trans id="sign-in.forgot-password-link">Forgot your password?</Trans>
+        </Link>
         <LoadingButton
           id="sign-in-button"
           data-testid="sign-in-button"

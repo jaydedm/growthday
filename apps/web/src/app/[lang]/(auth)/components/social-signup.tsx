@@ -9,6 +9,7 @@ import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
+import Skeleton from '@mui/material/Skeleton';
 import Stack, { StackProps } from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { signIn } from 'next-auth/react';
@@ -22,6 +23,33 @@ const identityProviders = outputs.auth.oauth.identity_providers;
 
 const isGoogleAuthEnabled = identityProviders.includes('GOOGLE');
 const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
+
+export function SocialSignupSkeleton() {
+  return (
+    <>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={{ xs: 1.5, sm: 2, md: 3 }}
+      >
+        <Skeleton
+          sx={{ borderRadius: '4rem' }}
+          width="100%"
+          height={42}
+          variant="circular"
+        />
+        <Skeleton
+          sx={{ borderRadius: '4rem' }}
+          width="100%"
+          height={42}
+          variant="circular"
+        />
+      </Stack>
+      <Box py={1.25} flex={1}>
+        <Divider />
+      </Box>
+    </>
+  );
+}
 
 export function SocialSignup({
   analyticsParentId,
@@ -63,8 +91,12 @@ export function SocialSignup({
   }
 
   return (
-    <Stack direction="column" spacing={3} {...stackProps}>
-      <Stack direction="row" spacing={1} my={3}>
+    <Stack
+      direction="column"
+      spacing={{ xs: 1.5, sm: 2, md: 3 }}
+      {...stackProps}
+    >
+      <Stack direction="row" spacing={1} my={2}>
         <Box py={1.25} flex={1}>
           <Divider />
         </Box>
@@ -75,7 +107,10 @@ export function SocialSignup({
           <Divider />
         </Box>
       </Stack>
-      <Stack direction="row" spacing={2}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={{ xs: 1.5, sm: 2, md: 3 }}
+      >
         {isGoogleAuthEnabled && (
           <Button
             data-testid="google-sign-up-button"

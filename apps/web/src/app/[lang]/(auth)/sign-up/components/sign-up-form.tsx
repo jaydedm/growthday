@@ -109,69 +109,67 @@ export function SignUpForm() {
         </Typography>
       </Stack>
       <FormContainer formContext={formContext} onSuccess={handleSignUp}>
-        <Stack spacing={4} direction="column">
-          <Stack spacing={2} direction="column">
-            <TextFieldElement
-              data-testid="email-input"
-              name="email"
-              id="email-input"
-              type="email"
-              placeholder={i18n.t('sign-up.email-placeholder')}
-              margin="normal"
-              aria-label={i18n.t('sign-up.email-placeholder')}
-              required
-              autoComplete="email"
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'email-input',
-                  type: 'TEXT',
-                  parent_id: 'sign-up-page'
-                });
-              }}
-            />
-            <PasswordElement
-              id="password-input"
-              data-testid="password-input"
-              name="password"
-              placeholder={i18n.t('sign-up.password-placeholder')}
-              margin="normal"
-              aria-label={i18n.t('sign-up.password-placeholder')}
-              required
-              onClick={() => {
-                analytics.track('Click', {
-                  element_id: 'password-input',
-                  type: 'TEXT',
-                  parent_id: 'sign-up-page'
-                });
-              }}
-            />
-            <Typography
-              textAlign="center"
-              color="text.secondary"
-              variant="caption"
-            >
-              <Trans id="sign-up.spam-warning">
-                You&apos;re one step away from extraordinary growth in your
-                life. Unsubscribe anytime. By registering, you agree to our{' '}
-                <Link
-                  target="_blank"
-                  href="https://www.growthday.com/terms"
-                  aria-label={i18n.t('sign-up.aria.terms-of-use')}
-                >
-                  terms of use
-                </Link>{' '}
-                and{' '}
-                <Link
-                  target="_blank"
-                  href="https://www.growthday.com/privacy"
-                  aria-label={i18n.t('sign-up.aria.privacy-policy')}
-                >
-                  privacy policy
-                </Link>
-                .
-              </Trans>
-            </Typography>
-          </Stack>
+        <Stack spacing={{ xs: 1.5, sm: 2, md: 3 }} direction="column">
+          <TextFieldElement
+            data-testid="email-input"
+            name="email"
+            id="email-input"
+            type="email"
+            placeholder={i18n.t('sign-up.email-placeholder')}
+            margin="none"
+            aria-label={i18n.t('sign-up.email-placeholder')}
+            required
+            autoComplete="email"
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'email-input',
+                type: 'TEXT',
+                parent_id: 'sign-up-page'
+              });
+            }}
+          />
+          <PasswordElement
+            id="password-input"
+            data-testid="password-input"
+            name="password"
+            placeholder={i18n.t('sign-up.password-placeholder')}
+            margin="none"
+            aria-label={i18n.t('sign-up.password-placeholder')}
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'password-input',
+                type: 'TEXT',
+                parent_id: 'sign-up-page'
+              });
+            }}
+          />
+          <Typography
+            textAlign="center"
+            color="text.secondary"
+            variant="caption"
+          >
+            <Trans id="sign-up.spam-warning">
+              You&apos;re one step away from extraordinary growth in your life.
+              Unsubscribe anytime. By registering, you agree to our{' '}
+              <Link
+                target="_blank"
+                href="https://www.growthday.com/terms"
+                aria-label={i18n.t('sign-up.aria.terms-of-use')}
+              >
+                terms of use
+              </Link>{' '}
+              and{' '}
+              <Link
+                target="_blank"
+                href="https://www.growthday.com/privacy"
+                aria-label={i18n.t('sign-up.aria.privacy-policy')}
+              >
+                privacy policy
+              </Link>
+              .
+            </Trans>
+          </Typography>
           <LoadingButton
             loading={isLoading}
             id="sign-up-button"

@@ -1,15 +1,9 @@
-import facebookLogo from '@/assets/logos/facebook.webp';
-import googleLogo from '@/assets/logos/google.webp';
+import { SocialSignupSkeleton } from '@/app/[lang]/(auth)/components/social-signup';
 import { AspectRatio } from '@/components/aspect-ratio';
-import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import FormLabel from '@mui/material/FormLabel';
 import Skeleton from '@mui/material/Skeleton';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 
 export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
   return (
@@ -17,7 +11,7 @@ export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 3,
+        gap: { xs: 1.5, sm: 2, md: 3 },
         maxWidth: 560,
         marginX: 'auto',
         width: '100%'
@@ -34,7 +28,7 @@ export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 2,
+          gap: { xs: 1.5, sm: 2, md: 3 },
           borderColor: 'divider',
           borderWidth: 1,
           borderStyle: 'solid',
@@ -72,32 +66,12 @@ export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
           </Typography>
         </Box>
       </Box>
-      {!isSignedIn && (
-        <>
-          <Stack direction="row" spacing={2}>
-            <Skeleton
-              sx={{ borderRadius: '4rem' }}
-              width="100%"
-              height={42}
-              variant="circular"
-            />
-            <Skeleton
-              sx={{ borderRadius: '4rem' }}
-              width="100%"
-              height={42}
-              variant="circular"
-            />
-          </Stack>
-          <Box py={1.25} flex={1}>
-            <Divider />
-          </Box>
-        </>
-      )}
+      {!isSignedIn && <SocialSignupSkeleton />}
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 2
+          gap: { xs: 1.5, sm: 2, md: 3 }
         }}
       >
         <Box

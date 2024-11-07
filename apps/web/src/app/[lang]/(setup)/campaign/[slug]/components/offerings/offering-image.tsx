@@ -19,12 +19,12 @@ export function OfferingImage({ image, heading }: OfferingImageProps) {
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 2,
+        gap: { xs: 1.5, sm: 2 },
         borderColor: 'divider',
         borderWidth: 1,
         borderStyle: 'solid',
         borderRadius: 2,
-        p: 3
+        p: { xs: 1.5, sm: 2, md: 3 }
       }}
     >
       {image?.url && (

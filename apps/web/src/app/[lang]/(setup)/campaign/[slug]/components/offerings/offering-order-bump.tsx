@@ -1,7 +1,6 @@
+import { StyledCheckbox } from './styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Checkbox from '@mui/material/Checkbox';
 import { Offering } from '../../api/types';
 
 export type OfferingOrderBumpProps = {
@@ -14,7 +13,7 @@ export function OfferingOrderBump({ offering }: OfferingOrderBumpProps) {
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 3,
+        gap: { xs: 1.5, sm: 2, md: 3 },
         maxWidth: 560,
         marginX: 'auto',
         p: 3,
@@ -25,20 +24,7 @@ export function OfferingOrderBump({ offering }: OfferingOrderBumpProps) {
       }}
     >
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <Alert
-        component="label"
-        icon={<Checkbox sx={{ margin: -1 }} color="success" />}
-        severity="success"
-        sx={{
-          fontSize: '1rem',
-          cursor: 'pointer',
-          borderWidth: 1,
-          borderColor: 'success.main',
-          borderStyle: 'solid'
-        }}
-      >
-        {offering.cta}
-      </Alert>
+      <StyledCheckbox label={offering.cta} />
     </Box>
   );
 }
