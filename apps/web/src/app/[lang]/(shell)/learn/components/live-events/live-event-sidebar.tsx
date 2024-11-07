@@ -115,7 +115,7 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
         <EntityNote fill entity={entity} />
       </TabPanel>
       <TabPanel sx={{ p: 0 }} value={LiveEventTabsEnum.CHAT}>
-        <LiveChat slugId={entity?.id} />
+        <LiveChat />
       </TabPanel>
     </TabContext>
   );

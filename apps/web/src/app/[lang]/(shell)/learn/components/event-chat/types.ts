@@ -1,10 +1,12 @@
-import { VirtuosoMessageListProps } from "@virtuoso.dev/message-list";
+import { VirtuosoMessageListMethods, VirtuosoMessageListProps } from "@virtuoso.dev/message-list";
+import { RefObject } from "react";
 
 export type EventChatMessage = {
   id?: string; 
   owner: string | undefined;
   content: string;
   createdAt: string;
+  updatedAt?: string;
   author: Author;
   mediaPosition?: number;
   key?: string
@@ -20,11 +22,27 @@ export type Author = {
   };
 };
 
+export interface VirtuosoMessageListContext {
+  context: boolean;
+  loadingNewer: boolean;
+  initiallyLoaded: boolean
+  unseenMessages: number
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>
+}
+
 export const onCreateMessageSubSelectionSet = ['content'] as const;
 
 
 export interface OnCreateMessageSubscriptionResponse {
   onCreateMessage: EventChatMessage;
+}
+
+export interface OnUpdateMessageSubscriptionResponse {
+  onUpdateMessage: EventChatMessage;
+}
+
+export interface OnDeleteMessageSubscriptionResponse {
+  onDeleteMessage: EventChatMessage;
 }
 
 export type VirtuosoProps = VirtuosoMessageListProps<EventChatMessage, any>;
