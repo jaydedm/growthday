@@ -47,7 +47,7 @@ const EntityNote = dynamic(
 export type EntitySidebarProps = {
   parentEntity?: ParentEntityItem;
   entity: EntityItem | ParentEntityItem;
-  noteParentId?: Note['parentId']
+  noteParentId?: Note['parentId'];
 };
 
 enum EntityTabsEnum {
@@ -56,7 +56,11 @@ enum EntityTabsEnum {
   Comments = 'comments'
 }
 
-export function EntitySidebar({ entity, parentEntity, noteParentId }: EntitySidebarProps) {
+export function EntitySidebar({
+  entity,
+  parentEntity,
+  noteParentId
+}: EntitySidebarProps) {
   const hasOutline = Boolean(
     parentEntity?.entityType === EntityType.COURSE &&
       parentEntity?.children?.entities?.length
@@ -90,12 +94,12 @@ export function EntitySidebar({ entity, parentEntity, noteParentId }: EntitySide
             />
           )}
           <Tab
-            label={<Trans id="learn.tabNotes">Notes</Trans>}
-            value={EntityTabsEnum.Notes}
-          />
-          <Tab
             label={<Trans id="learn.tabComments">Comments</Trans>}
             value={EntityTabsEnum.Comments}
+          />
+          <Tab
+            label={<Trans id="learn.tabNotes">Notes</Trans>}
+            value={EntityTabsEnum.Notes}
           />
         </TabList>
       </Box>
@@ -104,9 +108,6 @@ export function EntitySidebar({ entity, parentEntity, noteParentId }: EntitySide
           <EntityOutline parentEntity={parentEntity} />
         </TabPanel>
       )}
-      <TabPanel sx={{ p: 0 }} value={EntityTabsEnum.Notes}>
-        <EntityNote fill entity={entity} noteParentId={noteParentId} />
-      </TabPanel>
       <TabPanel sx={{ p: 2 }} value={EntityTabsEnum.Comments}>
         <EntityComments
           threadId={entity.id}
@@ -122,6 +123,9 @@ export function EntitySidebar({ entity, parentEntity, noteParentId }: EntitySide
             enableImageUpload={entity.entityType === EntityType.CHALLENGE}
           />
         </EntityComments>
+      </TabPanel>
+      <TabPanel sx={{ p: 0 }} value={EntityTabsEnum.Notes}>
+        <EntityNote fill entity={entity} noteParentId={noteParentId} />
       </TabPanel>
     </TabContext>
   );
