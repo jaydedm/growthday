@@ -85,7 +85,7 @@ export function formatDuration(
  * calculateNextUpdate(45); // Returns 1000 (1 second)
  *
  * // Zero or negative duration
- * calculateNextUpdate(0); // Returns 0
+ * calculateNextUpdate(0); // Returns 1000 (1 second)
  * ```
  */
 export function calculateNextUpdate(duration: number): number {
@@ -94,7 +94,7 @@ export function calculateNextUpdate(duration: number): number {
 
   // Handle zero or negative duration
   if (dayjsDuration.asSeconds() <= 0) {
-    return 0;
+    return 1000;
   }
 
   // For durations >= 1 day, update at the start of next day
