@@ -29,8 +29,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
+import com.growthday.extensions.ActionContext
 import com.growthday.models.EventDetailsViewModel
 import com.growthday.models.SnackbarManager
+import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.EventAction
 import com.growthday.models.state.EventDetailsState
 import com.growthday.navigation.LocalAuthNavController
@@ -93,20 +95,34 @@ fun EventDetailsScreen(
                     }
                 },
                 bottomBar = {
+                    val playerModel = rememberPlayerViewModel()
                     EventDetailsBottomBar(
                         context = context,
                         scope = scope,
                         notesSheetState = notesSheetState,
                         attendingState = attendingState,
                         data = data,
-                        id = id,
                         onShowNotes = {
                             showNotes = true
                         },
-                        onEventAction = viewModel::onMeetupAction,
+                        onEventAction = { action, event ->
+                            when (action) {
+                                EventAction.JOIN_ENABLED, EventAction.WATCH -> {
+                                    authNavController.popBackStack()
+                                    event?.act(
+                                        ActionContext(
+                                            playerModel = playerModel,
+                                            appContext = context
+                                        )
+                                    )
+                                }
+
+                                else -> {}
+                            }
+                        },
                         onShowAttending = {
                             showAttending = true
-                            viewModel.onMeetupAction(EventAction.RSVP, id)
+                            viewModel.onRSVPMeetup(id)
                         }
                     )
                 }

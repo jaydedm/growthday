@@ -2,6 +2,7 @@ package com.growthday.models.state
 
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EntityLiveState
+import com.growthday.models.Event
 
 sealed interface EventDetailsState {
     sealed interface Initial : EventDetailsState {
@@ -18,6 +19,7 @@ sealed interface EventDetailsState {
         val eventShareUrl: String?,
         val eventLiveState: EntityLiveState?,
         val eventRSVP: Boolean,
+        val event: Event?
     ) : EventDetailsState
 }
 

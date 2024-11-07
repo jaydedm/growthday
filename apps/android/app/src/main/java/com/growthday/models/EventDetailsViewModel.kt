@@ -13,7 +13,6 @@ import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.models.DailyCallViewModel.SubscriptionConnectionState
-import com.growthday.models.state.EventAction
 import com.growthday.models.state.EventDetailsState
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createEventRsvp
@@ -67,7 +66,8 @@ class EventDetailsViewModel @Inject constructor(
                         eventCover = event?.images?.firstOrNull()?.url,
                         eventShareUrl = event?.shareUrl,
                         eventLiveState = liveStateEvent ?: event?.liveState,
-                        eventRSVP = eventRSVP
+                        eventRSVP = eventRSVP,
+                        event = event
                     )
                 }
 
@@ -121,16 +121,7 @@ class EventDetailsViewModel @Inject constructor(
         }
     }
 
-    fun onMeetupAction(meetupAction: EventAction, id: String) {
-        when (meetupAction) {
-            EventAction.RSVP -> onRSVPMeetup(id)
-            else -> {
-                // no-op
-            }
-        }
-    }
-
-    private fun onRSVPMeetup(id: String) {
+    fun onRSVPMeetup(id: String) {
         viewModelScope.launch {
             createEventRsvp(
                 createdAt = Temporal.DateTime(Instant.now().toString()).format(),

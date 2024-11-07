@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.growthday.R
 import com.growthday.extensions.getStartsInMessage
+import com.growthday.models.Event
 import com.growthday.models.state.EventAction
 import com.growthday.models.state.EventDetailsState
 import com.growthday.styles.TextVariant
@@ -50,10 +51,9 @@ fun EventDetailsBottomBar(
     notesSheetState: SheetState,
     attendingState: SheetState,
     data: EventDetailsState.Data,
-    id: String,
     onShowNotes: () -> Unit,
     onShowAttending: () -> Unit,
-    onEventAction: (EventAction, String) -> Unit,
+    onEventAction: (EventAction, Event?) -> Unit,
 ) {
     Column(modifier = Modifier.navigationBarsPadding()) {
         if (data.eventLiveState == EntityLiveState.UPCOMING) {
@@ -150,7 +150,7 @@ fun EventDetailsBottomBar(
                                 }
 
                                 else -> {
-                                    onEventAction(action, id)
+                                    onEventAction(action, data.event)
                                 }
                             }
                         }

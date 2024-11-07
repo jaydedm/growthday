@@ -99,6 +99,7 @@ fun MediaItem.getCustomMetadata(): CustomMetadata? {
                 assetType = mediaMetadata.extras?.getString("assetType")
                     ?.let { type -> AssetType.valueOf(type) } ?: AssetType.VIDEO_URL,
                 shareUrl = mediaMetadata.extras?.getString("shareUrl"),
+                liveState = mediaMetadata.extras?.getString("liveState")
             )
         }
     } catch (e: Exception) {

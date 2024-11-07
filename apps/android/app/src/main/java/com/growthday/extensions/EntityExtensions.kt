@@ -353,4 +353,5 @@ data class CustomMetadata(
     val entityType: EntityType,
     val assetType: AssetType,
     val shareUrl: String?,
+    val liveState: String?
 )
