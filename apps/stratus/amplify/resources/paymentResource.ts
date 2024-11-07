@@ -34,12 +34,12 @@ export class PaymentWebhooks extends Construct {
     // Read Rudderstack configuration from SSM Parameter Store
     const rudderstackAccountId = ssm.StringParameter.valueForStringParameter(
       this,
-      '/config/stratus/rudderstack.account.id'
+      '/stratus/rudderstack.account.id'
     );
 
     const rudderstackExternalId = ssm.StringParameter.valueForStringParameter(
       this,
-      '/config/stratus/rudderstack.external.id'
+      '/stratus/rudderstack.external.id'
     );
 
     this.eventBus = this.createEventBus();
@@ -179,7 +179,7 @@ export class PaymentWebhooks extends Construct {
   /** Creates an SSM parameter to store the EventBus ARN */
   private createEventBusParameter(): ssm.StringParameter {
     return new ssm.StringParameter(this, `${this.id}EventBusArnParameter`, {
-      parameterName: '/stratus/PaymentWebhooksEventBusArn',
+      parameterName: '/config/stratus/PaymentWebhooksEventBusArn',
       stringValue: this.eventBus.eventBusArn,
       description: 'ARN of the RevenueCat Webhooks EventBus'
     });

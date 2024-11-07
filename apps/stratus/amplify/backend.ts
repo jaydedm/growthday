@@ -2,6 +2,9 @@ import { defineBackend } from '@aws-amplify/backend';
 import { storage } from './storage/resource';
 import { stratusExample } from './functions/example/resource';
 import { PaymentWebhooks } from './resources/paymentResource';
+import { applePaymentApiHandler } from './functions/apple-payment-api-events/resource';
+import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
+import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
 
 /**
  * Creates the root stack for `stratus` app
@@ -16,8 +19,15 @@ const backend = defineBackend({
   storage,
 
   // Lambdas
-  stratusExample
+  stratusExample,
+  applePaymentApiHandler,
+  applePaymentRevenueCatHandler
 });
+
+overrideParameterStorePermissions(
+  backend.applePaymentApiHandler.resources.lambda,
+  backend.applePaymentRevenueCatHandler.resources.lambda
+);
 
 export type Backend = typeof backend;
 
