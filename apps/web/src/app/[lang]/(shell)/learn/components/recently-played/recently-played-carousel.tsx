@@ -16,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { orderBy } from 'lodash-es';
 import { ReactElement, useMemo } from 'react';
-import { getRecentlyPlayed } from '../../api/recently-played/get-recently-played';
+import { listRecentlyPlayed } from '../../api/recently-played/list-recently-played';
 import { getRecentlyPlayedQueryKey } from '../../api/recently-played/query-options';
 import { RecentlyPlayedItem } from '../../api/recently-played/types';
 import { EntityCard } from '../entities/entity-card';
@@ -59,12 +59,11 @@ export function RecentlyPlayedCarousel({
   CarouselProps
 }: RecentlyPlayedCarouselProps) {
   const { i18n } = useLingui();
-  const userId = authStore.get.user()?.sub;
-  const owner = userId ? `${userId}::${userId}` : '';
+  const userId = authStore.useTracked.userId() ?? '';
 
   const graphqlClient = useGraphqlClient();
   const { data, error } = useSuspenseQuery(
-    getRecentlyPlayed(graphqlClient, owner, 12)
+    listRecentlyPlayed(graphqlClient, userId, 12)
   );
 
   // Cache data into the queryClient for future requests

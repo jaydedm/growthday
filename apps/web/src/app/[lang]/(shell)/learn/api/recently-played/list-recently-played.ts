@@ -7,7 +7,7 @@ import {
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
 
-export function getRecentlyPlayed(
+export function listRecentlyPlayed(
   graphqlClient: GraphqlClient,
   owner: string,
   numResults: number

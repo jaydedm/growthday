@@ -10,7 +10,7 @@ import { Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Suspense } from 'react';
-import { getRecentlyPlayed } from './api/recently-played/get-recently-played';
+import { listRecentlyPlayed } from './api/recently-played/list-recently-played';
 import { ChallengeCard } from './components/challenges/challenge-card';
 import { EntityCarousel } from './components/entities/entity-carousel';
 import { RecommendationsEntityCarousel } from './components/entities/recommendations-entity-carousel';
@@ -33,7 +33,7 @@ export default async function LearnPage(
 
   if (user) {
     // Only prefetch recently played for users
-    queryClient.prefetchQuery(getRecentlyPlayed(graphqlClient, user.id, 12));
+    queryClient.prefetchQuery(listRecentlyPlayed(graphqlClient, user.id, 12));
   }
   queryClient.prefetchQuery(
     browseEntities(graphqlClient, EntityType.COURSE, {

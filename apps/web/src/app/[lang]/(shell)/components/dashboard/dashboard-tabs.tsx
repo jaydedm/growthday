@@ -1,11 +1,14 @@
 'use client';
 
-import { useListRecentlyPlayeds } from '@/app/[lang]/(shell)/learn/api/recently-played/list';
+import { listRecentlyPlayed } from '@/app/[lang]/(shell)/learn/api/recently-played/list-recently-played';
 import { CarouselSkeleton } from '@/components/carousel/carousel-skeleton';
 import { StyledTab, StyledTabList } from '@/components/styled-tab';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
+import { useQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
@@ -34,7 +37,12 @@ const RecentlyPlayedCarousel = dynamic(
 
 export function DashboardTabs() {
   const [tab, setTab] = useState('recommended');
-  const { data: recentlyPlayeds } = useListRecentlyPlayeds();
+  const userId = authStore.useTracked.userId() ?? '';
+
+  const graphqlClient = useGraphqlClient();
+  const { data: recentlyPlayed } = useQuery(
+    listRecentlyPlayed(graphqlClient, userId, 12)
+  );
 
   return (
     <TabContext value={tab}>
@@ -46,7 +54,7 @@ export function DashboardTabs() {
             <Trans id="dashboard.recommendedTab">Recommended for you</Trans>
           }
         />
-        {(recentlyPlayeds?.length ?? 0) > 0 && (
+        {(recentlyPlayed?.length ?? 0) > 0 && (
           <StyledTab
             color="secondary"
             value="continue"
