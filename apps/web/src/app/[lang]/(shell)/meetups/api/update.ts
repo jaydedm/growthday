@@ -64,7 +64,7 @@ export function useOnMeetupUpdate(slugId?: string) {
       next: async (data) => {
         await updateMeetup(data.slugId, (old) => {
           old.liveState = data?.liveState ?? old.liveState;
-          old.roomUrl = data?.liveState ?? old.roomUrl;
+          old.roomUrl = data?.roomUrl ?? old.roomUrl;
         });
       }
     });
