@@ -83,6 +83,7 @@ export function useCreateCommentLike() {
       // Optimistically update the cache for the comment like count
       const revertCommentsCache = await updateCommentContentInStore({
         id: payload.commentId,
+        threadId: payload.threadId,
         likesCount: (payload.likesCount ?? 0) + 1,
         commentsCount: null,
         content: null,

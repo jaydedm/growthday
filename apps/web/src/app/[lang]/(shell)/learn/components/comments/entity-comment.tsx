@@ -95,6 +95,7 @@ export function EntityComment({
     if (commentLike) {
       deleteLike({
         id: commentLike.id,
+        threadId: comment.threadId,
         commentId: comment.id ?? '',
         likesCount: comment.likesCount,
         parentId: comment.parentId,
@@ -132,7 +133,6 @@ export function EntityComment({
           displayName={comment.author?.displayName}
           profileImage={comment.author?.profileImage}
           size={36}
-          // comment={comment}
         />
       </StyledAvatarContainer>
       <Box sx={{ width: '100%' }}>

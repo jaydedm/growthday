@@ -3,6 +3,8 @@
 import { CommentType, UpdateCommentInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 import {
   InfiniteData,
   useMutation,
@@ -11,22 +13,22 @@ import {
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
 import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
+import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import {
-  FlattenedCommunityFeedData,
-  getCommunityFeedInfiniteQueryKey
-} from '../../../community/api/community-feed';
 
 // Type definition for the input of the update comment mutation
 export type UpdateCommentMutationInput = Pick<
   UpdateCommentInput,
   'content' | 'id' | 'likesCount' | 'commentsCount' | 'images'
 > &
-  Pick<CommentSelectionSetResponse, 'parentId' | 'type'>;
+  Pick<CommentSelectionSetResponse, 'threadId' | 'parentId' | 'type'>;
 
 /**
  * Custom hook to update the content of a comment in the local store.
@@ -37,6 +39,7 @@ export function useUpdateCommentInStore() {
 
   return useCallback(
     async (variables: UpdateCommentMutationInput) => {
+      const threadId = variables.threadId;
       const parentId = variables.parentId;
       const type = variables.type ?? CommentType.COMMENT;
 
@@ -45,6 +48,7 @@ export function useUpdateCommentInStore() {
       }
 
       const commentsQueryKeyPrefix = listCommentsQueryKey({
+        threadId,
         parentId,
         type
       });
@@ -154,7 +158,7 @@ export function useUpdateCommentInStore() {
  * Deletion is handled by marking the comment as redacted and emptying the content
  */
 export function useUpdateCommentMutation() {
-  const queryClient = useQueryClient();
+  const { i18n } = useLingui();
   const graphqlClient = useGraphqlClient();
   const updateCommentContentInStore = useUpdateCommentInStore();
 
@@ -165,19 +169,31 @@ export function useUpdateCommentMutation() {
         images: variables.images,
         content: variables.content ?? ''
       });
+
       if (response.errors?.length) {
-        throw response.errors;
+        const errorMessage = `Failed to update comment: ${response.errors
+          .map((error) => error.message)
+          .join(', ')}`;
+        console.error(errorMessage);
+
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'entity-comment.errors.edit',
+            message: 'Error editing comment. Please try again later!'
+          })
+        );
+        throw new Error(errorMessage);
       }
+
       return response.data;
     },
     onMutate: async (variables) => {
-      const parentId = variables.parentId;
-      const type = variables.type ?? CommentType.COMMENT;
+      const { parentId, type = CommentType.COMMENT } = variables;
 
-      if (!parentId) {
-        return;
-      }
-      // Optimistically update the comment content in the local store
+      if (!parentId) return;
+
+      // Optimistically update comment content in the local store
       const onError = await updateCommentContentInStore(variables);
       return { onError };
     },

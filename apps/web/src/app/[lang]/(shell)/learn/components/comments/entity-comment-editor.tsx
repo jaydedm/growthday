@@ -1,6 +1,10 @@
 'use client';
 
 import { CdnImage, CommentParentType, CommentType } from '@/__generated__/API';
+import {
+  CdnImageUploadList,
+  CdnImageUploadListRef
+} from '@/components/cdn-image-upload/cdn-image-upload-list';
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
@@ -13,15 +17,12 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
+import dayjs from 'dayjs';
 import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
-import {
-  CdnImageUploadList,
-  CdnImageUploadListRef
-} from '@/components/cdn-image-upload/cdn-image-upload-list';
-import dayjs from 'dayjs';
 
 export function EntityCommentsEditor({
+  threadId,
   parentId,
   commentParentType,
   commentContent,
@@ -33,6 +34,7 @@ export function EntityCommentsEditor({
   initialCommentImages,
   enableImageUpload
 }: {
+  threadId: string;
   parentId: string;
   mode: 'CREATE' | 'REPLY' | 'EDIT';
   commentContent?: string; // for edit mode
@@ -69,7 +71,7 @@ export function EntityCommentsEditor({
       return;
     }
     await createCommentMutation({
-      threadId: parentId,
+      threadId: threadId,
       content: value,
       parentId: parentId,
       type: CommentType.COMMENT,

@@ -2,7 +2,9 @@ import { CommentType, ModelSortDirection } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import { OverridePathToArray } from '@/types';
+import { useLingui } from '@lingui/react';
 import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/data';
 import compact from 'lodash-es/compact';
@@ -10,7 +12,7 @@ import compact from 'lodash-es/compact';
 const MAX_COMMENTS_PAGE_SIZE = 10;
 const MAX_COMMENT_REPLIES_PAGE_SIZE = 3;
 
-// Selection set for comments, defining the fields to be fetched
+/** Selection set for comments, defining the fields to be fetched */
 export const listCommentsSelectionSet = [
   'id',
   'content',
@@ -39,88 +41,97 @@ export type CommentSelectionSetResponse = OverridePathToArray<
 
 export type CommentsPaginatedResponse = {
   comments: CommentSelectionSetResponse[];
-  nextToken: string | null | undefined;
+  nextToken: string | null;
 };
 
 export type InfiniteCommentsPaginatedResponse =
-  | InfiniteData<CommentsPaginatedResponse, string>
+  | InfiniteData<CommentsPaginatedResponse>
   | undefined;
 
 export type ListCommentsInput = {
+  threadId: CommentSelectionSetResponse['threadId'];
   parentId: CommentSelectionSetResponse['parentId'];
   type: NonNullable<CommentSelectionSetResponse['type']>;
 };
 
+/**
+ * Generates a unique query key for the `useListComments` hook.
+ *
+ * @param input - The input parameters for filtering comments.
+ * @param limit - Optional limit on the number of comments to fetch.
+ * @returns A unique key for the query.
+ */
 export const listCommentsQueryKey = (
   input: ListCommentsInput,
   limit?: number
 ) => ['comments', 'list', input, ...(limit ? [{ limit }] : [])] as const;
 
 /**
- * Custom hook to list comments by parent ID with pagination support.
- * Top level comments have entity Id as their parent Id
- * It uses React Query's `useInfiniteQuery` to handle infinite scrolling and pagination.
+ * Custom hook to fetch a paginated list of comments.
+ * Supports infinite scrolling via React Query's `useInfiniteQuery`.
  *
- * @param input - type of comment - reply/comment and parent ID for the comment
- * @param limit - number of comments to fetch
+ * @param input - Parameters for filtering comments, such as type and parent ID.
+ * @param limit - Optional limit on the number of comments to fetch.
+ * @returns An infinite query with paginated comments.
  */
 export function useListComments(input: ListCommentsInput, limit?: number) {
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
   const userId = authStore.useTracked.userId();
 
   return useInfiniteQuery({
     initialPageParam: '',
-    enabled: !!userId,
+    enabled: Boolean(userId),
     queryKey: listCommentsQueryKey(input, limit),
     queryFn: async ({ pageParam }) => {
-      const { type, parentId } = input;
-      // Fetch comments from the GraphQL API using the provided parameters
-      let paginationLimit =
-        type === CommentType.COMMENT
-          ? MAX_COMMENTS_PAGE_SIZE
-          : MAX_COMMENT_REPLIES_PAGE_SIZE;
+      const { type, threadId, parentId } = input;
 
-      if (limit && !pageParam) {
-        paginationLimit = limit;
+      const paginationLimit =
+        type === CommentType.COMMENT
+          ? (limit ?? MAX_COMMENTS_PAGE_SIZE)
+          : (limit ?? MAX_COMMENT_REPLIES_PAGE_SIZE);
+
+      const response =
+        await graphqlClient.models.Comment.listCommentByThreadIdAndParentIdAndCreatedAt(
+          {
+            threadId,
+            parentIdCreatedAt: {
+              beginsWith: { parentId, createdAt: '' }
+            }
+          },
+          {
+            nextToken: pageParam,
+            limit: paginationLimit,
+            selectionSet: listCommentsSelectionSet,
+            sortDirection: ModelSortDirection.DESC
+          }
+        );
+
+      if (response.errors?.length) {
+        const errorMessage = `Failed to fetch comments: ${response.errors
+          .map((error) => error.message)
+          .join(', ')}`;
+        console.error(errorMessage);
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'entity-comment.errors.list',
+            message: 'Error retrieving comments. Please try again later!'
+          })
+        );
+        throw new Error(errorMessage);
       }
 
-      // const response = await graphqlClient.models.Comment.listCommentByType(
-      //   {
-      //     type,
-      //     parentIdCreatedAt: {
-      //       beginsWith: { parentId, createdAt: '' }
-      //     }
-      //   },
-      //   {
-      //     nextToken: pageParam,
-      //     limit: paginationLimit,
-      //     selectionSet: listCommentsSelectionSet,
-      //     sortDirection: ModelSortDirection.DESC
-      //   }
-      // );
-
-      // if (response.errors?.length) {
-      //   throw response.errors;
-      // }
-      //
-      // return {
-      //   comments: compact(
-      //     response.data
-      //   ) as unknown as CommentSelectionSetResponse[],
-      //   nextToken: response.nextToken
-      // };
-
       return {
-        comments: [] as CommentSelectionSetResponse[],
-        nextToken: ''
+        comments: compact(
+          response.data
+        ) as unknown as CommentSelectionSetResponse[],
+        nextToken: response.nextToken ?? null
       };
     },
     select: (infiniteData) => {
-      // Flatten the pages of comments into a single array and remove any undefined or null values
       return infiniteData.pages.flatMap((page) => page.comments);
     },
-    getNextPageParam(lastPage) {
-      return lastPage.nextToken;
-    }
+    getNextPageParam: (lastPage) => lastPage.nextToken
   });
 }

@@ -11,17 +11,27 @@ export const commentCreateSubscription = /* GraphQL */ `
       author {
         publicProfileId
         displayName
+        profileImage {
+          cdnId
+          url
+          height
+          width
+        }
       }
-      content
-      createdAt
       id
+      content
+      owner
+      createdAt
+      updatedAt
+      threadId
       parentId
       parentType
       type
-      owner
       likesCount
       commentsCount
-      threadId
+      version
+      visibility
+      pinnedState
     }
   }
 ` as GeneratedSubscription<

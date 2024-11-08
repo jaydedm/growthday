@@ -1,9 +1,9 @@
 'use client';
 
-import { EntityCommentsEditor } from './entity-comment-editor';
+import { CdnImage, CommentParentType } from '@/__generated__/API';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { useUpdateCommentMutation } from '../../api/comments/update';
-import { CdnImage, CommentParentType } from '@/__generated__/API';
+import { EntityCommentsEditor } from './entity-comment-editor';
 
 export type EntityCommentUpdateProps = {
   comment: CommentSelectionSetResponse;
@@ -26,6 +26,7 @@ export function EntityCommentUpdate({
 
   return (
     <EntityCommentsEditor
+      threadId={comment.threadId}
       initialCommentImages={comment.images as CdnImage[]}
       commentParentType={comment.parentType as CommentParentType}
       parentId={comment.parentId}
@@ -46,6 +47,7 @@ export function EntityCommentUpdate({
           type: 'BUTTON'
         });
         updateComment({
+          threadId: comment.threadId,
           content: commentContent,
           id: comment.id ?? '',
           parentId: comment.parentId,

@@ -15,7 +15,6 @@ import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import {
   Box,
   Button,
-  Card,
   CardActionArea,
   CardContent,
   Divider,
@@ -23,16 +22,16 @@ import {
   Theme,
   useMediaQuery
 } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
+import { useBoolean } from 'usehooks-ts';
+import { CardToModal } from '../../components/dashboard/cards/card-to-modal-wrapper';
 import { EntityCardImage } from '../../components/entity/entity-card-image';
 import { useCreateCommentLike } from '../../learn/api/comment-likes/create';
 import { useDeleteCommentLike } from '../../learn/api/comment-likes/delete';
 import { useGetUserCommentLike } from '../../learn/api/comment-likes/read';
-import { CommunityFeedCardHeader } from './feed-card-header';
-import { CardToModal } from '../../components/dashboard/cards/card-to-modal-wrapper';
-import { useBoolean } from 'usehooks-ts';
-import { EntityCommentReplies } from '../../learn/components/comments/entity-comment-replies';
 import { EntityCommentAddReply } from '../../learn/components/comments/entity-comment-add-reply';
+import { EntityCommentReplies } from '../../learn/components/comments/entity-comment-replies';
+import { CommunityFeedCardHeader } from './feed-card-header';
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -70,6 +69,7 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
       });
       deleteLike({
         id: commentLike.id,
+        threadId,
         commentId,
         likesCount: likesCount,
         parentId: threadId,
@@ -240,7 +240,7 @@ export function CommunityFeedCard({ item, priority }: CommunityFeedCardProps) {
                 }}
               />
               <EntityCommentReplies
-                comment={{ id: item.commentId }}
+                comment={{ id: item.commentId, threadId: item.parentId ?? '' }}
                 replyCount={item.commentsCount ?? 0}
               />
             </Box>

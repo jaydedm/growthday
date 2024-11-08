@@ -326,7 +326,13 @@
     "edit": "Modifier",
     "editor-placeholder": "Ajoutez un commentaire public.",
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
-    "reply": "Réponse"
+    "reply": "Réponse",
+    "errors": {
+      "read": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!",
+      "create": "Erreur lors de la création du commentaire. Veuillez réessayer plus tard!",
+      "delete": "Erreur lors de la suppression du commentaire. Veuillez réessayer plus tard!",
+      "edit": "Erreur lors de la modification du commentaire. Veuillez réessayer plus tard!"
+    }
   },
   "entity": {
     "dailyFire": "Incendie quotidien"

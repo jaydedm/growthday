@@ -189,6 +189,7 @@ export function DashboardEntityWrapper({
             <CreateComment
               parentType={CommentParentType.ENTITY}
               parentId={entity.id}
+              threadId={entity.id}
               // Enable images for challenge comments
               enableImageUpload={entity.entityType === EntityType.CHALLENGE}
             />

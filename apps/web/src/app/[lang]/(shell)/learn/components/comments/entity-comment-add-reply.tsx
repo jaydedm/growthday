@@ -28,6 +28,7 @@ export function EntityCommentAddReply({
 
   return (
     <EntityCommentsEditor
+      threadId={comment.threadId}
       parentId={comment.id ?? ''}
       commentParentType={CommentParentType.COMMENT}
       mode="REPLY"

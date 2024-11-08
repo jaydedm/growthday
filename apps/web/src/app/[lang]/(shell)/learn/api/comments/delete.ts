@@ -1,37 +1,34 @@
 'use client';
 
 import { CommentType } from '@/__generated__/API';
-import {
-  getSocialProofQueryKey,
-  SocialProofQueryResponse
-} from '@/api/social-proof/read';
-import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
 import {
   InfiniteData,
   useMutation,
   useQueryClient
 } from '@tanstack/react-query';
 import { produce } from 'immer';
-import compact from 'lodash-es/compact';
 import { useCallback, useEffect } from 'react';
+import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
 import {
   CommentSelectionSetResponse,
   InfiniteCommentsPaginatedResponse,
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import {
-  FlattenedCommunityFeedData,
-  getCommunityFeedInfiniteQueryKey
-} from '../../../community/api/community-feed';
+import { useLingui } from '@lingui/react';
 
 function useRemoveCommentFromStore() {
   const queryClient = useQueryClient();
 
   return useCallback(
     async ({ comment }: DeleteCommentMutationInput) => {
+      const threadId = comment.threadId;
       const parentId = comment.parentId;
       const type = comment.type ?? CommentType.COMMENT;
 
@@ -39,6 +36,7 @@ function useRemoveCommentFromStore() {
         return;
       }
       const commentsQueryKeyPrefix = listCommentsQueryKey({
+        threadId,
         parentId,
         type
       });
@@ -138,7 +136,7 @@ export type DeleteCommentMutationInput = {
 };
 
 export function useDeleteCommentMutation() {
-  const queryClient = useQueryClient();
+  const { i18n } = useLingui();
   const graphqlClient = useGraphqlClient();
   const removeCommentFromStore = useRemoveCommentFromStore();
 
@@ -148,8 +146,20 @@ export function useDeleteCommentMutation() {
         id: comment.id
       });
       if (response.errors?.length) {
-        throw response.errors;
+        const errorMessage = `Failed to delete comment: ${response.errors
+          .map((error) => error.message)
+          .join(', ')}`;
+        console.error(errorMessage);
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'entity-comment.errors.delete',
+            message: 'Error deleting comment. Please try again later!'
+          })
+        );
+        throw new Error(errorMessage);
       }
+
       return response.data;
     },
     onMutate: async ({ comment }) => {

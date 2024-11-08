@@ -3,14 +3,17 @@ import { Plural } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import compact from 'lodash-es/compact';
-import { CommentSelectionSetResponse, useListComments } from '../../api/comments/read';
+import {
+  CommentSelectionSetResponse,
+  useListComments
+} from '../../api/comments/read';
 import { EntityComment, EntityCommentProps } from './entity-comment';
 
 export type EntityCommentRepliesProps = Pick<
   EntityCommentProps,
-   'enableImageUpload'
+  'enableImageUpload'
 > & {
-  comment: Pick<CommentSelectionSetResponse, 'id'>,
+  comment: Pick<CommentSelectionSetResponse, 'threadId' | 'id'>;
   replyCount: number;
 };
 
@@ -31,7 +34,11 @@ export function EntityCommentReplies({
     fetchNextPage,
     isLoading,
     isFetchingNextPage
-  } = useListComments({ parentId: comment.id ?? '', type: CommentType.REPLY });
+  } = useListComments({
+    threadId: comment.threadId,
+    parentId: comment.id ?? '',
+    type: CommentType.REPLY
+  });
 
   if (isLoading) {
     return null;

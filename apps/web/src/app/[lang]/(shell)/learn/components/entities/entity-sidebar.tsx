@@ -116,6 +116,7 @@ export function EntitySidebar({
           enableImageUpload={entity.entityType === EntityType.CHALLENGE}
         >
           <CreateComment
+            threadId={entity.id}
             parentType={CommentParentType.ENTITY}
             parentId={entity.id}
             showAvatar={false}

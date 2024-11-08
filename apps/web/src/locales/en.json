@@ -326,7 +326,13 @@
     "edit": "Edit",
     "editor-placeholder": "Add a public comment.",
     "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
-    "reply": "Reply"
+    "reply": "Reply",
+    "errors": {
+      "read": "Error retrieving comments. Please try again later!",
+      "create": "Error creating comment. Please try again later!",
+      "delete": "Error deleting comment. Please try again later!",
+      "edit": "Error editting comment. Please try again later!"
+    }
   },
   "entity": {
     "dailyFire": "Daily Fire"

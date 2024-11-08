@@ -3,13 +3,13 @@
 import { CommentParentType } from '@/__generated__/API';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import ProfileAvatar from '@/components/profile/profile-avatar';
-import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import { HTMLAttributes } from 'react';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentsEditor } from './entity-comment-editor';
 
 export type CommentEditorWrapperProps = {
+  threadId: CommentSelectionSetResponse['threadId'];
   parentId: CommentSelectionSetResponse['parentId'];
   parentType: CommentParentType;
   commentContainerStyles?: HTMLAttributes<HTMLDivElement>['style'];
@@ -19,6 +19,7 @@ export type CommentEditorWrapperProps = {
 };
 
 export function CreateComment({
+  threadId,
   parentId,
   commentContainerStyles = {},
   parentType,
@@ -26,9 +27,7 @@ export function CreateComment({
   editorPlaceHolder,
   enableImageUpload
 }: CommentEditorWrapperProps) {
-  const { i18n } = useLingui();
   const { data: profile } = useGetCurrentUserProfile();
-  const src = profile?.profileImage?.url;
 
   return (
     <Box sx={{ display: 'flex', width: '100%', padding: '0 4px' }}>
@@ -41,6 +40,7 @@ export function CreateComment({
       )}
       <EntityCommentsEditor
         commentParentType={parentType}
+        threadId={threadId}
         parentId={parentId}
         mode="CREATE"
         editorPlaceHolder={editorPlaceHolder}

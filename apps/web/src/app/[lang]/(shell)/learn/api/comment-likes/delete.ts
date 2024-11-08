@@ -13,7 +13,7 @@ import {
  * Extends DeleteECommentLikeInput and includes the comment id & parent id.
  */
 export type DeleteCommentLikeVariables = DeleteCommentLikeInput &
-  Pick<CommentLike, 'commentId'> &
+  Pick<CommentLike, 'commentId' | 'threadId'> &
   Pick<CommentSelectionSetResponse, 'likesCount' | 'parentId' | 'type'>; // Needed for the comment query key;
 /**
  * Custom hook to delete a comment like.
@@ -70,6 +70,7 @@ export function useDeleteCommentLike() {
       // Optimistically update the cache for the comment like count
       const revertCommentsCache = await updateCommentContentInStore({
         id: payload.commentId,
+        threadId: payload.threadId,
         likesCount: (payload.likesCount ?? 0) - 1,
         commentsCount: null,
         content: null,

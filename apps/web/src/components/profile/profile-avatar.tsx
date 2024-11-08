@@ -53,6 +53,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
           color: hasProfileImage ? 'inherit' : '#ffffff',
           width: { size },
           height: { size },
+          borderRadius: '50%',
           display: { xs: 'none', md: 'flex' }
         }}
         alt={
@@ -69,7 +70,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
             alt={displayName ?? ''}
             height={size}
             width={size}
-            objectFit="cover"
+            style={{ borderRadius: '50%' }}
           />
         ) : (
           initials

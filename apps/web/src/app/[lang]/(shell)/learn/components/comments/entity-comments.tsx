@@ -3,6 +3,7 @@
 import { CommentType } from '@/__generated__/API';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
+import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import { ReactNode } from 'react';
@@ -15,7 +16,6 @@ import {
 import { useOnUpdateCommentSubscription } from '../../api/comments/update';
 import { EntityComment } from './entity-comment';
 import EntityCommentSkeleton from './entity-comment-skeleton';
-import { Trans } from '@lingui/macro';
 
 export type EntityCommentsProps = {
   threadId: CommentSelectionSetResponse['threadId'];
@@ -49,6 +49,7 @@ export function EntityComments({
     refetch
   } = useListComments(
     {
+      threadId,
       parentId,
       type: CommentType.COMMENT
     },
@@ -58,7 +59,7 @@ export function EntityComments({
   // Listen to create, delete and update for comments
   useOnCreateCommentSubscription(
     threadId,
-    displayTopComments ? {} : { filter: filterReplies }
+    displayTopComments ? { filter: filterReplies } : {}
   );
   useOnUpdateCommentSubscription(threadId);
   useOnDeleteCommentSubscription(threadId);

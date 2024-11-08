@@ -9,6 +9,8 @@ import {
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 import {
   InfiniteData,
   useMutation,
@@ -17,6 +19,10 @@ import {
 import dayjs from 'dayjs';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
+import {
+  FlattenedCommunityFeedData,
+  getCommunityFeedInfiniteQueryKey
+} from '../../../community/api/community-feed';
 import { commentCreateSubscription } from './graphql';
 import {
   CommentSelectionSetResponse,
@@ -24,10 +30,6 @@ import {
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
-import {
-  FlattenedCommunityFeedData,
-  getCommunityFeedInfiniteQueryKey
-} from '../../../community/api/community-feed';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,
@@ -45,6 +47,7 @@ function useAddCommentToStore() {
 
   return useCallback(
     async (newComment: CommentSelectionSetResponse) => {
+      const threadId = newComment.threadId;
       const parentId = newComment.parentId;
       const type = newComment.type ?? CommentType.COMMENT;
       if (!parentId) {
@@ -52,6 +55,7 @@ function useAddCommentToStore() {
       }
 
       const commentsQueryKeyPrefix = listCommentsQueryKey({
+        threadId,
         parentId,
         type
       });
@@ -156,6 +160,7 @@ export function useCreateCommentMutation(
   options: CreateCommentMutationOptions = {}
 ) {
   const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
 
@@ -178,7 +183,18 @@ export function useCreateCommentMutation(
         }
       );
       if (response.errors?.length) {
-        throw response.errors;
+        const errorMessage = `Failed to create comment: ${response.errors
+          .map((error) => error.message)
+          .join(', ')}`;
+        console.error(errorMessage);
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'entity-comment.errors.create',
+            message: 'Error creating comment. Please try again later!'
+          })
+        );
+        throw new Error(errorMessage);
       }
       return response.data as unknown as CommentSelectionSetResponse;
     },
