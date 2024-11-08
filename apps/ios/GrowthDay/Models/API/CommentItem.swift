@@ -13,7 +13,7 @@ public struct CommentItem: Model {
     public var version: Int?
     public var images: [CdnImage?]?
 
-    public var author: ChatMessageUserProfile?
+    public var author: CommentItemUserProfile?
     public var createdAt: Temporal.DateTime
     public var updatedAt: Temporal.DateTime?
     
@@ -36,6 +36,9 @@ extension CommentItem: Equatable {
     public static func == (lhs: CommentItem, rhs: CommentItem) -> Bool {
         return lhs.id == rhs.id &&
                lhs.pinnedState == rhs.pinnedState &&
-               lhs.updatedAt == rhs.updatedAt
+               lhs.updatedAt == rhs.updatedAt &&
+               lhs.likesCount == rhs.likesCount &&
+               lhs.commentsCount == rhs.commentsCount  &&
+               lhs.images?.count == rhs.images?.count
     }
 }

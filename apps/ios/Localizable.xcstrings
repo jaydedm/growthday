@@ -1611,8 +1611,9 @@
     "Add a message..." : {
 
     },
+    "Add a reply..." : {
+    },
     "Add a task" : {
-
     },
     "Add New" : {
       "localizations" : {
@@ -6907,6 +6908,7 @@
       }
     },
     "Like" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8487,6 +8489,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9054,6 +9057,9 @@
         }
       }
     },
+    "Remove Image" : {
+
+    },
     "Remove Link" : {
       "comment" : "Label action for removing a link from the editor",
       "localizations" : {
@@ -9149,6 +9155,9 @@
           }
         }
       }
+    },
+    "Replies" : {
+
     },
     "Resend Code" : {
       "localizations" : {
@@ -11243,6 +11252,7 @@
 
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

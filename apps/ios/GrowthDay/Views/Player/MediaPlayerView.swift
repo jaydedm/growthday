@@ -171,6 +171,7 @@ struct PlayerTopControls: View {
             VStack {
                 HStack {
                     Button(action: {
+                        dismissKeyboard()
                         withAnimation {
                             player.mode = .minimized
                         }

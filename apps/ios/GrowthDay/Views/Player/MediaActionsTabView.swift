@@ -22,6 +22,7 @@ struct MediaActionsTabView: View {
     }
 
     func handleTabChange(_ value: MediaActions) {
+        dismissKeyboard()
         focusedField = .none
     }
 

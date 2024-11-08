@@ -5,11 +5,11 @@ struct ChallengeBottomBar: View {
     @State private var isNotesModalPresented: Bool = false
     @FocusState private var focusedField: MediaActionsTextInputs?
     @Environment(ChallengeViewModel.self) var viewModel
-    
+
     var body: some View {
         HStack {
             Spacer()
-            
+
             Button(action: {
                 isCommentsModalPresented = true
             }) {
@@ -24,13 +24,14 @@ struct ChallengeBottomBar: View {
             .padding(.trailing, 48)
             .sheet(isPresented: $isCommentsModalPresented) {
                 if let entityId = viewModel.challenge?.id {
-                    CommentListView(focusedField: $focusedField, entityId: entityId)
+                    CommentListView(focusedField: $focusedField, parentId: entityId, showImagePicker: true)
+                        .padding(.vertical, 16)
                         .presentationDragIndicator(.visible)
                 } else {
                     ProgressView().padding(.top, 40)
                 }
             }
-            
+
             Button(action: {
                 isNotesModalPresented = true
             }) {
@@ -51,7 +52,7 @@ struct ChallengeBottomBar: View {
                     ProgressView()
                 }
             }
-            
+
             Spacer()
         }
         .disabled(viewModel.challengeProgress == nil)

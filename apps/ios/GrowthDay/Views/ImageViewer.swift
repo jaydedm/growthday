@@ -1,4 +1,5 @@
 import SwiftUI
+import Kingfisher
 
 // View to display an image with options for full-screen and deletion
 struct ImageViewer: View {
@@ -12,6 +13,10 @@ struct ImageViewer: View {
     @State private var isFullScreen = false
     @State private var isProcessing = false
     @State private var image: UIImage? = nil
+
+    private var isCDNImage: Bool {
+        imageInput.cdnId != nil && imageInput.cdnId?.isEmpty == false
+    }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -56,7 +61,14 @@ struct ImageViewer: View {
     // Content view for the image or a progress view
     @ViewBuilder
     private var content: some View {
-        if let image = image {
+        if isCDNImage, let url = URL(string: imageInput.URL) {
+                KFImage(url)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: width, height: height)
+                    .cornerRadius(cornerRadius ?? 8)
+                    .clipped()
+        } else if let image = image {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
@@ -71,9 +83,12 @@ struct ImageViewer: View {
 
     // Function to load the image
     private func loadImage() {
+        if isCDNImage{
         Task {
             self.image = await AmplifyImageService.download(path: imageInput.URL)
         }
+    }
+
     }
 }
 

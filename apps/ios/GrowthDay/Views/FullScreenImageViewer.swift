@@ -1,20 +1,30 @@
 import SwiftUI
+import Kingfisher
 
 
 // View to display an image in full-screen mode with options for deletion
 struct FullScreenImageViewer: View {
     var imageInput: ImageInput
     var onDelete: ((ImageInput) -> Void)? = nil
-    
+
     @Binding var isPresented: Bool
     @State private var isProcessing = false
     @State private var image: UIImage? = nil
     @State private var isActionSheetPresented = false
 
+    private var isCDNImage: Bool {
+        imageInput.cdnId != nil && imageInput.cdnId?.isEmpty == false
+    }
+
     var body: some View {
         NavigationView {
             VStack {
-                if let image {
+                if isCDNImage, let url = URL(string: imageInput.URL) {
+                        KFImage(url)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }else if let image {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
@@ -40,6 +50,7 @@ struct FullScreenImageViewer: View {
             if isProcessing {
                 ProgressView()
             } else {
+                if onDelete != nil {
                 Button(action: { isActionSheetPresented = true }) {
                     Image(systemName: "ellipsis")
                         .foregroundColor(.textPrimary)
@@ -47,6 +58,7 @@ struct FullScreenImageViewer: View {
                 }
             }
         }
+    }
     }
 
     // Close button to dismiss full-screen view
@@ -77,9 +89,19 @@ struct FullScreenImageViewer: View {
 
     // Function to delete the image
     private func deleteImage() async {
+        if isCDNImage{
+            if let cdnId = imageInput.cdnId{
+                await GrowthDayAPI.mutate(request: .deleteCdnImage(id: cdnId))
+            }
+            isProcessing = false
+            onDelete?(imageInput)
+            isPresented = false
+        }else{
         await AmplifyImageService.remove(path: imageInput.URL)
         isProcessing = false
         onDelete?(imageInput)
         isPresented = false
+    }
+
     }
 }

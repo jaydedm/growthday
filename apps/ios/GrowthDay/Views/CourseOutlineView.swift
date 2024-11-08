@@ -6,7 +6,7 @@ struct CourseOutlineView: View {
     @Environment(MediaPlayerViewState.self) private var viewState
     @State private var courseEntity: CourseEntity? = nil
     @State private var expandedSections: [String:Bool] = [:]
-    @State var commentlist = CommentList()
+    @State var commentlist = CommentListViewModel()
     
     /// Called `onAppear` to fetch the course based on the player state.
     func fetchCourse() async {

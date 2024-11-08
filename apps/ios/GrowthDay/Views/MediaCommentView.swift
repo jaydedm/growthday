@@ -12,10 +12,11 @@ struct MediaCommentView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let entityId = player.currentItem?.entityId {
-                CommentListView(focusedField: $focusedField, entityId: entityId)
+                CommentListView(focusedField: $focusedField, parentId: entityId)
                     .onTapGesture {
                         $focusedField.wrappedValue = nil
                     }
+                    .keyboardAware()
             }
         }
     }

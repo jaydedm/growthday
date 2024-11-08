@@ -1,0 +1,167 @@
+import Foundation
+import SwiftUI
+import Amplify
+
+struct CommentItemView: View {
+    let comment: CommentItem
+    var showImagePicker = false
+
+    @State private var displayName: String = "Growthday User"
+    @State private var profileImageInput: ImageInput? = nil
+    @State private var userId: String? = nil
+    @Environment(CommentListViewModel.self) private var model
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @Binding var selectedCommentForReply: CommentItem?
+
+    var body: some View {
+        HStack(alignment: .top) {
+            avatarSection
+            commentContentSection
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { dismissKeyboard() }
+        .onFirstAppear { setProfileInfo() }
+    }
+
+    @ViewBuilder
+    private var avatarSection: some View {
+        AvatarView(
+            name: displayName,
+            imageInput: profileImageInput,
+            size: 36,
+            showBorder: false
+        )
+        .onTapGesture {
+            if let userId { openUserProfile(userId: userId) }
+        }
+    }
+
+    @ViewBuilder
+    private var commentContentSection: some View {
+        VStack(alignment: .leading) {
+            headerSection
+            commentTextSection
+            VStack(alignment: .leading){
+                imageGallerySection
+                actionButtonsSection
+            }
+            .offset(y: -24)
+        }
+    }
+
+    @ViewBuilder
+    private var headerSection: some View {
+        HStack(alignment: .lastTextBaseline) {
+            Text(displayName)
+                .typography(.subHeading1)
+            Text(Formatters.howLongAgo(comment.createdAt))
+                .typography(.caption)
+                .foregroundStyle(.textSecondary)
+            Spacer()
+        }
+        .padding(.bottom, 2)
+    }
+
+    @ViewBuilder
+    private var commentTextSection: some View {
+        RichTextReaderView(Binding(
+            get: { comment.content },
+            set: { _ in }
+        ))
+    }
+
+    @ViewBuilder
+    private var imageGallerySection: some View {
+        if let images = comment.images {
+            ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.url, cdnId: $0.cdnId) }) { imageInput in
+                let aspectRatio = CGFloat(imageInput.width ?? 1) / CGFloat(imageInput.height ?? 1)
+                let itemHeight = 150 / aspectRatio
+                ImageViewer(
+                    imageInput: imageInput,
+                    height: itemHeight,
+                    width: 150,
+                    enableFullScreen: true,
+                    showDeleteIcon: false,
+                    onDelete: {val in model.deleteImage(comment)}
+                )
+                .contentShape(Rectangle())
+                .padding(.bottom, 8)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var actionButtonsSection: some View {
+        HStack(spacing: 16) {
+            CommentLikeView(comment: comment)
+                .contentShape(Rectangle())
+                .buttonStyle(PlainButtonStyle())
+
+            if model.parentType != .comment {
+                replyButton
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var replyButton: some View {
+        ZStack {
+            NavigationLink(
+                destination: CommentReplyScreen(
+                    parentId: comment.id,
+                    threadId: model.threadId,
+                    parentType: .comment,
+                    showImagePicker: showImagePicker
+                ),
+                isActive: Binding(
+                    get: { selectedCommentForReply?.id == comment.id },
+                    set: { _ in selectedCommentForReply = nil }
+                )
+            ) {}.opacity(0)
+
+            Button(action: { $selectedCommentForReply.wrappedValue = comment }) {
+            Text(replyText(for: comment.commentsCount))
+                .typography(.captionSemibold)
+                .foregroundStyle(.textSecondary)
+                .frame(minWidth: 60, minHeight: 36)
+        }
+            .buttonStyle(PlainButtonStyle())
+        }
+    }
+
+    private func replyText(for count: Int?) -> String {
+        let commentsCount = count ?? 0
+        switch commentsCount {
+        case 0: return "Reply"
+        case 1: return "1 Reply"
+        default: return "\(commentsCount) Replies"
+        }
+    }
+
+    private func setProfileInfo() {
+        Task {
+            if let author = comment.author, let _displayName = author.displayName {
+                DispatchQueue.main.async {
+                    self.displayName = _displayName
+                    self.userId = author.owner
+                }
+
+                if let profileImage = author.profileImage {
+                    self.profileImageInput = ImageInput(
+                        height: profileImage.height ?? 71,
+                        width: profileImage.width ?? 71,
+                        URL: profileImage.url
+                    )
+                }
+            }
+        }
+    }
+
+    private func openUserProfile(userId: String) {
+        if let url = URL(string: "\(ShareUrls.app_scheme_url)profile/\(userId)"), UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        } else {
+            print("Invalid or unsupported URL")
+        }
+    }
+}

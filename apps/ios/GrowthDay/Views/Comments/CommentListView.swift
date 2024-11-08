@@ -1,0 +1,171 @@
+import Foundation
+import SwiftUI
+import Amplify
+
+struct CommentListView: View {
+    var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
+    @State private var commentModel = CommentListViewModel()
+    @State private var commentText = ""
+    @State var imageInputs: [ImageInput] = []
+    @State var isImageProcessing: Bool = false
+    @State private var selectedCommentForEdit: CommentItem?
+    @State private var editedCommentText = ""
+    
+    var parentId: String
+    var threadId: String? = nil
+    var parentType: CommentParentType = .entity
+    var commentType: CommentType = .comment
+    
+    var showImagePicker = false
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+    
+    @State private var isUserAtBottom = true
+    @State private var isLoadingOlderComments = false
+    
+    @State private var selectedCommentForReply: CommentItem? = nil
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            ZStack(alignment: .top) {
+                if commentModel.isLoading {
+                    ProgressView()
+                        .padding(.top, 36)
+                }
+                
+                ScrollViewReader { proxy in
+                    NavigationStack{
+                        CommentItems(proxy: proxy)
+                    }
+                }
+            }
+            
+            if selectedCommentForReply == nil {
+                CommentInputView(
+                    commentText: $commentText,
+                    imageInputs: $imageInputs,
+                    isImageProcessing: $isImageProcessing,
+                    focusedField: focusedField,
+                    commentType: commentType,
+                    showImagePicker: showImagePicker,
+                    onCommentSubmit: handleCommentSubmit
+                )
+                
+            }
+            
+        }
+        .sheet(isPresented: Binding(get: { selectedCommentForEdit != nil }, set: { _ in selectedCommentForEdit = nil })) {
+            if let selectedCommentForEdit {
+                EditCommentModal(editedText: $editedCommentText, onSave: { saveEditedComment() })
+                    .padding()
+                    .presentationDetents([.fraction(0.3)])
+                    .presentationDragIndicator(.visible)
+            }
+        }
+        .task {
+            if let selfPublicProfileId = userProfileViewModel.userProfile?.publicProfileId {
+                await commentModel.getCommentList(parentId: parentId, selfPublicProfileId: selfPublicProfileId, threadId: threadId ?? parentId, parentType: parentType, commentType: commentType)
+                commentModel.subscribeToCommentCreateEvents()
+                commentModel.subscribeToCommentUpdateEvents()
+                commentModel.subscribeToCommentDeleteEvents()
+            }
+        }
+        .onDisappear{
+            commentModel.onCreateSubscription?.cancel()
+            commentModel.onCommentUpdateSubscription?.cancel()
+            commentModel.onCommentDeleteSubscription?.cancel()
+        }
+        .environment(commentModel)
+    }
+    
+    
+    
+    @ViewBuilder
+    private func CommentItems(proxy: ScrollViewProxy) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 8) {
+                ForEach(commentModel.list, id: \.id) { comment in
+                    CommentItemView(comment: comment, showImagePicker: showImagePicker, selectedCommentForReply: $selectedCommentForReply)
+                        .id(comment.id)
+                        .padding(.vertical, 4)
+                        .onAppear {
+                            if comment == commentModel.list.first {
+                                loadOlderComments(proxy: proxy)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                        .contextMenu {
+                            CommentItemActions(comment: comment, onEdit: {
+                                selectedCommentForEdit = comment
+                                editedCommentText = comment.content
+                            })
+                        }
+                }
+            }
+            .id(commentModel.list.count / 200)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onChange(of: geo.frame(in: .global).minY) { minY in
+                            let contentHeight = geo.size.height
+                            let scrollViewHeight = UIScreen.main.bounds.height - geo.safeAreaInsets.bottom - 90
+                            isUserAtBottom = minY + contentHeight <= scrollViewHeight + 50
+                        }
+                }
+            )
+            .task {
+                scrollToBottom(proxy: proxy)
+            }
+            .onChange(of: commentModel.list.count) { _ in
+                if isUserAtBottom {
+                    scrollToBottom(proxy: proxy)
+                }
+            }
+        }
+    }
+    
+    private func loadOlderComments(proxy: ScrollViewProxy) {
+        guard !isLoadingOlderComments, !commentModel.list.isEmpty, !isUserAtBottom else { return }
+        isLoadingOlderComments = true
+        
+        let currentTopCommentID = commentModel.list.first?.id
+        Task {
+            await commentModel.loadMoreComments()
+            isLoadingOlderComments = false
+            
+            if let currentTopCommentID {
+                proxy.scrollTo(currentTopCommentID, anchor: .top)
+            }
+        }
+    }
+    
+    private func scrollToBottom(proxy: ScrollViewProxy) {
+        withAnimation(.snappy) {
+            if let lastComment = commentModel.list.last {
+                proxy.scrollTo(lastComment.id, anchor: .bottom)
+                isUserAtBottom = true
+            }
+        }
+    }
+    
+    private func saveEditedComment() {
+        guard let comment = selectedCommentForEdit else { return }
+        var updatedComment = comment
+        updatedComment.content = editedCommentText
+        
+        Task {
+            await commentModel.edit(comment: updatedComment)
+            selectedCommentForEdit = nil
+            editedCommentText = ""
+        }
+    }
+    private func handleCommentSubmit() {
+        withAnimation(.snappy) {
+            commentModel.create(content: commentText, commentType: commentType, imageInputs: imageInputs)
+            commentText = ""
+            imageInputs = []
+            focusedField?.wrappedValue = .none
+        }
+    }
+}

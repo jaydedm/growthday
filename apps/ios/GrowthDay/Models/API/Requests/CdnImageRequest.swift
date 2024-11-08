@@ -38,7 +38,7 @@ extension GraphQLRequest {
     ) async -> GraphQLRequest<DeleteCdnImageResponse> {
         let operationName = "deleteCdnImage"
         let document = """
-        mutation CreateCdnImage($id: String!) {
+        mutation DeleteCdnImage($id: String!) {
            \(operationName)(id: $id) {
              id
            }
