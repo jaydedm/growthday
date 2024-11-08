@@ -10,12 +10,14 @@ struct Toolbars {
     @ToolbarContentBuilder
     static func backButton(dismiss: DismissAction) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Image(systemName: "chevron.left")
-                .resizable()
-                .tint(.textPrimary)
-                .frame(width: 8, height: 16)
-                .navigationBarBackButtonHidden()
-                .onTapGesture { dismiss() }
+            // Temporarily disabling the custom back button code due to extra bottom padding being added on iOS 18. The default back button will be displayed instead.
+//            Button(action: { dismiss() }) {
+//                SwiftUI.Image(systemName: "chevron.left")
+//                    .fontWeight(.light)
+//                    .frame(width: 24, height: 24)
+//            }
+//            .foregroundColor(.textPrimary)
+//            .navigationBarBackButtonHidden()
         }
     }
     
