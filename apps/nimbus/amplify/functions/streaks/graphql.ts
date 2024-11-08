@@ -143,6 +143,8 @@ export const updateLeaderboardMutation = /* GraphQL */ `
       totalLeadsCount
       ranking
       userProfileId
+      createdAt
+      updatedAt
     }
   }
 `;
