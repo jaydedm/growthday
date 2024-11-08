@@ -18,6 +18,7 @@ export const createMessage = /* GraphQL */ `
     $type: MessageType = TEXT
     $mediaPosition: Int = 0
     $metadata: String = ""
+    $pinnedState: MessagePinnedState = UNPINNED
   ) {
     createMessage(
       input: {
@@ -27,12 +28,14 @@ export const createMessage = /* GraphQL */ `
         type: $type
         mediaPosition: $mediaPosition
         metadata: $metadata
+        pinnedState: $pinnedState
       }
     ) {
       id
       content
       mediaPosition
       pinnedState
+      isEdited
       metadata
       owner
       roomId

@@ -31,7 +31,8 @@ type ChatRoom = Schema['ChatRoom']['type'];
 export const handler = async (
   event: any
 ): Promise<Message | null | undefined> => {
-  const { roomId, type, content, mediaPosition, metadata } = event.arguments;
+  const { roomId, type, content, mediaPosition, metadata, pinnedState } =
+    event.arguments;
 
   if (!endpoint) {
     logger.error('Unable to find the GraphQL endpoint: ', process.env);
@@ -62,6 +63,7 @@ export const handler = async (
       roomId,
       type,
       metadata ?? null,
+      pinnedState,
       appsyncClient
     );
 
@@ -100,17 +102,18 @@ async function fetchChatRoom(
 }
 
 /**
- * Creates a new chat message in the specified chat room using the provided AppSync client.
+ * Creates a chat message in a specified room via a GraphQL mutation.
  *
- * @param {string} owner - Owner Id of the user calling mutation.
- * @param {string} content - The content of the message.
- * @param {string} roomId - The ID of the chat room.
- * @param {string} type - The type of message.
- * @param {integer} mediaPosition - The media position at the time of message.
- * @param {string | null} metadata - Optional metadata associated with the message.
- * @param {any} appsyncClient - The AppSync client to use for the request.
- * @returns {Promise<Message>} - A promise that resolves to the created Message object.
- * @throws {Error} - Throws an error if the message creation fails.
+ * @param owner - The ID of the message owner.
+ * @param content - The content of the message.
+ * @param mediaPosition - Position of any attached media in the message.
+ * @param roomId - ID of the room where the message is being posted.
+ * @param type - Type of message (e.g., text, image).
+ * @param metadata - Optional metadata associated with the message.
+ * @param pinnedState - Pinned state of the message (e.g., 'PINNED' or 'UNPINNED').
+ * @param appsyncClient - The AppSync client instance for making GraphQL requests.
+ * @returns A promise that resolves to the created `Message` object or throws an error.
+ * @throws An error if the message creation fails.
  */
 async function createChatMessage(
   owner: string,
@@ -119,28 +122,37 @@ async function createChatMessage(
   roomId: string,
   type: string,
   metadata: string | null,
+  pinnedState: string | null,
   appsyncClient: any
 ): Promise<Message> {
-  const result = (await appsyncClient.graphql({
-    query: createMessage,
-    variables: {
-      owner,
-      content,
-      roomId,
-      type,
-      mediaPosition,
-      metadata
+  try {
+    const result = (await appsyncClient.graphql({
+      query: createMessage,
+      variables: {
+        owner,
+        content,
+        roomId,
+        type,
+        mediaPosition,
+        metadata,
+        pinnedState: pinnedState ?? 'UNPINNED'
+      }
+    })) as GraphQLResult<{ createMessage: Message }>;
+
+    logger.debug('Appsync Response:', JSON.stringify(result));
+
+    if (result.data?.createMessage) {
+      return result.data.createMessage;
+    } else {
+      const errorMessage = result.errors
+        ? result.errors.map((error) => error.message).join(', ')
+        : 'Unknown error occurred while creating message.';
+      throw new Error(errorMessage);
     }
-  })) as GraphQLResult<{ createMessage: Message }>;
-
-  logger.debug('Appsync Response: ', JSON.stringify(result));
-
-  if (result.data?.createMessage) {
-    return result.data.createMessage;
-  } else {
+  } catch (error) {
+    logger.error('Error creating chat message:', error as Error);
     throw new Error(
-      result.errors?.[0]?.message ||
-        'Unknown error occurred while creating message.'
+      error instanceof Error ? error.message : 'Failed to create chat message.'
     );
   }
 }

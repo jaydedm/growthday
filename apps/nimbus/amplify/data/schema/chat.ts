@@ -59,7 +59,8 @@ export const chatSchema = {
       type: a.string().required(),
       content: a.string().required(),
       mediaPosition: a.integer().required(),
-      metadata: a.string()
+      metadata: a.string(),
+      pinnedState: a.enum(['PINNED', 'UNPINNED'])
     })
     .returns(a.ref('Message'))
     .handler(a.handler.function(addMessageHandler))
