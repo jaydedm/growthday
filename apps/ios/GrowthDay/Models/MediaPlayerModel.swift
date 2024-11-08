@@ -17,6 +17,8 @@ class MediaPlayerModel {
     var viewHeartbeat = ViewerHeartbeat()
     private var speed: Float = 1.0
     var errorMessage: String = ""
+    private var retryCount = 0
+    private let maxRetries = 3
 
     @MainActor
     func onAppear() {
@@ -24,13 +26,50 @@ class MediaPlayerModel {
         addCurrentItemStatusObserver()
         initializeAudioSession()
         setUpRemoteTransportControls()
+        addErrorObserver()
     }
 
     deinit {
         currentItemObservation?.invalidate()
         currentItemStatusObservation?.invalidate()
+        NotificationCenter.default.removeObserver(self)
     }
-
+    func addErrorObserver() {
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(handlePlaybackError(notification:)),
+                                               name: .AVPlayerItemFailedToPlayToEndTime,
+                                               object: AVPlayerInstance.currentItem)
+    }
+    
+    @MainActor
+    @objc private func handlePlaybackError(notification: Notification) {
+        guard retryCount < maxRetries else {
+               errorMessage = "Playback failed."
+               return
+           }
+           
+       retryCount += 1
+       errorMessage = "Error occurred. Retrying playback..."
+       
+       let delay: TimeInterval = TimeInterval(5 * retryCount)
+       
+       DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+           self?.recoverPlayback()
+       }
+    }
+    
+    private func recoverPlayback() {
+        guard let currentItem = AVPlayerInstance.currentItem else { return }
+        let currentTime = currentItem.currentTime()
+        
+        // Try to reload and resume from the current time
+        AVPlayerInstance.replaceCurrentItem(with: currentItem)
+        AVPlayerInstance.seek(to: currentTime) { [weak self] _ in
+            self?.AVPlayerInstance.play()
+            self?.isPlaying = true
+            self?.retryCount = 0  // Reset retry count if successful
+        }
+    }
 
     var playbackSpeed: Binding<Float> {
         Binding(
@@ -104,10 +143,13 @@ class MediaPlayerModel {
     func add(_ playerItems: [AVPlayerItem?], playerMode: PlayerMode = .portrait, autoPlay: Bool = true) {
         if playerItems.isEmpty { return }
         Task {
+            errorMessage = ""
+            retryCount = 0
             AVPlayerInstance.removeAllItems()
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.mode = playerMode
             speed = 1.0
+            
           if autoPlay {
               self.play()
           } else {
@@ -122,6 +164,8 @@ class MediaPlayerModel {
         mode = .hidden
         isPlaying = false
         currentItem = nil
+        errorMessage = ""
+        retryCount = 0
     }
 
     /// Reads the Start Time from metadata. Defaults to 0.

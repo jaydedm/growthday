@@ -87,6 +87,11 @@ struct MediaPlayerView: View {
                 /// Player Details
                 ZStack(alignment: .top) {
                     VStack {
+                        if !player.errorMessage.isEmpty {
+                           Text(player.errorMessage)
+                                .typography(.bodySmall)
+                                .foregroundStyle(.red)
+                        }
                         PlayerSettings()
                         MediaDetails()
                         MediaActionsTabView()
