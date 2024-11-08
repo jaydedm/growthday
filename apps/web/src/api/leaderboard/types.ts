@@ -5,7 +5,9 @@ export const getLeaderboardSelectionSet = [
   'highestStreakCount',
   'totalCoinsCount',
   'totalReferralsCount',
-  'totalLeadsCount'
+  'totalLeadsCount',
+  'owner',
+  'updatedAt'
 ] as const;
 
 export type GetLeaderboard = SelectionSet<

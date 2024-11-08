@@ -1,7 +1,9 @@
 'use client';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { authStore } from '@/stores/auth-store';
 import { useQueryClient } from '@tanstack/react-query';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
 import assign from 'lodash-es/assign';
 import { useCallback, useEffect } from 'react';
@@ -9,6 +11,7 @@ import { getLeaderboardQueryKey } from './query-options';
 import { GetLeaderboard, getLeaderboardSelectionSet } from './types';
 
 export function useOnUpdateLeaderboard(owner: string, month: string) {
+  const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const queryKey = getLeaderboardQueryKey(month);
   const graphqlClient = useGraphqlClient();
@@ -16,7 +19,11 @@ export function useOnUpdateLeaderboard(owner: string, month: string) {
   const onSubscribe = useCallback(
     (updatedLeaderboard: GetLeaderboard) => {
       queryClient.setQueryData<GetLeaderboard>(queryKey, (data) => {
-        if (data) {
+        if (
+          data &&
+          data.owner === userId &&
+          dayjs(updatedLeaderboard.updatedAt).isAfter(data.updatedAt)
+        ) {
           return produce(data, (draft) => {
             assign(draft, updatedLeaderboard);
           });
@@ -24,7 +31,7 @@ export function useOnUpdateLeaderboard(owner: string, month: string) {
         return data;
       });
     },
-    [queryClient, queryKey]
+    [queryClient, queryKey, userId]
   );
 
   useEffect(() => {
