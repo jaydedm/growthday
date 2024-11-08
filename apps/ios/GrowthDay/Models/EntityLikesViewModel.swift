@@ -2,7 +2,7 @@ import Foundation
 import Amplify
 
 @Observable class EntityLikesViewModel {
-    private var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<SocialProof>>? = nil
+    var onUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<SocialProof>>? = nil
     private var onUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
     var userLikesEntity = false
     var likesCount = 0

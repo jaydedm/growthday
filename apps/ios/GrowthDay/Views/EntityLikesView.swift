@@ -54,6 +54,8 @@ struct EntityLikesView: View {
                 entityLikesViewModel.getLikesCount(socialProof)
                 entityLikesViewModel.subscribe(socialProof.parentId)
             }
+        }.onDisappear{
+            entityLikesViewModel.onUpdateSubscription?.cancel()
         }
     }
 }

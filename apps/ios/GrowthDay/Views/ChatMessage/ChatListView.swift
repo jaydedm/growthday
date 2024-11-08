@@ -115,6 +115,9 @@ struct ChatListView: View {
 
                 }
             }
+            .onDisappear{
+                viewModel.unSubscribe()
+            }
             .onChange(of: viewModel.list.count) { _ in
                 if isUserAtBottom {
                     scrollToBottom(proxy: proxy)

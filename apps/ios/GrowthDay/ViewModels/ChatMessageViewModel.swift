@@ -29,12 +29,17 @@ class ChatMessageViewModel {
     var hasMoreData: Bool = true
     private var isFetching: Bool = false
 
+    var createdMessageIds : Set<String> = []
+
     deinit {
+        unSubscribe()
+    }
+    
+    func unSubscribe(){
         onChatRoomUpdateSubscription?.cancel()
         onMessageCreateSubscription?.cancel()
         onMessageUpdateSubscription?.cancel()
         onMessageDeleteSubscription?.cancel()
-
     }
 
     func getMessageList(selfPublicProfileId: String, parentId: String?) async {
@@ -115,7 +120,9 @@ class ChatMessageViewModel {
     func create(content: String, parentId: String, mediaPosition: Double = 0) {
         guard let roomId = chatRoom?.id else { return }
         Task {
-            await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId, mediaPosition: mediaPosition))
+            if let response = await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId, mediaPosition: mediaPosition)){
+                createdMessageIds.insert(response.id)
+            }
         }
     }
 
@@ -171,9 +178,11 @@ class ChatMessageViewModel {
         case .data(let result):
             switch result {
             case .success(let message):
-                // Append new message to the end of the list
-                list.append(message)
-
+                if createdMessageIds.contains(message.id){
+                    createdMessageIds.remove(message.id)
+                }else{
+                    list.append(message)
+                }
             default:
                 break
             }

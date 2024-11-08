@@ -60,6 +60,8 @@ struct EventScreen: View {
                     .frame(height: 96)
             }.onFirstAppear {
                 viewModel.subscribeToEventUpdateEvents(parentId: eventId)
+            }.onDisappear {
+                viewModel.onUpdateSubscription?.cancel()
             }
         }
     }

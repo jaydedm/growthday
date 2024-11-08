@@ -53,6 +53,8 @@ struct MeetupScreen: View {
                     .frame(height: 96)
             }.onFirstAppear {
                 viewModel.subscribeToMeetupUpdateEvents(parentId: meetupId)
+            }.onDisappear{
+                viewModel.onUpdateSubscription?.cancel()
             }
         }
     }

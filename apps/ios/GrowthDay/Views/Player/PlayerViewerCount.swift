@@ -23,6 +23,9 @@ struct PlayerViewerCount: View {
                 await viewModel.loadViewerCount(parentId)
                 viewModel.subscribe(parentId)
             }
+            .onDisappear{
+                viewModel.onUpdateSubscription?.cancel()
+            }
         }
     }
 }
