@@ -29,6 +29,8 @@ export const listDashboardStreakQuery = /* GraphQL */ `
         lastActiveDate
         owner
         startDate
+        createdAt
+        updatedAt
       }
     }
   }
@@ -44,6 +46,8 @@ export const createDashboardStreakMutation = /* GraphQL */ `
       lastActiveDate
       owner
       startDate
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -58,6 +62,8 @@ export const updateDashboardStreakMutation = /* GraphQL */ `
       lastActiveDate
       owner
       startDate
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -86,6 +92,8 @@ export const getLeaderboardQuery = /* GraphQL */ `
           }
         }
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -104,6 +112,8 @@ export const createLeaderboardMutation = /* GraphQL */ `
       totalLeadsCount
       ranking
       userProfileId
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -163,10 +173,21 @@ export const updateUserProfileMutation = /* GraphQL */ `
       }
       cover {
         height
-        s3Key
+        url
         width
+        cdnId
       }
       publicProfileId
+      badges {
+        chpc
+        growthday
+        ultra
+      }
+      attributes {
+        intents
+        surveyCustCategory
+        surveyInterests
+      }
       socialMediaLinks {
         x
         linkedin
