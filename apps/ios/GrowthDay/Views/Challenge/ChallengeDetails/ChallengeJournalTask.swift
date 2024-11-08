@@ -7,6 +7,7 @@ struct ChallengeJournalTask: View {
     var isReadOnly: Bool
     var onCreate: () -> Void
     @State private var viewModel: ListJournalModel
+    @State private var isPrivacyModalPresented: Bool = false
     
     init(parentId: String, question: String?, isReadOnly: Bool, onCreate: @escaping () -> Void) {
         self.parentId = parentId
@@ -37,10 +38,21 @@ struct ChallengeJournalTask: View {
             }
             
             if !isReadOnly {
-                NavigationLink(destination: JournalCreate(viewModel: viewModel, isPromptSelectable: false, label: question, onCreate: {
-                    UserDefaults.standard.set(true, forKey: "refetch-journal")
-                    onCreate()
-                })) {
+                NavigationLink(
+                    destination: JournalCreate(
+                        viewModel: viewModel,
+                        isPromptSelectable: false,
+                        label: question,
+                        onCreate: {
+                            UserDefaults.standard.set(true, forKey: "refetch-journal")
+                            onCreate()
+                        }
+                    )
+                    .toolbar {
+                        Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
+                    }
+                )
+                {
                     Text("Write Journal Entry")
                 }
                 .buttonStyle(.primary)

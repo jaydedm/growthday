@@ -5,7 +5,7 @@ import AWSPluginsCore
 extension GraphQLRequest {
     static func getDashboardProgress() async -> GraphQLRequest<DashboardProgress> {
         let owner = await AuthSessionModel.getCurrentUser()?.userId
-        let date = Temporal.Date.now().formattedAsYYYYMMDD
+        let date = Date().formattedAsYYYYMMDD
         let operationName = "getDashboardProgress"
 
         var document: String {
@@ -123,7 +123,7 @@ struct DashboardProgressInput: Encodable {
     let owner: String
     
     init(from dashboardProgress: DashboardProgress) {
-        self.date = Temporal.Date.now().formattedAsYYYYMMDD
+        self.date = Date().formattedAsYYYYMMDD
         self.completeTime = dashboardProgress.completeTime
         self.children = dashboardProgress.children
         self.owner = dashboardProgress.owner

@@ -2,6 +2,7 @@ import SwiftUI
 import Foundation
 
 struct ChecklistContent: View {
+    var isMiniView: Bool
     @Environment(ChecklistViewModel.self) private var checklistModel
     @Environment(CalendarViewModel.self) private var calendarModel
     @FocusState private var focusedChecklistItem: String?
@@ -12,6 +13,13 @@ struct ChecklistContent: View {
         VStack(spacing: 0) {
             if checklistModel.isLoading {
                 ProgressView().frame(maxHeight: .infinity)
+            } else if isMiniView {
+                ChecklistItems
+                PlaceholderItems
+                
+                Spacer(minLength: 24)
+                
+                AddNewItemButton
             } else {
                 ScrollViewReader { proxy in
                     // TODO: Later, can we remove PlaceholderItems, add placeholder flag to CompletableItemStruct, switch on that flag
@@ -35,6 +43,8 @@ struct ChecklistContent: View {
                     .listStyle(PlainListStyle())
                 }
                 AddNewItemButton
+                    .padding(.horizontal)
+                    .padding(.vertical, 20)
             }
         }
         .onChange(of: calendarModel.selectedDate) {
@@ -60,6 +70,8 @@ struct ChecklistContent: View {
                 .focused($focusedChecklistItem, equals: item.checklistItem.id)
                 .id(item.checklistItem.id)
                 .listRowSeparator(.hidden)
+                .frame(minHeight: 20)
+                .padding(.bottom, 8)
         }
     }
 
@@ -76,6 +88,8 @@ struct ChecklistContent: View {
             )
             .focused($focusedChecklistItem, equals: item.id)
             .listRowSeparator(.hidden)
+            .frame(minHeight: 20)
+            .padding(.bottom, 8)
 
         }
     }
@@ -89,8 +103,6 @@ struct ChecklistContent: View {
         }
         .buttonStyle(.inline)
         .locked(for: .checklist)
-        .padding(.horizontal)
-        .padding(.vertical, 20)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     

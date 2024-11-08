@@ -3,7 +3,7 @@ import SwiftUI
 struct JournalCreateAction: View {
     @Binding var model: CreateJournalModel
     var viewModel: ListJournalModel
-    var saveToLocalStorage: () -> Void
+    var saveToLocalStorage: (() -> Void)?
     @Environment(\.dismiss) var dismiss
     var onCreate: (() -> Void)? = nil
 
@@ -19,7 +19,7 @@ struct JournalCreateAction: View {
                     ImagePicker(
                         onChange: { inputs in
                             model.imageInputs.append(contentsOf: inputs)
-                            saveToLocalStorage()
+                            saveToLocalStorage?()
                         },
                         featureName: "journal",
                         access: .private,
@@ -34,9 +34,11 @@ struct JournalCreateAction: View {
                     if model.currentQuestionIndex < model.questions.count - 1 {
                         model.currentQuestionIndex += 1
                     } else {
-                        model.saveJournal(viewModel: viewModel)
-                        onCreate?()
-                        dismiss()
+                        Task {
+                            await model.saveJournal(viewModel: viewModel)
+                            onCreate?()
+                            dismiss()
+                        }
                     }
                 }) {
                     Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")

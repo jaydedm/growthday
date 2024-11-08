@@ -11,7 +11,7 @@ struct ChecklistScreen: View {
         @Bindable var checklistModelBinding = checklistModel
         VStack {
             WeekView()
-            ChecklistContent()
+            ChecklistContent(isMiniView: false)
         }
         .padding(.top)
         .toolbar {

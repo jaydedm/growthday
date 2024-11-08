@@ -622,6 +622,9 @@
         }
       }
     },
+    "%lld%% |" : {
+
+    },
     "•" : {
       "localizations" : {
         "de" : {
@@ -763,6 +766,9 @@
           }
         }
       }
+    },
+    "+0%" : {
+
     },
     "⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations." : {
       "extractionState" : "stale",
@@ -1185,6 +1191,7 @@
 
     },
     "9 min" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1602,6 +1609,9 @@
       }
     },
     "Add a message..." : {
+
+    },
+    "Add a task" : {
 
     },
     "Add New" : {
@@ -3724,6 +3734,9 @@
         }
       }
     },
+    "Daily Scores" : {
+
+    },
     "Data Privacy" : {
 
     },
@@ -4939,6 +4952,9 @@
       }
     },
     "Evening Reflection" : {
+
+    },
+    "Evening Review" : {
 
     },
     "Event starts in" : {
@@ -7423,6 +7439,7 @@
       }
     },
     "New Task" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7981,6 +7998,9 @@
           }
         }
       }
+    },
+    "Off to a great start!" : {
+
     },
     "OK" : {
       "localizations" : {
@@ -9547,6 +9567,9 @@
           }
         }
       }
+    },
+    "See Recommendations" : {
+
     },
     "Settings" : {
       "extractionState" : "manual",
@@ -11164,6 +11187,9 @@
         }
       }
     },
+    "View All Entries" : {
+
+    },
     "View History" : {
       "localizations" : {
         "de" : {
@@ -11635,6 +11661,9 @@
       }
     },
     "You'll end the meetup for everyone." : {
+
+    },
+    "Your Daily" : {
 
     },
     "Your Daily 🔥" : {

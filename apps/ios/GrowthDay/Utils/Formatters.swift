@@ -24,6 +24,18 @@ struct Formatters {
             return "\(weeks) week\(weeks > 1 ? "s" : "") ago"
         }
     }
+    
+    static func mediaTimeCommittment(from seconds: Double) -> String {
+        let roundedSeconds = max(0, Int(seconds))
+        let minutes = roundedSeconds / 60
+        let hours = minutes / 60
+        
+        if hours >= 1 {
+            return "\(hours) hour" + (hours > 1 ? "s" : "")
+        } else {
+            return "\(max(1, minutes)) min"
+        }
+    }
 
     /// Converts Double to format used in payer UIs. i.e `24:36`
     static func toPlaybackTime(seconds: Double) -> String {

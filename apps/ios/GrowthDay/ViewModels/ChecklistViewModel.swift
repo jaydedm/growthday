@@ -2,6 +2,7 @@ import Foundation
 import Amplify
 
 @Observable
+@MainActor
 class ChecklistViewModel {
     let checklistItemTitleCharLimit = 300
     @ObservationIgnored

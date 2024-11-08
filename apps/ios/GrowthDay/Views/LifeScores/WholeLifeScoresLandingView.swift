@@ -47,7 +47,7 @@ struct WholeLifesScoresLandingView: View {
         .onChange(of: viewModel.monthlyScores.count, updateMonthlyScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: false)               
+                LifeScoresAssessmentView(isAssessmentDaily: false, isIncludingReflection: false, reflectionContent: {})
             }
         }
     }

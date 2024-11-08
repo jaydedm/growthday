@@ -21,6 +21,8 @@ struct DashboardScreen: View {
     ]
     
     var body: some View {
+        @Bindable var growthLoopBinding: GrowthLoop = growthLoop
+        
         GeometryReader { proxy in
             ScrollView {
                 Spacer(minLength: proxy.safeAreaInsets.top + 24)
@@ -32,22 +34,21 @@ struct DashboardScreen: View {
                     LazyVGrid(columns: columns) {
                         
                         /// Daily Fire
-                        if let dailyFire = dashboardScreenModel.dailyFire {
-                            StreakIndicator(
-                                dots: 21,
-                                status: growthLoop.completionStatus[.dailyFire]
-                            )
-                            DailyFirePlayer(dailyFire: dailyFire)
-                                .padding(.bottom, 20)
-                        }
+                        StreakIndicator(
+                            dots: 21,
+                            status: growthLoop.completionStatus[.dailyFire]
+                        )
+                        DailyFirePlayer(dailyFire: $dashboardScreenModel.dailyFire)
+                            .padding(.bottom, 20)
                         
                         /// Journal Prompt
-                        StreakIndicator(dots: 13, status: growthLoop.completionStatus[.journal])
-                        MindsetJournalCard()
+                        StreakIndicator(dots: 16, status: growthLoop.completionStatus[.morningMindset])
+                        MindsetJournalCard(status: growthLoop.completionStatus[.morningMindset])
                         
                         /// Checklist
-                        StreakIndicator(dots: 12, status: growthLoop.completionStatus[.checklist])
+                        StreakIndicator(dots: 24, status: growthLoop.completionStatus[.checklist])
                         ChecklistCard()
+                            .padding(.bottom, 20)
                         
                         /// Featured Vid
                         if let featuredVideo = dashboardScreenModel.featuredVideo {
@@ -60,7 +61,7 @@ struct DashboardScreen: View {
                         
                         /// Evening Reflection
                         StreakIndicator(dots: 10, status: growthLoop.completionStatus[.evening])
-                        EveningReflectionCard()
+                        EveningReflectionCard(status: growthLoop.completionStatus[.evening])
                     }
                     .padding(.horizontal, 16)
                     .frame(width: UIScreen.main.bounds.width)
@@ -84,15 +85,15 @@ struct DashboardScreen: View {
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)
             .onChange(of: dashboardProgressItems) {
-                growthLoop.dashboardProgressItems = dashboardProgressItems
                 Task {
+                    growthLoop.dashboardProgressItems = dashboardProgressItems
                     await growthLoop.syncCompletionStatus()
                 }
             }
             .onChange(of: dashboardCards) {
-                growthLoop.dashboardCards = dashboardCards
-                dashboardScreenModel.fetchDailyFire(dashboardCards)
                 Task {
+                    growthLoop.dashboardCards = dashboardCards
+                    dashboardScreenModel.fetchDashboardMedia(dashboardCards)
                     await growthLoop.syncCompletionStatus()
                 }
             }
@@ -103,9 +104,10 @@ struct DashboardScreen: View {
                 )
             }
             .toolbarBackground(.neutral50)
-            .task {
-                await dashboardScreenModel.fetchFeaturedVideo()
-                await growthLoop.configure(modelContext, player: player)
+            .onFirstAppear {
+                Task {
+                    await growthLoop.configure(modelContext, player: player)
+                }
             }
         }
     }

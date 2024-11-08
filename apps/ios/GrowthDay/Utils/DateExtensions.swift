@@ -21,6 +21,12 @@ extension Date {
         return dateFormatter.string(from: self)
     }
     
+    var formattedAsYYYYMMDD: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: self)
+    }
+    
     func formattedAsYYYYMM() -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM"
@@ -40,13 +46,6 @@ extension Temporal.Date {
     var formattedAsMMMYYYY: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMM yyyy"
-        return formatter.string(from: self.foundationDate)
-    }
-    
-    var formattedAsYYYYMMDD: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.timeZone = TimeZone.gmt
         return formatter.string(from: self.foundationDate)
     }
 

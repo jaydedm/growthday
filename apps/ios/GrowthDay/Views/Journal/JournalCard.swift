@@ -1,10 +1,13 @@
 import SwiftUI
 import SwiftUIMasonry
+import Kingfisher
 
 struct JournalCard: View {
     @Binding var journal: Journal
     @Environment(ListJournalModel.self) var viewModel
     var showTypeChip = true
+    var label: String? = nil
+    var imageUrl: String? = nil
     private var questions: [String] {
         if let customPrompts = journal.customPrompts, !customPrompts.isEmpty {
             return customPrompts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }
@@ -16,9 +19,15 @@ struct JournalCard: View {
         ZStack {
             VStack(alignment: .leading, spacing: 10) {
                 headerView
+                
                 if showTypeChip {
                     JournalTypeChip(journalType: journal.journalType)
                 }
+                
+                if let imageUrl, let label {
+                    JournalImagePrompt(label: label, imageUrl: imageUrl)
+                }
+                
                 JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
             }
@@ -125,6 +134,7 @@ struct JournalResponseListView: View {
                     ))
                         .typography(.body)
                         .lineLimit(lineLimit)
+                        .multilineTextAlignment(.leading)
                 }
                 .padding(.vertical, 2)
             }

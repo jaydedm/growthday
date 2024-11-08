@@ -18,6 +18,7 @@ extension GraphQLRequest {
           ) {
             id
             journalType
+            parentId
             datetime
             responses
             customPrompts
@@ -78,6 +79,7 @@ extension GraphQLRequest {
               datetime
               journalType
               customPrompts
+              parentId
               responses
               createdAt
             }

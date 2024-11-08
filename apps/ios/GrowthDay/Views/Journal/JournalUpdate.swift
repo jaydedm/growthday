@@ -3,6 +3,8 @@ import SwiftData
 
 struct JournalUpdate: View {
     var viewModel: ListJournalModel
+    var label: String? = nil
+    var imageUrl: String? = nil
     @Binding var journal: Journal
     @Environment(\.modelContext) private var modelContext
 
@@ -16,9 +18,11 @@ struct JournalUpdate: View {
 
     private let localStorageKey: String
 
-    init(journal: Binding<Journal>, viewModel: ListJournalModel) {
+    init(journal: Binding<Journal>, viewModel: ListJournalModel, label: String? = nil, imageUrl: String? = nil) {
         self._journal = journal
         self.viewModel = viewModel
+        self.label = label
+        self.imageUrl = imageUrl
 
         let responses = journal.wrappedValue.responses?.map { $0 ?? "" } ?? []
         self._editedResponses = State(initialValue: responses)
@@ -52,12 +56,15 @@ struct JournalUpdate: View {
                 if let images = journal.images {
                     imageScrollView(images: images)
                 }
+                
                 ZStack(alignment: .leading) {
                     JournalInput(
                         questions: journal.questions,
                         responses: $editedResponses,
                         currentQuestionIndex: $currentQuestionIndex,
-                        saveToLocalStorage: saveToLocalStorage
+                        saveToLocalStorage: saveToLocalStorage,
+                        label: label,
+                        imageUrl: imageUrl
                     )
                     actionButtonsView
                 }

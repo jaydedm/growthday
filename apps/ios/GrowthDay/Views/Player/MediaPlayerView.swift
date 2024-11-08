@@ -606,8 +606,10 @@ struct PlayerContainer<Content: View>: View {
         withAnimation {
             viewState.isShowingControls.toggle()
         }
-
-        guard player.currentItem?.entityType != EntityType.dailyfire else { return }
+        
+        guard player.currentItem?.entityType != EntityType.dailyfire else {
+            return viewState.isShowingControls = true
+        }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             let futureTime = Date().addingTimeInterval(5)

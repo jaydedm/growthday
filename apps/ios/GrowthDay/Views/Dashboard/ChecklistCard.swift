@@ -1,32 +1,41 @@
 import SwiftUI
 
 struct ChecklistCard: View {
+    @State var calendarModel = CalendarViewModel()
+    @State var checklistModel = ChecklistViewModel()
+    @State var snackbarModel = ChecklistSnackbarModel()
+    
     var body: some View {
-        NavigationLink(destination: ChecklistScreen()) {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text("Checklist")
-                        .typography(.heading5)
-                        .fontWeight(.regular)
-                        .foregroundStyle(.textPrimary)
-                    Text("Create your checklist for today")
-                        .multilineTextAlignment(.leading)
-                        .typography(.bodySmall)
-                        .foregroundStyle(.textSecondary)
-                    Spacer(minLength: 40)
+            VStack(alignment: .leading) {
+                NavigationLink(destination: ChecklistScreen()) {
+                    VStack(alignment: .leading) {
+                        Text("Checklist")
+                            .typography(.heading5)
+                            .fontWeight(.regular)
+                            .foregroundStyle(.textPrimary)
+                            .padding(.bottom, 1)
+                        
+                        Text("Create your checklist for today")
+                            .multilineTextAlignment(.leading)
+                            .typography(.bodySmall)
+                            .foregroundStyle(.textSecondary)
+                            .padding(.bottom, 16)
+                    }
                 }
-
-                Spacer()
+                
+                ChecklistContent(isMiniView: true)
+                    .onFirstAppear {
+                        calendarModel.initialize()
+                    }
             }
+            .environment(checklistModel)
+            .environment(calendarModel)
+            .environment(snackbarModel)
             .frame(maxWidth: .infinity)
+            .frame(minHeight: 200)
             .padding()
-            .background {
-                Image("dashboard_checklist")
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-            }
+            .background(.card)
             .cornerRadius(12)
-        }
-        .padding(.bottom, 20)
+            .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
     }
 }

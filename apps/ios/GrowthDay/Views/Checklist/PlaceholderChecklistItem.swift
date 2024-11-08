@@ -34,7 +34,7 @@ struct PlaceholderCheckListItem: View {
     }
     
     private var PlacholderTitle: some View {
-        TextField("New Task", text: $title, axis: .vertical)
+        TextField("Add a task", text: $title, axis: .vertical)
             .foregroundColor(.primary)
             .onChange(of: title) {
                 title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))

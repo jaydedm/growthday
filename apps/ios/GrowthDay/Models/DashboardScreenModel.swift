@@ -8,21 +8,17 @@ class DashboardScreenModel {
     var featuredVideo: FeaturedVideo? = nil
 
     @MainActor
-    func fetchDailyFire(_ dashboardCards: [DashboardCardItemModel]) {
+    func fetchDashboardMedia(_ dashboardCards: [DashboardCardItemModel]) {
         Task {
-            if let dfCard = dashboardCards.first(where: { $0.order == 1 }),
-               let response = await GrowthDayAPI.query(request: .getDailyFire(id: dfCard.entityId ?? ""))
+            if let dailyFireCard = dashboardCards.first(where: { $0.order == GrowthLoopStep.dailyFire.order }),
+               let featuredVideoCard = dashboardCards.first(where: { $0.order == GrowthLoopStep.featuredVideo.order }),
+               let response = await GrowthDayAPI.query(
+                request: .getDashboardMedia(dailyFireId: dailyFireCard.entityId, featuredVideoId: featuredVideoCard.entityId)
+               )
             {
-                self.dailyFire = response
+                self.dailyFire = response.dailyFire
+                self.featuredVideo = response.featuredVideo
             }
-        }
-    }
-
-    func fetchFeaturedVideo() async {
-        let response = await GrowthDayAPI.query(request: .listEntitiesByEntityTypeAndPublishAt(entityType: EntityType.featuredVideo, nextToken: nil))
-
-        if let featuredVideoResponse = response?.items.first {
-            self.featuredVideo = FeaturedVideo(from: featuredVideoResponse)
         }
     }
 }

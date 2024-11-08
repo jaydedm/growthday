@@ -16,7 +16,7 @@ extension DashboardProgress {
     
     static func update(_ dashboardProgress: DashboardProgress) async -> DashboardProgress? {
         if let request = await GraphQLRequest<DashboardProgress>.updateDashboardProgress(dashboardProgress) {
-            return await GrowthDayAPI.query(request: request)
+            return await GrowthDayAPI.mutate(request: request)
         }
         
         return nil

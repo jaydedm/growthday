@@ -50,7 +50,7 @@ struct WholeLifeScoresHistoryView: View {
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterMonthlyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: true)                
+                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})                
             }
         }
     }
@@ -77,7 +77,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.healthScore,
                                         score2: secondMostRecentScore?.healthScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.mentalAndEmotionalScore,
@@ -85,7 +86,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.mentalAndEmotionalScore,
                                         score2: secondMostRecentScore?.mentalAndEmotionalScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.partnerAndLoveScore,
@@ -93,7 +95,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.partnerAndLoveScore,
                                         score2: secondMostRecentScore?.partnerAndLoveScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.familyScore,
@@ -101,7 +104,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.familyScore,
                                         score2: secondMostRecentScore?.familyScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.friendScore,
@@ -109,7 +113,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.friendScore,
                                         score2: secondMostRecentScore?.friendScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.missionScore,
@@ -117,7 +122,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.missionScore,
                                         score2: secondMostRecentScore?.missionScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.experienceScore,
@@ -125,7 +131,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.experienceScore,
                                         score2: secondMostRecentScore?.experienceScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.spiritScore,
@@ -133,7 +140,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.spiritScore,
                                         score2: secondMostRecentScore?.spiritScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.financeScore,
@@ -141,7 +149,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.financeScore,
                                         score2: secondMostRecentScore?.financeScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                                 ScoresListItem(
                                     score: mostRecentScore.learningScore,
@@ -149,7 +158,8 @@ struct MonthlyActivityScores: View {
                                     delta: getScoreDelta(
                                         score1: mostRecentScore.learningScore,
                                         score2: secondMostRecentScore?.learningScore
-                                    )
+                                    ),
+                                    maxScore: 10
                                 )
                             }
                         }

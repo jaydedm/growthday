@@ -3,6 +3,45 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
+    static func getDailyLifeScore(by parentId: String) async -> GraphQLRequest<List<DailyLifescore>> {
+        let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
+        let operationName = "listDailyLifescoreByParentIdAndOwner"
+        
+        let document = """
+            query ListDailyLifescoreByParentIdAndOwner($parentId: String!) {
+              listDailyLifescoreByParentIdAndOwner(parentId: $parentId) {
+                items {
+                  averageScorePercentage
+                  clarityScore
+                  courageScore
+                  createdAt
+                  energyScore
+                  id
+                  influenceScore
+                  moodScore
+                  movementScore
+                  necessityScore
+                  nutritionScore
+                  owner
+                  parentId
+                  productivityScore
+                  sleepScore
+                  updatedAt
+                }
+                nextToken
+              }
+            }
+        """
+        
+        return GraphQLRequest<List<DailyLifescore>>(
+            document: document,
+            variables: ["parentId": parentId],
+            responseType: List<DailyLifescore>.self,
+            decodePath: operationName,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
     static func listDailyLifeScoresByOwnerAndCreatedAt(_ daysAgo: Int, nextToken: String?) async -> GraphQLRequest<List<DailyLifescore>> {
         let userId = await AuthSessionModel.getCurrentUser()?.userId ?? ""
         let operationName = "listDailyLifescoreByOwnerAndCreatedAt"

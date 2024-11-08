@@ -17,28 +17,18 @@ class GrowthLoop {
     
     @MainActor
     func complete(_ step: GrowthLoopStep) {
-        guard completionStatus[step] != nil else { return }
-        
-        switch step {
-        case .dailyFire, .featuredVideo:
-            completeMedia(step)
-        default:
-            return
-        }
-    }
-    
-    @MainActor
-    private func completeMedia(_ step: GrowthLoopStep) {
-        let cardItem = dashboardCards.first(where: { $0.order == step.order })
+        guard completionStatus[step] != .complete else { return }
+        let stepItem = dashboardCards.first(where: { $0.order == step.order })
         
         Task {
-            var dashboardProgress = await newDashboardProgress()
-            let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == cardItem?.id })
-            
-            if let index {
+            if var dashboardProgress = await DashboardProgress.get(),
+               let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == stepItem?.id }) {
+                
                 dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
-                _ = await DashboardProgress.update(dashboardProgress)
-                completionStatus[step] = .complete
+                if let response = await DashboardProgress.update(dashboardProgress) {
+                    updateProgressCache(response.children)
+                    completionStatus[step] = .complete
+                }
             }
         }
     }
@@ -65,8 +55,10 @@ class GrowthLoop {
         
         if !dashboardCards.isEmpty {
             try? modelContext.delete(model: DashboardCardItemModel.self)
+            logger.info("deleted Dashboard Cards")
             
             dashboardCards.forEach {
+                logger.info("inserted \($0.id) into DB")
                 modelContext.insert($0)
             }
         }

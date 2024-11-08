@@ -64,31 +64,29 @@ class CreateJournalModel {
     }
 
 
-    func saveJournal(viewModel: ListJournalModel) {
-        Task {
-            let owner = await AuthSessionModel.getCurrentUser()?.userId
-            var customPrompts: [String] = []
+    func saveJournal(viewModel: ListJournalModel) async {
+        let owner = await AuthSessionModel.getCurrentUser()?.userId
+        var customPrompts: [String] = []
 
-            if selectedJournalType == .growthPrompt {
-                if let firstQuestion = questions.first {
-                    customPrompts.append(firstQuestion)
-                }
+        if selectedJournalType == .growthPrompt {
+            if let firstQuestion = questions.first {
+                customPrompts.append(firstQuestion)
             }
-
-            let images: [JournalImage?] = imageInputs.map {
-                       JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
-                   }
-                   // Call the createJournal function from viewModel
-                   viewModel.create(journal: Journal(
-                       owner: owner,
-                       images: images,
-                       datetime: Temporal.DateTime.now(),
-                       journalType: selectedJournalType,
-                       customPrompts: customPrompts,
-                       responses: responses
-                   ))
         }
-        dismissKeyboard()
+
+        let images: [JournalImage?] = imageInputs.map {
+                   JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
+               }
+               // Call the createJournal function from viewModel
+               viewModel.create(journal: Journal(
+                   owner: owner,
+                   images: images,
+                   datetime: Temporal.DateTime.now(),
+                   journalType: selectedJournalType,
+                   customPrompts: customPrompts,
+                   responses: responses
+               ))
+        await dismissKeyboard()
         selectedJournalType = .custom
         initializeQuestionsAndResponses()
     }
@@ -102,6 +100,7 @@ class CreateJournalModel {
 
     }
 
+    @MainActor
     private func dismissKeyboard() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }

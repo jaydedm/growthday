@@ -19,6 +19,7 @@ extension HeroCarousel {
             }
         }
         
+        @MainActor
         func fetchRecentlyPlayed() async {
             let response = await GrowthDayAPI.query(request: .listRecentlyPlayed())
             

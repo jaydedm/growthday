@@ -1,4 +1,5 @@
 import SwiftUI
+import Kingfisher
 
 struct JournalInput: View {
     var questions: [String]
@@ -6,13 +7,15 @@ struct JournalInput: View {
     @Binding var currentQuestionIndex: Int
     var saveToLocalStorage: (() -> Void)?
     var label: String? = nil
+    var imageUrl: String?
     
-    init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil, label: String? = nil) {
+    init(questions: [String], responses: Binding<[String]>, currentQuestionIndex: Binding<Int>, saveToLocalStorage: (() -> Void)? = nil, label: String? = nil, imageUrl: String? = nil) {
         self.questions = questions
         self._responses = responses
         self._currentQuestionIndex = currentQuestionIndex
         self.saveToLocalStorage = saveToLocalStorage
         self.label = label
+        self.imageUrl = imageUrl
     }
     
     var body: some View {
@@ -23,9 +26,13 @@ struct JournalInput: View {
                     ForEach(Array(questions.enumerated()), id: \.offset) { index, question in
                         VStack(alignment: .leading) {
                             if let label {
-                                RichTextReaderView(Binding(get: { label }, set: { _ in }))
-                                    .lineLimit(10)
-                                    .truncationMode(.tail)
+                                if let imageUrl {
+                                    JournalImagePrompt(label: label, imageUrl: imageUrl)
+                                } else {
+                                    RichTextReaderView(Binding(get: { label }, set: { _ in }))
+                                        .lineLimit(10)
+                                        .truncationMode(.tail)
+                                }
                             } else {
                                 Text(question)
                                     .typography(.subHeading2)
@@ -46,6 +53,7 @@ struct JournalInput: View {
                                     ),
                                     autoFocus: index == currentQuestionIndex
                                 )
+                                
                                 if responses[safe: index]?.isEmpty ?? true {
                                     Text("Write your thoughts...")
                                         .typography(.body)
@@ -55,6 +63,7 @@ struct JournalInput: View {
                                         .opacity(0.3)
                                 }
                             }
+                            .frame(minHeight: 32)
                             .padding(.bottom, 32)
                         }
                         .tag(index)

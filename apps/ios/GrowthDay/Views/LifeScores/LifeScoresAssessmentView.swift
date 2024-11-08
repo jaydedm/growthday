@@ -1,7 +1,10 @@
 import SwiftUI
 
-struct LifeScoresAssessmentView: View {
-    let isAssessmentDaily: Bool
+struct LifeScoresAssessmentView<Content: View>: View {
+    var isAssessmentDaily: Bool
+    var isIncludingReflection: Bool
+    var parentId: String?
+    @ViewBuilder var reflectionContent: Content
     let assessmentViewModel = LifeScoresAssessmentViewModel()
     
     @State var isSubmitting: Bool = false
@@ -9,38 +12,41 @@ struct LifeScoresAssessmentView: View {
     @State var currentPromptIndex = 0
     @State var currentScores: [AssessmentPrompt: Int] = [:]
     @State var assessmentPrompts: [AssessmentPrompt] = []
+    
     @Environment(\.dismiss) private var dismiss
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
-    
     
     var body: some View {
         ZStack {
             TabView(selection: $selectedTab) {
                 ForEach(assessmentPrompts, id: \.self) {
-                    AssessmentPromptView(prompt: $0, onResponse: { handleNewScore($0) })
-                        .tag($0)
+                    if $0 == AssessmentPrompt.reflection {
+                        if isIncludingReflection {
+                            reflectionContent
+                        }
+                    } else {
+                        AssessmentPromptView(prompt: $0, onResponse: { handleNewScore($0) })
+                            .tag($0)
+                    }
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            
-            VStack {
-                Spacer()
-                
-                HStack(alignment: .center) {
-                    ForEach(0...9, id: \.self) {index in
-                        if assessmentPrompts.count == 10 {
-                            let prompt = assessmentPrompts[index]
-                            let isComplete = currentScores[prompt] != nil
-                            let isSelected = index == currentPromptIndex
-                            
-                            Circle()
-                                .fill(isComplete ? .orange : .neutral300)
-                                .frame(width: 6, height: 6)
-                                .scaleEffect(isSelected ? 1.5 : 1)
+        }
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                VStack {
+                    HStack(alignment: .center) {
+                        ForEach(Array(assessmentPrompts.enumerated()), id: \.element) { index, prompt in
+                                let isComplete = currentScores[prompt] != nil
+                                let isSelected = index == currentPromptIndex
+                                
+                                Circle()
+                                    .fill(isComplete ? .orange : .neutral300)
+                                    .frame(width: 6, height: 6)
+                                    .scaleEffect(isSelected ? 1.5 : 1)
                         }
                     }
                 }
-                .padding(.bottom, 48)
             }
         }
         .onAppear(perform: onAppear)
@@ -62,6 +68,10 @@ struct LifeScoresAssessmentView: View {
         if isAssessmentDaily {
             selectedTab = .clarity
             assessmentPrompts = AssessmentPrompt.dailyPrompts
+            
+            if isIncludingReflection {
+                assessmentPrompts = AssessmentPrompt.dailyPrompts + [.reflection]
+            }
         } else {
             selectedTab = .health
             assessmentPrompts = AssessmentPrompt.wholeLifePrompts
@@ -73,16 +83,20 @@ struct LifeScoresAssessmentView: View {
         /// Note on `uniquingKeysWith`: if a user goes back and updates a response, we'll replace the old response with the new one
         currentScores.merge(response, uniquingKeysWith: { (key, value) in value })
         
-        let isAssessmentComplete = currentScores.keys.count == assessmentPrompts.count
+        let assessmentCount = isIncludingReflection ? assessmentPrompts.count - 1 : assessmentPrompts.count
+        
+        let isAssessmentComplete = currentScores.keys.count == assessmentCount
         if isAssessmentComplete {
             
             guard !isSubmitting else { return }
             
             isSubmitting = true
             Task {
-                await assessmentViewModel.createLifeScore(from: currentScores)
+                await assessmentViewModel.createLifeScore(from: currentScores, parentId: parentId)
                 
-                dismiss()
+                if !isIncludingReflection {
+                    dismiss()
+                }
                 
                 if let coinTransaction = await assessmentViewModel.createGrowthCoins(
                     sourceEvent: isAssessmentDaily ? .dailyLifescoreAssessmentCompleted : .wholeLifeLifescoreAssessmentCompleted
@@ -94,7 +108,9 @@ struct LifeScoresAssessmentView: View {
                 isSubmitting = false
             }
             
-            return
+            if !isIncludingReflection {
+                return                
+            }
         }
         
         /// If the user forgot to answer one and gets to the end, let's help them get back to the one they forgot
@@ -120,7 +136,6 @@ struct LifeScoresAssessmentView: View {
     }
     
     private func nextPrompt() {
-        
         if let index = assessmentPrompts.firstIndex(where: { $0 == selectedTab }), index < assessmentPrompts.count - 1 {
             selectedTab = assessmentPrompts[index + 1]
         }

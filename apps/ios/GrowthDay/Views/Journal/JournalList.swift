@@ -4,6 +4,7 @@ import PopupView
 struct JournalList: View {
     @Environment(ListJournalModel.self) var viewModel
     @Environment(GrowthCoinSnackbar.self) private var growthCoinSnackBar
+    @State private var isPrivacyModalPresented: Bool = false
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -50,7 +51,13 @@ struct JournalList: View {
         Section {
             ZStack {
                 JournalCreatePlaceholder()
-                NavigationLink(destination: JournalCreate(viewModel: viewModel)) {
+                NavigationLink(
+                    destination:
+                        JournalCreate(viewModel: viewModel)
+                        .toolbar {
+                            Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
+                        }
+                ) {
                     EmptyView()
                 }
                 .opacity(0)

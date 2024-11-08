@@ -12,6 +12,7 @@ struct ChecklistItemView: View {
     @State var isPresentingEditDialog = false
     @Environment(ChecklistViewModel.self) private var checklistModel
     @Environment(ChecklistSnackbarModel.self) private var snackbarModel
+    @Environment(GrowthLoop.self) private var growthLoop
     @FocusState private var isfieldFocused: Bool
 
     var body: some View {
@@ -192,13 +193,14 @@ struct ChecklistItemView: View {
                     .foregroundColor(.white)
             }
         }
-        .onTapGesture { 
+        .onTapGesture {
             complete.toggle()
             checklistModel.setItemCompleted(
                 itemId: item.checklistItem.id,
                 isComplete: complete
             )
             if complete {
+                growthLoop.complete(.checklist)
                 if !checklistModel.isCelebrationPresented {
                     snackbarModel.title = "Awesome effort! Task completed!"
                 }

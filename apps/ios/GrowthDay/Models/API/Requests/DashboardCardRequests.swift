@@ -1,9 +1,11 @@
 import Amplify
+import Foundation
 
 extension GraphQLRequest {
     static func getDashboardCard() -> GraphQLRequest<DashboardCard> {
         let operationName = "getDashboardCard"
-        let date = Temporal.Date.now().formattedAsYYYYMMDD
+        let date = Date().formattedAsYYYYMMDD
+        
 
         var document: String {
           """
@@ -20,6 +22,12 @@ extension GraphQLRequest {
                       id
                       order
                       type
+                      image {
+                        cdnId
+                        height
+                        url
+                        width
+                      }
                     }
                   }
                 }

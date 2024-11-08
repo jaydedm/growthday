@@ -41,6 +41,7 @@ class AuthSessionModel {
         }
     }
 
+    @MainActor
     private func fetchAndPopulateUserAttributes() async {
         do {
             let attributes = try await fetchAttributes()

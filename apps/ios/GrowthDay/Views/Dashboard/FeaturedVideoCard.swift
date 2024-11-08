@@ -1,9 +1,11 @@
 import Foundation
 import SwiftUI
+import AVKit
 
 struct FeaturedVideoCard: View {
     @Environment(MediaPlayerModel.self) private var player
     @State var featuredVideo: FeaturedVideo
+    @State private var duration: Double? = nil
     
     func handlePress() async {
         Analytics.track(
@@ -22,13 +24,21 @@ struct FeaturedVideoCard: View {
                 VStack(alignment: .leading) {
                     Text(featuredVideo.title)
                         .typography(.heading5)
+                        .foregroundStyle(.textPrimary)
+                    
                     HStack {
                         Image(systemName: "clock")
                             .resizable()
                             .frame(width: 12, height: 12)
-                        Text("9 min")
-                            .typography(.bodySmall)
-                    }.foregroundStyle(.textSecondary)
+                            .foregroundStyle(.textSecondary)
+                        
+                        if let duration {
+                            Text(Formatters.mediaTimeCommittment(from: duration))
+                                .typography(.bodySmall)
+                                .foregroundStyle(.textSecondary)
+                        }
+                    }
+                    
                     Spacer()
                 }
                 
@@ -67,6 +77,19 @@ struct FeaturedVideoCard: View {
             )
             .cornerRadius(12)
             .padding(.bottom, 20)
+            .onFirstAppear {
+                Task {
+                    let locator = "https://fast.wistia.com/embed/medias/\(featuredVideo.assets?.items.first?.locator ?? "").m3u8"
+                    if let url = URL(string: locator) {
+                        let asset = AVAsset(url: url)
+                        let _duration = try? await asset.load(.duration).seconds
+                        
+                        withAnimation {
+                            duration = _duration
+                        }
+                    }
+                }
+            }
             .onAppear {
                 Analytics.track(
                     event: ElementVisible(

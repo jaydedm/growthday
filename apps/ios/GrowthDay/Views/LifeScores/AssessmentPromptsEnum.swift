@@ -22,6 +22,7 @@ enum AssessmentPrompt: CaseIterable, Filterable {
     case finance
     case learning
     case all
+    case reflection
     
     static var dailyFilters: [AssessmentPrompt] {
         [.all] + dailyPrompts
@@ -83,6 +84,8 @@ enum AssessmentPrompt: CaseIterable, Filterable {
             "Finance"
         case .learning:
             "Learning"
+        case .reflection:
+            ""
         }
     }
     
@@ -135,6 +138,8 @@ enum AssessmentPrompt: CaseIterable, Filterable {
             "I am being responsible in how I spend my money. I’m saving money for my future. I’m learning the skills necessary to develop my ability to earn even more. I am happy with my lifestyle and allow myself to enjoy what I’ve built and earned."
         case .learning:
             "I'm curious and pay attention to the world around me so that I can learn new things. I ask questions. I seek to discover new things about myself and others. I've created a personalized curriculum for myself so that I can develop the skills needed to succeed."
+        case .reflection:
+            ""
         }
     }
     

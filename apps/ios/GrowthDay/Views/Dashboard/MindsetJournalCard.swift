@@ -1,24 +1,76 @@
 import SwiftUI
+import SwiftData
+import Amplify
+import Kingfisher
 
 struct MindsetJournalCard: View {
+    @Query var cards: [DashboardCardItemModel]
+    @Environment(GrowthLoop.self) private var growthLoop
+    @State private var listJournalModel: ListJournalModel?
+    @State private var response: String?
+    @State private var journal: Journal?
+    var status: StreakIndicatorStatus
+    
+    init(status: StreakIndicatorStatus?) {
+        let order = GrowthLoopStep.morningMindset.order
+        let filter = #Predicate<DashboardCardItemModel> { $0.order == order }
+        
+        self.status = status ?? .inComplete
+        _cards = Query(filter: filter)
+    }
+    
     var body: some View {
-        NavigationLink(destination: JournalCreate(viewModel: ListJournalModel())) {
+        NavigationLink(
+            destination: {
+                DashboardJournalScreen(
+                    step: .morningMindset,
+                    status: status,
+                    onComplete: nil
+                )
+                .environment(listJournalModel)
+            }
+        ) {
             HStack {
                 VStack(alignment: .leading) {
                     Text("Today's Mindset")
                         .typography(.heading5)
                         .fontWeight(.regular)
-                        .foregroundStyle(.textPrimary)
-                    Text("Fill out today's prompt")
-                        .multilineTextAlignment(.leading)
-                        .typography(.bodySmall)
-                        .foregroundStyle(.textSecondary)
-                    Spacer(minLength: 40)
+                        .foregroundStyle(.black.opacity(0.87))
+                    
+                    if status != .complete {
+                        Text("Fill out today's prompt")
+                            .multilineTextAlignment(.leading)
+                            .typography(.bodySmall)
+                            .foregroundStyle(.black.opacity(0.6))
+    
+                        Spacer()
+                    } else {
+                        Text("Off to a great start!")
+                            .multilineTextAlignment(.leading)
+                            .typography(.bodySmall)
+                            .foregroundStyle(.black.opacity(0.6))
+    
+                        Spacer()
+                        
+                        if let response {
+                            RichTextReaderView(Binding(get: { response }, set: { _ in }))
+                                .foregroundStyle(.black.opacity(0.87))
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(2)
+                                .truncationMode(.tail)
+                                .padding(8)
+                                .background {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(.ultraThinMaterial)
+                                }
+                        }
+                    }
                 }
-                
+    
                 Spacer()
             }
             .frame(maxWidth: .infinity)
+            .frame(height: 123)
             .padding()
             .background {
                 Image("dashboard_journal")
@@ -26,6 +78,17 @@ struct MindsetJournalCard: View {
                     .aspectRatio(contentMode: .fill)
             }
             .cornerRadius(12)
+            .onChange(of: listJournalModel?.journals) {
+                if let responses = listJournalModel?.journals.first?.responses {
+                    self.response = responses[0]
+                    self.journal = listJournalModel?.journals[0]
+                }
+            }
+            .onChange(of: cards) {
+                let parentId = "dashboard#\(Date().formattedAsYYYYMMDD)#\(cards.first?.id ?? "")"
+                listJournalModel = ListJournalModel(parentId: parentId)
+                listJournalModel?.search()
+            }
         }
         .padding(.bottom, 20)
     }

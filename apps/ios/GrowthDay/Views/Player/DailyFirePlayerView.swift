@@ -6,7 +6,7 @@ struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(GrowthLoop.self) private var growthLoop
     @Environment(\.modelContext) private var modelContext
-    @State var dailyFire: DailyFire
+    @Binding var dailyFire: DailyFire?
     @State private var hasLikedDailyFire = false
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
@@ -51,9 +51,14 @@ struct DailyFirePlayer: View {
                     
                     HStack(alignment: .top) {
                         VStack(alignment: .leading) {
-                            Text("Your Daily 🔥")
-                                .typography(.heading5)
-                            Text(dailyFire.title)
+                            HStack {
+                                Text("Your Daily")
+                                    .typography(.heading5)
+                                    .padding(.trailing, -4)
+                                Text("🔥")
+                                    .baselineOffset(6)
+                            }
+                            Text(dailyFire?.title ?? "")
                                 .typography(.body)
                         }
                         
@@ -98,11 +103,10 @@ struct DailyFirePlayer: View {
                 actionView()
                 Spacer(minLength: 12)
                 
-                if let description = dailyFire.description {
+                if let description = dailyFire?.description {
                     descriptionView(description)
                 }
             }
-            .frame(height: 190)
             .foregroundColor(.white)
         }
         .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -116,14 +120,18 @@ struct DailyFirePlayer: View {
                 player.mode =  .minimized
             }
         }
-        .task {
-            await socialProofModel.getOrCreate(dailyFire.id)
-            if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
-                let asset = AVAsset(url: url)
-                let _duration = try? await asset.load(.duration).seconds
-                
-                withAnimation {
-                    duration = _duration
+        .onChange(of: dailyFire?.id) {
+            if let dailyFire {
+                Task {
+                    await socialProofModel.getOrCreate(dailyFire.id)
+                    if let url = URL(string: dailyFire.assets?.items.first?.locator ?? "") {
+                        let asset = AVAsset(url: url)
+                        let _duration = try? await asset.load(.duration).seconds
+                        
+                        withAnimation {
+                            duration = _duration
+                        }
+                    }
                 }
             }
         }
@@ -162,7 +170,7 @@ struct DailyFirePlayer: View {
             
             Spacer(minLength: 66)
             
-            if(dailyFire.id != "" ){
+            if(dailyFire?.id != "" ){
                 ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
                     ShareIcon()
                         .stroke(.white, lineWidth: 1)
@@ -175,7 +183,7 @@ struct DailyFirePlayer: View {
                         Text("")
                     }
                 }.simultaneousGesture(TapGesture().onEnded {
-                    handleShareIconTapped(entityId: dailyFire.id)
+                    handleShareIconTapped(entityId: dailyFire?.id)
                 })
             }
             Spacer()
@@ -208,7 +216,6 @@ struct DailyFirePlayer: View {
         .background(.ultraThinMaterial.opacity(0.8))
         .frame(height: 44)
         .clipped()
-        
     }
     
     private func updatePlaybackIcon() {
@@ -226,7 +233,9 @@ struct DailyFirePlayer: View {
             return
         }
         
-        dailyFire.action(context: SearchContext(player: player))
+        if let dailyFire {
+            dailyFire.action(context: SearchContext(player: player))
+        }
     }
     
     func handleExpandPlayer() {
@@ -237,10 +246,14 @@ struct DailyFirePlayer: View {
             return
         }
         
-        player.add(dailyFire.AVPlayerItems, playerMode: .portrait, autoPlay: false)
-        
+        if let dailyFire {
+            player.add(dailyFire.AVPlayerItems, playerMode: .portrait, autoPlay: false)
+        }
     }
-    func handleShareIconTapped(entityId: String) {
+    
+    func handleShareIconTapped(entityId: String?) {
+        guard let entityId else { return }
+        
         Analytics.track(event: Click(
             id: entityId,
             type: .button,

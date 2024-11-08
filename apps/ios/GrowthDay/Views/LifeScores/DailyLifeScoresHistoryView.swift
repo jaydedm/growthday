@@ -50,7 +50,7 @@ struct DailyLifeScoresHistoryView: View {
         .onChange(of: viewModel.selectedFilterItem.text, viewModel.filterDailyLifeScoresData)
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             NavigationView {
-                LifeScoresAssessmentView(isAssessmentDaily: true)                
+                LifeScoresAssessmentView(isAssessmentDaily: true, isIncludingReflection: false, reflectionContent: {})                
             }
         }
     }
@@ -69,91 +69,10 @@ struct DailyActivityScores: View {
                 Section(
                     isExpanded: isSectionExpanded(id: index),
                     content: {
-                        ScrollView(.horizontal) {
-                            HStack {
-                                ScoresListItem(
-                                    score: mostRecentScore.clarityScore,
-                                    text: "Clarity",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.clarityScore,
-                                        score2: secondMostRecentScore?.clarityScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.energyScore,
-                                    text: "Energy",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.energyScore,
-                                        score2: secondMostRecentScore?.energyScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.necessityScore,
-                                    text: "Necessity",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.necessityScore,
-                                        score2: secondMostRecentScore?.necessityScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.productivityScore,
-                                    text: "Productivity",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.productivityScore,
-                                        score2: secondMostRecentScore?.productivityScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.influenceScore,
-                                    text: "Influence",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.influenceScore,
-                                        score2: secondMostRecentScore?.influenceScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.courageScore,
-                                    text: "Courage",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.courageScore,
-                                        score2: secondMostRecentScore?.courageScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.movementScore,
-                                    text: "Movement",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.movementScore,
-                                        score2: secondMostRecentScore?.movementScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.moodScore,
-                                    text: "Mood",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.moodScore,
-                                        score2: secondMostRecentScore?.moodScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.sleepScore,
-                                    text: "Sleep",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.sleepScore,
-                                        score2: secondMostRecentScore?.sleepScore
-                                    )
-                                )
-                                ScoresListItem(
-                                    score: mostRecentScore.nutritionScore,
-                                    text: "Nutrition",
-                                    delta: getScoreDelta(
-                                        score1: mostRecentScore.nutritionScore,
-                                        score2: secondMostRecentScore?.nutritionScore
-                                    )
-                                )
-                            }
-                        }
-                        .padding(.bottom, 32)
+                        DailyActivityScoreListView(
+                            mostRecentScore: mostRecentScore,
+                            secondMostRecentScore: secondMostRecentScore
+                        )
                         
                         NavigationLink {
                             JournalScreen()
@@ -186,13 +105,6 @@ struct DailyActivityScores: View {
         }
     }
     
-    func getScoreDelta(score1: Int, score2: Int?) -> Int {
-        guard score2 != nil else { return 0 }
-        
-        let delta = Double(score1) / Double(score2!)
-        return Int((delta - 1) * 100)
-    }
-    
     private func isSectionExpanded(id: Int) -> Binding<Bool> {
         return Binding(
             get: { self.expandedSections[id] ?? false },
@@ -206,32 +118,141 @@ struct DailyActivityScores: View {
     }
 }
 
+struct DailyActivityScoreListView: View {
+    var mostRecentScore: DailyLifescore
+    var secondMostRecentScore: DailyLifescore?
+    
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                Spacer(minLength: 16)
+                ScoresListItem(
+                    score: mostRecentScore.clarityScore,
+                    text: "Clarity",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.clarityScore,
+                        score2: secondMostRecentScore?.clarityScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.energyScore,
+                    text: "Energy",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.energyScore,
+                        score2: secondMostRecentScore?.energyScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.necessityScore,
+                    text: "Necessity",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.necessityScore,
+                        score2: secondMostRecentScore?.necessityScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.productivityScore,
+                    text: "Productivity",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.productivityScore,
+                        score2: secondMostRecentScore?.productivityScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.influenceScore,
+                    text: "Influence",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.influenceScore,
+                        score2: secondMostRecentScore?.influenceScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.courageScore,
+                    text: "Courage",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.courageScore,
+                        score2: secondMostRecentScore?.courageScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.movementScore,
+                    text: "Movement",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.movementScore,
+                        score2: secondMostRecentScore?.movementScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.moodScore,
+                    text: "Mood",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.moodScore,
+                        score2: secondMostRecentScore?.moodScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.sleepScore,
+                    text: "Sleep",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.sleepScore,
+                        score2: secondMostRecentScore?.sleepScore
+                    )
+                )
+                ScoresListItem(
+                    score: mostRecentScore.nutritionScore,
+                    text: "Nutrition",
+                    delta: getScoreDelta(
+                        score1: mostRecentScore.nutritionScore,
+                        score2: secondMostRecentScore?.nutritionScore
+                    )
+                )
+                Spacer(minLength: 16)
+            }
+        }
+        .padding(.bottom, 32)
+    }
+    
+    func getScoreDelta(score1: Int, score2: Int?) -> Int {
+        guard score2 != nil else { return 0 }
+        
+        let delta = Double(score1) / Double(score2!)
+        return Int((delta - 1) * 100)
+    }
+}
+
 struct ScoresListItem: View {
     @State var score: Int
     @State var text: String
     @State var delta: Int
+    var maxScore: Int = 5
     
     var body: some View {
+        let scorePercentage = Double(score) / Double(maxScore) * 100
         VStack {
-            Text("\(score)")
-                .padding()
-                .typography(.heading2)
-                .foregroundStyle(.textPrimary)
+            VStack {
+                Spacer()
+                
+                Text("\(Int(scorePercentage))%")
+                    .typography(.heading2)
+                    .foregroundStyle(.textPrimary)
+                
+                Spacer()
+            }
+            .frame(minHeight: 64)
             
             Divider()
-                .padding(.bottom, 8)
             
             VStack {
                 Spacer()
                  
                 Text(text)
-                    .typography(.subHeading2)
+                    .typography(.heading6)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 4)
-                    .padding(.bottom, 2)
                 
                 if delta == 0 {
-                    EmptyView()
+                    Text("+0%")
+                        .foregroundStyle(.textSecondary)
+                        .typography(.bodySmall)
                 } else if delta > 0 {
                     Text("+\(String(describing: delta))%")
                         .foregroundStyle(.green)
@@ -244,8 +265,8 @@ struct ScoresListItem: View {
 
                 Spacer()
             }
+            .frame(height: 56)
         }
-        .padding([.top, .bottom], 10)
         .frame(width: 132)
         .background {
             RoundedRectangle(cornerRadius: 10)

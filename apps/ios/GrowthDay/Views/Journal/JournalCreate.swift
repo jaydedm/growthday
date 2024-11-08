@@ -12,6 +12,7 @@ struct JournalCreate: View {
 
     var isPromptSelectable = true
     var label: String? = nil
+    var imageUrl: String? = nil
     var onCreate: (() -> Void)? = nil
 
     var body: some View {
@@ -23,6 +24,7 @@ struct JournalCreate: View {
                     set: { model.handleJournalTypeChange($0 as! JournalType) }
                 ), filterItems: $model.journalTypes)
             }
+            
             if model.selectedJournalType != .custom{
                 HStack{
                     Spacer()
@@ -30,8 +32,8 @@ struct JournalCreate: View {
                         Text("Clear Prompt")
                     }.buttonStyle(.inline)
                 }
-
             }
+            
             if !model.questions.isEmpty {
                 ScrollView(.horizontal) {
                     HStack {
@@ -45,14 +47,15 @@ struct JournalCreate: View {
                         Spacer()
                     }
                 }
+                
                 ZStack {
-
                     JournalInput(
                         questions: model.questions,
                         responses: $model.responses,
-                        currentQuestionIndex: $model.currentQuestionIndex ,
+                        currentQuestionIndex: $model.currentQuestionIndex,
                         saveToLocalStorage: saveToLocalStorage,
-                        label: label
+                        label: label,
+                        imageUrl: imageUrl
                     )
                     JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage, onCreate: onCreate)
                 }
@@ -65,9 +68,6 @@ struct JournalCreate: View {
         .onAppear(perform: loadFromLocalStorage)
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
-        .toolbar {
-            Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
-        }
     }
     func currentDateFormatted() -> String {
         let formatter = DateFormatter()
