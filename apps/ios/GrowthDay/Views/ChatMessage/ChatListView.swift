@@ -161,7 +161,7 @@ struct ChatListView: View {
             isLoadingOlderMessages = false
 
             if let currentTopMessageID {
-                proxy.scrollTo(currentTopMessageID, anchor: .top)
+                proxy.scrollTo(currentTopMessageID, anchor: UnitPoint(x: 0.5, y: -250 / UIScreen.main.bounds.height))
             }
         }
     }

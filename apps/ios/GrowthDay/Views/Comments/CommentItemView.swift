@@ -5,6 +5,7 @@ import Amplify
 struct CommentItemView: View {
     let comment: CommentItem
     var showImagePicker = false
+    var openReplyInSheet = false
 
     @State private var displayName: String = "Growthday User"
     @State private var profileImageInput: ImageInput? = nil
@@ -106,19 +107,44 @@ struct CommentItemView: View {
     @ViewBuilder
     private var replyButton: some View {
         ZStack {
-            NavigationLink(
-                destination: CommentReplyScreen(
-                    parentId: comment.id,
-                    threadId: model.threadId,
-                    parentType: .comment,
-                    showImagePicker: showImagePicker
-                ),
-                isActive: Binding(
-                    get: { selectedCommentForReply?.id == comment.id },
-                    set: { _ in selectedCommentForReply = nil }
-                )
-            ) {}.opacity(0)
-
+            if openReplyInSheet {
+                VStack{}
+                    .sheet(isPresented:Binding(
+                        get: { selectedCommentForReply?.id == comment.id },
+                        set: { _ in selectedCommentForReply = nil }
+                    ) ){
+                        VStack{
+                            HStack{
+                                Spacer()
+                                Text("Replies")
+                                    .typography(.heading6)
+                                Spacer()
+                            }
+                            .padding(.bottom, 8)
+                            CommentReplyScreen(
+                                parentId: comment.id,
+                                threadId: model.threadId,
+                                parentType: .comment,
+                                showImagePicker: showImagePicker
+                            )
+                        }
+                        .padding(.vertical)
+                        .presentationDragIndicator(.visible)
+                    }
+            }else{
+                NavigationLink(
+                    destination: CommentReplyScreen(
+                        parentId: comment.id,
+                        threadId: model.threadId,
+                        parentType: .comment,
+                        showImagePicker: showImagePicker
+                    ),
+                    isActive: Binding(
+                        get: { selectedCommentForReply?.id == comment.id },
+                        set: { _ in selectedCommentForReply = nil }
+                    )
+                ) {}.opacity(0)
+            }
             Button(action: { $selectedCommentForReply.wrappedValue = comment }) {
             Text(replyText(for: comment.commentsCount))
                 .typography(.captionSemibold)

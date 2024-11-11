@@ -10,20 +10,22 @@ struct CommentListView: View {
     @State var isImageProcessing: Bool = false
     @State private var selectedCommentForEdit: CommentItem?
     @State private var editedCommentText = ""
-    
+
     var parentId: String
     var threadId: String? = nil
     var parentType: CommentParentType = .entity
     var commentType: CommentType = .comment
-    
+
     var showImagePicker = false
+    var openReplyInSheet: Bool = false
+
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    
+
     @State private var isUserAtBottom = true
     @State private var isLoadingOlderComments = false
-    
+
     @State private var selectedCommentForReply: CommentItem? = nil
-    
+
     var body: some View {
         VStack(spacing: 0) {
             ZStack(alignment: .top) {
@@ -31,14 +33,14 @@ struct CommentListView: View {
                     ProgressView()
                         .padding(.top, 36)
                 }
-                
+
                 ScrollViewReader { proxy in
                     NavigationStack{
                         CommentItems(proxy: proxy)
                     }
                 }
             }
-            
+
             if selectedCommentForReply == nil {
                 CommentInputView(
                     commentText: $commentText,
@@ -49,9 +51,9 @@ struct CommentListView: View {
                     showImagePicker: showImagePicker,
                     onCommentSubmit: handleCommentSubmit
                 )
-                
+
             }
-            
+
         }
         .sheet(isPresented: Binding(get: { selectedCommentForEdit != nil }, set: { _ in selectedCommentForEdit = nil })) {
             if let selectedCommentForEdit {
@@ -76,17 +78,16 @@ struct CommentListView: View {
         }
         .environment(commentModel)
     }
-    
-    
-    
+
+
+
     @ViewBuilder
     private func CommentItems(proxy: ScrollViewProxy) -> some View {
         ScrollView {
             LazyVStack(spacing: 8) {
                 ForEach(commentModel.list, id: \.id) { comment in
-                    CommentItemView(comment: comment, showImagePicker: showImagePicker, selectedCommentForReply: $selectedCommentForReply)
+                    CommentItemView(comment: comment, showImagePicker: showImagePicker, openReplyInSheet: openReplyInSheet, selectedCommentForReply: $selectedCommentForReply)
                         .id(comment.id)
-                        .padding(.vertical, 4)
                         .onAppear {
                             if comment == commentModel.list.first {
                                 loadOlderComments(proxy: proxy)
@@ -124,22 +125,23 @@ struct CommentListView: View {
             }
         }
     }
-    
+
     private func loadOlderComments(proxy: ScrollViewProxy) {
         guard !isLoadingOlderComments, !commentModel.list.isEmpty, !isUserAtBottom else { return }
         isLoadingOlderComments = true
-        
+
         let currentTopCommentID = commentModel.list.first?.id
         Task {
             await commentModel.loadMoreComments()
-            isLoadingOlderComments = false
-            
+
             if let currentTopCommentID {
-                proxy.scrollTo(currentTopCommentID, anchor: .top)
+                proxy.scrollTo(currentTopCommentID, anchor: UnitPoint(x: 0.5, y: -250 / UIScreen.main.bounds.height))
             }
+            isLoadingOlderComments = false
+
         }
     }
-    
+
     private func scrollToBottom(proxy: ScrollViewProxy) {
         withAnimation(.snappy) {
             if let lastComment = commentModel.list.last {
@@ -148,12 +150,12 @@ struct CommentListView: View {
             }
         }
     }
-    
+
     private func saveEditedComment() {
         guard let comment = selectedCommentForEdit else { return }
         var updatedComment = comment
         updatedComment.content = editedCommentText
-        
+
         Task {
             await commentModel.edit(comment: updatedComment)
             selectedCommentForEdit = nil

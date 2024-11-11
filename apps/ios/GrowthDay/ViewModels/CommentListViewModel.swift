@@ -32,7 +32,9 @@ import Amplify
     var hasMoreData: Bool = true
     private var isFetching: Bool = false
 
-    func getCommentList(parentId: String, selfPublicProfileId: String?, threadId: String,  parentType: CommentParentType, commentType: CommentType) async {
+    private var currentTask: Task<Void, Never>?
+
+    func getCommentList(parentId: String, selfPublicProfileId: String, threadId: String, parentType: CommentParentType, commentType: CommentType) async {
         guard selfPublicProfileId != nil else { return }
 
         self.parentId = parentId
@@ -40,7 +42,7 @@ import Amplify
         self.parentType = parentType
         self.commentType = commentType
 
-        self.selfPublicProfileId  = selfPublicProfileId!
+        self.selfPublicProfileId  = selfPublicProfileId
         await loadMoreComments()
     }
 
@@ -50,25 +52,44 @@ import Amplify
         guard parentId != nil else { return }
         guard threadId != nil else { return }
 
-        // Fetch more messages using pagination
-        guard let response = await GrowthDayAPI.query(
-            request: .listCommentByThreadIdAndParentId(parentId: parentId!, threadId: threadId!, sortDirection: "DESC", nextToken: nextToken)
-        ) else {
-            self.hasMoreData = false
-            self.isFetching = false
-            print("Error: Failed to fetch chat messages.")
-            return
+        // Cancel any existing task before starting a new one
+        currentTask?.cancel()
+
+        currentTask = Task {
+            await MainActor.run { isFetching = true }
+            defer {
+                Task { @MainActor in
+                    self.isFetching = false
+                }
+            }
+
+            guard let response =  await GrowthDayAPI.query(
+                request: .listCommentByThreadIdAndParentId(
+                    parentId: parentId!,
+                    threadId: threadId!,
+                    sortDirection: "DESC",
+                    nextToken: nextToken
+                )
+            ) else {
+                await MainActor.run { self.hasMoreData = false }
+                return
+            }
+
+            let newComments = response.items.reversed()
+
+            await MainActor.run {
+                self.list.insert(contentsOf: newComments, at: 0)
+                self.nextToken = response.nextToken
+                self.hasMoreData = response.nextToken != nil
+                self.isLoading = false
+            }
+
         }
+    }
 
-        let newComments = response.items.reversed()
-
-        list.insert(contentsOf: newComments, at: 0)
-
-        nextToken = response.nextToken
-        hasMoreData = response.nextToken != nil
-        
-        isLoading = false
-        self.isFetching = false
+    func cancelCurrentTask() {
+        currentTask?.cancel()
+        currentTask = nil
     }
 
 
@@ -118,7 +139,7 @@ import Amplify
             list.remove(atOffsets: [index])
         }
     }
-    
+
     func deleteImage(_ comment: CommentItem) {
         guard let index = list.firstIndex(where: { $0.id == comment.id }) else { return }
         Task {
