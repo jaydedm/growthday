@@ -16,7 +16,9 @@ import {
   TableFooter,
   Button
 } from '@mui/material';
+import { blue, brown, grey, amber } from '@mui/material/colors';
 import Skeleton from '@mui/material/Skeleton';
+import { styled } from '@mui/material/styles';
 import dayjs from 'dayjs';
 import range from 'lodash-es/range';
 
@@ -31,6 +33,61 @@ export type LeaderboardStreakTableProps = {
   items: ListLeaderboard[];
 };
 
+function getRankingBadgeColor(rank: number) {
+  switch (rank) {
+    case 1:
+      return {
+        gradient: [amber['600'], amber['400']],
+        shadow: amber['700'],
+        text: brown['500']
+      };
+    case 2:
+      return {
+        gradient: [blue['100'], blue['50']],
+        shadow: blue['300'],
+        text: blue['600']
+      };
+    case 3:
+      return {
+        gradient: [brown['400'], brown['300']],
+        shadow: brown['500'],
+        text: brown['800']
+      };
+    default:
+      if (rank <= 10) {
+        return {
+          gradient: [grey['200'], grey['200']],
+          shadow: grey['500'],
+          text: grey['800']
+        };
+      }
+  }
+}
+
+const RankingBadge = styled('span', {
+  shouldForwardProp: (propName: string) =>
+    !['rank', 'visible'].includes(propName)
+})<{ rank: number; visible: boolean }>(({ rank, visible }) => {
+  const badgeColor = getRankingBadgeColor(rank);
+  return {
+    borderRadius: 6,
+    height: 24,
+    width: 24,
+    margin: '-1px 0',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    ...(badgeColor &&
+      visible && {
+        fontWeight: 600,
+        background: `linear-gradient(45deg, ${badgeColor.gradient[0]} 50%, ${badgeColor.gradient[1]} 50%)`,
+        color: badgeColor.text,
+        boxShadow: `0px 2px 0px ${badgeColor.shadow}`
+      })
+  };
+});
+
 export function LeaderboardStreakTable({
   selectedMonth,
   setSelectedMonth,
@@ -42,6 +99,8 @@ export function LeaderboardStreakTable({
   items
 }: LeaderboardStreakTableProps) {
   const lastMonth = dayjs(month, 'YYYY-MM').subtract(1, 'month');
+  const lastMonthValue = lastMonth.format('YYYY-MM');
+  const lastMonthLabel = lastMonth.format('MMMM YYYY');
   return (
     <TableContainer>
       <Table>
@@ -65,9 +124,7 @@ export function LeaderboardStreakTable({
                     Current Month
                   </Trans>
                 </MenuItem>
-                <MenuItem value={lastMonth.format('YYYY-MM')}>
-                  {lastMonth.format('MMMM YYYY')}
-                </MenuItem>
+                <MenuItem value={lastMonthValue}>{lastMonthLabel}</MenuItem>
               </Select>
             </TableCell>
           </TableRow>
@@ -87,7 +144,12 @@ export function LeaderboardStreakTable({
                 }}
               >
                 <TableCell width={60} align="right">
-                  {index + 1}
+                  <RankingBadge
+                    visible={selectedMonth === lastMonthValue}
+                    rank={index + 1}
+                  >
+                    {index + 1}
+                  </RankingBadge>
                 </TableCell>
                 <TableCell>{item.profile?.displayName ?? ''}</TableCell>
                 <TableCell width={120} align="right">
