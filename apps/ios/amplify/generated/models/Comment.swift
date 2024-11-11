@@ -11,6 +11,7 @@ public struct Comment: Model {
   public var type: CommentType?
   public var pinnedState: CommentPinnedState?
   public var version: Int?
+  public var isEdited: Bool?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
       get async throws { 
@@ -39,6 +40,7 @@ public struct Comment: Model {
       type: CommentType? = nil,
       pinnedState: CommentPinnedState? = nil,
       version: Int? = nil,
+      isEdited: Bool? = nil,
       author: UserProfile? = nil,
       likesCount: Int? = nil,
       likes: List<CommentLike>? = [],
@@ -55,6 +57,7 @@ public struct Comment: Model {
       type: type,
       pinnedState: pinnedState,
       version: version,
+      isEdited: isEdited,
       author: author,
       likesCount: likesCount,
       likes: likes,
@@ -73,6 +76,7 @@ public struct Comment: Model {
       type: CommentType? = nil,
       pinnedState: CommentPinnedState? = nil,
       version: Int? = nil,
+      isEdited: Bool? = nil,
       author: UserProfile? = nil,
       likesCount: Int? = nil,
       likes: List<CommentLike>? = [],
@@ -90,6 +94,7 @@ public struct Comment: Model {
       self.type = type
       self.pinnedState = pinnedState
       self.version = version
+      self.isEdited = isEdited
       self._author = LazyReference(author)
       self.likesCount = likesCount
       self.likes = likes
@@ -116,6 +121,7 @@ public struct Comment: Model {
       type = try? values.decode(CommentType?.self, forKey: .type)
       pinnedState = try? values.decode(CommentPinnedState?.self, forKey: .pinnedState)
       version = try? values.decode(Int?.self, forKey: .version)
+      isEdited = try? values.decode(Bool?.self, forKey: .isEdited)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       likesCount = try? values.decode(Int?.self, forKey: .likesCount)
       likes = try values.decodeIfPresent(List<CommentLike>?.self, forKey: .likes) ?? .init()
@@ -136,6 +142,7 @@ public struct Comment: Model {
       try container.encode(type, forKey: .type)
       try container.encode(pinnedState, forKey: .pinnedState)
       try container.encode(version, forKey: .version)
+      try container.encode(isEdited, forKey: .isEdited)
       try container.encode(_author, forKey: .author)
       try container.encode(likesCount, forKey: .likesCount)
       try container.encode(likes, forKey: .likes)

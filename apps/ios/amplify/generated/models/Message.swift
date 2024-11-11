@@ -15,6 +15,7 @@ public struct Message: Model {
     }
   public var type: MessageType
   public var pinnedState: MessagePinnedState?
+  public var isEdited: Bool?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
       get async throws { 
@@ -31,6 +32,7 @@ public struct Message: Model {
       room: ChatRoom? = nil,
       type: MessageType,
       pinnedState: MessagePinnedState? = nil,
+      isEdited: Bool? = nil,
       author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil) {
     self.init(id: id,
@@ -40,6 +42,7 @@ public struct Message: Model {
       room: room,
       type: type,
       pinnedState: pinnedState,
+      isEdited: isEdited,
       author: author,
       createdAt: createdAt,
       updatedAt: nil)
@@ -51,6 +54,7 @@ public struct Message: Model {
       room: ChatRoom? = nil,
       type: MessageType,
       pinnedState: MessagePinnedState? = nil,
+      isEdited: Bool? = nil,
       author: UserProfile? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
@@ -61,6 +65,7 @@ public struct Message: Model {
       self._room = LazyReference(room)
       self.type = type
       self.pinnedState = pinnedState
+      self.isEdited = isEdited
       self._author = LazyReference(author)
       self.createdAt = createdAt
       self.updatedAt = updatedAt
@@ -80,6 +85,7 @@ public struct Message: Model {
       _room = try values.decodeIfPresent(LazyReference<ChatRoom>.self, forKey: .room) ?? LazyReference(identifiers: nil)
       type = try values.decode(MessageType.self, forKey: .type)
       pinnedState = try? values.decode(MessagePinnedState?.self, forKey: .pinnedState)
+      isEdited = try? values.decode(Bool?.self, forKey: .isEdited)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
       updatedAt = try? values.decode(Temporal.DateTime?.self, forKey: .updatedAt)
@@ -93,6 +99,7 @@ public struct Message: Model {
       try container.encode(_room, forKey: .room)
       try container.encode(type, forKey: .type)
       try container.encode(pinnedState, forKey: .pinnedState)
+      try container.encode(isEdited, forKey: .isEdited)
       try container.encode(_author, forKey: .author)
       try container.encode(createdAt, forKey: .createdAt)
       try container.encode(updatedAt, forKey: .updatedAt)

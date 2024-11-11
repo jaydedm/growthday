@@ -4,7 +4,7 @@ import Foundation
 
 public struct OfferingStack: Model {
   public let id: String
-  public var title: String?
+  public var readableTitle: String
   internal var _offering: LazyReference<Offering>
   public var offering: Offering?   {
       get async throws { 
@@ -28,13 +28,13 @@ public struct OfferingStack: Model {
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
-      title: String? = nil,
+      readableTitle: String,
       offering: Offering? = nil,
       orderBump: Offering? = nil,
       upsell: OfferingStackUpsell? = nil,
       campaign: List<Campaign>? = []) {
     self.init(id: id,
-      title: title,
+      readableTitle: readableTitle,
       offering: offering,
       orderBump: orderBump,
       upsell: upsell,
@@ -43,7 +43,7 @@ public struct OfferingStack: Model {
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
-      title: String? = nil,
+      readableTitle: String,
       offering: Offering? = nil,
       orderBump: Offering? = nil,
       upsell: OfferingStackUpsell? = nil,
@@ -51,7 +51,7 @@ public struct OfferingStack: Model {
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
-      self.title = title
+      self.readableTitle = readableTitle
       self._offering = LazyReference(offering)
       self._orderBump = LazyReference(orderBump)
       self._upsell = LazyReference(upsell)
@@ -71,7 +71,7 @@ public struct OfferingStack: Model {
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
-      title = try? values.decode(String?.self, forKey: .title)
+      readableTitle = try values.decode(String.self, forKey: .readableTitle)
       _offering = try values.decodeIfPresent(LazyReference<Offering>.self, forKey: .offering) ?? LazyReference(identifiers: nil)
       _orderBump = try values.decodeIfPresent(LazyReference<Offering>.self, forKey: .orderBump) ?? LazyReference(identifiers: nil)
       _upsell = try values.decodeIfPresent(LazyReference<OfferingStackUpsell>.self, forKey: .upsell) ?? LazyReference(identifiers: nil)
@@ -82,7 +82,7 @@ public struct OfferingStack: Model {
   public func encode(to encoder: Encoder) throws {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
-      try container.encode(title, forKey: .title)
+      try container.encode(readableTitle, forKey: .readableTitle)
       try container.encode(_offering, forKey: .offering)
       try container.encode(_orderBump, forKey: .orderBump)
       try container.encode(_upsell, forKey: .upsell)

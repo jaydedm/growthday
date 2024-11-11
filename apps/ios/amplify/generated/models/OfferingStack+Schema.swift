@@ -6,7 +6,7 @@ extension OfferingStack {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case title
+    case readableTitle
     case offering
     case orderBump
     case upsell
@@ -37,7 +37,7 @@ extension OfferingStack {
     
     model.fields(
       .field(offeringStack.id, is: .required, ofType: .string),
-      .field(offeringStack.title, is: .optional, ofType: .string),
+      .field(offeringStack.readableTitle, is: .required, ofType: .string),
       .belongsTo(offeringStack.offering, is: .optional, ofType: Offering.self, targetNames: ["offeringId"]),
       .belongsTo(offeringStack.orderBump, is: .optional, ofType: Offering.self, targetNames: ["orderBumpId"]),
       .hasOne(offeringStack.upsell, is: .optional, ofType: OfferingStackUpsell.self, associatedFields: [OfferingStackUpsell.keys.offeringStack]),
@@ -59,8 +59,8 @@ extension ModelPath where ModelType == OfferingStack {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var title: FieldPath<String>   {
-      string("title") 
+  public var readableTitle: FieldPath<String>   {
+      string("readableTitle") 
     }
   public var offering: ModelPath<Offering>   {
       Offering.Path(name: "offering", parent: self) 

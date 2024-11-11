@@ -13,6 +13,7 @@ extension Comment {
     case type
     case pinnedState
     case version
+    case isEdited
     case author
     case likesCount
     case likes
@@ -42,8 +43,7 @@ extension Comment {
     model.attributes(
       .index(fields: ["id"], name: nil),
       .index(fields: ["threadId", "parentId", "createdAt"], name: "commentsByThreadIdAndParentIdAndCreatedAt"),
-      .index(fields: ["threadId", "pinnedState", "createdAt"], name: "commentsByThreadIdAndPinnedStateAndCreatedAt"),
-      .index(fields: ["type", "parentId", "createdAt"], name: "byType"),
+      .index(fields: ["type", "createdAt"], name: "byType"),
       .primaryKey(fields: [comment.id])
     )
     
@@ -56,6 +56,7 @@ extension Comment {
       .field(comment.type, is: .optional, ofType: .enum(type: CommentType.self)),
       .field(comment.pinnedState, is: .optional, ofType: .enum(type: CommentPinnedState.self)),
       .field(comment.version, is: .optional, ofType: .int),
+      .field(comment.isEdited, is: .optional, ofType: .bool),
       .belongsTo(comment.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
       .field(comment.likesCount, is: .optional, ofType: .int),
       .hasMany(comment.likes, is: .optional, ofType: CommentLike.self, associatedFields: [CommentLike.keys.comment]),
@@ -88,6 +89,9 @@ extension ModelPath where ModelType == Comment {
     }
   public var version: FieldPath<Int>   {
       int("version") 
+    }
+  public var isEdited: FieldPath<Bool>   {
+      bool("isEdited") 
     }
   public var author: ModelPath<UserProfile>   {
       UserProfile.Path(name: "author", parent: self) 

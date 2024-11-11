@@ -13,6 +13,8 @@ extension StripeSubscription {
     case trialEnd
     case canceledAt
     case endedAt
+    case createdAt
+    case startDate
     case lineItems
   }
   
@@ -34,6 +36,8 @@ extension StripeSubscription {
       .field(stripeSubscription.trialEnd, is: .optional, ofType: .string),
       .field(stripeSubscription.canceledAt, is: .optional, ofType: .string),
       .field(stripeSubscription.endedAt, is: .optional, ofType: .string),
+      .field(stripeSubscription.createdAt, is: .optional, ofType: .string),
+      .field(stripeSubscription.startDate, is: .optional, ofType: .string),
       .field(stripeSubscription.lineItems, is: .required, ofType: .embeddedCollection(of: StripeSubscriptionLineItem.self))
     )
     }

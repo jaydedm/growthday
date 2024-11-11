@@ -37,8 +37,6 @@ extension Leaderboard {
     model.attributes(
       .index(fields: ["owner", "month"], name: nil),
       .index(fields: ["month", "highestStreakCountAndTotalCoinsCount"], name: "leaderboardsByMonthAndHighestStreakCountAndTotalCoinsCount"),
-      .index(fields: ["month", "totalCoinsCount"], name: "leaderboardsByMonthAndTotalCoinsCount"),
-      .index(fields: ["month", "totalReferralsCount"], name: "leaderboardsByMonthAndTotalReferralsCount"),
       .primaryKey(fields: [leaderboard.owner, leaderboard.month])
     )
     

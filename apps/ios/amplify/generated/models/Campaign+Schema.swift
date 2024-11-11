@@ -6,7 +6,7 @@ extension Campaign {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case title
+    case readableTitle
     case isDefault
     case offeringStack
     case createdAt
@@ -35,7 +35,7 @@ extension Campaign {
     
     model.fields(
       .field(campaign.id, is: .required, ofType: .string),
-      .field(campaign.title, is: .optional, ofType: .string),
+      .field(campaign.readableTitle, is: .required, ofType: .string),
       .field(campaign.isDefault, is: .optional, ofType: .bool),
       .belongsTo(campaign.offeringStack, is: .optional, ofType: OfferingStack.self, targetNames: ["offeringStackId"]),
       .field(campaign.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
@@ -55,8 +55,8 @@ extension ModelPath where ModelType == Campaign {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var title: FieldPath<String>   {
-      string("title") 
+  public var readableTitle: FieldPath<String>   {
+      string("readableTitle") 
     }
   public var isDefault: FieldPath<Bool>   {
       bool("isDefault") 

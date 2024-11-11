@@ -4,7 +4,7 @@ import Foundation
 
 public struct Campaign: Model {
   public let id: String
-  public var title: String?
+  public var readableTitle: String
   public var isDefault: Bool?
   internal var _offeringStack: LazyReference<OfferingStack>
   public var offeringStack: OfferingStack?   {
@@ -16,24 +16,24 @@ public struct Campaign: Model {
   public var updatedAt: Temporal.DateTime?
   
   public init(id: String = UUID().uuidString,
-      title: String? = nil,
+      readableTitle: String,
       isDefault: Bool? = nil,
       offeringStack: OfferingStack? = nil) {
     self.init(id: id,
-      title: title,
+      readableTitle: readableTitle,
       isDefault: isDefault,
       offeringStack: offeringStack,
       createdAt: nil,
       updatedAt: nil)
   }
   internal init(id: String = UUID().uuidString,
-      title: String? = nil,
+      readableTitle: String,
       isDefault: Bool? = nil,
       offeringStack: OfferingStack? = nil,
       createdAt: Temporal.DateTime? = nil,
       updatedAt: Temporal.DateTime? = nil) {
       self.id = id
-      self.title = title
+      self.readableTitle = readableTitle
       self.isDefault = isDefault
       self._offeringStack = LazyReference(offeringStack)
       self.createdAt = createdAt
@@ -45,7 +45,7 @@ public struct Campaign: Model {
   public init(from decoder: Decoder) throws {
       let values = try decoder.container(keyedBy: CodingKeys.self)
       id = try values.decode(String.self, forKey: .id)
-      title = try? values.decode(String?.self, forKey: .title)
+      readableTitle = try values.decode(String.self, forKey: .readableTitle)
       isDefault = try? values.decode(Bool?.self, forKey: .isDefault)
       _offeringStack = try values.decodeIfPresent(LazyReference<OfferingStack>.self, forKey: .offeringStack) ?? LazyReference(identifiers: nil)
       createdAt = try? values.decode(Temporal.DateTime?.self, forKey: .createdAt)
@@ -54,7 +54,7 @@ public struct Campaign: Model {
   public func encode(to encoder: Encoder) throws {
       var container = encoder.container(keyedBy: CodingKeys.self)
       try container.encode(id, forKey: .id)
-      try container.encode(title, forKey: .title)
+      try container.encode(readableTitle, forKey: .readableTitle)
       try container.encode(isDefault, forKey: .isDefault)
       try container.encode(_offeringStack, forKey: .offeringStack)
       try container.encode(createdAt, forKey: .createdAt)

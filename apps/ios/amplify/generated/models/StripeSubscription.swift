@@ -11,5 +11,7 @@ public struct StripeSubscription: Embeddable {
   var trialEnd: String?
   var canceledAt: String?
   var endedAt: String?
+  var createdAt: String?
+  var startDate: String?
   var lineItems: [StripeSubscriptionLineItem?]
 }

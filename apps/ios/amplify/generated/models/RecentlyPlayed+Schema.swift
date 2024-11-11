@@ -32,7 +32,6 @@ extension RecentlyPlayed {
     
     model.attributes(
       .index(fields: ["owner", "lastPlayedAt"], name: "recentlyPlayedsByOwnerAndLastPlayedAt"),
-      .index(fields: ["owner", "entityId"], name: "recentlyPlayedsByOwnerAndEntityId"),
       .primaryKey(fields: [recentlyPlayed.id])
     )
     

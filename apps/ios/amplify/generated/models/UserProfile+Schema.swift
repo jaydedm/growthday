@@ -12,6 +12,7 @@ extension UserProfile {
     case profileImage
     case cover
     case publicProfileId
+    case badges
     case attributes
     case socialMediaLinks
     case entityLikes
@@ -55,6 +56,7 @@ extension UserProfile {
       .field(userProfile.profileImage, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(userProfile.cover, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(userProfile.publicProfileId, is: .required, ofType: .string),
+      .field(userProfile.badges, is: .optional, ofType: .embedded(type: UserProfileBadges.self)),
       .field(userProfile.attributes, is: .optional, ofType: .embedded(type: UserAttributes.self)),
       .field(userProfile.socialMediaLinks, is: .optional, ofType: .embedded(type: SocialMediaLinks.self)),
       .hasMany(userProfile.entityLikes, is: .optional, ofType: EntityLike.self, associatedFields: [EntityLike.keys.userProfile]),

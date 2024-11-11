@@ -6,12 +6,13 @@ extension Offering {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case title
+    case readableTitle
+    case heading
     case image
     case description
     case cta
+    case type
     case products
-    case features
     case overrides
     case offeringStackOfferings
     case offeringStackOrderBumps
@@ -42,12 +43,13 @@ extension Offering {
     
     model.fields(
       .field(offering.id, is: .required, ofType: .string),
-      .field(offering.title, is: .optional, ofType: .string),
+      .field(offering.readableTitle, is: .required, ofType: .string),
+      .field(offering.heading, is: .optional, ofType: .string),
       .field(offering.image, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(offering.description, is: .optional, ofType: .string),
       .field(offering.cta, is: .optional, ofType: .string),
+      .field(offering.type, is: .optional, ofType: .enum(type: OfferingType.self)),
       .hasMany(offering.products, is: .optional, ofType: OfferingProduct.self, associatedFields: [OfferingProduct.keys.offering]),
-      .field(offering.features, is: .optional, ofType: .embeddedCollection(of: OfferingFeature.self)),
       .field(offering.overrides, is: .optional, ofType: .embedded(type: OfferingOverrides.self)),
       .hasMany(offering.offeringStackOfferings, is: .optional, ofType: OfferingStack.self, associatedFields: [OfferingStack.keys.offering]),
       .hasMany(offering.offeringStackOrderBumps, is: .optional, ofType: OfferingStack.self, associatedFields: [OfferingStack.keys.orderBump]),
@@ -69,8 +71,11 @@ extension ModelPath where ModelType == Offering {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var title: FieldPath<String>   {
-      string("title") 
+  public var readableTitle: FieldPath<String>   {
+      string("readableTitle") 
+    }
+  public var heading: FieldPath<String>   {
+      string("heading") 
     }
   public var description: FieldPath<String>   {
       string("description") 
