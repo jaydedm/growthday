@@ -1,8 +1,8 @@
 import Button from '@mui/material/Button';
+import { TextFieldElement } from 'react-hook-form-mui';
 import { FeedbackFormProps } from '../types';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { StyledTextField } from '../components/styled-text-field';
-import { msg, Trans } from '@lingui/macro';
+import { Trans } from '@lingui/macro';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -57,7 +57,7 @@ export function BugForm({
       <Typography mb={2} variant="h4" fontWeight={600}>
         <Trans id="feedback.bug.title">Report Bug</Trans>
       </Typography>
-      <StyledTextField
+      <TextFieldElement
         name="bugLocation"
         label={
           <Trans id="feedback.bug.form.locationLabel">Location of issue</Trans>
@@ -80,8 +80,8 @@ export function BugForm({
             {option.label}
           </MenuItem>
         ))}
-      </StyledTextField>
-      <StyledTextField
+      </TextFieldElement>
+      <TextFieldElement
         name="title"
         label={
           <Trans id="feedback.bug.form.titleLabel">
@@ -89,7 +89,7 @@ export function BugForm({
           </Trans>
         }
       />
-      <StyledTextField
+      <TextFieldElement
         name="message"
         multiline
         rows={8}

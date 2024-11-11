@@ -1,8 +1,8 @@
+import { TextFieldElement } from 'react-hook-form-mui';
 import { FeedbackFormProps } from '../types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Link from '@mui/material/Link';
-import { StyledTextField } from '../components/styled-text-field';
-import { msg, Trans } from '@lingui/macro';
+import { Trans } from '@lingui/macro';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -38,7 +38,7 @@ export function SupportForm({ isLoading }: FeedbackFormProps) {
           </Trans>
         </Typography>
       </div>
-      <StyledTextField
+      <TextFieldElement
         name="supportTopic"
         label={
           <Trans id="feedback.support.form.topicLabel">Select Topic</Trans>
@@ -61,12 +61,12 @@ export function SupportForm({ isLoading }: FeedbackFormProps) {
             {option.label}
           </MenuItem>
         ))}
-      </StyledTextField>
-      <StyledTextField
+      </TextFieldElement>
+      <TextFieldElement
         name="title"
         label={<Trans id="feedback.support.form.subjectLabel">Subject</Trans>}
       />
-      <StyledTextField
+      <TextFieldElement
         name="message"
         multiline
         rows={8}

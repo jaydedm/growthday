@@ -183,7 +183,7 @@ const baseThemeOptions: ThemeOptions = {
         shrink: true
       },
       styleOverrides: {
-        root: {
+        outlined: {
           fontFamily: 'inherit',
           fontWeight: 500,
           position: 'static',
