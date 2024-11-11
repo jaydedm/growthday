@@ -16,7 +16,7 @@ import com.growthday.R
 
 @Composable
 fun ShareButton(
-    modifier: Modifier? = Modifier,
+    modifier: Modifier = Modifier,
     url: String,
     color: Color = LocalContentColor.current,
     title: String? = null,
@@ -26,7 +26,7 @@ fun ShareButton(
     val context = LocalContext.current
     IconButton(onClick = {
         ShareContent(context, url, title, image);
-        if(onClick != null){
+        if (onClick != null) {
             onClick()
         }
     }) {
@@ -34,12 +34,12 @@ fun ShareButton(
             imageVector = Icons.Outlined.Share,
             contentDescription = stringResource(R.string.share),
             tint = color,
-            modifier = modifier ?: Modifier
+            modifier = modifier
         )
     }
 }
 
- fun ShareContent(
+fun ShareContent(
     context: Context,
     shareUrl: String,
     shareTitle: String?,

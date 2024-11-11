@@ -126,7 +126,7 @@ fun Card.View() {
                 Content(
                     imageUrl = card.imageUrl,
                     imageModifier = Modifier
-                        .height(180.dp)
+                        .height(130.dp)
                         .aspectRatio(16 / 9f)
                         .clip(RoundedCornerShape(12.dp))
                 )

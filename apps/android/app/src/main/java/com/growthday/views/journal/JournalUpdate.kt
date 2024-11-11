@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
@@ -45,6 +46,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.models.allowedImageCount
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
+import com.growthday.navigation.Screen
 import com.growthday.services.createJournalKey
 import com.growthday.services.dataStore
 import com.growthday.services.readFromDataStore
@@ -56,12 +58,17 @@ import kotlinx.coroutines.launch
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController: NavController) {
+fun JournalUpdate(
+    journalId: String,
+    viewModel: SearchJournalModel = hiltViewModel(),
+    navController: NavController
+) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     var savedDraft by remember { mutableStateOf<List<String>?>(null) }
+    val journal = viewModel.journals.value.find { it.id == journalId } ?: return
     val editedResponses = remember {
         mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf())
     }
@@ -73,7 +80,8 @@ fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController
     val localStorageKey = createJournalKey(journal.id)
 
     LaunchedEffect(Unit) {
-        savedDraft = readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
+        savedDraft =
+            readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
         if (savedDraft != null && savedDraft != journal.responses?.toList()) {
             editedResponses.clear()
             editedResponses.addAll(savedDraft!!)
@@ -126,9 +134,9 @@ fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController
                     },
                     confirmButton = {
                         Button(
-                            colors  = ButtonColors(
+                            colors = ButtonColors(
                                 contentColor = MaterialTheme.colorScheme.onPrimary,
-                                containerColor =  Error400,
+                                containerColor = Error400,
                                 disabledContainerColor = MaterialTheme.colorScheme.surfaceDim,
                                 disabledContentColor = MaterialTheme.colorScheme.onPrimary,
                             ),
@@ -139,7 +147,10 @@ fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController
                                 isUnsavedChangeModalPresented = false
                                 navController.popBackStack()
                             }) {
-                            Text(stringResource(R.string.discard_changes), style = MaterialTheme.typography.bodySmall,)
+                            Text(
+                                stringResource(R.string.discard_changes),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         }
 
                     },
@@ -148,7 +159,10 @@ fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController
                             onClick = {
                                 isUnsavedChangeModalPresented = false
                             }) {
-                            Text(stringResource(R.string.keep_editing),style = MaterialTheme.typography.bodySmall,)
+                            Text(
+                                stringResource(R.string.keep_editing),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         }
                     }
                 )
@@ -186,12 +200,12 @@ fun JournalUpdate(journal: Journal, viewModel: SearchJournalModel, navController
                             updateJournal(journal, editedResponses, viewModel)
                             focusManager.clearFocus()
                             keyboardController?.hide()
-                            navController.navigate("journals")
+                            navController.navigate(Screen.JournalList.route)
                             coroutineScope.launch {
                                 clearDataStore(context, localStorageKey)
                             }
                         },
-                        isSaveDisabled = !hasChanges,
+                        isSaveEnabled = hasChanges,
                         buttonLabel = stringResource(R.string.update),
                         onImageAdd = { images ->
                             focusManager.clearFocus()
@@ -251,7 +265,11 @@ private fun handleImageAdd(
     onComplete()
 }
 
-private fun updateJournal(journal: Journal, newResponses: List<String>, viewModel: SearchJournalModel) {
+private fun updateJournal(
+    journal: Journal,
+    newResponses: List<String>,
+    viewModel: SearchJournalModel
+) {
     if (newResponses != journal.responses) {
         viewModel.updateJournal(journal.copyOfBuilder().responses(newResponses).build())
     }

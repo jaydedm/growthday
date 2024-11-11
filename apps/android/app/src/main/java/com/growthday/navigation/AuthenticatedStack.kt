@@ -83,7 +83,6 @@ import com.growthday.screens.ViewAllChallenges
 import com.growthday.screens.ViewAllEventsScreen
 import com.growthday.screens.ViewAllScreen
 import com.growthday.services.analytics.AnalyticsService
-import com.growthday.ui.screens.JournalScreen
 import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
 import com.growthday.views.player.MediaPlayerUIState
@@ -109,7 +108,10 @@ fun AuthenticatedStack() {
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val routesWithoutTopBar = listOf(
         Screen.You.route,
-        Screen.Journal.route,
+        Screen.JournalList.route,
+        "${Screen.JournalUpdate.route}/{journalId}",
+        "${Screen.JournalDetail.route}/{journalId}",
+        Screen.JournalCreate.route,
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
@@ -244,10 +246,7 @@ fun AuthenticatedStack() {
                         childEntityId = childEntityId
                     )
                 }
-                composable(
-                    route = Screen.Journal.route,
-                    deepLinks = Screen.Journal.deepLinks
-                ) { JournalScreen() }
+                journalGraph(navController)
                 composable(
                     route = Screen.Community.route,
                     deepLinks = Screen.Community.deepLinks

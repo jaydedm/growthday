@@ -5,8 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,14 +14,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Entity
@@ -98,29 +98,22 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
             colors = colors
         ) {
             Column {
-
-                // Title, Description & player expansion icon button
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                Column(
                     modifier = Modifier
+                        .padding(top = 16.dp, start = 14.dp)
                         .fillMaxWidth()
-                        .padding(start = 14.dp)
                 ) {
-
-                    Column(modifier = Modifier.padding(top = 14.dp)) {
-                        Text(
-                            text = stringResource(R.string.daily_fire),
-                            style = typography(textVariant = TextVariant.Heading5),
-                            color = MaterialTheme.colorScheme.onSecondary
-                        )
-                        Text(
-                            text = dailyFire.title,
-                            style = typography(textVariant = TextVariant.Body),
-                            color = MaterialTheme.colorScheme.onSecondary
-                        )
-                    }
-                    ExpandButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
+                    Text(
+                        text = stringResource(R.string.daily_fire),
+                        style = typography(textVariant = TextVariant.Heading6),
+                        color = MaterialTheme.colorScheme.onSecondary
+                    )
+                    Spacer(modifier = Modifier.padding(1.dp))
+                    Text(
+                        text = dailyFire.title,
+                        style = typography(textVariant = TextVariant.Caption),
+                        color = MaterialTheme.colorScheme.onSecondary
+                    )
                 }
 
                 // Play button and Daily Fire Duration
@@ -129,8 +122,7 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                        .height(30.dp)
+                        .padding(8.dp)
                 ) {
                     PlayPauseButton(mediaItemType, isPlaying, autoplay)
                     DurationIndicator(mediaItemType, mediaItemDuration)
@@ -145,7 +137,7 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 8.dp)
-                        .height(30.dp)
+                        .height(25.dp)
                 ) {
                     EntityLikesView(
                         socialProofViewModel,
@@ -170,7 +162,8 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                                     )
                                 )
                                 socialProofViewModel.incrementShareCount()
-                            }
+                            },
+                            modifier = Modifier.size(20.dp)
                         )
                         socialProof?.let {
                             Text(
@@ -256,48 +249,6 @@ fun FullScreenDailyFirePlayer() {
 }
 
 @Composable
-private fun ExpandButton(mediaItemType: EntityType?, isPlaying: Boolean) {
-    val scope = rememberCoroutineScope()
-    val playerModel = rememberPlayerViewModel()
-    val dailyFire = LocalDailyFire.current
-
-    suspend fun expand() {
-        if (mediaItemType == EntityType.DAILYFIRE && isPlaying) {
-            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
-            MediaPlayerUIState.isVisible.value = true
-            return
-        }
-        if (mediaItemType != EntityType.DAILYFIRE) {
-            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
-            MediaPlayerUIState.isVisible.value = true
-            dailyFire?.apply {
-                getMediaItems().let {
-                    playerModel.initialize()
-                    playerModel.add(it)
-                }
-            }
-            return
-        }
-    }
-
-    IconButton(
-        onClick = {
-            scope.launch {
-                expand()
-            }
-        }
-    ) {
-        Icon(
-            painterResource(R.drawable.maximize),
-            contentDescription = "Open Media Player",
-            tint = MaterialTheme.colorScheme.onSecondary,
-            modifier = Modifier
-                .size(24.dp)
-        )
-    }
-}
-
-@Composable
 private fun PlayPauseButton(
     mediaItemType: EntityType?,
     isPlaying: Boolean,
@@ -316,6 +267,8 @@ private fun PlayPauseButton(
                     playerModel.add(it)
                 }
             }
+            MediaPlayerUIState.playerContainerHeight.postValue(65.dp)
+            MediaPlayerUIState.isVisible.postValue(true)
             return
         } else {
             playerModel.togglePlayPause()
@@ -328,14 +281,14 @@ private fun PlayPauseButton(
         }
     }
 
-    Button(
+    IconButton(
         onClick = { scope.launch { handlePlayPause() } },
         colors = getButtonColors(),
-        contentPadding = PaddingValues(start = 0.dp, end = 0.dp),
+        modifier = Modifier.size(24.dp),
     ) {
         if (!isPlaying || mediaItemType != EntityType.DAILYFIRE) {
             Icon(
-                imageVector = Icons.Filled.PlayArrow,
+                imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = "Play Daily Fire"
             )
 
@@ -396,7 +349,7 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
     }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = {
             scope.launch {
@@ -406,17 +359,24 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
             Icon(
                 painterResource(id = R.drawable.comment),
                 contentDescription = "Comment on Daily Fire Icon",
-                tint = MaterialTheme.colorScheme.onSecondary
+                tint = MaterialTheme.colorScheme.onSecondary,
+                modifier = Modifier.size(20.dp)
             )
         }
-        Text(text = "24", color = MaterialTheme.colorScheme.onSecondary)
+        Text(
+            text = "24",
+            color = MaterialTheme.colorScheme.onSecondary,
+            style = typography(TextVariant.Caption)
+        )
     }
 }
 
 @Composable
 fun Description(description: String) {
-    Box(
-        Modifier
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
             .fillMaxWidth()
             .background(
                 brush = Brush.linearGradient(
@@ -428,20 +388,22 @@ fun Description(description: String) {
                     end = Offset.Infinite
                 )
             ),
-        contentAlignment = Alignment.Center,
     ) {
         MarkdownText(
             markdown = description,
             linkColor = MaterialTheme.colorScheme.onSecondary,
+            style = typography(TextVariant.Caption).copy(textAlign = TextAlign.Center),
             modifier = Modifier
-                .padding(top = 16.dp)
+                .background(Color.White.copy(alpha = 0.2f))
+                .fillMaxWidth()
+                .padding(vertical = 14.dp)
         )
     }
 }
 
 @Composable
-private fun getButtonColors(): ButtonColors {
-    return ButtonColors(
+private fun getButtonColors(): IconButtonColors {
+    return IconButtonColors(
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSecondary,
         disabledContainerColor = Color.Transparent,

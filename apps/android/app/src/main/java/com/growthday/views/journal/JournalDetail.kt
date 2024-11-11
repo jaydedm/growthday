@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
@@ -44,6 +45,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.models.allowedImageCount
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
+import com.growthday.navigation.Screen
 import com.growthday.services.createJournalKey
 import com.growthday.services.readFromDataStore
 import com.growthday.styles.DeepBlue
@@ -55,8 +57,14 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController: NavController) {
-    val editedResponses = remember { mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf()) }
+fun JournalDetail(
+    journalId: String,
+    viewModel: SearchJournalModel = hiltViewModel(),
+    navController: NavController
+) {
+    val journal = viewModel.journals.value.find { it.id == journalId } ?: return
+    val editedResponses =
+        remember { mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf()) }
     val context = LocalContext.current
 
     val localStorageKey = createJournalKey(journal.id)
@@ -64,7 +72,8 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
     var isDraft by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        val unsavedChanges = readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
+        val unsavedChanges =
+            readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
         isDraft = unsavedChanges != null && unsavedChanges != journal.responses?.toList()
     }
 
@@ -76,12 +85,15 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
         ToolBar(
             title = journal.formattedDate,
             isVisible = true,
-            onBackClick = {navController.popBackStack() },
+            onBackClick = { navController.popBackStack() },
             actions = {
                 IconButton(onClick = {
                     ShareContent(context, ShareUrls.JOURNAL, "Journal", null)
                 }) {
-                    Icon(imageVector = Icons.Default.Share, contentDescription = stringResource(R.string.share))
+                    Icon(
+                        imageVector = Icons.Default.Share,
+                        contentDescription = stringResource(R.string.share)
+                    )
                 }
                 JournalActionButton(journal, viewModel)
             },
@@ -104,12 +116,12 @@ fun JournalDetail(journal: Journal, viewModel: SearchJournalModel, navController
                         modifier = Modifier
                             .padding(horizontal = 8.dp)
                             .clickable {
-                                navController.navigate("journal_update/${journal.id}")
+                                navController.navigate("${Screen.JournalUpdate.route}/${journal.id}")
                             },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector =  Icons.Outlined.Edit,
+                            imageVector = Icons.Outlined.Edit,
                             contentDescription = stringResource(R.string.draft),
                             modifier = Modifier.size(14.dp)
                         )
@@ -179,23 +191,35 @@ fun DetailedJournalImageGrid(
             val updatedImages = journal.images?.toMutableList()?.apply {
                 removeIf { it.s3Key == image.url }
             } ?: mutableListOf()
-            updateJournal(journal.copyOfBuilder().images(updatedImages).build(), editedResponses, viewModel)
+            updateJournal(
+                journal.copyOfBuilder().images(updatedImages).build(),
+                editedResponses,
+                viewModel
+            )
         },
         onAddImage = { images ->
             val newJournalImages = images.map { imageInput ->
-                JournalImage.builder().s3Key(imageInput.url).height(imageInput.height).width(imageInput.width).build()
+                JournalImage.builder().s3Key(imageInput.url).height(imageInput.height)
+                    .width(imageInput.width).build()
             }
             val updatedImages = journal.images?.toMutableList()?.apply {
                 addAll(newJournalImages)
             } ?: newJournalImages.toMutableList()
-            updateJournal(journal.copyOfBuilder().images(updatedImages).build(), editedResponses, viewModel)
+            updateJournal(
+                journal.copyOfBuilder().images(updatedImages).build(),
+                editedResponses,
+                viewModel
+            )
         },
         allowedImageCount = journal.allowedImageCount
     )
 }
 
 
-private fun updateJournal(journal: Journal, newResponses: List<String>, viewModel: SearchJournalModel) {
+private fun updateJournal(
+    journal: Journal,
+    newResponses: List<String>,
+    viewModel: SearchJournalModel
+) {
     viewModel.updateJournal(journal.copyOfBuilder().responses(newResponses).build())
 }
-

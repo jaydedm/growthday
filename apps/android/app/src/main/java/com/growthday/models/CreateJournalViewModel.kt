@@ -1,6 +1,5 @@
 package com.growthday.models
 import android.content.Context
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,6 +12,11 @@ import com.growthday.services.JournalPreferencesKeys
 import com.growthday.services.readFromDataStore
 import com.growthday.services.saveToDataStore
 import journalPromptQuestions
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -22,16 +26,27 @@ import java.util.UUID
 class CreateJournalViewModel : ViewModel() {
     // Mutable state variables for managing the UI state
     var localSelectedJournalType = mutableStateOf(JournalType.CUSTOM)
-    var currentQuestionIndex = mutableStateOf(0)
-    var responses = mutableStateOf(listOf<String>())
+
+    private val _currentQuestionIndex = MutableStateFlow(0)
+    val currentQuestionIndex: StateFlow<Int> = _currentQuestionIndex
+    var responses = MutableStateFlow(listOf<String>())
     var isTypeChangeAlertPresented = mutableStateOf(false)
     var pendingJournalTypeChange = mutableStateOf<JournalType?>(null)
-    var questions = mutableStateOf(listOf<String>())
-    var imageInputs = mutableStateOf(listOf<ImageInput>())
+    var questions = MutableStateFlow(listOf<String>())
+    var imageInputs = MutableStateFlow(listOf<ImageInput>())
     var initialLoadDone = mutableStateOf(false)
 
-    // Derived state to check if the save button should be disabled
-    val isSaveDisabled = derivedStateOf { responses.value.all { it.isEmpty() } && imageInputs.value.isEmpty() }
+    // Derived state to check if the save button should be enabled
+    val isSaveEnabled = combine(
+        responses,
+        imageInputs  // Convert MutableState to StateFlow
+    ) { responses, images ->
+        responses.any { it.isNotEmpty() } || images.isNotEmpty()
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = false
+    )
 
     /**
      * Initialize questions and responses for the given journal type.
@@ -45,7 +60,7 @@ class CreateJournalViewModel : ViewModel() {
         }
         responses.value = List(questions.value.size) { "" }
         imageInputs.value = listOf()
-        currentQuestionIndex.value = 0
+        _currentQuestionIndex.value = 0
 
         // Save to DataStore
         viewModelScope.launch {
@@ -78,11 +93,27 @@ class CreateJournalViewModel : ViewModel() {
     fun loadInitialData(context: Context) {
         viewModelScope.launch {
             if (!initialLoadDone.value) {
-                val storedJournalType = readFromDataStore(context, JournalPreferencesKeys.JOURNAL_TYPE, String::class.java)
+                val storedJournalType = readFromDataStore(
+                    context,
+                    JournalPreferencesKeys.JOURNAL_TYPE,
+                    String::class.java
+                )
                     ?.let { JournalType.valueOf(it) } ?: JournalType.CUSTOM
-                val storedImageInputs = readFromDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, Array<ImageInput>::class.java)?.toList() ?: listOf()
-                val storedResponses = readFromDataStore(context, JournalPreferencesKeys.RESPONSES, Array<String>::class.java)?.toList() ?: listOf()
-                val storedQuestions = readFromDataStore(context, JournalPreferencesKeys.QUESTIONS, Array<String>::class.java)?.toList() ?: listOf()
+                val storedImageInputs = readFromDataStore(
+                    context,
+                    JournalPreferencesKeys.IMAGE_INPUTS,
+                    Array<ImageInput>::class.java
+                )?.toList() ?: listOf()
+                val storedResponses = readFromDataStore(
+                    context,
+                    JournalPreferencesKeys.RESPONSES,
+                    Array<String>::class.java
+                )?.toList() ?: listOf()
+                val storedQuestions = readFromDataStore(
+                    context,
+                    JournalPreferencesKeys.QUESTIONS,
+                    Array<String>::class.java
+                )?.toList() ?: listOf()
 
                 localSelectedJournalType.value = storedJournalType
                 responses.value = storedResponses
@@ -104,18 +135,20 @@ class CreateJournalViewModel : ViewModel() {
     fun saveJournal(
         context: Context,
         localSelectedJournalType: JournalType,
-        responses: List<String>,
-        imageInputs: List<ImageInput>,
         viewModel: SearchJournalModel,
     ) {
         val newJournal = Journal.builder().datetime(Temporal.DateTime(Instant.now().toString()))
             .journalType(localSelectedJournalType)
             .id(UUID.randomUUID().toString())
-            .responses(responses)
-            .images(imageInputs.map {
+            .responses(responses.value)
+            .images(imageInputs.value.map {
                 JournalImage.builder().s3Key(it.url).height(it.height).width(it.width).build()
             })
-            .customPrompts(if (localSelectedJournalType == JournalType.GROWTH_PROMPT) listOfNotNull(journalPromptQuestions[localSelectedJournalType]?.firstOrNull()) else emptyList())
+            .customPrompts(
+                if (localSelectedJournalType == JournalType.GROWTH_PROMPT) listOfNotNull(
+                    journalPromptQuestions[localSelectedJournalType]?.firstOrNull()
+                ) else emptyList()
+            )
             .build()
         viewModel.createJournal(newJournal)
     }
@@ -158,6 +191,6 @@ class CreateJournalViewModel : ViewModel() {
      * Set the current question index.
      */
     fun setCurrentQuestionIndex(index: Int) {
-        currentQuestionIndex.value = index
+        _currentQuestionIndex.value = index
     }
 }

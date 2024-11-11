@@ -26,19 +26,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.R
 import com.growthday.models.displayName
 import com.growthday.models.icon
-import com.growthday.styles.Neutral300
-import com.growthday.ui.screens.LocalJournalNavController
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 
 @Composable
 fun JournalCreatePlaceholder() {
-    val navController = LocalJournalNavController.current
+    val navController = LocalAuthNavController.current
 
     Column(
         modifier = Modifier
@@ -49,7 +48,7 @@ fun JournalCreatePlaceholder() {
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
             ) {
-                navController.navigate("journal_create")
+                navController.navigate(Screen.JournalCreate.route)
             }
     ) {
         Row(
@@ -60,12 +59,12 @@ fun JournalCreatePlaceholder() {
             JournalType.entries.forEach { type ->
                 Button(
                     colors = ButtonDefaults.buttonColors(
-                       MaterialTheme.colorScheme.surfaceContainerLow
+                        MaterialTheme.colorScheme.surfaceContainerLow
                     ),
                     shape = RoundedCornerShape(10),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
                     onClick = {
-                        navController.navigate("journal_create")
+                        navController.navigate(Screen.JournalCreate.route)
                     }
                 ) {
                     Icon(
@@ -74,7 +73,7 @@ fun JournalCreatePlaceholder() {
                         modifier = Modifier
                             .size(20.dp)
                             .padding(end = 4.dp),
-                        tint =  MaterialTheme.colorScheme.onSurface
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = type.displayName,

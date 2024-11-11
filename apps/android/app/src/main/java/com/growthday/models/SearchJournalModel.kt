@@ -23,6 +23,7 @@ import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.listJournalByOwner
 import com.growthday.services.api.requests.listJournalByParentId
 import com.growthday.services.api.requests.searchJournal
+import dagger.hilt.android.lifecycle.HiltViewModel
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -31,8 +32,10 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import javax.inject.Inject
 
-class SearchJournalModel : ViewModel() {
+@HiltViewModel
+class SearchJournalModel @Inject constructor() : ViewModel() {
 
     // State flows to hold the current list of journals, selected journal type, loading status, and query
     val journals = MutableStateFlow<List<Journal>>(emptyList())
@@ -306,4 +309,3 @@ val Journal.formattedDate: String
 
 val Journal.allowedImageCount: Int
     get() = 10 - (this.images?.count() ?: 0)
-

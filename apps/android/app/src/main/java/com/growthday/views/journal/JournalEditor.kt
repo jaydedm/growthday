@@ -21,10 +21,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +44,7 @@ fun JournalEditor(
     responses: List<String>,
     onTextChanged: (Int, String) -> Unit,
     onSubmit: (List<String>) -> Unit,
-    isSaveDisabled: Boolean,
+    isSaveEnabled: Boolean,
     buttonLabel: String,
     onImageAdd: (List<ImageInput>) -> Unit,
     currentQuestionIndex: Int,
@@ -55,12 +53,14 @@ fun JournalEditor(
     containerModifier: Modifier? = Modifier,
     isPromptSelected: Boolean = true
 ) {
-    var focusedEditorIndex by remember { mutableIntStateOf(-1) }
+
+    val focusedEditorIndex = remember { mutableIntStateOf(0) }
+
     val defaultContainerModifier = Modifier
-            .fillMaxWidth()
-            .consumeWindowInsets(PaddingValues(bottom = 116.dp))
-            .imePadding()
-            .padding(vertical = 8.dp, horizontal = 16.dp)
+        .fillMaxWidth()
+        .consumeWindowInsets(PaddingValues(bottom = 116.dp))
+        .imePadding()
+        .padding(vertical = 8.dp, horizontal = 16.dp)
 
     val finalModifier = if (containerModifier != null) {
         defaultContainerModifier.then(containerModifier)
@@ -101,8 +101,8 @@ fun JournalEditor(
                                 .padding(bottom = 40.dp),
                             onTextChanged = { newValue ->
                                 onTextChanged(index, newValue)
-                                            println(newValue)
-                                            },
+                                println(newValue)
+                            },
                             autoFocus = index > 0,
                             showToolbarAlways = true,
                             autoBlur = false,
@@ -116,18 +116,18 @@ fun JournalEditor(
             questions = questions,
             currentQuestionIndex = currentQuestionIndex,
             onNavigationDotTap = { index ->
-                setCurrentQuestionIndex(index)
-                focusedEditorIndex = index
+                focusedEditorIndex.intValue = index
+                setCurrentQuestionIndex(focusedEditorIndex.intValue)
             },
             onNextClick = {
-                if (currentQuestionIndex < questions.size - 1) {
-                    setCurrentQuestionIndex(currentQuestionIndex+1)
-                    focusedEditorIndex = currentQuestionIndex
+                if (focusedEditorIndex.intValue < questions.size - 1) {
+                    focusedEditorIndex.intValue++
+                    setCurrentQuestionIndex(focusedEditorIndex.intValue)
                 } else {
                     onSubmit(responses)
                 }
             },
-            isSaveDisabled = isSaveDisabled,
+            isSaveEnabled = isSaveEnabled,
             buttonLabel = buttonLabel,
             onImageAdd = onImageAdd,
             maxImageCount = maxImageCount
@@ -141,7 +141,7 @@ fun JournalEditorFooter(
     currentQuestionIndex: Int,
     onNavigationDotTap: (Int) -> Unit,
     onNextClick: () -> Unit,
-    isSaveDisabled: Boolean,
+    isSaveEnabled: Boolean,
     buttonLabel: String,
     onImageAdd: (List<ImageInput>) -> Unit,
     maxImageCount: Int
@@ -179,7 +179,7 @@ fun JournalEditorFooter(
 
             Button(
                 onClick = onNextClick,
-                enabled = currentQuestionIndex < (questions.size - 1) || !isSaveDisabled,
+                enabled = currentQuestionIndex < (questions.size - 1) || isSaveEnabled,
                 modifier = Modifier,
                 type = ButtonType.Primary,
                 locked = true,

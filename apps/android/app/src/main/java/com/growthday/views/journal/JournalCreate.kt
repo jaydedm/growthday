@@ -7,10 +7,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.JournalType
@@ -21,7 +23,7 @@ import com.growthday.models.SearchJournalModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreateJournal(
-    viewModel: SearchJournalModel,
+    viewModel: SearchJournalModel = hiltViewModel(),
     navController: NavController? = null,
     isPromptSelected: Boolean = true,
     onJournalCreated: (() -> Unit)? = null,
@@ -40,13 +42,13 @@ fun CreateJournal(
     }
 
     val localSelectedJournalType = createJournalViewModel.localSelectedJournalType.value
-    val currentQuestionIndex = createJournalViewModel.currentQuestionIndex.value
-    val responses = createJournalViewModel.responses.value
+    val currentQuestionIndex = createJournalViewModel.currentQuestionIndex.collectAsState()
+    val responses = createJournalViewModel.responses.collectAsState()
     val isTypeChangeAlertPresented = createJournalViewModel.isTypeChangeAlertPresented.value
     val pendingJournalTypeChange = createJournalViewModel.pendingJournalTypeChange.value
-    val questions = createJournalViewModel.questions.value
-    val imageInputs = createJournalViewModel.imageInputs.value
-    val isSaveDisabled = createJournalViewModel.isSaveDisabled.value
+    val questions = createJournalViewModel.questions.collectAsState()
+    val imageInputs = createJournalViewModel.imageInputs.collectAsState()
+    val isSaveEnabled = createJournalViewModel.isSaveEnabled.collectAsState()
     val keyboardController = LocalSoftwareKeyboardController.current
 
     Column(
@@ -77,16 +79,17 @@ fun CreateJournal(
             ClearPromptText { createJournalViewModel.handleJournalTypeChange(context, it) }
         }
 
-        if (questions.isNotEmpty()) {
+        if (questions.value.isNotEmpty()) {
+
             JournalImagePickerRow(
-                imageInputs = imageInputs,
+                imageInputs = imageInputs.value,
                 onImageDelete = { input -> createJournalViewModel.removeImageInput(context, input) }
             )
 
             JournalEditor(
                 isPromptSelected = isPromptSelected,
-                questions = questions,
-                responses = responses,
+                questions = questions.value,
+                responses = responses.value,
                 onTextChanged = { index, newValue ->
                     createJournalViewModel.updateResponse(context, index, newValue)
                 },
@@ -94,24 +97,22 @@ fun CreateJournal(
                     createJournalViewModel.saveJournal(
                         context,
                         localSelectedJournalType,
-                        responses,
-                        imageInputs,
                         viewModel
                     )
                     createJournalViewModel.initializeQuestionsAndResponses(
                         context,
                         localSelectedJournalType
                     )
-                    navController?.popBackStack()
                     keyboardController?.hide()
+                    navController?.popBackStack()
                     onJournalCreated?.let { it() }
                 },
-                isSaveDisabled = isSaveDisabled,
+                isSaveEnabled = isSaveEnabled.value,
                 buttonLabel = stringResource(R.string.submit),
                 onImageAdd = { inputs -> createJournalViewModel.addImageInputs(context, inputs) },
-                currentQuestionIndex = currentQuestionIndex,
+                currentQuestionIndex = currentQuestionIndex.value,
                 setCurrentQuestionIndex = { createJournalViewModel.setCurrentQuestionIndex(it) },
-                maxImageCount = 10 - createJournalViewModel.imageInputs.value.size,
+                maxImageCount = 10 - imageInputs.value.size,
                 containerModifier = modifier
             )
         }

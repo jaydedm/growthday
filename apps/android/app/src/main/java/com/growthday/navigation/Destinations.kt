@@ -80,6 +80,28 @@ sealed class Screen(
         )
     )
 
+    data object JournalList : Screen(
+        "journal_list",
+        R.string.journal
+    )
+
+    data object JournalCreate : Screen(
+        "journal_create",
+        R.string.journal
+    )
+
+    data object JournalUpdate : Screen(
+        "journal_update",
+        R.string.journal,
+        navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+    )
+
+    data object JournalDetail : Screen(
+        "journal_detail",
+        R.string.journal,
+        navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+    )
+
     data object Plan : Screen(
         "Plan",
         R.string.plans_label,

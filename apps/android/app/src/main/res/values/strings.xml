@@ -22,6 +22,7 @@
   <string name="check_email_for_code">Check %1$s for a verification code.</string>
   <string name="checklist_item_placeholder">New Task</string>
   <string name="checklists">Checklists</string>
+  <string name="checklist">Checklist</string>
   <string name="clear_prompt">Clear Prompt</string>
   <string name="close">Close</string>
   <string name="community_label">Community</string>
@@ -425,6 +426,9 @@
   <string name="sharing">Sharing…</string>
   <string name="create_entry">Create Entry</string>
   <string name="guest">Guest</string>
+  <string name="create_your_checklist_for_today">Create your checklist for today</string>
+  <string name="todays_mindset">Today\'s Mindset</string>
+  <string name="fill_out_todays_prompt">Fill out today\'s prompt</string>
   <string name="upcoming_workshops">Upcoming Workshops</string>
   <string name="view_all_events">View All Events</string>
   <string name="all_workshops">All Workshops</string>
@@ -455,4 +459,6 @@
   <string name="one_reply">1 Reply</string>
   <string name="replies_format">%1$s Replies</string>
   <string name="replies">Replies</string>
+  <string name="evening_reflection">Evening Reflection</string>
+  <string name="score_your_day_capture_gratitude"><![CDATA[Score your day & capture gratitude]]></string>
 </resources>

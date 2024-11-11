@@ -27,19 +27,23 @@ import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.R
 import com.growthday.models.SearchJournalModel
-import com.growthday.ui.screens.LocalJournalNavController
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JournalActionButton(journal: Journal, viewModel: SearchJournalModel) {
-    val navController = LocalJournalNavController.current
+    val navController = LocalAuthNavController.current
     val isActionSheetPresented = remember { mutableStateOf(false) }
     val modalBottomSheetState = rememberModalBottomSheetState()
 
     IconButton(onClick = {
         isActionSheetPresented.value = true
     }) {
-        Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.more))
+        Icon(
+            imageVector = Icons.Default.MoreVert,
+            contentDescription = stringResource(R.string.more)
+        )
     }
 
     if (isActionSheetPresented.value) {
@@ -51,7 +55,7 @@ fun JournalActionButton(journal: Journal, viewModel: SearchJournalModel) {
             Column(modifier = Modifier.padding(16.dp)) {
                 TextButton(
                     onClick = {
-                        navController.navigate("journal_update/${journal.id}")
+                        navController.navigate("${Screen.JournalUpdate.route}/${journal.id}")
                         isActionSheetPresented.value = false
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -66,15 +70,22 @@ fun JournalActionButton(journal: Journal, viewModel: SearchJournalModel) {
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(stringResource(R.string.delete), style = MaterialTheme.typography.bodyLarge, color = Color.Red)
+                    Text(
+                        stringResource(R.string.delete),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color.Red
+                    )
                 }
             }
         }
     }
 }
 
-private fun deleteJournal(journal: Journal, viewModel: SearchJournalModel, navController: NavController) {
+private fun deleteJournal(
+    journal: Journal,
+    viewModel: SearchJournalModel,
+    navController: NavController
+) {
     viewModel.deleteJournal(journal)
     navController.popBackStack()
 }
-

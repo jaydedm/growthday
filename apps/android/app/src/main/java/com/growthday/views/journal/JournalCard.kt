@@ -20,8 +20,9 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.styles.DeepBlue
-import com.growthday.ui.screens.LocalJournalNavController
 import com.growthday.views.journal.JournalImageGrid
 import com.growthday.views.journal.JournalTypeChip
 import dev.jeziellago.compose.markdowntext.MarkdownText
@@ -36,7 +37,7 @@ fun JournalCard(
     val screenWidth = configuration.screenWidthDp.dp
 
     val controller = if (!isFromChallenge) {
-        LocalJournalNavController.current
+        LocalAuthNavController.current
     } else {
         null
     }
@@ -59,9 +60,7 @@ fun JournalCard(
             .then(widthModifier)
             .then(padding)
             .clickable {
-                controller?.let {
-                    it.navigate("journal_detail/${journal.id}")
-                } ?: run {
+                controller?.navigate("${Screen.JournalDetail.route}/${journal.id}") ?: run {
                     onJournalClick?.invoke(journal.id)
                 }
             }
@@ -92,11 +91,10 @@ fun JournalCard(
                             response = response,
                             hideEmpty = true,
                             onClick = {
-                                controller?.let {
-                                    it.navigate("journal_detail/${journal.id}")
-                                } ?: run {
-                                    onJournalClick?.invoke(journal.id)
-                                }
+                                controller?.navigate("${Screen.JournalDetail.route}/${journal.id}")
+                                    ?: run {
+                                        onJournalClick?.invoke(journal.id)
+                                    }
                             }
                         )
                     }

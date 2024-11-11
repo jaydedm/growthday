@@ -59,11 +59,6 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.views.PaywallView
 import com.growthday.views.player.MediaPlayerUIState
-import com.revenuecat.purchases.CustomerInfo
-import com.revenuecat.purchases.models.StoreTransaction
-import com.revenuecat.purchases.ui.revenuecatui.Paywall
-import com.revenuecat.purchases.ui.revenuecatui.PaywallListener
-import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
 import kotlinx.coroutines.launch
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -207,7 +202,7 @@ sealed class YouStackScreens() {
                 ),
                 MenuItemData(
                     title = stringResource(R.string.checklists),
-                    icon = R.drawable.checklist,
+                    icon = R.drawable.ic_checklist,
                     route = "detail_screen/Checklists",
                     screen = { CheckListScreen() },
                     showTopBar = false,

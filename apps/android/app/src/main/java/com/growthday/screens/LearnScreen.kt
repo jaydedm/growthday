@@ -147,7 +147,10 @@ fun LearnScreen(
                                         textAlign = TextAlign.Left
                                     )
                                 }
-                                RecentlyPlayedShelf(recentlyPlayed = it)
+                                RecentlyPlayedShelf(
+                                    recentlyPlayed = it,
+                                    modifier = Modifier.height(180.dp)
+                                )
                             }
                         }
                     }
