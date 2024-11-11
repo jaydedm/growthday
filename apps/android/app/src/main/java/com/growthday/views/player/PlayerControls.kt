@@ -9,12 +9,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Settings
@@ -54,6 +58,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
+import com.growthday.styles.DayBreak
 import com.growthday.styles.Orange700
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -62,7 +67,7 @@ import com.growthday.views.ShareButton
 import kotlinx.coroutines.launch
 
 @Composable
-fun PlayerControlsOverlay() {
+fun PlayerControlsOverlay(isLiveEvent: Boolean) {
     // TODO: Re-implement controls fade out after xMillis
     Box(
         contentAlignment = Alignment.Center,
@@ -85,7 +90,7 @@ fun PlayerControlsOverlay() {
                     .align(Alignment.BottomEnd),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                BottomControls()
+                BottomControls(isLiveEvent = isLiveEvent)
             }
         }
     }
@@ -210,7 +215,7 @@ fun CenterControls() {
 }
 
 @Composable
-fun BottomControls() {
+fun BottomControls(isLiveEvent: Boolean) {
     val playerModel = rememberPlayerViewModel()
     val currentTime by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
@@ -240,20 +245,31 @@ fun BottomControls() {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
-                    color = rememberButtonTint(),
-                    style = typography(TextVariant.Caption)
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (!isLiveEvent) {
+                        Text(
+                            text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
+                            color = rememberButtonTint(),
+                            style = typography(TextVariant.Caption),
+                        )
+                    } else {
+                        LiveEventCounters(currentTime)
+                    }
+                }
+
                 Row {
-                    SettingsButton(
-                        Modifier.size(24.dp)
-                    )
+                    if (!isLiveEvent) {
+                        SettingsButton(Modifier.size(24.dp))
+                    }
                     ToggleFullScreenButton(
                         Modifier.size(28.dp)
                     )
                 }
             }
+
             if (currentMode == PlayerMode.LandscapeFull) {
                 Row {
                     ProgressSlider()
@@ -261,6 +277,37 @@ fun BottomControls() {
             }
         }
     }
+}
+
+@Composable
+private fun LiveEventCounters(currentTime: Long) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .background(
+                color = Color.Black.copy(alpha = 0.4f),
+                shape = RoundedCornerShape(4.dp)
+            )
+            .padding(3.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(6.dp)
+                .background(
+                    color = DayBreak,
+                    shape = CircleShape
+                )
+        )
+
+        Spacer(modifier = Modifier.width(4.dp))
+
+        Text(
+            text = currentTime.toHourMinSecString(),
+            color = rememberButtonTint(),
+            style = typography(TextVariant.Caption)
+        )
+    }
+    PlayerViewerCount()
 }
 
 @Composable
@@ -454,7 +501,7 @@ fun PlaybackProgressIndicator(modifier: Modifier) {
 }
 
 @Composable
-private fun rememberButtonTint(): Color {
+fun rememberButtonTint(): Color {
     val mode by MediaPlayerUIState.mode.observeAsState()
     val surfaceContainerLow = MaterialTheme.colorScheme.surfaceContainerLow
     val onSurface = MaterialTheme.colorScheme.onSurface

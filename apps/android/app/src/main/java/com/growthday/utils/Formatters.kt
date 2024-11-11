@@ -98,4 +98,15 @@ object Formatters {
             return ""
         }
     }
+
+    fun formatViewerCount(value: Int): String {
+        val number = value.toDouble()
+        return when {
+            number >= 1_000_000 -> "${(number / 1_000_000).formatToOneDecimal()}M"
+            number >= 1_000 -> "${(number / 1_000).formatToOneDecimal()}k"
+            else -> "$value"
+        }
+    }
+
+    private fun Double.formatToOneDecimal() = String.format("%.1f", this, Locale.getDefault())
 }

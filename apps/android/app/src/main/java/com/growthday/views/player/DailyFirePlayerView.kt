@@ -249,7 +249,7 @@ fun FullScreenDailyFirePlayer() {
                     }
                 }
                 CenterControls()
-                BottomControls()
+                BottomControls(isLiveEvent = false)
             }
         }
     }

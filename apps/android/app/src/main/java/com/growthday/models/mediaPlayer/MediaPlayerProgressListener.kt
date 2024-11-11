@@ -12,6 +12,7 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
 import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.services.api.mutations.updateRecentlyPlayed
@@ -20,6 +21,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
@@ -33,7 +35,9 @@ abstract class MediaPlayerProgressListener(
 ) : Player.Listener {
     private val TAG = "MediaPlayerProgressListener"
     abstract val player: Player
+    private val viewerHeartbeat = ViewerHeartbeat()
     private val _isPlaying get() = player.isPlaying
+    private var _updateHeartbeatJob: Job? = null
     private var _updateProgressJob: Job? = null
     private val _recentlyPlayedForCurrentMedia
         get() = recentlyPlayedRepository.items.value?.firstOrNull {
@@ -52,10 +56,7 @@ abstract class MediaPlayerProgressListener(
         super.onPlaybackStateChanged(playbackState)
         when (playbackState) {
             Player.STATE_READY -> {}
-            else -> {
-                _updateProgressJob?.cancel()
-                _updateProgressJob = null
-            }
+            else -> cancelJobs()
         }
     }
 
@@ -67,21 +68,62 @@ abstract class MediaPlayerProgressListener(
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
         if (isPlaying) {
-            updateProgress(isTextLesson = false)
+            updateProgress(
+                isTextLesson = false,
+                isLiveEvent = currentMediaItem?.isLiveEvent() == true
+            )
         } else {
             if (currentMediaItem?.isTextLesson() == true) {
-                updateProgress(isTextLesson = true)
+                updateProgress(
+                    isTextLesson = true,
+                    isLiveEvent = false
+                )
             } else {
-                _updateProgressJob?.cancel()
-                _updateProgressJob = null
+                cancelJobs()
             }
         }
     }
 
-    private fun updateProgress(isTextLesson: Boolean) {
-        _updateProgressJob.let {
-            if (it == null) {
-                _updateProgressJob = startProgressUpdateJob(isTextLesson)
+    private fun cancelJobs() {
+        _updateHeartbeatJob?.cancel()
+        _updateHeartbeatJob = null
+
+        _updateProgressJob?.cancel()
+        _updateProgressJob = null
+    }
+
+    private fun updateProgress(isTextLesson: Boolean, isLiveEvent: Boolean) {
+        if (isLiveEvent) {
+            _updateHeartbeatJob.let {
+                if (it == null) {
+                    _updateHeartbeatJob = startHeartbeatUpdateJob()
+                }
+            }
+        } else {
+            _updateProgressJob.let {
+                if (it == null) {
+                    _updateProgressJob = startProgressUpdateJob(isTextLesson)
+                }
+            }
+        }
+    }
+
+    private fun startHeartbeatUpdateJob(): Job {
+        return CoroutineScope(Dispatchers.IO).launch {
+            try {
+                while (isActive) {
+                    viewerHeartbeat.updateHeartbeat()
+                    delay(30000)
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in heartbeat update job: ${e.message}")
+            }
+        }
+    }
+    private fun startHeartbeat(mediaId: String?) {
+        mediaId?.let {
+            CoroutineScope(Dispatchers.IO).launch {
+                viewerHeartbeat.startHeartbeat(it)
             }
         }
     }
@@ -94,19 +136,23 @@ abstract class MediaPlayerProgressListener(
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
         try {
-            _recentlyPlayedForCurrentMedia?.let { recentlyPlayed ->
-                val playbackPercentage = recentlyPlayed.children
-                    ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
-                    ?.playbackPercentage
-                    ?: recentlyPlayed.playbackPercentage
+            if (currentMediaItem?.isLiveEvent() == true) {
+                startHeartbeat(currentMediaItem?.mediaId)
+            } else {
+                _recentlyPlayedForCurrentMedia?.let { recentlyPlayed ->
+                    val playbackPercentage = recentlyPlayed.children
+                        ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
+                        ?.playbackPercentage
+                        ?: recentlyPlayed.playbackPercentage
 
-                val targetPosition =
-                    if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex) && playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD) {
-                        0L
-                    } else {
-                        (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
-                    }
-                player.seekTo(targetPosition)
+                    val targetPosition =
+                        if (player.currentMediaItem == player.getMediaItemAt(player.currentMediaItemIndex) && playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD) {
+                            0L
+                        } else {
+                            (player.duration.coerceAtLeast(0L) * (playbackPercentage / 100)).toLong()
+                        }
+                    player.seekTo(targetPosition)
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error while handling onTracksChanged: ${e.message}")

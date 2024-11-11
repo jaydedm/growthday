@@ -59,6 +59,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
 import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
@@ -307,10 +308,11 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                         PlayerState.READY -> {
                             val isDailyFire =
                                 currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
+                            val isLiveEvent = currentMediaItem?.isLiveEvent() == true
                             if (isDailyFire) {
                                 FullScreenDailyFirePlayer()
                             } else {
-                                Player()
+                                Player(isLiveEvent)
                             }
                         }
 
@@ -426,7 +428,7 @@ fun updatePlayerMode(orientation: Int, currentMode: PlayerMode) {
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-private fun Player() {
+private fun Player(isLiveEvent: Boolean) {
     val playerModel = rememberPlayerViewModel()
     val controlsOverlayVisible = MediaPlayerUIState.controlsOverlayVisible
     val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
@@ -499,7 +501,7 @@ private fun Player() {
             }
         }
         if (controlsOverlayVisible && !isMinimized) {
-            PlayerControlsOverlay()
+            PlayerControlsOverlay(isLiveEvent)
         }
     }
 }
