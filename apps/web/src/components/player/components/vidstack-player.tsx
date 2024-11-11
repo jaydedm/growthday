@@ -1,6 +1,5 @@
 'use client';
 
-import './vidstack-player.scss';
 import { RenderHTML } from '@/libs/editor/html';
 import { useTheme } from '@mui/material';
 import { useCallback, useEffect, useRef } from 'react';
@@ -46,6 +45,10 @@ import { CloseButton } from './controls/close-button';
 import { UserCount } from './controls/user-count';
 import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import Box from '@mui/material/Box';
+import { Bricked } from './controls/bricked';
+import './vidstack-player.scss';
+import { EntitlementLevel } from '@/api/entities/types';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -57,6 +60,8 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   footer?: string | null;
   viewerCount?: number;
   entityId?: string;
+  requiredEntitlements?: string[];
+  enforceEntitlementsAt?: number;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -99,6 +104,8 @@ export function VidstackPlayer({
   footer,
   viewerCount,
   entityId,
+  requiredEntitlements,
+  enforceEntitlementsAt,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -106,6 +113,7 @@ export function VidstackPlayer({
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const graphqlClient = useGraphqlClient();
   const sessionIdRef = useRef<string>();
+  const containerRef = useRef<HTMLDivElement>();
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -296,83 +304,135 @@ export function VidstackPlayer({
   useEffect(handleUnmount, []);
 
   return (
-    <MediaPlayer
-      src=""
-      // @ts-ignore
-      onProviderChange={onProviderChange}
-      playsInline
-      {...props}
-      ref={playerRef}
-      onPlay={handlePlay}
-      onPause={handlePause}
-      onWaiting={handleWaiting}
-      onPlaying={handlePlaying}
-      onStalled={handleStalled}
-      onSeeking={handleSeeking}
-      onSeeked={handleSeeked}
-      onEnded={handleEnded}
-      onAbort={handleAbort}
-      onError={handleError}
-    >
-      <MediaProvider />
-      {tracks?.map((track) => <Track key={track.lang} {...track} />)}
-      <DefaultVideoLayout
-        {...layoutProps}
-        smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
-        slots={{
-          topControlsGroupEnd: (
-            <>
-              <OpenLink href={pathname} />
-              <DragHandle />
-              <CloseButton />
-            </>
-          ),
-          smallLayout: {
-            settingsMenu: <SettingsMenu placement="bottom end" />,
-            afterLiveButton: (
-              <UserCount viewerCount={viewerCount} />
-            )
+    <Box
+      className="player-container"
+      ref={containerRef}
+      sx={{
+        position: 'relative',
+        height: 'auto',
+        width: '100%',
+        containerType: 'inline-size',
+        '@container (max-width: 439px)': {
+          '.bricked-overlay': {
+            height: '100%',
+            padding: '40px'
           },
-          largeLayout: {
+          '.bricked-overlay-container': {
+            alignItems: 'flex-start'
+          }
+        },
+        '@container (min-width: 440px)': {
+          '.bricked-overlay': {
+            height: '100%',
+          },
+          '.bricked-overlay-container': {
+            alignItems: 'center'
+          }
+        },
+        '@container (max-width: 639px)': {
+          '.bricked-overlay-title': {
+            fontSize: '19px',
+            lineHeight: '22px',
+          },
+          '.bricked-overlay-description': {
+            fontSize: '14px',
+            lineHeight: '18px'
+          }
+        },
+        '@container (min-width: 640px)': {
+          '.bricked-overlay-title': {
+            fontSize: '39px',
+            lineHeight: '45px',
+          },
+          '.bricked-overlay-description': {
+            fontSize: '18px',
+            lineHeight: '26px'
+          }
+        }
+      }}
+    >
+      <MediaPlayer
+        src=""
+        // @ts-ignore
+        onProviderChange={onProviderChange}
+        playsInline
+        {...props}
+        ref={playerRef}
+        onPlay={handlePlay}
+        onPause={handlePause}
+        onWaiting={handleWaiting}
+        onPlaying={handlePlaying}
+        onStalled={handleStalled}
+        onSeeking={handleSeeking}
+        onSeeked={handleSeeked}
+        onEnded={handleEnded}
+        onAbort={handleAbort}
+        onError={handleError}
+      >
+        <MediaProvider />
+        {tracks?.map((track) => <Track key={track.lang} {...track} />)}
+        <DefaultVideoLayout
+          {...layoutProps}
+          smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
+          slots={{
+            topControlsGroupEnd: (
+              <>
+                <OpenLink href={pathname} />
+                <DragHandle />
+                <CloseButton />
+              </>
+            ),
+            smallLayout: {
+              settingsMenu: <SettingsMenu placement="bottom end" />,
+              afterLiveButton: (
+                <UserCount viewerCount={viewerCount} />
+              )
+            },
+            largeLayout: {
+              settingsMenu: <SettingsMenu />,
+              centerControlsGroupCenter: <BigPlayButton />,
+              afterPlayButton: (
+                <>
+                  <BackwardSeekButton />
+                  <ForwardSeekButton />
+                </>
+              ),
+              topControlsGroupEnd: (
+                <UserCount viewerCount={viewerCount} />
+              )
+            }
+          }}
+        />
+        <DefaultAudioLayout
+          {...layoutProps}
+          smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
+          slots={{
+            afterSettingsMenu: (
+              <div className="mini-buttons">
+                <OpenLink href={pathname} />
+                <DragHandle />
+                <CloseButton />
+              </div>
+            ),
             settingsMenu: <SettingsMenu />,
-            centerControlsGroupCenter: <BigPlayButton />,
             afterPlayButton: (
               <>
                 <BackwardSeekButton />
                 <ForwardSeekButton />
+                <TimeControl />
               </>
             ),
-            topControlsGroupEnd: (
-              <UserCount viewerCount={viewerCount} />
-            )
-          }
-        }}
-      />
-      <DefaultAudioLayout
-        {...layoutProps}
-        smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
-        slots={{
-          afterSettingsMenu: (
-            <div className="mini-buttons">
-              <OpenLink href={pathname} />
-              <DragHandle />
-              <CloseButton />
-            </div>
-          ),
-          settingsMenu: <SettingsMenu />,
-          afterPlayButton: (
-            <>
-              <BackwardSeekButton />
-              <ForwardSeekButton />
-              <TimeControl />
-            </>
-          ),
-          beforeCaptionButton: <SpeedMenu />,
-          seekBackwardButton: null,
-          seekForwardButton: null
-        }}
-      />
-      {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
-    </MediaPlayer>
+            beforeCaptionButton: <SpeedMenu />,
+            seekBackwardButton: null,
+            seekForwardButton: null
+          }}
+        />
+        {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
+        <Bricked
+          requiredEntitlements={requiredEntitlements as EntitlementLevel[]}
+          enforceEntitlementsAt={enforceEntitlementsAt}
+        />
+      </MediaPlayer>
+    </Box>
   );
 }

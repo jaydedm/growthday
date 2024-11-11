@@ -43,7 +43,7 @@ export function useUserEntitlements() {
     () => ({
       hasEntitlement,
       subscriberInfo: data,
-      entitlements: data?.entitlements ?? {},
+      entitlements: data?.entitlements || {},
     }),
     [hasEntitlement, data]
   );

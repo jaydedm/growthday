@@ -18,7 +18,6 @@ import { LiveEventHeader } from './live-event-header';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useParams } from 'next/navigation';
 import { useOnUpdateSocialProof } from '@/api/social-proof/use-on-update-social-proof';
-import { useUserEntitlements } from '@/hooks/use-user-entitlements';
 import { SelectUserEntitlements } from '@/components/dev-tools/select-user-entitlements';
 import { authStore } from '@/stores/auth-store';
 import { isUserDev } from '@/utils/acl';
@@ -35,7 +34,6 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
   const isDev = isUserDev(user);
 
   useOnUpdateSocialProof(params.slug);
-  const { subscriberInfo, entitlements, hasEntitlement } = useUserEntitlements();
 
   const resources = useMemo(() => {
     if (entityData) {

@@ -1,4 +1,13 @@
 {
+  "Create-Message-Error": "Se ha producido un error al intentar publicar tu mensaje.",
+  "Create-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio de mensajes de chat en vivo.",
+  "Delete-Message-Error": "Se ha producido un error al intentar eliminar el mensaje.",
+  "Delete-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones sobre la eliminación de mensajes.",
+  "Fetch-Next-Live-Event-Message-Page-Error": "Se ha producido un error al intentar acceder a la página siguiente de los mensajes de chat.",
+  "Get-Initial-ChatRoom-Messages-Error": "Se ha producido un error al cargar los mensajes iniciales en la sala de chat.",
+  "List-ChatRooms-Error": "Se ha producido un error al obtener la información de la sala de chat.",
+  "Update-Message-Error": "Se ha producido un error al intentar editar el mensaje.",
+  "Update-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones de edición de mensajes.",
   "app-header": {
     "aria": {
       "home": "Inicio",
@@ -38,6 +47,11 @@
     "carousel": {
       "item": "Imagen del carrusel de autenticación {número}"
     }
+  },
+  "bricked": {
+    "description": "Actualiza a {0} para continuar.",
+    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!",
+    "upgrade-button-text": "Actualiza a {0}"
   },
   "campaign-form": {
     "account-exists": "La cuenta ya existe. Introduce tu contraseña para continuar.",
@@ -320,6 +334,13 @@
       "heading6": "Epígrafe 6",
       "paragraph": "Apartado"
     }
+  },
+  "entitlement": {
+    "chpc": "CHPC",
+    "mastery": "Maestría",
+    "pro": "Pro",
+    "starter": "Motor de arranque",
+    "ultra": "Ultra"
   },
   "entity-comment": {
     "cancel": "Cancelar",
@@ -1353,6 +1374,7 @@
     "notResultsTitle": "No hemos podido encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados de la búsqueda"
   },
+  "send-a-message-to-all-event-chat-greeting": "Enviar un mensaje a todos",
   "settings": {
     "gift-title": "Regala un regalo",
     "membership-and-billing": {

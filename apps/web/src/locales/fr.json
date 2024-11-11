@@ -1,4 +1,13 @@
 {
+  "Create-Message-Error": "Une erreur s'est produite lors de la tentative de publication de votre message.",
+  "Create-Message-Subscription-Error": "Une erreur s'est produite lors de la connexion à notre service de messagerie instantanée.",
+  "Delete-Message-Error": "Une erreur s'est produite lors de la tentative de suppression de votre message.",
+  "Delete-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la suppression des messages.",
+  "Fetch-Next-Live-Event-Message-Page-Error": "Une erreur s'est produite lors de la tentative de récupération de la page suivante des messages de discussion.",
+  "Get-Initial-ChatRoom-Messages-Error": "Une erreur s'est produite lors du chargement des premiers messages dans le salon de discussion.",
+  "List-ChatRooms-Error": "Une erreur s'est produite lors de l'obtention des informations de votre salon de discussion.",
+  "Update-Message-Error": "Une erreur s'est produite lors de la tentative de modification de votre message.",
+  "Update-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la modification des messages.",
   "app-header": {
     "aria": {
       "home": "Accueil",
@@ -38,6 +47,11 @@
     "carousel": {
       "item": "Image du carrousel d'authentification {number}"
     }
+  },
+  "bricked": {
+    "description": "Passez à {0} pour continuer.",
+    "title": "Vous vous sentez inspiré? <0/>Profitez pleinement de l'expérience !",
+    "upgrade-button-text": "Passez à {0}"
   },
   "campaign-form": {
     "account-exists": "Le compte existe déjà. Entrez votre mot de passe pour continuer.",
@@ -320,6 +334,13 @@
       "heading6": "Rubrique 6",
       "paragraph": "Paragraphe"
     }
+  },
+  "entitlement": {
+    "chpc": "CHPC",
+    "mastery": "Maîtrise",
+    "pro": "Pro",
+    "starter": "Démarreur",
+    "ultra": "Ultra"
   },
   "entity-comment": {
     "cancel": "Annuler",
@@ -1353,6 +1374,7 @@
     "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
     "title": "Résultats de recherche"
   },
+  "send-a-message-to-all-event-chat-greeting": "Envoyer un message à tous",
   "settings": {
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {

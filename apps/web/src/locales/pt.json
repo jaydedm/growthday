@@ -1,4 +1,13 @@
 {
+  "Create-Message-Error": "Houve um erro ao tentar postar sua mensagem.",
+  "Create-Message-Subscription-Error": "Houve um erro ao vincular ao nosso serviço de mensagens de bate-papo ao vivo.",
+  "Delete-Message-Error": "Houve um erro ao tentar excluir sua mensagem.",
+  "Delete-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de exclusão de mensagens.",
+  "Fetch-Next-Live-Event-Message-Page-Error": "Houve um erro ao tentar acessar a próxima página de mensagens de bate-papo.",
+  "Get-Initial-ChatRoom-Messages-Error": "Houve um erro ao carregar as mensagens iniciais na sala de bate-papo.",
+  "List-ChatRooms-Error": "Houve um erro ao obter as informações da sua sala de bate-papo.",
+  "Update-Message-Error": "Houve um erro ao tentar editar sua mensagem.",
+  "Update-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de edição de mensagens.",
   "app-header": {
     "aria": {
       "home": "Início",
@@ -38,6 +47,11 @@
     "carousel": {
       "item": "Imagem do carrossel de autenticação {number}"
     }
+  },
+  "bricked": {
+    "description": "Atualize para {0} para continuar.",
+    "title": "Está se sentindo inspirado? <0/>Obtenha a experiência completa!",
+    "upgrade-button-text": "Atualize para {0}"
   },
   "campaign-form": {
     "account-exists": "A conta já existe. Por favor, digite sua senha para continuar.",
@@ -320,6 +334,13 @@
       "heading6": "Título 6",
       "paragraph": "Parágrafo"
     }
+  },
+  "entitlement": {
+    "chpc": "CHPC",
+    "mastery": "Maestria",
+    "pro": "Profissional",
+    "starter": "Arranque",
+    "ultra": "Ultra"
   },
   "entity-comment": {
     "cancel": "Cancelar",
@@ -1353,6 +1374,7 @@
     "notResultsTitle": "Não foi possível encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados da Pesquisa"
   },
+  "send-a-message-to-all-event-chat-greeting": "Envie uma mensagem para todos",
   "settings": {
     "gift-title": "Dê um presente",
     "membership-and-billing": {

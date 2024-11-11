@@ -19,6 +19,7 @@ import round from 'lodash-es/round';
 import { useCallback, useMemo } from 'react';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
+import { EntitlementLevel } from '@/api/entities/types';
 import './entity-playback.scss';
 
 type EntityPlaybackChildProps = Pick<
@@ -33,6 +34,8 @@ type EntityPlaybackChildProps = Pick<
   | 'onTimeUpdate'
   | 'disableMiniPlayer'
   | 'viewerCount'
+  | 'requiredEntitlements'
+  | 'enforceEntitlementsAt'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -48,6 +51,8 @@ function EntityPlaybackChild({
   entityId,
   entityType,
   entityLiveState,
+  requiredEntitlements,
+  enforceEntitlementsAt,
   images,
   ...playerProps
 }: EntityPlaybackChildProps) {
@@ -106,6 +111,8 @@ function EntityPlaybackChild({
         onPlay={handlePlay}
         onPause={handlePause}
         streamType={isLive ? 'live' : 'on-demand'}
+        requiredEntitlements={requiredEntitlements}
+        enforceEntitlementsAt={enforceEntitlementsAt}
       />
     </AspectRatio>
   );
@@ -119,6 +126,8 @@ export type EntityPlaybackProps = Pick<
   | 'onTimeUpdate'
   | 'disableMiniPlayer'
   | 'viewerCount'
+  | 'requiredEntitlements'
+  | 'enforceEntitlementsAt'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;
@@ -207,6 +216,8 @@ export function EntityPlayback({
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
       poster={thumbnailImage}
+      requiredEntitlements={(entity.requiredEntitlements || []) as EntitlementLevel[]}
+      enforceEntitlementsAt={entity.enforceEntitlementsAt as number | undefined}
     />
   );
 }
