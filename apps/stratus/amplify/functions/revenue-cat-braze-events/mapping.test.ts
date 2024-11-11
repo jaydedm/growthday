@@ -1,0 +1,250 @@
+import {
+  mapToBrazeAttribute,
+  mapToBrazeCustomEvent,
+  mapToBrazePurchase,
+  toBrazeEventName
+} from './mapping';
+import { RcWebhookEventType, RevenueCatEvent } from './types-revenue-cat';
+import { BrazeEventName } from './types-braze';
+import { deepCopy, jsonFromFile } from '../test/test-utils';
+
+const subscriberAttributes = {
+  $displayName: {
+    updated_at_ms: 1729600265663,
+    value: 'John Michael Doe'
+  },
+  $email: {
+    updated_at_ms: 1729600265663,
+    value: 'johndoe@example.com'
+  },
+  $phoneNumber: {
+    updated_at_ms: 1729600265663,
+    value: '+12345678900'
+  },
+  $gender: {
+    updated_at_ms: 1729600265663,
+    value: 'MALE'
+  },
+  attributeWithoutDollar: {
+    updated_at_ms: 1729600265663,
+    value: 'value'
+  },
+  $attribute_mixedCasing: {
+    updated_at_ms: 1729600265663,
+    value: 'value'
+  }
+};
+
+const RC_EVENT: RevenueCatEvent = jsonFromFile('revenue-cat-event.json');
+
+describe('toBrazeEventName', () => {
+  test.each([
+    {
+      rcEventType: 'INITIAL_PURCHASE',
+      periodType: 'NORMAL',
+      expectedType: 'initial_purchase'
+    },
+    {
+      rcEventType: 'INITIAL_PURCHASE',
+      periodType: 'TRIAL',
+      expectedType: 'trial_started'
+    },
+    {
+      rcEventType: 'RENEWAL',
+      periodType: 'NORMAL',
+      expectedType: 'renewal'
+    },
+    {
+      rcEventType: 'RENEWAL',
+      periodType: 'NORMAL',
+      expectedType: 'trial_converted',
+      isTrialConversion: true
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      periodType: 'NORMAL',
+      expectedType: 'non_subscription_purchase'
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      periodType: 'PROMOTIONAL',
+      expectedType: 'non_subscription_purchase'
+    },
+    {
+      rcEventType: 'CANCELLATION',
+      periodType: 'NORMAL',
+      expectedType: 'cancellation'
+    },
+    {
+      rcEventType: 'CANCELLATION',
+      periodType: 'PROMOTIONAL',
+      expectedType: 'cancellation'
+    },
+    {
+      rcEventType: 'CANCELLATION',
+      periodType: 'TRIAL',
+      expectedType: 'trial_cancelled'
+    },
+    {
+      rcEventType: 'UNCANCELLATION',
+      periodType: 'NORMAL',
+      expectedType: 'uncancellation'
+    },
+    {
+      rcEventType: 'UNCANCELLATION',
+      periodType: 'TRIAL',
+      expectedType: 'uncancellation'
+    },
+    {
+      rcEventType: 'SUBSCRIPTION_PAUSED',
+      periodType: 'NORMAL',
+      expectedType: 'subscription_paused'
+    },
+    {
+      rcEventType: 'EXPIRATION',
+      periodType: 'NORMAL',
+      expectedType: 'expiration'
+    },
+    {
+      rcEventType: 'EXPIRATION',
+      periodType: 'PROMOTIONAL',
+      expectedType: 'expiration'
+    },
+    {
+      rcEventType: 'BILLING_ISSUE',
+      periodType: 'NORMAL',
+      expectedType: 'billing_issue'
+    },
+    {
+      rcEventType: 'BILLING_ISSUE',
+      periodType: 'TRIAL',
+      expectedType: 'billing_issue'
+    },
+    {
+      rcEventType: 'PRODUCT_CHANGE',
+      periodType: 'NORMAL',
+      expectedType: 'product_change'
+    },
+    {
+      rcEventType: 'PRODUCT_CHANGE',
+      periodType: 'TRIAL',
+      expectedType: 'product_change'
+    }
+  ])(
+    'should return $expectedType for $rcEventType and $periodType',
+    ({ rcEventType, periodType, isTrialConversion = false, expectedType }) => {
+      const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
+      rcEvent.event = rcEventType as RcWebhookEventType;
+      rcEvent.properties.periodType = periodType;
+      rcEvent.properties.isTrialConversion = isTrialConversion;
+
+      expect(toBrazeEventName(rcEvent)).toEqual(expectedType);
+    }
+  );
+});
+
+describe('mapToBrazeAttribute', () => {
+  it('should map to Braze user attributes', () => {
+    const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
+
+    rcEvent.properties.subscriberAttributes = subscriberAttributes;
+
+    const userAttributes = mapToBrazeAttribute(rcEvent);
+
+    expect(userAttributes).toEqual({
+      external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      email: 'johndoe@example.com',
+      first_name: 'John Michael',
+      last_name: 'Doe',
+      gender: 'M',
+      phone: '+12345678900',
+      active_entitlement_ids: [
+        'com.growthday.app.standard.annual',
+        'rc_promo_01_MASTERY'
+      ],
+      attribute_without_dollar: 'value',
+      attribute_mixed_casing: 'value'
+    });
+  });
+});
+
+describe('mapToBrazePurchase', () => {
+  it('should map to Braze purchase event', () => {
+    const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
+
+    rcEvent.properties.subscriberAttributes = subscriberAttributes;
+    const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
+
+    const purchaseEvent = mapToBrazePurchase(rcEvent, eventName);
+
+    expect(purchaseEvent).toEqual({
+      external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      app_id: 'app2d5eebb13a',
+      product_id: 'com.growthday.app.mastery.monthly',
+      currency: 'USD',
+      price: 29,
+      quantity: 1,
+      time: '2024-09-16T16:06:00.000Z',
+      properties: {
+        currency: 'USD',
+        offer_code: null,
+        original_transaction_id: 'si_QrQHd7k9ngCeRl',
+        period_type: 'NORMAL',
+        presented_offering_id: null,
+        price: 29,
+        price_in_purchased_currency: 29,
+        product_id: 'com.growthday.app.mastery.monthly',
+        renewal_number: 1,
+        store: 'APPLE',
+        tax_percentage: null,
+        transaction_id: 'si_QrQHd7k9ngCeRl',
+        type: 'initial_purchase'
+      }
+    });
+  });
+});
+
+describe('mapToBrazeCustomEvent', () => {
+  it('should map to Braze custom event', () => {
+    const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
+    const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
+
+    const customEvent = mapToBrazeCustomEvent(rcEvent, eventName);
+
+    expect(customEvent).toEqual({
+      external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      name: 'initial_purchase',
+      app_id: 'app2d5eebb13a',
+      time: '2024-09-17T15:00:00.000Z',
+      properties: {
+        app_id: 'app2d5eebb13a',
+        commission_percentage: null,
+        country_code: 'SK',
+        currency: 'USD',
+        entitlement_ids: [
+          'com.growthday.app.standard.annual',
+          'rc_promo_01_MASTERY'
+        ],
+        environment: 'SANDBOX',
+        event_timestamp_ms: 1726503106884,
+        expiration_at_ms: 1729094760000,
+        id: '95BD171B-964B-4DDE-9E42-A12B507F5460',
+        is_family_share: false,
+        offer_code: null,
+        original_transaction_id: 'si_QrQHd7k9ngCeRl',
+        period_type: 'NORMAL',
+        presented_offering_id: null,
+        price: 29,
+        price_in_purchased_currency: 29,
+        product_id: 'com.growthday.app.mastery.monthly',
+        purchased_at_ms: 1726502760000,
+        renewal_number: 1,
+        store: 'APPLE',
+        takehome_percentage: 0.9607,
+        tax_percentage: null,
+        transaction_id: 'si_QrQHd7k9ngCeRl',
+        type: 'initial_purchase'
+      }
+    });
+  });
+});

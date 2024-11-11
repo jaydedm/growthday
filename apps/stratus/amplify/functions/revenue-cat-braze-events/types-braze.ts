@@ -3,18 +3,36 @@
  */
 export interface BrazeTrackRequest {
   attributes?: any[];
-  events?: any[];
+  events?: BrazeCustomEvent[];
   purchases?: BrazePurchase[];
 }
 
-export enum BrazeEventType {
-  EVENT = 'EVENT',
-  PURCHASE = 'PURCHASE'
+export interface BrazeTrackEvent {
+  attributes: BrazeUserAttributes | null;
+  event: BrazeCustomEvent | null;
+  purchase: BrazePurchase | null;
 }
 
-export interface BrazeEvent {
-  type: BrazeEventType;
-  payload: BrazePurchase | BrazeCustomEvent;
+/**
+ * An enum representing both purchase and custom event types sent to Braze.
+ * This set of events is defined by RevenueCat's third-party integration with Braze.
+ *
+ * @see {@link https://www.revenuecat.com/docs/integrations/third-party-integrations/braze#events}
+ */
+// noinspection JSUnusedGlobalSymbols
+export enum BrazeEventName {
+  INITIAL_PURCHASE = 'initial_purchase',
+  TRIAL_STARTED = 'trial_started',
+  TRIAL_CONVERTED = 'trial_converted',
+  TRIAL_CANCELLED = 'trial_cancelled',
+  RENEWAL = 'renewal',
+  CANCELLATION = 'cancellation',
+  UNCANCELLATION = 'uncancellation',
+  NON_SUBSCRIPTION_PURCHASE = 'non_subscription_purchase',
+  SUBSCRIPTION_PAUSED = 'subscription_paused',
+  EXPIRATION = 'expiration',
+  BILLING_ISSUE = 'billing_issue',
+  PRODUCT_CHANGE = 'product_change'
 }
 
 /**
@@ -23,7 +41,7 @@ export interface BrazeEvent {
  * @see {@link https://www.braze.com/docs/api/objects_filters/event_object}
  */
 export interface BrazeCustomEvent {
-  name: string;
+  name: BrazeEventName | string;
   external_id?: string;
   app_id?: string;
   time: string;
@@ -40,16 +58,37 @@ export interface BrazeCustomEvent {
  *
  * @see {@link https://www.braze.com/docs/api/objects_filters/purchase_object}
  */
+export interface BrazeUserAttributes {
+  external_id: string;
+  email?: string;
+  phone?: string;
+  first_name?: string | null;
+  last_name?: string | null;
+  active_entitlement_ids?: string[] | null;
+  subscription_status?: string | null;
+  _update_existing_only?: boolean;
+}
+
+/**
+ * Braze purchase object.
+ *
+ * We're not using all fields. For example, we're not explicitly setting `app _id` to one of the
+ * iOS / Android / WEB as this is a BE integration.
+ *
+ * Users are linked by `external_id`, which is GD user ID.
+ *
+ * @see {@link https://www.braze.com/docs/api/objects_filters/purchase_object}
+ */
 export interface BrazePurchase {
-  external_id?: string;
+  external_id: string;
   user_alias?: UserAlias;
   braze_id?: string;
   email?: string;
-  app_id?: string;
-  product_id?: string;
-  currency?: string;
-  price?: number;
-  quantity?: number;
+  app_id: string | undefined;
+  product_id: string | null;
+  currency: string | undefined;
+  price: number | undefined;
+  quantity: number | undefined;
   time: string;
   properties?: BrazeProperties;
 }

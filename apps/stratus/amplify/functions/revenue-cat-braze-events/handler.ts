@@ -1,6 +1,11 @@
-import { RevenueCatEventType, RudderStackEvent } from './types-revenue-cat';
-import { BrazeEvent, BrazeEventType, BrazeTrackRequest } from './types-braze';
-import { mapToBrazeCustomEvent, mapToBrazePurchase } from './mapping';
+import { RevenueCatEvent, RudderStackEvent } from './types-revenue-cat';
+import {
+  BrazeCustomEvent,
+  BrazePurchase,
+  BrazeTrackEvent,
+  BrazeTrackRequest
+} from './types-braze';
+import { mapToBrazeTrackEvent } from './mapping';
 import { postBrazeUserTrack } from './utils';
 import { SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
@@ -30,17 +35,23 @@ export const handler = async (sqsEvent: SQSEvent) => {
       JSON.parse(it.body)
     ).filter((it) => !!it);
 
-    const brazeEvents: BrazeEvent[] = rudderStackEvents
-      .map((it) => toBrazeEvent(it))
-      .filter((it) => it !== null) as BrazeEvent[];
+    const brazeTrackEvents: BrazeTrackEvent[] = rudderStackEvents
+      .map((it) => {
+        const rcEvent = toRevenueCatEvent(it);
+        return rcEvent !== null ? mapToBrazeTrackEvent(rcEvent) : null;
+      })
+      .filter((it) => it !== null) as BrazeTrackEvent[];
 
     const brazeRequest: BrazeTrackRequest = {
-      events: brazeEvents
-        .filter((it) => it.type === BrazeEventType.EVENT)
-        .map((it) => it.payload),
-      purchases: brazeEvents
-        .filter((it) => it.type === BrazeEventType.PURCHASE)
-        .map((it) => it.payload)
+      attributes: brazeTrackEvents
+        .map((it) => it.attributes)
+        .filter((it) => it !== null),
+      events: brazeTrackEvents
+        .map((it) => it.event)
+        .filter((it) => it !== null) as BrazeCustomEvent[],
+      purchases: brazeTrackEvents
+        .map((it) => it.purchase)
+        .filter((it) => it !== null) as BrazePurchase[]
     };
 
     logger.info('Braze request /users/track', toLogPayload(brazeRequest));
@@ -64,37 +75,26 @@ export const handler = async (sqsEvent: SQSEvent) => {
   }
 };
 
-function toBrazeEvent(rudderStackEvent: RudderStackEvent): BrazeEvent | null {
-  const revenueCatEvent = rudderStackEvent?.detail;
-
-  if (!revenueCatEvent) {
+function toRevenueCatEvent(
+  rudderStackEvent: RudderStackEvent
+): RevenueCatEvent | null {
+  const event = rudderStackEvent?.detail;
+  if (!event) {
     logger.error('Empty RevenueCat event');
     return null;
   }
-
-  switch (revenueCatEvent?.event) {
-    case RevenueCatEventType.INITIAL_PURCHASE:
-    case RevenueCatEventType.RENEWAL:
-      return mapToBrazePurchase(revenueCatEvent);
-    case RevenueCatEventType.TRIAL_STARTED:
-    case RevenueCatEventType.TRIAL_CONVERTED:
-    case RevenueCatEventType.TRIAL_CANCELLED:
-    case RevenueCatEventType.CANCELLATION:
-    case RevenueCatEventType.UNCANCELLATION:
-    case RevenueCatEventType.NON_SUBSCRIPTION_PURCHASE:
-    case RevenueCatEventType.SUBSCRIPTION_PAUSED:
-    case RevenueCatEventType.EXPIRATION:
-    case RevenueCatEventType.BILLING_ISSUE:
-    case RevenueCatEventType.PRODUCT_CHANGE:
-      return mapToBrazeCustomEvent(revenueCatEvent);
-    default:
-      logger.info(`Skipping event type: ${revenueCatEvent.event}`);
-      return null;
-  }
+  return event;
 }
 
 function toLogPayload(request: BrazeTrackRequest): any {
   return {
+    attributes: request.attributes?.map((it) => {
+      return {
+        external_id: it.external_id,
+        entitlement_ids: it.entitlement_ids,
+        subscription_status: it.subscription_status
+      };
+    }),
     events: request.events?.map((it) => {
       return {
         name: it.name,

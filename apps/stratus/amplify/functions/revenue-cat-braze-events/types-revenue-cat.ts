@@ -1,22 +1,31 @@
 /**
- * An enum representing a set of events tracked by Braze.
+ * An enum representing a set of RevenueCat webhook event types.
  *
- * @see {@link https://www.revenuecat.com/docs/integrations/third-party-integrations/braze}
+ * This is a subset of event types provided by Braze third-party integration.
+ * Events like `TRIAL_STARTED` or `TRIAL_CONVERTED` are not provided by
+ * webhook and must be deduced from a combination of input event type and
+ * property field, e.g. `periodType` (`TRIAL` or `NORMAL`) or
+ * `is_trial_conversion` property flag.
+ *
+ * Note: New event types may be added by RevenueCat.
+ *
+ * @see {@link https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields#event-types}
  */
 // noinspection JSUnusedGlobalSymbols
-export enum RevenueCatEventType {
+export enum RcWebhookEventType {
   INITIAL_PURCHASE = 'INITIAL_PURCHASE',
-  TRIAL_STARTED = 'TRIAL_STARTED',
-  TRIAL_CONVERTED = 'TRIAL_CONVERTED',
-  TRIAL_CANCELLED = 'TRIAL_CANCELLED',
   RENEWAL = 'RENEWAL',
   CANCELLATION = 'CANCELLATION',
   UNCANCELLATION = 'UNCANCELLATION',
-  NON_SUBSCRIPTION_PURCHASE = 'NON_SUBSCRIPTION_PURCHASE',
+  NON_RENEWING_PURCHASE = 'NON_RENEWING_PURCHASE',
   SUBSCRIPTION_PAUSED = 'SUBSCRIPTION_PAUSED',
+  SUBSCRIPTION_EXTENDED = 'SUBSCRIPTION_EXTENDED',
   EXPIRATION = 'EXPIRATION',
   BILLING_ISSUE = 'BILLING_ISSUE',
-  PRODUCT_CHANGE = 'PRODUCT_CHANGE'
+  PRODUCT_CHANGE = 'PRODUCT_CHANGE',
+  TRANSFER = 'TRANSFER',
+  TEMPORARY_ENTITLEMENT_GRANT = 'TEMPORARY_ENTITLEMENT_GRANT',
+  TEST = 'TEST'
 }
 
 export interface RudderStackEvent {
@@ -28,7 +37,7 @@ export interface RudderStackEvent {
 
 export interface RevenueCatEvent {
   context?: RevenueCatContext;
-  event: RevenueCatEventType | string;
+  event: RcWebhookEventType | string;
   messageId: string;
   originalTimestamp: string;
   properties: RevenueCatProperties;
@@ -58,7 +67,7 @@ export interface RevenueCatProperties {
   countryCode?: string;
   currency?: string;
   entitlementId?: null | string;
-  entitlementIds?: null | string;
+  entitlementIds?: null | string[];
   environment?: string;
   eventTimestampMs?: number;
   expirationAtMs?: number;
@@ -66,6 +75,7 @@ export interface RevenueCatProperties {
   gracePeriodExpirationAt?: string;
   id: string;
   isFamilyShare?: boolean;
+  isTrialConversion?: boolean;
   newProductId?: null | string;
   offerCode?: null | string;
   originalAppUserId?: string;
@@ -76,11 +86,12 @@ export interface RevenueCatProperties {
   priceInPurchasedCurrency?: number;
   productId?: string;
   purchasedAtMs?: number;
+  quantity?: number;
   renewalNumber?: number;
   store?: string;
   subscriberAttributes?: any;
   takehomePercentage?: number;
   taxPercentage?: null | number;
   transactionId?: string;
-  type?: RevenueCatEventType;
+  type?: RcWebhookEventType;
 }

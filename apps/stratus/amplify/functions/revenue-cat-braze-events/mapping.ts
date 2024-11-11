@@ -1,60 +1,208 @@
-import { RevenueCatEvent, RevenueCatEventType } from './types-revenue-cat';
-import { BrazeEvent, BrazeEventType } from './types-braze';
+import { RcWebhookEventType, RevenueCatEvent } from './types-revenue-cat';
+import {
+  BrazeCustomEvent,
+  BrazeEventName,
+  BrazePurchase,
+  BrazeTrackEvent,
+  BrazeUserAttributes
+} from './types-braze';
+import { convertToSnakeCaseKey, formatGender, splitName } from './utils';
 
 /**
- * Maps `INITIAL_PURCHASE` and `RENEWAL` events.
+ * A set of event types that represent a purchase in Braze.
+ * These event types are after conversion from RC input webhook events.
  */
-export function mapToBrazePurchase(event: RevenueCatEvent): BrazeEvent {
+const PURCHASE_EVENTS: (BrazeEventName | string)[] = [
+  BrazeEventName.INITIAL_PURCHASE,
+  BrazeEventName.TRIAL_CONVERTED,
+  BrazeEventName.RENEWAL,
+  BrazeEventName.NON_SUBSCRIPTION_PURCHASE
+];
+
+/**
+ * A set of properties that are not needed for Braze custom event props.
+ */
+const PROPERTIES_TO_EXCLUDE = [
+  'aliases',
+  'app_user_id',
+  'entitlement_id',
+  'original_app_user_id',
+  'subscriber_attributes'
+];
+
+export function mapToBrazeTrackEvent(event: RevenueCatEvent): BrazeTrackEvent {
+  const brazeEventName = toBrazeEventName(event);
+  return {
+    attributes: mapToBrazeAttribute(event),
+    event: mapToBrazeCustomEvent(event, brazeEventName),
+    purchase: mapToBrazePurchase(event, brazeEventName)
+  };
+}
+
+/**
+ * Maps RevenueCat event type to Braze event name.
+ */
+export function toBrazeEventName(
+  event: RevenueCatEvent
+): BrazeEventName | string {
+  const eventType = event.event;
+  const periodType = event.properties?.periodType;
+
+  switch (eventType) {
+    case RcWebhookEventType.INITIAL_PURCHASE:
+      return periodType === 'TRIAL'
+        ? BrazeEventName.TRIAL_STARTED
+        : BrazeEventName.INITIAL_PURCHASE;
+    // So far we don't have any RENEWAL for period TRIAL
+    case RcWebhookEventType.RENEWAL:
+      return event.properties?.isTrialConversion
+        ? BrazeEventName.TRIAL_CONVERTED
+        : BrazeEventName.RENEWAL;
+    case RcWebhookEventType.CANCELLATION:
+      return periodType === 'TRIAL'
+        ? BrazeEventName.TRIAL_CANCELLED
+        : BrazeEventName.CANCELLATION;
+    // Naming is different, but given the docs should be the same event
+    // RC docs: A customer has made a purchase that will not auto-renew
+    case RcWebhookEventType.NON_RENEWING_PURCHASE:
+      return BrazeEventName.NON_SUBSCRIPTION_PURCHASE;
+    default:
+      return eventType?.toLowerCase();
+  }
+}
+
+/**
+ * Maps a RevenueCat event to Braze user attributes.
+ *
+ * Braze a set of default user attributes, like `email`, `first_name`, `last_name`.
+ * RevenueCat names these attributes differently, therefore we need to make a conversion.
+ *
+ * For the full list of default user attributes (user profile fields) refer to
+ * @see {@link https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields}
+ *
+ * @param {RevenueCatEvent} event - RevenueCat input event
+ * @return {BrazeUserAttributes} Braze user attributes derived from the event
+ */
+export function mapToBrazeAttribute(
+  event: RevenueCatEvent
+): BrazeUserAttributes {
+  const props = event.properties;
+
+  const attributes: { [key: string]: any } = {};
+
+  for (const key in props.subscriberAttributes) {
+    const value = props.subscriberAttributes[key]?.value;
+    // key is normalized first as we don't know what may come on input
+    const keySnakeCase = convertToSnakeCaseKey(key);
+
+    switch (keySnakeCase) {
+      case 'display_name':
+        const name = splitName(value);
+        if (name) {
+          attributes['first_name'] = name.firstName;
+          attributes['last_name'] = name.lastName;
+        }
+        break;
+      case 'email':
+        attributes['email'] = value;
+        break;
+      //Phone should be in E.164 format (the request won't fail if it is invalid)
+      case 'phone_number':
+        attributes['phone'] = value;
+        break;
+      case 'gender':
+        attributes['gender'] = formatGender(value);
+        break;
+      default:
+        attributes[convertToSnakeCaseKey(key)] = value;
+        break;
+    }
+  }
+
+  return {
+    external_id: props.appUserId,
+    active_entitlement_ids: props.entitlementIds,
+    ...attributes
+  };
+}
+
+/**
+ * Maps a RevenueCat event to a Braze purchase object.
+ *
+ * @param {RevenueCatEvent} event - RevenueCat input event
+ * @param {BrazeEventName | string} eventName - mapped Braze event type
+ *
+ * @return {BrazePurchase | null} Braze purchase object, or `null` if not a purchase event
+ */
+export function mapToBrazePurchase(
+  event: RevenueCatEvent,
+  eventName: BrazeEventName | string
+): BrazePurchase | null {
+  if (!PURCHASE_EVENTS.includes(eventName)) {
+    return null;
+  }
   const props = event.properties;
   return {
-    type: BrazeEventType.PURCHASE,
-    payload: {
-      external_id: props.appUserId,
+    external_id: props.appUserId,
+    app_id: props.appId,
+    product_id: props.productId || null,
+    currency: props.currency || 'USD',
+    price: props.priceInPurchasedCurrency || 0,
+    quantity: props.quantity || 1,
+    // date in ISO 8601 format
+    //TODO: purchased might be completely different to timestamp
+    time: props.purchasedAtMs
+      ? new Date(props.purchasedAtMs).toISOString()
+      : event.timestamp,
+    properties: {
       product_id: props.productId,
       currency: props.currency,
       price: props.price,
-      time: event.originalTimestamp
+      original_transaction_id: props.originalTransactionId,
+      offer_code: props.offerCode,
+      period_type: props.periodType,
+      presented_offering_id: props.presentedOfferingId,
+      price_in_purchased_currency: props.priceInPurchasedCurrency,
+      renewal_number: props.renewalNumber,
+      store: props.store,
+      transaction_id: props.transactionId,
+      tax_percentage: props.taxPercentage,
+      type: eventName
     }
   };
 }
 
 /**
- * Maps all Revenue Cat events except `INITIAL_PURCHASE` and `RENEWAL`.
+ * Maps a RevenueCat event to a Braze custom event.
+ *
+ * @param {RevenueCatEvent} event - RevenueCat input event
+ * @param {BrazeEventName|string} eventName - mapped Braze event type
+ * @return {BrazeCustomEvent} - Braze custom derived from input event
  */
-export function mapToBrazeCustomEvent(event: RevenueCatEvent): BrazeEvent {
+export function mapToBrazeCustomEvent(
+  event: RevenueCatEvent,
+  eventName: BrazeEventName | string
+): BrazeCustomEvent {
   const props = event.properties;
 
-  const brazeProps = new Map();
-  brazeProps.set('product_id', props.productId);
-  brazeProps.set('store', props.store);
-  brazeProps.set('revenue', props.price ?? 0);
+  const brazeProps: { [key: string]: any } = {};
 
-  event.event === RevenueCatEventType.CANCELLATION &&
-    brazeProps.set('cancel_reason', props.cancelReason);
+  for (const key in props) {
+    const keyInSnakeCase = convertToSnakeCaseKey(key);
+    if (!PROPERTIES_TO_EXCLUDE.includes(keyInSnakeCase)) {
+      brazeProps[keyInSnakeCase] = props[key];
+    }
+  }
 
-  event.event === RevenueCatEventType.SUBSCRIPTION_PAUSED &&
-    props.autoResumeAt &&
-    brazeProps.set('auto_resume_at', props.autoResumeAt);
-
-  event.event === RevenueCatEventType.EXPIRATION &&
-    brazeProps.set('expiration_reason', props.expirationReason);
-
-  event.event === RevenueCatEventType.BILLING_ISSUE &&
-    props.gracePeriodExpirationAt &&
-    brazeProps.set('grace_period_expiration_at', props.gracePeriodExpirationAt);
-
-  event.event === RevenueCatEventType.PRODUCT_CHANGE &&
-    props.newProductId &&
-    brazeProps.set('new_product_id', props.newProductId);
+  // override RC webhook event type to mapped Braze event type
+  brazeProps['type'] = eventName;
 
   return {
-    type: BrazeEventType.EVENT,
-    payload: {
-      name: event.event.toLowerCase(),
-      app_id: props.appId,
-      external_id: props.appUserId,
-      time: event.originalTimestamp,
-      properties: Object.fromEntries(brazeProps)
-    }
+    external_id: props.appUserId,
+    name: eventName,
+    app_id: props.appId,
+    // date in ISO 8601 format
+    time: event.originalTimestamp,
+    properties: brazeProps
   };
 }
