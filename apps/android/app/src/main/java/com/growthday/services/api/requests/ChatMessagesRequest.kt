@@ -38,7 +38,7 @@ suspend fun listChatRoomsByEntity(entityId: String): List<ChatRoom>? {
 suspend fun listChatMessageByRoomIdAndCreatedAt(
     roomId: String,
     sortDirection: String? = "DESC",
-    limit: Int? = 10,
+    limit: Int? = 25,
     nextToken: String? = null,
 ): ListMessageResponse? {
     val operationName = "listMessageByRoomIdAndCreatedAt"
@@ -98,7 +98,7 @@ suspend fun listChatMessageByRoomIdAndPinnedState(
     roomId: String,
     pinnedState: MessagePinnedState,
     sortDirection: String? = "DESC",
-    limit: Int? = 10,
+    limit: Int? = 25,
     nextToken: String? = null,
 ): ListMessageResponse? {
     val operationName = "listMessageByRoomIdAndPinnedState"

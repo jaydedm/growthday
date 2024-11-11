@@ -39,7 +39,7 @@ class ChatMessageViewModel @Inject constructor(
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    private var nextToken: String? = null
+    private var nextToken: String? = ""
     var chatRoom: ChatRoom? = null
     var userProfile: UserProfile? = null
     var isModerator by mutableStateOf(false)
@@ -85,16 +85,23 @@ class ChatMessageViewModel @Inject constructor(
     fun loadMoreMessages() {
         val roomId = chatRoom?.id ?: return
 
+        if (nextToken == null) {
+            _isLoading.value = false
+            return
+        }
+
         viewModelScope.launch {
             val messageResponse = listChatMessageByRoomIdAndCreatedAt(
                 roomId = roomId,
-                limit = 50,
-                nextToken = nextToken
+                nextToken = if (nextToken.isNullOrEmpty()) null else nextToken
             )
 
             messageResponse?.let {
                 _list.value = _list.value.toMutableList().apply { addAll(it.items) }
                 nextToken = it.nextToken
+                _isLoading.value = false
+            } ?: run {
+                nextToken = null
                 _isLoading.value = false
             }
         }

@@ -59,9 +59,9 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.utils.ShareUrls
-import com.growthday.views.CommentListView
 import com.growthday.views.MediaNote
 import com.growthday.views.ShareButton
+import com.growthday.views.comments.CommentListView
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -285,7 +285,11 @@ private fun CommentsBottomSheet(challengeId: String, openPublicProfile: (String)
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
-        CommentListView(challengeId) {
+        CommentListView(
+            parentId = challengeId,
+            threadId = challengeId,
+            showImagePicker = true,
+        ) {
             openPublicProfile(it)
         }
     }

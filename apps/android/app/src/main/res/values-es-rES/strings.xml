@@ -433,4 +433,9 @@
   </plurals>
   <string name="overview">Resumen</string>
   <string name="event_detail_label">Detalles del Evento</string>
+  <string name="remove_image">Eliminar imagen</string>
+  <string name="reply">Responder</string>
+  <string name="one_reply">1 Respuesta</string>
+  <string name="replies_format">%1$s Respuestas</string>
+  <string name="replies">Respuestas</string>
 </resources>

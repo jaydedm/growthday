@@ -50,13 +50,19 @@ fun ImageViewer(
     val coroutineScope = rememberCoroutineScope()
     val imageService = remember { AmplifyImageService(context) }
 
+    val isCDNImage = !imageInput.cdnId.isNullOrEmpty()
+
     var isFullScreen by remember { mutableStateOf(false) }
     var imageUrl by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(true) }
 
-    LaunchedEffect(imageInput.url) {
+    LaunchedEffect(imageInput.url, isCDNImage) {
         coroutineScope.launch {
-            imageUrl = imageService.download(imageInput.url)
+            imageUrl = if (isCDNImage) {
+                imageService.download(imageInput.url)
+            } else {
+                imageInput.url
+            }
         }
     }
 

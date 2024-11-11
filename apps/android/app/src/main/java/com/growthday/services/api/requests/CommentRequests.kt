@@ -1,32 +1,47 @@
 package com.growthday.services.api.requests
 
-import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.aws.GsonVariablesSerializer
-import com.amplifyframework.api.aws.SelectionSet
-import com.amplifyframework.api.graphql.PaginatedResult
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
-import com.amplifyframework.datastore.generated.model.CommentPinnedState
+import com.amplifyframework.datastore.generated.model.CdnImage
+import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
-import com.amplifyframework.datastore.generated.model.CommentVisibility
 import com.google.common.reflect.TypeToken
 import com.growthday.models.AuthSessionModel
 import com.growthday.models.CommentItem
-import com.growthday.services.api.CustomQueryOperation
+import com.growthday.models.ImageInput
 import com.growthday.services.api.GrowthDayAPI
-import com.growthday.services.api.ModelSortDirection
 
 suspend fun createComment(
     content: String,
     parentId: String,
     threadId: String,
+    imageInputs: List<ImageInput>,
+    parentType: CommentParentType,
+    commentType: CommentType,
 ): CommentItem? {
     val owner = AuthSessionModel.getUser().userId
     val operationName = "createComment"
     val document = """
-        mutation CreateComment(${'$'}input: CreateCommentInput!) {
-            $operationName(input: ${'$'}input) {
+        mutation CreateComment(${'$'}content: String!, ${'$'}parentId: ID!, ${'$'}threadId: String!, ${'$'}owner: String, ${'$'}images: [CdnImageInput], ${'$'}parentType: CommentParentType, ${'$'}type: CommentType) {
+            $operationName(input: {content: ${'$'}content, parentId: ${'$'}parentId, threadId: ${'$'}threadId, owner: ${'$'}owner, visibility: VISIBLE, pinnedState: UNPINNED, images: ${'$'}images, parentType: ${'$'}parentType, type: ${'$'}type}) {
                 id
                 content
+                author {
+                    publicProfileId
+                    displayName
+                    profileImage {
+                        height
+                        width
+                        cdnId
+                        url
+                    }
+                }
+                images {
+                    url
+                    cdnId
+                    width
+                    height
+                }
                 owner
                 createdAt
                 updatedAt
@@ -39,37 +54,32 @@ suspend fun createComment(
                 version
                 visibility
                 pinnedState
-                author {
-                    displayName
-                    publicProfileId
-                    profileImage {
-                        cdnId
-                        url
-                    }
-                }
-                images {
-                  url
-                  cdnId
-                  width
-                  height
-                }
             }
         }
     """.trimIndent()
 
-    val input = mapOf(
+    val imageInputDictionaries = imageInputs.map { imageInput ->
+        mapOf(
+            "cdnId" to imageInput.cdnId,
+            "url" to imageInput.url,
+            "width" to imageInput.width,
+            "height" to imageInput.height
+        )
+    }
+
+    val variables = mapOf(
         "content" to content,
         "parentId" to parentId,
         "threadId" to threadId,
         "owner" to owner,
-        "visibility" to CommentVisibility.VISIBLE.name,
-        "type" to CommentType.COMMENT.name,
-        "pinnedState" to CommentPinnedState.UNPINNED.name
+        "images" to imageInputDictionaries,
+        "parentType" to parentType.name,
+        "type" to commentType.name
     )
 
     val request = SimpleGraphQLRequest<CreateCommentResponse>(
         document,
-        mapOf("input" to input),
+        variables,
         object : TypeToken<CreateCommentResponse>() {}.type,
         GsonVariablesSerializer()
     )
@@ -77,75 +87,197 @@ suspend fun createComment(
     return GrowthDayAPI.mutate(request)?.createComment
 }
 
+suspend fun updateComment(
+    id: String,
+    content: String,
+    imageInputs: List<CdnImage?>?,
+): CommentItem? {
+    val operationName = "updateComment"
+    val document = """
+        mutation UpdateComment(${'$'}input: UpdateCommentInput!) {
+            $operationName(input: ${'$'}input) {
+                id
+                content
+                author {
+                    owner
+                    publicProfileId
+                    displayName
+                    profileImage {
+                        height
+                        width
+                        cdnId
+                        url
+                    }
+                }
+                images {
+                    url
+                    cdnId
+                    width
+                    height
+                }
+                owner
+                createdAt
+                updatedAt
+                threadId
+                parentId
+                parentType
+                type
+                likesCount
+                commentsCount
+                version
+                visibility
+                pinnedState
+            }
+        }
+    """.trimIndent()
+
+    val imageInputDictionaries = imageInputs?.mapNotNull { imageInput ->
+        imageInput?.let {
+            mapOf(
+                "cdnId" to it.cdnId,
+                "url" to it.url,
+                "width" to it.width,
+                "height" to it.height
+            )
+        }
+    } ?: emptyList()
+
+    val input = mapOf(
+        "id" to id,
+        "content" to content,
+        "images" to imageInputDictionaries
+    )
+
+    val request = SimpleGraphQLRequest<UpdateCommentResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<UpdateCommentResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.mutate(request)?.updateComment
+}
+
+suspend fun deleteCommentById(id: String): CommentItem? {
+    val operationName = "deleteComment"
+    val document = """
+        mutation DeleteComment(${'$'}input: DeleteCommentInput!) {
+            $operationName(input: ${'$'}input) {
+                id
+            }
+        }
+    """.trimIndent()
+
+    val input = mapOf("id" to id)
+
+    val request = SimpleGraphQLRequest<DeleteCommentResponse>(
+        document,
+        mapOf("input" to input),
+        object : TypeToken<DeleteCommentResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.mutate(request)?.deleteComment
+}
+
+data class DeleteCommentResponse(
+    val deleteComment: CommentItem,
+)
+
+data class UpdateCommentResponse(
+    val updateComment: CommentItem,
+)
+
 data class CreateCommentResponse(
     val createComment: CommentItem,
 )
 
-suspend fun listCommentsByType(type: CommentType, parentId: String): List<CommentItem>? {
-    val parentIdHash = ParentIdHash(parentId)
-    val input = ModelCommentByTypeInput(beginsWith = parentIdHash)
-    val req = GrowthDayAPI.buildBaseCustomListRequest<CommentItem>().newBuilder()
-        .operation(CustomQueryOperation.LIST_COMMENT_BY_TYPE)
-        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-        .variable("type", "CommentType!", type)
-        .variable("parentIdCreatedAt", "ModelCommentByTypeCompositeKeyConditionInput", input)
-        .variable("sortDirection", "ModelSortDirection", ModelSortDirection.ASC)
-        .selectionSet(
-            SelectionSet(
-                "",
-                hashSetOf(
-                    SelectionSet("nextToken"),
-                    SelectionSet(
-                        "items", hashSetOf(
-                            SelectionSet("id"),
-                            SelectionSet("content"),
-                            SelectionSet("createdAt"),
-                            SelectionSet("updatedAt"),
-                            SelectionSet("threadId"),
-                            SelectionSet("parentId"),
-                            SelectionSet("parentType"),
-                            SelectionSet("type"),
-                            SelectionSet("likesCount"),
-                            SelectionSet("commentsCount"),
-                            SelectionSet("version"),
-                            SelectionSet("visibility"),
-                            SelectionSet("pinnedState"),
-                            SelectionSet(
-                                "author",
-                                hashSetOf(
-                                    SelectionSet("publicProfileId"),
-                                    SelectionSet("displayName"),
-                                    SelectionSet(
-                                        "profileImage",
-                                        hashSetOf(
-                                            SelectionSet("url"),
-                                            SelectionSet("cdnId"),
-                                            SelectionSet("height"),
-                                            SelectionSet("width"),
-                                        )
-                                    ),
-                                ),
-                            ),
-                            SelectionSet(
-                                "images",
-                                hashSetOf(
-                                    SelectionSet("url"),
-                                    SelectionSet("cdnId"),
-                                    SelectionSet("width"),
-                                    SelectionSet("height"),
-                                ),
-                            )
-                        )
-                    ),
-                )
-            )
-        )
-        .build<PaginatedResult<CommentItem>>()
+suspend fun listCommentsForEntity(
+    parentId: String,
+    threadId: String,
+    sortDirection: String = "DESC",
+    limit: Int? = 25,
+    nextToken: String? = null,
+): ListCommentByType? {
+    val operationName = "listCommentByThreadIdAndParentIdAndCreatedAt"
+    val document = """
+        query ListCommentsByType(${'$'}parentId: ID!, ${'$'}threadId: String!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken: String) {
+            $operationName(
+                threadId: ${'$'}threadId,
+                parentIdCreatedAt: {beginsWith: {parentId: ${'$'}parentId, createdAt: ""}}
+                sortDirection: ${'$'}sortDirection,
+                limit: ${'$'}limit,
+                nextToken: ${'$'}nextToken
+            ) {
+                items {
+                   id
+                   content
+                   author {
+                     owner
+                     publicProfileId
+                     displayName
+                     profileImage {
+                       height
+                       width
+                       cdnId
+                       url
+                     }
+                   }
+                   images {
+                     url
+                     cdnId
+                     width
+                     height
+                   }
+                   owner
+                   createdAt
+                   updatedAt
+                   threadId
+                   parentId
+                   parentType
+                   type
+                   likesCount
+                   commentsCount
+                   version
+                   visibility
+                   pinnedState
+                   }
+                nextToken
+            }
+        }
+    """.trimIndent()
 
-    return GrowthDayAPI.query(req)?.items?.toList()
+    val variables = mutableMapOf<String, Any?>(
+        "parentId" to parentId,
+        "threadId" to threadId,
+        "sortDirection" to sortDirection,
+        "limit" to limit,
+    )
+
+    if (!nextToken.isNullOrEmpty()) {
+        variables["nextToken"] = nextToken
+    }
+
+    val request = SimpleGraphQLRequest<ListCommentResponse>(
+        document,
+        variables,
+        object : TypeToken<ListCommentResponse>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.listCommentByThreadIdAndParentIdAndCreatedAt
 }
 
-fun onCreateSubscription(parentId: String): SimpleGraphQLRequest<CommentItem> {
+data class ListCommentResponse(
+    val listCommentByThreadIdAndParentIdAndCreatedAt: ListCommentByType,
+)
+
+data class ListCommentByType(
+    val items: List<CommentItem>,
+    val nextToken: String?,
+)
+
+fun onCreateSubscription(threadId: String): SimpleGraphQLRequest<CommentItem> {
     val operationName = "onCreateComment"
     val document = """
             subscription OnCreateComment(${'$'}threadId: String!) {
@@ -166,6 +298,7 @@ fun onCreateSubscription(parentId: String): SimpleGraphQLRequest<CommentItem> {
                         width
                         height
                     }
+                    owner
                     createdAt
                     updatedAt
                     threadId
@@ -183,16 +316,104 @@ fun onCreateSubscription(parentId: String): SimpleGraphQLRequest<CommentItem> {
 
     return SimpleGraphQLRequest<CommentItem>(
         document,
-        mapOf("threadId" to parentId),
+        mapOf("threadId" to threadId),
         object : TypeToken<CommentItem>() {}.type,
         GsonVariablesSerializer()
     )
 }
 
-data class ModelCommentByTypeInput(
-    val beginsWith: ParentIdHash,
-)
+fun onCommentUpdateSubscription(threadId: String): SimpleGraphQLRequest<CommentItem> {
+    val operationName = "onUpdateComment"
+    val document = """
+            subscription OnUpdateComment(${'$'}threadId: String!) {
+                $operationName(filter: {threadId: {eq: ${'$'}threadId}}) {
+                    id
+                    content
+                    author {
+                       owner
+                       publicProfileId
+                       displayName
+                       profileImage {
+                           height
+                           width
+                           cdnId
+                           url
+                       }
+                    }
+                    images {
+                        url
+                        cdnId
+                        width
+                        height
+                    }
+                    owner
+                    createdAt
+                    updatedAt
+                    threadId
+                    parentId
+                    parentType
+                    type
+                    likesCount
+                    commentsCount
+                    version
+                    visibility
+                    pinnedState
+                }
+            }
+        """.trimIndent()
 
-data class ParentIdHash(
-    val parentId: String,
-)
+    return SimpleGraphQLRequest<CommentItem>(
+        document,
+        mapOf("threadId" to threadId),
+        object : TypeToken<CommentItem>() {}.type,
+        GsonVariablesSerializer()
+    )
+}
+
+fun onCommentDeleteSubscription(threadId: String): SimpleGraphQLRequest<CommentItem> {
+    val operationName = "onDeleteComment"
+    val document = """
+            subscription OnDeleteComment(${'$'}threadId: String!) {
+                $operationName(filter: {threadId: {eq: ${'$'}threadId}}) {
+                    id
+                    content
+                    author {
+                       owner
+                       publicProfileId
+                       displayName
+                       profileImage {
+                           height
+                           width
+                           cdnId
+                           url
+                       }
+                    }
+                    images {
+                        url
+                        cdnId
+                        width
+                        height
+                    }
+                    owner
+                    createdAt
+                    updatedAt
+                    threadId
+                    parentId
+                    parentType
+                    type
+                    likesCount
+                    commentsCount
+                    version
+                    visibility
+                    pinnedState
+                }
+            }
+        """.trimIndent()
+
+    return SimpleGraphQLRequest<CommentItem>(
+        document,
+        mapOf("threadId" to threadId),
+        object : TypeToken<CommentItem>() {}.type,
+        GsonVariablesSerializer()
+    )
+}

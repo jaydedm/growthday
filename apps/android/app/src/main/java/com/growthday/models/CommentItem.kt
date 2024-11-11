@@ -20,11 +20,18 @@ data class CommentItem(
     var pinnedState: CommentPinnedState?,
     var version: Int?,
     var images: List<CdnImage?>?,
-    var author: ChatMessageUserProfile?,
+    var author: CommentItemUserProfile?,
     var createdAt: Temporal.DateTime,
     var updatedAt: Temporal.DateTime?,
     var replies: List<CommentItem>?,
     var likesCount: Int?,
     var likes: List<CommentLike>?,
     var commentsCount: Int?,
+) : Model
+
+data class CommentItemUserProfile(
+    val owner: String?,
+    val displayName: String?,
+    val publicProfileId: String?,
+    val profileImage: CdnImage?,
 ) : Model

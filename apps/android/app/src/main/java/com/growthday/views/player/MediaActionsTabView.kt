@@ -21,16 +21,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.models.CommentViewModel
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
-import com.growthday.views.CommentListView
 import com.growthday.views.EntityLikesView
 import com.growthday.views.MediaNote
 import com.growthday.views.chat.ChatListView
+import com.growthday.views.comments.CommentListView
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,7 +66,8 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(),
+                .fillMaxHeight()
+                .imePadding(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -77,6 +80,8 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                     }
                     CommentListView(
                         parentId = id.orEmpty(),
+                        threadId = id.orEmpty(),
+                        showImagePicker = false,
                         navigateToPublicProfile = navigateToPublicProfile
                     )
                 }

@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.ModalBottomSheetLayout
 import androidx.compose.material.ModalBottomSheetValue
@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -69,6 +70,22 @@ fun ChatListView(
     LaunchedEffect(Unit) {
         if (messages.isEmpty()) {
             viewModel.getMessageList(entityId)
+        }
+    }
+
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            Triple(
+                listState.firstVisibleItemIndex,
+                isLoadingOlderMessages,
+                isAtBottom
+            )
+        }.collect { (firstVisibleItemIndex, isLoading, atBottom) ->
+            if (firstVisibleItemIndex <= 5 && !isLoading && !atBottom) {
+                isLoadingOlderMessages = true
+                viewModel.loadMoreMessages()
+                isLoadingOlderMessages = false
+            }
         }
     }
 
@@ -139,7 +156,7 @@ fun ChatListView(
                                 .weight(1f)
                                 .padding(horizontal = 16.dp)
                         ) {
-                            items(messages, key = { it.id }) { message ->
+                            itemsIndexed(messages) { _, message ->
                                 var showMessageActions by remember { mutableStateOf(false) }
 
                                 MessageItemView(message = message) {
@@ -147,16 +164,6 @@ fun ChatListView(
                                 }
 
                                 Spacer(modifier = Modifier.height(8.dp))
-
-                                if (message == messages.first()) {
-                                    LaunchedEffect(Unit) {
-                                        if (!isLoadingOlderMessages && !isAtBottom) {
-                                            isLoadingOlderMessages = true
-                                            viewModel.loadMoreMessages()
-                                            isLoadingOlderMessages = false
-                                        }
-                                    }
-                                }
 
                                 if (showMessageActions) {
                                     ChatMessageActions(

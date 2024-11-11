@@ -432,4 +432,9 @@
   </plurals>
   <string name="overview">Visão Geral</string>
   <string name="event_detail_label">Detalhes do Evento</string>
+  <string name="remove_image">Remover imagem</string>
+  <string name="reply">Responder</string>
+  <string name="one_reply">1 Resposta</string>
+  <string name="replies_format">%1$s Respostas</string>
+  <string name="replies">Respostas</string>
 </resources>
