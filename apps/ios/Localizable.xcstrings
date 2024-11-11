@@ -2988,6 +2988,9 @@
     "Community Guidelines" : {
 
     },
+    "Complete your next daily growth streak!" : {
+
+    },
     "Completed %@" : {
       "localizations" : {
         "de" : {
@@ -6147,6 +6150,9 @@
         }
       }
     },
+    "Highest Streak This Month" : {
+
+    },
     "Home" : {
       "localizations" : {
         "de" : {
@@ -6673,6 +6679,9 @@
           }
         }
       }
+    },
+    "Leaderboard" : {
+
     },
     "Leads :" : {
       "localizations" : {
@@ -10241,6 +10250,9 @@
           }
         }
       }
+    },
+    "Streaks and Leaderboard" : {
+
     },
     "Striving since %@" : {
       "localizations" : {

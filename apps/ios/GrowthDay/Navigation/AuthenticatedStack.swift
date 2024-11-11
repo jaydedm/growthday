@@ -16,6 +16,7 @@ struct AuthenticatedStack: View {
     @Environment(AlertPopupModel.self) private var alertPopup
     @State var navigationPath = NavigationPath()
     @State var growthLoop: GrowthLoop = GrowthLoop()
+    @State var streaks: Streaks = Streaks()
     @Environment(\.colorScheme) var colorScheme
 
 
@@ -67,10 +68,14 @@ struct AuthenticatedStack: View {
         .environment(userProfileViewModel)
         .environment(subscriptionPlan)
         .environment(growthLoop)
+        .environment(streaks)
         .task {
             await userProfileViewModel.get()
             await subscriptionPlan.get()
             await subscriptionPlan.listen()
+        }
+        .onFirstAppear {
+            streaks.onAppear()
         }
         .paywall()
         .onChange(of: player.errorMessage){

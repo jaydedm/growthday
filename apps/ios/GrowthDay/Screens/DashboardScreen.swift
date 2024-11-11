@@ -31,6 +31,9 @@ struct DashboardScreen: View {
                     HeroCarousel()
                     Spacer(minLength: 24)
                     
+                    DashboardStreakCard()
+                    Spacer(minLength: 24)
+                    
                     LazyVGrid(columns: columns) {
                         
                         /// Daily Fire
@@ -64,7 +67,11 @@ struct DashboardScreen: View {
                         EveningReflectionCard(status: growthLoop.completionStatus[.evening])
                     }
                     .padding(.horizontal, 16)
+                    .padding(.bottom, 20)
                     .frame(width: UIScreen.main.bounds.width)
+                    
+                    LeaderboardCard()
+                        .padding(.horizontal, 16)
                     
                     Spacer(minLength: 32)
                 }
