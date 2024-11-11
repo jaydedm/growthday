@@ -26,6 +26,10 @@ type ListLeaderboardPage = {
   pageParam: string | null | undefined;
 };
 
+const PAGE_SIZE = 10;
+const MAX_LIMIT = 100;
+const MAX_NUM_OF_PAGES = Math.ceil(MAX_LIMIT / PAGE_SIZE);
+
 export function listLeaderboardStreaksQuery(
   graphqlClient: GraphqlClient,
   month: string
@@ -50,11 +54,11 @@ export function listLeaderboardStreaksQuery(
         variables: {
           month,
           sortDirection: 'DESC',
-          limit: 10,
+          limit: PAGE_SIZE,
           nextToken: pageParam
         }
       })) as GraphQLResult<{
-        listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount: {
+        listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount?: {
           items: ListLeaderboard[];
           nextToken: string | null;
         };
@@ -64,21 +68,20 @@ export function listLeaderboardStreaksQuery(
         throw errors;
       }
 
+      const result =
+        data.listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount;
+
       return {
-        leaderboards: compact(
-          data.listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount
-            .items
-        ) as unknown as ListLeaderboard[],
-        pageParam:
-          data.listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount
-            .nextToken
+        leaderboards: compact(result?.items) as unknown as ListLeaderboard[],
+        pageParam: result?.nextToken
       };
     },
 
-    select: (infiniteData: InfiniteData<ListLeaderboardPage>) =>
+    select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.leaderboards)),
 
-    getNextPageParam: (lastPage: ListLeaderboardPage) => lastPage?.pageParam
+    getNextPageParam: (lastPage, allPages) =>
+      allPages.length < MAX_NUM_OF_PAGES ? lastPage?.pageParam : undefined
   };
 }
 
@@ -105,11 +108,11 @@ export function listLeaderboardCoinsQuery(
         variables: {
           month,
           sortDirection: 'DESC',
-          limit: 10,
+          limit: PAGE_SIZE,
           nextToken: pageParam
         }
       })) as GraphQLResult<{
-        listLeaderboardByMonthAndTotalCoinsCount: {
+        listLeaderboardByMonthAndTotalCoinsCount?: {
           items: ListLeaderboard[];
           nextToken: string | null;
         };
@@ -119,18 +122,19 @@ export function listLeaderboardCoinsQuery(
         throw errors;
       }
 
+      const result = data.listLeaderboardByMonthAndTotalCoinsCount;
+
       return {
-        leaderboards: compact(
-          data.listLeaderboardByMonthAndTotalCoinsCount.items
-        ) as unknown as ListLeaderboard[],
-        pageParam: data.listLeaderboardByMonthAndTotalCoinsCount.nextToken
+        leaderboards: compact(result?.items) as unknown as ListLeaderboard[],
+        pageParam: result?.nextToken
       };
     },
 
-    select: (infiniteData: InfiniteData<ListLeaderboardPage>) =>
+    select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.leaderboards)),
 
-    getNextPageParam: (lastPage: ListLeaderboardPage) => lastPage?.pageParam
+    getNextPageParam: (lastPage, allPages) =>
+      allPages.length < MAX_NUM_OF_PAGES ? lastPage?.pageParam : undefined
   };
 }
 
@@ -157,11 +161,11 @@ export function listLeaderboardReferralsQuery(
         variables: {
           month,
           sortDirection: 'DESC',
-          limit: 10,
+          limit: PAGE_SIZE,
           nextToken: pageParam
         }
       })) as GraphQLResult<{
-        listLeaderboardByMonthAndTotalReferralsCount: {
+        listLeaderboardByMonthAndTotalReferralsCount?: {
           items: ListLeaderboard[];
           nextToken: string | null;
         };
@@ -171,17 +175,18 @@ export function listLeaderboardReferralsQuery(
         console.error(errors);
       }
 
+      const result = data.listLeaderboardByMonthAndTotalReferralsCount;
+
       return {
-        leaderboards: compact(
-          data.listLeaderboardByMonthAndTotalReferralsCount.items
-        ) as unknown as ListLeaderboard[],
-        pageParam: data.listLeaderboardByMonthAndTotalReferralsCount.nextToken
+        leaderboards: compact(result?.items) as unknown as ListLeaderboard[],
+        pageParam: result?.nextToken
       };
     },
 
-    select: (infiniteData: InfiniteData<ListLeaderboardPage>) =>
+    select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.leaderboards)),
 
-    getNextPageParam: (lastPage: ListLeaderboardPage) => lastPage?.pageParam
+    getNextPageParam: (lastPage, allPages) =>
+      allPages.length < MAX_NUM_OF_PAGES ? lastPage?.pageParam : undefined
   };
 }
