@@ -233,11 +233,11 @@ extension GraphQLRequest {
         )
     }
     
-    static func onCreateSubscription(threadId: String) -> GraphQLRequest<CommentItem> {
+    static func onCreateSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onCreateComment"
         let document = """
-            subscription OnCreateComment($threadId: String!) {
-              \(operationName)(filter: {threadId: {beginsWith: $threadId}}) {
+            subscription OnCreateComment($parentId: ID) {
+              \(operationName)(filter: {parentId: {beginsWith: $parentId}}) {
                 id
                 content
                 author {
@@ -274,18 +274,18 @@ extension GraphQLRequest {
         
         return GraphQLRequest<CommentItem>(
             document: document,
-            variables: ["threadId": threadId],
+            variables: ["parentId": parentId],
             responseType: CommentItem.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
-    static func onCommentUpdateSubscription(threadId: String) -> GraphQLRequest<CommentItem> {
+    static func onCommentUpdateSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onUpdateComment"
         let document = """
-            subscription OnUpdateComment($threadId: String!) {
-              \(operationName)(filter: {threadId: {beginsWith: $threadId}}) {
+            subscription OnUpdateComment($parentId: ID) {
+              \(operationName)(filter: {parentId: {beginsWith: $parentId}}) {
                 id
                 content
 
@@ -313,18 +313,18 @@ extension GraphQLRequest {
         
         return GraphQLRequest<CommentItem>(
             document: document,
-            variables: ["threadId": threadId],
+            variables: ["parentId": parentId],
             responseType: CommentItem.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
-    static func onCommentDeleteSubscription(threadId: String) -> GraphQLRequest<CommentItem> {
+    static func onCommentDeleteSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onDeleteComment"
         let document = """
-            subscription OnDeleteComment($threadId: String!) {
-                \(operationName)(filter: {threadId: {beginsWith: $threadId}}) {
+            subscription OnDeleteComment($parentId: ID) {
+                \(operationName)(filter: {parentId: {beginsWith: $parentId}}) {
                     id
                     content
                     author {
@@ -361,7 +361,7 @@ extension GraphQLRequest {
 
         return GraphQLRequest<CommentItem>(
             document: document,
-            variables: ["threadId": threadId],
+            variables: ["parentId": parentId],
             responseType: CommentItem.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools

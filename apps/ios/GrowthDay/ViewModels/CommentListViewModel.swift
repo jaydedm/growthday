@@ -95,13 +95,13 @@ import Amplify
 
 
     func subscribeToCommentCreateEvents() {
-        guard threadId != nil else { return }
+        guard let parentId else { return }
 
         if onCreateSubscriptionState != .disconnected { return }
 
         Task {
             onCreateSubscription = await GrowthDayAPI.subscribe(
-                request: .onCreateSubscription(threadId: threadId!)
+                request: .onCreateSubscription(parentId: parentId)
             )
 
 
@@ -211,13 +211,13 @@ import Amplify
 
 
     func subscribeToCommentUpdateEvents() {
-        guard threadId != nil else { return }
+        guard let parentId else { return }
 
         if onCommentUpdateSubscriptionState != .disconnected { return }
 
         Task {
             onCommentUpdateSubscription = await GrowthDayAPI.subscribe(
-                request: .onCommentUpdateSubscription(threadId: threadId!)
+                request: .onCommentUpdateSubscription(parentId: parentId)
             )
 
             if let onCommentUpdateSubscription {
@@ -251,11 +251,11 @@ import Amplify
     }
 
     func subscribeToCommentDeleteEvents() {
-        guard let threadId = threadId, onCommentDeleteSubscriptionState == .disconnected else { return }
+        guard let parentId , onCommentDeleteSubscriptionState == .disconnected else { return }
 
         Task {
             onCommentDeleteSubscription = await GrowthDayAPI.subscribe(
-                request: .onCommentDeleteSubscription(threadId: threadId)
+                request: .onCommentDeleteSubscription(parentId: parentId)
             )
 
             if let onCommentDeleteSubscription {
