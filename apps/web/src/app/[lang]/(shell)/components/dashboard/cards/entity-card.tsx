@@ -16,6 +16,7 @@ import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
 import { useCallback } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 import { DashboardLoading } from './card-loading';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
@@ -25,9 +26,10 @@ import { DashboardCardProps } from './types';
 const DEFAULT_COMPLETION_DURATION = 2 * 60; // 2 minutes (in seconds)
 
 export function EntityCard({ card, onComplete }: DashboardCardProps) {
-  const onStableComplete = useStableCallback(onComplete);
   const graphqlClient = useGraphqlClient();
   const entityId = card.entityId ?? '';
+  const onStableComplete = useStableCallback(onComplete);
+  const debouncedComplete = useDebounceCallback(onStableComplete, 100);
 
   const { data: entity, isLoading: isEntityLoading } = useQuery(
     getEntityQuery(graphqlClient, {
@@ -63,10 +65,10 @@ export function EntityCard({ card, onComplete }: DashboardCardProps) {
       }
 
       if (mediaComplete) {
-        onStableComplete();
+        debouncedComplete();
       }
     },
-    [onStableComplete]
+    [debouncedComplete]
   );
 
   return (

@@ -22,27 +22,28 @@ export function useCreateDashboardProgress(
   const { mutate: createGrowthCoinTransaction } =
     useCreateGrowthCoinTransactionMutation();
 
+  const getNewProgress = (itemId: string) => {
+    const children: DashboardProgressItem[] =
+      cards?.map((item) => ({
+        completeTime: null,
+        parentId: item.id
+      })) ?? [];
+
+    const createProgress: Schema['DashboardProgress']['createType'] = {
+      date,
+      owner,
+      completeTime: null,
+      children
+    };
+
+    return produce(createProgress as DashboardProgress, (draft) => {
+      markAsCompleted(draft, itemId);
+    });
+  };
+
   return useMutation({
     mutationFn: async (itemId: string) => {
-      const children: DashboardProgressItem[] =
-        cards?.map((item) => ({
-          completeTime: null,
-          parentId: item.id
-        })) ?? [];
-
-      const createProgress: Schema['DashboardProgress']['createType'] = {
-        date,
-        owner,
-        completeTime: null,
-        children
-      };
-
-      const updatedProgress = produce(
-        createProgress as DashboardProgress,
-        (draft) => {
-          markAsCompleted(draft, itemId);
-        }
-      );
+      const updatedProgress = getNewProgress(itemId);
 
       const { data, errors } =
         await graphqlClient.models.DashboardProgress.create(updatedProgress);
@@ -59,15 +60,11 @@ export function useCreateDashboardProgress(
       const previousProgress =
         queryClient.getQueryData<DashboardProgress>(queryKey);
 
+      const updatedProgress = getNewProgress(itemId);
+
       queryClient.setQueryData<DashboardProgress | undefined>(
         queryKey,
-        (old) => {
-          if (!old) return old;
-
-          return produce(old, (draft) => {
-            markAsCompleted(draft, itemId);
-          });
-        }
+        () => updatedProgress
       );
 
       return { previousProgress };
