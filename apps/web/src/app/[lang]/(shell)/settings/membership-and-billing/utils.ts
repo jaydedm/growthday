@@ -1,7 +1,7 @@
 import { StripeSubscription } from '@/api/payments/types';
 
 export function getFilteredSubscription(
-  subscriptions: StripeSubscription[] = [],
+  subscriptions: StripeSubscription[] | null = [],
   status: StripeSubscription['status'][] = ['active', 'trialing', 'past_due']
 ) {
   const subscription = subscriptions?.filter((subscription) =>

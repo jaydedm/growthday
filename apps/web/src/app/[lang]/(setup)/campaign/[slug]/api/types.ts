@@ -19,7 +19,7 @@ export const getCampaignSelectionSet = [
   'offeringStack.offering.products.product.title',
   'offeringStack.offering.products.product.frequency',
   'offeringStack.offering.products.product.stripePriceId',
-  'offeringStack.offering.products.product.stripeProductId',
+  'offeringStack.offering.products.product.subscriptionGroup',
   'offeringStack.offering.overrides.skipCreditCard',
   'offeringStack.offering.overrides.trialDuration',
   'offeringStack.offering.overrides.trialFrequency',
@@ -37,10 +37,13 @@ export const getCampaignSelectionSet = [
   'offeringStack.orderBump.products.product.title',
   'offeringStack.orderBump.products.product.frequency',
   'offeringStack.orderBump.products.product.stripePriceId',
-  'offeringStack.orderBump.products.product.stripeProductId',
+  'offeringStack.orderBump.products.product.subscriptionGroup',
   'offeringStack.orderBump.overrides.skipCreditCard',
   'offeringStack.orderBump.overrides.trialDuration',
-  'offeringStack.orderBump.overrides.trialFrequency'
+  'offeringStack.orderBump.overrides.trialFrequency',
+
+  // Upsell
+  'offeringStack.upsell.id'
 ] as const;
 
 export type Campaign = SelectionSet<
@@ -52,8 +55,14 @@ export type OfferingStack = Campaign['offeringStack'];
 
 export type Offering = OfferingStack['offering'];
 
+export type OfferingGql = Omit<OfferingStack['offering'], 'products'> & {
+  products: {
+    items: OfferingStack['offering']['products'];
+  };
+};
+
 export type OfferingStackUpsell = {
-  offering: Offering;
+  offering: OfferingGql;
   upsellYes?: OfferingStackUpsell | null;
   upsellNo?: OfferingStackUpsell | null;
 };

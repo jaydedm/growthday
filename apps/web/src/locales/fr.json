@@ -49,7 +49,9 @@
     "offering": {
       "confirmOrder": "Confirmez votre commande",
       "noThanks": "Non, merci"
-    }
+    },
+    "orderProcessed": "Commande traitée avec succès! <0/>Redirection...",
+    "orderProcessing": "Traitement de votre commande..."
   },
   "cdnImageUpload": {
     "error": "Échec du chargement",
@@ -1361,6 +1363,7 @@
       "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
       "expiredOn": "Expiré le",
       "expiredSubscription": "Expiré",
+      "expiresOn": "Expire le",
       "memberSince": "Membre depuis <0>{memberSince}</0>",
       "membershipCancelDescription": "Désolée de te voir partir! Vous pourrez toujours participer aux Meetups communautaires et relever des défis gratuits, mais vous ne pourrez pas utiliser les outils de croissance ni accéder à du contenu premium",
       "membershipCancelTitle": "Avant d'annuler",

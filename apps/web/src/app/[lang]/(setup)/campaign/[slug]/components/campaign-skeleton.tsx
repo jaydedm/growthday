@@ -1,11 +1,15 @@
+'use client';
+
 import { SocialSignupSkeleton } from '@/app/[lang]/(auth)/components/social-signup';
 import { AspectRatio } from '@/components/aspect-ratio';
+import { authStore } from '@/stores/auth-store';
 import Box from '@mui/material/Box';
 import FormLabel from '@mui/material/FormLabel';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 
-export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
+export function CampaignSkeleton() {
+  const isSignedIn = authStore.useTracked.isSignedIn();
   return (
     <Box
       sx={{
@@ -28,12 +32,12 @@ export function CampaignSkeleton({ isSignedIn }: { isSignedIn?: boolean }) {
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: { xs: 1.5, sm: 2, md: 3 },
+          gap: { xs: 1.5, sm: 2 },
           borderColor: 'divider',
           borderWidth: 1,
           borderStyle: 'solid',
           borderRadius: 2,
-          p: 3
+          p: { xs: 1.5, sm: 2, md: 3 }
         }}
       >
         <AspectRatio

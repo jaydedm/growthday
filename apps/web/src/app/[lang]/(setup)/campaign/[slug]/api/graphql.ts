@@ -1,33 +1,9 @@
 export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
-  query GetOfferingStackUpsell($id: ID!) {
-    getOfferingStack(id: $id) {
-      upsell {
-        # Level 1 - Main Upsell
-        offering {
-          id
-          heading
-          image {
-            url
-            width
-            height
-            cdnId
-          }
-          description
-          cta
-          products {
-            items {
-              product {
-                title
-                frequency
-                stripePriceId
-                stripeProductId
-              }
-            }
-          }
-        }
-
-        # Level 1 - Yes Path
-        upsellYes {
+  query GetOfferingStackUpsell($campaignId: ID!) {
+    getCampaign(id: $campaignId) {
+      offeringStack {
+        upsell {
+          # Level 1 - Main Upsell
           offering {
             id
             heading
@@ -42,16 +18,17 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             products {
               items {
                 product {
+                  id
                   title
                   frequency
                   stripePriceId
-                  stripeProductId
+                  subscriptionGroup
                 }
               }
             }
           }
 
-          # Level 2 - Yes->Yes Path
+          # Level 1 - Yes Path
           upsellYes {
             offering {
               id
@@ -67,16 +44,17 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               products {
                 items {
                   product {
+                    id
                     title
                     frequency
                     stripePriceId
-                    stripeProductId
+                    subscriptionGroup
                   }
                 }
               }
             }
 
-            # Level 3 - Yes->Yes->Yes Path
+            # Level 2 - Yes->Yes Path
             upsellYes {
               offering {
                 id
@@ -92,17 +70,72 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 products {
                   items {
                     product {
+                      id
                       title
                       frequency
                       stripePriceId
-                      stripeProductId
+                      subscriptionGroup
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - Yes->Yes->Yes Path
+              upsellYes {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - Yes->Yes->No Path
+              upsellNo {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
                     }
                   }
                 }
               }
             }
 
-            # Level 3 - Yes->Yes->No Path
+            # Level 2 - Yes->No Path
             upsellNo {
               offering {
                 id
@@ -118,10 +151,65 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 products {
                   items {
                     product {
+                      id
                       title
                       frequency
                       stripePriceId
-                      stripeProductId
+                      subscriptionGroup
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - No->No->Yes Path
+              upsellYes {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - No->No->No Path
+              upsellNo {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
                     }
                   }
                 }
@@ -129,7 +217,7 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
             }
           }
 
-          # Level 2 - Yes->No Path
+          # Level 1 - No Path
           upsellNo {
             offering {
               id
@@ -145,16 +233,17 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               products {
                 items {
                   product {
+                    id
                     title
                     frequency
                     stripePriceId
-                    stripeProductId
+                    subscriptionGroup
                   }
                 }
               }
             }
 
-            # Level 3 - No->No->Yes Path
+            # Level 2 - No->Yes Path
             upsellYes {
               offering {
                 id
@@ -170,17 +259,72 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 products {
                   items {
                     product {
+                      id
                       title
                       frequency
                       stripePriceId
-                      stripeProductId
+                      subscriptionGroup
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - No->Yes->Yes Path
+              upsellYes {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
+                    }
+                  }
+                }
+              }
+
+              # Level 3 - No->Yes->No Path
+              upsellNo {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
+                  }
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
                     }
                   }
                 }
               }
             }
 
-            # Level 3 - No->No->No Path
+            # Level 2 - No->No Path
             upsellNo {
               offering {
                 id
@@ -196,192 +340,65 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 products {
                   items {
                     product {
+                      id
                       title
                       frequency
                       stripePriceId
-                      stripeProductId
+                      subscriptionGroup
                     }
                   }
                 }
               }
-            }
-          }
-        }
 
-        # Level 1 - No Path
-        upsellNo {
-          offering {
-            id
-            heading
-            image {
-              url
-              width
-              height
-              cdnId
-            }
-            description
-            cta
-            products {
-              items {
-                product {
-                  title
-                  frequency
-                  stripePriceId
-                  stripeProductId
-                }
-              }
-            }
-          }
-
-          # Level 2 - No->Yes Path
-          upsellYes {
-            offering {
-              id
-              heading
-              image {
-                url
-                width
-                height
-                cdnId
-              }
-              description
-              cta
-              products {
-                items {
-                  product {
-                    title
-                    frequency
-                    stripePriceId
-                    stripeProductId
+              # Level 3 - No->No->Yes Path
+              upsellYes {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
                   }
-                }
-              }
-            }
-
-            # Level 3 - No->Yes->Yes Path
-            upsellYes {
-              offering {
-                id
-                heading
-                image {
-                  url
-                  width
-                  height
-                  cdnId
-                }
-                description
-                cta
-                products {
-                  items {
-                    product {
-                      title
-                      frequency
-                      stripePriceId
-                      stripeProductId
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
                     }
                   }
                 }
               }
-            }
 
-            # Level 3 - No->Yes->No Path
-            upsellNo {
-              offering {
-                id
-                heading
-                image {
-                  url
-                  width
-                  height
-                  cdnId
-                }
-                description
-                cta
-                products {
-                  items {
-                    product {
-                      title
-                      frequency
-                      stripePriceId
-                      stripeProductId
-                    }
+              # Level 3 - No->No->No Path
+              upsellNo {
+                offering {
+                  id
+                  heading
+                  image {
+                    url
+                    width
+                    height
+                    cdnId
                   }
-                }
-              }
-            }
-          }
-
-          # Level 2 - No->No Path
-          upsellNo {
-            offering {
-              id
-              heading
-              image {
-                url
-                width
-                height
-                cdnId
-              }
-              description
-              cta
-              products {
-                items {
-                  product {
-                    title
-                    frequency
-                    stripePriceId
-                    stripeProductId
-                  }
-                }
-              }
-            }
-
-            # Level 3 - No->No->Yes Path
-            upsellYes {
-              offering {
-                id
-                heading
-                image {
-                  url
-                  width
-                  height
-                  cdnId
-                }
-                description
-                cta
-                products {
-                  items {
-                    product {
-                      title
-                      frequency
-                      stripePriceId
-                      stripeProductId
-                    }
-                  }
-                }
-              }
-            }
-
-            # Level 3 - No->No->No Path
-            upsellNo {
-              offering {
-                id
-                heading
-                image {
-                  url
-                  width
-                  height
-                  cdnId
-                }
-                description
-                cta
-                products {
-                  items {
-                    product {
-                      title
-                      frequency
-                      stripePriceId
-                      stripeProductId
+                  description
+                  cta
+                  products {
+                    items {
+                      product {
+                        id
+                        title
+                        frequency
+                        stripePriceId
+                        subscriptionGroup
+                      }
                     }
                   }
                 }

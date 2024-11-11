@@ -60,7 +60,7 @@ export type GetOfferingStackUpsellQueryKey = ReturnType<
 
 export function getOfferingStackUpsellQuery(
   graphqlClient: GraphqlClient,
-  id: string
+  campaignId: string
 ): UseSuspenseQueryOptions<
   OfferingStackUpsell | null,
   DefaultError,
@@ -68,17 +68,17 @@ export function getOfferingStackUpsellQuery(
   GetOfferingStackUpsellQueryKey
 > {
   return {
-    queryKey: getOfferingStackUpsellQueryKey(id),
+    queryKey: getOfferingStackUpsellQueryKey(campaignId),
     queryFn: async () => {
-      if (!id) {
+      if (!campaignId) {
         return null;
       }
 
       const { data, errors } = (await graphqlClient.graphql({
         query: getOfferingStackUpsellGraphqlQuery,
-        variables: { id }
+        variables: { campaignId }
       })) as GraphQLResult<{
-        getOfferingStack: { upsell: OfferingStackUpsell };
+        getCampaign: { offeringStack: { upsell: OfferingStackUpsell } };
       }>;
 
       if (errors?.length) {
@@ -88,7 +88,7 @@ export function getOfferingStackUpsellQuery(
         );
       }
 
-      return data?.getOfferingStack?.upsell || null;
+      return data?.getCampaign?.offeringStack?.upsell || null;
     }
   };
 }

@@ -8,8 +8,16 @@ export function useStreamingGetCampaign(id: string) {
   return useSuspenseQuery(getCampaignQuery(graphqlClient, id));
 }
 
-export function useGetOfferingStackUpsell(id: string) {
+export function useGetOfferingStackUpsell(campaignId: string) {
   const graphqlClient = useGraphqlClient();
 
-  return useQuery(getOfferingStackUpsellQuery(graphqlClient, id));
+  return useQuery(getOfferingStackUpsellQuery(graphqlClient, campaignId));
+}
+
+export function useStreamingGetOfferingStackUpsell(campaignId: string) {
+  const graphqlClient = useGraphqlClient();
+
+  return useSuspenseQuery(
+    getOfferingStackUpsellQuery(graphqlClient, campaignId)
+  );
 }

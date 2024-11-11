@@ -1,16 +1,18 @@
 'use client';
 
-import { Carousel } from '@/components/carousel';
-import { authStore } from '@/stores/auth-store';
-import jsCookie from 'js-cookie';
-import { useRouter } from 'next/navigation';
-import { MutableRefObject, useRef, useState } from 'react';
-import { SwiperRef } from 'swiper/react';
+import {
+  usePurchaseProducts,
+  isMembershipProduct
+} from '@/api/payments/purchase';
+import { Product } from '@/api/payments/types';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { campaignStore } from '../store/campaign-store';
+import { skipOnboarding, isFreeCampaign } from '../utils';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
-import { OfferingUpsell } from './offerings/offering-upsell';
-import { Offering, OfferingStack, OfferingStackUpsell } from '../api/types';
-import { isFreeCampaign } from '../utils/is-free-campaign';
-import { isMembershipCampaign } from '../utils/is-membership-campaign';
+import { Offering, OfferingStack } from '../api/types';
 import { OfferingMain } from './offerings/offering-main';
 import { useGetOfferingStackUpsell, useStreamingGetCampaign } from '../api/get';
 
@@ -21,101 +23,66 @@ export type CampaignPageContentProps = {
 export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const { data: campaign } = useStreamingGetCampaign(slug);
   const router = useRouter();
+  const pathname = usePathname();
+  const { i18n } = useLingui();
 
   const offeringStack = campaign?.offeringStack as OfferingStack;
   const mainOffering = offeringStack?.offering as Offering;
   const orderBump = offeringStack?.orderBump as Offering;
-
   const isFree = isFreeCampaign(mainOffering);
-  const isMembership = isMembershipCampaign(mainOffering);
+  const purchaseProducts = usePurchaseProducts();
+  const [isOrderBumpSelected, setIsOrderBumpSelected] = useState(false);
 
-  const { data: offeringStackUpsell } = useGetOfferingStackUpsell(
-    campaign?.offeringStackId ?? ''
-  );
-
-  const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
-  const [initialSlide, setInitialSlide] = useState(1);
-  const [selectedUpsellsId, setSelectedUpsellsId] = useState<string[]>([]);
-  const [upsellsList, setUpsellsList] = useState<OfferingStackUpsell[]>([]);
-
-  const nextSlide = () => {
-    window.scrollTo(0, 0);
-    setTimeout(() => {
-      swiperRef.current.swiper.slideNext();
-    });
-  };
+  // Lazy load upsells for speeding up upsells on next page
+  useGetOfferingStackUpsell(slug);
 
   const handleFinish = () => {
-    const latestUser = authStore.get.user();
-    const isProfileComplete =
-      latestUser?.['custom:profile_completed'] === 'true';
-
-    if (!isMembership) {
-      // Skip onboarding if the campaign offering is not membership (Mastery)
-      // for the current session only. As soon as user closes the browser or
-      // tab, and re-opens it, they'll see the onboarding.
-      jsCookie.set('skip-onboarding', 'true');
-    }
-
-    if (isProfileComplete) {
-      router.push('/');
+    if (campaign?.offeringStack.upsell) {
+      router.replace(pathname + '/upsell');
     } else {
-      router.push('/profile/complete');
+      router.replace('/');
     }
   };
 
-  const handleNext = (upsell: OfferingStackUpsell, selected: boolean) => {
-    if (selected) {
-      const selectedUpsellsId = upsell.offering.id;
-      setSelectedUpsellsId((ids) => [...ids, selectedUpsellsId]);
-    }
+  const handleAfterSubmit = async (product: Product) => {
+    try {
+      campaignStore.set.loading(true);
 
-    const nextUpsell = selected ? upsell.upsellYes : upsell.upsellNo;
+      await purchaseProducts([
+        product,
+        ...(isOrderBumpSelected && orderBump
+          ? orderBump.products.map((product) => product.product)
+          : [])
+      ]);
 
-    if (nextUpsell) {
-      setUpsellsList((list) => [...list, nextUpsell]);
-      nextSlide();
-    } else {
-      // TODO: Buy upsells api call
+      if (isMembershipProduct(product)) {
+        skipOnboarding();
+      }
+
       handleFinish();
+    } catch (e) {
+      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
+      campaignStore.set.loading(false);
     }
   };
 
-  const handleAfterSubmit = () => {
-    // TODO: Buy campaign main offering, subscription or offer
-    if (offeringStackUpsell) {
-      setUpsellsList([offeringStackUpsell]);
-      nextSlide();
-    } else {
-      handleFinish();
-    }
-  };
+  if (!mainOffering) {
+    // TODO: 404 page
+    return null;
+  }
 
   return (
-    <Carousel
-      autoHeight
-      slidesPerViewPerBreakpoint={1}
-      swiperRef={swiperRef}
-      hideNavigation
-      initialSlide={initialSlide}
-      onSlideChange={(swiper) => setInitialSlide(swiper.activeIndex + 1)}
+    <OfferingMain
+      afterSubmit={handleAfterSubmit}
+      isFree={isFree}
+      offering={mainOffering}
     >
-      {mainOffering && (
-        <OfferingMain
-          afterSubmit={handleAfterSubmit}
-          isFree={isFree}
-          offering={mainOffering}
-        >
-          {orderBump && <OfferingOrderBump offering={orderBump} />}
-        </OfferingMain>
-      )}
-      {upsellsList.map((upsell, index) => (
-        <OfferingUpsell
-          key={index}
-          offering={upsell.offering}
-          onNext={(selected) => handleNext(upsell, selected)}
+      {orderBump && (
+        <OfferingOrderBump
+          offering={orderBump}
+          onSelect={setIsOrderBumpSelected}
         />
-      ))}
-    </Carousel>
+      )}
+    </OfferingMain>
   );
 }

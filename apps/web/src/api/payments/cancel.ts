@@ -6,8 +6,7 @@ import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   getSubscriberInfoQueryKey,
-  listStripeSubscriptionsQueryKey,
-  listStripeTransactionsQueryKey
+  listStripeSubscriptionsQueryKey
 } from './query-options';
 
 export function useCancelSubscription() {
@@ -27,9 +26,6 @@ export function useCancelSubscription() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: getSubscriberInfoQueryKey(userId)
-      });
-      queryClient.invalidateQueries({
-        queryKey: listStripeTransactionsQueryKey(userId)
       });
       queryClient.invalidateQueries({
         queryKey: listStripeSubscriptionsQueryKey(userId)

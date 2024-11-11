@@ -320,7 +320,7 @@ export function NavbarPopoverMenu() {
               key="nav-user-profile-menu-settings"
               data-testid="nav-user-profile-menu-settings"
               component={Link}
-              href="/settings"
+              href="/settings/membership-and-billing"
               aria-label={i18n.t({
                 id: 'user-profile-menu.settings',
                 message: 'Settings'

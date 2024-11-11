@@ -14,6 +14,17 @@ import Typography from '@mui/material/Typography';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 
+type RenderSubscriptionInfoProps = {
+  title: ReactNode;
+  amount?: number;
+  currency?: string;
+  interval?: NonNullable<StripeSubscription['lineItems'][number]>['interval'];
+  isExpired?: boolean;
+  isTrial?: boolean;
+  isCanceled?: boolean;
+  date?: dayjs.ConfigType;
+};
+
 function RenderSubscriptionInfo({
   title,
   amount,
@@ -21,16 +32,9 @@ function RenderSubscriptionInfo({
   interval,
   isExpired,
   isTrial,
+  isCanceled,
   date
-}: {
-  title: ReactNode;
-  amount?: number;
-  currency?: string;
-  interval?: NonNullable<StripeSubscription['lineItems'][number]>['interval'];
-  isExpired?: boolean;
-  isTrial?: boolean;
-  date?: dayjs.ConfigType;
-}) {
+}: RenderSubscriptionInfoProps) {
   const formatCurrency = useFormatCurrency();
 
   return (
@@ -82,6 +86,10 @@ function RenderSubscriptionInfo({
               <Trans id="settings.membership-and-billing.expiredOn">
                 Expired On
               </Trans>
+            ) : isCanceled ? (
+              <Trans id="settings.membership-and-billing.expiresOn">
+                Expires On
+              </Trans>
             ) : isTrial ? (
               <Trans id="settings.membership-and-billing.trialEnds">
                 Trial Ends
@@ -110,10 +118,11 @@ export function CurrentSubscriptionInfoContent() {
   );
 
   const { subscription: activeSubscription, item: activeLineItem } =
-    getFilteredSubscription(data ?? []);
+    getFilteredSubscription(data);
 
   if (activeSubscription && activeLineItem) {
     const isTrial = activeSubscription.status === 'trialing';
+    const isCanceled = !!activeSubscription.canceledAt;
 
     return (
       <RenderSubscriptionInfo
@@ -122,6 +131,7 @@ export function CurrentSubscriptionInfoContent() {
         currency={activeLineItem.currency}
         interval={activeLineItem.interval}
         isTrial={isTrial}
+        isCanceled={isCanceled}
         date={
           isTrial ? activeSubscription.trialEnd : activeSubscription.periodEnd
         }
@@ -130,7 +140,7 @@ export function CurrentSubscriptionInfoContent() {
   }
 
   const { subscription: expiredSubscription, item: expiredLineItem } =
-    getFilteredSubscription(data ?? [], ['canceled']);
+    getFilteredSubscription(data, ['canceled']);
 
   if (expiredSubscription && expiredLineItem) {
     return (

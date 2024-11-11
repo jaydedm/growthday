@@ -1,4 +1,5 @@
 import type { Schema } from '@/schema';
+import { SelectionSet } from 'aws-amplify/api';
 
 export type PaymentMethod = Schema['PaymentMethod']['type'];
 
@@ -8,6 +9,21 @@ export type StripeTransactionsResponse =
 export type StripeTransaction = Schema['StripeTransaction']['type'];
 
 export type StripeSubscription = Schema['StripeSubscription']['type'];
+
+export const productSelectionSet = [
+  'id',
+  'title',
+  'frequency',
+  'stripePriceId',
+  'subscriptionGroup'
+] as const;
+
+export type Product = SelectionSet<
+  Schema['Product']['type'],
+  typeof productSelectionSet
+>;
+
+export type PurchaseResult = Schema['PurchaseResult']['type'];
 
 export type SubscriberInfo = Omit<
   Schema['RevenueCatSubscriber']['type'],

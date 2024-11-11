@@ -1,3 +1,5 @@
+import { Product } from '@/api/payments/types';
+import useStableCallback from '@/hooks/use-stable-callback';
 import Stack from '@mui/material/Stack';
 import { StyledRadio } from './styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
@@ -15,7 +17,7 @@ export type OfferingMainProps = {
   offering: Offering;
   isFree: boolean;
   children?: ReactNode;
-  afterSubmit?: () => void;
+  afterSubmit?: (product: Product) => void;
 };
 
 const formId = 'campaign-form';
@@ -27,14 +29,18 @@ export function OfferingMain({
   afterSubmit
 }: OfferingMainProps) {
   const loading = campaignStore.useTracked.loading();
-  const [productId, setProductId] = useState(
-    offering.products?.[0]?.product.id
+  const [selectedProduct, setSelectedProduct] = useState(
+    offering.products?.[0]?.product
   );
 
   const ctaButton = (
     <LoadingButton size="large" form={formId} type="submit" loading={loading}>
       {offering.cta}
     </LoadingButton>
+  );
+
+  const handleAfterSubmit = useStableCallback(() =>
+    afterSubmit?.(selectedProduct)
   );
 
   return (
@@ -54,19 +60,19 @@ export function OfferingMain({
       <OfferingImage image={offering.image} heading={offering.heading} />
       <CampaignForm
         skipPaymentMethod={isFree}
-        afterSubmit={afterSubmit}
+        afterSubmit={handleAfterSubmit}
         formId={formId}
       />
       {offering.products.length > 1 && (
         <Stack direction="column">
-          {offering.products.map((product) => (
+          {offering.products.map((offeringProduct) => (
             <StyledRadio
-              checked={productId === product.product.id}
-              value={product.product.id}
-              onChange={(event) => setProductId(event.target.value)}
+              checked={selectedProduct?.id === offeringProduct.product.id}
+              value={offeringProduct.product.id}
+              onChange={() => setSelectedProduct(offeringProduct.product)}
               name={offering.id}
-              key={product.product.id}
-              label={product.product.title}
+              key={offeringProduct.product.id}
+              label={offeringProduct.product.title}
             />
           ))}
         </Stack>

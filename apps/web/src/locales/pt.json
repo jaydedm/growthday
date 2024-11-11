@@ -49,7 +49,9 @@
     "offering": {
       "confirmOrder": "Confirme seu pedido",
       "noThanks": "Não, obrigado"
-    }
+    },
+    "orderProcessed": "Pedido processado com sucesso! <0/>Redirecionando...",
+    "orderProcessing": "Processando seu pedido..."
   },
   "cdnImageUpload": {
     "error": "Falha no upload",
@@ -1361,6 +1363,7 @@
       "errorMessage": "Algo deu errado. Por favor, tente novamente!",
       "expiredOn": "Expirado em",
       "expiredSubscription": "Expirado",
+      "expiresOn": "Expira em",
       "memberSince": "Membro desde <0>{memberSince}</0>",
       "membershipCancelDescription": "Lamento ver você partir! Você ainda terá acesso para participar de encontros comunitários e desafios gratuitos, mas não poderá usar as Ferramentas de Crescimento ou acessar conteúdo premium",
       "membershipCancelTitle": "Antes de cancelar",

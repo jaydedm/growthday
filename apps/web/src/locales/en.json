@@ -49,7 +49,9 @@
     "offering": {
       "confirmOrder": "Confirm your order",
       "noThanks": "No, Thanks"
-    }
+    },
+    "orderProcessed": "Order processed successfully!<0/>Redirecting...",
+    "orderProcessing": "Processing your order..."
   },
   "cdnImageUpload": {
     "error": "Upload Failed",
@@ -1361,6 +1363,7 @@
       "errorMessage": "Something went wrong. Please try again!",
       "expiredOn": "Expired On",
       "expiredSubscription": "Expired",
+      "expiresOn": "Expires On",
       "memberSince": "Member since <0>{memberSince}</0>",
       "membershipCancelDescription": "Sorry to see you go! You'll still have access to attend community Meetups and take free challenges, however you won't be able to use Growth Tools or access premium content",
       "membershipCancelTitle": "Before You Cancel",

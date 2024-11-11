@@ -105,7 +105,7 @@ export function LinkList(props: ListProps) {
     },
     {
       id: 'nav-settings',
-      href: '/settings',
+      href: '/settings/membership-and-billing',
       Icon: SettingsIcon,
       title: <Trans id="left-nav.settings">Settings</Trans>,
       ariaLabel: i18n.t('left-nav.settings')
@@ -129,10 +129,10 @@ export function LinkList(props: ListProps) {
                 borderRadius: 1,
                 px: 1.5,
                 [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
-                {
-                  backgroundColor:
-                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
-                }
+                  {
+                    backgroundColor:
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                  }
               }}
               onClick={(event) => {
                 analytics.track('Click', {

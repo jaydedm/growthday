@@ -15,6 +15,7 @@ export type AlertDialogProps = Omit<DialogProps, 'title'> & {
   cancelText?: ReactNode;
   confirmText?: ReactNode;
   onConfirm?: () => void;
+  hideActions?: boolean;
 };
 
 export function AlertDialog({
@@ -24,6 +25,7 @@ export function AlertDialog({
   cancelText,
   confirmText,
   onConfirm,
+  hideActions,
   ...dialogProps
 }: AlertDialogProps) {
   const handleClose = (event: MouseEvent<HTMLButtonElement>) => {
@@ -46,14 +48,18 @@ export function AlertDialog({
           {description}
         </DialogContentText>
       </DialogContent>
-      <DialogActions>
-        <Button variant="text" size="small" onClick={handleClose}>
-          {cancelText || <Trans id="common.alert.cencelText">Cancel</Trans>}
-        </Button>
-        <LoadingButton loading={loading} onClick={handleConfirm} autoFocus>
-          {confirmText || <Trans id="common.alert.confirmText">Confirm</Trans>}
-        </LoadingButton>
-      </DialogActions>
+      {!hideActions && (
+        <DialogActions>
+          <Button variant="text" size="small" onClick={handleClose}>
+            {cancelText || <Trans id="common.alert.cencelText">Cancel</Trans>}
+          </Button>
+          <LoadingButton loading={loading} onClick={handleConfirm} autoFocus>
+            {confirmText || (
+              <Trans id="common.alert.confirmText">Confirm</Trans>
+            )}
+          </LoadingButton>
+        </DialogActions>
+      )}
     </Dialog>
   );
 }

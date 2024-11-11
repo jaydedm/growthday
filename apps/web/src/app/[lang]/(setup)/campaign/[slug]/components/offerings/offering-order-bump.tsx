@@ -5,9 +5,13 @@ import { Offering } from '../../api/types';
 
 export type OfferingOrderBumpProps = {
   offering: Offering;
+  onSelect?: (selected: boolean) => void;
 };
 
-export function OfferingOrderBump({ offering }: OfferingOrderBumpProps) {
+export function OfferingOrderBump({
+  offering,
+  onSelect
+}: OfferingOrderBumpProps) {
   return (
     <Box
       sx={{
@@ -24,7 +28,10 @@ export function OfferingOrderBump({ offering }: OfferingOrderBumpProps) {
       }}
     >
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <StyledCheckbox label={offering.cta} />
+      <StyledCheckbox
+        label={offering.cta}
+        onChange={(_event, selected) => onSelect?.(selected)}
+      />
     </Box>
   );
 }

@@ -11,7 +11,6 @@ import dynamic from 'next/dynamic';
 import { campaignStore } from '../store/campaign-store';
 // @ts-ignore
 import type { AuthError } from '@aws-amplify/auth/src/errors/AuthError';
-import { useSwiper } from 'swiper/react';
 import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { useCurrentLocale } from '@/i18n';
@@ -23,7 +22,6 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
-import FormLabel from '@mui/material/FormLabel';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef } from 'react';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
@@ -69,7 +67,6 @@ export function CampaignForm({
   });
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
     useRecaptcha();
-  const swiper = useSwiper();
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const user = authStore.useTracked.user();
@@ -86,14 +83,6 @@ export function CampaignForm({
       form.setValue('email', user.email);
     }
   }, [form, user?.email]);
-
-  const adjustSlideHeight = useCallback(() => {
-    setTimeout(() => swiper.updateAutoHeight(), 200);
-  }, [swiper]);
-
-  useEffect(() => {
-    adjustSlideHeight();
-  }, [adjustSlideHeight, user?.email, popupState.isOpen]);
 
   const handleSubmit = async (data: CampaignFormInput) => {
     // Step 1: Set campaign loading to true
@@ -201,7 +190,6 @@ export function CampaignForm({
         FormProps={{ id: formId }}
         formContext={form}
         onSuccess={handleSubmit}
-        onError={adjustSlideHeight}
       >
         <Box
           sx={{
