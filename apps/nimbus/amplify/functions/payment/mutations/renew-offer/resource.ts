@@ -3,6 +3,7 @@ import { defineFunction } from '@aws-amplify/backend';
 export const renewOfferHandler = defineFunction({
   name: 'renew-offer',
   entry: './handler.ts',
+  timeoutSeconds: 10,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds

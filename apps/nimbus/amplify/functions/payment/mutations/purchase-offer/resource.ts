@@ -3,6 +3,7 @@ import { defineFunction } from '@aws-amplify/backend';
 export const purchaseOfferHandler = defineFunction({
   name: 'purchase-offer',
   entry: './handler.ts',
+  timeoutSeconds: 20,
   environment: {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds

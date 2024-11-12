@@ -107,7 +107,6 @@ describe('Purchase Offer Handler', () => {
     expect(mockStripeClient.invoiceItems.create).toHaveBeenCalled();
     expect(mockStripeClient.invoices.pay).toHaveBeenCalled();
     expect(mockStripeClient.subscriptions.create).toHaveBeenCalled();
-    expect(updateRevenueCatReceipt).toHaveBeenCalled();
 
     expect(result).toEqual({
       success: true,
@@ -132,10 +131,6 @@ describe('Purchase Offer Handler', () => {
 
     expect(mockStripeClient.paymentIntents.retrieve).toHaveBeenCalledWith(
       'pi_test123'
-    );
-    expect(updateRevenueCatReceipt).toHaveBeenCalledWith(
-      'uuid_test123',
-      'inv_test123'
     );
 
     expect(result).toEqual({

@@ -11,10 +11,7 @@ import {
   StripeSubscriptionStatus
 } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
-import {
-  getCustomerInfo,
-  updateRevenueCatReceipt
-} from '../../../utils/revenue-cat';
+import { getCustomerInfo } from '../../../utils/revenue-cat';
 import Stripe from 'stripe';
 
 const logger = new Logger({
@@ -135,7 +132,6 @@ async function verifyPaymentIntent(
     throw new Error('INVALID_INTENT_TYPE');
   }
 
-  await updateRevenueCatReceipt(uuid, stripeSubscriptionId);
   return {
     success: true,
     message: 'RENEWAL_PROCESSED_SUCCESSFULLY'
@@ -252,7 +248,6 @@ async function processRenewal(
     }
   }
 
-  await updateRevenueCatReceipt(userInfo.uuid, subscription.id);
   return {
     success: true,
     message: 'RENEWAL_PROCESSED_SUCCESSFULLY'

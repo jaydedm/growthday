@@ -106,10 +106,6 @@ describe('Renew Offer Handler', () => {
     expect(getUserAttributes).toHaveBeenCalledWith(expect.any(Object));
     expect(getCustomerInfo).toHaveBeenCalledWith('uuid_test123');
     expect(mockStripeClient.subscriptions.create).toHaveBeenCalled();
-    expect(updateRevenueCatReceipt).toHaveBeenCalledWith(
-      'uuid_test123',
-      'sub_test123'
-    );
 
     expect(result).toEqual({
       success: true,
@@ -163,10 +159,6 @@ describe('Renew Offer Handler', () => {
     expect(mockStripeClient.paymentIntents.retrieve).toHaveBeenCalledWith(
       'pi_test123'
     );
-    expect(updateRevenueCatReceipt).toHaveBeenCalledWith(
-      'uuid_test123',
-      'sub_test123'
-    );
 
     expect(result).toEqual({
       success: true,
@@ -201,10 +193,6 @@ describe('Renew Offer Handler', () => {
 
     expect(mockStripeClient.setupIntents.retrieve).toHaveBeenCalledWith(
       'seti_test123'
-    );
-    expect(updateRevenueCatReceipt).toHaveBeenCalledWith(
-      'uuid_test123',
-      'sub_test123'
     );
 
     expect(result).toEqual({

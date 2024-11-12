@@ -11,7 +11,6 @@ import {
   StripeSubscriptionStatus
 } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
-import { updateRevenueCatReceipt } from '../../../utils/revenue-cat';
 import Stripe from 'stripe';
 
 const logger = new Logger({
@@ -135,7 +134,7 @@ async function getUserInfo(username: string): Promise<UserInfo> {
 }
 
 /**
- * Verifies a payment intent and updates RevenueCat if successful.
+ * Verifies a payment intent
  *
  * @param stripe - The Stripe instance.
  * @param stripeIntentRequests List of stripe intent that were verified by the user
@@ -166,9 +165,6 @@ async function verifyPaymentIntent(
         } else {
           throw new Error('INVALID_INTENT_TYPE');
         }
-
-        // If the payment intent was succeeded then update the revenue cat
-        await updateRevenueCatReceipt(uuid, request.invoiceId);
 
         return { request: request, success: true };
       } catch (error) {
@@ -362,7 +358,6 @@ async function processRecurringOffer(
     }
   }
 
-  await updateRevenueCatReceipt(userInfo.uuid, subscription.id);
   return null;
 }
 
