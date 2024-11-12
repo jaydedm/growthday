@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
@@ -21,6 +22,8 @@ fun CommentListView(
     parentId: String,
     threadId: String,
     showImagePicker: Boolean,
+    commentParentType: CommentParentType = CommentParentType.ENTITY,
+    modifier: Modifier = Modifier,
     viewModel: CommentViewModel = hiltViewModel(),
     navigateToPublicProfile: (String) -> Unit,
 ) {
@@ -73,7 +76,7 @@ fun CommentListView(
                 content = content,
                 imageInputs = images,
                 commentType = CommentType.COMMENT,
-                parentType = CommentParentType.ENTITY
+                parentType = commentParentType
             )
         },
         onDeleteComment = viewModel::deleteComment,
@@ -81,7 +84,8 @@ fun CommentListView(
         onEditComment = viewModel::editComment,
         onLikeComment = viewModel::likeComment,
         onUnLikeComment = viewModel::unlikeComment,
-        showReplies = true
+        showReplies = true,
+        modifier = modifier
     )
 }
 

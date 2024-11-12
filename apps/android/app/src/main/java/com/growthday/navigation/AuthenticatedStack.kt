@@ -108,6 +108,8 @@ fun AuthenticatedStack() {
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
+    val showBottomBar = remember { mutableStateOf(true) }
+
     val routesWithoutTopBar = listOf(
         Screen.You.route,
         Screen.JournalList.route,
@@ -196,7 +198,7 @@ fun AuthenticatedStack() {
             }, // Conditionally display TopBar
             bottomBar = {
                 if (currentRoute.value !in routesWithoutBottomBar) {
-                    BottomBar(navController)
+                    BottomBar(navController, showBottomBar)
                 }
             }
         ) { paddingValues ->
@@ -259,7 +261,9 @@ fun AuthenticatedStack() {
                     route = Screen.Community.route,
                     deepLinks = Screen.Community.deepLinks
                 ) {
-                    CommunityScreen()
+                    CommunityScreen(onBottomBarVisibilityChange = { isVisible ->
+                        showBottomBar.value = isVisible
+                    })
                 }
                 composable(
                     route = Screen.LifeScores.route,
@@ -477,42 +481,45 @@ fun TopBar(navController: NavHostController) {
 @Composable
 fun BottomBar(
     navController: NavHostController,
+    showBottomBar: MutableState<Boolean>,
 ) {
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
-    val bottomNavDestinations = listOf(
-        Screen.Dashboard,
-        Screen.Learn,
-        Screen.Journal,
-        Screen.Community,
-        Screen.You
-    )
-    Surface(
-        modifier = Modifier
-            .testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
-        shadowElevation = 15.dp
-    ) {
-        NavigationBar(
-            containerColor = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.secondary,
-            tonalElevation = 0.dp
+    if (showBottomBar.value) {
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        val currentDestination = navBackStackEntry?.destination
+        val bottomNavDestinations = listOf(
+            Screen.Dashboard,
+            Screen.Learn,
+            Screen.Journal,
+            Screen.Community,
+            Screen.You
+        )
+        Surface(
+            modifier = Modifier
+                .testTag(Identifiers.Nav.AuthenticatedStack.bottomNav),
+            shadowElevation = 15.dp
         ) {
-            bottomNavDestinations.forEach { screen ->
-                NavigationBarItem(
-                    modifier = Modifier.testTag("${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${screen.route}"), // NON-NLS
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.secondary,
-                        unselectedIconColor = MaterialTheme.colorScheme.tertiary,
-                        selectedTextColor = MaterialTheme.colorScheme.secondary,
-                        unselectedTextColor = MaterialTheme.colorScheme.tertiary,
-                        indicatorColor = MaterialTheme.colorScheme.background
-                    ),
-                    alwaysShowLabel = true,
-                    selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
-                    onClick = { navController.handleNavigation(screen.route) },
-                    icon = { GetIcon(route = screen.route) },
-                    label = { Text(stringResource(screen.labelResId), fontSize = 10.sp) }
-                )
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.secondary,
+                tonalElevation = 0.dp
+            ) {
+                bottomNavDestinations.forEach { screen ->
+                    NavigationBarItem(
+                        modifier = Modifier.testTag("${Identifiers.Nav.AuthenticatedStack.bottomNavItem}${screen.route}"), // NON-NLS
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.secondary,
+                            unselectedIconColor = MaterialTheme.colorScheme.tertiary,
+                            selectedTextColor = MaterialTheme.colorScheme.secondary,
+                            unselectedTextColor = MaterialTheme.colorScheme.tertiary,
+                            indicatorColor = MaterialTheme.colorScheme.background
+                        ),
+                        alwaysShowLabel = true,
+                        selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
+                        onClick = { navController.handleNavigation(screen.route) },
+                        icon = { GetIcon(route = screen.route) },
+                        label = { Text(stringResource(screen.labelResId), fontSize = 10.sp) }
+                    )
+                }
             }
         }
     }

@@ -60,6 +60,7 @@ fun CommentContent(
     onLikeComment: (CommentItem) -> Unit,
     onUnLikeComment: (String) -> Unit,
     showReplies: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     var selectedCommentForEditState by remember { mutableStateOf<CommentItem?>(null) }
     var selectedCommentForReplyState by remember { mutableStateOf<String?>(null) }
@@ -67,7 +68,7 @@ fun CommentContent(
     var imageInputsState by remember { mutableStateOf(emptyList<ImageInput>()) }
 
     Scaffold(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxHeight(fraction = 0.95f)
             .fillMaxWidth(),
         bottomBar = {

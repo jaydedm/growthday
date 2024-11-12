@@ -47,12 +47,15 @@ import com.growthday.navigation.Screen
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.community.CommunityChatTabScreen
+import com.growthday.views.community.CommunityMeetupTabScreen
 import com.growthday.views.meetup.AttendingSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommunityScreen(
+    onBottomBarVisibilityChange: (Boolean) -> Unit,
     viewModel: CommunityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -85,33 +88,24 @@ fun CommunityScreen(
             }
         }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .padding(top = paddingValues.calculateTopPadding())
-        ) {
+        Column(modifier = Modifier.padding(top = paddingValues.calculateTopPadding())) {
             when (state) {
                 is CommunityState.Data -> {
                     val data = state as CommunityState.Data
                     when (data.tabState.selectedTab) {
-                        Tab.Meetup -> {
-                            MeetupTabScreen(
-                                exploreMeetupList = data.exploreMeetupList,
-                                goingMeetupList = data.goingMeetupList,
-                                hostingMeetupList = data.hostingMeetupList,
-                                navigateToMeetupDetail = { slugId ->
-                                    authNavController.navigate("${Screen.MeetupDetails.route}/$slugId")
-                                },
-                                onCreateRSVP = viewModel::onCreateRSVP
-                            )
-                        }
+                        Tab.Meetup -> CommunityMeetupTabScreen(
+                            exploreMeetupList = data.exploreMeetupList,
+                            goingMeetupList = data.goingMeetupList,
+                            hostingMeetupList = data.hostingMeetupList,
+                            navigateToMeetupDetail = { slugId ->
+                                authNavController.navigate("${Screen.MeetupDetails.route}/$slugId")
+                            },
+                            onCreateRSVP = viewModel::onCreateRSVP
+                        )
 
-                        Tab.Feed -> {
-                            WebView(url = "https://community.growthday.com/c/discussion?iframe=true")
-                        }
+                        Tab.Feed -> WebView("https://community.growthday.com/c/discussion?iframe=true")
 
-                        Tab.Chat -> {
-                            Text("Chat screen")
-                        }
+                        Tab.Chat -> CommunityChatTabScreen(onBottomBarVisibilityChange)
                     }
                 }
 

@@ -1,14 +1,12 @@
-package com.growthday.screens
+package com.growthday.views.community
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TabRow
@@ -26,12 +24,10 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
 import com.growthday.models.MeetupDetails
-import com.growthday.styles.TextVariant
-import com.growthday.styles.typography
 import com.growthday.views.meetup.MeetupItem
 
 @Composable
-fun MeetupTabScreen(
+fun CommunityMeetupTabScreen(
     exploreMeetupList: List<MeetupDetails>,
     goingMeetupList: List<MeetupDetails>,
     hostingMeetupList: List<MeetupDetails>,
@@ -59,7 +55,7 @@ fun MeetupTabScreen(
             modifier = Modifier.height(46.dp)
         ) {
             meetupTabs.forEachIndexed { index, title ->
-                CustomTab(
+                CommunityTab(
                     text = title,
                     isSelected = selectedMeetupTab == index,
                     onClick = { selectedMeetupTab = index }
@@ -91,33 +87,6 @@ fun MeetupTabScreen(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun CustomTab(
-    text: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-) {
-    val selectedColor = MaterialTheme.colorScheme.surfaceVariant
-    val unselectedColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f)
-    Box(
-        modifier = Modifier
-            .padding(horizontal = 4.dp)
-            .height(50.dp)
-            .background(
-                color = if (isSelected) unselectedColor else selectedColor,
-                shape = RoundedCornerShape(8.dp)
-            )
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            style = typography(textVariant = TextVariant.SubHeading2),
-            color = if (isSelected) selectedColor else unselectedColor
-        )
     }
 }
 

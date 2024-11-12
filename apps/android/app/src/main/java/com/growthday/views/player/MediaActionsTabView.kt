@@ -21,12 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.extensions.getCustomMetadata
-import com.growthday.models.CommentViewModel
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.views.EntityLikesView
@@ -144,7 +142,8 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                         else -> EntityActions.entries.filter { it != EntityActions.Chat }
                     }
                     entries.forEach { tab ->
-                        val shouldShowLikeButton = (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
+                        val shouldShowLikeButton =
+                            (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
                         if (shouldShowLikeButton) {
                             EntityLikesView(
                                 socialProofModel = socialProofViewModel,
