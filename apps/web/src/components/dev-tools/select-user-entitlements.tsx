@@ -6,13 +6,20 @@ import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
-import { UserEntitlement } from '@/types';
 import { userEntitlementsStore } from '@/stores/user-entitlements-store';
 
 export function SelectUserEntitlements() {
   const theme = useTheme();
   const [entitlementNames, setEntitlementNames] = useState<string[]>([]);
-  const entitlementKeyNames = Object.keys(UserEntitlement).filter(key => isNaN(Number(key)));
+  const entitlementKeyNames = [
+    '01_AUDIO_COURSES',
+    '01_VIDEO_COURSES',
+    '01_STARTER',
+    '01_MASTERY',
+    '01_PRO',
+    '03_CHPC',
+    '06_ULTRA'
+  ];
 
   const handleChange = (event: SelectChangeEvent<typeof entitlementNames>) => {
     const { target: { value } } = event;
@@ -20,8 +27,7 @@ export function SelectUserEntitlements() {
     setEntitlementNames(updatedEntitlementKeyNames);
     let updatedEntitlements: Record<string, any> = {};
     for (const key of updatedEntitlementKeyNames) {
-      const enumKey = UserEntitlement[key as keyof typeof UserEntitlement];
-      updatedEntitlements[enumKey] = {
+      updatedEntitlements[key] = {
         expires_date: '',
         grace_period_expires_date: '',
         product_identifier: '',

@@ -2,36 +2,31 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import { useMediaPlayer, useMediaState } from '@vidstack/react';
-import { EntitlementLevel } from '@/api/entities/types';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useUserEntitlements } from '@/hooks/use-user-entitlements';
 
 type BrickedProps = {
-  requiredEntitlements?: EntitlementLevel[];
+  requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
 }
 
 export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: BrickedProps) {
   const [bricked, setBricked] = useState<boolean>(false);
-  const [upgradeLevel, setUpgradeLevel] = useState<EntitlementLevel>();
   const player = useMediaPlayer();
   const isPlaying = useMediaState('playing');
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const { entitlements } = useUserEntitlements();
   const entitlementsRef = useRef<typeof entitlements>();
-  const { i18n } = useLingui();
-
-  const isUltraUser = Object.keys(entitlements || {}).includes(EntitlementLevel.ULTRA);
-  const isCHPCUser = Object.keys(entitlements || {}).includes(EntitlementLevel.CHPC);
+  const isUltraUser = Object.keys(entitlements || {}).includes('06_ULTRA');
+  const isCHPCUser = Object.keys(entitlements || {}).includes('03_CHPC');
 
   const entitlementsValid = useCallback(() => {
     const userEntitlements = Object.keys(entitlementsRef.current || {});
     const required = requiredEntitlements || [];
-    const missingEntitlements: EntitlementLevel[] = [];
+    const missingEntitlements: string[] = [];
     for (const requiredEntitlement of required) {
       if (!userEntitlements.includes(requiredEntitlement)) {
         missingEntitlements.push(requiredEntitlement);
@@ -39,26 +34,9 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
     }
     if (!missingEntitlements.length) {
       return true;
+    } else {
+      return false;
     }
-
-    // for now, all upgrade levels are set to mastery
-    if (missingEntitlements.includes(EntitlementLevel.ULTRA)) {
-      setUpgradeLevel(EntitlementLevel.MASTERY);
-    } else if (missingEntitlements.includes(EntitlementLevel.CHPC)) {
-      setUpgradeLevel(EntitlementLevel.MASTERY);
-    } else if (missingEntitlements.includes(EntitlementLevel.MASTERY)) {
-      setUpgradeLevel(EntitlementLevel.MASTERY);
-    } else if (missingEntitlements.includes(EntitlementLevel.PRO)) {
-      setUpgradeLevel(EntitlementLevel.MASTERY);
-    } else if (
-      missingEntitlements.includes(EntitlementLevel.STARTER) ||
-      missingEntitlements.includes(EntitlementLevel.AUDIO_COURSES) ||
-      missingEntitlements.includes(EntitlementLevel.VIDEO_COURSES)
-    ) {
-      setUpgradeLevel(EntitlementLevel.MASTERY);
-    }
-
-    return false;
   }, [requiredEntitlements]);
 
   const onInterval = useCallback(() => {
@@ -106,24 +84,6 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
       clearInterval(intervalRef.current);
     }
   }, []);
-
-  const upgradeLevelLabel = Object.keys(EntitlementLevel)
-    .find((key) => EntitlementLevel[key as keyof typeof EntitlementLevel] === upgradeLevel);
-
-  const upgradeLevelFormatted = (level: keyof typeof EntitlementLevel) => {
-    switch (level) {
-      case 'ULTRA':
-        return i18n.t({ id: 'entitlement.ultra', message: 'Ultra' });
-      case 'CHPC':
-        return i18n.t({ id: 'entitlement.chpc', message: 'CHPC' });
-      case 'MASTERY':
-        return i18n.t({ id: 'entitlement.mastery', message: 'Mastery' });
-      case 'PRO':
-        return i18n.t({ id: 'entitlement.pro', message: 'Pro' });
-      case 'STARTER':
-        return i18n.t({ id: 'entitlement.starter', message: 'Starter' });
-    }
-  };
 
   return (
     <>
@@ -173,14 +133,14 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
                 sx={{ mt: 2 }}
               >
                 <Trans id="bricked.description">
-                  Upgrade to {upgradeLevelFormatted(upgradeLevelLabel as keyof typeof EntitlementLevel)} to continue.
+                  Upgrade to Mastery to continue.
                 </Trans>
               </Typography>
 
               <Box display="flex" flexDirection="row" flexGrow={1} justifyContent="center" sx={{ mt: 2 }}>
                 <Button>
                   <Trans id="bricked.upgrade-button-text">
-                    Upgrade to {upgradeLevelFormatted(upgradeLevelLabel as keyof typeof EntitlementLevel)}
+                    Upgrade to Mastery
                   </Trans>
                 </Button>
               </Box>

@@ -1,9 +1,8 @@
 import { createStore } from 'zustand-x';
 import { RevenueCatEntitlement } from '@/api/payments/types';
-import { UserEntitlement } from '@/types';
 
 type UserEntitlementsStore = {
-  entitlements: Record<UserEntitlement, RevenueCatEntitlement> | {};
+  entitlements: Record<string, RevenueCatEntitlement> | {};
 };
 
 /**

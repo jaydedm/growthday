@@ -12,7 +12,6 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { VidstackPlayerProps } from './components/vidstack-player';
 import { getVttContent } from './utils/get-vtt-content';
 import { createBlobUrl } from '@/utils/create-blob-url';
-import { EntitlementLevel } from '@/api/entities/types';
 
 export type PlayerProps = VidstackPlayerProps & {
   entityId: string;
@@ -21,7 +20,7 @@ export type PlayerProps = VidstackPlayerProps & {
   initialProgress?: number | null;
   disableMiniPlayer?: boolean;
   viewerCount?: number;
-  requiredEntitlements?: EntitlementLevel[];
+  requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
   entityLiveState?: EntityLiveState; 
   entityType?: EntityType;

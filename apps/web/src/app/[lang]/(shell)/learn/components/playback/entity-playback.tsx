@@ -19,7 +19,6 @@ import round from 'lodash-es/round';
 import { useCallback, useMemo } from 'react';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
 import { useUpdateRecentlyPlayed } from '../../api/recently-played/update';
-import { EntitlementLevel } from '@/api/entities/types';
 import './entity-playback.scss';
 
 type EntityPlaybackChildProps = Pick<
@@ -220,7 +219,7 @@ export function EntityPlayback({
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
       poster={thumbnailImage}
-      requiredEntitlements={(entity.requiredEntitlements || []) as EntitlementLevel[]}
+      requiredEntitlements={(entity.requiredEntitlements || [])}
       enforceEntitlementsAt={entity.enforceEntitlementsAt as number | undefined}
     />
   );

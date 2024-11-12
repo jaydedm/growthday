@@ -49,7 +49,6 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import Box from '@mui/material/Box';
 import { Bricked } from './controls/bricked';
 import './vidstack-player.scss';
-import { EntitlementLevel } from '@/api/entities/types';
 import { EndedOverlay } from './controls/ended-overlay';
 import { EntityLiveState, EntityType } from '@/__generated__/API';
 import { usePathname } from 'next/navigation';
@@ -460,7 +459,7 @@ export function VidstackPlayer({
           />
           {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
           <Bricked
-            requiredEntitlements={requiredEntitlements as EntitlementLevel[]}
+            requiredEntitlements={requiredEntitlements}
             enforceEntitlementsAt={enforceEntitlementsAt}
           />
           {shouldShowEndedOverlay && (

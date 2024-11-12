@@ -121,13 +121,3 @@ export type SearchEntityItem = NonNullable<
 >;
 
 export type SearchEntitiesResponseType = Schema['searchEntities']['returnType'];
-
-export enum EntitlementLevel {
-  AUDIO_COURSES = "01_AUDIO_COURSES",
-  VIDEO_COURSES = "01_VIDEO_COURSES",
-  STARTER = "01_STARTER",
-  MASTERY = "01_MASTERY",
-  PRO = "01_PRO",
-  CHPC = "03_CHPC",
-  ULTRA = "06_ULTRA",
-}
