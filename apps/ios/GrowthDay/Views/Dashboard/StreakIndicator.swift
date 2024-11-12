@@ -2,7 +2,7 @@ import SwiftUI
 
 struct StreakIndicator: View {
     var dots: Int = 0
-    var status: StreakIndicatorStatus? = .inComplete
+    @Binding var status: StreakIndicatorStatus?
     
     var body: some View {
         VStack {

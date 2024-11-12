@@ -38,6 +38,42 @@ extension GraphQLRequest {
         )
     }
     
+    static func listOwnerLeaderboard(for month: String) async -> GraphQLRequest<Items<SyncLeaderboard>> {
+        let owner = await AuthSessionModel.getCurrentUser()?.userId
+        let document = """
+            query listOwnerLeaderboard($month: String!, $owner: String) {
+              listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount(month: $month, filter: {owner: {eq: $owner}}) {
+                items {
+                  owner
+                  userProfileId
+                  updatedAt
+                  totalStreaksCount
+                  totalLeadsCount
+                  totalReferralsCount
+                  totalCoinsCount
+                  ranking
+                  month
+                  highestStreakCountAndTotalCoinsCount
+                  highestStreakCount
+                  profile {
+                    owner
+                    displayName
+                    publicProfileId
+                  }
+                }
+              }
+            }
+        """
+        
+        return GraphQLRequest<Items<SyncLeaderboard>>(
+            document: document,
+            variables: ["month": month, "owner": owner as Any],
+            responseType: Items<SyncLeaderboard>.self,
+            decodePath: "listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount",
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
     static func listLeaderboardCoins(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardCoins($month: String!, $nextToken: String = null) {

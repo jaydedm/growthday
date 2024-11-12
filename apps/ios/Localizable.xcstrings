@@ -773,6 +773,9 @@
     "+0%" : {
 
     },
+    "+1 GrowthCoin" : {
+
+    },
     "⚠️ The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -11276,6 +11279,9 @@
         }
       }
     },
+    "View Leaderboard" : {
+
+    },
     "View less" : {
 
     },
@@ -11560,6 +11566,9 @@
       }
     },
     "You are attending" : {
+
+    },
+    "You are on a %lld day streak!" : {
 
     },
     "You made great progress today!" : {

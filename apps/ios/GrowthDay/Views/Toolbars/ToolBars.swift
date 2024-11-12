@@ -8,7 +8,7 @@ struct Toolbars {
     }
     
     @ToolbarContentBuilder
-    static func secondary(_ title: String? = nil, dismiss: DismissAction) -> some ToolbarContent {
+    static func secondary(_ title: String? = nil, dismiss: @escaping () -> Void) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             HStack {
                 Image(systemName: "chevron.left")

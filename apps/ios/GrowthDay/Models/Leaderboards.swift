@@ -9,6 +9,7 @@ import OSLog
 class Leaderboards {
     let logger = Logger(subsystem: "App Code", category: "Growth Loop")
     var streaksLeaderboard: [SyncLeaderboard] = []
+    var highestStreaksCount: Int = 0
     var streaksNextToken: String? = nil
     var coinsLeaderboard: [SyncLeaderboard] = []
     var coinsNextToken: String? = nil
@@ -23,6 +24,16 @@ class Leaderboards {
         await getStreaksLeaderboard()
         await getCoinsLeaderboard()
         await getReferralLeaderboard()
+    }
+    
+    func getOwnerLeaderboard() async {
+        if let response = await GrowthDayAPI.query(request: .listOwnerLeaderboard(for: selectedMonth.formatted(as: "YYYY-MM"))),
+           let count = response.items.first?.highestStreakCount
+        {
+            withAnimation {
+                highestStreaksCount = count
+            }
+        }
     }
     
     func getStreaksLeaderboard() async {

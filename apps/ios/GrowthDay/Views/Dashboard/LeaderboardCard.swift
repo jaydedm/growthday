@@ -1,9 +1,18 @@
 import SwiftUI
 
 struct LeaderboardCard: View {
+    @State private var leaderboards = Leaderboards()
     @Environment(Streaks.self) private var streaks
     
     var body: some View {
+        var streakCount: Int {
+            if streaks.activeCount > leaderboards.highestStreaksCount {
+                streaks.activeCount
+            } else {
+                leaderboards.highestStreaksCount
+            }
+        }
+        
         NavigationLink(destination: { LeaderboardScreen() }) {
             VStack {
                 HStack {
@@ -22,7 +31,7 @@ struct LeaderboardCard: View {
                 
                 HStack {
                     HStack {
-                        Text("\(streaks.activeCount)")
+                        Text("\(streakCount)")
                             .typography(.heading3)
                             .fontWeight(.bold)
                             .foregroundStyle(.textPrimary)
@@ -52,6 +61,11 @@ struct LeaderboardCard: View {
                     }
                     
                     Spacer()
+                }
+            }
+            .onFirstAppear {
+                Task {
+                    await leaderboards.getOwnerLeaderboard()
                 }
             }
         }

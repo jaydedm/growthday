@@ -25,7 +25,16 @@ class Streaks {
     @MainActor
     func updateActiveCount() {
         if let activeStreak = streaks.first {
-            activeCount = activeStreak.count
+            let calendar = Calendar.current
+            let today = calendar.startOfDay(for: Date())
+            let lastActive = calendar.startOfDay(for: activeStreak.lastActiveDate.foundationDate)
+            
+            let isRecentlyActive = calendar.isDate(lastActive, inSameDayAs: today) ||
+                calendar.isDate(lastActive, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: today)!)
+            
+            if isRecentlyActive && activeStreak.count > activeCount {
+                activeCount = activeStreak.count
+            }
         }
     }
 

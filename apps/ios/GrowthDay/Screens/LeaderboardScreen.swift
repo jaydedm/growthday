@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LeaderboardScreen: View {
     @Environment(\.dismiss) var dismiss
+    @Environment(GrowthLoop.self) var growthLoop
     @State var leaderboards = Leaderboards()
     @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
     
@@ -37,7 +38,10 @@ struct LeaderboardScreen: View {
             }
         }
         .toolbar {
-            Toolbars.secondary("Monthly Leaderboard", dismiss: dismiss)
+            Toolbars.secondary("Monthly Leaderboard", dismiss: {
+                growthLoop.isShowingCompletionAlert = false
+                dismiss()
+            })
         }
     }
 }

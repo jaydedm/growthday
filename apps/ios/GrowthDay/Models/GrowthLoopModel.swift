@@ -13,28 +13,30 @@ class GrowthLoop {
     var mediaObserver: Any?
     var modelContext: ModelContext?
     var player: MediaPlayerModel?
+    var isShowingCompletionAlert: Bool = false
     let logger = Logger(subsystem: "App Code", category: "Growth Loop")
     
     @MainActor
     func complete(_ step: GrowthLoopStep) {
         guard completionStatus[step] != .complete else { return }
+        completionStatus[step] = .complete
         let stepItem = dashboardCards.first(where: { $0.order == step.order })
         
         Task {
             if var dashboardProgress = await DashboardProgress.get(),
-               var progressItems = dashboardProgress.children,
-               let index = progressItems.firstIndex(where: { $0.parentId == stepItem?.id }) {
+               let index = dashboardProgress.children?.firstIndex(where: { $0.parentId == stepItem?.id }) {
                 
-                progressItems[index].completeTime = Temporal.DateTime.now()
+                dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
 
-                // If all items are complete, update the dashboard progress to complete the streak for the day
-                if progressItems.allSatisfy({ $0.completeTime != nil }) {
+                let isGrowthLoopComplete = dashboardProgress.children?.allSatisfy({ $0.completeTime != nil }) ?? false
+
+                if isGrowthLoopComplete {
                     dashboardProgress.completeTime = Temporal.DateTime.now()
+                    isShowingCompletionAlert = true
                 }
 
                 if let response = await DashboardProgress.update(dashboardProgress) {
                     updateProgressCache(response.children)
-                    completionStatus[step] = .complete
                 }
             }
         }

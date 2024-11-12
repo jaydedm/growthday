@@ -357,6 +357,9 @@
 		529A4C352CE1A2C800FDF926 /* SyncLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C342CE1A2C300FDF926 /* SyncLeaderboard.swift */; };
 		529A4C372CE290B600FDF926 /* LeaderboardMonthPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C362CE290B600FDF926 /* LeaderboardMonthPicker.swift */; };
 		529A4C392CE290C700FDF926 /* LeaderboardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C382CE290C700FDF926 /* LeaderboardListView.swift */; };
+		529A4C3B2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C3A2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift */; };
+		529A4C3E2CE29F1C00FDF926 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 529A4C3D2CE29F1C00FDF926 /* Lottie */; };
+		529A4C412CE29FAB00FDF926 /* fireStreakLoop.json in Resources */ = {isa = PBXBuildFile; fileRef = 529A4C402CE29FAB00FDF926 /* fireStreakLoop.json */; };
 		52A2E3D92C56877600DD8537 /* LifeScoresHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3D82C56877600DD8537 /* LifeScoresHistoryViewModel.swift */; };
 		52A2E3DB2C56F16C00DD8537 /* LifeScoreChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3DA2C56F16C00DD8537 /* LifeScoreChart.swift */; };
 		52A2E3DD2C58388D00DD8537 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3DC2C58388D00DD8537 /* DateExtension.swift */; };
@@ -1331,6 +1334,8 @@
 		529A4C342CE1A2C300FDF926 /* SyncLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncLeaderboard.swift; sourceTree = "<group>"; };
 		529A4C362CE290B600FDF926 /* LeaderboardMonthPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardMonthPicker.swift; sourceTree = "<group>"; };
 		529A4C382CE290C700FDF926 /* LeaderboardListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardListView.swift; sourceTree = "<group>"; };
+		529A4C3A2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthLoopCompletionScreen.swift; sourceTree = "<group>"; };
+		529A4C402CE29FAB00FDF926 /* fireStreakLoop.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fireStreakLoop.json; sourceTree = "<group>"; };
 		52A2E3D82C56877600DD8537 /* LifeScoresHistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresHistoryViewModel.swift; sourceTree = "<group>"; };
 		52A2E3DA2C56F16C00DD8537 /* LifeScoreChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoreChart.swift; sourceTree = "<group>"; };
 		52A2E3DC2C58388D00DD8537 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
@@ -1945,6 +1950,7 @@
 				7CF0F93E2C4E4E6C0054AFB1 /* WordPressEditor in Frameworks */,
 				52B1D2982B46F7590021E93F /* AWSLocationGeoPlugin in Frameworks */,
 				7C0C34042C524F4D00AAD8B4 /* AWSS3StoragePlugin in Frameworks */,
+				529A4C3E2CE29F1C00FDF926 /* Lottie in Frameworks */,
 				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
 				7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */,
@@ -2553,6 +2559,7 @@
 		5229A68B2B3B35DE005FE8B4 /* GrowthDay */ = {
 			isa = PBXGroup;
 			children = (
+				529A4C3F2CE29F9000FDF926 /* Animations */,
 				52E080302CB5B21C0056B4B8 /* Enums */,
 				7C218B712C256FF600869501 /* Utils */,
 				524A58A62BAB336100009493 /* Info.plist */,
@@ -2786,6 +2793,14 @@
 			path = Leaderboard;
 			sourceTree = "<group>";
 		};
+		529A4C3F2CE29F9000FDF926 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				529A4C402CE29FAB00FDF926 /* fireStreakLoop.json */,
+			);
+			path = Animations;
+			sourceTree = "<group>";
+		};
 		52A585832BE41FC500E33CE9 /* API */ = {
 			isa = PBXGroup;
 			children = (
@@ -2917,6 +2932,7 @@
 				527071A02CDC0A4700787177 /* DashboardJournalScreen.swift */,
 				7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */,
 				7C3AEB642CAD646500B1AF5C /* MeetupScreen.swift */,
+				529A4C3A2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift */,
 				7C3AEB622CAD643A00B1AF5C /* CommunityScreen.swift */,
 				52796FA72CA60D5500209F8E /* PaywallScreen.swift */,
 				4C76D0B52CA1FDC100BF7122 /* DeveloperOptionsScreen.swift */,
@@ -3437,6 +3453,7 @@
 				52F37BC02CB994B000BA0064 /* BrazeUI */,
 				52BBA5F12CCFD3E80097FE02 /* BrazeKit */,
 				52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */,
+				529A4C3D2CE29F1C00FDF926 /* Lottie */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -3547,6 +3564,7 @@
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
 				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
+				529A4C3C2CE29F1C00FDF926 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -3567,6 +3585,7 @@
 			files = (
 				5203D7272B98E50C009101A6 /* Inter-ExtraLight.ttf in Resources */,
 				5203D7282B98E50C009101A6 /* Inter-Thin.ttf in Resources */,
+				529A4C412CE29FAB00FDF926 /* fireStreakLoop.json in Resources */,
 				5203D72B2B98E50C009101A6 /* Inter-SemiBold.ttf in Resources */,
 				5203D72A2B98E50C009101A6 /* Inter-ExtraBold.ttf in Resources */,
 				5229A6912B3B35DF005FE8B4 /* Assets.xcassets in Resources */,
@@ -3681,6 +3700,7 @@
 				7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				529A4C3B2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift in Sources */,
 				7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				7C9E667F2C63B4420064541C /* DateExtensions.swift in Sources */,
@@ -5123,6 +5143,14 @@
 				minimumVersion = 1.8.0;
 			};
 		};
+		529A4C3C2CE29F1C00FDF926 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.0;
+			};
+		};
 		52B1D28E2B46F7590021E93F /* XCRemoteSwiftPackageReference "amplify-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/aws-amplify/amplify-swift";
@@ -5231,6 +5259,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 527405942BB371EB00E1AEE9 /* XCRemoteSwiftPackageReference "rudder-sdk-ios" */;
 			productName = Rudder;
+		};
+		529A4C3D2CE29F1C00FDF926 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 529A4C3C2CE29F1C00FDF926 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
 		};
 		52B1D28F2B46F7590021E93F /* AWSAPIPlugin */ = {
 			isa = XCSwiftPackageProductDependency;
