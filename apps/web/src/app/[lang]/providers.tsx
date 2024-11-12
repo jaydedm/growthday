@@ -25,6 +25,7 @@ import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experime
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
+import StatsigProvider from '@/providers/statsig-provider';
 
 const FeedbackProvider = dynamic(
   () => import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider),
@@ -88,30 +89,32 @@ export function Providers({
 
   return (
     <AuthProvider session={session}>
-      <InitColorSchemeScript defaultMode={colorMode} />
-      <InitializeDataDog />
-      <InitializeRudderstack />
-      <InitializeBranchIO />
-      <InitializeDayjs lang={lang} />
-      <DayjsUpdater />
-      <I18nProvider {...i18nSetupData}>
-        <AppRouterCacheProvider>
-          <QueryClientProvider client={queryClient}>
-            <ReactQueryStreamedHydration>
-              <InitializeBraze />
-              <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
-                <CssBaseline />
-                <WebVitals />
-                {children}
-                <PlayerProvider />
-                <AppSnackbarProvider />
-                <FeedbackProvider />
-              </CssVarsProvider>
-              <ReactQueryDevtools initialIsOpen={false} />
-            </ReactQueryStreamedHydration>
-          </QueryClientProvider>
-        </AppRouterCacheProvider>
-      </I18nProvider>
+      <StatsigProvider>
+        <InitColorSchemeScript defaultMode={colorMode} />
+        <InitializeDataDog />
+        <InitializeRudderstack />
+        <InitializeBranchIO />
+        <InitializeDayjs lang={lang} />
+        <DayjsUpdater />
+        <I18nProvider {...i18nSetupData}>
+          <AppRouterCacheProvider>
+            <QueryClientProvider client={queryClient}>
+              <ReactQueryStreamedHydration>
+                <InitializeBraze />
+                <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
+                  <CssBaseline />
+                  <WebVitals />
+                  {children}
+                  <PlayerProvider />
+                  <AppSnackbarProvider />
+                  <FeedbackProvider />
+                </CssVarsProvider>
+                <ReactQueryDevtools initialIsOpen={false} />
+              </ReactQueryStreamedHydration>
+            </QueryClientProvider>
+          </AppRouterCacheProvider>
+        </I18nProvider>
+      </StatsigProvider>
     </AuthProvider>
   );
 }

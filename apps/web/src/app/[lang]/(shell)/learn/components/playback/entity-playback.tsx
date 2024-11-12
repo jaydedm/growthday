@@ -15,6 +15,7 @@ import { filterEntityRelationship } from '@/utils/filter-entity-relationship';
 import { findEntityAssets, findEntityImages } from '@/utils/find-entity';
 import { useLingui } from '@lingui/react';
 import { clsx } from 'clsx';
+import compact from 'lodash-es/compact';
 import round from 'lodash-es/round';
 import { useCallback, useMemo } from 'react';
 import { useGetRecentlyPlayed } from '../../api/recently-played/get';
@@ -219,7 +220,7 @@ export function EntityPlayback({
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
       poster={thumbnailImage}
-      requiredEntitlements={(entity.requiredEntitlements || [])}
+      requiredEntitlements={compact(entity.requiredEntitlements)}
       enforceEntitlementsAt={entity.enforceEntitlementsAt as number | undefined}
     />
   );

@@ -110,6 +110,9 @@ DATADOG_AGENT_URL=
 # Branch key for setting up deep linking, event tracking, user attribution and analytics.
 NEXT_PUBLIC_BRANCH_KEY=
 
+# Statsig client key for feature gate and dynamic configs
+NEXT_PUBLIC_STATSIG_CLIENT_KEY=
+
 # Firstrpomoter public key and domain for referral tracking
 NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY=
 NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN=
