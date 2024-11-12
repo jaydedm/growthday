@@ -3,7 +3,8 @@ import SwiftUI
 
 struct CommunityScreen: View {
   @State var selectedTab: TabBarItem = TabBarItem(text: "Feed")
-  
+  @FocusState private var focusedField: MediaActionsTextInputs?
+
   let tabBarItems = [
     TabBarItem(text: "Feed"),
     TabBarItem(text: "Chat"),
@@ -12,12 +13,14 @@ struct CommunityScreen: View {
   
   var body: some View {
     VStack {
-      TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
-        .tint(Color.blue)
+        if focusedField != .comments{
+            TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
+                .tint(Color.blue)
+        }
       TabView(selection: $selectedTab) {
         WebView(urlString: "https://community.growthday.com/c/discussion?iframe=true")
           .tag(tabBarItems[0])
-          WebView(urlString: "https://community.growthday.com/c/discussion?iframe=true")
+        CommunityChat(focusedField: $focusedField)
           .tag(tabBarItems[1])
         MeetupList()
           .tag(tabBarItems[2])

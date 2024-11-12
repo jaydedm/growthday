@@ -626,6 +626,7 @@
 		7CCEB2D92CE2696100204CD7 /* CompleteProfileReturnType+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEB2C82CE2696100204CD7 /* CompleteProfileReturnType+Schema.swift */; };
 		7CCEB2DA2CE2696100204CD7 /* UserProfileBadges+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEB2D02CE2696100204CD7 /* UserProfileBadges+Schema.swift */; };
 		7CCEB2DB2CE2696100204CD7 /* CompleteProfileReturnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEB2C72CE2696100204CD7 /* CompleteProfileReturnType.swift */; };
+		7CCEB2DD2CE37C9E00204CD7 /* CommunityChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */; };
 		7CD326AE2CC25FC5002053FC /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AD2CC25FC5002053FC /* ChatMessage.swift */; };
 		7CD326B02CC25FD5002053FC /* ChatMessageRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */; };
 		7CD326B62CC26055002053FC /* ChatMessageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */; };
@@ -1568,6 +1569,7 @@
 		7CCEB2CE2CE2696100204CD7 /* SearchNotesPinnedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchNotesPinnedState.swift; path = amplify/generated/models/SearchNotesPinnedState.swift; sourceTree = "<group>"; };
 		7CCEB2CF2CE2696100204CD7 /* UserProfileBadges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = UserProfileBadges.swift; path = amplify/generated/models/UserProfileBadges.swift; sourceTree = "<group>"; };
 		7CCEB2D02CE2696100204CD7 /* UserProfileBadges+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UserProfileBadges+Schema.swift"; path = "amplify/generated/models/UserProfileBadges+Schema.swift"; sourceTree = "<group>"; };
+		7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityChat.swift; sourceTree = "<group>"; };
 		7CD326AD2CC25FC5002053FC /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		7CD326AF2CC25FD5002053FC /* ChatMessageRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageRequests.swift; sourceTree = "<group>"; };
 		7CD326B52CC26055002053FC /* ChatMessageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageViewModel.swift; sourceTree = "<group>"; };
@@ -2872,6 +2874,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */,
 				7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */,
 				527071A22CDD1E6900787177 /* EveningReflectionReviewScreen.swift */,
 				7C7653C82CCF8D8600106DA3 /* EventScreen.swift */,
@@ -4045,6 +4048,7 @@
 				C08B2C672CD6D6A0006FF1D7 /* CdnAssetDeleteResponse+Schema.swift in Sources */,
 				C08B2C682CD6D6A0006FF1D7 /* Comment+Schema.swift in Sources */,
 				C08B2C692CD6D6A0006FF1D7 /* RenewOfferResponsePaymentIntent.swift in Sources */,
+				7CCEB2DD2CE37C9E00204CD7 /* CommunityChat.swift in Sources */,
 				C08B2C6A2CD6D6A0006FF1D7 /* EventRSVP+Schema.swift in Sources */,
 				C08B2C6B2CD6D6A0006FF1D7 /* ChatRoom+Schema.swift in Sources */,
 				C08B2C6C2CD6D6A0006FF1D7 /* EntityImage+Schema.swift in Sources */,
