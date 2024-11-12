@@ -49,6 +49,9 @@ export interface OnUpdateMessageSubscriptionResponse {
 export interface OnDeleteMessageSubscriptionResponse {
   onDeleteMessage: EventChatMessage;
 }
+export interface OnUpdateChatRoomSubscriptionResponse {
+  onUpdateChatRoom: {id: string, bannedUsers: string[]};
+}
 
 export type VirtuosoProps = VirtuosoMessageListProps<EventChatMessage, any>;
 

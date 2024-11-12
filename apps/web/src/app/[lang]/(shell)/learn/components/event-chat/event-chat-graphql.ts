@@ -38,22 +38,26 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
 `;
 
 export const listMessageByRoomIdAndPinnedState = /* GraphQL */ `
-query listMessageByRoomIdAndPinnedState(
-  $roomId: ID!
-  $sortDirection: ModelSortDirection
-) {
-  listMessageByRoomIdAndPinnedState(roomId: $roomId, sortDirection: $sortDirection, pinnedState: {eq: "PINNED"}){
-    items {
-      owner
-      id
-      pinnedState
-      content
-      author {
-        displayName
+  query listMessageByRoomIdAndPinnedState(
+    $roomId: ID!
+    $sortDirection: ModelSortDirection
+  ) {
+    listMessageByRoomIdAndPinnedState(
+      roomId: $roomId
+      sortDirection: $sortDirection
+      pinnedState: { eq: "PINNED" }
+    ) {
+      items {
+        owner
+        id
+        pinnedState
+        content
+        author {
+          displayName
+        }
       }
     }
   }
-}
 `;
 
 export const updateMessage = /* GraphQl */ `
@@ -158,6 +162,24 @@ export const onUpdateMessageSubscription = /* GraphQL */ `
           cdnId
         }
       }
+    }
+  }
+`;
+
+export const banUser = /* GraphQL */ `
+  mutation BanUser($roomId: ID!, $bannedUserIds: [ID!]!) {
+    updateChatRoom(input: { bannedUsers: $bannedUserIds, id: $roomId }) {
+      id
+      bannedUsers
+    }
+  }
+`;
+
+export const onUpdateChatRoom = /* GraphQL */ `
+  subscription MySubscription($roomId: ID!) {
+    onUpdateChatRoom(filter: { id: { eq: $roomId } }) {
+      id
+      bannedUsers
     }
   }
 `;

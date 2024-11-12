@@ -123,7 +123,7 @@ export function PinnedChatMessages() {
             </Box>
           </Box>
         </Box>
-        <Collapse in={expanded} timeout="auto" unmountOnExit>
+        <Collapse in={initialPinnedChatMessages?.items.length ? expanded : false} timeout="auto" unmountOnExit>
           <CardContent
             sx={{
               backgroundColor: (theme: any) =>

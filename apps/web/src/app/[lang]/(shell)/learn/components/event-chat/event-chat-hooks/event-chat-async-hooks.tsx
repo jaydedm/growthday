@@ -10,6 +10,7 @@ import { GraphQLResult } from 'aws-amplify/api';
 import { produce } from 'immer';
 import { RefObject } from 'react';
 import {
+  banUser,
   deleteMessage,
   listMessageByRoomIdAndMediaPositionQuery,
   listMessageByRoomIdAndPinnedState,
@@ -24,7 +25,7 @@ export const useChatRoomDetails = (slugId: string) => {
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
   return useQuery({
-    queryKey: ['chatRoomDetails'],
+    queryKey: ['chatRoomDetails', slugId],
     queryFn: async () => {
       const { data, errors } =
         await graphqlClient.models.ChatRoom.listChatRoomsByEntity({
@@ -36,7 +37,7 @@ export const useChatRoomDetails = (slugId: string) => {
         snackbarStore.set.create(
           'error',
           i18n.t({
-            id: 'List-ChatRooms-Error',
+            id: 'chat.hooks.List-ChatRooms-Error',
             message: 'There was an error getting your chat room information.'
           })
         );
@@ -74,7 +75,7 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
         snackbarStore.set.create(
           'error',
           i18n.t({
-            id: 'Get-Initial-ChatRoom-Messages-Error',
+            id: 'chat.hooksGet-Initial-ChatRoom-Messages-Error',
             message:
               'There was an error loading the initial messages in the chat room.'
           })
@@ -126,7 +127,7 @@ export const useGetInitialChatRoomPinnedMessages = (
         snackbarStore.set.create(
           'error',
           i18n.t({
-            id: 'Get-Initial-ChatRoom-Pinned-Messages-Error',
+            id: 'chat.hooks.Get-Initial-ChatRoom-Pinned-Messages-Error',
             message:
               'There was an error loading the initial pinned messages in the chat room.'
           })
@@ -200,7 +201,7 @@ export function useAddChatMessageMutation(
       snackbarStore.set.create(
         'error',
         i18n.t({
-          id: 'Create-Message-Error',
+          id: 'chat.hooks.reate-Message-Error',
           message: 'There was an error attempting to post your message.'
         })
       );
@@ -315,7 +316,7 @@ export function useEditMessageMutation(
       snackbarStore.set.create(
         'error',
         i18n.t({
-          id: 'Update-Message-Error',
+          id: 'chat.hooks.Update-Message-Error',
           message: 'There was an error attempting to edit your message.'
         })
       );
@@ -382,11 +383,49 @@ export function useDeleteMessageMutation(
       snackbarStore.set.create(
         'error',
         i18n.t({
-          id: 'Delete-Message-Error',
+          id: 'chat.hooks.Delete-Message-Error',
           message: 'There was an error attempting to delete your message.'
         })
       );
       queryClient.invalidateQueries({ queryKey: ['chatRoomMessages', roomId] });
+    }
+  });
+}
+
+export function useBanUserMutation(roomId: string) {
+  const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
+  const { i18n } = useLingui();
+  return useMutation({
+    mutationFn: async (bannedUserIds: string[]) => {
+      const response = await graphqlClient.graphql({
+        query: banUser,
+        variables: {
+          roomId,
+          bannedUserIds
+        }
+      });
+      return response;
+    },
+    onMutate: async (bannedUserIds: string[]) => {
+      queryClient.setQueryData(['chatRoomDetails'], (oldData: any) => {
+        if (!oldData) return;
+        return {
+          ...oldData,
+          bannedUsers: bannedUserIds
+        };
+      });
+    },
+    onError: (error, variables) => {
+      console.error('error:', error);
+      snackbarStore.set.create(
+        'error',
+        i18n.t({
+          id: 'chat.hooks.Ban-User-Error',
+          message: 'There was an error attempting to ban the user.'
+        })
+      );
+      queryClient.invalidateQueries({ queryKey: ['chatRoomDetails']})
     }
   });
 }

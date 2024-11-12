@@ -158,7 +158,7 @@ function ChatFeed() {
           }}
           style={{
             height: 'calc(100vh - 50px)',
-            marginTop: '4rem',
+            marginTop: '3rem',
             overflow: isEditing ? 'hidden' : 'auto'
           }}
           ref={messageListRef}
