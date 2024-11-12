@@ -8,6 +8,27 @@ struct Toolbars {
     }
     
     @ToolbarContentBuilder
+    static func secondary(_ title: String? = nil, dismiss: DismissAction) -> some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            HStack {
+                Image(systemName: "chevron.left")
+                    .resizable()
+                    .tint(.textPrimary)
+                    .frame(width: 8, height: 16)
+                    .navigationBarBackButtonHidden()
+                    .padding(.trailing, 8)
+                    .onTapGesture { dismiss() }
+                
+                if let title {
+                    Text(title)
+                        .typography(.heading3)
+                        .foregroundStyle(.textPrimary)
+                }
+            }
+        }
+    }
+    
+    @ToolbarContentBuilder
     static func backButton(dismiss: DismissAction) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             // Temporarily disabling the custom back button code due to extra bottom padding being added on iOS 18. The default back button will be displayed instead.

@@ -24,17 +24,9 @@ class Streaks {
     
     @MainActor
     func updateActiveCount() {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: Date())
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: today)!
-        
-        let activeStreak = streaks.first { streak in
-            let lastActiveDate = streak.lastActiveDate.foundationDate
-            let lastActiveDay = calendar.startOfDay(for: lastActiveDate)
-            return lastActiveDay == today || lastActiveDay == yesterday
+        if let activeStreak = streaks.first {
+            activeCount = activeStreak.count
         }
-        
-        activeCount = activeStreak?.count ?? 0
     }
 
     @MainActor
@@ -82,11 +74,16 @@ class Streaks {
         let calendar = Calendar.current
         let today = Date()
         
-        let nextSaturday = calendar.nextDate(
-            after: today,
-            matching: DateComponents(weekday: 7),
-            matchingPolicy: .nextTime
-        )!
+        let nextSaturday: Date
+        if calendar.component(.weekday, from: today) == 7 {
+            nextSaturday = calendar.startOfDay(for: today)
+        } else {
+            nextSaturday = calendar.nextDate(
+                after: today,
+                matching: DateComponents(weekday: 7),
+                matchingPolicy: .nextTime
+            )!
+        }
         
         let previousSunday = calendar.date(byAdding: .day, value: -6, to: nextSaturday)!
         

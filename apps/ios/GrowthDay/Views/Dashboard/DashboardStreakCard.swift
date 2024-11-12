@@ -35,7 +35,7 @@ struct DashboardStreakCard: View {
                                     .foregroundStyle(textColor(for: status))
                                     .typography(.caption)
                             }
-                            .frame(width: 36, height: 36)
+                            .frame(width: 32, height: 32)
                             .background {
                                 Circle()
                                     .strokeBorder(strokeColor(for: day, status: status), lineWidth: 1)
@@ -43,8 +43,9 @@ struct DashboardStreakCard: View {
                             }
                         }
                     }
-                    
                 }
+                
+                Spacer()
             }
         }
         .frame(height: 60)

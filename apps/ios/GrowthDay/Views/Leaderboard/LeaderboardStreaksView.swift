@@ -1,0 +1,113 @@
+import SwiftUI
+
+struct LeaderboardStreaksView: View {
+    @Environment(Streaks.self) private var streaks
+    @Environment(Leaderboards.self) private var leaderboards
+    
+    var body: some View {
+        @Bindable var leaderboardsBinding = leaderboards
+        
+        ScrollView() {
+            Spacer(minLength: 24)
+            
+            streakCard
+                .padding(.horizontal, 24)
+            
+            Spacer(minLength: 24)
+            
+            incentiveCard
+                .padding(.horizontal, 24)
+            
+            Spacer(minLength: 24)
+            
+            LeaderboardListView(
+                leaderboard: $leaderboardsBinding.streaksLeaderboard,
+                isMonthSelectable: true,
+                onScrollEnd: {
+                    Task {
+                        if leaderboards.streaksNextToken != nil {
+                            await leaderboards.loadMoreStreaksLeaderboards()
+                        }
+                    }
+                }
+            )
+        }
+        .refreshable {
+            Task {
+                await leaderboards.getStreaksLeaderboard()
+            }
+        }
+        .background(.backgroundSecondary)
+    }
+    
+    @ViewBuilder
+    private var streakCard: some View {
+        VStack {
+            HStack {
+                Text("Highest Streak this Month")
+                    .typography(.heading5)
+                    .fontWeight(.bold)
+                    .foregroundStyle(.textPrimary)
+                
+                Spacer()
+                
+                HStack {
+                    Text("\(streaks.activeCount)")
+                        .typography(.heading3)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.textPrimary)
+                    
+                    Image(systemName: "flame.fill")
+                        .resizable()
+                        .frame(width: 16, height: 20)
+                        .foregroundColor(.orange)
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 12)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 20)
+        .background {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(.elevation1)
+        }
+        .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+    }
+    
+    @ViewBuilder
+    private var incentiveCard: some View {
+        VStack {
+            HStack {
+                /// This is where the image for the month's incentive will go
+//                Image(systemName: "flame.fill")
+//                    .resizable()
+//                    .frame(width: 16, height: 20)
+//                    .foregroundColor(.orange)
+                
+//                Spacer()
+                
+                VStack(alignment: .leading) {
+                    Text("This Month's Incentive")
+                        .typography(.body)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.textPrimary)
+                    
+                    Text("Earn streaks by completing all the tasks on your dashboard. Leaderboard resets every month. Coin earnings factor into streak ties.")
+                        .typography(.bodySmall)
+                        .foregroundStyle(.textSecondary)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 20)
+        .background {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(.elevation1)
+        }
+        .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+    }
+}
+
+

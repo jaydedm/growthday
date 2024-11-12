@@ -4,7 +4,7 @@ struct LeaderboardCard: View {
     @Environment(Streaks.self) private var streaks
     
     var body: some View {
-        NavigationLink(destination: Text("Leaderboard")) {
+        NavigationLink(destination: { LeaderboardScreen() }) {
             VStack {
                 HStack {
                     Text("Streaks and Leaderboard")

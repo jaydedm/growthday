@@ -3,40 +3,18 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func listDashboardStreaks() -> GraphQLRequest<List<DashboardStreak>> {
+    static func listDashboardStreaks() async -> GraphQLRequest<List<DashboardStreak>> {
+        let owner = await AuthSessionModel.getCurrentUser()?.userId
         let document = """
-            query ListdashboardStreaks {
-              listDashboardStreaks {
+            query ListDashboardstreaks($owner: String!) {
+              listDashboardStreakByOwnerAndLastActiveDate(owner: $owner, sortDirection: DESC) {
+                nextToken
                 items {
                   count
                   id
-                  createdAt
-                  updatedAt
-                  startDate
-                  owner
                   lastActiveDate
-                  leaderboards {
-                    items {
-                      createdAt
-                      dashboardStreakId
-                      id
-                      month
-                      owner
-                      leaderboard {
-                        highestStreakCount
-                        highestStreakCountAndTotalCoinsCount
-                        month
-                        owner
-                        ranking
-                        totalCoinsCount
-                        totalLeadsCount
-                        totalReferralsCount
-                        totalStreaksCount
-                        updatedAt
-                        userProfileId
-                      }
-                    }
-                  }
+                  owner
+                  startDate
                 }
               }
             }
@@ -44,6 +22,33 @@ extension GraphQLRequest {
         
         return GraphQLRequest<List<DashboardStreak>>(
             document: document,
+            variables: ["owner": owner!],
+            responseType: List<DashboardStreak>.self,
+            decodePath: "listDashboardStreakByOwnerAndLastActiveDate",
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
+    static func listDashboardStreaks(lastActiveDate: String) async -> GraphQLRequest<List<DashboardStreak>> {
+        let owner = await AuthSessionModel.getCurrentUser()?.userId
+        let document = """
+            query ListDashboardstreaks($lastActiveDate: String!, $owner: String!) {
+              listDashboardStreakByOwnerAndLastActiveDate(lastActiveDate: {ge: $lastActiveDate}, owner: $owner. sortDirection: DESC) {
+                nextToken
+                items {
+                  count
+                  id
+                  lastActiveDate
+                  owner
+                  startDate
+                }
+              }
+            }
+        """
+        
+        return GraphQLRequest<List<DashboardStreak>>(
+            document: document,
+            variables: ["lastActiveDate": lastActiveDate, "owner": owner!],
             responseType: List<DashboardStreak>.self,
             decodePath: "listDashboardStreaks",
             authMode: AWSAuthorizationType.amazonCognitoUserPools

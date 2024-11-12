@@ -15,7 +15,7 @@ struct TabBar: View {
                 /// Tab items
                 VStack {
                     HStack(alignment: .center, spacing: 0) {
-                        ForEach(Array(tabBarItems), id: \.text) {tabBarItem in
+                        ForEach(Array(tabBarItems), id: \.text) { tabBarItem in
                             let isSelected = selectedTab.text == tabBarItem.text
                             let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
 

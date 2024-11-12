@@ -1,0 +1,43 @@
+import SwiftUI
+
+struct LeaderboardScreen: View {
+    @Environment(\.dismiss) var dismiss
+    @State var leaderboards = Leaderboards()
+    @State var selectedTab: TabBarItem = TabBarItem(text: "Daily Habits")
+    
+    let tabBarItems = [
+        TabBarItem(text: "Streaks"),
+        TabBarItem(text: "Coins"),
+        TabBarItem(text: "Ambassadors")
+    ]
+    
+    var body: some View {
+        VStack {
+            TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
+                .tint(Color.blue)
+            
+            TabView(selection: $selectedTab) {
+                LeaderboardStreaksView()
+                    .typography(.heading5)
+                    .tag(tabBarItems[0])
+                LeaderboardCoinsView()
+                    .typography(.heading5)
+                    .tag(tabBarItems[1])
+                LeaderboardReferralsView()
+                    .typography(.heading5)
+                    .tag(tabBarItems[2])
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .environment(leaderboards)
+        }
+        .background(.backgroundSecondary)
+        .onFirstAppear {
+            Task {
+                await leaderboards.onAppear()
+            }
+        }
+        .toolbar {
+            Toolbars.secondary("Monthly Leaderboard", dismiss: dismiss)
+        }
+    }
+}

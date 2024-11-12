@@ -6,6 +6,12 @@ extension Date {
     func startOfDayUTC() -> Date {
         return Calendar.current.startOfDay(for: self)
     }
+    
+    func formatted(as format: String) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat =  format
+        return formatter.string(from: self)
+    }
 
     var formattedAsHMM: String {
         let formatter = DateFormatter()

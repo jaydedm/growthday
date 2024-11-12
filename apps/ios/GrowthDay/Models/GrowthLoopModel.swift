@@ -22,13 +22,13 @@ class GrowthLoop {
         
         Task {
             if var dashboardProgress = await DashboardProgress.get(),
-               let dashboardProgressItems = dashboardProgress.children,
-               let index = dashboardProgressItems.firstIndex(where: { $0.parentId == stepItem?.id }) {
+               var progressItems = dashboardProgress.children,
+               let index = progressItems.firstIndex(where: { $0.parentId == stepItem?.id }) {
                 
-                dashboardProgress.children?[index].completeTime = Temporal.DateTime.now()
+                progressItems[index].completeTime = Temporal.DateTime.now()
 
                 // If all items are complete, update the dashboard progress to complete the streak for the day
-                if dashboardProgressItems.allSatisfy({ $0.completeTime != nil }) {
+                if progressItems.allSatisfy({ $0.completeTime != nil }) {
                     dashboardProgress.completeTime = Temporal.DateTime.now()
                 }
 

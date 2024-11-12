@@ -31,7 +31,15 @@ struct DashboardScreen: View {
                     HeroCarousel()
                     Spacer(minLength: 24)
                     
-                    DashboardStreakCard()
+                    VStack {
+                        HStack {
+                            Text("Your Daily Growth Streak")
+                                .typography(.heading4)
+                            Spacer()
+                        }
+                        .padding(.horizontal, 16)
+                        DashboardStreakCard()
+                    }
                     Spacer(minLength: 24)
                     
                     LazyVGrid(columns: columns) {

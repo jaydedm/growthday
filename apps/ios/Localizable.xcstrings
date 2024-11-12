@@ -191,6 +191,9 @@
         }
       }
     },
+    "#" : {
+
+    },
     "%@" : {
       "localizations" : {
         "de" : {
@@ -4399,6 +4402,9 @@
         }
       }
     },
+    "Earn streaks by completing all the tasks on your dashboard. Leaderboard resets every month. Coin earnings factor into streak ties." : {
+
+    },
     "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6150,6 +6156,9 @@
         }
       }
     },
+    "Highest Streak this Month" : {
+
+    },
     "Highest Streak This Month" : {
 
     },
@@ -6679,9 +6688,6 @@
           }
         }
       }
-    },
-    "Leaderboard" : {
-
     },
     "Leads :" : {
       "localizations" : {
@@ -7361,6 +7367,9 @@
           }
         }
       }
+    },
+    "Name" : {
+
     },
     "New Email" : {
       "localizations" : {
@@ -10692,6 +10701,12 @@
         }
       }
     },
+    "This Month" : {
+
+    },
+    "This Month's Incentive" : {
+
+    },
     "Time Period" : {
       "localizations" : {
         "de" : {
@@ -11736,6 +11751,9 @@
           }
         }
       }
+    },
+    "Your Daily Growth Streak" : {
+
     },
     "Your number can be used to deliver important notifications, help you sign in, and more" : {
       "localizations" : {
