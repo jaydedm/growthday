@@ -26,7 +26,7 @@ import {
   StickyFooter
 } from './virtuoso-message-list-components';
 
-const licenseKey = '';
+const licenseKey = process.env.NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY as string;
 
 function ChatFeed() {
   const messageListRef =
