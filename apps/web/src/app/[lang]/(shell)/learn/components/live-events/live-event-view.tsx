@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { AssetType } from '@/__generated__/API';
+import { AssetType, EntityLiveState } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { RenderHTML } from '@/libs/editor/html';
 import { findEntityAssets } from '@/utils/find-entity';
@@ -59,6 +59,7 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
             entity={entityData || entity}
             parentEntity={parentEntity}
             viewerCount={entityData.socialProof?.viewerCount || undefined }
+            showPoster={[EntityLiveState.UPCOMING, EntityLiveState.ENDED].includes(entityData.liveState as EntityLiveState)}
           />
         )}
         <CardContent>

@@ -36,6 +36,7 @@ type EntityPlaybackChildProps = Pick<
   | 'viewerCount'
   | 'requiredEntitlements'
   | 'enforceEntitlementsAt'
+  | 'showPoster'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -130,6 +131,7 @@ export type EntityPlaybackProps = Pick<
   | 'viewerCount'
   | 'requiredEntitlements'
   | 'enforceEntitlementsAt'
+  | 'showPoster'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;

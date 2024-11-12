@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { RenderHTML } from '@/libs/editor/html';
 import { useTheme } from '@mui/material';
 import { useCallback, useEffect, useRef } from 'react';
@@ -65,6 +66,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   entityId?: string;
   requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
+  showPoster?: boolean;
   entityLiveState?: EntityLiveState;
   entityType?: EntityType;
 };
@@ -111,6 +113,7 @@ export function VidstackPlayer({
   entityId,
   requiredEntitlements,
   enforceEntitlementsAt,
+  showPoster,
   entityLiveState,
   entityType,
   ...props
@@ -312,7 +315,7 @@ export function VidstackPlayer({
   useEffect(handleUnmount, []);
 
   const shouldShowEndedOverlay = entityId
-    && entityLiveState === EntityLiveState.ENDED
+    && entityLiveState === EntityLiveState.ON_DEMAND
     && entityType === EntityType.EVENT
     && currentPathname?.includes('/events/');
 
@@ -364,91 +367,108 @@ export function VidstackPlayer({
         }
       }}
     >
-      <MediaPlayer
-        src=""
-        // @ts-ignore
-        onProviderChange={onProviderChange}
-        playsInline
-        {...props}
-        ref={playerRef}
-        onPlay={handlePlay}
-        onPause={handlePause}
-        onWaiting={handleWaiting}
-        onPlaying={handlePlaying}
-        onStalled={handleStalled}
-        onSeeking={handleSeeking}
-        onSeeked={handleSeeked}
-        onEnded={handleEnded}
-        onAbort={handleAbort}
-        onError={handleError}
-      >
-        <MediaProvider />
-        {tracks?.map((track) => <Track key={track.lang} {...track} />)}
-        <DefaultVideoLayout
-          {...layoutProps}
-          smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
-          slots={{
-            topControlsGroupEnd: (
-              <>
-                <OpenLink href={pathname} />
-                <DragHandle />
-                <CloseButton />
-              </>
-            ),
-            smallLayout: {
-              settingsMenu: <SettingsMenu placement="bottom end" />,
-              afterLiveButton: (
-                <UserCount viewerCount={viewerCount} />
-              )
-            },
-            largeLayout: {
+      {showPoster ? (
+        <>
+          <Image
+            src={props.poster || ''}
+            alt="Poster"
+            width={200}
+            height={100}
+            style={{
+              width: '100%',
+              height: '100%',
+            }}
+            priority
+          />
+        </>
+      ) : (
+        <MediaPlayer
+          src=""
+          // @ts-ignore
+          onProviderChange={onProviderChange}
+          playsInline
+          {...props}
+          ref={playerRef}
+          onPlay={handlePlay}
+          onPause={handlePause}
+          onWaiting={handleWaiting}
+          onPlaying={handlePlaying}
+          onStalled={handleStalled}
+          onSeeking={handleSeeking}
+          onSeeked={handleSeeked}
+          onEnded={handleEnded}
+          onAbort={handleAbort}
+          onError={handleError}
+        >
+          <MediaProvider />
+          {tracks?.map((track) => <Track key={track.lang} {...track} />)}
+          <DefaultVideoLayout
+            {...layoutProps}
+            smallLayoutWhen={smallLayoutWhen || smallVideoLayoutQuery}
+            slots={{
+              topControlsGroupEnd: (
+                <>
+                  <OpenLink href={pathname} />
+                  <DragHandle />
+                  <CloseButton />
+                </>
+              ),
+              smallLayout: {
+                settingsMenu: <SettingsMenu placement="bottom end" />,
+                afterLiveButton: (
+                  <UserCount viewerCount={viewerCount} />
+                )
+              },
+              largeLayout: {
+                settingsMenu: <SettingsMenu />,
+                centerControlsGroupCenter: <BigPlayButton />,
+                afterPlayButton: (
+                  <>
+                    <BackwardSeekButton />
+                    <ForwardSeekButton />
+                  </>
+                ),
+                topControlsGroupEnd: (
+                  <UserCount viewerCount={viewerCount} />
+                )
+              }
+            }}
+          />
+          <DefaultAudioLayout
+            {...layoutProps}
+            smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
+            slots={{
+              afterSettingsMenu: (
+                <div className="mini-buttons">
+                  <OpenLink href={pathname} />
+                  <DragHandle />
+                  <CloseButton />
+                </div>
+              ),
               settingsMenu: <SettingsMenu />,
-              centerControlsGroupCenter: <BigPlayButton />,
               afterPlayButton: (
                 <>
                   <BackwardSeekButton />
                   <ForwardSeekButton />
+                  <TimeControl />
                 </>
               ),
-              topControlsGroupEnd: (
-                <UserCount viewerCount={viewerCount} />
-              )
-            }
-          }}
-        />
-        <DefaultAudioLayout
-          {...layoutProps}
-          smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
-          slots={{
-            afterSettingsMenu: (
-              <div className="mini-buttons">
-                <OpenLink href={pathname} />
-                <DragHandle />
-                <CloseButton />
-              </div>
-            ),
-            settingsMenu: <SettingsMenu />,
-            afterPlayButton: (
-              <>
-                <BackwardSeekButton />
-                <ForwardSeekButton />
-                <TimeControl />
-              </>
-            ),
-            beforeCaptionButton: <SpeedMenu />,
-            seekBackwardButton: null,
-            seekForwardButton: null
-          }}
-        />
-        {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
-        <Bricked
-          requiredEntitlements={requiredEntitlements as EntitlementLevel[]}
-          enforceEntitlementsAt={enforceEntitlementsAt}
-        />
-        {shouldShowEndedOverlay && (
-          <EndedOverlay entityId={entityId} />
-        )}
-      </MediaPlayer>
-    </Box>
+              beforeCaptionButton: <SpeedMenu />,
+              seekBackwardButton: null,
+              seekForwardButton: null
+            }}
+          />
+          {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
+          <Bricked
+            requiredEntitlements={requiredEntitlements as EntitlementLevel[]}
+            enforceEntitlementsAt={enforceEntitlementsAt}
+          />
+          {shouldShowEndedOverlay && (
+            <EndedOverlay entityId={entityId} />
+          )}
+        </MediaPlayer>
+      )
+      }
+    </Box >
   );
 }
