@@ -37,7 +37,7 @@ jobs:
       NEXT_PUBLIC_STATSIG_CLIENT_KEY: ${{ secrets.NEXT_PUBLIC_STATSIG_CLIENT_KEY }}
       DATADOG_AGENT_URL: ${{ vars.DATADOG_AGENT_URL }}
       AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
-      VIRTUOSO_LICENSE_KEY: ${{secrets.VIRTUOSO_LICENSE_KEY}}
+      NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY: ${{secrets.VIRTUOSO_LICENSE_KEY}}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
