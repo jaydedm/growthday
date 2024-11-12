@@ -45,15 +45,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
 import com.growthday.extensions.TimeOfDay
 import com.growthday.extensions.timeOfDay
 import com.growthday.models.DashboardScreenModel
-import com.growthday.models.state.DailyFireState
+import com.growthday.models.state.DashboardCardItemState
+import com.growthday.models.state.DashboardCardState
 import com.growthday.models.state.DashboardState
-import com.growthday.models.state.FeaturedVideoState
 import com.growthday.models.state.ProfileState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
@@ -76,16 +75,16 @@ import java.time.LocalTime
 
 @Composable
 fun DashboardScreen(
-    viewModel: DashboardScreenModel = hiltViewModel(),
+    viewModel: DashboardScreenModel,
     startDailyFire: Boolean = false,
     startFeaturedVideo: Boolean = false
 ) {
     val navController = LocalAuthNavController.current
     val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
     val state by viewModel.state.collectAsState()
+    val growthLoopState = (state as? DashboardState.Data)?.growthLoopState
+    val cardState = (state as? DashboardState.Data)?.dashboardCardState
     val recentlyPlayed = (state as? DashboardState.Data)?.recentlyPlayed
-    val dailyFireState = (state as? DashboardState.Data)?.dailyFireState
-    val featuredVideoState = (state as? DashboardState.Data)?.featuredVideoState
     val currentShelf = remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
     val scrollState = rememberScrollState()
 
@@ -97,14 +96,13 @@ fun DashboardScreen(
         if (scrollState.maxValue == 0) 1f else
             ((scrollState.maxValue.toFloat() - scrollState.value.toFloat()) / scrollState.maxValue.toFloat())
 
-
     Box {
         BackgroundImage(backgroundImageAlpha)
         Column {
             StatusBarBackground(topBarAlpha)
             Scaffold(
                 containerColor = Color.Transparent,
-                topBar = { TopBar(topBarAlpha) },
+                topBar = { TopBar(viewModel, topBarAlpha) },
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(bottom = mediaPlayerContainerHeight)
@@ -118,35 +116,34 @@ fun DashboardScreen(
                         .verticalScroll(scrollState)
                 ) {
                     Spacer(modifier = Modifier.padding(top = 2.dp))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 16.dp),
-                        horizontalArrangement = Arrangement.Start,
-                    ) {
-                        DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
-                        recentlyPlayed?.let {
-                            if (it.isNotEmpty()) {
-                                Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-                                DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
-                            }
-                        }
-                    }
+
+                    ShelfTabButtons(
+                        currentShelf = currentShelf,
+                        recentlyPlayed = recentlyPlayed
+                    )
 
                     currentShelf.value.View(recentlyPlayed)
 
+                    // Daily Fire Card
                     Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        val dailyFireState = (cardState as? DashboardCardState.Data)?.dailyFireState
                         when (dailyFireState) {
-                            is DailyFireState.Data -> {
-                                StreakIndicator(dots = 18)
-                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                DailyFirePlayer(
-                                    dailyFire = dailyFireState.dailyFire,
-                                    autoplay = startDailyFire
-                                )
+                            is DashboardCardItemState.Data -> {
+                                dailyFireState.entity?.let {
+                                    StreakIndicator(
+                                        dots = 19,
+                                        cardId = dailyFireState.id,
+                                        growthLoopState = growthLoopState
+                                    )
+                                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                                    DailyFirePlayer(
+                                        dailyFire = it,
+                                        autoplay = startDailyFire
+                                    )
+                                }
                             }
 
-                            is DailyFireState.Loading -> {
+                            is DashboardCardItemState.Loading -> {
                                 SkeletonView(
                                     color = Color.Gray.copy(alpha = 0.4f),
                                     modifier = Modifier
@@ -160,40 +157,29 @@ fun DashboardScreen(
                         }
                     }
 
+                    // Mindset Card
                     Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        StreakIndicator(dots = 10)
-                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                        DashboardCard(
-                            imageResId = R.drawable.journal,
-                            titleResId = R.string.todays_mindset,
-                            subtitleResId = R.string.fill_out_todays_prompt,
-                            onClick = { navController.navigate(Screen.JournalCreate.route) },
-                        )
-                    }
+                        val mindsetCardState =
+                            (cardState as? DashboardCardState.Data)?.mindsetCardState
 
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        StreakIndicator(dots = 11)
-                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                        DashboardCard(
-                            imageResId = R.drawable.checklist,
-                            titleResId = R.string.checklist,
-                            subtitleResId = R.string.create_your_checklist_for_today,
-                            onClick = {},
-                        )
-                    }
+                        when (mindsetCardState) {
 
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        when (featuredVideoState) {
-                            is FeaturedVideoState.Data -> {
-                                StreakIndicator(dots = 10)
+                            is DashboardCardItemState.Data -> {
+                                StreakIndicator(
+                                    dots = 10,
+                                    cardId = mindsetCardState.id,
+                                    growthLoopState = growthLoopState
+                                )
                                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                FeaturedVideoCard(
-                                    featuredVideo = featuredVideoState.featuredVideo,
-                                    autoplay = startFeaturedVideo
+                                DashboardCard(
+                                    imageResId = R.drawable.journal,
+                                    titleResId = R.string.todays_mindset,
+                                    subtitleResId = R.string.fill_out_todays_prompt,
+                                    onClick = { navController.navigate(Screen.JournalCreate.route) },
                                 )
                             }
 
-                            is FeaturedVideoState.Loading -> {
+                            is DashboardCardItemState.Loading -> {
                                 SkeletonView(
                                     color = Color.Gray.copy(alpha = 0.4f),
                                     modifier = Modifier
@@ -207,23 +193,133 @@ fun DashboardScreen(
                         }
                     }
 
+                    // Checklist Card
                     Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        StreakIndicator(dots = 10)
-                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                        DashboardCard(
-                            imageResId = R.drawable.evening_journal,
-                            titleResId = R.string.evening_reflection,
-                            subtitleResId = R.string.score_your_day_capture_gratitude,
-                            onClick = {},
-                        )
+                        val checklistCardState =
+                            (cardState as? DashboardCardState.Data)?.checklistCardState
+                        when (checklistCardState) {
+                            is DashboardCardItemState.Data -> {
+                                StreakIndicator(
+                                    dots = 10,
+                                    cardId = checklistCardState.id,
+                                    growthLoopState = growthLoopState
+                                )
+                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                                DashboardCard(
+                                    imageResId = R.drawable.checklist,
+                                    titleResId = R.string.create_your_checklist_for_today,
+                                    subtitleResId = R.string.score_your_day_capture_gratitude,
+                                    onClick = {}, // TODO
+                                )
+                            }
+
+                            is DashboardCardItemState.Loading -> {
+                                SkeletonView(
+                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(115.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            }
+
+                            else -> {}
+                        }
+                    }
+
+                    // Featured Video Card
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        val featuredVideoState =
+                            (cardState as? DashboardCardState.Data)?.featuredVideo
+                        when (featuredVideoState) {
+                            is DashboardCardItemState.Data -> {
+                                featuredVideoState.entity?.let {
+                                    StreakIndicator(
+                                        dots = 10,
+                                        cardId = featuredVideoState.id,
+                                        growthLoopState = growthLoopState
+                                    )
+                                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                                    FeaturedVideoCard(
+                                        featuredVideo = it,
+                                        autoplay = startFeaturedVideo
+                                    )
+                                }
+                            }
+
+                            is DashboardCardItemState.Loading -> {
+                                SkeletonView(
+                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(115.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            }
+
+                            else -> {}
+                        }
+                    }
+
+                    // Evening Review Card
+                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        val eveningReviewState =
+                            (cardState as? DashboardCardState.Data)?.eveningReviewCardState
+                        when (eveningReviewState) {
+                            is DashboardCardItemState.Data -> {
+                                StreakIndicator(
+                                    dots = 10,
+                                    cardId = eveningReviewState.id,
+                                    growthLoopState = growthLoopState
+                                )
+                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                                DashboardCard(
+                                    imageResId = R.drawable.evening_journal,
+                                    titleResId = R.string.evening_reflection,
+                                    subtitleResId = R.string.score_your_day_capture_gratitude,
+                                    onClick = {}, // TODO
+                                )
+                            }
+
+                            is DashboardCardItemState.Loading -> {
+                                SkeletonView(
+                                    color = Color.Gray.copy(alpha = 0.4f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(115.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                            }
+
+                            else -> {}
+                        }
                     }
                 }
             }
         }
-
     }
 }
 
+@Composable
+private fun ShelfTabButtons(
+    currentShelf: MutableState<DashboardShelf>,
+    recentlyPlayed: List<RecentlyPlayed>?
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp),
+        horizontalArrangement = Arrangement.Start,
+    ) {
+        DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
+        recentlyPlayed?.let {
+            if (it.isNotEmpty()) {
+                Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+                DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
+            }
+        }
+    }
+}
 
 @Composable
 private fun BackgroundImage(alpha: Float) {
@@ -278,7 +374,7 @@ private fun StatusBarBackground(alpha: Float) {
 }
 
 @Composable
-private fun TopBar(alpha: Float) {
+private fun TopBar(viewModel: DashboardScreenModel, alpha: Float) {
     val navController = LocalAuthNavController.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -302,7 +398,7 @@ private fun TopBar(alpha: Float) {
                 modifier = Modifier.size(28.dp)
             )
             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-            Greeting()
+            Greeting(viewModel)
         }
 
         Row {
@@ -321,7 +417,7 @@ private fun TopBar(alpha: Float) {
 }
 
 @Composable
-private fun Greeting(viewModel: DashboardScreenModel = hiltViewModel()) {
+private fun Greeting(viewModel: DashboardScreenModel) {
     val state by viewModel.state.collectAsState()
     val timeOfDay = LocalTime.now().timeOfDay()
     val profileState = (state as? DashboardState.Data)?.profileState

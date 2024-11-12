@@ -18,6 +18,7 @@ import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -26,6 +27,7 @@ import javax.inject.Inject
 @HiltViewModel
 class AuthSessionModel @Inject constructor(
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
 ) : ViewModel() {
     companion object {
         suspend fun getUser(): AuthUser {
@@ -243,7 +245,8 @@ class AuthSessionModel @Inject constructor(
     }
 
     suspend fun signOut() {
-        recentlyPlayedRepository.reset()
+        recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
+        stopGrowthLoopSubscriptionsUseCase.invoke()
         Amplify.Auth.signOut()
         authStatus.value = AuthStatus.SIGNED_OUT
         userId.value = null

@@ -10,6 +10,7 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
@@ -62,11 +63,22 @@ val Temporal.DateTime.formattedAsDateAndTime: String
         return formatter.format(this.toFoundationDate())
     }
 
-
 fun Temporal.DateTime.toFoundationDate(): Date {
     val formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
     val offsetDateTime = OffsetDateTime.parse(this.format(), formatter)
     return Date.from(offsetDateTime.toInstant())
+}
+
+fun Date.toISOString(): String {
+    return this.toInstant()
+        .atOffset(ZoneOffset.UTC)
+        .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+}
+
+fun Date.formattedAsYYYYMMDD(): String {
+    return toInstant()
+        .atZone(ZoneId.systemDefault())
+        .format(DateTimeFormatter.ofPattern("yyyy-MM-dd"))
 }
 
 fun Calendar.isToday(date: Date?): Boolean {

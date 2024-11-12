@@ -9,5 +9,6 @@ import javax.inject.Inject
 class GetDailyFireUseCase @Inject constructor(
     private val dashboardRepository: DashboardRepository
 ) {
-    suspend fun invoke(): Flow<Response<Entity>> = dashboardRepository.getDailyFire()
+    suspend fun invoke(entityId: String): Flow<Response<Entity>> =
+        dashboardRepository.getDailyFire(entityId)
 }

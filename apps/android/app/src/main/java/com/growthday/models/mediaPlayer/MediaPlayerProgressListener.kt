@@ -11,11 +11,14 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.GetDashboardCardItemByEntityIdUseCase
+import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
 import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
 import com.growthday.services.api.mutations.updateRecentlyPlayed
+import com.growthday.services.api.response.Response
 import com.growthday.utils.isoTemporalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +26,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
@@ -31,14 +36,18 @@ import javax.inject.Inject
  * while the media is playing.
  * */
 abstract class MediaPlayerProgressListener(
-    private val recentlyPlayedRepository: RecentlyPlayedRepository
+    private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val getDashboardCardByEntityId: GetDashboardCardItemByEntityIdUseCase,
+    private val upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase
 ) : Player.Listener {
+    private val growthLoopStepCompletionThreshold = 75.0
     private val TAG = "MediaPlayerProgressListener"
     abstract val player: Player
     private val viewerHeartbeat = ViewerHeartbeat()
     private val _isPlaying get() = player.isPlaying
     private var _updateHeartbeatJob: Job? = null
-    private var _updateProgressJob: Job? = null
+    private var _updateRecentlyPlayedProgressJob: Job? = null
+    private var _updateGrowthLoopProgressJob: Job? = null
     private val _recentlyPlayedForCurrentMedia
         get() = recentlyPlayedRepository.items.value?.firstOrNull {
             it.entityId == currentMediaItem?.mediaId || it.entityId == currentMediaItem?.getCustomMetadata()?.parentId
@@ -50,7 +59,7 @@ abstract class MediaPlayerProgressListener(
     /***
      * Called when the playback state changes.
      * Does nothing when state changes to [Player.STATE_READY]
-     * In all other cases, cancels the [_updateProgressJob]
+     * In all other cases, cancels the [_updateRecentlyPlayedProgressJob]
      */
     override fun onPlaybackStateChanged(playbackState: Int) {
         super.onPlaybackStateChanged(playbackState)
@@ -62,8 +71,8 @@ abstract class MediaPlayerProgressListener(
 
     /**
      * @see [Player.Listener.onIsPlayingChanged]
-     * If [isPlaying], starts a new [_updateProgressJob] if it doesn't exist
-     * Otherwise, cancels the current [_updateProgressJob]
+     * If [isPlaying], starts a new [_updateRecentlyPlayedProgressJob] if it doesn't exist
+     * Otherwise, cancels the current [_updateRecentlyPlayedProgressJob]
      */
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
@@ -88,8 +97,11 @@ abstract class MediaPlayerProgressListener(
         _updateHeartbeatJob?.cancel()
         _updateHeartbeatJob = null
 
-        _updateProgressJob?.cancel()
-        _updateProgressJob = null
+        _updateRecentlyPlayedProgressJob?.cancel()
+        _updateRecentlyPlayedProgressJob = null
+
+        _updateGrowthLoopProgressJob?.cancel()
+        _updateGrowthLoopProgressJob = null
     }
 
     private fun updateProgress(isTextLesson: Boolean, isLiveEvent: Boolean) {
@@ -100,9 +112,15 @@ abstract class MediaPlayerProgressListener(
                 }
             }
         } else {
-            _updateProgressJob.let {
+            _updateRecentlyPlayedProgressJob.let {
                 if (it == null) {
-                    _updateProgressJob = startProgressUpdateJob(isTextLesson)
+                    _updateRecentlyPlayedProgressJob =
+                        startRecentlyPlayedProgressUpdateJob(isTextLesson)
+                }
+            }
+            _updateGrowthLoopProgressJob.let {
+                if (it == null) {
+                    _updateGrowthLoopProgressJob = startGrowthLoopProgressUpdateJob()
                 }
             }
         }
@@ -120,6 +138,7 @@ abstract class MediaPlayerProgressListener(
             }
         }
     }
+
     private fun startHeartbeat(mediaId: String?) {
         mediaId?.let {
             CoroutineScope(Dispatchers.IO).launch {
@@ -160,9 +179,9 @@ abstract class MediaPlayerProgressListener(
     }
 
     /**
-     * Starts a new [_updateProgressJob]
+     * Starts a new [_updateRecentlyPlayedProgressJob]
      * */
-    private fun startProgressUpdateJob(isTextLesson: Boolean): Job {
+    private fun startRecentlyPlayedProgressUpdateJob(isTextLesson: Boolean): Job {
         return CoroutineScope(Dispatchers.Main).launch {
             while (_isPlaying || isTextLesson) {
                 _recentlyPlayedForCurrentMedia?.entityType?.let {
@@ -172,6 +191,33 @@ abstract class MediaPlayerProgressListener(
                         EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
                         else -> {}
                     }
+                }
+                delay(15000)
+            }
+        }
+    }
+
+    private fun startGrowthLoopProgressUpdateJob(): Job {
+        return CoroutineScope(Dispatchers.Main).launch {
+            while (_isPlaying) {
+                try {
+                    currentMediaItem?.mediaId?.let { entityId ->
+                        val currentPlaybackPercentage = getCurrentPlaybackPercentage()
+                        if (currentPlaybackPercentage >= growthLoopStepCompletionThreshold) {
+                            withContext(Dispatchers.IO) {
+                                getDashboardCardByEntityId.invoke(entityId).collect {
+                                    if (it is Response.Success) {
+                                        upsertGrowthLoopProgress.invoke(
+                                            it.data.id,
+                                            Date()
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error while updating growth loop progress: ${e.message}")
                 }
                 delay(15000)
             }
@@ -349,10 +395,22 @@ abstract class MediaPlayerProgressListener(
 @OptIn(UnstableApi::class)
 class CastPlayerProgressListener @Inject constructor(
     recentlyPlayedRepository: RecentlyPlayedRepository,
+    getDashboardCardByEntityId: GetDashboardCardItemByEntityIdUseCase,
+    upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase,
     override val player: CastPlayer
-) : MediaPlayerProgressListener(recentlyPlayedRepository)
+) : MediaPlayerProgressListener(
+    recentlyPlayedRepository,
+    getDashboardCardByEntityId,
+    upsertGrowthLoopProgress
+)
 
 class ExoPlayerProgressListener @Inject constructor(
     recentlyPlayedRepository: RecentlyPlayedRepository,
+    getDashboardCardByEntityId: GetDashboardCardItemByEntityIdUseCase,
+    upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase,
     override val player: ExoPlayer
-) : MediaPlayerProgressListener(recentlyPlayedRepository)
+) : MediaPlayerProgressListener(
+    recentlyPlayedRepository,
+    getDashboardCardByEntityId,
+    upsertGrowthLoopProgress
+)

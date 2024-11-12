@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -59,6 +60,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SnackbarManager
@@ -206,7 +208,8 @@ fun AuthenticatedStack() {
             NavHost(
                 modifier = Modifier.padding(paddingValues),
                 navController = navController,
-                startDestination = Screen.Dashboard.route
+                startDestination = Screen.Dashboard.route,
+                route = "auth_stack"
             ) {
                 composable(Screen.You.route) { YouStack() }
                 composable(
@@ -214,6 +217,10 @@ fun AuthenticatedStack() {
                     deepLinks = Screen.Dashboard.deepLinks,
                     arguments = Screen.Dashboard.navArgs
                 ) { backStackEntry ->
+                    val parentEntry = remember {
+                        navController.getBackStackEntry("auth_stack")
+                    }
+                    val viewModel: DashboardScreenModel = hiltViewModel(parentEntry)
                     var startDailyFire = false
                     var startFeaturedVideo = false
                     backStackEntry.arguments?.let {
@@ -226,6 +233,7 @@ fun AuthenticatedStack() {
                         }
                     }
                     DashboardScreen(
+                        viewModel = viewModel,
                         startDailyFire = startDailyFire,
                         startFeaturedVideo = startFeaturedVideo
                     )

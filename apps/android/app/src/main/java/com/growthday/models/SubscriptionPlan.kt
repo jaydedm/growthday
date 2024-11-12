@@ -6,11 +6,15 @@ import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.EntitlementInfo
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class SubscriptionPlan: UpdatedCustomerInfoListener {
+class SubscriptionPlan : UpdatedCustomerInfoListener {
+    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
     private var _name = MutableStateFlow("No Subscription")
     val name = _name
 
@@ -25,31 +29,34 @@ class SubscriptionPlan: UpdatedCustomerInfoListener {
 
     init {
         Purchases.sharedInstance.updatedCustomerInfoListener = this
-        GlobalScope.launch { get() }
+        get()
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {
         customerInfo.value = newCustomerInfo
-        GlobalScope.launch { get() }
+        get()
     }
 
-    suspend fun get() {
-        refreshSubscription()
-        refreshStatus()
-        refreshPlanDetails()
-        syncSubscriptionAttributes()
+    fun get() {
+        coroutineScope.launch {
+            refreshSubscription()
+            refreshStatus()
+            refreshPlanDetails()
+            syncSubscriptionAttributes()
+        }
     }
 
     fun isExternallyManaged(): Boolean {
         return customerInfo.value?.managementURL == null
     }
 
-    private suspend fun refreshSubscription() {
+    private fun refreshSubscription() {
         val baseSubscriptionsLength = Entitlement.baseSubscription.size - 1
 
         for (index in 0..baseSubscriptionsLength) {
             val subscriptionId = Entitlement.baseSubscription[baseSubscriptionsLength - index].value
-            val activeEntitlement = customerInfo.value?.entitlements?.active?.entries?.firstOrNull { it.key == subscriptionId }
+            val activeEntitlement =
+                customerInfo.value?.entitlements?.active?.entries?.firstOrNull { it.key == subscriptionId }
             if (activeEntitlement != null) {
                 currentSubscription.value = activeEntitlement
                 break
@@ -57,7 +64,7 @@ class SubscriptionPlan: UpdatedCustomerInfoListener {
         }
     }
 
-    private suspend fun refreshStatus() {
+    private fun refreshStatus() {
         if (isActive()) {
             status.value = SubscriptionStatus.ACTIVE
         }
@@ -106,12 +113,15 @@ class SubscriptionPlan: UpdatedCustomerInfoListener {
             SubscriptionStatus.ACTIVE -> {
                 RevenueCatService.setAttributes(mapOf("active_sub_plan" to name.value))
             }
+
             SubscriptionStatus.CANCELLED -> {
                 RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
+
             SubscriptionStatus.EXPIRED -> {
                 RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
+
             SubscriptionStatus.NONE -> return
         }
     }

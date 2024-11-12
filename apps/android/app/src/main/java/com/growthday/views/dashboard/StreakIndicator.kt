@@ -13,19 +13,27 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import com.growthday.models.state.GrowthLoopState
+import com.growthday.models.state.getIndicatorStatusBy
 import com.growthday.styles.dailyFireDarkOrange
 
 @Composable
 fun StreakIndicator(
     dots: Int = 0,
-    status: StreakIndicatorStatus = StreakIndicatorStatus.INCOMPLETE
+    growthLoopState: GrowthLoopState?,
+    cardId: String
 ) {
+    val status = remember(growthLoopState) {
+        growthLoopState?.getIndicatorStatusBy(cardId) ?: StreakIndicatorStatus.INCOMPLETE
+    }
+
     Column(
         modifier = Modifier.padding(top = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally

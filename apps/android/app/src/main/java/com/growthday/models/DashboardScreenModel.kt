@@ -2,71 +2,190 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetDailyFireUseCase
+import com.growthday.domain.usecase.GetDashboardCardsByDateUseCase
 import com.growthday.domain.usecase.GetFeaturedVideoUseCase
+import com.growthday.domain.usecase.GetGrowthLoopProgressUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.IdentifyBrazeUserUseCase
-import com.growthday.models.state.DailyFireState
+import com.growthday.domain.usecase.StartGrowthLoopSubscriptionsUseCase
+import com.growthday.models.room.dao.GrowthLoopDao
+import com.growthday.models.state.DashboardCardItemState
+import com.growthday.models.state.DashboardCardState
 import com.growthday.models.state.DashboardState
-import com.growthday.models.state.FeaturedVideoState
+import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
+import java.util.Date
 import javax.inject.Inject
 
 @HiltViewModel
 class DashboardScreenModel @Inject constructor(
+    private val growthLoopDao: GrowthLoopDao,
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val getDailyFireUseCase: GetDailyFireUseCase,
     private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
+    private val getGrowthLoopProgressUseCase: GetGrowthLoopProgressUseCase,
+    private val getDashboardCardsByDateUseCase: GetDashboardCardsByDateUseCase,
+    private val startDashboardProgressSubscriptionUseCase: StartGrowthLoopSubscriptionsUseCase,
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
 ) : ViewModel() {
 
+    private val growthLoopState = MutableStateFlow<GrowthLoopState>(GrowthLoopState.Loading)
+    private val mindsetCardState =
+        MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
+    private val checklistCardState =
+        MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
+    private val eveningReviewCardState =
+        MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
     private val recentlyPlayed = recentlyPlayedRepository.items
     private val profileState = MutableStateFlow<ProfileState>(ProfileState.Initial.Loading)
-    private val dailyFireState = MutableStateFlow<DailyFireState>(DailyFireState.Loading)
+    private val dailyFireState =
+        MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
     private val featuredVideoState =
-        MutableStateFlow<FeaturedVideoState>(FeaturedVideoState.Loading)
+        MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
+
+    private val cardState: StateFlow<DashboardCardState> = combine(
+        dailyFireState,
+        featuredVideoState,
+        mindsetCardState,
+        checklistCardState,
+        eveningReviewCardState
+    ) { dailyFire, featuredVideo, mindset, checklist, eveningReview ->
+        DashboardCardState.Data(
+            dailyFireState = dailyFire,
+            featuredVideo = featuredVideo,
+            mindsetCardState = mindset,
+            checklistCardState = checklist,
+            eveningReviewCardState = eveningReview
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        DashboardCardState.Loading
+    )
 
     val state: StateFlow<DashboardState> = combine(
         profileState,
+        growthLoopState,
         recentlyPlayed,
-        dailyFireState,
-        featuredVideoState
-    ) { profile, recentlyPlayed, dailyFire, featuredVideo ->
+        cardState,
+    ) { profile, growthLoop, recentlyPlayed, cards ->
         DashboardState.Data(
             profileState = profile,
-            dailyFireState = dailyFire,
-            featuredVideoState = featuredVideo,
-            recentlyPlayed = recentlyPlayed
+            recentlyPlayed = recentlyPlayed,
+            dashboardCardState = cards,
+            growthLoopState = growthLoop
         )
     }.stateIn(
         viewModelScope,
         SharingStarted.Lazily,
         DashboardState.Data(
             profileState = ProfileState.Initial.Loading,
-            dailyFireState = DailyFireState.Loading,
-            featuredVideoState = FeaturedVideoState.Loading,
-            recentlyPlayed = null
+            recentlyPlayed = emptyList(),
+            dashboardCardState = DashboardCardState.Loading,
+            growthLoopState = GrowthLoopState.Loading
         )
     )
 
     init {
         viewModelScope.launch {
+            fetchUserProfile()
+            fetchDashboardCards()
+            getGrowthLoopProgressUseCase.invoke()
             if (recentlyPlayed.value == null) {
                 recentlyPlayedRepository.prepare()
             }
-            fetchUserProfile()
-            fetchDailyFire()
-            fetchFeaturedVideo()
+            startDashboardProgressSubscriptionUseCase.invoke()
+            observeGrowthLoopState()
+        }
+    }
+
+    private suspend fun fetchDashboardCards() {
+        getDashboardCardsByDateUseCase.invoke(Date()).collectLatest { response ->
+            when (response) {
+                is Response.Loading -> {}
+
+                is Response.Success -> {
+                    response.data.forEach { cardItemModel ->
+                        when (cardItemModel.order) {
+                            1 -> {
+                                cardItemModel.entityId?.let {
+                                    fetchDailyFire(it, cardItemModel.id)
+                                }
+                            }
+
+                            2 -> {
+                                mindsetCardState.value = DashboardCardItemState.Data(
+                                    id = cardItemModel.id,
+                                )
+                            }
+
+                            3 -> {
+                                checklistCardState.value = DashboardCardItemState.Data(
+                                    id = cardItemModel.id
+                                )
+                            }
+
+                            4 -> {
+                                cardItemModel.entityId?.let {
+                                    fetchFeaturedVideo(it, cardItemModel.id)
+                                }
+                            }
+
+                            5 -> {
+                                eveningReviewCardState.value = DashboardCardItemState.Data(
+                                    id = cardItemModel.id
+                                )
+                            }
+                        }
+                    }
+                }
+
+                is Response.Error -> {}
+            }
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private suspend fun observeGrowthLoopState() {
+        val userId = Amplify.Auth.getCurrentUser().userId
+        try {
+            growthLoopDao
+                .getGrowthLoopProgressFlow(userId, Date())
+                .onEach { growthLoop ->
+                    println("DB Update received: $growthLoop")
+                }
+                .transformLatest { growthLoop ->
+                    growthLoop?.let {
+                        emit(GrowthLoopState.Data(growthLoop))
+                    }
+                }
+                .stateIn(
+                    scope = viewModelScope,
+                    started = SharingStarted.WhileSubscribed(5000),
+                    initialValue = GrowthLoopState.Loading
+                )
+                .collectLatest { state ->
+                    growthLoopState.value = state
+                }
+        } catch (e: Exception) {
+            println("Error in observeGrowthLoopState: $e")
+            growthLoopState.value = GrowthLoopState.Error
         }
     }
 
@@ -84,22 +203,30 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
-    private suspend fun fetchDailyFire() {
-        getDailyFireUseCase.invoke().collect { response ->
+    suspend fun fetchDailyFire(entityId: String, dashboardCardId: String) {
+        getDailyFireUseCase.invoke(entityId).collect { response ->
             dailyFireState.value = when (response) {
-                is Response.Loading -> DailyFireState.Loading
-                is Response.Success -> DailyFireState.Data(response.data)
-                is Response.Error -> DailyFireState.Error
+                is Response.Loading -> DashboardCardItemState.Loading
+                is Response.Success -> DashboardCardItemState.Data(
+                    entity = response.data,
+                    id = dashboardCardId
+                )
+
+                is Response.Error -> DashboardCardItemState.Error
             }
         }
     }
 
-    private suspend fun fetchFeaturedVideo() {
-        getFeaturedVideoUseCase.invoke().collect { response ->
+    private suspend fun fetchFeaturedVideo(entityId: String, dashboardCardId: String) {
+        getFeaturedVideoUseCase.invoke(entityId).collect { response ->
             featuredVideoState.value = when (response) {
-                is Response.Loading -> FeaturedVideoState.Loading
-                is Response.Success -> FeaturedVideoState.Data(response.data)
-                is Response.Error -> FeaturedVideoState.Error
+                is Response.Loading -> DashboardCardItemState.Loading
+                is Response.Success -> DashboardCardItemState.Data(
+                    entity = response.data,
+                    id = dashboardCardId
+                )
+
+                is Response.Error -> DashboardCardItemState.Error
             }
         }
     }

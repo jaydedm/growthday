@@ -15,6 +15,8 @@ import androidx.media3.session.MediaSessionService
 import com.google.android.gms.cast.framework.CastContext
 import com.growthday.MainActivity
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.GetDashboardCardItemByEntityIdUseCase
+import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.models.mediaPlayer.CastPlayerStatusListener
 import com.growthday.models.mediaPlayer.ExoPlayerProgressListener
@@ -30,6 +32,12 @@ private const val TAG = "MediaPlayerService"
 class MediaPlayerService : MediaSessionService() {
     @Inject
     lateinit var recentlyPlayedRepository: RecentlyPlayedRepository
+
+    @Inject
+    lateinit var getDashboardCardByEntityId: GetDashboardCardItemByEntityIdUseCase
+
+    @Inject
+    lateinit var upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase
     private var exoPlayer: Player? = null
     private var castPlayer: Player? = null
     private var currentPlayer: Player? = null
@@ -82,6 +90,8 @@ class MediaPlayerService : MediaSessionService() {
             val player = ExoPlayer.Builder(this).build()
             exoPlayerProgressListener = ExoPlayerProgressListener(
                 recentlyPlayedRepository = recentlyPlayedRepository,
+                getDashboardCardByEntityId = getDashboardCardByEntityId,
+                upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                 player = player
             )
             exoPlayerStatusListener = ExoPlayerStatusListener()
@@ -105,6 +115,8 @@ class MediaPlayerService : MediaSessionService() {
             val player = CastPlayer(castContext).apply {
                 castPlayerProgressListener = CastPlayerProgressListener(
                     recentlyPlayedRepository = recentlyPlayedRepository,
+                    getDashboardCardByEntityId = getDashboardCardByEntityId,
+                    upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                     player = this@apply
                 )
                 castPlayerStatusListener = CastPlayerStatusListener()

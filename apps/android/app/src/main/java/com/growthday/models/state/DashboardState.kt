@@ -6,9 +6,9 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 sealed interface DashboardState {
     data class Data(
         val profileState: ProfileState,
-        val dailyFireState: DailyFireState,
-        val featuredVideoState: FeaturedVideoState,
-        val recentlyPlayed: List<RecentlyPlayed>? = emptyList()
+        val recentlyPlayed: List<RecentlyPlayed>? = emptyList(),
+        val dashboardCardState: DashboardCardState,
+        val growthLoopState: GrowthLoopState
     ) : DashboardState
 
     sealed interface Initial : DashboardState {
@@ -17,14 +17,24 @@ sealed interface DashboardState {
     }
 }
 
-sealed interface DailyFireState {
-    data object Loading : DailyFireState
-    data class Data(val dailyFire: Entity) : DailyFireState
-    data object Error : DailyFireState
+sealed interface DashboardCardItemState {
+    data object Loading : DashboardCardItemState
+    data object Error : DashboardCardItemState
+    data class Data(
+        val id: String,
+        val entity: Entity? = null,
+    ) : DashboardCardItemState
 }
 
-sealed interface FeaturedVideoState {
-    data object Loading : FeaturedVideoState
-    data class Data(val featuredVideo: Entity) : FeaturedVideoState
-    data object Error : FeaturedVideoState
+sealed interface DashboardCardState {
+    data object Loading : DashboardCardState
+    data object Error : DashboardCardState
+    data class Data(
+        val dailyFireState: DashboardCardItemState,
+        val featuredVideo: DashboardCardItemState,
+        val mindsetCardState: DashboardCardItemState,
+        val checklistCardState: DashboardCardItemState,
+        val eveningReviewCardState: DashboardCardItemState,
+    ) : DashboardCardState
 }
+

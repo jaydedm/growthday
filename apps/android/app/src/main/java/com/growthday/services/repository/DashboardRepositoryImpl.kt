@@ -1,21 +1,68 @@
 package com.growthday.services.repository
 
+import android.util.Log
 import com.amplifyframework.datastore.generated.model.Entity
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.domain.repository.DashboardRepository
-import com.growthday.services.api.queries.listEntitiesByType
+import com.growthday.models.room.dao.DashboardCardItemDao
+import com.growthday.models.room.entities.DashboardCardItemModel
+import com.growthday.services.api.requests.DashboardRequests
 import com.growthday.services.api.response.Response
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
+import java.util.Date
 import javax.inject.Inject
 
-class DashboardRepositoryImpl @Inject constructor() : DashboardRepository {
+class DashboardRepositoryImpl @Inject constructor(
+    private val cardItemDao: DashboardCardItemDao,
+) : DashboardRepository {
 
-    override suspend fun getDailyFire(): Flow<Response<Entity>> = flow {
+    override suspend fun getDashboardCardItemsByDate(date: Date): Flow<Response<List<DashboardCardItemModel>>> =
+        flow {
+            try {
+                val localCardItems = cardItemDao.getBy(date)
+                if (localCardItems.isNotEmpty()) {
+                    emit(Response.Success(localCardItems))
+                } else {
+                    DashboardRequests.getDashboardCard(date)?.let { cardData ->
+                        val cardItemModels = cardData.children.map {
+                            DashboardCardItemModel.from(it)
+                        }
+                        try {
+                            withContext(Dispatchers.IO) {
+                                cardItemDao.insertAll(cardItemModels)
+                            }
+                        } catch (e: Exception) {
+                            Log.e("DashboardRepository", "Error inserting dashboard card items", e)
+                        }
+                        emit(Response.Success(cardItemModels))
+                    }
+                }
+            } catch (e: Exception) {
+                emit(Response.Error(e))
+            }
+        }
+
+    override suspend fun getDashboardCardItemByEntityId(entityId: String): Flow<Response<DashboardCardItemModel>> =
+        flow {
+            try {
+                val localCardItem = cardItemDao.getByEntityId(entityId)
+                if (localCardItem != null) {
+                    emit(Response.Success(localCardItem))
+                } else {
+                    emit(Response.Error(Exception("Failed to find local card item with entityId of: $entityId")))
+                }
+            } catch (e: Exception) {
+                emit(Response.Error(e))
+            }
+        }
+
+    override suspend fun getDailyFire(entityId: String): Flow<Response<Entity>> = flow {
         try {
-            val result = listEntitiesByType(EntityType.DAILYFIRE, 5)
-            if (result != null && result.items.count() > 0) {
-                emit(Response.Success(result.items.first()))
+            val result = DashboardRequests.getDailyFire(entityId)
+            if (result != null) {
+                emit(Response.Success(result))
             } else {
                 emit(Response.Error(Exception("Failed to fetch daily fire")))
             }
@@ -24,11 +71,11 @@ class DashboardRepositoryImpl @Inject constructor() : DashboardRepository {
         }
     }
 
-    override suspend fun getFeaturedVideo(): Flow<Response<Entity>> = flow {
+    override suspend fun getFeaturedVideo(id: String): Flow<Response<Entity>> = flow {
         try {
-            val result = listEntitiesByType(EntityType.FEATURED_VIDEO, 5)
-            if (result != null && result.items.count() > 0) {
-                emit(Response.Success(result.items.first()))
+            val result = DashboardRequests.getFeaturedVideo(id)
+            if (result != null) {
+                emit(Response.Success(result))
             } else {
                 emit(Response.Error(Exception("Failed to fetch featured video")))
             }

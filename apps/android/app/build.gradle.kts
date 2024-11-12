@@ -2,9 +2,11 @@ import com.datadog.gradle.plugin.SdkCheckLevel
 import java.util.Properties
 
 plugins {
+  id("androidx.room")
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
   id("org.jetbrains.kotlin.plugin.compose")
+  id("org.jetbrains.kotlin.plugin.serialization")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
   id("com.google.dagger.hilt.android") version "2.52"
   id("com.google.devtools.ksp") version "2.0.21-1.0.26"
@@ -16,6 +18,11 @@ val statsigProperties = Properties().apply {
 }
 
 android {
+
+  room {
+    schemaDirectory("$projectDir/schemas")
+  }
+
   namespace = "com.growthday"
   compileSdk = 34
 
@@ -90,6 +97,14 @@ dependencies {
   val navVersion = "2.8.3"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
+  val roomVersion = "2.6.1"
+
+  // Room
+  implementation("androidx.room:room-runtime:$roomVersion")
+  implementation("androidx.room:room-paging:$roomVersion")
+  implementation("androidx.room:room-ktx:$roomVersion")
+  annotationProcessor("androidx.room:room-compiler:$roomVersion")
+  ksp("androidx.room:room-compiler:$roomVersion")
 
   // Branch IO
   implementation("io.branch.sdk.android:library:5.12.4")
@@ -164,6 +179,7 @@ dependencies {
   implementation("com.braze:android-sdk-location:33.0.0")
 
   // Unit test deps
+  testImplementation("androidx.room:room-testing:$roomVersion")
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.13")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")

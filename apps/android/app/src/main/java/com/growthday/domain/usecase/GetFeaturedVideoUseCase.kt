@@ -9,5 +9,6 @@ import javax.inject.Inject
 class GetFeaturedVideoUseCase @Inject constructor(
     private val dashboardRepository: DashboardRepository
 ) {
-    suspend fun invoke(): Flow<Response<Entity>> = dashboardRepository.getFeaturedVideo()
+    suspend fun invoke(entityId: String): Flow<Response<Entity>> =
+        dashboardRepository.getFeaturedVideo(entityId)
 }
