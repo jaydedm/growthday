@@ -36,6 +36,7 @@ jobs:
       NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN }}
       DATADOG_AGENT_URL: ${{ vars.DATADOG_AGENT_URL }}
       AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+      VIRTUOSO_LICENSE_KEY: ${{secrets.VIRTUOSO_LICENSE_KEY}}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
