@@ -1,60 +1,38 @@
 'use client';
 import { authStore } from '@/stores/auth-store';
 import { chatStore } from '@/stores/chat-store';
-import { MoreHoriz } from '@mui/icons-material';
-import { Fade, Menu, MenuItem, useTheme } from '@mui/material';
+import { useTheme } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 import { useState } from 'react';
-import {
-  useDeleteMessageMutation
-} from '../event-chat-hooks/event-chat-async-hooks';
 import { VirtuosoProps } from '../types';
-import { useGetRoomId } from '../event-chat-helpers';
+import ChatMessageEditMenu from './chat-message-edit-menu';
+import { isUserAdminOrContentModerator } from '../event-chat-helpers';
+import { Trans } from '@lingui/react';
 
 export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   data: message,
   context: { messageListRef }
 }) => {
   const profileImageUrl = message?.author?.profileImage?.url;
-  const user = authStore.useTracked.user();
+  const user = authStore.get.user();
   const theme = useTheme();
 
   const isUsersMessage = user?.id === message.owner;
+  const isChatMod = isUserAdminOrContentModerator(user);
   const isEditing = chatStore.useTracked.isEditing();
+
   const [hover, setHover] = useState(false);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const roomId = useGetRoomId();
-  const { mutate } = useDeleteMessageMutation(messageListRef, roomId);
-  const hasBeenEdited = message.updatedAt !== message.createdAt;
-
-  const handleMenuClick = (event: React.MouseEvent<SVGSVGElement>) => {
-    setAnchorEl(event.currentTarget as unknown as HTMLElement);
-  };
-
-  const handleClose = () => {
-    setHover(false);
-    setAnchorEl(null);
-  };
-
-  const handleEdit = () => {
-    chatStore.set.isEditing(message.id as string);
-    handleClose();
-    chatStore.set.chatInput(message?.content);
-  };
-
-  const handleDelete = () => {
-    mutate(message.id as string);
-  };
 
   return (
     <Box
       id="chat-message-container"
       sx={{
         p: 1,
+        paddingLeft: '16px',
         backgroundColor:
           isEditing === message.id
             ? theme.palette.mode === 'light'
@@ -62,11 +40,12 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
               : theme.palette.grey[800]
             : 'inherit',
         ':hover': {
-          backgroundColor: isUsersMessage
-            ? theme.palette.mode === 'light'
-              ? theme.palette.grey[200]
-              : theme.palette.grey[800]
-            : 'inherit'
+          backgroundColor:
+            isUsersMessage || isChatMod
+              ? theme.palette.mode === 'light'
+                ? theme.palette.grey[200]
+                : theme.palette.grey[800]
+              : 'inherit'
         }
       }}
       onMouseEnter={() => setHover(true)}
@@ -101,27 +80,13 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
               {message?.author?.displayName ?? 'Unknown User'}
             </Typography>
             <Box display="flex" alignItems="center" gap={1}>
-              {isUsersMessage && (
-                <Fade in={hover} timeout={300}>
-                  <Box>
-                    <MoreHoriz
-                      sx={{
-                        ':hover': {
-                          cursor: 'pointer'
-                        }
-                      }}
-                      onClick={handleMenuClick}
-                    />
-                    <Menu
-                      anchorEl={anchorEl}
-                      open={Boolean(anchorEl)}
-                      onClose={handleClose}
-                    >
-                      <MenuItem onClick={handleEdit}>Edit</MenuItem>
-                      <MenuItem onClick={handleDelete}>Delete</MenuItem>
-                    </Menu>
-                  </Box>
-                </Fade>
+              {(isUsersMessage || isChatMod) && (
+                <ChatMessageEditMenu
+                  message={message}
+                  messageListRef={messageListRef}
+                  hover={hover}
+                  setHover={setHover}
+                />
               )}
               <Typography
                 sx={{
@@ -141,7 +106,14 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                 lineHeight: '20px'
               }}
             >
-              {message?.content} {message.isEdited &&<span style={{opacity: '.5'}}>{' ' + '(Edited)'} </span>}
+              {message?.content}{' '}
+              {message.isEdited && (
+                <>
+                  <span style={{ opacity: '.5' }}>
+                  {<Trans id="chat.edited-message-label" message='(Edited)'></Trans>}
+                  </span>
+                </>
+              )}
             </Typography>
           </Box>
         </Box>

@@ -1,10 +1,16 @@
+import { EventChatMessage } from '@/app/[lang]/(shell)/learn/components/event-chat/types';
+import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
 import { createStore } from 'zustand-x';
+import { RefObject } from 'react';
 
 type ChatStore = {
   hasPendingNewMessage: boolean;
   isAtBottom: boolean;
-  isEditing: string
-  chatInput: string
+  isEditing: string;
+  messageToEdit: EventChatMessage | null;
+  chatInput: string;
+  pin: boolean;
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>> | null
 };
 
 /**
@@ -14,12 +20,18 @@ export const chatStore = createStore('chat')<ChatStore>({
   hasPendingNewMessage: false,
   isAtBottom: false,
   isEditing: '',
-  chatInput: ''
+  messageToEdit: null,
+  chatInput: '',
+  pin: false,
+  messageListRef: null
 }).extendActions((set, get) => ({
   resetState: () => {
     set.hasPendingNewMessage(false);
     set.isAtBottom(true);
     set.isEditing('');
     set.chatInput('');
+    set.messageToEdit(null);
+    set.pin(false);
+    set.messageListRef(null);
   }
 }));

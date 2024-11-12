@@ -11,23 +11,10 @@ import CardContent from '@mui/material/CardContent';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
-import { PinnedChatMessage } from './chat-pinned-message';
 
-//TODO: implement real pinned chat abilities with lingui
-const mockPinnedChats = [
-  {
-    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
-Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
-  },
-  {
-    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
-Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
-  },
-  {
-    sentence: `Let’s kick off this day with a ball of energy. We will be starting soon. Who is ready? 
-Join identity shift challenge with Anthony Trucks: app.growthday.com/identity-shift`
-  }
-];
+import { useGetInitialChatRoomPinnedMessages } from '../event-chat-hooks/event-chat-async-hooks';
+import { useGetRoomId } from '../event-chat-helpers';
+import { PinnedChatMessage } from './pinned-message';
 
 export function PinnedChatMessages() {
   const [expanded, setExpanded] = useState(false);
@@ -35,8 +22,15 @@ export function PinnedChatMessages() {
   const theme = useTheme();
 
   const toggleExpand = () => {
-    setExpanded((prev) => !prev);
+    if (initialPinnedChatMessages?.items.length) {
+      setExpanded((prev) => !prev);
+    }
   };
+
+  const roomId = useGetRoomId();
+
+  const { data: initialPinnedChatMessages } =
+    useGetInitialChatRoomPinnedMessages(roomId);
 
   return (
     <Box
@@ -53,7 +47,9 @@ export function PinnedChatMessages() {
           marginLeft: '8px',
           marginRight: '8px',
           marginTop: '8px',
-          cursor: 'pointer'
+          cursor: initialPinnedChatMessages?.items.length
+            ? 'pointer'
+            : 'default'
         }}
         onClick={toggleExpand}
       >
@@ -75,7 +71,7 @@ export function PinnedChatMessages() {
             sx={{ p: 0.5 }}
           >
             <Box sx={{ p: 0.7 }}>
-              <PushPinIcon /> 3
+              <PushPinIcon /> {initialPinnedChatMessages?.items.length}
             </Box>
             <Box>
               <Typography
@@ -92,7 +88,10 @@ export function PinnedChatMessages() {
                     transition: 'opacity 0.5s ease, visibility 0s'
                   }}
                 >
-                  <Trans id="pinned-chat.open">View pinned messages</Trans>
+                  {initialPinnedChatMessages?.items &&
+                    initialPinnedChatMessages?.items.length > 0 ? (
+                      <Trans id="pinned-chat.open">View pinned messages</Trans>
+                    ): <Trans id="pinned-chat.empty">Pinned Messages</Trans>}
                 </span>
                 <span
                   style={{
@@ -107,7 +106,14 @@ export function PinnedChatMessages() {
               </Typography>
             </Box>
             <Box>
-              <IconButton size="small">
+              <IconButton
+                size="small"
+                sx={{
+                  display: initialPinnedChatMessages?.items.length
+                    ? 'block'
+                    : 'none'
+                }}
+              >
                 {expanded ? (
                   <KeyboardArrowUpIcon sx={{ color: '#FFF' }} />
                 ) : (
@@ -124,15 +130,16 @@ export function PinnedChatMessages() {
                 theme.palette.mode === 'light'
                   ? theme.palette.secondary.lighter
                   : theme.palette.secondary.darker,
-              overflowY: 'scroll'
+              overflowY: 'scroll',
+              cursor: 'default'
             }}
           >
-            {mockPinnedChats.map((pinnedChat, idx) => (
+            {initialPinnedChatMessages?.items?.map((pinnedChat, idx) => (
               <PinnedChatMessage
-                sentence={pinnedChat.sentence}
-                length={mockPinnedChats.length}
+                message={pinnedChat}
+                length={initialPinnedChatMessages?.items?.length}
                 idx={idx}
-                key={`${pinnedChat.sentence.slice(0, 5)}-${idx}`}
+                key={pinnedChat.id}
               />
             ))}
           </CardContent>

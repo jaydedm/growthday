@@ -3,7 +3,7 @@ import { chatStore } from '@/stores/chat-store';
 import Box from '@mui/material/Box';
 import { useEffect } from 'react';
 import ChatFeed from './chat-feed-components/chat-feed';
-import { PinnedChatMessages } from './chat-feed-components/chat-pinned';
+import { PinnedChatMessages } from './pinned-chat/pinned-chat-feed';
 
 export function LiveChat() {
   const hasPendingNewMessage = chatStore.use.hasPendingNewMessage();

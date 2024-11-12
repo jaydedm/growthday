@@ -6,13 +6,14 @@ export type EventChatMessage = {
   owner: string | undefined;
   content: string;
   createdAt: string;
+  pinnedState: PinnedState | null;
   updatedAt?: string;
   author: Author;
   mediaPosition?: number;
-  key?: string
-  isEdited: boolean
-  roomId?: string
-  type?: string
+  key?: string;
+  isEdited: boolean;
+  roomId?: string;
+  type?: string;
 };
 
 export type Author = {
@@ -50,3 +51,8 @@ export interface OnDeleteMessageSubscriptionResponse {
 }
 
 export type VirtuosoProps = VirtuosoMessageListProps<EventChatMessage, any>;
+
+export enum PinnedState {
+  PINNED = "PINNED",
+  UNPINNED = "UNPINNED"
+}

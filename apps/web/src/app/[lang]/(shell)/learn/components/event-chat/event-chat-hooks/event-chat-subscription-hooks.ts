@@ -96,6 +96,7 @@ export const useMessageSubscription = (
       const sub = subscription.subscribe({
         next: ({ data }) => {
           const updatedMessage = data.onUpdateMessage;
+          //JAYDE TODO: Catch if updated message has a pinned state and update the pinned message cache
           if (messageListRef.current?.data) {
             messageListRef.current?.data.map((item: EventChatMessage) =>
               item.id === updatedMessage.id

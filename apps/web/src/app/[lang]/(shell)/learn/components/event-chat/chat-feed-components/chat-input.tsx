@@ -1,25 +1,35 @@
 'use client';
 
-import { StyledTextField } from '@/components/search-input';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { chatStore } from '@/stores/chat-store';
 import { playerStore } from '@/stores/player-store';
+import { useLingui } from '@lingui/react';
+import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
+import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
 import SendIcon from '@mui/icons-material/SendOutlined';
-import { Box, Button, Stack, useTheme } from '@mui/material';
+import {
+  Avatar,
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  FormGroup,
+  Stack,
+  TextField,
+  useTheme
+} from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
-import { RefObject, useState } from 'react';
+import { RefObject, useRef, useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/read/client';
+import { isUserAdminOrContentModerator, useGetChatRoomBannedUsers } from '../event-chat-helpers';
 import {
   useAddChatMessageMutation,
   useChatRoomDetails,
   useEditMessageMutation
 } from '../event-chat-hooks/event-chat-async-hooks';
-import { EventChatMessage } from '../types';
-import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
-import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
-import { useLingui } from '@lingui/react';
+import { EventChatMessage, PinnedState } from '../types';
 
 interface ChatInputProps {
   slugId: string;
@@ -33,9 +43,14 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   const roomId = chatRoomDetails?.[0]?.id ?? '';
-  const user = authStore.useTracked.user();
+  const user = authStore.get.user();
+
+  const isChatMod = isUserAdminOrContentModerator(user);
+  const bannedUsers = useGetChatRoomBannedUsers();
+  // console.log('bannedusers', bannedUsers);
 
   const textInputValue = chatStore.useTracked.chatInput();
+  const isBeingPinned = chatStore.useTracked.pin();
 
   const [unseenMessages, setUnseenMessages] = useState(0);
 
@@ -53,6 +68,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const composeMessage = (id?: string): EventChatMessage => {
     if (id) {
+      const messageBeingEdited = chatStore.get.messageToEdit();
       return {
         roomId,
         type: 'TEXT',
@@ -63,11 +79,12 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         content: textInputValue,
         id: isEditing,
         owner: user?.id,
-        isEdited: false,
+        isEdited: true,
+        pinnedState: isBeingPinned ? PinnedState.PINNED : PinnedState.UNPINNED,
         author: {
-          displayName: currentUserProfile?.displayName ?? '',
+          displayName: messageBeingEdited?.author?.displayName ?? '',
           profileImage: {
-            url: currentUserProfile?.profileImage?.url ?? ''
+            url: messageBeingEdited?.author?.profileImage?.url ?? ''
           }
         }
       };
@@ -80,6 +97,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
       ),
       content: textInputValue,
+      pinnedState: isBeingPinned ? PinnedState.PINNED : null,
       owner: user?.id,
       isEdited: false,
       author: {
@@ -91,13 +109,21 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     };
   };
 
+  const handleCheckBoxChange = () => {
+    chatStore.set.pin(!isBeingPinned)
+  };
+
   const handleMutate = () => {
     const newMessage: EventChatMessage = composeMessage(isEditing);
     if (isEditing) {
-      editMutate(newMessage);
+      editMutate({messageToUpdate: newMessage, isOnlyPinning: false});
       chatStore.set.isEditing('');
       chatStore.set.chatInput('');
+      chatStore.set.pin(false)
       return;
+    }
+    if (!chatStore.get.chatInput()){
+      return
     }
     messageListRef.current?.data.append(
       [newMessage],
@@ -112,6 +138,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     );
     mutate(composeMessage());
     chatStore.set.chatInput('');
+    chatStore.set.pin(false)
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -130,12 +157,41 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     <Box
       sx={{
         p: 2,
-        backgroundColor: theme.palette.background.default
+        backgroundColor: theme.palette.background.paper,
+        borderTop: '1px solid lightgrey'
       }}
     >
+      {isChatMod && (
+        <FormGroup sx={{ pb: 1, pl: 1.5 }}>
+          <FormControlLabel
+            control={
+              <Checkbox
+              checked={isBeingPinned}
+              onChange={handleCheckBoxChange}
+              inputProps={{ 'aria-label': 'controlled' }}
+              />
+            }
+            label={'Pin Message'}
+            sx={{
+              color: theme.palette.primary.main,
+              '& .MuiFormControlLabel-label': {
+                fontSize: 14,
+                fontWeight: 'bold',
+                marginLeft: '8px',
+                color: 'black'
+              }
+            }}
+          />
+        </FormGroup>
+      )}
       <Stack spacing={1}>
-        <StyledTextField
+        <Avatar
+          sx={{ width: 28, height: 28, mt: 1 }}
+          src={currentUserProfile?.profileImage?.url ?? ''}
+        />
+        <TextField
           multiline
+          variant="outlined"
           maxRows={5}
           id="chat-message-input"
           fullWidth
@@ -167,6 +223,9 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
               borderRadius: '4px',
               padding: '4px 6px 6px 10px',
               minWidth: 'auto',
+              alignSelf: 'flex-end',
+              height: 40,
+              width: 40,
               backgroundColor: theme.palette.error.main
             }}
             disabled={!chatRoomDetails || !chatRoomDetails[0] || isPending}

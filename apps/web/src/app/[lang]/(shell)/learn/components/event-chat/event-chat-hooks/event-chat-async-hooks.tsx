@@ -12,11 +12,13 @@ import { RefObject } from 'react';
 import {
   deleteMessage,
   listMessageByRoomIdAndMediaPositionQuery,
+  listMessageByRoomIdAndPinnedState,
   updateMessage
 } from '../event-chat-graphql';
 import { EventChatMessage } from '../types';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
+import { useGetPinnedChatQueryKey } from '../event-chat-helpers';
 
 export const useChatRoomDetails = (slugId: string) => {
   const graphqlClient = useGraphqlClient();
@@ -98,6 +100,55 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
   });
 };
 
+export const useGetInitialChatRoomPinnedMessages = (
+  roomId: string | undefined
+) => {
+  const graphqlClient = useGraphqlClient();
+  const { i18n } = useLingui();
+
+  return useQuery({
+    queryKey: ['chatRoomPinnedMessages', roomId],
+    queryFn: async () => {
+      const { data, errors } = (await graphqlClient.graphql({
+        query: listMessageByRoomIdAndPinnedState,
+        variables: {
+          roomId,
+          sortDirection: 'DESC'
+        }
+      })) as GraphQLResult<{
+        listMessageByRoomIdAndPinnedState: {
+          items: EventChatMessage[];
+        };
+      }>;
+
+      if (errors?.length) {
+        const errorMessage = errors.map((error) => error.message).join(', ');
+        snackbarStore.set.create(
+          'error',
+          i18n.t({
+            id: 'Get-Initial-ChatRoom-Pinned-Messages-Error',
+            message:
+              'There was an error loading the initial pinned messages in the chat room.'
+          })
+        );
+        throw new Error(`GraphQL Error: ${errorMessage}`);
+      }
+
+      const messageData = data?.listMessageByRoomIdAndPinnedState;
+
+      if (!messageData) {
+        throw new Error('No message data returned from GraphQL query.');
+      }
+
+      return {
+        items: messageData.items.reverse()
+      };
+    },
+    staleTime: 1000 * 60 * 5,
+    enabled: !!roomId
+  });
+};
+
 export function useAddChatMessageMutation(
   graphQl: any,
   roomId: string,
@@ -105,6 +156,7 @@ export function useAddChatMessageMutation(
 ) {
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
+  const pinnedChatQueryKey = useGetPinnedChatQueryKey();
   return useMutation({
     mutationFn: async (chatMessage: EventChatMessage) => {
       const response = await graphQl.mutations.addMessage(chatMessage);
@@ -118,6 +170,9 @@ export function useAddChatMessageMutation(
             ? { ...incomingProcessedNewMessage, author: currentItem.author }
             : currentItem
         );
+      }
+      if (incomingProcessedNewMessage.pinnedState === 'PINNED') {
+        queryClient.invalidateQueries({ queryKey: pinnedChatQueryKey });
       }
     },
     onMutate: async (chatMessage) => {
@@ -154,31 +209,86 @@ export function useAddChatMessageMutation(
 }
 
 export function useEditMessageMutation(
-  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>,
+  messageListRef: RefObject<
+    VirtuosoMessageListMethods<EventChatMessage, {}>
+  > | null,
   roomId: string
 ) {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
   return useMutation({
-    mutationFn: async (messageToUpdate: EventChatMessage) => {
-      const { id, content } = messageToUpdate;
+    mutationFn: async ({
+      messageToUpdate,
+      isOnlyPinning
+    }: {
+      messageToUpdate: EventChatMessage;
+      isOnlyPinning: Boolean;
+    }) => {
+      const { id, content, pinnedState } = messageToUpdate;
+      const isEdited = isOnlyPinning ? false : true;
       const response = await graphqlClient.graphql({
         query: updateMessage,
         variables: {
           id,
           content,
-          roomId
+          roomId,
+          isEdited,
+          pinnedState
         }
       });
       return response;
     },
-    onMutate: async (messageToUpdate: EventChatMessage) => {
-      if (messageListRef.current?.data) {
-        messageListRef.current.data.map((currentItem: EventChatMessage) =>
+    onMutate: async ({
+      messageToUpdate
+    }: {
+      messageToUpdate: EventChatMessage;
+    }) => {
+      if (messageListRef?.current?.data) {
+        messageListRef?.current.data.map((currentItem: EventChatMessage) =>
           currentItem.id === messageToUpdate.id ? messageToUpdate : currentItem
         );
       }
+      queryClient.setQueryData(
+        ['chatRoomPinnedMessages', roomId],
+        (oldPinned: any) => {
+          if (!oldPinned) return { items: [] };
+
+          const messageExistsInPinned = oldPinned.items.some(
+            (message: EventChatMessage) => message.id === messageToUpdate.id
+          );
+
+          if (messageToUpdate.pinnedState === 'PINNED') {
+            if (messageExistsInPinned) {
+              return {
+                ...oldPinned,
+                items: oldPinned.items.map((message: EventChatMessage) =>
+                  message.id === messageToUpdate.id
+                    ? { ...message, ...messageToUpdate }
+                    : message
+                )
+              };
+            } else {
+              return {
+                ...oldPinned,
+                items: [...oldPinned.items, messageToUpdate]
+              };
+            }
+          } else if (
+            messageToUpdate.pinnedState === 'UNPINNED' &&
+            messageExistsInPinned
+          ) {
+            return {
+              ...oldPinned,
+              items: oldPinned.items.filter(
+                (message: EventChatMessage) => message.id !== messageToUpdate.id
+              )
+            };
+          }
+
+          return oldPinned;
+        }
+      );
     },
     onSettled: (response: any) => {
       const updatedMessage: EventChatMessage = response?.data?.updateMessage;
@@ -221,25 +331,17 @@ export function useDeleteMessageMutation(
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
   return useMutation({
-    mutationFn: async (messageToDeleteId: string) => {
+    mutationFn: async (messageToDelete: EventChatMessage) => {
       const response = await graphqlClient.graphql({
         query: deleteMessage,
         variables: {
-          id: messageToDeleteId,
+          id: messageToDelete.id,
           roomId
         }
       });
       return response;
     },
-    onMutate: async (messageToDeleteId: string) => {
-      if (messageListRef.current?.data) {
-        messageListRef.current?.data.findAndDelete(
-          (item: EventChatMessage) => item.id === messageToDeleteId
-        );
-      }
-    },
-    onSettled: (response: any) => {
-      const deletedMessage: EventChatMessage = response?.data?.deleteMessage;
+    onMutate: async (messageToDelete: EventChatMessage) => {
       queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
         if (!old) return old;
         return {
@@ -247,13 +349,35 @@ export function useDeleteMessageMutation(
           pages: old.pages.map((page: any) => {
             return {
               ...page,
-              items: page.items.filter((message: EventChatMessage) => message.id !== deletedMessage.id)
+              items: page.items.filter(
+                (message: EventChatMessage) => message.id !== messageToDelete.id
+              )
             };
           })
         };
       });
+
+      queryClient.setQueryData(
+        ['chatRoomPinnedMessages', roomId],
+        (oldPinned: any) => {
+          if (!oldPinned) return { items: [] };
+          return {
+            ...oldPinned,
+            items: oldPinned.items.filter(
+              (message: EventChatMessage) => message.id !== messageToDelete.id
+            )
+          };
+        }
+      );
     },
-    onError: (error) => {
+    onSettled: (messageToDelete: any) => {
+      if (messageListRef.current?.data) {
+        messageListRef.current?.data.findAndDelete(
+          (item: EventChatMessage) => item.id === messageToDelete.id
+        );
+      }
+    },
+    onError: (error, variables) => {
       console.error('error:', error);
       snackbarStore.set.create(
         'error',
@@ -262,6 +386,7 @@ export function useDeleteMessageMutation(
           message: 'There was an error attempting to delete your message.'
         })
       );
+      queryClient.invalidateQueries({ queryKey: ['chatRoomMessages', roomId] });
     }
   });
 }

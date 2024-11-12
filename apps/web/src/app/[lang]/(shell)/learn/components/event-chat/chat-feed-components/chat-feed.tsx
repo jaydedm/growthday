@@ -1,5 +1,7 @@
 'use client';
 import { chatStore } from '@/stores/chat-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 import {
   ListScrollLocation,
   VirtuosoMessageList,
@@ -8,21 +10,21 @@ import {
 } from '@virtuoso.dev/message-list';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChatInput } from './chat-input';
-import { ChatMessage } from './chat-message';
-import {
-  useGetInitialChatRoomMessages
-} from '../event-chat-hooks/event-chat-async-hooks';
+import { useGetRoomId } from '../event-chat-helpers';
+import { useGetInitialChatRoomMessages } from '../event-chat-hooks/event-chat-async-hooks';
 import {
   useMessageSubscription,
   useOnDeleteMessageSubscription,
   useOnUpdateMessageSubscription
 } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage } from '../types';
-import { useGetRoomId } from '../event-chat-helpers';
-import { EmptyPlaceholder, Header, StickyFooter } from './virtuoso-message-list-components';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useLingui } from '@lingui/react';
+import { ChatInput } from './chat-input';
+import { ChatMessage } from './chat-message';
+import {
+  EmptyPlaceholder,
+  Header,
+  StickyFooter
+} from './virtuoso-message-list-components';
 
 const licenseKey = '';
 
@@ -47,6 +49,7 @@ function ChatFeed() {
     fetchNextPage,
     hasNextPage
   } = useGetInitialChatRoomMessages(roomId);
+
   const { i18n } = useLingui();
 
   const onScroll = useCallback(
@@ -79,7 +82,8 @@ function ChatFeed() {
             'error',
             i18n.t({
               id: 'Fetch-Next-Live-Event-Message-Page-Error',
-              message: 'There was an error attempting to fetch the next page of chat messages.'
+              message:
+                'There was an error attempting to fetch the next page of chat messages.'
             })
           );
         } finally {
@@ -130,8 +134,12 @@ function ChatFeed() {
       firstMessageId.current = initialChatMessages?.pages[0].items[0].id;
       setContext(true);
       setInitiallyLoaded(true);
-    }
+    } 
   }, [initialChatMessages, initiallyLoaded]);
+
+  useEffect(() => {
+    chatStore.set.messageListRef(messageListRef);
+  }, [messageListRef]);
 
   return (
     <>
@@ -140,7 +148,14 @@ function ChatFeed() {
           StickyFooter={StickyFooter}
           Header={Header}
           onScroll={onScroll}
-          context={{ context, loadingNewer, unseenMessages, messageListRef, initiallyLoaded, setUnseenMessages }}
+          context={{
+            context,
+            loadingNewer,
+            unseenMessages,
+            messageListRef,
+            initiallyLoaded,
+            setUnseenMessages
+          }}
           style={{
             height: 'calc(100vh - 50px)',
             marginTop: '4rem',
@@ -156,7 +171,7 @@ function ChatFeed() {
           initialLocation={{ index: 'LAST', align: 'end' }}
         />
       </VirtuosoMessageListLicense>
-      <ChatInput slugId={slugId} messageListRef={messageListRef}/>
+      <ChatInput slugId={slugId} messageListRef={messageListRef} />
     </>
   );
 }

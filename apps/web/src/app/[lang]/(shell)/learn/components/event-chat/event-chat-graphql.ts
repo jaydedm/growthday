@@ -37,13 +37,34 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
   }
 `;
 
+export const listMessageByRoomIdAndPinnedState = /* GraphQL */ `
+query listMessageByRoomIdAndPinnedState(
+  $roomId: ID!
+  $sortDirection: ModelSortDirection
+) {
+  listMessageByRoomIdAndPinnedState(roomId: $roomId, sortDirection: $sortDirection, pinnedState: {eq: "PINNED"}){
+    items {
+      owner
+      id
+      pinnedState
+      content
+      author {
+        displayName
+      }
+    }
+  }
+}
+`;
+
 export const updateMessage = /* GraphQl */ `
 mutation EditMessage(
   $id: ID!
   $content: String
   $roomId: ID!
+  $pinnedState: MessagePinnedState
+  $isEdited: Boolean
 ) {
-  updateMessage(input: {id: $id, content: $content, roomId: $roomId, isEdited: true}){
+  updateMessage(input: {id: $id, content: $content, roomId: $roomId, isEdited: $isEdited, pinnedState: $pinnedState}){
         id
         createdAt
         content
