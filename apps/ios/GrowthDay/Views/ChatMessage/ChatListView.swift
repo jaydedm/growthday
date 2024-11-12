@@ -33,13 +33,15 @@ struct ChatListView: View {
                         if !isUserAtBottom {
                             ChevronButton { scrollToBottom(proxy: proxy) }
                         }
-                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty ? 40: 0)
+                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty && focusedField?.wrappedValue != .chats ? 40: 0)
                 }
 
                 if !viewModel.pinnedMessageList.isEmpty {
-                    PinnedMessagesBanner(
-                        pinnedMessages: viewModel.pinnedMessageList
-                    )
+                    if focusedField?.wrappedValue != .chats {
+                        PinnedMessagesBanner(
+                            pinnedMessages: viewModel.pinnedMessageList
+                        )
+                    }
             }
             }
             if viewModel.isBanned == false {

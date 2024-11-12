@@ -13,12 +13,13 @@ struct MediaChatView: View {
         VStack(spacing: 0) {
             if let entityId = player.currentItem?.entityId{
                 ChatListView(entityId: entityId, focusedField: focusedField)
+                    .onTapGesture {
+                        focusedField.wrappedValue = .none
+                        dismissKeyboard()
+                    }
                     .keyboardAware()
             }
         }
-        .presentationDragIndicator(.hidden)
-        .presentationDetents([.height(viewState.detailsViewHeight), .large])
-        .interactiveDismissDisabled()
-        .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
     }
 }
+

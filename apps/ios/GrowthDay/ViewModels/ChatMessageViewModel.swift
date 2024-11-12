@@ -99,7 +99,6 @@ class ChatMessageViewModel {
             request: .listChatMessageByRoomIdAndCreatedAt(roomId: roomId, limit: 50, nextToken: nextToken)
         ) else {
             print("Error: Failed to fetch chat messages.")
-            self.hasMoreData = false
             self.isFetching = false
             return
         }

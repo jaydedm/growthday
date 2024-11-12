@@ -117,6 +117,9 @@ struct MediaActionsTabView: View {
                             } else if tab == .chats {
                                 if isChatVisible {
                                     tabItemView(tab: tab, textColor: textColor)
+                                        .onFirstAppear{
+                                            viewState.activeTab = .chats
+                                        }
                                 }
                             } else if tab == .comments {
                                 if isCommentVisible {

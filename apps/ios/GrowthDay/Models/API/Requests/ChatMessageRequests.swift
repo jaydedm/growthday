@@ -316,7 +316,7 @@ extension GraphQLRequest {
             variables: [
                 "content": content,
                 "roomId": roomId,
-                "mediaPosition": mediaPosition,
+                "mediaPosition": Int(mediaPosition),
                 "type": type
             ],
             responseType: ChatMessage.self,

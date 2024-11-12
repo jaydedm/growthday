@@ -27,7 +27,7 @@ struct ChatMessageInput: View {
                     TextEditor(text: $messageText)
                         .typography(.body)
                             .focused(focusedField, equals: .chats)
-                            .frame(minHeight: 32, maxHeight: 56)
+                            .frame(height: 40)
                     } else {
                         TextEditor(text: $messageText)
                             .typography(.body)
@@ -66,7 +66,8 @@ struct ChatMessageInput: View {
                 .padding(.leading, 8)
             }
         }
-        .padding( 12)
+        .padding( .top , 12)
+        .padding( .horizontal , 12)
         .background(Color.neutral50)
     }
 }

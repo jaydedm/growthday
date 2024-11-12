@@ -17,7 +17,6 @@ struct PinnedMessagesBanner: View {
                 MessagesScrollView
                     .padding(.horizontal)
                     .background(Color.neutral100)
-                    .transition(.slide)
             }
         }
         .background(Color.neutral100)
@@ -54,8 +53,9 @@ struct PinnedMessagesBanner: View {
             VStack(alignment: .leading) {
                 ForEach(pinnedMessages, id: \.id) { message in
                     VStack(alignment: .leading) {
-                        RichTextReaderView(.constant(message.content))
-                            .typography(.body)
+                        
+                        MessageItemView(message: message)
+                            .id(message.id)
                             .padding(.vertical, 4)
 
                         Divider()
