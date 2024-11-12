@@ -1,6 +1,6 @@
 'use client';
 
-import { AssetType } from '@/__generated__/API';
+import { AssetType, EntityLiveState, EntityType } from '@/__generated__/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { playerStore } from '@/stores/player-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -23,6 +23,8 @@ export type PlayerProps = VidstackPlayerProps & {
   viewerCount?: number;
   requiredEntitlements?: EntitlementLevel[];
   enforceEntitlementsAt?: number;
+  entityLiveState?: EntityLiveState; 
+  entityType?: EntityType;
 };
 
 export function Player(props: PlayerProps) {

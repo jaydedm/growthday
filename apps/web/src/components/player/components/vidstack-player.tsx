@@ -49,6 +49,9 @@ import Box from '@mui/material/Box';
 import { Bricked } from './controls/bricked';
 import './vidstack-player.scss';
 import { EntitlementLevel } from '@/api/entities/types';
+import { EndedOverlay } from './controls/ended-overlay';
+import { EntityLiveState, EntityType } from '@/__generated__/API';
+import { usePathname } from 'next/navigation';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -62,6 +65,8 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   entityId?: string;
   requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
+  entityLiveState?: EntityLiveState;
+  entityType?: EntityType;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -106,6 +111,8 @@ export function VidstackPlayer({
   entityId,
   requiredEntitlements,
   enforceEntitlementsAt,
+  entityLiveState,
+  entityType,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -114,6 +121,7 @@ export function VidstackPlayer({
   const graphqlClient = useGraphqlClient();
   const sessionIdRef = useRef<string>();
   const containerRef = useRef<HTMLDivElement>();
+  const currentPathname = usePathname();
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -303,6 +311,11 @@ export function VidstackPlayer({
 
   useEffect(handleUnmount, []);
 
+  const shouldShowEndedOverlay = entityId
+    && entityLiveState === EntityLiveState.ENDED
+    && entityType === EntityType.EVENT
+    && currentPathname?.includes('/events/');
+
   return (
     <Box
       className="player-container"
@@ -432,6 +445,9 @@ export function VidstackPlayer({
           requiredEntitlements={requiredEntitlements as EntitlementLevel[]}
           enforceEntitlementsAt={enforceEntitlementsAt}
         />
+        {shouldShowEndedOverlay && (
+          <EndedOverlay entityId={entityId} />
+        )}
       </MediaPlayer>
     </Box>
   );

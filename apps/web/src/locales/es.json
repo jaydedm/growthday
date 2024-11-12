@@ -335,6 +335,10 @@
       "paragraph": "Apartado"
     }
   },
+  "ended-overlay": {
+    "description": "El evento ha terminado.",
+    "title": "Mira la repetición"
+  },
   "entitlement": {
     "chpc": "CHPC",
     "mastery": "Maestría",
@@ -348,14 +352,15 @@
     "delete": "Borrar",
     "edit": "Editar",
     "editor-placeholder": "Añade un comentario público.",
-    "loadMore": "{repliesNotLoaded, plural, one {Ver 1 respuesta} other {Ver el número de respuestas}}",
-    "reply": "Responder",
     "errors": {
-      "read": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!",
       "create": "Error al crear el comentario. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar el comentario. ¡Vuelve a intentarlo más tarde!",
-      "edit": "Error al editar el comentario. ¡Vuelve a intentarlo más tarde!"
-    }
+      "edit": "Error al editar el comentario. ¡Vuelve a intentarlo más tarde!",
+      "list": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!",
+      "read": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!"
+    },
+    "loadMore": "{repliesNotLoaded, plural, one {Ver 1 respuesta} other {Ver el número de respuestas}}",
+    "reply": "Responder"
   },
   "entity": {
     "dailyFire": "Fuego diario"

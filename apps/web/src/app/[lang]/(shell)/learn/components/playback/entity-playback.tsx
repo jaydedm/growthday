@@ -113,6 +113,8 @@ function EntityPlaybackChild({
         streamType={isLive ? 'live' : 'on-demand'}
         requiredEntitlements={requiredEntitlements}
         enforceEntitlementsAt={enforceEntitlementsAt}
+        entityLiveState={entityLiveState}
+        entityType={entityType}
       />
     </AspectRatio>
   );

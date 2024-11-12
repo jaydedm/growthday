@@ -335,6 +335,10 @@
       "paragraph": "Paragraph"
     }
   },
+  "ended-overlay": {
+    "description": "The event has ended.",
+    "title": "Watch the replay"
+  },
   "entitlement": {
     "chpc": "CHPC",
     "mastery": "Mastery",
@@ -348,14 +352,15 @@
     "delete": "Delete",
     "edit": "Edit",
     "editor-placeholder": "Add a public comment.",
-    "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
-    "reply": "Reply",
     "errors": {
-      "read": "Error retrieving comments. Please try again later!",
       "create": "Error creating comment. Please try again later!",
       "delete": "Error deleting comment. Please try again later!",
-      "edit": "Error editting comment. Please try again later!"
-    }
+      "edit": "Error editting comment. Please try again later!",
+      "list": "Error retrieving comments. Please try again later!",
+      "read": "Error retrieving comments. Please try again later!"
+    },
+    "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
+    "reply": "Reply"
   },
   "entity": {
     "dailyFire": "Daily Fire"

@@ -335,6 +335,10 @@
       "paragraph": "Parágrafo"
     }
   },
+  "ended-overlay": {
+    "description": "O evento terminou.",
+    "title": "Assista ao replay"
+  },
   "entitlement": {
     "chpc": "CHPC",
     "mastery": "Maestria",
@@ -348,14 +352,15 @@
     "delete": "Excluir",
     "edit": "Editar",
     "editor-placeholder": "Adicionar um comentário público.",
-    "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
-    "reply": "Responder",
     "errors": {
-      "read": "Erro ao recuperar comentários. Tente novamente mais tarde!",
       "create": "Erro ao criar comentário. Tente novamente mais tarde!",
       "delete": "Erro ao excluir o comentário. Por favor, tente novamente mais tarde!",
-      "edit": "Erro ao editar o comentário. Por favor, tente novamente mais tarde!"
-    }
+      "edit": "Erro ao editar o comentário. Por favor, tente novamente mais tarde!",
+      "list": "Erro ao recuperar comentários. Tente novamente mais tarde!",
+      "read": "Erro ao recuperar comentários. Tente novamente mais tarde!"
+    },
+    "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
+    "reply": "Responder"
   },
   "entity": {
     "dailyFire": "Fogo diário"

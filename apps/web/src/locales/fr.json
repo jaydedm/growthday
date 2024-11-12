@@ -335,6 +335,10 @@
       "paragraph": "Paragraphe"
     }
   },
+  "ended-overlay": {
+    "description": "L'événement est terminé.",
+    "title": "Regardez le replay"
+  },
   "entitlement": {
     "chpc": "CHPC",
     "mastery": "Maîtrise",
@@ -348,14 +352,15 @@
     "delete": "Supprimer",
     "edit": "Modifier",
     "editor-placeholder": "Ajoutez un commentaire public.",
-    "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
-    "reply": "Réponse",
     "errors": {
-      "read": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!",
       "create": "Erreur lors de la création du commentaire. Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression du commentaire. Veuillez réessayer plus tard!",
-      "edit": "Erreur lors de la modification du commentaire. Veuillez réessayer plus tard!"
-    }
+      "edit": "Erreur lors de la modification du commentaire. Veuillez réessayer plus tard!",
+      "list": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!",
+      "read": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!"
+    },
+    "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
+    "reply": "Réponse"
   },
   "entity": {
     "dailyFire": "Incendie quotidien"
