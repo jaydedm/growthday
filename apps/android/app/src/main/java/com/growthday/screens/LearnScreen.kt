@@ -5,17 +5,18 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.outlined.Person
@@ -26,10 +27,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,18 +45,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
+import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
 import com.growthday.extensions.getPortraitImageUrl
-import com.growthday.models.Challenge
 import com.growthday.models.ChallengeWithProof
 import com.growthday.models.Event
 import com.growthday.models.LearnScreenModel
+import com.growthday.models.SearchModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.EventRSVPState
 import com.growthday.navigation.LocalAuthNavController
@@ -65,7 +70,10 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.views.event.EventCard
 import com.growthday.views.learn.EntityCard
+import com.growthday.views.learn.LearnSearchView
+import com.growthday.views.learn.LearnToolbar
 import com.growthday.views.learn.RecentlyPlayedShelf
+import com.growthday.views.learn.SearchContent
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 import kotlinx.coroutines.launch
@@ -81,6 +89,8 @@ fun LearnScreen(
 ) {
     val context = LocalContext.current
     val learnModel: LearnScreenModel = hiltViewModel()
+    val searchModel = remember { SearchModel() }
+
     val recentlyPlayed by learnModel.recentlyPlayed.collectAsState()
     val playerModel = rememberPlayerViewModel()
 
@@ -95,6 +105,10 @@ fun LearnScreen(
     val eventsFetchStatus by learnModel.eventsFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     val authNavController = LocalAuthNavController.current
+    val searchResults by searchModel.searchResults.observeAsState(emptyList())
+    val searchStatus by searchModel.status.observeAsState(FetchStatus.NO_QUERY)
+    val isSearching = searchModel.query.value.isNotEmpty()
+    val debouncedQuery = searchModel.debouncedQuery
 
     // Handle deeplinks to playable entities
     LaunchedEffect(entityId, childEntityId) {
@@ -114,129 +128,142 @@ fun LearnScreen(
         }
     }
 
-    CompositionLocalProvider(
-        LocalLearnModel provides learnModel,
-    ) {
-        Box(
+    CompositionLocalProvider(LocalLearnModel provides learnModel) {
+        Column(
             Modifier
                 .fillMaxSize()
                 .testTag(Identifiers.Screens.Learn.title)
         ) {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(vertical = 10.dp),
-                modifier = Modifier
-                    .fillMaxSize()
-            ) {
-                recentlyPlayed?.let {
-                    if (it.isNotEmpty()) {
-                        item {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 8.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(bottom = 6.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.continue_watching),
-                                        style = typography(TextVariant.Heading3),
-                                        textAlign = TextAlign.Left
-                                    )
-                                }
-                                RecentlyPlayedShelf(
-                                    recentlyPlayed = it,
-                                    modifier = Modifier.height(180.dp)
-                                )
-                            }
+            LearnToolbar(authNavController)
+
+            LearnContent(
+                isSearching = isSearching,
+                searchStatus = searchStatus,
+                searchResults = searchResults,
+                searchModel = searchModel,
+                debouncedQuery = debouncedQuery,
+                events = events,
+                eventsFetchStatus = eventsFetchStatus,
+                authNavController = authNavController,
+                recentlyPlayed = recentlyPlayed,
+                replays = replays,
+                replayFetchStatus = replayFetchStatus,
+                courses = courses,
+                courseFetchStatus = courseFetchStatus,
+                challenges = challenges,
+                challengesFetchStatus = challengesFetchStatus
+            )
+        }
+    }
+}
+
+@Composable
+private fun LearnContent(
+    isSearching: Boolean,
+    searchStatus: FetchStatus?,
+    searchResults: List<Entity>?,
+    searchModel: SearchModel,
+    debouncedQuery: MutableState<String>,
+    events: List<Event>?,
+    eventsFetchStatus: FetchStatus?,
+    authNavController: NavHostController,
+    recentlyPlayed: List<RecentlyPlayed>?,
+    replays: List<Entity>?,
+    replayFetchStatus: FetchStatus,
+    courses: List<Entity>?,
+    courseFetchStatus: FetchStatus,
+    challenges: List<ChallengeWithProof>?,
+    challengesFetchStatus: FetchStatus?,
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 16.dp, top = 16.dp)
+    ) {
+        LearnSearchView(searchModel = searchModel, debouncedQuery = debouncedQuery)
+
+        if (isSearching) {
+            SearchContent(
+                searchStatus = searchStatus,
+                debouncedQuery = debouncedQuery,
+                searchResults = searchResults,
+                searchModel = searchModel
+            )
+        } else {
+            events?.let { eventsList ->
+                Spacer(modifier = Modifier.padding(top = 8.dp))
+                EventsShelfHeader()
+                when (eventsFetchStatus) {
+                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                    FetchStatus.SUCCESS -> EventShelf(
+                        events = eventsList,
+                        onNavigateToDetails = {
+                            authNavController.navigate("${Screen.EventDetails.route}/$it")
                         }
-                    }
+                    )
+
+                    else -> NoContentView()
                 }
-                item {
-                    events?.let { eventsList ->
-                        Column(Modifier.padding(horizontal = 8.dp)) {
-                            EventsShelfHeader()
-                            when (eventsFetchStatus) {
-                                FetchStatus.LOADING_DATA -> LoadingIndicator()
-                                FetchStatus.SUCCESS -> EventShelf(
-                                    events = eventsList,
-                                    onNavigateToDetails = {
-                                        authNavController.navigate("${Screen.EventDetails.route}/$it")
-                                    }
-                                )
-
-                                else -> NoContentView()
-                            }
-                        }
+            }
+            recentlyPlayed?.let {
+                if (it.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.continue_learning),
+                            style = typography(TextVariant.Heading3),
+                            textAlign = TextAlign.Left
+                        )
                     }
+                    RecentlyPlayedShelf(
+                        recentlyPlayed = it,
+                        modifier = Modifier.height(180.dp)
+                    )
                 }
-                item {
-                    courses?.let {
-                        Column(Modifier.padding(horizontal = 8.dp)) {
-                            EntityShelfHeader(
-                                entities = it,
-                                title = stringResource(id = R.string.courses),
-                                status = courseFetchStatus
-                            )
-                            when (courseFetchStatus) {
-                                FetchStatus.LOADING_DATA ->
-                                    LoadingIndicator()
-
-                                FetchStatus.SUCCESS ->
-                                    EntityShelf(entities = it)
-
-                                else ->
-                                    NoContentView()
-                            }
-                        }
-                    }
+            }
+            replays?.let {
+                Spacer(modifier = Modifier.padding(top = 24.dp))
+                EntityShelfHeader(
+                    entities = it,
+                    title = stringResource(id = R.string.replays),
+                    status = replayFetchStatus
+                )
+                when (replayFetchStatus) {
+                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                    FetchStatus.SUCCESS -> EntityShelf(entities = it)
+                    else -> NoContentView()
                 }
-                item {
-                    replays?.let {
-                        Column(Modifier.padding(horizontal = 8.dp)) {
-                            EntityShelfHeader(
-                                entities = it,
-                                title = stringResource(id = R.string.replays),
-                                status = replayFetchStatus
-                            )
-                            when (replayFetchStatus) {
-                                FetchStatus.LOADING_DATA ->
-                                    LoadingIndicator()
-
-                                FetchStatus.SUCCESS ->
-                                    EntityShelf(entities = it)
-
-                                else ->
-                                    NoContentView()
-                            }
-                        }
-                    }
+            }
+            courses?.let {
+                Spacer(modifier = Modifier.padding(top = 24.dp))
+                EntityShelfHeader(
+                    entities = it,
+                    title = stringResource(id = R.string.courses),
+                    status = courseFetchStatus
+                )
+                when (courseFetchStatus) {
+                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                    FetchStatus.SUCCESS -> EntityShelf(entities = it)
+                    else -> NoContentView()
                 }
-                item {
-                    challenges?.let {
-                        Column(Modifier.padding(horizontal = 8.dp)) {
-                            ChallengeShelfHeader(
-                                challenges = it.map { it.challenge },
-                                title = stringResource(id = R.string.challenges_label),
-                                status = challengesFetchStatus
-                            )
-                            when (challengesFetchStatus) {
-                                FetchStatus.LOADING_DATA ->
-                                    LoadingIndicator()
-
-                                FetchStatus.SUCCESS ->
-                                    ChallengeShelf(challengesWithProof = it) { challengeId ->
-                                        authNavController.navigate("${Screen.Challenge.route}/$challengeId")
-                                    }
-
-                                else ->
-                                    NoContentView()
-                            }
+            }
+            challenges?.let {
+                Spacer(modifier = Modifier.padding(top = 24.dp))
+                ChallengeShelfHeader()
+                when (challengesFetchStatus) {
+                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                    FetchStatus.SUCCESS ->
+                        ChallengeShelf(challengesWithProof = it) { challengeId ->
+                            authNavController.navigate("${Screen.Challenge.route}/$challengeId")
                         }
-                    }
+
+                    else -> NoContentView()
                 }
             }
         }
@@ -320,9 +347,7 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -335,7 +360,8 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
             val entityType = entities.first().entityType.name
             Button(
                 modifier = Modifier
-                    .height(35.dp),
+                    .height(35.dp)
+                    .padding(end = 16.dp),
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
@@ -345,40 +371,47 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
                     }
                 }
             ) {
-                Text(text = stringResource(R.string.view_all))
+                ViewAllLabel()
             }
         }
     }
 }
 
 @Composable
-private fun ChallengeShelfHeader(challenges: List<Challenge>, title: String, status: FetchStatus) {
+private fun ViewAllLabel() {
+    Text(
+        text = stringResource(R.string.view_all),
+        style = typography(TextVariant.ButtonSmall),
+        color = MaterialTheme.colorScheme.tertiary
+    )
+}
+
+@Composable
+private fun ChallengeShelfHeader() {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = title,
+            text = stringResource(id = R.string.challenges_label),
             style = typography(TextVariant.Heading3),
             textAlign = TextAlign.Left
         )
-        if (status == FetchStatus.SUCCESS && challenges.isNotEmpty()) {
-            Button(
-                modifier = Modifier.height(35.dp),
-                type = ButtonType.Ghost,
-                onClick = {
-                    scope.launch {
-                        navController.navigate(Screen.ViewAllChallenges.route)
-                    }
+        Button(
+            modifier = Modifier
+                .height(35.dp)
+                .padding(end = 16.dp),
+            type = ButtonType.Ghost,
+            onClick = {
+                scope.launch {
+                    navController.navigate(Screen.ViewAllChallenges.route)
                 }
-            ) {
-                Text(text = stringResource(R.string.view_all))
             }
+        ) {
+            ViewAllLabel()
         }
     }
 }
@@ -388,9 +421,7 @@ private fun EventsShelfHeader() {
     val navController = LocalAuthNavController.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -400,7 +431,9 @@ private fun EventsShelfHeader() {
             textAlign = TextAlign.Left
         )
         Button(
-            modifier = Modifier.height(35.dp),
+            modifier = Modifier
+                .height(35.dp)
+                .padding(end = 16.dp),
             type = ButtonType.Ghost,
             onClick = {
                 scope.launch {
@@ -408,7 +441,7 @@ private fun EventsShelfHeader() {
                 }
             }
         ) {
-            Text(text = stringResource(R.string.view_all))
+            ViewAllLabel()
         }
     }
 }
@@ -497,7 +530,7 @@ private fun NotStartedChallengeCard(
 }
 
 @Composable
-private fun LoadingIndicator() {
+fun LoadingIndicator() {
     Box(
         modifier =
         Modifier

@@ -2,6 +2,7 @@ package com.growthday.views
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,7 +40,7 @@ fun EntityInfiniteScrollView(
     getNextBatch: suspend () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             contentPadding = PaddingValues(horizontal = 16.dp),
         ) {
@@ -51,6 +52,25 @@ fun EntityInfiniteScrollView(
                                 getNextBatch()
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun EntityInfiniteScrollViewAlt(
+    entities: List<Entity>?,
+    getNextBatch: suspend () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    Column(modifier = Modifier.fillMaxSize()) {
+        entities?.forEachIndexed { index, entity ->
+            EntityInfiniteScrollCard(entity = entity).apply {
+                if (index == entities.size - 5) {
+                    scope.launch {
+                        getNextBatch()
                     }
                 }
             }

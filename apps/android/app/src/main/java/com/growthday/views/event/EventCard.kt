@@ -65,122 +65,129 @@ fun EventCard(
         else -> Grey70
     }
 
-    Surface(
-        modifier = Modifier
-            .then(
-                if (isHorizontalList) {
-                    Modifier.width(300.dp)
-                } else {
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
-                }
-            )
-            .clickable {
-                onNavigateToDetails(event.id)
-            },
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.onPrimary,
-        shadowElevation = 2.dp
-    ) {
-        Column {
-            event.images?.firstOrNull()?.let { imageUrl ->
-                SubcomposeAsyncImage(
-                    model = imageUrl.url,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(16 / 9f)
-                        .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
-                        .height(200.dp),
-                    contentScale = ContentScale.Crop,
-                    success = { SubcomposeAsyncImageContent() }
+    Box(modifier = Modifier.padding(start = 2.dp)) {
+        Surface(
+            modifier = Modifier
+                .then(
+                    if (isHorizontalList) {
+                        Modifier.width(300.dp)
+                    } else {
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                    }
                 )
-            }
-
-            Column(
-                modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
-            ) {
-                Text(
-                    text = event.formattedTime,
-                    color = dateTextColor,
-                    style = typography(textVariant = TextVariant.BodySmall),
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                ) {
-                    Text(
-                        text = event.title,
-                        maxLines = 2,
-                        style = typography(TextVariant.Heading5),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        overflow = TextOverflow.Ellipsis,
+                .clickable {
+                    onNavigateToDetails(event.id)
+                },
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.onPrimary,
+            shadowElevation = 2.dp
+        ) {
+            Column {
+                event.images?.firstOrNull()?.let { imageUrl ->
+                    SubcomposeAsyncImage(
+                        model = imageUrl.url,
+                        contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .align(Alignment.TopStart)
+                            .aspectRatio(16 / 9f)
+                            .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                            .height(200.dp),
+                        contentScale = ContentScale.Crop,
+                        success = { SubcomposeAsyncImageContent() }
                     )
                 }
-            }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+                Column(
+                    modifier = Modifier.padding(
+                        top = 8.dp,
+                        start = 16.dp,
+                        end = 16.dp,
+                        bottom = 16.dp
+                    )
+                ) {
+                    Text(
+                        text = event.formattedTime,
+                        color = dateTextColor,
+                        style = typography(textVariant = TextVariant.BodySmall),
+                    )
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 10.dp, horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                when {
-                    event.liveState == EntityLiveState.UPCOMING && !rsvpState.isRSVPLoading -> {
-                        if (rsvpState.isRSVPed) {
-                            Box(modifier = Modifier.padding(vertical = 6.dp)) {
-                                PresenceView(
-                                    text = stringResource(R.string.going),
-                                    icon = Icons.Outlined.Check,
-                                    bgColor = Success
-                                )
-                            }
-                        } else {
-                            RsvpButton {
-                                onRsvp(event)
-                            }
-                        }
-                    }
+                    Spacer(modifier = Modifier.height(4.dp))
 
-                    rsvpState.isRSVPLoading -> {
-                        Box(modifier = Modifier.padding(vertical = 10.dp)) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp))
-                        }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Text(
+                            text = event.title,
+                            maxLines = 2,
+                            style = typography(TextVariant.Heading5),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.TopStart)
+                        )
                     }
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
                 Row(
                     modifier = Modifier
-                        .clickable {
-                            shareEvent(context, event.shareUrl, event.title)
-                        }
-                        .padding(end = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .fillMaxWidth()
+                        .padding(vertical = 10.dp, horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Share,
-                        contentDescription = stringResource(R.string.share),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.share),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        style = typography(textVariant = TextVariant.Button)
-                    )
+                    when {
+                        event.liveState == EntityLiveState.UPCOMING && !rsvpState.isRSVPLoading -> {
+                            if (rsvpState.isRSVPed) {
+                                Box(modifier = Modifier.padding(vertical = 6.dp)) {
+                                    PresenceView(
+                                        text = stringResource(R.string.going),
+                                        icon = Icons.Outlined.Check,
+                                        bgColor = Success
+                                    )
+                                }
+                            } else {
+                                RsvpButton {
+                                    onRsvp(event)
+                                }
+                            }
+                        }
+
+                        rsvpState.isRSVPLoading -> {
+                            Box(modifier = Modifier.padding(vertical = 10.dp)) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Row(
+                        modifier = Modifier
+                            .clickable {
+                                shareEvent(context, event.shareUrl, event.title)
+                            }
+                            .padding(end = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Share,
+                            contentDescription = stringResource(R.string.share),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.share),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            style = typography(textVariant = TextVariant.Button)
+                        )
+                    }
                 }
             }
         }

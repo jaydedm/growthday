@@ -84,7 +84,6 @@ import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
 import com.growthday.screens.PublicProfileScreen
 import com.growthday.screens.ReferralScreen
-import com.growthday.screens.SearchScreen
 import com.growthday.screens.ViewAllChallenges
 import com.growthday.screens.ViewAllEventsScreen
 import com.growthday.screens.ViewAllScreen
@@ -139,6 +138,7 @@ fun AuthenticatedStack() {
         "${Screen.DailyCameraPreview.route}/{displayName}",
         Screen.ViewAllEvents.route,
         "${Screen.EventDetails.route}/{id}",
+        Screen.Learn.route,
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -372,10 +372,6 @@ fun AuthenticatedStack() {
                     ViewAllEventsScreen()
                 }
                 dialog(
-                    route = Screen.Search.route,
-                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
-                ) { SearchScreen() }
-                dialog(
                     route = Screen.BrendonAIWebView.route,
                     deepLinks = Screen.BrendonAIWebView.deepLinks,
                     dialogProperties = DialogProperties(
@@ -460,15 +456,6 @@ fun TopBar(navController: NavHostController) {
             IconButton(onClick = { navController.handleNavigation(Screen.Notifications.route) }) {
                 Icon(
                     painterResource(R.drawable.baseline_notifications),
-                    stringResource(R.string.home_label),
-                    tint = MaterialTheme.colorScheme.tertiary
-                )
-            }
-            IconButton(onClick = {
-                navController.handleNavigation(Screen.Search.route)
-            }) {
-                Icon(
-                    painterResource(R.drawable.ic_bottom_nav_search),
                     stringResource(R.string.home_label),
                     tint = MaterialTheme.colorScheme.tertiary
                 )

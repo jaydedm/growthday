@@ -152,11 +152,6 @@ sealed class Screen(
         navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
     )
 
-    data object Plan : Screen(
-        "Plan",
-        R.string.plans_label,
-    )
-
     data object LifeScores : Screen(
         "Life Scores",
         R.string.life_scores_label,
@@ -240,11 +235,6 @@ sealed class Screen(
                 uriPattern = "$ROOT_URL/community"
             }
         )
-    )
-
-    data object Search : Screen(
-        "Search",
-        R.string.search_label
     )
 
     data object BrendonAIWebView : Screen(

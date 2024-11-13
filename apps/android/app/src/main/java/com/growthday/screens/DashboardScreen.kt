@@ -478,7 +478,7 @@ private enum class DashboardShelf {
 
         val label = when (this) {
             RECOMMENDED_VIDEOS -> stringResource(R.string.recommended_for_you)
-            CONTINUE_WATCHING -> stringResource(R.string.continue_watching)
+            CONTINUE_WATCHING -> stringResource(R.string.continue_learning)
         }
 
         val containerColor =
