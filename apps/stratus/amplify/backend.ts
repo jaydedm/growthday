@@ -1,6 +1,5 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { storage } from './storage/resource';
-import { stratusExample } from './functions/example/resource';
 import {
   configureRevenueCatBrazeEvents,
   revenueCatToBrazeHandler
@@ -28,8 +27,7 @@ const backend = defineBackend({
   // Lambdas
   applePaymentApiHandler,
   applePaymentRevenueCatHandler,
-  revenueCatToBrazeHandler,
-  stratusExample
+  revenueCatToBrazeHandler
 });
 
 overrideParameterStorePermissions(
