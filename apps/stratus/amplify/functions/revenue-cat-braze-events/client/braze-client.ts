@@ -17,7 +17,7 @@ export async function postBrazeUserTrack(request: BrazeTrackRequest) {
   logger.info(`POST ${url}`, {
     payload: toLogPayload(request)
   });
-  logger.debug('Braze request payload', request as any);
+  logger.debug('Braze request payload', { payload: request });
 
   const response = await axios.post(url, request, {
     headers: {
@@ -37,23 +37,11 @@ function toLogPayload(request: BrazeTrackRequest): any {
     attributes: request.attributes?.map((it) => {
       return {
         external_id: it.external_id,
-        entitlement_ids: it.entitlement_ids,
-        subscription_status: it.subscription_status
+        active_entitlement_ids: it.active_entitlement_ids,
+        gd_membership_status: it.gd_membership_status
       };
     }),
-    events: request.events?.map((it) => {
-      return {
-        name: it.name,
-        external_id: it.external_id
-      };
-    }),
-    purchases: request.purchases?.map((it) => {
-      return {
-        external_id: it.external_id,
-        price: it.price,
-        product_id: it.product_id,
-        quantity: it.quantity
-      };
-    })
+    events: request.events,
+    purchases: request.purchases
   };
 }

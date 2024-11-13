@@ -157,7 +157,15 @@ export function mapToBrazePurchase(
   if (!PURCHASE_EVENTS.includes(eventName)) {
     return null;
   }
+
   const props = event.properties;
+
+  // Stripe promotion grant (from RC webhook) is skipped for purchase
+  // Only `NON_SUBSCRIPTION_PURCHASE` purchase event can be triggered for store `PROMOTIONAL`
+  if (props.store === 'PROMOTIONAL') {
+    return null;
+  }
+
   return {
     external_id: props.appUserId,
     app_id: props.appId,
@@ -171,9 +179,6 @@ export function mapToBrazePurchase(
       ? new Date(props.purchasedAtMs).toISOString()
       : event.timestamp,
     properties: {
-      product_id: props.productId,
-      currency: props.currency,
-      price: props.price,
       original_transaction_id: props.originalTransactionId,
       offer_code: props.offerCode,
       period_type: props.periodType,

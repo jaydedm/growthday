@@ -2,7 +2,7 @@
  * Braze payload for `/user/track`.
  */
 export interface BrazeTrackRequest {
-  attributes?: any[];
+  attributes?: BrazeUserAttributes[];
   events?: BrazeCustomEvent[];
   purchases?: BrazePurchase[];
 }

@@ -145,11 +145,24 @@ describe('handler', () => {
       periodType: 'NORMAL',
       expectedType: 'product_change',
       membershipStatus: 'active'
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      expectedType: 'non_subscription_purchase',
+      periodType: 'PROMOTIONAL',
+      store: 'PROMOTIONAL',
+      membershipStatus: undefined
     }
   ])(
     'should handle $rcEventType events as custom events',
-    async ({ rcEventType, periodType, expectedType, membershipStatus }) => {
-      const sqsEvent = mockSqsEvent(rcEventType, periodType);
+    async ({
+      rcEventType,
+      periodType,
+      store,
+      expectedType,
+      membershipStatus
+    }) => {
+      const sqsEvent = mockSqsEvent(rcEventType, periodType, store);
       const attrs = deepCopy(attributes);
       if (membershipStatus) {
         attrs['gd_membership_status'] = membershipStatus;
@@ -167,7 +180,8 @@ describe('handler', () => {
               app_id: 'app2d5eebb13a',
               time: '2024-09-17T15:00:00.000Z'
             })
-          ]
+          ],
+          purchases: []
         })
       );
 
@@ -176,7 +190,11 @@ describe('handler', () => {
   );
 });
 
-function mockSqsEvent(rcEventType: string, periodType: string = 'NORMAL'): any {
+function mockSqsEvent(
+  rcEventType: string,
+  periodType: string = 'NORMAL',
+  store: string = 'APPLE'
+): any {
   const revenueCatEvent: RevenueCatEvent = jsonFromFile(
     'revenue-cat-event.json'
   );
@@ -188,6 +206,7 @@ function mockSqsEvent(rcEventType: string, periodType: string = 'NORMAL'): any {
 
   revenueCatEvent.event = rcEventType;
   revenueCatEvent.properties.periodType = periodType;
+  revenueCatEvent.properties.store = store;
 
   rudderStackEvent.detail = revenueCatEvent;
   sqsEvent.Records[0].body = JSON.stringify(rudderStackEvent);

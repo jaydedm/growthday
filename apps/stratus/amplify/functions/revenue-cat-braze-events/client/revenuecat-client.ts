@@ -83,7 +83,7 @@ export async function getAllEntitlements(): Promise<Record<string, string>> {
 
   const newEntitlements = response.reduce(
     (acc, item) => {
-      acc[item.id] = item.display_name;
+      acc[item.id] = item.lookup_key;
       return acc;
     },
     {} as Record<string, string>

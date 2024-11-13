@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getRcCustomer } from './revenuecat-client';
+import { getAllEntitlements, getRcCustomer } from './revenuecat-client';
 
 jest.mock('axios');
 jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
@@ -45,6 +45,26 @@ describe('getRcCustomer', () => {
       'entitlement-03'
     ]);
   });
+
+  it('calls /entitlements', async () => {
+    const url = `https://api.revenuecat.com/v2/projects/project-id/entitlements`;
+
+    mockEntitlements();
+
+    const entitlements = await getAllEntitlements();
+
+    expect(axios.get).toHaveBeenCalledWith(url, {
+      headers: {
+        Authorization: 'Bearer api-key'
+      }
+    });
+
+    expect(entitlements).toEqual({
+      'ent-id-01': 'entitlement-01',
+      'ent-id-02': 'entitlement-02',
+      'ent-id-03': 'entitlement-03'
+    });
+  });
 });
 
 function mockActiveEntitlements(
@@ -70,7 +90,8 @@ function mockEntitlements() {
       items: ['01', '02', '03'].map((it) => {
         return {
           id: `ent-id-${it}`,
-          display_name: `entitlement-${it}`
+          display_name: `Display name ${it}`,
+          lookup_key: `entitlement-${it}`
         };
       }),
       next_page: null
