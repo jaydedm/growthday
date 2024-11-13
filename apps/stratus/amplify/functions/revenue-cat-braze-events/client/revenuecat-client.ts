@@ -2,10 +2,17 @@ import axios from 'axios';
 import { getSSMParameter } from '../utils';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import Keyv from 'keyv';
 
 interface Paginated<T> {
   items: T[];
   next_page: string | null;
+}
+
+interface Entitlement {
+  id: string;
+  lookup_key: string;
+  display_name: string;
 }
 
 interface ActiveEntitlement {
@@ -28,6 +35,11 @@ const logger = new Logger({
   logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
+const THIRTY_SECONDS = 60 * 1000;
+const CACHE_ENTITLEMENTS = 'entitlements';
+
+const cache = new Keyv<Record<string, string>>({ ttl: THIRTY_SECONDS });
+
 /**
  * Retrieves the customer "full-picture" from RevenueCat.
  *
@@ -44,10 +56,41 @@ export async function getRcCustomer(userId: string): Promise<RcCustomer> {
     rcParams
   );
 
+  const allEntitlements = await getAllEntitlements();
+
   //If needed we might add additional call to retrieve subscriptions
   return {
-    activeEntitlementIds: activeEntitlements.map((it) => it.entitlement_id)
+    activeEntitlementIds: activeEntitlements
+      .map((it) => allEntitlements[it.entitlement_id])
+      .filter((it) => it)
   };
+}
+
+/**
+ * Retrieves all entitlements from RevenueCat and cache for 1 min.
+ * Unfortunately, RC v2 API returns internal IDs on customer API,
+ * and we need to map internal IDs to our representation.
+ */
+export async function getAllEntitlements(): Promise<Record<string, string>> {
+  const entitlements = await cache.get(CACHE_ENTITLEMENTS);
+
+  if (entitlements && Object.keys(entitlements).length > 0) {
+    return entitlements;
+  }
+
+  const rcParams = await getRcParams();
+  const response: Entitlement[] = await fetchAll(`entitlements`, rcParams);
+
+  const newEntitlements = response.reduce(
+    (acc, item) => {
+      acc[item.id] = item.display_name;
+      return acc;
+    },
+    {} as Record<string, string>
+  );
+
+  await cache.set(CACHE_ENTITLEMENTS, newEntitlements);
+  return newEntitlements;
 }
 
 async function fetchAll<T>(url: string, rcParams: RcParams): Promise<T[]> {

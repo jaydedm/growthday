@@ -11,6 +11,9 @@ jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
           .mockReturnValueOnce('https://api.revenuecat.com')
           .mockResolvedValueOnce('api-key')
           .mockResolvedValueOnce('project-id')
+          .mockReturnValueOnce('https://api.revenuecat.com')
+          .mockResolvedValueOnce('api-key')
+          .mockResolvedValueOnce('project-id')
       };
     })
   };
@@ -24,11 +27,9 @@ describe('getRcCustomer', () => {
   it('calls customers/active_entitlements', async () => {
     const url = `https://api.revenuecat.com/v2/projects/project-id/customers/${USER_ID}/active_entitlements`;
 
-    mockActiveEntitlements(
-      ['entitlement-01', 'entitlement-02'],
-      `${url}?page=2`
-    );
-    mockActiveEntitlements(['entitlement-03'], null);
+    mockActiveEntitlements(['ent-id-01', 'ent-id-02'], `${url}?page=2`);
+    mockActiveEntitlements(['ent-id-03'], null);
+    mockEntitlements();
 
     const rcCustomer = await getRcCustomer(USER_ID);
 
@@ -59,6 +60,20 @@ function mockActiveEntitlements(
         };
       }),
       next_page: nextPage
+    }
+  });
+}
+
+function mockEntitlements() {
+  mockedAxios.get.mockResolvedValueOnce({
+    data: {
+      items: ['01', '02', '03'].map((it) => {
+        return {
+          id: `ent-id-${it}`,
+          display_name: `entitlement-${it}`
+        };
+      }),
+      next_page: null
     }
   });
 }
