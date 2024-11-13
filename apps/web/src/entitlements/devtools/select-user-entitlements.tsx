@@ -38,7 +38,7 @@ export function SelectUserEntitlements() {
         label="Set User Entitlements"
         id="select-user-entitlement"
         SelectProps={{ multiple: true }}
-        value={entitlementsList}
+        value={devEntitlements}
         onChange={(event) =>
           entitlementsStore.set.devEntitlements(
             event.target.value as unknown as string[]
