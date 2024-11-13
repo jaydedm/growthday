@@ -79,7 +79,7 @@ class MeetupListViewModel {
 
         let isHostingTab = selectedTab as! MeetupListTabs == .hosting
 
-            let meetupResponse = await GrowthDayAPI.query(request: .searchMeetup(query: query, visibility: isHostingTab ? [.private, .public] : [.public], liveState: isHostingTab ? [.live, .upcoming, .canceled, .ended] : [.live, .upcoming], hosting: isHostingTab, from: currentFrom, size: pageSize, sortDirection: "asc"))
+            let meetupResponse = await GrowthDayAPI.query(request: .searchMeetup(query: query, visibility: isHostingTab ? [.private, .public] : [.public], liveState: isHostingTab ? [.live, .upcoming, .canceled, .ended] : [.live, .upcoming], hosting: isHostingTab, from: currentFrom, size: pageSize, sortDirection: "asc", sortField: "startTime"))
 
 
         guard let meetups = meetupResponse else {

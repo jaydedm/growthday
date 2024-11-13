@@ -33,7 +33,8 @@ struct MeetupCard: View {
                 meetupRSVPBadgeView
             }
 
-            NavigationLink(value: CommunityStackNavigationPath.meetupDetail(meetupId: item.id)) {
+            NavigationLink(destination:  MeetupScreen(meetupId: item.id)
+                .toolbar(.hidden, for: .tabBar)) {
                 EmptyView()
             }
             .opacity(0)
