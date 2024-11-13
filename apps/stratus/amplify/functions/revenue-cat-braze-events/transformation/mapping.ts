@@ -1,13 +1,13 @@
-import { RcWebhookEventType, RevenueCatEvent } from './types-revenue-cat';
+import { RcWebhookEventType, RevenueCatEvent } from '../types-revenue-cat';
 import {
   BrazeCustomEvent,
   BrazeEventName,
   BrazePurchase,
   BrazeTrackEvent,
   BrazeUserAttributes
-} from './types-braze';
-import { convertToSnakeCaseKey, formatGender, splitName } from './utils';
-import { getRcCustomer } from './client/revenuecat-client';
+} from '../types-braze';
+import { convertToSnakeCaseKey, formatGender, splitName } from '../utils';
+import { getRcCustomer } from '../client/revenuecat-client';
 import { getMembershipStatus } from './membership-status';
 
 /**

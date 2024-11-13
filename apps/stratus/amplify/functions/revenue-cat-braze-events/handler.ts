@@ -5,7 +5,7 @@ import {
   BrazeTrackEvent,
   BrazeTrackRequest
 } from './types-braze';
-import { mapToBrazeTrackEvent } from './mapping';
+import { mapToBrazeTrackEvent } from './transformation/mapping';
 import { SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';

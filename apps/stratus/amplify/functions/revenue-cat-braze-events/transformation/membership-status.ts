@@ -1,5 +1,5 @@
-import { RevenueCatEvent } from './types-revenue-cat';
-import { BrazeEventName } from './types-braze';
+import { RevenueCatEvent } from '../types-revenue-cat';
+import { BrazeEventName } from '../types-braze';
 
 /**
  * A hardcoded list of legacy subscriptions that should not be reflected

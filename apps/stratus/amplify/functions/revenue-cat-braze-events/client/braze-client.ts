@@ -26,8 +26,8 @@ export async function postBrazeUserTrack(request: BrazeTrackRequest) {
     }
   });
 
-  logger.info(`Braze response status: ${response.status}`);
-  logger.debug('Braze response', response.data);
+  logger.info(`Braze response status: ${response?.status}`);
+  logger.debug('Braze response', response?.data);
 
   return response;
 }
