@@ -1,4 +1,5 @@
 import SwiftUI
+import Amplify
 
 @Observable
 class Streaks {
@@ -27,10 +28,10 @@ class Streaks {
         if let activeStreak = streaks.first {
             let calendar = Calendar.current
             let today = calendar.startOfDay(for: Date())
-            let lastActive = calendar.startOfDay(for: activeStreak.lastActiveDate.foundationDate)
+            let lastActive = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: activeStreak.lastActiveDate.foundationDate)!)
             
             let isRecentlyActive = calendar.isDate(lastActive, inSameDayAs: today) ||
-                calendar.isDate(lastActive, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: today)!)
+            calendar.isDate(lastActive, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: today)!)
             
             if isRecentlyActive && activeStreak.count > activeCount {
                 activeCount = activeStreak.count

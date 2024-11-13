@@ -9,7 +9,8 @@ struct LeaderboardMonthPicker: View {
         
         return [
             currentDate,
-            calendar.date(byAdding: .month, value: -1, to: currentDate)!        ]
+            calendar.date(byAdding: .month, value: -1, to: currentDate)!        
+        ]
     }
     
     var body: some View {

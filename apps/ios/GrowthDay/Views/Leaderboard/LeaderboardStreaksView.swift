@@ -41,6 +41,16 @@ struct LeaderboardStreaksView: View {
     
     @ViewBuilder
     private var streakCard: some View {
+        var streakCount: Int {
+            withAnimation {
+                if streaks.activeCount > leaderboards.ownerLeaderboard?.highestStreakCount ?? 0 {
+                    streaks.activeCount
+                } else {
+                    leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
+                }                
+            }
+        }
+        
         VStack {
             HStack {
                 Text("Highest Streak this Month")
@@ -51,7 +61,7 @@ struct LeaderboardStreaksView: View {
                 Spacer()
                 
                 HStack {
-                    Text("\(streaks.activeCount)")
+                    Text("\(streakCount)")
                         .typography(.heading3)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
@@ -72,6 +82,11 @@ struct LeaderboardStreaksView: View {
                 .fill(.elevation1)
         }
         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+        .onFirstAppear {
+            Task {
+                await leaderboards.getOwnerLeaderboard()
+            }
+        }
     }
     
     @ViewBuilder

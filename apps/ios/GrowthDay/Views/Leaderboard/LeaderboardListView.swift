@@ -1,9 +1,5 @@
 import SwiftUI
 
-enum LeaderboardType {
-    case streaks, coins, referrals
-}
-
 struct LeaderboardListView: View {
     @Environment(Leaderboards.self) private var leaderboards
     @Binding var leaderboard: [SyncLeaderboard]
