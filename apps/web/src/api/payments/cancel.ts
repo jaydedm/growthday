@@ -1,13 +1,11 @@
 'use client';
 
+import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  getSubscriberInfoQueryKey,
-  listStripeSubscriptionsQueryKey
-} from './query-options';
+import { listStripeSubscriptionsQueryKey } from './query-options';
 
 export function useCancelSubscription() {
   const graphqlClient = useGraphqlClient();
@@ -25,7 +23,7 @@ export function useCancelSubscription() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: getSubscriberInfoQueryKey(userId)
+        queryKey: getEntitlementsQueryKey(userId)
       });
       queryClient.invalidateQueries({
         queryKey: listStripeSubscriptionsQueryKey(userId)
