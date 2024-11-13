@@ -51,6 +51,7 @@ fun JournalEditor(
     setCurrentQuestionIndex: (Int) -> Unit,
     maxImageCount: Int,
     containerModifier: Modifier? = Modifier,
+    imageUrl: String? = null,
     isPromptSelected: Boolean = true
 ) {
 
@@ -74,11 +75,19 @@ fun JournalEditor(
         Column {
             questions.forEachIndexed { index, question ->
                 if (index == currentQuestionIndex) {
-                    Text(
-                        question,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (imageUrl != null) {
+                        JournalImagePrompt(
+                            label = question,
+                            imageUrl = imageUrl,
+                            modifier = Modifier.padding(vertical = 8.dp)
+                        )
+                    } else {
+                        Text(
+                            question,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                     Box {
                         if (responses.getOrElse(index) { "" }.isEmpty()) {
                             Text(

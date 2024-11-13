@@ -63,6 +63,7 @@ import com.growthday.R
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
 import com.growthday.models.LocalDeveloperOptionsProvider
+import com.growthday.models.SearchJournalModel
 import com.growthday.models.SnackbarManager
 import com.growthday.models.SubscriptionPlan
 import com.growthday.screens.BrendonAIWebView
@@ -100,11 +101,14 @@ val LocalAuthNavController =
     compositionLocalOf<NavHostController> { error("No NavController provided to Authenticated Stack") }
 val LocalSubscriptionPlan =
     compositionLocalOf<SubscriptionPlan> { error("No SubscriptionPlan provided to AppNavigator") }
+val LocalSearchJournalViewModelProvider =
+    compositionLocalOf<SearchJournalModel> { error("No SearchJournalModel provided to AppNavigator") }
 
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
+    val searchJournalModel: SearchJournalModel = hiltViewModel()
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
@@ -113,9 +117,10 @@ fun AuthenticatedStack() {
     val routesWithoutTopBar = listOf(
         Screen.You.route,
         Screen.JournalList.route,
-        "${Screen.JournalUpdate.route}/{journalId}",
+        Screen.JournalUpdate.routeTemplate,
         "${Screen.JournalDetail.route}/{journalId}",
         Screen.JournalCreate.route,
+        Screen.JournalCreate.routeTemplate,
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
@@ -184,7 +189,8 @@ fun AuthenticatedStack() {
         LocalAuthNavController provides navController,
         LocalUnauthNavController provides navController,
         LocalDeveloperOptionsProvider provides developerOptionsModel,
-        LocalSubscriptionPlan provides subscriptionPlan
+        LocalSubscriptionPlan provides subscriptionPlan,
+        LocalSearchJournalViewModelProvider provides searchJournalModel
     ) {
         Scaffold(
             // Needed to make some screens behind the status bar

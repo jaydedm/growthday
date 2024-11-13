@@ -52,9 +52,9 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     // Fetches DashboardProgress from dynamo and updates local db with the response
     override suspend fun fetchProgress() {
         try {
-            withContext(Dispatchers.IO) {
-                val userId = Amplify.Auth.getCurrentUser().userId
-                DashboardRequests.getDashboardProgressBy(userId, Date())?.let {
+            val userId = Amplify.Auth.getCurrentUser().userId
+            DashboardRequests.getDashboardProgressBy(userId, Date())?.let {
+                withContext(Dispatchers.IO) {
                     storeProgress(it)
                 }
             }

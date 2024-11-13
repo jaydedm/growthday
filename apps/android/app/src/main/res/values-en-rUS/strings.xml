@@ -99,6 +99,8 @@
   <string name="error_passwords_do_not_match">Passwords do not match</string>
   <string name="error_required">Required</string>
   <string name="evening_reflection">Evening Reflection</string>
+  <string name="event_detail_label">Event Details</string>
+  <string name="event_has_ended">Event has ended</string>
   <string name="explore">Explore</string>
   <string name="feature_request_for">Feature Request for</string>
   <string name="feature_suggestion">Feature suggestion</string>
@@ -150,6 +152,7 @@
   <string name="join">Join</string>
   <string name="join_challenge_label">Join Challenge</string>
   <string name="join_challenge_to_unlock">Join challenge to unlock</string>
+  <string name="join_live">Join live</string>
   <string name="journal">Journal</string>
   <string name="journal_label">Journal</string>
   <string name="journal_submitted">Journal Submitted</string>
@@ -245,9 +248,12 @@
   <string name="notes_label">Notes</string>
   <string name="notes_placeholder">Start taking notes</string>
   <string name="notifications_label">Notifications</string>
+  <string name="off_to_a_great_start">Off to a great start!</string>
+  <string name="one_reply">1 Reply</string>
   <string name="open_settings">Open Settings</string>
   <string name="or">Or</string>
   <string name="or_email_us_at">Or email us at:</string>
+  <string name="overview">Overview</string>
   <string name="paid_rewards">Paid rewards</string>
   <string name="paid_subscribers">Paid Subscribers</string>
   <string name="participants_total">Participants (%1$s)</string>
@@ -293,11 +299,15 @@
   <string name="referral_rewards_description">Track the number of people who signed up for GrowthDay with your link and get paid!</string>
   <string name="remove">Remove</string>
   <string name="remove_daily">Remove Daily</string>
+  <string name="remove_image">Remove Image</string>
   <string name="remove_recurrence">Remove recurrence</string>
   <string name="remove_weekly">Remove Weekly</string>
   <string name="repeat_item">Repeat item</string>
   <string name="repeat_weekly">Repeat Weekly</string>
   <string name="replays">Replays</string>
+  <string name="replies">Replies</string>
+  <string name="replies_format">%1$s Replies</string>
+  <string name="reply">Reply</string>
   <string name="report_issue">Report issue</string>
   <string name="resend_code">Resend Code</string>
   <string name="reset">Reset</string>
@@ -355,6 +365,7 @@
   <string name="test_video">Test video</string>
   <string name="this_month_rewards">This month’s rewards</string>
   <string name="timezone_changed_successfully">Timezone changed successfully</string>
+  <string name="today_date">Today • %%1$s - %%2$s</string>
   <string name="today_pst">Today • %1$s - %2$s PST</string>
   <string name="todays_mindset">Today\'s Mindset</string>
   <string name="total_leads">Total Leads</string>
@@ -374,6 +385,7 @@
   <string name="view_all_events">View All Events</string>
   <string name="view_less">View less</string>
   <string name="view_pinned_messages">View pinned messages</string>
+  <string name="watch">Watch</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins, and the top mindset and performance coaches in the world</string>
   <string name="welcome_card_0_title">Legendary Coaches and Speakers at Your Fingertips</string>
   <string name="welcome_card_1_description">Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach</string>
@@ -419,9 +431,6 @@
     <item quantity="one">Meetup starts in %d minute</item>
     <item quantity="other">Meetup starts in %d minutes</item>
   </plurals>
-  <string name="event_has_ended">Event has ended</string>
-  <string name="watch">Watch</string>
-  <string name="join_live">Join live</string>
   <plurals name="event_starts_in_weeks">
     <item quantity="one">Event starts in %d week</item>
     <item quantity="other">Event starts in %d weeks</item>
@@ -438,11 +447,4 @@
     <item quantity="one">Event starts in %d minute</item>
     <item quantity="other">Event starts in %d minutes</item>
   </plurals>
-  <string name="overview">Overview</string>
-  <string name="event_detail_label">Event Details</string>
-  <string name="remove_image">Remove Image</string>
-  <string name="reply">Reply</string>
-  <string name="one_reply">1 Reply</string>
-  <string name="replies_format">%1$s Replies</string>
-  <string name="replies">Replies</string>
 </resources>

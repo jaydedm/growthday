@@ -13,31 +13,42 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.R
 import com.growthday.models.CreateJournalViewModel
 import com.growthday.models.SearchJournalModel
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
+import com.growthday.utils.formattedAsYYYYMMDD
+import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreateJournal(
-    viewModel: SearchJournalModel = hiltViewModel(),
     navController: NavController? = null,
     isPromptSelected: Boolean = true,
+    growthLoopStepId: String? = null,
+    imageUrl: String? = null,
     onJournalCreated: (() -> Unit)? = null,
     modifier: Modifier? = Modifier,
 ) {
     val context = LocalContext.current
 
-    val createJournalViewModel: CreateJournalViewModel = viewModel()
+    val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
+    val createJournalViewModel: CreateJournalViewModel = hiltViewModel()
 
     LaunchedEffect(Unit) {
-        createJournalViewModel.loadInitialData(context)
-        if (!isPromptSelected) {
-            createJournalViewModel.localSelectedJournalType.value = JournalType.CUSTOM
-            createJournalViewModel.initializeQuestionsAndResponses(context, JournalType.CUSTOM)
+        if (growthLoopStepId != null) {
+            val growthLoopJournalId =
+                "dashboard#${Date().formattedAsYYYYMMDD()}#${growthLoopStepId}"
+            viewModel.setParentId(growthLoopJournalId)
+            createJournalViewModel.getGrowthLoopPrompt(growthLoopStepId)
+        } else {
+            createJournalViewModel.loadInitialData(context)
+            if (!isPromptSelected) {
+                createJournalViewModel.localSelectedJournalType.value = JournalType.CUSTOM
+                createJournalViewModel.initializeQuestionsAndResponses(context, JournalType.CUSTOM)
+            }
         }
     }
 
@@ -88,6 +99,7 @@ fun CreateJournal(
 
             JournalEditor(
                 isPromptSelected = isPromptSelected,
+                imageUrl = imageUrl,
                 questions = questions.value,
                 responses = responses.value,
                 onTextChanged = { index, newValue ->
@@ -105,6 +117,9 @@ fun CreateJournal(
                     )
                     keyboardController?.hide()
                     navController?.popBackStack()
+                    growthLoopStepId?.let {
+                        createJournalViewModel.upsertGrowthLoopProgress(it)
+                    }
                     onJournalCreated?.let { it() }
                 },
                 isSaveEnabled = isSaveEnabled.value,

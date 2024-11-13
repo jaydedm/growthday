@@ -15,8 +15,34 @@ sealed class Screen(
     @NonNls val route: String,
     @StringRes val labelResId: Int,
     val navArgs: List<NamedNavArgument> = emptyList(),
-    val deepLinks: List<NavDeepLink> = emptyList()
+    val deepLinks: List<NavDeepLink> = emptyList(),
 ) {
+    fun createRoute(args: Map<String, Any?> = emptyMap()): String {
+        // If no args provided or no navArgs defined, return base route
+        if (args.isEmpty() || navArgs.isEmpty()) {
+            return route
+        }
+
+        // Filter out null values and create query parameters
+        val queryParams = args.entries
+            .filter { (key, value) ->
+                value != null && navArgs.any { it.name == key }
+            }
+            .joinToString("&") { (key, value) ->
+                "$key=$value"
+            }
+
+        return if (queryParams.isEmpty()) route else "$route?$queryParams"
+    }
+
+    val routeTemplate: String
+        get() {
+            val argPatterns = navArgs.joinToString("&") {
+                "${it.name}={${it.name}}"
+            }
+            return if (argPatterns.isEmpty()) route else "$route?$argPatterns"
+        }
+
     data object Welcome : Screen(
         "Welcome Screen",
         R.string.welcome
@@ -87,13 +113,37 @@ sealed class Screen(
 
     data object JournalCreate : Screen(
         "journal_create",
-        R.string.journal
+        R.string.journal,
+        navArgs = listOf(
+            navArgument("growthLoopStepId") {
+                type = NavType.StringType
+                nullable = true
+            },
+            navArgument("isPromptSelected") {
+                type = NavType.BoolType
+                defaultValue = true
+            },
+            navArgument("imageUrl") {
+                type = NavType.StringType
+                nullable = true
+            }
+        )
     )
 
     data object JournalUpdate : Screen(
         "journal_update",
         R.string.journal,
-        navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+        navArgs = listOf(
+            navArgument("journalId") { type = NavType.StringType },
+            navArgument("imageUrl") {
+                type = NavType.StringType
+                nullable = true
+            },
+            navArgument("growthLoopStepId") {
+                type = NavType.StringType
+                nullable = true
+            }
+        )
     )
 
     data object JournalDetail : Screen(

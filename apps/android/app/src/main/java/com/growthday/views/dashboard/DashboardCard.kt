@@ -21,30 +21,32 @@ import androidx.compose.ui.unit.dp
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
-@Composable
 // TODO: Dark mode support
+@Composable
 fun DashboardCard(
     onClick: () -> Unit,
     imageResId: Int,
     titleResId: Int,
     subtitleResId: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    additionalContent: @Composable () -> Unit = {}
 ) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(
-                min = 60.dp,
-                max = 115.dp
+                min = 115.dp,
+                max = 200.dp
             ),
         shape = RoundedCornerShape(12.dp),
-        onClick = { onClick() }
+        onClick = { onClick() },
     ) {
         Box {
             Image(
                 painter = painterResource(id = imageResId),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize()
             )
 
             Row(
@@ -55,7 +57,6 @@ fun DashboardCard(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 40.dp)
                 ) {
                     Text(
                         text = stringResource(titleResId),
@@ -69,6 +70,8 @@ fun DashboardCard(
                         style = typography(TextVariant.Caption),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+
+                    additionalContent()
                 }
             }
         }

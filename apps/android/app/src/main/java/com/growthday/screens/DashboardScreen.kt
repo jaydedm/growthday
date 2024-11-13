@@ -53,6 +53,7 @@ import com.growthday.models.DashboardScreenModel
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.DashboardCardState
 import com.growthday.models.state.DashboardState
+import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
@@ -64,6 +65,7 @@ import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
 import com.growthday.views.dashboard.DashboardCard
 import com.growthday.views.dashboard.FeaturedVideoCard
+import com.growthday.views.dashboard.MindsetJournalCard
 import com.growthday.views.dashboard.RecommendedShelf
 import com.growthday.views.dashboard.StreakIndicator
 import com.growthday.views.learn.RecentlyPlayedShelf
@@ -171,13 +173,11 @@ fun DashboardScreen(
                                     growthLoopState = growthLoopState
                                 )
                                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                DashboardCard(
-                                    imageResId = R.drawable.journal,
-                                    titleResId = R.string.todays_mindset,
-                                    subtitleResId = R.string.fill_out_todays_prompt,
-                                    onClick = { navController.navigate(Screen.JournalCreate.route) },
+                                MindsetJournalCard(
+                                    growthLoopState = growthLoopState as? GrowthLoopState.Data,
+                                    mindsetCardData = mindsetCardState,
                                 )
-                            }
+                                    }
 
                             is DashboardCardItemState.Loading -> {
                                 SkeletonView(

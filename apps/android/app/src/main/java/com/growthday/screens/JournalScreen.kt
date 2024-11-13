@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.growthday.R
 import com.growthday.models.SearchJournalModel
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.journal.JournalList
 import com.growthday.views.journal.JournalPrivacyButton
@@ -20,7 +21,8 @@ import com.growthday.views.journal.JournalShareButton
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun JournalScreen(viewModel: SearchJournalModel) {
+fun JournalScreen() {
+    val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
     val growthCoin by viewModel.growthCoin.collectAsState()
 
     Column(

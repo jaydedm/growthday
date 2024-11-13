@@ -24,4 +24,7 @@ interface DashboardCardItemDao {
 
     @Query("SELECT * FROM dashboard_card_item WHERE entityId = :entityId")
     suspend fun getByEntityId(entityId: String): DashboardCardItemModel?
+
+    @Query("SELECT * FROM dashboard_card_item WHERE id = :id")
+    suspend fun getById(id: String): DashboardCardItemModel?
 }

@@ -19,10 +19,12 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalType
+import com.growthday.domain.usecase.GetDashboardCardItemByIdUseCase
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.listJournalByOwner
 import com.growthday.services.api.requests.listJournalByParentId
 import com.growthday.services.api.requests.searchJournal
+import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +37,9 @@ import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
-class SearchJournalModel @Inject constructor() : ViewModel() {
+class SearchJournalModel @Inject constructor(
+    private val getDashboardCardItemByIdUseCase: GetDashboardCardItemByIdUseCase
+) : ViewModel() {
 
     // State flows to hold the current list of journals, selected journal type, loading status, and query
     val journals = MutableStateFlow<List<Journal>>(emptyList())
@@ -247,7 +251,22 @@ class SearchJournalModel @Inject constructor() : ViewModel() {
                     growthCoin.value = coinTransaction
                 }
             }
+            parentId = null
         }
+    }
+
+    suspend fun getGrowthLoopPrompt(id: String): String? {
+        var prompt: String? = null
+        getDashboardCardItemByIdUseCase.invoke(id).collect { response ->
+            when (response) {
+                is Response.Loading -> {}
+                is Response.Error -> {}
+                is Response.Success -> {
+                    prompt = response.data.customPrompt
+                }
+            }
+        }
+        return prompt
     }
 
     fun setParentId(parentId: String) {

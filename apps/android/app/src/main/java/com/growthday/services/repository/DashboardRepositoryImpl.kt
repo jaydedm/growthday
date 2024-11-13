@@ -58,6 +58,20 @@ class DashboardRepositoryImpl @Inject constructor(
             }
         }
 
+    override suspend fun getDashboardCardItemById(id: String): Flow<Response<DashboardCardItemModel>> =
+        flow {
+            try {
+                val localCardItem = cardItemDao.getById(id)
+                if (localCardItem != null) {
+                    emit(Response.Success(localCardItem))
+                } else {
+                    emit(Response.Error(Exception("Failed to find local card item with id of: $id")))
+                }
+            } catch (e: Exception) {
+                emit(Response.Error(e))
+            }
+        }
+
     override suspend fun getDailyFire(entityId: String): Flow<Response<Entity>> = flow {
         try {
             val result = DashboardRequests.getDailyFire(entityId)

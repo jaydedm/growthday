@@ -42,14 +42,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.growthday.R
 import com.growthday.extensions.getScorePercentages
 import com.growthday.models.AssessmentPrompt
 import com.growthday.models.Lifescore
 import com.growthday.models.LifescoreTimeRange
 import com.growthday.models.LifescoreType
-import com.growthday.models.SearchJournalModel
 import com.growthday.navigation.LocalLifescoreViewModel
 import com.growthday.styles.Success
 import com.growthday.styles.TextVariant
@@ -431,8 +429,6 @@ fun LifescoreMetricCardHeader(
 //
 @Composable
 fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescore?) {
-
-    val viewModel: SearchJournalModel = viewModel()
     var expandJournalEditor by remember {
         mutableStateOf(false)
     }
@@ -541,7 +537,6 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
 
         if (expandJournalEditor) {
             CreateJournal(
-                viewModel = viewModel,
                 modifier = Modifier.height(400.dp)
             )
         }

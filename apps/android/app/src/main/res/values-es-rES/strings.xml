@@ -98,6 +98,8 @@
   <string name="error_passwords_do_not_match">Las contraseñas no coinciden</string>
   <string name="error_required">Requerido</string>
   <string name="evening_reflection">Reflexión nocturna</string>
+  <string name="event_detail_label">Detalles del Evento</string>
+  <string name="event_has_ended">El evento ha terminado</string>
   <string name="explore">Explorar</string>
   <string name="feature_request_for">Solicitud de función para</string>
   <string name="feature_suggestion">Sugerencia de funciones</string>
@@ -149,6 +151,7 @@
   <string name="join">Unirse</string>
   <string name="join_challenge_label">Unirse al Desafío</string>
   <string name="join_challenge_to_unlock">Únete al desafío para desbloquear</string>
+  <string name="join_live">Unirse en vivo</string>
   <string name="journal">Diario</string>
   <string name="journal_label">Diario</string>
   <string name="journal_submitted">Revista enviada</string>
@@ -244,9 +247,12 @@
   <string name="notes_label">Notas</string>
   <string name="notes_placeholder">¡Empieza a tomar notas</string>
   <string name="notifications_label">Notificaciones</string>
+  <string name="off_to_a_great_start">Off to a great start!</string>
+  <string name="one_reply">1 Respuesta</string>
   <string name="open_settings">Abrir Configuración</string>
   <string name="or">O</string>
   <string name="or_email_us_at">O envíenos un correo electrónico a:</string>
+  <string name="overview">Resumen</string>
   <string name="paid_rewards">Recompensas pagadas</string>
   <string name="paid_subscribers">Suscriptores de pago</string>
   <string name="participants_total">Participantes (%1$s)</string>
@@ -292,11 +298,15 @@
   <string name="referral_rewards_description">¡Haz un seguimiento de la cantidad de personas que se inscribieron en GrowthDay con tu enlace y recibirás un pago!</string>
   <string name="remove">Eliminar</string>
   <string name="remove_daily">Eliminar a diario</string>
+  <string name="remove_image">Eliminar imagen</string>
   <string name="remove_recurrence">Eliminar la recurrencia</string>
   <string name="remove_weekly">Eliminar semanalmente</string>
   <string name="repeat_item">Repetir artículo</string>
   <string name="repeat_weekly">Repite semanalmente</string>
   <string name="replays">Grabaciones</string>
+  <string name="replies">Respuestas</string>
+  <string name="replies_format">%1$s Respuestas</string>
+  <string name="reply">Responder</string>
   <string name="report_issue">Informar sobre un problema</string>
   <string name="resend_code">Enviar Código De nuevo</string>
   <string name="reset">Reiniciar</string>
@@ -354,6 +364,7 @@
   <string name="test_video">Probar video</string>
   <string name="this_month_rewards">Las recompensas de este mes</string>
   <string name="timezone_changed_successfully">Zona horaria actualizada con éxito</string>
+  <string name="today_date">Today • %%1$s - %%2$s</string>
   <string name="today_pst">Hoy • %1$s - %2$s PST</string>
   <string name="todays_mindset">La mentalidad de hoy</string>
   <string name="total_leads">Total de clientes potenciales</string>
@@ -373,6 +384,7 @@
   <string name="view_all_events">Ver Todos los Eventos</string>
   <string name="view_less">Ver menos</string>
   <string name="view_pinned_messages">Ver mensajes fijados</string>
+  <string name="watch">Ver</string>
   <string name="welcome_card_0_description">Brendon Burchard, Ed Mylett, Mel Robbins y los mejores entrenadores de mentalidad y rendimiento del mundo</string>
   <string name="welcome_card_0_title">Entrenadores y oradores legendarios al alcance de tu mano</string>
   <string name="welcome_card_1_description">Obtén un audio de entrenamiento de vida diaria de Brendon Burchard, el entrenador de alto rendimiento #1 del mundo</string>
@@ -418,9 +430,6 @@
     <item quantity="one">La reunión empieza en %d minuto</item>
     <item quantity="other">La reunión empieza en %d minutos</item>
   </plurals>
-  <string name="event_has_ended">El evento ha terminado</string>
-  <string name="watch">Ver</string>
-  <string name="join_live">Unirse en vivo</string>
   <plurals name="event_starts_in_weeks">
     <item quantity="one">El evento comienza en %d semana</item>
     <item quantity="other">El evento comienza en %d semanas</item>
@@ -437,11 +446,4 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
-  <string name="overview">Resumen</string>
-  <string name="event_detail_label">Detalles del Evento</string>
-  <string name="remove_image">Eliminar imagen</string>
-  <string name="reply">Responder</string>
-  <string name="one_reply">1 Respuesta</string>
-  <string name="replies_format">%1$s Respuestas</string>
-  <string name="replies">Respuestas</string>
 </resources>

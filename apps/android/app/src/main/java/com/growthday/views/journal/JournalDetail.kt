@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
@@ -45,6 +44,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.models.allowedImageCount
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.navigation.Screen
 import com.growthday.services.createJournalKey
 import com.growthday.services.readFromDataStore
@@ -59,9 +59,9 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 @Composable
 fun JournalDetail(
     journalId: String,
-    viewModel: SearchJournalModel = hiltViewModel(),
     navController: NavController
 ) {
+    val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
     val journal = viewModel.journals.value.find { it.id == journalId } ?: return
     val editedResponses =
         remember { mutableStateListOf(*journal.responses?.toTypedArray() ?: arrayOf()) }

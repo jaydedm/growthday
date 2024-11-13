@@ -125,32 +125,48 @@ class DashboardScreenModel @Inject constructor(
                         when (cardItemModel.order) {
                             1 -> {
                                 cardItemModel.entityId?.let {
-                                    fetchDailyFire(it, cardItemModel.id)
+                                    getDailyFireUseCase.invoke(it).collect { response ->
+                                        dailyFireState.value = when (response) {
+                                            is Response.Loading -> DashboardCardItemState.Loading
+                                            is Response.Success -> DashboardCardItemState.from(
+                                                cardItemModel = cardItemModel,
+                                                entity = response.data
+                                            )
+
+                                            is Response.Error -> DashboardCardItemState.Error
+                                        }
+                                    }
                                 }
                             }
 
                             2 -> {
-                                mindsetCardState.value = DashboardCardItemState.Data(
-                                    id = cardItemModel.id,
-                                )
+                                mindsetCardState.value = DashboardCardItemState.from(cardItemModel)
                             }
 
                             3 -> {
-                                checklistCardState.value = DashboardCardItemState.Data(
-                                    id = cardItemModel.id
-                                )
+                                checklistCardState.value =
+                                    DashboardCardItemState.from(cardItemModel)
                             }
 
                             4 -> {
                                 cardItemModel.entityId?.let {
-                                    fetchFeaturedVideo(it, cardItemModel.id)
+                                    getFeaturedVideoUseCase.invoke(it).collect { response ->
+                                        featuredVideoState.value = when (response) {
+                                            is Response.Loading -> DashboardCardItemState.Loading
+                                            is Response.Success -> DashboardCardItemState.from(
+                                                cardItemModel = cardItemModel,
+                                                entity = response.data
+                                            )
+
+                                            is Response.Error -> DashboardCardItemState.Error
+                                        }
+                                    }
                                 }
                             }
 
                             5 -> {
-                                eveningReviewCardState.value = DashboardCardItemState.Data(
-                                    id = cardItemModel.id
-                                )
+                                eveningReviewCardState.value =
+                                    DashboardCardItemState.from(cardItemModel)
                             }
                         }
                     }
@@ -199,34 +215,6 @@ class DashboardScreenModel @Inject constructor(
                 }
 
                 is Response.Error -> ProfileState.Initial.Error
-            }
-        }
-    }
-
-    suspend fun fetchDailyFire(entityId: String, dashboardCardId: String) {
-        getDailyFireUseCase.invoke(entityId).collect { response ->
-            dailyFireState.value = when (response) {
-                is Response.Loading -> DashboardCardItemState.Loading
-                is Response.Success -> DashboardCardItemState.Data(
-                    entity = response.data,
-                    id = dashboardCardId
-                )
-
-                is Response.Error -> DashboardCardItemState.Error
-            }
-        }
-    }
-
-    private suspend fun fetchFeaturedVideo(entityId: String, dashboardCardId: String) {
-        getFeaturedVideoUseCase.invoke(entityId).collect { response ->
-            featuredVideoState.value = when (response) {
-                is Response.Loading -> DashboardCardItemState.Loading
-                is Response.Success -> DashboardCardItemState.Data(
-                    entity = response.data,
-                    id = dashboardCardId
-                )
-
-                is Response.Error -> DashboardCardItemState.Error
             }
         }
     }

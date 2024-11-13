@@ -1,4 +1,5 @@
 package com.growthday.models
+
 import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
@@ -8,9 +9,13 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
 import com.amplifyframework.datastore.generated.model.JournalType
+import com.growthday.domain.usecase.GetDashboardCardItemByIdUseCase
+import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.services.JournalPreferencesKeys
+import com.growthday.services.api.response.Response
 import com.growthday.services.readFromDataStore
 import com.growthday.services.saveToDataStore
+import dagger.hilt.android.lifecycle.HiltViewModel
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,12 +23,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.Date
 import java.util.UUID
+import javax.inject.Inject
 
 /**
  * ViewModel for creating and managing journal entries.
  */
-class CreateJournalViewModel : ViewModel() {
+@HiltViewModel
+class CreateJournalViewModel @Inject constructor(
+    private val getDashboardCardItemByIdUseCase: GetDashboardCardItemByIdUseCase,
+    private val upsertGrowthLoopProgressUseCase: UpsertGrowthLoopProgressUseCase
+) : ViewModel() {
     // Mutable state variables for managing the UI state
     var localSelectedJournalType = mutableStateOf(JournalType.CUSTOM)
 
@@ -184,6 +195,26 @@ class CreateJournalViewModel : ViewModel() {
         }
         viewModelScope.launch {
             saveToDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
+        }
+    }
+
+    suspend fun getGrowthLoopPrompt(id: String) {
+        getDashboardCardItemByIdUseCase.invoke(id).collect { response ->
+            when (response) {
+                is Response.Loading -> {}
+                is Response.Error -> {}
+                is Response.Success -> {
+                    response.data.customPrompt?.let {
+                        questions.value = listOf(it)
+                    }
+                }
+            }
+        }
+    }
+
+    fun upsertGrowthLoopProgress(id: String) {
+        viewModelScope.launch {
+            upsertGrowthLoopProgressUseCase.invoke(id, Date())
         }
     }
 

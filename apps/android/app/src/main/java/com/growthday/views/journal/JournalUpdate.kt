@@ -36,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
@@ -46,6 +45,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.models.allowedImageCount
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.navigation.Screen
 import com.growthday.services.createJournalKey
 import com.growthday.services.dataStore
@@ -60,9 +60,12 @@ import kotlinx.coroutines.launch
 @Composable
 fun JournalUpdate(
     journalId: String,
-    viewModel: SearchJournalModel = hiltViewModel(),
-    navController: NavController
+    imageUrl: String? = null,
+    navController: NavController,
+    growthLoopStepId: String? = null
 ) {
+    val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
+    var label by remember { mutableStateOf("") }
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
@@ -85,6 +88,11 @@ fun JournalUpdate(
         if (savedDraft != null && savedDraft != journal.responses?.toList()) {
             editedResponses.clear()
             editedResponses.addAll(savedDraft!!)
+        }
+        growthLoopStepId?.let {
+            viewModel.getGrowthLoopPrompt(it)?.let { prompt ->
+                label = prompt
+            }
         }
     }
 
@@ -188,7 +196,8 @@ fun JournalUpdate(
                     )
 
                     JournalEditor(
-                        questions = journal.questions,
+                        questions = if (growthLoopStepId != null) listOf(label) else journal.questions,
+                        imageUrl = imageUrl,
                         responses = editedResponses,
                         onTextChanged = { index, newValue ->
                             editedResponses[index] = newValue

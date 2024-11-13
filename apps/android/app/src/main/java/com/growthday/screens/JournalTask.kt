@@ -28,11 +28,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.R
 import com.growthday.models.SearchJournalModel
 import com.growthday.models.formattedDate
+import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.ui.components.JournalCard
@@ -46,9 +46,9 @@ fun JournalTask(
     parentId: String,
     question: String?,
     isEnabled: Boolean,
-    onJournalCreated: () -> Unit,
-    viewModel: SearchJournalModel = viewModel(),
+    onJournalCreated: () -> Unit
 ) {
+    val viewModel = LocalSearchJournalViewModelProvider.current
     val scope = rememberCoroutineScope()
     val journals by viewModel.journals.collectAsState()
     var showJournalSheet by remember { mutableStateOf(false) }
@@ -170,7 +170,6 @@ fun JournalBottomSheet(
         } ?: kotlin.run {
             CreateJournal(
                 modifier = Modifier.fillMaxHeight(),
-                viewModel = viewModel,
                 isPromptSelected = false,
                 onJournalCreated = onJournalCreated
             )
