@@ -1,5 +1,6 @@
 import DatadogCore
 import DatadogRUM
+import DatadogCrashReporting
 import Statsig
 
 struct DatadogService {
@@ -15,6 +16,8 @@ struct DatadogService {
             ),
             trackingConsent: .granted
         )
+        
+        CrashReporting.enable()
 
         RUM.enable(
             with: RUM.Configuration(
