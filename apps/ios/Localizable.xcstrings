@@ -1816,6 +1816,9 @@
     "Already have an account?" : {
 
     },
+    "Ambassadors Link" : {
+
+    },
     "Are you sure you want to discard your changes?" : {
       "localizations" : {
         "de" : {
@@ -4781,6 +4784,9 @@
     "End Meetup" : {
 
     },
+    "Enter paypal email address" : {
+
+    },
     "Enter the 6-digit code" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5261,6 +5267,9 @@
           }
         }
       }
+    },
+    "Get 50% commission for referring anyone to GrowthDay via your link! You will need a Paypal account to receive commissions. Enter it below." : {
+
     },
     "Get a daily life-coaching audio from Brendon Burchard, the world’s #1 high-performance coach" : {
       "extractionState" : "stale",
@@ -5783,6 +5792,9 @@
           }
         }
       }
+    },
+    "Guidelines and Stats →" : {
+
     },
     "Heading 1" : {
       "comment" : "Button to set heading 1 formatting.",

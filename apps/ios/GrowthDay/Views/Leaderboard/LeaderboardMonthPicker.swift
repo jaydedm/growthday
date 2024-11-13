@@ -7,9 +7,9 @@ struct LeaderboardMonthPicker: View {
         let calendar = Calendar.current
         let currentDate = Date()
         
-        return (0..<12).compactMap { monthsAgo in
-            calendar.date(byAdding: .month, value: -monthsAgo, to: currentDate)
-        }
+        return [
+            currentDate,
+            calendar.date(byAdding: .month, value: -1, to: currentDate)!        ]
     }
     
     var body: some View {
@@ -19,14 +19,14 @@ struct LeaderboardMonthPicker: View {
                     leaderboards.selectedMonth = date
                 } label: {
                     let isSelected = calendar.isDate(date, equalTo: leaderboards.selectedMonth, toGranularity: .month)
-                    Text(date.formatted(.dateTime.month(.wide)))
+                    Text(date.formatted(as: "MMMM yyyy"))
                         .typography(.body)
                         .foregroundStyle(isSelected ? .blue : .textPrimary)
                 }
             }
         } label: {
             HStack {
-                Text(leaderboards.selectedMonth.formatted(.dateTime.month(.wide)))
+                Text(leaderboards.selectedMonth.formatted(as: "MMMM yyyy"))
                     .typography(.body)
                 Image(systemName: "chevron.down")
                     .font(.caption)

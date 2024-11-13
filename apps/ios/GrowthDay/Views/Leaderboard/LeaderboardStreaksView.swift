@@ -22,7 +22,6 @@ struct LeaderboardStreaksView: View {
             
             LeaderboardListView(
                 leaderboard: $leaderboardsBinding.streaksLeaderboard,
-                isMonthSelectable: true,
                 onScrollEnd: {
                     Task {
                         if leaderboards.streaksNextToken != nil {

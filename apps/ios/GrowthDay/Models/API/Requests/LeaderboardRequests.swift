@@ -6,7 +6,7 @@ extension GraphQLRequest {
     static func listLeaderboardStreaks(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardStreaks($month: String!, $nextToken: String = null) {
-              listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount(month: $month, sortDirection: DESC, nextToken: $nextToken) {
+              listLeaderboardByMonthAndHighestStreakCountAndTotalCoinsCount(month: $month, sortDirection: DESC, nextToken: $nextToken, filter: {highestStreakCount: {gt: 0}}) {
                 nextToken
                 items {
                   owner
@@ -77,7 +77,7 @@ extension GraphQLRequest {
     static func listLeaderboardCoins(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardCoins($month: String!, $nextToken: String = null) {
-              listLeaderboardByMonthAndTotalCoinsCount(month: $month, sortDirection: DESC, nextToken: $nextToken) {
+              listLeaderboardByMonthAndTotalCoinsCount(month: $month, sortDirection: DESC, nextToken: $nextToken, totalCoinsCount: {gt: 0}) {
                 nextToken
                 items {
                   owner
@@ -114,7 +114,7 @@ extension GraphQLRequest {
     static func listLeaderboardReferrals(for month: String, nextToken: String? = nil) -> GraphQLRequest<Items<SyncLeaderboard>> {
         let document = """
             query ListLeaderboardReferrals($month: String!, $nextToken: String = null) {
-              listLeaderboardByMonthAndTotalReferralsCount(month: $month, sortDirection: DESC, nextToken: $nextToken) {
+              listLeaderboardByMonthAndTotalReferralsCount(month: $month, sortDirection: DESC, nextToken: $nextToken, totalReferralsCount: {gt: 0}) {
                 nextToken
                 items {
                   owner
@@ -145,4 +145,41 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
+    
+    static func getReferralInfo() async -> GraphQLRequest<ReferralInfoResponse> {
+        let document = """
+            query GetReferralInfo {
+              referralProfile: getReferralProfile {
+                paypalEmail
+                referralCode
+              }
+              referralEarningsSummary: getReferralEarningsSummary {
+                currentMonthEarnings
+                totalCustomerCount
+                nextPayDay
+                totalEarningsPaid
+                totalLeadsCount
+                totalVisitorCount
+                transactions {
+                  customerCount
+                  earnings
+                  leadsCount
+                  transactionMonth
+                  visitorCount
+                }
+              }
+            }
+        """
+        
+        return GraphQLRequest<ReferralInfoResponse>(
+            document: document,
+            responseType: ReferralInfoResponse.self,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+}
+
+struct ReferralInfoResponse: Codable {
+    var referralProfile: ReferralProfile
+    var referralEarningsSummary: ReferralEarningsSummary
 }
