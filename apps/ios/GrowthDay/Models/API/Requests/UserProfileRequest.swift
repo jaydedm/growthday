@@ -13,6 +13,7 @@ extension GraphQLRequest {
                 owner
                 displayName
                 bio
+                totalCoinsCount
                 profileImage {
                     height
                     width

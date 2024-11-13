@@ -9982,6 +9982,9 @@
     "Signup" : {
 
     },
+    "Since %@" : {
+
+    },
     "Sorry to see you go..." : {
 
     },
@@ -10756,7 +10759,13 @@
         }
       }
     },
+    "To receive Coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops. These coins are important because they can become tie-breakers for Streak rewards and swag." : {
+
+    },
     "Today's Mindset" : {
+
+    },
+    "Total Coins" : {
 
     },
     "Track the number of people who signed up for GrowthDay with your link and get paid!" : {

@@ -6,10 +6,10 @@ struct LeaderboardCard: View {
     
     var body: some View {
         var streakCount: Int {
-            if streaks.activeCount > leaderboards.highestStreaksCount {
+            if streaks.activeCount > leaderboards.ownerLeaderboard?.highestStreakCount ?? 0 {
                 streaks.activeCount
             } else {
-                leaderboards.highestStreaksCount
+                leaderboards.ownerLeaderboard?.highestStreakCount ?? 0
             }
         }
         

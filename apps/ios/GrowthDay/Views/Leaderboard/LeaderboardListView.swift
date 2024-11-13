@@ -1,10 +1,15 @@
 import SwiftUI
 
+enum LeaderboardType {
+    case streaks, coins, referrals
+}
+
 struct LeaderboardListView: View {
     @Environment(Leaderboards.self) private var leaderboards
     @Binding var leaderboard: [SyncLeaderboard]
     var isMonthSelectable: Bool = false
     var onScrollEnd: (() -> Void)?
+    var type: LeaderboardType = .streaks
     
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
@@ -51,8 +56,17 @@ struct LeaderboardListView: View {
                                 
                                 Spacer()
                                 
-                                Text("\(item.highestStreakCount)")
-                                    .typography(.body)
+                                switch type {
+                                case .streaks:
+                                    Text("\(item.highestStreakCount)")
+                                        .typography(.body)
+                                case .coins:
+                                    Text("\(item.totalCoinsCount)")
+                                        .typography(.body)
+                                case .referrals:
+                                    Text("\(item.totalReferralsCount)")
+                                        .typography(.body)
+                                }
                             }
                             .padding(.horizontal, 20)
                             .padding(.vertical, 12)

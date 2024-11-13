@@ -35,6 +35,7 @@ struct LeaderboardScreen: View {
         .onFirstAppear {
             Task {
                 await leaderboards.onAppear()
+                await leaderboards.getOwnerLeaderboard()
             }
         }
         .toolbar {

@@ -14,7 +14,8 @@ struct LeaderboardReferralsView: View {
                             await leaderboards.loadMoreReferralsLeaderboards()
                         }
                     }
-                }
+                },
+                type: .referrals
             )
         }
         .refreshable {
