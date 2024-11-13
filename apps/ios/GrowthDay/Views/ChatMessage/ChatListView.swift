@@ -87,6 +87,9 @@ struct ChatListView: View {
 
                         }
                 }
+                VStack{}
+                    .id("bottom")
+                    .frame(height: 32)
             }
             .id(viewModel.list.count / 200)
             .padding(.horizontal, 16)

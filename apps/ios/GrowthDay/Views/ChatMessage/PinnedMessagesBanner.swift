@@ -55,7 +55,7 @@ struct PinnedMessagesBanner: View {
                     VStack(alignment: .leading) {
                         
                         MessageItemView(message: message)
-                            .id(message.id)
+                            .id("pinned-\(message.id)")
                             .padding(.vertical, 4)
 
                         Divider()

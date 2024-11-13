@@ -128,12 +128,13 @@ extension GraphQLRequest {
     ) -> GraphQLRequest<ListChatMessageResponse> {
         let operationName = "listMessageByRoomIdAndPinnedState"
         let document = """
-        query ListMessageByRoomIdAndPinnedState($roomId: ID!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String) {
+        query ListMessageByRoomIdAndPinnedState($roomId: ID!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String, $pinnedState: String) {
             \(operationName)(
                 roomId: $roomId
                 sortDirection: $sortDirection
                 limit: $limit
                 nextToken: $nextToken
+                pinnedState: {eq: $pinnedState}
             ) {
                 items {
                     type
