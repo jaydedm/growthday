@@ -1,8 +1,10 @@
 package com.growthday.views.dashboard
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,9 +13,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,85 +88,84 @@ fun FeaturedVideoCard(featuredVideo: Entity, autoplay: Boolean = false) {
         disabledContentColor = Color.Transparent
     )
 
-    featuredVideo.getImageUrl()?.let {
+    LaunchedEffect(Unit) {
+        AnalyticsService.track(
+            ElementVisible(
+                elementId = Identifiers.Screens.Dashboard.featuredVideoCard,
+                type = ElementType.CARD,
+                name = featuredVideo.title
+            )
+        )
+    }
 
-        LaunchedEffect(Unit) {
-            AnalyticsService.track(
-                ElementVisible(
-                    elementId = Identifiers.Screens.Dashboard.featuredVideoCard,
-                    type = ElementType.CARD,
-                    name = featuredVideo.title
+    LaunchedEffect(autoplay) {
+        if (autoplay) {
+            featuredVideo.act(
+                ActionContext(
+                    playerModel = playerModel, appContext = context
                 )
             )
         }
+    }
 
-        LaunchedEffect(autoplay) {
-            if (autoplay) {
-                featuredVideo.act(
-                    ActionContext(
-                        playerModel = playerModel, appContext = context
+    Card(
+        colors = cardColors,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(115.dp)
+            .drawWithCache {
+                onDrawBehind {
+                    drawRoundRect(
+                        brush = gradient,
+                        cornerRadius = CornerRadius(cornerRadius, cornerRadius)
+                    )
+                }
+            }
+            .clickable {
+                AnalyticsService.track(
+                    Click(
+                        elementId = Identifiers.Screens.Dashboard.featuredVideoCard,
+                        type = ElementType.CARD,
+                        name = featuredVideo.title
                     )
                 )
+                scope.launch {
+                    featuredVideo.act(
+                        ActionContext(
+                            playerModel = playerModel, appContext = context
+                        )
+                    )
+                }
             }
-        }
-
-        Card(
-            colors = cardColors,
+    ) {
+        Row(
             modifier = Modifier
+                .padding(16.dp)
                 .fillMaxWidth()
-                .height(115.dp)
-                .drawWithCache {
-                    onDrawBehind {
-                        drawRoundRect(
-                            brush = gradient,
-                            cornerRadius = CornerRadius(cornerRadius, cornerRadius)
-                        )
-                    }
-                }
-                .clickable {
-                    AnalyticsService.track(
-                        Click(
-                            elementId = Identifiers.Screens.Dashboard.featuredVideoCard,
-                            type = ElementType.CARD,
-                            name = featuredVideo.title
-                        )
-                    )
-                    scope.launch {
-                        featuredVideo.act(
-                            ActionContext(
-                                playerModel = playerModel, appContext = context
-                            )
-                        )
-                    }
-                }
         ) {
-            Row(
+            Column(
                 modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth()
+                    .weight(.6f)
+                    .fillMaxHeight()
+                    .align(Alignment.Top)
             ) {
-                Column(
-                    modifier = Modifier
-                        .weight(.6f)
-                        .fillMaxHeight()
-                        .align(Alignment.Top)
-                ) {
-                    Text(
-                        text = featuredVideo.title,
-                        style = typography(textVariant = TextVariant.Heading6).copy(fontWeight = FontWeight.ExtraBold),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .weight(.4f)
-                        .fillMaxHeight()
-                ) {
+                Text(
+                    text = featuredVideo.title,
+                    style = typography(textVariant = TextVariant.Heading6).copy(fontWeight = FontWeight.ExtraBold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .weight(.4f)
+                    .fillMaxHeight()
+            ) {
+                featuredVideo.getImageUrl()?.let {
                     SubcomposeAsyncImage(
-                        model = featuredVideo.getImageUrl(),
+                        model = it,
                         contentDescription = stringResource(R.string.featured_video_thumbnail_image),
                         filterQuality = FilterQuality.High,
                     ) {
@@ -172,6 +177,20 @@ fun FeaturedVideoCard(featuredVideo: Entity, autoplay: Boolean = false) {
                             contentScale = ContentScale.Fit,
                         )
                     }
+                } ?: Box( // Add this else branch for the placeholder
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 9f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.PlayArrow,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(48.dp)
+                    )
                 }
             }
         }

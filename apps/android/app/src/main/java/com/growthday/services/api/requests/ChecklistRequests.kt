@@ -19,6 +19,7 @@ import kotlinx.datetime.format
 
 object CheckListRequests {
     suspend fun getChecklistBy(date: LocalDate): Checklist? {
+        val owner = AuthSessionModel.getUser().userId
         val dateString = date.format(LocalDate.Formats.ISO)
         val document = """
             query GetChecklist(
@@ -41,7 +42,7 @@ object CheckListRequests {
         """.trimIndent()
 
         val variables = mapOf(
-            "owner" to AuthSessionModel.getUser().userId,
+            "owner" to owner,
             "date" to dateString
         )
 

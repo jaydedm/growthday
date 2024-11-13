@@ -1,6 +1,5 @@
 package com.growthday.screens
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
@@ -21,6 +20,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
@@ -73,6 +73,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -85,6 +86,7 @@ import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SnackbarManager
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.Entitlement
 import com.growthday.services.OfferPlacement
 import com.growthday.services.RevenueCatService
@@ -108,12 +110,14 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CheckListScreen() {
-    val navController = LocalYouScreenNavController.current
+fun CheckListScreen(
+    growthLoopStepId: String? = null
+) {
+    val navController = LocalAuthNavController.current
     val focusManager = LocalFocusManager.current
-    val calendarViewModel: CalendarViewModel = viewModel()
-    val checkListViewModel: ChecklistViewModel = viewModel()
+    val checkListViewModel = LocalCheckListViewModelProvider.current
     val devOptionsModel = LocalDeveloperOptionsProvider.current
+    val calendarViewModel: CalendarViewModel = viewModel()
     val futureDatesEnabled by devOptionsModel.checklistFutureDatesEnabled.collectAsState()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
@@ -131,9 +135,7 @@ fun CheckListScreen() {
 
     CompositionLocalProvider(
         LocalCalendarViewModelProvider provides calendarViewModel,
-        LocalCheckListViewModelProvider provides checkListViewModel,
         LocalDialogVariantProvider provides confirmationDialog
-
     ) {
         Scaffold(
             modifier = Modifier
@@ -164,7 +166,10 @@ fun CheckListScreen() {
                     ) { focusManager.clearFocus() }
             ) {
                 WeeklyCalendarView(futureDatesEnabled = futureDatesEnabled)
-                CheckListContent(checklistItems.values.toList())
+                CheckListContent(
+                    checklistItems.values.toList(),
+                    growthLoopStepId
+                )
                 confirmationDialog.value?.let {
                     ChecklistDialog(
                         handleDismiss = { confirmationDialog.value = null },
@@ -186,7 +191,8 @@ fun CheckListScreen() {
 
 @Composable
 private fun CheckListContent(
-    checklistItems: List<CompletableChecklistItem>
+    checklistItems: List<CompletableChecklistItem>,
+    growthLoopStepId: String? = null
 ) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
@@ -217,7 +223,10 @@ private fun CheckListContent(
                 items(checklistItems, key = { it.checklistItem.id }) { item ->
                     val isTodayOrFuture = LocalDate.parse(item.checklistItem.date) <= selectedDate
                     if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
-                        CheckListItem(item = item)
+                        CheckListItem(
+                            item = item,
+                            growthLoopStepId = growthLoopStepId
+                        )
                     }
                 }
                 items(placeholderItemCount) { index ->
@@ -228,6 +237,7 @@ private fun CheckListContent(
                 }
             }
             AddChecklistItemButton(
+                modifier = Modifier.heightIn(45.dp),
                 onAddClicked = {
                     checklistViewModel.incrementNewItemCount()
                     shouldRequestFocus = true
@@ -246,7 +256,12 @@ private fun CheckListContent(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun CheckListItem(item: CompletableChecklistItem) {
+fun CheckListItem(
+    item: CompletableChecklistItem,
+    styles: ChecklistItemStyles = ChecklistItemStyles(),
+    growthLoopStepId: String? = null,
+    swipeActionsEnabled: Boolean = true
+) {
     if (item.itemCompletion.deleted) return
     var isEditing by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
@@ -277,6 +292,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .height(styles.containerHeight)
             .clip(RectangleShape)
     ) {
         SwipeActionButtons(
@@ -297,7 +313,7 @@ private fun CheckListItem(item: CompletableChecklistItem) {
 
         ListItem(
             colors = ListItemDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = styles.containerColor ?: MaterialTheme.colorScheme.background,
             ),
             leadingContent = {
                 Checkbox(
@@ -308,6 +324,11 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                             item.checklistItem.id,
                             newValue
                         )
+                        growthLoopStepId?.let {
+                            scope.launch {
+                                checklistViewModel.upsertGrowthLoopProgress(it)
+                            }
+                        }
                         if (completed) {
                             SnackbarManager.show("Awesome effort! Task completed!")
                         }
@@ -381,15 +402,26 @@ private fun CheckListItem(item: CompletableChecklistItem) {
                 )
             },
             modifier = Modifier
-                .offset { IntOffset(draggableState.offset.roundToInt(), 0) }
-                .anchoredDraggable(draggableState, Orientation.Horizontal)
-                .fillMaxWidth(),
+                .then(
+                    if (swipeActionsEnabled) {
+                        Modifier
+                            .offset { IntOffset(draggableState.offset.roundToInt(), 0) }
+                            .anchoredDraggable(draggableState, Orientation.Horizontal)
+                    } else {
+                        Modifier
+                    }
+                )
+                .fillMaxWidth()
         )
     }
 }
 
 @Composable
-private fun PlaceholderCheckListItem(shouldRequestFocus: Boolean, onFocusHandled: () -> Unit) {
+fun PlaceholderCheckListItem(
+    styles: ChecklistItemStyles = ChecklistItemStyles(),
+    shouldRequestFocus: Boolean,
+    onFocusHandled: () -> Unit
+) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val placeholderString = stringResource(R.string.checklist_item_placeholder)
     var taskName by remember { mutableStateOf("") }
@@ -404,9 +436,11 @@ private fun PlaceholderCheckListItem(shouldRequestFocus: Boolean, onFocusHandled
     }
     ListItem(
         colors = ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = styles.containerColor ?: MaterialTheme.colorScheme.background,
         ),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(styles.containerHeight),
         leadingContent = {
             Checkbox(
                 checked = false,
@@ -631,7 +665,11 @@ private fun ActionButton(
 }
 
 @Composable
-private fun AddChecklistItemButton(onAddClicked: () -> Unit) {
+fun AddChecklistItemButton(
+    modifier: Modifier = Modifier,
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
+    onAddClicked: () -> Unit
+) {
     var clickHandler by remember { mutableStateOf(onAddClicked) }
     var isShowingPaywall by remember { mutableStateOf(false) }
     var offering by remember { mutableStateOf<Offering?>(null) }
@@ -658,10 +696,9 @@ private fun AddChecklistItemButton(onAddClicked: () -> Unit) {
 
     ListItem(
         colors = ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = backgroundColor,
         ),
-        modifier = Modifier
-            .heightIn(min = 40.dp)
+        modifier = modifier
             .clickable {
                 clickHandler()
             },
@@ -703,9 +740,14 @@ private fun rememberChecklistItemDraggableState(buttonsContainerWidthPx: Float):
     }
 }
 
+data class ChecklistItemStyles(
+    val containerColor: Color? = null,
+    val containerHeight: Dp = Dp.Unspecified,
+)
+
 enum class DragValue { Start, End }
 
-private val LocalCheckListViewModelProvider =
+val LocalCheckListViewModelProvider =
     compositionLocalOf<ChecklistViewModel> { error("No CheckListViewModel provided") }
-private val LocalDialogVariantProvider =
+val LocalDialogVariantProvider =
     compositionLocalOf<MutableState<ChecklistDialogVariant?>> { error("No ChecklistDialogVariant provided") }

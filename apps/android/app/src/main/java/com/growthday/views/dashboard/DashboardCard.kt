@@ -13,6 +13,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,29 +26,34 @@ import com.growthday.styles.typography
 @Composable
 fun DashboardCard(
     onClick: () -> Unit,
-    imageResId: Int,
     titleResId: Int,
     subtitleResId: Int,
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
+    imageResId: Int? = null,
     modifier: Modifier = Modifier,
     additionalContent: @Composable () -> Unit = {}
 ) {
     Surface(
+        shadowElevation = 2.dp,
+        color = backgroundColor,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(
                 min = 115.dp,
-                max = 200.dp
+                max = 300.dp
             ),
         shape = RoundedCornerShape(12.dp),
         onClick = { onClick() },
     ) {
         Box {
-            Image(
-                painter = painterResource(id = imageResId),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize()
-            )
+            imageResId?.let {
+                Image(
+                    painter = painterResource(id = it),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+            }
 
             Row(
                 modifier = Modifier

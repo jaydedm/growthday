@@ -60,6 +60,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
 import com.growthday.models.LocalDeveloperOptionsProvider
@@ -68,6 +69,7 @@ import com.growthday.models.SnackbarManager
 import com.growthday.models.SubscriptionPlan
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.ChallengeScreen
+import com.growthday.screens.CheckListScreen
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DailyCallScreen
 import com.growthday.screens.DailyCameraPreviewScreen
@@ -76,6 +78,7 @@ import com.growthday.screens.EventDetailsScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.LearnScreen
+import com.growthday.screens.LocalCheckListViewModelProvider
 import com.growthday.screens.MeetupDetailsScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.NotificationsScreen
@@ -109,6 +112,7 @@ fun AuthenticatedStack() {
     val navController = rememberNavController()
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val searchJournalModel: SearchJournalModel = hiltViewModel()
+    val checklistViewModel: ChecklistViewModel = hiltViewModel()
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
@@ -118,6 +122,7 @@ fun AuthenticatedStack() {
         Screen.You.route,
         Screen.JournalList.route,
         Screen.JournalUpdate.routeTemplate,
+        Screen.Checklist.routeTemplate,
         "${Screen.JournalDetail.route}/{journalId}",
         Screen.JournalCreate.route,
         Screen.JournalCreate.routeTemplate,
@@ -190,7 +195,8 @@ fun AuthenticatedStack() {
         LocalUnauthNavController provides navController,
         LocalDeveloperOptionsProvider provides developerOptionsModel,
         LocalSubscriptionPlan provides subscriptionPlan,
-        LocalSearchJournalViewModelProvider provides searchJournalModel
+        LocalSearchJournalViewModelProvider provides searchJournalModel,
+        LocalCheckListViewModelProvider provides checklistViewModel,
     ) {
         Scaffold(
             // Needed to make some screens behind the status bar
@@ -261,6 +267,13 @@ fun AuthenticatedStack() {
                         entityId = entityId,
                         childEntityId = childEntityId
                     )
+                }
+                composable(
+                    route = Screen.Checklist.routeTemplate,
+                    arguments = Screen.Checklist.navArgs
+                ) { backStackEntry ->
+                    val growthLoopStepId = backStackEntry.arguments?.getString("growthLoopStepId")
+                    CheckListScreen(growthLoopStepId)
                 }
                 journalGraph(navController)
                 composable(

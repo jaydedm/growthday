@@ -7,10 +7,14 @@ import com.amplifyframework.datastore.generated.model.ChecklistItem
 import com.amplifyframework.datastore.generated.model.DayOfWeek
 import com.amplifyframework.datastore.generated.model.ItemCompletion
 import com.amplifyframework.datastore.generated.model.ItemFrequency
+import com.growthday.domain.usecase.GetGrowthLoopStepByIdUseCase
+import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.extensions.getLocalDate
 import com.growthday.extensions.getLocalEndDate
+import com.growthday.models.room.entities.GrowthLoopStepModel
 import com.growthday.services.api.requests.CheckListRequests
 import com.growthday.utils.getCurrentLocalDate
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,8 +26,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format
+import java.util.Date
+import javax.inject.Inject
 
-class ChecklistViewModel : ViewModel() {
+@HiltViewModel
+class ChecklistViewModel @Inject constructor(
+    private val getGrowthLoopStepByIdUseCase: GetGrowthLoopStepByIdUseCase,
+    private val upsertProgressUseCase: UpsertGrowthLoopProgressUseCase
+) : ViewModel() {
     companion object {
         private val CURRENT_DATE = getCurrentLocalDate()
     }
@@ -539,6 +549,12 @@ class ChecklistViewModel : ViewModel() {
                 currentChecklist, itemCompletion
             )
         }
+    }
+
+    suspend fun upsertGrowthLoopProgress(stepId: String) {
+        val step: GrowthLoopStepModel? = getGrowthLoopStepByIdUseCase.invoke(stepId)
+        if (step != null && step.completeTime != null) return
+        upsertProgressUseCase.invoke(stepId, Date())
     }
 }
 

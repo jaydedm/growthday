@@ -63,6 +63,7 @@ import com.growthday.styles.fontFamily
 import com.growthday.styles.typography
 import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
+import com.growthday.views.dashboard.ChecklistCard
 import com.growthday.views.dashboard.DashboardCard
 import com.growthday.views.dashboard.FeaturedVideoCard
 import com.growthday.views.dashboard.MindsetJournalCard
@@ -200,16 +201,13 @@ fun DashboardScreen(
                         when (checklistCardState) {
                             is DashboardCardItemState.Data -> {
                                 StreakIndicator(
-                                    dots = 10,
+                                    dots = 30,
                                     cardId = checklistCardState.id,
                                     growthLoopState = growthLoopState
                                 )
                                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                DashboardCard(
-                                    imageResId = R.drawable.checklist,
-                                    titleResId = R.string.create_your_checklist_for_today,
-                                    subtitleResId = R.string.score_your_day_capture_gratitude,
-                                    onClick = {}, // TODO
+                                ChecklistCard(
+                                    checklistCardData = checklistCardState
                                 )
                             }
 

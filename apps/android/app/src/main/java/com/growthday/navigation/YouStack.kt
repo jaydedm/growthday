@@ -34,7 +34,6 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.screens.BillingScreen
-import com.growthday.screens.CheckListScreen
 import com.growthday.screens.DeveloperOptionsScreen
 import com.growthday.screens.FeedbackScreen
 import com.growthday.screens.GiftScreen
@@ -203,10 +202,13 @@ sealed class YouStackScreens() {
                 MenuItemData(
                     title = stringResource(R.string.checklists),
                     icon = R.drawable.ic_checklist,
-                    route = "detail_screen/Checklists",
-                    screen = { CheckListScreen() },
+                    route = Screen.Checklist.routeTemplate,
+                    screen = {},
                     showTopBar = false,
-                    testTag = Identifiers.Screens.You.checklistsButton
+                    testTag = Identifiers.Screens.You.checklistsButton,
+                    onClick = {
+                        authNavController.navigate(Screen.Checklist.routeTemplate)
+                    }
                 ),
                 MenuItemData(
                     title = stringResource(R.string.life_scores_label),

@@ -221,6 +221,17 @@ sealed class Screen(
         )
     )
 
+    data object Checklist : Screen(
+        "Checklist",
+        R.string.checklist,
+        navArgs = listOf(
+            navArgument("growthLoopStepId") {
+                type = NavType.StringType
+                nullable = true
+            }
+        )
+    )
+
     data object Community : Screen(
         "Community",
         R.string.community_label,

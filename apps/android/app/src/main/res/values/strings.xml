@@ -465,4 +465,5 @@
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
   <string name="community_chpc_locked_message">This is a private space for CHPC members only</string>
   <string name="learn_more">Learn more</string>
+  <string name="todays_checklist">Today\'s Checklist</string>
 </resources>

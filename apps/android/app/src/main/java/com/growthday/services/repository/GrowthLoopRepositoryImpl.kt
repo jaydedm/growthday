@@ -49,6 +49,18 @@ class GrowthLoopRepositoryImpl @Inject constructor(
         onProgressUpdate?.cancel()
     }
 
+    override suspend fun getStepBy(id: String): GrowthLoopStepModel? {
+        var step: GrowthLoopStepModel? = null
+        val userId = Amplify.Auth.getCurrentUser().userId
+        withContext(Dispatchers.IO) {
+            val currentProgress = growthLoopDao.getProgressBy(userId, Date())
+            currentProgress?.let {
+                step = it.growthLoopSteps.find { step -> step.stepId == id }
+            }
+        }
+        return step
+    }
+
     // Fetches DashboardProgress from dynamo and updates local db with the response
     override suspend fun fetchProgress() {
         try {
