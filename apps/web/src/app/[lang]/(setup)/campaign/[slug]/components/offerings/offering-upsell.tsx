@@ -3,7 +3,7 @@ import { StyledRadio } from './styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
-import { OfferingImage } from './offering-image';
+import { OfferingImage } from '@/entitlements/components/offerings/offering-image';
 import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Box from '@mui/material/Box';

@@ -24,7 +24,7 @@ import {
   MediaProvider,
   MediaProviderAdapter,
   Track,
-  TrackProps,
+  TrackProps
 } from '@vidstack/react';
 import {
   DefaultAudioLayout,
@@ -147,12 +147,12 @@ export function VidstackPlayer({
         console.error('heartbeat error: ', response.errors);
       }
       if (response.data?.sessionId) {
-        sessionIdRef.current = response.data.sessionId
+        sessionIdRef.current = response.data.sessionId;
       }
     }
-  }
+  };
 
-  /** 
+  /**
    * This event is fired when a play button is clicked.
    */
   const handlePlay = (event: MediaPlayEvent) => {
@@ -166,9 +166,9 @@ export function VidstackPlayer({
       onHeartbeat();
       intervalRef.current = setInterval(onHeartbeat, 15000);
     }
-  }
+  };
 
-  /** 
+  /**
    * This event is fired when buffering ends and playback starts/resumes.
    */
   const handlePlaying = (event: MediaPlayingEvent) => {
@@ -181,7 +181,7 @@ export function VidstackPlayer({
     }
   };
 
-  /** 
+  /**
    * This event is fired when the pause button is clicked.
    */
   const handlePause = (event: MediaPauseEvent) => {
@@ -196,7 +196,7 @@ export function VidstackPlayer({
     }
   };
 
-  /** 
+  /**
    * This event is fired when buffering starts.
    */
   const handleWaiting = (event: MediaWaitingEvent) => {
@@ -208,7 +208,7 @@ export function VidstackPlayer({
     }
   };
 
-  /** 
+  /**
    * This event is fired when the browser is trying to fetch data but is not receiving it.
    */
   const handleStalled = (event: MediaStalledEvent) => {
@@ -257,7 +257,7 @@ export function VidstackPlayer({
   };
 
   /**
-   * This event is fired when media loading has been aborted, 
+   * This event is fired when media loading has been aborted,
    * as when a user navigates away from the page.
    */
   const handleAbort = (event: MediaAbortEvent) => {
@@ -313,9 +313,10 @@ export function VidstackPlayer({
 
   useEffect(handleUnmount, []);
 
-  const shouldShowEndedOverlay = entityId
-    && entityLiveState === EntityLiveState.ON_DEMAND
-    && entityType === EntityType.EVENT;
+  const shouldShowEndedOverlay =
+    entityId &&
+    entityLiveState === EntityLiveState.ON_DEMAND &&
+    entityType === EntityType.EVENT ;
 
   return (
     <Box
@@ -337,7 +338,7 @@ export function VidstackPlayer({
         },
         '@container (min-width: 440px)': {
           '.bricked-overlay': {
-            height: '100%',
+            height: '100%'
           },
           '.bricked-overlay-container': {
             alignItems: 'center'
@@ -346,7 +347,7 @@ export function VidstackPlayer({
         '@container (max-width: 639px)': {
           '.bricked-overlay-title': {
             fontSize: '19px',
-            lineHeight: '22px',
+            lineHeight: '22px'
           },
           '.bricked-overlay-description': {
             fontSize: '14px',
@@ -356,7 +357,7 @@ export function VidstackPlayer({
         '@container (min-width: 640px)': {
           '.bricked-overlay-title': {
             fontSize: '39px',
-            lineHeight: '45px',
+            lineHeight: '45px'
           },
           '.bricked-overlay-description': {
             fontSize: '18px',
@@ -374,7 +375,7 @@ export function VidstackPlayer({
             height={100}
             style={{
               width: '100%',
-              height: '100%',
+              height: '100%'
             }}
             priority
           />
@@ -413,9 +414,7 @@ export function VidstackPlayer({
               ),
               smallLayout: {
                 settingsMenu: <SettingsMenu placement="bottom end" />,
-                afterLiveButton: (
-                  <UserCount viewerCount={viewerCount} />
-                )
+                afterLiveButton: <UserCount viewerCount={viewerCount} />
               },
               largeLayout: {
                 settingsMenu: <SettingsMenu />,
@@ -426,9 +425,7 @@ export function VidstackPlayer({
                     <ForwardSeekButton />
                   </>
                 ),
-                topControlsGroupEnd: (
-                  <UserCount viewerCount={viewerCount} />
-                )
+                topControlsGroupEnd: <UserCount viewerCount={viewerCount} />
               }
             }}
           />
@@ -460,13 +457,12 @@ export function VidstackPlayer({
           <Bricked
             requiredEntitlements={requiredEntitlements}
             enforceEntitlementsAt={enforceEntitlementsAt}
+            entityId={entityId}
+            entityType={entityType}
           />
-          {canShowEndedOverlay && shouldShowEndedOverlay && (
-            <EndedOverlay entityId={entityId} />
-          )}
+          {canShowEndedOverlay && shouldShowEndedOverlay && <EndedOverlay entityId={entityId} />}
         </MediaPlayer>
-      )
-      }
-    </Box >
+      )}
+    </Box>
   );
 }

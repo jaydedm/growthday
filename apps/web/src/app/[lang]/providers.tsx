@@ -27,6 +27,13 @@ import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import StatsigProvider from '@/providers/statsig-provider';
 
+const UpsellProvider = dynamic(
+  () =>
+    import('@/entitlements/components/upsell/upsell-provider').then(
+      (mod) => mod.UpsellProvider
+    ),
+  { ssr: false }
+);
 const FeedbackProvider = dynamic(
   () => import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider),
   { ssr: false }
@@ -108,6 +115,7 @@ export function Providers({
                   <PlayerProvider />
                   <AppSnackbarProvider />
                   <FeedbackProvider />
+                  <UpsellProvider />
                 </CssVarsProvider>
                 <ReactQueryDevtools initialIsOpen={false} />
               </ReactQueryStreamedHydration>

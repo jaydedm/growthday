@@ -10,7 +10,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ReactNode, useState } from 'react';
 import { CampaignForm } from '../campaign-form';
-import { OfferingImage } from './offering-image';
+import { OfferingImage } from '@/entitlements/components/offerings/offering-image';
 import { Offering } from '../../api/types';
 
 export type OfferingMainProps = {

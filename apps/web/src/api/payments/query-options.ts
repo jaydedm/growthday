@@ -6,14 +6,6 @@ export type GetPaymentMethodQueryKey = ReturnType<
   typeof getPaymentMethodQueryKey
 >;
 
-export function getSubscriberInfoQueryKey(owner: string) {
-  return ['GetSubscriberInfo', owner] as const;
-}
-
-export type GetSubscriberInfoQueryKey = ReturnType<
-  typeof getSubscriberInfoQueryKey
->;
-
 export function listStripeTransactionsQueryKey(owner: string) {
   return ['ListStripeTransactions', owner] as const;
 }

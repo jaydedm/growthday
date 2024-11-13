@@ -1,60 +1,63 @@
-'use client'
+'use client';
 
+import { EntityType } from '@/__generated__/API';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { Trans } from '@lingui/macro';
 import { useMediaPlayer, useMediaStore, useMediaRemote } from '@vidstack/react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { useUserEntitlements } from '@/hooks/use-user-entitlements';
 
 type BrickedProps = {
   requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
-}
+  entityId?: string;
+  entityType?: EntityType;
+};
 
-export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: BrickedProps) {
+const cutoffTime = 60 * 5;
+
+export function Bricked({
+  requiredEntitlements,
+  enforceEntitlementsAt,
+  entityId,
+  entityType
+}: BrickedProps) {
   const [bricked, setBricked] = useState<boolean>(false);
   const player = useMediaPlayer();
   const remote = useMediaRemote();
   const { playing: isPlaying } = useMediaStore();
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const { entitlements } = useUserEntitlements();
-  const entitlementsRef = useRef<typeof entitlements>();
-  const isUltraUser = Object.keys(entitlements || {}).includes('06_ULTRA');
-  const isCHPCUser = Object.keys(entitlements || {}).includes('03_CHPC');
-  const cutoffTime = 60 * 5;
 
-  const entitlementsValid = useCallback(() => {
-    const userEntitlements = Object.keys(entitlementsRef.current || {});
-    const required = requiredEntitlements || [];
-    const missingEntitlements: string[] = [];
-    for (const requiredEntitlement of required) {
-      if (!userEntitlements.includes(requiredEntitlement)) {
-        missingEntitlements.push(requiredEntitlement);
-      }
-    }
-    if (!missingEntitlements.length) {
-      return true;
-    } else {
-      return false;
-    }
-  }, [requiredEntitlements]);
+  const { isUltraOrCHPCUser, isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements,
+    entityId,
+    entityType
+  });
+
+  const entitlementsRef = useUpdatedValue({ isUltraOrCHPCUser, isEntitled });
 
   const onInterval = useCallback(() => {
     if (enforceEntitlementsAt) {
       const mediaCurrentTime = player?.currentTime || 0;
       // if a user is Ultra or CHPC, set enforce entitlements time to now
-      const brickAtTime = (isUltraUser || isCHPCUser) ? 0 : enforceEntitlementsAt;
+      const brickAtTime = entitlementsRef.current.isUltraOrCHPCUser
+        ? 0
+        : enforceEntitlementsAt;
       const isTimeToBrick = mediaCurrentTime >= brickAtTime;
-      const entitlementsAreValid = entitlementsValid();
+      const entitlementsAreValid = entitlementsRef.current.isEntitled;
       const shouldBrick = isTimeToBrick && !entitlementsAreValid;
       if (shouldBrick) {
         setBricked(true);
-        const muteButtonElement = player?.el?.querySelector('.vds-mute-button') as HTMLButtonElement;
+        const muteButtonElement = player?.el?.querySelector(
+          '.vds-mute-button'
+        ) as HTMLButtonElement;
         if (muteButtonElement) {
-          const shouldBrickAudio = player?.currentTime && player.currentTime >= cutoffTime;
+          const shouldBrickAudio =
+            player?.currentTime && player.currentTime >= cutoffTime;
           if (shouldBrickAudio) {
             remote.mute();
             muteButtonElement.classList.add('hidden');
@@ -69,12 +72,9 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
     }
   }, [
     enforceEntitlementsAt,
-    entitlementsValid,
     player?.currentTime,
-    isUltraUser,
-    isCHPCUser,
-    cutoffTime,
     player?.el,
+    entitlementsRef,
     remote
   ]);
 
@@ -87,11 +87,7 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-  }, [])
-
-  useEffect(() => {
-    entitlementsRef.current = entitlements;
-  }, [entitlements])
+  }, []);
 
   useEffect(() => {
     if (isPlaying) {
@@ -99,13 +95,16 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
     } else {
       handlePause();
     }
-  }, [isPlaying, handlePlay, handlePause])
+  }, [isPlaying, handlePlay, handlePause]);
 
-  useEffect(() => () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
-  }, []);
+  useEffect(
+    () => () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    },
+    []
+  );
 
   return (
     <>
@@ -118,7 +117,7 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
             top: '0',
             width: '100%',
             backgroundColor: 'rgba(0, 0, 0, 0.9)',
-            color: 'white',
+            color: 'white'
           }}
         >
           <Box
@@ -143,7 +142,8 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
                 textAlign="center"
               >
                 <Trans id="bricked.title">
-                  Feeling inspired?<br />
+                  Feeling inspired?
+                  <br />
                   Get the full experience!
                 </Trans>
               </Typography>
@@ -159,18 +159,24 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
                 </Trans>
               </Typography>
 
-              <Box display="flex" flexDirection="row" flexGrow={1} justifyContent="center" sx={{ mt: 2 }}>
+              <Box
+                display="flex"
+                flexDirection="row"
+                flexGrow={1}
+                justifyContent="center"
+                sx={{ mt: 2 }}
+                onClick={showUpsell}
+              >
                 <Button>
                   <Trans id="bricked.upgrade-button-text">
                     Upgrade to Mastery
                   </Trans>
                 </Button>
               </Box>
-
             </Box>
           </Box>
         </Box>
       )}
     </>
   );
-};
+}

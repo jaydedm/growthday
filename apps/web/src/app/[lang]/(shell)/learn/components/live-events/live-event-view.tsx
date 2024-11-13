@@ -18,7 +18,7 @@ import { LiveEventHeader } from './live-event-header';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useParams } from 'next/navigation';
 import { useOnUpdateSocialProof } from '@/api/social-proof/use-on-update-social-proof';
-import { SelectUserEntitlements } from '@/components/dev-tools/select-user-entitlements';
+import { SelectUserEntitlements } from '@/entitlements/devtools/select-user-entitlements';
 import { authStore } from '@/stores/auth-store';
 import { isUserDev } from '@/utils/acl';
 
@@ -41,15 +41,11 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
     } else {
       return [];
     }
-  }, [
-    entityData
-  ]);
+  }, [entityData]);
 
   return (
     <>
-      {entityData && (
-        <LiveEventHeader entity={entityData} />
-      )}
+      {entityData && <LiveEventHeader entity={entityData} />}
 
       <Card sx={{ overflow: 'visible' }}>
         {entityData && (
@@ -58,8 +54,11 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
             subtitle={parentEntity?.title}
             entity={entityData || entity}
             parentEntity={parentEntity}
-            viewerCount={entityData.socialProof?.viewerCount || undefined }
-            showPoster={[EntityLiveState.UPCOMING, EntityLiveState.ENDED].includes(entityData.liveState as EntityLiveState)}
+            viewerCount={entityData.socialProof?.viewerCount || undefined}
+            showPoster={[
+              EntityLiveState.UPCOMING,
+              EntityLiveState.ENDED
+            ].includes(entityData.liveState as EntityLiveState)}
             canShowEndedOverlay
           />
         )}
