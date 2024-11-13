@@ -6,6 +6,7 @@ struct LeaderboardReferralsView: View {
     @State var referralProfile: ReferralProfile?
     @State var referralEarningsSummary: ReferralEarningsSummary?
     @State var isProfileLoaded: Bool = false
+    @State var newPayPalEmail: String = ""
     
     var body: some View {
         @Bindable var leaderboardBinding = leaderboards
@@ -86,7 +87,7 @@ struct LeaderboardReferralsView: View {
                    isProfileLoaded
                 {
                     HStack {
-                        TextField("Enter paypal email address", text: .constant(""))
+                        TextField("Enter paypal email address", text: $newPayPalEmail)
                             .typography(.body)
                             .padding()
                             .background {
@@ -140,22 +141,35 @@ struct LeaderboardReferralsView: View {
             if let existingProfile = response {
                 if let response = await GrowthDayAPI.mutate(
                     request: .updateReferralProfile(
-                        paypalEmail: referralProfile?.paypalEmail,
+                        paypalEmail: newPayPalEmail,
                         referralCode: existingProfile.referralCode
                     )
                 ) {
                     withAnimation {
                         referralProfile = response
+                        alertPopup.message = "Successfully joined referral program!"
+                        alertPopup.isError = false
                     }
+                    
+                    return
                 }
-            } else if let email = referralProfile?.paypalEmail {
-                if let response = await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: email)) {
+                
+                return
+            } else {
+                if let response = await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: newPayPalEmail)) {
                     withAnimation {
-                        referralProfile = response                        
+                        referralProfile = response
+                        alertPopup.message = "Successfully joined referral program!"
+                        alertPopup.isError = false
                     }
+                    
+                    return
                 }
             }
         }
+        
+        alertPopup.message = "Sorry, something went wrong."
+        alertPopup.isError = true
         
         dismissKeyboard()
     }
