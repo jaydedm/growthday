@@ -7,6 +7,7 @@ import { IProduct } from './product';
  */
 export interface IOffering {
   id: number;
+  slugId: string;
   readableTitle: string;
   type?: EnumOfferingType;
   image?: IFile;

@@ -1,10 +1,8 @@
-import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { OfferingModel } from '../appsync-models/offering';
 import { IOffering } from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateOfferingInput, CreateOfferingProductInput } from '../types';
-import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { OfferingProductHandler } from './offering-product';
 import { ProductHandler } from './product';
 
@@ -25,7 +23,7 @@ export class OfferingHandler extends SyncHandler {
   }
 
   static getId(entry: IOffering) {
-    return uuidV5('Offering' + entry.id, UUID_NAMESPACE);
+    return entry.slugId;
   }
 
   async transformRawEntry(
