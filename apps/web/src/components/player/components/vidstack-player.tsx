@@ -51,7 +51,6 @@ import { Bricked } from './controls/bricked';
 import './vidstack-player.scss';
 import { EndedOverlay } from './controls/ended-overlay';
 import { EntityLiveState, EntityType } from '@/__generated__/API';
-import { usePathname } from 'next/navigation';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -68,6 +67,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   showPoster?: boolean;
   entityLiveState?: EntityLiveState;
   entityType?: EntityType;
+  canShowEndedOverlay?: boolean;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -115,6 +115,7 @@ export function VidstackPlayer({
   showPoster,
   entityLiveState,
   entityType,
+  canShowEndedOverlay,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -123,7 +124,6 @@ export function VidstackPlayer({
   const graphqlClient = useGraphqlClient();
   const sessionIdRef = useRef<string>();
   const containerRef = useRef<HTMLDivElement>();
-  const currentPathname = usePathname();
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -194,7 +194,7 @@ export function VidstackPlayer({
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-  }
+  };
 
   /** 
    * This event is fired when buffering starts.
@@ -286,7 +286,7 @@ export function VidstackPlayer({
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-  }
+  };
 
   const layoutProps: DefaultVideoLayoutProps | DefaultAudioLayoutProps = {
     icons: defaultLayoutIcons,
@@ -315,8 +315,7 @@ export function VidstackPlayer({
 
   const shouldShowEndedOverlay = entityId
     && entityLiveState === EntityLiveState.ON_DEMAND
-    && entityType === EntityType.EVENT
-    && currentPathname?.includes('/events/');
+    && entityType === EntityType.EVENT;
 
   return (
     <Box
@@ -462,7 +461,7 @@ export function VidstackPlayer({
             requiredEntitlements={requiredEntitlements}
             enforceEntitlementsAt={enforceEntitlementsAt}
           />
-          {shouldShowEndedOverlay && (
+          {canShowEndedOverlay && shouldShowEndedOverlay && (
             <EndedOverlay entityId={entityId} />
           )}
         </MediaPlayer>

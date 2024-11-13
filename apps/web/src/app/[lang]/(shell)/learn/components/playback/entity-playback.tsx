@@ -37,6 +37,7 @@ type EntityPlaybackChildProps = Pick<
   | 'requiredEntitlements'
   | 'enforceEntitlementsAt'
   | 'showPoster'
+  | 'canShowEndedOverlay'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -132,6 +133,7 @@ export type EntityPlaybackProps = Pick<
   | 'requiredEntitlements'
   | 'enforceEntitlementsAt'
   | 'showPoster'
+  | 'canShowEndedOverlay'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;

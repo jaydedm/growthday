@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { Trans } from '@lingui/macro';
-import { useMediaPlayer, useMediaState } from '@vidstack/react';
+import { useMediaPlayer, useMediaStore, useMediaRemote } from '@vidstack/react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
@@ -16,12 +16,15 @@ type BrickedProps = {
 export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: BrickedProps) {
   const [bricked, setBricked] = useState<boolean>(false);
   const player = useMediaPlayer();
-  const isPlaying = useMediaState('playing');
+  const remote = useMediaRemote();
+  const { playing: isPlaying } = useMediaStore();
+
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const { entitlements } = useUserEntitlements();
   const entitlementsRef = useRef<typeof entitlements>();
   const isUltraUser = Object.keys(entitlements || {}).includes('06_ULTRA');
   const isCHPCUser = Object.keys(entitlements || {}).includes('03_CHPC');
+  const cutoffTime = 60 * 5;
 
   const entitlementsValid = useCallback(() => {
     const userEntitlements = Object.keys(entitlementsRef.current || {});
@@ -41,19 +44,38 @@ export function Bricked({ requiredEntitlements, enforceEntitlementsAt }: Bricked
 
   const onInterval = useCallback(() => {
     if (enforceEntitlementsAt) {
-      const playerCurrentTime = player?.currentTime || 0;
+      const mediaCurrentTime = player?.currentTime || 0;
       // if a user is Ultra or CHPC, set enforce entitlements time to now
       const brickAtTime = (isUltraUser || isCHPCUser) ? 0 : enforceEntitlementsAt;
-      const isTimeToBrick = playerCurrentTime >= brickAtTime;
+      const isTimeToBrick = mediaCurrentTime >= brickAtTime;
       const entitlementsAreValid = entitlementsValid();
-      setBricked(isTimeToBrick && !entitlementsAreValid);
+      const shouldBrick = isTimeToBrick && !entitlementsAreValid;
+      if (shouldBrick) {
+        setBricked(true);
+        const muteButtonElement = player?.el?.querySelector('.vds-mute-button') as HTMLButtonElement;
+        if (muteButtonElement) {
+          const shouldBrickAudio = player?.currentTime && player.currentTime >= cutoffTime;
+          if (shouldBrickAudio) {
+            remote.mute();
+            muteButtonElement.classList.add('hidden');
+          } else {
+            remote.unmute();
+            muteButtonElement.classList.remove('hidden');
+          }
+        }
+      } else {
+        setBricked(false);
+      }
     }
   }, [
     enforceEntitlementsAt,
     entitlementsValid,
     player?.currentTime,
     isUltraUser,
-    isCHPCUser
+    isCHPCUser,
+    cutoffTime,
+    player?.el,
+    remote
   ]);
 
   const handlePlay = useCallback(() => {

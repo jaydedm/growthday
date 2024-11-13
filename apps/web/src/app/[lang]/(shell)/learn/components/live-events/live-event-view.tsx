@@ -60,6 +60,7 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
             parentEntity={parentEntity}
             viewerCount={entityData.socialProof?.viewerCount || undefined }
             showPoster={[EntityLiveState.UPCOMING, EntityLiveState.ENDED].includes(entityData.liveState as EntityLiveState)}
+            canShowEndedOverlay
           />
         )}
         <CardContent>

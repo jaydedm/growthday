@@ -105,6 +105,10 @@
 
             margin-left: -5px;
             margin-right: 2.5px;
+
+            &.hidden {
+              visibility: hidden;
+            }
           }
 
           .vds-caption-button.vds-button {
