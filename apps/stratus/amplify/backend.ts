@@ -1,13 +1,17 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { storage } from './storage/resource';
 import { stratusExample } from './functions/example/resource';
-import { revenueCatBrazeEvents } from './functions/revenue-cat-braze-events/resource';
+import {
+  configureRevenueCatBrazeEvents,
+  revenueCatToBrazeHandler
+} from './functions/revenue-cat-braze-events/resource';
 import { PaymentConstruct } from './resources/payment-construct';
 import { BrazeIntegrationConstruct } from './resources/braze-integration-construct';
 import { applePaymentApiHandler } from './functions/apple-payment-api-events/resource';
 import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
 import { createRudderstackRole } from './resources/rudderstack-role';
+import { addBaselineTags } from './utils/tags';
 
 /**
  * Creates the root stack for `stratus` app
@@ -22,10 +26,10 @@ const backend = defineBackend({
   storage,
 
   // Lambdas
-  revenueCatBrazeEvents,
-  stratusExample,
   applePaymentApiHandler,
-  applePaymentRevenueCatHandler
+  applePaymentRevenueCatHandler,
+  revenueCatToBrazeHandler,
+  stratusExample
 });
 
 overrideParameterStorePermissions(
@@ -50,7 +54,10 @@ createRudderstackRole(backend.stack, [
   paymentWebhook.eventBus
 ]);
 
-// // Configure lambdas (in nimbus it's called override)
-// configureStratusExample(backend);
-//
-// addBaselineTags(backend.stratusExample.resources.lambda);
+// Configure lambdas (in nimbus it's called override)
+configureRevenueCatBrazeEvents(
+  backend,
+  brazeIntegrationConstruct.revenueCatToBrazeQueue
+);
+
+addBaselineTags(backend.revenueCatToBrazeHandler.resources.lambda);

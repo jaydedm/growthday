@@ -7,6 +7,8 @@ import {
   BrazeUserAttributes
 } from './types-braze';
 import { convertToSnakeCaseKey, formatGender, splitName } from './utils';
+import { getRcCustomer } from './client/revenuecat-client';
+import { getMembershipStatus } from './membership-status';
 
 /**
  * A set of event types that represent a purchase in Braze.
@@ -30,10 +32,12 @@ const PROPERTIES_TO_EXCLUDE = [
   'subscriber_attributes'
 ];
 
-export function mapToBrazeTrackEvent(event: RevenueCatEvent): BrazeTrackEvent {
+export async function mapToBrazeTrackEvent(
+  event: RevenueCatEvent
+): Promise<BrazeTrackEvent> {
   const brazeEventName = toBrazeEventName(event);
   return {
-    attributes: mapToBrazeAttribute(event),
+    attributes: await mapToBrazeAttribute(event, brazeEventName),
     event: mapToBrazeCustomEvent(event, brazeEventName),
     purchase: mapToBrazePurchase(event, brazeEventName)
   };
@@ -81,11 +85,13 @@ export function toBrazeEventName(
  * @see {@link https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields}
  *
  * @param {RevenueCatEvent} event - RevenueCat input event
+ * @param {BrazeEventName | string} eventName - mapped Braze event type
  * @return {BrazeUserAttributes} Braze user attributes derived from the event
  */
-export function mapToBrazeAttribute(
-  event: RevenueCatEvent
-): BrazeUserAttributes {
+export async function mapToBrazeAttribute(
+  event: RevenueCatEvent,
+  eventName: BrazeEventName | string
+): Promise<BrazeUserAttributes> {
   const props = event.properties;
 
   const attributes: { [key: string]: any } = {};
@@ -119,9 +125,19 @@ export function mapToBrazeAttribute(
     }
   }
 
+  const customer = await getRcCustomer(props.appUserId);
+
+  // If `gd_membership_status` is not set explicitly in input event
+  if (!attributes['gd_membership_status']) {
+    const membershipStatus = getMembershipStatus(event, eventName);
+    if (membershipStatus) {
+      attributes['gd_membership_status'] = membershipStatus;
+    }
+  }
+
   return {
     external_id: props.appUserId,
-    active_entitlement_ids: props.entitlementIds,
+    active_entitlement_ids: customer.activeEntitlementIds,
     ...attributes
   };
 }

@@ -36,6 +36,19 @@ aws sso login --profile elrond-dev/gd-elrond
 npx ampx sandbox --profile elrond-dev/gd-elrond --once
 ```
 
+## Architecture
+
+### RevenueCat to Braze sync lambda
+
+The lambda processes *RevenueCat* webhook events and syncs the status to *Braze*.
+
+The flow:
+
+1. *RevenueCat* triggers the webhook to *RudderStack*
+2. *RudderStack* forwards an event to AWS *Event Bridge*
+3. *Event Bridge* forwards an event to `mainRevenueCatToBrazeQueue` SQS
+4. Lambda `revenueCatBrazeHandler` processes the events from SQS and syncs them to Braze
+
 [//]: # 'Links'
 
 [aws-cdk]: https://docs.aws.amazon.com/cdk/latest/guide/home.html

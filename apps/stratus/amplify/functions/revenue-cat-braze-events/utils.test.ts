@@ -1,10 +1,4 @@
-import axios from 'axios';
-import {
-  convertToSnakeCaseKey,
-  formatGender,
-  postBrazeUserTrack,
-  splitName
-} from './utils';
+import { convertToSnakeCaseKey, formatGender, splitName } from './utils';
 
 jest.mock('axios');
 jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
@@ -18,23 +12,6 @@ jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
       };
     })
   };
-});
-
-describe('postBrazeUserTrack', () => {
-  it('calls /users/track', async () => {
-    await postBrazeUserTrack({ events: [] });
-
-    expect(axios.post).toHaveBeenCalledWith(
-      'https://braze/users/track',
-      { events: [] },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer api-key'
-        }
-      }
-    );
-  });
 });
 
 describe('splitName', () => {

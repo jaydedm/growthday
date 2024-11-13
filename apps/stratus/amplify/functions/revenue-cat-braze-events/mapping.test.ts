@@ -8,6 +8,16 @@ import { RcWebhookEventType, RevenueCatEvent } from './types-revenue-cat';
 import { BrazeEventName } from './types-braze';
 import { deepCopy, jsonFromFile } from '../test/test-utils';
 
+jest.mock('./client/revenuecat-client', () => {
+  return {
+    getRcCustomer: jest.fn(() => {
+      return {
+        activeEntitlementIds: ['entitlement-01', 'entitlement-02']
+      };
+    })
+  };
+});
+
 const subscriberAttributes = {
   $displayName: {
     updated_at_ms: 1729600265663,
@@ -144,12 +154,15 @@ describe('toBrazeEventName', () => {
 });
 
 describe('mapToBrazeAttribute', () => {
-  it('should map to Braze user attributes', () => {
+  it('should map to Braze user attributes', async () => {
     const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
 
     rcEvent.properties.subscriberAttributes = subscriberAttributes;
 
-    const userAttributes = mapToBrazeAttribute(rcEvent);
+    const userAttributes = await mapToBrazeAttribute(
+      rcEvent,
+      BrazeEventName.INITIAL_PURCHASE
+    );
 
     expect(userAttributes).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
@@ -158,10 +171,8 @@ describe('mapToBrazeAttribute', () => {
       last_name: 'Doe',
       gender: 'M',
       phone: '+12345678900',
-      active_entitlement_ids: [
-        'com.growthday.app.standard.annual',
-        'rc_promo_01_MASTERY'
-      ],
+      active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
+      gd_membership_status: 'active',
       attribute_without_dollar: 'value',
       attribute_mixed_casing: 'value'
     });

@@ -6,15 +6,17 @@ import {
   createQueueWithDlq
 } from '../utils/sqs-resource';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
+import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
+import { Queue } from 'aws-cdk-lib/aws-sqs';
 
 /**
  * A Construct that integrates RevenueCat webhook events with Braze
  * by using AWS EventBridge and SQS.
  */
 export class BrazeIntegrationConstruct extends Construct {
-  readonly revenueCatToBrazeBus;
-  readonly revenueCatToBrazeQueue;
-  readonly revenueCatToBrazeRule;
+  readonly revenueCatToBrazeBus: EventBus;
+  readonly revenueCatToBrazeQueue: Queue;
+  readonly revenueCatToBrazeRule: Rule;
 
   constructor(scope: Construct) {
     super(scope, 'BrazeIntegration');
@@ -26,7 +28,7 @@ export class BrazeIntegrationConstruct extends Construct {
     attachRulePolicyToQueue(this.revenueCatToBrazeQueue);
   }
 
-  createEventBridgeRule() {
+  createEventBridgeRule(): Rule {
     // Define EventBridge Rule
     return new events.Rule(this, 'RevenueCatEventsRule', {
       eventBus: this.revenueCatToBrazeBus,
@@ -37,9 +39,6 @@ export class BrazeIntegrationConstruct extends Construct {
             integration: {
               name: ['RevenueCat']
             }
-          },
-          properties: {
-            environment: ['SANDBOX']
           }
         }
       },

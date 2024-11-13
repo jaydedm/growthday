@@ -1,0 +1,64 @@
+import axios from 'axios';
+import { getRcCustomer } from './revenuecat-client';
+
+jest.mock('axios');
+jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
+  return {
+    SSMProvider: jest.fn(() => {
+      return {
+        get: jest
+          .fn()
+          .mockReturnValueOnce('https://api.revenuecat.com')
+          .mockResolvedValueOnce('api-key')
+          .mockResolvedValueOnce('project-id')
+      };
+    })
+  };
+});
+
+const mockedAxios = axios as jest.Mocked<typeof axios>;
+
+const USER_ID = '4c6a8c7d-825f-4c19-b783-de13d1af28e8';
+
+describe('getRcCustomer', () => {
+  it('calls customers/active_entitlements', async () => {
+    const url = `https://api.revenuecat.com/v2/projects/project-id/customers/${USER_ID}/active_entitlements`;
+
+    mockActiveEntitlements(
+      ['entitlement-01', 'entitlement-02'],
+      `${url}?page=2`
+    );
+    mockActiveEntitlements(['entitlement-03'], null);
+
+    const rcCustomer = await getRcCustomer(USER_ID);
+
+    expect(axios.get).toHaveBeenCalledWith(url, {
+      headers: {
+        Authorization: 'Bearer api-key'
+      }
+    });
+
+    expect(rcCustomer.activeEntitlementIds).toEqual([
+      'entitlement-01',
+      'entitlement-02',
+      'entitlement-03'
+    ]);
+  });
+});
+
+function mockActiveEntitlements(
+  entitlementIds: string[],
+  nextPage: string | null
+) {
+  mockedAxios.get.mockResolvedValueOnce({
+    data: {
+      items: entitlementIds.map((it) => {
+        return {
+          entitlement_id: it,
+          expires_at: Date.now()
+        };
+      }),
+      next_page: nextPage
+    }
+  });
+}

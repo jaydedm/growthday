@@ -6,10 +6,10 @@ import {
   BrazeTrackRequest
 } from './types-braze';
 import { mapToBrazeTrackEvent } from './mapping';
-import { postBrazeUserTrack } from './utils';
 import { SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { postBrazeUserTrack } from './client/braze-client';
 
 const logger = new Logger({
   serviceName: 'RevenueCatToBrazeService',
@@ -35,12 +35,16 @@ export const handler = async (sqsEvent: SQSEvent) => {
       JSON.parse(it.body)
     ).filter((it) => !!it);
 
-    const brazeTrackEvents: BrazeTrackEvent[] = rudderStackEvents
-      .map((it) => {
-        const rcEvent = toRevenueCatEvent(it);
-        return rcEvent !== null ? mapToBrazeTrackEvent(rcEvent) : null;
-      })
-      .filter((it) => it !== null) as BrazeTrackEvent[];
+    const brazeTrackEvents: BrazeTrackEvent[] = (
+      await Promise.all(
+        rudderStackEvents.map((it) => {
+          const rcEvent = toRevenueCatEvent(it);
+          return rcEvent !== null
+            ? mapToBrazeTrackEvent(rcEvent)
+            : Promise.resolve(null);
+        })
+      )
+    ).filter((it) => it !== null) as BrazeTrackEvent[];
 
     const brazeRequest: BrazeTrackRequest = {
       attributes: brazeTrackEvents
@@ -54,13 +58,7 @@ export const handler = async (sqsEvent: SQSEvent) => {
         .filter((it) => it !== null) as BrazePurchase[]
     };
 
-    logger.info('Braze request /users/track', toLogPayload(brazeRequest));
-    logger.debug('Braze request payload', brazeRequest as any);
-
     const response = await postBrazeUserTrack(brazeRequest);
-
-    logger.info(`Braze response status: ${response.status}`);
-    logger.debug('Braze response', response.data);
 
     return {
       statusCode: 200,
@@ -84,30 +82,4 @@ function toRevenueCatEvent(
     return null;
   }
   return event;
-}
-
-function toLogPayload(request: BrazeTrackRequest): any {
-  return {
-    attributes: request.attributes?.map((it) => {
-      return {
-        external_id: it.external_id,
-        entitlement_ids: it.entitlement_ids,
-        subscription_status: it.subscription_status
-      };
-    }),
-    events: request.events?.map((it) => {
-      return {
-        name: it.name,
-        external_id: it.external_id
-      };
-    }),
-    purchases: request.purchases?.map((it) => {
-      return {
-        external_id: it.external_id,
-        price: it.price,
-        product_id: it.product_id,
-        quantity: it.quantity
-      };
-    })
-  };
 }

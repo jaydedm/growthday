@@ -65,7 +65,7 @@ export interface BrazeUserAttributes {
   first_name?: string | null;
   last_name?: string | null;
   active_entitlement_ids?: string[] | null;
-  subscription_status?: string | null;
+  gd_membership_status?: string | null;
   _update_existing_only?: boolean;
 }
 

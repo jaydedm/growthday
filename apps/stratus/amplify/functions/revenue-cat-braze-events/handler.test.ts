@@ -2,15 +2,24 @@ import { SQSEvent } from 'aws-lambda';
 import * as path from 'path';
 import * as fs from 'fs';
 import { RevenueCatEvent, RudderStackEvent } from './types-revenue-cat';
-import { postBrazeUserTrack } from './utils';
 import { handler } from './handler';
+import { deepCopy } from '../test/test-utils';
+import { postBrazeUserTrack } from './client/braze-client';
 
 jest.mock('axios');
-jest.mock('./utils', () => {
+jest.mock('./client/braze-client', () => {
   return {
-    ...jest.requireActual('./utils'),
     postBrazeUserTrack: jest.fn().mockResolvedValue({
       data: 'Braze response'
+    })
+  };
+});
+jest.mock('./client/revenuecat-client', () => {
+  return {
+    getRcCustomer: jest.fn(() => {
+      return {
+        activeEntitlementIds: ['entitlement-01', 'entitlement-02']
+      };
     })
   };
 });
@@ -19,10 +28,7 @@ const USER_ID = '4c6a8c7d-825f-4c19-b783-de13d1af28e8';
 
 const attributes = {
   email: 'johndoe@example.com',
-  active_entitlement_ids: [
-    'com.growthday.app.standard.annual',
-    'rc_promo_01_MASTERY'
-  ],
+  active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
   external_id: USER_ID,
   first_name: 'John Michael',
   last_name: 'Doe',
@@ -35,22 +41,35 @@ describe('handler', () => {
   });
 
   test.each([
-    { rcEventType: 'INITIAL_PURCHASE', expectedType: 'initial_purchase' },
-    { rcEventType: 'RENEWAL', expectedType: 'renewal' },
+    {
+      rcEventType: 'INITIAL_PURCHASE',
+      expectedType: 'initial_purchase',
+      membershipStatus: 'active'
+    },
+    {
+      rcEventType: 'RENEWAL',
+      expectedType: 'renewal',
+      membershipStatus: 'active'
+    },
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
-      expectedType: 'non_subscription_purchase'
+      expectedType: 'non_subscription_purchase',
+      membershipStatus: undefined
     }
   ])(
     'should handle $rcEventType events as purchases',
-    async ({ rcEventType, expectedType }) => {
+    async ({ rcEventType, expectedType, membershipStatus }) => {
       const sqsEvent = mockSqsEvent(rcEventType);
+      const attrs = deepCopy(attributes);
+      if (membershipStatus) {
+        attrs['gd_membership_status'] = membershipStatus;
+      }
 
       const response = await handler(sqsEvent);
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
-          attributes: [attributes],
+          attributes: [attrs],
           events: [
             expect.objectContaining({
               external_id: USER_ID,
@@ -82,53 +101,65 @@ describe('handler', () => {
     {
       rcEventType: 'INITIAL_PURCHASE',
       periodType: 'TRIAL',
-      expectedType: 'trial_started'
+      expectedType: 'trial_started',
+      membershipStatus: 'trial'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'TRIAL',
-      expectedType: 'trial_cancelled'
+      expectedType: 'trial_cancelled',
+      membershipStatus: 'cancelled_trial'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'cancellation'
+      expectedType: 'cancellation',
+      membershipStatus: 'cancelled'
     },
     {
       rcEventType: 'UNCANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'uncancellation'
+      expectedType: 'uncancellation',
+      membershipStatus: 'active'
     },
     {
       rcEventType: 'SUBSCRIPTION_PAUSED',
       periodType: 'NORMAL',
-      expectedType: 'subscription_paused'
+      expectedType: 'subscription_paused',
+      membershipStatus: 'paused'
     },
     {
       rcEventType: 'EXPIRATION',
       periodType: 'NORMAL',
-      expectedType: 'expiration'
+      expectedType: 'expiration',
+      membershipStatus: 'expired'
     },
     {
       rcEventType: 'BILLING_ISSUE',
       periodType: 'NORMAL',
-      expectedType: 'billing_issue'
+      expectedType: 'billing_issue',
+      membershipStatus: 'grace_period'
     },
     {
       rcEventType: 'PRODUCT_CHANGE',
       periodType: 'NORMAL',
-      expectedType: 'product_change'
+      expectedType: 'product_change',
+      membershipStatus: 'active'
     }
   ])(
     'should handle $rcEventType events as custom events',
-    async ({ rcEventType, periodType, expectedType }) => {
+    async ({ rcEventType, periodType, expectedType, membershipStatus }) => {
       const sqsEvent = mockSqsEvent(rcEventType, periodType);
+      const attrs = deepCopy(attributes);
+      if (membershipStatus) {
+        attrs['gd_membership_status'] = membershipStatus;
+      }
 
       const response = await handler(sqsEvent);
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
-          attributes: [attributes],
+          attributes: [attrs],
           events: [
             expect.objectContaining({
               external_id: USER_ID,
