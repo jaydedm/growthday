@@ -7,6 +7,7 @@ import { toShareContent } from '../custom-types/share-content';
 import { SyncHandler } from '../sync-handler';
 import { CreateEntityInput } from '../types';
 import { AssetsBuilder } from '../utils/asset-builder';
+import { flattenTags } from '../utils/flatten-tags';
 import { AssetHandler } from './asset';
 
 export class ReplayHandler extends SyncHandler {
@@ -38,24 +39,9 @@ export class ReplayHandler extends SyncHandler {
       .transformOldWistiaAssets()
       .build();
 
-    const contentTags = [
-      entry.guestName,
-      entry.topic,
-      entry.author,
-      entry.instructor,
-      entry.authorProfile?.name
-    ].filter(Boolean);
-
-    // make unique using Set
-    const tags = [...new Set(contentTags)].map((tag) => ({
-      id: tag,
-      name: tag
-    }));
-
     const transformedEntry = {
       ...entry,
-      assets,
-      tags
+      assets
     };
 
     console.log(
@@ -89,7 +75,7 @@ export class ReplayHandler extends SyncHandler {
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
         : null,
-      tags: [entry?.topic],
+      tags: [entry?.topic, ...flattenTags(entry.content_tags)],
       images: [
         ...(entry.background
           ? [toEntityImage(entry.background, 'BACKGROUND')]

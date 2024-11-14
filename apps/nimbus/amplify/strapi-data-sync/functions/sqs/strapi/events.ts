@@ -1,4 +1,5 @@
 import { IAuthors } from './authors';
+import { IContentTags } from './content-tags';
 import { ICourses } from './courses';
 import { IFile } from './file';
 import { IMedia } from './media';
@@ -36,6 +37,7 @@ export interface IEvents {
   unlisted?: boolean;
   retiredCourse?: ICourses;
   media?: IMedia;
+  content_tags?: IContentTags[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
