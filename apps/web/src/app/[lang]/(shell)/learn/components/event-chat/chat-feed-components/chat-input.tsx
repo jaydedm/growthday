@@ -22,7 +22,7 @@ import {
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
-import { RefObject, useState } from 'react';
+import { RefObject, useEffect, useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/read/client';
 import {
   isUserAdminOrContentModerator,
@@ -36,6 +36,7 @@ import {
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
 import { Trans } from '@lingui/macro';
+import { snackbarStore } from '@/stores/snackbar-store';
 
 interface ChatInputProps {
   slugId: string;
@@ -161,6 +162,21 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   useOnUpdateChatRoomSubscription(roomId);
   const userIsBanned = user?.id ? bannedUsers?.includes(user.id) : false;
 
+  useEffect(() => {
+    if (userIsBanned) {
+      chatStore.set.userIsBanned(true);
+      snackbarStore.set.create(
+        'warning',
+        i18n.t({
+          id: 'chat.input.user-banned-notification',
+          message: 'You were banned from chat'
+        })
+      );
+    } else if (!userIsBanned) {
+      chatStore.set.userIsBanned(false);
+    }
+  }, [i18n, userIsBanned]);
+
   return (
     <>
       {userIsBanned ? (
@@ -170,10 +186,14 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
             backgroundColor: theme.palette.grey[100],
             display: 'flex',
             justifyContent: 'center',
-            alignItems: 'center',
+            alignItems: 'center'
           }}
         >
-          <Typography sx={{fontSize: '14px',}}><Trans id='chat.input.user-is-banned'>You were banned from chat</Trans></Typography>
+          <Typography sx={{ fontSize: '14px' }}>
+            <Trans id="chat.input.user-is-banned">
+              You were banned from chat
+            </Trans>
+          </Typography>
         </Box>
       ) : (
         <>

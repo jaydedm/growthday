@@ -9,6 +9,7 @@ type ChatStore = {
   isEditing: string;
   messageToEdit: EventChatMessage | null;
   chatInput: string;
+  userIsBanned: boolean;
   pin: boolean;
   messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>> | null
 };
@@ -23,12 +24,14 @@ export const chatStore = createStore('chat')<ChatStore>({
   messageToEdit: null,
   chatInput: '',
   pin: false,
-  messageListRef: null
+  messageListRef: null,
+  userIsBanned: false,
 }).extendActions((set, get) => ({
   resetState: () => {
     set.hasPendingNewMessage(false);
     set.isAtBottom(true);
     set.isEditing('');
+    set.userIsBanned(false);
     set.chatInput('');
     set.messageToEdit(null);
     set.pin(false);

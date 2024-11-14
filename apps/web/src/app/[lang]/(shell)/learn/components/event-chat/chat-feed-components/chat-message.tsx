@@ -24,6 +24,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   const isUsersMessage = user?.id === message.owner;
   const isChatMod = isUserAdminOrContentModerator(user);
   const isEditing = chatStore.useTracked.isEditing();
+  const userIsBanned = chatStore.useTracked.userIsBanned();
 
   const [hover, setHover] = useState(false);
 
@@ -80,7 +81,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
               {message?.author?.displayName ?? 'Unknown User'}
             </Typography>
             <Box display="flex" alignItems="center" gap={1}>
-              {(isUsersMessage || isChatMod) && (
+              {(isUsersMessage || isChatMod) && !userIsBanned && (
                 <ChatMessageEditMenu
                   message={message}
                   messageListRef={messageListRef}
