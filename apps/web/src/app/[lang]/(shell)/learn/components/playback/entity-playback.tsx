@@ -117,6 +117,7 @@ function EntityPlaybackChild({
         enforceEntitlementsAt={enforceEntitlementsAt}
         entityLiveState={entityLiveState}
         entityType={entityType}
+        autoPlay={isLive}
       />
     </AspectRatio>
   );
