@@ -98,6 +98,7 @@ jobs:
           push: true
           tags: ${{steps.login-to-ecr.outputs.registry}}/web-infrastructure-repo:${{github.sha}}
           platforms: linux/arm64/v8
+          context: apps/web
       - name: Deploy to ECS
         run: |
           sam deploy \
