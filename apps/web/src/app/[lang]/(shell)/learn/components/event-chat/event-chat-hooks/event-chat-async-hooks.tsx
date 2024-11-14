@@ -75,7 +75,7 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
         snackbarStore.set.create(
           'error',
           i18n.t({
-            id: 'chat.hooksGet-Initial-ChatRoom-Messages-Error',
+            id: 'chat.hooks.Get-Initial-ChatRoom-Messages-Error',
             message:
               'There was an error loading the initial messages in the chat room.'
           })

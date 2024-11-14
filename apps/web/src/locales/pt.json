@@ -1,13 +1,5 @@
 {
-  "Create-Message-Error": "Houve um erro ao tentar postar sua mensagem.",
-  "Create-Message-Subscription-Error": "Houve um erro ao vincular ao nosso serviço de mensagens de bate-papo ao vivo.",
-  "Delete-Message-Error": "Houve um erro ao tentar excluir sua mensagem.",
-  "Delete-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de exclusão de mensagens.",
   "Fetch-Next-Live-Event-Message-Page-Error": "Houve um erro ao tentar acessar a próxima página de mensagens de bate-papo.",
-  "Get-Initial-ChatRoom-Messages-Error": "Houve um erro ao carregar as mensagens iniciais na sala de bate-papo.",
-  "List-ChatRooms-Error": "Houve um erro ao obter as informações da sua sala de bate-papo.",
-  "Update-Message-Error": "Houve um erro ao tentar editar sua mensagem.",
-  "Update-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de edição de mensagens.",
   "app-header": {
     "aria": {
       "home": "Início",
@@ -106,6 +98,49 @@
     "title": "Impulsione seu crescimento com nossos desafios!",
     "welcome-video": {
       "cta": "Vamos lá!"
+    }
+  },
+  "chat": {
+    "hooks": {
+      "Ban-User-Error": "Houve um erro ao tentar banir o usuário.",
+      "Delete-Message-Error": "Houve um erro ao tentar excluir sua mensagem.",
+      "Get-Initial-ChatRoom-Messages-Error": "Houve um erro ao carregar as mensagens iniciais na sala de bate-papo.",
+      "Get-Initial-ChatRoom-Pinned-Messages-Error": "Houve um erro ao carregar as mensagens fixadas iniciais na sala de bate-papo.",
+      "List-ChatRooms-Error": "Houve um erro ao obter as informações da sua sala de bate-papo.",
+      "Update-Message-Error": "Houve um erro ao tentar editar sua mensagem.",
+      "reate-Message-Error": "Houve um erro ao tentar postar sua mensagem.",
+      "subscription": {
+        "Create-Message-Subscription-Error": "Houve um erro ao vincular ao nosso serviço de mensagens de bate-papo ao vivo."
+      },
+      "subscriptions": {
+        "Delete-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de exclusão de mensagens.",
+        "On-Update-Chat-Room-Subscription-Error": "Houve um erro ao vincular ao nosso serviço que recebe atualizações da sala de bate-papo.",
+        "Update-Message-Subscription-Error": "Houve um erro na vinculação ao nosso serviço que recebe atualizações de edição de mensagens."
+      }
+    },
+    "input": {
+      "send-a-message-to-all-event-chat-greeting": "Envie uma mensagem para todos",
+      "user-is-banned": "Você foi banido do chat"
+    },
+    "menu-labels": {
+      "Ban": "Banir do chat",
+      "delete": "Excluir",
+      "edit": "Editar",
+      "pin": "Alfinete",
+      "unpin": "Desfixar"
+    },
+    "message": {
+      "edited-label": "(Editado)",
+      "unknown-user-display-name": "Usuário desconhecido"
+    },
+    "modal": {
+      "ban-cancel": "Cancelar",
+      "ban-confirm": "Confirme",
+      "ban-description": "Tem certeza de que deseja banir esse participante do bate-papo? Essa ação não pode ser desfeita.",
+      "ban-title": "Banir participante do chat"
+    },
+    "pinned": {
+      "max-pinned-chats-memo": "Você atingiu a quantidade máxima de bate-papos fixados."
     }
   },
   "checklist-calendar": {
@@ -339,13 +374,6 @@
     "description": "O evento terminou.",
     "title": "Assista ao replay"
   },
-  "entitlement": {
-    "chpc": "CHPC",
-    "mastery": "Maestria",
-    "pro": "Profissional",
-    "starter": "Arranque",
-    "ultra": "Ultra"
-  },
   "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentário",
@@ -356,8 +384,7 @@
       "create": "Erro ao criar comentário. Tente novamente mais tarde!",
       "delete": "Erro ao excluir o comentário. Por favor, tente novamente mais tarde!",
       "edit": "Erro ao editar o comentário. Por favor, tente novamente mais tarde!",
-      "list": "Erro ao recuperar comentários. Tente novamente mais tarde!",
-      "read": "Erro ao recuperar comentários. Tente novamente mais tarde!"
+      "list": "Erro ao recuperar comentários. Tente novamente mais tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
     "reply": "Responder"
@@ -733,8 +760,7 @@
           "create": "Erro ao enviar RSVP. Por favor, tente novamente mais tarde!",
           "delete": "Erro ao cancelar o RSVP. Tente novamente mais tarde!"
         }
-      },
-      "view-latest-message": "Exibir mensagem mais recente"
+      }
     },
     "events": "Eventos",
     "eventsTitle": "Próximo evento",
@@ -1220,6 +1246,7 @@
   },
   "pinned-chat": {
     "close": "Veja menos",
+    "empty": "Mensagens fixadas",
     "open": "Exibir mensagens fixadas"
   },
   "player": {
@@ -1379,7 +1406,6 @@
     "notResultsTitle": "Não foi possível encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados da Pesquisa"
   },
-  "send-a-message-to-all-event-chat-greeting": "Envie uma mensagem para todos",
   "settings": {
     "gift-title": "Dê um presente",
     "membership-and-billing": {
@@ -1534,6 +1560,13 @@
   },
   "state-select-element": {
     "no-selection": "Selecione um estado"
+  },
+  "upsell": {
+    "modal": {
+      "close": "Fechar",
+      "description": "Parece que a atualização ou o recurso que você está procurando não está disponível no momento. Volte mais tarde ou entre em contato com o suporte se tiver alguma dúvida.",
+      "title": "Desculpe! Esta oferta não está disponível"
+    }
   },
   "user-profile-menu": {
     "account": "Conta",

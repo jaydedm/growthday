@@ -9,6 +9,7 @@ export const userProfileSelectionSet = [
   'createdAt',
   'displayName',
   'profileImage.*',
+  'badges.*',
   'totalCoinsCount',
   'cover.*',
   'publicProfileId',

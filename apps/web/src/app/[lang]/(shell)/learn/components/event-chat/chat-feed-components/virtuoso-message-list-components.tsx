@@ -3,7 +3,7 @@ import {
   useVirtuosoMethods
 } from '@virtuoso.dev/message-list';
 import { VirtuosoMessageListContext, VirtuosoProps } from '../types';
-import { Chip, CircularProgress, useTheme } from '@mui/material';
+import { Chip, CircularProgress, Typography, useTheme } from '@mui/material';
 
 export const EmptyPlaceholder: VirtuosoProps['EmptyPlaceholder'] = ({
   context
@@ -54,7 +54,7 @@ export const StickyFooter: VirtuosoProps['StickyFooter'] = ({
           <>
             <Chip
               label={
-                (unseenMessages > 0) && <span>{unseenMessages} new messages</span>
+                unseenMessages > 0 && <span>{unseenMessages} new messages</span>
               }
               sx={{
                 backgroundColor: theme.palette.secondary.main,
@@ -102,3 +102,53 @@ export const Header: VirtuosoProps['Header'] = ({
     </div>
   );
 };
+
+
+export function GrowthDayBadge() {
+  const theme = useTheme();
+  return (
+    <span
+      style={{
+        background: theme.palette.secondary.main,
+        color: 'white',
+        borderRadius: '4px',
+        fontSize: 12,
+        padding: '3px'
+      }}
+    >
+      <strong>TEAM</strong>
+    </span>
+  );
+}
+
+export function UltraBadge() {
+  return (
+    <span
+      style={{
+        background: 'black',
+        color: 'white',
+        borderRadius: '4px',
+        fontSize: 12,
+        padding: '3px'
+      }}
+    >
+      <strong>ULTRA</strong>
+    </span>
+  );
+}
+
+export function CHPCBadge() {
+  return (
+    <span
+      style={{
+        background: '#DD4E34',
+        color: 'white',
+        borderRadius: '4px',
+        fontSize: 12,
+        padding: '3px'
+      }}
+    >
+      <strong>CHPC</strong>
+    </span>
+  );
+}

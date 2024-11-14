@@ -18,6 +18,11 @@ export type EventChatMessage = {
 
 export type Author = {
   displayName: string;
+  badges: {
+    chpc: boolean;
+    growthday: boolean;
+    ultra: boolean
+  }
   profileImage: {
     url?: string;
     height?: number;

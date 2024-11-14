@@ -25,6 +25,11 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
         type
         author {
           displayName
+          badges {
+            chpc
+            ultra
+            growthday
+          }
           profileImage {
             url
             height

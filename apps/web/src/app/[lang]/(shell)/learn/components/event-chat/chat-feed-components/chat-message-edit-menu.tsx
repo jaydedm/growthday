@@ -113,7 +113,7 @@ function ChatMessageEditMenu({
     ) {
       snackbarStore.set.create(
         'warning',
-        <Trans id="You have reached the maximum amount of Pinned Chats.">
+        <Trans id='chat.pinned.max-pinned-chats-memo'>
           You have reached the maximum amount of Pinned Chats.
         </Trans>
       );

@@ -1,13 +1,5 @@
 {
-  "Create-Message-Error": "There was an error attempting to post your message.",
-  "Create-Message-Subscription-Error": "There was an error linking to our live chat message service.",
-  "Delete-Message-Error": "There was an error attempting to delete your message.",
-  "Delete-Message-Subscription-Error": "There was an error linking to our service that receives message delete updates.",
   "Fetch-Next-Live-Event-Message-Page-Error": "There was an error attempting to fetch the next page of chat messages.",
-  "Get-Initial-ChatRoom-Messages-Error": "There was an error loading the initial messages in the chat room.",
-  "List-ChatRooms-Error": "There was an error getting your chat room information.",
-  "Update-Message-Error": "There was an error attempting to edit your message.",
-  "Update-Message-Subscription-Error": "There was an error linking to our service that receives message edit updates.",
   "app-header": {
     "aria": {
       "home": "Home",
@@ -106,6 +98,49 @@
     "title": "Supercharge your growth with our challenges!",
     "welcome-video": {
       "cta": "Let's go!"
+    }
+  },
+  "chat": {
+    "hooks": {
+      "Ban-User-Error": "There was an error attempting to ban the user.",
+      "Delete-Message-Error": "There was an error attempting to delete your message.",
+      "Get-Initial-ChatRoom-Messages-Error": "There was an error loading the initial messages in the chat room.",
+      "Get-Initial-ChatRoom-Pinned-Messages-Error": "There was an error loading the initial pinned messages in the chat room.",
+      "List-ChatRooms-Error": "There was an error getting your chat room information.",
+      "Update-Message-Error": "There was an error attempting to edit your message.",
+      "reate-Message-Error": "There was an error attempting to post your message.",
+      "subscription": {
+        "Create-Message-Subscription-Error": "There was an error linking to our live chat message service."
+      },
+      "subscriptions": {
+        "Delete-Message-Subscription-Error": "There was an error linking to our service that receives message delete updates.",
+        "On-Update-Chat-Room-Subscription-Error": "There was an error linking to our service that receives chat room updates.",
+        "Update-Message-Subscription-Error": "There was an error linking to our service that receives message edit updates."
+      }
+    },
+    "input": {
+      "send-a-message-to-all-event-chat-greeting": "Send a message to all",
+      "user-is-banned": "You were banned from chat"
+    },
+    "menu-labels": {
+      "Ban": "Ban from Chat",
+      "delete": "Delete",
+      "edit": "Edit",
+      "pin": "Pin",
+      "unpin": "Unpin"
+    },
+    "message": {
+      "edited-label": "(Edited)",
+      "unknown-user-display-name": "Unknown User"
+    },
+    "modal": {
+      "ban-cancel": "Cancel",
+      "ban-confirm": "Confirm",
+      "ban-description": "Are you sure you want to ban this participant from chat? This action cannot be undone.",
+      "ban-title": "Ban participant from chat"
+    },
+    "pinned": {
+      "max-pinned-chats-memo": "You have reached the maximum amount of Pinned Chats."
     }
   },
   "checklist-calendar": {
@@ -339,13 +374,6 @@
     "description": "The event has ended.",
     "title": "Watch the replay"
   },
-  "entitlement": {
-    "chpc": "CHPC",
-    "mastery": "Mastery",
-    "pro": "Pro",
-    "starter": "Starter",
-    "ultra": "Ultra"
-  },
   "entity-comment": {
     "cancel": "Cancel",
     "comment": "Comment",
@@ -356,8 +384,7 @@
       "create": "Error creating comment. Please try again later!",
       "delete": "Error deleting comment. Please try again later!",
       "edit": "Error editting comment. Please try again later!",
-      "list": "Error retrieving comments. Please try again later!",
-      "read": "Error retrieving comments. Please try again later!"
+      "list": "Error retrieving comments. Please try again later!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
     "reply": "Reply"
@@ -733,8 +760,7 @@
           "create": "Error sending RSVP. Please try again later!",
           "delete": "Error canceling RSVP. Please try again later!"
         }
-      },
-      "view-latest-message": "View Latest Message"
+      }
     },
     "events": "Events",
     "eventsTitle": "Upcoming Workshops",
@@ -1220,6 +1246,7 @@
   },
   "pinned-chat": {
     "close": "View less",
+    "empty": "Pinned Messages",
     "open": "View pinned messages"
   },
   "player": {
@@ -1379,7 +1406,6 @@
     "notResultsTitle": "We couldn't find results for \"{searchTerm}\"",
     "title": "Search Results"
   },
-  "send-a-message-to-all-event-chat-greeting": "Send a message to all",
   "settings": {
     "gift-title": "Give a gift",
     "membership-and-billing": {
@@ -1534,6 +1560,13 @@
   },
   "state-select-element": {
     "no-selection": "Select a state"
+  },
+  "upsell": {
+    "modal": {
+      "close": "Close",
+      "description": "It seems the upgrade or feature you're looking for is not available at the moment. Please check back later or contact support if you have any questions.",
+      "title": "Sorry! This Offering is Unavailable"
+    }
   },
   "user-profile-menu": {
     "account": "Account",

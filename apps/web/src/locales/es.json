@@ -1,13 +1,5 @@
 {
-  "Create-Message-Error": "Se ha producido un error al intentar publicar tu mensaje.",
-  "Create-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio de mensajes de chat en vivo.",
-  "Delete-Message-Error": "Se ha producido un error al intentar eliminar el mensaje.",
-  "Delete-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones sobre la eliminación de mensajes.",
   "Fetch-Next-Live-Event-Message-Page-Error": "Se ha producido un error al intentar acceder a la página siguiente de los mensajes de chat.",
-  "Get-Initial-ChatRoom-Messages-Error": "Se ha producido un error al cargar los mensajes iniciales en la sala de chat.",
-  "List-ChatRooms-Error": "Se ha producido un error al obtener la información de la sala de chat.",
-  "Update-Message-Error": "Se ha producido un error al intentar editar el mensaje.",
-  "Update-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones de edición de mensajes.",
   "app-header": {
     "aria": {
       "home": "Inicio",
@@ -106,6 +98,49 @@
     "title": "¡Impulse su crecimiento con nuestros desafíos!",
     "welcome-video": {
       "cta": "¡Vamos!"
+    }
+  },
+  "chat": {
+    "hooks": {
+      "Ban-User-Error": "Se ha producido un error al intentar bloquear al usuario.",
+      "Delete-Message-Error": "Se ha producido un error al intentar eliminar el mensaje.",
+      "Get-Initial-ChatRoom-Messages-Error": "Se ha producido un error al cargar los mensajes iniciales en la sala de chat.",
+      "Get-Initial-ChatRoom-Pinned-Messages-Error": "Se ha producido un error al cargar los mensajes iniciales anclados en la sala de chat.",
+      "List-ChatRooms-Error": "Se ha producido un error al obtener la información de la sala de chat.",
+      "Update-Message-Error": "Se ha producido un error al intentar editar el mensaje.",
+      "reate-Message-Error": "Se ha producido un error al intentar publicar tu mensaje.",
+      "subscription": {
+        "Create-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio de mensajes de chat en vivo."
+      },
+      "subscriptions": {
+        "Delete-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones sobre la eliminación de mensajes.",
+        "On-Update-Chat-Room-Subscription-Error": "Se produjo un error al vincular a nuestro servicio que recibe actualizaciones de la sala de chat.",
+        "Update-Message-Subscription-Error": "Se ha producido un error al vincular a nuestro servicio que recibe actualizaciones de edición de mensajes."
+      }
+    },
+    "input": {
+      "send-a-message-to-all-event-chat-greeting": "Enviar un mensaje a todos",
+      "user-is-banned": "Se te ha prohibido el chat"
+    },
+    "menu-labels": {
+      "Ban": "Prohibir el chat",
+      "delete": "Borrar",
+      "edit": "Editar",
+      "pin": "Alfiler",
+      "unpin": "Desanclar"
+    },
+    "message": {
+      "edited-label": "(Editado)",
+      "unknown-user-display-name": "Usuario desconocido"
+    },
+    "modal": {
+      "ban-cancel": "Cancelar",
+      "ban-confirm": "Confirmar",
+      "ban-description": "¿Estás seguro de que quieres prohibir el chat a este participante? Esta acción no se puede deshacer.",
+      "ban-title": "Prohibir a un participante del chat"
+    },
+    "pinned": {
+      "max-pinned-chats-memo": "Has alcanzado la cantidad máxima de chats anclados."
     }
   },
   "checklist-calendar": {
@@ -339,13 +374,6 @@
     "description": "El evento ha terminado.",
     "title": "Mira la repetición"
   },
-  "entitlement": {
-    "chpc": "CHPC",
-    "mastery": "Maestría",
-    "pro": "Pro",
-    "starter": "Motor de arranque",
-    "ultra": "Ultra"
-  },
   "entity-comment": {
     "cancel": "Cancelar",
     "comment": "Comentar",
@@ -356,8 +384,7 @@
       "create": "Error al crear el comentario. ¡Vuelve a intentarlo más tarde!",
       "delete": "Error al eliminar el comentario. ¡Vuelve a intentarlo más tarde!",
       "edit": "Error al editar el comentario. ¡Vuelve a intentarlo más tarde!",
-      "list": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!",
-      "read": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!"
+      "list": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Ver 1 respuesta} other {Ver el número de respuestas}}",
     "reply": "Responder"
@@ -733,8 +760,7 @@
           "create": "Error al enviar RSVP. ¡Vuelve a intentarlo más tarde!",
           "delete": "Error al cancelar la confirmación de asistencia. ¡Vuelve a intentarlo más tarde!"
         }
-      },
-      "view-latest-message": "Ver el mensaje más reciente"
+      }
     },
     "events": "Eventos",
     "eventsTitle": "Próximo evento",
@@ -1220,6 +1246,7 @@
   },
   "pinned-chat": {
     "close": "Ver menos",
+    "empty": "Mensajes anclados",
     "open": "Ver mensajes anclados"
   },
   "player": {
@@ -1379,7 +1406,6 @@
     "notResultsTitle": "No hemos podido encontrar resultados para \"{searchTerm}\"",
     "title": "Resultados de la búsqueda"
   },
-  "send-a-message-to-all-event-chat-greeting": "Enviar un mensaje a todos",
   "settings": {
     "gift-title": "Regala un regalo",
     "membership-and-billing": {
@@ -1534,6 +1560,13 @@
   },
   "state-select-element": {
     "no-selection": "Selecciona un estado"
+  },
+  "upsell": {
+    "modal": {
+      "close": "Cerrar",
+      "description": "Parece que la actualización o la función que estás buscando no está disponible en este momento. Vuelve más tarde o ponte en contacto con el servicio de asistencia si tienes alguna duda.",
+      "title": "¡Lo siento! Esta oferta no está disponible"
+    }
   },
   "user-profile-menu": {
     "account": "Cuenta",

@@ -1,13 +1,5 @@
 {
-  "Create-Message-Error": "Une erreur s'est produite lors de la tentative de publication de votre message.",
-  "Create-Message-Subscription-Error": "Une erreur s'est produite lors de la connexion à notre service de messagerie instantanée.",
-  "Delete-Message-Error": "Une erreur s'est produite lors de la tentative de suppression de votre message.",
-  "Delete-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la suppression des messages.",
   "Fetch-Next-Live-Event-Message-Page-Error": "Une erreur s'est produite lors de la tentative de récupération de la page suivante des messages de discussion.",
-  "Get-Initial-ChatRoom-Messages-Error": "Une erreur s'est produite lors du chargement des premiers messages dans le salon de discussion.",
-  "List-ChatRooms-Error": "Une erreur s'est produite lors de l'obtention des informations de votre salon de discussion.",
-  "Update-Message-Error": "Une erreur s'est produite lors de la tentative de modification de votre message.",
-  "Update-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la modification des messages.",
   "app-header": {
     "aria": {
       "home": "Accueil",
@@ -106,6 +98,49 @@
     "title": "Stimulez votre croissance grâce à nos défis!",
     "welcome-video": {
       "cta": "Allons-y!"
+    }
+  },
+  "chat": {
+    "hooks": {
+      "Ban-User-Error": "Une erreur s'est produite lors de la tentative de bannissement de l'utilisateur.",
+      "Delete-Message-Error": "Une erreur s'est produite lors de la tentative de suppression de votre message.",
+      "Get-Initial-ChatRoom-Messages-Error": "Une erreur s'est produite lors du chargement des premiers messages dans le salon de discussion.",
+      "Get-Initial-ChatRoom-Pinned-Messages-Error": "Une erreur s'est produite lors du chargement des premiers messages épinglés dans le salon de discussion.",
+      "List-ChatRooms-Error": "Une erreur s'est produite lors de l'obtention des informations de votre salon de discussion.",
+      "Update-Message-Error": "Une erreur s'est produite lors de la tentative de modification de votre message.",
+      "reate-Message-Error": "Une erreur s'est produite lors de la tentative de publication de votre message.",
+      "subscription": {
+        "Create-Message-Subscription-Error": "Une erreur s'est produite lors de la connexion à notre service de messagerie instantanée."
+      },
+      "subscriptions": {
+        "Delete-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la suppression des messages.",
+        "On-Update-Chat-Room-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour des salons de discussion.",
+        "Update-Message-Subscription-Error": "Une erreur s'est produite lors de la création d'un lien vers notre service qui reçoit les mises à jour relatives à la modification des messages."
+      }
+    },
+    "input": {
+      "send-a-message-to-all-event-chat-greeting": "Envoyer un message à tous",
+      "user-is-banned": "Vous avez été banni du chat"
+    },
+    "menu-labels": {
+      "Ban": "Bannir du chat",
+      "delete": "Supprimer",
+      "edit": "Modifier",
+      "pin": "Épinglette",
+      "unpin": "Désépingler"
+    },
+    "message": {
+      "edited-label": "(Edité)",
+      "unknown-user-display-name": "Utilisateur inconnu"
+    },
+    "modal": {
+      "ban-cancel": "Annuler",
+      "ban-confirm": "Confirmer",
+      "ban-description": "Êtes-vous sûr de vouloir bannir ce participant du chat? Cette action ne peut pas être annulée.",
+      "ban-title": "Bannir un participant du chat"
+    },
+    "pinned": {
+      "max-pinned-chats-memo": "Vous avez atteint le nombre maximum de chats épinglés."
     }
   },
   "checklist-calendar": {
@@ -339,13 +374,6 @@
     "description": "L'événement est terminé.",
     "title": "Regardez le replay"
   },
-  "entitlement": {
-    "chpc": "CHPC",
-    "mastery": "Maîtrise",
-    "pro": "Pro",
-    "starter": "Démarreur",
-    "ultra": "Ultra"
-  },
   "entity-comment": {
     "cancel": "Annuler",
     "comment": "Commenter",
@@ -356,8 +384,7 @@
       "create": "Erreur lors de la création du commentaire. Veuillez réessayer plus tard!",
       "delete": "Erreur lors de la suppression du commentaire. Veuillez réessayer plus tard!",
       "edit": "Erreur lors de la modification du commentaire. Veuillez réessayer plus tard!",
-      "list": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!",
-      "read": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!"
+      "list": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
     "reply": "Réponse"
@@ -733,8 +760,7 @@
           "create": "Erreur lors de l'envoi du RSVP. Veuillez réessayer plus tard!",
           "delete": "Erreur lors de l'annulation du RSVP. Veuillez réessayer plus tard!"
         }
-      },
-      "view-latest-message": "Afficher le dernier message"
+      }
     },
     "events": "Évènements",
     "eventsTitle": "Événement à venir",
@@ -1220,6 +1246,7 @@
   },
   "pinned-chat": {
     "close": "Afficher moins",
+    "empty": "Messages épinglés",
     "open": "Afficher les messages épinglés"
   },
   "player": {
@@ -1379,7 +1406,6 @@
     "notResultsTitle": "Nous n'avons pas trouvé de résultats pour \"{searchTerm}\"",
     "title": "Résultats de recherche"
   },
-  "send-a-message-to-all-event-chat-greeting": "Envoyer un message à tous",
   "settings": {
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
@@ -1534,6 +1560,13 @@
   },
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
+  },
+  "upsell": {
+    "modal": {
+      "close": "Fermer",
+      "description": "Il semble que la mise à niveau ou la fonctionnalité que vous recherchez ne soit pas disponible pour le moment. Revenez plus tard ou contactez le support si vous avez des questions.",
+      "title": "Désolée! Cette offre n'est pas disponible"
+    }
   },
   "user-profile-menu": {
     "account": "Compte",
