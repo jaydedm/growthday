@@ -8,7 +8,7 @@ on:
       - '.github/workflows/ios-release.yaml'
 jobs:
   ios-deploy:
-    runs-on: macos-14
+    runs-on: macos-15
     name: iOS App Deploy
     environment: prod
     concurrency:
