@@ -8,11 +8,17 @@ struct ReferralStep3: View {
                 .typography(.captionSemibold)
                 .foregroundColor(.accent).frame(maxWidth: .infinity, alignment: .leading)
             
-            Text("Promote GrowthDay with your custom referral link via email and social media to earn 25% commission")
+            Text("Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 50% Commission")
                 .typography(.body)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
-            Text("Share your story about why you LOVE GrowthDay and why others should join. You’ll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer’s link last. We credit the sale on “last click” so the more frequent you can promote, the better!")
+            Image("ReferralStep3")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(height: 200)
+                .cornerRadius(8)
+            
+            Text("Share your story about why you LOVE GrowthDay and why others should join. You'll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer's link last. We credit the sale on “last click” so the more frequent you can promote, the better!")
                 .typography(.body)
                 .foregroundColor(.textSecondary)
             

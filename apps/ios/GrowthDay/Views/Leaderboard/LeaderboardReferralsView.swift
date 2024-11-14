@@ -6,7 +6,6 @@ struct LeaderboardReferralsView: View {
     @State var referralProfile: ReferralProfile?
     @State var referralEarningsSummary: ReferralEarningsSummary?
     @State var isProfileLoaded: Bool = false
-    @State var newPayPalEmail: String = ""
     
     var body: some View {
         @Bindable var leaderboardBinding = leaderboards
@@ -87,7 +86,7 @@ struct LeaderboardReferralsView: View {
                    isProfileLoaded
                 {
                     HStack {
-                        TextField("Enter paypal email address", text: $newPayPalEmail)
+                        TextField("Enter paypal email address", text: .constant(""))
                             .typography(.body)
                             .padding()
                             .background {
@@ -110,7 +109,7 @@ struct LeaderboardReferralsView: View {
                     Text("This Month")
                         .typography(.heading5)
                     Spacer()
-                    NavigationLink(destination: { ReferralScreen() }) {
+                    NavigationLink(destination: { ReferralScreen( isLeaderboardLinkVisible: false) }) {
                         Text("Guidelines and Stats →")
                     }
                     .buttonStyle(.inline)
@@ -141,35 +140,22 @@ struct LeaderboardReferralsView: View {
             if let existingProfile = response {
                 if let response = await GrowthDayAPI.mutate(
                     request: .updateReferralProfile(
-                        paypalEmail: newPayPalEmail,
+                        paypalEmail: referralProfile?.paypalEmail,
                         referralCode: existingProfile.referralCode
                     )
                 ) {
                     withAnimation {
                         referralProfile = response
-                        alertPopup.message = "Successfully joined referral program!"
-                        alertPopup.isError = false
                     }
-                    
-                    return
                 }
-                
-                return
-            } else {
-                if let response = await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: newPayPalEmail)) {
+            } else if let email = referralProfile?.paypalEmail {
+                if let response = await GrowthDayAPI.mutate(request: .joinReferralProgram(paypalEmail: email)) {
                     withAnimation {
-                        referralProfile = response
-                        alertPopup.message = "Successfully joined referral program!"
-                        alertPopup.isError = false
+                        referralProfile = response                        
                     }
-                    
-                    return
                 }
             }
         }
-        
-        alertPopup.message = "Sorry, something went wrong."
-        alertPopup.isError = true
         
         dismissKeyboard()
     }

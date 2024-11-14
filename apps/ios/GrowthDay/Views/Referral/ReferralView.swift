@@ -3,7 +3,8 @@ import SwiftUI
 
 struct ReferralTabs: View {
     @State var selectedTab: TabBarItem = TabBarItem(text: "Summary")
-
+    var isLeaderboardLinkVisible: Bool
+    
     let tabBarItems = [
         TabBarItem(text: "Summary"),
         TabBarItem(text: "Earned Rewards"),
@@ -14,8 +15,22 @@ struct ReferralTabs: View {
             TabBar(selectedTab: $selectedTab, tabBarItems: tabBarItems)
                 .tint(Color.blue)
             TabView(selection: $selectedTab) {
-                ReferralSummary()
-                    .tag(tabBarItems[0])
+                VStack{
+                    ScrollView(showsIndicators: false) {
+                        if isLeaderboardLinkVisible{
+                            NavigationLink(destination: { LeaderboardScreen() }) {
+                                Text("Visit the Leaderboard")
+                            }
+                            .buttonStyle(.primary)
+                        }
+                        ReferralSummary()
+                    }
+                    
+                }
+                .padding()
+                .background(.neutral100)
+                .tag(tabBarItems[0])
+                
                 ReferralStats()
                     .tag(tabBarItems[1])
             }
@@ -29,6 +44,6 @@ struct ReferralTabs: View {
 
 struct ReferralTabsPreview: PreviewProvider {
     static var previews: some View {
-        ReferralTabs()
+        ReferralTabs(isLeaderboardLinkVisible: true)
     }
 }

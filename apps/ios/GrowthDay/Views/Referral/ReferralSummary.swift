@@ -9,32 +9,29 @@ struct ReferralSummary: View {
     @State private var initialPaypalEmail: String = ""
     
     var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                ReferralHeader()
-                
-                ReferralStep1(
-                    paypalEmail: $paypalEmail,
-                    initialPaypalEmail: $initialPaypalEmail,
-                    isUpdating: $isUpdatingEmail
+        VStack(spacing: 16) {
+            ReferralHeader()
+            
+            ReferralStep1(
+                paypalEmail: $paypalEmail,
+                initialPaypalEmail: $initialPaypalEmail,
+                isUpdating: $isUpdatingEmail
+            )
+            
+            if !paypalEmail.isEmpty {
+                ReferralStep2(
+                    referralCode: $referralCode,
+                    isUpdating: $isUpdatingReferralCode
                 )
-
-                if !paypalEmail.isEmpty {
-                    ReferralStep2(
-                        referralCode: $referralCode,
-                        isUpdating: $isUpdatingReferralCode
-                    )
-                }
-                
-                if !paypalEmail.isEmpty && !referralCode.isEmpty {
-                    ReferralStep3(referralCode: referralCode)
-                }
-                ReferralStep4()
-                Spacer()
             }
-            .padding()
+            
+            if !paypalEmail.isEmpty && !referralCode.isEmpty {
+                ReferralStep3(referralCode: referralCode)
+            }
+            ReferralStep4()
+            Spacer()
         }
-        .background(.neutral100)
+        
         .onAppear {
             Task {
                 await loadReferralProfile()

@@ -4,13 +4,15 @@ import SwiftUI
 struct ReferralScreen: View {
     @Environment(\.dismiss) private var dismiss
 
+    var isLeaderboardLinkVisible: Bool = true
+    
     var body: some View {
         VStack {
-            ReferralTabs()
+            ReferralTabs(isLeaderboardLinkVisible: isLeaderboardLinkVisible)
         }
         .padding(.top, 0)
         .toolbar {
-            Toolbars.basic("Referral", dismiss: dismiss)
+            Toolbars.basic("Ambassador Program", dismiss: dismiss)
         }
     }
 }

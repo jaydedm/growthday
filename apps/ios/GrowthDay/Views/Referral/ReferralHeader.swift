@@ -3,10 +3,8 @@ import SwiftUI
 struct ReferralHeader: View {
     var body: some View {
         VStack(spacing: 16) {
-            Image("ReferralHeader")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(height: 120)
+            VideoPlayerInlineView(urlString: "https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8")
+                      .frame(height: 200)
             
             Text("REFERRAL PROGRAM")
                 .typography(.subHeading1)

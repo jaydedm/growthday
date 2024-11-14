@@ -86,11 +86,15 @@ struct ReferralStats: View {
     private func emptyStateView() -> some View {
         VStack {
             Text("Referral Rewards")
-                .typography(.body)
+                .typography(.heading3)
+                .padding(.bottom, 16)
+            
             Text("Track the number of people who signed up for GrowthDay with your link and get paid!")
                 .typography(.body)
                 .foregroundColor(.textSecondary)
         }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
         .padding(.top)
     }
     
