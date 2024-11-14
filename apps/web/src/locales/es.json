@@ -40,11 +40,6 @@
       "item": "Imagen del carrusel de autenticación {número}"
     }
   },
-  "bricked": {
-    "description": "Actualiza a {0} para continuar.",
-    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!",
-    "upgrade-button-text": "Actualiza a {0}"
-  },
   "campaign-form": {
     "account-exists": "La cuenta ya existe. Introduce tu contraseña para continuar.",
     "card-label": "Detalles de la tarjeta",
@@ -1696,5 +1691,10 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
+  },
+  "bricked": {
+    "description": "Actualiza a Mastery para continuar.",
+    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!",
+    "upgrade-button-text": "Actualiza a Mastery"
   }
 }

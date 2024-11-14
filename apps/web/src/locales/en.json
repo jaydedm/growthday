@@ -41,9 +41,9 @@
     }
   },
   "bricked": {
-    "description": "Upgrade to {0} to continue.",
+    "description": "Upgrade to Mastery to continue.",
     "title": "Feeling inspired?<0/>Get the full experience!",
-    "upgrade-button-text": "Upgrade to {0}"
+    "upgrade-button-text": "Upgrade to Mastery"
   },
   "campaign-form": {
     "account-exists": "Account already exists. Please enter your password to continue.",
