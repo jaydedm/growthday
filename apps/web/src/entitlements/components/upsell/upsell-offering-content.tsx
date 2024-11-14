@@ -74,7 +74,7 @@ export function UpsellOfferingContent({
     startLoading();
     if (selectedProduct) {
       try {
-        await purchaseProducts([selectedProduct]);
+        await purchaseProducts([{ offeringId, product: selectedProduct }]);
         handleClose();
       } catch (e) {
         snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
