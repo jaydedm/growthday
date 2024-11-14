@@ -88,6 +88,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         isEdited: true,
         pinnedState: isBeingPinned ? PinnedState.PINNED : PinnedState.UNPINNED,
         author: {
+          badges: messageBeingEdited?.author.badges,
           displayName: messageBeingEdited?.author?.displayName ?? '',
           profileImage: {
             url: messageBeingEdited?.author?.profileImage?.url ?? ''
@@ -107,6 +108,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       owner: user?.id,
       isEdited: false,
       author: {
+        badges: currentUserProfile?.badges as {chpc: boolean, ultra: boolean, growthday: boolean},
         displayName: currentUserProfile?.displayName ?? '',
         profileImage: {
           url: currentUserProfile?.profileImage?.url ?? ''

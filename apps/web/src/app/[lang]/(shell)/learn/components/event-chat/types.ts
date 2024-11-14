@@ -18,7 +18,7 @@ export type EventChatMessage = {
 
 export type Author = {
   displayName: string;
-  badges: {
+  badges?: {
     chpc: boolean;
     growthday: boolean;
     ultra: boolean
