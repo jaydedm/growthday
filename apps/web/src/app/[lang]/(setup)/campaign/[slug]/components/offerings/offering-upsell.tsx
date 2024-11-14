@@ -11,7 +11,7 @@ import { OfferingGql } from '../../api/types';
 
 export type OfferingUpsellProps = {
   offering: OfferingGql;
-  onNext?: (selectedProduct?: Product) => void;
+  onNext?: (offeringId?: string, selectedProduct?: Product) => void;
 };
 
 export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
@@ -46,7 +46,10 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         </Stack>
       )}
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <Button size="large" onClick={() => onNext?.(selectedProduct)}>
+      <Button
+        size="large"
+        onClick={() => onNext?.(offering.id, selectedProduct)}
+      >
         {offering.cta}
       </Button>
       <Button size="large" variant="text" onClick={() => onNext?.()}>

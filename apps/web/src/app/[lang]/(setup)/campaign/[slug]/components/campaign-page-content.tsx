@@ -44,14 +44,20 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     }
   };
 
-  const handleAfterSubmit = async (product: Product) => {
+  const handleAfterSubmit = async (offeringId: string, product: Product) => {
     try {
       campaignStore.set.loading(true);
+      const orderBumpProduct = orderBump?.products?.[0]?.product;
 
       await purchaseProducts([
-        product,
-        ...(isOrderBumpSelected && orderBump
-          ? orderBump.products.map((product) => product.product)
+        { offeringId, product },
+        ...(isOrderBumpSelected && orderBumpProduct
+          ? [
+              {
+                offeringId,
+                product: orderBumpProduct
+              }
+            ]
           : [])
       ]);
 

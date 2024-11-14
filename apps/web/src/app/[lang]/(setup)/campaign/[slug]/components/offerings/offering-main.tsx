@@ -17,7 +17,7 @@ export type OfferingMainProps = {
   offering: Offering;
   isFree: boolean;
   children?: ReactNode;
-  afterSubmit?: (product: Product) => void;
+  afterSubmit?: (offeringId: string, product: Product) => void;
 };
 
 const formId = 'campaign-form';
@@ -40,7 +40,7 @@ export function OfferingMain({
   );
 
   const handleAfterSubmit = useStableCallback(() =>
-    afterSubmit?.(selectedProduct)
+    afterSubmit?.(offering.id, selectedProduct)
   );
 
   return (

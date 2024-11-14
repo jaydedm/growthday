@@ -34,12 +34,14 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const [initialSlide, setInitialSlide] = useState(1);
   const [upsellsList, setUpsellsList] = useState<OfferingStackUpsell[]>([]);
-  const selectedProductsRef = useRef<Product[]>([]);
+  const selectedOfferingProductsRef = useRef<
+    Array<{ offeringId: string; product: Product }>
+  >([]);
   const [orderProcessed, setOrderProcessed] = useState(false);
 
   useEffect(() => {
     if (offeringStackUpsell) {
-      selectedProductsRef.current = [];
+      selectedOfferingProductsRef.current = [];
       setUpsellsList([offeringStackUpsell]);
       setInitialSlide(1);
     }
@@ -53,10 +55,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   };
 
   const handleSubmit = async () => {
-    if (selectedProductsRef.current.length) {
+    if (selectedOfferingProductsRef.current.length) {
       try {
         popupState.open();
-        await purchaseProducts(selectedProductsRef.current);
+        await purchaseProducts(selectedOfferingProductsRef.current);
         setOrderProcessed(true);
       } catch (e) {
         snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
@@ -69,12 +71,13 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
 
   const handleNext = (
     upsell: OfferingStackUpsell,
+    offeringId?: string,
     selectedProduct?: Product
   ) => {
-    if (selectedProduct) {
-      selectedProductsRef.current = [
-        ...selectedProductsRef.current,
-        selectedProduct
+    if (offeringId && selectedProduct) {
+      selectedOfferingProductsRef.current = [
+        ...selectedOfferingProductsRef.current,
+        { offeringId, product: selectedProduct }
       ];
     }
 
@@ -130,7 +133,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           <OfferingUpsell
             key={index}
             offering={upsell.offering}
-            onNext={(selectedProduct) => handleNext(upsell, selectedProduct)}
+            onNext={(offeringId, selectedProduct) =>
+              handleNext(upsell, offeringId, selectedProduct)
+            }
           />
         ))}
       </Carousel>

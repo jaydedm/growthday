@@ -15,7 +15,8 @@ export const productSelectionSet = [
   'title',
   'frequency',
   'stripePriceId',
-  'subscriptionGroup'
+  'subscriptionGroup',
+  'subscriptionGroupOrder'
 ] as const;
 
 export type Product = SelectionSet<
