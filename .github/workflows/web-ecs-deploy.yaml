@@ -1,0 +1,108 @@
+name: ECS Deploy
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        description: Environment to deploy to
+        required: true
+      deployed-environment:
+        type: string
+        description: Value for "deployedEnv" tag
+        required: true
+
+jobs:
+  sst-deploy:
+    name: ${{inputs.environment}} Web ECS Deploy
+    runs-on: arm64-runner
+    environment: ${{inputs.environment}}
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/web
+    env:
+      NEXT_PUBLIC_APP_ENV: ${{ inputs.environment }}
+      # set in GHA environment
+      NEXT_PUBLIC_APP_URL: "https://ecs.elrond-dev.gday-stack.com"
+      AMPLIFY_BACKEND_APP_ID: ${{vars.AMPLIFY_APP_ID}}
+      NEXT_PUBLIC_RUDDERSTACK_DATA_PLANE_URL: ${{ vars.NEXT_PUBLIC_RUDDERSTACK_DATA_PLANE_URL }}
+      NEXT_PUBLIC_RUDDERSTACK_WRITE_KEY: ${{ secrets.NEXT_PUBLIC_RUDDERSTACK_WRITE_KEY }}
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+      NEXT_PUBLIC_BRAZE_API_KEY: ${{ secrets.NEXT_PUBLIC_BRAZE_API_KEY }}
+      NEXT_PUBLIC_BRAZE_SDK_ENDPOINT: ${{ vars.NEXT_PUBLIC_BRAZE_SDK_ENDPOINT }}
+      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_DATADOG_APPLICATION_ID: ${{ vars.NEXT_PUBLIC_DATADOG_APPLICATION_ID }}
+      NEXT_PUBLIC_DATADOG_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_DATADOG_CLIENT_TOKEN }}
+      NEXT_PUBLIC_BRANCH_KEY: ${{ secrets.NEXT_PUBLIC_BRANCH_KEY }}
+      NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY }}
+      NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_DOMAIN }}
+      NEXT_PUBLIC_STATSIG_CLIENT_KEY: ${{ secrets.NEXT_PUBLIC_STATSIG_CLIENT_KEY }}
+      DATADOG_AGENT_URL: ${{ vars.DATADOG_AGENT_URL }}
+      AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+      NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY: ${{secrets.NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY}}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Setup SAM CLI
+        uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+      - name: Assume Lookup Exports Role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/lookup-exports-role
+          aws-region: us-east-1
+      - name: Lookup Deploy Role
+        id: get-deploy-role
+        run: |
+          DEPLOY_ROLE=$(aws cloudformation list-exports --query 'Exports[?Name==`pipeline-infrastructure:NextEcsDeployRoleArn`].Value' --output text)
+          echo "deploy-role=${DEPLOY_ROLE}" >> $GITHUB_OUTPUT
+          echo "$DEPLOY_ROLE"
+      - name: Set Template Bucket Name
+        run: |
+          BUCKET=$(aws cloudformation list-exports --query 'Exports[?Name==`CloudformationTemplatesBucket`].Value' --output text)
+          echo "CLOUDFORMATION_TEMPLATES_BUCKET=${BUCKET}" >> $GITHUB_ENV
+      - name: Set Cloudformation Execution Role Arn
+        run: |
+          ROLE_ARN=$(aws cloudformation list-exports --query 'Exports[?Name==`CloudformationStackExecutionRoleArn`].Value' --output text)
+          echo "CLOUDFORMATION_STACK_EXECUTION_ROLE_ARN=${ROLE_ARN}" >> $GITHUB_ENV
+      - name: Assume Pipeline Role
+        id: assume-pipeline-role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{steps.get-deploy-role.outputs.deploy-role}}
+          aws-region: us-east-1
+      - name: Login to ECR
+        id: login-to-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Install Nimbus dependencies
+        working-directory: apps/nimbus
+        run: npm ci
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ${{steps.login-to-ecr.outputs.registry}}/web-infrastructure-repo:${{github.sha}}
+          platforms: linux/arm64/v8
+      - name: Deploy to ECS
+        run: |
+          sam deploy \
+          --s3-bucket $CLOUDFORMATION_TEMPLATES_BUCKET \
+          --s3-prefix web-service \
+          --stack-name web-service \
+          --role-arn $CLOUDFORMATION_STACK_EXECUTION_ROLE_ARN \
+          --tags "billing\"GrowthDay 3.0\" env=${{inputs.environment}} deployedEnv=${{inputs.deployed-environment}}" \
+          --capabilities CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND \
+          --no-fail-on-empty-changeset \
+          --parameter-overrides "DomainNam=ecs.elrond-dev.gday-stack.com ImageUri=${{steps.login-to-ecr.outputs.registry}}/web-infrastructure-repo:${{github.sha}}"

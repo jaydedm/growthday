@@ -3,6 +3,7 @@ const output = require('./src/__generated__/amplify_outputs.json');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   reactStrictMode: false,
   // disable next js image optimization and accept images as is
   images: {

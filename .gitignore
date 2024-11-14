@@ -74,3 +74,4 @@ ui-components/
 apps/android/app/src/main/res/raw/amplify_outputs.json
 apps/android/.idea/kotlinc.xml
 apps/web/sst-env.d.ts
+samconfig.toml

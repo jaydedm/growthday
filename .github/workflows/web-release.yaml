@@ -19,6 +19,16 @@ jobs:
     with:
       environment: dev
     secrets: inherit
+  web-deploy-ecs-dev:
+    name: Deploy Web Dev to ECS
+    concurrency:
+        group: dev-web-ecs-deploy
+        cancel-in-progress: false
+    uses: ./.github/workflows/web-ecs-deploy.yaml
+    with:
+      environment: dev
+      deployed-environment: non-prod
+    secrets: inherit
   web-deploy-prod:
     name: Deploy Web Prod
     needs: [web-deploy-dev]
