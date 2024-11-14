@@ -20,12 +20,12 @@ const menuItems = [
       </Trans>
     ),
     link: '/membership-and-billing'
-  } /*
+  },
   {
     id: 'give-a-gift',
     label: <Trans id="settings.menu.give-a-gift">Give a Gift</Trans>,
     link: '/gift'
-  },*/,
+  },
   {
     id: 'referral-program',
     label: <Trans id="settings.menu.referral-program">Referral program</Trans>,

@@ -61,6 +61,7 @@ export const offeringSchema = {
         'offeringId'
       )
     })
+    .secondaryIndexes((index) => [index('type')])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),

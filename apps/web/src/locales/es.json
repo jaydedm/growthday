@@ -1407,6 +1407,42 @@
     "title": "Resultados de la búsqueda"
   },
   "settings": {
+    "gift-subscription": {
+      "description": "Añade las direcciones de correo electrónico de los destinatarios del regalo, elige un plan para ellos, escribe un mensaje de regalo y, a continuación, haz clic en el botón Finalizar pago. Regalarás el crecimiento a los demás y también podrás cancelar o gestionar estas suscripciones una vez que hayas completado la compra.",
+      "form": {
+        "add-recipient": "Añadir destinatario",
+        "gift-message": {
+          "caption": "Paso 3",
+          "character-limit": "Quedan {charactersUsed}/{giftMessageMaxLength} caracteres",
+          "placeholder": "¡Ey! Aquí tienes un regalo para ti...",
+          "title": "Mensaje de regalo"
+        },
+        "offerings": {
+          "caption": "Paso 2",
+          "title": "Selecciona un plan de maestría"
+        },
+        "recipient-helper-contact-support": "Contactar con el soporte",
+        "recipient-helper-text": "Ahorra un 10% en cada membresía cuando regales a 5 personas o más. Ahorra un 15% al regalar a más de 10 personas. Límite de 20 regalos. ¿Más de 20?",
+        "recipient": {
+          "email-placeholder": "Correo electrónico",
+          "label": "Destinatario {entryNumber}",
+          "name-placeholder": "Nombre (opcional)",
+          "remove": "Eliminar"
+        },
+        "recipients": {
+          "caption": "Paso 1",
+          "title": "Beneficiarios de regalos"
+        },
+        "submit": "Finalizar la compra"
+      },
+      "title": "¡Regala el <0>crecimiento personal!</0>"
+    },
+    "gift-subscriptions": {
+      "emails-min-size": "Debe haber al menos 1 correo electrónico para invitar"
+    },
+    "gift-subscripton": {
+      "header-alt": "Suscripciones de regalo"
+    },
     "gift-title": "Regala un regalo",
     "membership-and-billing": {
       "cancelMembership": "Cancelar membresía",
@@ -1440,6 +1476,7 @@
       "trialEnds": "Finaliza la prueba"
     },
     "menu": {
+      "give-a-gift": "Regala un regalo",
       "membership-and-billing": "Membresía y facturación",
       "privacy": "Privacidad",
       "referral-program": "Programa de recomendación",

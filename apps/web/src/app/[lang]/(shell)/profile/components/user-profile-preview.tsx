@@ -58,7 +58,6 @@ function UserProfilePreviewSkeleton() {
 export function UserProfilePreview() {
   const { data: profile, isLoading: profileLoading } =
     useGetCurrentUserProfile();
-  
 
   const profileImageHref = profile?.profileImage?.url;
   const coverImageHref = profile?.cover?.url;
@@ -68,7 +67,7 @@ export function UserProfilePreview() {
   }
 
   return (
-    <Card sx={{ m: 2 }}>
+    <Card sx={{ m: 2 }} elevation={2}>
       <Box display={'flex'} flexDirection={'column'}>
         <Box
           position={'relative'}

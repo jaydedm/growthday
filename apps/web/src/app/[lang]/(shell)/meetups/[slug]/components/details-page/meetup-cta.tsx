@@ -30,10 +30,15 @@ import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 
 type RsvpButtonProps = Pick<
   MeetupsCtaWithEntityProps,
-  'meetup' | 'buttonVariant'
+  'meetup' | 'buttonVariant' | 'buttonSize'
 > & { onRsvp?(): void };
 
-function RsvpButton({ meetup, buttonVariant, onRsvp }: RsvpButtonProps) {
+function RsvpButton({
+  meetup,
+  buttonVariant,
+  buttonSize,
+  onRsvp
+}: RsvpButtonProps) {
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: rsvp, isPending } = useCreateRsvp({
     onError() {
@@ -60,6 +65,7 @@ function RsvpButton({ meetup, buttonVariant, onRsvp }: RsvpButtonProps) {
   return (
     <LoadingButton
       variant={buttonVariant}
+      size={buttonSize}
       disabled={!isLoggedIn}
       loading={isPending}
       onClick={handleClick}
@@ -74,7 +80,7 @@ function RsvpButton({ meetup, buttonVariant, onRsvp }: RsvpButtonProps) {
  */
 type StartButtonProps = Pick<
   MeetupsCtaWithEntityProps,
-  'meetup' | 'buttonVariant'
+  'meetup' | 'buttonVariant' | 'buttonSize'
 > & {
   onJoin(token?: string | null | undefined): void;
 };
@@ -87,7 +93,8 @@ type StartButtonProps = Pick<
 function StartButton({
   meetup,
   onJoin: onSuccess,
-  buttonVariant
+  buttonVariant,
+  buttonSize
 }: StartButtonProps) {
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: start, isPending } = useStartMeetup();
@@ -116,6 +123,7 @@ function StartButton({
       loading={isPending}
       onClick={handleClick}
       variant={buttonVariant}
+      size={buttonSize}
     >
       <Trans id="meetups.details.start-button">Start</Trans>
     </LoadingButton>
@@ -127,7 +135,7 @@ function StartButton({
  */
 type JoinButtonProps = Pick<
   MeetupsCtaWithEntityProps,
-  'meetup' | 'buttonVariant'
+  'meetup' | 'buttonVariant' | 'buttonSize'
 > & {
   onJoin(token?: string | null | undefined): void;
 };
@@ -139,7 +147,8 @@ type JoinButtonProps = Pick<
 function JoinButton({
   onJoin: onSuccess,
   meetup,
-  buttonVariant
+  buttonVariant,
+  buttonSize
 }: JoinButtonProps) {
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: joinMeetup, isPending } = useJoinMeetup();
@@ -171,6 +180,7 @@ function JoinButton({
       loading={isPending}
       onClick={handleClick}
       variant={buttonVariant}
+      size={buttonSize}
     >
       <Trans id="meetups.details.join-button">Join</Trans>
     </LoadingButton>
@@ -182,7 +192,7 @@ function JoinButton({
  */
 export type MeetupsCtaWithEntityProps = {
   meetup: MeetupSelectedSet;
-} & Pick<MeetupsCtaProps, 'buttonVariant'>;
+} & Pick<MeetupsCtaProps, 'buttonVariant' | 'buttonSize'>;
 
 /**
  * Base component for displaying the appropriate call-to-action button
@@ -191,7 +201,8 @@ export type MeetupsCtaWithEntityProps = {
  */
 export function MeetupCtaWithEntity({
   meetup,
-  buttonVariant
+  buttonVariant,
+  buttonSize
 }: MeetupsCtaWithEntityProps) {
   const { data: eventRsvp } = useStreamEventRsvp(meetup.slugId);
   const { data: currentUserProfile } = useStreamCurrentUserProfile();
@@ -228,6 +239,7 @@ export function MeetupCtaWithEntity({
       return (
         <StartButton
           buttonVariant={buttonVariant}
+          buttonSize={buttonSize}
           onJoin={onJoin}
           meetup={meetup}
         />
@@ -239,6 +251,7 @@ export function MeetupCtaWithEntity({
       return (
         <JoinButton
           buttonVariant={buttonVariant}
+          buttonSize={buttonSize}
           meetup={meetup}
           onJoin={onJoin}
         />
@@ -249,6 +262,7 @@ export function MeetupCtaWithEntity({
       return (
         <RsvpButton
           buttonVariant={buttonVariant}
+          buttonSize={buttonSize}
           meetup={meetup}
           onRsvp={onRsvp}
         />
@@ -258,6 +272,7 @@ export function MeetupCtaWithEntity({
     }
   }, [
     buttonVariant,
+    buttonSize,
     hasEnded,
     hasRsvpd,
     host,
@@ -282,14 +297,25 @@ export function MeetupCtaWithEntity({
 export type MeetupsCtaProps = {
   meetupSlug: MeetupSelectedSet['slugId'];
   buttonVariant?: ButtonProps['variant'];
+  buttonSize?: ButtonProps['size'];
 };
 
-export function MeetupCta({ meetupSlug, buttonVariant }: MeetupsCtaProps) {
+export function MeetupCta({
+  meetupSlug,
+  buttonVariant,
+  buttonSize
+}: MeetupsCtaProps) {
   const { data: meetup } = useGetMeetup(meetupSlug);
 
   if (!meetup) {
     return null;
   }
 
-  return <MeetupCtaWithEntity buttonVariant={buttonVariant} meetup={meetup} />;
+  return (
+    <MeetupCtaWithEntity
+      buttonVariant={buttonVariant}
+      buttonSize={buttonSize}
+      meetup={meetup}
+    />
+  );
 }

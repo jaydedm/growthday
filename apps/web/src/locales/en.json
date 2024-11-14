@@ -1407,6 +1407,42 @@
     "title": "Search Results"
   },
   "settings": {
+    "gift-subscription": {
+      "description": "Add your gift recipients email addresses, choose a plan for them, write a gift message, then click the Complete Checkout button. You'll give the gift of growth to others, and you'll also be able to cancel or manage these subscriptions after you complete purchase.",
+      "form": {
+        "add-recipient": "Add recipient",
+        "gift-message": {
+          "caption": "Step 3",
+          "character-limit": "{charactersUsed}/{GiftMessageMaxLength} characters left",
+          "placeholder": "Hey! Here is a gift for you...",
+          "title": "Gift message"
+        },
+        "offerings": {
+          "caption": "Step 2",
+          "title": "Select a Mastery Plan"
+        },
+        "recipient-helper-contact-support": "Contact support",
+        "recipient-helper-text": "Save 10% off each membership when you gift to 5 people or more. Save 15% off when gifting to more than 10 people. Limit 20 gifts. More than 20?",
+        "recipient": {
+          "email-placeholder": "Email",
+          "label": "Recipient {entryNumber}",
+          "name-placeholder": "Name (Optional)",
+          "remove": "Remove"
+        },
+        "recipients": {
+          "caption": "Step 1",
+          "title": "Gift Recipients"
+        },
+        "submit": "Complete checkout"
+      },
+      "title": "Give the gift of <0>personal growth!</0>"
+    },
+    "gift-subscriptions": {
+      "emails-min-size": "The should be at least 1 email to invite"
+    },
+    "gift-subscripton": {
+      "header-alt": "Gift subscriptions"
+    },
     "gift-title": "Give a gift",
     "membership-and-billing": {
       "cancelMembership": "Cancel Membership",
@@ -1440,6 +1476,7 @@
       "trialEnds": "Trial Ends"
     },
     "menu": {
+      "give-a-gift": "Give a Gift",
       "membership-and-billing": "Membership and billing",
       "privacy": "Privacy",
       "referral-program": "Referral program",

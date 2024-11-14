@@ -1407,6 +1407,42 @@
     "title": "Résultats de recherche"
   },
   "settings": {
+    "gift-subscription": {
+      "description": "Ajoutez les adresses e-mail des destinataires de vos cadeaux, choisissez un forfait pour eux, rédigez un message cadeau, puis cliquez sur le bouton Terminer le paiement. Vous offrirez la croissance à d'autres personnes et vous pourrez également annuler ou gérer ces abonnements une fois l'achat terminé.",
+      "form": {
+        "add-recipient": "Ajouter un destinataire",
+        "gift-message": {
+          "caption": "Étape 3",
+          "character-limit": "{CharactersUsed}/{GiftMessageMaxLength} caractères restants",
+          "placeholder": "Hé! Voici un cadeau pour toi...",
+          "title": "Message cadeau"
+        },
+        "offerings": {
+          "caption": "Étape 2",
+          "title": "Sélectionnez un plan de maîtrise"
+        },
+        "recipient-helper-contact-support": "Contacter le support",
+        "recipient-helper-text": "Économisez 10% sur chaque abonnement lorsque vous offrez un cadeau à 5 personnes ou plus. Économisez 15 % lorsque vous offrez un cadeau à plus de 10 personnes. Limite de 20 cadeaux. Plus de 20 ?",
+        "recipient": {
+          "email-placeholder": "Courrier électronique",
+          "label": "Destinataire {entryNumber}",
+          "name-placeholder": "Nom (facultatif)",
+          "remove": "Supprimer"
+        },
+        "recipients": {
+          "caption": "Étape 1",
+          "title": "Destinataires de cadeaux"
+        },
+        "submit": "Finalisation du paiement"
+      },
+      "title": "Offrez le cadeau de la <0>croissance personnelle!</0>"
+    },
+    "gift-subscriptions": {
+      "emails-min-size": "Il doit y avoir au moins un e-mail pour inviter"
+    },
+    "gift-subscripton": {
+      "header-alt": "Abonnements cadeaux"
+    },
     "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
       "cancelMembership": "Annuler l'adhésion",
@@ -1440,6 +1476,7 @@
       "trialEnds": "Fin de l'essai"
     },
     "menu": {
+      "give-a-gift": "Offrez un cadeau",
       "membership-and-billing": "Adhésion et facturation",
       "privacy": "Confidentialité",
       "referral-program": "Programme de référence",
