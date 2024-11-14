@@ -129,7 +129,6 @@ Resources:
       Cluster: !ImportValue "web-infrastructure:cluster"
       LaunchType: "FARGATE"
       ServiceName: "web"
-      DesiredCount: 1
       TaskDefinition: !Ref TaskDefinition
       PlatformVersion: LATEST
       HealthCheckGracePeriodSeconds: 30
