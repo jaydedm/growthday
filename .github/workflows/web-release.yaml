@@ -9,6 +9,7 @@ on:
       - 'apps/web/**'
       - '.github/workflows/web-release.yaml'
       - '.github/workflows/sst-deploy.yaml'
+      - '.github/workflows/web-ecs-deploy.yaml'
 jobs:
   web-deploy-dev:
     name: Deploy Web Dev
