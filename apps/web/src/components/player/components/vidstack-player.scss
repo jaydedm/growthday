@@ -69,6 +69,10 @@
 
           .vds-play-button.vds-button {
             order: 0;
+
+            &.hidden {
+              visibility: hidden;
+            }
           }
 
           .vds-live-button {
@@ -178,6 +182,10 @@
               opacity: 0;
               visibility: hidden;
               transform: scale(1.5);
+            }
+
+            &.hidden {
+              visibility: hidden;
             }
           }
         }

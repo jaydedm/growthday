@@ -28,7 +28,7 @@ export function Bricked({
   const [bricked, setBricked] = useState<boolean>(false);
   const player = useMediaPlayer();
   const remote = useMediaRemote();
-  const { playing: isPlaying } = useMediaStore();
+  const { playing: isPlaying, live } = useMediaStore();
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -55,17 +55,29 @@ export function Bricked({
         const muteButtonElement = player?.el?.querySelector(
           '.vds-mute-button'
         ) as HTMLButtonElement;
-        if (muteButtonElement) {
-          const shouldBrickAudio =
-            player?.currentTime && player.currentTime >= cutoffTime;
-          if (shouldBrickAudio) {
-            remote.mute();
+        const playButtonElement = player?.el?.querySelector('.vds-play-button:not(.vds-big-play-button)');
+        const bigPlayButtonElement = player?.el?.querySelector('.vds-big-play-button');
+
+        const shouldBrickAudio =
+          player?.currentTime && player.currentTime >= cutoffTime;
+          
+        if (shouldBrickAudio) {
+          remote.mute();
+          if (muteButtonElement) {
             muteButtonElement.classList.add('hidden');
-          } else {
-            remote.unmute();
+          }
+          // when in live mode, disable the play buttons
+          if (live && playButtonElement && bigPlayButtonElement) {
+            playButtonElement.classList.add('hidden');
+            bigPlayButtonElement.classList.add('hidden');
+          }
+        } else {
+          remote.unmute();
+          if (muteButtonElement) {
             muteButtonElement.classList.remove('hidden');
           }
         }
+
       } else {
         setBricked(false);
       }
@@ -75,7 +87,8 @@ export function Bricked({
     player?.currentTime,
     player?.el,
     entitlementsRef,
-    remote
+    remote,
+    live
   ]);
 
   const handlePlay = useCallback(() => {
