@@ -11,12 +11,12 @@ struct UserProfileHeaderView: View {
             if let profile = viewModel.userProfile {
                 // Cover Image
                 if let coverImage = profile.cover {
-                    KFImage(URL(string: coverImage.url) )
+                    KFImage(URL(string: coverImage.url ?? "") )
                         .resizable()
                         .scaledToFill()
                         .frame(width: UIScreen.main.bounds.width, height: 220)
                         .clipped()
-                    
+
                 } else {
                     Image("UserProfileCover")
                         .resizable()
@@ -24,13 +24,13 @@ struct UserProfileHeaderView: View {
                         .frame(width: UIScreen.main.bounds.width, height: 220)
                         .clipped()
                 }
-                
+
                 // Profile Image and Display Name
                 HStack {
                     profileImageView()
                         .frame(width: 100, height: 100)
                         .padding(.top, -50)
-                    
+
                     VStack(alignment: .leading) {
                         Text(profile.displayName ?? "Name")
                             .typography(.subHeading1)
@@ -53,7 +53,7 @@ struct UserProfileHeaderView: View {
         if let profileImage = viewModel.userProfile?.profileImage {
             AvatarView(
                 name: viewModel.userProfile?.displayName ?? "",
-                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.url),
+                imageInput: ImageInput(height: profileImage.height, width: profileImage.width, URL: profileImage.url ?? ""),
                 size: 100,
                 borderColor: Color(UIColor.systemBackground),
                 borderWidth: 6.0

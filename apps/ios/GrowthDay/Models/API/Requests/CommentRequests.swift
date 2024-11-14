@@ -3,7 +3,7 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    
+
     static func listCommentByThreadIdAndParentId(
         parentId: String,
         threadId: String,
@@ -75,7 +75,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-   
+
     static func createComment(content: String, parentId: String, threadId: String, imageInputs: [ImageInput], parentType: CommentParentType = .entity, commentType: CommentType = .comment) async -> GraphQLRequest<CommentItem> {
         let user = await AuthSessionModel.getCurrentUser()
         let operationName = "createComment"
@@ -115,7 +115,7 @@ extension GraphQLRequest {
               }
             }
             """
-        
+
         let imageInputDictionaries = imageInputs.map { imageInput in
             [
                 "cdnId": imageInput.cdnId  as Any,
@@ -124,7 +124,7 @@ extension GraphQLRequest {
                 "height": imageInput.height  as Any
             ] as [String: Any]
         }
-        
+
         return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["content": content, "parentId": parentId, "threadId": threadId, "owner": user?.userId as Any, "images": imageInputDictionaries as Any, "parentType": parentType.rawValue as Any, "type": commentType.rawValue as Any],
@@ -133,7 +133,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func updateComment(
         id: String,
         content: String,
@@ -176,12 +176,12 @@ extension GraphQLRequest {
             }
         }
         """
-        
+
         var input: [String: Any] = [
             "id": id,
             "content": content
         ]
-        
+
         if let imageInputs = imageInputs {
             let imageInputDictionaries = imageInputs.compactMap { imageInput -> [String: Any]? in
                 guard let imageInput = imageInput else { return nil }
@@ -192,14 +192,14 @@ extension GraphQLRequest {
                     "height": imageInput.height as Any
                 ]
             }
-            
+
             if !imageInputDictionaries.isEmpty {
                 input["images"] = imageInputDictionaries
             }
         }else{
             input["images"] = []
         }
-        
+
         return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["input": input],
@@ -208,7 +208,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func deleteComment(
         id: String
     ) -> GraphQLRequest<DeleteCommentResponse> {
@@ -232,7 +232,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func onCreateSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onCreateComment"
         let document = """
@@ -271,7 +271,7 @@ extension GraphQLRequest {
                 }
               }
         """
-        
+
         return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["parentId": parentId],
@@ -280,7 +280,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func onCommentUpdateSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onUpdateComment"
         let document = """
@@ -310,7 +310,7 @@ extension GraphQLRequest {
                 }
               }
         """
-        
+
         return GraphQLRequest<CommentItem>(
             document: document,
             variables: ["parentId": parentId],
@@ -319,7 +319,7 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
-    
+
     static func onCommentDeleteSubscription(parentId: String) -> GraphQLRequest<CommentItem> {
         let operationName = "onDeleteComment"
         let document = """
@@ -367,6 +367,45 @@ extension GraphQLRequest {
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
+
+    static func onCommentUpdateSubscriptionById(id: String) -> GraphQLRequest<CommentItem> {
+      let operationName = "onUpdateComment"
+      let document = """
+          subscription OnUpdateComment($id: ID) {
+            \(operationName)(filter: {id: {eq: $id}}) {
+              id
+              content
+
+              images {
+                url
+                cdnId
+                width
+                height
+              }
+              owner
+              createdAt
+              updatedAt
+              threadId
+              parentId
+              parentType
+              type
+              likesCount
+              commentsCount
+              version
+              visibility
+              pinnedState
+              }
+            }
+      """
+
+      return GraphQLRequest<CommentItem>(
+          document: document,
+          variables: ["id": id],
+          responseType: CommentItem.self,
+          decodePath: operationName,
+          authMode: AWSAuthorizationType.amazonCognitoUserPools
+      )
+  }
 }
 
 

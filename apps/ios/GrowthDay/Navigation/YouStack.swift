@@ -18,7 +18,7 @@ struct YouStack: View {
                             AvatarView(
                                 name: userProfile.displayName ?? "",
                                 imageInput: userProfile.profileImage.map {
-                                    ImageInput(height: $0.height, width: $0.width, URL: $0.url)
+                                    ImageInput(height: $0.height, width: $0.width, URL: $0.url ?? "")
                                 },
                                 size: 71
                             )
@@ -73,7 +73,7 @@ struct YouStack: View {
                     }
                     .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 24))
                 }
-                
+
                 if let appVersion = appVersion {
                     VStack {
                         Text("Growthday version \(appVersion).\(buildNumber)")
@@ -123,7 +123,7 @@ struct YouStack: View {
 
 struct SectionHeader: View {
     let title: String
-    
+
     var body: some View {
         Text(title)
             .typography(.overline)
@@ -180,10 +180,10 @@ struct MenuItem: View {
                           .resizable()
                           .frame(width: 24, height: 24)
                     }
-                    
+
                     Text(title)
                         .typography(.body)
-                    
+
                     Spacer()
                 }
                 .buttonStyle(.plain)

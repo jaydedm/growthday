@@ -21,8 +21,8 @@ extension CdnImage {
     model.syncPluralName = "CdnImages"
     
     model.fields(
-      .field(cdnImage.url, is: .required, ofType: .string),
-      .field(cdnImage.cdnId, is: .required, ofType: .string),
+      .field(cdnImage.url, is: .optional, ofType: .string),
+      .field(cdnImage.cdnId, is: .optional, ofType: .string),
       .field(cdnImage.width, is: .optional, ofType: .int),
       .field(cdnImage.height, is: .optional, ofType: .int)
     )

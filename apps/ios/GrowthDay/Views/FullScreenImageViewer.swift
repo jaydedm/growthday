@@ -16,11 +16,22 @@ struct FullScreenImageViewer: View {
         imageInput.cdnId != nil && imageInput.cdnId?.isEmpty == false
     }
 
+    private var isValidImageURL: Bool {
+        guard let url = URL(string: imageInput.URL) else { return false }
+        let validExtensions = ["jpg", "jpeg", "png", "webp"]
+        return validExtensions.contains(url.pathExtension.lowercased())
+    }
+
     var body: some View {
         NavigationView {
             VStack {
                 if isCDNImage, let url = URL(string: imageInput.URL) {
                         KFImage(url)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if isValidImageURL, let url = URL(string: imageInput.URL) {
+                    KFImage(url)
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)

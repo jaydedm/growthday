@@ -27,7 +27,6 @@ struct CommunityChat: View {
             }
         }
         .padding(.bottom, 8)
-        .toolbar(.hidden, for: .tabBar)
     }
     
     @ViewBuilder

@@ -13,8 +13,8 @@ struct AvatarView: View {
 
     var body: some View {
         ZStack {
-            if let url = imageInput?.URL {
-                KFImage(URL(string: url) )
+            if let urlString = imageInput?.URL, !urlString.isEmpty, let url = URL(string: urlString) {
+                KFImage(url)
                     .placeholder {
                         ProgressView()
                     }

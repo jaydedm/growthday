@@ -55,7 +55,7 @@ struct MessageItemView: View {
                 self.profileImageInput = ImageInput(
                     height: profileImage.height ?? 71,
                     width: profileImage.width ?? 71,
-                    URL: profileImage.url
+                    URL: profileImage.url ?? ""
                 )
             }
         }

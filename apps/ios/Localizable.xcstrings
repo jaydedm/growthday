@@ -351,6 +351,16 @@
         }
       }
     },
+    "%lld Comment%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Comment%2$@"
+          }
+        }
+      }
+    },
     "%lld day%@" : {
       "localizations" : {
         "de" : {
@@ -399,6 +409,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$dia antigo %2$@"
+          }
+        }
+      }
+    },
+    "%lld Like%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Like%2$@"
           }
         }
       }
@@ -2901,6 +2921,9 @@
           }
         }
       }
+    },
+    "Comment" : {
+
     },
     "Comments" : {
       "localizations" : {
@@ -6943,7 +6966,6 @@
       }
     },
     "Like" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7713,6 +7735,9 @@
         }
       }
     },
+    "No feed" : {
+
+    },
     "No meetups found" : {
 
     },
@@ -8087,6 +8112,12 @@
           }
         }
       }
+    },
+    "Open Daily Fire" : {
+
+    },
+    "Options" : {
+
     },
     "Or email us at:" : {
       "localizations" : {
@@ -8527,6 +8558,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11310,6 +11342,7 @@
 
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

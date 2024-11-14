@@ -74,7 +74,7 @@ struct CommentItemView: View {
     @ViewBuilder
     private var imageGallerySection: some View {
         if let images = comment.images {
-            ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.url, cdnId: $0.cdnId) }) { imageInput in
+            ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.url ?? "", cdnId: $0.cdnId) }) { imageInput in
                 let aspectRatio = CGFloat(imageInput.width ?? 1) / CGFloat(imageInput.height ?? 1)
                 let itemHeight = 150 / aspectRatio
                 ImageViewer(
@@ -176,7 +176,7 @@ struct CommentItemView: View {
                     self.profileImageInput = ImageInput(
                         height: profileImage.height ?? 71,
                         width: profileImage.width ?? 71,
-                        URL: profileImage.url
+                        URL: profileImage.url ?? ""
                     )
                 }
             }

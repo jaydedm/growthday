@@ -10,7 +10,7 @@ struct CommunityScreen: View {
     TabBarItem(text: "Chat"),
     TabBarItem(text: "Meetups")
   ]
-  
+
   var body: some View {
     VStack {
         if focusedField != .comments{
@@ -18,7 +18,7 @@ struct CommunityScreen: View {
                 .tint(Color.blue)
         }
       TabView(selection: $selectedTab) {
-        WebView(urlString: "https://community.growthday.com/c/discussion?iframe=true")
+          CommunityFeedList()
           .tag(tabBarItems[0])
         CommunityChat(focusedField: $focusedField)
           .tag(tabBarItems[1])
@@ -33,8 +33,8 @@ struct CommunityScreen: View {
     }
     .presentationDragIndicator(.visible)
   }
-  
-  
+
+
 }
 
 struct CommunityScreenPreview: PreviewProvider {
