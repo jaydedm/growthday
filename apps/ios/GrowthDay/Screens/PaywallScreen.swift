@@ -31,3 +31,7 @@ struct PaywallScreen: View {
         }
     }
 }
+
+#Preview {
+    PaywallScreen()
+}

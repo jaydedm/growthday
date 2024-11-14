@@ -4,41 +4,78 @@ import SwiftUI
 struct AppNavigator: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.modelContext) private var modelContext
-    @State var alertPopup = AlertPopupModel()
- 
+    @State private var alertPopup = AlertPopupModel()
+    @State private var userProfileViewModel = UserProfileViewModel()
+    @State private var currentScreen: MainViewStacks = .initializing
 
     private func handleUserChange() {
         Task {
-            if let user = authSession.user,
-               let userId = user.userId,
-               authSession.authStatus == .signedIn
+            if let user = authSession.user, let userId = user.userId,
+                authSession.authStatus == .signedIn
             {
-                await RevenueCatService.signIn(userId)
-                StatsigService.identify(user)
-                DatadogService.identify(user)
-                Analytics.identify(userId: userId)
-                BrazeService.Identify(user)
+                await signInUser(userId, user)
+
+                transitionScreen(
+                    to: userProfileViewModel.hasOnboarded
+                        ? .authenticated : .onboarding)
             } else if authSession.authStatus == .signedOut {
-                RevenueCatService.signOut()
-                Analytics.reset()
+                signOutUser()
+
+                transitionScreen(to: .unauthenticated)
             }
         }
     }
 
+    private func signInUser(_ userId: String, _ user: User) async {
+        await RevenueCatService.signIn(userId)
+        StatsigService.identify(user)
+        DatadogService.identify(user)
+        Analytics.identify(userId: userId)
+        BrazeService.Identify(user)
+        await userProfileViewModel.refetch()
+    }
+
+    private func signOutUser() {
+        RevenueCatService.signOut()
+        Analytics.reset()
+    }
+
+    private func transitionScreen(to screen: MainViewStacks) {
+        withAnimation {
+            currentScreen = screen
+        }
+    }
+
+    enum MainViewStacks {
+        case initializing
+        case unauthenticated
+        case onboarding
+        case authenticated
+    }
+
     var body: some View {
         Group {
-            switch authSession.authStatus {
+            switch currentScreen {
             case .initializing:
                 ProgressView()
-            case .signedOut:
+            case .unauthenticated:
                 UnauthenticatedStack()
-            case .signedIn:
+            case .onboarding:
+                OnboardingStack(
+                    onComplete: {
+                        transitionScreen(to: .authenticated)
+                    }, userProfileViewModel: userProfileViewModel
+                )
+                .environment(authSession)
+            case .authenticated:
                 AuthenticatedStack()
             }
         }
         .task { await authSession.onAppear() }
-        .onAppear { handleUserChange() }
-        .onChange(of: authSession.user?.userId, handleUserChange)
+        .onAppear(perform: handleUserChange)
+        .onChange(of: authSession.user?.userId) {
+            handleUserChange()
+        }
         .environment(alertPopup)
         .modelContainer(for: [
             DashboardCardItemModel.self, UnsavedJournal.self,

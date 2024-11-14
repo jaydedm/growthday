@@ -10,7 +10,7 @@ struct ForgotPasswordScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.dismiss) private var dismiss
 
-    func handleResetPassword() {
+    func handleResetPassword() async {
         form.resetValidations()
         form.validateEmail()
 
@@ -63,15 +63,11 @@ struct ForgotPasswordScreen: View {
                     email: $form.email, placeholder: "Email Address"
                 )
                 .padding(.bottom, 40)
-                Button(action: handleResetPassword) {
-                    Text("Next")
-                        .foregroundColor(.white)
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.orange)
-                        .cornerRadius(30)
-                }
+                ActionButton(
+                    text: "Next",
+                    color: Color(
+                        UIColor(hexString: "#FF770E")!),
+                    asyncAction: handleResetPassword)
                 .navigationDestination(isPresented: $isPasswordReset) {
                     ConfirmPasswordScreen(form: $form)
                 }

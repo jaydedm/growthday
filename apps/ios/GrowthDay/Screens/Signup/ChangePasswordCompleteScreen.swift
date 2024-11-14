@@ -32,7 +32,11 @@ struct ChangePasswordCompleteScreen: View {
                 )
 
                 // Normally this would redirect back to login
-                NextButton(action: handleContinue)
+                ActionButton(
+                    text: "Next",
+                    color: Color(
+                        UIColor(hexString: "#FF770E")!),
+                    syncAction: handleContinue)
                 //                    .navigationDestination(isPresented: $isPasswordChangeComplete) {
                 //                        ChangePasswordCompleteScreen(form: $form)
                 //                    }

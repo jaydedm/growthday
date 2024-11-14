@@ -22,6 +22,7 @@ struct AuthenticatedStack: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
+            
             MediaPlayerView()
                 .onFirstAppear {
                     player.onAppear()

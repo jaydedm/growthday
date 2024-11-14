@@ -14,28 +14,31 @@ extension GraphQLRequest {
                 displayName
                 bio
                 totalCoinsCount
-                profileImage {
-                    height
-                    width
-                    url
-                    cdnId
-                }
-                cover {
-                    height
-                    width
-                    url
-                    cdnId
-                }
-                publicProfileId
-                socialMediaLinks {
-                    x
-                    linkedin
-                    facebook
-                    instagram
-                    website
-                }
                 createdAt
                 updatedAt
+                attributes {
+                    surveyInterests
+                    intents
+                    surveyCustCategory
+                }
+                badges {
+                    chpc
+                    growthday
+                    ultra
+                }
+                cover {
+                    cdnId
+                    height
+                    url
+                    width
+                }
+                publicProfileId
+                profileImage {
+                    cdnId
+                    height
+                    url
+                    width
+                }
             }
         }
         """
@@ -60,30 +63,34 @@ extension GraphQLRequest {
            ) {
              items {
                owner
-               displayName
-               bio
-               profileImage {
-                   height
-                   width
-                   url
-                   cdnId
-               }
-               cover {
-                   height
-                   width
-                   url
-                   cdnId
-               }
-               publicProfileId
-               socialMediaLinks {
-                   x
-                   linkedin
-                   facebook
-                   instagram
-                   website
-               }
-               createdAt
-               updatedAt
+                displayName
+                bio
+                totalCoinsCount
+                createdAt
+                updatedAt
+                attributes {
+                    surveyInterests
+                    intents
+                    surveyCustCategory
+                }
+                badges {
+                    chpc
+                    growthday
+                    ultra
+                }
+                cover {
+                    cdnId
+                    height
+                    url
+                    width
+                }
+                publicProfileId
+                profileImage {
+                    cdnId
+                    height
+                    url
+                    width
+                }
              }
            }
          }

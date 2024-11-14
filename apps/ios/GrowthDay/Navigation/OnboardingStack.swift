@@ -1,67 +1,96 @@
 import SwiftUI
 
-enum FlowStep {
-  case signupPage
-  case emailLogin
-  case intentCollection
-  case valueScreen
-  case paywall
-  case trialInfo
-  case notifications
-  case profileCompletion
-  case prepareAnimation
-  case survey
-}
-
 struct OnboardingStack: View {
-  @State private var currentStep: FlowStep = .signupPage
-  @State private var userExists: Bool = false
-  @State private var isSubscribed: Bool = false
-  
-  var body: some View {
-    VStack {
-      //      switch currentStep {
-      
-      
-      //      case .intentCollection:
-      //        IntentCollectionPage()
-      //          .onContinue {
-      //            currentStep = .valueScreen
-      //          }
-      //      case .valueScreen:
-      //        ValueScreen()
-      //          .onContinue {
-      //            currentStep = .paywall
-      //          }
-      //      case .paywall:
-      //        PaywallPage()
-      //          .onSubscribe { subscribed in
-      //            isSubscribed = subscribed
-      //            currentStep = isSubscribed ? .trialInfo : .notifications
-      //          }
-      //      case .trialInfo:
-      //        TrialInfoPage()
-      //          .onContinue {
-      //            currentStep = .profileCompletion
-      //          }
-      //      case .notifications:
-      //        EnableNotificationsPage()
-      //          .onContinue {
-      //            currentStep = .profileCompletion
-      //          }
-      //      case .profileCompletion:
-      //        PhoneNumberPage()
-      //          .onComplete {
-      //            // Handle the end of the flow
-      //            currentStep = .prepareAnimation
-      //          }
-      //      }
-      //    case .prepareAnimation:
-      //      PrepareAnimationPage()
-      //        .onComplete {
-      //          currentStep = isSubscribed ? .survey  // Move back to the authenticated Stack.
-      //        }
-      //    }
+    var onComplete: () -> Void
+
+    @Environment(AuthSessionModel.self) private var authSession
+    @State private var currentScreen: OnboardingScreen = .intentCollection
+    @State var userProfileViewModel: UserProfileViewModel
+    @State var didPurchase: Bool = false
+
+    enum OnboardingScreen {
+        case intentCollection
+        case upsellValue
+        case paywall
+        case trialStarted
+        case notifications
+        case profileCompletion
+        case preparingExperience
+        case postPurchaseSurvey
     }
-  }
+
+    func getPostNotificationScreen() -> OnboardingScreen {
+        if !(authSession.user?.profileCompleted ?? false) {
+            return .preparingExperience
+        } else {
+            return .postPurchaseSurvey
+        }
+    }
+
+    private func transitionScreen(to screen: OnboardingScreen) {
+        withAnimation {
+            currentScreen = screen
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            switch currentScreen {
+            case .intentCollection:
+                IntentCollectionScreen(
+                    onComplete: {
+                        transitionScreen(to: .upsellValue)
+                    }, userProfileViewModel: userProfileViewModel)
+
+            case .upsellValue:
+                UpsellValueScreen(onComplete: {
+                    transitionScreen(to: .paywall)
+                })
+            case .paywall:
+                OnboardingPaywallScreen(
+                    onComplete: {
+                        transitionScreen(to: .trialStarted)
+                        didPurchase = true
+                    },
+                    onDismiss: {
+                        transitionScreen(to: .notifications)
+                    })
+            case .trialStarted:
+                TrialStartScreen(onComplete: {
+                    transitionScreen(to: .notifications)
+                })
+            case .notifications:
+                NotificationScreen(onComplete: {
+                    transitionScreen(to: getPostNotificationScreen())
+                })
+            case .profileCompletion:
+
+                ProfileCompletionScreen(
+                    onComplete: {
+                        transitionScreen(to: .preparingExperience)
+                    },
+                    firstName: authSession.user?.firstName ?? "",
+                    lastName: authSession.user?.lastName ?? "",
+                    phoneNumber: authSession.user?.phoneNumber ?? "",
+                    userProfileViewModel: userProfileViewModel
+                )
+
+            case .preparingExperience:
+                PreparingExperienceScreen(onComplete: {
+                    if didPurchase {
+                        transitionScreen(to: .postPurchaseSurvey)
+
+                    } else {
+                        onComplete()
+                    }
+
+                })
+            case .postPurchaseSurvey:
+                PostPurchaseSurveyScreen(
+                    onComplete: {
+                        onComplete()
+                    }, userProfileViewModel: userProfileViewModel)
+            }
+        }
+    }
 }

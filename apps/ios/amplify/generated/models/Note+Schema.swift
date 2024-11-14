@@ -32,6 +32,7 @@ extension Note {
     model.attributes(
       .index(fields: ["owner", "parentId", "entityId"], name: nil),
       .index(fields: ["owner", "createdAt"], name: "notesByOwnerAndCreatedAt"),
+      .index(fields: ["owner", "pinnedState"], name: "notesByOwnerAndPinnedState"),
       .primaryKey(fields: [note.owner, note.parentId, note.entityId])
     )
     

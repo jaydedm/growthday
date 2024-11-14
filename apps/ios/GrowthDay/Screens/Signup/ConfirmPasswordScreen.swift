@@ -35,7 +35,11 @@ struct ConfirmPasswordScreen: View {
 
                 ConfirmPasswordInputField(password: $form.confirmNewPassword)
 
-                NextButton(action: resetPassword)
+                ActionButton(
+                    text: "Next",
+                    color: Color(
+                        UIColor(hexString: "#FF770E")!),
+                    syncAction: resetPassword)
                     .navigationDestination(
                         isPresented: $isPasswordChangeComplete
                     ) {
@@ -151,23 +155,6 @@ struct ConfirmPasswordInputField: View {
                     .stroke(Color.white, lineWidth: 2)
             )
             .padding(.bottom, 24)
-    }
-}
-
-struct NextButton: View {
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text("Next")
-                .foregroundColor(.white)
-                .fontWeight(.semibold)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.orange)
-                .cornerRadius(30)
-        }
-        .padding(.bottom, 24)
     }
 }
 

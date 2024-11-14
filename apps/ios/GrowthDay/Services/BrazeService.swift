@@ -37,6 +37,12 @@ class BrazeService {
             return nil
         }
     }
+
+    static func requestNotificationPermission() async {
+        // TODO: Remove this for real code.
+        try? await Task.sleep(seconds: 2)
+    }
+    
 }
 
 enum BrazeCardType: String {
