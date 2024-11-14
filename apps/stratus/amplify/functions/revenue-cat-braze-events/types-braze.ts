@@ -15,7 +15,9 @@ export interface BrazeTrackEvent {
 
 /**
  * An enum representing both purchase and custom event types sent to Braze.
- * This set of events is defined by RevenueCat's third-party integration with Braze.
+ * This set of events is defined by RevenueCat's third-party integration with Braze
+ * plus our custom type `promo_granted`.
+ *
  *
  * @see {@link https://www.revenuecat.com/docs/integrations/third-party-integrations/braze#events}
  */
@@ -32,7 +34,9 @@ export enum BrazeEventName {
   SUBSCRIPTION_PAUSED = 'subscription_paused',
   EXPIRATION = 'expiration',
   BILLING_ISSUE = 'billing_issue',
-  PRODUCT_CHANGE = 'product_change'
+  PRODUCT_CHANGE = 'product_change',
+  // Stripe or RC manual promo grant
+  PROMO_GRANTED = 'promo_granted'
 }
 
 /**

@@ -61,11 +61,6 @@ export function getMembershipStatus(
   event: RevenueCatEvent,
   eventName: BrazeEventName | string
 ): MembershipStatus | undefined {
-  // Stripe entitlement grants or manual RC promotions do not change membership status
-  if (event.properties.store === 'PROMOTIONAL') {
-    return undefined;
-  }
-
   // These legacy subscriptions should not change membership status
   if (SUBSCRIPTIONS_WITHOUT_STATUS.includes(event.properties.productId || '')) {
     return undefined;
@@ -78,14 +73,16 @@ export function getMembershipStatus(
     case BrazeEventName.UNCANCELLATION:
     case BrazeEventName.PRODUCT_CHANGE:
       return MembershipStatus.ACTIVE;
+    // Stripe entitlement grants or manual RC promotions do not change membership status
+    case BrazeEventName.PROMO_GRANTED:
+    case BrazeEventName.NON_SUBSCRIPTION_PURCHASE:
+      return undefined;
     case BrazeEventName.TRIAL_STARTED:
       return MembershipStatus.TRIAL;
     case BrazeEventName.TRIAL_CANCELLED:
       return MembershipStatus.CANCELLED_TRIAL;
     case BrazeEventName.CANCELLATION:
       return MembershipStatus.CANCELLED;
-    case BrazeEventName.NON_SUBSCRIPTION_PURCHASE:
-      return undefined;
     case BrazeEventName.SUBSCRIPTION_PAUSED:
       return MembershipStatus.PAUSED;
     case BrazeEventName.EXPIRATION:

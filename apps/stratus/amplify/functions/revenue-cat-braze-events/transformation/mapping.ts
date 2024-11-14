@@ -51,6 +51,7 @@ export function toBrazeEventName(
 ): BrazeEventName | string {
   const eventType = event.event;
   const periodType = event.properties?.periodType;
+  const store = event.properties?.store;
 
   switch (eventType) {
     case RcWebhookEventType.INITIAL_PURCHASE:
@@ -69,7 +70,9 @@ export function toBrazeEventName(
     // Naming is different, but given the docs should be the same event
     // RC docs: A customer has made a purchase that will not auto-renew
     case RcWebhookEventType.NON_RENEWING_PURCHASE:
-      return BrazeEventName.NON_SUBSCRIPTION_PURCHASE;
+      return store === 'PROMOTIONAL'
+        ? BrazeEventName.PROMO_GRANTED
+        : BrazeEventName.NON_SUBSCRIPTION_PURCHASE;
     default:
       return eventType?.toLowerCase();
   }

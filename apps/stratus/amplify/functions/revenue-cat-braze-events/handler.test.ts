@@ -148,7 +148,7 @@ describe('handler', () => {
     },
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
-      expectedType: 'non_subscription_purchase',
+      expectedType: 'promo_granted',
       periodType: 'PROMOTIONAL',
       store: 'PROMOTIONAL',
       membershipStatus: undefined

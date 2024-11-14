@@ -6,7 +6,7 @@ import {
 } from './mapping';
 import { RcWebhookEventType, RevenueCatEvent } from '../types-revenue-cat';
 import { BrazeEventName } from '../types-braze';
-import { deepCopy, jsonFromFile } from '../../test/test-utils';
+import { deepCopy, RC_EVENT } from '../../test/test-utils';
 
 jest.mock('../client/revenuecat-client', () => {
   return {
@@ -45,8 +45,6 @@ const subscriberAttributes = {
   }
 };
 
-const RC_EVENT: RevenueCatEvent = jsonFromFile('revenue-cat-event.json');
-
 describe('toBrazeEventName', () => {
   test.each([
     {
@@ -78,7 +76,14 @@ describe('toBrazeEventName', () => {
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
       periodType: 'PROMOTIONAL',
+      store: 'APPLE',
       expectedType: 'non_subscription_purchase'
+    },
+    {
+      rcEventType: 'NON_RENEWING_PURCHASE',
+      periodType: 'PROMOTIONAL',
+      store: 'PROMOTIONAL',
+      expectedType: 'promo_granted'
     },
     {
       rcEventType: 'CANCELLATION',
@@ -142,10 +147,17 @@ describe('toBrazeEventName', () => {
     }
   ])(
     'should return $expectedType for $rcEventType and $periodType',
-    ({ rcEventType, periodType, isTrialConversion = false, expectedType }) => {
+    ({
+      rcEventType,
+      periodType,
+      store = 'APPLE',
+      isTrialConversion = false,
+      expectedType
+    }) => {
       const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
       rcEvent.event = rcEventType as RcWebhookEventType;
       rcEvent.properties.periodType = periodType;
+      rcEvent.properties.store = store;
       rcEvent.properties.isTrialConversion = isTrialConversion;
 
       expect(toBrazeEventName(rcEvent)).toEqual(expectedType);
