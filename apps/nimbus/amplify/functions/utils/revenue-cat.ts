@@ -119,3 +119,39 @@ export async function getEntitlement(
   }
   return entitlement;
 }
+
+/**
+ * Grants an entitlement to a user in RevenueCat
+ *
+ * @param userId - The user's identifier
+ * @param entitlementId - The entitlement identifier to grant
+ * @param endTimeMs - End time in milliseconds
+ */
+export async function grantEntitlement(
+  userId: string,
+  entitlementId: string,
+  endTimeMs: number
+): Promise<void> {
+  try {
+    await axios.post(
+      `${revenueCatApiBaseUrl}subscribers/${userId}/entitlements/${entitlementId}/promotional`,
+      {
+        end_time_ms: endTimeMs
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${await getRevenueCatApiKey()}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      throw new Error(
+        `RevenueCat API Error: ${error.response?.data?.message || error.message}`
+      );
+    }
+
+    throw new Error('Failed to grant entitlement');
+  }
+}

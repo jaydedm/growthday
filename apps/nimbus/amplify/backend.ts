@@ -47,6 +47,7 @@ import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/ove
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
+import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -80,6 +81,7 @@ const backend = defineBackend({
   getStripeTransactionsHandler,
   getStripeSubscriptionsHandler,
   renewOfferHandler,
+  updateSubscriptionHandler,
 
   // add message
   addMessageHandler,
@@ -149,7 +151,8 @@ overrideParameterStorePermissions(
   backend.startMeetupHandler.resources.lambda,
   backend.joinMeetupHandler.resources.lambda,
   socialProofLambdas.viewSessionWatchdogHandler.handler,
-  backend.getRecommendationsHandler.resources.lambda
+  backend.getRecommendationsHandler.resources.lambda,
+  backend.updateSubscriptionHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');
@@ -176,7 +179,8 @@ addBaselineTagsToFunctions(
   backend.renewOfferHandler.resources.lambda,
   backend.postSignupConfirmation.resources.lambda,
   backend.addMessageHandler.resources.lambda,
-  backend.getRecommendationsHandler.resources.lambda
+  backend.getRecommendationsHandler.resources.lambda,
+  backend.updateSubscriptionHandler.resources.lambda
 );
 
 // Integrate a SQS queue with event bridge to listen to incoming events

@@ -43,6 +43,7 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
+import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
 
 const schema = a
   .schema({
@@ -84,7 +85,8 @@ const schema = a
     allow.resource(onMeetupEndHandler),
     allow.resource(getCommunityFeedHandler),
     allow.resource(hasNewFeedItems),
-    allow.resource(sendViewHeartbeatHandler)
+    allow.resource(sendViewHeartbeatHandler),
+    allow.resource(updateSubscriptionHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

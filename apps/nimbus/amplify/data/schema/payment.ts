@@ -8,6 +8,7 @@ import { getEntitlementsHandler } from '../../functions/payment/queries/get-enti
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
 import { renewOfferHandler } from '../../functions/payment/mutations/renew-offer/resource';
+import { updateSubscriptionHandler } from '../../functions/payment/mutations/update-subscription/resource';
 
 export const paymentSchema = {
   /**
@@ -299,5 +300,21 @@ export const paymentSchema = {
     })
     .returns(a.ref('RenewOfferResponse'))
     .handler(a.handler.function(renewOfferHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   *  Mutation to create and update subscription plans
+   */
+  updateSubscription: a
+    .mutation()
+    .arguments({
+      priceId: a.string().required(),
+      offeringId: a.string().required(),
+      paymentIntentId: a.string(),
+      subscriptionId: a.string(),
+      intentType: a.string()
+    })
+    .returns(a.ref('PurchaseResult'))
+    .handler(a.handler.function(updateSubscriptionHandler))
     .authorization((allow) => [allow.authenticated()])
 };

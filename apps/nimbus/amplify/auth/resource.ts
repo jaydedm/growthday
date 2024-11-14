@@ -20,6 +20,7 @@ import { getRecommendationsHandler } from '../functions/queries/get-recommendati
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import { getResourceName } from '../utils/get-resource-name';
+import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -140,6 +141,7 @@ export const auth = defineAuth({
     allow.resource(postSignupConfirmation).to(['updateUserAttributes']),
     allow.resource(getPaymentMethodHandler).to(['getUser']),
     allow.resource(cancelSubscriptionHandler).to(['getUser']),
+    allow.resource(updateSubscriptionHandler).to(['getUser']),
     allow.resource(purchaseOfferHandler).to(['getUser']),
     allow.resource(getEntitlementsHandler).to(['getUser']),
     allow.resource(getStripeTransactionsHandler).to(['getUser']),
