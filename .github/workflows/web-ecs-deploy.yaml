@@ -111,4 +111,5 @@ jobs:
           --tags "billing\"GrowthDay 3.0\" env=${{inputs.environment}} deployedEnv=${{inputs.deployed-environment}}" \
           --capabilities CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND \
           --no-fail-on-empty-changeset \
+          --template-file service.yaml \
           --parameter-overrides "DomainNam=ecs.elrond-dev.gday-stack.com ImageUri=${{steps.login-to-ecr.outputs.registry}}/web-infrastructure-repo:${{github.sha}}"
