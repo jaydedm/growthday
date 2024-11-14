@@ -25,4 +25,21 @@ class BrazeService {
             BrazeService.shared?.changeUser(userId: userId)
         }
     }
+    
+    static func cards(for type: BrazeCardType) -> [Braze.ContentCard]? {
+        return shared?.contentCards.cards.compactMap { card in
+            if let cardtype = card.extras["type"] as? String {
+                if cardtype == type.rawValue {
+                    return card
+                }
+            }
+            
+            return nil
+        }
+    }
+}
+
+enum BrazeCardType: String {
+    case recommended
+    case streaks = "leaderboard-reward"
 }

@@ -1,8 +1,11 @@
 import SwiftUI
+import BrazeKit
+import Kingfisher
 
 struct LeaderboardStreaksView: View {
     @Environment(Streaks.self) private var streaks
     @Environment(Leaderboards.self) private var leaderboards
+    @State var incentiveBrazeCard: Braze.ContentCard? = nil
     
     var body: some View {
         @Bindable var leaderboardsBinding = leaderboards
@@ -93,13 +96,18 @@ struct LeaderboardStreaksView: View {
     private var incentiveCard: some View {
         VStack {
             HStack {
-                /// This is where the image for the month's incentive will go
-//                Image(systemName: "flame.fill")
-//                    .resizable()
-//                    .frame(width: 16, height: 20)
-//                    .foregroundColor(.orange)
+                VStack {
+                    if let incentiveBrazeCard,
+                       let imageUrl = incentiveBrazeCard.imageURL
+                    {
+                        KFImage(imageUrl)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 90, height: 90)
+                    }
+                }
                 
-//                Spacer()
+                Spacer()
                 
                 VStack(alignment: .leading) {
                     Text("This Month's Incentive")
@@ -121,5 +129,14 @@ struct LeaderboardStreaksView: View {
                 .fill(.elevation1)
         }
         .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+        .onFirstAppear {
+            loadBrazeCards()
+        }
+    }
+    
+    private func loadBrazeCards() {
+        if let streakCards = BrazeService.cards(for: .streaks) {
+            incentiveBrazeCard = streakCards.first
+        }
     }
 }

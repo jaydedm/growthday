@@ -34,7 +34,7 @@ struct BrazeShelf: View {
     }
     
     private func getCards() async {
-        if let contentCards = BrazeService.shared?.contentCards.cards {
+        if let contentCards = BrazeService.cards(for: .recommended) {
             cards = contentCards
         }
     }
