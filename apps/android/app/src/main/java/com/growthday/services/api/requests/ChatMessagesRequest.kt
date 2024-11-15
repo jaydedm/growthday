@@ -61,8 +61,13 @@ suspend fun listChatMessageByRoomIdAndCreatedAt(
                     displayName
                     publicProfileId
                     profileImage {
-                      cdnId
-                      url
+                        cdnId
+                        url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
                     }
                   }
                 }
@@ -124,6 +129,11 @@ suspend fun listChatMessageByRoomIdAndPinnedState(
                       cdnId
                       url
                     }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
+                    }
                   }
                 }
             }
@@ -181,6 +191,11 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                     profileImage {
                         cdnId
                         url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
                     }
                 }
             }
@@ -241,6 +256,11 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                         cdnId
                         url
                     }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
+                    }
                 }
             }
         }
@@ -279,6 +299,11 @@ suspend fun updateChatMessage(
                     profileImage {
                         cdnId
                         url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
                     }
                 }
             }
@@ -367,6 +392,11 @@ suspend fun createChatMessage(
                     profileImage {
                         cdnId
                         url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
                     }
                 }
             }

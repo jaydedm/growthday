@@ -114,7 +114,9 @@ private fun CommentScreen(id: String) {
             showImagePicker = false,
             commentParentType = CommentParentType.COMMUNITY_CHAT,
             navigateToPublicProfile = {},
-            modifier = Modifier.fillMaxSize().offset(y = (8).dp)
+            modifier = Modifier
+                .fillMaxSize()
+                .offset(y = (8).dp)
         )
     }
 }

@@ -13,6 +13,8 @@ sealed interface CommunityState {
         val goingMeetupList: List<MeetupDetails>,
         val hostingMeetupList: List<MeetupDetails>,
         val tabState: TabState,
+        val userProfileId: String,
+        val userAvatar: String
     ) : CommunityState
 }
 

@@ -16,6 +16,7 @@ import com.amplifyframework.core.model.LoadedModelList
 import com.amplifyframework.core.model.LoadedModelReference
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
+import com.amplifyframework.datastore.generated.model.CommunityItemEntityInfo
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityImageType
 import com.amplifyframework.datastore.generated.model.EntityRelations
@@ -136,6 +137,16 @@ suspend fun Entity.act(context: ActionContext) {
             context.playerModel?.setError()
         }
     }
+}
+
+suspend fun Entity.actDailyFire(context: ActionContext) {
+    context.playerModel?.stop()
+    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.isVisible.postValue(true)
+        this.getMediaItems().let { items ->
+            context.playerModel?.initialize()
+            context.playerModel?.add(items)
+        }
 }
 
 fun Entity.getImageUrl(): String? = images?.firstOrNull()?.url
@@ -335,6 +346,9 @@ suspend fun Entity.getChildList(): List<Entity> {
         else -> emptyList()
     }
 }
+
+fun CommunityItemEntityInfo.getThumbImageUrl(): String? =
+    images?.map { it }?.firstOrNull { it.imageType == EntityImageType.THUMBNAIL }?.url
 
 /**
  * Context object to be provided to Entity.act()

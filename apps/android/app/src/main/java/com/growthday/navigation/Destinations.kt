@@ -354,4 +354,9 @@ sealed class Screen(
         "Event Details",
         R.string.event_detail_label
     )
+
+    data object FeedDetails : Screen(
+        "Feed Details",
+        R.string.feed_details
+    )
 }

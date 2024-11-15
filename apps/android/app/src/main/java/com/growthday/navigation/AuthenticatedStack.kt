@@ -58,7 +58,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.google.gson.Gson
 import com.growthday.R
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
@@ -70,6 +72,7 @@ import com.growthday.models.SubscriptionPlan
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.ChallengeScreen
 import com.growthday.screens.CheckListScreen
+import com.growthday.screens.CommunityFeedDetailScreen
 import com.growthday.screens.CommunityScreen
 import com.growthday.screens.DailyCallScreen
 import com.growthday.screens.DailyCameraPreviewScreen
@@ -139,6 +142,7 @@ fun AuthenticatedStack() {
         Screen.ViewAllEvents.route,
         "${Screen.EventDetails.route}/{id}",
         Screen.Learn.route,
+        Screen.FeedDetails.route,
     )
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
@@ -149,13 +153,14 @@ fun AuthenticatedStack() {
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
         "${Screen.DailyCameraPreview.route}/{displayName}",
         "${Screen.EventDetails.route}/{id}",
+        Screen.FeedDetails.route,
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
         Screen.Dashboard.route,
         "${Screen.PublicProfile.route}/{owner}",
         "${Screen.MeetupDetails.route}/{id}",
-        "${Screen.EventDetails.route}/{id}",
+        "${Screen.EventDetails.route}/{id}"
     )
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
@@ -414,6 +419,9 @@ fun AuthenticatedStack() {
                             EventDetailsScreen(id)
                         }
                     }
+                }
+                composable(route = Screen.FeedDetails.route) { _ ->
+                    CommunityFeedDetailScreen()
                 }
             }
             FeedbackModal()

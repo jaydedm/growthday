@@ -25,7 +25,7 @@ fun RepliesListView(
     profileId: String,
     avatar: String,
     viewModel: RepliesViewModel = viewModel(),
-    navigateToPublicProfile: (String) -> Unit,
+    navigateToPublicProfile: (String) -> Unit
 ) {
     val comments by viewModel.comments.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()

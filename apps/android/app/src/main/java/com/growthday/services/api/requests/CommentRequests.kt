@@ -35,6 +35,11 @@ suspend fun createComment(
                         cdnId
                         url
                     }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
+                    }
                 }
                 images {
                     url
@@ -107,6 +112,11 @@ suspend fun updateComment(
                         width
                         cdnId
                         url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
                     }
                 }
                 images {
@@ -222,6 +232,11 @@ suspend fun listCommentsForEntity(
                        cdnId
                        url
                      }
+                     badges {
+                        chpc
+                        growthday
+                        ultra
+                    }
                    }
                    images {
                      url
@@ -291,6 +306,11 @@ fun onCreateSubscription(threadId: String): SimpleGraphQLRequest<CommentItem> {
                             cdnId
                             url
                         }
+                        badges {
+                            chpc
+                            growthday
+                            ultra
+                        }
                     }
                     images {
                         url
@@ -339,6 +359,11 @@ fun onCommentUpdateSubscription(threadId: String): SimpleGraphQLRequest<CommentI
                            cdnId
                            url
                        }
+                       badges {
+                            chpc
+                            growthday
+                            ultra
+                        }
                     }
                     images {
                         url
@@ -387,6 +412,11 @@ fun onCommentDeleteSubscription(threadId: String): SimpleGraphQLRequest<CommentI
                            cdnId
                            url
                        }
+                       badges {
+                            chpc
+                            growthday
+                            ultra
+                        }
                     }
                     images {
                         url
@@ -413,6 +443,43 @@ fun onCommentDeleteSubscription(threadId: String): SimpleGraphQLRequest<CommentI
     return SimpleGraphQLRequest<CommentItem>(
         document,
         mapOf("threadId" to threadId),
+        object : TypeToken<CommentItem>() {}.type,
+        GsonVariablesSerializer()
+    )
+}
+
+fun onCommentUpdateSubscriptionById(id: String): SimpleGraphQLRequest<CommentItem> {
+    val operationName = "onUpdateComment"
+    val document = """
+            subscription OnUpdateComment(${'$'}id: ID!) {
+                $operationName(filter: {id: {eq: ${'$'}id}}) {
+                    id
+                    content
+                    images {
+                        url
+                        cdnId
+                        width
+                        height
+                    }
+                    owner
+                    createdAt
+                    updatedAt
+                    threadId
+                    parentId
+                    parentType
+                    type
+                    likesCount
+                    commentsCount
+                    version
+                    visibility
+                    pinnedState
+                }
+            }
+        """.trimIndent()
+
+    return SimpleGraphQLRequest<CommentItem>(
+        document,
+        mapOf("id" to id),
         object : TypeToken<CommentItem>() {}.type,
         GsonVariablesSerializer()
     )

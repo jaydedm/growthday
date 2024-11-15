@@ -48,6 +48,8 @@ class CommunityViewModel @Inject constructor(
                         exploreMeetupList = list,
                         goingMeetupList = list.filter { it.hasRsvp },
                         hostingMeetupList = list.filter { isHost(profileEvent.data, it.meetup) },
+                        userProfileId = profileEvent.data?.publicProfileId.orEmpty(),
+                        userAvatar = profileEvent.data?.profileImage?.url.orEmpty(),
                         tabState = tab
                     )
                 }

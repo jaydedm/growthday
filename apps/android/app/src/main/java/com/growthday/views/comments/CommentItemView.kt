@@ -39,6 +39,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
 import com.growthday.utils.HtmlTextComponent
+import com.growthday.views.MessageNameAndBadgeView
 import com.growthday.views.ProfileImageComponent
 import kotlinx.coroutines.launch
 
@@ -91,11 +92,9 @@ fun CommentItemView(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = comment.author?.displayName.takeIf { !it.isNullOrEmpty() }
-                        ?: stringResource(R.string.guest),
-                    style = typography(textVariant = TextVariant.SubHeading2),
-                    color = MaterialTheme.colorScheme.onBackground
+                MessageNameAndBadgeView(
+                    displayName = comment.author?.displayName.takeIf { !it.isNullOrEmpty() } ?: stringResource(R.string.guest),
+                    badges = comment.author?.badges
                 )
                 Text(
                     text = howLongAgo(comment.createdAt),

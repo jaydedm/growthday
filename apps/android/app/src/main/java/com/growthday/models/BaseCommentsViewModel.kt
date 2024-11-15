@@ -79,7 +79,7 @@ abstract class BaseCommentsViewModel : ViewModel() {
         }
     }
 
-    protected fun subscribeToCommentCreateEvents(threadId: String) {
+    private fun subscribeToCommentCreateEvents(threadId: String) {
         if (onCreateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
         onCreateSubscriptionJob?.cancel()
@@ -94,7 +94,7 @@ abstract class BaseCommentsViewModel : ViewModel() {
         }
     }
 
-    protected fun subscribeToCommentUpdateEvents(threadId: String) {
+    private fun subscribeToCommentUpdateEvents(threadId: String) {
         if (onUpdateSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
         onUpdateSubscriptionJob?.cancel()
@@ -118,7 +118,7 @@ abstract class BaseCommentsViewModel : ViewModel() {
         }
     }
 
-    protected fun subscribeToCommentDeleteEvents(threadId: String) {
+    private fun subscribeToCommentDeleteEvents(threadId: String) {
         if (onDeleteSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
 
         onDeleteSubscriptionJob?.cancel()

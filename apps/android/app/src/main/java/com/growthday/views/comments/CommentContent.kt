@@ -242,11 +242,12 @@ private fun RepliesBottomSheet(
             parentId = id,
             threadId = threadId,
             showImagePicker = showImagePicker,
+            profileId = profileId,
             avatar = profileAvatar,
-            profileId = profileId
-        ) {
-            openPublicProfile(it)
-        }
+            navigateToPublicProfile = {
+                openPublicProfile(it)
+            }
+        )
     }
 }
 

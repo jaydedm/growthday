@@ -5,6 +5,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.CdnImage
 import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.MessageType
+import com.amplifyframework.datastore.generated.model.UserProfileBadges
 
 data class ChatMessage(
     val id: String,
@@ -24,4 +25,5 @@ data class ChatMessageUserProfile(
     val displayName: String? = null,
     val publicProfileId: String? = null,
     val profileImage: CdnImage? = null,
+    val badges: UserProfileBadges?
 ) : Model

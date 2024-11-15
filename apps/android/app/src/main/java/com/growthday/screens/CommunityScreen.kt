@@ -1,11 +1,14 @@
 package com.growthday.screens
 
-import WebView
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,7 +37,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.Meetup
+import com.google.gson.Gson
 import com.growthday.R
 import com.growthday.extensions.getShareUrl
 import com.growthday.models.CommunityViewModel
@@ -48,10 +53,12 @@ import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.community.CommunityChatTabScreen
+import com.growthday.views.community.CommunityFeedList
 import com.growthday.views.community.CommunityMeetupTabScreen
 import com.growthday.views.meetup.AttendingSheet
 import kotlinx.coroutines.launch
 
+@SuppressLint("CoroutineCreationDuringComposition")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommunityScreen(
@@ -103,7 +110,13 @@ fun CommunityScreen(
                             onCreateRSVP = viewModel::onCreateRSVP
                         )
 
-                        Tab.Feed -> WebView("https://community.growthday.com/c/discussion?iframe=true")
+                        Tab.Feed -> FeedTab(
+                            userProfileId = data.userProfileId,
+                            userAvatar = data.userAvatar,
+                            navigateToDetails = {
+                                authNavController.navigate(Screen.FeedDetails.route)
+                            }
+                        )
 
                         Tab.Chat -> CommunityChatTabScreen(onBottomBarVisibilityChange)
                     }
@@ -176,6 +189,27 @@ fun CommunityScreen(
                 }
             )
         }
+    }
+}
+
+@Composable
+private fun FeedTab(
+    userProfileId: String,
+    userAvatar: String,
+    navigateToDetails: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxSize()
+            .imePadding(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        CommunityFeedList(
+            userProfileId = userProfileId,
+            avatar = userAvatar,
+            navigateToDetails = navigateToDetails
+        )
     }
 }
 

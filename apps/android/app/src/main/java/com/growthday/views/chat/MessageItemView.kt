@@ -15,12 +15,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.datastore.generated.model.UserProfileBadges
+import com.growthday.R
 import com.growthday.models.ChatMessage
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
+import com.growthday.views.CHPCBadgeView
+import com.growthday.views.MessageNameAndBadgeView
 import com.growthday.views.ProfileImageComponent
+import com.growthday.views.TeamBadgeView
+import com.growthday.views.UltraBadgeView
 
 @Composable
 fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
@@ -42,10 +49,9 @@ fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = message.author?.displayName ?: "User",
-                    style = typography(textVariant = TextVariant.SubHeading2),
-                    color = MaterialTheme.colorScheme.onBackground
+                MessageNameAndBadgeView(
+                    displayName = message.author?.displayName.takeIf { !it.isNullOrEmpty() } ?: stringResource(R.string.guest),
+                    badges = message.author?.badges
                 )
                 Text(
                     text = message.createdAt?.let { howLongAgo(it) }.orEmpty(),

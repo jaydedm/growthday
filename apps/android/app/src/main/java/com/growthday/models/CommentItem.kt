@@ -8,6 +8,7 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentPinnedState
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.amplifyframework.datastore.generated.model.CommentVisibility
+import com.amplifyframework.datastore.generated.model.UserProfileBadges
 
 data class CommentItem(
     val id: String,
@@ -34,4 +35,5 @@ data class CommentItemUserProfile(
     val displayName: String?,
     val publicProfileId: String?,
     val profileImage: CdnImage?,
+    val badges: UserProfileBadges?
 ) : Model
