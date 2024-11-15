@@ -6,38 +6,42 @@ struct LearnShelf: View {
     var showAll: Bool = true
     var height: Double = 161
     var body: some View {
-        VStack(alignment: .leading) {
-            HStack {
-                if let title {
-                    Text(title)
-                        .typography(.heading5)
-                    
-                    Spacer()
-                }
-                
-                
-                if showAll, let entityType = items.first?.entityType {
-                    NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType)) {
-                        Text("View All")
-                    }.buttonStyle(.inline)
-                }
-            }.padding([.leading, .trailing])
-            
-            ScrollView(.horizontal, showsIndicators: false) {
+        if !items.isEmpty {
+            VStack(alignment: .leading) {
                 HStack {
-                    ForEach(items.indices, id: \.self) { index in
-                        if items[index].entityType == .challenge {
-                            ChallengeCard(item: items[index] as! Challenge)
-                        } else if items[index].entityType == .event{
-                            EventCard(item: items[index] as! EventEntity, width: 286)
-                        } else {
-                            LearnCard(item: items[index])
+                    if let title {
+                        Text(title)
+                            .typography(.heading3)
+                        
+                        Spacer()
+                    }
+                    
+                    
+                    if showAll, let entityType = items.first?.entityType {
+                        NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType)) {
+                            Text("View All")
+                        }.buttonStyle(.inline)
+                    }
+                }.padding([.leading, .trailing], 16)
+                
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 16) {
+                        ForEach(items.indices, id: \.self) { index in
+                            VStack {
+                                if items[index].entityType == .challenge {
+                                    ChallengeCard(item: items[index] as! Challenge)
+                                } else if items[index].entityType == .event {
+                                    EventCard(item: items[index] as! EventEntity, width: 286)
+                                } else {
+                                    LearnCard(item: items[index])
+                                }
+                            }
                         }
                     }
                 }
-                .padding(.horizontal, 16)
+                .contentMargins(.horizontal, 16)
+                .frame(height: height)
             }
-            .frame(height: height)
         }
     }
 }

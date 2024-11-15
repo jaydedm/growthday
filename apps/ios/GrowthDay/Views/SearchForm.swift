@@ -1,8 +1,7 @@
 import SwiftUI
 
 struct SearchForm: View {
-    @Environment(\.dismiss) private var dismiss
-    @State var formModel: SearchModel
+    @ObservedObject var formModel: SearchModel
     @State var showClearTextFieldButton = false
     @FocusState var fieldIsFocused: Bool
 
@@ -27,9 +26,6 @@ struct SearchForm: View {
                     }
                 }
             }
-            .onAppear{
-                fieldIsFocused = true
-            }
             .onReceive(formModel.$query, perform: handleInput)
             .onReceive(formModel.$debouncedQuery) {value in
                 Task {
@@ -41,13 +37,9 @@ struct SearchForm: View {
             .padding()
             .background(
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(.neutral100)
-                    .strokeBorder()
-                    .foregroundStyle(fieldIsFocused ? .accent : .neutral200)
+                    .fill(.elevation1)
             )
-            .padding(.trailing, 6)
-            
-            Button("Cancel", action: { dismiss() })
+            .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
         }
     }
 }

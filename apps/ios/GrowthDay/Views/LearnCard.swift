@@ -11,15 +11,15 @@ struct LearnCard: View {
     }
 
     var body: some View {
-        VStack {
-            if let url = item.imageUrl {
+        if let url = item.imageUrl {
+            VStack {
                 Button(action: { Task { await handlePress() } }) {
                     KFImage(url)
                         .resizable()
                         .placeholder {
                             ProgressView()
                         }
-                        .aspectRatio(contentMode: .fit)
+                        .aspectRatio(contentMode: .fill)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
             }

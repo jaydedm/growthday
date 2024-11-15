@@ -4,6 +4,7 @@ import Kingfisher
 
 struct SearchCard: View {
     var item: any Searchable
+    var onTap: (() -> Void)?
     @Environment(MediaPlayerModel.self) private var player
     
     func handlePress() async {
@@ -12,6 +13,7 @@ struct SearchCard: View {
         )
 
         await item.action(context: context)
+        onTap?()
     }
 
     var body: some View {

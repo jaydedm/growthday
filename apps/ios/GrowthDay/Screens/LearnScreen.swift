@@ -2,21 +2,42 @@ import SwiftUI
 import Amplify
 
 struct LearnScreen: View {
+    @Environment(\.dismiss) private var dismiss
     @State var learnData = LearnScreenModel()
+    @State var searchModel = SearchModel()
+    @State var isShowingBrendonAI: Bool = false
+    @State var isShowingSearch: Bool = false
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            if !learnData.recentlyPlayed.isEmpty {
-                LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
-                    .padding(.bottom, 36)
+            VStack(spacing: 32) {
+                SearchForm(formModel: searchModel)
+                    .padding([.leading, .trailing], 16)
+                
+                if isShowingSearch {
+                    SearchResults(formModel: searchModel)
+                        .padding([.leading, .trailing], 16)
+                } else {
+                    LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
+                    LearnShelf(items: learnData.events, title: "Workshops", height: 300)
+                    LearnShelf(items: learnData.courses, title: "Courses")
+                    LearnShelf(items: learnData.replays, title: "Replays")
+                    LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
+                }
             }
-            LearnShelf(items: learnData.events, title: "Workshops", height: 300)
-            LearnShelf(items: learnData.courses, title: "Courses")
-                .padding(.bottom, 36)
-            LearnShelf(items: learnData.replays, title: "Replays")
-                .padding(.bottom, 36)
-            LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
-            Spacer()
+        }
+        .contentMargins(.vertical, 16)
+        .background(.appBackground)
+        .toolbarBackground(.white)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .onReceive(searchModel.$query) { query in
+            isShowingSearch = !query.isEmpty
+        }
+        .onTapGesture {
+            dismissKeyboard()
+        }
+        .toolbar {
+            Toolbars.learnToolbar(isShowingBrendonAI: $isShowingBrendonAI, dismiss: dismiss)
         }
         .refreshable {
             print("refreshing")

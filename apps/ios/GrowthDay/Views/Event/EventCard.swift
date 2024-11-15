@@ -46,7 +46,6 @@ struct EventCard: View {
         .frame(width: cardWidth, height: cardHeight)
         .background(Color.neutral50)
         .cornerRadius(8)
-        .padding(.trailing, 4)
     }
 
     @ViewBuilder

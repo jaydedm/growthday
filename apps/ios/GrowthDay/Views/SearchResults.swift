@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SearchResults: View {
-    @State var formModel: SearchModel
+    @ObservedObject var formModel: SearchModel
     @State var searchResults: [any Searchable] = []
     @State var searchStatus: SearchStatus = .noQuery
     
@@ -19,6 +19,8 @@ struct SearchResults: View {
                 ]
             )
         )
+        self.formModel.query = ""
+        dismissKeyboard()
     }
     
     var body: some View {
@@ -29,8 +31,9 @@ struct SearchResults: View {
             case .success:
                 LazyVStack(alignment: .leading) {
                     ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
-                        SearchCard(item: item)
-                            .onTapGesture(perform: { handleSearchCardTap(item: item, index: index) })
+                        SearchCard(item: item) {
+                            handleSearchCardTap(item: item, index: index)
+                        }
                             .onAppear {
                                 if index == searchResults.count - 2 {
                                     Task {
