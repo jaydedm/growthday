@@ -9,12 +9,15 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
+import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.state.EventRSVPState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.queries.getRecommendations
 import com.growthday.services.api.queries.listEntitiesByType
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.getEventRsvp
@@ -37,11 +40,17 @@ class LearnScreenModel @Inject constructor(
 
     val courses = MutableLiveData(emptyList<Entity>())
     val replays = MutableLiveData(emptyList<Entity>())
+    val topPicks = MutableLiveData(emptyList<RecommendedItem>())
+    val trending = MutableLiveData(emptyList<RecommendedItem>())
+    val popular = MutableLiveData(emptyList<RecommendedItem>())
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
     val events = MutableLiveData(emptyList<Event>())
 
     val courseFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val replayFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val topPicksFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val trendingFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val popularFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val challengesFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val eventsFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
 
@@ -79,6 +88,51 @@ class LearnScreenModel @Inject constructor(
                     }
                 }
             } ?: replayFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            getRecommendations(type = GetRecommendationsRecommenderType.TOP_PICKS)?.let {
+                when {
+                    it.isEmpty() -> {
+                        topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        topPicks.postValue(it)
+                        topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: topPicksFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            getRecommendations(type = GetRecommendationsRecommenderType.TRENDING_NOW)?.let {
+                when {
+                    it.isEmpty() -> {
+                        trendingFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        trending.postValue(it)
+                        trendingFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: trendingFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            getRecommendations(type = GetRecommendationsRecommenderType.MOST_POPULAR)?.let {
+                when {
+                    it.isEmpty() -> {
+                        popularFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        popular.postValue(it)
+                        popularFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: popularFetchStatus.postValue(FetchStatus.ERROR)
         }
 
         viewModelScope.launch {
@@ -153,7 +207,11 @@ class LearnScreenModel @Inject constructor(
         }
     }
 
-    private fun updateEventRSVPState(eventId: String, isRSVPed: Boolean? = null, isRSVPLoading: Boolean = false) {
+    private fun updateEventRSVPState(
+        eventId: String,
+        isRSVPed: Boolean? = null,
+        isRSVPLoading: Boolean = false,
+    ) {
         val updatedStates = _eventRSVPStates.value.toMutableMap()
         val currentState = updatedStates[eventId]?.copy(
             isRSVPed = (isRSVPed ?: updatedStates[eventId]?.isRSVPed) == true,

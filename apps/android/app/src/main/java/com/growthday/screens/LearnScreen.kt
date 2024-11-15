@@ -50,6 +50,7 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
+import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
@@ -98,11 +99,17 @@ fun LearnScreen(
     val replays by learnModel.replays.observeAsState()
     val challenges by learnModel.challenges.observeAsState()
     val events by learnModel.events.observeAsState()
+    val topPicks by learnModel.topPicks.observeAsState()
+    val trending by learnModel.trending.observeAsState()
+    val popular by learnModel.popular.observeAsState()
 
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val challengesFetchStatus by learnModel.challengesFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val eventsFetchStatus by learnModel.eventsFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val topPicksFetchStatus by learnModel.topPicksFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val trendingFetchStatus by learnModel.trendingFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val popularFetchStatus by learnModel.popularFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     val authNavController = LocalAuthNavController.current
     val searchResults by searchModel.searchResults.observeAsState(emptyList())
@@ -151,7 +158,13 @@ fun LearnScreen(
                 courses = courses,
                 courseFetchStatus = courseFetchStatus,
                 challenges = challenges,
-                challengesFetchStatus = challengesFetchStatus
+                challengesFetchStatus = challengesFetchStatus,
+                topPicks = topPicks,
+                topPicksFetchStatus = topPicksFetchStatus,
+                trending = trending,
+                trendingFetchStatus = trendingFetchStatus,
+                popular = popular,
+                popularFetchStatus = popularFetchStatus
             )
         }
     }
@@ -174,6 +187,12 @@ private fun LearnContent(
     courseFetchStatus: FetchStatus,
     challenges: List<ChallengeWithProof>?,
     challengesFetchStatus: FetchStatus?,
+    topPicks: List<RecommendedItem>?,
+    topPicksFetchStatus: FetchStatus,
+    trending: List<RecommendedItem>?,
+    trendingFetchStatus: FetchStatus,
+    popular: List<RecommendedItem>?,
+    popularFetchStatus: FetchStatus,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -253,6 +272,45 @@ private fun LearnContent(
                     else -> NoContentView()
                 }
             }
+            topPicks?.let {
+                if (topPicks.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    RecommendedShelfHeader(
+                        title = stringResource(R.string.top_picks_for_you),
+                    )
+                    when (topPicksFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> RecommendedShelf(items = it)
+                        else -> NoContentView()
+                    }
+                }
+            }
+            popular?.let {
+                if (popular.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    RecommendedShelfHeader(
+                        title = stringResource(R.string.popular),
+                    )
+                    when (popularFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> RecommendedShelf(items = it)
+                        else -> NoContentView()
+                    }
+                }
+            }
+            trending?.let {
+                if (trending.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    RecommendedShelfHeader(
+                        title = stringResource(R.string.trending),
+                    )
+                    when (trendingFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> RecommendedShelf(items = it)
+                        else -> NoContentView()
+                    }
+                }
+            }
             challenges?.let {
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 ChallengeShelfHeader()
@@ -286,6 +344,35 @@ private fun ChallengeShelf(
                     days = challengeWithProof.days,
                     joinCount = challengeWithProof.socialProof?.joinCount,
                     challengeId = challengeWithProof.challenge.id
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecommendedShelf(items: List<RecommendedItem>) {
+    val context = LocalContext.current
+    val playerModel = rememberPlayerViewModel()
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = items.size) {
+            items[it].getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        items[it].act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel
+                            )
+                        )
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = items[it].description
                 )
             }
         }
@@ -374,6 +461,21 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
                 ViewAllLabel()
             }
         }
+    }
+}
+
+@Composable
+private fun RecommendedShelfHeader(title: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
     }
 }
 

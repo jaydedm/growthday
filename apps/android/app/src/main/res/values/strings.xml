@@ -402,6 +402,7 @@
   <string name="cancel_rsvp">Cancel RSVP</string>
   <string name="community_guidelines">Community Guidelines</string>
   <string name="recommended_for_you">Recommended for You</string>
+  <string name="continue_learning">Continue Learning</string>
   <string name="participants_total">Participants (%1$s)</string>
   <string name="you">(You)</string>
   <string name="mute">Mute</string>
@@ -471,5 +472,8 @@
   <string name="promote_50_percent_commission">Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr).</string>
   <string name="results_details">You can see all your results below! You can see how many clicks you sent to your link, how many leads you\'ve got, and then Paid Subscribers who purchased and whom you get commissions on.</string>
   <string name="visit_leaderboard">Visit the Leaderboard</string>
-
+  <string name="todays_checklist">Today\'s Checklist</string>
+  <string name="top_picks_for_you">Top Picks For You</string>
+  <string name="popular">Popular</string>
+  <string name="trending">Trending</string>
 </resources>
