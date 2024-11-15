@@ -2,7 +2,7 @@ import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
 import { InfiniteData, QueryKey } from '@tanstack/react-query';
 import { compact, keyBy } from 'lodash-es';
-import { CommunityFeedItem } from '../components/feed-card';
+import { CommunityFeedItem } from '../feed/components/feed-card';
 
 export type GetCommunityFeedArgs = Pick<
   Schema['getCommunityFeed']['args'],

@@ -64,21 +64,21 @@ export const ChallengeFeedPost: React.FC<
             </Stack>
             {/* )} */}
           </Stack>
-          {
-            challengePostImageUrl && (
-              <Box p={2} display="flex" justifyContent="center">
-                <Image
-                  width={700}
-                  height={500}
-                  sizes={'600px'}
-                  style={{ objectFit: 'contain', borderRadius: 6 }}
-                  src={challengePostImageUrl}
-                  alt={item?.entityInfo?.title ?? ''}
-                />
-              </Box>)
-          }
         </Box>
       </CardActionArea >
+      {
+        challengePostImageUrl && (
+          <Box p={2} display="flex" justifyContent="center">
+            <Image
+              width={700}
+              height={500}
+              sizes={'600px'}
+              style={{ objectFit: 'contain', borderRadius: 6 }}
+              src={challengePostImageUrl}
+              alt={item?.entityInfo?.title ?? ''}
+            />
+          </Box>)
+      }
     </>
   );
 };
