@@ -382,6 +382,7 @@
 		52B5F3FE2BB5AF7C0028FE5D /* DatadogRUM in Frameworks */ = {isa = PBXBuildFile; productRef = 52B5F3FD2BB5AF7C0028FE5D /* DatadogRUM */; };
 		52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */; };
 		52B9A8C02CE648CF00D335AB /* LearnToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B9A8BF2CE648CB00D335AB /* LearnToolbar.swift */; };
+		52B9A8C82CE7DFA400D335AB /* DelphiRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B9A8C72CE7DF9F00D335AB /* DelphiRequests.swift */; };
 		52BA6B882CDE4AC200298B07 /* JournalImagePrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BA6B872CDE4A9B00298B07 /* JournalImagePrompt.swift */; };
 		52BA6B8A2CDE5A2600298B07 /* DashboardStreakCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BA6B892CDE5A2600298B07 /* DashboardStreakCard.swift */; };
 		52BBA5EB2CCBFD250097FE02 /* amplify_outputs_dev.json in Resources */ = {isa = PBXBuildFile; fileRef = 52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */; };
@@ -567,8 +568,8 @@
 		7C72B3CE2CE5F0AC00D9315E /* CommunityFeedCardHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3C02CE5F0AC00D9315E /* CommunityFeedCardHeader.swift */; };
 		7C72B3CF2CE5F0AC00D9315E /* CommunityFeedItemDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3C42CE5F0AC00D9315E /* CommunityFeedItemDetail.swift */; };
 		7C72B3D02CE5F0AC00D9315E /* CommunityFeedEntityDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3C22CE5F0AC00D9315E /* CommunityFeedEntityDetails.swift */; };
-		7C72B3D42CE60E6F00D9315E /* VideoPlayerInlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */; };
 		7C72B3D22CE5FADB00D9315E /* BadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3D12CE5FADB00D9315E /* BadgeView.swift */; };
+		7C72B3D42CE60E6F00D9315E /* VideoPlayerInlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */; };
 		7C7653AB2CCF704100106DA3 /* CdnImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */; };
 		7C7653AD2CCF707800106DA3 /* CdnImageRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */; };
 		7C7653AF2CCF708B00106DA3 /* CdnImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7653AE2CCF708B00106DA3 /* CdnImageService.swift */; };
@@ -1376,6 +1377,7 @@
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
 		52B5F3FF2BB5B02B0028FE5D /* DatadogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatadogService.swift; sourceTree = "<group>"; };
 		52B9A8BF2CE648CB00D335AB /* LearnToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnToolbar.swift; sourceTree = "<group>"; };
+		52B9A8C72CE7DF9F00D335AB /* DelphiRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelphiRequests.swift; sourceTree = "<group>"; };
 		52BA6B872CDE4A9B00298B07 /* JournalImagePrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalImagePrompt.swift; sourceTree = "<group>"; };
 		52BA6B892CDE5A2600298B07 /* DashboardStreakCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardStreakCard.swift; sourceTree = "<group>"; };
 		52BBA5EA2CCBFD250097FE02 /* amplify_outputs_dev.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = amplify_outputs_dev.json; sourceTree = "<group>"; };
@@ -1552,8 +1554,8 @@
 		7C72B3C52CE5F0AC00D9315E /* CommunityFeedItemOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityFeedItemOptions.swift; sourceTree = "<group>"; };
 		7C72B3C62CE5F0AC00D9315E /* CommunityFeedLike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityFeedLike.swift; sourceTree = "<group>"; };
 		7C72B3C72CE5F0AC00D9315E /* CommunityFeedList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityFeedList.swift; sourceTree = "<group>"; };
-		7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerInlineView.swift; sourceTree = "<group>"; };
 		7C72B3D12CE5FADB00D9315E /* BadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeView.swift; sourceTree = "<group>"; };
+		7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerInlineView.swift; sourceTree = "<group>"; };
 		7C7653AA2CCF704100106DA3 /* CdnImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImagePicker.swift; sourceTree = "<group>"; };
 		7C7653AC2CCF707800106DA3 /* CdnImageRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImageRequest.swift; sourceTree = "<group>"; };
 		7C7653AE2CCF708B00106DA3 /* CdnImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnImageService.swift; sourceTree = "<group>"; };
@@ -2805,6 +2807,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				52B9A8C72CE7DF9F00D335AB /* DelphiRequests.swift */,
 				C017DEC82CE55CCB00661952 /* CognitoUserRequests.swift */,
 				7C72B3BA2CE5F05B00D9315E /* CommunityFeedRequests.swift */,
 				7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */,
@@ -3761,6 +3764,7 @@
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				525C67912C459EC700C06569 /* WholeLifeScoresHistoryView.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
+				52B9A8C82CE7DFA400D335AB /* DelphiRequests.swift in Sources */,
 				7C0C34092C524F7400AAD8B4 /* AmplifyImageService.swift in Sources */,
 				7C96E37F2C6A2FBF002241F1 /* FeedbackScreen.swift in Sources */,
 				7C2A76832C7305DC00A9786C /* ReferralStep1.swift in Sources */,
