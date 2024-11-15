@@ -52,10 +52,11 @@ export function FeedPostMenu({ setMode }: FeedPostMenuFooter) {
           <BorderColorOutlinedIcon fontSize="small" sx={{ mr: '8px' }} />
           <Trans id="entity-comment.edit">Edit</Trans>
         </MenuItem>
-        <MenuItem onClick={() => handleAction('delete')}>
+        {/* TODO Delete Feed post with refresh page */}
+        {/* <MenuItem onClick={() => handleAction('delete')}>
           <DeleteOutlinedIcon fontSize="small" sx={{ mr: '8px' }} />
           <Trans id="entity-comment.delete">Delete</Trans>
-        </MenuItem>
+        </MenuItem> */}
       </Menu>
     </div>
   );

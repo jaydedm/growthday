@@ -53,7 +53,7 @@ export function EntityCard({
   }, [entity, imageSelectionOrder]);
 
   const href = useMemo(
-    () => (entity ? getEntityPath(entity) : undefined),
+    () => (entity ? getEntityPath(entity as any) : undefined),
     [entity]
   );
 

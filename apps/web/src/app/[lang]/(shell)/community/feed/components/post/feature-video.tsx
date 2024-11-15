@@ -29,8 +29,9 @@ export const FeatureVideoPost: React.FC<FeatureVideoPostProps> = ({
           <CardActionArea href={href ?? ''}>
             <Box p={2} border={1} borderRadius={2} borderColor="grey.300">
               <Stack spacing={0} direction="row">
+                {/* entityInfo model does not contain all the propertys of the entity type */}
                 <EntityCardImage
-                  entity={item.entityInfo}
+                  entity={item.entityInfo as any}
                   width={isMobileView ? 160 : 296}
                   priority={imagePriority}
                 />

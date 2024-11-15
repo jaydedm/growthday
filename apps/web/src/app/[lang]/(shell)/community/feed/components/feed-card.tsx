@@ -24,8 +24,8 @@ import { CommunityFeedCardFooter } from './feed-card-footer';
 import { DailyFirePost } from './post/daily-fire';
 import { FeatureVideoPost } from './post/feature-video';
 import { ChallengeFeedPost } from './post/challenge';
+// import { useDeleteFeedPostMutation } from '../../api/community-feed';
 
-import { useDeleteCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/delete';
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
 interface CommunityFeedCardProps {
@@ -48,19 +48,20 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
     [userProfileId, item?.authorId]
   );
 
-  const { mutate: deleteCommentMutation } = useDeleteCommentMutation();
+  // const { mutate: deleteCommentMutation } = useDeleteCommentMutation();
 
   const validateUserAction = (mode: string) => {
     if (!isOwner) return;
     if (mode === 'delete') {
-      deleteCommentMutation(item);
+      // deleteCommentMutation({ feed: item });
     } else {
       setActionMode('edit');
       open();
     }
   }
-
-  const href = item.entityInfo ? getEntityPath({ ...item.entityInfo, id: item.entityInfo.entityId }) : '/';
+  // the entity model for does not include all the properties needeed to be an entity type
+  const entityInfo = { ...item.entityInfo, id: (item?.entityInfo?.entityId || '') } as any;
+  const href = item.entityInfo ? getEntityPath(entityInfo) : '/';
   const { value: isExpanded, setTrue: open, setFalse: close } = useBoolean();
 
   if (!item) return null;

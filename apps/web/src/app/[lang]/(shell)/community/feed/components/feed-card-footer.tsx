@@ -27,7 +27,8 @@ import { useDeleteCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-lik
 import { useGetUserCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-likes/read';
 import { EntityCommentAddReply } from '@/app/[lang]/(shell)/learn/components/comments/entity-comment-add-reply';
 import { EntityCommentReplies } from '@/app/[lang]/(shell)/learn/components/comments/entity-comment-replies';
-import { EntityCommentUpdate } from '@/app/[lang]/(shell)/learn/components/comments/entity-comment-update'
+import { FeedItemUpdate } from './feed-item-update';
+
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -140,8 +141,8 @@ export const CommunityFeedCardFooter: React.FC<
       <Box p={2}>
 
         {mode === 'edit' ? <>
-          <EntityCommentUpdate
-            comment={item as any} // TODO: Apply fix here
+          <FeedItemUpdate
+            feed={item}
             onCancel={() => setMode('')}
             enableImageUpload={false}
           />
