@@ -18,6 +18,9 @@ import { SuspenseCarousel } from './components/entities/suspense-carousel';
 import LiveInlinePlayback from './components/playback/live-inline-playback';
 import { RecentlyPlayedCarousel } from './components/recently-played/recently-played-carousel';
 import { LiveEventCard } from './components/live-events/live-event-card';
+import { getEntitlements } from '@/entitlements/server/get-entitlements';
+import { isUserDev } from '@/utils/acl';
+import { SelectUserEntitlements } from '@/entitlements/devtools/select-user-entitlements';
 
 const NUMBER_OF_ITEMS = 16;
 export default async function LearnPage(
@@ -28,8 +31,11 @@ export default async function LearnPage(
   const lang = props.params?.lang || 'en';
   await getI18nServer(lang);
   const user = await getCurrentUserServer();
+  const isDevUser = isUserDev(user);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
+
+  const { isUltraUser, isCHPCUser } = await getEntitlements();
 
   if (user) {
     // Only prefetch recently played for users
@@ -55,6 +61,42 @@ export default async function LearnPage(
       sortDirection: 'DESC'
     })
   );
+
+  if (isUltraUser) {
+    queryClient.prefetchQuery(
+      browseEntities(graphqlClient, EntityType.REPLAY, {
+        tags: ['ultra'],
+        sortField: 'publishAt',
+        sortDirection: 'DESC'
+      })
+    );
+
+    queryClient.prefetchQuery(
+      browseEntities(graphqlClient, EntityType.COURSE, {
+        tags: ['ultra'],
+        sortField: 'publishAt',
+        sortDirection: 'DESC'
+      })
+    );
+  }
+
+  if (isCHPCUser) {
+    queryClient.prefetchQuery(
+      browseEntities(graphqlClient, EntityType.REPLAY, {
+        tags: ['chpc'],
+        sortField: 'publishAt',
+        sortDirection: 'DESC'
+      })
+    );
+
+    queryClient.prefetchQuery(
+      browseEntities(graphqlClient, EntityType.COURSE, {
+        tags: ['chpc'],
+        sortField: 'publishAt',
+        sortDirection: 'DESC'
+      })
+    );
+  }
 
   return (
     <Box display="flex" flexDirection="column" gap={2}>
@@ -173,6 +215,73 @@ export default async function LearnPage(
               sortField="publishAt"
               sortDirection="DESC"
             />
+
+            {isUltraUser || isDevUser && (
+              <>
+                <SuspenseCarousel
+                  component={EntityCarousel}
+                  title={
+                    <Trans id="learn.ultraReplaysTitle">
+                      Ultra Replays
+                    </Trans>
+                  }
+                  data-testid="ultra-replay-carousel"
+                  path="/learn/replays/tag/ultra"
+                  entityType={EntityType.REPLAY}
+                  tags={['ultra']}
+                  sortField="publishAt"
+                  sortDirection="DESC"
+                />
+                <SuspenseCarousel
+                  component={EntityCarousel}
+                  title={
+                    <Trans id="learn.ultraCoursesTitle">
+                      Ultra Courses
+                    </Trans>
+                  }
+                  data-testid="ultra-course-carousel"
+                  path="/learn/courses/tag/ultra"
+                  entityType={EntityType.COURSE}
+                  tags={['ultra']}
+                  sortField="publishAt"
+                  sortDirection="DESC"
+                />
+              </>
+            )}
+
+            {isCHPCUser || isDevUser && (
+              <>
+                <SuspenseCarousel
+                  component={EntityCarousel}
+                  title={
+                    <Trans id="learn.chpcReplaysTitle">
+                      CHPC Replays
+                    </Trans>
+                  }
+                  data-testid="ultra-replay-carousel"
+                  path="/learn/replays/tag/ultra"
+                  entityType={EntityType.REPLAY}
+                  tags={['chpc']}
+                  sortField="publishAt"
+                  sortDirection="DESC"
+                />
+                <SuspenseCarousel
+                  component={EntityCarousel}
+                  title={
+                    <Trans id="learn.chpcCoursesTitle">
+                      CHPC Courses
+                    </Trans>
+                  }
+                  data-testid="chpc-course-carousel"
+                  path="/learn/courses/tag/chpc"
+                  entityType={EntityType.COURSE}
+                  tags={['chpc']}
+                  sortField="publishAt"
+                  sortDirection="DESC"
+                />
+              </>
+            )}
+            
           </HydrationBoundary>
         </PageLayout>
       </PageLayout>

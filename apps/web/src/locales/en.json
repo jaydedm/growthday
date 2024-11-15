@@ -142,7 +142,8 @@
     },
     "pinned": {
       "max-pinned-chats-memo": "You have reached the maximum amount of Pinned Chats."
-    }
+    },
+    "richTextEditorPlaceholder": "Send a message to all"
   },
   "checklist-calendar": {
     "aria": {
@@ -239,10 +240,10 @@
     },
     "feed": {
       "error": "Error loading Community feed",
-      "title": "Feed",
-      "watch-video": "Watch video",
       "join-challenge": "Join Challenge",
-      "open-daily-fire": "Open Daily Fire"
+      "open-daily-fire": "Open Daily Fire",
+      "title": "Feed",
+      "watch-video": "Watch video"
     },
     "meetups": {
       "card": {
@@ -286,6 +287,9 @@
     "aria": {
       "video-progress": "Video progress"
     }
+  },
+  "courses": {
+    "emptyStateTitle": "No classes found"
   },
   "dashboard": {
     "checklistTitle": "Today's Checklist",
@@ -750,11 +754,22 @@
     "title": "Monthly Leaderboard"
   },
   "learn": {
+    "audioCoursesTitle": "Audio Courses",
+    "audioReplaysTitle": "Audio Replays",
     "challenges": "Challenges",
+    "chpcCoursesTitle": "CHPC Courses",
+    "chpcReplaysTitle": "CHPC Replays",
+    "clarityCoursesTitle": "Clarity Courses",
+    "clarityReplaysTitle": "Clarity Replays",
     "classesTitle": "Latest Classes",
+    "continueLearning": "Continue Learning",
     "continueLearningTitle": "Continue Learning",
+    "courageCoursesTitle": "Courage Courses",
+    "courageReplaysTitle": "Courage Replays",
     "courseTitle": "Courses",
     "coursesTitle": "Courses",
+    "energyCoursesTitle": "Energy Courses",
+    "energyReplaysTitle": "Energy Replays",
     "event": {
       "rsvp": {
         "attending": "You are going",
@@ -767,13 +782,22 @@
     },
     "events": "Events",
     "eventsTitle": "Upcoming Workshops",
+    "influenceCoursesTitle": "Influence Courses",
+    "influenceReplaysTitle": "Influence Replays",
     "join-event": "Join Event",
     "latestClasses": "Latest Classes",
     "live": "Live",
     "masterclassesTitle": "GrowthDay Masterclass Series",
+    "mostPopularCoursesTitle": "Most Popular",
+    "mostPopularReplaysTitle": "Most Popular Replays",
+    "necessityCoursesTitle": "Necessity",
+    "necessityReplaysTitle": "Necessity Replays",
     "play": "Play",
     "popular": "Popular",
+    "productivityCoursesTitle": "Productivity",
+    "productivityReplaysTitle": "Productivity Replays",
     "recentlyPlayedProgress": "{playbackPercentage}% completed",
+    "replaysTitle": "Replays",
     "resourcesTitle": "Resources",
     "tabChat": "Chat",
     "tabComments": "Comments",
@@ -782,6 +806,8 @@
     "title": "Learn",
     "topPicks": "Top Picks For You",
     "trending": "Trending",
+    "ultraCoursesTitle": "Ultra Courses",
+    "ultraReplaysTitle": "Ultra Replays",
     "viewAll": "View All"
   },
   "left-nav": {

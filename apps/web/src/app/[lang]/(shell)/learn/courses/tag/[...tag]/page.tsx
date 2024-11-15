@@ -38,15 +38,88 @@ export default async function TagBrowsePage(
     queryFn: browseEntitiesInfiniteQueryFn(graphqlClient, ENTITY_TYPE, options)
   });
 
+  const getTitle = () => {
+    switch (tags[0]) {
+      case 'audio':
+        return (
+          <Trans id="learn.audioCoursesTitle">
+            Audio Courses
+          </Trans>
+        );
+      case 'chpc':
+        return (
+          <Trans id="learn.chpcCoursesTitle">
+            CHPC Courses
+          </Trans>
+        );
+      case 'clarity':
+        return (
+          <Trans id="learn.clarityCoursesTitle">
+            Clarity Courses
+          </Trans>
+        );
+      case 'courage':
+        return (
+          <Trans id="learn.courageCoursesTitle">
+            Courage Courses
+          </Trans>
+        );
+      case 'energy':
+        return (
+          <Trans id="learn.energyCoursesTitle">
+            Energy Courses
+          </Trans>
+        );
+      case 'influence':
+        return (
+          <Trans id="learn.influenceCoursesTitle">
+            Influence Courses
+          </Trans>
+        );
+      case 'masterclass':
+        return (
+          <Trans id="learn.masterclassesTitle">
+            GrowthDay Masterclass Series
+          </Trans>
+        );
+      case 'most popular':
+        return (
+          <Trans id="learn.mostPopularCoursesTitle">
+            Most Popular
+          </Trans>
+        );
+      case 'necessity':
+        return (
+          <Trans id="learn.necessityCoursesTitle">
+            Necessity
+          </Trans>
+        );
+      case 'productivity':
+        return (
+          <Trans id="learn.productivityCoursesTitle">
+            Productivity
+          </Trans>
+        );
+      case 'ultra':
+        return (
+          <Trans id="learn.ultraCoursesTitle">
+            Ultra Courses
+          </Trans>
+        );
+      default:
+        return (
+          <Trans id="learn.continueLearning">
+            Continue Learning
+          </Trans>
+        );
+    }
+  };
+
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <PageLayout
         PageTitleProps={{
-          title: (
-            <Trans id="learn.masterclassesTitle">
-              GrowthDay Masterclass Series
-            </Trans>
-          )
+          title: getTitle()
         }}
         PageBreadcrumbsProps={{
           breadcrumbs: [
@@ -62,7 +135,7 @@ export default async function TagBrowsePage(
             entityType={ENTITY_TYPE}
             options={options}
             EmptyStateProps={{
-              title: <Trans id="events.emptyStateTitle">No courses found</Trans>
+              title: <Trans id="courses.emptyStateTitle">No classes found</Trans>
             }}
           />
         </Suspense>

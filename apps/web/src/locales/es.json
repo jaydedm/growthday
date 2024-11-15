@@ -142,7 +142,8 @@
     },
     "pinned": {
       "max-pinned-chats-memo": "Has alcanzado la cantidad máxima de chats anclados."
-    }
+    },
+    "richTextEditorPlaceholder": "Enviar un mensaje a todos"
   },
   "checklist-calendar": {
     "aria": {
@@ -239,10 +240,10 @@
     },
     "feed": {
       "error": "Error al cargar el feed comunitario",
-      "title": "Alimentar",
-      "watch-video": "Ver vídeo",
       "join-challenge": "Únete al desafío",
-      "open-daily-fire": "visitar fuego diario"
+      "open-daily-fire": "visitar fuego diario",
+      "title": "Alimentar",
+      "watch-video": "Ver vídeo"
     },
     "meetups": {
       "card": {
@@ -286,6 +287,9 @@
     "aria": {
       "video-progress": "Progreso del vídeo"
     }
+  },
+  "courses": {
+    "emptyStateTitle": "No se han encontrado clases"
   },
   "dashboard": {
     "checklistTitle": "Lista de verificación de hoy",
@@ -750,11 +754,22 @@
     "title": "Tabla de clasificación mensual"
   },
   "learn": {
+    "audioCoursesTitle": "Cursos de audio",
+    "audioReplaysTitle": "Reproducciones de audio",
     "challenges": "Desafíos",
+    "chpcCoursesTitle": "Cursos CHPC",
+    "chpcReplaysTitle": "Reproducciones de CHPC",
+    "clarityCoursesTitle": "Cursos de Clarity",
+    "clarityReplaysTitle": "Reproducciones de Clarity",
     "classesTitle": "Últimas clases",
+    "continueLearning": "Continúe aprendiendo",
     "continueLearningTitle": "Continúe aprendiendo",
+    "courageCoursesTitle": "Cursos de coraje",
+    "courageReplaysTitle": "Repeticiones de coraje",
     "courseTitle": "Cursos",
     "coursesTitle": "Cursos",
+    "energyCoursesTitle": "Cursos de energía",
+    "energyReplaysTitle": "Reproducciones de energía",
     "event": {
       "rsvp": {
         "attending": "¿Vas a ir?",
@@ -767,13 +782,22 @@
     },
     "events": "Eventos",
     "eventsTitle": "Próximo evento",
+    "influenceCoursesTitle": "Cursos de influencia",
+    "influenceReplaysTitle": "Repeticiones de influencia",
     "join-event": "Unirse al evento",
     "latestClasses": "Últimas clases",
     "live": "En vivo",
     "masterclassesTitle": "Serie de clases magistrales de GrowthDay",
+    "mostPopularCoursesTitle": "Los más populares",
+    "mostPopularReplaysTitle": "Repeticiones más populares",
+    "necessityCoursesTitle": "Necesidad",
+    "necessityReplaysTitle": "Repeticiones de necesidad",
     "play": "Juega",
     "popular": "Popular",
+    "productivityCoursesTitle": "Productividad",
+    "productivityReplaysTitle": "Reproducciones de productividad",
     "recentlyPlayedProgress": "{playbackPercentage}% completado",
+    "replaysTitle": "Repeticiones",
     "resourcesTitle": "Recursos",
     "tabChat": "Charla",
     "tabComments": "Comentarios",
@@ -782,6 +806,8 @@
     "title": "Aprenda",
     "topPicks": "Las mejores opciones para ti",
     "trending": "Tendencias",
+    "ultraCoursesTitle": "Cursos Ultra",
+    "ultraReplaysTitle": "Repeticiones Ultra",
     "viewAll": "Ver todos"
   },
   "left-nav": {

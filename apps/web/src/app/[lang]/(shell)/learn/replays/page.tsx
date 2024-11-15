@@ -59,7 +59,7 @@ export default async function ReplaysPage(
             options={options}
             EmptyStateProps={{
               title: (
-                <Trans id="replays.emptyStateTitle">No classes found</Trans>
+                <Trans id="courses.emptyStateTitle">No classes found</Trans>
               )
             }}
             entityCardProps={{

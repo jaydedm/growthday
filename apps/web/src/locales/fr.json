@@ -142,7 +142,8 @@
     },
     "pinned": {
       "max-pinned-chats-memo": "Vous avez atteint le nombre maximum de chats épinglés."
-    }
+    },
+    "richTextEditorPlaceholder": "Envoyer un message à tous"
   },
   "checklist-calendar": {
     "aria": {
@@ -239,10 +240,10 @@
     },
     "feed": {
       "error": "Erreur lors du chargement du fil communautaire",
-      "title": "Nourrir",
-      "watch-video": "Regardez la vidéo",
       "join-challenge": "Rejoignez le défi",
-      "open-daily-fire": "Ouvrir le feu quotidien"
+      "open-daily-fire": "Ouvrir le feu quotidien",
+      "title": "Nourrir",
+      "watch-video": "Regardez la vidéo"
     },
     "meetups": {
       "card": {
@@ -286,6 +287,9 @@
     "aria": {
       "video-progress": "Progrès de la vidéo"
     }
+  },
+  "courses": {
+    "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
   "dashboard": {
     "checklistTitle": "Liste de contrôle du jour",
@@ -750,11 +754,22 @@
     "title": "Classement mensuel"
   },
   "learn": {
+    "audioCoursesTitle": "Cours audio",
+    "audioReplaysTitle": "Rediffusions audio",
     "challenges": "Difficultés",
+    "chpcCoursesTitle": "Cours CHPC",
+    "chpcReplaysTitle": "Rediffusions CHPC",
+    "clarityCoursesTitle": "Cours Clarity",
+    "clarityReplaysTitle": "Rediffusions de Clarity",
     "classesTitle": "Les derniers cours",
+    "continueLearning": "Poursuivre l'apprentissage",
     "continueLearningTitle": "Poursuivre l'apprentissage",
+    "courageCoursesTitle": "Cours de courage",
+    "courageReplaysTitle": "Rediffusions de Courage",
     "courseTitle": "Cours",
     "coursesTitle": "Cours",
+    "energyCoursesTitle": "Cours sur l'énergie",
+    "energyReplaysTitle": "Rediffusions énergétiques",
     "event": {
       "rsvp": {
         "attending": "Tu vas",
@@ -767,13 +782,22 @@
     },
     "events": "Évènements",
     "eventsTitle": "Événement à venir",
+    "influenceCoursesTitle": "Cours d'influence",
+    "influenceReplaysTitle": "Influencez les replays",
     "join-event": "Participer à l'événement",
     "latestClasses": "Les derniers cours",
     "live": "En direct",
     "masterclassesTitle": "Série de masterclasses GrowthDay",
+    "mostPopularCoursesTitle": "Les plus populaires",
+    "mostPopularReplaysTitle": "Rediffusions les plus populaires",
+    "necessityCoursesTitle": "Nécessité",
+    "necessityReplaysTitle": "Rediffusions de Nec",
     "play": "Jouez",
     "popular": "Populaire",
+    "productivityCoursesTitle": "Productivité",
+    "productivityReplaysTitle": "Rediffusions de productivité",
     "recentlyPlayedProgress": "{playbackPercentage}% terminé",
+    "replaysTitle": "Rediffusions",
     "resourcesTitle": "Ressources",
     "tabChat": "Discuter",
     "tabComments": "Commentaires",
@@ -782,6 +806,8 @@
     "title": "Apprenez",
     "topPicks": "Les meilleurs choix pour vous",
     "trending": "Tendance",
+    "ultraCoursesTitle": "Cours Ultra",
+    "ultraReplaysTitle": "Rediffusions Ultra",
     "viewAll": "Afficher tout"
   },
   "left-nav": {
