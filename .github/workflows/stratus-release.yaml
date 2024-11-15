@@ -21,6 +21,7 @@ jobs:
 
   stratus-deploy-prod:
     name: Prod Stratus Deploy
+    needs: [stratus-deploy-dev]
     concurrency:
       group: prod-stratus-deploy
       cancel-in-progress: false
