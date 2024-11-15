@@ -1,9 +1,7 @@
 'use client';
 
-import {
-  usePurchaseProducts,
-  isMembershipProduct
-} from '@/api/payments/purchase';
+import { usePurchaseProducts } from '../../../../../../api/purchase';
+import { isMembershipProduct } from '@/api/purchase/utils';
 import { Product } from '@/api/payments/types';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
@@ -67,7 +65,6 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
 
       handleFinish();
     } catch (e) {
-      snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
       campaignStore.set.loading(false);
     }
   };

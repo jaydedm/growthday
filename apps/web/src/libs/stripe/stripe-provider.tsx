@@ -2,7 +2,8 @@
 
 import { useCurrentLocale } from '@/i18n';
 import { Elements } from '@stripe/react-stripe-js';
-import { loadStripe, StripeElementsOptions } from '@stripe/stripe-js';
+import { StripeElementsOptions } from '@stripe/stripe-js';
+import { loadStripe } from '@stripe/stripe-js/pure';
 import { useQuery } from '@tanstack/react-query';
 import { ReactNode } from 'react';
 
@@ -17,12 +18,16 @@ const ELEMENTS_OPTIONS: StripeElementsOptions = {
   fonts: [{ cssSrc: 'https://fonts.googleapis.com/css?family=Inter' }]
 };
 
-export function StripeProvider({ children, ...options }: StripeProviderProps) {
-  const locale = useCurrentLocale();
-  const { data: stripe } = useQuery({
+export function useStripeSdk() {
+  return useQuery({
     queryKey: ['stripe'],
     queryFn: () => loadStripe(STRIPE_PUBLISHABLE_KEY)
   });
+}
+
+export function StripeProvider({ children, ...options }: StripeProviderProps) {
+  const locale = useCurrentLocale();
+  const { data: stripe } = useStripeSdk();
 
   return (
     <Elements

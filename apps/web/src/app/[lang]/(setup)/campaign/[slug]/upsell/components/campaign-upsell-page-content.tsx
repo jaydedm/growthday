@@ -1,6 +1,7 @@
 'use client';
 
-import { usePurchaseProducts } from '@/api/payments/purchase';
+import { usePurchaseProducts } from '../../../../../../../api/purchase';
+import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
 import { AlertDialog } from '@/components/alert-dialog';
 import { Loading } from '@/components/loading';
@@ -34,9 +35,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const [initialSlide, setInitialSlide] = useState(1);
   const [upsellsList, setUpsellsList] = useState<OfferingStackUpsell[]>([]);
-  const selectedOfferingProductsRef = useRef<
-    Array<{ offeringId: string; product: Product }>
-  >([]);
+  const selectedOfferingProductsRef = useRef<Array<PurchaseOfferingProduct>>(
+    []
+  );
   const [orderProcessed, setOrderProcessed] = useState(false);
 
   useEffect(() => {
@@ -61,7 +62,6 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         await purchaseProducts(selectedOfferingProductsRef.current);
         setOrderProcessed(true);
       } catch (e) {
-        snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
         popupState.close();
         return;
       }

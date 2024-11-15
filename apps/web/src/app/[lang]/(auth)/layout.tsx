@@ -11,7 +11,7 @@ export default async function AuthLayout({ children }: LayoutProps) {
     <>
       <Grid container height="100vh" overflow="auto">
         <Grid
-          p={4}
+          p={{ xs: 2, md: 4 }}
           flexDirection="column"
           justifyContent="space-between"
           display="flex"

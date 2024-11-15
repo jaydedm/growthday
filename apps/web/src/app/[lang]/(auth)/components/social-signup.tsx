@@ -27,10 +27,7 @@ const isFacebookAuthEnabled = identityProviders.includes('FACEBOOK');
 export function SocialSignupSkeleton() {
   return (
     <>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={{ xs: 1.5, sm: 2, md: 3 }}
-      >
+      <Stack spacing={{ xs: 1.5, sm: 2, md: 3 }}>
         <Skeleton
           sx={{ borderRadius: '4rem' }}
           width="100%"
@@ -107,10 +104,7 @@ export function SocialSignup({
           <Divider />
         </Box>
       </Stack>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={{ xs: 1.5, sm: 2, md: 3 }}
-      >
+      <Stack spacing={{ xs: 1.5, sm: 2, md: 3 }}>
         {isGoogleAuthEnabled && (
           <Button
             data-testid="google-sign-up-button"
@@ -128,7 +122,11 @@ export function SocialSignup({
             }
             sx={{
               borderColor: 'action.disabled',
-              color: 'text.primary'
+              color: 'text.primary',
+              fontSize: {
+                xs: 'body2.fontSize',
+                sm: 'button.fontSize'
+              }
             }}
             onClick={handleSignUpWithGoogle}
             aria-label={i18n.t('sign-up.google-sign-up-button')}
@@ -154,7 +152,11 @@ export function SocialSignup({
             }
             sx={{
               borderColor: 'action.disabled',
-              color: 'text.primary'
+              color: 'text.primary',
+              fontSize: {
+                xs: 'body2.fontSize',
+                sm: 'button.fontSize'
+              }
             }}
             onClick={handleSignUpWithFacebook}
             aria-label={i18n.t('sign-up.facebook-sign-up-button')}

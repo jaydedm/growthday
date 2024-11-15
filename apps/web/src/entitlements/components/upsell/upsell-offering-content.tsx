@@ -1,5 +1,5 @@
 import { getPaymentMethodQuery } from '@/api/payments/get';
-import { usePurchaseProducts } from '@/api/payments/purchase';
+import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
@@ -77,7 +77,6 @@ export function UpsellOfferingContent({
         await purchaseProducts([{ offeringId, product: selectedProduct }]);
         handleClose();
       } catch (e) {
-        snackbarStore.set.create('error', i18n.t('error.something-went-wrong'));
         stopLoading();
       }
     }

@@ -1,0 +1,169 @@
+'use client';
+
+import { listStripeSubscriptionsQueryKey } from '@/api/payments/query-options';
+import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
+import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
+import { useStripeSdk } from '@/libs/stripe/stripe-provider';
+import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { Stripe } from '@stripe/stripe-js';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { compact, maxBy, partition } from 'lodash-es';
+import { useCallback } from 'react';
+import { usePurchaseOffers, useUpdateSubscription } from './mutations';
+import { PurchaseFlowState, PurchaseOfferingProduct } from './types';
+import { handleSCAFlow } from './stripe/sca';
+import { getOfferType, isMembershipProduct } from './utils';
+
+/**
+ * Main purchase execution function
+ * Flow:
+ * 1. Executes all purchase operations in parallel
+ * 2. Checks if SCA is required
+ * 3. If SCA is needed, handles the SCA flow and potentially reruns the purchase
+ */
+async function executePurchase({
+  stripe,
+  purchaseOffers,
+  updateSubscription,
+  state,
+  paymentMethodId
+}: {
+  stripe: Stripe | null | undefined;
+  purchaseOffers: ReturnType<typeof usePurchaseOffers>['mutateAsync'];
+  updateSubscription: ReturnType<typeof useUpdateSubscription>['mutateAsync'];
+  state: PurchaseFlowState;
+  paymentMethodId?: string;
+}) {
+  // Create and execute purchase promises for both offers and subscriptions
+  const promises = compact([
+    state.offers &&
+      purchaseOffers(state.offers).then((result) => ({
+        input: state.offers!,
+        result,
+        type: 'offer' as const
+      })),
+    state.subscription &&
+      updateSubscription(state.subscription).then((result) => ({
+        input: state.subscription!,
+        result,
+        type: 'membership' as const
+      }))
+  ]);
+
+  const responses = await Promise.all(promises);
+
+  // Check if any response requires SCA
+  const requiresSCA = responses.some(
+    ({ result }) => result?.requiresAction && result.paymentIntents?.length
+  );
+
+  if (requiresSCA) {
+    const scaResult = await handleSCAFlow(stripe, responses, paymentMethodId);
+    // If SCA generated new purchase requirements, rerun the purchase flow
+    if (scaResult.offers || scaResult.subscription) {
+      return executePurchase({
+        stripe,
+        purchaseOffers,
+        updateSubscription,
+        state: scaResult,
+        paymentMethodId
+      });
+    }
+  }
+}
+/**
+ * Main hook for purchasing products
+ * Overall flow:
+ * 1. Validates user and input
+ * 2. Separates products into memberships and offers
+ * 3. Prepares purchase state
+ * 4. Executes purchase
+ * 5. Invalidates relevant queries after success
+ */
+export function usePurchaseProducts() {
+  const purchaseOffers = usePurchaseOffers();
+  const updateSubscription = useUpdateSubscription();
+  const { data: stripe } = useStripeSdk();
+  const queryClient = useQueryClient();
+  const linguiCtx = useLingui();
+
+  return useCallback(
+    async (offeringProducts: PurchaseOfferingProduct[]) => {
+      try {
+        // Validate user and input
+        const user = authStore.get.user();
+        if (!user) throw new Error('UNAUTHORIZED');
+        if (!offeringProducts.length) throw new Error('NO_PRODUCTS');
+
+        // Separate products into memberships and offers
+        const [membershipProducts, offerProducts] = partition(
+          offeringProducts,
+          ({ product }) => isMembershipProduct(product)
+        );
+
+        const state: PurchaseFlowState = {};
+
+        // Prepare offer purchase state if offers exist
+        if (offerProducts.length) {
+          state.offers = offerProducts.reduce<
+            NonNullable<PurchaseFlowState['offers']>
+          >(
+            (acc, { product }) => ({
+              offerIds: [...acc.offerIds, product.stripePriceId],
+              offerTypes: [...acc.offerTypes, getOfferType(product)]
+            }),
+            { offerIds: [], offerTypes: [] }
+          );
+        }
+
+        // Prepare subscription state if membership exists
+        const membershipProduct = maxBy(
+          membershipProducts,
+          'subscriptionGroupOrder'
+        );
+        if (membershipProduct) {
+          state.subscription = {
+            offeringId: membershipProduct.offeringId,
+            priceId: membershipProduct.product.stripePriceId!
+          };
+        }
+
+        // Execute the purchase flow
+        await executePurchase({
+          stripe,
+          purchaseOffers: purchaseOffers.mutateAsync,
+          updateSubscription: updateSubscription.mutateAsync,
+          state,
+          paymentMethodId: user['custom:stripe_payment_id']
+        });
+
+        // Invalidate relevant queries after successful purchase
+        const queries = [
+          getEntitlementsQueryKey(user.id),
+          listStripeSubscriptionsQueryKey(user.id)
+        ];
+        queries.forEach((queryKey) =>
+          queryClient.invalidateQueries({ queryKey })
+        );
+      } catch (error) {
+        console.error(error);
+        const message = getPurchaseErrorMessage({
+          error,
+          i18n: linguiCtx.i18n,
+          defaultMessage: linguiCtx.i18n.t('error.something-went-wrong')
+        });
+        snackbarStore.set.create('error', message);
+        throw error;
+      }
+    },
+    [
+      stripe,
+      purchaseOffers.mutateAsync,
+      updateSubscription.mutateAsync,
+      queryClient,
+      linguiCtx.i18n
+    ]
+  );
+}

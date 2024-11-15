@@ -40,6 +40,11 @@
       "item": "Imagen del carrusel de autenticación {número}"
     }
   },
+  "bricked": {
+    "description": "Actualiza a Mastery para continuar.",
+    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!",
+    "upgrade-button-text": "Actualiza a Mastery"
+  },
   "campaign-form": {
     "account-exists": "La cuenta ya existe. Introduce tu contraseña para continuar.",
     "card-label": "Detalles de la tarjeta",
@@ -115,6 +120,7 @@
     },
     "input": {
       "send-a-message-to-all-event-chat-greeting": "Enviar un mensaje a todos",
+      "user-banned-notification": "Se te ha prohibido el chat",
       "user-is-banned": "Se te ha prohibido el chat"
     },
     "menu-labels": {
@@ -1314,6 +1320,30 @@
     "phone-number-placeholder": "Ingresa el número de teléfono",
     "title": "¡Complete su perfil para ingresar a la aplicación y acceder a su membresía y bonificaciones!"
   },
+  "purchase": {
+    "errors": {
+      "api-error": "Estamos teniendo dificultades técnicas. Vuelva a intentarlo más tarde",
+      "authentication-required": "Se requiere una verificación adicional para este pago",
+      "card-declined": "Tu tarjeta ha sido rechazada. Prueba con otra tarjeta",
+      "connection-error": "No se puede conectar al servicio de pago. Comprueba tu conexión a Internet",
+      "expired-card": "Tu tarjeta ha caducado. Utilice una tarjeta diferente",
+      "incorrect-card-number": "El número de tarjeta que has introducido no es válido",
+      "incorrect-cvc": "El código de seguridad que has introducido es incorrecto",
+      "insufficient-funds": "Tu tarjeta no tiene fondos suficientes para esta compra",
+      "no-products": "Selecciona al menos un producto para comprar",
+      "payment-method-invalid": "El método de pago no es válido. Por favor, prueba con otro",
+      "payment-method-missing": "Añade un método de pago para continuar",
+      "payment-method-not-available": "Este método de pago no está disponible. Por favor, prueba con otro",
+      "payment-verification-failed": "No se ha podido verificar el pago. Inténtelo de nuevo",
+      "processing-error": "Se ha producido un error al procesar el pago. Vuelva a intentarlo",
+      "rate-limit": "Demasiados intentos. Espere un momento e inténtelo de nuevo",
+      "requires-action": "Se requieren pasos adicionales para completar el pago",
+      "requires-payment-method": "Selecciona un método de pago para continuar",
+      "sca-authentication-failed": "Fallo en la autenticación del pago. Vuelva a intentarlo",
+      "stripe-not-initialized": "El sistema de pago no está disponible temporalmente. Vuelva a intentarlo más tarde",
+      "unauthorized": "Inicie sesión para realizar una compra"
+    }
+  },
   "referral": {
     "customizeLink": {
       "cancel": "Cancelar",
@@ -1438,7 +1468,6 @@
     "gift-subscripton": {
       "header-alt": "Suscripciones de regalo"
     },
-    "gift-title": "Regala un regalo",
     "membership-and-billing": {
       "cancelMembership": "Cancelar membresía",
       "cardAdd": "Añadir nueva tarjeta",
@@ -1691,10 +1720,5 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "bricked": {
-    "description": "Actualiza a Mastery para continuar.",
-    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!",
-    "upgrade-button-text": "Actualiza a Mastery"
   }
 }

@@ -40,6 +40,11 @@
       "item": "Image du carrousel d'authentification {number}"
     }
   },
+  "bricked": {
+    "description": "Passez à la maîtrise pour continuer.",
+    "title": "Vous vous sentez inspiré? <0/>Profitez pleinement de l'expérience !",
+    "upgrade-button-text": "Passez à la maîtrise"
+  },
   "campaign-form": {
     "account-exists": "Le compte existe déjà. Entrez votre mot de passe pour continuer.",
     "card-label": "Détails de la carte",
@@ -115,6 +120,7 @@
     },
     "input": {
       "send-a-message-to-all-event-chat-greeting": "Envoyer un message à tous",
+      "user-banned-notification": "Vous avez été banni du chat",
       "user-is-banned": "Vous avez été banni du chat"
     },
     "menu-labels": {
@@ -1314,6 +1320,30 @@
     "phone-number-placeholder": "Entrez le numéro de téléphone",
     "title": "Complétez votre profil pour accéder à l'application et accéder à votre adhésion et à vos bonus!"
   },
+  "purchase": {
+    "errors": {
+      "api-error": "Nous rencontrons des difficultés techniques. Veuillez réessayer plus tard",
+      "authentication-required": "Une vérification supplémentaire est requise pour ce paiement",
+      "card-declined": "Votre carte a été refusée. Veuillez essayer une autre carte",
+      "connection-error": "Impossible de se connecter au service de paiement. Vérifiez votre connexion Internet",
+      "expired-card": "Votre carte a expiré. Veuillez utiliser une autre carte",
+      "incorrect-card-number": "Le numéro de carte que vous avez saisi n'est pas valide",
+      "incorrect-cvc": "Le code de sécurité que vous avez saisi est incorrect",
+      "insufficient-funds": "Les fonds de votre carte sont insuffisants pour cet achat",
+      "no-products": "Veuillez sélectionner au moins un produit à acheter",
+      "payment-method-invalid": "Le mode de paiement n'est pas valide. Veuillez en essayer un autre",
+      "payment-method-missing": "Veuillez ajouter un mode de paiement pour continuer",
+      "payment-method-not-available": "Ce mode de paiement n'est pas disponible. Veuillez en essayer un autre",
+      "payment-verification-failed": "Impossible de vérifier votre paiement. Veuillez réessayer",
+      "processing-error": "Une erreur s'est produite lors du traitement de votre paiement. Veuillez réessayer",
+      "rate-limit": "Trop de tentatives. Veuillez patienter un moment et réessayer",
+      "requires-action": "Des étapes supplémentaires sont nécessaires pour finaliser votre paiement",
+      "requires-payment-method": "Veuillez sélectionner un mode de paiement pour continuer",
+      "sca-authentication-failed": "L'authentification du paiement a échoué. Veuillez réessayer",
+      "stripe-not-initialized": "Le système de paiement est temporairement indisponible. Veuillez réessayer plus tard",
+      "unauthorized": "Veuillez vous connecter pour effectuer un achat"
+    }
+  },
   "referral": {
     "customizeLink": {
       "cancel": "Annuler",
@@ -1438,7 +1468,6 @@
     "gift-subscripton": {
       "header-alt": "Abonnements cadeaux"
     },
-    "gift-title": "Offrez un cadeau",
     "membership-and-billing": {
       "cancelMembership": "Annuler l'adhésion",
       "cardAdd": "Ajouter une nouvelle carte",
@@ -1691,10 +1720,5 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "bricked": {
-    "description": "Passez à la maîtrise pour continuer.",
-    "title": "Vous vous sentez inspiré? <0/>Profitez pleinement de l'expérience !",
-    "upgrade-button-text": "Passez à la maîtrise"
   }
 }
