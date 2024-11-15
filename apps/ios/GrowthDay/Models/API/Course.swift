@@ -45,6 +45,18 @@ struct Course: Searchable, Playable {
         self.order = entity.order
     }
     
+    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+        self.visibility = recommendedItem.visibility ?? EntityVisibility.public
+        self.id = recommendedItem.id
+        self.title = recommendedItem.title
+        self.description = recommendedItem.description
+        self.entityType = recommendedItem.entityType
+        self.images = recommendedItem.images
+        self.rootEntityId = recommendedItem.rootEntityId
+        self.playbackPercentage = playbackPercentage
+        self.order = recommendedItem.order ?? 0
+    }
+    
     var lessons: [CourseLesson] {
         guard entityType == .course else { return [] }
         guard let children else { return [] }

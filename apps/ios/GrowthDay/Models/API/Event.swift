@@ -38,6 +38,17 @@ struct EventEntity: Searchable, Playable {
         self.duration = entity.duration
         self.redirectId = entity.redirectId
     }
+    
+    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+        self.visibility = recommendedItem.visibility ?? EntityVisibility.public
+        self.id = recommendedItem.id
+        self.title = recommendedItem.title
+        self.description = recommendedItem.description
+        self.entityType = recommendedItem.entityType
+        self.images = recommendedItem.images
+        self.rootEntityId = recommendedItem.rootEntityId
+        self.playbackPercentage = playbackPercentage
+    }
 
     func externalMetadata() -> [AVMetadataItem] {
         var metadataItems = defaultMetadata()

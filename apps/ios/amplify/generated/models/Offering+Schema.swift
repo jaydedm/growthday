@@ -38,6 +38,7 @@ extension Offering {
     model.syncPluralName = "Offerings"
     
     model.attributes(
+      .index(fields: ["type"], name: "offeringsByType"),
       .primaryKey(fields: [offering.id])
     )
     

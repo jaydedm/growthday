@@ -1,5 +1,6 @@
 import Foundation
 import Amplify
+import AWSPluginsCore
 
 extension GraphQLRequest {
     static func getLearnScreenEntities() -> GraphQLRequest<LearnScreenResponse> {
@@ -34,6 +35,9 @@ extension GraphQLRequest {
               }
             }
           }
+          topPicks: \(getDocument(for: .topPicks))
+          trending: \(getDocument(for: .trendingNow))
+          popular: \(getDocument(for: .mostPopular))
           events: listEntityByEntityTypeAndPublishAt(entityType: EVENT, sortDirection: DESC, limit: 20) {
             items {
               description
@@ -84,14 +88,53 @@ extension GraphQLRequest {
 
         return GraphQLRequest<LearnScreenResponse>(
             document: document,
-            responseType: LearnScreenResponse.self
+            responseType: LearnScreenResponse.self,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
+    }
+    
+    static func getDocument(for recommenderType: GetRecommendationsRecommenderType) -> String {
+        return """
+          getRecommendations(recommenderType: \(recommenderType.rawValue)) {
+            items {
+              visibility
+              validUntil
+              updatedAt
+              title
+              tags
+              startTime
+              rootEntityId
+              requiredEntitlements
+              redirectId
+              publishAt
+              parentId
+              order
+              liveState
+              images {
+                width
+                url
+                imageType
+                height
+              }
+              id
+              entityType
+              enforceEntitlementsAt
+              duration
+              description
+              createdAt
+            }
+            recommendationId
+          }
+        """
     }
 }
 
 struct LearnScreenResponse: Codable {
     var courses: Items<Course>
     var replays: Items<Replay>
+    var topPicks: RecommendedResult
+    var trending: RecommendedResult
+    var popular: RecommendedResult
     var challenges: Items<Challenge>
     var events: Items<EventEntity>
 }

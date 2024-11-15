@@ -5,15 +5,15 @@ import Foundation
 public struct RecommendedItem: Embeddable {
   var createdAt: Temporal.DateTime?
   var images: [EntityImage?]?
-  var id: String?
+  var id: String
   var visibility: EntityVisibility?
-  var entityType: String?
+  var entityType: EntityType
   var rootEntityId: String?
   var description: String?
   var liveState: EntityLiveState?
   var startTime: Temporal.DateTime?
   var duration: Double?
-  var title: String?
+  var title: String
   var parentId: String?
   var order: Int?
   var updatedAt: Temporal.DateTime?

@@ -21,6 +21,9 @@ struct LearnScreen: View {
                     LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
                     LearnShelf(items: learnData.events, title: "Workshops", height: 300)
                     LearnShelf(items: learnData.courses, title: "Courses")
+                    LearnShelf(items: learnData.topPicks, title: "Top Picks For You", showAll: false)
+                    LearnShelf(items: learnData.trending, title: "Trending", showAll: false)
+                    LearnShelf(items: learnData.popular, title: "Popular", showAll: false)
                     LearnShelf(items: learnData.replays, title: "Replays")
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
                 }
