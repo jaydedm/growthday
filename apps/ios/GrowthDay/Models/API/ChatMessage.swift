@@ -18,6 +18,7 @@ public struct ChatMessageUserProfile: Model{
     public var displayName: String?
     public var publicProfileId: String?
     public var profileImage: CdnImage?
+    public var badges: UserProfileBadges?
 }
 
 extension ChatMessage: Equatable {

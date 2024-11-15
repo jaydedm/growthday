@@ -694,6 +694,9 @@
         }
       }
     },
+    "• %@" : {
+
+    },
     "+%@%%" : {
 
     },
@@ -2829,6 +2832,9 @@
           }
         }
       }
+    },
+    "CHPC" : {
+
     },
     "Clear Prompt" : {
       "localizations" : {
@@ -10669,6 +10675,9 @@
         }
       }
     },
+    "Team" : {
+
+    },
     "Test video" : {
 
     },
@@ -10925,6 +10934,9 @@
           }
         }
       }
+    },
+    "ULTRA" : {
+
     },
     "Underline" : {
       "comment" : "Button to toggle underline formatting.",

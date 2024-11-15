@@ -10,6 +10,7 @@ struct CommentItemView: View {
     @State private var displayName: String = "Growthday User"
     @State private var profileImageInput: ImageInput? = nil
     @State private var userId: String? = nil
+    @State private var badges: UserProfileBadges?
     @Environment(CommentListViewModel.self) private var model
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Binding var selectedCommentForReply: CommentItem?
@@ -32,9 +33,15 @@ struct CommentItemView: View {
             size: 36,
             showBorder: false
         )
+        .contentShape(Circle())
         .onTapGesture {
-            if let userId { openUserProfile(userId: userId) }
+            if let userId {
+                openUserProfile(userId: userId)
+            } else {
+                print("User ID is not available.")
         }
+    }
+
     }
 
     @ViewBuilder
@@ -55,9 +62,12 @@ struct CommentItemView: View {
         HStack(alignment: .lastTextBaseline) {
             Text(displayName)
                 .typography(.subHeading1)
-            Text(Formatters.howLongAgo(comment.createdAt))
-                .typography(.caption)
-                .foregroundStyle(.textSecondary)
+            if badges?.ultra == true{
+                UtlraBadgeView()
+            }
+            if badges?.chpc == true{
+                CHPCBadgeView()
+            }
             Spacer()
         }
         .padding(.bottom, 2)
@@ -101,6 +111,10 @@ struct CommentItemView: View {
             if model.parentType != .comment {
                 replyButton
             }
+
+            Text("• \(Formatters.howLongAgo(comment.createdAt))")
+                .typography(.caption)
+                .foregroundStyle(.textSecondary)
         }
     }
 
@@ -169,7 +183,8 @@ struct CommentItemView: View {
             if let author = comment.author, let _displayName = author.displayName {
                 DispatchQueue.main.async {
                     self.displayName = _displayName
-                    self.userId = author.owner
+                    self.userId = author.publicProfileId
+                    self.badges = author.badges
                 }
 
                 if let profileImage = author.profileImage {

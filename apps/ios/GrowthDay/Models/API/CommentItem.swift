@@ -16,13 +16,13 @@ public struct CommentItem: Model {
     public var author: CommentItemUserProfile?
     public var createdAt: Temporal.DateTime
     public var updatedAt: Temporal.DateTime?
-    
-    
+
+
     public var replies: List<CommentItem>?
     public var likesCount: Int?
     public var likes: List<CommentLike>?
     public var commentsCount: Int?
-    
+
 }
 
 public struct CommentItemUserProfile: Model{
@@ -30,6 +30,8 @@ public struct CommentItemUserProfile: Model{
     public var displayName: String?
     public var publicProfileId: String?
     public var profileImage: CdnImage?
+    public var badges: UserProfileBadges?
+
 }
 
 extension CommentItem: Equatable {

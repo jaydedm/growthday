@@ -7,6 +7,7 @@ struct MessageItemView: View {
 
     @State private var displayName: String = "User"
     @State private var profileImageInput: ImageInput? = nil
+    @State private var badges: UserProfileBadges?
 
     var body: some View {
         HStack(alignment: .top) {
@@ -18,11 +19,12 @@ struct MessageItemView: View {
             )
 
             VStack(alignment: .leading) {
-                HStack {
-                    Text(displayName)
-                        .typography(.heading5)
+                HStack(alignment: .center) {
+                  MessageNameAndBadgeView(displayName: displayName, badges: badges)
+
                     Spacer()
-                    VStack (alignment: .trailing){
+
+                    VStack(alignment: .trailing) {
                         if let createdAt = message.createdAt {
                             Text(Formatters.howLongAgo(createdAt))
                                 .typography(.caption)
@@ -33,7 +35,6 @@ struct MessageItemView: View {
                                 .renderingMode(.template)
                                 .resizable()
                                 .frame(width: 16, height: 16)
-
                         }
                     }
                 }
@@ -51,6 +52,8 @@ struct MessageItemView: View {
     private func setProfileInfo() {
         if let author = message.author {
             self.displayName = author.displayName ?? "User"
+            self.badges = author.badges
+
             if let profileImage = author.profileImage {
                 self.profileImageInput = ImageInput(
                     height: profileImage.height ?? 71,
@@ -59,5 +62,54 @@ struct MessageItemView: View {
                 )
             }
         }
+    }
+}
+
+struct MessageNameAndBadgeView: View {
+    let displayName: String
+    let badges: UserProfileBadges?
+
+    var body: some View {
+        let badgeViews = generateBadgeViews()
+        
+        if badgeViews.count == 1 {
+            // Single badge inline with the name
+            HStack {
+                Text(displayName)
+                    .typography(.subHeading1)
+                badgeViews.first!
+            }
+        } else if badgeViews.count > 1 {
+            // Multiple badges below the name
+            VStack(alignment: .leading, spacing: 4) {
+                Text(displayName)
+                    .typography(.subHeading1)
+                HStack(spacing: 8) {
+                    ForEach(0..<badgeViews.count, id: \.self) { index in
+                        badgeViews[index]
+                    }
+                }
+            }
+        } else {
+            // No badges, just the name
+            Text(displayName)
+                .typography(.subHeading1)
+        }
+    }
+
+    private func generateBadgeViews() -> [AnyView] {
+        var badgesArray: [AnyView] = []
+
+        if badges?.ultra == true {
+            badgesArray.append(AnyView(UtlraBadgeView()))
+        }
+        if badges?.chpc == true {
+            badgesArray.append(AnyView(CHPCBadgeView()))
+        }
+        if badges?.growthday == true {
+            badgesArray.append(AnyView(TeamBadgeView()))
+        }
+
+        return badgesArray
     }
 }

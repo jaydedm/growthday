@@ -98,6 +98,11 @@ extension GraphQLRequest {
                             url
                             width
                         }
+                          badges {
+                            chpc
+                            growthday
+                            ultra
+                          }
                     }
                 }
                 nextToken
@@ -156,6 +161,11 @@ extension GraphQLRequest {
                             url
                             width
                         }
+                          badges {
+                            chpc
+                            growthday
+                            ultra
+                          }
                     }
                 }
                 nextToken
@@ -202,6 +212,11 @@ extension GraphQLRequest {
                         url
                         width
                     }
+                      badges {
+                        chpc
+                        growthday
+                        ultra
+                      }
                 }
             }
         }
@@ -240,6 +255,11 @@ extension GraphQLRequest {
                         url
                         width
                     }
+                      badges {
+                        chpc
+                        growthday
+                        ultra
+                      }
                 }
             }
         }
@@ -307,6 +327,11 @@ extension GraphQLRequest {
                         url
                         width
                     }
+                  badges {
+                    chpc
+                    growthday
+                    ultra
+                  }
                 }
             }
         }
@@ -354,6 +379,11 @@ extension GraphQLRequest {
                         url
                         width
                     }
+                      badges {
+                        chpc
+                        growthday
+                        ultra
+                      }
                 }
             }
         }
@@ -425,6 +455,11 @@ extension GraphQLRequest {
                             url
                             width
                         }
+                          badges {
+                            chpc
+                            growthday
+                            ultra
+                          }
                     }
                 }
             }
