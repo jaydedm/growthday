@@ -33,6 +33,30 @@ struct Challenge: Searchable {
         self.entityType = entity.entityType
         self.images = entity.images
     }
+    
+    init(from recommendedItem: RecommendedItem) {
+        self.rootEntityId = recommendedItem.rootEntityId
+        self.title = recommendedItem.title
+        self.description = recommendedItem.description
+        self.id = recommendedItem.id
+        self.startTime = recommendedItem.startTime
+        self.validUntil = recommendedItem.validUntil
+        self.visibility = recommendedItem.visibility ?? EntityVisibility.public
+        self.entityType = recommendedItem.entityType
+        self.images = recommendedItem.images
+    }
+    
+    init(from searchEntity: SearchHitEntity_source) {
+        self.rootEntityId = searchEntity.rootEntityId
+        self.title = searchEntity.title
+        self.description = searchEntity.description
+        self.id = searchEntity.id
+        self.startTime = searchEntity.startTime
+        self.validUntil = searchEntity.validUntil
+        self.visibility = searchEntity.visibility ?? EntityVisibility.public
+        self.entityType = searchEntity.entityType
+        self.images = searchEntity.images
+    }
 
     func action(context: SearchContext) async {
 

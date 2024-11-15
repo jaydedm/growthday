@@ -43,6 +43,18 @@ class CourseLesson: Searchable, Playable {
         self.playbackPercentage = playbackPercentage
         self.order = recommendedItem.order ?? 0
     }
+    
+    init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
+        self.visibility = searchEntity.visibility ?? EntityVisibility.public
+        self.id = searchEntity.id
+        self.title = searchEntity.title
+        self.description = searchEntity.description
+        self.entityType = .courseLesson
+        self.images = searchEntity.images
+        self.rootEntityId = searchEntity.rootEntityId
+        self.playbackPercentage = playbackPercentage
+        self.order = searchEntity.order ?? 0
+    }
 
     init(from entity: CourseEntity, playbackPercentage: Double? = 0) {
         self.id = entity.id

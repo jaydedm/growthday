@@ -4,9 +4,10 @@ import Amplify
 struct ViewAllScreen: View {
     var entityType: EntityType
     @State var feedItems: [any Searchable] = []
-    @State var nextToken: String? = nil
+    @State var pageStart: Int = 0
     @State var allItemsFetched = false
-    var total: Int?
+    @State var total: Int?
+    let pageSize: Int = 20
     var title: String {
         switch entityType {
         case .replay:
@@ -21,22 +22,34 @@ struct ViewAllScreen: View {
     func fetchEntities() async {
         if allItemsFetched { return }
         
-        let response = await GrowthDayAPI.query(request: .listEntitiesByEntityTypeAndPublishAt(entityType: entityType, nextToken: nextToken))
-        response?.items.forEach {item in
-            switch item.entityType {
-            case .course:
-                feedItems.append(Course(from: item))
-            case .replay:
-                feedItems.append(Replay(from: item))
-            default:
-                return
+        if let response = await GrowthDayAPI.query(request: .browseEntity(for: entityType, pageSize: pageSize, pageStart: pageStart)),
+           let hits = response.hits
+        {
+            pageStart += response.hits!.count
+            total = response.total
+            
+            let items: [any Searchable] = hits.compactMap {
+                switch $0?._source?.entityType {
+                case .replay:
+                    Replay(from: ($0?._source)!)
+                case .courseLesson:
+                    CourseLesson(from: ($0?._source)!)
+                case .course:
+                    Course(from: ($0?._source)!)
+                case .event:
+                    EventEntity(from: ($0?._source)!)
+                case .challenge:
+                    Challenge(from: ($0?._source)!)
+                default:
+                    nil
+                }
             }
+        
+            feedItems.append(contentsOf: items)
         }
         
-        if response?.nextToken == nil {
+        if feedItems.count == total {
             allItemsFetched = true
-        } else {
-            nextToken = response?.nextToken
         }
     }
     

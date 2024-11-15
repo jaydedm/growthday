@@ -2,14 +2,15 @@ import Foundation
 import Amplify
 
 @Observable class LearnScreenModel {
-    var courses: [Course] = []
-    var replays: [Replay] = []
+    var courses: [any Searchable] = []
+    var replays: [any Searchable] = []
     var recentlyPlayed: [RecentlyPlayed] = []
     var topPicks: [any Searchable] = []
     var trending: [any Searchable] = []
     var popular: [any Searchable] = []
-    var challenges: [Challenge] = []
-    var events: [EventEntity] = []
+    var masterclass: [any Searchable] = []
+    var challenges: [any Searchable] = []
+    var events: [any Searchable] = []
     
     init() {
         Task {
@@ -26,12 +27,12 @@ import Amplify
     func fetchLearnScreenEntities() async {
         let response = await GrowthDayAPI.query(request: .getLearnScreenEntities())
         
-        if let courseResults = response?.courses.items {
-            courses = courseResults
+        if let courseResults = response?.courses {
+            courses = getConcreteModels(for: courseResults)
         }
         
-        if let replayResults = response?.replays.items {
-            replays = replayResults
+        if let replayResults = response?.replays {
+            replays = getConcreteModels(for: replayResults)
         }
         
         if let topPicksResults = response?.topPicks.items {
@@ -46,12 +47,16 @@ import Amplify
             popular = getConcreteModels(for: popularResults)
         }
         
-        if let challengeResults = response?.challenges.items {
-            challenges = challengeResults
+        if let masterclassResults = response?.masterclass {
+            masterclass = getConcreteModels(for: masterclassResults)
         }
         
-        if let eventResults = response?.events.items {
-            events = eventResults
+        if let challengeResults = response?.challenges {
+            challenges = getConcreteModels(for: challengeResults)
+        }
+        
+        if let eventResults = response?.events {
+            events = getConcreteModels(for: eventResults)
         }
     }
     
@@ -66,6 +71,29 @@ import Amplify
                 Course(from: $0!)
             case .event:
                 EventEntity(from: $0!)
+            case .challenge:
+                Challenge(from: $0!)
+            default:
+                nil
+            }
+        }
+    }
+    
+    private func getConcreteModels(for searchResults: searchResults) -> [any Searchable] {
+        guard let hits = searchResults.hits else { return [] }
+        
+        return hits.compactMap {
+            switch $0?._source?.entityType {
+            case .replay:
+                Replay(from: ($0?._source)!)
+            case .courseLesson:
+                CourseLesson(from: ($0?._source)!)
+            case .course:
+                Course(from: ($0?._source)!)
+            case .event:
+                EventEntity(from: ($0?._source)!)
+            case .challenge:
+                Challenge(from: ($0?._source)!)
             default:
                 nil
             }

@@ -38,6 +38,17 @@ struct Replay: Searchable, Playable {
         self.rootEntityId = recommendedItem.rootEntityId
         self.playbackPercentage = playbackPercentage
     }
+    
+    init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
+        self.visibility = searchEntity.visibility ?? EntityVisibility.public
+        self.id = searchEntity.id
+        self.title = searchEntity.title
+        self.description = searchEntity.description
+        self.entityType = searchEntity.entityType
+        self.images = searchEntity.images
+        self.rootEntityId = searchEntity.rootEntityId
+        self.playbackPercentage = playbackPercentage
+    }
 
     @MainActor
     func action(context: SearchContext) async {

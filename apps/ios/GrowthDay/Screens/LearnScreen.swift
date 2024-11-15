@@ -15,23 +15,24 @@ struct LearnScreen: View {
                     .padding([.leading, .trailing], 16)
                 
                 if isShowingSearch {
-                    SearchResults(formModel: searchModel)
+                    SearchResultsView(formModel: searchModel)
                         .padding([.leading, .trailing], 16)
                 } else {
                     LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
                     LearnShelf(items: learnData.events, title: "Workshops", height: 300)
                     LearnShelf(items: learnData.courses, title: "Courses")
+                    LearnShelf(items: learnData.replays, title: "Latest Classes")
                     LearnShelf(items: learnData.topPicks, title: "Top Picks For You", showAll: false)
                     LearnShelf(items: learnData.trending, title: "Trending", showAll: false)
                     LearnShelf(items: learnData.popular, title: "Popular", showAll: false)
-                    LearnShelf(items: learnData.replays, title: "Replays")
+                    LearnShelf(items: learnData.masterclass, title: "Masterclass Series")
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
                 }
             }
         }
         .contentMargins(.vertical, 16)
         .background(.appBackground)
-        .toolbarBackground(.white)
+        .toolbarBackground(.elevation1)
         .toolbarBackground(.visible, for: .navigationBar)
         .onReceive(searchModel.$query) { query in
             isShowingSearch = !query.isEmpty

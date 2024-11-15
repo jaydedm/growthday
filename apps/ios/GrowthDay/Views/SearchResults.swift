@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct SearchResults: View {
+struct SearchResultsView: View {
     @ObservedObject var formModel: SearchModel
     @State var searchResults: [any Searchable] = []
     @State var searchStatus: SearchStatus = .noQuery
@@ -69,5 +69,5 @@ struct NoResultsView: View {
 }
 
 #Preview {
-    SearchResults(formModel: SearchModel())
+    SearchResultsView(formModel: SearchModel())
 }

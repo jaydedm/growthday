@@ -8,7 +8,7 @@ struct SearchScreen: View {
             SearchForm(formModel: searchModel)
                 .padding([.leading, .trailing], 12)
                 .padding(.bottom, 8)
-            SearchResults(formModel: searchModel)
+            SearchResultsView(formModel: searchModel)
                 .padding([.leading, .trailing], 16)
             Spacer()
         }       
