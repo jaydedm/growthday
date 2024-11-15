@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { EventChatMessage } from '../types';
 import PinnedChatMessageEditMenu from './pinned-chat-message-edit-menu';
 import { isUserAdminOrContentModerator } from '../event-chat-helpers';
+import { RenderHTML } from '@/libs/editor/html';
 
 export function PinnedChatMessage({
   message,
@@ -57,7 +58,7 @@ export function PinnedChatMessage({
                 lineHeight: '20px'
               }}
             >
-              {message.content}
+              <RenderHTML>{message.content}</RenderHTML>
             </Typography>
             {isChatMod && (
               <PinnedChatMessageEditMenu

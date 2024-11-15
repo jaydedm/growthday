@@ -24,6 +24,14 @@ export function calculateEditorHeight(rows?: number, expand?: boolean) {
     : undefined;
 }
 
+/**
+ * Represents the editor instance. Use the following helpers to interact with the editor:
+ * - `setEditorContent(editor, content)`: To set content while preserving state.
+ * - `getEditorContent(editor)`: To get sanitized content.
+ * 
+ * @see setEditorContent
+ * @see getEditorContent
+ */
 export const Editor = forwardRef<
   EditorRef,
   EditorProps & {

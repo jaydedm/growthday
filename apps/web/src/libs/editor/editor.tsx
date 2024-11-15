@@ -1,9 +1,11 @@
 'use client';
 
+import useStableCallback from '@/hooks/use-stable-callback';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { getEditorContent } from '@/libs/editor/utils';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { TitleOutlined } from '@mui/icons-material';
 import { FormHelperText } from '@mui/material';
 import { Editor, EditorEvents } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extension-placeholder';
@@ -22,12 +24,10 @@ import {
   MenuSelectHeading
 } from 'mui-tiptap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { extensions, SubmitShortcut, EscapeShortcut } from './config';
+import { EscapeShortcut, extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
-import { TitleOutlined } from '@mui/icons-material';
-import useStableCallback from '@/hooks/use-stable-callback';
 
 export function InitializeEditor({
   editorRef,

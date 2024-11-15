@@ -1,9 +1,12 @@
 'use client';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { Editor } from '@/libs/editor';
 import { authStore } from '@/stores/auth-store';
 import { chatStore } from '@/stores/chat-store';
 import { playerStore } from '@/stores/player-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
 import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
@@ -22,7 +25,7 @@ import {
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
-import { RefObject, useEffect, useState } from 'react';
+import { RefObject, useEffect, useRef, useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/read/client';
 import {
   isUserAdminOrContentModerator,
@@ -35,8 +38,8 @@ import {
 } from '../event-chat-hooks/event-chat-async-hooks';
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
-import { Trans } from '@lingui/macro';
-import { snackbarStore } from '@/stores/snackbar-store';
+import { RichTextEditorRef } from 'mui-tiptap';
+import { setEditorContent } from '@/libs/editor/utils';
 
 interface ChatInputProps {
   slugId: string;
@@ -51,6 +54,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   const roomId = chatRoomDetails?.[0]?.id ?? '';
   const user = authStore.get.user();
+  const editorRef = useRef<RichTextEditorRef | null>(null);
 
   const isChatMod = isUserAdminOrContentModerator(user);
   const bannedUsers = useGetChatRoomBannedUsers();
@@ -72,30 +76,17 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const { mutate: editMutate } = useEditMessageMutation(messageListRef, roomId);
   const isEditing = chatStore.useTracked.isEditing();
 
+  const clearInput = () => {
+    chatStore.set.chatInput('');
+    setEditorContent(editorRef.current?.editor, textInputValue || '');
+    chatStore.set.pin(false);
+  };
+
   const composeMessage = (id?: string): EventChatMessage => {
-    if (id) {
-      const messageBeingEdited = chatStore.get.messageToEdit();
-      return {
-        roomId,
-        type: 'TEXT',
-        createdAt: new Date().toISOString(),
-        mediaPosition: Math.round(
-          playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
-        ),
-        content: textInputValue,
-        id: isEditing,
-        owner: user?.id,
-        isEdited: true,
-        pinnedState: isBeingPinned ? PinnedState.PINNED : PinnedState.UNPINNED,
-        author: {
-          badges: messageBeingEdited?.author.badges,
-          displayName: messageBeingEdited?.author?.displayName ?? '',
-          profileImage: {
-            url: messageBeingEdited?.author?.profileImage?.url ?? ''
-          }
-        }
-      };
-    }
+    const authorProfile = id
+      ? chatStore.get.messageToEdit()?.author
+      : currentUserProfile;
+
     return {
       roomId,
       type: 'TEXT',
@@ -104,15 +95,18 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
       ),
       content: textInputValue,
-      pinnedState: isBeingPinned ? PinnedState.PINNED : null,
+      id: id || undefined,
       owner: user?.id,
-      isEdited: false,
+      isEdited: Boolean(id),
+      pinnedState: isBeingPinned ? PinnedState.PINNED : PinnedState.UNPINNED,
       author: {
-        badges: currentUserProfile?.badges as {chpc: boolean, ultra: boolean, growthday: boolean},
-        displayName: currentUserProfile?.displayName ?? '',
-        profileImage: {
-          url: currentUserProfile?.profileImage?.url ?? ''
-        }
+        badges: authorProfile?.badges as {
+          chpc: boolean;
+          ultra: boolean;
+          growthday: boolean;
+        },
+        displayName: authorProfile?.displayName || '',
+        profileImage: { url: authorProfile?.profileImage?.url || '' }
       }
     };
   };
@@ -126,8 +120,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     if (isEditing) {
       editMutate({ messageToUpdate: newMessage, isOnlyPinning: false });
       chatStore.set.isEditing('');
-      chatStore.set.chatInput('');
-      chatStore.set.pin(false);
+      clearInput();
       return;
     }
     if (!chatStore.get.chatInput()) {
@@ -144,9 +137,8 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
         }
       }
     );
-    mutate(composeMessage());
-    chatStore.set.chatInput('');
-    chatStore.set.pin(false);
+    mutate(newMessage);
+    clearInput();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -157,8 +149,8 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   };
 
   const handleCancelEdit = () => {
-    chatStore.set.chatInput('');
     chatStore.set.isEditing('');
+    clearInput();
   };
 
   useOnUpdateChatRoomSubscription(roomId);
@@ -174,10 +166,14 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
           message: 'You were banned from chat'
         })
       );
-    } else if (!userIsBanned) {
+    } else {
       chatStore.set.userIsBanned(false);
     }
   }, [i18n, userIsBanned]);
+
+  useEffect(() => {
+    setEditorContent(editorRef.current?.editor, textInputValue || '');
+  }, [textInputValue, isEditing]);
 
   return (
     <>
@@ -198,42 +194,52 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
           </Typography>
         </Box>
       ) : (
-        <>
-          <Box
-            sx={{
-              p: 2,
-              backgroundColor: theme.palette.background.paper,
-              borderTop: '1px solid lightgrey'
-            }}
-          >
-            {isChatMod && (
-              <FormGroup sx={{ pb: 1, pl: 1.5 }}>
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={isBeingPinned}
-                      onChange={handleCheckBoxChange}
-                      inputProps={{ 'aria-label': 'controlled' }}
-                    />
+        <Box
+          sx={{
+            p: 2,
+            backgroundColor: theme.palette.background.paper,
+            borderTop: '1px solid lightgrey'
+          }}
+        >
+          {isChatMod && (
+            <FormGroup sx={{ pb: 1, pl: 0.5 }}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={isBeingPinned}
+                    onChange={handleCheckBoxChange}
+                    inputProps={{ 'aria-label': 'controlled' }}
+                  />
+                }
+                label={'Pin Message'}
+                sx={{
+                  color: theme.palette.primary.main,
+                  '& .MuiFormControlLabel-label': {
+                    fontSize: 14,
+                    fontWeight: 'bold',
+                    marginLeft: '8px',
+                    color: 'black'
                   }
-                  label={'Pin Message'}
-                  sx={{
-                    color: theme.palette.primary.main,
-                    '& .MuiFormControlLabel-label': {
-                      fontSize: 14,
-                      fontWeight: 'bold',
-                      marginLeft: '8px',
-                      color: 'black'
-                    }
-                  }}
-                />
-              </FormGroup>
-            )}
-            <Stack spacing={1}>
-              <Avatar
-                sx={{ width: 28, height: 28, mt: 1 }}
-                src={currentUserProfile?.profileImage?.url ?? ''}
+                }}
               />
+            </FormGroup>
+          )}
+          <Stack spacing={1}>
+            <Avatar
+              sx={{ width: 28, height: 28, mt: 1 }}
+              src={currentUserProfile?.profileImage?.url || ''}
+            />
+            {isChatMod ? (
+              <Editor
+                ref={editorRef}
+                content={textInputValue}
+                onChange={(e) => !isPending && chatStore.set.chatInput(e)}
+                placeholder={i18n.t({
+                  id: 'chat.richTextEditorPlaceholder',
+                  message: 'Send a message to all'
+                })}
+              />
+            ) : (
               <TextField
                 multiline
                 variant="outlined"
@@ -246,11 +252,9 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                   message: 'Send a message to all'
                 })}
                 value={textInputValue}
-                onChange={(e) => {
-                  if (!isPending) {
-                    chatStore.set.chatInput(e.target.value);
-                  }
-                }}
+                onChange={(e) =>
+                  !isPending && chatStore.set.chatInput(e.target.value)
+                }
                 onKeyDown={handleKeyDown}
                 sx={{
                   [`.${outlinedInputClasses.root}`]: {
@@ -260,27 +264,8 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                   }
                 }}
               />
-              {isEditing && (
-                <Button
-                  variant="contained"
-                  size="small"
-                  sx={{
-                    borderRadius: '4px',
-                    padding: '4px 6px 6px 10px',
-                    minWidth: 'auto',
-                    alignSelf: 'flex-end',
-                    height: 40,
-                    width: 40,
-                    backgroundColor: theme.palette.error.main
-                  }}
-                  disabled={
-                    !chatRoomDetails || !chatRoomDetails[0] || isPending
-                  }
-                  onClick={handleCancelEdit}
-                >
-                  <CloseOutlinedIcon sx={{ pr: '5px' }} />
-                </Button>
-              )}
+            )}
+            {isEditing && (
               <Button
                 variant="contained"
                 size="small"
@@ -290,24 +275,37 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                   minWidth: 'auto',
                   alignSelf: 'flex-end',
                   height: 40,
-                  width: 40
+                  width: 40,
+                  backgroundColor: theme.palette.error.main
                 }}
-                disabled={!chatRoomDetails || !chatRoomDetails[0] || isPending}
-                onClick={handleMutate}
+                disabled={!chatRoomDetails || isPending}
+                onClick={handleCancelEdit}
               >
-                {isEditing ? (
-                  <CheckOutlinedIcon />
-                ) : (
-                  <SendIcon
-                    sx={{
-                      transform: 'rotate(-45deg)'
-                    }}
-                  />
-                )}
+                <CloseOutlinedIcon sx={{ pr: '5px' }} />
               </Button>
-            </Stack>
-          </Box>
-        </>
+            )}
+            <Button
+              variant="contained"
+              size="small"
+              sx={{
+                borderRadius: '4px',
+                padding: '4px 6px 6px 10px',
+                minWidth: 'auto',
+                alignSelf: 'flex-end',
+                height: 40,
+                width: 40
+              }}
+              disabled={!chatRoomDetails || isPending}
+              onClick={handleMutate}
+            >
+              {isEditing ? (
+                <CheckOutlinedIcon />
+              ) : (
+                <SendIcon sx={{ transform: 'rotate(-45deg)' }} />
+              )}
+            </Button>
+          </Stack>
+        </Box>
       )}
     </>
   );

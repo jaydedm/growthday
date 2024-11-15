@@ -17,6 +17,7 @@ import {
   GrowthDayBadge,
   UltraBadge
 } from './virtuoso-message-list-components';
+import { RenderHTML } from '@/libs/editor/html';
 
 export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   data: message,
@@ -48,6 +49,26 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   const messageDisplayName = formatLongDisplayName(message?.author);
 
   const [hover, setHover] = useState(false);
+
+  const isSimpleParagraph = (content: string) =>
+    /^<p[^>]*>.*<\/p>$/i.test(content.trim());
+  const isPlainText = (content: string) => !/<[^>]+>/.test(content.trim());
+
+  let formattedContent;
+  if (message.isEdited) {
+    if (isPlainText(message.content)) {
+      formattedContent = `${message.content} <span>(Edited)</span>`;
+    } else if (isSimpleParagraph(message.content)) {
+      formattedContent = message.content.replace(
+        /<\/p>$/i,
+        ' <span>(Edited)</span></p>'
+      );
+    } else {
+      formattedContent = message.content;
+    }
+  } else {
+    formattedContent = message.content;
+  }
 
   return (
     <Box
@@ -99,9 +120,14 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                 fontWeight: '600'
               }}
             >
-              {message?.author?.displayName
-                ? messageDisplayName
-                : <Trans id='chat.message.unknown-user-display-name' message='Unknown User'></Trans>}{' '}
+              {message?.author?.displayName ? (
+                messageDisplayName
+              ) : (
+                <Trans
+                  id="chat.message.unknown-user-display-name"
+                  message="Unknown User"
+                ></Trans>
+              )}{' '}
               {[
                 message?.author?.badges?.growthday && (
                   <GrowthDayBadge key="growthday" />
@@ -136,27 +162,25 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
               </Typography>
             </Box>
           </Box>
-          <Box sx={{ pt: 0.5, position: 'relative' }}>
+          <Box sx={{ position: 'relative' }}>
             <Typography
               sx={{
                 fontSize: '14px',
-                lineHeight: '20px'
+                lineHeight: '20px',
+                '& p': { margin: 0 }
               }}
-            >
-              {message?.content}{' '}
-              {message.isEdited && (
-                <>
-                  <span style={{ opacity: '.5' }}>
-                    {
-                      <Trans
-                        id="chat.message.edited-label"
-                        message="(Edited)"
-                      ></Trans>
-                    }
-                  </span>
-                </>
+            />
+            <RenderHTML sx={{
+              fontSize: '14px',
+              '& span': { fontSize: '12px', opacity: '.5' }
+            }}>{formattedContent}</RenderHTML>
+            {message.isEdited &&
+              !isPlainText(message.content) &&
+              !isSimpleParagraph(message.content) && (
+                <span style={{ opacity: '.5', fontSize: '12px' }}>
+                  <Trans id="chat.message.edited-label" message="(Edited)" />
+                </span>
               )}
-            </Typography>
           </Box>
         </Box>
       </Stack>
