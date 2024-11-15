@@ -141,7 +141,7 @@ export const CommunityFeedCardFooter: React.FC<
 
         {mode === 'edit' ? <>
           <EntityCommentUpdate
-            comment={item}
+            comment={item as any} // TODO: Apply fix here
             onCancel={() => setMode('')}
             enableImageUpload={false}
           />
