@@ -158,9 +158,6 @@ export function CampaignForm({
 
     // Step 6: Proceed with campaign purchase flow
     await afterSubmit?.();
-
-    // Step 7: Set campaign loading to false
-    campaignStore.set.loading(false);
   };
 
   const handleAfterSignIn = async () => {

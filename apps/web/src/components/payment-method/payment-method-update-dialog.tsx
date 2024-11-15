@@ -78,7 +78,12 @@ export function PaymentMethodUpdateDialog({
         <FormContainer
           FormProps={{ id: formId }}
           formContext={formContext}
-          onSuccess={handleSuccess}
+          handleSubmit={(event) => {
+            // This prevents the event from bubbling up
+            event.stopPropagation();
+            event.preventDefault();
+            formContext.handleSubmit(handleSuccess)(event);
+          }}
         >
           <PaymentMethodUpdate
             paymentMethodRef={paymentMethodRef}

@@ -119,10 +119,10 @@ export function usePurchaseProducts() {
         }
 
         // Prepare subscription state if membership exists
-        const membershipProduct = maxBy(
-          membershipProducts,
-          'subscriptionGroupOrder'
-        );
+        const membershipProduct =
+          maxBy(membershipProducts, 'product.subscriptionGroupOrder') ||
+          membershipProducts[0];
+
         if (membershipProduct) {
           state.subscription = {
             offeringId: membershipProduct.offeringId,
