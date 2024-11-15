@@ -50,7 +50,7 @@
   <string name="confirm_password">Confirm Password</string>
   <string name="confirmation_code_label">6-digit code</string>
   <string name="continue_to_app">Continue to App</string>
-  <string name="continue_learning">Continue Learning</string>
+  <string name="continue_watching">Continue Watching</string>
   <string name="continue_with_facebook">Continue with Facebook</string>
   <string name="continue_with_google">Continue with Google</string>
   <string name="copied_message">Referral link copied to clipboard</string>
@@ -293,7 +293,7 @@
   <string name="public_profile_label">Public Profile</string>
   <string name="recommended_for_you">Recommended for You</string>
   <string name="referral_code_label">Referral Code</string>
-  <string name="referral_program">Referral Program</string>
+  <string name="referral_program">Ambassador Program</string>
   <string name="referral_program_title">REFERRAL PROGRAM</string>
   <string name="referral_rewards">Referral Rewards</string>
   <string name="referral_rewards_description">Track the number of people who signed up for GrowthDay with your link and get paid!</string>

@@ -33,7 +33,7 @@
   <string name="continue_to_app">Continue to App</string>
   <string name="continue_with_facebook">Continue with Facebook</string>
   <string name="continue_with_google">Continue with Google</string>
-  <string name="continue_learning">Continue Learning</string>
+  <string name="continue_watching">Continue Watching</string>
   <string name="courses">Courses</string>
   <string name="daily_fire">Daily Fire</string>
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
@@ -216,7 +216,7 @@
   <string name="privacy_title">How we protect your information?</string>
   <string name="profile_label">Profile</string>
   <string name="proceed">Proceed</string>
-  <string name="referral_program">Referral Program</string>
+  <string name="referral_program">Ambassador Program</string>
   <string name="remove_daily">Remove Daily</string>
   <string name="remove_recurrence">Remove recurrence</string>
   <string name="remove_weekly">Remove Weekly</string>
@@ -465,5 +465,11 @@
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
   <string name="community_chpc_locked_message">This is a private space for CHPC members only</string>
   <string name="learn_more">Learn more</string>
-  <string name="todays_checklist">Today\'s Checklist</string>
+  <string name="get_paid_promoting_growthday">Get paid for promoting GrowthDay!</string>
+  <string name="send_people_affiliate_link">Send people your affiliate link on this page to people. When they buy via your link you get paid.</string>
+  <string name="enter_paypal_address">Just enter your PayPal address below (required for us to pay you), and our system will generate your referral link below!</string>
+  <string name="promote_50_percent_commission">Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr).</string>
+  <string name="results_details">You can see all your results below! You can see how many clicks you sent to your link, how many leads you\'ve got, and then Paid Subscribers who purchased and whom you get commissions on.</string>
+  <string name="visit_leaderboard">Visit the Leaderboard</string>
+
 </resources>
