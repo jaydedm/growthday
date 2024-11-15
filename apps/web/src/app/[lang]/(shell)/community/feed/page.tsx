@@ -9,8 +9,8 @@ import {
   getCommunityFeedInfiniteQueryFn,
   getCommunityFeedInfiniteQueryKey
 } from '../api/community-feed';
-import { CommunitySkeletonFeedList } from '../components/community-skeleton-feed-list';
-import { CommunityFeedList } from '../components/feed-list';
+import { CommunitySkeletonFeedList } from './components/community-skeleton-feed-list';
+import { CommunityFeedList } from './components/feed-list';
 
 export default async function FeedPage(
   props: PageProps & {

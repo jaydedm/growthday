@@ -240,7 +240,9 @@
     "feed": {
       "error": "Error loading Community feed",
       "title": "Feed",
-      "watch-video": "Watch video"
+      "watch-video": "Watch video",
+      "join-challenge": "Join Challenge",
+      "open-daily-fire": "Open Daily Fire"
     },
     "meetups": {
       "card": {

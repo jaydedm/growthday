@@ -11,9 +11,8 @@ import {
   getCommunityFeedInfiniteQueryFn,
   getCommunityFeedInfiniteQueryKey,
   selectCommunityFeedInfiniteQueryData
-} from '../api/community-feed';
+} from '../../api/community-feed';
 import { CommunityFeedCard } from './feed-card';
-import { compact } from 'lodash-es';
 
 interface CommunityFeedListProps {
   queryOptions: GetCommunityFeedArgs;
@@ -63,7 +62,7 @@ export const CommunityFeedList: React.FC<CommunityFeedListProps> = ({
             <CommunityFeedCard
               key={index}
               item={item}
-              priority={index === 0 ? true : false}
+              imagePriority={index <= 2 ? true : false}
             />
           ) : (
             // Cannot have zero sized items

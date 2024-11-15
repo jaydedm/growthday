@@ -240,7 +240,9 @@
     "feed": {
       "error": "Erreur lors du chargement du fil communautaire",
       "title": "Nourrir",
-      "watch-video": "Regardez la vidéo"
+      "watch-video": "Regardez la vidéo",
+      "join-challenge": "Rejoignez le défi",
+      "open-daily-fire": "Ouvrir le feu quotidien"
     },
     "meetups": {
       "card": {

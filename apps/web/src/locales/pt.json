@@ -240,7 +240,9 @@
     "feed": {
       "error": "Erro ao carregar o feed da comunidade",
       "title": "Alimentação",
-      "watch-video": "Assista ao vídeo"
+      "watch-video": "Assista ao vídeo",
+      "join-challenge": "Unte-se ao Desafio",
+      "open-daily-fire": "Abra fogo diariamente"
     },
     "meetups": {
       "card": {

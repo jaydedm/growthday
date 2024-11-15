@@ -3,6 +3,7 @@ import { TimeAgo } from '@/components/time-ago';
 import { Nullable } from '@/types';
 import { Stack, Typography } from '@mui/material';
 import React from 'react';
+import { FeedPostMenu } from './feed-post-menu';
 
 interface CommunityFeedCardHeaderProps {
   profileImage?: {
@@ -12,18 +13,20 @@ interface CommunityFeedCardHeaderProps {
   } | null;
   displayName?: Nullable<string>;
   createdAt: string;
+  setMode: (value: string) => void;
+  isOwner: boolean;
 }
 
 export const CommunityFeedCardHeader: React.FC<
   CommunityFeedCardHeaderProps
-> = ({ profileImage, displayName, createdAt }) => {
+> = ({ profileImage, displayName, createdAt, setMode, isOwner = false }) => {
   return (
     <Stack
       spacing={2}
       direction="row"
       alignItems="center"
       justifyContent="space-between"
-      sx={{ padding: 2 }}
+      sx={{ padding: 1 }}
     >
       <Stack direction="row" alignItems="center" spacing={1}>
         <ProfileAvatar
@@ -49,17 +52,22 @@ export const CommunityFeedCardHeader: React.FC<
           <TimeAgo time={createdAt} />
         </Typography>
       </Stack>
-      <Typography
-        variant="body1"
-        sx={{
-          display: {
-            xs: 'none',
-            md: 'inline-block'
-          }
-        }}
-      >
-        <TimeAgo time={createdAt} />
-      </Typography>
+      <Stack>
+        <Typography
+          variant="body1"
+          sx={{
+            display: {
+              xs: 'none',
+              md: 'inline-block'
+            }
+          }}
+        >
+          <TimeAgo time={createdAt} />
+        </Typography>
+        {isOwner && (
+          <FeedPostMenu setMode={setMode} />
+        )}
+      </Stack>
     </Stack>
   );
 };
