@@ -18,3 +18,14 @@ jobs:
       project-path: apps/stratus
       environment: dev
       amplify-app-id: ${{vars.DEV_STRATUS_APP_ID}}
+
+  stratus-deploy-prod:
+    name: Prod Stratus Deploy
+    concurrency:
+      group: prod-stratus-deploy
+      cancel-in-progress: false
+    uses: ./.github/workflows/amplify-gen2-deploy.yaml
+    with:
+      project-path: apps/stratus
+      environment: prod
+      amplify-app-id: ${{vars.PROD_STRATUS_APP_ID}}
