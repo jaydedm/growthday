@@ -25,7 +25,7 @@ export class OfferingProductHandler extends SyncHandler {
       this.logger.error('Invalid entry: offering id required', { entry });
       throw new Error('Invalid entry: offering id required');
     }
-    return uuidV5(entry.productId + entry.productId, UUID_NAMESPACE);
+    return uuidV5(entry.offeringId + entry.productId, UUID_NAMESPACE);
   }
 
   transform(entry: CreateOfferingProductInput): CreateOfferingProductInput {
