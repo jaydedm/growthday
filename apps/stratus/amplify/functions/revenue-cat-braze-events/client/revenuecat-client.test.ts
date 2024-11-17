@@ -27,8 +27,8 @@ describe('getRcCustomer', () => {
   it('calls customers/active_entitlements', async () => {
     const url = `https://api.revenuecat.com/v2/projects/project-id/customers/${USER_ID}/active_entitlements`;
 
-    mockActiveEntitlements(['ent-id-01', 'ent-id-02'], `${url}?page=2`);
-    mockActiveEntitlements(['ent-id-03'], null);
+    mockActiveEntitlements(['ent-id-01', 'ent-id-02'], null);
+    mockSubscriptions();
     mockEntitlements();
 
     const rcCustomer = await getRcCustomer(USER_ID);
@@ -41,8 +41,7 @@ describe('getRcCustomer', () => {
 
     expect(rcCustomer.activeEntitlementIds).toEqual([
       'entitlement-01',
-      'entitlement-02',
-      'entitlement-03'
+      'entitlement-02'
     ]);
   });
 
@@ -94,6 +93,27 @@ function mockEntitlements() {
           lookup_key: `entitlement-${it}`
         };
       }),
+      next_page: null
+    }
+  });
+}
+
+function mockSubscriptions() {
+  const now = new Date();
+  mockedAxios.get.mockResolvedValueOnce({
+    data: {
+      items: [
+        {
+          auto_renewal_status: 'will_renew',
+          current_period_ends_at: now.getTime(),
+          current_period_starts_at: now.getTime() - 1000 * 60 * 60 * 24,
+          customer_id: 'customer-id',
+          entitlements: [],
+          product_id: 'product-id',
+          status: 'active',
+          store: 'APP_STORE'
+        }
+      ],
       next_page: null
     }
   });

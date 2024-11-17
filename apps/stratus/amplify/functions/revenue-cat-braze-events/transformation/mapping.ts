@@ -8,7 +8,7 @@ import {
 } from '../types-braze';
 import { convertToSnakeCaseKey, formatGender, splitName } from '../utils';
 import { getRcCustomer } from '../client/revenuecat-client';
-import { getMembershipStatus } from './membership-status';
+import { getMembershipStatusV2 } from './membership-status-v2';
 
 /**
  * A set of event types that represent a purchase in Braze.
@@ -132,7 +132,7 @@ export async function mapToBrazeAttribute(
 
   // If `gd_membership_status` is not set explicitly in input event
   if (!attributes['gd_membership_status']) {
-    const membershipStatus = getMembershipStatus(event, eventName);
+    const membershipStatus = getMembershipStatusV2(customer.subscriptions);
     if (membershipStatus) {
       attributes['gd_membership_status'] = membershipStatus;
     }

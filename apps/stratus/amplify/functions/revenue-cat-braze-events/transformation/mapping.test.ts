@@ -10,6 +10,7 @@ import { deepCopy, RC_EVENT } from '../../test/test-utils';
 
 jest.mock('../client/revenuecat-client', () => {
   return {
+    ...jest.requireActual('../client/revenuecat-client'),
     getRcCustomer: jest.fn(() => {
       return {
         activeEntitlementIds: ['entitlement-01', 'entitlement-02']
@@ -42,6 +43,9 @@ const subscriberAttributes = {
   $attribute_mixedCasing: {
     updated_at_ms: 1729600265663,
     value: 'value'
+  },
+  gd_membership_status: {
+    value: 'expired'
   }
 };
 
@@ -76,7 +80,7 @@ describe('toBrazeEventName', () => {
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
       periodType: 'PROMOTIONAL',
-      store: 'APPLE',
+      store: 'APP_STORE',
       expectedType: 'non_subscription_purchase'
     },
     {
@@ -150,7 +154,7 @@ describe('toBrazeEventName', () => {
     ({
       rcEventType,
       periodType,
-      store = 'APPLE',
+      store = 'APP_STORE',
       isTrialConversion = false,
       expectedType
     }) => {
@@ -184,7 +188,7 @@ describe('mapToBrazeAttribute', () => {
       gender: 'M',
       phone: '+12345678900',
       active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
-      gd_membership_status: 'active',
+      gd_membership_status: 'expired',
       attribute_without_dollar: 'value',
       attribute_mixed_casing: 'value'
     });
@@ -215,7 +219,7 @@ describe('mapToBrazePurchase', () => {
         presented_offering_id: null,
         price_in_purchased_currency: 29,
         renewal_number: 1,
-        store: 'APPLE',
+        store: 'APP_STORE',
         tax_percentage: null,
         transaction_id: 'si_QrQHd7k9ngCeRl',
         type: 'initial_purchase'
@@ -259,7 +263,7 @@ describe('mapToBrazeCustomEvent', () => {
         product_id: 'com.growthday.app.mastery.monthly',
         purchased_at_ms: 1726502760000,
         renewal_number: 1,
-        store: 'APPLE',
+        store: 'APP_STORE',
         takehome_percentage: 0.9607,
         tax_percentage: null,
         transaction_id: 'si_QrQHd7k9ngCeRl',

@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "auto_renewal_status": "will_not_renew",
+      "country": "US",
+      "current_period_ends_at": 1737018707000,
+      "current_period_starts_at": 1705396307000,
+      "customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "entitlements": {
+        "items": [
+          {
+            "created_at": 1727989734239,
+            "display_name": "Video Course Library",
+            "id": "entlf8f52a393a",
+            "lookup_key": "01_VIDEO_COURSES",
+            "object": "entitlement",
+            "project_id": "proj625793d6"
+          }
+        ],
+        "next_page": null,
+        "object": "list",
+        "url": "https://api.revenuecat.com/v2/projects/625793d6/subscriptions/subAap05d18d5245540eae9fcb3484552bf4a4/entitlements"
+      },
+      "environment": "production",
+      "gives_access": true,
+      "id": "subAap05d18d5245540eae9fcb3484552bf4a4",
+      "management_url": "https://apps.apple.com/account/subscriptions",
+      "object": "subscription",
+      "original_customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "ownership": "purchased",
+      "pending_changes": null,
+      "pending_payment": false,
+      "presented_offering_id": null,
+      "product_id": "prod5d6bfe525d",
+      "starts_at": 1673860307000,
+      "status": "active",
+      "store": "app_store",
+      "store_subscription_identifier": "150001652334476",
+      "total_revenue_in_usd": {
+        "commission": 112.49549999999999,
+        "currency": "USD",
+        "gross": 499.98,
+        "proceeds": 387.48,
+        "tax": 0.0
+      }
+    },
+    {
+      "auto_renewal_status": "will_not_renew",
+      "country": "US",
+      "current_period_ends_at": 1743591502000,
+      "current_period_starts_at": 1712055502000,
+      "customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "entitlements": {
+        "items": [
+          {
+            "created_at": 1727989714449,
+            "display_name": "Audiobooks",
+            "id": "entl9df49d5481",
+            "lookup_key": "01_AUDIO_COURSES",
+            "object": "entitlement",
+            "project_id": "proj625793d6"
+          }
+        ],
+        "next_page": null,
+        "object": "list",
+        "url": "https://api.revenuecat.com/v2/projects/625793d6/subscriptions/subAap16e0e9748d54a03e9839bdac629851f1/entitlements"
+      },
+      "environment": "production",
+      "gives_access": true,
+      "id": "subAap16e0e9748d54a03e9839bdac629851f1",
+      "management_url": "https://apps.apple.com/account/subscriptions",
+      "object": "subscription",
+      "original_customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "ownership": "purchased",
+      "pending_changes": null,
+      "pending_payment": false,
+      "presented_offering_id": null,
+      "product_id": "prodfe405b5b9f",
+      "starts_at": 1648897102000,
+      "status": "active",
+      "store": "app_store",
+      "store_subscription_identifier": "1150000007755069",
+      "total_revenue_in_usd": {
+        "commission": 17.994,
+        "currency": "USD",
+        "gross": 89.97,
+        "proceeds": 71.98,
+        "tax": 0.0
+      }
+    },
+    {
+      "auto_renewal_status": "will_not_renew",
+      "country": "US",
+      "current_period_ends_at": 1650106654000,
+      "current_period_starts_at": 1648897054000,
+      "customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "entitlements": {
+        "items": [],
+        "next_page": null,
+        "object": "list",
+        "url": "https://api.revenuecat.com/v2/projects/625793d6/subscriptions/subAapc3655304eacfceac09f20aa8e9c230c5/entitlements"
+      },
+      "environment": "production",
+      "gives_access": false,
+      "id": "subAapc3655304eacfceac09f20aa8e9c230c5",
+      "management_url": "https://apps.apple.com/account/subscriptions",
+      "object": "subscription",
+      "original_customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "ownership": "purchased",
+      "pending_changes": null,
+      "pending_payment": false,
+      "presented_offering_id": null,
+      "product_id": "prod11000559eb",
+      "starts_at": 1648897054000,
+      "status": "expired",
+      "store": "app_store",
+      "store_subscription_identifier": "150001065115718",
+      "total_revenue_in_usd": {
+        "commission": 0.0,
+        "currency": "USD",
+        "gross": 0.0,
+        "proceeds": 0.0,
+        "tax": 0.0
+      }
+    },
+    {
+      "auto_renewal_status": "will_renew",
+      "country": "US",
+      "current_period_ends_at": 1745252336000,
+      "current_period_starts_at": 1713716336000,
+      "customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "entitlements": {
+        "items": [
+          {
+            "created_at": 1727986503754,
+            "display_name": "Pro",
+            "id": "entl4decbc2157",
+            "lookup_key": "01_PRO",
+            "object": "entitlement",
+            "project_id": "proj625793d6"
+          }
+        ],
+        "next_page": null,
+        "object": "list",
+        "url": "https://api.revenuecat.com/v2/projects/625793d6/subscriptions/subAape4b4210192b5c85d1475e25a6a4439c6/entitlements"
+      },
+      "environment": "production",
+      "gives_access": true,
+      "id": "subAape4b4210192b5c85d1475e25a6a4439c6",
+      "management_url": "https://apps.apple.com/account/subscriptions",
+      "object": "subscription",
+      "original_customer_id": "54385907-b382-4b6a-a5de-764fd850477e",
+      "ownership": "purchased",
+      "pending_changes": null,
+      "pending_payment": false,
+      "presented_offering_id": null,
+      "product_id": "prod11000559eb",
+      "starts_at": 1650557936000,
+      "status": "active",
+      "store": "app_store",
+      "store_subscription_identifier": "150001754171923",
+      "total_revenue_in_usd": {
+        "commission": 179.994,
+        "currency": "USD",
+        "gross": 899.97,
+        "proceeds": 719.98,
+        "tax": 0.0
+      }
+    }
+  ],
+  "next_page": null,
+  "object": "list",
+  "url": "https://api.revenuecat.com/v2/projects/625793d6/customers/54385907-b382-4b6a-a5de-764fd850477e/subscriptions"
+}

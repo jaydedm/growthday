@@ -4,20 +4,90 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import Keyv from 'keyv';
 
-interface Paginated<T> {
+export interface RcPaginated<T> {
   items: T[];
   next_page: string | null;
 }
 
-interface Entitlement {
+interface RcEntitlement {
   id: string;
   lookup_key: string;
   display_name: string;
 }
 
-interface ActiveEntitlement {
+interface RcActiveEntitlement {
   entitlement_id: string;
   expires_at: string;
+}
+
+/**
+ * Enum representing subscription `auto-renewal-status` on RevenueCat v2 API.
+ *
+ * Note: All possible values are listed here, however only `WILL_RENEW` and
+ * WILL_NOT_RENEW are used.
+ */
+// noinspection JSUnusedGlobalSymbols
+export enum RcAutoRenewalStatus {
+  // active, set to automatically renew
+  WILL_RENEW = 'will_renew',
+  // active, set to expire at the end of period
+  WILL_NOT_RENEW = 'will_not_renew',
+  // active, set to change product at the end of period
+  WILL_CHANGE_PRODUCT = 'will_change_product',
+  // active, set to pause at the end of period
+  WILL_PAUSE = 'will_pause',
+  // active, set to expire unless the customer consents to the price increase
+  REQUIRES_PRICE_INCREASE_CONSENT = 'requires_price_increase_consent',
+  // active, user has been charged for the upcoming renewal
+  HAS_ALREADY_RENEWED = 'has_already_renewed'
+}
+
+/**
+ * Enum representing subscription `status` on RevenueCat v2 API.
+ */
+export enum RcSubscriptionStatus {
+  // active, free trial period
+  TRIALING = 'trialing',
+  // active, in a paid period
+  ACTIVE = 'active',
+  // expired, no longer active
+  EXPIRED = 'expired',
+  // active, past its regular expiry date
+  IN_GRACE_PERIOD = 'in_grace_period',
+  // paused, billing issues
+  IN_BILLING_RETRY = 'in_billing_retry',
+  // unknown state
+  UNKNOWN = 'unknown',
+  // incomplete state
+  INCOMPLETE = 'incomplete'
+}
+
+/**
+ * Enum representing subscription `store` on RevenueCat v2 API.
+ */
+// noinspection JSUnusedGlobalSymbols
+export enum RcStore {
+  AMAZON = 'amazon',
+  APP_STORE = 'app_store',
+  MAC_APP_STORE = 'mac_app_store',
+  PLAY_STORE = 'play_store',
+  PROMOTIONAL = 'promotional',
+  STRIPE = 'stripe',
+  RC_BILLING = 'rc_billing'
+}
+
+export interface RcSubscription {
+  auto_renewal_status?: RcAutoRenewalStatus;
+  current_period_ends_at: number;
+  current_period_starts_at: number;
+  customer_id: string;
+  entitlements: RcPaginated<RcEntitlement>;
+  ownership?: string;
+  product_id: string;
+  pending_changes?: string;
+  pending_payment?: string;
+  status: RcSubscriptionStatus;
+  store: RcStore;
 }
 
 interface RcParams {
@@ -28,6 +98,7 @@ interface RcParams {
 
 interface RcCustomer {
   activeEntitlementIds: string[];
+  subscriptions: RcSubscription[];
 }
 
 const logger = new Logger({
@@ -51,18 +122,21 @@ const cache = new Keyv<Record<string, string>>({ ttl: THIRTY_SECONDS });
 export async function getRcCustomer(userId: string): Promise<RcCustomer> {
   const rcParams = await getRcParams();
 
-  const activeEntitlements: ActiveEntitlement[] = await fetchAll(
-    `customers/${userId}/active_entitlements`,
-    rcParams
-  );
+  const [activeEntitlements, subscriptions, allEntitlements] =
+    await Promise.all([
+      fetchAll<RcActiveEntitlement>(
+        `customers/${userId}/active_entitlements`,
+        rcParams
+      ),
+      fetchAll<RcSubscription>(`customers/${userId}/subscriptions`, rcParams),
+      getAllEntitlements()
+    ]);
 
-  const allEntitlements = await getAllEntitlements();
-
-  //If needed we might add additional call to retrieve subscriptions
   return {
     activeEntitlementIds: activeEntitlements
       .map((it) => allEntitlements[it.entitlement_id])
-      .filter((it) => it)
+      .filter((it) => it),
+    subscriptions
   };
 }
 
@@ -79,7 +153,7 @@ export async function getAllEntitlements(): Promise<Record<string, string>> {
   }
 
   const rcParams = await getRcParams();
-  const response: Entitlement[] = await fetchAll(`entitlements`, rcParams);
+  const response: RcEntitlement[] = await fetchAll(`entitlements`, rcParams);
 
   const newEntitlements = response.reduce(
     (acc, item) => {
@@ -102,7 +176,7 @@ async function fetchAll<T>(url: string, rcParams: RcParams): Promise<T[]> {
     while (nextPageUrl) {
       logger.info(`GET ${nextPageUrl}`);
 
-      const response = await axios.get<Paginated<T>>(nextPageUrl, {
+      const response = await axios.get<RcPaginated<T>>(nextPageUrl, {
         headers: {
           Authorization: `Bearer ${rcParams.apiKey}`
         }

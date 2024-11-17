@@ -23,8 +23,6 @@ export enum MembershipStatus {
   ACTIVE = 'active',
   // active, paid subscription through introductory offer
   INTRO = 'intro',
-  // Stripe free sharing (7-d trial) or 6 month free access period
-  PROMO = 'promo',
   // paid subscription which is set to expire
   CANCELLED = 'cancelled',
   // paid subscription in grace period
@@ -38,11 +36,17 @@ export enum MembershipStatus {
   // subscription expired
   EXPIRED = 'expired',
   // granted entitlement
+  // - Stripe free sharing (7-d trial) or 6 month free access period
+  // - evergreen users, etc.
   PROMOTIONAL = 'promotional',
   // expired granted entitlement
   EXPIRED_PROMOTIONAL = 'expired_promotional',
   // paid subscription which has been paused
-  PAUSED = 'paused'
+  PAUSED = 'paused',
+  // customer never had a subscription
+  NO_SUBSCRIPTION = 'no-subscription',
+  // fallback value
+  UNKNOWN = 'unknown'
 }
 
 /**

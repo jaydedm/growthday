@@ -49,7 +49,7 @@
     "productId": "com.growthday.app.mastery.monthly",
     "purchasedAtMs": 1726502760000,
     "renewalNumber": 1,
-    "store": "APPLE",
+    "store": "APP_STORE",
     "subscriberAttributes": {
       "$displayName": {
         "updated_at_ms": 1729600265663,
