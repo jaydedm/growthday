@@ -44,7 +44,7 @@ export enum MembershipStatus {
   // paid subscription which has been paused
   PAUSED = 'paused',
   // customer never had a subscription
-  NO_SUBSCRIPTION = 'no-subscription',
+  NONE = 'none',
   // fallback value
   UNKNOWN = 'unknown'
 }

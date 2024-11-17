@@ -43,7 +43,7 @@ export function getMembershipStatusV2(subscriptions: RcSubscription[]): string {
     .sort((a, b) => b.current_period_ends_at - a.current_period_ends_at);
 
   if (subscriptions.length === 0) {
-    return MembershipStatus.NO_SUBSCRIPTION;
+    return MembershipStatus.NONE;
   }
 
   // Filter active subscriptions
@@ -52,10 +52,7 @@ export function getMembershipStatusV2(subscriptions: RcSubscription[]): string {
   );
 
   if (activeSubs.length === 0) {
-    const latestExpired = subs[0];
-    return latestExpired.store === RcStore.PROMOTIONAL
-      ? MembershipStatus.EXPIRED_PROMOTIONAL
-      : MembershipStatus.EXPIRED;
+    return MembershipStatus.EXPIRED;
   }
 
   const latestActiveSub = activeSubs[0];
@@ -70,9 +67,11 @@ export function getMembershipStatusV2(subscriptions: RcSubscription[]): string {
         RcAutoRenewalStatus.WILL_NOT_RENEW
         ? MembershipStatus.CANCELLED_TRIAL
         : MembershipStatus.TRIAL;
+    // From v2 we cannot differentiate `grace_period` vs `grace_period_trial`
     case RcSubscriptionStatus.IN_GRACE_PERIOD:
-      return MembershipStatus.GRACE_PERIOD;
     case RcSubscriptionStatus.IN_BILLING_RETRY:
+      return MembershipStatus.GRACE_PERIOD;
+    case RcSubscriptionStatus.PAUSED:
       return MembershipStatus.PAUSED;
     default:
       return MembershipStatus.UNKNOWN;

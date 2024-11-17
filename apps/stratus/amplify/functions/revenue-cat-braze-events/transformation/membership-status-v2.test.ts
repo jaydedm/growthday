@@ -75,7 +75,7 @@ describe('getMembershipStatusV2', () => {
       // previous BODi sub
       mockSubscription('active', '2024-12-01', '01_PRO')
     ];
-    expect(getMembershipStatusV2(subscriptions)).toBe('paused');
+    expect(getMembershipStatusV2(subscriptions)).toBe('grace_period');
   });
 
   it('audio and video recurring courses are not considered', () => {
@@ -87,7 +87,8 @@ describe('getMembershipStatusV2', () => {
     expect(getMembershipStatusV2(subscriptions)).toBe('expired');
   });
 
-  it('last expired promotional return expired_promotional status', () => {
+  // currently we do not differentiate standard and promotional subs
+  it('last expired promotional return expired status', () => {
     const subscriptions = [
       mockSubscription(
         'expired',
@@ -98,7 +99,7 @@ describe('getMembershipStatusV2', () => {
       ),
       mockSubscription('expired', '2024-12-01', '01_MASTERY')
     ];
-    expect(getMembershipStatusV2(subscriptions)).toBe('expired_promotional');
+    expect(getMembershipStatusV2(subscriptions)).toBe('expired');
   });
 
   it('all expired subs return expired status', () => {

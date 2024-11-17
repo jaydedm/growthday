@@ -52,10 +52,12 @@ export enum RcSubscriptionStatus {
   ACTIVE = 'active',
   // expired, no longer active
   EXPIRED = 'expired',
-  // active, past its regular expiry date
+  // grace_period, past its regular expiry date
   IN_GRACE_PERIOD = 'in_grace_period',
-  // paused, billing issues
+  // grace_period, billing issues
   IN_BILLING_RETRY = 'in_billing_retry',
+  // available on Google Play
+  PAUSED = 'paused',
   // unknown state
   UNKNOWN = 'unknown',
   // incomplete state
