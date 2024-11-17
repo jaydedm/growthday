@@ -206,7 +206,6 @@ describe('mapToBrazePurchase', () => {
 
     expect(purchaseEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
-      app_id: 'app2d5eebb13a',
       product_id: 'com.growthday.app.mastery.monthly',
       currency: 'USD',
       price: 29,
@@ -238,7 +237,6 @@ describe('mapToBrazeCustomEvent', () => {
     expect(customEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
       name: 'initial_purchase',
-      app_id: 'app2d5eebb13a',
       time: '2024-09-17T15:00:00.000Z',
       properties: {
         app_id: 'app2d5eebb13a',

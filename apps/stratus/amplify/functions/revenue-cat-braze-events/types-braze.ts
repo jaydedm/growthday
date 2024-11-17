@@ -88,7 +88,7 @@ export interface BrazePurchase {
   user_alias?: UserAlias;
   braze_id?: string;
   email?: string;
-  app_id: string | undefined;
+  app_id?: string | undefined;
   product_id: string | null;
   currency: string | undefined;
   price: number | undefined;

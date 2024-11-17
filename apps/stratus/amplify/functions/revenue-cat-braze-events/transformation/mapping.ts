@@ -171,7 +171,6 @@ export function mapToBrazePurchase(
 
   return {
     external_id: props.appUserId,
-    app_id: props.appId,
     product_id: props.productId || null,
     currency: props.currency || 'USD',
     price: props.priceInPurchasedCurrency || 0,
@@ -224,7 +223,6 @@ export function mapToBrazeCustomEvent(
   return {
     external_id: props.appUserId,
     name: eventName,
-    app_id: props.appId,
     // date in ISO 8601 format
     time: event.originalTimestamp,
     properties: brazeProps

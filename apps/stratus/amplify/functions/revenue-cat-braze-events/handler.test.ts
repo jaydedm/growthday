@@ -83,14 +83,12 @@ describe('handler', () => {
             expect.objectContaining({
               external_id: USER_ID,
               name: expectedType,
-              app_id: 'app2d5eebb13a',
               time: '2024-09-17T15:00:00.000Z'
             })
           ],
           purchases: [
             expect.objectContaining({
               external_id: USER_ID,
-              app_id: 'app2d5eebb13a',
               product_id: 'com.growthday.app.mastery.monthly',
               currency: 'USD',
               price: 29,
@@ -167,7 +165,6 @@ describe('handler', () => {
             expect.objectContaining({
               external_id: USER_ID,
               name: expectedType,
-              app_id: 'app2d5eebb13a',
               time: '2024-09-17T15:00:00.000Z'
             })
           ],
