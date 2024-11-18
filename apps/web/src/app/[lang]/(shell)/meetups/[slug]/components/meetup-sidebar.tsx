@@ -10,13 +10,23 @@ import TabContext from '@mui/lab/TabContext';
 import { SyntheticEvent, useState } from 'react';
 import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
 import { MeetupSelectedSet } from '../../api/get/query-options';
-import { useGetMeetup, useStreamMeetup } from '../../api/get/get-client';
+import { useStreamMeetup } from '../../api/get/get-client';
 import { EntityType, NoteParentType } from '@/__generated__/API';
 
 const NotesEditorWithApi = dynamic(
   () =>
     import('../../../learn/components/notes/note-editor-with-api').then(
       (mod) => mod.NotesEditorWithApi
+    ),
+  {
+    ssr: false
+  }
+);
+
+const LiveChat = dynamic(
+  () =>
+    import('../../../learn/components/event-chat/chat').then(
+      (mod) => mod.LiveChat
     ),
   {
     ssr: false
@@ -76,7 +86,9 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         />
       </TabPanel>
       {isLive && (
-        <TabPanel sx={{ p: 2 }} value={MeetupsTabEnum.Chat}></TabPanel>
+        <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Chat}>
+          <LiveChat />
+        </TabPanel>
       )}
     </TabContext>
   );
