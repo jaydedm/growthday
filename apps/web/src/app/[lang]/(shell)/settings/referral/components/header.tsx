@@ -67,12 +67,10 @@ export function ReferralHeader() {
           src="//fast.wistia.net/embed/iframe/2adqekqxth?seo=true&videoFoam=false"
           title="video title "
           allow="autoplay; fullscreen"
-          allowtransparency="true"
-          frameborder="0"
-          scrolling="no"
-          class="wistia_embed"
+          allowTransparency
+          className="wistia_embed"
           name="wistia_embed"
-          msallowfullscreen
+          allowFullScreen
           width="640"
           height="360">
         </iframe>
