@@ -2,12 +2,8 @@ import { getI18nServer } from '@/i18n/server/i18n-server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import {
-  Accordion,
-  AccordionActions,
-  AccordionDetails,
-  AccordionSummary,
+  Stack,
   Box,
-  Button,
   Divider,
   Typography
 } from '@mui/material';
@@ -76,98 +72,32 @@ export default async function PrivacyPage({ params }: PageProps) {
         </li>
       </ul>
 
-      <Divider sx={{ margin: '1.5rem 0 2.0rem 0', opacity: 0.7 }} />
-
-      <Accordion>
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          aria-controls="panel1-content"
-          id="panel1-header"
-        >
-          <Typography variant="h2" sx={{ fontSize: '1.4rem', fontWeight: 600 }}>
-            <Trans id="settings.privacy.download-data-header">
-              Download a copy of your data
-            </Trans>
-          </Typography>{' '}
-        </AccordionSummary>
-        <AccordionDetails>
-          <Typography variant="body1">
-            <Trans id="settings.privacy.download-data-content">
-              You can request a copy of your GrowthDay information at any time.
-              We&apos;ll prepare your data in a file and email you a
-              time-sensitive download link to securely retrieve it.
-            </Trans>
-          </Typography>
-        </AccordionDetails>
-        <AccordionActions>
-          <Button disabled>
-            <Trans id="settings.privacy.download-data-action">
-              Download personal data
-            </Trans>
-          </Button>
-        </AccordionActions>
-      </Accordion>
-
-      <Accordion
-        sx={{
-          marginTop: '4rem',
-          '&::before': {
-            top: '-2rem',
-            opacity: 0.7
-          }
-        }}
-      >
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          aria-controls="panel2-content"
-          id="panel2-header"
-        >
-          <Typography variant="h2" sx={{ fontSize: '1.4rem', fontWeight: 600 }}>
-            <Trans id="settings.privacy.delete-account-header">
-              Delete your account
-            </Trans>
-          </Typography>{' '}
-        </AccordionSummary>
-        <AccordionDetails>
-          <Typography variant="body1">
-            <Trans id="settings.privacy.delete-account-content-1">
-              Are you sure you want to delete your account?
-            </Trans>
-          </Typography>
-          <Typography
-            variant="body1"
-            sx={{ fontWeight: 700, marginTop: '0.5rem' }}
-          >
-            <Trans id="settings.privacy.delete-account-content-2">
-              We&apos;ll also delete all the information we hold on you. this
-              action can&apos;t be undone, and if you rejoin growthday later
-              you&apos;ll need to start again.
-            </Trans>
-          </Typography>
-        </AccordionDetails>
-        <AccordionActions>
-          <Button color="error" disabled>
-            <Trans id="settings.privacy.delete-account-action">
-              Delete information
-            </Trans>
-          </Button>
-        </AccordionActions>
-      </Accordion>
-
       <Divider sx={{ margin: '2.0rem 0', opacity: 0.7 }} />
-
-      <Typography variant="body1" sx={{ marginTop: '4rem' }}>
-        <Trans id="settings.privacy.policy">
-          For more information, read our{' '}
-          <Link
-            href="https://growthday.com/privacy"
-            style={{ textDecoration: 'none' }}
-          >
-            Privacy Policy
-          </Link>
-          .
-        </Trans>
-      </Typography>
+      <Stack spacing="2rem" direction="column">
+        <Typography variant="body1" sx={{ marginTop: '4rem' }}>
+          <Trans id="settings.privacy.policy">
+            For more information, read our{' '}
+            <Link
+              href="https://growthday.com/privacy"
+              style={{ textDecoration: 'none' }}
+            >
+              Privacy Policy
+            </Link>
+            .
+          </Trans>
+        </Typography>
+        <Typography variant="body1">
+          <Trans id="settings.privacy.support">
+            Have additional questions, please contact
+            <Link
+              href="mailto:support@growthday.com"
+              aria-label="contact-support"
+            >
+              support@growthday.com.
+            </Link>
+          </Trans>
+        </Typography>
+      </Stack>
     </Box>
   );
 }
