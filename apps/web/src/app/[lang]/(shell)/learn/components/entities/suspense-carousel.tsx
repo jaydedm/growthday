@@ -19,7 +19,7 @@ export const SuspenseCarousel = ({
     <Suspense
       fallback={
         <Stack position="relative" spacing={2} direction="column">
-          <Typography variant="h5">{title}</Typography>
+          <Typography variant="h5" fontSize="20px" fontWeight="600">{title}</Typography>
           <CarouselSkeleton {...props.carouselProps} />
         </Stack>
       }

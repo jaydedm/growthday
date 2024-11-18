@@ -106,184 +106,184 @@ export default async function LearnPage(
 
       <PageLayout
         PageTitleProps={{ title: <Trans id="learn.title">Learn</Trans> }}
+        StackProps={{ spacing: 4 }}
       >
-        <PageLayout StackProps={{ spacing: 4 }}>
-          <HydrationBoundary state={dehydrate(queryClient)}>
-            <SuspenseCarousel
-              component={RecentlyPlayedCarousel}
-              data-testid="recently-played-carousel"
-              title={
-                <Trans id="learn.continueLearningTitle">
-                  Continue Learning
-                </Trans>
-              }
-            />
-            <SuspenseCarousel
-              component={EntityCarousel}
-              title={<Trans id="learn.eventsTitle">Upcoming Workshops</Trans>}
-              data-testid="events-carousel"
-              path="/learn/events"
-              entityType={EntityType.EVENT}
-              sortField="publishAt"
-              sortDirection="DESC"
-              Component={LiveEventCard}
-            />
-            <SuspenseCarousel
-              component={EntityCarousel}
-              title={<Trans id="learn.courseTitle">Courses</Trans>}
-              data-testid="courses-carousel"
-              path="/learn/courses"
-              entityType={EntityType.COURSE}
-              sortField="publishAt"
-              sortDirection="DESC"
-            />
-            <SuspenseCarousel
-              component={EntityCarousel}
-              data-testid="replays-carousel"
-              path="/learn/replays"
-              title={<Trans id="learn.latestClasses">Latest Classes</Trans>}
-              entityType={EntityType.REPLAY}
-              sortField="publishAt"
-              sortDirection="DESC"
-              carouselProps={{
-                xs: { slidesPerView: 2 },
-                sm: { slidesPerView: 3 },
-                md: { slidesPerView: 6 },
-                lg: { slidesPerView: 7 },
-                xl: { slidesPerView: 7 },
-                skeletonAspectRatio: [6, 7]
-              }}
-              entityCardProps={{
-                imageSelectionOrder: [
-                  EntityImageType.PORTRAIT,
-                  EntityImageType.THUMBNAIL,
-                  EntityImageType.TITLE,
-                  EntityImageType.LANDSCAPE,
-                  EntityImageType.BACKGROUND
-                ],
-                aspectRatio: [6, 7]
-              }}
-            />
-            <SuspenseCarousel
-              component={RecommendationsEntityCarousel}
-              data-testid="top-pics-recs"
-              recommenderType={'TOP_PICKS'}
-              entityTypes={[]}
-              numItems={NUMBER_OF_ITEMS}
-              title={<Trans id="learn.topPicks">Top Picks For You</Trans>}
-            />
-            <SuspenseCarousel
-              component={RecommendationsEntityCarousel}
-              data-testid="trending-recs"
-              recommenderType={'TRENDING_NOW'}
-              entityTypes={[]}
-              numItems={NUMBER_OF_ITEMS}
-              title={<Trans id="learn.trending">Trending</Trans>}
-            />
-            <SuspenseCarousel
-              component={RecommendationsEntityCarousel}
-              data-testid="popular-recs"
-              recommenderType={'MOST_POPULAR'}
-              entityTypes={[]}
-              numItems={NUMBER_OF_ITEMS}
-              title={<Trans id="learn.popular">Popular</Trans>}
-            />
-            <SuspenseCarousel
-              component={EntityCarousel}
-              title={
-                <Trans id="learn.masterclassesTitle">
-                  GrowthDay Masterclass Series
-                </Trans>
-              }
-              data-testid="masterclasses-carousel"
-              path="/learn/courses/tag/masterclass"
-              entityType={EntityType.COURSE}
-              tags={['masterclass']}
-              sortField="publishAt"
-              sortDirection="DESC"
-            />
-            <SuspenseCarousel
-              carouselProps={{
-                skeletonAspectRatio: [3, 4]
-              }}
-              component={EntityCarousel}
-              data-testid="challenges-carousel"
-              path="/learn/challenges/active"
-              title={<Trans id="learn.challenges">Challenges</Trans>}
-              Component={ChallengeCard}
-              entityType={EntityType.CHALLENGE}
-              sortField="publishAt"
-              sortDirection="DESC"
-            />
 
-            {isUltraUser || isDevUser && (
-              <>
-                <SuspenseCarousel
-                  component={EntityCarousel}
-                  title={
-                    <Trans id="learn.ultraReplaysTitle">
-                      Ultra Replays
-                    </Trans>
-                  }
-                  data-testid="ultra-replay-carousel"
-                  path="/learn/replays/tag/ultra"
-                  entityType={EntityType.REPLAY}
-                  tags={['ultra']}
-                  sortField="publishAt"
-                  sortDirection="DESC"
-                />
-                <SuspenseCarousel
-                  component={EntityCarousel}
-                  title={
-                    <Trans id="learn.ultraCoursesTitle">
-                      Ultra Courses
-                    </Trans>
-                  }
-                  data-testid="ultra-course-carousel"
-                  path="/learn/courses/tag/ultra"
-                  entityType={EntityType.COURSE}
-                  tags={['ultra']}
-                  sortField="publishAt"
-                  sortDirection="DESC"
-                />
-              </>
-            )}
+        <HydrationBoundary state={dehydrate(queryClient)}>
+          <SuspenseCarousel
+            component={RecentlyPlayedCarousel}
+            data-testid="recently-played-carousel"
+            title={
+              <Trans id="learn.continueLearningTitle">
+                Continue Learning
+              </Trans>
+            }
+          />
+          <SuspenseCarousel
+            component={EntityCarousel}
+            title={<Trans id="learn.eventsTitle">Upcoming Workshops</Trans>}
+            data-testid="events-carousel"
+            path="/learn/events"
+            entityType={EntityType.EVENT}
+            sortField="publishAt"
+            sortDirection="DESC"
+            Component={LiveEventCard}
+          />
+          <SuspenseCarousel
+            component={EntityCarousel}
+            title={<Trans id="learn.courseTitle">Courses</Trans>}
+            data-testid="courses-carousel"
+            path="/learn/courses"
+            entityType={EntityType.COURSE}
+            sortField="publishAt"
+            sortDirection="DESC"
+          />
+          <SuspenseCarousel
+            component={EntityCarousel}
+            data-testid="replays-carousel"
+            path="/learn/replays"
+            title={<Trans id="learn.replaysTitle">Replays</Trans>}
+            entityType={EntityType.REPLAY}
+            sortField="publishAt"
+            sortDirection="DESC"
+            carouselProps={{
+              xs: { slidesPerView: 2 },
+              sm: { slidesPerView: 3 },
+              md: { slidesPerView: 6 },
+              lg: { slidesPerView: 7 },
+              xl: { slidesPerView: 7 },
+              skeletonAspectRatio: [6, 7]
+            }}
+            entityCardProps={{
+              imageSelectionOrder: [
+                EntityImageType.PORTRAIT,
+                EntityImageType.THUMBNAIL,
+                EntityImageType.TITLE,
+                EntityImageType.LANDSCAPE,
+                EntityImageType.BACKGROUND
+              ],
+              aspectRatio: [6, 7]
+            }}
+          />
+          <SuspenseCarousel
+            component={RecommendationsEntityCarousel}
+            data-testid="top-pics-recs"
+            recommenderType={'TOP_PICKS'}
+            entityTypes={[]}
+            numItems={NUMBER_OF_ITEMS}
+            title={<Trans id="learn.topPicks">Top Picks For You</Trans>}
+          />
+          <SuspenseCarousel
+            component={RecommendationsEntityCarousel}
+            data-testid="trending-recs"
+            recommenderType={'TRENDING_NOW'}
+            entityTypes={[]}
+            numItems={NUMBER_OF_ITEMS}
+            title={<Trans id="learn.trending">Trending</Trans>}
+          />
+          <SuspenseCarousel
+            component={RecommendationsEntityCarousel}
+            data-testid="popular-recs"
+            recommenderType={'MOST_POPULAR'}
+            entityTypes={[]}
+            numItems={NUMBER_OF_ITEMS}
+            title={<Trans id="learn.popular">Popular</Trans>}
+          />
+          <SuspenseCarousel
+            component={EntityCarousel}
+            title={
+              <Trans id="learn.masterclassesTitle">
+                GrowthDay Masterclass Series
+              </Trans>
+            }
+            data-testid="masterclasses-carousel"
+            path="/learn/courses/tag/masterclass"
+            entityType={EntityType.COURSE}
+            tags={['masterclass']}
+            sortField="publishAt"
+            sortDirection="DESC"
+          />
+          <SuspenseCarousel
+            carouselProps={{
+              skeletonAspectRatio: [3, 4]
+            }}
+            component={EntityCarousel}
+            data-testid="challenges-carousel"
+            path="/learn/challenges/active"
+            title={<Trans id="learn.challenges">Challenges</Trans>}
+            Component={ChallengeCard}
+            entityType={EntityType.CHALLENGE}
+            sortField="publishAt"
+            sortDirection="DESC"
+          />
 
-            {isCHPCUser || isDevUser && (
-              <>
-                <SuspenseCarousel
-                  component={EntityCarousel}
-                  title={
-                    <Trans id="learn.chpcReplaysTitle">
-                      CHPC Replays
-                    </Trans>
-                  }
-                  data-testid="ultra-replay-carousel"
-                  path="/learn/replays/tag/ultra"
-                  entityType={EntityType.REPLAY}
-                  tags={['chpc']}
-                  sortField="publishAt"
-                  sortDirection="DESC"
-                />
-                <SuspenseCarousel
-                  component={EntityCarousel}
-                  title={
-                    <Trans id="learn.chpcCoursesTitle">
-                      CHPC Courses
-                    </Trans>
-                  }
-                  data-testid="chpc-course-carousel"
-                  path="/learn/courses/tag/chpc"
-                  entityType={EntityType.COURSE}
-                  tags={['chpc']}
-                  sortField="publishAt"
-                  sortDirection="DESC"
-                />
-              </>
-            )}
-            
-          </HydrationBoundary>
-        </PageLayout>
+          {isUltraUser || isDevUser && (
+            <>
+              <SuspenseCarousel
+                component={EntityCarousel}
+                title={
+                  <Trans id="learn.ultraReplaysTitle">
+                    Ultra Replays
+                  </Trans>
+                }
+                data-testid="ultra-replay-carousel"
+                path="/learn/replays/tag/ultra"
+                entityType={EntityType.REPLAY}
+                tags={['ultra']}
+                sortField="publishAt"
+                sortDirection="DESC"
+              />
+              <SuspenseCarousel
+                component={EntityCarousel}
+                title={
+                  <Trans id="learn.ultraCoursesTitle">
+                    Ultra Courses
+                  </Trans>
+                }
+                data-testid="ultra-course-carousel"
+                path="/learn/courses/tag/ultra"
+                entityType={EntityType.COURSE}
+                tags={['ultra']}
+                sortField="publishAt"
+                sortDirection="DESC"
+              />
+            </>
+          )}
+
+          {isCHPCUser || isDevUser && (
+            <>
+              <SuspenseCarousel
+                component={EntityCarousel}
+                title={
+                  <Trans id="learn.chpcReplaysTitle">
+                    CHPC Replays
+                  </Trans>
+                }
+                data-testid="ultra-replay-carousel"
+                path="/learn/replays/tag/ultra"
+                entityType={EntityType.REPLAY}
+                tags={['chpc']}
+                sortField="publishAt"
+                sortDirection="DESC"
+              />
+              <SuspenseCarousel
+                component={EntityCarousel}
+                title={
+                  <Trans id="learn.chpcCoursesTitle">
+                    CHPC Courses
+                  </Trans>
+                }
+                data-testid="chpc-course-carousel"
+                path="/learn/courses/tag/chpc"
+                entityType={EntityType.COURSE}
+                tags={['chpc']}
+                sortField="publishAt"
+                sortDirection="DESC"
+              />
+            </>
+          )}
+
+        </HydrationBoundary>
       </PageLayout>
     </Box>
   );
