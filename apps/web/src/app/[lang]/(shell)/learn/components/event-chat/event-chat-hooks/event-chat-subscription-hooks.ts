@@ -1,4 +1,16 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
+import { useQueryClient } from '@tanstack/react-query';
+import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
+import { RefObject, useEffect } from 'react';
+import {
+  onCreateMessageSubscription,
+  onDeleteMessageSubscription,
+  onUpdateChatRoom,
+  onUpdateMessageSubscription
+} from '../event-chat-graphql';
+import { useGetPinnedChatQueryKey } from '../event-chat-helpers';
 import {
   EventChatMessage,
   OnCreateMessageSubscriptionResponse,
@@ -6,36 +18,24 @@ import {
   OnUpdateChatRoomSubscriptionResponse,
   OnUpdateMessageSubscriptionResponse
 } from '../types';
-import { useQueryClient } from '@tanstack/react-query';
-import { RefObject, useEffect } from 'react';
-import { produce } from 'immer';
-import {
-  onCreateMessageSubscription,
-  onDeleteMessageSubscription,
-  onUpdateChatRoom,
-  onUpdateMessageSubscription
-} from '../event-chat-graphql';
-import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useLingui } from '@lingui/react';
-import { useGetPinnedChatQueryKey } from '../event-chat-helpers';
+import { useAddMessageToStateWithVirtuoso, useUpdateDeleteStateWithVirtuoso, useUpdateMessageStateWithVirtuoso, } from './event-chat-hook-utils';
 
 export const useMessageSubscription = (
   roomId: string,
-  onNewMessage: (newMessage: EventChatMessage) => void
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>,
+  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>
 ) => {
   const graphqlClient = useGraphqlClient();
-  const queryClient = useQueryClient();
   const { i18n } = useLingui();
+
+  const addMessageToState = useAddMessageToStateWithVirtuoso(messageListRef, setUnseenMessages);
 
   useEffect(() => {
     if (!roomId) return;
 
     const subscription = graphqlClient.graphql({
       query: onCreateMessageSubscription,
-      variables: {
-        roomId
-      }
+      variables: { roomId }
     }) as {
       subscribe: (callbacks: {
         next: (response: { data: OnCreateMessageSubscriptionResponse }) => void;
@@ -46,33 +46,10 @@ export const useMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const newMessage = data.onCreateMessage;
-
-        queryClient.setQueryData(
-          ['chatRoomMessages', roomId],
-          (oldData: any) => {
-            if (!oldData) return;
-
-            const messageAlreadyExists = oldData.pages[0].items.some(
-              (msg: any) =>
-                msg.content === newMessage.content &&
-                msg.owner === newMessage.owner
-            );
-
-            if (messageAlreadyExists) {
-              return oldData;
-            }
-
-            const updatedData = produce(oldData, (draft: any) => {
-              draft.pages[0].items = [...draft.pages[0].items, newMessage];
-            });
-
-            return updatedData;
-          }
-        );
-        onNewMessage(newMessage);
+        addMessageToState(newMessage, roomId);
       },
       error: (error) => {
-        console.error('error:', error);
+        console.error('Subscription error:', error);
         snackbarStore.set.create(
           'error',
           i18n.t({
@@ -87,8 +64,9 @@ export const useMessageSubscription = (
     return () => {
       sub.unsubscribe();
     };
-  }, [roomId, graphqlClient, queryClient, onNewMessage, i18n]);
+  }, [roomId, graphqlClient, addMessageToState, i18n]);
 };
+
 
 export const useOnUpdateMessageSubscription = (
   roomId: string,
@@ -98,6 +76,8 @@ export const useOnUpdateMessageSubscription = (
   const queryClient = useQueryClient();
   const pinnedMessageQueryKey = useGetPinnedChatQueryKey();
   const { i18n } = useLingui();
+
+  const updateMessageState = useUpdateMessageStateWithVirtuoso(messageListRef);
 
   useEffect(() => {
     if (!roomId) return;
@@ -118,13 +98,7 @@ export const useOnUpdateMessageSubscription = (
       next: ({ data }) => {
         const updatedMessage = data.onUpdateMessage;
         queryClient.invalidateQueries({queryKey: pinnedMessageQueryKey})
-        if (messageListRef.current?.data) {
-          messageListRef.current?.data.map((item: EventChatMessage) =>
-            item.id === updatedMessage.id
-              ? { ...item, content: updatedMessage.content }
-              : item
-          );
-        }
+        updateMessageState(updatedMessage, roomId);
       },
       error: (error) => {
         snackbarStore.set.create(
@@ -152,6 +126,7 @@ export const useOnDeleteMessageSubscription = (
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const pinnedMessageQueryKey = useGetPinnedChatQueryKey();
+  const updateDeleteState = useUpdateDeleteStateWithVirtuoso(messageListRef);
   const { i18n } = useLingui();
 
   useEffect(() => {
@@ -172,12 +147,8 @@ export const useOnDeleteMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const deletedMessage = data.onDeleteMessage;
+        updateDeleteState(deletedMessage.id, roomId);
         queryClient.invalidateQueries({queryKey: pinnedMessageQueryKey})
-        if (messageListRef.current?.data) {
-          messageListRef.current?.data.findAndDelete(
-            (item: EventChatMessage) => item.id === deletedMessage.id
-          );
-        }
       },
       error: (error) => {
         console.error('Error with message subscription:', error);

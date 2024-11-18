@@ -86,8 +86,8 @@ function ChatMessageEditMenu({
   }
 
   const handleEdit = () => {
-    chatStore.set.isEditing(message.id as string);
     chatStore.set.messageToEdit(message);
+    chatStore.set.isEditing(message.id as string)
     if (message.pinnedState === 'PINNED') {
       chatStore.set.pin(true);
     }

@@ -94,35 +94,7 @@ function ChatFeed() {
     [loadingNewer, fetchNextPage, hasNextPage, i18n]
   );
 
-  const handleNewMessage = (newMessage: EventChatMessage) => {
-    let updatedMessage;
-    messageListRef.current?.data.map((item) => {
-      if (
-        item.owner === newMessage.owner &&
-        item.content === newMessage.content
-      ) {
-        updatedMessage = newMessage;
-        return updatedMessage;
-      } else {
-        return item;
-      }
-    });
-    if (!updatedMessage) {
-      messageListRef.current?.data.append(
-        [newMessage],
-        ({ atBottom, scrollInProgress }) => {
-          if (atBottom || scrollInProgress) {
-            return 'instant';
-          } else {
-            setUnseenMessages((val) => val + 1);
-            return false;
-          }
-        }
-      );
-    }
-  };
-
-  useMessageSubscription(roomId, handleNewMessage);
+  useMessageSubscription(roomId, messageListRef, setUnseenMessages);
   useOnUpdateMessageSubscription(roomId, messageListRef);
   useOnDeleteMessageSubscription(roomId, messageListRef);
 
@@ -159,7 +131,7 @@ function ChatFeed() {
           style={{
             height: 'calc(100vh - 50px)',
             marginTop: '3rem',
-            overflow: isEditing ? 'hidden' : 'auto'
+            overflow: 'auto'
           }}
           ref={messageListRef}
           initialData={initialChatMessages?.pages[0].items}

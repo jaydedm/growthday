@@ -141,6 +141,7 @@ export function InitializeEditor({
       if (maxLength && onValidateRef.current) {
         const length = content.length;
         const isValid = length < maxLength;
+
         if (isValid !== isValidState) {
           setIsValidState(isValid);
           onValidateRef.current({
@@ -162,7 +163,6 @@ export function InitializeEditor({
   const handleUpdate = useCallback(
     ({ editor, transaction }: EditorEvents['update']) => {
       const content = getEditorContent(editor);
-
       if (content !== lastContentRef.current) {
         lastContentRef.current = content;
         onChange?.(content, editor);

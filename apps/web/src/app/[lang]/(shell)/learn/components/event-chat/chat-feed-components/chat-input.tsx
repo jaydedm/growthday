@@ -39,7 +39,7 @@ import {
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
 import { RichTextEditorRef } from 'mui-tiptap';
-import { setEditorContent } from '@/libs/editor/utils';
+import { getEditorContent, setEditorContent } from '@/libs/editor/utils';
 
 interface ChatInputProps {
   slugId: string;
@@ -59,10 +59,11 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const isChatMod = isUserAdminOrContentModerator(user);
   const bannedUsers = useGetChatRoomBannedUsers();
 
-  const textInputValue = chatStore.useTracked.chatInput();
+  const userTextInputValue = chatStore.useTracked.chatInput();
   const isBeingPinned = chatStore.useTracked.pin();
 
   const [unseenMessages, setUnseenMessages] = useState(0);
+  const [adminTextInput, setAdminTextInput] = useState('');
 
   const { data: currentUserProfile } = useGetCurrentUserProfile();
 
@@ -78,7 +79,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const clearInput = () => {
     chatStore.set.chatInput('');
-    setEditorContent(editorRef.current?.editor, textInputValue || '');
+    setEditorContent(editorRef.current?.editor, userTextInputValue || '');
     chatStore.set.pin(false);
   };
 
@@ -94,7 +95,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       mediaPosition: Math.round(
         playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
       ),
-      content: textInputValue,
+      content: adminTextInput ?? userTextInputValue,
       id: id || undefined,
       owner: user?.id,
       isEdited: Boolean(id),
@@ -172,8 +173,9 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   }, [i18n, userIsBanned]);
 
   useEffect(() => {
-    setEditorContent(editorRef.current?.editor, textInputValue || '');
-  }, [textInputValue, isEditing]);
+    setAdminTextInput(userTextInputValue);
+    setEditorContent(editorRef.current?.editor, userTextInputValue);
+  }, [userTextInputValue, isEditing]);
 
   return (
     <>
@@ -232,8 +234,8 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
             {isChatMod ? (
               <Editor
                 ref={editorRef}
-                content={textInputValue}
-                onChange={(e) => !isPending && chatStore.set.chatInput(e)}
+                content={adminTextInput}
+                onChange={(e) => !isPending && setAdminTextInput(e)}
                 placeholder={i18n.t({
                   id: 'chat.richTextEditorPlaceholder',
                   message: 'Send a message to all'
@@ -251,7 +253,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                   id: 'chat.input.send-a-message-to-all-event-chat-greeting',
                   message: 'Send a message to all'
                 })}
-                value={textInputValue}
+                value={userTextInputValue}
                 onChange={(e) =>
                   !isPending && chatStore.set.chatInput(e.target.value)
                 }

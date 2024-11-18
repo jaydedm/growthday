@@ -86,6 +86,11 @@ mutation EditMessage(
         owner
         type
         author {
+          badges {
+            chpc
+            ultra
+            growthday
+          }
           displayName
           profileImage {
             url
@@ -123,6 +128,11 @@ export const onCreateMessageSubscription = /* GraphQL */ `
       owner
       type
       author {
+        badges {
+          chpc
+          ultra
+          growthday
+        }
         displayName
         profileImage {
           url
@@ -160,6 +170,11 @@ export const onUpdateMessageSubscription = /* GraphQL */ `
       type
       author {
         displayName
+        badges {
+          chpc
+          ultra
+          growthday
+        }
         profileImage {
           url
           height

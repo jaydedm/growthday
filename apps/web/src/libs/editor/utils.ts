@@ -23,6 +23,7 @@ export function getEditorContent(editor: Editor | null | undefined) {
   if (editor) {
     const htmlContent = editor.getHTML();
     const textContent = editor.getText();
+
     return textContent.trim() ? sanitize(htmlContent) : '';
   }
   return '';

@@ -1,4 +1,6 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 import {
   useInfiniteQuery,
   useMutation,
@@ -16,10 +18,12 @@ import {
   listMessageByRoomIdAndPinnedState,
   updateMessage
 } from '../event-chat-graphql';
-import { EventChatMessage } from '../types';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useLingui } from '@lingui/react';
 import { useGetPinnedChatQueryKey } from '../event-chat-helpers';
+import { EventChatMessage } from '../types';
+import {
+  useUpdateDeleteStateWithVirtuoso,
+  useUpdateMessageStateWithVirtuoso,
+} from './event-chat-hook-utils';
 
 export const useChatRoomDetails = (slugId: string) => {
   const graphqlClient = useGraphqlClient();
@@ -210,14 +214,14 @@ export function useAddChatMessageMutation(
 }
 
 export function useEditMessageMutation(
-  messageListRef: RefObject<
-    VirtuosoMessageListMethods<EventChatMessage, {}>
-  > | null,
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>,
   roomId: string
 ) {
   const graphqlClient = useGraphqlClient();
-  const queryClient = useQueryClient();
   const { i18n } = useLingui();
+
+  const updateMessageState = useUpdateMessageStateWithVirtuoso(messageListRef);
+
   return useMutation({
     mutationFn: async ({
       messageToUpdate,
@@ -245,73 +249,16 @@ export function useEditMessageMutation(
     }: {
       messageToUpdate: EventChatMessage;
     }) => {
-      if (messageListRef?.current?.data) {
-        messageListRef?.current.data.map((currentItem: EventChatMessage) =>
-          currentItem.id === messageToUpdate.id ? messageToUpdate : currentItem
-        );
-      }
-      queryClient.setQueryData(
-        ['chatRoomPinnedMessages', roomId],
-        (oldPinned: any) => {
-          if (!oldPinned) return { items: [] };
-
-          const messageExistsInPinned = oldPinned.items.some(
-            (message: EventChatMessage) => message.id === messageToUpdate.id
-          );
-
-          if (messageToUpdate.pinnedState === 'PINNED') {
-            if (messageExistsInPinned) {
-              return {
-                ...oldPinned,
-                items: oldPinned.items.map((message: EventChatMessage) =>
-                  message.id === messageToUpdate.id
-                    ? { ...message, ...messageToUpdate }
-                    : message
-                )
-              };
-            } else {
-              return {
-                ...oldPinned,
-                items: [...oldPinned.items, messageToUpdate]
-              };
-            }
-          } else if (
-            messageToUpdate.pinnedState === 'UNPINNED' &&
-            messageExistsInPinned
-          ) {
-            return {
-              ...oldPinned,
-              items: oldPinned.items.filter(
-                (message: EventChatMessage) => message.id !== messageToUpdate.id
-              )
-            };
-          }
-
-          return oldPinned;
-        }
+      const originalMessage = messageListRef?.current?.data.find(
+        (item: EventChatMessage) => item.id === messageToUpdate.id
       );
+      updateMessageState(messageToUpdate, roomId);
+      return { originalMessage };
     },
-    onSettled: (response: any) => {
-      const updatedMessage: EventChatMessage = response?.data?.updateMessage;
-      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
-        if (!old) return old;
-        return {
-          ...old,
-          pages: old.pages.map((page: any) => {
-            return {
-              ...page,
-              items: page.items.map((message: EventChatMessage) => {
-                if (message.id === updatedMessage.id) {
-                  return { ...message, ...updatedMessage };
-                }
-                return message;
-              })
-            };
-          })
-        };
-      });
-    },
-    onError: (error) => {
+    onError: (error, variables, context) => {
+      if (context?.originalMessage) {
+        updateMessageState(context.originalMessage, roomId);
+      }
       console.error('error:', error);
       snackbarStore.set.create(
         'error',
@@ -331,6 +278,7 @@ export function useDeleteMessageMutation(
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
+  const updateDeleteState = useUpdateDeleteStateWithVirtuoso(messageListRef);
   return useMutation({
     mutationFn: async (messageToDelete: EventChatMessage) => {
       const response = await graphqlClient.graphql({
@@ -343,40 +291,7 @@ export function useDeleteMessageMutation(
       return response;
     },
     onMutate: async (messageToDelete: EventChatMessage) => {
-      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
-        if (!old) return old;
-        return {
-          ...old,
-          pages: old.pages.map((page: any) => {
-            return {
-              ...page,
-              items: page.items.filter(
-                (message: EventChatMessage) => message.id !== messageToDelete.id
-              )
-            };
-          })
-        };
-      });
-
-      queryClient.setQueryData(
-        ['chatRoomPinnedMessages', roomId],
-        (oldPinned: any) => {
-          if (!oldPinned) return { items: [] };
-          return {
-            ...oldPinned,
-            items: oldPinned.items.filter(
-              (message: EventChatMessage) => message.id !== messageToDelete.id
-            )
-          };
-        }
-      );
-    },
-    onSettled: (messageToDelete: any) => {
-      if (messageListRef.current?.data) {
-        messageListRef.current?.data.findAndDelete(
-          (item: EventChatMessage) => item.id === messageToDelete.id
-        );
-      }
+      updateDeleteState(messageToDelete.id, roomId);
     },
     onError: (error, variables) => {
       console.error('error:', error);
@@ -425,7 +340,7 @@ export function useBanUserMutation(roomId: string) {
           message: 'There was an error attempting to ban the user.'
         })
       );
-      queryClient.invalidateQueries({ queryKey: ['chatRoomDetails']})
+      queryClient.invalidateQueries({ queryKey: ['chatRoomDetails'] });
     }
   });
 }
