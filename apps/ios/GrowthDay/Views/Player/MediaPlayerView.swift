@@ -146,6 +146,14 @@ struct MediaPlayerView: View {
                     viewState.activeTab = .chats
                 }
             }
+            .onChange(of: player.mode) {
+                if  player.mode  == .portrait && player.currentItem?.entityType == .event
+                    && (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
+                        player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
+                        player.currentItem?.liveState == EntityLiveState.ended.rawValue) {
+                    viewState.activeTab = .chats
+                }
+            }
             .background {
                 var backgroundOpacity: Double {
                     player.mode == .minimized || player.mode == .hidden ? 0 : 1
