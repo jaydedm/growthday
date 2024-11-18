@@ -145,29 +145,35 @@ fun TopControls() {
         MinimizeButton()
         Row {
             CastButton()
+
             currentMediaItem?.let { mediaItem ->
                 mediaItem.mediaId.let { mediaId ->
-                    mediaItem.getCustomMetadata()?.shareUrl?.let { shareUrl ->
-                        ShareButton(
-                            url = shareUrl,
-                            title = mediaItem.mediaMetadata.title.toString(),
-                            image = mediaItem.mediaMetadata.artworkUri.toString(),
-                            color = rememberButtonTint(),
-                            onClick = {
-                                MediaPlayerUIState.resetLastControlInteractionTime()
-                                AnalyticsService.track(
-                                    Click(
-                                        elementId = mediaId,
-                                        type = ElementType.BUTTON,
-                                        name = "Share"
-                                    )
+                    mediaItem.getCustomMetadata()?.entityType?.let { entityType ->
+                        if (entityType == EntityType.DAILYFIRE || entityType == EntityType.EVENT) {
+                            mediaItem.getCustomMetadata()?.shareUrl?.let { shareUrl ->
+                                ShareButton(
+                                    url = shareUrl,
+                                    title = mediaItem.mediaMetadata.title.toString(),
+                                    image = mediaItem.mediaMetadata.artworkUri.toString(),
+                                    color = rememberButtonTint(),
+                                    onClick = {
+                                        MediaPlayerUIState.resetLastControlInteractionTime()
+                                        AnalyticsService.track(
+                                            Click(
+                                                elementId = mediaId,
+                                                type = ElementType.BUTTON,
+                                                name = "Share"
+                                            )
+                                        )
+                                        socialProofViewModel.incrementShareCount()
+                                    }
                                 )
-                                socialProofViewModel.incrementShareCount()
                             }
-                        )
+                        }
                     }
                 }
             }
+
             CloseButton()
         }
     }

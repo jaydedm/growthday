@@ -51,16 +51,10 @@ import com.growthday.models.ChallengeViewModel.ChallengeTab
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
-import com.growthday.services.analytics.AnalyticsService
-import com.growthday.services.analytics.Click
-import com.growthday.services.analytics.ElementType
 import com.growthday.services.api.FetchStatus
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Identifiers
-import com.growthday.utils.ShareUrls
 import com.growthday.views.MediaNote
-import com.growthday.views.ShareButton
 import com.growthday.views.comments.CommentListView
 import kotlinx.coroutines.launch
 
@@ -100,19 +94,19 @@ fun ChallengeScreen(
                     authNavController.navigateUp()
                 },
                 actions = {
-                    ShareButton(
-                        url = uiState.challenge?.getShareUrl() ?: ShareUrls.CHALLENGE,
-                        title = uiState.challenge?.title ?: Identifiers.Screens.Challenge.title,
-                        onClick = {
-                            AnalyticsService.track(
-                                Click(
-                                    name = "Challenge Share",
-                                    type = ElementType.BUTTON,
-                                    elementId = Identifiers.Screens.Challenge.shareButton,
-                                )
-                            )
-                        }
-                    )
+//                    ShareButton(
+//                        url = uiState.challenge?.getShareUrl() ?: ShareUrls.CHALLENGE,
+//                        title = uiState.challenge?.title ?: Identifiers.Screens.Challenge.title,
+//                        onClick = {
+//                            AnalyticsService.track(
+//                                Click(
+//                                    name = "Challenge Share",
+//                                    type = ElementType.BUTTON,
+//                                    elementId = Identifiers.Screens.Challenge.shareButton,
+//                                )
+//                            )
+//                        }
+//                    )
                 },
                 isVisible = true
             )

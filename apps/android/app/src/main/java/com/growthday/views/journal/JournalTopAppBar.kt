@@ -15,7 +15,7 @@ fun JournalTopAppBar(
         isVisible = true,
         onBackClick = onBackClick,
         actions = {
-            JournalShareButton()
+//            JournalShareButton()
             JournalPrivacyButton()
         },
     )

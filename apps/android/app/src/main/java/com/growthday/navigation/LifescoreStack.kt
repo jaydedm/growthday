@@ -45,12 +45,6 @@ import com.growthday.models.LifescoresViewModel
 import com.growthday.screens.LifeScoreScreen
 import com.growthday.screens.LifescoreAssessmentScreen
 import com.growthday.screens.LifescoreHistoryScreen
-import com.growthday.services.analytics.AnalyticsService
-import com.growthday.services.analytics.Click
-import com.growthday.services.analytics.ElementType
-import com.growthday.utils.Identifiers
-import com.growthday.utils.ShareUrls
-import com.growthday.views.ShareButton
 import com.growthday.views.player.MediaPlayerUIState
 
 val LocalLifescoreNavController =
@@ -106,18 +100,18 @@ fun LifescoreStack(
                             LifescoreTimeRangeFilter()
                         }
 
-                        ShareButton(url = ShareUrls.LIFE_SCORE,
-                            title = stringResource(R.string.lifescores_share_title),
-                            onClick = {
-                                AnalyticsService.track(
-                                    Click(
-                                        name = "Lifescores Share",
-                                        type = ElementType.BUTTON,
-                                        elementId = Identifiers.Screens.Lifescores.shareButton,
-                                    )
-                                )
-                            }
-                        )
+//                        ShareButton(url = ShareUrls.LIFE_SCORE,
+//                            title = stringResource(R.string.lifescores_share_title),
+//                            onClick = {
+//                                AnalyticsService.track(
+//                                    Click(
+//                                        name = "Lifescores Share",
+//                                        type = ElementType.BUTTON,
+//                                        elementId = Identifiers.Screens.Lifescores.shareButton,
+//                                    )
+//                                )
+//                            }
+//                        )
                     }
                 )
             },

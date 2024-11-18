@@ -35,7 +35,7 @@ fun JournalScreen() {
             isVisible = true,
             onBackClick = null,
             actions = {
-                JournalShareButton()
+//                JournalShareButton()
                 JournalPrivacyButton()
             },
         )
