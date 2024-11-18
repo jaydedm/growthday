@@ -2,6 +2,7 @@ import {
   useVirtuosoLocation,
   useVirtuosoMethods
 } from '@virtuoso.dev/message-list';
+import { Trans, Plural } from '@lingui/macro';
 import { VirtuosoMessageListContext, VirtuosoProps } from '../types';
 import { Chip, CircularProgress, Typography, useTheme } from '@mui/material';
 
@@ -26,7 +27,9 @@ export const EmptyPlaceholder: VirtuosoProps['EmptyPlaceholder'] = ({
       ) : !context.initiallyLoaded ? (
         <CircularProgress sx={{ color: theme.palette.secondary.main }} />
       ) : (
-        `Welcome! Let's start a conversation.`
+        <Trans id="chat.feed.emptyState">
+          Welcome! Let&#39;s start a conversation.
+        </Trans>
       )}
     </div>
   );
@@ -54,7 +57,16 @@ export const StickyFooter: VirtuosoProps['StickyFooter'] = ({
           <>
             <Chip
               label={
-                unseenMessages > 0 && <span>{unseenMessages} new messages</span>
+                unseenMessages > 0 && (
+                  <Typography>
+                    <Plural
+                      id="chat.feed.unseen-messages"
+                      value={unseenMessages}
+                      one="# new message"
+                      other="# new messages"
+                    />
+                  </Typography>
+                )
               }
               sx={{
                 backgroundColor: theme.palette.secondary.main,

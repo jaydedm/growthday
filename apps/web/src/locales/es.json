@@ -7,8 +7,8 @@
       "navigation-drawer": "Cajón de navegación",
       "search": "Búsqueda"
     },
-    "referral": "Promueve GrowthDay!",
     "profile-picture": "Foto de perfil",
+    "referral": "Promueve GrowthDay!",
     "sign-up": "Comience la prueba gratuita",
     "upgrade": "Actualización"
   },
@@ -101,6 +101,10 @@
     }
   },
   "chat": {
+    "feed": {
+      "emptyState": "¡Bienvenido! Empecemos una conversación.",
+      "unseen-messages": "{unseenMessages, plural, one {# mensaje nuevo} other {# mensajes nuevos}}"
+    },
     "hooks": {
       "Ban-User-Error": "Se ha producido un error al intentar bloquear al usuario.",
       "Delete-Message-Error": "Se ha producido un error al intentar eliminar el mensaje.",
@@ -1392,14 +1396,14 @@
     },
     "header": {
       "heading": "¡¡Gane 50% de comisiones promocionando GrowthDay!!",
-      "subHeading": "¡Gana dinero por promocionar GrowthDay!",
-      "title": "Programa Embajador",
       "promotingSteps": {
         "item1": "Envíe a las personas su enlace de afiliado en esta página. Cuando compren a través de su enlace, usted recibirá un pago.",
         "item2": "¡Simplemente ingrese su dirección de PayPal a continuación (obligatoria para que le paguemos) y nuestro sistema generará su enlace de referencia a continuación!",
         "item3": "Promocione su enlace y obtenga una comisión recurrente del 50 % en nuestra oferta mensual de dominio ($49/mes) y una comisión única del 50 % en nuestra oferta anual ($499/año). [Nota: los precios varían según la ubicación debido a las ventas impuestos, etc.).",
         "item4": "¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics enviaste a tu enlace, cuántos clientes potenciales tienes (esta es la cantidad de personas que han creado una cuenta GrowthDay a través de ti en cualquier nivel). , incluidas las pruebas gratuitas) y luego Suscriptores pagos (esta es la cantidad de personas que compraron y por las que obtienes comisiones). Ten en cuenta que un suscriptor pago puede tardar entre 3 y 5 días en aparecer a continuación, dependiendo de cuándo. "
-      }
+      },
+      "subHeading": "¡Gana dinero por promocionar GrowthDay!",
+      "title": "Programa Embajador"
     },
     "recurring": {
       "heading": "Ganará una comisión recurrente del 25% en estos niveles de miembros referidos:",
@@ -1653,6 +1657,7 @@
   "state-select-element": {
     "no-selection": "Selecciona un estado"
   },
+  "test": "{0, plural, one {# Moneda de crecimiento} other {# Monedas de crecimiento}}",
   "upsell": {
     "modal": {
       "close": "Cerrar",

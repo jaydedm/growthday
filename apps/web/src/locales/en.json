@@ -7,8 +7,8 @@
       "navigation-drawer": "Navigation Drawer",
       "search": "Search"
     },
-    "referral": "Promote GrowthDay!",
     "profile-picture": "Profile picture",
+    "referral": "Promote GrowthDay!",
     "sign-up": "Start free trial",
     "upgrade": "Upgrade"
   },
@@ -101,6 +101,10 @@
     }
   },
   "chat": {
+    "feed": {
+      "emptyState": "Welcome! Let's start a conversation.",
+      "unseen-messages": "{unseenMessages, plural, one {# new message} other {# new messages}}"
+    },
     "hooks": {
       "Ban-User-Error": "There was an error attempting to ban the user.",
       "Delete-Message-Error": "There was an error attempting to delete your message.",
@@ -1392,14 +1396,14 @@
     },
     "header": {
       "heading": "Earn 50% Commissions Promoting GrowthDay!!",
-      "subHeading": "Get paid for promoting GrowthDay!",
-      "title": "Ambassador Program",
       "promotingSteps": {
         "item1": "Send people your affiliate link on this page to people. When they buy via your link you get paid.",
         "item2": "Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!",
         "item3": "Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).",
         "item4": "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a paid subscriber' to show up below depending on when/"
-      }
+      },
+      "subHeading": "Get paid for promoting GrowthDay!",
+      "title": "Ambassador Program"
     },
     "recurring": {
       "heading": "You'll Earn 25% Recurring Commission on These Referred Member Levels:",
@@ -1653,6 +1657,7 @@
   "state-select-element": {
     "no-selection": "Select a state"
   },
+  "test": "{0, plural, one {# Growth Coin} other {# Growth Coins}}",
   "upsell": {
     "modal": {
       "close": "Close",

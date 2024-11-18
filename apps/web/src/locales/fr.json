@@ -7,8 +7,8 @@
       "navigation-drawer": "Tiroir de navigation",
       "search": "Rechercher"
     },
-    "referral": "Promouvez GrowthDay!",
     "profile-picture": "Photo de profil",
+    "referral": "Promouvez GrowthDay!",
     "sign-up": "Commencez l'essai gratuit",
     "upgrade": "Mettre à niveau"
   },
@@ -101,6 +101,10 @@
     }
   },
   "chat": {
+    "feed": {
+      "emptyState": "Bienvenue! Entamons une conversation.",
+      "unseen-messages": "{unseenMessages, plural, one {# nouveau message} other {# nouveaux messages}}"
+    },
     "hooks": {
       "Ban-User-Error": "Une erreur s'est produite lors de la tentative de bannissement de l'utilisateur.",
       "Delete-Message-Error": "Une erreur s'est produite lors de la tentative de suppression de votre message.",
@@ -1392,14 +1396,14 @@
     },
     "header": {
       "heading": "Gagnez 50 % de commissions en promouvant GrowthDay !!",
-      "subHeading": "Soyez payé pour la promotion de GrowthDay !",
-      "title": "Programme Ambassadeur",
       "promotingSteps": {
         "item1": "Envoyez aux gens votre lien d'affiliation sur cette page. Lorsqu'ils achètent via votre lien, vous êtes payé.",
         "item2": "Entrez simplement votre adresse paypal ci-dessous (obligatoire pour que nous puissions vous payer), et notre système générera votre lien de parrainage ci-dessous !",
         "item3": "Faites la promotion de votre lien et obtenez 50 % de commission récurrente sur notre offre mensuelle de maîtrise (49 $/mois) et 50 % une fois sur notre offre annuelle (499 $/an). [Remarque : les prix varient selon l'emplacement en raison des ventes. fiscale, etc.).",
         "item4": "Vous pouvez voir tous vos résultats ci-dessous ! Vous pouvez voir combien de clics vous avez envoyés vers votre lien, combien de leads vous avez (c'est le nombre de personnes qui ont créé un compte GrowthDay via vous à n'importe quel niveau , y compris les essais gratuits), puis les abonnés payants (il s'agit du nombre de personnes qui ont acheté et pour lesquelles vous recevez des commissions). Veuillez noter : cela peut prendre 3 à 5 jours pour qu'un abonné payant apparaisse ci-dessous en fonction du moment/. "
-      }
+      },
+      "subHeading": "Soyez payé pour la promotion de GrowthDay !",
+      "title": "Programme Ambassadeur"
     },
     "recurring": {
       "heading": "Vous gagnerez une commission récurrente de 25% sur les niveaux de membres parrainés suivants:",
@@ -1653,6 +1657,7 @@
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
   },
+  "test": "{0, plural, one {# Growth Coin} other {# Pièces de croissance}}",
   "upsell": {
     "modal": {
       "close": "Fermer",
