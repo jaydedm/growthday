@@ -13,7 +13,6 @@ struct CommentItemView: View {
     @State private var badges: UserProfileBadges?
     @Environment(CommentListViewModel.self) private var model
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    @Binding var selectedCommentForReply: CommentItem?
 
     var body: some View {
         HStack(alignment: .top) {
@@ -70,7 +69,6 @@ struct CommentItemView: View {
             }
             Spacer()
         }
-        .padding(.bottom, 2)
     }
 
     @ViewBuilder
@@ -124,8 +122,8 @@ struct CommentItemView: View {
             if openReplyInSheet {
                 VStack{}
                     .sheet(isPresented:Binding(
-                        get: { selectedCommentForReply?.id == comment.id },
-                        set: { _ in selectedCommentForReply = nil }
+                        get: { model.selectedCommentForReply != nil },
+                        set: { _ in model.selectedCommentForReply = nil }
                     ) ){
                         VStack{
                             HStack{
@@ -154,16 +152,16 @@ struct CommentItemView: View {
                         showImagePicker: showImagePicker
                     ),
                     isActive: Binding(
-                        get: { selectedCommentForReply?.id == comment.id },
-                        set: { _ in selectedCommentForReply = nil }
+                        get: { model.selectedCommentForReply != nil },
+                        set: { _ in model.selectedCommentForReply = nil }
                     )
                 ) {}.opacity(0)
             }
-            Button(action: { $selectedCommentForReply.wrappedValue = comment }) {
+            Button(action: { model.selectedCommentForReply = comment }) {
             Text(replyText(for: comment.commentsCount))
                 .typography(.captionSemibold)
                 .foregroundStyle(.textSecondary)
-                .frame(minWidth: 60, minHeight: 36)
+                .frame(minWidth: 60)
         }
             .buttonStyle(PlainButtonStyle())
         }

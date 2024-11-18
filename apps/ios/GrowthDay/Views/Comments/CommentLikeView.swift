@@ -20,7 +20,7 @@ struct CommentLikeView: View {
                     .typography(.captionSemibold)
                     .foregroundStyle(.textSecondary)
             }
-            .frame(minWidth: 36, minHeight: 36)
+            .frame(minWidth: 36)
             .contentShape(Rectangle())
         }
         .disabled(isProcessing)

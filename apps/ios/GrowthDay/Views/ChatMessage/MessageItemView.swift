@@ -42,6 +42,7 @@ struct MessageItemView: View {
 
                 RichTextReaderView(.constant(message.content))
                     .typography(.body)
+                    .offset(y: -8)
             }
         }
         .onFirstAppear {

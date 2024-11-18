@@ -73,7 +73,7 @@ struct ChatListView: View {
                 ForEach(viewModel.list, id: \.id) { message in
                     MessageItemView(message: message)
                         .id(message.id)
-                        .padding(.vertical, 4)
+                        .padding(.top, 2)
                         .onAppear {
                             if message == viewModel.list.first {
                                 loadOlderMessages(proxy: proxy)

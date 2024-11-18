@@ -18,13 +18,13 @@ struct CommentListView: View {
 
     var showImagePicker = false
     var openReplyInSheet: Bool = false
+    var keyboardAware: Bool = false
 
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     @State private var isUserAtBottom = true
     @State private var isLoadingOlderComments = false
 
-    @State private var selectedCommentForReply: CommentItem? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -41,20 +41,34 @@ struct CommentListView: View {
                 }
             }
 
-            if selectedCommentForReply == nil {
-                CommentInputView(
-                    commentText: $commentText,
-                    imageInputs: $imageInputs,
-                    isImageProcessing: $isImageProcessing,
-                    focusedField: focusedField,
-                    commentType: commentType,
-                    showImagePicker: showImagePicker,
-                    onCommentSubmit: handleCommentSubmit
-                )
+            if commentModel.selectedCommentForReply == nil {
+                if keyboardAware {
+                    CommentInputView(
+                        commentText: $commentText,
+                        imageInputs: $imageInputs,
+                        isImageProcessing: $isImageProcessing,
+                        focusedField: focusedField,
+                        commentType: commentType,
+                        showImagePicker: showImagePicker,
+                        onCommentSubmit: handleCommentSubmit
+                    )
+                    .keyboardAware()
+                }else{
+                    CommentInputView(
+                        commentText: $commentText,
+                        imageInputs: $imageInputs,
+                        isImageProcessing: $isImageProcessing,
+                        focusedField: focusedField,
+                        commentType: commentType,
+                        showImagePicker: showImagePicker,
+                        onCommentSubmit: handleCommentSubmit
+                    )
+                }
 
             }
 
         }
+        .padding(.top, 16)
         .sheet(isPresented: Binding(get: { selectedCommentForEdit != nil }, set: { _ in selectedCommentForEdit = nil })) {
             if let selectedCommentForEdit {
                 EditCommentModal(editedText: $editedCommentText, onSave: { saveEditedComment() })
@@ -84,9 +98,9 @@ struct CommentListView: View {
     @ViewBuilder
     private func CommentItems(proxy: ScrollViewProxy) -> some View {
         ScrollView {
-            LazyVStack(spacing: 8) {
+            LazyVStack(spacing: 0) {
                 ForEach(commentModel.list, id: \.id) { comment in
-                    CommentItemView(comment: comment, showImagePicker: showImagePicker, openReplyInSheet: openReplyInSheet, selectedCommentForReply: $selectedCommentForReply)
+                    CommentItemView(comment: comment, showImagePicker: showImagePicker, openReplyInSheet: openReplyInSheet)
                         .id(comment.id)
                         .onAppear {
                             if comment == commentModel.list.first {
@@ -100,11 +114,11 @@ struct CommentListView: View {
                                 editedCommentText = comment.content
                             })
                         }
+                       
                 }
             }
             .id(commentModel.list.count / 200)
             .padding(.horizontal, 16)
-            .padding(.top, 8)
             .background(
                 GeometryReader { geo in
                     Color.clear
