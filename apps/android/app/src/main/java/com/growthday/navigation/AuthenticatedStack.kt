@@ -58,9 +58,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.google.gson.Gson
 import com.growthday.R
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
@@ -93,6 +91,7 @@ import com.growthday.screens.ViewAllScreen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
 import kotlinx.coroutines.launch
@@ -112,6 +111,7 @@ val LocalSearchJournalViewModelProvider =
 @Composable
 fun AuthenticatedStack() {
     val navController = rememberNavController()
+    val paywallProvider = LocalPaywallProviderModel.current
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val searchJournalModel: SearchJournalModel = hiltViewModel()
     val checklistViewModel: ChecklistViewModel = hiltViewModel()
@@ -119,6 +119,10 @@ fun AuthenticatedStack() {
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val showBottomBar = remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        paywallProvider.showPaywall()
+    }
 
     val routesWithoutTopBar = listOf(
         Screen.You.route,

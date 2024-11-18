@@ -37,12 +37,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.growthday.R
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
 import com.growthday.navigation.LocalLifescoreViewModel
-import com.growthday.services.OfferPlacement
 import com.growthday.views.GrowthCoinSnackbar
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
 import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.modifiers.Button
@@ -54,6 +55,7 @@ import java.util.Locale
 
 @Composable
 fun LifeScoreScreen() {
+    val paywallProvider = LocalPaywallProviderModel.current
     val navController = LocalLifescoreNavController.current
     val viewModel = LocalLifescoreViewModel.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
@@ -123,9 +125,14 @@ fun LifeScoreScreen() {
                 .buttonDefault()
                 .fillMaxWidth(),
                 type = ButtonType.Primary,
-                locked = false,
-                placement = OfferPlacement.LIFESCORES,
-                onClick = { navController.navigate("lifescores_assessment/") }) {
+                onClick = {
+                    paywallProvider.showPaywallForLockedContent(
+                        placement = OfferPlacement.LIFESCORES,
+                        validEntitlementsClickHandler = {
+                            navController.navigate("lifescores_assessment/")
+                        }
+                    )
+                }) {
                 Text(stringResource(R.string.lifescores_take_assessment_button_text))
             }
         }

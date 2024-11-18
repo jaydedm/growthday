@@ -1,7 +1,8 @@
 package com.growthday.models
 
-import com.growthday.services.Entitlement
-import com.growthday.services.RevenueCatService
+import android.util.Log
+import com.growthday.domain.repository.RevenueCatRepository
+import com.growthday.enums.Entitlement
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.EntitlementInfo
 import com.revenuecat.purchases.Purchases
@@ -11,8 +12,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class SubscriptionPlan : UpdatedCustomerInfoListener {
+@Singleton
+class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
+    @Inject
+    lateinit var revenueCatRepository: RevenueCatRepository
+
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     private var _name = MutableStateFlow("No Subscription")
@@ -28,13 +35,27 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
     private val currentSubscription = _currentSubscription
 
     init {
-        Purchases.sharedInstance.updatedCustomerInfoListener = this
-        get()
+        try {
+            Purchases.sharedInstance.updatedCustomerInfoListener = this
+            get()
+        } catch (e: UninitializedPropertyAccessException) {
+            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
+            CoroutineScope(Dispatchers.Default).launch {
+                revenueCatRepository.configure()
+            }
+        }
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {
-        customerInfo.value = newCustomerInfo
-        get()
+        try {
+            customerInfo.value = newCustomerInfo
+            get()
+        } catch (e: UninitializedPropertyAccessException) {
+            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
+            CoroutineScope(Dispatchers.Default).launch {
+                revenueCatRepository.configure()
+            }
+        }
     }
 
     fun get() {
@@ -79,12 +100,18 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
     }
 
     private suspend fun refreshPlanDetails() {
-        val productId = currentSubscription?.value?.value?.productIdentifier
-
-        if (productId != null) {
-            val product = RevenueCatService.productBy(productId)
-            if (product != null) {
-                name.value = product.title
+        try {
+            val productId = currentSubscription?.value?.value?.productIdentifier
+            if (productId != null) {
+                val product = revenueCatRepository.productBy(productId)
+                if (product != null) {
+                    name.value = product.title
+                }
+            }
+        } catch (e: UninitializedPropertyAccessException) {
+            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
+            CoroutineScope(Dispatchers.Default).launch {
+                revenueCatRepository.configure()
             }
         }
     }
@@ -111,15 +138,15 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
     private fun syncSubscriptionAttributes() {
         when (status.value) {
             SubscriptionStatus.ACTIVE -> {
-                RevenueCatService.setAttributes(mapOf("active_sub_plan" to name.value))
+                revenueCatRepository.setAttributes(mapOf("active_sub_plan" to name.value))
             }
 
             SubscriptionStatus.CANCELLED -> {
-                RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
+                revenueCatRepository.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
 
             SubscriptionStatus.EXPIRED -> {
-                RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
+                revenueCatRepository.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
 
             SubscriptionStatus.NONE -> return

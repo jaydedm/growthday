@@ -6,11 +6,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,13 +14,9 @@ import androidx.compose.ui.platform.testTag
 import com.growthday.LocalAuthSession
 import com.growthday.models.AuthStatus
 import com.growthday.services.DataDogService
-import com.growthday.services.Entitlement
-import com.growthday.services.RevenueCatService
-import com.growthday.services.StatsigService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.Identifiers
-import com.revenuecat.purchases.ui.revenuecatui.PaywallDialog
-import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
+import com.growthday.views.PaywallProvider
 
 @Composable
 fun AppNavigator() {
@@ -32,19 +24,13 @@ fun AppNavigator() {
     val authStatus = authSession.authStatus.collectAsState()
     val userId = authSession.userId.collectAsState()
     val email = authSession.email.observeAsState()
-    var isShowingPaywall by remember { mutableStateOf(false) }
 
     LaunchedEffect(userId.value) {
         if (userId.value != null) {
+            authSession.identify()
             AnalyticsService.identify(userId.value!!)
-            RevenueCatService.signIn(userId.value!!)
-            StatsigService.identify(userId.value!!, email = email.value)
             DataDogService.identify(userId.value!!, email = email.value)
         }
-    }
-
-    LaunchedEffect(Unit) {
-        isShowingPaywall = !RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)
     }
 
     when (authStatus.value) {
@@ -60,14 +46,9 @@ fun AppNavigator() {
         }
 
         AuthStatus.SIGNED_IN -> {
-            AuthenticatedStack()
-            PaywallDialog(
-                PaywallDialogOptions.Builder()
-                    .setShouldDisplayBlock {
-                        isShowingPaywall
-                    }
-                    .build()
-            )
+            PaywallProvider {
+                AuthenticatedStack()
+            }
         }
 
         AuthStatus.SIGNED_OUT -> {

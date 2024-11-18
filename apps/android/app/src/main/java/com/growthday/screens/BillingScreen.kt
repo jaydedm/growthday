@@ -16,10 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import com.growthday.LocalAuthSession
 import com.growthday.models.SubscriptionStatus
 import com.growthday.navigation.LocalSubscriptionPlan
-import com.growthday.services.ParameterStoreKey
-import com.growthday.services.StatsigService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.modifiers.Button
@@ -27,6 +26,7 @@ import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun BillingScreen() {
+    val authSessionModel = LocalAuthSession.current
     val navController = LocalYouScreenNavController.current
     val subscriptionPlan = LocalSubscriptionPlan.current
     val uriHandler = LocalUriHandler.current
@@ -55,20 +55,35 @@ fun BillingScreen() {
 
                     when (subscriptionStatus.value) {
                         SubscriptionStatus.ACTIVE -> {
-                            Text(name.value, modifier = Modifier.fillMaxWidth()
-                                .wrapContentHeight())
+                            Text(
+                                name.value, modifier = Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentHeight()
+                            )
                         }
+
                         SubscriptionStatus.CANCELLED -> {
-                            Text("Cancelled", modifier = Modifier.fillMaxWidth()
-                                .wrapContentHeight())
+                            Text(
+                                "Cancelled", modifier = Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentHeight()
+                            )
                         }
+
                         SubscriptionStatus.EXPIRED -> {
-                            Text("Expired", modifier = Modifier.fillMaxWidth()
-                                .wrapContentHeight())
+                            Text(
+                                "Expired", modifier = Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentHeight()
+                            )
                         }
+
                         SubscriptionStatus.NONE -> {
-                            Text(name.value, modifier = Modifier.fillMaxWidth()
-                                .wrapContentHeight())
+                            Text(
+                                name.value, modifier = Modifier
+                                    .fillMaxWidth()
+                                    .wrapContentHeight()
+                            )
                         }
                     }
                 }
@@ -81,8 +96,8 @@ fun BillingScreen() {
                             .weight(0.3f),
                         type = ButtonType.Ghost,
                         onClick = {
-                           // Navigate to the web link
-                            val url = StatsigService.store(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
+                            // Navigate to the web link
+                            val url = authSessionModel.setWebSubscriptionManagemetnUrl()
                             uriHandler.openUri(url)
                         }
                     ) {
@@ -98,10 +113,25 @@ fun BillingScreen() {
                         }
                     ) {
                         when (subscriptionStatus.value) {
-                            SubscriptionStatus.ACTIVE -> Text("Manage", style = typography(textVariant = TextVariant.Button))
-                            SubscriptionStatus.CANCELLED -> Text("Renew", style = typography(textVariant = TextVariant.Button))
-                            SubscriptionStatus.EXPIRED -> Text("Renew", style = typography(textVariant = TextVariant.Button))
-                            SubscriptionStatus.NONE -> Text("Subscribe", style = typography(textVariant = TextVariant.Button))
+                            SubscriptionStatus.ACTIVE -> Text(
+                                "Manage",
+                                style = typography(textVariant = TextVariant.Button)
+                            )
+
+                            SubscriptionStatus.CANCELLED -> Text(
+                                "Renew",
+                                style = typography(textVariant = TextVariant.Button)
+                            )
+
+                            SubscriptionStatus.EXPIRED -> Text(
+                                "Renew",
+                                style = typography(textVariant = TextVariant.Button)
+                            )
+
+                            SubscriptionStatus.NONE -> Text(
+                                "Subscribe",
+                                style = typography(textVariant = TextVariant.Button)
+                            )
                         }
                     }
                 }
@@ -116,7 +146,10 @@ fun BillingScreen() {
                         uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
                     }
                 ) {
-                    Text("View details on Google Play", style = typography(textVariant = TextVariant.Button))
+                    Text(
+                        "View details on Google Play",
+                        style = typography(textVariant = TextVariant.Button)
+                    )
                 }
             }
 
@@ -133,7 +166,11 @@ fun BillingScreen() {
                         uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
                     }
                 ) {
-                    Text("Cancel Subscription", color = Color.Red, style = typography(textVariant = TextVariant.Button))
+                    Text(
+                        "Cancel Subscription",
+                        color = Color.Red,
+                        style = typography(textVariant = TextVariant.Button)
+                    )
                 }
                 Spacer(Modifier.weight(1f))
             }

@@ -32,9 +32,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.storage.StorageAccessLevel
 import com.growthday.R
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.ImageInput
-import com.growthday.services.OfferPlacement
 import com.growthday.views.ImagePicker
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 
@@ -54,7 +55,6 @@ fun JournalEditor(
     imageUrl: String? = null,
     isPromptSelected: Boolean = true
 ) {
-
     val focusedEditorIndex = remember { mutableIntStateOf(0) }
 
     val defaultContainerModifier = Modifier
@@ -156,6 +156,8 @@ fun JournalEditorFooter(
     maxImageCount: Int
 
 ) {
+    val paywallProvider = LocalPaywallProviderModel.current
+
     Row(
         modifier = Modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -185,14 +187,16 @@ fun JournalEditorFooter(
             } else {
                 Spacer(modifier = Modifier)
             }
-
             Button(
-                onClick = onNextClick,
+                onClick = {
+                    paywallProvider.showPaywallForLockedContent(
+                        placement = OfferPlacement.JOURNAL,
+                        validEntitlementsClickHandler = onNextClick
+                    )
+                },
                 enabled = currentQuestionIndex < (questions.size - 1) || isSaveEnabled,
                 modifier = Modifier,
                 type = ButtonType.Primary,
-                locked = true,
-                placement = OfferPlacement.JOURNAL
             ) {
                 Text(if (currentQuestionIndex < questions.size - 1) stringResource(R.string.next) else buttonLabel)
             }
