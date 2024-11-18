@@ -13,7 +13,9 @@ jest.mock('../client/revenuecat-client', () => {
     ...jest.requireActual('../client/revenuecat-client'),
     getRcCustomer: jest.fn(() => {
       return {
-        activeEntitlementIds: ['entitlement-01', 'entitlement-02']
+        activeEntitlementIds: ['entitlement-01', 'entitlement-02'],
+        // mock returns no subs which results in membership status `none`
+        subscriptions: []
       };
     })
   };
@@ -43,9 +45,6 @@ const subscriberAttributes = {
   $attribute_mixedCasing: {
     updated_at_ms: 1729600265663,
     value: 'value'
-  },
-  gd_membership_status: {
-    value: 'expired'
   }
 };
 
@@ -170,29 +169,36 @@ describe('toBrazeEventName', () => {
 });
 
 describe('mapToBrazeAttribute', () => {
-  it('should map to Braze user attributes', async () => {
-    const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
+  test.each([
+    { store: 'APP_STORE', includeMembershipStatus: true },
+    { store: 'PROMOTIONAL', includeMembershipStatus: false }
+  ])(
+    'should map to Braze user attributes for store $store',
+    async ({ store, includeMembershipStatus }) => {
+      const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
 
-    rcEvent.properties.subscriberAttributes = subscriberAttributes;
+      rcEvent.properties.store = store;
+      rcEvent.properties.subscriberAttributes = subscriberAttributes;
 
-    const userAttributes = await mapToBrazeAttribute(
-      rcEvent,
-      BrazeEventName.INITIAL_PURCHASE
-    );
+      const userAttributes = await mapToBrazeAttribute(
+        rcEvent,
+        BrazeEventName.INITIAL_PURCHASE
+      );
 
-    expect(userAttributes).toEqual({
-      external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
-      email: 'johndoe@example.com',
-      first_name: 'John Michael',
-      last_name: 'Doe',
-      gender: 'M',
-      phone: '+12345678900',
-      active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
-      gd_membership_status: 'expired',
-      attribute_without_dollar: 'value',
-      attribute_mixed_casing: 'value'
-    });
-  });
+      expect(userAttributes).toEqual({
+        external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+        email: 'johndoe@example.com',
+        first_name: 'John Michael',
+        last_name: 'Doe',
+        gender: 'M',
+        phone: '+12345678900',
+        active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
+        gd_membership_status: includeMembershipStatus ? 'none' : undefined,
+        attribute_without_dollar: 'value',
+        attribute_mixed_casing: 'value'
+      });
+    }
+  );
 });
 
 describe('mapToBrazePurchase', () => {

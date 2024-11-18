@@ -47,8 +47,7 @@ const attributes = {
   first_name: 'John Michael',
   last_name: 'Doe',
   phone: '+12345678900',
-  active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
-  gd_membership_status: 'active'
+  active_entitlement_ids: ['entitlement-01', 'entitlement-02']
 };
 
 describe('handler', () => {
@@ -78,7 +77,7 @@ describe('handler', () => {
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
-          attributes: [attributes],
+          attributes: [{ ...attributes, gd_membership_status: 'active' }],
           events: [
             expect.objectContaining({
               external_id: USER_ID,
@@ -108,59 +107,79 @@ describe('handler', () => {
     {
       rcEventType: 'INITIAL_PURCHASE',
       periodType: 'TRIAL',
-      expectedType: 'trial_started'
+      expectedType: 'trial_started',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'TRIAL',
-      expectedType: 'trial_cancelled'
+      expectedType: 'trial_cancelled',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'cancellation'
+      expectedType: 'cancellation',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'UNCANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'uncancellation'
+      expectedType: 'uncancellation',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'SUBSCRIPTION_PAUSED',
       periodType: 'NORMAL',
-      expectedType: 'subscription_paused'
+      expectedType: 'subscription_paused',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'EXPIRATION',
       periodType: 'NORMAL',
-      expectedType: 'expiration'
+      expectedType: 'expiration',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'BILLING_ISSUE',
       periodType: 'NORMAL',
-      expectedType: 'billing_issue'
+      expectedType: 'billing_issue',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'PRODUCT_CHANGE',
       periodType: 'NORMAL',
-      expectedType: 'product_change'
+      expectedType: 'product_change',
+      expectedMembershipStatus: 'active'
     },
     {
       rcEventType: 'NON_RENEWING_PURCHASE',
-      expectedType: 'promo_granted',
       periodType: 'PROMOTIONAL',
-      store: 'PROMOTIONAL'
+      store: 'PROMOTIONAL',
+      expectedType: 'promo_granted',
+      expectedMembershipStatus: undefined
     }
   ])(
     'should handle $rcEventType events as custom events',
-    async ({ rcEventType, periodType, store, expectedType }) => {
+    async ({
+      rcEventType,
+      periodType,
+      store,
+      expectedType,
+      expectedMembershipStatus
+    }) => {
       const sqsEvent = mockSqsEvent(rcEventType, periodType, store);
 
       const response = await handler(sqsEvent);
 
       expect(postBrazeUserTrack).toHaveBeenCalledWith(
         expect.objectContaining({
-          attributes: [attributes],
+          attributes: [
+            {
+              ...attributes,
+              gd_membership_status: expectedMembershipStatus
+            }
+          ],
           events: [
             expect.objectContaining({
               external_id: USER_ID,

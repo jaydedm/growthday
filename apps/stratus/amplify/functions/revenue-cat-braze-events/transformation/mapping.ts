@@ -132,9 +132,14 @@ export async function mapToBrazeAttribute(
 
   // If `gd_membership_status` is not set explicitly in input event
   if (!attributes['gd_membership_status']) {
-    const membershipStatus = getMembershipStatusV2(customer.subscriptions);
-    if (membershipStatus) {
-      attributes['gd_membership_status'] = membershipStatus;
+    // Not setting `gd_membership_status` for PROMOTIONAL grants
+    // For Stripe customers should be set explicitly by `stratus` integration
+    // This might be problematic for evergreen grants
+    if (event.properties.store !== 'PROMOTIONAL') {
+      const membershipStatus = getMembershipStatusV2(customer.subscriptions);
+      if (membershipStatus) {
+        attributes['gd_membership_status'] = membershipStatus;
+      }
     }
   }
 
