@@ -160,15 +160,7 @@ export function MeetupCommunityCard({
                     displayName={meetup.author?.displayName}
                     size={24}
                   />
-                  <Link
-                    onClick={(e) => e.stopPropagation()}
-                    href={urlJoin(
-                      'profile',
-                      meetup.author?.publicProfileId ?? ''
-                    )}
-                  >
                     {meetup.author?.displayName}
-                  </Link>
                 </Box>
               </Grid>
               <Grid item xs={12} sm="auto">
