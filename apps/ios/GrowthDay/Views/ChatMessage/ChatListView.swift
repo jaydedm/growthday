@@ -13,6 +13,7 @@ struct ChatListView: View {
     @State private var selectedMessageForEdit: ChatMessage?
     @State private var editedMessageText = ""
     @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @Environment(AuthSessionModel.self) private var authSession
 
 
     var body: some View {
@@ -104,8 +105,11 @@ struct ChatListView: View {
             })
             .task {
                 if let selfPublicProfileId = userProfileViewModel.userProfile?.publicProfileId {
+                    let isModerator = authSession.user?.isInGroup(.admin) == true ||
+                                      authSession.user?.isInGroup(.content) == true
+                    
                     // Fetch initial messages
-                    await viewModel.getMessageList(selfPublicProfileId: selfPublicProfileId, parentId: entityId)
+                    await viewModel.getMessageList(selfPublicProfileId: selfPublicProfileId, parentId: entityId, isModerator: isModerator)
 
                     viewModel.subscribeToChatRoomUpdateEvents()
                     viewModel.subscribeToMessageCreateEvents()

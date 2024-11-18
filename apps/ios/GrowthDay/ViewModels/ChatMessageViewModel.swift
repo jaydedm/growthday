@@ -42,7 +42,7 @@ class ChatMessageViewModel {
         onMessageDeleteSubscription?.cancel()
     }
 
-    func getMessageList(selfPublicProfileId: String, parentId: String?) async {
+    func getMessageList(selfPublicProfileId: String, parentId: String?, isModerator: Bool) async {
         guard let parentId = parentId else { return }
         self.selfPublicProfileId = selfPublicProfileId
 
@@ -55,16 +55,10 @@ class ChatMessageViewModel {
         guard let chatRoom = response.items.first else { return }
 
         self.chatRoom = chatRoom
-
-
-        if chatRoom.moderators?.contains(where: { moderator in
-            moderator == selfPublicProfileId
-        }) == true {
-            isModerator = true
-        }
-
-        if chatRoom.bannedUsers?.contains(where: { moderator in
-            moderator == selfPublicProfileId
+        self.isModerator = isModerator
+        
+        if chatRoom.bannedUsers?.contains(where: { id in
+            id == selfPublicProfileId
         }) == true {
             isBanned = true
         }
