@@ -119,3 +119,92 @@ suspend fun getRecommendations(
 
     return GrowthDayAPI.query(request)
 }
+
+suspend fun browseEntity(
+    entityType: EntityType,
+    tags: List<String>,
+    sortDirection: String = "DESC",
+    pageSize: Int = 20,
+    pageStart: Int = 0,
+    sortField: String = "publishAt",
+): List<SearchHit>? {
+    val operationName = "browseEntities"
+    val tagsJson = tags.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
+
+    val document = """
+        query BrowseEntities {
+            $operationName(
+                entityType: "$entityType",
+                tags: $tagsJson,
+                sortDirection: "$sortDirection",
+                pageSize: $pageSize,
+                pageStart: $pageStart,
+                sortField: "$sortField"
+            ) {
+                 total
+                 took
+                 suggest
+                 hits {
+                    _id
+                    _index
+                    _score
+                    _source {
+                        createdAt
+                        description
+                        duration
+                        enforceEntitlementsAt
+                        entityType
+                        id
+                        liveState
+                        order
+                        parentId
+                        publishAt
+                        redirectId
+                        requiredEntitlements
+                        rootEntityId
+                        startTime
+                        tags
+                        title
+                        updatedAt
+                        validUntil
+                        visibility
+                        images {
+                            height
+                            imageType
+                            url
+                            width
+                        }
+                    }
+                 }
+            }
+        }
+    """.trimIndent()
+
+    val request = SimpleGraphQLRequest<BrowseEntitiesResult>(
+        document,
+        mapOf(),
+        object : TypeToken<BrowseEntitiesResult>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.browseEntities?.hits
+}
+
+
+data class BrowseEntitiesResult(
+    val browseEntities: BrowseEntitiesData?
+)
+
+data class BrowseEntitiesData(
+    val total: Int?,
+    val took: Int?,
+    val suggest: String?,
+    val hits: List<SearchHit>?
+)
+
+data class SearchHit(
+    val _id: String?,
+    val _index: String?,
+    val _score: Float?,
+    val _source: Entity?
+)

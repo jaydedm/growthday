@@ -168,6 +168,7 @@
   <string name="keep_editing">Continue editando</string>
   <string name="last_name_label">Sobrenome</string>
   <string name="last_name_placeholder">Doe</string>
+  <string name="latest_classes">Últimas aulas</string>
   <string name="leads_label">Leads: %%1$d</string>
   <string name="learn_label">Aprender</string>
   <string name="learn_more">Saiba mais</string>
@@ -232,6 +233,7 @@
   <string name="log_out">Sair</string>
   <string name="logo_content_description">Logo da empresa</string>
   <string name="mark_complete">Marcar como Completo</string>
+  <string name="masterclass_series">Série Masterclass</string>
   <string name="meetup_call">Chamada de Encontro</string>
   <string name="meetup_detail_label">Detalhes do encontro</string>
   <string name="meetup_has_ended">O Meetup terminou</string>

@@ -17,6 +17,8 @@ import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.state.EventRSVPState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
+import com.growthday.services.api.queries.SearchHit
+import com.growthday.services.api.queries.browseEntity
 import com.growthday.services.api.queries.getRecommendations
 import com.growthday.services.api.queries.listEntitiesByType
 import com.growthday.services.api.requests.createEventRsvp
@@ -45,6 +47,7 @@ class LearnScreenModel @Inject constructor(
     val popular = MutableLiveData(emptyList<RecommendedItem>())
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
     val events = MutableLiveData(emptyList<Event>())
+    val masterclass = MutableLiveData(emptyList<SearchHit>())
 
     val courseFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val replayFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
@@ -53,6 +56,7 @@ class LearnScreenModel @Inject constructor(
     val popularFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val challengesFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val eventsFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val masterclassFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
 
     private val _eventRSVPStates = MutableStateFlow<Map<String, EventRSVPState>>(emptyMap())
     val eventRSVPStates: StateFlow<Map<String, EventRSVPState>> = _eventRSVPStates
@@ -88,6 +92,21 @@ class LearnScreenModel @Inject constructor(
                     }
                 }
             } ?: replayFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            browseEntity(entityType = EntityType.COURSE, tags = listOf("masterclass"))?.let {
+                when {
+                    it.isEmpty() -> {
+                        masterclassFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        masterclass.postValue(it)
+                        masterclassFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: masterclassFetchStatus.postValue(FetchStatus.ERROR)
         }
 
         viewModelScope.launch {

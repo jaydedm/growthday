@@ -65,6 +65,7 @@ import com.growthday.models.state.EventRSVPState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.api.FetchStatus
+import com.growthday.services.api.queries.SearchHit
 import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -102,6 +103,7 @@ fun LearnScreen(
     val topPicks by learnModel.topPicks.observeAsState()
     val trending by learnModel.trending.observeAsState()
     val popular by learnModel.popular.observeAsState()
+    val masterclass by learnModel.masterclass.observeAsState()
 
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
@@ -110,6 +112,7 @@ fun LearnScreen(
     val topPicksFetchStatus by learnModel.topPicksFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val trendingFetchStatus by learnModel.trendingFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val popularFetchStatus by learnModel.popularFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val masterclassFetchStatus by learnModel.masterclassFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     val authNavController = LocalAuthNavController.current
     val searchResults by searchModel.searchResults.observeAsState(emptyList())
@@ -164,7 +167,9 @@ fun LearnScreen(
                 trending = trending,
                 trendingFetchStatus = trendingFetchStatus,
                 popular = popular,
-                popularFetchStatus = popularFetchStatus
+                popularFetchStatus = popularFetchStatus,
+                masterclass = masterclass,
+                masterclassFetchStatus = masterclassFetchStatus
             )
         }
     }
@@ -193,6 +198,8 @@ private fun LearnContent(
     trendingFetchStatus: FetchStatus,
     popular: List<RecommendedItem>?,
     popularFetchStatus: FetchStatus,
+    masterclass: List<SearchHit>?,
+    masterclassFetchStatus: FetchStatus,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -250,7 +257,7 @@ private fun LearnContent(
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 EntityShelfHeader(
                     entities = it,
-                    title = stringResource(id = R.string.replays),
+                    title = stringResource(id = R.string.latest_classes),
                     status = replayFetchStatus
                 )
                 when (replayFetchStatus) {
@@ -311,6 +318,20 @@ private fun LearnContent(
                     }
                 }
             }
+            masterclass?.let {
+                if (masterclass.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    MasterclassShelfHeader(
+                        hits = masterclass,
+                        status = masterclassFetchStatus
+                    )
+                    when (masterclassFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> MasterclassShelf(hits = it)
+                        else -> NoContentView()
+                    }
+                }
+            }
             challenges?.let {
                 Spacer(modifier = Modifier.padding(top = 24.dp))
                 ChallengeShelfHeader()
@@ -351,6 +372,36 @@ private fun ChallengeShelf(
 }
 
 @Composable
+private fun MasterclassShelf(hits: List<SearchHit>) {
+    val context = LocalContext.current
+    val playerModel = rememberPlayerViewModel()
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = hits.size) {
+            val entity = hits[it]._source
+            entity?.getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        entity.act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel
+                            )
+                        )
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = entity.description
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun RecommendedShelf(items: List<RecommendedItem>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
@@ -378,6 +429,7 @@ private fun RecommendedShelf(items: List<RecommendedItem>) {
         }
     }
 }
+
 
 @Composable
 private fun EntityShelf(entities: List<Entity>) {
@@ -445,6 +497,41 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
         )
         if (status == FetchStatus.SUCCESS && entities.isNotEmpty()) {
             val entityType = entities.first().entityType.name
+            Button(
+                modifier = Modifier
+                    .height(35.dp)
+                    .padding(end = 16.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/$entityType"
+                        )
+                    }
+                }
+            ) {
+                ViewAllLabel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun MasterclassShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
+    val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.masterclass_series),
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
+        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
+            val entityType = hits.first()._source?.entityType?.name
             Button(
                 modifier = Modifier
                     .height(35.dp)

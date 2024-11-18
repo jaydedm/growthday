@@ -484,4 +484,6 @@
   <string name="top_picks_for_you">Top Picks For You</string>
   <string name="popular">Popular</string>
   <string name="trending">Trending</string>
+  <string name="latest_classes">Latest Classes</string>
+  <string name="masterclass_series">Masterclass Series</string>
 </resources>

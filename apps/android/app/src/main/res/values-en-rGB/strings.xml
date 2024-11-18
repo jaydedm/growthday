@@ -168,6 +168,7 @@
   <string name="keep_editing">Keep Editing</string>
   <string name="last_name_label">Last Name</string>
   <string name="last_name_placeholder">Doe</string>
+  <string name="latest_classes">Latest Classes</string>
   <string name="leads_label">Leads: %%1$d</string>
   <string name="learn_label">Learn</string>
   <string name="learn_more">Learn more</string>
@@ -232,6 +233,7 @@
   <string name="log_out">Log out</string>
   <string name="logo_content_description">Company Logo</string>
   <string name="mark_complete">Mark Complete</string>
+  <string name="masterclass_series">Masterclass Series</string>
   <string name="meetup_call">Meetup Call</string>
   <string name="meetup_detail_label">Meetup Details</string>
   <string name="meetup_has_ended">Meetup has ended</string>
