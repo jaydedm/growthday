@@ -7,8 +7,8 @@ extension Toolbars {
         
         self.title(content: title)
         
-        ToolbarItem(placement: .topBarTrailing) {
-            ShareButton(url: shareUrl ?? ShareUrls.challenge, title: title ?? "Challenge")
-        }
+//        ToolbarItem(placement: .topBarTrailing) {
+//            ShareButton(url: shareUrl ?? ShareUrls.challenge, title: title ?? "Challenge")
+//        }
     }
 }

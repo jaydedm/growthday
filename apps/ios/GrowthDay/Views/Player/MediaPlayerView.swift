@@ -194,8 +194,9 @@ struct PlayerTopControls: View {
 
                     Spacer()
 
-                    if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
-                    {
+                    if (player.currentItem?.entityType == .dailyfire || player.currentItem?.entityType == .event),
+                       let shareUrl = player.currentItem?.shareUrl,
+                       let entityId = player.currentItem?.entityId {
                         ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
                             ShareIcon()
                                 .stroke(.white)

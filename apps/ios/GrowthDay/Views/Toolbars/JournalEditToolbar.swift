@@ -45,7 +45,7 @@ struct JournalEditActions: View {
     
     var body: some View {
         HStack {
-            ShareButton(url: ShareUrls.journal, title: "Journal")
+//            ShareButton(url: ShareUrls.journal, title: "Journal")
             
             Button {
                 isPrivacyModalPresented.toggle()
