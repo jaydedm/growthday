@@ -7,7 +7,7 @@
       "navigation-drawer": "Gaveta de navegação",
       "search": "Pesquisar"
     },
-    "earn": "Ganhe $100",
+    "referral": "Promote GrowthDay!",
     "profile-picture": "Foto do perfil",
     "sign-up": "Comece o teste gratuito",
     "upgrade": "Atualizar"
@@ -1391,13 +1391,15 @@
       "title": "Diretrizes"
     },
     "header": {
-      "backgroundImage": {
-        "leftAlt": "Imagem de fundo esquerda do cabeçalho de referência",
-        "rightAlt": "Imagem de fundo direita do cabeçalho de referência"
-      },
-      "heading": "Compartilhe GrowthDay com um amigo",
-      "subHeading": "Ganhe comissões por indicar seus amigos, equipe e família para o GrowthDay!",
-      "title": "PROGRAMA DE REFERÊNCIA"
+      "heading": "Ganhe 50% de comissões promovendo o GrowthDay!!",
+      "subHeading": "Seja pago por promover o GrowthDay!",
+      "title": "Programa Embaixador",
+      "promotingSteps": {
+        "item1": "Envie às pessoas o seu link de afiliado nesta página. Quando elas compram através do seu link, você é pago.",
+        "item2": "Basta inserir seu endereço PayPal abaixo (obrigatório para efetuarmos o pagamento), e nosso sistema irá gerar seu link de indicação abaixo!",
+        "item3": "Promova seu link e receba 50% de comissão recorrente em nossa oferta mensal de domínio (US$ 49/mês) e 50% única em nossa oferta anual (US$ 499/ano). [Observação: os preços variam de acordo com o local devido às vendas impostos, etc.).",
+        "item4": "Você pode ver todos os seus resultados abaixo! Você pode ver quantos cliques você enviou para o seu link, quantos leads você obteve (este é o número de pessoas que criaram uma conta GrowthDay através de você em qualquer nível , incluindo avaliações gratuitas) e, em seguida, Assinantes Pagos (este é o número de pessoas que compraram e pelas quais você recebe comissões. Observação: pode levar de 3 a 5 dias para que um assinante pago apareça abaixo, dependendo de quando/). "
+      }
     },
     "recurring": {
       "heading": "Você ganhará 25% de comissão recorrente nos seguintes níveis de membro indicado:",

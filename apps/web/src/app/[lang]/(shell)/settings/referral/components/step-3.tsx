@@ -3,7 +3,6 @@
 import { useLingui } from '@lingui/react';
 import { darken, lighten, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 import Image from 'next/image';
 import { useGetReferralProfile } from '../api/get';
 import { GROWTHDAY_REFERRAL_URL } from '../constants';
@@ -13,7 +12,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import referralShareImage from '@/assets/images/referral-share.webp';
+import promoteGrowthdayShareImage from '@/assets/images/promote-growthday.webp';
 
 export function ReferralStep3() {
   const { palette } = useTheme();
@@ -64,7 +63,7 @@ export function ReferralStep3() {
                   height: 'auto',
                   objectFit: 'contain'
                 }}
-                src={referralShareImage}
+                src={promoteGrowthdayShareImage}
                 alt={i18n.t({
                   id: 'referral.step3.shareImageAlt',
                   message: 'Referral share graphic'

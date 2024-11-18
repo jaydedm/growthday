@@ -127,12 +127,12 @@ export function AppHeader() {
                     onClick={() => {
                       handleClick('nav-earn');
                     }}
-                    aria-label={i18n.t('app-header.earn')}
+                    aria-label={i18n.t('app-header.referral')}
                     sx={{
                       fontWeight: 600
                     }}
                   >
-                    <Trans id="app-header.earn">Earn $100</Trans>
+                    <Trans id="app-header.referral">Promote GrowthDay!</Trans>
                   </Button>
 
                   <Button

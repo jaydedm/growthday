@@ -7,7 +7,7 @@
       "navigation-drawer": "Tiroir de navigation",
       "search": "Rechercher"
     },
-    "earn": "Gagnez 100$",
+    "referral": "Promouvez GrowthDay!",
     "profile-picture": "Photo de profil",
     "sign-up": "Commencez l'essai gratuit",
     "upgrade": "Mettre à niveau"
@@ -1391,13 +1391,15 @@
       "title": "Directives"
     },
     "header": {
-      "backgroundImage": {
-        "leftAlt": "Image d'arrière-plan gauche de l'en-tête de référence",
-        "rightAlt": "Image d'arrière-plan droite de l'en-tête de référence"
-      },
-      "heading": "Suggérer GrowthDay à un ami",
-      "subHeading": "Gagnez des commissions en recommandant GrowthDay à vos amis, à votre équipe et à votre famille!",
-      "title": "PROGRAMME DE RÉFÉRENCE"
+      "heading": "Gagnez 50 % de commissions en promouvant GrowthDay !!",
+      "subHeading": "Soyez payé pour la promotion de GrowthDay !",
+      "title": "Programme Ambassadeur",
+      "promotingSteps": {
+        "item1": "Envoyez aux gens votre lien d'affiliation sur cette page. Lorsqu'ils achètent via votre lien, vous êtes payé.",
+        "item2": "Entrez simplement votre adresse paypal ci-dessous (obligatoire pour que nous puissions vous payer), et notre système générera votre lien de parrainage ci-dessous !",
+        "item3": "Faites la promotion de votre lien et obtenez 50 % de commission récurrente sur notre offre mensuelle de maîtrise (49 $/mois) et 50 % une fois sur notre offre annuelle (499 $/an). [Remarque : les prix varient selon l'emplacement en raison des ventes. fiscale, etc.).",
+        "item4": "Vous pouvez voir tous vos résultats ci-dessous ! Vous pouvez voir combien de clics vous avez envoyés vers votre lien, combien de leads vous avez (c'est le nombre de personnes qui ont créé un compte GrowthDay via vous à n'importe quel niveau , y compris les essais gratuits), puis les abonnés payants (il s'agit du nombre de personnes qui ont acheté et pour lesquelles vous recevez des commissions). Veuillez noter : cela peut prendre 3 à 5 jours pour qu'un abonné payant apparaisse ci-dessous en fonction du moment/. "
+      }
     },
     "recurring": {
       "heading": "Vous gagnerez une commission récurrente de 25% sur les niveaux de membres parrainés suivants:",

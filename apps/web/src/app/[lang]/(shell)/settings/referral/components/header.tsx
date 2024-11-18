@@ -1,133 +1,82 @@
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import referralBackgroundLeftImage from '@/assets/images/referral-background-left.webp';
-import referralBackgroundRightImage from '@/assets/images/referral-background-right.webp';
-import Image from 'next/image';
 
 export function ReferralHeader() {
-  const { i18n } = useLingui();
   return (
-    <Box position="relative">
-      <Box
-        sx={{ marginLeft: { xs: -2, md: -4 } }}
-        width="50%"
-        left={0}
-        top={0}
-        bottom={0}
-        position="absolute"
-        zIndex={0}
+    <Stack
+      position="relative"
+      direction="column"
+      pb="2rem"
+    >
+      <Paper
+        sx={{ backgroundImage: 'var(--mui-overlays-1)' }}
+        elevation={0}
       >
-        <Image
-          fill
-          style={{
-            objectFit: 'contain',
-            objectPosition: 'left center'
-          }}
-          src={referralBackgroundLeftImage}
-          alt={i18n.t({
-            id: 'referral.header.backgroundImage.leftAlt',
-            message: 'Referral header left background image'
-          })}
-        />
-      </Box>
-      <Box
-        sx={{ marginRight: { xs: -2, md: -4 } }}
-        width="50%"
-        right={0}
-        top={0}
-        bottom={0}
-        position="absolute"
-        zIndex={0}
-      >
-        <Image
-          fill
-          style={{
-            objectFit: 'contain',
-            objectPosition: 'right center'
-          }}
-          src={referralBackgroundRightImage}
-          alt={i18n.t({
-            id: 'referral.header.backgroundImage.rightAlt',
-            message: 'Referral header right background image'
-          })}
-        />
-      </Box>
-      <Stack
-        position="relative"
-        alignItems="center"
-        textAlign="center"
-        direction="column"
-      >
-        <Stack spacing={3} maxWidth={440} direction="column">
-          <Paper
-            sx={{ backgroundImage: 'var(--mui-overlays-1)' }}
-            elevation={0}
-          >
-            <Typography color="secondary.main" fontWeight="bold">
-              <Trans id="referral.header.title">REFERRAL PROGRAM</Trans>
-            </Typography>
-            <Typography variant="h6" fontWeight="bold">
-              <Trans id="referral.header.heading">
-                Share GrowthDay with a friend
-              </Trans>
-            </Typography>
-            <Typography>
+        <Stack direction="column">
+          <Typography mt="0" color="secondary.main" fontWeight="bold">
+            <Trans id="referral.header.title">Ambassador Program</Trans>
+          </Typography>
+          <Typography mt="0" variant="h6" fontWeight="bold">
+            <Trans id="referral.header.heading">
+              Earn 50% Commissions Promoting GrowthDay!!
+            </Trans>
+          </Typography>
+          <Stack spacing={1} pt="1rem" direction="column">
+            <Typography fontWeight="bold" marginTop={2} >
               <Trans id="referral.header.subHeading">
-                Earn Commissions for Referring Your Friends, Team and Family to
-                GrowthDay!
+                Get paid for promoting GrowthDay!
               </Trans>
             </Typography>
-          </Paper>
-          <Card>
-            <CardContent>
-              <Typography fontWeight="bold">
-                <Trans id="referral.recurring.heading">
-                  You&apos;ll Earn 25% Recurring Commission on These Referred
-                  Member Levels:
-                </Trans>
-              </Typography>
-
-              <Typography>
-                <Trans id="referral.recurring.subscription1">
-                  GrowthDay Pro Monthly: $29/mo
-                </Trans>
-              </Typography>
-              <Typography>
-                <Trans id="referral.recurring.subscription2">
-                  GrowthDay Mastery Monthly: $49/mo
-                </Trans>
-              </Typography>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent>
-              <Typography fontWeight="bold">
-                <Trans id="referral.firstOrder.heading">
-                  You&apos;ll Earn 25% First Order Commission on These Referred
-                  Member Levels:
-                </Trans>
-              </Typography>
-
-              <Typography>
-                <Trans id="referral.firstOrder.subscription1">
-                  GrowthDay Pro Annual: $299/year
-                </Trans>
-              </Typography>
-              <Typography>
-                <Trans id="referral.firstOrder.subscription2">
-                  GrowthDay Mastery Annual: $499/year
-                </Trans>
-              </Typography>
-            </CardContent>
-          </Card>
-        </Stack>
+            <ul>
+              <li>
+                <Typography >
+                  <Trans id="referral.header.promotingSteps.item1">
+                    Send people your affiliate link on this page to people. When they buy via your link you get paid.
+                  </Trans>
+                </Typography>
+              </li>
+              <li>
+                <Typography >
+                  <Trans id="referral.header.promotingSteps.item2">
+                    Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!
+                  </Trans>
+                </Typography>
+              </li>
+              <li>
+                <Typography >
+                  <Trans id="referral.header.promotingSteps.item3">
+                    Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).
+                  </Trans>
+                </Typography>
+              </li>
+              <li>
+                <Typography >
+                  <Trans id="referral.header.promotingSteps.item4">
+                    You can see all your results below! You can see how many Clicks you sent to your link, how many leads you&apos;ve got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a &apos;paid subscriber&apos; to show up below depending on when/
+                  </Trans>
+                </Typography>
+              </li>
+            </ul>
+          </Stack>
+        </Stack >
+      </Paper>
+      <Stack alignItems="center" direction="column" pt="1.5rem">
+        <iframe
+          src="//fast.wistia.net/embed/iframe/2adqekqxth?seo=true&videoFoam=false"
+          title="video title "
+          allow="autoplay; fullscreen"
+          allowtransparency="true"
+          frameborder="0"
+          scrolling="no"
+          class="wistia_embed"
+          name="wistia_embed"
+          msallowfullscreen
+          width="640"
+          height="360">
+        </iframe>
       </Stack>
-    </Box>
+    </Stack>
   );
 }
