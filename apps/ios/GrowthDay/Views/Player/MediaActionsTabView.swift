@@ -37,10 +37,11 @@ struct MediaActionsTabView: View {
                 }
                 MediaCommentView(focusedField: $focusedField)
                     .tag(MediaActions.comments)
-                NotesView()
-                    .tag(MediaActions.notes)
                 MediaChatView(focusedField: $focusedField)
                     .tag(MediaActions.chats)
+                NotesView()
+                    .tag(MediaActions.notes)
+              
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .onChange(of: viewState.activeTab) { handleTabChange(viewState.activeTab) }
@@ -71,36 +72,33 @@ struct MediaActionsTabView: View {
     func TabBar() -> some View {
         ZStack {
             GeometryReader {
+                let isChatVisible: Bool = player.currentItem?.entityType == .event &&
+                    (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
+                     player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
+                     player.currentItem?.liveState == EntityLiveState.ended.rawValue)
+
+                let tabs: [MediaActions] =  isChatVisible ? [.outline, .chats, .notes]: [.outline, .comments, .notes]
+
                 let width = $0.size.width
-                let borderWidth = width / CGFloat(MediaActions.allCases.count)
-                let selectedTabIndex = CGFloat(MediaActions.allCases.firstIndex(of: viewState.activeTab) ?? 1)
+                let borderWidth = width / CGFloat(tabs.count)
+                let selectedTabIndex = CGFloat(tabs.firstIndex(of: viewState.activeTab) ?? 1)
 
                 /// Tab items
                 VStack {
                     Spacer()
                     HStack(spacing: 0) {
-                        ForEach(MediaActions.allCases, id: \.rawValue) { tab in
-                            let isSelected: Bool = viewState.activeTab == tab
-                            let textColor: Color = isSelected ? Color(.textPrimary) : Color(.textSecondary)
+                        ForEach(tabs, id: \.rawValue) {tab in
+                            let isSelected = viewState.activeTab == tab
+                            let textColor = isSelected ? Color(.textPrimary) : Color(.textSecondary)
 
-                            let isChatVisible: Bool = player.currentItem?.entityType == .event &&
-                                (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
-                                 player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
-                                 player.currentItem?.liveState == EntityLiveState.ended.rawValue)
-                            let isCommentVisible: Bool = !isChatVisible
-                            let isLikeButtonVisible: Bool = player.currentItem?.entityType != .courseLesson
-                            let isOutlineVisible: Bool = player.currentItem?.entityType == .courseLesson
-
+                            let shouldShowLikeButton = tab == .outline && player.currentItem?.entityType != .courseLesson
                             Spacer()
 
-                            if tab == .outline {
-                                if isOutlineVisible {
-                                    tabItemView(tab: tab, textColor: textColor)
-                                } else if isLikeButtonVisible {
-                                    EntityLikesView(
-                                        socialProofModel: socialProofModel,
-                                        entityLikesViewModel: entityLikesModel
-                                    )
+                            if shouldShowLikeButton {
+                                EntityLikesView(
+                                    socialProofModel: socialProofModel,
+                                    entityLikesViewModel: entityLikesModel
+                                )
                                     .frame(maxWidth: .infinity)
                                     .onAppear {
                                         if let parentId = player.currentItem?.entityId {
@@ -112,21 +110,24 @@ struct MediaActionsTabView: View {
                                             Task { await socialProofModel.getOrCreate(parentId) }
                                         }
                                     }
-                                }
-
-                            } else if tab == .chats {
-                                if isChatVisible {
-                                    tabItemView(tab: tab, textColor: textColor)
-                                        .onFirstAppear{
+                            } else {
+                                Text(tab.rawValue)
+                                    .typography(.heading5)
+                                    .foregroundStyle(textColor)
+                                    .padding(.vertical, 12)
+                                    .frame(maxWidth: .infinity)
+                                    .onTapGesture {
+                                        withAnimation(.snappy) {
+                                            viewState.activeTab = tab
+                                            focusedField = nil
+                                        }
+                                    }
+                                    .onFirstAppear{
+                                        if tab == MediaActions.chats {
                                             viewState.activeTab = .chats
                                         }
-                                }
-                            } else if tab == .comments {
-                                if isCommentVisible {
-                                    tabItemView(tab: tab, textColor: textColor)
-                                }
-                            } else if tab == .notes {
-                                tabItemView(tab: tab, textColor: textColor)
+
+                                    }
                             }
 
                             Spacer()
@@ -151,7 +152,7 @@ struct MediaActionsTabView: View {
                     Rectangle()
                         .fill(.black)
                         .frame(width: borderWidth, height: 2)
-                        .offset(x: borderWidth * selectedTabIndex, y: 0.5)
+                        .offset(x: borderWidth * CGFloat(selectedTabIndex), y: 0.5)
                         .edgesIgnoringSafeArea(.horizontal)
                 }
 
@@ -167,29 +168,13 @@ struct MediaActionsTabView: View {
             }
         }.frame(height: 60)
     }
-
-    @ViewBuilder
-    private func tabItemView(tab: MediaActions, textColor: Color) -> some View {
-        Text(tab.rawValue)
-            .typography(.heading5)
-            .foregroundStyle(textColor)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity)
-            .onTapGesture {
-                withAnimation(.snappy) {
-                    viewState.activeTab = tab
-                    focusedField = nil
-                }
-            }
-    }
-
 }
 
 enum MediaActions: String, CaseIterable {
     case outline = "Outline"
     case comments = "Comments"
-    case chats = "Chats"
     case notes = "Notes"
+    case chats = "Chats"
 }
 
 enum MediaActionsTextInputs {
