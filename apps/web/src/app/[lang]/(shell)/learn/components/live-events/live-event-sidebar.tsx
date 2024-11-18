@@ -43,7 +43,7 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
   const theme = useTheme();
   const { data: event } = useGetEntity({ id: entity?.id });
   const [value, setValue] = useState<LiveEventTabsEnum>(
-    event && event.liveState === 'LIVE'
+    event && event.liveState === 'LIVE' || event?.liveState === 'ENDED' 
       ? LiveEventTabsEnum.CHAT
       : LiveEventTabsEnum.NOTES
   );
@@ -58,7 +58,7 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
 
   useEffect(() => {
     setValue(
-      event && event.liveState === 'LIVE'
+      event && event.liveState === 'LIVE' || event?.liveState === 'ENDED'
         ? LiveEventTabsEnum.CHAT
         : LiveEventTabsEnum.NOTES
     );
@@ -88,7 +88,7 @@ export function LiveEventSidebar({ entity }: LiveEventSidebarProps) {
             }
           }}
         >
-          {event && event.liveState === 'LIVE' && (
+          {event && event.liveState === 'LIVE' || event?.liveState === 'ENDED' && (
             <Tab
               label={<Trans id="learn.tabChat">Chat</Trans>}
               sx={{
