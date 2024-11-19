@@ -32,7 +32,7 @@ struct EventHeaderView: View {
                         }
                     }
                     if  viewModel.event?.liveState == .ended  {
-                        eventEndedBannerView
+                        EventEndedBannerView()
                     }
                 }
 
@@ -102,11 +102,14 @@ struct EventHeaderView: View {
         .padding(.bottom, 6)
     }
 
-    @ViewBuilder
-    private var eventEndedBannerView: some View {
+}
+
+
+struct EventEndedBannerView: View {
+    var body: some View {
         HStack {
             Spacer()
-            Text("The event has ended")
+            Text("The workshop has ended")
                 .typography(.body)
                 .italic()
                 .foregroundStyle(.white)

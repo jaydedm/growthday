@@ -699,6 +699,8 @@
 		7CF0F9502C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9462C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift */; };
 		7CF0F9512C4E4EB20054AFB1 /* RTETextViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */; };
 		7CF0F9532C4E6D440054AFB1 /* RichTextReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0F9522C4E6D440054AFB1 /* RichTextReaderView.swift */; };
+		7CF85A5D2CE73719006A0A91 /* EventLiveStateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF85A5C2CE73719006A0A91 /* EventLiveStateViewModel.swift */; };
+		7CF85A5F2CE738A2006A0A91 /* EventLiveStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF85A5E2CE738A2006A0A91 /* EventLiveStateView.swift */; };
 		7CF9B43B2C5143CA00848C1A /* JournalCreatePlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF9B43A2C5143CA00848C1A /* JournalCreatePlaceholder.swift */; };
 		7CFCC79D2C5C9181005ACDCF /* ShareUrls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCC79C2C5C9181005ACDCF /* ShareUrls.swift */; };
 		7CFCC79F2C5C9194005ACDCF /* ShareButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFCC79E2C5C9194005ACDCF /* ShareButton.swift */; };
@@ -1680,6 +1682,8 @@
 		7CF0F9462C4E4EB20054AFB1 /* RTETextViewAttachmentDelegateProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTETextViewAttachmentDelegateProvider.swift; sourceTree = "<group>"; };
 		7CF0F9472C4E4EB20054AFB1 /* RTETextViewDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RTETextViewDelegate.swift; sourceTree = "<group>"; };
 		7CF0F9522C4E6D440054AFB1 /* RichTextReaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RichTextReaderView.swift; sourceTree = "<group>"; };
+		7CF85A5C2CE73719006A0A91 /* EventLiveStateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLiveStateViewModel.swift; sourceTree = "<group>"; };
+		7CF85A5E2CE738A2006A0A91 /* EventLiveStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLiveStateView.swift; sourceTree = "<group>"; };
 		7CF9B43A2C5143CA00848C1A /* JournalCreatePlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalCreatePlaceholder.swift; sourceTree = "<group>"; };
 		7CFCC79C2C5C9181005ACDCF /* ShareUrls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareUrls.swift; sourceTree = "<group>"; };
 		7CFCC79E2C5C9194005ACDCF /* ShareButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareButton.swift; sourceTree = "<group>"; };
@@ -2582,6 +2586,7 @@
 				5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */,
 				529694662BD9424700228F3B /* DailyFirePlayerView.swift */,
 				52491E762C25B33D00300158 /* MediaActionsTabView.swift */,
+				7CF85A5E2CE738A2006A0A91 /* EventLiveStateView.swift */,
 			);
 			path = Player;
 			sourceTree = "<group>";
@@ -2673,6 +2678,7 @@
 				7C72B3BC2CE5F06500D9315E /* CommunityFeedListViewModel.swift */,
 				521536852C32F19600B4FE0C /* CommentListViewModel.swift */,
 				7C7653CC2CCF8DAB00106DA3 /* EventViewModel.swift */,
+				7CF85A5C2CE73719006A0A91 /* EventLiveStateViewModel.swift */,
 				52BBA5EE2CCC3DCC0097FE02 /* HeroCarouselViewModel.swift */,
 				7C4CBF272CB0092E008D0F00 /* Daily */,
 				7C3AEB762CAD658800B1AF5C /* Meetup */,
@@ -3808,6 +3814,7 @@
 				7C1C21042C8A009500F55C44 /* ChallengeIntroductionView.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				7CF85A5D2CE73719006A0A91 /* EventLiveStateViewModel.swift in Sources */,
 				529A4C3B2CE29CCB00FDF926 /* GrowthLoopCompletionScreen.swift in Sources */,
 				7C12B7C72C4FBA50005316EC /* JournalCreateAction.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
@@ -3852,6 +3859,7 @@
 				7C9BC30D2C787A3E00B7670B /* ChangePhoneScreen.swift in Sources */,
 				52CC8B8E2B5F01EF00530B76 /* LearnStack.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
+				7CF85A5F2CE738A2006A0A91 /* EventLiveStateView.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,

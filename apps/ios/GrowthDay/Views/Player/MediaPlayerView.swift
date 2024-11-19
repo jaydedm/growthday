@@ -92,6 +92,9 @@ struct MediaPlayerView: View {
                                 .typography(.bodySmall)
                                 .foregroundStyle(.red)
                         }
+                        if player.currentItem?.entityType == .event{
+                            EventLiveStateView()
+                        }
                         PlayerSettings()
                         MediaDetails()
                         MediaActionsTabView()
