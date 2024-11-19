@@ -35,9 +35,14 @@ struct AmplifyImageService {
             // Create an upload task
             let uploadTask = Amplify.Storage.uploadData(
                 path: .fromIdentityID { identityId in
-                    return "\(access.rawValue)/\(identityId)/\(featureName)/\(epochTime)-\(fileName)"
+                    return "\(access.rawValue)/\(identityId)/\(featureName)/\(Date().formatted(as: "yyyy"))/\(Date().formatted(as: "MM"))/\(epochTime)-\(fileName)"
                 },
-                data: imageData
+                data: imageData,
+                options: .init(
+                    pluginOptions: [
+                        "useAccelerateEndpoint": true
+                    ]
+                )
             )
             
             // Monitor the progress of the upload task
@@ -61,25 +66,35 @@ struct AmplifyImageService {
     static func download(path: String) async -> UIImage? {
         // Create a download task
         let task = Amplify.Storage.downloadData(
-            path: .fromString(path)
+            path: .fromString(path),
+            options: .init(
+                pluginOptions: [
+                    "useAccelerateEndpoint": true
+                ]
+            )
         )
         if let data = try? await task.value {
             return UIImage(data: data)
         } else {
-          return nil
+            return nil
         }
     }
     
     /// Downloads an image from Amplify Storage using the s3Key
     static func download(key: String) async -> UIImage? {
         let task = Amplify.Storage.downloadData(
-            path: .fromString(key)
+            path: .fromString(key),
+            options: .init(
+                pluginOptions: [
+                    "useAccelerateEndpoint": true
+                ]
+            )
         )
         
         if let data = try? await task.value {
             return UIImage(data: data)
         } else {
-          return nil
+            return nil
         }
     }
     
