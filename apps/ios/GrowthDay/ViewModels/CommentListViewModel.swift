@@ -119,7 +119,7 @@ import Amplify
         guard parentId != nil else { return }
 
         Task {
-            let htmlContent = "<p>\(content)</p>"
+            let htmlContent = "<p>\(content.replacingOccurrences(of: "\n", with: "<br>"))</p>"
             if let response = await GrowthDayAPI.mutate(
                 request: .createComment(content: htmlContent, parentId: parentId!, threadId: threadId!, imageInputs: imageInputs, parentType: parentType,  commentType: commentType)
             ){
