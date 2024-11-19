@@ -82,6 +82,10 @@ struct Formatters {
     }
 
     static func roundedWithAbbreviations(_ value: Int) -> String {
+        if value <= 0 {
+            return "1"
+        }
+        
         let number = Double(value)
         let thousand = number / 1000
         let million = number / 1000000
@@ -92,7 +96,7 @@ struct Formatters {
             return "\(round(thousand*10)/10)k"
         }
         else {
-            return "\(1)"
+            return "\(value)"
         }
     }
 }
