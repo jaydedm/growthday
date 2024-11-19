@@ -35,7 +35,7 @@ function PinnedChatMessageEditMenu({
   const isChatMod = isUserAdminOrContentModerator(user);
   const messageListRef = chatStore.useTracked.messageListRef();
 
-  const { mutate: editMutate } = useEditMessageMutation(messageListRef, roomId);
+  const { mutate: editMutate } = useEditMessageMutation(messageListRef!, roomId);
 
   const handleMenuClick = (event: React.MouseEvent<SVGSVGElement>) => {
     event.preventDefault();
