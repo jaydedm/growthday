@@ -213,7 +213,13 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                     inputProps={{ 'aria-label': 'controlled' }}
                   />
                 }
-                label={'Pin Message'}
+                label={(
+                  <Typography sx={{ color: 'text.secondary' }}>
+                    <Trans id="chat.input.pinnedLabel">
+                      Pin Message
+                    </Trans>
+                  </Typography>
+                )}
                 sx={{
                   color: theme.palette.primary.main,
                   '& .MuiFormControlLabel-label': {

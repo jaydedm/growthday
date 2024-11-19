@@ -123,6 +123,7 @@
       }
     },
     "input": {
+      "pinnedLabel": "Mensagem PIN",
       "send-a-message-to-all-event-chat-greeting": "Envie uma mensagem para todos",
       "user-banned-notification": "Você foi banido do chat",
       "user-is-banned": "Você foi banido do chat"
