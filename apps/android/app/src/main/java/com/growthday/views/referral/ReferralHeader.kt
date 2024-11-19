@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -58,6 +57,14 @@ fun ReferralHeader() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        Text(
+            text = stringResource(R.string.earn_50_comission_growthday),
+            style = typography(textVariant = TextVariant.Heading4),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+
         AndroidView(
             factory = { ctx ->
                 PlayerView(ctx).apply {
@@ -72,9 +79,8 @@ fun ReferralHeader() {
 
         Text(
             text = stringResource(R.string.get_paid_promoting_growthday),
-            style = typography(textVariant = TextVariant.Heading3),
-            color = MaterialTheme.colorScheme.secondary,
-            textAlign = TextAlign.Center,
+            style = typography(textVariant = TextVariant.Heading5),
+            textAlign = TextAlign.Left,
             modifier = Modifier.fillMaxWidth()
         )
 

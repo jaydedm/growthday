@@ -134,7 +134,7 @@
   <string name="copied_title">Copied!</string>
   <string name="copied_message">Referral link copied to clipboard</string>
   <string name="step_3">Step 3</string>
-  <string name="promote_growthday">Promote GrowthDay with your custom referral link via email and social media to earn 25% commission</string>
+  <string name="promote_growthday">Promote GrowthDay with your custom referral link via email and social media to earn 50% commission</string>
   <string name="share_story">Share your story about why you LOVE GrowthDay and why others should join. You’ll receive credit for anyone who clicks your referral link, signs up, and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer’s link last. We credit the sale on “last click” so the more frequent you can promote, the better!</string>
   <string name="guidelines_title">Guidelines</string>
   <string name="guidelines_content">By participating in the GrowthDay Referral Program, you agree to the following terms outlined in our [Referral Partner Agreement](https://www.growthday.com/partners). For additional information, please visit the [GrowthDay Referral Program FAQs](https://www.growthday.com/referral-faqs).\n\nAll commissions are subject to the terms of our Referral Program Agreement. All annual subscription commissions are on the first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.\n\nPlease note: You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you, and you forfeit all referral rewards.</string>
@@ -466,6 +466,7 @@
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
   <string name="community_chpc_locked_message">This is a private space for CHPC members only</string>
   <string name="learn_more">Learn more</string>
+  <string name="earn_50_comission_growthday">Earn 50% Commissions Promoting GrowthDay!!</string>
   <string name="get_paid_promoting_growthday">Get paid for promoting GrowthDay!</string>
   <string name="send_people_affiliate_link">Send people your affiliate link on this page to people. When they buy via your link you get paid.</string>
   <string name="enter_paypal_address">Just enter your PayPal address below (required for us to pay you), and our system will generate your referral link below!</string>

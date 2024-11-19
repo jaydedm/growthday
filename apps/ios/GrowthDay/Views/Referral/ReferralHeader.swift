@@ -3,57 +3,45 @@ import SwiftUI
 struct ReferralHeader: View {
     var body: some View {
         VStack(spacing: 16) {
-            VideoPlayerInlineView(urlString: "https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8")
-                      .frame(height: 200)
-            
-            Text("REFERRAL PROGRAM")
-                .typography(.subHeading1)
-                .foregroundColor(.accentColor)
-            
-            Text("Share GrowthDay with a friend")
+            Text("Earn 50% Commissions Promoting GrowthDay!!")
                 .typography(.heading3)
                 .multilineTextAlignment(.center)
             
-            Text("Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!")
-                .typography(.body)
-                .foregroundColor(.textSecondary)
-                .multilineTextAlignment(.center)
+            VideoPlayerInlineView(urlString: "https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8")
+                .frame(height: 200)
             
-            VStack(alignment: .leading, spacing: 8) {
-                Text("You’ll earn 25% recurring commission on these referred member levels:")
-                    .typography(.body)
-                   
-                    .padding(.bottom, 4)
+            
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Get paid for promoting GrowthDay!")
+                    .typography(.heading6)
                 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("•").typography(.body)
-                        Text("GrowthDay Pro Monthly: $29/mo").typography(.body)
-                    }
-                    HStack {
-                        Text("•").typography(.body)
-                        Text("GrowthDay Mastery Monthly: $49/mo").typography(.body)
-                    }
+                
+                HStack(alignment: .top) {
+                    Text("•").typography(.body)
+                    Text("""
+                Send people your affiliate link on this page to people. When they buy via your link you get paid.
+                """).typography(.body)
+                }
+                HStack(alignment: .top) {
+                    Text("•").typography(.body)
+                    Text("""
+                     Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!
+                     """).typography(.body)
+                }
+                HStack(alignment: .top) {
+                    Text("•").typography(.body)
+                    Text("""
+                     Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).
+                     """).typography(.body)
+                }
+                HStack(alignment: .top) {
+                    Text("•").typography(.body)
+                    Text("""
+                     You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a "paid subscriber" to show up below depending on when/where they purchase.
+                     """).typography(.body)
                 }
             }
-            
-            VStack(alignment: .leading, spacing: 8) {
-                Text("You’ll earn 25% first order commissions on these referred member levels:")
-                    .typography(.body)
-                    .padding(.bottom, 4)
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("•").typography(.body)
-                        Text("GrowthDay Pro Annual: $299/yr").typography(.body)
-                    }
-                    HStack {
-                        Text("•").typography(.body)
-                        Text("GrowthDay Mastery Annual: $499/yr").typography(.body)
-                    }
-                }
-            }
-            
+            .multilineTextAlignment(.leading)
             Spacer()
         }
         .multilineTextAlignment(.leading)
