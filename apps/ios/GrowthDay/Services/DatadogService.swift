@@ -5,8 +5,8 @@ import Statsig
 
 struct DatadogService {
     static func configure() {
-        let appId = StatsigService.store(for: .datadogApplicationId)
-        let clientToken = StatsigService.store(for: .datadogClientToken)
+        let appId = StatsigService.store(for: .datadogApplicationId, defaultValue: "")
+        let clientToken = StatsigService.store(for: .datadogClientToken, defaultValue: "")
         let appEnvironment = AppEnvironment.load()
 
         Datadog.initialize(

@@ -4,8 +4,8 @@ import Statsig
 
 struct Analytics {
     static func configure() {
-        let dataPlaneUrl = StatsigService.store(for: .rudderstackUrl)
-        let writeKey = StatsigService.store(for: .rudderstackKey)
+        let dataPlaneUrl = StatsigService.store(for: .rudderstackUrl, defaultValue: "")
+        let writeKey = StatsigService.store(for: .rudderstackKey, defaultValue: "")
         
         let builder: RSConfigBuilder = RSConfigBuilder()
             .withDataPlaneUrl(dataPlaneUrl)

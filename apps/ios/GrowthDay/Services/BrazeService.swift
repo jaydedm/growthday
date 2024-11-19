@@ -9,8 +9,8 @@ class BrazeService {
     static let logger = Logger(subsystem: "Braze Service", category: "Vendors")
 
     static func configure() {
-        let apiKey = StatsigService.store(for: .brazeApiKey)
-        let endpoint = StatsigService.store(for: .brazeSdkEndpoint)
+        let apiKey = StatsigService.store(for: .brazeApiKey, defaultValue: "")
+        let endpoint = StatsigService.store(for: .brazeSdkEndpoint, defaultValue: "")
 
         let configuration = Braze.Configuration(
             apiKey: apiKey,

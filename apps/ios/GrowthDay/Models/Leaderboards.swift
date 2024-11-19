@@ -26,6 +26,7 @@ class Leaderboards {
         await getReferralLeaderboard()
     }
     
+    @MainActor
     func getOwnerLeaderboard() async {
         if let response = await GrowthDayAPI.query(request: .listOwnerLeaderboard(for: selectedMonth.formatted(as: "YYYY-MM"))) {
             withAnimation {
@@ -34,6 +35,7 @@ class Leaderboards {
         }
     }
     
+    @MainActor
     func getStreaksLeaderboard() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardStreaks(for: selectedMonth.formatted(as: "YYYY-MM"))) {
             withAnimation {
@@ -43,6 +45,7 @@ class Leaderboards {
         }
     }
     
+    @MainActor
     func getCoinsLeaderboard() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardCoins(for: currentMonth)) {
             withAnimation {
@@ -52,6 +55,7 @@ class Leaderboards {
         }
     }
     
+    @MainActor
     func getReferralLeaderboard() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardReferrals(for: currentMonth)) {
             withAnimation {
@@ -61,6 +65,7 @@ class Leaderboards {
         }
     }
    
+    @MainActor
     func loadMoreStreaksLeaderboards() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardStreaks(for: currentMonth, nextToken: streaksNextToken)) {
             withAnimation {
@@ -69,6 +74,7 @@ class Leaderboards {
         }
     }
     
+    @MainActor
     func loadMoreCoinsLeaderboards() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardCoins(for: currentMonth, nextToken: coinsNextToken)) {
             withAnimation {
@@ -77,6 +83,7 @@ class Leaderboards {
         }
     }
     
+    @MainActor
     func loadMoreReferralsLeaderboards() async {
         if let response = await GrowthDayAPI.query(request: .listLeaderboardReferrals(for: currentMonth, nextToken: referralsNextToken)) {
             withAnimation {

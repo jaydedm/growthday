@@ -5058,6 +5058,9 @@
         }
       }
     },
+    "Feeling Inspired?" : {
+
+    },
     "Fill out today's prompt" : {
 
     },
@@ -5347,6 +5350,9 @@
           }
         }
       }
+    },
+    "Get the full experience!" : {
+
     },
     "Give a Gift" : {
       "extractionState" : "manual",
@@ -11222,6 +11228,9 @@
           }
         }
       }
+    },
+    "Upgrade to Mastery" : {
+
     },
     "URL" : {
       "comment" : "URL text field placeholder",

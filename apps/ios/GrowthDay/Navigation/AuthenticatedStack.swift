@@ -18,6 +18,7 @@ struct AuthenticatedStack: View {
     @State var growthLoop: GrowthLoop = GrowthLoop()
     @State var streaks: Streaks = Streaks()
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.modelContext) private var modelContext
 
 
     var body: some View {
@@ -25,7 +26,7 @@ struct AuthenticatedStack: View {
             
             MediaPlayerView()
                 .onFirstAppear {
-                    player.onAppear()
+                    player.onAppear(modelContext)
                 }
                 .zIndex(100)
 

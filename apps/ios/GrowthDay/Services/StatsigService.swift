@@ -21,9 +21,9 @@ struct StatsigService {
         Statsig.updateUser(user)
     }
     
-    static func store(for key: ParameterStoreKey) -> String {
+    static func store<T>(for key: ParameterStoreKey, defaultValue: T) -> T where T : StatsigDynamicConfigValue {
         let store = Statsig.getParameterStore("app_config")
-        return store.getValue(forKey: key.rawValue, defaultValue: "")
+        return store.getValue(forKey: key.rawValue, defaultValue: defaultValue)
     }
 }
 
@@ -36,4 +36,5 @@ enum ParameterStoreKey: String {
     case rudderstackUrl
     case rudderstackKey
     case revenueCatApiKey
+    case enforceMediaEntitlementsAt
 }

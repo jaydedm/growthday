@@ -209,6 +209,7 @@ struct CourseOutlineView: View {
             .scrollDismissesKeyboard(.immediately)
             .presentationDetents([.height(viewState.detailsViewHeight)])
             .interactiveDismissDisabled()
+            .contentMargins(.vertical, 16)
             .presentationBackgroundInteraction(.enabled(upThrough: .height(viewState.detailsViewHeight)))
             .onAppear { refreshOutline(proxy: proxy) }
             .onChange(of: player.currentItem?.entityId, perform: {_ in refreshOutline(proxy: proxy) })

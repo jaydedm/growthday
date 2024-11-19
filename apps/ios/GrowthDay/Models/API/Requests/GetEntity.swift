@@ -30,7 +30,9 @@ extension GraphQLRequest {
                 validUntil
                 liveState
                 duration
-                redirectId        
+                redirectId   
+                requiredEntitlements
+                enforceEntitlementsAt
               }
             }
         """
@@ -60,5 +62,7 @@ struct EntityWithoutChildren: Codable {
     var liveState: EntityLiveState?
     var duration: Double?
     var redirectId: String?
+    var requiredEntitlements: [String?]?
+    var enforceEntitlementsAt: Int?
 }
 

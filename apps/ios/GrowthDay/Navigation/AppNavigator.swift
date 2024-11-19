@@ -84,8 +84,10 @@ struct AppNavigator: View {
         }
         .environment(alertPopup)
         .modelContainer(for: [
-            DashboardCardItemModel.self, UnsavedJournal.self,
+            DashboardCardItemModel.self,
+            UnsavedJournal.self,
             DashboardProgressItemModel.self,
+            BrickedMedia.self
         ])
         .popup(
             isPresented: Binding(

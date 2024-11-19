@@ -2,10 +2,13 @@ import Foundation
 import Statsig
 import RevenueCat
 import Swift
+import OSLog
 
 @Observable 
 class RevenueCatService {
     static let shared = RevenueCatService()
+    
+    static let logger = Logger(subsystem: "RevenueCat Service", category: "Payments")
     
     static func signIn(_ userId: String) async {
         let _ = try? await Purchases.shared.logIn(userId)
@@ -18,7 +21,7 @@ class RevenueCatService {
     }
     
     static func configure() {
-        let APIKey = StatsigService.store(for: .revenueCatApiKey)
+        let APIKey = StatsigService.store(for: .revenueCatApiKey, defaultValue: "")
         
         Purchases.logLevel = .error
         Purchases.configure(withAPIKey: APIKey)
@@ -30,9 +33,11 @@ class RevenueCatService {
             let requiredEntitlements = Set(entitlements.map { $0.rawValue })
             let activeEntitlements = customerInfo.entitlements.active.keys
             
-            return Set(activeEntitlements).intersection(requiredEntitlements).count > 0
+            let _hasValidEntitlement = Set(activeEntitlements).intersection(requiredEntitlements).count > 0
+            logger.info("Entitlement check complete - hasEntitlement: \(_hasValidEntitlement), allActiveEntitlements: \(activeEntitlements)")
+            return _hasValidEntitlement
         } catch let error {
-            print("Error checking entitlements: \(error.localizedDescription)")
+            logger.error("Error checking entitlements: \(error.localizedDescription)")
         }
         
         return false
@@ -43,7 +48,7 @@ class RevenueCatService {
             let offerings = try await Purchases.shared.offerings()
             return offerings.currentOffering(forPlacement: placement.rawValue)
         } catch let error {
-            print("Error fetching the current offering: \(error.localizedDescription)")
+            logger.error("Error fetching the current offering: \(error.localizedDescription)")
         }
         
         return nil
@@ -57,7 +62,7 @@ class RevenueCatService {
         do {
             return try await Purchases.shared.customerInfo()
         } catch let error {
-            print("Error fetching customer info: \(error.localizedDescription)")
+            logger.error("Error fetching customer info: \(error.localizedDescription)")
         }
         
         return nil
@@ -81,6 +86,7 @@ enum OfferPlacement: String {
     case checklist
     case lifescores
     case journal
+    case mediaPlayer = "media-player"
     case none = "default"
 }
 
@@ -88,9 +94,32 @@ enum Entitlement: String, CaseIterable {
     case starter = "01_STARTER"
     case pro = "01_PRO"
     case mastery = "01_MASTERY"
+    case chpc = "03_CHPC"
+    case ultra = "06_ULTRA"
+    case teams = "05_TEAMS"
+    case audioCourses = "01_AUDIO_COURSES"
+    case videoCourses = "01_VIDEO_COURSES"
+    case productivityMasterclass = "02_PRODUCTIVITY_MASTERCLASS"
+    case successAccelerator = "02_SUCCESS_ACCELERATOR"
+    case focusDisciplineMasterclass = "02_FOCUS_DISCIPLINE_MASTERCLASS"
+    case mindsetResilienceMasterclass = "02_MINDSET_RESILIENCE_MASTERCLASS"
+    case secretsOfTheTop2 = "02_SECRETS_OF_THE_TOP_2"
+    case hps = "02_HPS"
+    case confidenceMasterClass = "02_CONFIDENCE_MASTERCLASS"
+    case wealthHabitMasterclass = "02_WEALTH_HABIT_MASTERCLASS"
+    case selfDisciplineMasteryCollection = "02_SELF_DISCIPLINE_MASTERY_COLLECTION"
+    case hpgps = "02_HIGH_PERFORMANCE_GPS"
+    case overcomeStressMasterclass = "02_OVERCOME_STRESS_MASTERCLASS"
+    case advancedHumanBehaviorChangeMasterClass = "02_ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS"
+    case relationshipEvent = "02_RELATIONSHIP_EVENT"
+    case persuasionMasterClass = "02_PERSUASION_MASTERCLASS"
     case none
     
     static var baseSubscription: [Entitlement] {
         [.starter, .pro, .mastery]
+    }
+    
+    static var mediaPlayback: [Entitlement] {
+        [.pro, .mastery]
     }
 }

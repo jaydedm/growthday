@@ -39,7 +39,7 @@ struct BillingScreen: View {
                         
                         if subscriptionPlan.isExternallyManaged() {
                             Button("Manage") {
-                                let url = StatsigService.store(for: .webSubscriptionManagementUrl)
+                                let url = StatsigService.store(for: .webSubscriptionManagementUrl, defaultValue: "")
                                 openUrl(URL(string: url)!)
                             }
                             .buttonStyle(.inline)

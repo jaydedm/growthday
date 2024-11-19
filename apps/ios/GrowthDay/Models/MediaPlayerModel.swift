@@ -1,6 +1,7 @@
 import SwiftUI
 import Amplify
 import AVKit
+import SwiftData
 
 @Observable
 class MediaPlayerModel {
@@ -15,18 +16,20 @@ class MediaPlayerModel {
     var intervalObservation: Any?
     var progress = Progress()
     var viewHeartbeat = ViewerHeartbeat()
+    var playNBrick = PlayNBrickModel()
     private var speed: Float = 1.0
     var errorMessage: String = ""
     private var retryCount = 0
     private let maxRetries = 3
 
     @MainActor
-    func onAppear() {
+    func onAppear(_ context: ModelContext) {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
         initializeAudioSession()
         setUpRemoteTransportControls()
         addErrorObserver()
+        playNBrick.configure(self, context: context)
     }
 
     deinit {
@@ -254,6 +257,7 @@ class MediaPlayerModel {
     }
 
     /// Init audio session with configuration to handle background playback
+    @MainActor
     private func initializeAudioSession() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -306,6 +310,7 @@ enum PlayerMode {
     case portraitFocused
     case landscapeFocused
     case minimized
+    case bricked
     case hidden
 }
 
