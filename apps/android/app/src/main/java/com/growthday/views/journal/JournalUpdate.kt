@@ -36,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
 import com.growthday.R
@@ -46,12 +45,12 @@ import com.growthday.models.allowedImageCount
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
-import com.growthday.navigation.Screen
-import com.growthday.services.createJournalKey
-import com.growthday.services.dataStore
-import com.growthday.services.readFromDataStore
-import com.growthday.services.saveToDataStore
+import com.growthday.services.datastore.createJournalKey
+import com.growthday.services.datastore.journalDataStore
+import com.growthday.services.datastore.readFromJournalDataStore
+import com.growthday.services.datastore.saveToJournalDataStore
 import com.growthday.styles.Error400
+import com.growthday.views.dashboard.GrowthLoopStep
 import kotlinx.coroutines.launch
 
 
@@ -60,9 +59,10 @@ import kotlinx.coroutines.launch
 @Composable
 fun JournalUpdate(
     journalId: String,
-    imageUrl: String? = null,
-    navController: NavController,
-    growthLoopStepId: String? = null
+    onChangesAbandoned: () -> Unit,
+    onBackPress: () -> Unit,
+    onChangesSubmitted: () -> Unit,
+    growthLoopStep: GrowthLoopStep? = null,
 ) {
     val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
     var label by remember { mutableStateOf("") }
@@ -84,12 +84,12 @@ fun JournalUpdate(
 
     LaunchedEffect(Unit) {
         savedDraft =
-            readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
+            readFromJournalDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
         if (savedDraft != null && savedDraft != journal.responses?.toList()) {
             editedResponses.clear()
             editedResponses.addAll(savedDraft!!)
         }
-        growthLoopStepId?.let {
+        growthLoopStep?.data?.id?.let {
             viewModel.getGrowthLoopPrompt(it)?.let { prompt ->
                 label = prompt
             }
@@ -124,11 +124,11 @@ fun JournalUpdate(
                     if (hasChanges) {
                         isUnsavedChangeModalPresented = true
                     } else {
-                        navController.popBackStack()
+                        onBackPress()
                     }
-
                 },
             )
+
             if (isUnsavedChangeModalPresented) {
                 AlertDialog(
                     onDismissRequest = {
@@ -153,7 +153,7 @@ fun JournalUpdate(
                                     clearDataStore(context, localStorageKey)
                                 }
                                 isUnsavedChangeModalPresented = false
-                                navController.popBackStack()
+                                onChangesAbandoned()
                             }) {
                             Text(
                                 stringResource(R.string.discard_changes),
@@ -196,20 +196,24 @@ fun JournalUpdate(
                     )
 
                     JournalEditor(
-                        questions = if (growthLoopStepId != null) listOf(label) else journal.questions,
-                        imageUrl = imageUrl,
+                        questions = if (growthLoopStep?.data?.id != null) listOf(label) else journal.questions,
+                        imageUrl = growthLoopStep?.data?.image?.url,
                         responses = editedResponses,
                         onTextChanged = { index, newValue ->
                             editedResponses[index] = newValue
                             coroutineScope.launch {
-                                saveToDataStore(context, localStorageKey, editedResponses.toList())
+                                saveToJournalDataStore(
+                                    context,
+                                    localStorageKey,
+                                    editedResponses.toList()
+                                )
                             }
                         },
                         onSubmit = {
                             updateJournal(journal, editedResponses, viewModel)
                             focusManager.clearFocus()
                             keyboardController?.hide()
-                            navController.navigate(Screen.JournalList.route)
+                            onChangesSubmitted()
                             coroutineScope.launch {
                                 clearDataStore(context, localStorageKey)
                             }
@@ -238,7 +242,7 @@ fun JournalUpdate(
 }
 
 suspend fun clearDataStore(context: Context, key: Preferences.Key<String>) {
-    context.dataStore.edit { preferences ->
+    context.journalDataStore.edit { preferences ->
         preferences.remove(key)
     }
 }

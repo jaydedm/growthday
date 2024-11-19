@@ -1,0 +1,193 @@
+package com.growthday.models
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.growthday.domain.repository.LeaderboardRepository
+import com.growthday.models.state.LeaderboardState
+import com.growthday.models.state.LeaderboardType
+import com.growthday.models.state.Leaderboards
+import com.growthday.models.state.LeaderboardsUIState
+import com.growthday.models.state.SyncLeaderboardsState
+import com.growthday.services.api.response.Response
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import java.util.Date
+import javax.inject.Inject
+
+@HiltViewModel
+class LeaderboardViewModel @Inject constructor(
+    private val leaderboardRepository: LeaderboardRepository
+) : ViewModel() {
+
+    private val ownerLeaderboardState =
+        MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
+    private val streaksLeaderboardState =
+        MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
+    private val coinsLeaderboardState =
+        MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
+    private val referralsLeaderboardState =
+        MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
+    private val selectedDateState = MutableStateFlow<Date>(Date())
+
+    private val uiState = MutableStateFlow(LeaderboardsUIState())
+
+    private val leaderboards: StateFlow<Leaderboards> = combine(
+        ownerLeaderboardState,
+        streaksLeaderboardState,
+        coinsLeaderboardState,
+        referralsLeaderboardState,
+    ) { ownerLeaderboard, streaksLeaderboard, coinsLeaderboard, referralsLeaderboard ->
+        Leaderboards.Data(
+            ownerLeaderboard = ownerLeaderboard,
+            streaksLeaderboard = streaksLeaderboard,
+            coinsLeaderboard = coinsLeaderboard,
+            referralsLeaderboard = referralsLeaderboard,
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        Leaderboards.Loading
+    )
+
+    val state: StateFlow<LeaderboardState> = combine(
+        leaderboards,
+        uiState
+    ) { leaderboards, selectedDate ->
+        LeaderboardState.Data(
+            leaderboards = leaderboards,
+            uiState = uiState.value
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        LeaderboardState.Loading
+    )
+
+    init {
+        viewModelScope.launch {
+            getOwnerLeaderboard()
+            getStreaksLeaderboard()
+            getCoinsLeaderboard()
+            getReferralsLeaderboard()
+        }
+    }
+
+    suspend fun getOwnerLeaderboard() {
+        leaderboardRepository.getOwnerLeaderboard(selectedDateState.value).collect {
+            ownerLeaderboardState.value = when (it) {
+                is Response.Loading -> SyncLeaderboardsState.Loading
+                is Response.Error -> SyncLeaderboardsState.Error
+                is Response.Success -> SyncLeaderboardsState.Data(it.data)
+            }
+        }
+    }
+
+    suspend fun getStreaksLeaderboard() {
+        leaderboardRepository.getStreaksLeaderboard(selectedDateState.value).collect {
+            streaksLeaderboardState.value = when (it) {
+                is Response.Loading -> SyncLeaderboardsState.Loading
+                is Response.Error -> SyncLeaderboardsState.Error
+                is Response.Success -> SyncLeaderboardsState.Data(it.data)
+            }
+        }
+    }
+
+    suspend fun getCoinsLeaderboard() {
+        leaderboardRepository.getCoinsLeaderboard(selectedDateState.value).collect {
+            coinsLeaderboardState.value = when (it) {
+                is Response.Loading -> SyncLeaderboardsState.Loading
+                is Response.Error -> SyncLeaderboardsState.Error
+                is Response.Success -> SyncLeaderboardsState.Data(it.data)
+            }
+        }
+    }
+
+    suspend fun getReferralsLeaderboard() {
+        leaderboardRepository.getReferralsLeaderboard(selectedDateState.value).collect {
+            referralsLeaderboardState.value = when (it) {
+                is Response.Loading -> SyncLeaderboardsState.Loading
+                is Response.Error -> SyncLeaderboardsState.Error
+                is Response.Success -> SyncLeaderboardsState.Data(it.data)
+            }
+        }
+    }
+
+    fun loadMoreStreaksLeaderboards() {
+        viewModelScope.launch {
+            combine(
+                leaderboardRepository.loadMoreStreaksLeaderboards(selectedDateState.value).map {
+                    when (it) {
+                        is Response.Loading -> SyncLeaderboardsState.Loading
+                        is Response.Error -> SyncLeaderboardsState.Error
+                        is Response.Success -> SyncLeaderboardsState.Data(it.data)
+                    }
+                },
+                streaksLeaderboardState
+            ) { newStreaks, oldStreaks ->
+                if (newStreaks is SyncLeaderboardsState.Data && oldStreaks is SyncLeaderboardsState.Data) {
+                    SyncLeaderboardsState.Data(oldStreaks.items + newStreaks.items)
+                } else {
+                    oldStreaks
+                }
+            }.collect {
+                streaksLeaderboardState.value = it
+            }
+        }
+    }
+
+    fun loadMoreCoinsLeaderboards() {
+        viewModelScope.launch {
+            combine(
+                leaderboardRepository.loadMoreCoinsLeaderboards(selectedDateState.value).map {
+                    when (it) {
+                        is Response.Loading -> SyncLeaderboardsState.Loading
+                        is Response.Error -> SyncLeaderboardsState.Error
+                        is Response.Success -> SyncLeaderboardsState.Data(it.data)
+                    }
+                },
+                coinsLeaderboardState
+            ) { newCoins, oldCoins ->
+                if (newCoins is SyncLeaderboardsState.Data && oldCoins is SyncLeaderboardsState.Data) {
+                    SyncLeaderboardsState.Data(oldCoins.items + newCoins.items)
+                } else {
+                    oldCoins
+                }
+            }.collect {
+                coinsLeaderboardState.value = it
+            }
+        }
+    }
+
+    fun loadMoreReferralsLeaderboards() {
+        viewModelScope.launch {
+            combine(
+                leaderboardRepository.loadMoreReferralsLeaderboards(selectedDateState.value).map {
+                    when (it) {
+                        is Response.Loading -> SyncLeaderboardsState.Loading
+                        is Response.Error -> SyncLeaderboardsState.Error
+                        is Response.Success -> SyncLeaderboardsState.Data(it.data)
+                    }
+                },
+                referralsLeaderboardState
+            ) { newReferrals, oldReferrals ->
+                if (newReferrals is SyncLeaderboardsState.Data && oldReferrals is SyncLeaderboardsState.Data) {
+                    SyncLeaderboardsState.Data(oldReferrals.items + newReferrals.items)
+                } else {
+                    oldReferrals
+                }
+            }.collect {
+                referralsLeaderboardState.value = it
+            }
+        }
+    }
+
+    fun setSelectedTab(tab: LeaderboardType) {
+        uiState.value = uiState.value.copy(selectedTab = tab)
+    }
+}

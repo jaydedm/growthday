@@ -54,13 +54,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import com.growthday.R
 import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
-import com.growthday.navigation.LocalLifescoreNavController
-import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import kotlinx.coroutines.CoroutineScope
@@ -70,11 +68,12 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LifescoreAssessmentScreen(
-    frequencyFromDeeplink: String? = null
+    onScoreSubmitted: () -> Unit,
+    growthLoopStepId: String? = null,
+    frequencyFromDeeplink: String? = null,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val viewModel = LocalLifescoreViewModel.current
-    val navController = LocalLifescoreNavController.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
 
@@ -137,6 +136,12 @@ fun LifescoreAssessmentScreen(
                 LifescoreType.WHOLE_LIFE
             }
         )
+    }
+
+    LaunchedEffect(growthLoopStepId) {
+        growthLoopStepId?.let {
+            viewModel.setLifescoreType(LifescoreType.DAILY)
+        }
     }
 
     DisposableEffect(Unit) {
@@ -202,9 +207,10 @@ fun LifescoreAssessmentScreen(
                         score = score,
                         currentScore = currentScore,
                         viewModel = viewModel,
+                        growthLoopStepId = growthLoopStepId,
                         currentQuestion = currentQuestion,
                         lifescoreType = lifescoreType.value,
-                        navController = navController,
+                        onSubmitCallback = onScoreSubmitted,
                         coroutineScope = coroutineScope,
                         state = state
                     )
@@ -244,17 +250,17 @@ fun LifescoreAssessmentScreen(
                 )
             }
         }
-
     }
 }
 
 private fun onScoringLifescore(
     score: Int,
     currentScore: Int?,
+    growthLoopStepId: String? = null,
     viewModel: LifescoresViewModel,
     currentQuestion: AssessmentPrompt,
     lifescoreType: LifescoreType,
-    navController: NavController,
+    onSubmitCallback: () -> Unit,
     coroutineScope: CoroutineScope,
     state: AnchoredDraggableState<DragPosition>,
 ) {
@@ -266,14 +272,19 @@ private fun onScoringLifescore(
                 viewModel.setAssessmentQuestionIndex(viewModel.currentAssessmentQuestionIndex.value + 1)
                 state.animateTo(DragPosition.START)
             } else {
-                val onSuccessfulCreate = {
-                    navController.navigate("lifescores_landing")
-                }
+
+                val parentId =
+                    if (growthLoopStepId != null) dashboardParentId(growthLoopStepId) else null
 
                 if (lifescoreType == LifescoreType.DAILY) {
-                    viewModel.createDailyLifescore(onSuccessfulCreate)
+                    viewModel.createDailyLifescore(
+                        onSubmitCallback,
+                        parentId
+                    )
                 } else {
-                    viewModel.createWholeLifeLifescore(onSuccessfulCreate)
+                    viewModel.createWholeLifeLifescore(
+                        onSubmitCallback,
+                    )
                 }
             }
         }
@@ -326,6 +337,7 @@ fun StepTracker(
         }
     }
 }
+
 
 @Composable
 fun ButtonGroup(

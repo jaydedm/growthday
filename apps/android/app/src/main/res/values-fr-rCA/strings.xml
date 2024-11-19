@@ -15,6 +15,7 @@
   <string name="all">Tout</string>
   <string name="all_workshops">Tous les ateliers</string>
   <string name="already_have_a_code">Vous avez déjà un code ?</string>
+  <string name="ambassadors">Ambassadeurs</string>
   <string name="back">Retour</string>
   <string name="back_nav_content_desc">Retourner</string>
   <string name="back_to_sign_in">Retour à la connexion</string>
@@ -42,6 +43,7 @@
   <string name="clicks">Clics</string>
   <string name="clicks_label">Clics : %%1$d</string>
   <string name="close">Fermer</string>
+  <string name="coins">Monnaies</string>
   <string name="comment">Commentaire</string>
   <string name="comments_label">Commentaires</string>
   <string name="community">Communauté</string>
@@ -169,6 +171,7 @@
   <string name="last_name_label">Nom de famille</string>
   <string name="last_name_placeholder">Doe</string>
   <string name="latest_classes">Dernières classes</string>
+  <string name="leaderboards">Tableaux de classement</string>
   <string name="leads_label">Responsables : %%1$d</string>
   <string name="learn_label">Apprendre</string>
   <string name="learn_more">En savoir plus</string>
@@ -375,6 +378,8 @@
   <string name="step_1">Étape 1</string>
   <string name="step_2">Étape 2</string>
   <string name="step_3">Étape 3</string>
+  <string name="streaks">Stries</string>
+  <string name="streaks_and_leaderboard">Streaks et classement</string>
   <string name="subject">Objet</string>
   <string name="submit">Soumettre</string>
   <string name="summary">Sommaire</string>

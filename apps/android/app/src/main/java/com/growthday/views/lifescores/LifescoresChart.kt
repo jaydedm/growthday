@@ -20,7 +20,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.growthday.extensions.getScorePercentages
 import com.growthday.models.AssessmentPrompt
 import com.growthday.models.LifescoreType
-import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
@@ -167,7 +167,7 @@ internal fun LifescoreChart(
 @Composable
 fun getLifescoreData(): List<LifescoreDataPoint> {
 
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreMetricFilter by viewModel.lifescoreMetricFilter.collectAsState()
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()

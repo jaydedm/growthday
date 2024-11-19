@@ -21,14 +21,15 @@ fun NavGraphBuilder.journalGraph(navController: NavHostController) {
             route = Screen.JournalCreate.routeTemplate,
             arguments = Screen.JournalCreate.navArgs
         ) { backStackEntry ->
-            val growthLoopStepId = backStackEntry.arguments?.getString("growthLoopStepId")
             val isPromptSelected = backStackEntry.arguments?.getBoolean("isPromptSelected") ?: true
-            val imageUrl = backStackEntry.arguments?.getString("imageUrl")
             CreateJournal(
+                onBackNav = {
+                    navController.popBackStack()
+                },
+                onJournalCreated = {
+                    navController.popBackStack()
+                },
                 isPromptSelected = isPromptSelected,
-                growthLoopStepId = growthLoopStepId,
-                navController = navController,
-                imageUrl = imageUrl
             )
         }
         composable(
@@ -36,14 +37,18 @@ fun NavGraphBuilder.journalGraph(navController: NavHostController) {
             arguments = Screen.JournalUpdate.navArgs
         ) { backStackEntry ->
             val journalId = backStackEntry.arguments?.getString("journalId")
-            val imageUrl = backStackEntry.arguments?.getString("imageUrl")
-            val growthLoopStepId = backStackEntry.arguments?.getString("growthLoopStepId")
             journalId?.let {
                 JournalUpdate(
                     journalId = it,
-                    navController = navController,
-                    imageUrl = imageUrl,
-                    growthLoopStepId = growthLoopStepId
+                    onBackPress = {
+                        navController.popBackStack()
+                    },
+                    onChangesSubmitted = {
+                        navController.navigate(Screen.JournalList.route)
+                    },
+                    onChangesAbandoned = {
+                        navController.popBackStack()
+                    }
                 )
             }
         }

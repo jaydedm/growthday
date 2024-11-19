@@ -81,10 +81,56 @@ fun Date.formattedAsYYYYMMDD(): String {
         .format(DateTimeFormatter.ofPattern("yyyy-MM-dd"))
 }
 
+fun Date.formattedAsYYYYMM(): String {
+    return toInstant()
+        .atZone(ZoneId.systemDefault())
+        .format(DateTimeFormatter.ofPattern("yyyy-MM"))
+}
+
 fun Calendar.isToday(date: Date?): Boolean {
     if (date == null) return false
     val today = Calendar.getInstance()
     val target = Calendar.getInstance().apply { time = date }
     return today.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
         today.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)
+}
+
+/**
+ * Gets an array of dates for the current week (Sunday through Saturday).
+ * All dates are normalized to start of day.
+ *
+ * @return List<Date> containing 7 dates from Sunday to Saturday of current week
+ */
+fun getCurrentWeek(): List<Date> {
+    val calendar = Calendar.getInstance().apply {
+        firstDayOfWeek = Calendar.SUNDAY
+        minimalDaysInFirstWeek = 1
+
+        // Set to start of today
+        time = Date()
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+
+    // Roll back to Sunday of this week
+    while (calendar.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY) {
+        calendar.add(Calendar.DAY_OF_MONTH, -1)
+    }
+    val sunday = calendar.time
+
+    // Generate array of dates for the week starting from Sunday
+    return (0..6).map { index ->
+        Calendar.getInstance().apply {
+            firstDayOfWeek = Calendar.SUNDAY
+            time = sunday
+            add(Calendar.DAY_OF_MONTH, index)
+            // Ensure each date is at start of day
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.time
+    }
 }

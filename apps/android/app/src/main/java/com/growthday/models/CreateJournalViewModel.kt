@@ -9,12 +9,11 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
 import com.amplifyframework.datastore.generated.model.JournalType
-import com.growthday.domain.usecase.GetDashboardCardItemByIdUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
-import com.growthday.services.JournalPreferencesKeys
-import com.growthday.services.api.response.Response
-import com.growthday.services.readFromDataStore
-import com.growthday.services.saveToDataStore
+import com.growthday.services.datastore.JournalPreferencesKeys
+import com.growthday.services.datastore.readFromJournalDataStore
+import com.growthday.services.datastore.saveToJournalDataStore
+import com.growthday.views.dashboard.GrowthLoopStep
 import dagger.hilt.android.lifecycle.HiltViewModel
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +31,6 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class CreateJournalViewModel @Inject constructor(
-    private val getDashboardCardItemByIdUseCase: GetDashboardCardItemByIdUseCase,
     private val upsertGrowthLoopProgressUseCase: UpsertGrowthLoopProgressUseCase
 ) : ViewModel() {
     // Mutable state variables for managing the UI state
@@ -44,6 +42,7 @@ class CreateJournalViewModel @Inject constructor(
     var isTypeChangeAlertPresented = mutableStateOf(false)
     var pendingJournalTypeChange = mutableStateOf<JournalType?>(null)
     var questions = MutableStateFlow(listOf<String>())
+    var promptImageUrl = mutableStateOf<String?>(null)
     var imageInputs = MutableStateFlow(listOf<ImageInput>())
     var initialLoadDone = mutableStateOf(false)
 
@@ -75,10 +74,10 @@ class CreateJournalViewModel @Inject constructor(
 
         // Save to DataStore
         viewModelScope.launch {
-            saveToDataStore(context, JournalPreferencesKeys.JOURNAL_TYPE, journalType.name)
-            saveToDataStore(context, JournalPreferencesKeys.RESPONSES, responses.value)
-            saveToDataStore(context, JournalPreferencesKeys.QUESTIONS, questions.value)
-            saveToDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.JOURNAL_TYPE, journalType.name)
+            saveToJournalDataStore(context, JournalPreferencesKeys.RESPONSES, responses.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.QUESTIONS, questions.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
         }
     }
 
@@ -104,23 +103,23 @@ class CreateJournalViewModel @Inject constructor(
     fun loadInitialData(context: Context) {
         viewModelScope.launch {
             if (!initialLoadDone.value) {
-                val storedJournalType = readFromDataStore(
+                val storedJournalType = readFromJournalDataStore(
                     context,
                     JournalPreferencesKeys.JOURNAL_TYPE,
                     String::class.java
                 )
                     ?.let { JournalType.valueOf(it) } ?: JournalType.CUSTOM
-                val storedImageInputs = readFromDataStore(
+                val storedImageInputs = readFromJournalDataStore(
                     context,
                     JournalPreferencesKeys.IMAGE_INPUTS,
                     Array<ImageInput>::class.java
                 )?.toList() ?: listOf()
-                val storedResponses = readFromDataStore(
+                val storedResponses = readFromJournalDataStore(
                     context,
                     JournalPreferencesKeys.RESPONSES,
                     Array<String>::class.java
                 )?.toList() ?: listOf()
-                val storedQuestions = readFromDataStore(
+                val storedQuestions = readFromJournalDataStore(
                     context,
                     JournalPreferencesKeys.QUESTIONS,
                     Array<String>::class.java
@@ -172,7 +171,7 @@ class CreateJournalViewModel @Inject constructor(
             if (index < size) this[index] = newValue else add(newValue)
         }
         viewModelScope.launch {
-            saveToDataStore(context, JournalPreferencesKeys.RESPONSES, responses.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.RESPONSES, responses.value)
         }
     }
 
@@ -182,7 +181,7 @@ class CreateJournalViewModel @Inject constructor(
     fun addImageInputs(context: Context, inputs: List<ImageInput>) {
         imageInputs.value = imageInputs.value + inputs
         viewModelScope.launch {
-            saveToDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
         }
     }
 
@@ -194,21 +193,16 @@ class CreateJournalViewModel @Inject constructor(
             removeIf { it.url == input.url }
         }
         viewModelScope.launch {
-            saveToDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
+            saveToJournalDataStore(context, JournalPreferencesKeys.IMAGE_INPUTS, imageInputs.value)
         }
     }
 
-    suspend fun getGrowthLoopPrompt(id: String) {
-        getDashboardCardItemByIdUseCase.invoke(id).collect { response ->
-            when (response) {
-                is Response.Loading -> {}
-                is Response.Error -> {}
-                is Response.Success -> {
-                    response.data.customPrompt?.let {
-                        questions.value = listOf(it)
-                    }
-                }
-            }
+    fun prepareGrowthLoopPrompt(growthLoopStep: GrowthLoopStep) {
+        growthLoopStep.data.customPrompt?.let {
+            questions.value = listOf(it)
+        }
+        growthLoopStep.data.image?.url?.let {
+            promptImageUrl.value = it
         }
     }
 

@@ -171,7 +171,8 @@ fun JournalBottomSheet(
             CreateJournal(
                 modifier = Modifier.fillMaxHeight(),
                 isPromptSelected = false,
-                onJournalCreated = onJournalCreated
+                onJournalCreated = onJournalCreated,
+                onBackNav = {}
             )
         }
     }

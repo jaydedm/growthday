@@ -14,8 +14,9 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.MonthlyLifescore
 import com.amplifyframework.kotlin.core.Amplify
-import com.growthday.extensions.getScorePercentages
 import com.growthday.R
+import com.growthday.extensions.getScorePercentages
+import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.getLastNDaysDailyLifescores
 import com.growthday.services.api.queries.getLastNMonthsWholeLifeLifescores
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -85,7 +87,10 @@ class LifescoresViewModel : ViewModel() {
         }
     }
 
-    fun createDailyLifescore(onCreateSuccessfull: () -> Unit) {
+    fun createDailyLifescore(
+        onCreateSuccessfull: () -> Unit,
+        parentId: String? = null,
+    ) {
 
         val MAX_DAILY_SCORE = 50f
         val averageScorePercentage = (assessmentScores.value.values.reduce { acc, score ->
@@ -93,7 +98,7 @@ class LifescoresViewModel : ViewModel() {
         } / MAX_DAILY_SCORE) * 100f
         val currentDateTime = Instant.now().toString()
 
-        val dailyLifescore = DailyLifescore.builder()
+        val lifescoreBuilder = DailyLifescore.builder()
             .clarityScore(assessmentScores.value[AssessmentPrompt.CLARITY])
             .energyScore(assessmentScores.value[AssessmentPrompt.ENERGY])
             .necessityScore(assessmentScores.value[AssessmentPrompt.NECESSITY])
@@ -106,7 +111,12 @@ class LifescoresViewModel : ViewModel() {
             .nutritionScore(assessmentScores.value[AssessmentPrompt.NUTRITION])
             .averageScorePercentage(averageScorePercentage.roundToInt())
             .createdAt(Temporal.DateTime(currentDateTime))
-            .build()
+
+        parentId?.let {
+            lifescoreBuilder.parentId(it)
+        }
+
+        val dailyLifescore = lifescoreBuilder.build()
 
         val req = (ModelMutation.create(dailyLifescore) as AppSyncGraphQLRequest).newBuilder()
             .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
@@ -114,11 +124,14 @@ class LifescoresViewModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val response = Amplify.API.mutate(req)
-                if (response.errors.isEmpty()) {
-                    onCreateSuccessfull()
+                GrowthDayAPI.mutate(req)?.let {
 
-                    val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                    _dailyLifescores.update {
+                        it + dailyLifescore
+                    }
+
+                    onCreateSuccessfull()
+                    val coinTransaction = _growthCoinTransactionModel.createGrowthCoinTransaction(
                         coinsAdded = 1,
                         source = GrowthCoinTransactionSource.LIFESCORE,
                         sourceEvent = GrowthCoinTransactionSourceEvent.DAILY_LIFESCORE_ASSESSMENT_COMPLETED,
@@ -128,8 +141,6 @@ class LifescoresViewModel : ViewModel() {
                     if (coinTransaction != null) {
                         growthCoin.value = coinTransaction
                     }
-                } else {
-                    Log.e("DailyLifescoreCreateError", response.errors.toString())
                 }
             } catch (error: ApiException) {
                 Log.e("DailyLifescoreCreateError", "Create failed", error)
@@ -139,7 +150,7 @@ class LifescoresViewModel : ViewModel() {
 
     private val _wholeLifeLifescores = MutableStateFlow<List<MonthlyLifescore>>(emptyList())
     val wholeLifeLifescores: StateFlow<List<MonthlyLifescore>> = _wholeLifeLifescores
-    fun getWholeLifeLifescores(nDaysInThePast: Long): Unit {
+    fun getWholeLifeLifescores(nDaysInThePast: Long) {
         viewModelScope.launch {
             try {
                 _lifescoreLoading.value = true
@@ -196,7 +207,7 @@ class LifescoresViewModel : ViewModel() {
                 if (response.errors.isEmpty()) {
                     onCreateSuccessfull()
 
-                    val coinTransaction =  _growthCoinTransactionModel.createGrowthCoinTransaction(
+                    val coinTransaction = _growthCoinTransactionModel.createGrowthCoinTransaction(
                         coinsAdded = 1,
                         source = GrowthCoinTransactionSource.LIFESCORE,
                         sourceEvent = GrowthCoinTransactionSourceEvent.WHOLE_LIFE_LIFESCORE_ASSESSMENT_COMPLETED,
@@ -215,15 +226,19 @@ class LifescoresViewModel : ViewModel() {
         }
     }
 
-    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback = { _, _, mostRecentTransactionBySource ->
-        if (mostRecentTransactionBySource != null) {
-            val formatter = DateTimeFormatter.ISO_DATE_TIME
-            val mostRecentTransactionCreatedAt = LocalDateTime.parse(mostRecentTransactionBySource.createdAt.toString(), formatter)
-            LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
-        } else {
-            false
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback =
+        { _, _, mostRecentTransactionBySource ->
+            if (mostRecentTransactionBySource != null) {
+                val formatter = DateTimeFormatter.ISO_DATE_TIME
+                val mostRecentTransactionCreatedAt = LocalDateTime.parse(
+                    mostRecentTransactionBySource.createdAt.toString(),
+                    formatter
+                )
+                LocalDate.now().isEqual(mostRecentTransactionCreatedAt.toLocalDate())
+            } else {
+                false
+            }
         }
-    }
 
     private val _timeRangeFilter = MutableStateFlow(LifescoreTimeRange.THIRTY_DAYS)
     val timeRangeFilter: StateFlow<LifescoreTimeRange> = _timeRangeFilter

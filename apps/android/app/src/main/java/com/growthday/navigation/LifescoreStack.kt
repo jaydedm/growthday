@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -49,7 +48,7 @@ import com.growthday.views.player.MediaPlayerUIState
 
 val LocalLifescoreNavController =
     compositionLocalOf<NavHostController> { error("No LifescoreNavController provided to Authenticated Stack") }
-val LocalLifescoreViewModel =
+val LocalLifescoreViewModelProvider =
     compositionLocalOf<LifescoresViewModel> { error("No LifescoreViewModel provided") }
 
 @Composable
@@ -58,19 +57,16 @@ fun LifescoreStack(
     history: String? = null,
     frequency: String? = null
 ) {
+
     val navController = rememberNavController()
     val authNavController = LocalAuthNavController.current
     val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
-
-    val viewModel: LifescoresViewModel = viewModel() {
-        LifescoresViewModel()
-    }
-
     val navBackStackEntry by navController.currentBackStackEntryAsState()
 
     // use lifescore nav controller when in lifescore nested nav stack,
     // otherwise use auth nav controller so back links work correctly
     // between nav stacks
+
     val onBackClick = remember(navBackStackEntry) {
         {
             val currentRoute = navBackStackEntry?.destination?.route
@@ -87,7 +83,6 @@ fun LifescoreStack(
 
     CompositionLocalProvider(
         LocalLifescoreNavController provides navController,
-        LocalLifescoreViewModel provides viewModel
     ) {
         Scaffold(
             topBar = {
@@ -128,16 +123,16 @@ fun LifescoreStack(
                     LifeScoreScreen()
                 }
                 composable(
-                    route = "lifescores_assessment/{frequency}",
-                    arguments = listOf(
-                        navArgument("frequency") {
-                            type = NavType.StringType
-                            nullable = true
-                        }
-                    )
+                    route = Screen.LifescoreAssessment.routeTemplate,
+                    arguments = Screen.LifescoreAssessment.navArgs
                 ) { backStackEntry ->
                     val frequency = backStackEntry.arguments?.getString("frequency")
-                    LifescoreAssessmentScreen(frequency)
+                    LifescoreAssessmentScreen(
+                        onScoreSubmitted = {
+                            navController.navigate("lifescores_landing")
+                        },
+                        frequencyFromDeeplink = frequency,
+                    )
                 }
                 composable(
                     route = "lifescores_history/{frequency}",
@@ -168,7 +163,7 @@ fun LifescoreStack(
 @Composable
 fun LifescoreTimeRangeFilter() {
 
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val timeRangeFilter by viewModel.timeRangeFilter.collectAsState()
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val expanded = remember { mutableStateOf(false) }

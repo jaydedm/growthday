@@ -1,6 +1,8 @@
 package com.growthday.services.repository
 
+import android.content.Context
 import android.util.Log
+import androidx.datastore.preferences.core.edit
 import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.aws.AuthorizationType
@@ -18,7 +20,11 @@ import com.growthday.models.room.entities.GrowthLoopStepModel
 import com.growthday.services.api.requests.DashboardProgressInput
 import com.growthday.services.api.requests.DashboardProgressItem
 import com.growthday.services.api.requests.DashboardRequests
+import com.growthday.services.datastore.StreakPreferencesData
+import com.growthday.services.datastore.readFromStreakDataStore
+import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.toISOString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -32,6 +38,7 @@ import java.util.Date
 import javax.inject.Inject
 
 class GrowthLoopRepositoryImpl @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val growthLoopDao: GrowthLoopDao,
     private val dashboardCardItemDao: DashboardCardItemDao
 ) : GrowthLoopRepository {
@@ -139,7 +146,18 @@ class GrowthLoopRepositoryImpl @Inject constructor(
 
         // Check if all steps are complete
         val allComplete = updatedDashboardSteps.all { step -> step.completeTime != null }
-        val loopCompleteTime = if (allComplete) stepCompleteTime.toDate() else null
+        val loopCompleteTime = if (allComplete) stepCompleteTime else null
+
+        if (allComplete) {
+            var localActiveStreakCount = context.readFromStreakDataStore(
+                StreakPreferencesData.STREAK_COUNT, Int::class.java
+            ) ?: 0
+            localActiveStreakCount += 1
+            context.streakDataStore.edit {
+                val key = StreakPreferencesData.STREAK_COUNT.createKey(owner)
+                it[key] = localActiveStreakCount.toString()
+            }
+        }
 
         DashboardRequests.updateDashboardProgress(
             DashboardProgressInput(

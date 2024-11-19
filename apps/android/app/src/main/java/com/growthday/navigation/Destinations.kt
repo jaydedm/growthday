@@ -93,6 +93,11 @@ sealed class Screen(
         )
     )
 
+    data object LifescoreAssessment : Screen(
+        "Lifescore Assessment",
+        R.string.lifescores_label
+    )
+
     data object Journal : Screen(
         "Journal",
         R.string.journal_label,
@@ -115,17 +120,13 @@ sealed class Screen(
         "journal_create",
         R.string.journal,
         navArgs = listOf(
-            navArgument("growthLoopStepId") {
-                type = NavType.StringType
-                nullable = true
-            },
             navArgument("isPromptSelected") {
                 type = NavType.BoolType
                 defaultValue = true
             },
-            navArgument("imageUrl") {
-                type = NavType.StringType
-                nullable = true
+            navArgument("isEveningReview") {
+                type = NavType.BoolType
+                defaultValue = false
             }
         )
     )
@@ -135,14 +136,6 @@ sealed class Screen(
         R.string.journal,
         navArgs = listOf(
             navArgument("journalId") { type = NavType.StringType },
-            navArgument("imageUrl") {
-                type = NavType.StringType
-                nullable = true
-            },
-            navArgument("growthLoopStepId") {
-                type = NavType.StringType
-                nullable = true
-            }
         )
     )
 
@@ -150,6 +143,11 @@ sealed class Screen(
         "journal_detail",
         R.string.journal,
         navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+    )
+
+    data object Leaderboards : Screen(
+        "Leaderboards",
+        R.string.leaderboards,
     )
 
     data object LifeScores : Screen(
@@ -218,13 +216,7 @@ sealed class Screen(
 
     data object Checklist : Screen(
         "Checklist",
-        R.string.checklist,
-        navArgs = listOf(
-            navArgument("growthLoopStepId") {
-                type = NavType.StringType
-                nullable = true
-            }
-        )
+        R.string.checklist
     )
 
     data object Community : Screen(

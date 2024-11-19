@@ -1,14 +1,15 @@
 package com.growthday.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,291 +17,263 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
 import com.growthday.extensions.TimeOfDay
 import com.growthday.extensions.timeOfDay
 import com.growthday.models.DashboardScreenModel
-import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.DashboardCardState
 import com.growthday.models.state.DashboardState
+import com.growthday.models.state.DashboardUIState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
+import com.growthday.models.state.StreakState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.navigation.handleNavigation
 import com.growthday.styles.TextVariant
-import com.growthday.styles.fontFamily
 import com.growthday.styles.typography
+import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
+import com.growthday.views.dashboard.ActiveStreakIndicator
 import com.growthday.views.dashboard.ChecklistCard
-import com.growthday.views.dashboard.DashboardCard
+import com.growthday.views.dashboard.DailyFireCard
+import com.growthday.views.dashboard.DashboardShelf
+import com.growthday.views.dashboard.EveningReviewCard
 import com.growthday.views.dashboard.FeaturedVideoCard
-import com.growthday.views.dashboard.MindsetJournalCard
-import com.growthday.views.dashboard.RecommendedShelf
-import com.growthday.views.dashboard.StreakIndicator
-import com.growthday.views.learn.RecentlyPlayedShelf
-import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonType
-import com.growthday.views.player.DailyFirePlayer
+import com.growthday.views.dashboard.GrowthLoopBottomSheet
+import com.growthday.views.dashboard.GrowthLoopStep
+import com.growthday.views.dashboard.LeaderboardCard
+import com.growthday.views.dashboard.MindsetCard
 import com.growthday.views.player.MediaPlayerUIState
+import kotlinx.coroutines.launch
 import java.time.LocalTime
+import java.util.Date
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     viewModel: DashboardScreenModel,
     startDailyFire: Boolean = false,
     startFeaturedVideo: Boolean = false
 ) {
-    val navController = LocalAuthNavController.current
-    val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
     val state by viewModel.state.collectAsState()
-    val growthLoopState = (state as? DashboardState.Data)?.growthLoopState
-    val cardState = (state as? DashboardState.Data)?.dashboardCardState
-    val recentlyPlayed = (state as? DashboardState.Data)?.recentlyPlayed
-    val currentShelf = remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
+    val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+    var growthLoopStep by remember { mutableStateOf<GrowthLoopStep?>(null) }
+    var currentShelf by remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
+    val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
 
-    val topBarAlpha =
-        if (scrollState.maxValue == 0) 0f else
-            (scrollState.value.toFloat() / scrollState.maxValue.toFloat())
+    val uiState = remember(scrollState.value, scrollState.maxValue, currentShelf) {
+        DashboardUIState(
+            // As user scrolls down, increase top bar opacity; decrease when scolling up
+            topBarAlpha = if (scrollState.maxValue == 0) 0f
+            else scrollState.value.toFloat() / scrollState.maxValue.toFloat(),
 
-    val backgroundImageAlpha =
-        if (scrollState.maxValue == 0) 1f else
-            ((scrollState.maxValue.toFloat() - scrollState.value.toFloat()) / scrollState.maxValue.toFloat())
+            // As user scrolls down, decrease background image opacity; increase when scolling up
+            backgroundImageAlpha = if (scrollState.maxValue == 0) 1f
+            else (scrollState.maxValue.toFloat() - scrollState.value.toFloat()) / scrollState.maxValue.toFloat(),
+
+            currentShelf = currentShelf
+        )
+    }
 
     Box {
-        BackgroundImage(backgroundImageAlpha)
+        BackgroundImage(alpha = uiState.backgroundImageAlpha)
         Column {
-            StatusBarBackground(topBarAlpha)
-            Scaffold(
-                containerColor = Color.Transparent,
-                topBar = { TopBar(viewModel, topBarAlpha) },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = mediaPlayerContainerHeight)
-            ) { innerPadding ->
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .padding(top = innerPadding.calculateTopPadding())
-                        .fillMaxHeight()
-                        .verticalScroll(scrollState)
-                ) {
-                    Spacer(modifier = Modifier.padding(top = 2.dp))
-
-                    ShelfTabButtons(
-                        currentShelf = currentShelf,
-                        recentlyPlayed = recentlyPlayed
-                    )
-
-                    currentShelf.value.View(recentlyPlayed)
-
-                    // Daily Fire Card
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        val dailyFireState = (cardState as? DashboardCardState.Data)?.dailyFireState
-                        when (dailyFireState) {
-                            is DashboardCardItemState.Data -> {
-                                dailyFireState.entity?.let {
-                                    StreakIndicator(
-                                        dots = 19,
-                                        cardId = dailyFireState.id,
-                                        growthLoopState = growthLoopState
-                                    )
-                                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                    DailyFirePlayer(
-                                        dailyFire = it,
-                                        autoplay = startDailyFire
-                                    )
+            StatusBarBackground(alpha = uiState.topBarAlpha)
+            DashboardScaffold(
+                mediaPlayerHeight = mediaPlayerContainerHeight,
+                topBar = { TopBar(viewModel, uiState.topBarAlpha) }
+            ) { padding ->
+                val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                growthLoopStep?.let {
+                    ModalBottomSheet(
+                        onDismissRequest = {
+                            growthLoopStep = null
+                        },
+                        sheetState = sheetState
+                    ) {
+                        GrowthLoopBottomSheet(
+                            step = it,
+                            onClose = {
+                                scope.launch {
+                                    growthLoopStep = null
                                 }
+                            },
+                            updateStep = { step ->
+                                growthLoopStep = step
                             }
-
-                            is DashboardCardItemState.Loading -> {
-                                SkeletonView(
-                                    color = Color.Gray.copy(alpha = 0.4f),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(200.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-
-                    // Mindset Card
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        val mindsetCardState =
-                            (cardState as? DashboardCardState.Data)?.mindsetCardState
-
-                        when (mindsetCardState) {
-
-                            is DashboardCardItemState.Data -> {
-                                StreakIndicator(
-                                    dots = 10,
-                                    cardId = mindsetCardState.id,
-                                    growthLoopState = growthLoopState
-                                )
-                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                MindsetJournalCard(
-                                    growthLoopState = growthLoopState as? GrowthLoopState.Data,
-                                    mindsetCardData = mindsetCardState,
-                                )
-                                    }
-
-                            is DashboardCardItemState.Loading -> {
-                                SkeletonView(
-                                    color = Color.Gray.copy(alpha = 0.4f),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(115.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-
-                    // Checklist Card
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        val checklistCardState =
-                            (cardState as? DashboardCardState.Data)?.checklistCardState
-                        when (checklistCardState) {
-                            is DashboardCardItemState.Data -> {
-                                StreakIndicator(
-                                    dots = 30,
-                                    cardId = checklistCardState.id,
-                                    growthLoopState = growthLoopState
-                                )
-                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                ChecklistCard(
-                                    checklistCardData = checklistCardState
-                                )
-                            }
-
-                            is DashboardCardItemState.Loading -> {
-                                SkeletonView(
-                                    color = Color.Gray.copy(alpha = 0.4f),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(115.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-
-                    // Featured Video Card
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        val featuredVideoState =
-                            (cardState as? DashboardCardState.Data)?.featuredVideo
-                        when (featuredVideoState) {
-                            is DashboardCardItemState.Data -> {
-                                featuredVideoState.entity?.let {
-                                    StreakIndicator(
-                                        dots = 10,
-                                        cardId = featuredVideoState.id,
-                                        growthLoopState = growthLoopState
-                                    )
-                                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                    FeaturedVideoCard(
-                                        featuredVideo = it,
-                                        autoplay = startFeaturedVideo
-                                    )
-                                }
-                            }
-
-                            is DashboardCardItemState.Loading -> {
-                                SkeletonView(
-                                    color = Color.Gray.copy(alpha = 0.4f),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(115.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-
-                    // Evening Review Card
-                    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        val eveningReviewState =
-                            (cardState as? DashboardCardState.Data)?.eveningReviewCardState
-                        when (eveningReviewState) {
-                            is DashboardCardItemState.Data -> {
-                                StreakIndicator(
-                                    dots = 10,
-                                    cardId = eveningReviewState.id,
-                                    growthLoopState = growthLoopState
-                                )
-                                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                                DashboardCard(
-                                    imageResId = R.drawable.evening_journal,
-                                    titleResId = R.string.evening_reflection,
-                                    subtitleResId = R.string.score_your_day_capture_gratitude,
-                                    onClick = {}, // TODO
-                                )
-                            }
-
-                            is DashboardCardItemState.Loading -> {
-                                SkeletonView(
-                                    color = Color.Gray.copy(alpha = 0.4f),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(115.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                            }
-
-                            else -> {}
-                        }
+                        )
                     }
                 }
+                Content(
+                    state = state,
+                    uiState = uiState,
+                    scrollState = scrollState,
+                    onGrowthLoopStepSelected = { growthLoopStep = it },
+                    onShelfSelected = { currentShelf = it },
+                    startDailyFire = startDailyFire,
+                    startFeaturedVideo = startFeaturedVideo,
+                    modifier = Modifier.padding(padding)
+                )
             }
         }
     }
 }
 
 @Composable
+private fun Content(
+    state: DashboardState,
+    uiState: DashboardUIState,
+    scrollState: ScrollState,
+    onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
+    onShelfSelected: (DashboardShelf) -> Unit,
+    startDailyFire: Boolean,
+    startFeaturedVideo: Boolean,
+    modifier: Modifier
+) {
+    val navController = LocalAuthNavController.current
+    Column(
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.verticalScroll(scrollState)
+    ) {
+        Spacer(modifier = Modifier.padding(top = 2.dp))
+
+        when (state) {
+            is DashboardState.Data -> {
+
+                ShelfTabButtons(
+                    currentShelf = uiState.currentShelf,
+                    onShelfSelected = onShelfSelected,
+                    recentlyPlayed = state.recentlyPlayed
+                )
+
+                uiState.currentShelf.View(state.recentlyPlayed)
+
+                ActiveStreakIndicator(state.streakState)
+
+                Cards(
+                    cardState = state.dashboardCardState,
+                    growthLoopState = state.growthLoopState,
+                    onGrowthLoopStepSelected = onGrowthLoopStepSelected,
+                    startDailyFire = startDailyFire,
+                    startFeaturedVideo = startFeaturedVideo
+                )
+
+                when (state.streakState) {
+                    is StreakState.Data -> {
+                        LeaderboardCard(
+                            streakState = state.streakState,
+                            onClick = {
+                                navController.navigate(Screen.Leaderboards.route)
+                            }
+                        )
+                    }
+
+                    else -> {}
+                }
+            }
+
+            else -> {}
+        }
+    }
+}
+
+@Composable
+private fun Cards(
+    cardState: DashboardCardState?,
+    growthLoopState: GrowthLoopState?,
+    onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
+    startDailyFire: Boolean,
+    startFeaturedVideo: Boolean
+) {
+    when (cardState) {
+        is DashboardCardState.Data -> {
+            DailyFireCard(
+                cardState = cardState.dailyFireState,
+                growthLoopState = growthLoopState,
+                autoplay = startDailyFire
+            )
+
+            MindsetCard(
+                cardState = cardState.mindsetCardState,
+                growthLoopState = growthLoopState,
+                onSetGrowthLoopStep = onGrowthLoopStepSelected
+            )
+
+            ChecklistCard(
+                cardState = cardState.checklistCardState,
+                growthLoopState = growthLoopState,
+                onSetGrowthLoopStep = onGrowthLoopStepSelected
+            )
+
+            FeaturedVideoCard(
+                cardState = cardState.featuredVideo,
+                growthLoopState = growthLoopState,
+                autoplay = startFeaturedVideo
+            )
+
+            EveningReviewCard(
+                cardState = cardState.eveningReviewCardState,
+                growthLoopState = growthLoopState,
+                onSetGrowthLoopStep = onGrowthLoopStepSelected
+            )
+        }
+
+        else -> {}
+    }
+}
+
+@Composable
+private fun DashboardScaffold(
+    mediaPlayerHeight: Dp,
+    topBar: @Composable () -> Unit,
+    content: @Composable (PaddingValues) -> Unit
+) {
+    Scaffold(
+        containerColor = Color.Transparent,
+        topBar = topBar,
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = mediaPlayerHeight)
+    ) { padding ->
+        content(padding)
+    }
+}
+
+@Composable
 private fun ShelfTabButtons(
-    currentShelf: MutableState<DashboardShelf>,
+    currentShelf: DashboardShelf,
+    onShelfSelected: (DashboardShelf) -> Unit,
     recentlyPlayed: List<RecentlyPlayed>?
 ) {
     Row(
@@ -309,11 +282,17 @@ private fun ShelfTabButtons(
             .padding(start = 16.dp),
         horizontalArrangement = Arrangement.Start,
     ) {
-        DashboardShelf.RECOMMENDED_VIDEOS.TabButton(currentShelf)
+        DashboardShelf.RECOMMENDED_VIDEOS.TabButton(
+            currentShelf,
+            onShelfSelected
+        )
         recentlyPlayed?.let {
             if (it.isNotEmpty()) {
                 Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-                DashboardShelf.CONTINUE_WATCHING.TabButton(currentShelf)
+                DashboardShelf.CONTINUE_WATCHING.TabButton(
+                    currentShelf,
+                    onShelfSelected
+                )
             }
         }
     }
@@ -448,69 +427,6 @@ private fun Greeting(viewModel: DashboardScreenModel) {
     }
 }
 
-private enum class DashboardShelf {
-    RECOMMENDED_VIDEOS,
-    CONTINUE_WATCHING;
-
-    @Composable
-    fun View(recentlyPlayed: List<RecentlyPlayed>? = null) {
-        when (this) {
-            RECOMMENDED_VIDEOS -> {
-                RecommendedShelf()
-            }
-
-            CONTINUE_WATCHING -> {
-                recentlyPlayed?.let {
-                    RecentlyPlayedShelf(
-                        it,
-                        modifier = Modifier
-                            .padding(start = 16.dp)
-                            .height(130.dp)
-                    )
-                }
-            }
-        }
-    }
-
-    @Composable
-    fun TabButton(selectedShelfState: MutableState<DashboardShelf>) {
-        val isSelected = selectedShelfState.value == this
-
-        val label = when (this) {
-            RECOMMENDED_VIDEOS -> stringResource(R.string.recommended_for_you)
-            CONTINUE_WATCHING -> stringResource(R.string.continue_learning)
-        }
-
-        val containerColor =
-            if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.background
-
-        val contentColor =
-            if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
-
-        Button(
-            modifier = Modifier
-                .height(35.dp),
-            type = ButtonType.Primary,
-            shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = containerColor,
-                contentColor = contentColor
-            ),
-            onClick = {
-                selectedShelfState.value = this
-            }
-        ) {
-            Text(
-                text = label,
-                overflow = TextOverflow.Visible,
-                style = TextStyle(
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontFamily = fontFamily
-                ),
-                textAlign = TextAlign.Center,
-                color = contentColor
-            )
-        }
-    }
+fun dashboardParentId(growthLoopStepId: String): String {
+    return "dashboard#${Date().formattedAsYYYYMMDD()}#${growthLoopStepId}"
 }

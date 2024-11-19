@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,13 +24,17 @@ import com.growthday.models.questions
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.styles.DeepBlue
+import com.growthday.views.dashboard.GrowthLoopStep
 import com.growthday.views.journal.JournalImageGrid
+import com.growthday.views.journal.JournalImagePrompt
 import com.growthday.views.journal.JournalTypeChip
 import dev.jeziellago.compose.markdowntext.MarkdownText
 
 @Composable
 fun JournalCard(
     journal: Journal,
+    showTypeChip: Boolean = true,
+    growthLoopStepData: GrowthLoopStep? = null,
     isFromChallenge: Boolean = false,
     onJournalClick: ((String) -> Unit)? = null,
 ) {
@@ -56,6 +61,9 @@ fun JournalCard(
     }
 
     ElevatedCard(
+        elevation = CardDefaults.elevatedCardElevation(
+            defaultElevation = 15.dp
+        ),
         modifier = Modifier
             .then(widthModifier)
             .then(padding)
@@ -78,8 +86,22 @@ fun JournalCard(
             )
 
             // Display the journal type chip
-            if (!isFromChallenge) {
+            if (!isFromChallenge && showTypeChip) {
                 JournalTypeChip(journalType = journal.journalType)
+            }
+
+            growthLoopStepData?.let {
+                if (
+                    it.data.customPrompt != null &&
+                    !it.data.image?.url.isNullOrBlank()
+                ) {
+                    Spacer(modifier = Modifier.padding(vertical = 8.dp))
+                    JournalImagePrompt(
+                        label = it.data.customPrompt,
+                        imageUrl = it.data.image.url,
+                    )
+                    Spacer(modifier = Modifier.padding(vertical = 8.dp))
+                }
             }
 
             // Display the journal responses

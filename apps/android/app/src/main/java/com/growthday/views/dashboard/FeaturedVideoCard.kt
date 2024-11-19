@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +49,9 @@ import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.DashboardCardItemState
+import com.growthday.models.state.GrowthLoopState
+import com.growthday.models.state.getIndicatorStatusBy
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -59,10 +63,55 @@ import com.growthday.styles.Neutral50_Dark
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.SkeletonView
 import kotlinx.coroutines.launch
 
+
 @Composable
-fun FeaturedVideoCard(featuredVideo: Entity, autoplay: Boolean = false) {
+fun FeaturedVideoCard(
+    cardState: DashboardCardItemState,
+    growthLoopState: GrowthLoopState?,
+    autoplay: Boolean = false
+) {
+    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+        when (cardState) {
+            is DashboardCardItemState.Data -> {
+
+                val status = remember(growthLoopState) {
+                    growthLoopState?.getIndicatorStatusBy(cardState.id)
+                        ?: StreakIndicatorStatus.INCOMPLETE
+                }
+
+                cardState.entity?.let {
+                    StreakIndicator(
+                        dots = 10,
+                        status = status
+                    )
+                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    FeaturedVideoCardContent(
+                        featuredVideo = it,
+                        autoplay = autoplay
+                    )
+                }
+            }
+
+            is DashboardCardItemState.Loading -> {
+                SkeletonView(
+                    color = Color.Gray.copy(alpha = 0.4f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(115.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                )
+            }
+
+            else -> {}
+        }
+    }
+}
+
+@Composable
+fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
     val density = LocalDensity.current
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()

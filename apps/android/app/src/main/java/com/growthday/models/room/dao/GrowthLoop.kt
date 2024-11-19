@@ -19,6 +19,7 @@ interface GrowthLoopDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(growthLoopSteps: List<GrowthLoopStepModel>)
 
+    @Transaction
     @Query("SELECT * FROM growth_loop WHERE growth_loop.owner = :owner AND date = :date")
     fun getProgressBy(owner: String, date: Date): GrowthLoopProgressModel?
 

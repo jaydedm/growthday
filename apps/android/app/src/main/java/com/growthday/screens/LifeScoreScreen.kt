@@ -41,7 +41,8 @@ import com.growthday.enums.OfferPlacement
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
 import com.growthday.navigation.LocalLifescoreNavController
-import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.navigation.LocalLifescoreViewModelProvider
+import com.growthday.navigation.Screen
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
@@ -57,7 +58,7 @@ import java.util.Locale
 fun LifeScoreScreen() {
     val paywallProvider = LocalPaywallProviderModel.current
     val navController = LocalLifescoreNavController.current
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
     val dailyLifescores by viewModel.dailyLifescores.collectAsState()
@@ -129,7 +130,9 @@ fun LifeScoreScreen() {
                     paywallProvider.showPaywallForLockedContent(
                         placement = OfferPlacement.LIFESCORES,
                         validEntitlementsClickHandler = {
-                            navController.navigate("lifescores_assessment/")
+                            navController.navigate(
+                                Screen.LifescoreAssessment.routeTemplate,
+                            )
                         }
                     )
                 }) {
@@ -170,7 +173,7 @@ fun LifescoreTabs(
 
 @Composable
 fun LifescoreCard() {
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val navController = LocalLifescoreNavController.current
     val (averagePercent, pastDaysStringId, scores) = getLifescoreCardData(viewModel)
 

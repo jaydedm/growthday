@@ -13,6 +13,7 @@ import java.util.Date
 sealed interface DashboardState {
     data class Data(
         val profileState: ProfileState,
+        val streakState: StreakState,
         val recentlyPlayed: List<RecentlyPlayed>? = emptyList(),
         val dashboardCardState: DashboardCardState,
         val growthLoopState: GrowthLoopState

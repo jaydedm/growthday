@@ -13,23 +13,22 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.R
 import com.growthday.models.CreateJournalViewModel
 import com.growthday.models.SearchJournalModel
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
-import com.growthday.utils.formattedAsYYYYMMDD
-import java.util.Date
+import com.growthday.screens.dashboardParentId
+import com.growthday.views.dashboard.GrowthLoopStep
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CreateJournal(
-    navController: NavController? = null,
+    onBackNav: () -> Unit,
+    onJournalCreated: () -> Unit,
     isPromptSelected: Boolean = true,
-    growthLoopStepId: String? = null,
-    imageUrl: String? = null,
-    onJournalCreated: (() -> Unit)? = null,
+    growthLoopStep: GrowthLoopStep? = null,
+    topBar: (@Composable () -> Unit)? = null,
     modifier: Modifier? = Modifier,
 ) {
     val context = LocalContext.current
@@ -38,11 +37,10 @@ fun CreateJournal(
     val createJournalViewModel: CreateJournalViewModel = hiltViewModel()
 
     LaunchedEffect(Unit) {
-        if (growthLoopStepId != null) {
-            val growthLoopJournalId =
-                "dashboard#${Date().formattedAsYYYYMMDD()}#${growthLoopStepId}"
+        if (growthLoopStep != null) {
+            val growthLoopJournalId = dashboardParentId(growthLoopStep.data.id)
             viewModel.setParentId(growthLoopJournalId)
-            createJournalViewModel.getGrowthLoopPrompt(growthLoopStepId)
+            createJournalViewModel.prepareGrowthLoopPrompt(growthLoopStep)
         } else {
             createJournalViewModel.loadInitialData(context)
             if (!isPromptSelected) {
@@ -67,14 +65,16 @@ fun CreateJournal(
             .fillMaxWidth()
             .background(color = MaterialTheme.colorScheme.background)
     ) {
-        if (navController != null) {
+        if (topBar == null) {
             JournalTopAppBar(
                 formattedDate = TodaysFormattedDate(),
                 onBackClick = {
                     keyboardController?.hide()
-                    navController.popBackStack()
+                    onBackNav()
                 },
             )
+        } else {
+            topBar()
         }
 
         if (isPromptSelected) {
@@ -99,7 +99,7 @@ fun CreateJournal(
 
             JournalEditor(
                 isPromptSelected = isPromptSelected,
-                imageUrl = imageUrl,
+                imageUrl = createJournalViewModel.promptImageUrl.value,
                 questions = questions.value,
                 responses = responses.value,
                 onTextChanged = { index, newValue ->
@@ -116,11 +116,10 @@ fun CreateJournal(
                         localSelectedJournalType
                     )
                     keyboardController?.hide()
-                    navController?.popBackStack()
-                    growthLoopStepId?.let {
+                    growthLoopStep?.data?.id?.let {
                         createJournalViewModel.upsertGrowthLoopProgress(it)
                     }
-                    onJournalCreated?.let { it() }
+                    onJournalCreated()
                 },
                 isSaveEnabled = isSaveEnabled.value,
                 buttonLabel = stringResource(R.string.submit),

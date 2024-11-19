@@ -46,8 +46,8 @@ import com.growthday.models.formattedDate
 import com.growthday.models.questions
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.navigation.Screen
-import com.growthday.services.createJournalKey
-import com.growthday.services.readFromDataStore
+import com.growthday.services.datastore.createJournalKey
+import com.growthday.services.datastore.readFromJournalDataStore
 import com.growthday.styles.DeepBlue
 import com.growthday.utils.ShareUrls
 import com.growthday.views.ShareContent
@@ -73,7 +73,7 @@ fun JournalDetail(
 
     LaunchedEffect(Unit) {
         val unsavedChanges =
-            readFromDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
+            readFromJournalDataStore(context, localStorageKey, Array<String>::class.java)?.toList()
         isDraft = unsavedChanges != null && unsavedChanges != journal.responses?.toList()
     }
 

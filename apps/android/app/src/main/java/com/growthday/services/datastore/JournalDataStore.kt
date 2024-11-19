@@ -1,4 +1,5 @@
-package com.growthday.services
+package com.growthday.services.datastore
+
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -11,10 +12,11 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "journal_preferences")
+val Context.journalDataStore: DataStore<Preferences> by preferencesDataStore(name = "journal_preferences")
 fun createJournalKey(journalId: String): Preferences.Key<String> {
     return stringPreferencesKey("journal-$journalId")
 }
+
 object JournalPreferencesKeys {
     val JOURNAL_TYPE = stringPreferencesKey("journal_type")
     val RESPONSES = stringPreferencesKey("responses")
@@ -25,9 +27,13 @@ object JournalPreferencesKeys {
 
 private val gson = Gson()
 
-fun <T> readFromDataStore(context: Context, key: Preferences.Key<String>, type: Class<T>): T? {
+fun <T> readFromJournalDataStore(
+    context: Context,
+    key: Preferences.Key<String>,
+    type: Class<T>
+): T? {
     val jsonString = runBlocking {
-        context.dataStore.data.map { preferences ->
+        context.journalDataStore.data.map { preferences ->
             preferences[key]
         }.firstOrNull()
     }
@@ -40,10 +46,10 @@ fun <T> readFromDataStore(context: Context, key: Preferences.Key<String>, type: 
     }
 }
 
-fun saveToDataStore(context: Context, key: Preferences.Key<String>, value: Any) {
+fun saveToJournalDataStore(context: Context, key: Preferences.Key<String>, value: Any) {
     val jsonString = gson.toJson(value)
     runBlocking {
-        context.dataStore.edit { preferences ->
+        context.journalDataStore.edit { preferences ->
             preferences[key] = jsonString
         }
     }

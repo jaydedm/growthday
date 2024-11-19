@@ -6,6 +6,7 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.CdnImage
 import com.amplifyframework.datastore.generated.model.DashboardCardItemType
 import com.amplifyframework.datastore.generated.model.DashboardProgress
+import com.amplifyframework.datastore.generated.model.DashboardStreak
 import com.amplifyframework.datastore.generated.model.Entity
 import com.google.common.reflect.TypeToken
 import com.growthday.models.LifescoreType
@@ -232,13 +233,82 @@ object DashboardRequests {
         val res = GrowthDayAPI.query(request)
         return res
     }
+
+    suspend fun listDashboardStreaks(owner: String): List<DashboardStreak> {
+        val document = """
+            query ListDashboardsStreaks(${'$'}owner: String!) {
+              items: listDashboardStreakByOwnerAndLastActiveDate(owner: ${'$'}owner, sortDirection: DESC) {
+                nextToken
+                items {
+                  count
+                  id
+                  lastActiveDate
+                  owner
+                  startDate
+                }
+              }
+            }
+        """.trimIndent()
+
+        val variables = mutableMapOf<String, Any?>(
+            "owner" to owner
+        )
+
+        val request = SimpleGraphQLRequest<ListDashboardStreaksResponse>(
+            document,
+            variables,
+            object : TypeToken<ListDashboardStreaksResponse>() {}.type,
+            GsonVariablesSerializer()
+        )
+
+        return GrowthDayAPI.query(request)?.items ?: emptyList()
+    }
+
+    suspend fun listDashboardStreaks(owner: String, lastActiveDate: String): List<DashboardStreak> {
+        val document = """
+            query ListDashboardsStreaks(owner: String!, ${'$'}lastActiveDate: String!) {
+              items: listDashboardStreakByOwnerAndLastActiveDate(
+                owner: ${'$'}owner,
+                lastActiveDate: {ge: ${'$'}lastActiveDate},
+                sortDirection: DESC
+              ) {
+                nextToken
+                items {
+                  count
+                  id
+                  lastActiveDate
+                  owner
+                  startDate
+                }
+              }
+            }
+        """.trimIndent()
+
+        val variables = mutableMapOf<String, Any?>(
+            "owner" to owner,
+            "lastActiveDate" to lastActiveDate
+        )
+
+        val request = SimpleGraphQLRequest<ListDashboardStreaksResponse>(
+            document,
+            variables,
+            object : TypeToken<ListDashboardStreaksResponse>() {}.type,
+            GsonVariablesSerializer()
+        )
+
+        return GrowthDayAPI.query(request)?.items ?: emptyList()
+    }
 }
+
+data class ListDashboardStreaksResponse(
+    val items: List<DashboardStreak>
+)
 
 data class DashboardProgressInput(
     val date: Date,
     val owner: String,
     val children: List<DashboardProgressItem>,
-    val completeTime: Date?
+    val completeTime: Temporal.DateTime?
 )
 
 data class DashboardCardResponse(

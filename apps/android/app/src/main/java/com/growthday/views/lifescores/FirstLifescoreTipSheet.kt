@@ -35,14 +35,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.LifescoreType
-import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FirstLifescoreTipSheet() {
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     var isActionSheetPresented by remember { mutableStateOf(false) }
     val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)

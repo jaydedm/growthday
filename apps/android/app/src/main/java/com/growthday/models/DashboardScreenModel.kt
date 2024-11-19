@@ -1,9 +1,11 @@
 package com.growthday.models
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.repository.StreaksRepository
 import com.growthday.domain.usecase.GetDailyFireUseCase
 import com.growthday.domain.usecase.GetDashboardCardsByDateUseCase
 import com.growthday.domain.usecase.GetFeaturedVideoUseCase
@@ -17,14 +19,19 @@ import com.growthday.models.state.DashboardCardState
 import com.growthday.models.state.DashboardState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
+import com.growthday.models.state.StreakState
 import com.growthday.services.api.response.Response
+import com.growthday.services.datastore.StreakPreferencesData
+import com.growthday.services.datastore.streakDataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
@@ -34,9 +41,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DashboardScreenModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val growthLoopDao: GrowthLoopDao,
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val streakRepository: StreaksRepository,
     private val getDailyFireUseCase: GetDailyFireUseCase,
     private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
     private val getGrowthLoopProgressUseCase: GetGrowthLoopProgressUseCase,
@@ -45,6 +54,7 @@ class DashboardScreenModel @Inject constructor(
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
 ) : ViewModel() {
 
+    private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
     private val growthLoopState = MutableStateFlow<GrowthLoopState>(GrowthLoopState.Loading)
     private val mindsetCardState =
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
@@ -82,11 +92,13 @@ class DashboardScreenModel @Inject constructor(
     val state: StateFlow<DashboardState> = combine(
         profileState,
         growthLoopState,
+        streakState,
         recentlyPlayed,
         cardState,
-    ) { profile, growthLoop, recentlyPlayed, cards ->
+    ) { profile, growthLoop, streaks, recentlyPlayed, cards ->
         DashboardState.Data(
             profileState = profile,
+            streakState = streaks,
             recentlyPlayed = recentlyPlayed,
             dashboardCardState = cards,
             growthLoopState = growthLoop
@@ -96,6 +108,7 @@ class DashboardScreenModel @Inject constructor(
         SharingStarted.Lazily,
         DashboardState.Data(
             profileState = ProfileState.Initial.Loading,
+            streakState = StreakState.Loading,
             recentlyPlayed = emptyList(),
             dashboardCardState = DashboardCardState.Loading,
             growthLoopState = GrowthLoopState.Loading
@@ -105,13 +118,29 @@ class DashboardScreenModel @Inject constructor(
     init {
         viewModelScope.launch {
             fetchUserProfile()
-            fetchDashboardCards()
             getGrowthLoopProgressUseCase.invoke()
+            fetchDashboardStreakData()
+            fetchDashboardCards()
             if (recentlyPlayed.value == null) {
                 recentlyPlayedRepository.prepare()
             }
             startDashboardProgressSubscriptionUseCase.invoke()
             observeGrowthLoopState()
+        }
+        viewModelScope.launch {
+            observeStreakCount()
+        }
+    }
+
+    private suspend fun fetchDashboardStreakData() {
+        streakRepository.getStreakStateFlow().collect {
+            when (it) {
+                is Response.Loading -> {}
+                is Response.Error -> {}
+                is Response.Success -> {
+                    streakState.value = it.data
+                }
+            }
         }
     }
 
@@ -177,6 +206,21 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
+    private suspend fun fetchUserProfile() {
+        getUserProfileUseCase.invoke().collect { response ->
+            profileState.value = when (response) {
+                is Response.Loading -> ProfileState.Initial.Loading
+                is Response.Success -> {
+                    identifyBrazeUserUseCase.invoke(response.data.owner) // TODO: Should be done in auth model
+                    ProfileState.Data(profile = response.data)
+                }
+
+                is Response.Error -> ProfileState.Initial.Error
+            }
+        }
+    }
+
+
     @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun observeGrowthLoopState() {
         val userId = Amplify.Auth.getCurrentUser().userId
@@ -205,17 +249,26 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
-    private suspend fun fetchUserProfile() {
-        getUserProfileUseCase.invoke().collect { response ->
-            profileState.value = when (response) {
-                is Response.Loading -> ProfileState.Initial.Loading
-                is Response.Success -> {
-                    identifyBrazeUserUseCase.invoke(response.data.owner) // TODO: Should be done in auth model
-                    ProfileState.Data(profile = response.data)
-                }
+    private suspend fun observeStreakCount() {
+        val userId = Amplify.Auth.getCurrentUser().userId
+        val streakCountKey = StreakPreferencesData.STREAK_COUNT.createKey(userId)
+        combine(
+            context.streakDataStore.data.map { data ->
+                data[streakCountKey]?.toInt() ?: 0
+            },
+            streakState
+        ) { localActiveCount, currentStreakState ->
+            when (currentStreakState) {
+                is StreakState.Data -> StreakState.Data(
+                    streaks = currentStreakState.streaks,
+                    activeCount = localActiveCount,
+                    weeklyStreakStatus = currentStreakState.weeklyStreakStatus
+                )
 
-                is Response.Error -> ProfileState.Initial.Error
+                else -> currentStreakState
             }
+        }.collect { newState ->
+            streakState.value = newState
         }
     }
 }

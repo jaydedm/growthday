@@ -63,6 +63,7 @@ import com.growthday.R
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
+import com.growthday.models.LifescoresViewModel
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SearchJournalModel
 import com.growthday.models.SnackbarManager
@@ -78,6 +79,7 @@ import com.growthday.screens.DashboardScreen
 import com.growthday.screens.EventDetailsScreen
 import com.growthday.screens.FeedbackModal
 import com.growthday.screens.ForgotPasswordScreen
+import com.growthday.screens.LeaderboardScreen
 import com.growthday.screens.LearnScreen
 import com.growthday.screens.LocalCheckListViewModelProvider
 import com.growthday.screens.MeetupDetailsScreen
@@ -115,6 +117,7 @@ fun AuthenticatedStack() {
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val searchJournalModel: SearchJournalModel = hiltViewModel()
     val checklistViewModel: ChecklistViewModel = hiltViewModel()
+    val lifescoresViewModel: LifescoresViewModel = viewModel()
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val currentRoute = remember { mutableStateOf<String?>(null) }
@@ -132,6 +135,7 @@ fun AuthenticatedStack() {
         "${Screen.JournalDetail.route}/{journalId}",
         Screen.JournalCreate.route,
         Screen.JournalCreate.routeTemplate,
+        Screen.Leaderboards.routeTemplate,
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ForgotPassword.route,
@@ -152,6 +156,9 @@ fun AuthenticatedStack() {
         Screen.LifeScores.route,
         Screen.MyProfile.route,
         Screen.ViewAllChallenges.route,
+        Screen.JournalCreate.routeTemplate,
+        Screen.JournalUpdate.routeTemplate,
+        Screen.Leaderboards.routeTemplate,
         "${Screen.Challenge.route}/{challengeId}",
         "${Screen.MeetupDetails.route}/{id}",
         "${Screen.DailyCall.route}/{url}/{token}/{id}",
@@ -206,6 +213,7 @@ fun AuthenticatedStack() {
         LocalSubscriptionPlan provides subscriptionPlan,
         LocalSearchJournalViewModelProvider provides searchJournalModel,
         LocalCheckListViewModelProvider provides checklistViewModel,
+        LocalLifescoreViewModelProvider provides lifescoresViewModel
     ) {
         Scaffold(
             // Needed to make some screens behind the status bar
@@ -235,6 +243,11 @@ fun AuthenticatedStack() {
                 route = "auth_stack"
             ) {
                 composable(Screen.You.route) { YouStack() }
+                composable(Screen.Leaderboards.route) {
+                    LeaderboardScreen(
+                        onBackTap = { navController.popBackStack() }
+                    )
+                }
                 composable(
                     route = Screen.Dashboard.route,
                     deepLinks = Screen.Dashboard.deepLinks,
@@ -281,8 +294,9 @@ fun AuthenticatedStack() {
                     route = Screen.Checklist.routeTemplate,
                     arguments = Screen.Checklist.navArgs
                 ) { backStackEntry ->
-                    val growthLoopStepId = backStackEntry.arguments?.getString("growthLoopStepId")
-                    CheckListScreen(growthLoopStepId)
+                    CheckListScreen(
+                        onBackTap = { navController.popBackStack() },
+                    )
                 }
                 journalGraph(navController)
                 composable(

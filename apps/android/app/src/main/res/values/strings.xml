@@ -487,4 +487,9 @@
   <string name="trending">Trending</string>
   <string name="latest_classes">Latest Classes</string>
   <string name="masterclass_series">Masterclass Series</string>
+  <string name="streaks_and_leaderboard">Streaks and Leaderboard</string>
+  <string name="leaderboards">Leadboards</string>
+  <string name="streaks">Streaks</string>
+  <string name="coins">Coins</string>
+  <string name="ambassadors">Ambassadors</string>
 </resources>

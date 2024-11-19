@@ -107,9 +107,9 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckListScreen(
-    growthLoopStepId: String? = null
+    growthLoopStepId: String? = null,
+    onBackTap: () -> Unit,
 ) {
-    val navController = LocalAuthNavController.current
     val focusManager = LocalFocusManager.current
     val checkListViewModel = LocalCheckListViewModelProvider.current
     val devOptionsModel = LocalDeveloperOptionsProvider.current
@@ -142,7 +142,9 @@ fun CheckListScreen(
                 ToolBar(
                     title = stringResource(R.string.checklists),
                     isVisible = true,
-                    onBackClick = { navController.popBackStack() },
+                    onBackClick = {
+                        onBackTap()
+                    },
                     actions = {
                         Text(
                             text = monthFormatter.format(selectedWeek.sundayStart.toJavaLocalDate()),

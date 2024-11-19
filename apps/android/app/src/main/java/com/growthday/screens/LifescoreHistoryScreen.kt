@@ -27,6 +27,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,10 +49,12 @@ import com.growthday.models.AssessmentPrompt
 import com.growthday.models.Lifescore
 import com.growthday.models.LifescoreTimeRange
 import com.growthday.models.LifescoreType
-import com.growthday.navigation.LocalLifescoreViewModel
+import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.styles.Success
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.LifescoreCalculator
+import com.growthday.utils.LifescoreMetric
 import com.growthday.views.ExpandableCard
 import com.growthday.views.journal.CreateJournal
 import com.growthday.views.lifescores.LifescoreChart
@@ -63,7 +66,7 @@ import kotlin.math.round
 @Composable
 fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
 
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     var lifescoreType = viewModel.lifescoreType.collectAsState()
     val dailyLifescores by viewModel.dailyLifescores.collectAsState()
     val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
@@ -147,7 +150,7 @@ fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
 @Composable
 fun LifescoreMetricFilter() {
 
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreMetricFilter by viewModel.lifescoreMetricFilter.collectAsState()
 
@@ -191,7 +194,7 @@ fun LifescoreMetricFilter() {
 
 @Composable
 fun AverageScoreCard() {
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreMetricFilter by viewModel.lifescoreMetricFilter.collectAsState()
     val dailyLifescores by viewModel.dailyLifescores.collectAsState()
@@ -309,58 +312,62 @@ fun LifescoreMetricCard(
     metricLabel: String,
     metricPercentChange: Int?
 ) {
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Surface(
+        shadowElevation = 3.dp,
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
             .width(150.dp)
             .height(125.dp)
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .weight(1f)
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = metricPercentage.toString(),
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-        HorizontalDivider(Modifier)
-        Column(
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .weight(1f)
-        ) {
-            Text(
-                text = metricLabel,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                softWrap = false
-            )
+            Column(
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .weight(1f)
+            ) {
+                Text(
+                    text = metricPercentage.toString(),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            HorizontalDivider(Modifier)
+            Column(
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .weight(1f)
+            ) {
+                Text(
+                    text = metricLabel,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    softWrap = false
+                )
 
-            if (metricPercentChange != null) {
-                val percentChangeString = if (metricPercentChange >= 0) {
-                    "+$metricPercentChange%"
-                } else {
-                    "$metricPercentChange%"
-                }
+                if (metricPercentChange != null) {
+                    val percentChangeString = if (metricPercentChange >= 0) {
+                        "+$metricPercentChange%"
+                    } else {
+                        "$metricPercentChange%"
+                    }
 
-                Row {
-                    Text(
-                        text = percentChangeString,
-                        color = if (metricPercentChange >= 0) {
-                            Success
-                        } else {
-                            MaterialTheme.colorScheme.error
-                        },
-                        fontSize = 12.sp
-                    )
+                    Row {
+                        Text(
+                            text = percentChangeString,
+                            color = if (metricPercentChange >= 0) {
+                                Success
+                            } else {
+                                MaterialTheme.colorScheme.error
+                            },
+                            fontSize = 12.sp
+                        )
+                    }
                 }
             }
         }
@@ -371,7 +378,7 @@ fun LifescoreMetricCard(
 fun LifescoreMetricCardHeader(
     lifescore: Lifescore,
 ) {
-    val viewModel = LocalLifescoreViewModel.current
+    val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreAveragePercentage = when (lifescore) {
         is Lifescore.Daily -> {
@@ -426,68 +433,14 @@ fun LifescoreMetricCardHeader(
     }
 }
 
-//
 @Composable
-fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescore?) {
-    var expandJournalEditor by remember {
-        mutableStateOf(false)
-    }
-
-    val previousScorePercentages = when (previousLifescore) {
-        is Lifescore.Daily -> {
-            previousLifescore.dailyLifescore.getScorePercentages()
-        }
-
-        is Lifescore.WholeLife -> {
-            previousLifescore.wholeLifeLifescore.getScorePercentages()
-        }
-
-        else -> {
-            emptyMap()
-        }
-    }
-
-    val getPercentDifference =
-        fun(prompt: AssessmentPrompt, percentages: Map<AssessmentPrompt, Int>): Int? {
-            val metricScorePercentage = percentages[prompt]
-            val previousMetricScorePercentage = previousScorePercentages[prompt]
-            val percentDifference = if (
-                previousLifescore != null &&
-                metricScorePercentage != null &&
-                previousMetricScorePercentage != null
-            ) {
-                round(((metricScorePercentage.toFloat() - previousMetricScorePercentage.toFloat()) / previousMetricScorePercentage) * 100f).toInt()
-            } else {
-                null
-            }
-
-            return percentDifference
-        }
-
-    val metrics = when (lifescore) {
-        is Lifescore.Daily -> {
-            val percentages = lifescore.dailyLifescore.getScorePercentages()
-
-            AssessmentPrompt.dailyPrompts.map { prompt ->
-                val metricLabel = prompt.displayName
-                val metricScorePercentage = percentages[prompt]
-                val percentDifference = getPercentDifference(prompt, percentages)
-
-                listOf(metricLabel, metricScorePercentage, percentDifference)
-            }
-        }
-
-        is Lifescore.WholeLife -> {
-            val percentages = lifescore.wholeLifeLifescore.getScorePercentages()
-
-            AssessmentPrompt.wholeLifePrompts.map { prompt ->
-                val metricLabel = prompt.displayName
-                val metricScorePercentage = percentages[prompt]
-                val percentDifference = getPercentDifference(prompt, percentages)
-
-                listOf(metricLabel, metricScorePercentage, percentDifference)
-            }
-        }
+fun LifescoreMetricCardContent(
+    lifescore: Lifescore,
+    previousLifescore: Lifescore?
+) {
+    var expandJournalEditor by remember { mutableStateOf(false) }
+    val metrics = remember(lifescore, previousLifescore) {
+        LifescoreCalculator.getMetrics(lifescore, previousLifescore)
     }
 
     Column {
@@ -496,11 +449,11 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
                 .horizontalScroll(rememberScrollState())
                 .padding(vertical = 16.dp)
         ) {
-            metrics.map { (metricLabel, metricScore, percentDifference) ->
+            metrics.forEach { metric ->
                 LifescoreMetricCard(
-                    metricScore as Int,
-                    metricLabel as String,
-                    percentDifference as Int
+                    metricPercentage = metric.score,
+                    metricLabel = metric.label,
+                    metricPercentChange = metric.percentDifference
                 )
                 Spacer(modifier = Modifier.width(12.dp))
             }
@@ -510,36 +463,65 @@ fun LifescoreMetricCardContent(lifescore: Lifescore, previousLifescore: Lifescor
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth()
         ) {
-
-            Button(
-                onClick = { expandJournalEditor = !expandJournalEditor },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    contentColor = MaterialTheme.colorScheme.primary
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Edit,
-                    contentDescription = stringResource(R.string.delete),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .size(24.dp)
-                        .padding(end = 8.dp)
-                )
-                Text(
-                    text = stringResource(R.string.lifescore_history_journal_button)
-                )
-            }
+            JournalButton(
+                expanded = expandJournalEditor,
+                onExpandChange = { expandJournalEditor = it }
+            )
         }
 
         if (expandJournalEditor) {
             CreateJournal(
-                modifier = Modifier.height(400.dp)
+                modifier = Modifier.height(400.dp),
+                onBackNav = { expandJournalEditor = false },
+                onJournalCreated = { expandJournalEditor = false }
             )
         }
+    }
+}
+
+@Composable
+fun LifescoreMetricsPager(metrics: List<LifescoreMetric>) {
+    Row(
+        modifier = Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(vertical = 16.dp)
+    ) {
+        metrics.forEach { metric ->
+            LifescoreMetricCard(
+                metricPercentage = metric.score,
+                metricLabel = metric.label,
+                metricPercentChange = metric.percentDifference
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+        }
+    }
+}
+
+@Composable
+fun JournalButton(
+    expanded: Boolean,
+    onExpandChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = { onExpandChange(!expanded) },
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.primary
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Edit,
+            contentDescription = stringResource(R.string.delete),
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .size(24.dp)
+                .padding(end = 8.dp)
+        )
+        Text(text = stringResource(R.string.lifescore_history_journal_button))
     }
 }
 

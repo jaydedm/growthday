@@ -2,8 +2,10 @@ package com.growthday.di
 
 import com.growthday.domain.repository.DashboardRepository
 import com.growthday.domain.repository.GrowthLoopRepository
+import com.growthday.domain.repository.StreaksRepository
 import com.growthday.services.repository.DashboardRepositoryImpl
 import com.growthday.services.repository.GrowthLoopRepositoryImpl
+import com.growthday.services.repository.StreaksRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -17,4 +19,7 @@ interface DashboardModule {
 
     @Binds
     fun bindGrowthLoopRepository(repository: GrowthLoopRepositoryImpl): GrowthLoopRepository
+
+    @Binds
+    fun bindStreaksRepository(repository: StreaksRepositoryImpl): StreaksRepository
 }
