@@ -949,6 +949,10 @@
       "content": "Êtes-vous sûr de vouloir supprimer cette entrée Lifescore? Cela ne peut pas être annulé.",
       "title": "Supprimer l'entrée Lifescore?"
     },
+    "graph": {
+      "daily-score-label": "{count, plural, one {Score quotidien} other {Scores quotidiens}}",
+      "score-label": "{count, plural, one {Score} other {Scores}}"
+    },
     "history": {
       "loadingOverlayMessage": "Chargement des données...",
       "noDataOverlayMessage": "Aucune donnée à afficher",

@@ -949,6 +949,10 @@
       "content": "Tem certeza de que deseja excluir esta entrada do Lifescore? Isso não pode ser desfeito.",
       "title": "Excluir entrada do Lifescore?"
     },
+    "graph": {
+      "daily-score-label": "{count, plural, one {Pontuação diária} other {Pontuações diárias}}",
+      "score-label": "{count, plural, one {Ponto} other {Pontuações}}"
+    },
     "history": {
       "loadingOverlayMessage": "Carregando dados...",
       "noDataOverlayMessage": "Não há dados para exibir",

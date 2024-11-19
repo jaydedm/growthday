@@ -949,6 +949,10 @@
       "content": "Are you sure you'd like to delete this Lifescore entry? This can't be undone.",
       "title": "Delete Lifescore entry?"
     },
+    "graph": {
+      "daily-score-label": "{count, plural, one {Daily Score} other {Daily Scores}}",
+      "score-label": "{count, plural, one {Score} other {Scores}}"
+    },
     "history": {
       "loadingOverlayMessage": "Loading data...",
       "noDataOverlayMessage": "No data to display",

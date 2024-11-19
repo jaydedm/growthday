@@ -9,6 +9,7 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { useMemo, useCallback } from 'react';
 import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
+
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -117,8 +118,21 @@ export default function LifescoreHistoryGraph({
     const dateKey = dayjs.tz(currentDate).startOf('day').toISOString();
 
     const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
+    
+    const dailyScoreLabel = i18n._({
+      id: 'life-scores.graph.daily-score-label',
+      message: '{count, plural, one {Daily Score} other {Daily Scores}}',
+      values: { count: scoresForCurrentDay.length }
+    });
+    
+    const scoreLabel = i18n._({
+      id: 'life-scores.graph.score-label',
+      message: '{count, plural, one {Score} other {Scores}}',
+      values: { count: scoresForCurrentDay.length }
+    });
 
-    return `Daily Score${scoresForCurrentDay.length > 1 ? 's' : ''}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+    const label = lifescoreType === 'daily' ? dailyScoreLabel : scoreLabel;
+    return `${label}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
   };
 
   const dateToAllScoresMap = useMemo(() => {
