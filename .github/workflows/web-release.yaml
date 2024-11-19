@@ -30,6 +30,14 @@ jobs:
       environment: dev
       deployed-environment: non-prod
     secrets: inherit
+  web-deploy-vercel:
+    name: Deploy Web Dev to Vercel
+    concurrency:
+      group: dev-web-vercel-deploy
+      cancel-in-progress: false
+    uses: ./.github/workflows/web-vercel-deploy.yaml
+    with:
+      environment: dev
   web-deploy-prod:
     name: Deploy Web Prod
     needs: [web-deploy-dev]
