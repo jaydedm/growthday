@@ -26,7 +26,24 @@ enum CommunityStackNavigationPath: Hashable {
     }
 }
 
-
+struct CommunityStackDeepLinkManager: DeepLinkFeatureManager {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+                
+        if let params = Router.match(url: deepLink, patterns: ["/group/:meetupId", "/meetup/:meetupId"]),
+           let meetupId = params["meetupId"] {
+            navigationPath.wrappedValue.append(CommunityStackNavigationPath.meetupDetail(meetupId: meetupId))
+            selectedTab.wrappedValue = .COMMUNITY
+            return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/community", "/community/*"]) != nil {
+            selectedTab.wrappedValue = .COMMUNITY
+            return true
+        }
+        
+        return false
+    }
+}
 
 struct CommunityStack_Previews: PreviewProvider {
   static var navigationPath = NavigationPath()

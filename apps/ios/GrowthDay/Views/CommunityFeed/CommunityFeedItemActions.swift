@@ -71,12 +71,11 @@ struct CommunityFeedItemActions: View {
                             Text("Play")
                                 .typography(.caption)
                         }
-                        
                     }
                 }
+                .foregroundStyle(.textSecondary)
+                .buttonStyle(.borderless)
             }
-            .foregroundStyle(.textSecondary)
-            .buttonStyle(.borderless)
         }
         .padding(.horizontal, 8)
     }

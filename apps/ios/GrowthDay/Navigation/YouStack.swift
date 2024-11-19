@@ -233,3 +233,40 @@ struct YouStack_Previews: PreviewProvider {
         YouStack(navigationPath: .constant(navigationPath))
     }
 }
+
+
+struct YouStackDeepLinkManager: DeepLinkFeatureManager {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+        
+        if Router.match(url: deepLink, patterns: ["/profile/referral"]) != nil {
+            selectedTab.wrappedValue = .YOU_STACK
+            navigationPath.wrappedValue.append(YouStackNavigationPath.referral)
+                   return true
+        }
+        
+        if Router.match(url: deepLink, patterns:[ "/profile", "/profile/*"]) != nil {
+            selectedTab.wrappedValue = .YOU_STACK
+              navigationPath.wrappedValue.append(YouStackNavigationPath.userProfile)
+                   return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/life-scores",  "/life-scores/*"]) != nil {
+            selectedTab.wrappedValue = .YOU_STACK
+            navigationPath.wrappedValue.append(YouStackNavigationPath.lifeScores)
+                   return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/checklists", "/checklists/*", "/plan", "/plan/*"]) != nil {
+            selectedTab.wrappedValue = .YOU_STACK
+            navigationPath.wrappedValue.append(YouStackNavigationPath.checklist)
+                   return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/subscription", "/subscription/*", "/buy", "/buy/*", "/buy-subscription",  "/buy-subscription/*"]) != nil  {
+            selectedTab.wrappedValue = .YOU_STACK
+            navigationPath.wrappedValue.append(YouStackNavigationPath.billingAndMembership)
+                   return true
+        }
+        return false
+    }
+}

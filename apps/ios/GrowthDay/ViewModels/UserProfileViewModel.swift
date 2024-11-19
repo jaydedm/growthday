@@ -24,6 +24,13 @@ class UserProfileViewModel {
             self.hasOnboarded = !(result.attributes?.intents?.isEmpty ?? true)
         }
     }
+
+    @MainActor
+    func getByProfilePublicId(publicProfileId: String) async {        
+        if let result = await GrowthDayAPI.query(request: .getUserProfileByPublicProfileId(publicProfileId: publicProfileId)) {
+            self.userProfile = result.items.first
+        }
+    }
     
     // Update the user's profile on the server
     func update(profile: UserProfile) async {

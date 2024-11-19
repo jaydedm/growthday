@@ -5,7 +5,7 @@ import RevenueCat
 import RevenueCatUI
 
 struct AuthenticatedStack: View {
-    @State var selectedTab = 0
+    @State var selectedTab = AuthenticatedStackTab.HOME
     @State var player = MediaPlayerModel()
     @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
@@ -18,12 +18,14 @@ struct AuthenticatedStack: View {
     @State var growthLoop: GrowthLoop = GrowthLoop()
     @State var streaks: Streaks = Streaks()
     @Environment(\.colorScheme) var colorScheme
+    @State var deepLinkManager: DeepLinkManager = .init()
+
     @Environment(\.modelContext) private var modelContext
 
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            
+
             MediaPlayerView()
                 .onFirstAppear {
                     player.onAppear(modelContext)
@@ -31,39 +33,45 @@ struct AuthenticatedStack: View {
                 .zIndex(100)
 
             TabView(selection: tabSelection()) {
-                Group {
-                    HomeStack(navigationPath: $navigationPath)
-                        .tabItem {
-                            Label("Home", systemImage: "house.fill")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
-                        }
-                        .tag(0)
-                    LearnStack(navigationPath: $navigationPath)
-                        .tabItem {
-                            Label("Learn", systemImage: "play.circle")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.learn)
-                        }.tag(1)
-                    JournalStack()
-                        .tabItem {
-                            Label("Journal", systemImage: "book.closed")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.search)
-                        }.tag(2)
-                    CommunityStack(navigationPath: $navigationPath)
-                        .tabItem {
-                            Label("Community", systemImage: "person.3")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
-                        }.tag(3)
-                    YouStack(navigationPath: $navigationPath)
-                        .padding(.bottom, player.mode == .minimized ? 72 : 0)
-                        .tabItem {
-                            Label("You", systemImage: "person.circle")
-                                .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
-                        }.tag(4)
-                }
-                .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
-                .toolbarBackground(.visible, for: .tabBar)
+                HomeStack(navigationPath: $navigationPath)
+                    .tabItem {
+                        Label("Home", systemImage: "house.fill")
+                            .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
+                    }
+                    .tag(AuthenticatedStackTab.HOME)
+
+                LearnStack(navigationPath: $navigationPath)
+                    .tabItem {
+                        Label("Learn", systemImage: "play.circle")
+                            .accessibilityIdentifier(Identifiers.MainTabNavigator.learn)
+                    }
+                    .tag(AuthenticatedStackTab.LEARN)
+
+                JournalStack()
+                    .tabItem {
+                        Label("Journal", systemImage: "book.closed")
+                            .accessibilityIdentifier(Identifiers.MainTabNavigator.search)
+                    }
+                    .tag(AuthenticatedStackTab.JOURNAL)
+
+                CommunityStack(navigationPath: $navigationPath)
+                    .tabItem {
+                        Label("Community", systemImage: "person.3")
+                            .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
+                    }
+                    .tag(AuthenticatedStackTab.COMMUNITY)
+
+                YouStack(navigationPath: $navigationPath)
+                    .padding(.bottom, player.mode == .minimized ? 72 : 0)
+                    .tabItem {
+                        Label("You", systemImage: "person.circle")
+                            .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
+                    }
+                    .tag(AuthenticatedStackTab.YOU_STACK)
             }
             .accentColor(.accent)
+            .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
         }
         .environment(player)
         .environment(growthCoinSnackbar)
@@ -71,34 +79,17 @@ struct AuthenticatedStack: View {
         .environment(subscriptionPlan)
         .environment(growthLoop)
         .environment(streaks)
-        .task {
-            await userProfileViewModel.get()
-            await subscriptionPlan.get()
-            await subscriptionPlan.listen()
-        }
-        .onFirstAppear {
-            streaks.onAppear()
-        }
+        .task { await initializeData() }
+        .onFirstAppear { streaks.onAppear() }
         .paywall()
-        .onChange(of: player.errorMessage){
-            if !player.errorMessage.isEmpty{
-                alertPopup.message = player.errorMessage
-                alertPopup.isError = true
-                player.errorMessage = ""
-            }
-        }
+        .onChange(of: player.errorMessage, perform: handlePlayerError)
         .sensoryFeedback(.success, trigger: isFeedbackModalPresented)
-        .sheet(isPresented: $isFeedbackModalPresented) {
+        .sheet(isPresented: isFeedbackModalPresentedBinding) {
             FeedbackTabs(isFeedbackModalPresented: $isFeedbackModalPresented)
                 .environment(growthCoinSnackbar)
         }
-        .sheet(isPresented:  Binding(
-            get: { publicProfileId != "" },
-            set: { _ in
-                publicProfileId = ""
-            }
-        )) {
-            UserPublicProfileView(userId: $publicProfileId)
+        .sheet(isPresented: isPublicProfilePresentedBinding) {
+            UserPublicProfileView(publicProfileId: publicProfileId)
                 .presentationDragIndicator(.visible)
         }
         .onShake {
@@ -106,45 +97,106 @@ struct AuthenticatedStack: View {
                 isFeedbackModalPresented = true
             }
         }
-        .popup(isPresented:  Binding(
-            get: { growthCoinSnackbar.transaction != nil },
-            set: { _ in
-                growthCoinSnackbar.title = nil
-                growthCoinSnackbar.transaction = nil
-            }
-        )) {
+        .popup(isPresented: isGrowthCoinSnackbarPresentedBinding) {
             GrowthCoinSnackbarView(title: growthCoinSnackbar.title, coinCount: growthCoinSnackbar.transaction?.coinsAdded)
         } customize: {
             $0.autohideIn(5)
                 .type(.floater(verticalPadding: 0, useSafeAreaInset: true))
                 .position(.top)
         }
-        .onOpenURL { incomingURL in
-            // Adding temporary code to check other user's public profile using deeplink growthday-elrond://profile/{user_id}
-            if let userID = incomingURL.host == "profile" ? incomingURL.pathComponents.dropFirst().first : nil {
-                publicProfileId = userID
+        .onAppear{
+            if let url = BranchService.url{
+                handleDeeplink(url)
+            }
+        }
+        .onReceive(Notification.deepLinkData.publisher()) { output in
+            guard let params = output.object as? [String: Any] else { return }
+            if let urlParam = params["+non_branch_link"],
+               let validURL = URL(string: urlParam as! String) {
+                handleDeeplink(validURL)
             }
         }
     }
+    private func tabSelection() -> Binding<AuthenticatedStackTab> {
+          Binding {
+              self.selectedTab
+          } set: { tappedTab in
+              // User tapped on the currently active tab icon, clear the navigation paths if needed
+              if tappedTab == self.selectedTab {
+                  navigationPath.removeLast(navigationPath.count)
+              }else{
+                  // Set the current tab to the user selected tab
+                  self.selectedTab = tappedTab
+                  navigationPath.removeLast(navigationPath.count)
+              }
 
-    private func tabSelection() -> Binding<Int> {
-        Binding {
-            self.selectedTab
-        } set: { tappedTab in
-            // User tapped on the currently active tab icon, clear the navigation paths if needed
-            if tappedTab == self.selectedTab {
-                navigationPath.removeLast(navigationPath.count)
-            }else{
-                // Set the current tab to the user selected tab
-                self.selectedTab = tappedTab
-                navigationPath.removeLast(navigationPath.count)
-            }
-           
-        }
+          }
+      }
+
+    private var isFeedbackModalPresentedBinding: Binding<Bool> {
+        Binding(
+            get: { isFeedbackModalPresented },
+            set: { isFeedbackModalPresented = $0 }
+        )
     }
 
+    private var isPublicProfilePresentedBinding: Binding<Bool> {
+        Binding(
+            get: { publicProfileId != "" },
+            set: { _ in publicProfileId = "" }
+        )
+    }
+
+    private var isGrowthCoinSnackbarPresentedBinding: Binding<Bool> {
+        Binding(
+            get: { growthCoinSnackbar.transaction != nil },
+            set: { _ in
+                growthCoinSnackbar.title = nil
+                growthCoinSnackbar.transaction = nil
+            }
+        )
+    }
+
+    private func initializeData() async {
+        await userProfileViewModel.get()
+        await subscriptionPlan.get()
+        await subscriptionPlan.listen()
+    }
+
+    private func handlePlayerError(_ errorMessage: String) {
+        guard !errorMessage.isEmpty else { return }
+        alertPopup.message = errorMessage
+        alertPopup.isError = true
+        player.errorMessage = ""
+    }
+
+    private func handleDeeplink(_ newValue: URL?) {
+        guard let url = newValue else { return }
+
+        Task {
+            await deepLinkManager.handleDeepLink(
+                deepLink: url.absoluteString.lowercased(),
+                navigationPath: $navigationPath,
+                selectedTab: $selectedTab,
+                player: player,
+                publicProfileId: $publicProfileId
+            )
+            BranchService.url = nil
+        }
+    }
 }
 
+enum AuthenticatedStackTab: Hashable {
+    case HOME
+    case LEARN
+    case JOURNAL
+    case COMMUNITY
+    case YOU_STACK
+}
+
+
+
 #Preview {
-    AuthenticatedStack().environment(AuthSessionModel())
+    AuthenticatedStack(deepLinkManager: .init())
+        .environment(AuthSessionModel())
 }

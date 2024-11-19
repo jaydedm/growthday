@@ -6,6 +6,7 @@ struct MessageItemView: View {
     let message: ChatMessage
 
     @State private var displayName: String = "User"
+    @State private var userId: String? = nil
     @State private var profileImageInput: ImageInput? = nil
     @State private var badges: UserProfileBadges?
 
@@ -17,6 +18,13 @@ struct MessageItemView: View {
                 size: 36,
                 showBorder: false
             )
+            .onTapGesture {
+                if let userId {
+                    openUserProfile(userId: userId)
+                } else {
+                    print("User ID is not available.")
+                }
+            }
 
             VStack(alignment: .leading) {
                 HStack(alignment: .center) {
@@ -64,6 +72,14 @@ struct MessageItemView: View {
             }
         }
     }
+
+    private func openUserProfile(userId: String) {
+        if let url = URL(string: "\(ShareUrls.app_scheme_url)profile/\(userId)"), UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        } else {
+            print("Invalid or unsupported URL")
+        }
+    }
 }
 
 struct MessageNameAndBadgeView: View {
@@ -72,7 +88,7 @@ struct MessageNameAndBadgeView: View {
 
     var body: some View {
         let badgeViews = generateBadgeViews()
-        
+
         if badgeViews.count == 1 {
             // Single badge inline with the name
             HStack {

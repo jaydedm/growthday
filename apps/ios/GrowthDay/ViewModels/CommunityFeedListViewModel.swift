@@ -165,13 +165,17 @@ class CommunityFeedListViewModel {
             let course = Course(from: entity)
             await course.action(context: context)
         case .dailyfire:
-            // do nothing in case of daily fire
+            if let url = URL(string: "\(ShareUrls.app_scheme_url)dailyfire"), await UIApplication.shared.canOpenURL(url) {
+                await UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
             return
         case .featuredVideo:
             let featuredvideo = FeaturedVideo(from: entity)
             await featuredvideo.action(context: context)
-        case .challenge: break
-            // use deeplink to open challenge
+        case .challenge:
+            if let url = URL(string: "\(ShareUrls.app_scheme_url)learn/challenges/\(entityId)"), await UIApplication.shared.canOpenURL(url) {
+                await UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
         default:
             print("unable to play entity with type \(entity.entityType)")
         }

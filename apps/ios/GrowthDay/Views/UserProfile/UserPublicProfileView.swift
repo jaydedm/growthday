@@ -2,7 +2,7 @@ import SwiftUI
 import Amplify
 
 struct UserPublicProfileView: View {
-    @Binding var userId: String
+    var publicProfileId: String
     @State private var viewModel = UserProfileViewModel()
 
     var body: some View {
@@ -13,12 +13,13 @@ struct UserPublicProfileView: View {
                     SocialMediaLinksView()
                 } else {
                     ProgressView()
+                        .padding(.top, 40)
                 }
         }
         .environment(viewModel)
         .onAppear {
             Task {
-                await viewModel.get(userId: userId)
+                await viewModel.getByProfilePublicId(publicProfileId: publicProfileId)
             }
         }
     }
