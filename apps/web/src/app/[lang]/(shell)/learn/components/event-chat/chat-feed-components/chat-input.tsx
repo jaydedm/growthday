@@ -2,6 +2,7 @@
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Editor } from '@/libs/editor';
+import { setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
 import { chatStore } from '@/stores/chat-store';
 import { playerStore } from '@/stores/player-store';
@@ -24,7 +25,11 @@ import {
   useTheme
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
-import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
+import {
+  useVirtuosoMethods,
+  VirtuosoMessageListMethods
+} from '@virtuoso.dev/message-list';
+import { RichTextEditorRef } from 'mui-tiptap';
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/read/client';
 import {
@@ -38,8 +43,6 @@ import {
 } from '../event-chat-hooks/event-chat-async-hooks';
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
-import { RichTextEditorRef } from 'mui-tiptap';
-import { getEditorContent, setEditorContent } from '@/libs/editor/utils';
 
 interface ChatInputProps {
   slugId: string;
@@ -62,7 +65,6 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const userTextInputValue = chatStore.useTracked.chatInput();
   const isBeingPinned = chatStore.useTracked.pin();
 
-  const [unseenMessages, setUnseenMessages] = useState(0);
   const [adminTextInput, setAdminTextInput] = useState('');
 
   const { data: currentUserProfile } = useGetCurrentUserProfile();
@@ -88,6 +90,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       ? chatStore.get.messageToEdit()?.author
       : currentUserProfile;
 
+    const placeholderId = `placeholder-${Date.now()}-${Math.random()}`;
     return {
       roomId,
       type: 'TEXT',
@@ -97,6 +100,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       ),
       content: adminTextInput ?? userTextInputValue,
       id: id || undefined,
+      placeholderId,
       owner: user?.id,
       isEdited: Boolean(id),
       pinnedState: isBeingPinned ? PinnedState.PINNED : PinnedState.UNPINNED,
@@ -118,28 +122,18 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const handleMutate = () => {
     const newMessage: EventChatMessage = composeMessage(isEditing);
+    if (!adminTextInput && !chatStore.get.chatInput()) {
+      return;
+    }
     if (isEditing) {
       editMutate({ messageToUpdate: newMessage, isOnlyPinning: false });
       chatStore.set.isEditing('');
       clearInput();
-      return;
+    } else {
+      messageListRef.current?.data.append([newMessage], () => 'instant');
+      mutate(newMessage);
+      clearInput();
     }
-    if (!chatStore.get.chatInput()) {
-      return;
-    }
-    messageListRef.current?.data.append(
-      [newMessage],
-      ({ atBottom, scrollInProgress }) => {
-        if (atBottom || scrollInProgress) {
-          return 'instant';
-        } else {
-          setUnseenMessages((val) => val + 1);
-          return false;
-        }
-      }
-    );
-    mutate(newMessage);
-    clearInput();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -213,13 +207,11 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
                     inputProps={{ 'aria-label': 'controlled' }}
                   />
                 }
-                label={(
+                label={
                   <Typography sx={{ color: 'text.secondary' }}>
-                    <Trans id="chat.input.pinnedLabel">
-                      Pin Message
-                    </Trans>
+                    <Trans id="chat.input.pinnedLabel">Pin Message</Trans>
                   </Typography>
-                )}
+                }
                 sx={{
                   color: theme.palette.primary.main,
                   '& .MuiFormControlLabel-label': {
@@ -241,7 +233,11 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
               <Editor
                 ref={editorRef}
                 content={adminTextInput}
-                onChange={(e) => !isPending && setAdminTextInput(e)}
+                onChange={(e) => {
+                  if (!isPending) {
+                    setAdminTextInput(e);
+                  }
+                }}
                 placeholder={i18n.t({
                   id: 'chat.richTextEditorPlaceholder',
                   message: 'Send a message to all'

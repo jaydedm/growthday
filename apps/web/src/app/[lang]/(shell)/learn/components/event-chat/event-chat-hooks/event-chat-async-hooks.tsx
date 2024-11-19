@@ -22,7 +22,7 @@ import { useGetPinnedChatQueryKey } from '../event-chat-helpers';
 import { EventChatMessage } from '../types';
 import {
   useUpdateDeleteStateWithVirtuoso,
-  useUpdateMessageStateWithVirtuoso,
+  useUpdateMessageStateWithVirtuoso
 } from './event-chat-hook-utils';
 
 export const useChatRoomDetails = (slugId: string) => {
@@ -164,18 +164,64 @@ export function useAddChatMessageMutation(
   const pinnedChatQueryKey = useGetPinnedChatQueryKey();
   return useMutation({
     mutationFn: async (chatMessage: EventChatMessage) => {
-      const response = await graphQl.mutations.addMessage(chatMessage);
+      const { placeholderId, ...messageToSend } = chatMessage;
+      const response = await graphQl.mutations.addMessage(messageToSend);
       return response;
     },
     onSettled: ({ data: incomingProcessedNewMessage }) => {
+      queryClient.setQueryData(['chatRoomMessages', roomId], (oldData: any) => {
+        if (!oldData) return;
+        let placeholderMessageFound = false;
+
+        const updatedPages = oldData.pages.map((page: any) => {
+          const updatedItems = page.items.map((msg: EventChatMessage) => {
+            if (
+              (msg.id && msg.id === incomingProcessedNewMessage.id) || 
+              (!msg.id && 
+                msg.content === incomingProcessedNewMessage.content &&
+                msg.owner === incomingProcessedNewMessage.owner &&
+                msg.placeholderId)
+            ) {
+              placeholderMessageFound = true;
+              const { placeholderId, ...cleanedMessage } = msg; 
+              return {
+                ...cleanedMessage,
+                ...incomingProcessedNewMessage, 
+                author: msg.author
+              };
+            }
+            return msg; 
+          });
+
+          return { ...page, items: updatedItems };
+        });
+
+        if (placeholderMessageFound) {
+          return { ...oldData, pages: updatedPages };
+        }
+
+        return {
+          ...oldData,
+          pages: [
+            {
+              ...oldData.pages[0],
+              items: [...oldData.pages[0].items, incomingProcessedNewMessage]
+            },
+            ...oldData.pages.slice(1)
+          ]
+        };
+      });
+
       if (messageListRef.current?.data) {
         messageListRef.current.data.map((currentItem: EventChatMessage) =>
           currentItem.owner === incomingProcessedNewMessage.owner &&
-          currentItem.content === incomingProcessedNewMessage.content
+          currentItem.content === incomingProcessedNewMessage.content &&
+          currentItem.placeholderId
             ? { ...incomingProcessedNewMessage, author: currentItem.author }
             : currentItem
         );
       }
+
       if (incomingProcessedNewMessage.pinnedState === 'PINNED') {
         queryClient.invalidateQueries({ queryKey: pinnedChatQueryKey });
       }

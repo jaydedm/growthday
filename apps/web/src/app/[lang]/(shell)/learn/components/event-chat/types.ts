@@ -3,6 +3,7 @@ import { RefObject } from "react";
 
 export type EventChatMessage = {
   id?: string; 
+  placeholderId?: string;
   owner: string | undefined;
   content: string;
   createdAt: string;
