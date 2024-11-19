@@ -151,11 +151,17 @@ export async function getAllEntitlements(): Promise<Record<string, string>> {
   const entitlements = await cache.get(CACHE_ENTITLEMENTS);
 
   if (entitlements && Object.keys(entitlements).length > 0) {
+    logger.info('Using cached entitlements');
     return entitlements;
   }
 
   const rcParams = await getRcParams();
-  const response: RcEntitlement[] = await fetchAll(`entitlements`, rcParams);
+  // Increasing limit to 50, default is 20.
+  // Currently, we have around 23 entitlements
+  const response: RcEntitlement[] = await fetchAll(
+    `entitlements?limit=50`,
+    rcParams
+  );
 
   const newEntitlements = response.reduce(
     (acc, item) => {
@@ -189,7 +195,9 @@ async function fetchAll<T>(url: string, rcParams: RcParams): Promise<T[]> {
       nextPageUrl = next_page;
     }
 
-    logger.info('Fetched all items', { items: allItems });
+    logger.info(`Fetched ${allItems.length} items for path: ${url}`, {
+      items: allItems
+    });
     return allItems;
   } catch (error: any) {
     logger.error(

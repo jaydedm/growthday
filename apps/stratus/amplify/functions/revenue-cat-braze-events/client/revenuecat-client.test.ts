@@ -46,7 +46,7 @@ describe('getRcCustomer', () => {
   });
 
   it('calls /entitlements', async () => {
-    const url = `https://api.revenuecat.com/v2/projects/project-id/entitlements`;
+    const url = `https://api.revenuecat.com/v2/projects/project-id/entitlements?limit=50`;
 
     mockEntitlements();
 
