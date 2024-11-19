@@ -38,6 +38,7 @@ jobs:
     uses: ./.github/workflows/web-vercel-deploy.yaml
     with:
       environment: dev
+    secrets: inherit
   web-deploy-prod:
     name: Deploy Web Prod
     needs: [web-deploy-dev]
