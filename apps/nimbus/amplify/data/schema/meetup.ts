@@ -27,6 +27,7 @@ export const meetupSchema = {
       roomUrl: a.url(),
       startTime: a.datetime().required(),
       duration: a.float().required(),
+      chatRoomId: a.string(),
       author: a.belongsTo('UserProfile', 'owner'),
       rsvpCount: a.integer().default(0),
       rsvps: a.hasMany('EventRsvp', 'meetupId'),
@@ -67,7 +68,8 @@ export const meetupSchema = {
     ),
   StartMeetupResponse: a.customType({
     token: a.string(),
-    url: a.string()
+    url: a.string(),
+    chatRoomId: a.string()
   }),
   startMeetup: a
     .mutation()

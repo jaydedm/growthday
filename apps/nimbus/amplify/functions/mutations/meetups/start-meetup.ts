@@ -83,11 +83,13 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
       logger
     );
 
+    let chatRoomId;
     // Create a chatroom for the meetup
     try {
       logger.debug('Creating chatRoom from meetup');
       const chatRoom = await createChatRoom({ entityId: slugId });
 
+      chatRoomId = chatRoom.id;
       logger.info('ChatRoom successfully created', { chatRoom });
     } catch (error) {
       // The chatroom failed to create.  We will continue with meetup creation.
@@ -98,11 +100,12 @@ export const handler: Schema['startMeetup']['functionHandler'] = async (
     await updateMeetup({
       slugId,
       liveState: 'LIVE',
-      roomUrl
+      roomUrl,
+      chatRoomId
     });
 
     logger.info(`Meetup started successfully`);
-    return { token: hostTokenData.token, url: roomUrl };
+    return { token: hostTokenData.token, url: roomUrl, chatRoomId };
   } catch (error) {
     logger.error(
       `Error starting meetup: ${typeof error === 'object' ? JSON.stringify(error) : error}`
