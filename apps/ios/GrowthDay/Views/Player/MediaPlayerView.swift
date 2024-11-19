@@ -125,8 +125,9 @@ struct MediaPlayerView: View {
             })
             .onRotate { newOrientation in
                 viewState.orientation = newOrientation
-                guard newOrientation.rawValue != 2 else { return }
-                if newOrientation.isLandscape {
+                if newOrientation == .portraitUpsideDown{
+                    player.mode = .portraitFocused
+                }else if newOrientation.isLandscape {
                     player.mode = .landscapeFocused
                 } else if newOrientation.isPortrait && player.mode == .landscapeFocused {
                     player.mode = .portraitFocused
@@ -280,13 +281,15 @@ struct PlayerBottomControls: View {
                 Spacer()
                 HStack {
                     Spacer()
-                    Button(action: toggleFullscreen) {
-                        SwiftUI.Image(systemName: "viewfinder")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .fontWeight(.thin)
-                            .tint(.iconPrimary)
+                    if player.mode != .landscapeFocused{
+                        Button(action: toggleFullscreen) {
+                            SwiftUI.Image(systemName: "viewfinder")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .fontWeight(.thin)
+                                .tint(.iconPrimary)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -312,6 +315,7 @@ struct PlayerBottomControls: View {
                             .padding(.vertical, 6)
                             .background(Color.red)
                             .cornerRadius(10)
+                            
                             PlayerViewerCount()
                         }
                     }else{
@@ -339,13 +343,15 @@ struct PlayerBottomControls: View {
                         }
 
                     }
-                    Button(action: toggleFullscreen) {
-                        SwiftUI.Image(systemName: "viewfinder")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .fontWeight(.thin)
-                            .tint(.iconPrimary)
+                    if player.mode != .landscapeFocused{
+                        Button(action: toggleFullscreen) {
+                            SwiftUI.Image(systemName: "viewfinder")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .fontWeight(.thin)
+                                .tint(.iconPrimary)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
