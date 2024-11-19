@@ -41,6 +41,11 @@ export const createMessage = /* GraphQL */ `
       roomId
       type
       author {
+        badges {
+          chpc
+          ultra
+          growthday
+        }
         displayName
         publicProfileId
         profileImage {
