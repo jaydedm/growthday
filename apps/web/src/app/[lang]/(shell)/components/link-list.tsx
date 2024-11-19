@@ -114,9 +114,16 @@ export function LinkList(props: ListProps) {
 
   const renderMenuItem = useCallback(
     ({ Icon, id, href, title, divider, ariaLabel, onClick }: MenuItem) => {
+      const hrefWithoutLocale = (href || '').replace(/\/(es|pt|fr)(\/|$)/, '/');
+      const pathnameWithoutLocale = pathname.replace(/\/(es|pt|fr)(\/|$)/, '/');
       const selected =
         !!href &&
-        (href === '/' ? pathname === href : pathname.startsWith(href));
+        (
+          hrefWithoutLocale === '/'
+            ? pathnameWithoutLocale === hrefWithoutLocale
+            : pathnameWithoutLocale.startsWith(hrefWithoutLocale)
+        );
+
       const color = selected ? 'secondary' : undefined;
       return (
         <Fragment key={id}>
