@@ -12,102 +12,110 @@ struct EmailLoginScreen: View {
     @State private var shouldShowPassword = false
 
     var body: some View {
-        VStack {
-            Spacer()
-            VStack(spacing: 16) {
-                LogoView()
-                TitleView(title: "Log in to your account")
-                EmailInputField(email: $email, placeholder: "Email Address")
-                PasswordInputField(
-                    password: $password,
-                    shouldShowPassword: $shouldShowPassword,
-                    placeholder: "Password"
-                )
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
-                }
-
-                Button(action: handleForgotPassword) {
-                    Text("Forgot Password?")
-                        .foregroundColor(.blue)
-                        .typography(.bodySmall)
-                        .padding(.bottom, 24)
-                }
-                .navigationDestination(
-                    isPresented: $isPasswordForgotten,
-                    destination: { ForgotPasswordScreen() }
-                )
-
-                Button(action: handleLogin) {
-                    Text("Log In")
-                        .foregroundColor(.white)
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.orange)
-                        .cornerRadius(30)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 32)
-
-            HStack {
-                Text("Don't have an account?")
-                    .foregroundColor(.white)
-                    .typography(.bodySmall)
-                Button(
-                    action: handleSignup,
-                    label: {
-                        Text("Signup")
-                            .font(.footnote)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.blue)
-                    }
-                )
-                .navigationDestination(
-                    isPresented: $isEmailSignupPresented,
-                    destination: { EmailSignupScreen() }
-                )
-
-            }
-            .font(.footnote)
-            .padding(.bottom, 10)
-
-            Spacer()
-        }
-        .background(
+        ZStack {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-        )
-    }
 
-    private func handleLogin() {
-        withAnimation { hasError = false }
-        guard !email.isEmpty, !password.isEmpty else {
-            withAnimation { hasError = true }
-            errorMessage = "Please enter both email and password."
-            hasError = true
-            return
-        }
+            VStack {
+                Spacer()
+                VStack(spacing: 16) {
+                    LogoView()
+                    TitleView(title: "Log in to your account")
+                    EmailInputField(email: $email, placeholder: "Email Address")
+                    PasswordInputField(
+                        password: $password,
+                        shouldShowPassword: $shouldShowPassword,
+                        placeholder: "Password"
+                    )
+                    if hasError {
+                        ErrorTextView(errorMessage: errorMessage)
+                    }
 
-        Task {
-            do {
-                try await authSession.signIn(email: email, password: password)
-                Analytics.track(
-                    event: Click(
-                        id: Identifiers.Screens.SignIn.submitButton,
-                        type: .button,
-                        name: "Login"
-                    ))
-            } catch let error as AuthError {
-                withAnimation { hasError = true }
-                errorMessage = error.errorDescription
-                return
+                    Button(action: handleForgotPassword) {
+                        Text("Forgot Password?")
+                            .foregroundColor(.blue)
+                            .typography(.bodySmall)
+                            .padding(.bottom, 24)
+                    }
+                    .navigationDestination(
+                        isPresented: $isPasswordForgotten,
+                        destination: { ForgotPasswordScreen() }
+                    )
+
+                    ActionButton(
+                        text: "Log in",
+                        color: Color(
+                            UIColor(hexString: "#FF770E")!),
+                        asyncAction: handleLogin)
+
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 32)
+
+                HStack {
+                    Text("Don't have an account?")
+                        .foregroundColor(.white)
+                        .typography(.bodySmall)
+                    Button(
+                        action: handleSignup,
+                        label: {
+                            Text("Signup")
+                                .font(.footnote)
+                                .fontWeight(.semibold)
+                                .foregroundColor(.blue)
+                        }
+                    )
+                    .navigationDestination(
+                        isPresented: $isEmailSignupPresented,
+                        destination: { EmailSignupScreen() }
+                    )
+
+                }
+                .font(.footnote)
+                .padding(.bottom, 10)
+
+                Spacer()
             }
         }
     }
+
+    private func handleLogin() async {
+        withAnimation {
+            hasError = false
+        }
+        
+        // Validate inputs
+        guard !email.isEmpty, !password.isEmpty else {
+            showError(message: "Please enter both email and password.")
+            return
+        }
+        
+        // Attempt sign in
+        do {
+            try await authSession.signIn(email: email, password: password)
+            Analytics.track(
+                event: Click(
+                    id: Identifiers.Screens.SignIn.submitButton,
+                    type: .button,
+                    name: "Log in"
+                )
+            )
+        } catch let error as AuthError {
+            showError(message: error.errorDescription)
+        } catch {
+            showError(message: "An unexpected error occurred. Please try again.")
+        }
+    }
+    
+    private func showError(message: String) {
+        withAnimation {
+            errorMessage = message
+            hasError = true
+        }
+    }
+
 
     private func handleForgotPassword() {
         Analytics.track(

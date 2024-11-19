@@ -3541,9 +3541,6 @@
         }
       }
     },
-    "Create Account" : {
-
-    },
     "Create your checklist for today" : {
 
     },
@@ -7221,6 +7218,7 @@
 
     },
     "Log In" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

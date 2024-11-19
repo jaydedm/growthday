@@ -121,9 +121,12 @@ struct IntentCollectionScreen: View {
         }
         
         var userProfile = userProfileViewModel.userProfile
+        if userProfile?.attributes == nil {
+            userProfile?.attributes = UserAttributes()
+        }
         let intentArray: [String?] = selectedIntents.map { $0 as String? }
         userProfile?.attributes?.intents = intentArray
-        await userProfileViewModel.update(profile: userProfile!);
+        await userProfileViewModel.update(profile: userProfile!)
         
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
         RevenueCatService.setAttributes(intentDictionary)

@@ -14,6 +14,7 @@ struct AppNavigator: View {
                 authSession.authStatus == .signedIn
             {
                 await signInUser(userId, user)
+                await userProfileViewModel.refetch()
 
                 transitionScreen(
                     to: userProfileViewModel.hasOnboarded
@@ -22,6 +23,8 @@ struct AppNavigator: View {
                 signOutUser()
 
                 transitionScreen(to: .unauthenticated)
+            } else if authSession.authStatus == .initializing {
+                transitionScreen(to: .initializing)
             }
         }
     }
@@ -74,6 +77,9 @@ struct AppNavigator: View {
         .task { await authSession.onAppear() }
         .onAppear(perform: handleUserChange)
         .onChange(of: authSession.user?.userId) {
+            handleUserChange()
+        }
+        .onChange(of: authSession.authStatus) {
             handleUserChange()
         }
         .environment(alertPopup)

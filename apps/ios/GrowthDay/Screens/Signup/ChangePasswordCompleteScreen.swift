@@ -20,39 +20,41 @@ struct ChangePasswordCompleteScreen: View {
     }
 
     var body: some View {
-        VStack {
-            Spacer()
-
-            VStack(spacing: 16) {
-                LogoView()
-
-                TitleView(
-                    title: "Your Password Has Been Changed",
-                    subtitle: "tagline"
-                )
-
-                // Normally this would redirect back to login
-                ActionButton(
-                    text: "Next",
-                    color: Color(
-                        UIColor(hexString: "#FF770E")!),
-                    syncAction: handleContinue)
-                //                    .navigationDestination(isPresented: $isPasswordChangeComplete) {
-                //                        ChangePasswordCompleteScreen(form: $form)
-                //                    }
-
-            }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 30)
-
-            Spacer()
-
-        }.background(
+        ZStack {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-        )
+
+            VStack {
+                Spacer()
+
+                VStack(spacing: 16) {
+                    LogoView()
+
+                    TitleView(
+                        title: "Your Password Has Been Changed",
+                        subtitle: "tagline"
+                    )
+
+                    // Normally this would redirect back to login
+                    ActionButton(
+                        text: "Next",
+                        color: Color(
+                            UIColor(hexString: "#FF770E")!),
+                        syncAction: handleContinue)
+                    //                    .navigationDestination(isPresented: $isPasswordChangeComplete) {
+                    //                        ChangePasswordCompleteScreen(form: $form)
+                    //                    }
+
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 30)
+
+                Spacer()
+
+            }
+        }
     }
 }
 

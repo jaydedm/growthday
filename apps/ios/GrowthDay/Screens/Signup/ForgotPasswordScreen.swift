@@ -43,46 +43,48 @@ struct ForgotPasswordScreen: View {
     }
 
     var body: some View {
-        VStack {
-            Spacer()
-
-            VStack(spacing: 16) {
-                LogoView()
-
-                TitleView(
-                    title: "Forgot your Password?",
-                    subtitle:
-                        "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it."
-                )
-
-                if form.hasError {
-                    ErrorTextView(errorMessage: form.errorMessage)
-                }
-
-                EmailInputField(
-                    email: $form.email, placeholder: "Email Address"
-                )
-                .padding(.bottom, 40)
-                ActionButton(
-                    text: "Next",
-                    color: Color(
-                        UIColor(hexString: "#FF770E")!),
-                    asyncAction: handleResetPassword)
-                .navigationDestination(isPresented: $isPasswordReset) {
-                    ConfirmPasswordScreen(form: $form)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 32)
-
-            Spacer()
-        }
-        .background(
+        ZStack {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-        )
+
+            VStack {
+                Spacer()
+
+                VStack(spacing: 16) {
+                    LogoView()
+
+                    TitleView(
+                        title: "Forgot your Password?",
+                        subtitle:
+                            "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it."
+                    )
+
+                    if form.hasError {
+                        ErrorTextView(errorMessage: form.errorMessage)
+                    }
+
+                    EmailInputField(
+                        email: $form.email, placeholder: "Email Address"
+                    )
+                    .padding(.bottom, 40)
+                    ActionButton(
+                        text: "Next",
+                        color: Color(
+                            UIColor(hexString: "#FF770E")!),
+                        asyncAction: handleResetPassword
+                    )
+                    .navigationDestination(isPresented: $isPasswordReset) {
+                        ConfirmPasswordScreen(form: $form)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 32)
+
+                Spacer()
+            }
+        }
     }
 }
 

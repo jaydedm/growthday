@@ -36,6 +36,7 @@ class AuthSessionModel {
                 }
             } catch {
                 print("Failed to fetch session: \(error)")
+                authStatus = .signedOut
             }
         }
     }
@@ -143,8 +144,6 @@ class AuthSessionModel {
             authStatus = .signedIn
             await populateUserAttributes()
         }
-
-        //TODO: Need to track if a new account was created through this flow.
     }
 
     func signUp(email: String, password: String) async throws {

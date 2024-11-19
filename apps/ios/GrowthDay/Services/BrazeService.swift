@@ -1,9 +1,12 @@
 import BrazeKit
 import Foundation
+import OSLog
+import UserNotifications
 
 @Observable
 class BrazeService {
     static var shared: Braze? = nil
+    static let logger = Logger(subsystem: "Braze Service", category: "Vendors")
 
     static func configure() {
         let apiKey = StatsigService.store(for: .brazeApiKey)
@@ -13,8 +16,9 @@ class BrazeService {
             apiKey: apiKey,
             endpoint: endpoint
         )
-
         configuration.logger.level = .info
+        configuration.push.automation = true
+        configuration.push.automation.requestAuthorizationAtLaunch = false
 
         let braze = Braze(configuration: configuration)
         shared = braze
@@ -25,7 +29,7 @@ class BrazeService {
             BrazeService.shared?.changeUser(userId: userId)
         }
     }
-    
+
     static func cards(for type: BrazeCardType) -> [Braze.ContentCard]? {
         return shared?.contentCards.cards.compactMap { card in
             if let cardtype = card.extras["type"] as? String {
@@ -33,16 +37,40 @@ class BrazeService {
                     return card
                 }
             }
-            
+
             return nil
         }
     }
 
     static func requestNotificationPermission() async {
-        // TODO: Remove this for real code.
-        try? await Task.sleep(seconds: 2)
+        let notificationCenter = UNUserNotificationCenter.current()
+
+        // Request notification permissions
+        let authorizationOptions: UNAuthorizationOptions = [
+            .alert, .sound, .badge,
+        ]
+        do {
+            let granted = try await notificationCenter.requestAuthorization(
+                options: authorizationOptions)
+            if granted {
+                logger.info("Notification permission granted.")
+
+                // Retrieve device token from Braze once available
+                if let braze = BrazeService.shared,
+                    let token = braze.notifications.deviceToken
+                {
+                    braze.notifications.register(deviceToken: token)
+                    logger.info("Device token registered with Braze: \(token)")
+                }
+
+            } else {
+                logger.info("Notification permission denied.")
+            }
+        } catch {
+            logger.error("Failed to request notification permissions: \(error)")
+        }
     }
-    
+
 }
 
 enum BrazeCardType: String {

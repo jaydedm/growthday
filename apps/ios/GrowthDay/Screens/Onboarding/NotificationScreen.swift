@@ -43,7 +43,6 @@ struct NotificationScreen: View {
     var onComplete: () -> Void
     
     var body: some View {
-        @State var isOn: Bool = true
         
         ZStack {
             Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
@@ -82,7 +81,7 @@ struct NotificationScreen: View {
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width: 48, height: 48)
                             
-                            Toggle(isOn: $isOn) {
+                            Toggle(isOn: Binding.constant(true)) {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(step.title)
                                         .font(.headline)

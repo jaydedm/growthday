@@ -21,9 +21,9 @@ struct OnboardingStack: View {
 
     func getPostNotificationScreen() -> OnboardingScreen {
         if !(authSession.user?.profileCompleted ?? false) {
-            return .preparingExperience
+            return .profileCompletion
         } else {
-            return .postPurchaseSurvey
+            return .preparingExperience
         }
     }
 

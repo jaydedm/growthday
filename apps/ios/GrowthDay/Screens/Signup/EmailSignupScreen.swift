@@ -13,54 +13,50 @@ struct EmailSignupScreen: View {
     @State private var shouldShowPassword = false
 
     var body: some View {
-        VStack {
-            Spacer()
-
-            VStack(spacing: 16) {
-                LogoView()
-                TitleView(
-                    title: "Create your account", subtitle: nil
-                )
-                EmailInputField(email: $email, placeholder: "Email Address")
-                PasswordInputField(
-                    password: $password,
-                    shouldShowPassword: $shouldShowPassword,
-                    placeholder: "Password"
-                )
-
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
-                }
-                AlreadyHaveAccountView(
-                    parentId: Identifiers.Screens.SignUp.emailSignupPage)
-            }
-            .padding(.horizontal, 30)
-            .padding(.bottom, 30)
-
-            Button(action: {
-                handleCreateAccount()
-            }) {
-                Text("Create Account")
-                    .foregroundColor(.white)
-                    .fontWeight(.semibold)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.orange)
-                    .cornerRadius(30)
-            }
-            .padding(.horizontal, 30)
-            .padding(.bottom, 20)
-            SignupDisclaimerTextView()
-
-            Spacer()
-
-        }
-        .background(
+        ZStack {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-        )
+
+            VStack {
+                Spacer()
+
+                VStack(spacing: 16) {
+                    LogoView()
+                    TitleView(
+                        title: "Create your account", subtitle: nil
+                    )
+                    EmailInputField(email: $email, placeholder: "Email Address")
+                    PasswordInputField(
+                        password: $password,
+                        shouldShowPassword: $shouldShowPassword,
+                        placeholder: "Password"
+                    )
+
+                    if hasError {
+                        ErrorTextView(errorMessage: errorMessage)
+                    }
+                    AlreadyHaveAccountView(
+                        parentId: Identifiers.Screens.SignUp.emailSignupPage)
+                }
+                .padding(.horizontal, 30)
+                .padding(.bottom, 30)
+
+                ActionButton(
+                    text: "Create Account",
+                    color: Color(
+                        UIColor(hexString: "#FF770E")!),
+                    asyncAction: handleCreateAccount
+                )
+                .padding(.horizontal, 30)
+                .padding(.bottom, 20)
+                Spacer()
+
+                SignupDisclaimerTextView()
+
+            }
+        }
     }
 
     private func handleCreateAccount() {

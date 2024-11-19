@@ -12,32 +12,33 @@ struct SignUpScreen: View {
     @State private var errorMessage = ""
 
     var body: some View {
-        VStack {
-            Spacer()
-            LogoView()
-            TitleView(
-                title: "Create a FREE GrowthDay account",
-                subtitle: "World's #1 system for self-improvement"
-            )
-            SignInOptionsView(
-                onEmailSignup: onEmailSignup,
-                onProviderSignIn: signInWithProvider
-            )
-            AlreadyHaveAccountView(
-                parentId: Identifiers.Screens.SignUp.signupPage)
-            if hasError {
-                ErrorTextView(errorMessage: errorMessage)
-            }
-            Spacer()
-            SignupDisclaimerTextView()
-        }
-        .padding(.horizontal, 16)
-        .background(
+        ZStack {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-        )
+
+            VStack {
+                Spacer()
+                LogoView()
+                TitleView(
+                    title: "Create a FREE GrowthDay account",
+                    subtitle: "World's #1 system for self-improvement"
+                )
+                SignInOptionsView(
+                    onEmailSignup: onEmailSignup,
+                    onProviderSignIn: signInWithProvider
+                )
+                AlreadyHaveAccountView(
+                    parentId: Identifiers.Screens.SignUp.signupPage)
+                if hasError {
+                    ErrorTextView(errorMessage: errorMessage)
+                }
+                Spacer()
+                SignupDisclaimerTextView()
+            }
+            .padding(.horizontal, 16)
+        }
     }
 
     private func openURL(_ urlString: String) {
@@ -157,7 +158,7 @@ struct SignInOptionsView: View {
             )
         }
         .padding(.horizontal, 30)
-        .padding(.bottom, 20)
+        .padding(.bottom, 24)
     }
 
     private func handleEmailSignup() {
@@ -179,7 +180,7 @@ struct SignupDisclaimerTextView: View {
             .foregroundColor(.white)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 40)
-            .padding(.bottom, 10)
+            .padding(.bottom, 32)
     }
 
     private func makeDisclaimerString() -> AttributedString {

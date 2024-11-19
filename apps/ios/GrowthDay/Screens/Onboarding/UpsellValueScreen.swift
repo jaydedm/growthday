@@ -7,18 +7,24 @@ struct UpsellValueScreen: View {
     @State private var player: AVPlayer?
 
     private let videoData:
-        [(title: String, description: String, fileName: String)] = [
+        [(
+            headline: String, title: String, description: String,
+            fileName: String
+        )] = [
             (
+                "The World's #1 Membership for Advanced Personal Growth & Success",
                 "World-Class Coaching, Anytime",
                 "Get access to world-class strategies from top performers anytime to stay ahead and grow faster!",
                 "coaches-onboarding"
             ),
             (
+                "",
                 "Exclusive Daily Coaching",
                 "Fuel your day with insights from the world’s top coaches and build momentum toward your best self.",
                 "daily-fire-onboarding"
             ),
             (
+                "",
                 "Accountability at Your Fingertips",
                 "Stay on track with research-backed tools to measure progress and celebrate every win.",
                 "to-do-dashboard-onboarding"
@@ -67,6 +73,16 @@ struct UpsellValueScreen: View {
                 }
 
                 VStack {
+                    if !videoData[currentVideoIndex].headline.isEmpty {
+                        Text(videoData[currentVideoIndex].headline)
+                            .foregroundColor(.white)
+                            .font(.title)
+                            .multilineTextAlignment(.center)
+                            .fontWeight(.bold)
+                            .padding(.bottom, 8)
+                            .transition(.opacity)
+
+                    }
                     Spacer()
                     Text(videoData[currentVideoIndex].title)
                         .foregroundColor(.white)

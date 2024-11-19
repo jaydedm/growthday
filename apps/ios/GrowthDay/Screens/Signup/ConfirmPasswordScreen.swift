@@ -10,57 +10,60 @@ struct ConfirmPasswordScreen: View {
     @Binding var form: ForgotPasswordForm
 
     var body: some View {
-        VStack {
-            Spacer()
+        ZStack {
+            Image("background-step1")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+            VStack {
+                Spacer()
 
-            VStack(spacing: 16) {
-                LogoView()
+                VStack(spacing: 16) {
+                    LogoView()
 
-                TitleView(
-                    title: "Enter the 6-digit code",
-                    subtitle: "Check \(form.email) for a verification code"
-                )
+                    TitleView(
+                        title: "Enter the 6-digit code",
+                        subtitle: "Check \(form.email) for a verification code"
+                    )
 
-                if form.hasError {
-                    ErrorTextView(errorMessage: form.errorMessage)
-                }
+                    if form.hasError {
+                        ErrorTextView(errorMessage: form.errorMessage)
+                    }
 
-                CodeInputField(code: $form.code)
+                    CodeInputField(code: $form.code)
 
-                PasswordInputField(
-                    password: $form.newPassword,
-                    shouldShowPassword: $shouldShowPassword,
-                    placeholder: "New Password"
-                )
+                    PasswordInputField(
+                        password: $form.newPassword,
+                        shouldShowPassword: $shouldShowPassword,
+                        placeholder: "New Password"
+                    )
 
-                ConfirmPasswordInputField(password: $form.confirmNewPassword)
+                    ConfirmPasswordInputField(
+                        password: $form.confirmNewPassword)
 
-                ActionButton(
-                    text: "Next",
-                    color: Color(
-                        UIColor(hexString: "#FF770E")!),
-                    syncAction: resetPassword)
+                    ActionButton(
+                        text: "Next",
+                        color: Color(
+                            UIColor(hexString: "#FF770E")!),
+                        syncAction: resetPassword
+                    )
                     .navigationDestination(
                         isPresented: $isPasswordChangeComplete
                     ) {
                         ChangePasswordCompleteScreen(form: $form)
                     }
 
-                ResendCodeButton(action: resendCode)
+                    ResendCodeButton(action: resendCode)
 
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 30)
+
+                Spacer()
+
+                ChangePasswordDisclaimerTextView()
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 30)
-
-            Spacer()
-
-            ChangePasswordDisclaimerTextView()
-        }.background(
-            Image("background-step1")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        )
+        }
     }
 
     private func resetPassword() {
