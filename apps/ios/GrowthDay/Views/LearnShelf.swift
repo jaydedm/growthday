@@ -28,10 +28,10 @@ struct LearnShelf: View {
                     HStack(spacing: 16) {
                         ForEach(items.indices, id: \.self) { index in
                             VStack {
-                                if items[index].entityType == .challenge {
-                                    ChallengeCard(item: items[index] as! Challenge)
-                                } else if items[index].entityType == .event {
-                                    EventCard(item: items[index] as! EventEntity, width: 286)
+                                if items[index].entityType == .challenge, let challengeItem = items[index] as? Challenge {
+                                    ChallengeCard(item: challengeItem)
+                                } else if items[index].entityType == .event, let eventItem = items[index] as? EventEntity {
+                                    EventCard(item: eventItem, width: 286)
                                 } else {
                                     LearnCard(item: items[index])
                                 }
