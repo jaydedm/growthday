@@ -1,7 +1,8 @@
-import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { UserMigrationTriggerHandler } from 'aws-lambda';
 import { env } from '$amplify/env/user-migration';
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { SNSClient } from '@aws-sdk/client-sns';
+import { UserMigrationTriggerHandler } from 'aws-lambda';
 import {
   authenticateKeycloakUser,
   checkKeycloakUserExists
@@ -12,6 +13,8 @@ const logger = new Logger({
   serviceName: 'UserMigrationTrigger',
   logLevel: env.LOG_LEVEL as LogLevel
 });
+
+const sns = new SNSClient();
 
 export const handler: UserMigrationTriggerHandler = async (event) => {
   logger.info('Processing new user migration event', {
