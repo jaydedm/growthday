@@ -67,14 +67,17 @@ struct CommentInputView: View {
                     .typography(.body)
                     .focused(focusedField, equals: .comments)
                     .frame(height: 40)
+                if !(focusedField.wrappedValue == .comments) && commentText.isEmpty {
+                    Text(commentType == .comment ? "Add a comment..." : "Add a reply...")
+                        .typography(.body)
+                        .padding(.leading, 8)
+                        .padding(.top, 8)
+                }
             } else {
                 TextField(commentType == .comment ? "Add a comment..." :  "Add a reply...", text: $commentText)
-            }
-            if !(focusedField?.wrappedValue == .comments) && commentText.isEmpty {
-                Text(commentType == .comment ? "Add a comment..." : "Add a reply...")
                     .typography(.body)
                     .padding(.leading, 4)
-                    .padding(.top, 8)
+                    .frame(height: 40)
             }
         }
         .background(
