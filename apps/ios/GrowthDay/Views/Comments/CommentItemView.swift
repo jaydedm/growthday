@@ -134,7 +134,7 @@ struct CommentItemView: View {
                             }
                             .padding(.bottom, 8)
                             CommentReplyScreen(
-                                parentId: comment.id,
+                                parentId: model.selectedCommentForReply?.id ?? comment.id,
                                 threadId: model.threadId,
                                 parentType: .comment,
                                 showImagePicker: showImagePicker
@@ -146,7 +146,7 @@ struct CommentItemView: View {
             }else{
                 NavigationLink(
                     destination: CommentReplyScreen(
-                        parentId: comment.id,
+                        parentId: model.selectedCommentForReply?.id ?? comment.id,
                         threadId: model.threadId,
                         parentType: .comment,
                         showImagePicker: showImagePicker
