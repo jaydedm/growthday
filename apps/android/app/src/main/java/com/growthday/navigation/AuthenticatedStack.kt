@@ -271,7 +271,10 @@ fun AuthenticatedStack() {
                     DashboardScreen(
                         viewModel = viewModel,
                         startDailyFire = startDailyFire,
-                        startFeaturedVideo = startFeaturedVideo
+                        startFeaturedVideo = startFeaturedVideo,
+                        navigateToLeaderboard = {
+                            navController.navigate(Screen.Leaderboards.route)
+                        }
                     )
                 }
                 composable(

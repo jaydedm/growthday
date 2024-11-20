@@ -1,6 +1,7 @@
 package com.growthday.models.state
 
 import com.growthday.models.room.entities.GrowthLoopProgressModel
+import com.growthday.views.dashboard.GrowthLoopContentType
 import com.growthday.views.dashboard.StreakIndicatorStatus
 
 sealed interface GrowthLoopState {
@@ -8,6 +9,7 @@ sealed interface GrowthLoopState {
     data object Error : GrowthLoopState
     data class Data(
         val progress: GrowthLoopProgressModel,
+        val isShowingCompletionModal: Boolean = false,
     ) : GrowthLoopState
 }
 

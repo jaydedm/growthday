@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.kotlin.core.Amplify
+import com.growthday.domain.repository.GrowthLoopRepository
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.repository.StreaksRepository
 import com.growthday.domain.usecase.GetDailyFireUseCase
@@ -44,6 +45,7 @@ class DashboardScreenModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val growthLoopDao: GrowthLoopDao,
     private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val growthLoopRepository: GrowthLoopRepository,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val streakRepository: StreaksRepository,
     private val getDailyFireUseCase: GetDailyFireUseCase,
@@ -55,7 +57,6 @@ class DashboardScreenModel @Inject constructor(
 ) : ViewModel() {
 
     private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
-    private val growthLoopState = MutableStateFlow<GrowthLoopState>(GrowthLoopState.Loading)
     private val mindsetCardState =
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
     private val checklistCardState =
@@ -68,6 +69,24 @@ class DashboardScreenModel @Inject constructor(
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
     private val featuredVideoState =
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
+    private val growthLoopProgressState = MutableStateFlow<GrowthLoopState>(GrowthLoopState.Loading)
+    private val isShowingCompletionModal = growthLoopRepository.isShowingCompletionModal
+
+    private val growthLoopState = combine(
+        growthLoopProgressState,
+        isShowingCompletionModal
+    ) { progress, modalVisible ->
+        when (progress) {
+            is GrowthLoopState.Data -> {
+                GrowthLoopState.Data(
+                    progress = progress.progress,
+                    isShowingCompletionModal = modalVisible
+                )
+            }
+
+            else -> progress
+        }
+    }
 
     private val cardState: StateFlow<DashboardCardState> = combine(
         dailyFireState,
@@ -129,6 +148,12 @@ class DashboardScreenModel @Inject constructor(
         }
         viewModelScope.launch {
             observeStreakCount()
+        }
+    }
+
+    fun hideGrowthLoopCompletionModal() {
+        viewModelScope.launch {
+            growthLoopRepository.hideCompletionModal()
         }
     }
 
@@ -230,9 +255,13 @@ class DashboardScreenModel @Inject constructor(
                 .onEach { growthLoop ->
                     println("DB Update received: $growthLoop")
                 }
-                .transformLatest { growthLoop ->
-                    growthLoop?.let {
-                        emit(GrowthLoopState.Data(growthLoop))
+                .transformLatest { progress ->
+                    progress?.let {
+                        emit(
+                            GrowthLoopState.Data(
+                                it,
+                            )
+                        )
                     }
                 }
                 .stateIn(
@@ -241,11 +270,11 @@ class DashboardScreenModel @Inject constructor(
                     initialValue = GrowthLoopState.Loading
                 )
                 .collectLatest { state ->
-                    growthLoopState.value = state
+                    growthLoopProgressState.value = state
                 }
         } catch (e: Exception) {
             println("Error in observeGrowthLoopState: $e")
-            growthLoopState.value = GrowthLoopState.Error
+            growthLoopProgressState.value = GrowthLoopState.Error
         }
     }
 

@@ -98,6 +98,9 @@ dependencies {
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"
   val roomVersion = "2.6.1"
+  val lottieVersion = "6.6.0"
+
+  implementation("com.airbnb.android:lottie-compose:$lottieVersion")
 
   // Room
   implementation("androidx.room:room-runtime:$roomVersion")

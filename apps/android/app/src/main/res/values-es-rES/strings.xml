@@ -54,6 +54,7 @@
   <string name="completed_label">Completado</string>
   <string name="confirm_password">confirmar Contraseña</string>
   <string name="confirmation_code_label">Código de 6 dígitos</string>
+  <string name="continue_button_text">Continuar</string>
   <string name="continue_learning">Continuar aprendiendo</string>
   <string name="continue_to_app">Continúe con la aplicación</string>
   <string name="continue_watching">Seguir viendo</string>
@@ -82,6 +83,7 @@
   <string name="draft">Borrador</string>
   <string name="earn_25_percent_first_order_commission">Ganarás un 25%% de comisiones por el primer pedido en los siguientes niveles de miembros referidos:</string>
   <string name="earn_25_percent_recurring_commission">Ganarás una comisión recurrente del 25%% en estos niveles de miembros referidos:</string>
+  <string name="earn_50_comission_growthday">¡Gane comisiones del 50%% promocionando GrowthDay!</string>
   <string name="earn_commissions_description">¡Gane comisiones por recomendar a sus amigos, equipo y familiares a GrowthDay!</string>
   <string name="earn_rewards">Recompensas ganadas</string>
   <string name="edit">Editar</string>
@@ -410,6 +412,7 @@
   <string name="view_all">Ver todos</string>
   <string name="view_all_challenges">Ver todos los desafíos</string>
   <string name="view_all_events">Ver Todos los Eventos</string>
+  <string name="view_leaderboard">Ver tabla de clasificación</string>
   <string name="view_less">Ver menos</string>
   <string name="view_pinned_messages">Ver mensajes fijados</string>
   <string name="visit_leaderboard">Visitar el tablero</string>

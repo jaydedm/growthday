@@ -27,6 +27,7 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -69,7 +70,11 @@ import com.growthday.views.dashboard.DashboardShelf
 import com.growthday.views.dashboard.EveningReviewCard
 import com.growthday.views.dashboard.FeaturedVideoCard
 import com.growthday.views.dashboard.GrowthLoopBottomSheet
+import com.growthday.views.dashboard.GrowthLoopCompletionModal
 import com.growthday.views.dashboard.GrowthLoopStep
+import com.growthday.views.dashboard.LeaderboardCard
+import com.growthday.views.dashboard.MindsetCard
+import com.growthday.views.dashboard.GrowthLoopBottomSheet
 import com.growthday.views.dashboard.LeaderboardCard
 import com.growthday.views.dashboard.MindsetCard
 import com.growthday.views.player.MediaPlayerUIState
@@ -82,14 +87,26 @@ import java.util.Date
 fun DashboardScreen(
     viewModel: DashboardScreenModel,
     startDailyFire: Boolean = false,
-    startFeaturedVideo: Boolean = false
+    startFeaturedVideo: Boolean = false,
+    navigateToLeaderboard: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
-    var growthLoopStep by remember { mutableStateOf<GrowthLoopStep?>(null) }
+    val growthLoopState = (state as? DashboardState.Data)?.growthLoopState as? GrowthLoopState.Data
+    val streakState = (state as? DashboardState.Data)?.streakState as? StreakState.Data
+    var activeGrowthLoopStep by remember { mutableStateOf<GrowthLoopStep?>(null) }
+    var isShowingCompletionModal by remember { mutableStateOf(false) }
     var currentShelf by remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
     val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
+
+    LaunchedEffect(
+        growthLoopState?.isShowingCompletionModal
+    ) {
+        growthLoopState?.isShowingCompletionModal?.let {
+            isShowingCompletionModal = it
+        }
+    }
 
     val uiState = remember(scrollState.value, scrollState.maxValue, currentShelf) {
         DashboardUIState(
@@ -113,36 +130,41 @@ fun DashboardScreen(
                 mediaPlayerHeight = mediaPlayerContainerHeight,
                 topBar = { TopBar(viewModel, uiState.topBarAlpha) }
             ) { padding ->
-                val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-                growthLoopStep?.let {
-                    ModalBottomSheet(
-                        onDismissRequest = {
-                            growthLoopStep = null
-                        },
-                        sheetState = sheetState
-                    ) {
-                        GrowthLoopBottomSheet(
-                            step = it,
-                            onClose = {
-                                scope.launch {
-                                    growthLoopStep = null
-                                }
-                            },
-                            updateStep = { step ->
-                                growthLoopStep = step
-                            }
-                        )
+                GrowthLoopBottomSheet(
+                    step = activeGrowthLoopStep,
+                    onClose = {
+                        activeGrowthLoopStep = null
+                    },
+                    updateStep = {
+                        activeGrowthLoopStep = it
                     }
-                }
+                )
+
+                GrowthLoopCompletionModal(
+                    streakState = streakState,
+                    isVisible = isShowingCompletionModal,
+                    onViewLeaderboard = {
+                        viewModel.hideGrowthLoopCompletionModal()
+                        navigateToLeaderboard()
+                    },
+                    onDismiss = {
+                        viewModel.hideGrowthLoopCompletionModal()
+                    }
+                )
                 Content(
                     state = state,
                     uiState = uiState,
                     scrollState = scrollState,
-                    onGrowthLoopStepSelected = { growthLoopStep = it },
+                    onGrowthLoopStepSelected = {
+                        scope.launch {
+                            activeGrowthLoopStep = it
+                        }
+                    },
                     onShelfSelected = { currentShelf = it },
                     startDailyFire = startDailyFire,
                     startFeaturedVideo = startFeaturedVideo,
-                    modifier = Modifier.padding(padding)
+                    modifier = Modifier.padding(padding),
+                    navigateToLeaderboard = navigateToLeaderboard
                 )
             }
         }
@@ -158,9 +180,9 @@ private fun Content(
     onShelfSelected: (DashboardShelf) -> Unit,
     startDailyFire: Boolean,
     startFeaturedVideo: Boolean,
-    modifier: Modifier
+    modifier: Modifier,
+    navigateToLeaderboard: () -> Unit = {}
 ) {
-    val navController = LocalAuthNavController.current
     Column(
         verticalArrangement = Arrangement.spacedBy(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,7 +216,7 @@ private fun Content(
                         LeaderboardCard(
                             streakState = state.streakState,
                             onClick = {
-                                navController.navigate(Screen.Leaderboards.route)
+                                navigateToLeaderboard()
                             }
                         )
                     }

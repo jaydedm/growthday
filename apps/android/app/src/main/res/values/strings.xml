@@ -492,4 +492,6 @@
   <string name="streaks">Streaks</string>
   <string name="coins">Coins</string>
   <string name="ambassadors">Ambassadors</string>
+  <string name="continue_button_text">Continue</string>
+  <string name="view_leaderboard">View Leaderboard</string>
 </resources>

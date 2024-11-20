@@ -54,6 +54,7 @@
   <string name="completed_label">Completed</string>
   <string name="confirm_password">Confirm Password</string>
   <string name="confirmation_code_label">6-digit code</string>
+  <string name="continue_button_text">Continue</string>
   <string name="continue_learning">Continue Learning</string>
   <string name="continue_to_app">Continue to App</string>
   <string name="continue_watching">Continue Watching</string>
@@ -82,6 +83,7 @@
   <string name="draft">Draft</string>
   <string name="earn_25_percent_first_order_commission">You’ll earn 25%% first order commissions on these referred member levels:</string>
   <string name="earn_25_percent_recurring_commission">You’ll earn 25%% recurring commission on these referred member levels:</string>
+  <string name="earn_50_comission_growthday">Earn 50%% Commissions Promoting GrowthDay!!</string>
   <string name="earn_commissions_description">Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!</string>
   <string name="earn_rewards">Earned Rewards</string>
   <string name="edit">Edit</string>
@@ -410,6 +412,7 @@
   <string name="view_all">View All</string>
   <string name="view_all_challenges">View All Challenges</string>
   <string name="view_all_events">View All Events</string>
+  <string name="view_leaderboard">View Leaderboard</string>
   <string name="view_less">View less</string>
   <string name="view_pinned_messages">View pinned messages</string>
   <string name="visit_leaderboard">Visit the Leaderboard</string>

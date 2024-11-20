@@ -12,6 +12,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +27,29 @@ import com.growthday.views.journal.EveningReviewTopBar
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GrowthLoopBottomSheet(
+    step: GrowthLoopStep?,
+    onClose: () -> Unit = {},
+    updateStep: (GrowthLoopStep) -> Unit = {}
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    step?.let {
+        ModalBottomSheet(
+            onDismissRequest = {
+                onClose()
+            },
+            sheetState = sheetState
+        ) {
+            Content(
+                step = it,
+                onClose = onClose,
+                updateStep = updateStep
+            )
+        }
+    }
+}
+
+@Composable
+private fun Content(
     step: GrowthLoopStep,
     onClose: () -> Unit = {},
     updateStep: (GrowthLoopStep) -> Unit = {}

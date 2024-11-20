@@ -54,6 +54,7 @@
   <string name="completed_label">Concluído</string>
   <string name="confirm_password">Confirme sua senha</string>
   <string name="confirmation_code_label">Código de 6 dígitos</string>
+  <string name="continue_button_text">Continuar</string>
   <string name="continue_learning">Continue aprendendo</string>
   <string name="continue_to_app">Continue com App</string>
   <string name="continue_watching">Continue assistindo</string>
@@ -82,6 +83,7 @@
   <string name="draft">Esboço</string>
   <string name="earn_25_percent_first_order_commission">Você ganhará 25%% de comissões no primeiro pedido nos seguintes níveis de membro indicado:</string>
   <string name="earn_25_percent_recurring_commission">Você ganhará 25%% de comissão recorrente nos seguintes níveis de membro indicado:</string>
+  <string name="earn_50_comission_growthday">Ganhe 50%% de comissões promovendo o GrowthDay!</string>
   <string name="earn_commissions_description">Ganhe comissões por indicar seus amigos, equipe e família para o GrowthDay!</string>
   <string name="earn_rewards">Recompensas conquistadas</string>
   <string name="edit">Editar</string>
@@ -409,6 +411,7 @@
   <string name="view_all">Exibir tudo</string>
   <string name="view_all_challenges">Veja todos os desafios</string>
   <string name="view_all_events">Ver Todos os Eventos</string>
+  <string name="view_leaderboard">Exibir tabela de classificação</string>
   <string name="view_less">Ver menos</string>
   <string name="view_pinned_messages">Ver mensagens fixadas</string>
   <string name="visit_leaderboard">Visite o Ranking</string>

@@ -31,20 +31,30 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Date
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class GrowthLoopRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val growthLoopDao: GrowthLoopDao,
     private val dashboardCardItemDao: DashboardCardItemDao
 ) : GrowthLoopRepository {
+    private val _isShowingCompletionModal = MutableStateFlow(false)
     private var onProgressCreate: Job? = null
     private var onProgressUpdate: Job? = null
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    override val isShowingCompletionModal: StateFlow<Boolean> = _isShowingCompletionModal
+
+    override fun hideCompletionModal() {
+        _isShowingCompletionModal.value = false
+    }
 
     override fun subscribeToProgress() {
         startCreateSubscription()
@@ -94,7 +104,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                     stepCompleteTime = Temporal.DateTime(stepCompleteTime.toISOString()),
                     dashboardCards = localDashboardCards
                 )
-            } else {
+            } else if (currentProgress.growthLoop.completeTime == null) {
                 updateProgress(
                     owner = userId,
                     cardId = id,
@@ -135,7 +145,6 @@ class GrowthLoopRepositoryImpl @Inject constructor(
         stepCompleteTime: Temporal.DateTime,
         currentProgress: GrowthLoopProgressModel,
     ) {
-        // Update the list of GrowthLoopProgressSteps
         val updatedDashboardSteps = currentProgress.growthLoopSteps.map { step ->
             if (step.stepId == cardId) {
                 step.copy(completeTime = stepCompleteTime).toDashboardProgressItem()
@@ -157,6 +166,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                 val key = StreakPreferencesData.STREAK_COUNT.createKey(owner)
                 it[key] = localActiveStreakCount.toString()
             }
+            _isShowingCompletionModal.value = true
         }
 
         DashboardRequests.updateDashboardProgress(
