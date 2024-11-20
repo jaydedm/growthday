@@ -29,8 +29,6 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
     return notFound();
   }
 
-  const { title, description } = generateEntityMetadata(replay);
-
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
@@ -47,7 +45,6 @@ export default async function ReplayPage(props: PageProps<{ slug: string }>) {
             }
           ]
         }}
-        SocialShareButtonProps={{ title, description }}
         drawerContent={<EntitySidebar entity={replay} />}
       >
         <EntityView entity={replay} />

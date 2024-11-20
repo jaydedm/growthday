@@ -1,4 +1,3 @@
-import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { PageProps } from '@/types';
 import { staticImages } from '@/utils/static-images';
@@ -57,10 +56,6 @@ export default async function JournalPage({ params }: PageProps) {
               <Trans id="journal.title">Journal</Trans>
             </Typography>
             <Stack alignItems="center">
-              <SocialShareButton
-                title={i18n.t('journal.share.title')}
-                description={i18n.t('journal.share.description')}
-              />
               <JournalPrivacy />
             </Stack>
           </Stack>

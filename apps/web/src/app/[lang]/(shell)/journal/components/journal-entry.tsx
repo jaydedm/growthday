@@ -1,6 +1,5 @@
 'use client';
 
-import { SocialShareButton } from '@/components/social-share/social-share-button';
 import { journalStore } from '@/stores/journal-store';
 import Link from '@mui/material/Link';
 import { RenderJournal } from './render-journal';
@@ -92,10 +91,6 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
                       <Trans id="journal.action.draft">Draft</Trans>
                     </Link>
                   )}
-                  <SocialShareButton
-                    title={i18n.t('journal.share.title')}
-                    description={i18n.t('journal.share.description')}
-                  />
                   <JournalActions
                     journalId={journal.id}
                     onUpdate={() => setUpdateMode(true)}

@@ -52,8 +52,6 @@ export default async function ChallengePage({
 
   const progressId = searchParams['ref'] || activeProgressId;
 
-  const { title, description } = generateEntityMetadata(challenge);
-
   const isComplete = Boolean(progressId && progressId !== activeProgressId);
 
   return (
@@ -71,7 +69,6 @@ export default async function ChallengePage({
             }
           ]
         }}
-        SocialShareButtonProps={{ title, description }}
         drawerContent={
           <RestrictChallengeSidebar
             challenge={challenge}

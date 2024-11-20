@@ -102,11 +102,6 @@ export default async function LifescoresPage(
       PageTitleProps={{
         title: <Trans id="life-scores.title">Life Scores</Trans>
       }}
-      SocialShareButtonProps={{
-        isTextButton: true,
-        title: i18n.t('life-scores.page-title'),
-        description: i18n.t('life-scores.page-description')
-      }}
     >
       <HydrationBoundary state={dehydrate(getServerQueryClient())}>
         <LifescoreHistorySummary lifescoreType="daily" />

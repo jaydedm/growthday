@@ -77,8 +77,6 @@ export default async function CoursePage(
     );
   }
 
-  const { title, description } = generateEntityMetadata(lesson);
-
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
       <DrawerLayout
@@ -99,7 +97,6 @@ export default async function CoursePage(
             }
           ]
         }}
-        SocialShareButtonProps={{ title, description }}
         drawerContent={<EntitySidebar entity={lesson} parentEntity={course} />}
       >
         <EntityView entity={lesson} parentEntity={course} />
