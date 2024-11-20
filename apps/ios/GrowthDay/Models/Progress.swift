@@ -2,6 +2,7 @@ import Foundation
 import Amplify
 import AVFoundation
 
+@Observable
 class Progress {
     /// `RecentlyPlayed` instance for the currently playing item.
     var recentlyPlayed: RecentlyPlayed? = nil

@@ -67,7 +67,7 @@ struct MediaPlayerView: View {
                             }
                             .zIndex(3)
                         }
-                        
+
                         BrickedContentOverlay()
                             .zIndex(6)
 

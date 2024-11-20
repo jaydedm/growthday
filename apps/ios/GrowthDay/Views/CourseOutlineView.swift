@@ -68,18 +68,28 @@ struct CourseOutlineView: View {
     func buildLessonIcon(from lessonEntity: CourseEntity) -> some View {
         
         if lessonEntity.assets?.items.first?.locator == nil {
-            // text media case
-            ZStack {
-                // Background circle
-                Circle()
-                    .fill(.blue.opacity(0.2))
-                
-                // SF Symbol in the center
-                Image(systemName: "doc.plaintext")
-                    .font(.system(size: 12))
-                    .foregroundColor(.blue)
+            
+            let isComplete = player.progress.isCourseLessonComplete(id: lessonEntity.id)
+
+            if isComplete {
+                Image(systemName: "checkmark.circle.fill")
+                    .symbolRenderingMode(.monochrome)
+                    .foregroundStyle(.green)
+                    .font(.system(size: 28))
+            }else{
+                // text media case
+                ZStack {
+                    // Background circle
+                    Circle()
+                        .fill(.blue.opacity(0.2))
+                    
+                    // SF Symbol in the center
+                    Image(systemName: "doc.plaintext")
+                        .font(.system(size: 12))
+                        .foregroundColor(.blue)
+                }
+                .frame(width: 30, height: 30)
             }
-            .frame(width: 30, height: 30)
             
         }else{
             

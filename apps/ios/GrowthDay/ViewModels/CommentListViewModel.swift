@@ -210,7 +210,7 @@ import Amplify
         }
     }
 
-
+    @MainActor
     func subscribeToCommentUpdateEvents() {
         guard let parentId else { return }
 
