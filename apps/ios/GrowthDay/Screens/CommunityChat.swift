@@ -27,6 +27,14 @@ struct CommunityChat: View {
             }
         }
         .padding(.bottom, 8)
+        .task{
+            if await RevenueCatService.hasValidEntitlement([.chpc]) {
+                isChpcChatLocked = false
+            }
+            if await RevenueCatService.hasValidEntitlement([.ultra]) {
+                isUltraChatLocked = false
+            }
+        }
     }
     
     @ViewBuilder
