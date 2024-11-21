@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.LocalSubscriptionPlan
 import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -33,7 +35,10 @@ import com.growthday.styles.typography
 fun AccountInfoView(avatar: String?, username: String?) {
     val authNavController = LocalAuthNavController.current
     val navigation = LocalYouScreenNavController.current
+    val subscriptionPlan = LocalSubscriptionPlan.current
     val authSession = LocalAuthSession.current
+
+    var subscriptionName = subscriptionPlan.name.collectAsState()
 
     Column(modifier = Modifier.padding(top = 28.dp)) {
 
@@ -83,8 +88,10 @@ fun AccountInfoView(avatar: String?, username: String?) {
 
         AccountInfoItem(
             label = stringResource(R.string.settings_billing_label),
-            content = "Not implemented yet",
-            onClick = {}
+            content = subscriptionName.value,
+            onClick = {
+                navigation.navigate("detail_screen/BillingAndMembership")
+            }
         )
 
         HorizontalDivider(modifier = Modifier.padding(start = 16.dp))

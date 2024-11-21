@@ -1,8 +1,8 @@
 package com.growthday.models
 
-import android.util.Log
-import com.growthday.domain.repository.RevenueCatRepository
 import com.growthday.enums.Entitlement
+import com.growthday.enums.SubscriptionProduct
+import com.growthday.services.RevenueCatService
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.EntitlementInfo
 import com.revenuecat.purchases.Purchases
@@ -12,14 +12,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
-    @Inject
-    lateinit var revenueCatRepository: RevenueCatRepository
-
+class SubscriptionPlan : UpdatedCustomerInfoListener {
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     private var _name = MutableStateFlow("No Subscription")
@@ -35,27 +29,13 @@ class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
     private val currentSubscription = _currentSubscription
 
     init {
-        try {
             Purchases.sharedInstance.updatedCustomerInfoListener = this
             get()
-        } catch (e: UninitializedPropertyAccessException) {
-            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
-            CoroutineScope(Dispatchers.Default).launch {
-                revenueCatRepository.configure()
-            }
-        }
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {
-        try {
             customerInfo.value = newCustomerInfo
             get()
-        } catch (e: UninitializedPropertyAccessException) {
-            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
-            CoroutineScope(Dispatchers.Default).launch {
-                revenueCatRepository.configure()
-            }
-        }
     }
 
     fun get() {
@@ -99,19 +79,22 @@ class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
         }
     }
 
-    private suspend fun refreshPlanDetails() {
-        try {
-            val productId = currentSubscription?.value?.value?.productIdentifier
-            if (productId != null) {
-                val product = revenueCatRepository.productBy(productId)
-                if (product != null) {
-                    name.value = product.title
-                }
-            }
-        } catch (e: UninitializedPropertyAccessException) {
-            Log.e("SubscriptionPlan", "Purchases is not initialized, attempting to configure", e)
-            CoroutineScope(Dispatchers.Default).launch {
-                revenueCatRepository.configure()
+    private fun refreshPlanDetails() {
+        val productId = currentSubscription?.value?.value?.productIdentifier
+        val planId = currentSubscription?.value?.value?.productPlanIdentifier // needed for google subscriptions only
+
+        var id: String? = null
+
+        if (productId != null && planId != null) {
+            id = productId + ":" + planId
+        } else if (productId != null) {
+            id = productId
+        }
+
+        if (id != null) {
+           val product = SubscriptionProduct.values().firstOrNull { it.value == id }
+            if (product != null) {
+                name.value = product.displayName
             }
         }
     }
@@ -121,12 +104,12 @@ class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
         val entitlementIsActive = entitlement?.value?.isActive == true
         val unsubscribeDetected = entitlement?.value?.unsubscribeDetectedAt != null
 
-        return (entitlementIsActive && !unsubscribeDetected)
+        return (entitlementIsActive && unsubscribeDetected)
     }
 
     private fun isExpired(): Boolean {
         val hasPurchased = customerInfo.value?.allPurchasedProductIds?.isEmpty() == false
-        val hasActiveSubscription = customerInfo.value?.entitlements?.active?.isEmpty() == true
+        val hasActiveSubscription = customerInfo.value?.entitlements?.active?.isEmpty() == false
 
         return (hasPurchased && !hasActiveSubscription)
     }
@@ -138,15 +121,15 @@ class SubscriptionPlan @Inject constructor() : UpdatedCustomerInfoListener {
     private fun syncSubscriptionAttributes() {
         when (status.value) {
             SubscriptionStatus.ACTIVE -> {
-                revenueCatRepository.setAttributes(mapOf("active_sub_plan" to name.value))
+                RevenueCatService.setAttributes(mapOf("active_sub_plan" to name.value))
             }
 
             SubscriptionStatus.CANCELLED -> {
-                revenueCatRepository.setAttributes(mapOf("sub_status" to status.value.stringValue))
+                RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
 
             SubscriptionStatus.EXPIRED -> {
-                revenueCatRepository.setAttributes(mapOf("sub_status" to status.value.stringValue))
+                RevenueCatService.setAttributes(mapOf("sub_status" to status.value.stringValue))
             }
 
             SubscriptionStatus.NONE -> return

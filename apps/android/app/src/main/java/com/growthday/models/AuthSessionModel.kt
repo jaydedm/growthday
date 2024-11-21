@@ -18,10 +18,10 @@ import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
-import com.growthday.domain.repository.RevenueCatRepository
-import com.growthday.domain.repository.StatsigRepository
 import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import com.growthday.enums.ParameterStoreKey
+import com.growthday.services.RevenueCatService
+import com.growthday.services.StatsigService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -30,8 +30,6 @@ import javax.inject.Inject
 @HiltViewModel
 class AuthSessionModel @Inject constructor(
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
-    private val revenueCatRepository: RevenueCatRepository,
-    private val statsigRepository: StatsigRepository,
     private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
 ) : ViewModel() {
     companion object {
@@ -84,8 +82,8 @@ class AuthSessionModel @Inject constructor(
     fun identify() {
         viewModelScope.launch {
             val user = Amplify.Auth.getCurrentUser()
-            statsigRepository.identify(user.userId, email.value)
-            revenueCatRepository.signIn(user.userId)
+            StatsigService.identify(user.userId, email.value)
+            RevenueCatService.signIn(user.userId)
         }
     }
 
@@ -100,7 +98,7 @@ class AuthSessionModel @Inject constructor(
                 val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
                     val user = Amplify.Auth.getCurrentUser()
-                    revenueCatRepository.signIn(user.userId)
+                    RevenueCatService.signIn(user.userId)
                     authStatus.value = AuthStatus.SIGNED_IN
                     userId.value = user.userId
                     getGroups()
@@ -290,7 +288,7 @@ class AuthSessionModel @Inject constructor(
     }
 
     fun setWebSubscriptionManagemetnUrl(): String {
-        return statsigRepository.store(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
+        return StatsigService.store(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
     }
 
     fun clearErrors() {

@@ -4389,7 +4389,11 @@
         }
       }
     },
+    "Earn 50% Commissions Promoting GrowthDay!!" : {
+
+    },
     "Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5351,6 +5355,9 @@
         }
       }
     },
+    "Get paid for promoting GrowthDay!" : {
+
+    },
     "Get the full experience!" : {
 
     },
@@ -5543,6 +5550,7 @@
       }
     },
     "GrowthDay Mastery Annual: $499/yr" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5589,6 +5597,7 @@
       }
     },
     "GrowthDay Mastery Monthly: $49/mo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5635,6 +5644,7 @@
       }
     },
     "GrowthDay Pro Annual: $299/yr" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5681,6 +5691,7 @@
       }
     },
     "GrowthDay Pro Monthly: $29/mo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6693,6 +6704,9 @@
           }
         }
       }
+    },
+    "Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!" : {
+
     },
     "Keep Editing" : {
       "localizations" : {
@@ -8783,6 +8797,9 @@
     "Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 50% Commission" : {
 
     },
+    "Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc)." : {
+
+    },
     "Read More" : {
       "localizations" : {
         "de" : {
@@ -9018,6 +9035,7 @@
       }
     },
     "REFERRAL PROGRAM" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9678,6 +9696,9 @@
     "See Recommendations" : {
 
     },
+    "Send people your affiliate link on this page to people. When they buy via your link you get paid." : {
+
+    },
     "Settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9821,6 +9842,7 @@
       }
     },
     "Share GrowthDay with a friend" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10689,10 +10711,10 @@
     "The email may arrive in your spam folder. If you still have trouble accessing your account, please reach out to support@growthday.com." : {
 
     },
-    "The event has ended" : {
+    "The meetup has %@" : {
 
     },
-    "The meetup has %@" : {
+    "The workshop has ended" : {
 
     },
     "This appears on your profile and invoices" : {
@@ -11672,6 +11694,9 @@
     "You are on a %lld day streak!" : {
 
     },
+    "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a \"paid subscriber\" to show up below depending on when/where they purchase." : {
+
+    },
     "You made great progress today!" : {
       "localizations" : {
         "de" : {
@@ -11719,6 +11744,7 @@
       }
     },
     "You’ll earn 25% first order commissions on these referred member levels:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11765,6 +11791,7 @@
       }
     },
     "You’ll earn 25% recurring commission on these referred member levels:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

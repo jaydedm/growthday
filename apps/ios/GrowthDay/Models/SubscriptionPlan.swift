@@ -13,7 +13,7 @@ class SubscriptionPlan {
     func get() async {
         await refreshSubscription()
         await refreshStatus()
-        await refreshPlanDetails(currentSubscription?.value.productIdentifier)
+        await refreshPlanDetails()
         syncSubscriptionAttributes()
     }
     
@@ -48,10 +48,15 @@ class SubscriptionPlan {
         }
     }
     
-    private func refreshPlanDetails(_ productId: String?) async {
-        guard let productId else { return }
+    private func refreshPlanDetails() async {
+        guard let productId = currentSubscription?.value.productIdentifier else { return }
         
-        if let product = await RevenueCatService.product(by: productId) {
+        /// Handle google play edge case
+        if let productPlanId = currentSubscription?.value.productPlanIdentifier,
+           let subscriptionProduct = SubscriptionProduct(rawValue: productId + ":" + productPlanId)
+        {
+            self.name = subscriptionProduct.displayName
+        } else if let product = await RevenueCatService.product(by: productId) {
             self.name = product.localizedTitle
             self.localizedPrice = "\(product.localizedPriceString) \(product.currencyCode ?? "")"
             self.nextPayment = currentSubscription?.value.expirationDate?.toYearMonthDay()

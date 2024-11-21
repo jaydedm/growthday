@@ -60,6 +60,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.enums.Entitlement
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
@@ -90,6 +91,7 @@ import com.growthday.screens.ReferralScreen
 import com.growthday.screens.ViewAllChallenges
 import com.growthday.screens.ViewAllEventsScreen
 import com.growthday.screens.ViewAllScreen
+import com.growthday.services.RevenueCatService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.Identifiers
 import com.growthday.views.CastButton
@@ -124,7 +126,9 @@ fun AuthenticatedStack() {
     val showBottomBar = remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        paywallProvider.showPaywall()
+        if (!RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)) {
+            paywallProvider.showPaywall()
+        }
     }
 
     val routesWithoutTopBar = listOf(

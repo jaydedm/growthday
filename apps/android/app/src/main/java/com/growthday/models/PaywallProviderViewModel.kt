@@ -2,9 +2,9 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.growthday.domain.repository.RevenueCatRepository
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
+import com.growthday.services.RevenueCatService
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,11 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
-class PaywallProviderViewModel @Inject constructor(
-    private val revenueCatRepository: RevenueCatRepository
-) : ViewModel() {
-
+class PaywallProviderViewModel : ViewModel() {
     private val _dialogOptions = MutableStateFlow<PaywallDialogOptions?>(null)
     val dialogOptions: StateFlow<PaywallDialogOptions?> = _dialogOptions
 
@@ -26,8 +22,8 @@ class PaywallProviderViewModel @Inject constructor(
         validEntitlementsClickHandler: () -> Unit
     ) {
         viewModelScope.launch {
-            val hasEntitlement = revenueCatRepository.hasValidEntitlement(entitlements)
-            val offering = revenueCatRepository.currentOffering(placement)
+            val hasEntitlement = RevenueCatService.hasValidEntitlement(entitlements)
+            val offering = RevenueCatService.currentOffering(placement)
             if (hasEntitlement) {
                 validEntitlementsClickHandler()
             } else {

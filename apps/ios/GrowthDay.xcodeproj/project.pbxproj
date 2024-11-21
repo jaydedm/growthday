@@ -78,6 +78,7 @@
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
 		5231291C2C8B3FC600C95D57 /* BillingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5231291B2C8B3FC600C95D57 /* BillingScreen.swift */; };
 		523431582C359650007672AE /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523431572C359650007672AE /* Formatters.swift */; };
+		523A4A1D2CEE37630023EAFC /* SubscriptionProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523A4A1C2CEE37580023EAFC /* SubscriptionProduct.swift */; };
 		524218142C21E2D000B50942 /* MediaPlayerExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524218132C21E2D000B50942 /* MediaPlayerExtension.swift */; };
 		52450B522C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52450B512C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift */; };
 		52491E772C25B33D00300158 /* MediaActionsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52491E762C25B33D00300158 /* MediaActionsTabView.swift */; };
@@ -1098,6 +1099,7 @@
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
 		5231291B2C8B3FC600C95D57 /* BillingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingScreen.swift; sourceTree = "<group>"; };
 		523431572C359650007672AE /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		523A4A1C2CEE37580023EAFC /* SubscriptionProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionProduct.swift; sourceTree = "<group>"; };
 		524218132C21E2D000B50942 /* MediaPlayerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerExtension.swift; sourceTree = "<group>"; };
 		52450B512C6EACC6002A5BCB /* GrowthCoinSnackbarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthCoinSnackbarModel.swift; sourceTree = "<group>"; };
 		52491E762C25B33D00300158 /* MediaActionsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaActionsTabView.swift; sourceTree = "<group>"; };
@@ -3114,6 +3116,7 @@
 		52E080302CB5B21C0056B4B8 /* Enums */ = {
 			isa = PBXGroup;
 			children = (
+				523A4A1C2CEE37580023EAFC /* SubscriptionProduct.swift */,
 				529A4C1A2CDE6B8000FDF926 /* DailyStreakStatus.swift */,
 				529A4C1B2CDE6B8000FDF926 /* DaysOfWeekEnum.swift */,
 				52F62FB32CC7AAAC00CC1176 /* GrowthLoopStep.swift */,
@@ -4133,6 +4136,7 @@
 				52767D5F2BBF49EF00E04C96 /* LearnCard.swift in Sources */,
 				7C2FA0582C80525E009DE413 /* UserProfileHeaderView.swift in Sources */,
 				528E434A2BAB651F00A9207D /* AnalyticsService.swift in Sources */,
+				523A4A1D2CEE37630023EAFC /* SubscriptionProduct.swift in Sources */,
 				7C4CBF372CB00C3E008D0F00 /* CallControlsView.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,

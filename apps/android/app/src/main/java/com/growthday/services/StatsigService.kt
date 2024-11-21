@@ -5,38 +5,41 @@ import android.util.Log
 import com.growthday.BuildConfig
 import com.growthday.enums.AppEnvironment
 import com.growthday.enums.ParameterStoreKey
+import com.statsig.androidsdk.IStatsigCallback
 import com.statsig.androidsdk.Statsig
 import com.statsig.androidsdk.StatsigOptions
 import com.statsig.androidsdk.StatsigUser
 
-object StatsigService {
-    suspend fun configure(application: Application) {
-        val sdkKey = BuildConfig.STATSIG_CLIENT_KEY
-        val options = StatsigOptions()
-        val appEnvironment = AppEnvironment.load(application.applicationContext)
+class StatsigService {
+    companion object {
+        suspend fun configure(application: Application) {
+            val sdkKey = BuildConfig.STATSIG_CLIENT_KEY
+            val options = StatsigOptions()
+            val appEnvironment = AppEnvironment.load(application.applicationContext)
 
-        if (appEnvironment == AppEnvironment.DEV) {
-            options.setEnvironmentParameter("tier", "dev")
-        } else {
-            options.setEnvironmentParameter("tier", "production")
+            if (appEnvironment == AppEnvironment.DEV) {
+                options.setEnvironmentParameter("tier", "dev")
+            } else {
+                options.setEnvironmentParameter("tier", "production")
+            }
+
+            try {
+                Statsig.initialize(application, sdkKey, user = null, options)
+            } catch (e: Exception) {
+                Log.e("StatsigService", "Error initializing Statsig", e)
+            }
         }
 
-        try {
-            Statsig.initialize(application, sdkKey, user = null, options)
-        } catch (e: Exception) {
-            Log.e("StatsigService", "Error initializing Statsig", e)
+        suspend fun identify(userId: String, email: String?) {
+            val user = StatsigUser(userId)
+            user.email = email ?: ""
+            Statsig.updateUser(user)
         }
-    }
 
-    suspend fun identify(userId: String, email: String?) {
-        val user = StatsigUser(userId)
-        user.email = email ?: ""
-        Statsig.updateUser(user)
-    }
-
-    fun store(key: ParameterStoreKey): String {
-        val store = Statsig.getParameterStore("app_config")
-        return store.getString(paramName = key.value, "") ?: ""
+        fun store(key: ParameterStoreKey): String {
+            val store = Statsig.getParameterStore("app_config")
+            return store.getString(paramName = key.value, "") ?: ""
+        }
     }
 }
 

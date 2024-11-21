@@ -147,7 +147,7 @@ fun BillingScreen() {
                     }
                 ) {
                     Text(
-                        "View details on Google Play",
+                        "View additional plan details",
                         style = typography(textVariant = TextVariant.Button)
                     )
                 }
