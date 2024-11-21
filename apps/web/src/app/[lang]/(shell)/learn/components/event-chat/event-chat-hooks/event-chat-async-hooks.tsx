@@ -93,8 +93,18 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
         throw new Error('No message data returned from GraphQL query.');
       }
 
+      const sortedMessages = [...messageData.items].reverse();
+      sortedMessages.sort((a, b) => {
+        if (a.mediaPosition === b.mediaPosition) {
+          return (
+            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+          );
+        }
+        return 0;
+      });
+
       return {
-        items: messageData.items.reverse(),
+        items: sortedMessages,
         nextToken: messageData.nextToken
       };
     },
@@ -104,6 +114,7 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
     initialPageParam: null
   });
 };
+
 
 export const useGetInitialChatRoomPinnedMessages = (
   roomId: string | undefined
