@@ -42,10 +42,9 @@ function ChatFeed() {
   const slugId = params.slug;
   const roomId = useGetRoomId();
 
-  const isEditing = chatStore.useTracked.isEditing();
-
   const {
     data: initialChatMessages,
+    isFetched,
     fetchNextPage,
     hasNextPage
   } = useGetInitialChatRoomMessages(roomId);
@@ -106,8 +105,12 @@ function ChatFeed() {
       firstMessageId.current = initialChatMessages?.pages[0].items[0].id;
       setContext(true);
       setInitiallyLoaded(true);
-    } 
-  }, [initialChatMessages, initiallyLoaded]);
+    }
+    if (isFetched) {
+      setContext(true)
+      setInitiallyLoaded(true)
+    }
+  }, [initialChatMessages, initiallyLoaded, isFetched]);
 
   useEffect(() => {
     chatStore.set.messageListRef(messageListRef);
