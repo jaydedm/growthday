@@ -11,6 +11,7 @@ import Amplify
     var masterclass: [any Searchable] = []
     var challenges: [any Searchable] = []
     var events: [any Searchable] = []
+    var recommendationId: String?
     
     init() {
         Task {
@@ -35,15 +36,15 @@ import Amplify
             replays = getConcreteModels(for: replayResults)
         }
         
-        if let topPicksResults = response?.topPicks.items {
+        if let topPicksResults = response?.topPicks {
             topPicks = getConcreteModels(for: topPicksResults)
         }
         
-        if let trendingResults = response?.trending.items {
+        if let trendingResults = response?.trending {
             trending = getConcreteModels(for: trendingResults)
         }
         
-        if let popularResults = response?.popular.items {
+        if let popularResults = response?.popular {
             popular = getConcreteModels(for: popularResults)
         }
         
@@ -60,21 +61,23 @@ import Amplify
         }
     }
     
-    private func getConcreteModels(for recommendedItems: [RecommendedItem?]) -> [any Searchable] {
-        return recommendedItems.compactMap {
+    private func getConcreteModels(for recommendedItems: RecommendedResult) -> [any Searchable] {
+        guard let items = recommendedItems.items else { return [] }
+        
+        return items.compactMap {
             switch $0?.entityType {
             case .replay:
-                Replay(from: $0!)
+                Replay(from: $0!, recommendationId: recommendedItems.recommendationId)
             case .courseLesson:
-                CourseLesson(from: $0!)
+                CourseLesson(from: $0!, recommendationId: recommendedItems.recommendationId)
             case .course:
-                Course(from: $0!)
+                Course(from: $0!, recommendationId: recommendedItems.recommendationId)
             case .event:
-                EventEntity(from: $0!)
+                EventEntity(from: $0!, recommendationId: recommendedItems.recommendationId)
             case .challenge:
-                Challenge(from: $0!)
+                Challenge(from: $0!, recommendationId: recommendedItems.recommendationId)
             case .growthRec:
-                GrowthRecommendation(from: $0!)
+                GrowthRecommendation(from: $0!, recommendationId: recommendedItems.recommendationId)
             default:
                 nil
             }

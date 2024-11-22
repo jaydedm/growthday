@@ -13,6 +13,7 @@ protocol Searchable: Codable {
     var entityType: EntityType { get }
     var images: [EntityImage?]? { get }
     var imageUrl: URL? { get }
+    var recommendationId: String? { get }
     var imagePortraitUrl: URL? { get }
 
     /// Used by any `Searchable` to perform actions when item is shown in the UI as a card.

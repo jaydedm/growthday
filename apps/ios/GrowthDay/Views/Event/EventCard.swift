@@ -4,7 +4,9 @@ import Kingfisher
 
 struct EventCard: View {
     var item: EventEntity
+    var index: Int?
     var width: CGFloat?
+    var parentId: String?
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @State var eventRSPV: EventRsvp? = nil
     @State var isRSVPLoading: Bool = true
@@ -32,10 +34,11 @@ struct EventCard: View {
                                 .padding(.horizontal, 8)
                         }
                     }
+                    .simultaneousGesture(TapGesture().onEnded(trackClick))
                 }
-
+                
                 Spacer()
-
+                
                 rsvpAndShareSection
                     .frame(width: cardWidth)
                     .onFirstAppear {
@@ -46,6 +49,18 @@ struct EventCard: View {
         .frame(width: cardWidth, height: cardHeight)
         .background(Color.neutral50)
         .cornerRadius(8)
+        .onFirstAppear {
+            Analytics.track(
+                event: ElementVisible(
+                    id: item.id,
+                    type: .card,
+                    index: index,
+                    parentId: parentId,
+                    name: item.title,
+                    interactionSessionId: item.recommendationId
+                )
+            )
+        }
     }
 
     @ViewBuilder
@@ -180,5 +195,16 @@ struct EventCard: View {
         )
                 
         isRSVPLoading = false
+    }
+    
+    private func trackClick() {
+        Analytics.track(event: Click(
+            id: item.id,
+            type: .card,
+            index: index,
+            parentId: parentId,
+            interactionSessionId: item.recommendationId,
+            name: item.title
+        ))
     }
 }

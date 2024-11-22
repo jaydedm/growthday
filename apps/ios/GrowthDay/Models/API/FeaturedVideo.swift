@@ -15,6 +15,7 @@ struct FeaturedVideo: Searchable, Playable {
     var rootEntityId: String?
     var playbackPercentage: Double?
     var publishAt: Temporal.Date?
+    var recommendationId: String?
     var shareUrl: String? {
             guard let publishAt else { return nil }
             let date = publishAt.foundationDate

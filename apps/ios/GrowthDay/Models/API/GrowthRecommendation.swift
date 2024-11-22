@@ -14,6 +14,7 @@ class GrowthRecommendation: Searchable, Playable {
     var assets: Items<Asset>?
     var rootEntityId: String?
     var playbackPercentage: Double?
+    var recommendationId: String?
     
     init(from entity: EntityWithoutChildren) {
         self.id = entity.id
@@ -27,7 +28,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.visibility = entity.visibility
     }
     
-    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+    init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
         self.title = recommendedItem.title
@@ -35,8 +36,8 @@ class GrowthRecommendation: Searchable, Playable {
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
-        self.playbackPercentage = playbackPercentage
         self.order = recommendedItem.order ?? 0
+        self.recommendationId = recommendationId
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {

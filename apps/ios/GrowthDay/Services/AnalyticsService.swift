@@ -1,6 +1,7 @@
 import Foundation
 import Rudder
 import Statsig
+import OSLog
 
 struct Analytics {
     static func configure() {
@@ -14,13 +15,15 @@ struct Analytics {
 
     }
     
+    static let logger = Logger(subsystem: "Analytics", category: "Observability")
+    
     static func track(event: Trackable) {
-        print("Track Event: \(event) \n \n")
+        logger.info("Track Event: \(event.eventName) - \(event.properties)")
         RSClient.sharedInstance()?.track(event.eventName, properties: event.properties)
     }
     
     static func screen(_ screenName: String) {
-        print("Screen Event: \(screenName) \n \n")
+        logger.info("Screen Event: \(screenName) \n \n")
         RSClient.sharedInstance()?.screen(screenName)
     }
     

@@ -15,6 +15,7 @@ struct Course: Searchable, Playable {
     var children: CourseChildrenRelationship?
     var recentlyPlayedLessons: [RecentlyPlayedChild?]?
     var playbackPercentage: Double?
+    var recommendationId: String?
     var shareUrl: String? { nil }
 
     /// Initializer for a full Course with Chapters and Lessons.
@@ -45,7 +46,7 @@ struct Course: Searchable, Playable {
         self.order = entity.order
     }
     
-    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+    init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
         self.title = recommendedItem.title
@@ -53,7 +54,7 @@ struct Course: Searchable, Playable {
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
-        self.playbackPercentage = playbackPercentage
+        self.recommendationId = recommendationId
         self.order = recommendedItem.order ?? 0
     }
     

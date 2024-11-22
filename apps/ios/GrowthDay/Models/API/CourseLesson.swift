@@ -13,6 +13,7 @@ class CourseLesson: Searchable, Playable {
     var assets: Items<Asset>?
     var rootEntityId: String?
     var playbackPercentage: Double?
+    var recommendationId: String?
     var shareUrl: String? {
         if let rootEntityId {
             return "https://app.growthday.com/learn/courses/\(rootEntityId)/\(id)"
@@ -32,7 +33,7 @@ class CourseLesson: Searchable, Playable {
         self.visibility = entity.visibility
     }
     
-    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+    init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
         self.title = recommendedItem.title
@@ -40,8 +41,8 @@ class CourseLesson: Searchable, Playable {
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
-        self.playbackPercentage = playbackPercentage
         self.order = recommendedItem.order ?? 0
+        self.recommendationId = recommendationId
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {

@@ -3,6 +3,7 @@ import SwiftUI
 struct LearnShelf: View {
     var items: [any Searchable]
     var title: String? = nil
+    var id: String? = nil
     var showAll: Bool = true
     var height: Double = 161
     var body: some View {
@@ -29,11 +30,11 @@ struct LearnShelf: View {
                         ForEach(items.indices, id: \.self) { index in
                             VStack {
                                 if items[index].entityType == .challenge, let challengeItem = items[index] as? Challenge {
-                                    ChallengeCard(item: challengeItem)
+                                    ChallengeCard(item: challengeItem, index: index)
                                 } else if items[index].entityType == .event, let eventItem = items[index] as? EventEntity {
-                                    EventCard(item: eventItem, width: 286)
+                                    EventCard(item: eventItem, index: index, width: 286)
                                 } else {
-                                    LearnCard(item: items[index])
+                                    LearnCard(item: items[index], index: index, parentId: id)
                                 }
                             }
                         }

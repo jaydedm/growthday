@@ -22,9 +22,9 @@ struct LearnScreen: View {
                     LearnShelf(items: learnData.events, title: "Workshops", height: 300)
                     LearnShelf(items: learnData.courses, title: "Courses")
                     LearnShelf(items: learnData.replays, title: "Latest Classes")
-                    LearnShelf(items: learnData.topPicks, title: "Top Picks For You", showAll: false)
-                    LearnShelf(items: learnData.trending, title: "Trending", showAll: false)
-                    LearnShelf(items: learnData.popular, title: "Popular", showAll: false)
+                    LearnShelf(items: learnData.topPicks, title: "Top Picks For You", id: "recommendations-entity-carousel", showAll: false)
+                    LearnShelf(items: learnData.trending, title: "Trending", id: "recommendations-entity-carousel", showAll: false)
+                    LearnShelf(items: learnData.popular, title: "Popular", id: "recommendations-entity-carousel", showAll: false)
                     LearnShelf(items: learnData.masterclass, title: "Masterclass Series")
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
                 }

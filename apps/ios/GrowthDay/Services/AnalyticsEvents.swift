@@ -13,6 +13,7 @@ struct Click: Trackable {
     var index: Int? = 0
     var parentId: String? = nil
     var parentName: String? = nil
+    var interactionSessionId: String?
     var name: String
     var value: String? = nil
     var context: Any? = nil
@@ -26,6 +27,7 @@ struct Click: Trackable {
         eventProperties["type"] = type.rawValue
         eventProperties["index"] = index
         eventProperties["name"] = name
+        interactionSessionId.map { eventProperties["interactionSessionId"] = $0 }
         parentId.map { eventProperties["parent_id"] = $0 }
         parentName.map { eventProperties["parent_name"] = $0 }
         value.map { eventProperties["value"] = $0 }
@@ -78,6 +80,7 @@ struct ElementVisible: Trackable {
     var parentId: String? = nil
     var parentName: String? = nil
     var name: String
+    var interactionSessionId: String?
     var properties: [String: Any] {
         return buildRudderProperties()
     }
@@ -88,6 +91,7 @@ struct ElementVisible: Trackable {
         eventProperties["type"] = type.rawValue
         eventProperties["index"] = index
         eventProperties["name"] = name
+        interactionSessionId.map { eventProperties["interactionSessionId"] = $0 }
         parentId.map { eventProperties["parent_id"] = $0 }
         parentName.map { eventProperties["parent_name"] = $0 }
         return eventProperties

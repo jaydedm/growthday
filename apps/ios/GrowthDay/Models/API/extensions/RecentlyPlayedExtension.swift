@@ -6,6 +6,7 @@ extension RecentlyPlayed: Searchable {
     var rootEntityId: String? { nil }
     var description: String? { nil }
     var title: String { "" }
+    var recommendationId: String? { nil }
     var imageUrl: URL? {
         if let image = images?.first {
             guard let url = image?.url else { return nil }

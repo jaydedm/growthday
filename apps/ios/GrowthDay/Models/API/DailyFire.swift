@@ -13,6 +13,7 @@ struct DailyFire: Searchable, Playable {
     var rootEntityId: String?
     var playbackPercentage: Double?
     var shareUrl: String? { "https://app.growthday.com/dailyfire" }
+    var recommendationId: String?
     var isExternal: Bool?
 
     init(from entity: EntityWithoutChildren, isExternal: Bool) {

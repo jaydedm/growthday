@@ -90,7 +90,7 @@ struct FeaturedVideoCard: View {
                     }
                 }
             }
-            .onAppear {
+            .onFirstAppear {
                 Analytics.track(
                     event: ElementVisible(
                         id: Identifiers.Screens.Dashboard.featuredVideoCard,

@@ -19,6 +19,7 @@ struct Challenge: Searchable {
     var children: ChallengeDaysRelationship?
     var progress: ChallengeProgress?
     var socialProof: SocialProof?
+    var recommendationId: String?
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
@@ -34,7 +35,7 @@ struct Challenge: Searchable {
         self.images = entity.images
     }
     
-    init(from recommendedItem: RecommendedItem) {
+    init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.rootEntityId = recommendedItem.rootEntityId
         self.title = recommendedItem.title
         self.description = recommendedItem.description
@@ -44,6 +45,7 @@ struct Challenge: Searchable {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
+        self.recommendationId = recommendationId
     }
     
     init(from searchEntity: SearchHitEntity_source) {

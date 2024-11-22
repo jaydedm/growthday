@@ -19,6 +19,7 @@ struct Identifiers {
     struct Screens {
         enum Learn {
             static let title = "Courses"
+            static let recommendationCarousel = "recommendations-entity-carousel"
         }
         
         enum Search {

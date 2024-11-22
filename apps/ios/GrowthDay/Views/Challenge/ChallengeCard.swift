@@ -4,6 +4,8 @@ import Kingfisher
 
 struct ChallengeCard: View {
     var item: Challenge
+    var index: Int?
+    var parentId: String?
     
     var body: some View {
         VStack {
@@ -36,12 +38,34 @@ struct ChallengeCard: View {
                         .background(Color.black.opacity(0.4))
                         
                     }
+                    .simultaneousGesture(TapGesture().onEnded(trackClick))
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     
+                }
+                .onFirstAppear {
+                    Analytics.track(
+                        event: ElementVisible(
+                            id: item.id,
+                            type: .card,
+                            index: index,
+                            parentId: parentId,
+                            name: item.title,
+                            interactionSessionId: item.recommendationId
+                        )
+                    )
                 }
             }
         }
     }
     
-    
+    private func trackClick() {
+        Analytics.track(event: Click(
+            id: item.id,
+            type: .card,
+            index: index,
+            parentId: parentId,
+            interactionSessionId: item.recommendationId,
+            name: item.title
+        ))
+    }
 }

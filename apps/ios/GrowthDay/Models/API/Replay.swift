@@ -12,6 +12,7 @@ struct Replay: Searchable, Playable {
     var rootEntityId: String?
     var assets: Items<Asset>?
     var playbackPercentage: Double?
+    var recommendationId: String?
     var shareUrl: String? {
         "https://app.growthday.com/learn/replays/\(id)"
     }
@@ -28,7 +29,7 @@ struct Replay: Searchable, Playable {
         self.playbackPercentage = playbackPercentage
     }
     
-    init(from recommendedItem: RecommendedItem, playbackPercentage: Double? = 0) {
+    init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
         self.title = recommendedItem.title
@@ -36,7 +37,7 @@ struct Replay: Searchable, Playable {
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
-        self.playbackPercentage = playbackPercentage
+        self.recommendationId = recommendationId
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
