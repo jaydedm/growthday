@@ -43,6 +43,8 @@ import {
 } from '../event-chat-hooks/event-chat-async-hooks';
 import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-subscription-hooks';
 import { EventChatMessage, PinnedState } from '../types';
+import { isUserDev } from '@/utils/acl';
+import { ChatDevTools } from './chat-dev-tools';
 
 interface ChatInputProps {
   slugId: string;
@@ -56,7 +58,8 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   const roomId = chatRoomDetails?.[0]?.id ?? '';
-  const user = authStore.get.user();
+  const user = authStore.useTracked.user();
+  const userIsDev = isUserDev(user);
   const editorRef = useRef<RichTextEditorRef | null>(null);
 
   const isChatMod = isUserAdminOrContentModerator(user);
@@ -309,6 +312,13 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
               )}
             </Button>
           </Stack>
+          {userIsDev && (
+            <ChatDevTools
+              composeMessage={composeMessage}
+              sendMessage={mutate}
+              messageListRef={messageListRef}
+            />
+          )}
         </Box>
       )}
     </>

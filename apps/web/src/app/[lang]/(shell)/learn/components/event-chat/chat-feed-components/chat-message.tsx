@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { authStore } from '@/stores/auth-store';
 import { chatStore } from '@/stores/chat-store';
 import { Trans } from '@lingui/react';
@@ -8,7 +9,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
-import { useState } from 'react';
 import { isUserAdminOrContentModerator } from '../event-chat-helpers';
 import { Author, VirtuosoProps } from '../types';
 import ChatMessageEditMenu from './chat-message-edit-menu';
@@ -31,6 +31,8 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   const isChatMod = isUserAdminOrContentModerator(user);
   const isEditing = chatStore.useTracked.isEditing();
   const userIsBanned = chatStore.useTracked.userIsBanned();
+
+  const [expanded, setExpanded] = useState<boolean>(false);
 
   function formatLongDisplayName(author: Author) {
     let maxLength = 32;
@@ -76,6 +78,11 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
       sx={{
         p: 1,
         paddingLeft: '16px',
+        // TODO: Add message expansion and fixed height to solve issue of message overlap virtualization failure
+        // To recreate message overlap, load needs to be at around 2 messages every 100ms.
+
+        // maxHeight: expanded ? 'auto' : '100px',
+        // overflow: expanded ? 'auto' : 'hidden',
         backgroundColor:
           isEditing === message.id
             ? theme.palette.mode === 'light'
@@ -162,7 +169,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
               </Typography>
             </Box>
           </Box>
-          <Box sx={{ position: 'relative' }}>
+          <Box>
             <Typography
               sx={{
                 fontSize: '14px',
@@ -170,10 +177,18 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                 '& p': { margin: 0 }
               }}
             />
-            <RenderHTML sx={{
-              fontSize: '14px',
-              '& span': { fontSize: '12px', opacity: '.5' }
-            }}>{formattedContent}</RenderHTML>
+            <RenderHTML
+              sx={{
+                fontSize: '14px',
+                '& span': { 
+                  fontSize: '12px',
+                  opacity: '.5',
+                  wordBreak: 'break-word'
+                }
+              }}
+            >
+              {formattedContent}
+            </RenderHTML>
             {message.isEdited &&
               !isPlainText(message.content) &&
               !isSimpleParagraph(message.content) && (

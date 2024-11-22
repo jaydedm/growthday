@@ -133,31 +133,31 @@ function ChatFeed() {
   return (
     <>
       <VirtuosoMessageListLicense licenseKey={licenseKey}>
-        <VirtuosoMessageList<EventChatMessage, {}>
-          StickyFooter={StickyFooter}
-          Header={Header}
-          onScroll={onScroll}
-          context={{
-            context,
-            loadingNewer,
-            unseenMessages,
-            messageListRef,
-            initiallyLoaded,
-            setUnseenMessages
-          }}
-          style={{
-            height: 'calc(100vh - 50px)',
-            overflow: 'auto'
-          }}
-          ref={messageListRef}
-          initialData={initialChatMessages?.pages[0].items}
-          computeItemKey={({ data }) =>
-            data.id ? data.id : `${data.owner}-OptimisticTempKey`
-          }
-          EmptyPlaceholder={EmptyPlaceholder}
-          ItemContent={ChatMessage}
-          initialLocation={{ index: 'LAST', align: 'end' }}
-        />
+          <VirtuosoMessageList<EventChatMessage, {}>
+            StickyFooter={StickyFooter}
+            Header={Header}
+            onScroll={onScroll}
+            context={{
+              context,
+              loadingNewer,
+              unseenMessages,
+              messageListRef,
+              initiallyLoaded,
+              setUnseenMessages
+            }}
+            style={{
+              height: '480px',
+              overflow: 'auto',
+            }}
+            ref={messageListRef}
+            initialData={initialChatMessages?.pages[0].items}
+            computeItemKey={({ data }) =>
+              data.id ? data.id : `${data.owner}-OptimisticTempKey`
+            }
+            EmptyPlaceholder={EmptyPlaceholder}
+            ItemContent={ChatMessage}
+            initialLocation={{ index: 'LAST', align: 'end' }}
+          />
       </VirtuosoMessageListLicense>
       <ChatInput slugId={slugId} messageListRef={messageListRef} />
     </>

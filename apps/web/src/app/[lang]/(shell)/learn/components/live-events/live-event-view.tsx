@@ -118,6 +118,7 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
               Dev Tools
             </Typography>
             <SelectUserEntitlements />
+            <div id="chat-dev-tools"></div>
           </CardContent>
         </Card>
       )}
