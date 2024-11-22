@@ -44,7 +44,7 @@ export default function BrendonAI() {
     }
   }, [token]);
 
-  //Fetch the token only once when the component mounts
+  // Fetch the token only once when the component mounts
   useEffect(() => {
     fetchDelphiJWT();
   }, [fetchDelphiJWT]);
