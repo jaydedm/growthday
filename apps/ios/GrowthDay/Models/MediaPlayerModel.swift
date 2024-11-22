@@ -84,14 +84,23 @@ class MediaPlayerModel {
                 self.speed = newRate
             })
     }
-
+    
+    var localSliderPosition: Double = 0
+    var isEditing: Bool = false
+    
     var sliderPosition: Binding<Double> {
         Binding(
-            get: { self.AVPlayerInstance.currentTime().seconds },
+            get: {
+                if self.isEditing {
+                    self.localSliderPosition
+                } else {
+                    self.AVPlayerInstance.currentTime().seconds
+                }
+            },
             set: { time in
-                let newTime = CMTime(seconds: time, preferredTimescale: 600)
-                self.AVPlayerInstance.seek(to: newTime)
-            })
+                self.localSliderPosition = time
+            }
+        )
     }
 
     @MainActor

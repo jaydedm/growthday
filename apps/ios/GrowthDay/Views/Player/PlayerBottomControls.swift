@@ -49,9 +49,9 @@ struct PlayerBottomControls: View {
                             PlayerCurrentTime(currentTime: Formatters.toPlaybackTime(seconds: player.currentPosition))
                             PlayerViewerCount()
                         }
-                    }else{
+                    } else {
                         Text(
-                            Formatters.toPlaybackTime(seconds: player.currentPosition)
+                            Formatters.toPlaybackTime(seconds: player.sliderPosition.wrappedValue)
                         )
                         Text("/")
                             .foregroundStyle(.white.opacity(0.5))
@@ -86,14 +86,7 @@ struct PlayerBottomControls: View {
                 .padding(.horizontal, 16)
                 .typography(.caption)
 
-                if let duration = player.currentItem?.duration {
-                    Slider(value: player.sliderPosition, in: 0...(duration))
-                        .frame(height: 8)
-                        .offset(y: 4)
-                        .tint(player.currentItem?.entityType == .dailyfire ? .white : .accent)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, player.mode == .landscapeFocused ? 32 : 12)
-                }
+                PlayerSlider()
 
                 if player.currentItem?.entityType == .dailyfire, let description = player.currentItem?.description {
                     VStack {

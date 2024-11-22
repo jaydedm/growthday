@@ -28,11 +28,11 @@ struct PlayerContainer<Content: View>: View {
             return viewState.isShowingControls = true
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            let futureTime = Date().addingTimeInterval(5)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+            let futureTime = Date().addingTimeInterval(20)
 
             withAnimation {
-                if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 10 {
+                if futureTime.timeIntervalSince(viewState.lastVideoPlayerTap!) > 40 {
                     viewState.isShowingControls = false
                 }
             }
