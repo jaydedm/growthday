@@ -28,12 +28,14 @@ class MainApplication : Application() {
         BranchService.load(this)
 
         CoroutineScope(Dispatchers.Default).launch {
-            async { StatsigService.configure(
-                application = this@MainApplication
-            ) }.await()
+            async {
+                StatsigService.configure(
+                    application = this@MainApplication
+                )
+            }.await()
             RevenueCatService.configure(
                 context = this@MainApplication.applicationContext,
-                apiKey = StatsigService.store(ParameterStoreKey.REVENUECAT_API_KEY)
+                apiKey = StatsigService.getString(ParameterStoreKey.REVENUECAT_API_KEY)
             )
             AnalyticsService.configure(application = this@MainApplication)
             DataDogService.configure(application = this@MainApplication)

@@ -13,9 +13,12 @@ import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.extensions.getMediaItems
 import com.growthday.services.MediaPlayerService
 import com.growthday.services.api.queries.getEntity
+import com.growthday.views.player.MediaPlayerUIState
+import com.growthday.views.player.PlayerMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +31,10 @@ import javax.inject.Inject
  * The [MediaPlayerViewModel] interface contains the state of the current Media3 Player instance and
  * exposes methods to control playback.
  * */
-abstract class MediaPlayerViewModel(private val recentlyPlayedRepository: RecentlyPlayedRepository) :
+abstract class MediaPlayerViewModel(
+    private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val getMediaController: GetMediaControllerUseCase,
+) :
     ViewModel() {
     abstract val statusListener: MediaPlayerStatusListener
     abstract val progressListener: MediaPlayerProgressListener
@@ -37,7 +43,7 @@ abstract class MediaPlayerViewModel(private val recentlyPlayedRepository: Recent
     private var _playbackExceptionObserver: Job? = null
     private var _textLessonObserver: Job? = null
     val playerState: StateFlow<PlayerState> = _playerState
-    var mediaController: MediaController? = null
+    val mediaController: MediaController? get() = getMediaController.invoke().value
     val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
     val currentPosition: LiveData<Long> get() = statusListener.currentPosition
     val currentMediaItem: LiveData<MediaItem?> get() = statusListener.currentMediaItem
@@ -158,6 +164,9 @@ abstract class MediaPlayerViewModel(private val recentlyPlayedRepository: Recent
      * */
     suspend fun changeTrack(newMediaId: String) {
         mediaController?.apply {
+            if (MediaPlayerUIState.mode.value == PlayerMode.Bricked) {
+                MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+            }
             _currentMediaItems.value?.let { mediaItems ->
                 val existingItemIndex = mediaItems.indexOfFirst { it.mediaId == newMediaId }
                 if (existingItemIndex != -1) {
@@ -210,15 +219,27 @@ enum class PlayerState {
 }
 
 @HiltViewModel
-class CastPlayerViewModel @Inject constructor(private val recentlyPlayedRepository: RecentlyPlayedRepository) :
-    MediaPlayerViewModel(recentlyPlayedRepository) {
+class CastPlayerViewModel @Inject constructor(
+    recentlyPlayedRepository: RecentlyPlayedRepository,
+    getMediaController: GetMediaControllerUseCase
+) :
+    MediaPlayerViewModel(
+        recentlyPlayedRepository,
+        getMediaController
+    ) {
     override val statusListener: CastPlayerStatusListener by lazy { MediaPlayerService.castPlayerStatusListener }
     override val progressListener: CastPlayerProgressListener by lazy { MediaPlayerService.castPlayerProgressListener }
 }
 
 @HiltViewModel
-class ExoPlayerViewModel @Inject constructor(private val recentlyPlayedRepository: RecentlyPlayedRepository) :
-    MediaPlayerViewModel(recentlyPlayedRepository) {
+class ExoPlayerViewModel @Inject constructor(
+    recentlyPlayedRepository: RecentlyPlayedRepository,
+    getMediaController: GetMediaControllerUseCase
+) :
+    MediaPlayerViewModel(
+        recentlyPlayedRepository,
+        getMediaController
+    ) {
     override val statusListener: ExoPlayerStatusListener by lazy { MediaPlayerService.exoPlayerStatusListener }
     override val progressListener: ExoPlayerProgressListener by lazy { MediaPlayerService.exoPlayerProgressListener }
 

@@ -288,7 +288,7 @@ class AuthSessionModel @Inject constructor(
     }
 
     fun setWebSubscriptionManagemetnUrl(): String {
-        return StatsigService.store(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
+        return StatsigService.getString(ParameterStoreKey.WEB_SUBSCRIPTION_MANAGEMENT_URL)
     }
 
     fun clearErrors() {

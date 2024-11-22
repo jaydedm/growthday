@@ -104,7 +104,7 @@ object MediaPlayerUIState {
 }
 
 enum class PlayerMode {
-    LandscapeFull, LandscapeMini, PortraitFull, PortraitMini,
+    LandscapeFull, LandscapeMini, PortraitFull, PortraitMini, Bricked
 }
 
 @Composable
@@ -168,7 +168,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
         }
         when (currentMode) {
 
-            PlayerMode.PortraitFull -> {
+            PlayerMode.PortraitFull, PlayerMode.Bricked -> {
                 MediaPlayerUIState.playerContainerWidth.postValue(maxWidth)
                 MediaPlayerUIState.playerContainerHeight.postValue(maxHeight)
                 MediaPlayerUIState.playerWidth.postValue(maxWidth)
@@ -203,7 +203,6 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                 MediaPlayerUIState.controlsOverlayHeight.postValue(1F)
                 MediaPlayerUIState.progressSliderVerticalOffset.postValue(0.dp)
             }
-
 
             else -> {}
         }
@@ -267,21 +266,23 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     configuration.orientation, currentMode
                 )
             }
-            .pointerInput(Unit) {
-                detectVerticalDragGestures(onDragEnd = {
-                    updatePlayerMode(
-                        configuration.orientation, currentMode
-                    )
-                }) { change, dragAmount ->
-                    change.consume()
-                    val newHeight = (currentPlayerContainerHeight - (dragAmount * .5F).dp).coerceIn(
-                        minHeight, maxHeight
-                    )
-                    MediaPlayerUIState.playerContainerHeight.postValue(newHeight)
-
-                    // Adjust width proportionally if needed or keep it separate
-                    val heightRatio = (newHeight - minHeight) / (maxHeight - minHeight)
-                    MediaPlayerUIState.playerWidth.postValue(minWidth + (maxWidth - minWidth) * heightRatio)
+            .pointerInput(currentMode) {
+                if (currentMode != PlayerMode.Bricked) {
+                    detectVerticalDragGestures(onDragEnd = {
+                        updatePlayerMode(
+                            configuration.orientation, currentMode
+                        )
+                    }) { change, dragAmount ->
+                        change.consume()
+                        val newHeight =
+                            (currentPlayerContainerHeight - (dragAmount * .5F).dp).coerceIn(
+                                minHeight, maxHeight
+                            )
+                        MediaPlayerUIState.playerContainerHeight.postValue(newHeight)
+                        
+                        val heightRatio = (newHeight - minHeight) / (maxHeight - minHeight)
+                        MediaPlayerUIState.playerWidth.postValue(minWidth + (maxWidth - minWidth) * heightRatio)
+                    }
                 }
             }) {
             Box(
@@ -326,6 +327,8 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                             }
                         }
                         Spacer(modifier = Modifier.padding(6.dp))
+                    }
+                    if (currentMode == PlayerMode.PortraitFull || currentMode == PlayerMode.Bricked) {
                         PlayerDetailsView {
                             MediaPlayerUIState.mode.postValue(PlayerMode.PortraitMini)
                             authNavController.navigate("${Screen.PublicProfile.route}/$it")
@@ -436,6 +439,7 @@ private fun Player(isLiveEvent: Boolean) {
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val isCasting by MediaPlayerService.isCasting.observeAsState(false)
     val isMinimized = isPlayerMinimized(currentMode)
+    val isMediaBricked = MediaPlayerUIState.mode.value == PlayerMode.Bricked
 
     // When the Player view opens, reset the last control interaction time
     // so the controls don't hide immediately after opening
@@ -500,9 +504,10 @@ private fun Player(isLiveEvent: Boolean) {
                 })
             }
         }
-        if (controlsOverlayVisible && !isMinimized) {
+        if (controlsOverlayVisible && !isMinimized && !isMediaBricked) {
             PlayerControlsOverlay(isLiveEvent)
         }
+        BrickedContentOverlay()
     }
 }
 

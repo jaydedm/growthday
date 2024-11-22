@@ -14,8 +14,8 @@ import org.jetbrains.annotations.NonNls
 @NonNls
 object DataDogService {
     fun configure(application: Application) {
-        val clientToken = StatsigService.store(ParameterStoreKey.DATADOG_CLIENT_TOKEN)
-        val appId = StatsigService.store(ParameterStoreKey.DATADOG_APPLICATION_ID)
+        val clientToken = StatsigService.getString(ParameterStoreKey.DATADOG_CLIENT_TOKEN)
+        val appId = StatsigService.getString(ParameterStoreKey.DATADOG_APPLICATION_ID)
         val environment = AppEnvironment.load(application.applicationContext)
 
         val dataDogConfiguration = Configuration.Builder(

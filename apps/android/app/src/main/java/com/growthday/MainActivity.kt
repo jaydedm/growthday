@@ -1,7 +1,6 @@
 package com.growthday
 
 import android.app.Activity
-import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -17,21 +16,21 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
-import androidx.media3.session.MediaController
-import androidx.media3.session.SessionToken
-import com.google.common.util.concurrent.MoreExecutors
+import com.growthday.domain.usecase.InitializeMediaControllerUseCase
 import com.growthday.models.AuthSessionModel
 import com.growthday.models.mediaPlayer.CastPlayerViewModel
 import com.growthday.models.mediaPlayer.ExoPlayerViewModel
 import com.growthday.navigation.AppNavigator
 import com.growthday.services.BranchService
-import com.growthday.services.MediaPlayerService
 import com.growthday.styles.GrowthDayTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    @Inject
+    lateinit var initializeMediaController: InitializeMediaControllerUseCase
     private val authSession: AuthSessionModel by viewModels()
     private val exoPlayerViewModel: ExoPlayerViewModel by viewModels()
     private val castPlayerViewModel: CastPlayerViewModel by viewModels()
@@ -39,22 +38,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
         super.onCreate(savedInstanceState)
-        // Create the mediaController and attach it to the MediaPlayerViewModel
-        val mediaSessionToken =
-            SessionToken(
-                this.applicationContext,
-                ComponentName(
-                    this.applicationContext,
-                    MediaPlayerService::class.java
-                )
-            )
-        val mediaControllerFuture =
-            MediaController.Builder(applicationContext, mediaSessionToken).buildAsync()
-        mediaControllerFuture.addListener({
-            val mediaController = mediaControllerFuture.get()
-            exoPlayerViewModel.mediaController = mediaController
-            castPlayerViewModel.mediaController = mediaController
-        }, MoreExecutors.directExecutor())
+        initializeMediaController.invoke()
 
         // Fetch user's auth session, set in state, then compose app content
         lifecycleScope.launch {

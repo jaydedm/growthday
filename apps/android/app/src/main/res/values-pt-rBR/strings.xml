@@ -118,6 +118,7 @@
   <string name="feedback">Feedback</string>
   <string name="feedback_label">Feedback</string>
   <string name="feedback_submitted">Feedback enviado</string>
+  <string name="feeling_inspired">Está se sentindo inspirado?</string>
   <string name="fill_out_todays_prompt">Preencha a solicitação de hoje</string>
   <string name="first_name_label">Nome</string>
   <string name="first_name_placeholder">John</string>
@@ -128,6 +129,7 @@
   <string name="get_paid_promoting_growthday">Seja pago promovendo o GrowthDay!</string>
   <string name="get_started">Começar</string>
   <string name="get_support">Obtenha suporte</string>
+  <string name="get_the_full_experience">Obtenha a experiência completa!</string>
   <string name="give_a_gift">Dar um Presente</string>
   <string name="give_feedback_a_title">Dê um título ao seu feedback.</string>
   <string name="give_issue_a_title">Dê um título à sua edição</string>
@@ -406,6 +408,8 @@
   <string name="unsaved_change">Alterações não salvas</string>
   <string name="upcoming_workshops">Próximos Workshops</string>
   <string name="update">Atualizar</string>
+  <string name="upgrade_to_mastery">Atualize para Mastery</string>
+  <string name="upgrade_to_ultra">Atualize para o Ultra</string>
   <string name="upload_cover_image">Carregar imagem de capa</string>
   <string name="upload_profile_image">Carregar imagem de perfil</string>
   <string name="view_all">Exibir tudo</string>

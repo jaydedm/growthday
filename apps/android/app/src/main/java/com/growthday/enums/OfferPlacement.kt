@@ -2,9 +2,11 @@ package com.growthday.enums
 
 enum class OfferPlacement(val value: String) {
     ONBOARDING("onboarding"),
+    ULTRA("ultra"),
     CHANGE_SUSCRIPTION("change-subscription"),
     LIFESCORES("lifescores"),
     CHECKLIST("checklist"),
     JOURNAL("journal"),
-    NONE("default")
+    NONE("default"),
+    MEDIA_PLAYER("media-player"),
 }

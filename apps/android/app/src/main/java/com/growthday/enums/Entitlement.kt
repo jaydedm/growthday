@@ -28,5 +28,9 @@ enum class Entitlement(val value: String) {
     companion object {
         val baseSubscription: List<Entitlement>
             get() = listOf(STARTER, PRO, MASTERY)
+
+        fun fromValue(value: String): Entitlement? {
+            return Entitlement.entries.find { it.value == value }
+        }
     }
 }

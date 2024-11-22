@@ -10,8 +10,8 @@ import com.growthday.enums.ParameterStoreKey
 
 object BrazeService {
     fun configure(application: Application) {
-        val apiKey = StatsigService.store(ParameterStoreKey.BRAZE_API_KEY)
-        val sdkEndpoint = StatsigService.store(ParameterStoreKey.BRAZE_SDK_ENDPOINT)
+        val apiKey = StatsigService.getString(ParameterStoreKey.BRAZE_API_KEY)
+        val sdkEndpoint = StatsigService.getString(ParameterStoreKey.BRAZE_SDK_ENDPOINT)
         val config = BrazeConfig.Builder()
             .setApiKey(apiKey)
             .setCustomEndpoint(sdkEndpoint)

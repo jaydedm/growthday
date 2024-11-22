@@ -8,5 +8,6 @@ enum class ParameterStoreKey(val value: String) {
     DATADOG_CLIENT_TOKEN("datadogClientToken"),
     RUDDERSTACK_URL("rudderstackUrl"),
     RUDDERSTACK_KEY("rudderstackKey"),
-    REVENUECAT_API_KEY("revenueCatApiKey")
+    REVENUECAT_API_KEY("revenueCatApiKey"),
+    ENFORCE_ENTITLEMENTS_AT("enforceMediaEntitlementsAt"),
 }

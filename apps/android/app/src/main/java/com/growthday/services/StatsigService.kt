@@ -5,7 +5,6 @@ import android.util.Log
 import com.growthday.BuildConfig
 import com.growthday.enums.AppEnvironment
 import com.growthday.enums.ParameterStoreKey
-import com.statsig.androidsdk.IStatsigCallback
 import com.statsig.androidsdk.Statsig
 import com.statsig.androidsdk.StatsigOptions
 import com.statsig.androidsdk.StatsigUser
@@ -36,9 +35,14 @@ class StatsigService {
             Statsig.updateUser(user)
         }
 
-        fun store(key: ParameterStoreKey): String {
+        fun getString(key: ParameterStoreKey): String {
             val store = Statsig.getParameterStore("app_config")
             return store.getString(paramName = key.value, "") ?: ""
+        }
+
+        fun getDouble(key: ParameterStoreKey): Double {
+            val store = Statsig.getParameterStore("app_config")
+            return store.getDouble(paramName = key.value, 0.0)
         }
     }
 }

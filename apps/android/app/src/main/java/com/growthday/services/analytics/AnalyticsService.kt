@@ -12,8 +12,8 @@ object AnalyticsService {
     private var analytics: RudderClient? = null
 
     fun configure(application: Application) {
-        val dataPlaneUrl = StatsigService.store(ParameterStoreKey.RUDDERSTACK_URL)
-        val writeKey = StatsigService.store(ParameterStoreKey.RUDDERSTACK_KEY)
+        val dataPlaneUrl = StatsigService.getString(ParameterStoreKey.RUDDERSTACK_URL)
+        val writeKey = StatsigService.getString(ParameterStoreKey.RUDDERSTACK_KEY)
 
         analytics = RudderClient.getInstance(
             application,

@@ -119,6 +119,7 @@
   <string name="feedback">Feedback</string>
   <string name="feedback_label">Feedback</string>
   <string name="feedback_submitted">Feedback Submitted</string>
+  <string name="feeling_inspired">Feeling Inspired?</string>
   <string name="fill_out_todays_prompt">Fill out today\'s prompt</string>
   <string name="first_name_label">First Name</string>
   <string name="first_name_placeholder">John</string>
@@ -129,6 +130,7 @@
   <string name="get_paid_promoting_growthday">Get paid for promoting GrowthDay!</string>
   <string name="get_started">Get Started</string>
   <string name="get_support">Get Support</string>
+  <string name="get_the_full_experience">Get the full experience!</string>
   <string name="give_a_gift">Give a Gift</string>
   <string name="give_feedback_a_title">Give your feedback a title.</string>
   <string name="give_issue_a_title">Give your issue a title</string>
@@ -408,6 +410,8 @@
   <string name="unsaved_change">Unsaved Changes</string>
   <string name="upcoming_workshops">Upcoming Workshops</string>
   <string name="update">Update</string>
+  <string name="upgrade_to_mastery">Upgrade to Mastery</string>
+  <string name="upgrade_to_ultra">Upgrade to Ultra</string>
   <string name="upload_cover_image">Upload cover image</string>
   <string name="upload_profile_image">Upload profile image</string>
   <string name="view_all">View All</string>

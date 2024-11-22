@@ -15,13 +15,19 @@ import androidx.media3.session.MediaSessionService
 import com.google.android.gms.cast.framework.CastContext
 import com.growthday.MainActivity
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.BrickMediaUseCase
 import com.growthday.domain.usecase.GetDashboardCardItemByEntityIdUseCase
+import com.growthday.domain.usecase.GetMediaControllerUseCase
+import com.growthday.domain.usecase.IsMediaBrickedUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.models.mediaPlayer.CastPlayerStatusListener
 import com.growthday.models.mediaPlayer.ExoPlayerProgressListener
 import com.growthday.models.mediaPlayer.ExoPlayerStatusListener
+import com.growthday.models.mediaPlayer.GrowthLoopProgressListener
 import com.growthday.models.mediaPlayer.MediaPlayerAnalyticsListener
+import com.growthday.models.mediaPlayer.PlayNBrickListener
+import com.growthday.models.mediaPlayer.ViewerHeartbeatListener
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.UUID
 import javax.inject.Inject
@@ -38,6 +44,16 @@ class MediaPlayerService : MediaSessionService() {
 
     @Inject
     lateinit var upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase
+
+    @Inject
+    lateinit var isMediaBricked: IsMediaBrickedUseCase
+
+    @Inject
+    lateinit var brickMedia: BrickMediaUseCase
+
+    @Inject
+    lateinit var getMediaControllerUseCase: GetMediaControllerUseCase
+
     private var exoPlayer: Player? = null
     private var castPlayer: Player? = null
     private var currentPlayer: Player? = null
@@ -90,14 +106,28 @@ class MediaPlayerService : MediaSessionService() {
             val player = ExoPlayer.Builder(this).build()
             exoPlayerProgressListener = ExoPlayerProgressListener(
                 recentlyPlayedRepository = recentlyPlayedRepository,
-                getDashboardCardByEntityId = getDashboardCardByEntityId,
-                upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                 player = player
             )
+            player.addListener(
+                GrowthLoopProgressListener(
+                    upsertGrowthLoopProgress = upsertGrowthLoopProgress,
+                    getDashboardCardByEntityId = getDashboardCardByEntityId,
+                    player = player
+                )
+            )
             exoPlayerStatusListener = ExoPlayerStatusListener()
+            player.addListener(ViewerHeartbeatListener(player))
             player.addListener(exoPlayerStatusListener)
             player.addListener(exoPlayerProgressListener)
             player.addAnalyticsListener(MediaPlayerAnalyticsListener(player))
+            player.addListener(
+                PlayNBrickListener(
+                    getMediaControllerUseCase = getMediaControllerUseCase,
+                    brickMedia = brickMedia,
+                    isMediaBricked = isMediaBricked,
+                    player
+                )
+            )
             exoPlayer = player
         } catch (e: IllegalStateException) {
             Log.e(TAG, "IllegalStateException during ExoPlayer initialization", e)
@@ -115,11 +145,17 @@ class MediaPlayerService : MediaSessionService() {
             val player = CastPlayer(castContext).apply {
                 castPlayerProgressListener = CastPlayerProgressListener(
                     recentlyPlayedRepository = recentlyPlayedRepository,
-                    getDashboardCardByEntityId = getDashboardCardByEntityId,
-                    upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                     player = this@apply
                 )
                 castPlayerStatusListener = CastPlayerStatusListener()
+                addListener(
+                    GrowthLoopProgressListener(
+                        upsertGrowthLoopProgress = upsertGrowthLoopProgress,
+                        getDashboardCardByEntityId = getDashboardCardByEntityId,
+                        player = this@apply
+                    )
+                )
+                addListener(ViewerHeartbeatListener(this))
                 addListener(castPlayerStatusListener)
                 addListener(castPlayerProgressListener)
 

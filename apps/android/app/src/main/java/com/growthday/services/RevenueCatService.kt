@@ -5,6 +5,8 @@ import android.util.Log
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
+import com.revenuecat.purchases.CacheFetchPolicy
+import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.LogLevel
 import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.Purchases
@@ -14,20 +16,26 @@ import com.revenuecat.purchases.awaitCustomerInfo
 import com.revenuecat.purchases.awaitGetProducts
 import com.revenuecat.purchases.awaitLogIn
 import com.revenuecat.purchases.awaitOfferings
+import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
 import com.revenuecat.purchases.models.StoreProduct
 import com.revenuecat.purchases.syncAttributesAndOfferingsIfNeededWith
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlin.collections.toSet
 
 class RevenueCatService {
     companion object {
         suspend fun hasValidEntitlement(entitlements: List<Entitlement>): Boolean {
             try {
                 val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
-                val requiredEntitlements = entitlements.map { it.value }.toSet()
-                val activeEntitlements = customerInfo.entitlements.active.keys
-
-                return activeEntitlements.intersect(requiredEntitlements).isNotEmpty()
+                return checkEntitlements(customerInfo, entitlements)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e("RevenueCatRepository", "Purchases not initialized, attempting to configure", e)
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
             } catch (e: Exception) {
                 print("Error checking entitlements: $e")
             }
@@ -40,16 +48,20 @@ class RevenueCatService {
                 val config = PurchasesConfiguration.Builder(context, apiKey).build()
                 Purchases.configure(config)
             } catch (e: Exception) {
-                Log.e("RevenueCatRepository", "Error configuring RevenueCat", e)
+                Log.e("RevenueCatService", "Error configuring RevenueCat", e)
             }
         }
+
 
         suspend fun signOut() {
             try {
                 val userId = Amplify.Auth.getCurrentUser().userId
                 Purchases.sharedInstance.awaitLogIn(userId)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e("RevenueCatRepository", "Purchases not initialized, attempting to configure", e)
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
             }
         }
 
@@ -60,7 +72,10 @@ class RevenueCatService {
                     print("Error syncing customer attributes: $it")
                 }) {}
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e("RevenueCatRepository", "Purchases not initialized, attempting to configure", e)
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
             }
         }
 
@@ -68,7 +83,10 @@ class RevenueCatService {
             try {
                 Purchases.sharedInstance.awaitLogIn(userId)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e("RevenueCatRepository", "Purchases not initialized, attempting to configure", e)
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
             }
         }
 
@@ -87,12 +105,58 @@ class RevenueCatService {
                 val offering = Purchases.sharedInstance.awaitOfferings()
                 return offering.getCurrentOfferingForPlacement(placementId = placement.value)
             } catch (e: UninitializedPropertyAccessException) {
-                Log.e("RevenueCatRepository", "Purchases not initialized, attempting to configure", e)
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
             } catch (e: Exception) {
                 print("Error fetching the current offering: $e")
             }
 
             return null
+        }
+
+        fun observeEntitlementStatus(entitlements: List<Entitlement>): Flow<Boolean> =
+            callbackFlow {
+                val listener = object : UpdatedCustomerInfoListener {
+                    override fun onReceived(customerInfo: CustomerInfo) {
+                        val requiredEntitlements = entitlements.map { it.value }.toSet()
+                        val activeEntitlements = customerInfo.entitlements.active.keys
+                        trySend(
+                            activeEntitlements.intersect(requiredEntitlements).isNotEmpty()
+                        )
+                    }
+                }
+
+                // Initial check
+                try {
+                    val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
+                    trySend(checkEntitlements(customerInfo, entitlements))
+                } catch (e: Exception) {
+                    Log.e("RevenueCatService", "Error checking initial entitlements: $e")
+                    trySend(false)
+                }
+
+                Purchases.sharedInstance.updatedCustomerInfoListener = listener
+
+                awaitClose {
+                    Purchases.sharedInstance.removeUpdatedCustomerInfoListener()
+                }
+            }.distinctUntilChanged()
+
+        suspend fun getCustomerInfo() {
+            Purchases.sharedInstance.awaitCustomerInfo(
+                CacheFetchPolicy.FETCH_CURRENT
+            )
+        }
+
+        fun checkEntitlements(
+            customerInfo: CustomerInfo,
+            entitlements: List<Entitlement>
+        ): Boolean {
+            val requiredEntitlements = entitlements.map { it.value }.toSet()
+            val activeEntitlements = customerInfo.entitlements.active.keys
+            return activeEntitlements.intersect(requiredEntitlements).isNotEmpty()
         }
     }
 }
