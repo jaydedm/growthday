@@ -41,8 +41,7 @@ const user: User = {
   address: {
     formatted: JSON.stringify({
       country: 'US',
-      state: 'New York',
-      zipcode: '10001'
+      state: 'New York'
     })
   }
 };
@@ -128,7 +127,6 @@ describe('UserInfoForm', () => {
         '+1 234 567 890'
       );
       expect(screen.getByLabelText('Phone number country')).toHaveValue('US');
-      expect(screen.getByLabelText('ZIP/postcode')).toHaveValue('10001');
       expect(screen.getByLabelText('Country')).toHaveValue('🇺🇸 United States');
       expect(screen.getByLabelText('State')).toHaveValue('New York');
       expect(screen.getByLabelText('Timezone *')).toHaveValue(
@@ -178,7 +176,6 @@ describe('UserInfoForm', () => {
       await user.type(screen.getByLabelText('Last Name *'), 'User');
       await user.type(screen.getByLabelText('Display Name *'), 'Test User');
       await user.type(screen.getByLabelText('Phone Number *'), '852');
-      await user.type(screen.getByLabelText('ZIP/postcode'), 'abc');
 
       await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -186,11 +183,6 @@ describe('UserInfoForm', () => {
       expect(
         screen.getByLabelText('Phone Number *')
       ).toHaveAccessibleDescription('Should be a valid phone number');
-
-      expect(screen.getByText('Invalid zipcode')).toBeVisible();
-      expect(screen.getByLabelText('ZIP/postcode')).toHaveAccessibleDescription(
-        'Invalid zipcode'
-      );
     });
 
     it('submits the form correctly with valid data', async () => {
@@ -201,7 +193,6 @@ describe('UserInfoForm', () => {
       await user.type(screen.getByLabelText('Last Name *'), 'User');
       await user.type(screen.getByLabelText('Display Name *'), 'Test User');
       await user.type(screen.getByLabelText('Phone Number *'), '+12345678900');
-      await user.type(screen.getByLabelText('ZIP/postcode'), '12345');
 
       await user.type(screen.getByLabelText('Country'), 'United States');
       await user.click(screen.getByText('🇺🇸 United States'));
@@ -234,7 +225,6 @@ describe('UserInfoForm', () => {
 
       expect(addressValue).toHaveProperty('country', 'US');
       expect(addressValue).toHaveProperty('state', 'California');
-      expect(addressValue).toHaveProperty('zipcode', '12345');
     });
   });
 });

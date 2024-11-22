@@ -107,11 +107,7 @@ export function UserInfoForm() {
       .object({
         country: yup.string().nullable(),
         // State can be empty for countries without states
-        state: yup.string().nullable(),
-        zipcode: yup
-          .string()
-          .nullable()
-          .matches(ZIPCODE_REGEX, i18n.t('validations.invalid-zipcode'))
+        state: yup.string().nullable()
       })
       .defined()
   });
@@ -247,15 +243,6 @@ export function UserInfoForm() {
             'settings.sign-in-and-security.user-info-form.timezoneLabel'
           )}
           name={'timezone'}
-        />
-        <TextFieldElement
-          name={'address.zipcode'}
-          placeholder={i18n.t(
-            'settings.sign-in-and-security.user-info-form.zipcodePlaceholder'
-          )}
-          label={i18n.t(
-            'settings.sign-in-and-security.user-info-form.zipcodeLabel'
-          )}
         />
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
           <CountrySelectElement
