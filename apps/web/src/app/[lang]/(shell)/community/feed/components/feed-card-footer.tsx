@@ -3,7 +3,6 @@ import React, { useCallback } from 'react';
 import { Plural, Trans } from '@lingui/macro';
 import { EntityType } from '@/__generated__/API';
 import { useRouter } from 'next/navigation';
-
 import {
   ChatBubbleOutlineOutlined,
   FavoriteBorderOutlined,
@@ -28,7 +27,6 @@ import { useGetUserCommentLike } from '@/app/[lang]/(shell)/learn/api/comment-li
 import { EntityCommentAddReply } from '@/app/[lang]/(shell)/learn/components/comments/entity-comment-add-reply';
 import { EntityCommentReplies } from '@/app/[lang]/(shell)/learn/components/comments/entity-comment-replies';
 import { FeedItemUpdate } from './feed-item-update';
-
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -100,6 +98,9 @@ export const CommunityFeedCardFooter: React.FC<
 
   const LIKES_COUNT = likesCount ?? 0;
   const COMMENTS_COUNT = item.commentsCount ?? 0;
+  // this only aplys for mondays motivation video see GD3-2492 comments
+  const isFeatureVideo = item?.entityInfo?.entityType === EntityType.FEATURED_VIDEO;
+  const showFeaturedVideo = !isFeatureVideo;
 
   const itemRedirectIcon = () => {
     let entityComponent = null;
@@ -127,6 +128,11 @@ export const CommunityFeedCardFooter: React.FC<
         break;
       case EntityType.CHALLENGE:
         entityComponent = <Trans id="community.feed.join-challenge">Join Challenge</Trans>;
+        break;
+      case EntityType.COURSE:
+      case EntityType.COURSE_LESSON:
+      case EntityType.COURSE_CHAPTER:
+        entityComponent = <Trans id="community.feed.watch-course">Watch Course</Trans>;
         break;
       default:
         entityComponent = <Trans id="community.feed.watch-video">Watch Video</Trans>;
@@ -205,27 +211,28 @@ export const CommunityFeedCardFooter: React.FC<
             other="# Comments"
           />
         </Button>
-
-        <Button
-          component="label"
-          variant="text"
-          color="inherit"
-          disableRipple={true}
-          role={undefined}
-          tabIndex={-1}
-          startIcon={itemRedirectIcon()}
-          href={href}
-          onClick={() => {
-            router.push(href);
-            analytics.track('Click', {
-              element_id: 'watch-video-button',
-              parent_id: item.entityInfo?.entityId,
-              type: 'BUTTON'
-            });
-          }}
-        >
-          {itemRedirectPhrase()}
-        </Button>
+        {showFeaturedVideo && (
+          <Button
+            component="label"
+            variant="text"
+            color="inherit"
+            disableRipple={true}
+            role={undefined}
+            tabIndex={-1}
+            startIcon={itemRedirectIcon()}
+            href={href}
+            onClick={() => {
+              router.push(href);
+              analytics.track('Click', {
+                element_id: 'watch-video-button',
+                parent_id: item.entityInfo?.entityId,
+                type: 'BUTTON'
+              });
+            }}
+          >
+            {itemRedirectPhrase()}
+          </Button>
+        )}
       </Stack>
       {isExpanded && (
         <Box p={2}>

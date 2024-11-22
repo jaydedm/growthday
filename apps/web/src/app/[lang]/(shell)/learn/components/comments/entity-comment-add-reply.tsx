@@ -1,7 +1,6 @@
 'use client';
 
 import { CommentParentType, CommentType } from '@/__generated__/API';
-import { useCreateCommentMutation } from '../../api/comments/create';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentsEditor } from './entity-comment-editor';
 
@@ -22,9 +21,6 @@ export function EntityCommentAddReply({
   onCancel,
   enableImageUpload
 }: EntityCommentAddReplyProps) {
-  const { mutate: createComment, isPending } = useCreateCommentMutation({
-    onSuccess: onCancel
-  });
 
   return (
     <EntityCommentsEditor
@@ -44,22 +40,6 @@ export function EntityCommentAddReply({
             }
           : undefined
       }
-      onSubmitHandler={(commentReply, images) => {
-        analytics.track('Click', {
-          element_id: 'reply-submit',
-          parent_id: comment.id,
-          type: 'BUTTON'
-        });
-        createComment({
-          threadId: comment.threadId,
-          content: commentReply,
-          parentId: comment.id ?? '',
-          type: CommentType.REPLY,
-          parentType: CommentParentType.COMMENT,
-          images
-        });
-      }}
-      onSubmitLoading={isPending}
       enableImageUpload={enableImageUpload}
     />
   );

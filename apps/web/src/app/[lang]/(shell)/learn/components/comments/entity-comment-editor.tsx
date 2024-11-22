@@ -54,7 +54,7 @@ export function EntityCommentsEditor({
   const muiTheme = useTheme();
   const { isPending: commentIsCreating, mutateAsync: createCommentMutation } =
     useCreateCommentMutation({
-      onSuccess() {
+      onSuccess: () => {
         setValue('');
         setImages([]);
       }
@@ -62,22 +62,30 @@ export function EntityCommentsEditor({
 
   const isEmpty = !value?.length;
   const submitComment = async () => {
+    const isReply = mode === CommentType.REPLY;
+    const trackingElId = isReply ? 'reply-submit' :  'create-comment-submit-button'
+
     analytics.track('Click', {
-      element_id: 'create-comment-submit-button',
-      parent_id: parentId,
+      element_id: trackingElId,
+      parent_id: 'Comments',
       type: 'BUTTON'
     });
+
     if (isEmpty) {
       return;
     }
+
+   const creationType = isReply ? CommentType.REPLY : CommentType.COMMENT
+
     await createCommentMutation({
       threadId: threadId,
       content: value,
       parentId: parentId,
-      type: CommentType.COMMENT,
+      type: creationType,
       parentType: commentParentType,
       images
     });
+
     setEditorContent(editorRef.current?.editor);
   };
 
@@ -181,10 +189,10 @@ export function EntityCommentsEditor({
             </Button>
           )}
           <StyledActionButton
-            loading={onSubmitLoading}
+            loading={commentIsCreating}
             disabled={!userProfileId || isEmpty}
             onClick={() => {
-              onSubmitHandler?.(value, images);
+              submitComment();
             }}
           >
             <Trans id="entity-comment.reply">Reply</Trans>

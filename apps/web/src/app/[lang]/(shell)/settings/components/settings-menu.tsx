@@ -28,7 +28,7 @@ const menuItems = [
   },
   {
     id: 'referral-program',
-    label: <Trans id="settings.menu.referral-program">Referral program</Trans>,
+    label: <Trans id="settings.menu.referral-program">Ambassador Program</Trans>,
     link: '/referral'
   } /*
   {
@@ -85,11 +85,11 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
               sx={
                 !isMobile
                   ? {
-                      padding: `8px 16px`,
-                      alignItems: 'flex-start',
-                      minHeight: 0,
-                      textAlign: 'left'
-                    }
+                    padding: `8px 16px`,
+                    alignItems: 'flex-start',
+                    minHeight: 0,
+                    textAlign: 'left'
+                  }
                   : {}
               }
               value={id}

@@ -54,7 +54,7 @@ export function ReferralHeader() {
               <li>
                 <Typography >
                   <Trans id="referral.header.promotingSteps.item4">
-                    You can see all your results below! You can see how many Clicks you sent to your link, how many leads you&apos;ve got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a &apos;paid subscriber&apos; to show up below depending on when/
+                    You can see all your results below! You can see how many Clicks you sent to your link, how many leads you&apos;ve got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a &apos;paid subscriber&apos; to show up below depending on when/where they purchase.
                   </Trans>
                 </Typography>
               </li>

@@ -248,7 +248,8 @@
       "join-challenge": "Únete al desafío",
       "open-daily-fire": "visitar fuego diario",
       "title": "Alimentar",
-      "watch-video": "Ver vídeo"
+      "watch-course": "Ver Curso",
+      "watch-video": "Ver Video"
     },
     "meetups": {
       "card": {
@@ -1405,7 +1406,7 @@
         "item1": "Envíe a las personas su enlace de afiliado en esta página. Cuando compren a través de su enlace, usted recibirá un pago.",
         "item2": "¡Simplemente ingrese su dirección de PayPal a continuación (obligatoria para que le paguemos) y nuestro sistema generará su enlace de referencia a continuación!",
         "item3": "Promocione su enlace y obtenga una comisión recurrente del 50 % en nuestra oferta mensual de dominio ($49/mes) y una comisión única del 50 % en nuestra oferta anual ($499/año). [Nota: los precios varían según la ubicación debido a las ventas impuestos, etc.).",
-        "item4": "¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics enviaste a tu enlace, cuántos clientes potenciales tienes (esta es la cantidad de personas que han creado una cuenta GrowthDay a través de ti en cualquier nivel). , incluidas las pruebas gratuitas) y luego Suscriptores pagos (esta es la cantidad de personas que compraron y por las que obtienes comisiones). Ten en cuenta que un suscriptor pago puede tardar entre 3 y 5 días en aparecer a continuación, dependiendo de cuándo. "
+        "item4": "¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics enviaste a tu enlace, cuántos clientes potenciales tienes (esta es la cantidad de personas que han creado una cuenta GrowthDay a través de ti en cualquier nivel). , incluidas las pruebas gratuitas) y luego Suscriptores pagos (esta es la cantidad de personas que compraron y por las que obtienes comisiones). Ten en cuenta que un suscriptor pago puede tardar entre 3 y 5 días en aparecer a continuación, dependiendo de cuándo/donde compran."
       },
       "subHeading": "¡Gana dinero por promocionar GrowthDay!",
       "title": "Programa Embajador"
@@ -1542,7 +1543,7 @@
       "give-a-gift": "Regala un regalo",
       "membership-and-billing": "Membresía y facturación",
       "privacy": "Privacidad",
-      "referral-program": "Programa de recomendación",
+      "referral-program": "Programa Embajador",
       "sign-in-and-security": "Inicio de sesión y seguridad"
     },
     "privacy": {

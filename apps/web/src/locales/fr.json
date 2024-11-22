@@ -248,7 +248,8 @@
       "join-challenge": "Rejoignez le défi",
       "open-daily-fire": "Ouvrir le feu quotidien",
       "title": "Nourrir",
-      "watch-video": "Regardez la vidéo"
+      "watch-video": "Regarder La Vidéo",
+      "watch-course": "Regarder Le Cours"
     },
     "meetups": {
       "card": {
@@ -1405,7 +1406,7 @@
         "item1": "Envoyez aux gens votre lien d'affiliation sur cette page. Lorsqu'ils achètent via votre lien, vous êtes payé.",
         "item2": "Entrez simplement votre adresse paypal ci-dessous (obligatoire pour que nous puissions vous payer), et notre système générera votre lien de parrainage ci-dessous !",
         "item3": "Faites la promotion de votre lien et obtenez 50 % de commission récurrente sur notre offre mensuelle de maîtrise (49 $/mois) et 50 % une fois sur notre offre annuelle (499 $/an). [Remarque : les prix varient selon l'emplacement en raison des ventes. fiscale, etc.).",
-        "item4": "Vous pouvez voir tous vos résultats ci-dessous ! Vous pouvez voir combien de clics vous avez envoyés vers votre lien, combien de leads vous avez (c'est le nombre de personnes qui ont créé un compte GrowthDay via vous à n'importe quel niveau , y compris les essais gratuits), puis les abonnés payants (il s'agit du nombre de personnes qui ont acheté et pour lesquelles vous recevez des commissions). Veuillez noter : cela peut prendre 3 à 5 jours pour qu'un abonné payant apparaisse ci-dessous en fonction du moment/. "
+        "item4": "Vous pouvez voir tous vos résultats ci-dessous ! Vous pouvez voir combien de clics vous avez envoyés vers votre lien, combien de leads vous avez (c'est le nombre de personnes qui ont créé un compte GrowthDay via vous à n'importe quel niveau , y compris les essais gratuits), puis les abonnés payants (il s'agit du nombre de personnes qui ont acheté et pour lesquelles vous recevez des commissions). Veuillez noter : cela peut prendre 3 à 5 jours pour qu'un abonné payant apparaisse ci-dessous en fonction du moment/où ils achètent."
       },
       "subHeading": "Soyez payé pour la promotion de GrowthDay !",
       "title": "Programme Ambassadeur"
@@ -1542,7 +1543,7 @@
       "give-a-gift": "Offrez un cadeau",
       "membership-and-billing": "Adhésion et facturation",
       "privacy": "Confidentialité",
-      "referral-program": "Programme de référence",
+      "referral-program": "Programme Ambassadeur",
       "sign-in-and-security": "Connexion et sécurité"
     },
     "privacy": {
