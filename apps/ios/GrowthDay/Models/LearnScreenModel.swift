@@ -73,6 +73,8 @@ import Amplify
                 EventEntity(from: $0!)
             case .challenge:
                 Challenge(from: $0!)
+            case .growthRec:
+                GrowthRecommendation(from: $0!)
             default:
                 nil
             }
@@ -94,6 +96,8 @@ import Amplify
                 EventEntity(from: ($0?._source)!)
             case .challenge:
                 Challenge(from: ($0?._source)!)
+            case .growthRec:
+                GrowthRecommendation(from: ($0?._source)!)
             default:
                 nil
             }

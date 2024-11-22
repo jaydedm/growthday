@@ -114,6 +114,9 @@ struct NoteEntityCard: View {
         case .featuredVideo:
             let featuredvideo = FeaturedVideo(from: entity)
             await featuredvideo.action(context: context)
+        case .growthRec:
+            let growthRecommendation = GrowthRecommendation(from: entity)
+            await growthRecommendation.action(context: context)
         default:
             print("unable to play entity with type \(entity.entityType)")
         }

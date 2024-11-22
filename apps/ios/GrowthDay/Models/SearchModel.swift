@@ -36,6 +36,8 @@ class SearchModel: ObservableObject {
                         return CourseLesson(from: $0!._source)
                     case .challenge:
                         return Challenge(from: $0!._source)
+                    case .growthRec:
+                        return GrowthRecommendation(from: $0!._source)
                     default:
                         return nil
                     }
@@ -65,6 +67,12 @@ class SearchModel: ObservableObject {
                         self?.searchResults.append(Replay(from: $0!._source))
                     case .course:
                         self?.searchResults.append(Course(from: $0!._source))
+                    case .courseLesson:
+                        self?.searchResults.append(CourseLesson(from: $0!._source))
+                    case .challenge:
+                        self?.searchResults.append(Challenge(from: $0!._source))
+                    case .growthRec:
+                        self?.searchResults.append(GrowthRecommendation(from: $0!._source))
                     default:
                         return
                     }

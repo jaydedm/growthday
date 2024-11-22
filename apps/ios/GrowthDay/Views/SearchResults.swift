@@ -31,9 +31,10 @@ struct SearchResultsView: View {
             case .success:
                 LazyVStack(alignment: .leading) {
                     ForEach(Array(searchResults.enumerated()), id: \.element.id) { index, item in
-                        SearchCard(item: item) {
-                            handleSearchCardTap(item: item, index: index)
-                        }
+                        if (item.imageUrl != nil) {
+                            SearchCard(item: item) {
+                                handleSearchCardTap(item: item, index: index)
+                            }
                             .onAppear {
                                 if index == searchResults.count - 2 {
                                     Task {
@@ -42,6 +43,7 @@ struct SearchResultsView: View {
                                 }
                             }
                             .padding(.bottom, 8)
+                        }
                     }
                 }
             case .noResults:

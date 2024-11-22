@@ -176,6 +176,9 @@ class CommunityFeedListViewModel {
             if let url = URL(string: "\(ShareUrls.app_scheme_url)learn/challenges/\(entityId)"), await UIApplication.shared.canOpenURL(url) {
                 await UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
+        case .growthRec:
+            let growthRecommendation = GrowthRecommendation(from: entity)
+            await growthRecommendation.action(context: context)
         default:
             print("unable to play entity with type \(entity.entityType)")
         }
