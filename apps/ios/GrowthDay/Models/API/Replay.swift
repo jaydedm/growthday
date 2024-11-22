@@ -58,6 +58,7 @@ struct Replay: Searchable, Playable {
         guard let asset = assets?.items.first(
             where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }
         )
+                
         else {
             if let entity = await GrowthDayAPI.query(request: .getEntity(id: id)) {
                 if let _ = entity.assets?.items.first(where: { $0.assetType == .wistiaId || $0.assetType == .videoUrl }) {

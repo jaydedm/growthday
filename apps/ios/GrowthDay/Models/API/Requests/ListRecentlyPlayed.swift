@@ -10,7 +10,7 @@ extension GraphQLRequest {
         var recentlyPlayedDocument: String {
           """
             query ListRecentlyPlayedByOwnerAndLastPlayedAt($owner: String!) {
-              \(operationName)(owner: $owner, sortDirection: DESC) {
+              \(operationName)(owner: $owner, sortDirection: DESC, filter: {or: [{entityType: {eq: REPLAY}}, {entityType: {eq: COURSE}}]}) {
                 items {
                   id
                   owner
@@ -28,6 +28,7 @@ extension GraphQLRequest {
                     playbackPercentage
                   }
                 }
+                nextToken
               }
             }
           """

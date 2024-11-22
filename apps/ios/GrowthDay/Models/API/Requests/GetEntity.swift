@@ -8,12 +8,24 @@ extension GraphQLRequest {
         let document = """
             query GetEntity($id: ID!) {
               \(operationName)(id: $id) {
-                entityType
+                createdAt
                 description
-                order
-                rootEntityId
+                duration
+                enforceEntitlementsAt
+                entityType
                 id
+                liveState
+                order
+                parentId
+                publishAt
+                redirectId
+                requiredEntitlements
+                rootEntityId
+                startTime
+                tags
                 title
+                updatedAt
+                validUntil
                 visibility
                 assets {
                   items {
@@ -26,13 +38,6 @@ extension GraphQLRequest {
                   url
                   imageType
                 }
-                startTime
-                validUntil
-                liveState
-                duration
-                redirectId   
-                requiredEntitlements
-                enforceEntitlementsAt
               }
             }
         """
@@ -48,7 +53,11 @@ extension GraphQLRequest {
 
 struct EntityWithoutChildren: Codable {
     var entityType: EntityType
+    var createdAt: Temporal.DateTime?
+    var updatedAt: Temporal.DateTime?
+    var duration: Double?
     var publishAt: Temporal.Date?
+    var parentId: String?
     var description: String?
     var order: Int
     var rootEntityId: String?
@@ -60,7 +69,6 @@ struct EntityWithoutChildren: Codable {
     var startTime: Temporal.DateTime?
     var validUntil: Temporal.DateTime?
     var liveState: EntityLiveState?
-    var duration: Double?
     var redirectId: String?
     var requiredEntitlements: [String?]?
     var enforceEntitlementsAt: Int?

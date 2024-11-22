@@ -49,11 +49,11 @@ extension RecentlyPlayed: Searchable {
 
         switch entityType {
         case .replay:
-            guard let entity = await GrowthDayAPI.query(request: .getEntity(id: id))
+            guard let entity = await GrowthDayAPI.query(request: .getEntity(id: entityId))
             else { return [] }
             playerItems.append(Replay(from: entity, playbackPercentage: self.playbackPercentage).asAVPlayerItem())
         case .course:
-            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id))
+            guard let entity = await GrowthDayAPI.query(request: .getCourse(id: entityId))
             else { return [] }
             playerItems = Course(from: entity, recentlyPlayedLessons: self.children).AVPlayerItems
         default:

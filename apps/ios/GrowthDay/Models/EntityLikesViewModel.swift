@@ -11,12 +11,14 @@ import Amplify
         onUpdateSubscription?.cancel()
     }
     
+    @MainActor
     func getLikesCount(_ socialProof: SocialProof) {
         if let count = socialProof.likesCount {
             likesCount = count
         }
     }
     
+    @MainActor
     func getUserLikes(_ parentId: String) {
         Task {
             if let response = await GrowthDayAPI.query(request: .listEntityLikeByEntityIdAndUserProfileId(parentId)) {
