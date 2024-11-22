@@ -3,6 +3,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import { Box, Menu, MenuItem } from '@mui/material';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { UserProfileEditNameDialog } from '@/app/[lang]/(shell)/profile/components/user-profile-edit-name-dialog';
 import {
   bindDialog,
@@ -30,6 +31,8 @@ export function UserProfileEditMenu({
   onEditProfilePicture,
   onEditCover
 }: UserProfileEditMenuProps) {
+  const { i18n } = useLingui();
+
   const menuPopupState = usePopupState({
     variant: 'popover'
   });
@@ -66,7 +69,17 @@ export function UserProfileEditMenu({
       <Box position={'absolute'} right={8} top={8} zIndex={1}>
         <IconButton
           {...bindTrigger(menuPopupState)}
-          aria-label={'Edit profile'}
+          aria-label={
+            i18n.t({ id: 'user-profile.edit-menu.edit-profile-photo', message: 'Edit Profile Photo'})
+          }
+          sx={{
+            backgroundColor: '#FFF',
+            color: '#000',
+            '&:hover': {
+              backgroundColor: '#000',
+              color: '#FFF'
+            }
+          }}
         >
           <EditIcon />
         </IconButton>
