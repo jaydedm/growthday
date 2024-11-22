@@ -178,45 +178,47 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
       parentType={CommentParentType.ENTITY}
       commentsTitle={<CardHeader title={title} />}
     >
-      <CardHeader
-        className="lifescore-card-header"
-        title={title}
-        subheader={
-          <Trans id="dashboard.lifescoreSubheader">
-            Score your day & capture gratitude
-          </Trans>
-        }
-        action={
-          <div className={`swiper-pagination swiper-pagination-${card.id}`} />
-        }
-        sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
-      />
-      <CardContent>
-        {isLoading ? (
-          <Box py={8} position="relative">
-            <Loading />
-          </Box>
-        ) : data ? (
-          <Stack direction="column" spacing={3}>
-            <LifescoreHistoryCard lifescoreType={lifescoreType} />
-            <JournalInlineEditor
-              parentId={data.id}
-              customPrompt={card.customPrompt}
-              hideDate={false}
-              hideJournalPrompts={false}
-              hideJournalCustomPrompt
-              disableContentContainerStyles
+      <Box id="evening-reflection">
+        <CardHeader
+          className="lifescore-card-header"
+          title={title}
+          subheader={
+            <Trans id="dashboard.lifescoreSubheader">
+              Score your day & capture gratitude
+            </Trans>
+          }
+          action={
+            <div className={`swiper-pagination swiper-pagination-${card.id}`} />
+          }
+          sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
+        />
+        <CardContent>
+          {isLoading ? (
+            <Box py={8} position="relative">
+              <Loading />
+            </Box>
+          ) : data ? (
+            <Stack direction="column" spacing={3}>
+              <LifescoreHistoryCard lifescoreType={lifescoreType} />
+              <JournalInlineEditor
+                parentId={data.id}
+                customPrompt={card.customPrompt}
+                hideDate={false}
+                hideJournalPrompts={false}
+                hideJournalCustomPrompt
+                disableContentContainerStyles
+              />
+            </Stack>
+          ) : (
+            <LifescoreCreateCard
+              lifescoreType={lifescoreType}
+              parentId={parentId}
+              onComplete={onStableComplete}
+              card={card}
             />
-          </Stack>
-        ) : (
-          <LifescoreCreateCard
-            lifescoreType={lifescoreType}
-            parentId={parentId}
-            onComplete={onStableComplete}
-            card={card}
-          />
-        )}
-      </CardContent>
+          )}
+        </CardContent>
+      </Box>
     </DashboardCardWrapper>
   );
 }

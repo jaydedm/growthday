@@ -26,6 +26,7 @@ import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import StatsigProvider from '@/providers/statsig-provider';
+import { useDeepLink } from '@/hooks/use-deep-link';
 
 const UpsellProvider = dynamic(
   () =>
@@ -80,6 +81,8 @@ export function Providers({
 }: ProvidersProps) {
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
+
+  useDeepLink();
 
   appStore.set.colorModeState(colorMode);
   if (session) {

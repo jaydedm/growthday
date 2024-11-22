@@ -2,6 +2,7 @@
 
 import { CardContent } from '@mui/material';
 import { useCallback } from 'react';
+import Box from '@mui/material/Box';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
@@ -16,7 +17,7 @@ import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   const user = authStore.useTracked.user();
-  const onCancel = () => {};
+  const onCancel = () => { };
 
   const { mutate: createComment } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -54,20 +55,22 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   );
 
   return (
-    <DashboardCardWrapper
-      parentId={parentId}
-      parentType={CommentParentType.CHECKLIST}
-      commentsTitle={<CardHeader title={title} />}
-    >
-      <CardHeader sx={{ paddingBottom: 0 }} title={title} />
-      <CardContent sx={{ '&:last-child': { paddingBottom: 0 } }}>
-        <ChecklistList
-          onComplete={onComplete}
-          onShare={onShareClicked}
-          todayDate={card.date}
+    <Box id="checklist">
+      <DashboardCardWrapper
+        parentId={parentId}
+        parentType={CommentParentType.CHECKLIST}
+        commentsTitle={<CardHeader title={title} />}
+      >
+        <CardHeader sx={{ paddingBottom: 0 }} title={title} />
+        <CardContent sx={{ '&:last-child': { paddingBottom: 0 } }}>
+          <ChecklistList
+            onComplete={onComplete}
+            onShare={onShareClicked}
+            todayDate={card.date}
           // showShareButton // disabled until after initial 3.0 launch
-        />
-      </CardContent>
-    </DashboardCardWrapper>
+          />
+        </CardContent>
+      </DashboardCardWrapper>
+    </Box>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
-import { CardContent, CardHeader, Typography } from '@mui/material';
+import { Box, CardContent, CardHeader, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { DashboardCardProps } from './types';
 import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
@@ -23,19 +23,21 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
       parentType={CommentParentType.JOURNAL}
       commentsTitle={<CardHeader title={title} />}
     >
-      <CardHeader
-        sx={{ paddingBottom: 0 }}
-        title={title}
-        action={<JournalPrivacy />}
-      />
-      <CardContent>
-        <JournalInlineEditor
-          parentId={parentId}
-          customPrompt={card.customPrompt}
-          customPromptImage={card.image}
-          onCreate={onComplete}
+      <Box id="morning-mindset">
+        <CardHeader
+          sx={{ paddingBottom: 0 }}
+          title={title}
+          action={<JournalPrivacy />}
         />
-      </CardContent>
+        <CardContent>
+          <JournalInlineEditor
+            parentId={parentId}
+            customPrompt={card.customPrompt}
+            customPromptImage={card.image}
+            onCreate={onComplete}
+          />
+        </CardContent>
+      </Box>
     </DashboardCardWrapper>
   );
 }

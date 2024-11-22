@@ -12,6 +12,7 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { CardHeader } from '@mui/material';
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
@@ -75,6 +76,17 @@ export function EntityCard({
     [onStableComplete]
   );
 
+  const deepLinkId = useCallback(() => {
+    switch (entity?.entityType) {
+      case EntityType.DAILYFIRE:
+        return 'daily-fire';
+      case EntityType.FEATURED_VIDEO:
+        return 'featured-video';
+      default:
+        return undefined;
+    }
+  }, [entity?.entityType]);
+
   return (
     <>
       {isLoading ? (
@@ -82,25 +94,27 @@ export function EntityCard({
       ) : (
         entity && (
           <DashboardEntityWrapper entity={entity}>
-            <EntityPlayback
-              entity={entity}
-              parentEntity={parentEntity}
-              onTimeUpdate={onTimeUpdate as any}
-            />
-            {entity.entityType !== EntityType.DAILYFIRE && (
-              <CardHeader
-                title={
-                  <Typography variant="h6" fontWeight={600}>
-                    {entity.title}
-                  </Typography>
-                }
-                subheader={
-                  <ReadMore lines={2}>
-                    <RenderHTML>{entity.description}</RenderHTML>
-                  </ReadMore>
-                }
+            <Box id={deepLinkId()}>
+              <EntityPlayback
+                entity={entity}
+                parentEntity={parentEntity}
+                onTimeUpdate={onTimeUpdate as any}
               />
-            )}
+              {entity.entityType !== EntityType.DAILYFIRE && (
+                <CardHeader
+                  title={
+                    <Typography variant="h6" fontWeight={600}>
+                      {entity.title}
+                    </Typography>
+                  }
+                  subheader={
+                    <ReadMore lines={2}>
+                      <RenderHTML>{entity.description}</RenderHTML>
+                    </ReadMore>
+                  }
+                />
+              )}
+            </Box>
           </DashboardEntityWrapper>
         )
       )}
