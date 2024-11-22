@@ -25,6 +25,8 @@ import {
   Header,
   StickyFooter
 } from './virtuoso-message-list-components';
+import { useQueryClient } from '@tanstack/react-query';
+import { Pages } from '@mui/icons-material';
 
 const licenseKey = process.env.NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY as string;
 
@@ -35,6 +37,7 @@ function ChatFeed() {
   const [context, setContext] = useState(false);
   const [loadingNewer, setLoadingNewer] = useState(false);
   const [unseenMessages, setUnseenMessages] = useState(0);
+  const queryClient = useQueryClient();
 
   const [initiallyLoaded, setInitiallyLoaded] = useState(false);
 
@@ -105,12 +108,23 @@ function ChatFeed() {
       firstMessageId.current = initialChatMessages?.pages[0].items[0].id;
       setContext(true);
       setInitiallyLoaded(true);
+    } else if (
+      initialChatMessages?.pages[0]?.items?.length &&
+      initiallyLoaded
+    ) {
+      messageListRef.current?.data.replace(
+        initialChatMessages?.pages[0].items as any
+      );
     }
     if (isFetched) {
       setContext(true)
       setInitiallyLoaded(true)
     }
   }, [initialChatMessages, initiallyLoaded, isFetched]);
+
+  useEffect(() => {
+    queryClient.invalidateQueries({ queryKey: ['chatRoomMessages', roomId] });
+  }, [roomId, queryClient]);
 
   useEffect(() => {
     chatStore.set.messageListRef(messageListRef);
