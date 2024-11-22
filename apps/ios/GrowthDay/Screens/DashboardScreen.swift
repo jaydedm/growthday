@@ -113,7 +113,7 @@ struct DashboardScreen: View {
             }
             .onChange(of: dashboardCards) {
                 Task {
-                    growthLoop.dashboardCards = dashboardCards
+                    growthLoop.setDashboardCards(dashboardCards)
                     dashboardScreenModel.fetchDashboardMedia(dashboardCards)
                     await growthLoop.syncCompletionStatus()
                 }

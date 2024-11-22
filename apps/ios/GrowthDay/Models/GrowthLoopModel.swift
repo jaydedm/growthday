@@ -98,6 +98,17 @@ class GrowthLoop {
         self.completionStatus = sortedStatus
     }
     
+    @MainActor
+    func setDashboardCards(_ newDashboardCards: [DashboardCardItemModel]) {
+        newDashboardCards.forEach { new in
+            if dashboardCards.contains(where: { existing in existing.id == new.id }) {
+                return
+            }
+            
+            dashboardCards.append(new)
+        }
+    }
+    
     func addMediaListener() {
         guard let player else {
             return logger.error("Tried to add growth loop media listeners without a player instance. Call configure() first.")

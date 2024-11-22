@@ -50,7 +50,8 @@ class Streaks {
             if calendar.isDate(date, inSameDayAs: today) {
                 return .current
             }
-            return activeDays.contains(where: { 
+            
+            return activeDays.contains(where: {
                 calendar.isDate($0, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: date)!)
             }) ? .complete : .incomplete
         }
@@ -60,20 +61,14 @@ class Streaks {
         var activeDays: Set<Date> = []
         
         for streak in streaks {
-            let startDate = streak.startDate.foundationDate
-            let lastActiveDate = streak.lastActiveDate.foundationDate
             let calendar = Calendar.current
+            let startDate = calendar.startOfDay(for: streak.startDate.foundationDate)
+            let lastActiveDate = calendar.startOfDay(for: streak.lastActiveDate.foundationDate)
             
-            let dateInterval = lastActiveDate.timeIntervalSince(startDate)
+            let timeBetweenDays = calendar.dateComponents([.day], from: startDate, to: lastActiveDate).day ?? 0
             
-            if dateInterval > 0 {
-                var currentDate = startDate
-                for index in 0...Int(dateInterval) {
-                    activeDays.insert(calendar.startOfDay(for: currentDate))
-                    currentDate = calendar.date(byAdding: .day, value: index, to: currentDate)!
-                }
-            } else {
-                activeDays.insert(startDate)
+            for index in 0...timeBetweenDays {
+                activeDays.insert(calendar.date(byAdding: .day, value: index, to: startDate)!)
             }
         }
 
@@ -84,18 +79,12 @@ class Streaks {
         let calendar = Calendar.current
         let today = Date()
         
-        let nextSaturday: Date
-        if calendar.component(.weekday, from: today) == 7 {
-            nextSaturday = calendar.startOfDay(for: today)
-        } else {
-            nextSaturday = calendar.nextDate(
-                after: today,
-                matching: DateComponents(weekday: 7),
-                matchingPolicy: .nextTime
-            )!
-        }
-        
-        let previousSunday = calendar.date(byAdding: .day, value: -6, to: nextSaturday)!
+        let previousSunday = calendar.nextDate(
+            after: today,
+            matching: DateComponents(weekday: 1),
+            matchingPolicy: .nextTime,
+            direction: .backward
+        )!
         
         var weekDates: [Date] = []
         
