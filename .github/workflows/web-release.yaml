@@ -8,33 +8,13 @@ on:
     paths:
       - 'apps/web/**'
       - '.github/workflows/web-release.yaml'
-      - '.github/workflows/sst-deploy.yaml'
-      - '.github/workflows/web-ecs-deploy.yaml'
+      - '.github/workflows/web-vercel-deploy.yaml'
 jobs:
   web-deploy-dev:
     name: Deploy Web Dev
     concurrency:
         group: dev-web-deploy
         cancel-in-progress: false
-    uses: ./.github/workflows/sst-deploy.yaml
-    with:
-      environment: dev
-    secrets: inherit
-  web-deploy-ecs-dev:
-    name: Deploy Web Dev to ECS
-    concurrency:
-        group: dev-web-ecs-deploy
-        cancel-in-progress: false
-    uses: ./.github/workflows/web-ecs-deploy.yaml
-    with:
-      environment: dev
-      deployed-environment: non-prod
-    secrets: inherit
-  web-deploy-vercel:
-    name: Deploy Web Dev to Vercel
-    concurrency:
-      group: dev-web-vercel-deploy
-      cancel-in-progress: false
     uses: ./.github/workflows/web-vercel-deploy.yaml
     with:
       environment: dev
@@ -45,7 +25,7 @@ jobs:
     concurrency:
         group: prod-web-deploy
         cancel-in-progress: false
-    uses: ./.github/workflows/sst-deploy.yaml
+    uses: ./.github/workflows/web-vercel-deploy.yaml
     with:
       environment: prod
     secrets: inherit
