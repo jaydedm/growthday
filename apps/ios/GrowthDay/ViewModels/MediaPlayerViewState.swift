@@ -52,7 +52,7 @@ class MediaPlayerViewState {
     func updateMode(playerMode: PlayerMode, currentItem: CurrentItem? = nil) {
         switch playerMode {
         case .portrait:
-            withAnimation(.snappy) {
+            withAnimation {
                 playerContainerRotation = 0
                 playerViewDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -103,7 +103,7 @@ class MediaPlayerViewState {
                 isPlayerDetailPresented = true
             }
         case .portraitFocused:
-            withAnimation(.snappy) {
+            withAnimation() {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -133,7 +133,7 @@ class MediaPlayerViewState {
                 isPlayerDetailPresented = false
             }
         case .landscapeFocused:
-            withAnimation(.snappy) {
+            withAnimation {
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
                     width: safeAreaDimensions.width,
@@ -163,7 +163,7 @@ class MediaPlayerViewState {
                 isPlayerDetailPresented = false
             }
         case .minimized:
-            withAnimation(.snappy) {
+            withAnimation {
                 isShowingControls = false
                 playerContainerRotation = 0
                 playerContainerDimensions = CGSize(
@@ -245,33 +245,36 @@ class MediaPlayerViewState {
                 isPlayerDetailPresented = true
             }
         case .hidden:
-            playerContainerDimensions = CGSize(
-                width: safeAreaDimensions.width,
-                height: 0
-            )
-            playerContainerOffset = CGSize(
-                width: 0,
-                height: safeAreaDimensions.height
-            )
-            playerViewDimensions = CGSize(
-                width: safeAreaDimensions.width,
-                height: 0
-            )
-            playerViewOffset = CGSize(
-                width: 0,
-                height: safeAreaDimensions.height
-            )
-            detailsContainerDimensions = CGSize(
-                width: safeAreaDimensions.width,
-                height: 0
-            )
-            detailsContainerOffset = CGSize(
-                width: 0,
-                height: safeAreaDimensions.height
-            )
-            isShowingControls = false
-            isShowingDetails = false
-            isPlayerDetailPresented = false
+            withAnimation {
+                playerContainerRotation = 0
+                playerContainerDimensions = CGSize(
+                    width: safeAreaDimensions.width,
+                    height: 72
+                )
+                playerContainerOffset = CGSize(
+                    width: 0,
+                    height: safeAreaDimensions.height / 2 - playerContainerDimensions.height / 2 - (orientation.isLandscape ? 36 : 48)
+                )
+                playerViewDimensions = CGSize(
+                    width: 128,
+                    height: 72
+                )
+                playerViewOffset = CGSize(
+                    width: -safeAreaDimensions.width / 2 + playerViewDimensions.width / 2,
+                    height: 0
+                )
+                detailsContainerDimensions = CGSize(
+                    width: safeAreaDimensions.width,
+                    height: 0
+                )
+                detailsContainerOffset = CGSize(
+                    width: 0,
+                    height: safeAreaDimensions.height
+                )
+                isShowingControls = false
+                isShowingDetails = false
+                isPlayerDetailPresented = false                
+            }
         }
     }
 }

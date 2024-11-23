@@ -117,7 +117,7 @@ struct DailyFirePlayer: View {
         .contentShape(Rectangle())
         .onDisappear {
             if player.currentItem?.entityType == .dailyfire && player.isPlaying && player.mode == .hidden {
-                player.mode =  .minimized
+                player.mode = .minimized
             }
         }
         .onChange(of: dailyFire?.id) {

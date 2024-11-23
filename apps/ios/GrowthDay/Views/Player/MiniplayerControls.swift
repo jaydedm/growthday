@@ -49,6 +49,29 @@ struct MiniplayerControls: View {
             }
             .padding([.trailing, .leading], 12)
         }
-        .frame(maxHeight: 60)
+        .background {
+            if player.currentItem?.entityType == .dailyfire {
+                ZStack {
+                    VStack {
+                        Spacer()
+                        
+                        if let duration = player.currentItem?.duration {
+                            ProgressView(value: player.sliderPosition.wrappedValue, total: duration)
+                                .progressViewStyle(MiniPlayerProgressViewStyle())
+                        }
+                    }
+                }                
+            }
+        }
+    }
+}
+
+struct MiniPlayerProgressViewStyle: ProgressViewStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        ProgressView(configuration)
+            .frame(height: 2)
+            .background(.neutral300)
+            .tint(.dailyFireDarkOrange)
+            .clipped()
     }
 }

@@ -172,6 +172,7 @@ struct MediaPlayerView: View {
                     .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
                     .opacity(backgroundOpacity)
             }
+            .opacity(player.mode == .hidden ? 0 : 1)
         }
     }
 }
