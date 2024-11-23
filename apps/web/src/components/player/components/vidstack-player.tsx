@@ -162,7 +162,11 @@ export function VidstackPlayer({
     if (props.onPlay) {
       props.onPlay(event);
     }
-    if (!intervalRef.current) {
+    if (
+      !intervalRef.current
+      && entityType === EntityType.EVENT
+      && entityLiveState === EntityLiveState.LIVE
+    ) {
       onHeartbeat();
       intervalRef.current = setInterval(onHeartbeat, 15000);
     }
