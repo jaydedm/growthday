@@ -19,7 +19,7 @@ struct LearnScreen: View {
                         .padding([.leading, .trailing], 16)
                 } else {
                     LearnShelf(items: learnData.recentlyPlayed, title: "Continue Learning", showAll: false)
-                    LearnShelf(items: learnData.events, title: "Workshops", height: 300)
+                    LearnShelf(items: learnData.events, title: "Upcoming Workshops", height: 300)
                     LearnShelf(items: learnData.courses, title: "Courses")
                     LearnShelf(items: learnData.replays, title: "Latest Classes")
                     LearnShelf(items: learnData.topPicks, title: "Top Picks For You", id: "recommendations-entity-carousel", showAll: false)
