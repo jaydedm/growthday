@@ -26,7 +26,6 @@ import {
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
 import {
-  useVirtuosoMethods,
   VirtuosoMessageListMethods
 } from '@virtuoso.dev/message-list';
 import { RichTextEditorRef } from 'mui-tiptap';
@@ -101,7 +100,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       mediaPosition: Math.round(
         playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
       ),
-      content: adminTextInput ?? userTextInputValue,
+      content: adminTextInput || userTextInputValue,
       id: id || undefined,
       placeholderId,
       owner: user?.id,
@@ -125,7 +124,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const handleMutate = () => {
     const newMessage: EventChatMessage = composeMessage(isEditing);
-    if (!adminTextInput && !chatStore.get.chatInput()) {
+    if (!(isChatMod ? adminTextInput : userTextInputValue.trim())) {
       return;
     }
     if (isEditing) {
@@ -170,7 +169,6 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   }, [i18n, userIsBanned]);
 
   useEffect(() => {
-    setAdminTextInput(userTextInputValue);
     setEditorContent(editorRef.current?.editor, userTextInputValue);
   }, [userTextInputValue, isEditing]);
 
