@@ -1,8 +1,11 @@
 'use client';
 
+import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
+import { useEffect } from 'react';
 import { DashboardCardProps } from './types';
 import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
 import { CommentParentType } from '@/__generated__/API';
@@ -17,6 +20,17 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
       </Trans>
     </Typography>
   );
+  const { data: list } = useListJournalsByParentId({ parentId });
+
+  const onStableComplete = useStableCallback(onComplete);
+
+  useEffect(() => {
+    const journal = list?.[0];
+    if (journal) {
+      onStableComplete();
+    }
+  }, [list, onStableComplete]);
+
   return (
     <DashboardCardWrapper
       parentId={parentId}
@@ -34,7 +48,6 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
             parentId={parentId}
             customPrompt={card.customPrompt}
             customPromptImage={card.image}
-            onCreate={onComplete}
           />
         </CardContent>
       </Box>
