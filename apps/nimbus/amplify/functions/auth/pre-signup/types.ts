@@ -26,7 +26,7 @@ export type SetupCustomUuidInput = {
 };
 
 export type SetupBrazeAttributesInput = {
-  username: string;
+  customUuid: string;
   firstName: string;
   lastName: string;
   email: string;

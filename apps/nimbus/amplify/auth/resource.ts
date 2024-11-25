@@ -154,6 +154,6 @@ export const auth = defineAuth({
     allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),
     allow.resource(getDelphiJWTHandler).to(['getUser']),
-    allow.resource(getCommunityFeedHandler).to(['getUser'])
+    allow.resource(getCommunityFeedHandler).to(['getUser']),
   ]
 });

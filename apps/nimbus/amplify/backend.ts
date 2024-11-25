@@ -12,6 +12,7 @@ import { postSignupConfirmation } from './functions/auth/post-signup-confirmatio
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
+import { createInviteUsersWorkflow } from './functions/invite-users/invite-users-workflow';
 import { addMessageHandler } from './functions/mutations/add-message/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
 import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
@@ -197,3 +198,5 @@ enabledXrayInLambdas(
   backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction,
   backend.updatePaymentMethodHandler.resources.cfnResources.cfnFunction
 );
+
+createInviteUsersWorkflow(backend);

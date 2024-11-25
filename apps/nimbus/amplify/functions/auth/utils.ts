@@ -445,10 +445,10 @@ export async function setBrazeUserAttributes(
   input: SetupBrazeAttributesInput,
   logger: Logger
 ) {
-  const { username, firstName, lastName, email } = input;
+  const { customUuid, firstName, lastName, email } = input;
 
-  logger.info(`Setting Braze user attributes for userId: ${username}`);
-  logger.debug('Braze attributes to be set', { username, input });
+  logger.info(`Setting Braze user attributes for userId: ${customUuid}`);
+  logger.debug('Braze attributes to be set', { customUuid, input });
 
   const attributes = {
     ...(firstName ? { first_name: firstName } : {}),
@@ -458,11 +458,11 @@ export async function setBrazeUserAttributes(
 
   try {
     const response = await brazeAxios.post('/users/track', {
-      attributes: [{ external_id: username, ...attributes }]
+      attributes: [{ external_id: customUuid, ...attributes }]
     });
 
     logger.info(
-      `Successfully set Braze user attributes for userId: ${username}`
+      `Successfully set Braze user attributes for userId: ${customUuid}`
     );
     logger.debug('Braze response', { response: response.data });
 
@@ -471,7 +471,7 @@ export async function setBrazeUserAttributes(
     logger.error('Error setting Braze user attributes', {
       errorMessage: error.message,
       errorStack: error.stack,
-      username,
+      customUuid,
       attributes
     });
     throw error;

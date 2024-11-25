@@ -104,7 +104,7 @@ describe('Post Confirmation Handler', () => {
 
     expect(setBrazeUserAttributes).toHaveBeenCalledWith(
       {
-        username: 'test-sub-123',
+        customUuid: 'test-sub-123',
         firstName: 'John',
         lastName: 'Doe',
         email: 'test@example.com'

@@ -31,11 +31,20 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
   const {
     userPoolId,
     request: {
-      userAttributes: { sub, email, given_name, family_name, name }
+      userAttributes: {
+        sub,
+        email,
+        given_name,
+        family_name,
+        name,
+        'custom:uuid': customUuidInput
+      }
     }
   } = event;
 
   const username = sub;
+  const customUuid = customUuidInput || username;
+
   const formattedName = formatUserName(
     { given_name, family_name, name },
     logger
@@ -46,7 +55,7 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
       email,
       firstName: formattedName.given_name,
       lastName: formattedName.family_name,
-      customUuid: username
+      customUuid
     },
     logger
   );
@@ -55,13 +64,13 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
     updateUserAttributes(
       { userPoolId, username },
       {
-        'custom:uuid': username,
+        'custom:uuid': customUuid,
         'custom:first_promoter_id': firstpromoterId
       }
     ),
     setBrazeUserAttributes(
       {
-        username,
+        customUuid,
         firstName: formattedName.given_name,
         lastName: formattedName.family_name,
         email

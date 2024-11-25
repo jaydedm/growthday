@@ -388,7 +388,7 @@ describe('Auth Utility Functions', () => {
           firstName: 'first name',
           lastName: 'last name',
           email: 'email',
-          username: 'user-id'
+          customUuid: 'user-id'
         },
         mockLogger
       );
@@ -417,7 +417,7 @@ describe('Auth Utility Functions', () => {
             firstName: 'first name',
             lastName: 'last name',
             email: 'email',
-            username: 'user-id'
+            customUuid: 'user-id'
           },
           mockLogger
         )

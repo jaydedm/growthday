@@ -135,7 +135,7 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
         ),
         setBrazeUserAttributes(
           {
-            username,
+            customUuid: username,
             firstName: formattedName.given_name,
             lastName: formattedName.family_name,
             email
