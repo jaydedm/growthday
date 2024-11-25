@@ -120,7 +120,7 @@ jobs:
           APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
           APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
           CI: "1"
-          MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
+          # MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
           XCODE_VERSION: ${{vars.XCODE_VERSION}}
           FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: ${{vars.XCODEBUILD_SETTINGS_TIMEOUT}}
