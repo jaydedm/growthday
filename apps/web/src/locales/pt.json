@@ -248,8 +248,8 @@
       "join-challenge": "Unte-se ao Desafio",
       "open-daily-fire": "Abra fogo diariamente",
       "title": "Alimentação",
-      "watch-video": "Assistir ao Vídeo",
-      "watch-course": "Assistir ao Curso"
+      "watch-course": "Assistir ao Curso",
+      "watch-video": "Assistir ao Vídeo"
     },
     "meetups": {
       "card": {
@@ -527,6 +527,18 @@
     "error": "Falha ao carregar",
     "retry": "Repetir"
   },
+  "invite": {
+    "continue-button": "Continuar",
+    "email-label": "Endereço de e-mail",
+    "email-placeholder": "Insira o endereço de e-mail",
+    "heading": "Bem-vindo ao GrowthDay",
+    "otp-label": "Código de 6 dígitos",
+    "otp-placeholder": "Insira o código de 6 dígitos",
+    "resend-code": "Reenviar código",
+    "resend-code-disabled": "Reenviar código em {0}",
+    "send-otp": "Enviar OTP",
+    "verificationMessage": "Verifique seu e-mail para obter um código de verificação."
+  },
   "journal": {
     "action": {
       "delete": "Eliminar",
@@ -791,7 +803,6 @@
     "influenceCoursesTitle": "Cursos de influência",
     "influenceReplaysTitle": "Repetições de influência",
     "join-event": "Participe do evento",
-    "latestClasses": "Últimas Aulas",
     "live": "Ao vivo",
     "masterclassesTitle": "Série GrowthDay Masterclass",
     "mostPopularCoursesTitle": "Mais popular",
@@ -1391,11 +1402,6 @@
       "successMessage": "Código de referência atualizado com sucesso!",
       "title": "Personalize seu link de indicação"
     },
-    "firstOrder": {
-      "heading": "Você ganhará 25% de comissão no primeiro pedido nos seguintes níveis de membro indicado:",
-      "subscription1": "GrowthDay Pro anual: $299/ano",
-      "subscription2": "GrowthDay Mastery Anual: $499/ano"
-    },
     "guidelines": {
       "contentDescription": "Ao participar do Programa de Indicação do GrowthDay, você concorda com os seguintes termos descritos em nosso Contrato de Parceiro de <0>Indicação</0>. Para obter informações adicionais, visite as <1>Perguntas frequentes do Programa de Indicação do GrowthDay</1>. <2/> <3/> Todas as comissões menos cancelamentos, cancelamentos de testes gratuitos e reembolsos; todas as comissões estão sujeitas aos termos do nosso Contrato do Programa de Indicações; todas as comissões anuais de assinatura somente no primeiro pagamento. As comissões são para nossos planos Pro ou Mastery. Não há comissões em testes gratuitos que cancelem ou não levem ao pagamento do plano anual Pro ou Mastery, ou de qualquer outra oferta, produto ou serviço oferecido pela GrowthDay. <4/> <5/> <6>Observação:</6> você é pago via PayPal no dia 15 de cada mês ou por volta do dia 15 de cada mês, portanto, é necessária uma conta do PayPal. Se você não tiver uma conta do PayPal ou não conseguir inserir seu endereço de e-mail do PayPal no painel do programa de indicações, não poderemos pagar e você perderá todas as recompensas por indicação.",
       "title": "Diretrizes"
@@ -1410,11 +1416,6 @@
       },
       "subHeading": "Seja pago por promover o GrowthDay!",
       "title": "Programa Embaixador"
-    },
-    "recurring": {
-      "heading": "Você ganhará 25% de comissão recorrente nos seguintes níveis de membro indicado:",
-      "subscription1": "GrowthDay Pro Mensalmente: $29/mês",
-      "subscription2": "GrowthDay Mastery Monthly: $49/mês"
     },
     "step1": {
       "contentTitle": "Digite seu endereço de e-mail do PayPal para que possamos pagar você.",
@@ -1547,13 +1548,6 @@
       "sign-in-and-security": "Login e segurança"
     },
     "privacy": {
-      "delete-account-action": "Excluir informações",
-      "delete-account-content-1": "Tem certeza de que deseja excluir sua conta?",
-      "delete-account-content-2": "Também excluiremos todas as informações que mantemos sobre você. Essa ação não pode ser desfeita e, se você voltar ao Growthday mais tarde, precisará começar de novo.",
-      "delete-account-header": "Excluir sua conta",
-      "download-data-action": "Baixar dados pessoais",
-      "download-data-content": "Você pode solicitar uma cópia de suas informações do GrowthDay a qualquer momento. Prepararemos seus dados em um arquivo e enviaremos um e-mail com um link de download urgente para recuperá-los com segurança.",
-      "download-data-header": "Baixe uma cópia dos seus dados",
       "policy": "Para obter mais informações, leia nossa <0>Política de Privacidade</0>.",
       "protect-section-item-1": "Os funcionários do GrowthDay não conseguem ler suas entradas no diário, suas anotações ou suas pontuações pessoais. Essas informações são protegidas com os mais altos níveis de criptografia e temos processos de segurança rigorosos para nosso pessoal.",
       "protect-section-item-2": "Ninguém na comunidade GrowthDay, incluindo nossos treinadores, pode ver suas atividades além dos comentários públicos que você faz.",
@@ -1607,9 +1601,7 @@
         "stateLabel": "Estado",
         "submitButton": "Salvar",
         "successMessage": "Usuário atualizado!",
-        "timezoneLabel": "Fuso horário",
-        "zipcodeLabel": "CEP/Código postal",
-        "zipcodePlaceholder": "CEP/Código postal"
+        "timezoneLabel": "Fuso horário"
       }
     },
     "teams-title": "Equipes"
@@ -1663,7 +1655,6 @@
   "state-select-element": {
     "no-selection": "Selecione um estado"
   },
-  "test": "{0, plural, one {# Moeda de crescimento} other {# Moedas de crescimento}}",
   "upsell": {
     "modal": {
       "close": "Fechar",
@@ -1756,9 +1747,9 @@
     "character-length": "Devem ter {length} caracteres",
     "invalid-confirmation-code": "Código de confirmação inválido",
     "invalid-email": "Deve ser um endereço de e-mail válido",
+    "invalid-otp": "Insira um código de verificação válido de 6 dígitos",
     "invalid-password": "Escolha uma palavra-passe com pelo menos 8 caracteres. Escolha uma mistura de letras maiúsculas e minúsculas, números e símbolos.",
     "invalid-phone-number": "Deve ser um número de telefone válido",
-    "invalid-zipcode": "CEP inválido",
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"

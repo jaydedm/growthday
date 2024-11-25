@@ -527,6 +527,18 @@
     "error": "Upload Failed",
     "retry": "Retry"
   },
+  "invite": {
+    "continue-button": "Continue",
+    "email-label": "Email Address",
+    "email-placeholder": "Enter email address",
+    "heading": "Welcome to GrowthDay",
+    "otp-label": "6-digit code",
+    "otp-placeholder": "Enter 6-digit code",
+    "resend-code": "Resend Code",
+    "resend-code-disabled": "Resend Code in {0}",
+    "send-otp": "Send OTP",
+    "verificationMessage": "Check your email for a verification code."
+  },
   "journal": {
     "action": {
       "delete": "Delete",
@@ -791,7 +803,6 @@
     "influenceCoursesTitle": "Influence Courses",
     "influenceReplaysTitle": "Influence Replays",
     "join-event": "Join Event",
-    "latestClasses": "Latest Classes",
     "live": "Live",
     "masterclassesTitle": "GrowthDay Masterclass Series",
     "mostPopularCoursesTitle": "Most Popular",
@@ -1391,11 +1402,6 @@
       "successMessage": "Referral code updated successfully!",
       "title": "Customize your referral link"
     },
-    "firstOrder": {
-      "heading": "You'll Earn 25% First Order Commission on These Referred Member Levels:",
-      "subscription1": "GrowthDay Pro Annual: $299/year",
-      "subscription2": "GrowthDay Mastery Annual: $499/year"
-    },
     "guidelines": {
       "contentDescription": "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our <0>Referral Partner Agreement</0> . For additional information, please visit the <1>GrowthDay Referral Program FAQs</1>.<2/><3/>All commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.<4/><5/><6>Please note:</6> You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards.",
       "title": "Guidelines"
@@ -1410,11 +1416,6 @@
       },
       "subHeading": "Get paid for promoting GrowthDay!",
       "title": "Ambassador Program"
-    },
-    "recurring": {
-      "heading": "You'll Earn 25% Recurring Commission on These Referred Member Levels:",
-      "subscription1": "GrowthDay Pro Monthly: $29/mo",
-      "subscription2": "GrowthDay Mastery Monthly: $49/mo"
     },
     "step1": {
       "contentTitle": "Enter your paypal email address so we can pay you.",
@@ -1547,13 +1548,6 @@
       "sign-in-and-security": "Sign in & security"
     },
     "privacy": {
-      "delete-account-action": "Delete information",
-      "delete-account-content-1": "Are you sure you want to delete your account?",
-      "delete-account-content-2": "We'll also delete all the information we hold on you. this action can't be undone, and if you rejoin growthday later you'll need to start again.",
-      "delete-account-header": "Delete your account",
-      "download-data-action": "Download personal data",
-      "download-data-content": "You can request a copy of your GrowthDay information at any time. We'll prepare your data in a file and email you a time-sensitive download link to securely retrieve it.",
-      "download-data-header": "Download a copy of your data",
       "policy": "For more information, read our <0>Privacy Policy</0>.",
       "protect-section-item-1": "GrowthDay employees can't read your Journal entries, your notes, or your personal scores. This information is protected with the highest levels of encryption, and we have stringent security processes in place for our personnel.",
       "protect-section-item-2": "No-one in the GrowthDay community, including our coaches, can see any of your activity apart from public comments you make.",
@@ -1607,9 +1601,7 @@
         "stateLabel": "State",
         "submitButton": "Save",
         "successMessage": "User updated!",
-        "timezoneLabel": "Timezone",
-        "zipcodeLabel": "ZIP/postcode",
-        "zipcodePlaceholder": "ZIP/postcode"
+        "timezoneLabel": "Timezone"
       }
     },
     "teams-title": "Teams"
@@ -1663,7 +1655,6 @@
   "state-select-element": {
     "no-selection": "Select a state"
   },
-  "test": "{0, plural, one {# Growth Coin} other {# Growth Coins}}",
   "upsell": {
     "modal": {
       "close": "Close",
@@ -1756,9 +1747,9 @@
     "character-length": "Should be {length} characters",
     "invalid-confirmation-code": "Invalid confirmation code",
     "invalid-email": "Should be a valid email address",
+    "invalid-otp": "Please enter a valid 6-digit verification code",
     "invalid-password": "Choose a password with at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols.",
     "invalid-phone-number": "Should be a valid phone number",
-    "invalid-zipcode": "Invalid zipcode",
     "max-length": "Should be less than {maxLength} characters",
     "password-match": "The passwords you entered don't match",
     "required": "Required"

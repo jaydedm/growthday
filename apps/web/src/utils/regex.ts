@@ -30,6 +30,17 @@ export const PASSWORD_REGEX =
   /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#$%^&*()_+\-=\[\]{}|;:'",.<>\/?]).{8,}$/;
 
 /**
+ * Regular expression to validate OTP with the following criteria:
+ * - Exactly 6 digits (0-9)
+ * - No letters, special characters, or spaces allowed
+ *
+ * Examples:
+ * - Valid: "123456", "000000", "987654"
+ * - Invalid: "12345" (too short), "1234567" (too long), "12345a" (contains letter), "12 345" (contains space)
+ */
+export const OTP_REGEX = /^\d{6}$/;
+
+/**
  * Regular expression to validate ZIP codes.
  * This regex checks for:
  * - An empty string (to allow optional ZIP code fields)

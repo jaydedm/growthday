@@ -22,10 +22,18 @@ export type AuthStore = {
   credentials: CredentialsAndIdentityId | null;
 };
 
-export type SignInInput = {
+export type SignInCredentialsInput = {
   username: string;
   password: string;
 };
+
+export type SignInTokensInput = {
+  accessToken: string;
+  refreshToken: string;
+  idToken: string;
+};
+
+export type SignInInput = SignInCredentialsInput | SignInTokensInput;
 
 export type SignUpInput = {
   username: string;
@@ -125,6 +133,7 @@ export const authStore = createStore('auth')<AuthStore>({
       const session = await getSession();
       set.session(session);
       if (!skipRedirect) {
+        window.location.search = '';
         window.location.pathname = jsCookie.get('redirect-url') || '/';
       }
       return session;
@@ -155,6 +164,7 @@ export const authStore = createStore('auth')<AuthStore>({
       journalStore.set.reset();
       playerStore.set.reset();
       if (!skipRedirect) {
+        window.location.search = '';
         window.location.pathname = '/sign-in';
       }
     },
@@ -214,6 +224,7 @@ export const authStore = createStore('auth')<AuthStore>({
           redirectUrl = '/sign-in';
         }
         if (!skipRedirect) {
+          window.location.search = '';
           window.location.pathname = redirectUrl;
         }
       } else {

@@ -248,8 +248,8 @@
       "join-challenge": "Rejoignez le défi",
       "open-daily-fire": "Ouvrir le feu quotidien",
       "title": "Nourrir",
-      "watch-video": "Regarder La Vidéo",
-      "watch-course": "Regarder Le Cours"
+      "watch-course": "Regarder Le Cours",
+      "watch-video": "Regarder La Vidéo"
     },
     "meetups": {
       "card": {
@@ -527,6 +527,18 @@
     "error": "Échec du chargement",
     "retry": "Réessayez"
   },
+  "invite": {
+    "continue-button": "Continuer",
+    "email-label": "Adresse e-mail",
+    "email-placeholder": "Entrez votre adresse e-mail",
+    "heading": "Bienvenue sur GrowthDay",
+    "otp-label": "Code à 6 chiffres",
+    "otp-placeholder": "Entrez le code à 6 chiffres",
+    "resend-code": "Renvoyer le code",
+    "resend-code-disabled": "Renvoyer le code dans {0}",
+    "send-otp": "Envoyer OTP",
+    "verificationMessage": "Vérifiez votre e-mail pour obtenir un code de vérification."
+  },
   "journal": {
     "action": {
       "delete": "Supprimer",
@@ -791,7 +803,6 @@
     "influenceCoursesTitle": "Cours d'influence",
     "influenceReplaysTitle": "Influencez les replays",
     "join-event": "Participer à l'événement",
-    "latestClasses": "Les derniers cours",
     "live": "En direct",
     "masterclassesTitle": "Série de masterclasses GrowthDay",
     "mostPopularCoursesTitle": "Les plus populaires",
@@ -1391,11 +1402,6 @@
       "successMessage": "Code de parrainage mis à jour avec succès!",
       "title": "Personnalisez votre lien de recommandation"
     },
-    "firstOrder": {
-      "heading": "Vous gagnerez une commission de première commande de 25% sur les niveaux de membres parrainés suivants:",
-      "subscription1": "GrowthDay Pro annuel: 299 $/an",
-      "subscription2": "GrowthDay Mastery Annuel: 499 $/an"
-    },
     "guidelines": {
       "contentDescription": "En participant au programme de recommandation GrowthDay, vous acceptez les conditions suivantes décrites dans notre <0>accord de partenariat de recommandation</0>. Pour plus d'informations, consultez la <1>FAQ du programme de parrainage GrowthDay</1>. <2/> <3/> Toutes les commissions, sauf les annulations, les annulations, les annulations d'essais gratuits et les remboursements; toutes les commissions sont soumises aux termes de notre contrat de programme de parrainage; toutes les commissions d'abonnement annuelles ne sont applicables qu'au premier paiement. Les commissions concernent nos plans Pro ou Mastery. Aucune commission n'est facturée sur les essais gratuits qui annulent ou n'aboutissent pas au paiement du forfait annuel Pro ou Mastery, ou de toute autre offre, produit ou service proposé par GrowthDay. <4/> <5/> <6>Remarque:</6> vous êtes payé via PayPal le 15 de chaque mois ou aux alentours de cette date. Un compte PayPal est donc requis. Si vous n'avez pas de compte PayPal ou si vous ne saisissez pas votre adresse e-mail PayPal dans le tableau de bord de votre programme de parrainage, nous ne pouvons pas vous payer et vous perdez toutes les récompenses de parrainage.",
       "title": "Directives"
@@ -1410,11 +1416,6 @@
       },
       "subHeading": "Soyez payé pour la promotion de GrowthDay !",
       "title": "Programme Ambassadeur"
-    },
-    "recurring": {
-      "heading": "Vous gagnerez une commission récurrente de 25% sur les niveaux de membres parrainés suivants:",
-      "subscription1": "GrowthDay Pro Mensuel: 29 $/mois",
-      "subscription2": "GrowthDay Mastery Mensuel: 49$ par mois"
     },
     "step1": {
       "contentTitle": "Entrez votre adresse e-mail PayPal afin que nous puissions vous payer.",
@@ -1547,13 +1548,6 @@
       "sign-in-and-security": "Connexion et sécurité"
     },
     "privacy": {
-      "delete-account-action": "Supprimer des informations",
-      "delete-account-content-1": "Êtes-vous sûr de vouloir supprimer votre compte?",
-      "delete-account-content-2": "Nous supprimerons également toutes les informations que nous détenons sur vous. Cette action est irréversible, et si vous rejoignez Growthday plus tard, vous devrez recommencer.",
-      "delete-account-header": "Supprimer votre compte",
-      "download-data-action": "Télécharger les données personnelles",
-      "download-data-content": "Vous pouvez demander une copie de vos informations GrowthDay à tout moment. Nous préparerons vos données dans un fichier et vous enverrons par e-mail un lien de téléchargement urgent pour les récupérer en toute sécurité.",
-      "download-data-header": "Téléchargez une copie de vos données",
       "policy": "Pour plus d'informations, consultez notre <0>Politique de confidentialité</0>.",
       "protect-section-item-1": "Les employés de GrowthDay ne peuvent pas lire vos entrées de journal, vos notes ou vos scores personnels. Ces informations sont protégées par les plus hauts niveaux de cryptage et nous avons mis en place des processus de sécurité stricts pour notre personnel.",
       "protect-section-item-2": "Aucun membre de la communauté GrowthDay, y compris nos coachs, ne peut voir aucune de vos activités en dehors des commentaires publics que vous faites.",
@@ -1607,9 +1601,7 @@
         "stateLabel": "État",
         "submitButton": "Enregistrer",
         "successMessage": "Utilisateur mis à jour!",
-        "timezoneLabel": "Fuseau horaire",
-        "zipcodeLabel": "ZIP/code postal",
-        "zipcodePlaceholder": "ZIP/code postal"
+        "timezoneLabel": "Fuseau horaire"
       }
     },
     "teams-title": "Équipes"
@@ -1663,7 +1655,6 @@
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
   },
-  "test": "{0, plural, one {# Growth Coin} other {# Pièces de croissance}}",
   "upsell": {
     "modal": {
       "close": "Fermer",
@@ -1756,9 +1747,9 @@
     "character-length": "Doit contenir {length} caractères",
     "invalid-confirmation-code": "Code de confirmation non valide",
     "invalid-email": "Doit être une adresse e-mail valide",
+    "invalid-otp": "Veuillez saisir un code de vérification à 6 chiffres valide",
     "invalid-password": "Choisissez un mot de passe d'au moins 8 caractères. Choisissez une combinaison de lettres majuscules et minuscules, de chiffres et de symboles.",
     "invalid-phone-number": "Doit être un numéro de téléphone valide",
-    "invalid-zipcode": "Code postal non valide",
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"

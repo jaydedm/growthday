@@ -4,7 +4,7 @@ import { matchPath } from '@/utils/match-path';
 import { i18nRouter } from 'next-i18n-router';
 import { NextResponse } from 'next/server';
 
-const authRoutes = ['/sign-in', '/sign-up', '/forgot-password'];
+const authRoutes = ['/sign-in', '/sign-up', '/forgot-password', '/invite'];
 const publicRoutes = ['/campaign', '/campaign/[slug]'];
 const profileCompleteRoute = '/profile/complete';
 

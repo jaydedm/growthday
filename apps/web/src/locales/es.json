@@ -527,6 +527,18 @@
     "error": "No se pudo cargar",
     "retry": "Reintentar"
   },
+  "invite": {
+    "continue-button": "Continuar",
+    "email-label": "Dirección de correo electrónico",
+    "email-placeholder": "Ingresa la dirección de correo electrónico",
+    "heading": "Bienvenido a GrowthDay",
+    "otp-label": "Código de 6 dígitos",
+    "otp-placeholder": "Ingresa el código de 6 dígitos",
+    "resend-code": "Reenviar código",
+    "resend-code-disabled": "Reenviar código en {0}",
+    "send-otp": "Enviar OTP",
+    "verificationMessage": "Revisa tu correo electrónico para ver el código de verificación."
+  },
   "journal": {
     "action": {
       "delete": "Borrar",
@@ -791,7 +803,6 @@
     "influenceCoursesTitle": "Cursos de influencia",
     "influenceReplaysTitle": "Repeticiones de influencia",
     "join-event": "Unirse al evento",
-    "latestClasses": "Últimas clases",
     "live": "En vivo",
     "masterclassesTitle": "Serie de clases magistrales de GrowthDay",
     "mostPopularCoursesTitle": "Los más populares",
@@ -1391,11 +1402,6 @@
       "successMessage": "¡El código de referencia se actualizó correctamente!",
       "title": "Personaliza tu enlace de recomendación"
     },
-    "firstOrder": {
-      "heading": "Ganarás un 25% de comisión por el primer pedido en estos niveles de miembros recomendados:",
-      "subscription1": "GrowthDay Pro anual: 299 dólares/año",
-      "subscription2": "GrowthDay Mastery anual: 499 dólares/año"
-    },
     "guidelines": {
       "contentDescription": "Al participar en el Programa de recomendación de GrowthDay, usted acepta los siguientes términos descritos en nuestro <0>Acuerdo de socio de recomendación</0>. Para obtener más información, consulta las <1>preguntas frecuentes sobre el programa de recomendaciones de GrowthDay</1>: <2/> <3/> todas las comisiones menos las cancelaciones, las cancelaciones de las pruebas gratuitas y los reembolsos; todas las comisiones están sujetas a las condiciones de nuestro acuerdo del programa de recomendaciones; todas las comisiones de suscripción anual se realizan únicamente con el primer pago. Las comisiones corresponden a nuestros planes Pro o Mastery. No hay comisiones en las pruebas gratuitas que cancelan o no dan lugar al pago de los planes anuales Pro o Mastery o a cualquier otra oferta, producto o servicio ofrecido por GrowthDay. <4/> <5/> <6>Ten</6> en cuenta que recibes el pago a través de PayPal el 15 de cada mes o alrededor de esa fecha, por lo que es necesaria una cuenta PayPal. Si no tienes una cuenta PayPal o no escribes tu dirección de correo electrónico de PayPal en el panel de control del programa de recomendaciones, no podremos pagarte y perderás todas las recompensas por recomendación.",
       "title": "Pautas"
@@ -1410,11 +1416,6 @@
       },
       "subHeading": "¡Gana dinero por promocionar GrowthDay!",
       "title": "Programa Embajador"
-    },
-    "recurring": {
-      "heading": "Ganará una comisión recurrente del 25% en estos niveles de miembros referidos:",
-      "subscription1": "GrowthDay Pro mensual: 29 USD al mes",
-      "subscription2": "GrowthDay Mastery Monthly: 49 USD al mes"
     },
     "step1": {
       "contentTitle": "Introduce tu dirección de correo electrónico de PayPal para que podamos pagarte.",
@@ -1547,13 +1548,6 @@
       "sign-in-and-security": "Inicio de sesión y seguridad"
     },
     "privacy": {
-      "delete-account-action": "Eliminar información",
-      "delete-account-content-1": "¿Estás seguro de que quieres eliminar tu cuenta?",
-      "delete-account-content-2": "También eliminaremos toda la información que tenemos sobre ti. Esta acción no se puede deshacer y, si vuelves a unirte a Growthday más tarde, tendrás que empezar de nuevo.",
-      "delete-account-header": "Eliminar tu cuenta",
-      "download-data-action": "Descargar datos personales",
-      "download-data-content": "Puedes solicitar una copia de tu información del Día del Crecimiento en cualquier momento. Prepararemos tus datos en un archivo y te enviaremos por correo electrónico un enlace de descarga urgente para recuperarlos de forma segura.",
-      "download-data-header": "Descarga una copia de tus datos",
       "policy": "Para obtener más información, lea nuestra <0>Política de privacidad</0>.",
       "protect-section-item-1": "Los empleados de GrowthDay no pueden leer las entradas del diario, las notas ni las puntuaciones personales. Esta información está protegida con los niveles más altos de cifrado y contamos con estrictos procesos de seguridad para nuestro personal.",
       "protect-section-item-2": "Nadie de la comunidad de GrowthDay, incluidos nuestros entrenadores, puede ver ninguna de tus actividades, aparte de los comentarios públicos que hagas.",
@@ -1607,9 +1601,7 @@
         "stateLabel": "Estado",
         "submitButton": "Guardar",
         "successMessage": "¡Usuario actualizado!",
-        "timezoneLabel": "Zona horaria",
-        "zipcodeLabel": "ZIP/código postal",
-        "zipcodePlaceholder": "ZIP/código postal"
+        "timezoneLabel": "Zona horaria"
       }
     },
     "teams-title": "Equipos"
@@ -1663,7 +1655,6 @@
   "state-select-element": {
     "no-selection": "Selecciona un estado"
   },
-  "test": "{0, plural, one {# Moneda de crecimiento} other {# Monedas de crecimiento}}",
   "upsell": {
     "modal": {
       "close": "Cerrar",
@@ -1756,9 +1747,9 @@
     "character-length": "Deben tener {length} caracteres",
     "invalid-confirmation-code": "Código de confirmación no válido",
     "invalid-email": "Debe ser una dirección de correo electrónico válida",
+    "invalid-otp": "Introduce un código de verificación válido de 6 dígitos",
     "invalid-password": "Elige una contraseña con al menos 8 caracteres. Elige una combinación de letras mayúsculas y minúsculas, números y símbolos.",
     "invalid-phone-number": "Debe ser un número de teléfono válido",
-    "invalid-zipcode": "Código postal no válido",
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"

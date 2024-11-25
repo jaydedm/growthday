@@ -61,15 +61,15 @@ export const { handlers, auth } = NextAuth({
             response_type: 'code',
             client_id: clientId,
             identity_provider: name,
-            redirect_uri: `${APP_URL}/api/auth/callback/google`
+            redirect_uri: `${APP_URL}/api/auth/callback/${id}`
           }
         },
-        profile(profile, tokens) {
+        profile(_profile, tokens) {
           return {
             refreshToken: tokens.refresh_token,
             idToken: tokens.id_token,
             accessToken: tokens.access_token
-          } as unknown as User;
+          } as JWT;
         }
       };
     }),
@@ -77,19 +77,38 @@ export const { handlers, auth } = NextAuth({
       name: 'Credentials',
       credentials: {
         username: { label: 'username', type: 'text' },
-        password: { label: 'password', type: 'password' }
+        password: { label: 'password', type: 'password' },
+        accessToken: { label: 'accessToken', type: 'text' },
+        refreshToken: { label: 'refreshToken', type: 'text' },
+        idToken: { label: 'idToken', type: 'text' }
       },
       async authorize(credentials) {
-        try {
-          const session = await authenticateUser({
-            username: credentials.username as string,
-            password: credentials.password as string
-          });
-
-          return sessionToToken(session);
-        } catch (error) {
-          throw new AuthError('InvalidEmailOrPassword');
+        if (
+          credentials.idToken &&
+          credentials.accessToken &&
+          credentials.refreshToken
+        ) {
+          return {
+            idToken: credentials.idToken,
+            accessToken: credentials.accessToken,
+            refreshToken: credentials.refreshToken
+          } as JWT;
         }
+
+        if (credentials.username && credentials.password) {
+          try {
+            const session = await authenticateUser({
+              username: credentials.username as string,
+              password: credentials.password as string
+            });
+            return sessionToToken(session);
+          } catch (error) {
+            throw new AuthError('InvalidEmailOrPassword');
+          }
+        }
+
+        // If nothing is returned, throw error
+        throw new Error('InvalidCredentials');
       }
     })
   ],
@@ -137,14 +156,12 @@ export const { handlers, auth } = NextAuth({
     /**
      * Handles JWT creation and refresh logic.
      *
-     * @param params - The parameters for the JWT function.
-     * @param params.token - The current JWT token.
-     * @param params.user - The user object, available on first login.
-     * @param params.trigger - The trigger event, can be 'update' or other custom triggers.
+     * @param args - The parameters for the JWT function.
      * @returns A promise that resolves to a JWT token.
      * @throws If the refresh token is missing or refresh token fails.
      */
-    async jwt({ token, user, trigger }) {
+    async jwt(args) {
+      const { token, user, trigger } = args;
       if (user) {
         // First login, use the user object to save token
         console.log(
