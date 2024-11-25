@@ -1,8 +1,11 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
+import { createAuthChallengeHandler } from '../functions/auth/create-auth-challenge/resource';
+import { defineAuthChallengeHandler } from '../functions/auth/define-auth-challenge/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
+import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challenge/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
@@ -117,7 +120,10 @@ export const auth = defineAuth({
   triggers: {
     preSignUp,
     userMigration,
-    postConfirmation: postSignupConfirmation
+    postConfirmation: postSignupConfirmation,
+    defineAuthChallenge: defineAuthChallengeHandler,
+    createAuthChallenge: createAuthChallengeHandler,
+    verifyAuthChallengeResponse: verifyAuthChallengeHandler
   },
   access: (allow) => [
     allow

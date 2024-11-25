@@ -7,6 +7,7 @@ import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
 import { enabledXrayInLambdas } from './enabledXrayInLambdas';
+import { createAuthChallengeHandler } from './functions/auth/create-auth-challenge/resource';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
@@ -61,6 +62,7 @@ const backend = defineBackend({
   preSignUp,
   userMigration,
   postSignupConfirmation,
+  createAuthChallengeHandler,
 
   // strapi data sync handler
   dataSyncSqsHandler,
@@ -133,6 +135,7 @@ addTablesToParameterStore(backend);
 overrideParameterStorePermissions(
   backend.postSignupConfirmation.resources.lambda,
   backend.preSignUp.resources.lambda,
+  backend.createAuthChallengeHandler.resources.lambda,
   backend.userMigration.resources.lambda,
   backend.dataSyncSqsHandler.resources.lambda,
   backend.joinReferralProgramHandler.resources.lambda,
