@@ -48,7 +48,7 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
               {dayjs
                 .utc(serverMeetup.startTime)
                 .tz()
-                .format('dddd, MMM D, YYYY')}
+                .format('dddd, MMM D, YYYY H:mma')}
               <TimezoneLabel />
             </Typography>
           </Grid>
