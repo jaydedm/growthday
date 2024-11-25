@@ -2,7 +2,6 @@ package com.growthday.domain.repository
 
 import com.growthday.models.room.entities.GrowthLoopStepModel
 import kotlinx.coroutines.flow.StateFlow
-import java.util.Date
 
 interface GrowthLoopRepository {
     val isShowingCompletionModal: StateFlow<Boolean>
@@ -11,5 +10,5 @@ interface GrowthLoopRepository {
     fun cancelProgressSubscriptions()
     suspend fun getStepBy(id: String): GrowthLoopStepModel?
     suspend fun fetchProgress()
-    suspend fun upsertProgress(id: String, stepCompleteTime: Date)
+    suspend fun upsertProgress(id: String)
 }

@@ -23,6 +23,7 @@ import com.growthday.services.api.requests.DashboardRequests
 import com.growthday.services.datastore.StreakPreferencesData
 import com.growthday.services.datastore.readFromStreakDataStore
 import com.growthday.services.datastore.streakDataStore
+import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.utils.toISOString
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -70,7 +71,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
         var step: GrowthLoopStepModel? = null
         val userId = Amplify.Auth.getCurrentUser().userId
         withContext(Dispatchers.IO) {
-            val currentProgress = growthLoopDao.getProgressBy(userId, Date())
+            val currentProgress = growthLoopDao.getProgressBy(userId, Date().formattedAsYYYYMMDD())
             currentProgress?.let {
                 step = it.growthLoopSteps.find { step -> step.stepId == id }
             }
@@ -92,23 +93,23 @@ class GrowthLoopRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun upsertProgress(id: String, stepCompleteTime: Date) {
+    override suspend fun upsertProgress(id: String) {
         withContext(Dispatchers.IO) {
             val userId = Amplify.Auth.getCurrentUser().userId
-            val currentProgress = growthLoopDao.getProgressBy(userId, stepCompleteTime)
-            val localDashboardCards = dashboardCardItemDao.getBy(stepCompleteTime)
+            val currentProgress =
+                growthLoopDao.getProgressBy(userId, Date().formattedAsYYYYMMDD())
+            val localDashboardCards =
+                dashboardCardItemDao.getBy(Date().formattedAsYYYYMMDD())
             if (currentProgress == null) {
                 createProgress(
                     owner = userId,
                     stepId = id,
-                    stepCompleteTime = Temporal.DateTime(stepCompleteTime.toISOString()),
                     dashboardCards = localDashboardCards
                 )
             } else if (currentProgress.growthLoop.completeTime == null) {
                 updateProgress(
                     owner = userId,
                     cardId = id,
-                    stepCompleteTime = Temporal.DateTime(stepCompleteTime.toISOString()),
                     currentProgress = currentProgress
                 )
             }
@@ -118,11 +119,11 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     private suspend fun createProgress(
         owner: String,
         stepId: String,
-        stepCompleteTime: Temporal.DateTime,
         dashboardCards: List<DashboardCardItemModel>,
     ) {
         val dashboardSteps = dashboardCards.map { card ->
-            var stepCompleteTime = if (card.id == stepId) stepCompleteTime else null
+            var stepCompleteTime =
+                if (card.id == stepId) Temporal.DateTime(Date().toISOString()) else null
             DashboardProgressItem(
                 parentId = card.id,
                 completeTime = stepCompleteTime
@@ -131,7 +132,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
 
         DashboardRequests.createDashboardProgress(
             DashboardProgressInput(
-                date = stepCompleteTime.toDate(),
+                date = Date().formattedAsYYYYMMDD(),
                 owner = owner,
                 children = dashboardSteps,
                 completeTime = null
@@ -142,12 +143,12 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     private suspend fun updateProgress(
         owner: String,
         cardId: String,
-        stepCompleteTime: Temporal.DateTime,
         currentProgress: GrowthLoopProgressModel,
     ) {
         val updatedDashboardSteps = currentProgress.growthLoopSteps.map { step ->
             if (step.stepId == cardId) {
-                step.copy(completeTime = stepCompleteTime).toDashboardProgressItem()
+                step.copy(completeTime = Temporal.DateTime(Date().toISOString()))
+                    .toDashboardProgressItem()
             } else {
                 step.toDashboardProgressItem()
             }
@@ -155,7 +156,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
 
         // Check if all steps are complete
         val allComplete = updatedDashboardSteps.all { step -> step.completeTime != null }
-        val loopCompleteTime = if (allComplete) stepCompleteTime else null
+        val loopCompleteTime = if (allComplete) Temporal.DateTime(Date().toISOString()) else null
 
         if (allComplete) {
             var localActiveStreakCount = context.readFromStreakDataStore(
@@ -245,7 +246,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     private suspend fun storeProgress(progress: DashboardProgress) {
         growthLoopDao.insertProgressWithSteps(
             GrowthLoopModel(
-                date = progress.date.toDate(),
+                date = progress.date.format(),
                 owner = progress.owner,
                 completeTime = progress.completeTime
             ),
@@ -253,7 +254,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                 GrowthLoopStepModel(
                     stepId = child.parentId,
                     completeTime = child.completeTime,
-                    date = progress.date.toDate(),
+                    date = progress.date.format(),
                 )
             }
         )

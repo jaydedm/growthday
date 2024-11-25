@@ -6,11 +6,10 @@ import androidx.room.PrimaryKey
 import androidx.room.Relation
 import com.amplifyframework.core.model.temporal.Temporal
 import com.growthday.services.api.requests.DashboardProgressItem
-import java.util.Date
 
 @Entity("growth_loop")
 data class GrowthLoopModel(
-    @PrimaryKey val date: Date,
+    @PrimaryKey val date: String,
     val owner: String,
     val completeTime: Temporal.DateTime?
 )
@@ -18,7 +17,7 @@ data class GrowthLoopModel(
 @Entity("growth_loop_step")
 data class GrowthLoopStepModel(
     @PrimaryKey val stepId: String,
-    val date: Date,
+    val date: String,
     val completeTime: Temporal.DateTime?
 ) {
     fun toDashboardProgressItem(): DashboardProgressItem {

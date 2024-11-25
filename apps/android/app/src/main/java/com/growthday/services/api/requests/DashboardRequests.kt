@@ -136,7 +136,7 @@ object DashboardRequests {
         """.trimIndent()
 
         val variables = mutableMapOf<String, Any?>(
-            "date" to Temporal.Date(date)
+            "date" to Temporal.Date(date.formattedAsYYYYMMDD())
         )
 
         val request = SimpleGraphQLRequest<DashboardCardResponse>(
@@ -305,7 +305,7 @@ data class ListDashboardStreaksResponse(
 )
 
 data class DashboardProgressInput(
-    val date: Date,
+    val date: String,
     val owner: String,
     val children: List<DashboardProgressItem>,
     val completeTime: Temporal.DateTime?

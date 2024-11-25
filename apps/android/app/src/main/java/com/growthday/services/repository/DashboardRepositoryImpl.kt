@@ -7,6 +7,7 @@ import com.growthday.models.room.dao.DashboardCardItemDao
 import com.growthday.models.room.entities.DashboardCardItemModel
 import com.growthday.services.api.requests.DashboardRequests
 import com.growthday.services.api.response.Response
+import com.growthday.utils.formattedAsYYYYMMDD
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -21,7 +22,7 @@ class DashboardRepositoryImpl @Inject constructor(
     override suspend fun getDashboardCardItemsByDate(date: Date): Flow<Response<List<DashboardCardItemModel>>> =
         flow {
             try {
-                val localCardItems = cardItemDao.getBy(date)
+                val localCardItems = cardItemDao.getBy(date.formattedAsYYYYMMDD())
                 if (localCardItems.isNotEmpty()) {
                     emit(Response.Success(localCardItems))
                 } else {

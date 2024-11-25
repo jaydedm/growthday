@@ -11,7 +11,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Date
 import javax.inject.Inject
 
 class GrowthLoopProgressListener @Inject constructor(
@@ -45,8 +44,7 @@ class GrowthLoopProgressListener @Inject constructor(
                                 getDashboardCardByEntityId.invoke(entityId).collect {
                                     if (it is Response.Success) {
                                         upsertGrowthLoopProgress.invoke(
-                                            it.data.id,
-                                            Date()
+                                            it.data.id
                                         )
                                     }
                                 }

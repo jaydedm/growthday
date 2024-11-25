@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.growthday.models.room.entities.DashboardCardItemModel
-import java.util.Date
 
 @Dao
 interface DashboardCardItemDao {
@@ -17,10 +16,10 @@ interface DashboardCardItemDao {
     suspend fun clearAll()
 
     @Query("SELECT * FROM dashboard_card_item WHERE date = :date")
-    suspend fun getBy(date: Date): List<DashboardCardItemModel>
+    suspend fun getBy(date: String): List<DashboardCardItemModel>
 
     @Query("SELECT * FROM dashboard_card_item WHERE date = :date")
-    fun pagingSource(date: Date): PagingSource<Int, DashboardCardItemModel>
+    fun pagingSource(date: String): PagingSource<Int, DashboardCardItemModel>
 
     @Query("SELECT * FROM dashboard_card_item WHERE entityId = :entityId")
     suspend fun getByEntityId(entityId: String): DashboardCardItemModel?

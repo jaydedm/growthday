@@ -7,7 +7,6 @@ import com.amplifyframework.datastore.generated.model.CdnImage
 import com.amplifyframework.datastore.generated.model.DashboardCardItemType
 import com.growthday.models.LifescoreType
 import com.growthday.services.api.requests.DashboardCardItem
-import java.util.Date
 
 @Entity("dashboard_card_item")
 data class DashboardCardItemModel(
@@ -18,7 +17,7 @@ data class DashboardCardItemModel(
     val entityId: String?,
     val customPrompt: String?,
     val assessmentType: LifescoreType?,
-    val date: Date,
+    val date: String,
     val createdAt: Temporal.DateTime?,
     val updatedAt: Temporal.DateTime?
 ) {
@@ -31,7 +30,7 @@ data class DashboardCardItemModel(
             entityId = item.entityId,
             customPrompt = item.customPrompt,
             assessmentType = item.assessmentType,
-            date = item.date.toDate(),
+            date = item.date.format(),
             createdAt = item.createdAt,
             updatedAt = item.updatedAt
         )

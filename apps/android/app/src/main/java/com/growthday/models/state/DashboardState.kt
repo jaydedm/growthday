@@ -8,7 +8,6 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.models.LifescoreType
 import com.growthday.models.room.entities.DashboardCardItemModel
 import com.growthday.models.state.DashboardCardItemState.Data
-import java.util.Date
 
 sealed interface DashboardState {
     data class Data(
@@ -36,7 +35,7 @@ sealed interface DashboardCardItemState {
         val entity: Entity? = null,
         val customPrompt: String?,
         val assessmentType: LifescoreType?,
-        val date: Date,
+        val date: String,
         val createdAt: Temporal.DateTime?,
         val updatedAt: Temporal.DateTime?
     ) : DashboardCardItemState

@@ -26,7 +26,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format
-import java.util.Date
 import javax.inject.Inject
 
 @HiltViewModel
@@ -554,7 +553,7 @@ class ChecklistViewModel @Inject constructor(
     suspend fun upsertGrowthLoopProgress(stepId: String) {
         val step: GrowthLoopStepModel? = getGrowthLoopStepByIdUseCase.invoke(stepId)
         if (step != null && step.completeTime != null) return
-        upsertProgressUseCase.invoke(stepId, Date())
+        upsertProgressUseCase.invoke(stepId)
     }
 }
 

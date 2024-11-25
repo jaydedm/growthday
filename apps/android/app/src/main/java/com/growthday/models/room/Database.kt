@@ -21,7 +21,7 @@ import com.growthday.models.room.entities.GrowthLoopStepModel
         GrowthLoopModel::class,
         GrowthLoopStepModel::class
     ],
-    version = 1
+    version = 2
 )
 @TypeConverters(
     CdnImageConverter::class,

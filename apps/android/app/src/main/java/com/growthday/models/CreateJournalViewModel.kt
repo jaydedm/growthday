@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Date
 import java.util.UUID
 import javax.inject.Inject
 
@@ -208,7 +207,7 @@ class CreateJournalViewModel @Inject constructor(
 
     fun upsertGrowthLoopProgress(id: String) {
         viewModelScope.launch {
-            upsertGrowthLoopProgressUseCase.invoke(id, Date())
+            upsertGrowthLoopProgressUseCase.invoke(id)
         }
     }
 

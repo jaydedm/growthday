@@ -24,6 +24,7 @@ import com.growthday.models.state.StreakState
 import com.growthday.services.api.response.Response
 import com.growthday.services.datastore.StreakPreferencesData
 import com.growthday.services.datastore.streakDataStore
+import com.growthday.utils.formattedAsYYYYMMDD
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -251,7 +252,7 @@ class DashboardScreenModel @Inject constructor(
         val userId = Amplify.Auth.getCurrentUser().userId
         try {
             growthLoopDao
-                .getGrowthLoopProgressFlow(userId, Date())
+                .getGrowthLoopProgressFlow(userId, Date().formattedAsYYYYMMDD())
                 .onEach { growthLoop ->
                     println("DB Update received: $growthLoop")
                 }
