@@ -2,12 +2,14 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.datastore.generated.model.UserProfile
 import com.braze.events.ContentCardsUpdatedEvent
 import com.braze.events.IEventSubscriber
 import com.braze.models.cards.Card
 import com.growthday.domain.repository.LeaderboardRepository
 import com.growthday.domain.repository.StreaksRepository
 import com.growthday.domain.usecase.CancelBrazeSubscriptionUseCase
+import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.SubscribeToBrazeContentCardsUseCase
 import com.growthday.enums.BrazeCardType
 import com.growthday.models.state.LeaderboardState
@@ -33,9 +35,10 @@ class LeaderboardViewModel @Inject constructor(
     private val leaderboardRepository: LeaderboardRepository,
     private val streakRepository: StreaksRepository,
     private val subscribeToBrazeContentCardsUseCase: SubscribeToBrazeContentCardsUseCase,
-    private val cancelBrazeSubscriptionUseCase: CancelBrazeSubscriptionUseCase
+    private val cancelBrazeSubscriptionUseCase: CancelBrazeSubscriptionUseCase,
+    private val getUserProfileUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
-
+    val userProfile = MutableStateFlow<UserProfile?>(null)
     private val incentiveCard = MutableStateFlow<Card?>(null)
     private val selectedDateState = MutableStateFlow<Date>(Date())
     private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
@@ -96,6 +99,7 @@ class LeaderboardViewModel @Inject constructor(
         viewModelScope.launch {
             subscribeToBrazeContentCardsUseCase.invoke(brazeCardSubscriber)
             fetchStreakData()
+            fetchUserProfile()
             getOwnerLeaderboard()
             getStreaksLeaderboard()
             getCoinsLeaderboard()
@@ -111,6 +115,18 @@ class LeaderboardViewModel @Inject constructor(
                 is Response.Success -> {
                     streakState.value = it.data
                 }
+            }
+        }
+    }
+
+    suspend fun fetchUserProfile() {
+        getUserProfileUseCase.invoke().collect {
+            when (it) {
+                is Response.Success -> {
+                    userProfile.value = it.data
+                }
+
+                else -> {}
             }
         }
     }
@@ -174,8 +190,14 @@ class LeaderboardViewModel @Inject constructor(
                 },
                 streaksLeaderboardState
             ) { newStreaks, oldStreaks ->
-                if (newStreaks is SyncLeaderboardsState.Data && oldStreaks is SyncLeaderboardsState.Data) {
-                    SyncLeaderboardsState.Data(oldStreaks.items + newStreaks.items)
+                if (
+                    newStreaks is SyncLeaderboardsState.Data &&
+                    oldStreaks is SyncLeaderboardsState.Data
+                ) {
+                    val updatedItems = (oldStreaks.items + newStreaks.items).distinctBy {
+                        Pair(it.owner, it.month)
+                    }
+                    SyncLeaderboardsState.Data(updatedItems)
                 } else {
                     oldStreaks
                 }
@@ -198,7 +220,10 @@ class LeaderboardViewModel @Inject constructor(
                 coinsLeaderboardState
             ) { newCoins, oldCoins ->
                 if (newCoins is SyncLeaderboardsState.Data && oldCoins is SyncLeaderboardsState.Data) {
-                    SyncLeaderboardsState.Data(oldCoins.items + newCoins.items)
+                    val updatedItems = (oldCoins.items + newCoins.items).distinctBy {
+                        Pair(it.owner, it.month)
+                    }
+                    SyncLeaderboardsState.Data(updatedItems)
                 } else {
                     oldCoins
                 }
@@ -221,7 +246,10 @@ class LeaderboardViewModel @Inject constructor(
                 referralsLeaderboardState
             ) { newReferrals, oldReferrals ->
                 if (newReferrals is SyncLeaderboardsState.Data && oldReferrals is SyncLeaderboardsState.Data) {
-                    SyncLeaderboardsState.Data(oldReferrals.items + newReferrals.items)
+                    val updatedItems = (oldReferrals.items + newReferrals.items).distinctBy {
+                        Pair(it.owner, it.month)
+                    }
+                    SyncLeaderboardsState.Data(updatedItems)
                 } else {
                     oldReferrals
                 }

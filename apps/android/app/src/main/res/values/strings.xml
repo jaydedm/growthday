@@ -504,4 +504,7 @@
   <string name="highest_streak_this_month">Highest Streak this month</string>
   <string name="complete_your_next_daily_growth_streak">Complete your next daily growth streak!</string>
   <string name="this_month">This Month</string>
+  <string name="total_coins">Total Coins</string>
+  <string name="since">Since</string>
+  <string name="coin_leaderboard_details">To receive coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops. These coins are important because they can become tie-breakers for Streak rewards and swag.</string>
 </resources>

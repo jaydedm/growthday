@@ -43,6 +43,7 @@
   <string name="clicks">Clics</string>
   <string name="clicks_label">Clics: %%1$d</string>
   <string name="close">Cerrar</string>
+  <string name="coin_leaderboard_details">Para recibir monedas en GrowthDay, solo tienes que completar las entradas del diario, los desafíos y los cursos. También recibirás una moneda por asistir a nuestros talleres oficiales. Estas monedas son importantes porque pueden ser un factor decisivo para conseguir recompensas y botines de Streak.</string>
   <string name="coins">Monedas</string>
   <string name="comment">Comentar</string>
   <string name="comments_label">Comentarios</string>
@@ -380,6 +381,7 @@
   <string name="sign_in_title">¡Bienvenido! Por favor, inicia sesión.</string>
   <string name="sign_out">Cerrar sesión</string>
   <string name="sign_up">Registrarse</string>
+  <string name="since">Desde</string>
   <string name="something_went_wrong">Algo salió mal, inténtalo de nuevo</string>
   <string name="start">Comenzar</string>
   <string name="start_free_trial">Comienza tu prueba gratuita</string>
@@ -404,6 +406,7 @@
   <string name="todays_checklist">Checklist de hoy</string>
   <string name="todays_mindset">La mentalidad de hoy</string>
   <string name="top_picks_for_you">Las mejores opciones para ti</string>
+  <string name="total_coins">Total de monedas</string>
   <string name="total_leads">Total de clientes potenciales</string>
   <string name="total_rewards_paid">Total de recompensas pagadas</string>
   <string name="track_and_credit_info">Este enlace nos permite rastrear y acreditarlo con las personas que nos ha recomendado</string>

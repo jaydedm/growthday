@@ -43,6 +43,7 @@
   <string name="clicks">Cliques</string>
   <string name="clicks_label">Cliques: %%1$d</string>
   <string name="close">Fechar</string>
+  <string name="coin_leaderboard_details">Para receber moedas no GrowthDay, basta completar entradas de diário, desafios e cursos. Recebe também uma moeda por participar nos nossos workshops oficiais. Estas moedas são importantes porque podem tornar-se desempate para recompensas Streak e swag.</string>
   <string name="coins">Moedas</string>
   <string name="comment">Comentar</string>
   <string name="comments_label">Comentários</string>
@@ -379,6 +380,7 @@
   <string name="sign_in_title">Bem-vindo! Por favor, faça o login.</string>
   <string name="sign_out">Sair</string>
   <string name="sign_up">Inscrever-se</string>
+  <string name="since">Desde</string>
   <string name="something_went_wrong">Alguma coisa correu mal, tente novamente</string>
   <string name="start">Iniciar</string>
   <string name="start_free_trial">Comece o seu período de teste gratuito</string>
@@ -403,6 +405,7 @@
   <string name="todays_checklist">Checklist de Hoje</string>
   <string name="todays_mindset">A mentalidade de hoje</string>
   <string name="top_picks_for_you">Principais Escolhas Para Su</string>
+  <string name="total_coins">Total de Moedas</string>
   <string name="total_leads">Total de Leads</string>
   <string name="total_rewards_paid">Total de recompensas pagas</string>
   <string name="track_and_credit_info">Este link permite-nos rastreá-lo e creditá-lo com as pessoas que referiu</string>

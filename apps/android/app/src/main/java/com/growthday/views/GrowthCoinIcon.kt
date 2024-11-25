@@ -10,11 +10,13 @@ import androidx.compose.ui.unit.dp
 import com.growthday.R
 
 @Composable
-fun GrowthCoinIcon() {
+fun GrowthCoinIcon(
+    modifier: Modifier = Modifier
+) {
     Icon(
         painter = painterResource(id = R.drawable.growthcoin),
         contentDescription = null,
         tint = Color.Unspecified,
-        modifier = Modifier.size(20.dp)
+        modifier = modifier.size(20.dp)
     )
 }

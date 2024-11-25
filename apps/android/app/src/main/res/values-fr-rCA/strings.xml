@@ -43,6 +43,7 @@
   <string name="clicks">Clics</string>
   <string name="clicks_label">Clics : %%1$d</string>
   <string name="close">Fermer</string>
+  <string name="coin_leaderboard_details">Pour recevoir des pièces lors du GrowthDay, il suffit de remplir des écritures de journal, des défis et des cours. Vous recevez également une pièce pour avoir participé à nos ateliers officiels. Ces pièces sont importantes parce qu\'elles peuvent devenir des éléments décisives pour les récompenses Streak et les récompenses Swag.</string>
   <string name="coins">Monnaies</string>
   <string name="comment">Commentaire</string>
   <string name="comments_label">Commentaires</string>
@@ -380,6 +381,7 @@
   <string name="sign_in_title">Bienvenue ! Veuillez vous connecter.</string>
   <string name="sign_out">Se déconnecter</string>
   <string name="sign_up">S\'inscrire</string>
+  <string name="since">Depuis</string>
   <string name="something_went_wrong">Quelque chose s\'est mal passé, veuillez réessayer</string>
   <string name="start">Démarrer</string>
   <string name="start_free_trial">Commencez votre essai gratuit</string>
@@ -404,6 +406,7 @@
   <string name="todays_checklist">Liste de contrôle d\'aujourd\'hui</string>
   <string name="todays_mindset">L\'état d\'esprit d\'aujourd\'hui</string>
   <string name="top_picks_for_you">Les meilleurs choix pour vous</string>
+  <string name="total_coins">Total des pièces</string>
   <string name="total_leads">Nombre total de pistes</string>
   <string name="total_rewards_paid">Total des récompenses versées</string>
   <string name="track_and_credit_info">Ce lien nous permet de vous suivre et de vous créditer les personnes que vous avez référées.</string>

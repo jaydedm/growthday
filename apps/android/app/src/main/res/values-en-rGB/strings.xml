@@ -43,6 +43,7 @@
   <string name="clicks">Clicks</string>
   <string name="clicks_label">Clicks: %%1$d</string>
   <string name="close">Close</string>
+  <string name="coin_leaderboard_details">To receive coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops. These coins are important because they can become tie-breakers for Streak rewards and swag.</string>
   <string name="coins">Coins</string>
   <string name="comment">Comment</string>
   <string name="comments_label">Comments</string>
@@ -380,6 +381,7 @@
   <string name="sign_in_title">Log in</string>
   <string name="sign_out">Sign Out</string>
   <string name="sign_up">Sign Up</string>
+  <string name="since">Since</string>
   <string name="something_went_wrong">Something went wrong, please try again</string>
   <string name="start">Start</string>
   <string name="start_free_trial">Start your free trial</string>
@@ -404,6 +406,7 @@
   <string name="todays_checklist">Today\'s Checklist</string>
   <string name="todays_mindset">Today\'s Mindset</string>
   <string name="top_picks_for_you">Top Picks For You</string>
+  <string name="total_coins">Total Coins</string>
   <string name="total_leads">Total Leads</string>
   <string name="total_rewards_paid">Total rewards paid</string>
   <string name="track_and_credit_info">This link allows us to track and credit you with people you have referred</string>
