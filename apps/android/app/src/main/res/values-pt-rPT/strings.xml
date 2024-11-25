@@ -51,6 +51,7 @@
   <string name="community_guidelines">Diretrizes da Comunidade</string>
   <string name="community_label">Comunidade</string>
   <string name="community_ultra_locked_message">Este é um espaço privado apenas para membros ULTRA</string>
+  <string name="complete_your_next_daily_growth_streak">Complete a sua próxima sequência de crescimento diário!</string>
   <string name="completed_label">Concluído</string>
   <string name="confirm_password">Confirme sua senha</string>
   <string name="confirmation_code_label">Código de 6 dígitos</string>
@@ -148,6 +149,7 @@
   <string name="guidelines_title">Orientações</string>
   <string name="hello_striver">Olá, Striver!</string>
   <string name="hide_password">Ocultar palavra-passe</string>
+  <string name="highest_streak_this_month">Maior sequência este mês</string>
   <string name="home_label">Início</string>
   <string name="host">Anfitrião</string>
   <string name="hosted_by">Hospedado por</string>
@@ -157,6 +159,7 @@
   <string name="image_added">Imagens adicionadas com sucesso!</string>
   <string name="image_deleted">Imagens eliminadas com sucesso!</string>
   <string name="inappropriate_content">Conteúdo Inapropriado</string>
+  <string name="incentive_card_details">Ganhe sequências completando todas as tarefas no seu painel. As Tabelas de Líderes são reiniciadas todos os meses. Os ganhos das moedas são fatores nos laços de sequência.</string>
   <string name="introduction_label">Introdução</string>
   <string name="invalid_link">Ligação inválida</string>
   <string name="invalid_phone_number">Número de telefone inválido</string>
@@ -245,6 +248,7 @@
   <string name="meetup_detail_label">Detalhes do encontro</string>
   <string name="meetup_has_ended">O Meetup terminou</string>
   <string name="membership_question">Questão de filiação/facturação</string>
+  <string name="monthly_leaderboards">Tabuleiros Mensais</string>
   <string name="more">Mais</string>
   <string name="mute">Silenciar</string>
   <string name="my_profile">Meu Perfil</string>
@@ -390,7 +394,9 @@
   <string name="tasks_completed">Tarefas concluídas!</string>
   <string name="tasks_label">Tarefas</string>
   <string name="test_video">Testar vídeo</string>
+  <string name="this_month">Este mês</string>
   <string name="this_month_rewards">As recompensas deste mês</string>
+  <string name="this_months_incentive">Incentivo deste mês</string>
   <string name="timezone_changed_successfully">Fuso horário atualizado com sucesso</string>
   <string name="today_date">Today • %%1$s - %%2$s</string>
   <string name="today_pst">Hoje • %1$s - %2$s PST</string>

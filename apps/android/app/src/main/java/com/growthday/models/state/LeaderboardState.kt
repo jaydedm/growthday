@@ -1,14 +1,19 @@
 package com.growthday.models.state
 
+import com.braze.models.cards.Card
 import com.growthday.R
 import com.growthday.models.SyncLeaderboard
+import java.util.Date
 
 sealed interface LeaderboardState {
     data object Loading : LeaderboardState
     data object Error : LeaderboardState
     data class Data(
         val leaderboards: Leaderboards = Leaderboards.Loading,
+        val selectedMonth: Date = Date(),
         val uiState: LeaderboardsUIState = LeaderboardsUIState(),
+        val streakState: StreakState = StreakState.Loading,
+        val incentiveCard: Card? = null
     ) : LeaderboardState
 }
 

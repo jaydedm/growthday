@@ -498,4 +498,10 @@
   <string name="get_the_full_experience">Get the full experience!</string>
   <string name="upgrade_to_mastery">Upgrade to Mastery</string>
   <string name="upgrade_to_ultra">Upgrade to Ultra</string>
+  <string name="monthly_leaderboards">Monthly Leaderboards</string>
+  <string name="incentive_card_details">Earn streaks by completing all of the tasks on your dashboard. Leaderboards reset every month. Coin earnings factor into streak ties.</string>
+  <string name="this_months_incentive">This Month\'s Incentive</string>
+  <string name="highest_streak_this_month">Highest Streak this month</string>
+  <string name="complete_your_next_daily_growth_streak">Complete your next daily growth streak!</string>
+  <string name="this_month">This Month</string>
 </resources>

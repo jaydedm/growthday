@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -129,11 +130,11 @@ private fun Content(
                 modifier = Modifier.padding(start = 12.dp)
             ) {
                 Text(
-                    text = "Highest Streak this month",
+                    text = stringResource(R.string.highest_streak_this_month),
                     style = typography(TextVariant.Heading6).copy(fontWeight = FontWeight.Bold),
                 )
                 Text(
-                    text = "Complete your next daily growth streak!",
+                    text = stringResource(R.string.complete_your_next_daily_growth_streak),
                     style = typography(TextVariant.Caption),
                 )
             }

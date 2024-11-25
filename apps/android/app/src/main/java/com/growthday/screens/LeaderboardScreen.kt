@@ -3,6 +3,7 @@ package com.growthday.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,11 +14,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
 import com.growthday.models.LeaderboardViewModel
@@ -57,13 +61,19 @@ fun LeaderboardScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            LeaderboardView(selectedLeaderboardView)
+            CompositionLocalProvider(LocalLeaderboardViewModelProvider provides viewModel) {
+                LeaderboardView(
+                    type = selectedLeaderboardView,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun LeaderboardView(type: LeaderboardType) {
+private fun LeaderboardView(
+    type: LeaderboardType,
+) {
     when (type) {
         LeaderboardType.STREAKS -> LeaderboardStreaksView()
         LeaderboardType.COINS -> LeaderboardCoinsView()
@@ -95,6 +105,7 @@ private fun TopBar(
 private fun TopBarHeader(
     onBackTap: () -> Unit = {},
 ) {
+    Spacer(modifier = Modifier.padding(vertical = 16.dp)) // TODO: REMOVE
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceAround,
@@ -106,8 +117,11 @@ private fun TopBarHeader(
             )
         }
         Text(
-            text = stringResource(R.string.leaderboards),
+            text = stringResource(R.string.monthly_leaderboards),
             style = typography(textVariant = TextVariant.Heading3),
         )
     }
 }
+
+val LocalLeaderboardViewModelProvider =
+    compositionLocalOf<LeaderboardViewModel> { error("No Leaderboard ViewModel provided") }

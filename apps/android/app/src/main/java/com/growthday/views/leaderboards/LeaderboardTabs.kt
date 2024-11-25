@@ -11,7 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.growthday.models.state.LeaderboardType
-import com.growthday.styles.DayBreak
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 
 @Composable
 fun LeaderboardTabs(
@@ -32,7 +33,7 @@ fun LeaderboardTabs(
         indicator = { tabPositions ->
             SecondaryIndicator(
                 modifier = Modifier.tabIndicatorOffset(tabPositions[options.indexOf(selectedTab)]),
-                color = DayBreak
+                color = MaterialTheme.colorScheme.primary
             )
         },
     ) {
@@ -45,7 +46,7 @@ fun LeaderboardTabs(
                 text = {
                     Text(
                         text = stringResource(tab.titleResId),
-                        style = MaterialTheme.typography.labelLarge
+                        style = typography(TextVariant.Heading5)
                     )
                 }
             )

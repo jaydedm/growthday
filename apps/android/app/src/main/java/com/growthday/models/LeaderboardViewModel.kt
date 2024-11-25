@@ -2,11 +2,19 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.braze.events.ContentCardsUpdatedEvent
+import com.braze.events.IEventSubscriber
+import com.braze.models.cards.Card
 import com.growthday.domain.repository.LeaderboardRepository
+import com.growthday.domain.repository.StreaksRepository
+import com.growthday.domain.usecase.CancelBrazeSubscriptionUseCase
+import com.growthday.domain.usecase.SubscribeToBrazeContentCardsUseCase
+import com.growthday.enums.BrazeCardType
 import com.growthday.models.state.LeaderboardState
 import com.growthday.models.state.LeaderboardType
 import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.LeaderboardsUIState
+import com.growthday.models.state.StreakState
 import com.growthday.models.state.SyncLeaderboardsState
 import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,9 +30,16 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LeaderboardViewModel @Inject constructor(
-    private val leaderboardRepository: LeaderboardRepository
+    private val leaderboardRepository: LeaderboardRepository,
+    private val streakRepository: StreaksRepository,
+    private val subscribeToBrazeContentCardsUseCase: SubscribeToBrazeContentCardsUseCase,
+    private val cancelBrazeSubscriptionUseCase: CancelBrazeSubscriptionUseCase
 ) : ViewModel() {
 
+    private val incentiveCard = MutableStateFlow<Card?>(null)
+    private val selectedDateState = MutableStateFlow<Date>(Date())
+    private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
+    private val uiState = MutableStateFlow(LeaderboardsUIState())
     private val ownerLeaderboardState =
         MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
     private val streaksLeaderboardState =
@@ -33,9 +48,11 @@ class LeaderboardViewModel @Inject constructor(
         MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
     private val referralsLeaderboardState =
         MutableStateFlow<SyncLeaderboardsState>(SyncLeaderboardsState.Loading)
-    private val selectedDateState = MutableStateFlow<Date>(Date())
-
-    private val uiState = MutableStateFlow(LeaderboardsUIState())
+    private val brazeCardSubscriber = IEventSubscriber<ContentCardsUpdatedEvent> { event ->
+        event.allCards.firstOrNull { it.extras["type"] == BrazeCardType.STREAKS.label }?.let {
+            incentiveCard.value = it
+        }
+    }
 
     private val leaderboards: StateFlow<Leaderboards> = combine(
         ownerLeaderboardState,
@@ -57,11 +74,17 @@ class LeaderboardViewModel @Inject constructor(
 
     val state: StateFlow<LeaderboardState> = combine(
         leaderboards,
-        uiState
-    ) { leaderboards, selectedDate ->
+        uiState,
+        selectedDateState,
+        streakState,
+        incentiveCard
+    ) { leaderboards, uiState, selectedDate, streakState, card ->
         LeaderboardState.Data(
             leaderboards = leaderboards,
-            uiState = uiState.value
+            uiState = uiState,
+            selectedMonth = selectedDate,
+            streakState = streakState,
+            incentiveCard = card
         )
     }.stateIn(
         viewModelScope,
@@ -71,10 +94,24 @@ class LeaderboardViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            subscribeToBrazeContentCardsUseCase.invoke(brazeCardSubscriber)
+            fetchStreakData()
             getOwnerLeaderboard()
             getStreaksLeaderboard()
             getCoinsLeaderboard()
             getReferralsLeaderboard()
+        }
+    }
+
+    suspend fun fetchStreakData() {
+        streakRepository.getStreakStateFlow().collect {
+            when (it) {
+                is Response.Loading -> {}
+                is Response.Error -> {}
+                is Response.Success -> {
+                    streakState.value = it.data
+                }
+            }
         }
     }
 
@@ -118,13 +155,20 @@ class LeaderboardViewModel @Inject constructor(
         }
     }
 
+    fun setSelectedMonth(month: Date) {
+        selectedDateState.value = month
+        viewModelScope.launch {
+            getStreaksLeaderboard()
+        }
+    }
+
     fun loadMoreStreaksLeaderboards() {
         viewModelScope.launch {
             combine(
                 leaderboardRepository.loadMoreStreaksLeaderboards(selectedDateState.value).map {
                     when (it) {
-                        is Response.Loading -> SyncLeaderboardsState.Loading
-                        is Response.Error -> SyncLeaderboardsState.Error
+                        is Response.Loading -> {}
+                        is Response.Error -> {}
                         is Response.Success -> SyncLeaderboardsState.Data(it.data)
                     }
                 },
@@ -189,5 +233,12 @@ class LeaderboardViewModel @Inject constructor(
 
     fun setSelectedTab(tab: LeaderboardType) {
         uiState.value = uiState.value.copy(selectedTab = tab)
+    }
+
+    override fun onCleared() {
+        cancelBrazeSubscriptionUseCase.invoke(
+            brazeCardSubscriber,
+            ContentCardsUpdatedEvent::class.java
+        )
     }
 }

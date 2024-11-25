@@ -51,6 +51,7 @@
   <string name="community_guidelines">Règles de la communauté</string>
   <string name="community_label">Communauté</string>
   <string name="community_ultra_locked_message">Il s\'agit d\'un espace privé réservé aux membres ULTRA</string>
+  <string name="complete_your_next_daily_growth_streak">Terminez votre prochaine série de croissance quotidienne !</string>
   <string name="completed_label">Complété</string>
   <string name="confirm_password">Confirmez le mot de passe</string>
   <string name="confirmation_code_label">Code à 6 chiffres</string>
@@ -148,6 +149,7 @@
   <string name="guidelines_title">Lignes directrices</string>
   <string name="hello_striver">Bonjour, Striver!</string>
   <string name="hide_password">Masquer le mot de passe</string>
+  <string name="highest_streak_this_month">Plus forte série ce mois-ci</string>
   <string name="home_label">Accueil</string>
   <string name="host">Hôte</string>
   <string name="hosted_by">Organisé par</string>
@@ -157,6 +159,7 @@
   <string name="image_added">Images ajoutées avec succès !</string>
   <string name="image_deleted">Images supprimées avec succès !</string>
   <string name="inappropriate_content">Contenu inapproprié</string>
+  <string name="incentive_card_details">Gagnez des streaks en effectuant toutes les tâches de votre tableau de bord. Les tableaux de classement sont réinitialisés tous les mois. Les gains sur pièces sont pris en compte dans les égalisations de série.</string>
   <string name="introduction_label">Introduction</string>
   <string name="invalid_link">Lien invalide</string>
   <string name="invalid_phone_number">Numéro de téléphone invalide</string>
@@ -246,6 +249,7 @@
   <string name="meetup_has_ended">Le Meetup est terminé</string>
   <string name="membership_question">Question sur l\'adhésion et la facturation</string>
   <string name="menu_label">Menu</string>
+  <string name="monthly_leaderboards">Tableaux de classement mensuels</string>
   <string name="more">Plus</string>
   <string name="mute">Muet</string>
   <string name="my_profile">Mon Profil</string>
@@ -391,7 +395,9 @@
   <string name="tasks_completed">Tâches terminées !</string>
   <string name="tasks_label">Tâches</string>
   <string name="test_video">Tester la vidéo</string>
+  <string name="this_month">Ce mois-ci</string>
   <string name="this_month_rewards">Les récompenses de ce mois-ci</string>
+  <string name="this_months_incentive">Incitatif de ce mois-ci</string>
   <string name="timezone_changed_successfully">Fuseau horaire mis à jour avec succès</string>
   <string name="today_date">Today • %%1$s - %%2$s</string>
   <string name="today_pst">Aujourd\'hui • %1$s - %2$s PST</string>
