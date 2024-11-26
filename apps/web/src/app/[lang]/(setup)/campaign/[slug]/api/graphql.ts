@@ -13,6 +13,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               height
               cdnId
             }
+            media {
+              locator
+              title
+              assetType
+            }
             description
             cta
             products {
@@ -38,6 +43,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 width
                 height
                 cdnId
+              }
+              media {
+                locator
+                title
+                assetType
               }
               description
               cta
@@ -65,6 +75,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   height
                   cdnId
                 }
+                media {
+                  locator
+                  title
+                  assetType
+                }
                 description
                 cta
                 products {
@@ -90,6 +105,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -117,6 +137,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -146,6 +171,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   height
                   cdnId
                 }
+                media {
+                  locator
+                  title
+                  assetType
+                }
                 description
                 cta
                 products {
@@ -171,6 +201,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -198,6 +233,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -228,6 +268,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 height
                 cdnId
               }
+              media {
+                locator
+                title
+                assetType
+              }
               description
               cta
               products {
@@ -253,6 +298,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   width
                   height
                   cdnId
+                }
+                media {
+                  locator
+                  title
+                  assetType
                 }
                 description
                 cta
@@ -280,6 +330,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     height
                     cdnId
                   }
+                  media {
+                    locator
+                    title
+                    assetType
+                  }
                   description
                   cta
                   products {
@@ -306,6 +361,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -335,6 +395,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   height
                   cdnId
                 }
+                media {
+                  locator
+                  title
+                  assetType
+                }
                 description
                 cta
                 products {
@@ -360,6 +425,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta
@@ -387,6 +457,11 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     width
                     height
                     cdnId
+                  }
+                  media {
+                    locator
+                    title
+                    assetType
                   }
                   description
                   cta

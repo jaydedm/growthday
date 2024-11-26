@@ -13,9 +13,8 @@ import Typography from '@mui/material/Typography';
 import { useQuery } from '@tanstack/react-query';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
-import { OfferingImage } from '../offerings/offering-image';
+import { OfferingMedia } from '../offerings/offering-media';
 import { RenderHTML } from '@/libs/editor/html';
-import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -126,7 +125,12 @@ export function UpsellOfferingContent({
             pb: 4
           }}
         >
-          <OfferingImage image={offering.image} heading={offering.heading} />
+          <OfferingMedia
+            id={offering.id}
+            image={offering.image}
+            heading={offering.heading}
+            media={offering.media}
+          />
           {offering.description && (
             <RenderHTML>{offering.description}</RenderHTML>
           )}

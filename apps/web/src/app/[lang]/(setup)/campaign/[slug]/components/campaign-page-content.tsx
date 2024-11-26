@@ -3,8 +3,6 @@
 import { usePurchaseProducts } from '../../../../../../api/purchase';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { Product } from '@/api/payments/types';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useLingui } from '@lingui/react';
 import { campaignStore } from '../store/campaign-store';
 import { skipOnboarding, isFreeCampaign } from '../utils';
 import { usePathname, useRouter } from 'next/navigation';
@@ -22,7 +20,6 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const { data: campaign } = useStreamingGetCampaign(slug);
   const router = useRouter();
   const pathname = usePathname();
-  const { i18n } = useLingui();
 
   const offeringStack = campaign?.offeringStack as OfferingStack;
   const mainOffering = offeringStack?.offering as Offering;

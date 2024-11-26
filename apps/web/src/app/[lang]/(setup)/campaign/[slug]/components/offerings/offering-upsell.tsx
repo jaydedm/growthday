@@ -3,7 +3,7 @@ import { StyledRadio } from './styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
-import { OfferingImage } from '@/entitlements/components/offerings/offering-image';
+import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -30,7 +30,12 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         pb: 4
       }}
     >
-      <OfferingImage image={offering.image} heading={offering.heading} />
+      <OfferingMedia
+        id={offering.id}
+        image={offering.image}
+        heading={offering.heading}
+        media={offering.media}
+      />
       {!!offering.products?.items?.length && (
         <Stack direction="column">
           {offering.products.items.map((offeringProduct) => (

@@ -10,7 +10,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ReactNode, useState } from 'react';
 import { CampaignForm } from '../campaign-form';
-import { OfferingImage } from '@/entitlements/components/offerings/offering-image';
+import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { Offering } from '../../api/types';
 
 export type OfferingMainProps = {
@@ -57,7 +57,12 @@ export function OfferingMain({
       <Typography variant="h6" textAlign="center">
         <Trans id="campaign.offering.confirmOrder">Confirm your order</Trans>
       </Typography>
-      <OfferingImage image={offering.image} heading={offering.heading} />
+      <OfferingMedia
+        id={offering.id}
+        image={offering.image}
+        heading={offering.heading}
+        media={offering.media}
+      />
       <CampaignForm
         skipPaymentMethod={isFree}
         afterSubmit={handleAfterSubmit}

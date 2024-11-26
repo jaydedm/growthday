@@ -1,7 +1,6 @@
 'use client';
 
 import Box, { BoxProps } from '@mui/material/Box';
-import sanitize from 'sanitize-html';
 
 /**
  * Import the `getEditorStyles` function from the 'mui-tiptap/styles' package.
@@ -37,7 +36,7 @@ export function RenderHTML({
         },
         ...(Array.isArray(sx) ? sx : [sx])
       ]}
-      dangerouslySetInnerHTML={{ __html: sanitize(children ?? '') }}
+      dangerouslySetInnerHTML={{ __html: children ?? '' }}
     />
   );
 }
