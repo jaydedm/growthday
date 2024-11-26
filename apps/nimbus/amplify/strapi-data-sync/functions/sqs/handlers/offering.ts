@@ -3,6 +3,7 @@ import { OfferingModel } from '../appsync-models/offering';
 import { IOffering } from '../strapi';
 import { SyncHandler } from '../sync-handler';
 import { CreateOfferingInput, CreateOfferingProductInput } from '../types';
+import { AssetHandler } from './asset';
 import { OfferingProductHandler } from './offering-product';
 import { ProductHandler } from './product';
 
@@ -17,6 +18,12 @@ export class OfferingHandler extends SyncHandler {
         offeringProducts: {
           modelKey: 'offeringId',
           handler: new OfferingProductHandler()
+        }
+      },
+      hasOne: {
+        media: {
+          modelKey: 'offeringId',
+          handler: new AssetHandler()
         }
       }
     });
@@ -42,9 +49,16 @@ export class OfferingHandler extends SyncHandler {
       }
     });
 
+    const media = entry.media as any;
+
+    if (media) {
+      media.parentId = OfferingHandler.getId(entry);
+    }
+
     return {
       ...entry,
-      offeringProducts
+      offeringProducts,
+      media
     };
   }
 

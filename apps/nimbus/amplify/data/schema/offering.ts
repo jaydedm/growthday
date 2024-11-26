@@ -43,6 +43,7 @@ export const offeringSchema = {
       image: a.ref('CdnImage'),
       description: a.string(),
       cta: a.string().default('Continue'),
+      media: a.hasOne('Asset', 'offeringId'),
       type: a.enum([
         'DAILYFIRE',
         'COURSE',

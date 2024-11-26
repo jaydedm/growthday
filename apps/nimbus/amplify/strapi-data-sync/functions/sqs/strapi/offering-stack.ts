@@ -6,6 +6,7 @@ import { IOfferingStackUpsell } from './offering-stack-upsell';
  */
 export interface IOfferingStack {
   id: number;
+  slugId: string;
   readableTitle: string;
   offering?: IOffering;
   orderBump?: IOffering;

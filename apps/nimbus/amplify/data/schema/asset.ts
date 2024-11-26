@@ -17,6 +17,8 @@ export const assetSchema = {
       title: a.string(),
       description: a.string(),
       assetType: a.ref('AssetType').required(),
+      offeringId: a.id(),
+      offering: a.belongsTo('Offering', 'offeringId'),
       entityId: a.id(),
       entity: a.belongsTo('Entity', 'entityId')
     })

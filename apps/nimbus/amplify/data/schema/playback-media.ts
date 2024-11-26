@@ -36,6 +36,6 @@ export const playbackMediaSchema = {
       assetType: a.string().required()
     })
     .returns(a.ref('PlaybackMedia'))
-    .authorization((allow) => [allow.authenticated()])
+    .authorization((allow) => [allow.authenticated(), allow.guest()])
     .handler(a.handler.function(getPlaybackMediaHandler))
 };

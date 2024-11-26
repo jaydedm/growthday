@@ -1,4 +1,5 @@
 import { IFile } from './file';
+import { IMedia } from './media';
 import { IOfferingOverrides } from './offering-overrides';
 import { IProduct } from './product';
 
@@ -11,6 +12,7 @@ export interface IOffering {
   readableTitle: string;
   type?: EnumOfferingType;
   image?: IFile;
+  media?: IMedia;
   heading?: string;
   description?: string;
   cta?: string;

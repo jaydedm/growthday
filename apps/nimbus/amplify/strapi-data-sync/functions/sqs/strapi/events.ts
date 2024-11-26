@@ -1,6 +1,7 @@
 import { IAuthors } from './authors';
 import { IContentTags } from './content-tags';
 import { ICourses } from './courses';
+import { IEntitlementCheck } from './entitlement-check';
 import { IFile } from './file';
 import { IMedia } from './media';
 import { ISignup } from './signup';
@@ -37,6 +38,7 @@ export interface IEvents {
   unlisted?: boolean;
   retiredCourse?: ICourses;
   media?: IMedia;
+  entitlement?: IEntitlementCheck;
   content_tags?: IContentTags[];
   createdAt?: string | null;
   updatedAt?: string | null;
