@@ -143,6 +143,7 @@ export function PinnedChatMessages() {
                   overflowY: 'scroll',
                   cursor: 'default'
                 }}
+                onClick={(event) => event.stopPropagation()} 
               >
                 {initialPinnedChatMessages?.items?.map((pinnedChat, idx) => (
                   <PinnedChatMessage

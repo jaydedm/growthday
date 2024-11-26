@@ -19,7 +19,7 @@ export function LiveChat() {
       flexDirection="column"
       flexGrow={1}
       sx={{
-        height: '94%',
+        height: 'calc(100% - 49px)',
         width: '100%',
         position: 'absolute',
         backgroundColor: 'var(--mui-palette-background-paper)',

@@ -11,7 +11,7 @@ import {
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGetRoomId } from '../event-chat-helpers';
-import { useGetInitialChatRoomMessages } from '../event-chat-hooks/event-chat-async-hooks';
+import { useGetInitialChatRoomMessages, useGetInitialChatRoomPinnedMessages } from '../event-chat-hooks/event-chat-async-hooks';
 import {
   useMessageSubscription,
   useOnDeleteMessageSubscription,
@@ -44,6 +44,9 @@ function ChatFeed() {
   const params = useParams<{ slug: string }>();
   const slugId = params.slug;
   const roomId = useGetRoomId();
+
+  const { data: pinnedChats } =
+    useGetInitialChatRoomPinnedMessages(roomId);
 
   const {
     data: initialChatMessages,
@@ -117,8 +120,8 @@ function ChatFeed() {
       );
     }
     if (isFetched) {
-      setContext(true)
-      setInitiallyLoaded(true)
+      setContext(true);
+      setInitiallyLoaded(true);
     }
   }, [initialChatMessages, initiallyLoaded, isFetched]);
 
@@ -133,31 +136,32 @@ function ChatFeed() {
   return (
     <>
       <VirtuosoMessageListLicense licenseKey={licenseKey}>
-          <VirtuosoMessageList<EventChatMessage, {}>
-            StickyFooter={StickyFooter}
-            Header={Header}
-            onScroll={onScroll}
-            context={{
-              context,
-              loadingNewer,
-              unseenMessages,
-              messageListRef,
-              initiallyLoaded,
-              setUnseenMessages
-            }}
-            style={{
-              height: '480px',
-              overflow: 'auto',
-            }}
-            ref={messageListRef}
-            initialData={initialChatMessages?.pages[0].items}
-            computeItemKey={({ data }) =>
-              data.id ? data.id : `${data.owner}-OptimisticTempKey`
-            }
-            EmptyPlaceholder={EmptyPlaceholder}
-            ItemContent={ChatMessage}
-            initialLocation={{ index: 'LAST', align: 'end' }}
-          />
+        <VirtuosoMessageList<EventChatMessage, {}>
+          StickyFooter={StickyFooter}
+          Header={Header}
+          onScroll={onScroll}
+          context={{
+            context,
+            loadingNewer,
+            unseenMessages,
+            messageListRef,
+            initiallyLoaded,
+            setUnseenMessages
+          }}
+          style={{
+            height: '100%',
+            overflow: 'auto',
+            marginTop: pinnedChats?.items?.length ? '56px' : undefined
+          }}
+          ref={messageListRef}
+          initialData={initialChatMessages?.pages[0].items}
+          computeItemKey={({ data }) =>
+            data.id ? data.id : `${data.owner}-OptimisticTempKey`
+          }
+          EmptyPlaceholder={EmptyPlaceholder}
+          ItemContent={ChatMessage}
+          initialLocation={{ index: 'LAST', align: 'end' }}
+        />
       </VirtuosoMessageListLicense>
       <ChatInput slugId={slugId} messageListRef={messageListRef} />
     </>

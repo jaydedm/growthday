@@ -162,7 +162,8 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
                 sx={{
                   fontSize: '12px',
                   lineHeight: '20px',
-                  color: 'text.secondary'
+                  color: 'text.secondary',
+                  paddingRight: '4px'
                 }}
               >
                 {dayjs.utc(message?.createdAt).tz().format('LT')}

@@ -39,7 +39,6 @@ export function PinnedChatMessage({
                 ? theme.palette.grey[200]
                 : theme.palette.grey[700]
           },
-          cursor: hover ? 'pointer' : 'default'
         }}
         onMouseEnter={() => isChatMod && setHover(true)}
         onMouseLeave={() => isChatMod && setHover(false)}
