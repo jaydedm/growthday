@@ -25,7 +25,7 @@ import { ReactQueryStreamedHydration } from '@tanstack/react-query-next-experime
 import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
-import StatsigProvider from '@/providers/statsig-provider';
+import { StatsigProvider } from '@/providers/statsig-provider';
 import { useDeepLink } from '@/hooks/use-deep-link';
 
 const UpsellProvider = dynamic(

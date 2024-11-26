@@ -1,22 +1,24 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import urlJoin from 'proper-url-join';
+import { useEffect, ReactNode } from 'react';
 import {
-  StatsigProvider as StatsignSDKProvider,
+  StatsigProvider as StatsigSDKProvider,
   useClientAsyncInit
 } from '@statsig/react-bindings';
 import { runStatsigAutoCapture } from '@statsig/web-analytics';
 import { authStore } from '@/stores/auth-store';
 
-export default function StatsigProvider({
-  children
-}: {
-  children: React.ReactNode;
-}) {
+const env = process.env.NEXT_PUBLIC_APP_ENV || 'dev';
+const statsigClientKey = process.env.NEXT_PUBLIC_STATSIG_CLIENT_KEY ?? '';
+const statsigProxyUrl =
+  process.env.NEXT_PUBLIC_STATSIG_PROXY_URL ||
+  'https://gajqfvtr7j5ovdlpn4lkl7ed4q0zxltp.lambda-url.ap-south-1.on.aws';
+
+export function StatsigProvider({ children }: { children: ReactNode }) {
   const userId = authStore.useTracked.userId();
 
   const getTier = () => {
-    const env = process.env.NEXT_PUBLIC_APP_ENV;
     if (env === 'prod') {
       return 'production';
     } else {
@@ -25,7 +27,7 @@ export default function StatsigProvider({
   };
 
   const { client } = useClientAsyncInit(
-    process.env.NEXT_PUBLIC_STATSIG_CLIENT_KEY!,
+    statsigClientKey,
     {
       userID: userId || '',
       custom: {
@@ -34,6 +36,9 @@ export default function StatsigProvider({
       }
     },
     {
+      networkConfig: {
+        api: urlJoin(statsigProxyUrl, 'v1')
+      },
       environment: {
         tier: getTier()
       }
@@ -44,5 +49,5 @@ export default function StatsigProvider({
     runStatsigAutoCapture(client);
   }, [client]);
 
-  return <StatsignSDKProvider client={client}>{children}</StatsignSDKProvider>;
+  return <StatsigSDKProvider client={client}>{children}</StatsigSDKProvider>;
 }

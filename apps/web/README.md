@@ -112,6 +112,7 @@ NEXT_PUBLIC_BRANCH_KEY=
 
 # Statsig client key for feature gate and dynamic configs
 NEXT_PUBLIC_STATSIG_CLIENT_KEY=
+NEXT_PUBLIC_STATSIG_PROXY_URL=
 
 # Firstrpomoter public key and domain for referral tracking
 NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY=
