@@ -96,6 +96,7 @@
 		526008992BACE57300960968 /* AnalyticsEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526008982BACE57300960968 /* AnalyticsEvents.swift */; };
 		52601BE12C4B038E0094A5D1 /* amplify_outputs_prod.json in Resources */ = {isa = PBXBuildFile; fileRef = 52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */; };
 		526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526137572C3C2AE200319D27 /* EntityLikesViewModel.swift */; };
+		5262689D2CF5258600BF1D2E /* AirPlayButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5262689C2CF5258600BF1D2E /* AirPlayButton.swift */; };
 		526545522CCA93D100DB5A89 /* EventRSVPParentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544D42CCA93D100DB5A89 /* EventRSVPParentType.swift */; };
 		526545532CCA93D100DB5A89 /* OfferingFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544FF2CCA93D100DB5A89 /* OfferingFeature.swift */; };
 		526545542CCA93D100DB5A89 /* CancelSubscriptionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526544842CCA93D100DB5A89 /* CancelSubscriptionResult.swift */; };
@@ -1120,6 +1121,7 @@
 		526008982BACE57300960968 /* AnalyticsEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEvents.swift; sourceTree = "<group>"; };
 		52601BDF2C4B038E0094A5D1 /* amplify_outputs_prod.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = amplify_outputs_prod.json; sourceTree = "<group>"; };
 		526137572C3C2AE200319D27 /* EntityLikesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityLikesViewModel.swift; sourceTree = "<group>"; };
+		5262689C2CF5258600BF1D2E /* AirPlayButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayButton.swift; sourceTree = "<group>"; };
 		5265447C2CCA93D100DB5A89 /* ActiveViewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ActiveViewSession.swift; path = amplify/generated/models/ActiveViewSession.swift; sourceTree = "<group>"; };
 		5265447D2CCA93D100DB5A89 /* ActiveViewSession+Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActiveViewSession+Schema.swift"; path = "amplify/generated/models/ActiveViewSession+Schema.swift"; sourceTree = "<group>"; };
 		5265447E2CCA93D100DB5A89 /* Address.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Address.swift; path = amplify/generated/models/Address.swift; sourceTree = "<group>"; };
@@ -2608,6 +2610,7 @@
 		5222C88A2B6C4D04003C2A0E /* Player */ = {
 			isa = PBXGroup;
 			children = (
+				5262689C2CF5258600BF1D2E /* AirPlayButton.swift */,
 				52F56B7A2CEFDBA0008481D6 /* PlayerSlider.swift */,
 				52B9A8D92CEB93AD00D335AB /* BrickedContentOverlay.swift */,
 				52B9A8CB2CEB71B200D335AB /* MiniplayerControls.swift */,
@@ -4234,6 +4237,7 @@
 				C08B2C372CD6D6A0006FF1D7 /* Tag.swift in Sources */,
 				C08B2C382CD6D6A0006FF1D7 /* ReferralTransactionDetail.swift in Sources */,
 				C08B2C392CD6D6A0006FF1D7 /* StripeSubscription+Schema.swift in Sources */,
+				5262689D2CF5258600BF1D2E /* AirPlayButton.swift in Sources */,
 				C08B2C3A2CD6D6A0006FF1D7 /* ThumbPreview+Schema.swift in Sources */,
 				C08B2C3B2CD6D6A0006FF1D7 /* StripeIntentResponse.swift in Sources */,
 				C08B2C3C2CD6D6A0006FF1D7 /* CreateMeetupResponse.swift in Sources */,

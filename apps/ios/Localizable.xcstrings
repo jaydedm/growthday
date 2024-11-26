@@ -11847,6 +11847,7 @@
 
     },
     "Your Daily 🔥" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

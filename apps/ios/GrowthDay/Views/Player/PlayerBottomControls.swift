@@ -61,7 +61,16 @@ struct PlayerBottomControls: View {
                                 .foregroundStyle(.white.opacity(0.5))
                         }
                     }
+                    
                     Spacer()
+                    
+                    if player.currentItem?.mediaType != .text {
+                        AirPlayButton()
+                            .frame(width: 24, height: 24)
+                            .tint(.white)
+                            .padding(.trailing, 20)
+                    }
+                    
                     if !isLiveEvent {
                         Button(action: { viewState.isShowingSettings.toggle() }) {
                             SwiftUI.Image(systemName: "gearshape")
@@ -72,8 +81,8 @@ struct PlayerBottomControls: View {
                                 .padding(.trailing, 20)
                                 .tint(.iconPrimary)
                         }
-
                     }
+                    
                     Button(action: toggleFullscreen) {
                         SwiftUI.Image(systemName: "viewfinder")
                             .resizable()

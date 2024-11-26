@@ -22,8 +22,15 @@ struct PlayerTopControls: View {
 
                     if player.currentItem?.entityType == .dailyfire {
                         VStack {
-                            Text("Your Daily 🔥")
-                                .typography(.heading4)
+                            HStack {
+                                Text("Your Daily")
+                                    .typography(.heading4)
+                                    .padding(.trailing, -4)
+                                
+                                Text("🔥")
+                                    .baselineOffset(6)
+                            }
+                            
                             if let title = player.currentItem?.title {
                                 Text(title)
                                     .typography(.body)
@@ -33,22 +40,25 @@ struct PlayerTopControls: View {
 
                     Spacer()
 
-                    if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
-                    {
-                        ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
-                            ShareIcon()
-                                .stroke(.white)
-                                .frame(width: 24, height: 24)
+                    HStack {                        
+                        if let shareUrl = player.currentItem?.shareUrl, let entityId = player.currentItem?.entityId
+                        {
+                            ShareLink(item: URL(string: shareUrl)!, preview: SharePreview(player.currentItem?.title ?? shareUrl, image: SwiftUI.Image("GrowthDayOrangLogo"))) {
+                                ShareIcon()
+                                    .stroke(.white)
+                                    .frame(width: 24, height: 24)
+                            }
+                            .simultaneousGesture(TapGesture().onEnded {
+                                viewState.isPlayerDetailPresented = false
+                                handleShareIconTapped(entityId: entityId)
+                            })
                         }
-                        .simultaneousGesture(TapGesture().onEnded {
-                            viewState.isPlayerDetailPresented = false
-                            handleShareIconTapped(entityId: entityId)
-                        })
                     }
                 }
                 .foregroundStyle(.white)
                 .padding([.leading, .trailing], 16)
                 .padding([.top, .bottom], 12)
+                
                 Spacer()
             }
         }
@@ -79,3 +89,5 @@ struct PlayerTopControls: View {
         }
     }
 }
+
+
