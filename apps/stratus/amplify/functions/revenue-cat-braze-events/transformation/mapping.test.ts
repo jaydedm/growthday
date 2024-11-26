@@ -4,13 +4,16 @@ import {
   mapToBrazePurchase,
   toBrazeEventName
 } from './mapping';
-import { RcWebhookEventType, RevenueCatEvent } from '../types-revenue-cat';
-import { BrazeEventName } from '../types-braze';
+import {
+  RcWebhookEventType,
+  RevenueCatEvent
+} from '../../common/types/types-revenue-cat';
+import { BrazeEventName } from '../../common/types/types-braze';
 import { deepCopy, RC_EVENT } from '../../test/test-utils';
 
-jest.mock('../client/revenuecat-client', () => {
+jest.mock('../../common/client/revenuecat-client', () => {
   return {
-    ...jest.requireActual('../client/revenuecat-client'),
+    ...jest.requireActual('../../common/client/revenuecat-client'),
     getRcCustomer: jest.fn(() => {
       return {
         activeEntitlementIds: ['entitlement-01', 'entitlement-02'],

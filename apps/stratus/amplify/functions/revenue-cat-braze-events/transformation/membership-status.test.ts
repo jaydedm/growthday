@@ -1,4 +1,4 @@
-import { RevenueCatEvent } from '../types-revenue-cat';
+import { RevenueCatEvent } from '../../common/types/types-revenue-cat';
 import { deepCopy, RC_EVENT } from '../../test/test-utils';
 import { getMembershipStatus } from './membership-status';
 

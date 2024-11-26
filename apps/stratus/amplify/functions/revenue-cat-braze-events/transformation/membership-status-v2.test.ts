@@ -5,7 +5,7 @@ import {
   RcStore,
   RcSubscription,
   RcSubscriptionStatus
-} from '../client/revenuecat-client';
+} from '../../common/client/revenuecat-client';
 import { getMembershipStatusV2 } from './membership-status-v2';
 
 const EXPIRED = [

@@ -1,22 +1,25 @@
 import { SQSEvent } from 'aws-lambda';
 import * as path from 'path';
 import * as fs from 'fs';
-import { RevenueCatEvent, RudderStackEvent } from './types-revenue-cat';
+import {
+  RevenueCatEvent,
+  RudderStackEvent
+} from '../common/types/types-revenue-cat';
 import { handler } from './handler';
-import { postBrazeUserTrack } from './client/braze-client';
+import { postBrazeUserTrack } from '../common/client/braze-client';
 
 jest.mock('axios');
-jest.mock('./client/braze-client', () => {
+jest.mock('../common/client/braze-client', () => {
   return {
     postBrazeUserTrack: jest.fn().mockResolvedValue({
       data: 'Braze response'
     })
   };
 });
-jest.mock('./client/revenuecat-client', () => {
+jest.mock('../common/client/revenuecat-client', () => {
   const now = new Date();
   return {
-    ...jest.requireActual('./client/revenuecat-client'),
+    ...jest.requireActual('../common/client/revenuecat-client'),
     getRcCustomer: jest.fn(() => {
       return {
         activeEntitlementIds: ['entitlement-01', 'entitlement-02'],

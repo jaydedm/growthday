@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getSSMParameter } from '../utils';
+import { getSSMParameter } from '../utils/ssm-utils';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import Keyv from 'keyv';

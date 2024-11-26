@@ -2,9 +2,8 @@ import { MembershipStatus } from './membership-status';
 import {
   RcAutoRenewalStatus,
   RcSubscription,
-  RcSubscriptionStatus,
-  RcStore
-} from '../client/revenuecat-client';
+  RcSubscriptionStatus
+} from '../../common/client/revenuecat-client';
 
 /**
  * A hardcoded list of entitlements for legacy products/subscriptions that
