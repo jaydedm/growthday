@@ -17,7 +17,7 @@ class MediaPlayerModel {
     var progress = Progress()
     var viewHeartbeat = ViewerHeartbeat()
     var playNBrick = PlayNBrickModel()
-    private var speed: Float = 1.0
+    var speed: Float = 1.0
     var errorMessage: String = ""
     private var retryCount = 0
     private let maxRetries = 3
@@ -27,7 +27,6 @@ class MediaPlayerModel {
         addCurrentItemObserver()
         addCurrentItemStatusObserver()
         initializeAudioSession()
-        setUpRemoteTransportControls()
         addErrorObserver()
         playNBrick.configure(self, context: context)
     }
@@ -195,7 +194,9 @@ class MediaPlayerModel {
                let currentItem = player.currentItem,
                let duration = player.currentItem?.duration {
                 guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
+                
                 self.createNowPlayingInfo()
+                self.setUpRemoteTransportControls()
 
                 Task {
                     let time = await self.getAVPlayerItemStartTime(item: currentItem)
@@ -211,7 +212,6 @@ class MediaPlayerModel {
             DispatchQueue.main.async {
                 guard let newItem = change.newValue as? AVPlayerItem else { return }
                 self.currentItem = CurrentItem(playerItem: newItem)
-                self.createNowPlayingInfo()
 
                 Task {
                     if self.currentItem?.liveState == EntityLiveState.live.rawValue {
@@ -245,7 +245,7 @@ class MediaPlayerModel {
                         Task {
                             await self.viewHeartbeat.updateHeartbeat()
                         }
-                    }else{
+                    } else {
                         guard let duration = self.AVPlayerInstance.currentItem?.duration, duration.seconds.isFinite else { return }
                         self.currentItem?.duration = duration.seconds
                         /// Update progress every 15 seconds
@@ -309,9 +309,9 @@ class CurrentItem {
                 self.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
 
                 if let mediaType = try await mediaTypeItems.first?.load(.value) { self.mediaType =  AVMediaType(rawValue: mediaType as! String) }
-        } catch {
-            print("Error loading metadata: \(error)")
-        }
+            } catch {
+                print("Error loading metadata: \(error)")
+            }
         }
     }
 }
