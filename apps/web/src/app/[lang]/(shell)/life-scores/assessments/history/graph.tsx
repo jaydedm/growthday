@@ -202,7 +202,7 @@ export default function LifescoreHistoryGraph({
               tickInterval: allLifescoreXYCoordinates.map(
                 (lifescore) => lifescore.x
               ),
-              valueFormatter: (date: Date) => date.toDateString().slice(4, 10)
+              valueFormatter: (date: Date) => dayjs.tz(date).format('MMM D')
             }
           ]}
           series={[
