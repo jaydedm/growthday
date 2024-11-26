@@ -20,25 +20,13 @@ struct PostPurchaseSurveyScreen: View {
     ]
     
     var body: some View {
-        ZStack {
-            Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
-            
-            VStack(spacing: 0) {
-                Image("notification_background")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .ignoresSafeArea()
-                
+            VStack {
                 Spacer()
-            }
-            
-            VStack(spacing: 24) {
-                // App Icon
+                
                 Image("app_icon")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 160, height: 160)
-                    .padding(.top, 48)
                 
                 // Title and Content based on the current step
                 if currentStep == 1 {
@@ -46,6 +34,7 @@ struct PostPurchaseSurveyScreen: View {
                         title: "Are you:",
                         color: Color.black
                     )
+                    .padding(.bottom, 12)
                     
                     VStack(alignment: .leading, spacing: 16) {
                         ForEach(allCategories, id: \.self) { role in
@@ -64,6 +53,7 @@ struct PostPurchaseSurveyScreen: View {
                         title: "Which of the following are you interested in:",
                         color: Color.black
                     )
+                    .padding(.bottom, 12)
                     
                     // Step 2: User Interests
                     VStack(alignment: .leading, spacing: 16) {
@@ -101,8 +91,20 @@ struct PostPurchaseSurveyScreen: View {
                         isEnabled: isNextButtonEnabled())
                 }
             }
-            .padding(.horizontal, 24)
-        }
+            .padding(.horizontal, 16)
+            .background {
+                Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
+                
+                VStack(spacing: 0) {
+                    Image("notification_background")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .ignoresSafeArea()
+                    
+                    Spacer()
+                }
+            }
+        
     }
     
     private func handleNext() async {

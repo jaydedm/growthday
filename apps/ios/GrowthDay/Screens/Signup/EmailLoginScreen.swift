@@ -12,72 +12,72 @@ struct EmailLoginScreen: View {
     @State private var shouldShowPassword = false
 
     var body: some View {
-        ZStack {
+        VStack {
+            Spacer()
+            
+            LogoView()
+            
+            TitleView(title: "Log in to your account")
+                .padding(.bottom, 12)
+            
+            VStack(spacing: 16) {
+                EmailInputField(email: $email, placeholder: "Email Address")
+                
+                PasswordInputField(
+                    password: $password,
+                    shouldShowPassword: $shouldShowPassword,
+                    placeholder: "Password"
+                )
+                
+                if hasError {
+                    ErrorTextView(errorMessage: errorMessage)
+                }
+
+                Button(action: handleForgotPassword) {
+                    Text("Forgot Password?")
+                        .foregroundColor(.blue)
+                        .typography(.bodySmall)
+                        .padding(.bottom, 24)
+                }
+                .navigationDestination(
+                    isPresented: $isPasswordForgotten,
+                    destination: { ForgotPasswordScreen() }
+                )
+            }
+            
+            Spacer()
+            
+            ActionButton(
+                text: "Log in",
+                color: Color(
+                    UIColor(hexString: "#FF770E")!),
+                asyncAction: handleLogin)
+
+            HStack {
+                Text("Don't have an account?")
+                    .foregroundColor(.white)
+                Button(
+                    action: handleSignup,
+                    label: {
+                        Text("Signup")
+                            .foregroundColor(.blue)
+                    }
+                )
+                .navigationDestination(
+                    isPresented: $isEmailSignupPresented,
+                    destination: { EmailSignupScreen() }
+                )
+
+            }
+            .typography(.caption)
+            .padding(.bottom, 24)
+        }
+        .padding(.horizontal, 16)
+        .background {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-
-            VStack {
-                Spacer()
-                VStack(spacing: 16) {
-                    LogoView()
-                    TitleView(title: "Log in to your account")
-                    EmailInputField(email: $email, placeholder: "Email Address")
-                    PasswordInputField(
-                        password: $password,
-                        shouldShowPassword: $shouldShowPassword,
-                        placeholder: "Password"
-                    )
-                    if hasError {
-                        ErrorTextView(errorMessage: errorMessage)
-                    }
-
-                    Button(action: handleForgotPassword) {
-                        Text("Forgot Password?")
-                            .foregroundColor(.blue)
-                            .typography(.bodySmall)
-                            .padding(.bottom, 24)
-                    }
-                    .navigationDestination(
-                        isPresented: $isPasswordForgotten,
-                        destination: { ForgotPasswordScreen() }
-                    )
-
-                    ActionButton(
-                        text: "Log in",
-                        color: Color(
-                            UIColor(hexString: "#FF770E")!),
-                        asyncAction: handleLogin)
-
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 32)
-
-                HStack {
-                    Text("Don't have an account?")
-                        .foregroundColor(.white)
-                        .typography(.bodySmall)
-                    Button(
-                        action: handleSignup,
-                        label: {
-                            Text("Signup")
-                                .font(.footnote)
-                                .fontWeight(.semibold)
-                                .foregroundColor(.blue)
-                        }
-                    )
-                    .navigationDestination(
-                        isPresented: $isEmailSignupPresented,
-                        destination: { EmailSignupScreen() }
-                    )
-
-                }
-                .font(.footnote)
-                .padding(.bottom, 10)
-
-                Spacer()
-            }
         }
     }
 

@@ -32,7 +32,41 @@ struct UpsellValueScreen: View {
         ]
 
     var body: some View {
-        ZStack {
+        VStack {
+            if !videoData[currentVideoIndex].headline.isEmpty {
+                Text(videoData[currentVideoIndex].headline)
+                    .typography(.heading2)
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .fontWeight(.bold)
+            }
+            
+            Spacer()
+            
+            Text(videoData[currentVideoIndex].title)
+                .foregroundColor(.white)
+                .typography(.heading3)
+                .multilineTextAlignment(.center)
+                .fontWeight(.bold)
+                .padding(.bottom, 8)
+                .transition(.opacity)
+            
+            Text(videoData[currentVideoIndex].description)
+                .typography(.body)
+                .foregroundColor(.white)
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 16)
+
+            ActionButton(
+                text: "Next",
+                color: Color(
+                    UIColor(hexString: "#FF770E")!),
+                syncAction: handleNext
+            )
+        }
+        .padding(.vertical)
+        .padding(.horizontal, 16)
+        .background {
             Color.black
                 .ignoresSafeArea()
 
@@ -54,60 +88,21 @@ struct UpsellValueScreen: View {
                 }
                 Spacer()
             }
-
-            ZStack {
-                VStack {
-                    Spacer()
-                    LinearGradient(
-                        gradient: Gradient(colors: [
-                            .black.opacity(0),
-                            .black.opacity(0.5),
-                            .black.opacity(0.8),
-                            .black,
-                        ]),
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .frame(height: 400)
-
-                }
-
-                VStack {
-                    if !videoData[currentVideoIndex].headline.isEmpty {
-                        Text(videoData[currentVideoIndex].headline)
-                            .foregroundColor(.white)
-                            .font(.title)
-                            .multilineTextAlignment(.center)
-                            .fontWeight(.bold)
-                            .padding(.bottom, 8)
-                            .transition(.opacity)
-
-                    }
-                    Spacer()
-                    Text(videoData[currentVideoIndex].title)
-                        .foregroundColor(.white)
-                        .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .fontWeight(.bold)
-                        .padding(.bottom, 8)
-                        .transition(.opacity)
-                    Text(videoData[currentVideoIndex].description)
-                        .foregroundColor(.white)
-                        .font(.body)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom, 16)
-                        .transition(.opacity)
-
-                    ActionButton(
-                        text: "Next",
-                        color: Color(
-                            UIColor(hexString: "#FF770E")!),
-                        syncAction: handleNext
-                    )
-                }
-                .padding(.horizontal, 16)
+            
+            VStack {
+                Spacer()
+                LinearGradient(
+                    gradient: Gradient(colors: [
+                        .black.opacity(0),
+                        .black.opacity(0.5),
+                        .black.opacity(0.8),
+                        .black,
+                    ]),
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 400)
             }
-
         }
         .onChange(
             of: currentVideoIndex,

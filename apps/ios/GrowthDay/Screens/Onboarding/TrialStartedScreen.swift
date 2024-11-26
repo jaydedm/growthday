@@ -24,79 +24,74 @@ struct TrialStartScreen: View {
     ]
 
     var body: some View {
-        ZStack {
-            Color.white.ignoresSafeArea()
-
-            VStack(spacing: 24) {
-                // App Icon
-                Image("app_icon")
+        VStack {
+            Spacer()
+            
+            Image("app_icon")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 196, height: 96)
+            
+            TitleView(
+                title: "Your 7 day trial has started",
+                subtitle: "First 7 days free, cancel anytime",
+                color: Color.black
+            )
+            
+            Spacer()
+            
+            // Timeline Section
+            ZStack(alignment: .leading) {
+                Image("arrow")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: 72, height: 72)
-                    .padding(.top, 24)
-                TitleView(
-                    title: "Your 7 day trial has started",
-                    subtitle: "First 7 days free, cancel anytime",
-                    color: Color.black
-                )
+                    .frame(width: 55)
+                    .offset(x: -4)
                 
-                // Timeline Section
-                ZStack(alignment: .leading) {
-                    // Arrow background
-                    Image("arrow")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 55)
-                        .offset(x: -4)
-
-                    // Steps content
-                    VStack(
-                        spacing: UIDevice.current.userInterfaceIdiom == .pad
-                            ? 75 : 30
-                    ) {
-                        ForEach(0..<3) { index in
-                            HStack(alignment: .top, spacing: 16) {
-                                // Icon
-                                Image(trialSteps[index].icon)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(width: 48, height: 48)
-
-                                // Text content
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(trialSteps[index].title)
-                                        .font(.headline)
-                                        .foregroundColor(.black)
-
-                                    Text(trialSteps[index].description)
-                                        .font(.body)
-                                        .foregroundColor(.black)
-                                        .fixedSize(
-                                            horizontal: false, vertical: true)
-                                }
-
-                                Spacer()
+                // Steps content
+                VStack {
+                    ForEach(0..<3) { index in
+                        HStack(alignment: .top, spacing: 16) {
+                            // Icon
+                            Image(trialSteps[index].icon)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 48, height: 48)
+                            
+                            // Text content
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(trialSteps[index].title)
+                                    .font(.headline)
+                                    .foregroundColor(.black)
+                                
+                                Text(trialSteps[index].description)
+                                    .font(.body)
+                                    .foregroundColor(.black)
+                                    .fixedSize(
+                                        horizontal: false, vertical: true)
                             }
-                        }
-                        // Fake Row to extend the arrow
-                        HStack {
-                            Spacer().frame(height: 25)
+                            
+                            Spacer()
                         }
                     }
+                    
+                    // Fake Row to extend the arrow
+                    HStack {
+                        Spacer().frame(height: 25)
+                    }
                 }
-                .padding(.horizontal, 24)
-
-                Spacer()
-
-                ActionButton(
-                    text: "Continue",
-                    color: Color(
-                        UIColor(hexString: "#0077F7")!),
-                    syncAction: onComplete)
-
             }
-            .padding(.horizontal, 24)
+            
+            Spacer()
+            
+            ActionButton(
+                text: "Continue",
+                color: Color(
+                    UIColor(hexString: "#0077F7")!),
+                syncAction: onComplete)
+            
         }
+        .padding(.horizontal, 16)
     }
 }
 

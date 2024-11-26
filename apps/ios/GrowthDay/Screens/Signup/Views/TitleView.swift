@@ -14,18 +14,16 @@ struct TitleView: View {
     var body: some View {
         VStack(spacing: 8) {
             Text(title)
-                .font(.title)
+                .typography(.heading2)
                 .foregroundColor(color)
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
             
             if let subtitle = subtitle, !subtitle.isEmpty {
                 Text(subtitle)
                     .font(.subheadline)
                     .multilineTextAlignment(.center)
                     .foregroundColor(color)
-                    .padding(.bottom, 32)
             }
         }
     }

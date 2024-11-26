@@ -10,6 +10,48 @@ struct ForgotPasswordScreen: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.dismiss) private var dismiss
 
+    var body: some View {
+        VStack {
+            Spacer()
+            
+            LogoView()
+
+            TitleView(
+                title: "Forgot your Password?",
+                subtitle:
+                    "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it."
+            )
+            .padding(.bottom, 16)
+
+            if form.hasError {
+                ErrorTextView(errorMessage: form.errorMessage)
+            }
+
+            EmailInputField(
+                email: $form.email, placeholder: "Email Address"
+            )
+            
+            Spacer()
+            
+            ActionButton(
+                text: "Next",
+                color: Color(
+                    UIColor(hexString: "#FF770E")!),
+                asyncAction: handleResetPassword
+            )
+            .navigationDestination(isPresented: $isPasswordReset) {
+                ConfirmPasswordScreen(form: $form)
+            }
+        }
+        .padding(.horizontal, 16)
+        .background {
+            Image("background-step1")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+        }
+    }
+    
     func handleResetPassword() async {
         form.resetValidations()
         form.validateEmail()
@@ -38,51 +80,6 @@ struct ForgotPasswordScreen: View {
                 }
 
                 form.errorMessage = error.errorDescription
-            }
-        }
-    }
-
-    var body: some View {
-        ZStack {
-            Image("background-step1")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-
-            VStack {
-                Spacer()
-
-                VStack(spacing: 16) {
-                    LogoView()
-
-                    TitleView(
-                        title: "Forgot your Password?",
-                        subtitle:
-                            "Don’t worry, it happens. Just tell us your email address and we’ll send a verification code to it."
-                    )
-
-                    if form.hasError {
-                        ErrorTextView(errorMessage: form.errorMessage)
-                    }
-
-                    EmailInputField(
-                        email: $form.email, placeholder: "Email Address"
-                    )
-                    .padding(.bottom, 40)
-                    ActionButton(
-                        text: "Next",
-                        color: Color(
-                            UIColor(hexString: "#FF770E")!),
-                        asyncAction: handleResetPassword
-                    )
-                    .navigationDestination(isPresented: $isPasswordReset) {
-                        ConfirmPasswordScreen(form: $form)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 32)
-
-                Spacer()
             }
         }
     }

@@ -4,43 +4,38 @@ struct PreparingExperienceScreen: View {
     var onComplete: () -> Void
     
     var body: some View {
-        
-        ZStack {
-            Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
-            
-            VStack(spacing: 0) {
-                Image("notification_background")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .ignoresSafeArea()
-                
+            VStack {
                 Spacer()
-            }
-            
-            VStack(spacing: 80) {
-
+                
                 Image("app_icon")
                     .resizable()
                     .aspectRatio(contentMode: .fill)
                     .frame(width: 160, height: 160)
-                    .padding(.top, 48)
+                
                 
                 Text("Please wait while we prepare your experience.")
-                        .frame(maxWidth: .infinity)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .font(.title)
+                        .typography(.heading2)
                         .foregroundColor(.black)
-                        .fontWeight(.bold)
                         .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
                     
-                TimedProgressBar(onComplete: onComplete)
-                
                 Spacer()
                 
+                TimedProgressBar(onComplete: onComplete)
+                    .padding(.bottom, 24)
             }
-            .padding(.horizontal, 24)
-        }
+            .padding(.horizontal, 16)
+            .background {
+                Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
+                
+                VStack(spacing: 0) {
+                    Image("notification_background")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .ignoresSafeArea()
+                    
+                    Spacer()
+                }
+            }
     }
     
     private func handleNext() async {
@@ -56,14 +51,11 @@ struct TimedProgressBar: View {
     var onComplete: () -> Void
     
     var body: some View {
-        VStack {
-            ProgressView(value: progress, total: 1.0)
-                .progressViewStyle(LinearProgressViewStyle())
-                .padding()
-                .onAppear {
-                    startProgress()
-                }
-        }
+        ProgressView(value: progress, total: 1.0)
+            .progressViewStyle(LinearProgressViewStyle())
+            .onAppear {
+                startProgress()
+            }
     }
     
     private func startProgress() {

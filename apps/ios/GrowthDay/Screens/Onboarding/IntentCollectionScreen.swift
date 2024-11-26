@@ -34,67 +34,77 @@ struct IntentCollectionScreen: View {
     ]
 
     var body: some View {
-        ZStack {
+        VStack {
+            Spacer()
+            
+            LogoView()
+            
+            TitleView(
+                title:
+                    "Let's go to work. Select the areas you want to work on the MOST!"
+            )
+            .padding(.bottom, 24)
+            
+            Spacer()
+            
+            VStack(alignment: .center, spacing: 16) {
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[0])
+                    tagView(for: intents[1])
+                }
+                
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[2])
+                    tagView(for: intents[3])
+                    tagView(for: intents[4])
+                }
+                
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[5])
+                    tagView(for: intents[6])
+                    tagView(for: intents[7])
+                }
+                
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[8])
+                    tagView(for: intents[9])
+                    tagView(for: intents[10])
+                }
+                
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[11])
+                    tagView(for: intents[12])
+                }
+                
+                HStack(alignment: .center, spacing: 16) {
+                    tagView(for: intents[13])
+                    tagView(for: intents[14])
+                }
+            }
+            
+            if hasError {
+                ErrorTextView(errorMessage: errorMessage)
+            }
+            
+            Spacer()
+            
+            ActionButton(
+                text: "Next",
+                color: Color(
+                    UIColor(hexString: "#FF770E")!),
+                asyncAction: handleNext
+            )
+            
+        }
+        .padding(.horizontal, 16)
+        .background {
             Color.black
                 .ignoresSafeArea()
             
-            VStack {
-                LogoView()
-                Spacer()
-                TitleView(
-                    title:
-                        "Let's go to work. Select the areas you want to work on the MOST!"
-                ).padding(.bottom, 24)
-                VStack(alignment: .center, spacing: 16) {
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[0])
-                        tagView(for: intents[1])
-                    }
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[2])
-                        tagView(for: intents[3])
-                        tagView(for: intents[4])
-                    }
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[5])
-                        tagView(for: intents[6])
-                        tagView(for: intents[7])
-                    }
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[8])
-                        tagView(for: intents[9])
-                        tagView(for: intents[10])
-                    }
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[11])
-                        tagView(for: intents[12])
-                    }
-                    HStack(alignment: .center, spacing: 16) {
-                        tagView(for: intents[13])
-                        tagView(for: intents[14])
-                    }
-                }
-                
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
-                }
-                
-                Spacer()
-                ActionButton(
-                    text: "Next",
-                    color: Color(
-                        UIColor(hexString: "#FF770E")!),
-                    asyncAction: handleNext
-                )
-                
-            }
-            .padding(.horizontal, 16)
-            .background(
-                Image("background-step1")
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-            )
+            Image("background-step1")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
         }
     }
 

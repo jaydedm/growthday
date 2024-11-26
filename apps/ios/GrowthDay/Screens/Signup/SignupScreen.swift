@@ -12,32 +12,41 @@ struct SignUpScreen: View {
     @State private var errorMessage = ""
 
     var body: some View {
-        ZStack {
+        VStack {
+            Spacer()
+            
+            LogoView()
+            
+            TitleView(
+                title: "Create a FREE GrowthDay account",
+                subtitle: "World's #1 system for self-improvement"
+            )
+            
+            Spacer(minLength: 12)
+            
+            SignInOptionsView(
+                onEmailSignup: onEmailSignup,
+                onProviderSignIn: signInWithProvider
+            )
+            
+            AlreadyHaveAccountView(
+                parentId: Identifiers.Screens.SignUp.signupPage)
+            if hasError {
+                ErrorTextView(errorMessage: errorMessage)
+            }
+            
+            Spacer()
+            
+            SignupDisclaimerTextView()
+            
+            Spacer()
+        }
+        .padding(.horizontal, 16)
+        .background {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-
-            VStack {
-                Spacer()
-                LogoView()
-                TitleView(
-                    title: "Create a FREE GrowthDay account",
-                    subtitle: "World's #1 system for self-improvement"
-                )
-                SignInOptionsView(
-                    onEmailSignup: onEmailSignup,
-                    onProviderSignIn: signInWithProvider
-                )
-                AlreadyHaveAccountView(
-                    parentId: Identifiers.Screens.SignUp.signupPage)
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
-                }
-                Spacer()
-                SignupDisclaimerTextView()
-            }
-            .padding(.horizontal, 16)
         }
     }
 
@@ -157,8 +166,7 @@ struct SignInOptionsView: View {
                 }
             )
         }
-        .padding(.horizontal, 30)
-        .padding(.bottom, 24)
+        .padding(.vertical, 8)
     }
 
     private func handleEmailSignup() {
@@ -176,11 +184,10 @@ struct SignInOptionsView: View {
 
 struct SignupDisclaimerTextView: View {
     var body: some View {
-        Text(makeDisclaimerString()).font(.caption)
+        Text(makeDisclaimerString())
+            .typography(.caption)
             .foregroundColor(.white)
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 40)
-            .padding(.bottom, 32)
     }
 
     private func makeDisclaimerString() -> AttributedString {

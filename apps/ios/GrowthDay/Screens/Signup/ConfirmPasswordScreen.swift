@@ -10,59 +10,60 @@ struct ConfirmPasswordScreen: View {
     @Binding var form: ForgotPasswordForm
 
     var body: some View {
-        ZStack {
+        VStack {
+            Spacer()
+            LogoView()
+            
+            TitleView(
+                title: "Enter the 6-digit code",
+                subtitle: "Check \(form.email) for a verification code"
+            )
+            .padding(.bottom, 12)
+            
+            if form.hasError {
+                ErrorTextView(errorMessage: form.errorMessage)
+            }
+            
+            
+            VStack(spacing: 16) {
+                CodeInputField(code: $form.code)
+                    .padding(.bottom, 24)
+                
+                PasswordInputField(
+                    password: $form.newPassword,
+                    shouldShowPassword: $shouldShowPassword,
+                    placeholder: "New Password"
+                )
+                
+                ConfirmPasswordInputField(
+                    password: $form.confirmNewPassword)
+            }
+            
+            Spacer()
+            
+            ActionButton(
+                text: "Next",
+                color: Color(
+                    UIColor(hexString: "#FF770E")!),
+                syncAction: resetPassword
+            )
+            .navigationDestination(
+                isPresented: $isPasswordChangeComplete
+            ) {
+                ChangePasswordCompleteScreen(form: $form)
+            }
+            
+            ResendCodeButton(action: resendCode)
+                .padding(.bottom, 20)
+
+            ChangePasswordDisclaimerTextView()
+        }
+        .padding(.horizontal, 16)
+        .background {
             Image("background-step1")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-            VStack {
-                Spacer()
-
-                VStack(spacing: 16) {
-                    LogoView()
-
-                    TitleView(
-                        title: "Enter the 6-digit code",
-                        subtitle: "Check \(form.email) for a verification code"
-                    )
-
-                    if form.hasError {
-                        ErrorTextView(errorMessage: form.errorMessage)
-                    }
-
-                    CodeInputField(code: $form.code)
-
-                    PasswordInputField(
-                        password: $form.newPassword,
-                        shouldShowPassword: $shouldShowPassword,
-                        placeholder: "New Password"
-                    )
-
-                    ConfirmPasswordInputField(
-                        password: $form.confirmNewPassword)
-
-                    ActionButton(
-                        text: "Next",
-                        color: Color(
-                            UIColor(hexString: "#FF770E")!),
-                        syncAction: resetPassword
-                    )
-                    .navigationDestination(
-                        isPresented: $isPasswordChangeComplete
-                    ) {
-                        ChangePasswordCompleteScreen(form: $form)
-                    }
-
-                    ResendCodeButton(action: resendCode)
-
-                }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 30)
-
-                Spacer()
-
-                ChangePasswordDisclaimerTextView()
-            }
         }
     }
 
@@ -136,7 +137,6 @@ struct CodeInputField: View {
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.white, lineWidth: 2)
             )
-            .padding(.bottom, 16)
     }
 }
 
@@ -157,7 +157,6 @@ struct ConfirmPasswordInputField: View {
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.white, lineWidth: 2)
             )
-            .padding(.bottom, 24)
     }
 }
 
@@ -167,10 +166,8 @@ struct ResendCodeButton: View {
     var body: some View {
         Button(action: action) {
             Text("Resend Code")
-                .foregroundColor(.blue)
-                .font(.footnote)
-                .padding(.bottom, 24)
         }
+        .buttonStyle(.inline)
     }
 }
 
@@ -182,7 +179,6 @@ struct ChangePasswordDisclaimerTextView: View {
         .font(.footnote)
         .foregroundColor(Color.white.opacity(0.7))
         .multilineTextAlignment(.center)
-        .padding(.horizontal, 24)
     }
 }
 

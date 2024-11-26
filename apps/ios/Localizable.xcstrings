@@ -2219,6 +2219,9 @@
         }
       }
     },
+    "Build High Performance Habits" : {
+
+    },
     "Buyers:" : {
       "localizations" : {
         "de" : {
@@ -5206,10 +5209,10 @@
         }
       }
     },
-    "First Name" : {
+    "For more information, read our" : {
 
     },
-    "For more information, read our" : {
+    "For the best results and consistent growth, we highly recommend enabling notifications. Together, we can help you hit milestones every day" : {
 
     },
     "Forgot Password?" : {
@@ -6753,9 +6756,6 @@
           }
         }
       }
-    },
-    "Last Name" : {
-
     },
     "Leads :" : {
       "localizations" : {
@@ -8488,9 +8488,6 @@
           }
         }
       }
-    },
-    "Phone Number" : {
-
     },
     "Pick Your Plan" : {
       "extractionState" : "stale",

@@ -43,8 +43,65 @@ struct NotificationScreen: View {
     var onComplete: () -> Void
     
     var body: some View {
+        VStack {
+            Spacer()
+            
+            Image("app_icon")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 128, height: 128)
+            
+            VStack(spacing: 8) {
+                Text("Build High Performance Habits")
+                    .typography(.heading2)
+                
+                Text("For the best results and consistent growth, we highly recommend enabling notifications. Together, we can help you hit milestones every day")
+                    .typography(.body)
+            }
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.black.opacity(0.96))
+            .padding(.bottom, 24)
+            
+            ForEach(NotificationStep.allCases, id: \.self) { step in
+                HStack(alignment: .top, spacing: 16) {
+                    Image(step.icon)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 48, height: 48)
+                    
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(step.title)
+                            .font(.headline)
+                            .foregroundColor(.black)
+                        
+                        Text(step.description)
+                            .typography(.bodySmall)
+                            .foregroundColor(.black)
+                    }
+                    
+                    Spacer()
+                }
+            }
+            
+            Spacer(minLength: 12)
         
-        ZStack {
+            ActionButton(
+                text: "Next",
+                color: Color(
+                    UIColor(hexString: "#0077F7")!),
+                asyncAction: handleNext)
+            
+            Button(
+                action: onComplete,
+                label: {
+                    Text("Maybe Later")
+                }
+            )
+            .buttonStyle(.inline)
+            .padding(.bottom, 24)
+        }
+        .padding(.horizontal, 16)
+        .background {
             Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -55,74 +112,6 @@ struct NotificationScreen: View {
                 
                 Spacer()
             }
-            
-            VStack(spacing: 24) {
-                // App Icon
-                Image("app_icon")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 72, height: 72)
-                    .padding(.top, 24)
-                TitleView(
-                    title: "Build High Performance Habits",
-                    subtitle: "For the best results and consistent growth, we highly recommend enabling notifications. Together, we can help you hit milestones every day",
-                    color: Color.black
-                )
-                
-                VStack(
-                    spacing: UIDevice.current.userInterfaceIdiom == .pad
-                    ? 75 : 30
-                ) {
-                    ForEach(NotificationStep.allCases, id: \.self) { step in
-                        HStack(alignment: .top, spacing: 16) {
-                            // Icon
-                            Image(step.icon)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 48, height: 48)
-                            
-                            Toggle(isOn: Binding.constant(true)) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(step.title)
-                                        .font(.headline)
-                                        .foregroundColor(.black)
-                                    
-                                    Text(step.description)
-                                        .font(.body)
-                                        .foregroundColor(.black)
-                                        .fixedSize(
-                                            horizontal: false, vertical: true)
-                                }
-                            }
-                            .toggleStyle(SwitchToggleStyle(tint: .blue))
-                            .overlay(
-                                Color.clear
-                                    .allowsHitTesting(false)
-                            )
-                        }
-                    }
-                }
-                Spacer()
-                
-                VStack {
-                    ActionButton(
-                        text: "Next",
-                        color: Color(
-                            UIColor(hexString: "#0077F7")!),
-                        asyncAction: handleNext)
-                    
-                    Button(
-                        action: onComplete,
-                        label: {
-                            Text("Maybe Later")
-                                .font(.footnote)
-                                .fontWeight(.semibold)
-                                .foregroundColor(.blue)
-                        }
-                    )
-                }
-            }
-            .padding(.horizontal, 24)
         }
     }
     

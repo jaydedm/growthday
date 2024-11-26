@@ -11,10 +11,156 @@ struct ProfileCompletionScreen: View {
     @State private var hasError = false
     @State private var errorMessage = ""
     @State var userProfileViewModel: UserProfileViewModel
+    @FocusState private var focusedField: ProfileField?
     
     var body: some View {
-        
-        ZStack {
+        VStack {
+            Spacer(minLength: 36)
+            
+            Image("app_icon")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 128, height: 128)
+            
+            TitleView(
+                title:
+                    "Let’s complete your profile to access your membership",
+                color: Color.black
+            )
+            
+            ScrollView {
+                VStack(spacing: 24) {
+                    TextField("", text: $firstName)
+                        .foregroundColor(.black)
+                        .padding()
+                        .background(Color.white)
+                        .cornerRadius(8)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(
+                                    Color(UIColor.systemGray),
+                                    lineWidth: 1
+                                )
+                            
+                            if firstName.isEmpty {
+                                HStack {
+                                    Text(ProfileField.firstName.rawValue)
+                                        .foregroundStyle(Color.black.opacity(0.6))
+                                        .typography(.bodySmall)
+                                        .padding(.leading, 16)
+                                        .allowsHitTesting(false)
+                                    
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .focused($focusedField, equals: ProfileField.firstName)
+                        .onSubmit {
+                            withAnimation {
+                                focusedField = .lastName
+                            }
+                        }
+                        .submitLabel(.next)
+                    
+                    TextField("", text: $lastName)
+                        .foregroundColor(.black)
+                        .padding()
+                        .background(Color.white)
+                        .cornerRadius(8)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(
+                                    Color(UIColor.systemGray),
+                                    lineWidth: 1
+                                )
+                            
+                            if lastName.isEmpty {
+                                HStack {
+                                    Text(ProfileField.lastName.rawValue)
+                                        .foregroundStyle(Color.black.opacity(0.6))
+                                        .typography(.bodySmall)
+                                        .padding(.leading, 16)
+                                        .allowsHitTesting(false)
+                                    
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .focused($focusedField, equals: ProfileField.lastName)
+                        .onSubmit {
+                            withAnimation {
+                                focusedField = .phoneNumber
+                            }
+                        }
+                        .submitLabel(.next)
+                    
+                    iPhoneNumberField("", text: $phoneNumber)
+                        .flagHidden(false)
+                        .prefixHidden(false)
+                        .maximumDigits(15)
+                        .clearButtonMode(.never)
+                        .onNumberChange { phoneNumber in
+                            if let phoneNumber = phoneNumber {
+                                let country = String(phoneNumber.countryCode)
+                                let nationalNumber = String(phoneNumber.nationalNumber)
+                                formattedPhoneNumber = "+" + country + nationalNumber
+                            }
+                        }
+                        .onReturn { _ in
+                            dismissKeyboard()
+                        }
+                        .foregroundColor(UIColor.black)
+                        .padding()
+                        .background(Color.white)
+                        .cornerRadius(8)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(
+                                    Color(UIColor(hexString: "#8E8E93")!),
+                                    lineWidth: 1
+                                )
+                            
+                            if phoneNumber.isEmpty {
+                                HStack {
+                                    Text(ProfileField.phoneNumber.rawValue)
+                                        .foregroundStyle(Color.black.opacity(0.6))
+                                        .typography(.bodySmall)
+                                        .padding(.leading, 48)
+                                        .allowsHitTesting(false)
+                                    
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .focused($focusedField, equals: ProfileField.phoneNumber)
+                    
+                    if hasError {
+                        ErrorTextView(errorMessage: errorMessage)
+                    }
+                }
+            }
+            .scrollIndicators(.never)
+            
+            Spacer()
+            
+            if focusedField != nil, focusedField.unsafelyUnwrapped == .phoneNumber {
+                VStack {
+                    ActionButton(
+                        text: "Submit",
+                        color: Color(
+                            UIColor(hexString: "#0077F7")!),
+                        asyncAction: handleSubmit)
+                }
+            }
+        }
+        .onFirstAppear {
+            focusedField = .firstName
+        }
+        .padding(.horizontal, 16)
+        .onTapGesture {
+            hideKeyboard()
+        }
+        .background {
             Color(UIColor(hexString: "#FBEADE")!).ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -25,112 +171,6 @@ struct ProfileCompletionScreen: View {
                 
                 Spacer()
             }
-            
-            VStack(spacing: 24) {
-                Image("app_icon")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 72, height: 72)
-                    .padding(.top, 24)
-                
-                TitleView(
-                    title:
-                        "Let’s complete your profile to access your membership",
-                    color: Color.black
-                )
-                
-                VStack(
-                    spacing: UIDevice.current.userInterfaceIdiom == .pad
-                    ? 75 : 30
-                ) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("First Name")
-                            .font(.headline)
-                            .foregroundColor(.black)
-                        TextField("First Name", text: $firstName)
-                            .foregroundColor(.black)
-                            .padding()
-                            .background(Color.white)
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(
-                                        Color(UIColor.systemGray),
-                                        lineWidth: 1
-                                    )
-                            )
-                            .submitLabel(.done)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Last Name")
-                            .font(.headline)
-                            .foregroundColor(.black)
-                        TextField("Last Name", text: $lastName)
-                            .foregroundColor(.black)
-                            .padding()
-                            .background(Color.white)
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(
-                                        Color(UIColor.systemGray),
-                                        lineWidth: 1
-                                    )
-                            )
-                            .submitLabel(.done)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Phone Number")
-                            .font(.headline)
-                            .foregroundColor(.black)
-                        
-                        iPhoneNumberField("Phone Number", text: $phoneNumber)
-                            .flagHidden(false)
-                            .prefixHidden(false)
-                            .maximumDigits(15)
-                            .clearButtonMode(.never)
-                            .onNumberChange { phoneNumber in
-                                if let phoneNumber = phoneNumber {
-                                    let country = String(phoneNumber.countryCode)
-                                    let nationalNumber = String(phoneNumber.nationalNumber)
-                                    formattedPhoneNumber = "+" + country + nationalNumber
-                                }
-                            }
-                            .foregroundColor(UIColor.black)
-                            .padding()
-                            .background(Color.white)
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(
-                                        Color(UIColor(hexString: "#8E8E93")!),
-                                        lineWidth: 1
-                                    )
-                            )
-                            .submitLabel(.done)
-                    }
-                    
-                    if hasError {
-                        ErrorTextView(errorMessage: errorMessage)
-                    }
-                    
-                }
-                Spacer()
-                
-                VStack {
-                    ActionButton(
-                        text: "Submit",
-                        color: Color(
-                            UIColor(hexString: "#0077F7")!),
-                        asyncAction: handleSubmit)
-                }
-            }
-            .padding(.horizontal, 24)
-        }
-        .onTapGesture {
-            hideKeyboard()
         }
     }
     
@@ -176,6 +216,12 @@ struct ProfileCompletionScreen: View {
     
     private func hideKeyboard() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+    
+    private enum ProfileField: String {
+        case firstName = "First Name"
+        case lastName = "Last Name"
+        case phoneNumber = "Phone Number"
     }
 }
 
