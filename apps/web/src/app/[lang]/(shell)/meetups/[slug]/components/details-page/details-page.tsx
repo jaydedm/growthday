@@ -7,7 +7,7 @@ import {
   AssignmentOutlined,
   CalendarToday
 } from '@mui/icons-material';
-import { Box, Card, CardContent, Divider, Typography } from '@mui/material';
+import { Box, Card, CardContent, Chip, Divider, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2/Grid2';
 import dayjs from 'dayjs';
 import Image from 'next/image';
@@ -66,6 +66,18 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
               />
             </Typography>
           </Grid>
+          {serverMeetup.liveState === 'LIVE' && (
+            <Grid>
+              <Chip
+                color="error"
+                size="small"
+                sx={{
+                  borderRadius: 1
+                }}
+                label={<Trans id="community.meetups.card.liveBadge">LIVE</Trans>}
+              />
+            </Grid>
+          )}
         </Grid>
         <Grid xs={'auto'}>
           <Suspense fallback={null}>
