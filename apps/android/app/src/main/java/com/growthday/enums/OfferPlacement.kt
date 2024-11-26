@@ -8,5 +8,6 @@ enum class OfferPlacement(val value: String) {
     CHECKLIST("checklist"),
     JOURNAL("journal"),
     NONE("default"),
+    MASTERY("01_MASTERY"),
     MEDIA_PLAYER("media-player"),
 }

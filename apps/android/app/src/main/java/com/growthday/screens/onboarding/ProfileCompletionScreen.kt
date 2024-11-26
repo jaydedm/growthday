@@ -1,0 +1,269 @@
+package com.growthday.screens.onboarding
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.growthday.R
+import com.growthday.styles.DayBreak
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
+import com.growthday.utils.isValidPhoneNumber
+import com.hbb20.CountryCodePicker
+
+@Composable
+fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) {
+    var firstName by remember { mutableStateOf("") }
+    var lastName by remember { mutableStateOf("") }
+    var phoneNumber by remember { mutableStateOf("") }
+    var countryCode by remember { mutableStateOf("+1") }
+    var regionCode by remember { mutableStateOf("US") }
+    var firstNameError by remember { mutableStateOf(false) }
+    var lastNameError by remember { mutableStateOf(false) }
+    var phoneError by remember { mutableStateOf(false) }
+    val phoneWithCode = "$countryCode$phoneNumber"
+    var showValidationErrors by remember { mutableStateOf(false) }
+
+    fun validateInputs(): Boolean {
+        var isValid = true
+        firstNameError = firstName.isBlank()
+        lastNameError = lastName.isBlank()
+        phoneError = !isValidPhoneNumber(phoneWithCode, regionCode)
+
+        if (firstNameError || lastNameError || phoneError) {
+            isValid = false
+        }
+        return isValid
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(Color(0xFFFDDEC0), Color.White)))
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Image(
+                    painter = painterResource(id = R.drawable.profile_background),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(310.dp)
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .offset(y = 100.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.profile_completion_message),
+                            style = typography(TextVariant.Heading1),
+                            textAlign = TextAlign.Center,
+                            color = Color.Black,
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(100.dp))
+
+                    Column(modifier = Modifier.padding(vertical = 24.dp)) {
+                        OutlinedTextField(
+                            value = firstName,
+                            onValueChange = {
+                                firstName = it
+                            },
+                            placeholder = {
+                                Text(
+                                    text = stringResource(id = R.string.first_name_required),
+                                    style = typography(TextVariant.BodySmall),
+                                    color = Color.Gray,
+                                )
+                            },
+                            isError = showValidationErrors && firstNameError,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.White,
+                                unfocusedContainerColor = Color.White,
+                                errorContainerColor = Color.White,
+                                focusedBorderColor = Color(0xFFFF770E),
+                                unfocusedBorderColor = Color.Gray,
+                            )
+                        )
+
+                        if (showValidationErrors && firstNameError) {
+                            Text(
+                                text = stringResource(R.string.first_name_required_error),
+                                color = Color.Red,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+
+                        OutlinedTextField(
+                            value = lastName,
+                            onValueChange = {
+                                lastName = it
+                            },
+                            placeholder = {
+                                Text(
+                                    text = stringResource(id = R.string.last_name_required),
+                                    style = typography(TextVariant.BodySmall),
+                                    color = Color.Gray
+                                )
+                            },
+                            isError = showValidationErrors && lastNameError,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.White,
+                                unfocusedContainerColor = Color.White,
+                                errorContainerColor = Color.White,
+                                focusedBorderColor = Color(0xFFFF770E),
+                                unfocusedBorderColor = Color.Gray
+                            )
+                        )
+
+                        if (showValidationErrors && lastNameError) {
+                            Text(
+                                text = stringResource(R.string.last_name_required_error),
+                                color = Color.Red,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+
+                        OutlinedTextField(
+                            value = phoneNumber,
+                            onValueChange = {
+                                phoneNumber = it.filter { char -> char.isDigit() }
+                            },
+                            placeholder = {
+                                Text(
+                                    text = stringResource(R.string.phone_number),
+                                    style = typography(TextVariant.BodySmall),
+                                    color = Color.Gray,
+                                )
+                            },
+                            prefix = {
+                                AndroidView(
+                                    factory = { context ->
+                                        CountryCodePicker(context).apply {
+                                            showFullName(false)
+                                            showCloseIcon(true)
+                                            setCountryForNameCode("US")
+                                            setContentColor(Color.Black.toArgb())
+                                            setArrowColor(Color.Black.toArgb())
+                                            countryCode = selectedCountryCodeWithPlus
+                                            regionCode = selectedCountryNameCode
+                                            setOnCountryChangeListener {
+                                                countryCode = selectedCountryCodeWithPlus
+                                                regionCode = selectedCountryNameCode
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.padding(end = 8.dp)
+                                )
+                            },
+                            isError = showValidationErrors && phoneError,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.White,
+                                unfocusedContainerColor = Color.White,
+                                errorContainerColor = Color.White,
+                                focusedBorderColor = Color(0xFFFF770E),
+                                unfocusedBorderColor = Color.Gray
+                            )
+                        )
+
+                        if (showValidationErrors && phoneError) {
+                            Text(
+                                text = stringResource(R.string.please_enter_valid_error),
+                                color = Color.Red,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Button(
+                            onClick = {
+                                showValidationErrors = true
+                                if (validateInputs()) {
+                                    navigate(Triple(firstName, lastName, phoneWithCode))
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(46.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = DayBreak,
+                                disabledContainerColor = DayBreak.copy(alpha = 0.5f)
+                            )
+                        ) {
+                            Text(
+                                text = stringResource(R.string.complete_profile),
+                                style = typography(TextVariant.ButtonSmall),
+                                color = Color.White
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ProfileCompletionScreenPreview() {
+    ProfileCompletionScreen(navigate = {})
+}

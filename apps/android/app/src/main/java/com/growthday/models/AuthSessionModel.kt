@@ -18,20 +18,25 @@ import com.amplifyframework.auth.cognito.options.AuthFlowType
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import com.growthday.enums.ParameterStoreKey
+import com.growthday.services.api.response.Response
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.growthday.services.api.requests.completeProfile as requestCompleteProfile
 
 @HiltViewModel
 class AuthSessionModel @Inject constructor(
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
+    private val getUserProfilerUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
+
     companion object {
         suspend fun getUser(): AuthUser {
             return Amplify.Auth.getCurrentUser()
@@ -41,14 +46,17 @@ class AuthSessionModel @Inject constructor(
     private val tag = "AuthSessionModel"
 
     val authStatus = MutableStateFlow(AuthStatus.INITIALIZING)
+    val isAuthenticating = MutableStateFlow(false)
+    val hasOnboarded = MutableStateFlow(false)
+    val error = MutableStateFlow<AuthException?>(null)
+
     val userId = MutableStateFlow<String?>(null)
     val email = MutableLiveData<String?>(null)
     val zipCode = MutableLiveData<String?>(null)
     val timezone = MutableLiveData<String?>(null)
     val phone = MutableLiveData<String?>(null)
     val groups = MutableLiveData<List<String?>>(emptyList())
-    val isAuthenticating = MutableStateFlow(false)
-    val error = MutableStateFlow<AuthException?>(null)
+    val profileCompleted = MutableLiveData(false)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -61,20 +69,53 @@ class AuthSessionModel @Inject constructor(
             try {
                 val session = Amplify.Auth.fetchAuthSession()
                 if (session.isSignedIn) {
-                    val user = Amplify.Auth.getCurrentUser()
-                    getGroups()
-                    getZipCode()
-                    getTimeZone()
-                    getPhone()
-                    getEmail()
-                    authStatus.value = AuthStatus.SIGNED_IN
-                    userId.value = user.userId
+                    populateUserAttributes().also {
+                        authStatus.value = AuthStatus.SIGNED_IN
+                    }
                 } else {
                     authStatus.value = AuthStatus.SIGNED_OUT
                 }
             } catch (error: AuthException) {
                 authStatus.value = AuthStatus.SIGNED_OUT
                 Log.e(tag, "Failed to fetch auth session: $error") // NON-NLS
+            }
+        }
+    }
+
+    fun completeProfile(
+        firstName: String,
+        lastName: String,
+        phoneNumber: String,
+    ) {
+        viewModelScope.launch {
+            requestCompleteProfile(firstName, lastName, phoneNumber)?.let {
+                populateUserAttributes().also {
+                    authStatus.value = AuthStatus.ONBOARDED
+                }
+            } ?: run {
+                authStatus.value = AuthStatus.SIGNED_OUT
+            }
+        }
+    }
+
+    private suspend fun AuthSessionModel.populateUserAttributes(): AuthUser {
+        val user = Amplify.Auth.getCurrentUser()
+        userId.value = user.userId
+        fetchUserGroups()
+        fetchUserEmail()
+        fetchUserZipCode()
+        fetchUserTimeZone()
+        fetchUserPhone()
+        fetchProfileCompleted()
+        fetchHasOnboarded()
+        return user
+    }
+
+    private suspend fun AuthSessionModel.fetchHasOnboarded() {
+        getUserProfilerUseCase.invoke().collect { response ->
+            if (response is Response.Success) {
+                val attributes = response.data.attributes
+                hasOnboarded.value = attributes?.intents?.isNotEmpty() == true
             }
         }
     }
@@ -89,7 +130,9 @@ class AuthSessionModel @Inject constructor(
 
     fun signIn(email: String, password: String) {
         clearErrors()
-        if (isAuthenticating.value == false) isAuthenticating.value = true
+        if (!isAuthenticating.value) {
+            isAuthenticating.value = true
+        }
         viewModelScope.launch {
             try {
                 val options = AWSCognitoAuthSignInOptions.builder()
@@ -97,15 +140,10 @@ class AuthSessionModel @Inject constructor(
                     .build()
                 val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
-                    val user = Amplify.Auth.getCurrentUser()
-                    RevenueCatService.signIn(user.userId)
-                    authStatus.value = AuthStatus.SIGNED_IN
-                    userId.value = user.userId
-                    getGroups()
-                    getEmail()
-                    getZipCode()
-                    getTimeZone()
-                    getPhone()
+                    populateUserAttributes().also {
+                        RevenueCatService.signIn(it.userId)
+                        authStatus.value = AuthStatus.SIGNED_IN
+                    }
                 }
             } catch (e: AuthException) {
                 Log.e(tag, "Failed to sign in: $e") // NON-NLS
@@ -159,7 +197,19 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    private suspend fun getEmail() {
+    private suspend fun fetchProfileCompleted() {
+        try {
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
+            val profileCompletedAttribute = attributesResult.firstOrNull {
+                it.key == AuthUserAttributeKey.custom("profile_completed")
+            }
+            profileCompleted.value = profileCompletedAttribute?.value == "true"
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun fetchUserEmail() {
         try {
             val attributesResult = Amplify.Auth.fetchUserAttributes()
             val emailAttribute =
@@ -170,7 +220,7 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    private suspend fun getZipCode() {
+    private suspend fun fetchUserZipCode() {
         try {
             val attributesResult = Amplify.Auth.fetchUserAttributes()
 
@@ -182,7 +232,7 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    private suspend fun getTimeZone() {
+    private suspend fun fetchUserTimeZone() {
         try {
             val attributesResult = Amplify.Auth.fetchUserAttributes()
 
@@ -194,7 +244,7 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    private suspend fun getPhone() {
+    private suspend fun fetchUserPhone() {
         try {
             val attributesResult = Amplify.Auth.fetchUserAttributes()
 
@@ -206,7 +256,7 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    private suspend fun getGroups() {
+    private suspend fun fetchUserGroups() {
         try {
             val session = Amplify.Auth.fetchAuthSession() as AWSCognitoAuthSession
             session.accessToken?.let { token ->
@@ -261,6 +311,7 @@ class AuthSessionModel @Inject constructor(
         Amplify.Auth.signOut()
         authStatus.value = AuthStatus.SIGNED_OUT
         userId.value = null
+        hasOnboarded.value = false
     }
 
     suspend fun updateTimezone(timezone: String): AuthUpdateAttributeResult {
@@ -295,9 +346,13 @@ class AuthSessionModel @Inject constructor(
         error.value = null
     }
 
+    fun changeAuthStatus(status: AuthStatus) {
+        authStatus.value = status
+    }
 }
 
 enum class AuthStatus {
+    ONBOARDED,
     SIGNED_IN,
     SIGNED_OUT,
     INITIALIZING

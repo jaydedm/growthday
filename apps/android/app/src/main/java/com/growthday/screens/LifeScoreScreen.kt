@@ -133,6 +133,12 @@ fun LifeScoreScreen() {
                             navController.navigate(
                                 Screen.LifescoreAssessment.routeTemplate,
                             )
+                        },
+                        onComplete = { hasPurchased ->
+                            if (hasPurchased) {
+                                navController.navigate(
+                                    Screen.LifescoreAssessment.routeTemplate,
+                                )                            }
                         }
                     )
                 }) {

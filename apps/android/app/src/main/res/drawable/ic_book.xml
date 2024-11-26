@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M3.875,7C3.875,4.722 5.722,2.875 8,2.875H17C19.278,2.875 21.125,4.722 21.125,7V17C21.125,19.278 19.278,21.125 17,21.125H8C5.722,21.125 3.875,19.278 3.875,17V7ZM8,4.125C6.412,4.125 5.125,5.412 5.125,7V17C5.125,18.588 6.412,19.875 8,19.875H17C18.588,19.875 19.875,18.588 19.875,17V7C19.875,5.412 18.588,4.125 17,4.125H8Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M8.125,20.5V3.5H9.375V20.5H8.125Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M11.375,8.5C11.375,8.155 11.655,7.875 12,7.875H17C17.345,7.875 17.625,8.155 17.625,8.5C17.625,8.845 17.345,9.125 17,9.125H12C11.655,9.125 11.375,8.845 11.375,8.5Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M11.375,11.5C11.375,11.155 11.655,10.875 12,10.875H17C17.345,10.875 17.625,11.155 17.625,11.5C17.625,11.845 17.345,12.125 17,12.125H12C11.655,12.125 11.375,11.845 11.375,11.5Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M2.625,8C2.625,7.655 2.905,7.375 3.25,7.375H5.75C6.095,7.375 6.375,7.655 6.375,8C6.375,8.345 6.095,8.625 5.75,8.625H3.25C2.905,8.625 2.625,8.345 2.625,8Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M2.625,11.5C2.625,11.155 2.905,10.875 3.25,10.875H5.75C6.095,10.875 6.375,11.155 6.375,11.5C6.375,11.845 6.095,12.125 5.75,12.125H3.25C2.905,12.125 2.625,11.845 2.625,11.5Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+  <path
+      android:pathData="M2.625,15C2.625,14.655 2.905,14.375 3.25,14.375H5.75C6.095,14.375 6.375,14.655 6.375,15C6.375,15.345 6.095,15.625 5.75,15.625H3.25C2.905,15.625 2.625,15.345 2.625,15Z"
+      android:fillColor="#FF770E"
+      android:fillType="evenOdd"/>
+</vector>

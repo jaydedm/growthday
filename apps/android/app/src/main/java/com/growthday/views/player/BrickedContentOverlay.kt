@@ -140,7 +140,8 @@ private fun UpgradeButton() {
                 paywallProvider.showPaywallForLockedContent(
                     entitlements = requiredEntitlements.value,
                     placement = placement,
-                    validEntitlementsClickHandler = {}
+                    validEntitlementsClickHandler = {},
+                    onComplete = {}
                 )
             }
         }

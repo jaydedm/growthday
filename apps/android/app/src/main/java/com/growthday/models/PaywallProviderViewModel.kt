@@ -16,17 +16,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class PaywallProviderViewModel : ViewModel(), PaywallListener {
+class PaywallProviderViewModel : ViewModel() {
+
     private val _dialogOptions = MutableStateFlow<PaywallDialogOptions?>(null)
     val dialogOptions: StateFlow<PaywallDialogOptions?> = _dialogOptions
     private val _requiredEntitlements = MutableStateFlow(Entitlement.baseSubscription)
     val requiredEntitlements: StateFlow<List<Entitlement>> = _requiredEntitlements
 
-    override fun onPurchaseCompleted(
-        customerInfo: CustomerInfo,
-        storeTransaction: StoreTransaction
-    ) {
-        super.onPurchaseCompleted(customerInfo, storeTransaction)
+    private fun fetchCustomerInfo() {
         CoroutineScope(Dispatchers.Main).launch {
             RevenueCatService.getCustomerInfo()
         }
@@ -35,7 +32,8 @@ class PaywallProviderViewModel : ViewModel(), PaywallListener {
     fun showPaywallForLockedContent(
         entitlements: List<Entitlement> = Entitlement.baseSubscription,
         placement: OfferPlacement,
-        validEntitlementsClickHandler: () -> Unit
+        validEntitlementsClickHandler: () -> Unit,
+        onComplete: (Boolean) -> Unit,
     ) {
         viewModelScope.launch {
             val hasEntitlement = RevenueCatService.hasValidEntitlement(entitlements)
@@ -45,9 +43,27 @@ class PaywallProviderViewModel : ViewModel(), PaywallListener {
             } else {
                 _dialogOptions.value = PaywallDialogOptions.Builder()
                     .setShouldDisplayBlock { true }
-                    .setListener(this@PaywallProviderViewModel)
                     .setOffering(offering)
-                    .setDismissRequest { _dialogOptions.value = null }
+                    .setListener(
+                        object : PaywallListener {
+                            override fun onPurchaseCompleted(
+                                customerInfo: CustomerInfo,
+                                storeTransaction: StoreTransaction,
+                            ) {
+                                fetchCustomerInfo()
+                                onComplete(true)
+                            }
+
+                            override fun onRestoreCompleted(customerInfo: CustomerInfo) {
+                                fetchCustomerInfo()
+                                onComplete(true)
+                            }
+                        }
+                    )
+                    .setDismissRequest {
+                        _dialogOptions.value = null
+                        onComplete(false)
+                    }
                     .build()
             }
         }

@@ -191,7 +191,10 @@ fun JournalEditorFooter(
                 onClick = {
                     paywallProvider.showPaywallForLockedContent(
                         placement = OfferPlacement.JOURNAL,
-                        validEntitlementsClickHandler = onNextClick
+                        validEntitlementsClickHandler = onNextClick,
+                        onComplete = { hasPurchased ->
+                            if (hasPurchased) onNextClick()
+                        }
                     )
                 },
                 enabled = currentQuestionIndex < (questions.size - 1) || isSaveEnabled,

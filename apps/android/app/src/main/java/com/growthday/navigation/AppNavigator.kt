@@ -22,6 +22,7 @@ import com.growthday.views.PaywallProvider
 fun AppNavigator() {
     val authSession = LocalAuthSession.current
     val authStatus = authSession.authStatus.collectAsState()
+    val hasUserOnboarded = authSession.hasOnboarded.collectAsState()
     val userId = authSession.userId.collectAsState()
     val email = authSession.email.observeAsState()
 
@@ -34,27 +35,34 @@ fun AppNavigator() {
     }
 
     when (authStatus.value) {
-        AuthStatus.INITIALIZING -> {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .background(Color.White)
-                    .testTag(Identifiers.LOADING_INDICATOR)
-            ) {
-                CircularProgressIndicator()
-            }
+        AuthStatus.INITIALIZING -> Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .background(Color.White)
+                .testTag(Identifiers.LOADING_INDICATOR)
+        ) {
+            CircularProgressIndicator()
         }
 
-        AuthStatus.SIGNED_IN -> {
+        AuthStatus.SIGNED_IN -> if (hasUserOnboarded.value) {
+            NavigateToAuthenticatedStack()
+        } else {
             PaywallProvider {
-                AuthenticatedStack()
+                OnboardingStack { (firstName, lastName, phone) ->
+                    authSession.completeProfile(firstName, lastName, phone)
+                }
             }
         }
 
-        AuthStatus.SIGNED_OUT -> {
-            UnauthenticatedStack()
-        }
+        AuthStatus.ONBOARDED -> authSession.changeAuthStatus(AuthStatus.SIGNED_IN)
 
-        else -> {}
+        AuthStatus.SIGNED_OUT -> UnauthenticatedStack()
+    }
+}
+
+@Composable
+private fun NavigateToAuthenticatedStack() {
+    PaywallProvider {
+        AuthenticatedStack()
     }
 }

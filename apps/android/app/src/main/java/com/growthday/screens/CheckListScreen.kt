@@ -677,7 +677,10 @@ fun AddChecklistItemButton(
             .clickable {
                 paywallProvider.showPaywallForLockedContent(
                     placement = OfferPlacement.CHECKLIST,
-                    validEntitlementsClickHandler = onAddClicked
+                    validEntitlementsClickHandler = onAddClicked,
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) onAddClicked()
+                    }
                 )
             },
         leadingContent = {

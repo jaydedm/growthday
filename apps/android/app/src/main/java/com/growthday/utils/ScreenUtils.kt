@@ -1,8 +1,13 @@
 package com.growthday.utils
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 // Returns the screen width divided by a limit, adjusted for padding.
 // This is mainly used to calculate the size of an item (e.g., a participant's video feed) in a daily call UI,
@@ -27,4 +32,21 @@ fun Context.getScreenHeightByLimit(rowsLimit: Double): Dp {
         else -> 60.dp
     }
     return ((screenHeightInDp / rowsLimit).toFloat().dp - padding)
+}
+
+@Composable
+fun HideStatusBar() {
+    val context = LocalContext.current
+    val activity = context.findActivity()
+    activity?.let {
+        DisposableEffect(Unit) {
+            val window = it.window
+            val controller = WindowInsetsControllerCompat(window, window.decorView)
+            controller.hide(WindowInsetsCompat.Type.statusBars())
+
+            onDispose {
+                controller.show(WindowInsetsCompat.Type.statusBars())
+            }
+        }
+    }
 }
