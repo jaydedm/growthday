@@ -78,8 +78,10 @@ export function ChecklistListItem({
    * Save changes to title.
    */
   const saveTitle = async () => {
-    const updatedChecklistItem = { ...item, title };
-    onChange([], [updatedChecklistItem]);
+    if (title.trim().length > 0) {
+      const updatedChecklistItem = { ...item, title };
+      onChange([], [updatedChecklistItem]);
+    }
   };
 
   /**
@@ -396,7 +398,7 @@ export function ChecklistListItem({
         }}
         elevation={2}
       >
-      
+
         {(isCurrentDay || userIsDev) && (
           <MenuItem
             id="checklist-item-recurrence-button"

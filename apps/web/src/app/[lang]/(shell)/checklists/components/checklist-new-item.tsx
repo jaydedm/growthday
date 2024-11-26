@@ -160,7 +160,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
       />
 
       {/* If the text input has any characters added, show the save button */}
-      {title.length > 0 && (
+      {title.trim().length > 0 && (
         <Box display="flex" flexDirection="column" justifyContent="center">
           <Button
             id="checklist-new-item-save-button"
