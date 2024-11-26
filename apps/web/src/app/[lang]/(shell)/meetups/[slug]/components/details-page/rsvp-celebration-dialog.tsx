@@ -13,10 +13,11 @@ import Image from 'next/image';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { Plural, Trans } from '@lingui/macro';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
-import { CalendarToday, AccessTime, ReplyRounded } from '@mui/icons-material';
+import { CalendarToday, AccessTime } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import { TimezoneLabel } from '../../../components/timezone-label';
 import { SocialShareDialogTrigger } from '@/components/social-share/social-share-button';
+import { AddToCalendarButton } from '@/app/[lang]/(shell)/learn/components/live-events/add-to-calendar-button';
 
 export type RsvpCelebrationDialogProps = DialogProps & {
   meetup: MeetupSelectedSet;
@@ -84,11 +85,7 @@ export function RsvpCelebrationDialog({
                   <Button
                     fullWidth
                     {...props}
-                    startIcon={
-                      <ReplyRounded
-                        sx={{ transform: 'rotate(180deg) scaleY(-1)' }}
-                      />
-                    }
+                    size="large"
                   >
                     <Trans id="meetups.details.rsvpSuccess.invite">
                       Invite more friends
@@ -98,11 +95,7 @@ export function RsvpCelebrationDialog({
               </SocialShareDialogTrigger>
             </Grid>
             <Grid xs={12} sm={4}>
-              <Button fullWidth variant="text" startIcon={<CalendarToday />}>
-                <Trans id="meetups.details.rsvpSuccess.addToCalendar">
-                  Add to calendar
-                </Trans>
-              </Button>
+              <AddToCalendarButton meetup={meetup} />
             </Grid>
           </Grid>
         </Box>
