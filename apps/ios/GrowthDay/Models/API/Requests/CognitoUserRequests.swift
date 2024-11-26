@@ -17,9 +17,9 @@ extension GraphQLRequest {
         return GraphQLRequest<CognitoUser>(
             document: document,
             variables: [
-                "familyName": familyName as Any,
-                "givenName": givenName as Any,
-                "phoneNumber": phoneNumber as Any
+                "family_name": familyName as Any,
+                "given_name": givenName as Any,
+                "phone_number": phoneNumber as Any
             ],
             responseType: CognitoUser.self,
             decodePath: "completeProfile",
