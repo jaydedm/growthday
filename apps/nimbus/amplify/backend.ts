@@ -12,7 +12,6 @@ import { postSignupConfirmation } from './functions/auth/post-signup-confirmatio
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
-import { createInviteUsersWorkflow } from './functions/invite-users/invite-users-workflow';
 import { addMessageHandler } from './functions/mutations/add-message/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
 import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
@@ -50,6 +49,8 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
 import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
+import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
+import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -97,7 +98,9 @@ const backend = defineBackend({
   joinMeetupHandler,
   onMeetupEndHandler,
 
-  getDelphiJWTHandler
+  getDelphiJWTHandler,
+
+  createGiftSubscriptionsHandler
 });
 
 export type Backend = typeof backend;
@@ -199,4 +202,4 @@ enabledXrayInLambdas(
   backend.updatePaymentMethodHandler.resources.cfnResources.cfnFunction
 );
 
-createInviteUsersWorkflow(backend);
+createGiftSubscriptionWorkflow(backend);

@@ -1,0 +1,70 @@
+import type { Handler } from 'aws-lambda';
+import { appsyncClient } from '../../../utils/appsync-client';
+import type { GraphQLResult } from 'aws-amplify/api';
+import { Logger } from '@aws-lambda-powertools/logger';
+import type { LogLevel } from '@aws-lambda-powertools/logger/types';
+
+// Default log level if not set in environment variables
+const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
+
+// Initialize logger with service name for better observability
+const logger = new Logger({
+  logLevel: LOG_LEVEL as LogLevel,
+  serviceName: 'create-gift-subscription'
+});
+
+const createGiftRecipientMutation = `
+  mutation CreateGiftRecipient(
+    $input: CreateGiftRecipientInput!
+  ) {
+    createGiftRecipient(input: $input) {
+      id
+      firstName
+      lastName
+      email
+      stripePriceId
+      subscriptionId
+      createdAt
+      owner
+    }
+  }
+`;
+
+export type AddGiftRecipientInput = {
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  stripePriceId?: string;
+  subscriptionId?: string;
+  owner: string;
+};
+
+export const handler: Handler<AddGiftRecipientInput> = async (
+  event,
+  context
+) => {
+  logger.addContext(context);
+  const { email, firstName, lastName, stripePriceId, subscriptionId, owner } =
+    event;
+
+  const input = {
+    email,
+    firstName: firstName || null,
+    lastName: lastName || null,
+    stripePriceId,
+    subscriptionId,
+    owner,
+    createdAt: new Date().toISOString()
+  };
+  logger.info('Adding entry', JSON.stringify(input));
+
+  const response = (await appsyncClient.graphql({
+    query: createGiftRecipientMutation,
+    variables: { input }
+  })) as GraphQLResult;
+
+  if (response.errors) {
+    logger.error('Error', JSON.stringify(response.errors));
+    throw response.errors;
+  }
+};

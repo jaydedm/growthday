@@ -1,7 +1,7 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Handler } from 'aws-lambda';
-import { brazeAxios } from '../../utils/braze';
+import { brazeAxios } from '../../../utils/braze';
 
 const {
   APP_URL = 'http://localhost:3000',

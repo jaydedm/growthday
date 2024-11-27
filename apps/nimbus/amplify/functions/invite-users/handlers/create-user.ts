@@ -15,7 +15,6 @@ export interface CreateUserInput {
   lastName?: string;
   email: string;
   uuid: string;
-  productId: string;
 }
 
 export interface CreateUserOutput {

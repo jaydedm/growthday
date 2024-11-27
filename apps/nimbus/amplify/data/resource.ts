@@ -45,6 +45,7 @@ import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
 import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
+import { giftSubscriptionSchema } from './schema/gift-subscriptions';
 
 const schema = a
   .schema({
@@ -71,7 +72,8 @@ const schema = a
     ...leaderboardSchema,
     ...offeringSchema,
     ...meetupSchema,
-    ...delphiSchema
+    ...delphiSchema,
+    ...giftSubscriptionSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

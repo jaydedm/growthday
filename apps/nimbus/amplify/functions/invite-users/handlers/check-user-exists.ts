@@ -9,7 +9,6 @@ export interface CheckUserExistsInput {
   lastName?: string;
   email: string;
   uuid: string;
-  productId: string;
 }
 
 export interface CheckUserExistsOutput {

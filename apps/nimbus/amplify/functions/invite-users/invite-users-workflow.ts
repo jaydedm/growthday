@@ -5,13 +5,91 @@ import * as stepfunctions from 'aws-cdk-lib/aws-stepfunctions';
 import * as stepfunctions_tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import url from 'node:url';
 import { Backend } from '../../backend';
-import { DefinitionBody } from 'aws-cdk-lib/aws-stepfunctions';
 import { overrideParameterStorePermissions } from '../../utils/override-parameter-store-permissions';
 
+/*
+InviteUserWorkflow Flow Diagram:
+
+                       +------------------------+
+                       |   Start Invitation     |
+                       +------------------------+
+                                  |
+                                  v
+                  +--------------------------------+
+                  |     Check if User Exists       |
+                  +--------------------------------+
+                                  |
+                  +----------------+----------------+
+                  |                                 |
+            User Exists                       User Doesn't Exist
+                  |                                 |
+                  v                                 v
+    +---------------------------+     +---------------------------+
+    | Send Info Email (Optional)|     |     Create User Account   |
+    +---------------------------+     +---------------------------+
+                  |                                 |
+                  |                                 v
+                  |               +----------------------------------+
+                  |               | Send Invite Email (Optional)     |
+                  |               +----------------------------------+
+                  |                                 |
+                  v                                 v
+          +----------------+                +----------------+
+          |   Next Steps   |                |   Next Steps   |
+          +----------------+                +----------------+
+
+Notes:
+- The "Send Info Email" step is optional and only executed if provided in the options.
+- The "Send Invite Email" step is optional and only executed if provided in the options.
+- If the corresponding email step is not provided, the process ends after checking user existence or creating the user account.
+*/
+
+/**
+ * InviteUserWorkflow Class
+ *
+ * This class provides a modular and reusable set of steps for user invitation workflows.
+ * It is designed to be flexible and can be integrated into various types of workflows
+ * that involve exisitng or new user invitation
+ *
+ * Key Features:
+ * - Modular design: Each step (check user, create user) is implemented as a separate method.
+ * - Flexible integration: The core invitation steps can be inserted into any workflow using the getInvitationSteps method.
+ * - Optional email steps: Email sending steps can be optionally included or excluded based on the specific workflow needs.
+ *
+ * Main Components:
+ * 1. checkUserExistsStep: Checks if a user already exists in the system.
+ * 2. createUserStep: Creates a new user account if the user doesn't exist.
+ * 3. getInvitationSteps: Creates a chain of steps with optional emails steps. Also connects to the next steps 
+ *
+ * Usage:
+ * The getInvitationSteps method returns a chainable Step Functions workflow that can be
+ * inserted into larger workflows. It accepts optional parameters for including or
+ * excluding the email sending steps, allowing for customization based on specific needs.
+ *
+ * Example usage in a workflow:
+ *
+ * const inviteUserWorkflow = new InviteUserWorkflow(backend);
+ * const invitationSteps = inviteUserWorkflow.getInvitationSteps({
+ *   sendInviteEmail: customInviteEmailStep,
+ *   sendInfoEmail: customInfoEmailStep,
+ *   nextStep: someNextStepChain
+ * });
+ *
+ * // Insert invitationSteps into your larger workflow
+ * const fullWorkflow = someInitialStep
+ *   .next(invitationSteps)
+ *
+ * This design allows for easy reuse and integration of the invitation logic
+ * across different workflows within the application.
+ */
 export class InviteUserWorkflow {
-  private stack: cdk.Stack;
-  constructor(private backend: Backend) {
-    this.stack = backend.createStack('InviteUsers');
+  public stack: cdk.Stack;
+
+  constructor(
+    protected backend: Backend,
+    stack?: cdk.Stack
+  ) {
+    this.stack = stack || backend.createStack('InviteUsers');
   }
 
   // Choice step: Check if user exists
@@ -28,6 +106,8 @@ export class InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
+          POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
           USER_POOL_ID: userPool.userPoolId
         },
         timeout: cdk.Duration.seconds(20)
@@ -77,19 +157,25 @@ export class InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
-          USER_POOL_ID: userPool.userPoolId
+          POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+          USER_POOL_ID: userPool.userPoolId,
+          DATA_GRAPHQL_ENDPOINT: this.backend.data.graphqlUrl
         },
         timeout: cdk.Duration.seconds(20)
       }
     );
 
+    this.backend.data.resources.graphqlApi.grantQuery(createUser);
+    this.backend.data.resources.graphqlApi.grantMutation(createUser);
     overrideParameterStorePermissions(createUser);
 
     userPool.grant(
       createUser,
       'cognito-idp:AdminCreateUser',
       'cognito-idp:AdminSetUserPassword',
-      'cognito-idp:AdminAddUserToGroup'
+      'cognito-idp:AdminAddUserToGroup',
+      'cognito-idp:AdminUpdateUserAttributes'
     );
 
     // Define user creation Lambda task
@@ -117,146 +203,53 @@ export class InviteUserWorkflow {
       );
   }
 
-  // Create new user - Step 2: Send email with invite link
-  private createInviteEmailStep() {
-    const sendEmailHandler = new nodeJsLambda.NodejsFunction(
-      this.stack,
-      'SendEmailHandler',
-      {
-        runtime: lambda.Runtime.NODEJS_20_X,
-        entry: url.fileURLToPath(
-          new URL('handlers/send-invite-email.ts', import.meta.url)
-        ),
-        environment: {
-          LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: '8259948d-a29d-47ca-a55d-ca96ff3e2fff',
-          EMAIL_FROM: 'strivers@strivers.growthday.com'
-        },
-        timeout: cdk.Duration.seconds(20)
-      }
-    );
-
-    return new stepfunctions_tasks.LambdaInvoke(this.stack, 'SendEmailTask', {
-      lambdaFunction: sendEmailHandler,
-      inputPath: '$.userResult.payload',
-      resultPath: '$.sendEmailResult',
-      resultSelector: { 'payload.$': '$.Payload' }
-    })
-      .addRetry({
-        maxAttempts: 3,
-        interval: cdk.Duration.seconds(5),
-        backoffRate: 2.0
-      })
-      .addCatch(
-        new stepfunctions.Pass(this.stack, 'SendEmailError', {
-          result: stepfunctions.Result.fromObject({
-            success: false,
-            error: 'Email sending failed'
-          })
-        }),
-        {
-          resultPath: '$.sendEmailError'
-        }
-      );
-  }
-
-  // For existing user - Send email explaining they have access to entitlements
-  private createInformationEmailStep() {
-    const sendInfoEmailHandler = new nodeJsLambda.NodejsFunction(
-      this.stack,
-      'SendInfoEmailHandler',
-      {
-        runtime: lambda.Runtime.NODEJS_20_X,
-        entry: url.fileURLToPath(
-          new URL('handlers/send-info-email.ts', import.meta.url)
-        ),
-        environment: {
-          LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: 'info-email-template-id', // Replace with actual template ID
-          EMAIL_FROM: 'strivers@strivers.growthday.com'
-        },
-        timeout: cdk.Duration.seconds(20)
-      }
-    );
-
-    return new stepfunctions_tasks.LambdaInvoke(
-      this.stack,
-      'SendInfoEmailTask',
-      {
-        lambdaFunction: sendInfoEmailHandler,
-        inputPath: '$.checkUserResult.payload',
-        resultPath: '$.sendInfoEmailResult',
-        resultSelector: { 'payload.$': '$.Payload' }
-      }
-    )
-      .addRetry({
-        maxAttempts: 3,
-        interval: cdk.Duration.seconds(5),
-        backoffRate: 2.0
-      })
-      .addCatch(
-        new stepfunctions.Pass(this.stack, 'SendInfoEmailError', {
-          result: stepfunctions.Result.fromObject({
-            success: false,
-            error: 'Information email sending failed'
-          })
-        }),
-        {
-          resultPath: '$.sendInfoEmailError'
-        }
-      );
-  }
-
-  public createWorkflow() {
+  public getInvitationSteps(
+    options: {
+      sendInviteEmail?: stepfunctions.IChainable;
+      sendInfoEmail?: stepfunctions.IChainable;
+      nextStep?: stepfunctions.IChainable;
+    } = {}
+  ): stepfunctions.Chain {
     const checkUserExistsTask = this.checkUserExistsStep();
     const createUserTask = this.createUserStep();
-    const inviteEmailTask = this.createInviteEmailStep();
-    const informationEmailTask = this.createInformationEmailStep();
 
     const userExistsChoice = new stepfunctions.Choice(
       this.stack,
       'UserExistsChoice'
-    )
-      .when(
+    );
+
+    const finalStep =
+      options.nextStep ||
+      new stepfunctions.Succeed(this.stack, 'InvitationProcessComplete');
+
+    if (options.sendInfoEmail) {
+      userExistsChoice.when(
         stepfunctions.Condition.booleanEquals(
           '$.checkUserResult.payload.userExists',
           true
         ),
-        informationEmailTask
-      )
-      .otherwise(createUserTask.next(inviteEmailTask));
+        stepfunctions.Chain.start(options.sendInfoEmail).next(finalStep)
+      );
+    } else {
+      userExistsChoice.when(
+        stepfunctions.Condition.booleanEquals(
+          '$.checkUserResult.payload.userExists',
+          true
+        ),
+        finalStep
+      );
+    }
 
-    const processUser = new stepfunctions.Pass(this.stack, 'ProcessUser', {
-      parameters: {
-        'user.$': '$.user'
-      }
-    })
-      .next(checkUserExistsTask)
-      .next(userExistsChoice);
+    if (options.sendInviteEmail) {
+      userExistsChoice.otherwise(
+        stepfunctions.Chain.start(createUserTask)
+          .next(options.sendInviteEmail)
+          .next(finalStep)
+      );
+    } else {
+      userExistsChoice.otherwise(createUserTask.next(finalStep));
+    }
 
-    const mapState = new stepfunctions.Map(this.stack, 'MapUsers', {
-      inputPath: '$',
-      itemsPath: '$.userList',
-      parameters: {
-        'user.$': '$$.Map.Item.Value'
-      },
-      resultPath: '$.mapResults'
-    }).itemProcessor(processUser);
-
-    return new stepfunctions.StateMachine(
-      this.stack,
-      'InviteUsersStateMachine',
-      {
-        definitionBody: DefinitionBody.fromChainable(mapState),
-        timeout: cdk.Duration.minutes(5)
-      }
-    );
+    return checkUserExistsTask.next(userExistsChoice);
   }
-}
-
-export function createInviteUsersWorkflow(backend: Backend) {
-  const inviteUserWorkflow = new InviteUserWorkflow(backend);
-  inviteUserWorkflow.createWorkflow();
 }

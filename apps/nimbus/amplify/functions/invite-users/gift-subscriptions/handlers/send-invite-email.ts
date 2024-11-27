@@ -1,7 +1,7 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Handler } from 'aws-lambda';
-import { brazeAxios } from '../../utils/braze';
+import { brazeAxios } from '../../../utils/braze';
 import { Buffer } from 'buffer';
 
 const {
@@ -12,7 +12,7 @@ const {
 } = process.env;
 
 export interface SendEmailInput {
-  customUuid: string;
+  uuid: string;
   email: string;
 }
 
@@ -34,7 +34,7 @@ export const handler: Handler<SendEmailInput, SendEmailOutput> = async (
   logger.addContext(context);
   logger.info('Received event', { event });
 
-  const { email, customUuid } = event;
+  const { email, uuid: customUuid } = event;
 
   logger.info(`Send Braze invite email for userId: ${customUuid}`);
 
