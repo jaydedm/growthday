@@ -46,6 +46,7 @@
   <string name="clicks_label">Clics : %%1$d</string>
   <string name="close">Fermer</string>
   <string name="coin_leaderboard_details">Pour recevoir des pièces dans GrowthDay, il vous suffit de remplir des entrées de journal, de relever des défis et de suivre des cours. Vous recevez également une pièce si vous participez à nos ateliers officiels. Ces pièces sont importantes car elles peuvent permettre de briser l\'égalité pour les récompenses et les cadeaux Streak.</string>
+  <string name="coin_reset_message">Coup d\'envoi du mois en force ! Terminez les activités de GrowthDay pour commencer à gagner des pièces et obtenir votre place dans le classement.</string>
   <string name="coins">Monnaies</string>
   <string name="comment">Commenter</string>
   <string name="comments_label">Commentaires</string>
@@ -55,8 +56,9 @@
   <string name="community_guidelines">Règles de la communauté</string>
   <string name="community_label">Communauté</string>
   <string name="community_ultra_locked_message">Il s\'agit d\'un espace privé réservé aux membres ULTRA</string>
-  <string name="complete_profile">Profil complet</string>
+  <string name="complete_todays_tasks">Accomplissez les tâches du jour</string>
   <string name="complete_your_next_daily_growth_streak">Complétez votre prochaine série de croissance quotidienne !</string>
+  <string name="complete_profile">Profil complet</string>
   <string name="completed_label">Terminé</string>
   <string name="confidence">Confiance</string>
   <string name="confirm_password">Confirmez le mot de passe</string>
@@ -436,6 +438,7 @@
   <string name="step_1">Étape 1</string>
   <string name="step_2">Étape 2</string>
   <string name="step_3">Étape 3</string>
+  <string name="streak_reset_message">Le nouveau mois vient de commencer ! Soyez le premier à terminer vos séries de croissance quotidiennes et à montrer la voie !</string>
   <string name="streaks">Stries</string>
   <string name="streaks_and_leaderboard">Séries et classement</string>
   <string name="stress">Stress</string>

@@ -46,6 +46,7 @@
   <string name="clicks_label">Clics: %%1$d</string>
   <string name="close">Cerrar</string>
   <string name="coin_leaderboard_details">Para recibir monedas en GrowthDay, solo tienes que completar las entradas del diario, los desafíos y los cursos. También recibirás una moneda por asistir a nuestros talleres oficiales. Estas monedas son importantes porque pueden ser un factor decisivo para conseguir recompensas y botines de Streak.</string>
+  <string name="coin_reset_message">¡Empieza el mes con fuerza! Completa las actividades de GrowthDay para empezar a ganar monedas y conseguir tu lugar en la clasificación.</string>
   <string name="coins">Monedas</string>
   <string name="comment">Comentar</string>
   <string name="comments_label">Comentarios</string>
@@ -55,8 +56,9 @@
   <string name="community_guidelines">Normas de la Comunidad</string>
   <string name="community_label">Comunidad</string>
   <string name="community_ultra_locked_message">Este es un espacio privado solo para miembros ULTRA</string>
-  <string name="complete_profile">Perfil completo</string>
+  <string name="complete_todays_tasks">Completa las tareas de hoy</string>
   <string name="complete_your_next_daily_growth_streak">¡Completa tu próxima racha de crecimiento diario!</string>
+  <string name="complete_profile">Perfil completo</string>
   <string name="completed_label">Completado</string>
   <string name="confidence">Confianza</string>
   <string name="confirm_password">confirmar Contraseña</string>
@@ -437,6 +439,7 @@
   <string name="step_2">Paso 2</string>
   <string name="step_3">Paso 3</string>
   <string name="stress">Estrés</string>
+  <string name="streak_reset_message">¡El nuevo mes acaba de empezar! ¡Sé el primero en completar tus rachas de crecimiento diarias y liderar el camino!</string>
   <string name="streaks">Rayas</string>
   <string name="streaks_and_leaderboard">Rachas y clasificación</string>
   <string name="subject">Sujeto</string>

@@ -76,6 +76,9 @@ fun LazyListScope.leaderboardItems(
         }
 
         is SyncLeaderboardsState.Error -> {
+            item {
+                LeaderboardResetMessage(leaderboardType)
+            }
         }
     }
 }

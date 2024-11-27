@@ -47,6 +47,7 @@
   <string name="clicks_label">Clicks: %%1$d</string>
   <string name="close">Close</string>
   <string name="coin_leaderboard_details">To receive coins in GrowthDay, just complete journal entries, challenges, and courses. You also receive a coin for attending our official workshops. These coins are important because they can become tie-breakers for Streak rewards and swag.</string>
+  <string name="coin_reset_message">Kick of the month strong! Complete activities in GrowthDay to start earning coins and get your spot on the leaderboard.</string>
   <string name="coins">Coins</string>
   <string name="comment">Comment</string>
   <string name="comments_label">Comments</string>
@@ -56,6 +57,7 @@
   <string name="community_guidelines">Community Guidelines</string>
   <string name="community_label">Community</string>
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
+  <string name="complete_todays_tasks">Complete Today\'s Tasks</string>
   <string name="complete_profile">Complete Profile</string>
   <string name="complete_your_next_daily_growth_streak">Complete your next daily growth streak!</string>
   <string name="completed_label">Completed</string>
@@ -282,6 +284,7 @@
   <string name="membership_question">Membership/billing question</string>
   <string name="monthly_leaderboards">Monthly Leaderboards</string>
   <string name="mindset">Mindset</string>
+  <string name="monthly_leaderboards">Monthly Leaderboards</string>
   <string name="more">More</string>
   <string name="motivation">Motivation</string>
   <string name="mute">Mute</string>
@@ -437,6 +440,7 @@
   <string name="step_1">Step 1</string>
   <string name="step_2">Step 2</string>
   <string name="step_3">Step 3</string>
+  <string name="streak_reset_message">The new month has just begun! Be the first to complete your daily growth streaks and lead the way!</string>
   <string name="streaks">Streaks</string>
   <string name="streaks_and_leaderboard">Streaks and Leaderboard</string>
   <string name="stress">Stress</string>

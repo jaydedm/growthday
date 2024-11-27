@@ -61,7 +61,10 @@ fun LeaderboardScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            CompositionLocalProvider(LocalLeaderboardViewModelProvider provides viewModel) {
+            CompositionLocalProvider(
+                LocalLeaderboardViewModelProvider provides viewModel,
+                LocalCloseLeaderboardScreenProvider provides onBackTap
+            ) {
                 LeaderboardView(
                     type = selectedLeaderboardView,
                 )
@@ -125,3 +128,5 @@ private fun TopBarHeader(
 
 val LocalLeaderboardViewModelProvider =
     compositionLocalOf<LeaderboardViewModel> { error("No Leaderboard ViewModel provided") }
+val LocalCloseLeaderboardScreenProvider =
+    compositionLocalOf<() -> Unit> { error("No Close Leaderboard Callback provided") }

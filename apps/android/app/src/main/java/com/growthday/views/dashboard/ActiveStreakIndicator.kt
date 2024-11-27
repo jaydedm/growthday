@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,8 +21,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.growthday.R
 import com.growthday.enums.DailyStreakStatus
 import com.growthday.extensions.abbreviation
 import com.growthday.models.state.StreakState
@@ -175,7 +175,7 @@ fun ActiveStreakCounter(
             style = typography(countTextVariant)
         )
         Icon(
-            imageVector = Icons.Default.LocalFireDepartment,
+            painter = painterResource(R.drawable.streak_icon),
             contentDescription = "Flame",
             tint = MaterialTheme.colorScheme.secondary,
             modifier = modifier,

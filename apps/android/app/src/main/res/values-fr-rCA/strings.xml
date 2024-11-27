@@ -46,6 +46,7 @@
   <string name="clicks_label">Clics : %%1$d</string>
   <string name="close">Fermer</string>
   <string name="coin_leaderboard_details">Pour recevoir des pièces lors du GrowthDay, il suffit de remplir des écritures de journal, des défis et des cours. Vous recevez également une pièce pour avoir participé à nos ateliers officiels. Ces pièces sont importantes parce qu\'elles peuvent devenir des éléments décisives pour les récompenses Streak et les récompenses Swag.</string>
+  <string name="coin_reset_message">Coup d\'envoi du mois en force ! Terminez les activités de GrowthDay pour commencer à gagner des pièces et obtenir votre place dans le classement.</string>
   <string name="coins">Monnaies</string>
   <string name="comment">Commentaire</string>
   <string name="comments_label">Commentaires</string>
@@ -55,8 +56,9 @@
   <string name="community_guidelines">Règles de la communauté</string>
   <string name="community_label">Communauté</string>
   <string name="community_ultra_locked_message">Il s\'agit d\'un espace privé réservé aux membres ULTRA</string>
-  <string name="complete_profile">Profil complet</string>
+  <string name="complete_todays_tasks">Terminer les tâches d\'aujourd\'hui</string>
   <string name="complete_your_next_daily_growth_streak">Terminez votre prochaine série de croissance quotidienne !</string>
+  <string name="complete_profile">Profil complet</string>
   <string name="completed_label">Complété</string>
   <string name="confidence">Confiance</string>
   <string name="confirm_password">Confirmez le mot de passe</string>
@@ -437,6 +439,7 @@
   <string name="step_2">Étape 2</string>
   <string name="step_3">Étape 3</string>
   <string name="stress">Stress</string>
+  <string name="streak_reset_message">Le nouveau mois vient de commencer ! Soyez le premier à terminer vos périodes de croissance quotidiennes et à montrer la voie !</string>
   <string name="streaks">Stries</string>
   <string name="streaks_and_leaderboard">Streaks et classement</string>
   <string name="subject">Objet</string>

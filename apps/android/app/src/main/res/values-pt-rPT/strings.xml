@@ -46,6 +46,7 @@
   <string name="clicks_label">Cliques: %%1$d</string>
   <string name="close">Fechar</string>
   <string name="coin_leaderboard_details">Para receber moedas no GrowthDay, basta completar entradas de diário, desafios e cursos. Recebe também uma moeda por participar nos nossos workshops oficiais. Estas moedas são importantes porque podem tornar-se desempate para recompensas Streak e swag.</string>
+  <string name="coin_reset_message">Ponto do mês forte! Complete atividades no GrowthDay para começar a ganhar moedas e conseguir o seu lugar na tabela de líderes.</string>
   <string name="coins">Moedas</string>
   <string name="comment">Comentar</string>
   <string name="comments_label">Comentários</string>
@@ -55,8 +56,9 @@
   <string name="community_guidelines">Diretrizes da Comunidade</string>
   <string name="community_label">Comunidade</string>
   <string name="community_ultra_locked_message">Este é um espaço privado apenas para membros ULTRA</string>
-  <string name="complete_profile">Perfil Completo</string>
+  <string name="complete_todays_tasks">Concluir as Tarefas de Hoje</string>
   <string name="complete_your_next_daily_growth_streak">Complete a sua próxima sequência de crescimento diário!</string>
+  <string name="complete_profile">Perfil Completo</string>
   <string name="completed_label">Concluído</string>
   <string name="confidence">Confiança</string>
   <string name="confirm_password">Confirme sua senha</string>
@@ -278,8 +280,8 @@
   <string name="meetup_detail_label">Detalhes do encontro</string>
   <string name="meetup_has_ended">O Meetup terminou</string>
   <string name="membership_question">Questão de filiação/facturação</string>
-  <string name="mindset">Mindset</string>
   <string name="monthly_leaderboards">Tabuleiros Mensais</string>
+  <string name="mindset">Mindset</string>
   <string name="more">Mais</string>
   <string name="motivation">Motivação</string>
   <string name="mute">Silenciar</string>
@@ -435,6 +437,7 @@
   <string name="step_1">Passo 1</string>
   <string name="step_2">Passo 2</string>
   <string name="step_3">Passo 3</string>
+  <string name="streak_reset_message">O novo mês acaba de começar! Seja o primeiro a completar as suas sequências diárias de crescimento e a liderar o caminho!</string>
   <string name="stress">Stress</string>
   <string name="streaks">Rastreios</string>
   <string name="streaks_and_leaderboard">Serios e Leaderboard</string>
