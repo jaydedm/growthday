@@ -3,6 +3,7 @@ import SwiftData
 import Amplify
 
 struct DashboardScreen: View {
+    @Environment(MainTabNavigator.self) private var mainTabNavigator
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @Environment(GrowthLoop.self) private var growthLoop
@@ -15,6 +16,7 @@ struct DashboardScreen: View {
     @State private var isShowingSearch = false
     @State private var isShowingBrendonAI = false
     @State private var backgroundOpacity: Double = 1
+    @State private var scrollViewProxy: ScrollViewProxy?
     
     let columns = [
         GridItem(.fixed(20), spacing: 16),
@@ -28,7 +30,7 @@ struct DashboardScreen: View {
             ScrollView {
                 Spacer(minLength: proxy.safeAreaInsets.top + 24)
                 
-                ScrollViewReader { _ in
+                ScrollViewReader { _scrollViewProxy in
                     HeroCarousel()
                     Spacer(minLength: 24)
                     
@@ -41,6 +43,10 @@ struct DashboardScreen: View {
                         .padding(.horizontal, 16)
                         DashboardStreakCard()
                     }
+                    .onAppear {
+                        scrollViewProxy = _scrollViewProxy
+                    }
+                    
                     Spacer(minLength: 24)
                     
                     LazyVGrid(columns: columns) {
@@ -134,6 +140,20 @@ struct DashboardScreen: View {
                 Task {
                     await growthLoop.configure(modelContext, player: player)
                 }
+            }
+            .onOpenURL(perform: handleDeepLink)
+        }
+    }
+    
+    private func handleDeepLink(url: URL) {
+        guard let action = url.host() else { return }
+        guard DeepLinks.allCases.contains(where: { $0.rawValue == action }) else { return }
+        
+        mainTabNavigator.selectedTab = .home
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            withAnimation {
+                scrollViewProxy?.scrollTo(action, anchor: .center)
             }
         }
     }

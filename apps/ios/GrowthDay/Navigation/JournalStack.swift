@@ -15,7 +15,7 @@ struct JournalStackDeepLinkManager: DeepLinkFeatureManager {
         
         if Router.match(url: deepLink, patterns: ["/journal", "/journals",
                                                   "/journal/*", "/journals/*"]) != nil {
-            selectedTab.wrappedValue = .JOURNAL
+            selectedTab.wrappedValue = .journal
             return true
         }
         

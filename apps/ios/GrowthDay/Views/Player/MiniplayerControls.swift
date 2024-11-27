@@ -52,7 +52,7 @@ struct MiniplayerControls: View {
         .background {
             if player.currentItem?.entityType == .dailyfire {
                 ZStack {
-                    VStack {
+                     VStack {
                         Spacer()
                         
                         if let duration = player.currentItem?.duration {

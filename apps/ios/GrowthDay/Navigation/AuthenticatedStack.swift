@@ -5,7 +5,7 @@ import RevenueCat
 import RevenueCatUI
 
 struct AuthenticatedStack: View {
-    @State var selectedTab = AuthenticatedStackTab.HOME
+    @State var mainTabNavigator = MainTabNavigator()
     @State var player = MediaPlayerModel()
     @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
@@ -38,28 +38,28 @@ struct AuthenticatedStack: View {
                         Label("Home", systemImage: "house.fill")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.home)
                     }
-                    .tag(AuthenticatedStackTab.HOME)
+                    .tag(AuthenticatedStackTab.home)
 
                 LearnStack(navigationPath: $navigationPath)
                     .tabItem {
                         Label("Learn", systemImage: "play.circle")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.learn)
                     }
-                    .tag(AuthenticatedStackTab.LEARN)
+                    .tag(AuthenticatedStackTab.learn)
 
                 JournalStack()
                     .tabItem {
                         Label("Journal", systemImage: "book.closed")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.search)
                     }
-                    .tag(AuthenticatedStackTab.JOURNAL)
+                    .tag(AuthenticatedStackTab.journal)
 
                 CommunityStack(navigationPath: $navigationPath)
                     .tabItem {
                         Label("Community", systemImage: "person.3")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
                     }
-                    .tag(AuthenticatedStackTab.COMMUNITY)
+                    .tag(AuthenticatedStackTab.community)
 
                 YouStack(navigationPath: $navigationPath)
                     .padding(.bottom, player.mode == .minimized ? 72 : 0)
@@ -67,7 +67,7 @@ struct AuthenticatedStack: View {
                         Label("You", systemImage: "person.circle")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.you)
                     }
-                    .tag(AuthenticatedStackTab.YOU_STACK)
+                    .tag(AuthenticatedStackTab.you)
             }
             .accentColor(.accent)
             .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
@@ -79,6 +79,7 @@ struct AuthenticatedStack: View {
         .environment(subscriptionPlan)
         .environment(growthLoop)
         .environment(streaks)
+        .environment(mainTabNavigator)
         .task { await initializeData() }
         .onFirstAppear { streaks.onAppear() }
         .paywall()
@@ -119,14 +120,14 @@ struct AuthenticatedStack: View {
     }
     private func tabSelection() -> Binding<AuthenticatedStackTab> {
           Binding {
-              self.selectedTab
+              self.mainTabNavigator.selectedTab
           } set: { tappedTab in
               // User tapped on the currently active tab icon, clear the navigation paths if needed
-              if tappedTab == self.selectedTab {
+              if tappedTab == self.mainTabNavigator.selectedTab {
                   navigationPath.removeLast(navigationPath.count)
               }else{
                   // Set the current tab to the user selected tab
-                  self.selectedTab = tappedTab
+                  self.mainTabNavigator.selectedTab = tappedTab
                   navigationPath.removeLast(navigationPath.count)
               }
 
@@ -177,7 +178,7 @@ struct AuthenticatedStack: View {
             await deepLinkManager.handleDeepLink(
                 deepLink: url.absoluteString.lowercased(),
                 navigationPath: $navigationPath,
-                selectedTab: $selectedTab,
+                selectedTab: $mainTabNavigator.selectedTab,
                 player: player,
                 publicProfileId: $publicProfileId
             )
@@ -186,12 +187,17 @@ struct AuthenticatedStack: View {
     }
 }
 
+@Observable
+class MainTabNavigator {
+    var selectedTab: AuthenticatedStackTab = .home
+}
+
 enum AuthenticatedStackTab: Hashable {
-    case HOME
-    case LEARN
-    case JOURNAL
-    case COMMUNITY
-    case YOU_STACK
+    case home
+    case learn
+    case journal
+    case community
+    case you
 }
 
 

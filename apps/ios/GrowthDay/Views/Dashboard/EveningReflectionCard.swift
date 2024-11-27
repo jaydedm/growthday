@@ -40,6 +40,7 @@ struct EveningReflectionCard: View {
         .onChange(of: cards) { getJournal() }
         .onChange(of: parentId) { getLifeScoreValue() }
         .onChange(of: status) { getLifeScoreValue() }
+        .id(DeepLinks.eveningReflection.rawValue)
     }
     
     @ViewBuilder

@@ -109,6 +109,7 @@ struct DailyFirePlayer: View {
             }
             .foregroundColor(.white)
         }
+        .id(DeepLinks.dailyFire.rawValue)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .clipped()
         .contentShape(Rectangle())

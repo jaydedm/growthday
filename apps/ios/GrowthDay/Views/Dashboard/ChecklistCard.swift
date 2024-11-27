@@ -37,5 +37,6 @@ struct ChecklistCard: View {
             .background(.card)
             .cornerRadius(12)
             .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+            .id(DeepLinks.checklist.rawValue)
     }
 }

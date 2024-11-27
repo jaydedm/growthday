@@ -20,6 +20,15 @@ struct DeveloperOptionsScreen: View {
                 }
             }
             .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
+            
+            Section(header: SectionHeader(title: "Other Tools")) {
+                NavigationLink(destination: { DeepLinkTesterScreen() }) {
+                    Text("Deep Link Tester")
+                        .typography(.body)
+                }
+                .padding(.horizontal, 16)
+            }
+            .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 0))
         }
         .listStyle(PlainListStyle())
         .background(Color(.systemGray6))

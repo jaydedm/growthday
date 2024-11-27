@@ -3831,6 +3831,9 @@
         }
       }
     },
+    "Deep Link Tester" : {
+
+    },
     "Default" : {
       "comment" : "Paragraph",
       "localizations" : {
@@ -4818,6 +4821,9 @@
     "End Meetup" : {
 
     },
+    "Enter deeplink path" : {
+
+    },
     "Enter paypal email address" : {
 
     },
@@ -5796,6 +5802,9 @@
           }
         }
       }
+    },
+    "growthday://" : {
+
     },
     "Guidelines" : {
       "localizations" : {
@@ -10703,6 +10712,9 @@
       }
     },
     "Team" : {
+
+    },
+    "Test Deeplink" : {
 
     },
     "Test video" : {

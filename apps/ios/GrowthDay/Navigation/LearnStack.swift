@@ -49,7 +49,6 @@ enum LearnStackNavigationPath: Hashable {
 }
 
 struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
-    
     func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
         
                 
@@ -61,7 +60,7 @@ struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
                 let lesson = CourseLesson(from: entity)
                 await lesson.action(context: SearchContext(player: player))
                 
-                selectedTab.wrappedValue = .LEARN
+                selectedTab.wrappedValue = .learn
                 return true
             }
         }
@@ -74,7 +73,7 @@ struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
                 let course = Course(from: entity)
                 await course.action(context: SearchContext(player: player))
                 
-                selectedTab.wrappedValue = .LEARN
+                selectedTab.wrappedValue = .learn
                 return true
             }
         }
@@ -83,7 +82,7 @@ struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
         if let params = Router.match(url: deepLink, patterns: ["/learn/event/:eventId", "/learn/events/:eventId"]) {
             if let eventId = params["eventId"] {
                 navigationPath.wrappedValue.append(LearnStackNavigationPath.eventDetail(eventId: eventId))
-                selectedTab.wrappedValue = .LEARN
+                selectedTab.wrappedValue = .learn
                 return true
             }
         }
@@ -92,7 +91,7 @@ struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
             if let challengeId = params["challengeId"] {
                 navigationPath.wrappedValue.append(LearnStackNavigationPath.challengeDetail(challengeId: challengeId))
                 
-                selectedTab.wrappedValue = .LEARN
+                selectedTab.wrappedValue = .learn
                 return true
             }
         }
@@ -100,32 +99,32 @@ struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
         
         
         if Router.match(url: deepLink, patterns: ["/learn/challenges", "/challenges", "/challenges/*"]) != nil {
-            selectedTab.wrappedValue = .LEARN
+            selectedTab.wrappedValue = .learn
             navigationPath.wrappedValue.append(LearnStackNavigationPath.viewAll(entityType: .challenge))
             return true
         }
         
         if Router.match(url: deepLink, patterns: ["/learn/course", "/learn/courses", "/learn/course/*", "/learn/courses/*"]) != nil  {
-            selectedTab.wrappedValue = .LEARN
+            selectedTab.wrappedValue = .learn
             navigationPath.wrappedValue.append(LearnStackNavigationPath.viewAll(entityType: .course))
             return true
         }
         
         if Router.match(url: deepLink, patterns: ["/learn/event", "/learn/events", "/learn/event/*", "/learn/events/*"]) != nil {
-            selectedTab.wrappedValue = .LEARN
+            selectedTab.wrappedValue = .learn
             navigationPath.wrappedValue.append(LearnStackNavigationPath.viewAll(entityType: .event))
             return true
         }
         
         if Router.match(url: deepLink, patterns: ["/learn/replays", "/learn/replays/*"]) != nil {
-            selectedTab.wrappedValue = .LEARN
+            selectedTab.wrappedValue = .learn
             navigationPath.wrappedValue.append(LearnStackNavigationPath.viewAll(entityType: .replay))
             return true
         }
         
         
         if Router.match(url: deepLink, patterns:[ "/learn", "/learn/*"]) != nil {
-            selectedTab.wrappedValue = .LEARN
+            selectedTab.wrappedValue = .learn
             return true
         }
         return false

@@ -445,6 +445,9 @@
 		52F3928D2BB315C70001885A /* Tattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F392892BB30C040001885A /* Tattle.swift */; };
 		52F415FD2C595DC200BE8E11 /* AttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F415FC2C595DC200BE8E11 /* AttributedString.swift */; };
 		52F56B7B2CEFDBA0008481D6 /* PlayerSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F56B7A2CEFDBA0008481D6 /* PlayerSlider.swift */; };
+		52F56B7F2CF21F98008481D6 /* DeepLinkTesterScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F56B7E2CF21F8F008481D6 /* DeepLinkTesterScreen.swift */; };
+		52F56B812CF22A23008481D6 /* HomeStackDeepLinkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F56B802CF22A23008481D6 /* HomeStackDeepLinkManager.swift */; };
+		52F56B832CF2328C008481D6 /* DeepLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F56B822CF2328C008481D6 /* DeepLinks.swift */; };
 		52F62FB22CC7AA7700CC1176 /* GrowthLoopModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F62FB12CC7AA6C00CC1176 /* GrowthLoopModel.swift */; };
 		52F62FB42CC7AAB200CC1176 /* GrowthLoopStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F62FB32CC7AAAC00CC1176 /* GrowthLoopStep.swift */; };
 		52F7A77F2C401B36003ED3F8 /* LifeScoresScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F7A77E2C401B36003ED3F8 /* LifeScoresScreen.swift */; };
@@ -1455,6 +1458,9 @@
 		52F3928B2BB311600001885A /* SignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUITests.swift; sourceTree = "<group>"; };
 		52F415FC2C595DC200BE8E11 /* AttributedString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedString.swift; sourceTree = "<group>"; };
 		52F56B7A2CEFDBA0008481D6 /* PlayerSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerSlider.swift; sourceTree = "<group>"; };
+		52F56B7E2CF21F8F008481D6 /* DeepLinkTesterScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkTesterScreen.swift; sourceTree = "<group>"; };
+		52F56B802CF22A23008481D6 /* HomeStackDeepLinkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStackDeepLinkManager.swift; sourceTree = "<group>"; };
+		52F56B822CF2328C008481D6 /* DeepLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinks.swift; sourceTree = "<group>"; };
 		52F62FB12CC7AA6C00CC1176 /* GrowthLoopModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthLoopModel.swift; sourceTree = "<group>"; };
 		52F62FB32CC7AAAC00CC1176 /* GrowthLoopStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthLoopStep.swift; sourceTree = "<group>"; };
 		52F7A77E2C401B36003ED3F8 /* LifeScoresScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoresScreen.swift; sourceTree = "<group>"; };
@@ -2773,6 +2779,7 @@
 		526943992B4F074300F83856 /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
+				52F56B802CF22A23008481D6 /* HomeStackDeepLinkManager.swift */,
 				5269439A2B4F077900F83856 /* AuthenticatedStack.swift */,
 				5269439C2B4F081600F83856 /* UnauthenticatedStack.swift */,
 				52CC8B892B5EC09100530B76 /* AppNavigator.swift */,
@@ -3048,6 +3055,7 @@
 		52B1D28D2B46F4400021E93F /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				52F56B7E2CF21F8F008481D6 /* DeepLinkTesterScreen.swift */,
 				7CCEB2DC2CE37C9E00204CD7 /* CommunityChat.swift */,
 				7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */,
 				529A4C262CE0388C00FDF926 /* LeaderboardScreen.swift */,
@@ -3128,6 +3136,7 @@
 		52E080302CB5B21C0056B4B8 /* Enums */ = {
 			isa = PBXGroup;
 			children = (
+				52F56B822CF2328C008481D6 /* DeepLinks.swift */,
 				523A4A1C2CEE37580023EAFC /* SubscriptionProduct.swift */,
 				529A4C1A2CDE6B8000FDF926 /* DailyStreakStatus.swift */,
 				529A4C1B2CDE6B8000FDF926 /* DaysOfWeekEnum.swift */,
@@ -4178,6 +4187,7 @@
 				7CDE98562CB3BCED00221F6A /* DailyInCallView.swift in Sources */,
 				7C3AEB832CAD724E00B1AF5C /* MeetupList.swift in Sources */,
 				7CDE984B2CB3BC0900221F6A /* DailyCallScreen.swift in Sources */,
+				52F56B832CF2328C008481D6 /* DeepLinks.swift in Sources */,
 				7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */,
 				7C96E39D2C6B5E77002241F1 /* FeedbackSubmitButton.swift in Sources */,
 				52796FA82CA60D5E00209F8E /* PaywallScreen.swift in Sources */,
@@ -4586,6 +4596,7 @@
 				5265457E2CCA93D100DB5A89 /* UserProfileImage.swift in Sources */,
 				5265457F2CCA93D100DB5A89 /* RecentlyPlayed.swift in Sources */,
 				526545802CCA93D100DB5A89 /* StripeIntentResponse+Schema.swift in Sources */,
+				52F56B7F2CF21F98008481D6 /* DeepLinkTesterScreen.swift in Sources */,
 				526545812CCA93D100DB5A89 /* StripeTransactionLineItem+Schema.swift in Sources */,
 				526545822CCA93D100DB5A89 /* StartMeetupResponse+Schema.swift in Sources */,
 				526545832CCA93D100DB5A89 /* ReferralProfile+Schema.swift in Sources */,
@@ -4751,6 +4762,7 @@
 				526546072CCA93D100DB5A89 /* RecentlyPlayedChild+Schema.swift in Sources */,
 				526546082CCA93D100DB5A89 /* JournalImage.swift in Sources */,
 				526546092CCA93D100DB5A89 /* ChatRoom.swift in Sources */,
+				52F56B812CF22A23008481D6 /* HomeStackDeepLinkManager.swift in Sources */,
 				5265460A2CCA93D100DB5A89 /* DashboardCardItemAssessmentType.swift in Sources */,
 				5265460B2CCA93D100DB5A89 /* RevenueCatEntitlementResponse+Schema.swift in Sources */,
 				5265460C2CCA93D100DB5A89 /* RecentlyPlayedChild.swift in Sources */,

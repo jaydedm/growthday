@@ -32,12 +32,12 @@ struct CommunityStackDeepLinkManager: DeepLinkFeatureManager {
         if let params = Router.match(url: deepLink, patterns: ["/group/:meetupId", "/meetup/:meetupId"]),
            let meetupId = params["meetupId"] {
             navigationPath.wrappedValue.append(CommunityStackNavigationPath.meetupDetail(meetupId: meetupId))
-            selectedTab.wrappedValue = .COMMUNITY
+            selectedTab.wrappedValue = .community
             return true
         }
         
         if Router.match(url: deepLink, patterns: ["/community", "/community/*"]) != nil {
-            selectedTab.wrappedValue = .COMMUNITY
+            selectedTab.wrappedValue = .community
             return true
         }
         

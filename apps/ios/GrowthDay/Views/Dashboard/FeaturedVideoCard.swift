@@ -104,6 +104,7 @@ struct FeaturedVideoCard: View {
                     await handlePress()
                 }
             }
+            .id(DeepLinks.featuredVideo.rawValue)
         }
     }
 }

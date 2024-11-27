@@ -91,5 +91,6 @@ struct MindsetJournalCard: View {
             }
         }
         .padding(.bottom, 20)
+        .id(DeepLinks.morningMindset.rawValue)
     }
 }
