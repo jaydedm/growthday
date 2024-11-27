@@ -1474,6 +1474,16 @@
   },
   "settings": {
     "gift-subscription": {
+      "confirm": {
+        "cancel": "Cancelar",
+        "items": "Itens",
+        "order-total": "Total do pedido",
+        "submit": "Confirme",
+        "subscription-quantity": "{MembersCount} x {productTitle}",
+        "subtitle": "Conclua o pagamento e envie seu presente!",
+        "title": "Insira os detalhes do seu cartão",
+        "total-price": "$0 /ano"
+      },
       "description": "Adicione os endereços de e-mail dos destinatários do presente, escolha um plano para eles, escreva uma mensagem de presente e clique no botão Finalizar compra. Você dará a dádiva do crescimento a outras pessoas e também poderá cancelar ou gerenciar essas assinaturas depois de concluir a compra.",
       "form": {
         "add-recipient": "Adicionar destinatário",
@@ -1491,7 +1501,9 @@
         "recipient-helper-text": "Economize 10% em cada assinatura ao presentear 5 pessoas ou mais. Economize 15% ao presentear mais de 10 pessoas. Limite de 20 presentes. Mais de 20?",
         "recipient": {
           "email-placeholder": "E-mail",
+          "first-name-placeholder": "Primeiro nome (opcional)",
           "label": "Destinatário {entryNumber}",
+          "last-name-placeholder": "Sobrenome (opcional)",
           "name-placeholder": "Nome (opcional)",
           "remove": "Remover"
         },
@@ -1499,7 +1511,8 @@
           "caption": "Etapa 1",
           "title": "Destinatários do presente"
         },
-        "submit": "Finalizar compra"
+        "submit": "Finalizar compra",
+        "success": "Os presentes serão enviados!"
       },
       "title": "Dê o presente do <0>crescimento pessoal!</0>"
     },
@@ -1518,6 +1531,11 @@
       "expiredOn": "Expirado em",
       "expiredSubscription": "Expirado",
       "expiresOn": "Expira em",
+      "giftRecipients": "Destinatários do presente",
+      "giftSubscriptionEmail": "E-mail",
+      "giftSubscriptionEmptyState": "Ainda não há destinatários!",
+      "giftSubscriptionFirstName": "Primeiro nome",
+      "giftSubscriptionLastName": "Último nome",
       "memberSince": "Membro desde <0>{memberSince}</0>",
       "membershipCancelDescription": "Lamento ver você partir! Você ainda terá acesso para participar de encontros comunitários e desafios gratuitos, mas não poderá usar as Ferramentas de Crescimento ou acessar conteúdo premium",
       "membershipCancelTitle": "Antes de cancelar",

@@ -18,6 +18,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Link from '@mui/material/Link';
+import { streamListGiftRecipients } from '../gift/api/read-server';
+import { GiftRecipients } from './components/gift-recipients';
+import { Suspense } from 'react';
 
 export default async function MembershipAndBillingPage({ params }: PageProps) {
   // Set up server i18n instance to use translation
@@ -45,6 +48,8 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
       listStripeTransactionsQuery(graphqlClient, userId)
     );
   }
+
+  await streamListGiftRecipients();
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
@@ -88,6 +93,9 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
           </Typography>
           <PurchaseHistory />
         </Stack>
+        <Suspense>
+          <GiftRecipients />
+        </Suspense>
         <MembershipCancellation />
       </Stack>
     </HydrationBoundary>

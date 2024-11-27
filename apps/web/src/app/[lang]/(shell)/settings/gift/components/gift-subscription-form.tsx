@@ -31,6 +31,12 @@ import {
 import { SendIcon } from '../assets/send-icon';
 import { SelectionIcon } from '../assets/selection-icon';
 import { GiftIcon } from '../assets/gift-icon';
+import { GiftSubscriptionCheckoutDialog } from './gift-subscription-checkout-dialog';
+import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { useCreateGiftSubscriptions } from '../api/create';
+import LoadingButton from '@mui/lab/LoadingButton';
+import { snackbarStore } from '@/stores/snackbar-store';
 
 type SectionHeadingProps = PropsWithChildren<{
   icon: ReactNode;
@@ -76,7 +82,8 @@ function GiftSubscriptionFormSection({
 
 // Define reusable types
 type Recipient = {
-  name: string | null;
+  firstName: string | null;
+  lastName: string | null;
   email: string;
 };
 
@@ -87,7 +94,7 @@ export type GiftSubscriptionFormValues = {
 };
 
 const defaultValues: GiftSubscriptionFormValues = {
-  recipients: [{ name: '', email: '' }],
+  recipients: [{ firstName: '', lastName: '', email: '' }],
   giftMessage: '',
   stripePriceId: ''
 };
@@ -154,17 +161,27 @@ function RecipientList({ control }: RecipientListProps) {
                 )}
               </Grid>
               <Grid container spacing={1.5}>
-                <Grid xs={12} lg={6}>
+                <Grid xs={12} lg={4}>
                   <TextFieldElement
-                    name={`recipients.${index}.name`}
+                    name={`recipients.${index}.firstName`}
                     fullWidth
                     placeholder={i18n.t({
-                      id: 'settings.gift-subscription.form.recipient.name-placeholder',
-                      message: 'Name (Optional)'
+                      id: 'settings.gift-subscription.form.recipient.first-name-placeholder',
+                      message: 'First Name (Optional)'
                     })}
                   />
                 </Grid>
-                <Grid xs={12} lg={6}>
+                <Grid xs={12} lg={4}>
+                  <TextFieldElement
+                    name={`recipients.${index}.lastName`}
+                    fullWidth
+                    placeholder={i18n.t({
+                      id: 'settings.gift-subscription.form.recipient.last-name-placeholder',
+                      message: 'Last Name (Optional)'
+                    })}
+                  />
+                </Grid>
+                <Grid xs={12} lg={4}>
                   <TextFieldElement
                     name={`recipients.${index}.email`}
                     fullWidth
@@ -181,7 +198,7 @@ function RecipientList({ control }: RecipientListProps) {
         <Box display="flex" justifyContent="space-between" my={1.5}>
           <Button
             startIcon={<AddIcon />}
-            onClick={() => append({ name: '', email: '' })}
+            onClick={() => append({ firstName: '', lastName: '', email: '' })}
             variant="outlined"
             size="small"
           >
@@ -275,7 +292,8 @@ export function GiftSubscriptionForm() {
           .array()
           .of(
             yup.object().shape({
-              name: yup.string().defined().nullable(),
+              firstName: yup.string().defined().nullable(),
+              lastName: yup.string().defined().nullable(),
               email: yup
                 .string()
                 .email(lingui.i18n.t(`validations.invalid-email`))
@@ -316,16 +334,52 @@ export function GiftSubscriptionForm() {
     mode: 'all'
   });
 
-  const onSubmit = (data: GiftSubscriptionFormValues) => {
-    console.log(data);
-    // Handle form submission
-  };
+  const dialogState = usePopupState({
+    variant: 'dialog'
+  });
+
+  const onCompleteCheckout = useStableCallback(() => {
+    dialogState.open();
+  });
+
+  const { mutateAsync: createGiftSubscriptions, isPending: isSubmitting } =
+    useCreateGiftSubscriptions();
+
+  const onSubmit = useStableCallback(async () => {
+    const data = formContext.getValues();
+    try {
+      dialogState.close();
+      await createGiftSubscriptions({
+        firstNames: data.recipients.map((recipient) => recipient.firstName),
+        lastNames: data.recipients.map((recipient) => recipient.lastName),
+        emails: data.recipients.map((recipient) => recipient.email),
+        stripePriceIds: data.recipients.map(() => data.stripePriceId)
+      });
+      snackbarStore.set.create(
+        'success',
+        lingui.i18n.t({
+          id: 'settings.gift-subscription.form.success',
+          message: `Gifts will be sent!`
+        })
+      );
+    } catch {
+      snackbarStore.set.create(
+        'error',
+        lingui.i18n.t(`error.something-went-wrong`)
+      );
+    }
+  });
 
   const { control, formState } = formContext;
   const { isDirty } = formState;
 
   return (
-    <FormContainer formContext={formContext} onSuccess={onSubmit}>
+    <FormContainer formContext={formContext} onSuccess={onCompleteCheckout}>
+      <GiftSubscriptionCheckoutDialog
+        control={control}
+        onConfirm={onSubmit}
+        {...bindDialog(dialogState)}
+      />
       <RecipientList control={control} />
       <Box mb={3}>
         <GiftSubscriptionFormSection
@@ -348,11 +402,16 @@ export function GiftSubscriptionForm() {
       </Box>
       <GiftMessage control={control} />
       <Box display={'flex'} justifyContent={'flex-end'}>
-        <Button type="submit" variant="contained" disabled={!isDirty}>
+        <LoadingButton
+          type="submit"
+          loading={isSubmitting}
+          variant="contained"
+          disabled={!isDirty}
+        >
           <Trans id="settings.gift-subscription.form.submit">
             Complete checkout
           </Trans>
-        </Button>
+        </LoadingButton>
       </Box>
     </FormContainer>
   );

@@ -1474,6 +1474,16 @@
   },
   "settings": {
     "gift-subscription": {
+      "confirm": {
+        "cancel": "Cancel",
+        "items": "Items",
+        "order-total": "Order Total",
+        "submit": "Confirm",
+        "subscription-quantity": "{membersCount}x {productTitle}",
+        "subtitle": "Complete Payment, and send your gift!",
+        "title": "Enter your card details",
+        "total-price": "$0 / year"
+      },
       "description": "Add your gift recipients email addresses, choose a plan for them, write a gift message, then click the Complete Checkout button. You'll give the gift of growth to others, and you'll also be able to cancel or manage these subscriptions after you complete purchase.",
       "form": {
         "add-recipient": "Add recipient",
@@ -1491,7 +1501,9 @@
         "recipient-helper-text": "Save 10% off each membership when you gift to 5 people or more. Save 15% off when gifting to more than 10 people. Limit 20 gifts. More than 20?",
         "recipient": {
           "email-placeholder": "Email",
+          "first-name-placeholder": "First Name (Optional)",
           "label": "Recipient {entryNumber}",
+          "last-name-placeholder": "Last Name (Optional)",
           "name-placeholder": "Name (Optional)",
           "remove": "Remove"
         },
@@ -1499,7 +1511,8 @@
           "caption": "Step 1",
           "title": "Gift Recipients"
         },
-        "submit": "Complete checkout"
+        "submit": "Complete checkout",
+        "success": "Gifts will be sent!"
       },
       "title": "Give the gift of <0>personal growth!</0>"
     },
@@ -1518,6 +1531,11 @@
       "expiredOn": "Expired On",
       "expiredSubscription": "Expired",
       "expiresOn": "Expires On",
+      "giftRecipients": "Gift Recipients",
+      "giftSubscriptionEmail": "Email",
+      "giftSubscriptionEmptyState": "No Recipients yet!",
+      "giftSubscriptionFirstName": "First Name",
+      "giftSubscriptionLastName": "Last Name",
       "memberSince": "Member since <0>{memberSince}</0>",
       "membershipCancelDescription": "Sorry to see you go! You'll still have access to attend community Meetups and take free challenges, however you won't be able to use Growth Tools or access premium content",
       "membershipCancelTitle": "Before You Cancel",

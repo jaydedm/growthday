@@ -1474,6 +1474,16 @@
   },
   "settings": {
     "gift-subscription": {
+      "confirm": {
+        "cancel": "Annuler",
+        "items": "Objets",
+        "order-total": "Total de la commande",
+        "submit": "Confirmer",
+        "subscription-quantity": "{Nombre de membres} x {Titre du produit}",
+        "subtitle": "Effectuez le paiement et envoyez votre cadeau!",
+        "title": "Entrez les informations de votre carte",
+        "total-price": "0$ par année"
+      },
       "description": "Ajoutez les adresses e-mail des destinataires de vos cadeaux, choisissez un forfait pour eux, rédigez un message cadeau, puis cliquez sur le bouton Terminer le paiement. Vous offrirez la croissance à d'autres personnes et vous pourrez également annuler ou gérer ces abonnements une fois l'achat terminé.",
       "form": {
         "add-recipient": "Ajouter un destinataire",
@@ -1491,7 +1501,9 @@
         "recipient-helper-text": "Économisez 10% sur chaque abonnement lorsque vous offrez un cadeau à 5 personnes ou plus. Économisez 15 % lorsque vous offrez un cadeau à plus de 10 personnes. Limite de 20 cadeaux. Plus de 20 ?",
         "recipient": {
           "email-placeholder": "Courrier électronique",
+          "first-name-placeholder": "Prénom (facultatif)",
           "label": "Destinataire {entryNumber}",
+          "last-name-placeholder": "Nom de famille (facultatif)",
           "name-placeholder": "Nom (facultatif)",
           "remove": "Supprimer"
         },
@@ -1499,7 +1511,8 @@
           "caption": "Étape 1",
           "title": "Destinataires de cadeaux"
         },
-        "submit": "Finalisation du paiement"
+        "submit": "Finalisation du paiement",
+        "success": "Des cadeaux seront envoyés!"
       },
       "title": "Offrez le cadeau de la <0>croissance personnelle!</0>"
     },
@@ -1518,6 +1531,11 @@
       "expiredOn": "Expiré le",
       "expiredSubscription": "Expiré",
       "expiresOn": "Expire le",
+      "giftRecipients": "Destinataires de cadeaux",
+      "giftSubscriptionEmail": "Courrier électronique",
+      "giftSubscriptionEmptyState": "Aucun bénéficiaire pour l'instant!",
+      "giftSubscriptionFirstName": "Prénom",
+      "giftSubscriptionLastName": "Nom de famille",
       "memberSince": "Membre depuis <0>{memberSince}</0>",
       "membershipCancelDescription": "Désolée de te voir partir! Vous pourrez toujours participer aux Meetups communautaires et relever des défis gratuits, mais vous ne pourrez pas utiliser les outils de croissance ni accéder à du contenu premium",
       "membershipCancelTitle": "Avant d'annuler",
