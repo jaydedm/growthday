@@ -37,7 +37,7 @@ export function mapStripeSubscriptions(
         const stripeProduct = stripeProductsMap?.[item.price.product as string];
         const dbProduct = dbProductsMap?.[item.price.id as string];
 
-        if (!stripeProduct || dbProduct) return null;
+        if (!stripeProduct || !dbProduct) return null;
 
         return {
           id: subscription.id,
