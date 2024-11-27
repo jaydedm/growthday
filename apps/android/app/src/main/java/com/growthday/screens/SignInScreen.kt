@@ -1,7 +1,6 @@
 package com.growthday.screens
 
-import SocialSignInButton
-import TextDivider
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,8 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,14 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import aws.sdk.kotlin.services.cognitoidentityprovider.model.NotAuthorizedException
-import com.amplifyframework.auth.AuthProvider
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
+import com.growthday.navigation.BackNavButton
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
@@ -47,7 +49,6 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.utils.isValidEmail
 import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
 import com.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.views.modifiers.TextField
@@ -59,14 +60,12 @@ private data class SignInState(
     val email: MutableState<String> = mutableStateOf(""),
     val password: MutableState<String> = mutableStateOf(""),
     val emailError: MutableState<String?> = mutableStateOf(null),
-    val passwordError: MutableState<String?> = mutableStateOf(null)
+    val passwordError: MutableState<String?> = mutableStateOf(null),
 )
 
-private const val TAG = "SignInScreen"
 private val LocalFormState = compositionLocalOf { SignInState() }
 
 @Composable
-// TODO: enable scroll on landscape view
 fun SignInScreen() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
 
@@ -79,21 +78,26 @@ fun SignInScreen() {
     Box(
         modifier = Modifier
             .screenDefault()
+            .imePadding()
             .testTag(Identifiers.Screens.SignIn.title),
-        contentAlignment = Alignment.Center,
     ) {
-        Column(
-            modifier = Modifier
-        ) {
+        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+            BackNavButton()
             SignInTitle()
+            Spacer(modifier = Modifier.height(4.dp))
+            CreateAccountButton()
+            Spacer(modifier = Modifier.height(24.dp))
             SignInForm()
         }
-        Row(
-            modifier = Modifier.align(Alignment.BottomCenter)
-        ) {
-            FreeTrialButton()
-        }
     }
+}
+
+@Composable
+private fun SignInTitle() {
+    Text(
+        text = stringResource(R.string.sign_in_title),
+        style = typography(TextVariant.Heading1),
+    )
 }
 
 @Composable
@@ -113,40 +117,11 @@ private fun SignInForm() {
         }
     }
 
-    CompositionLocalProvider(
-        LocalFormState provides formState
-    ) {
+    CompositionLocalProvider(LocalFormState provides formState) {
         EmailField()
         PasswordField()
         ForgotPasswordButton()
         LogInButton()
-    }
-    TextDivider(stringResource(R.string.or))
-    SocialSignInButton(
-        authProvider = AuthProvider.google(),
-        iconId = R.drawable.ic_sso_google,
-        buttonTextId = R.string.continue_with_google,
-        elementId = Identifiers.Screens.SignIn.googleSsoButton
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-    SocialSignInButton(
-        authProvider = AuthProvider.facebook(),
-        iconId = R.drawable.ic_sso_facebook,
-        buttonTextId = R.string.continue_with_facebook,
-        elementId = Identifiers.Screens.SignIn.facebookSsoButton
-    )
-}
-
-@Composable
-private fun SignInTitle() {
-    Row(
-        Modifier.fillMaxWidth()
-    ) {
-        Text(
-            text = stringResource(R.string.sign_in_title),
-            style = typography(TextVariant.Heading2),
-            modifier = Modifier.padding(horizontal = 16.dp)
-        )
     }
 }
 
@@ -220,15 +195,16 @@ private fun ForgotPasswordButton() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(Identifiers.Screens.SignIn.forgotPasswordButton),
         horizontalArrangement = Arrangement.End
     ) {
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .testTag(Identifiers.Screens.SignIn.forgotPasswordButton),
-            type = ButtonType.Ghost,
-            onClick = {
+        Text(
+            text = stringResource(R.string.forgot_password),
+            style = typography(TextVariant.CaptionSemiBold),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable {
                 scope.launch {
                     navController.navigate(Screen.ForgotPassword.route)
                     AnalyticsService.track(
@@ -240,12 +216,7 @@ private fun ForgotPasswordButton() {
                     )
                 }
             }
-        ) {
-            Text(
-                text = stringResource(R.string.forgot_password),
-                style = typography(TextVariant.Caption)
-            )
-        }
+        )
     }
 }
 
@@ -255,11 +226,12 @@ private fun LogInButton() {
     val authSession: AuthSessionModel = LocalAuthSession.current
     val isSubmitting = authSession.isAuthenticating.collectAsState()
     val (email, password) = formState
-
     val scope = rememberCoroutineScope()
+
     Button(
         modifier = Modifier
-            .buttonDefault()
+            .padding(vertical = 24.dp)
+            .height(45.dp)
             .fillMaxWidth()
             .testTag(Identifiers.Screens.SignIn.submitButton),
         enabled = (
@@ -281,8 +253,7 @@ private fun LogInButton() {
         ) {
             if (isSubmitting.value) {
                 CircularProgressIndicator(
-                    modifier = Modifier
-                        .size(20.dp),
+                    modifier = Modifier.size(20.dp),
                     color = MaterialTheme.colorScheme.primary,
                     strokeWidth = 2.dp
                 )
@@ -298,20 +269,24 @@ private fun LogInButton() {
 
 
 @Composable
-private fun FreeTrialButton(modifier: Modifier = Modifier) {
+private fun CreateAccountButton() {
     val navController: NavHostController = LocalUnauthNavController.current
     val context = LocalContext.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .testTag(Identifiers.Screens.SignIn.freeTrialButton),
-            type = ButtonType.Ghost,
-            onClick = {
+
+    Row(modifier = Modifier.testTag(Identifiers.Screens.SignIn.freeTrialButton)) {
+        Text(
+            text = stringResource(R.string.new_to_growthday),
+            style = typography(TextVariant.BodySmall),
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(
+            text = stringResource(R.string.create_new_account),
+            style = typography(TextVariant.BodySmall).copy(
+                textDecoration = TextDecoration.Underline
+            ),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable {
                 AnalyticsService.track(
                     Click(
                         elementId = Identifiers.Screens.SignIn.freeTrialButton,
@@ -320,18 +295,7 @@ private fun FreeTrialButton(modifier: Modifier = Modifier) {
                     )
                 )
                 navController.navigate(Screen.SignUp.route)
-            },
-        ) {
-            Text(
-                text = stringResource(R.string.new_to_growthday),
-                style = typography(TextVariant.Caption),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = stringResource(R.string.start_free_trial),
-                style = typography(TextVariant.Caption),
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
+            }
+        )
     }
 }

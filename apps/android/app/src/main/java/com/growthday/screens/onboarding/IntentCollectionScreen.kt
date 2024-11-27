@@ -22,12 +22,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.OnboardingViewModel
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.LogoView
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -76,7 +78,7 @@ fun IntentCollectionScreen(
         ) {
             Spacer(modifier = Modifier.height(60.dp))
 
-            LogoView()
+            LogoView(48.dp)
 
             Spacer(modifier = Modifier.height(100.dp))
 
@@ -166,14 +168,4 @@ fun TagView(tag: String, isSelected: Boolean, onClick: () -> Unit) {
             style = typography(TextVariant.Body),
         )
     }
-}
-
-@Composable
-private fun LogoView() {
-    Icon(
-        painter = painterResource(id = R.drawable.ic_logo),
-        contentDescription = null,
-        tint = DayBreak,
-        modifier = Modifier.size(48.dp)
-    )
 }

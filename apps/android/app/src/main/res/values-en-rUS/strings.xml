@@ -18,6 +18,7 @@
   <string name="ambassador_program">Ambassador Program</string>
   <string name="ambassadors">Ambassadors</string>
   <string name="ambassadors_link">Ambassadors Link</string>
+  <string name="and">and</string>
   <string name="app_name" translatable="false">GrowthDay</string>
   <string name="back">Back</string>
   <string name="back_nav_content_desc">Go back</string>
@@ -28,6 +29,7 @@
   <string name="brendonai_webview">BrendonAI WebView</string>
   <string name="build_high">Build High</string>
   <string name="buyers_label">Buyers: %%1$d</string>
+  <string name="by_registering">By registering, you agree to our</string>
   <string name="cancel">Cancel</string>
   <string name="cancel_rsvp">Cancel RSVP</string>
   <string name="challenge_label">Challenge</string>
@@ -59,15 +61,15 @@
   <string name="community_guidelines">Community Guidelines</string>
   <string name="community_label">Community</string>
   <string name="community_ultra_locked_message">This is a private space for ULTRA members only</string>
-  <string name="complete_todays_tasks">Complete Today\'s Tasks</string>
   <string name="complete_profile">Complete Profile</string>
+  <string name="complete_todays_tasks">Complete Today\'s Tasks</string>
   <string name="complete_your_next_daily_growth_streak">Complete your next daily growth streak!</string>
   <string name="completed_label">Completed</string>
   <string name="confidence">Confidence</string>
   <string name="confirm_password">Confirm Password</string>
   <string name="confirmation_code_label">6-digit code</string>
-  <string name="continue_label">Continue</string>
   <string name="continue_button_text">Continue</string>
+  <string name="continue_label">Continue</string>
   <string name="continue_learning">Continue Learning</string>
   <string name="continue_to_app">Continue to App</string>
   <string name="continue_watching">Continue Watching</string>
@@ -80,6 +82,7 @@
   <string name="copy_referral_link">Copy your custom referral link</string>
   <string name="courses">Courses</string>
   <string name="create_entry">Create Entry</string>
+  <string name="create_new_account">Create new account</string>
   <string name="create_your_checklist_for_today">Create your checklist for today</string>
   <string name="customize_referral_link">Customize your referral link</string>
   <string name="daily_camera_preview">Daily Camera Preview</string>
@@ -187,13 +190,13 @@
   <string name="in_6_days">In 6 days</string>
   <string name="in_7_days">In 7 days</string>
   <string name="inappropriate_content">Inappropriate Content</string>
+  <string name="incentive_card_details">Earn streaks by completing all of the tasks on your dashboard. Leaderboards reset every month. Coin earnings factor into streak ties.</string>
   <string name="intent_collection_title">Let\'s go to work. Select \n the areas you want to \n work on the MOST!</string>
   <string name="interest_brendon">Joining Brendon\'s Private Mastermind</string>
   <string name="interest_certificate">Becoming a Certified Coach</string>
   <string name="interest_coaching">Receiving Personalized 1:1 Coaching</string>
   <string name="interest_community">Hosting Community Meetups</string>
   <string name="interest_events">Attending Live Events &amp;amp; Workshops</string>
-  <string name="incentive_card_details">Earn streaks by completing all of the tasks on your dashboard. Leaderboards reset every month. Coin earnings factor into streak ties.</string>
   <string name="introduction_label">Introduction</string>
   <string name="invalid_link">Invalid Link</string>
   <string name="invalid_phone_number">Invalid phone number</string>
@@ -214,8 +217,8 @@
   <string name="last_name_required">Last Name*</string>
   <string name="last_name_required_error">Last name is required.</string>
   <string name="latest_classes">Latest Classes</string>
-  <string name="leadership">Leadership</string>
   <string name="leaderboards">Leadboards</string>
+  <string name="leadership">Leadership</string>
   <string name="leads">Leads</string>
   <string name="leads_label">Leads: %%1$d</string>
   <string name="learn_label">Learn</string>
@@ -353,6 +356,7 @@
   <string name="privacy_message_three">You can post comments to coaches and the GrowthDay community under any name.</string>
   <string name="privacy_message_two">No-one in the GrowthDay community, including our coaches, can see any of your activity apart from public comments you make.</string>
   <string name="privacy_more_info">For more information, read our </string>
+  <string name="privacy_policy">privacy policy</string>
   <string name="privacy_title">How we protect your information?</string>
   <string name="proceed">Proceed</string>
   <string name="productivity">Productivity</string>
@@ -460,6 +464,8 @@
   <string name="take_notes_label">Take notes</string>
   <string name="tasks_completed">Tasks completed!</string>
   <string name="tasks_label">Tasks</string>
+  <string name="terms_message">"You\'re one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our "</string>
+  <string name="terms_of_use">terms of use</string>
   <string name="test_video">Test video</string>
   <string name="this_month">This Month</string>
   <string name="this_month_rewards">This month’s rewards</string>
@@ -515,6 +521,8 @@
   <string name="welcome_card_2_title">Personal Growth Tools</string>
   <string name="welcome_card_3_description">Join live and on-demand classes from famous wellness experts, business mentors, and life coaches to stay motivated and growing</string>
   <string name="welcome_card_3_title">LIVE Classes Every Week</string>
+  <string name="welcome_message">World\'s #1 system for self-improvement</string>
+  <string name="welcome_title">Create a FREE GrowthDay account</string>
   <string name="you">(You)</string>
   <string name="you_are_attending">You are attending</string>
   <string name="you_label">You</string>

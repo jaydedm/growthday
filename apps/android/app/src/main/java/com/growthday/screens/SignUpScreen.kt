@@ -1,7 +1,8 @@
 package com.growthday.screens
 
-import SocialSignInButton
-import TextDivider
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,9 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,18 +32,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.auth.AuthProvider
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
+import com.growthday.navigation.BackNavButton
+import com.growthday.navigation.LocalUnauthNavController
+import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.utils.isValidEmail
 import com.growthday.utils.isValidPassword
 import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
 import com.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.views.modifiers.TextField
@@ -53,7 +59,7 @@ private data class SignUpState(
     val email: MutableState<String> = mutableStateOf(""),
     val password: MutableState<String> = mutableStateOf(""),
     val emailError: MutableState<String?> = mutableStateOf(null),
-    val passwordError: MutableState<String?> = mutableStateOf(null)
+    val passwordError: MutableState<String?> = mutableStateOf(null),
 )
 
 private val LocalFormState =
@@ -62,29 +68,36 @@ private val LocalFormState =
 @Composable
 fun SignUpScreen() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
-    val scrollState = rememberScrollState()
 
     DisposableEffect(Unit) {
         onDispose {
             authSessionModel.clearErrors()
         }
     }
-    
+
     Box(
         modifier = Modifier
             .screenDefault()
             .imePadding()
             .testTag(Identifiers.Screens.SignUp.title),
-        contentAlignment = Alignment.Center,
     ) {
-        Column(
-            modifier = Modifier
-                .verticalScroll(scrollState)
-        ) {
-            Text("⚠\uFE0F The sign up flow is a work-in-progress. You should be able to input your email and password to create an account below, but you will not receive offers or subscription types until after the Braze/RevenueCat integrations.")
+        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+            BackNavButton()
+            SignUpTitle()
+            Spacer(modifier = Modifier.height(4.dp))
+            LoginButton()
+            Spacer(modifier = Modifier.height(24.dp))
             SignUpForm()
         }
     }
+}
+
+@Composable
+private fun SignUpTitle() {
+    Text(
+        text = stringResource(R.string.sign_up),
+        style = typography(TextVariant.Heading1),
+    )
 }
 
 @Composable
@@ -99,45 +112,67 @@ private fun SignUpForm() {
         }
     }
 
-    Spacer(modifier = Modifier.padding(vertical = 40.dp))
-    SignUpTitle()
-    CompositionLocalProvider(
-        LocalFormState provides formState
-    ) {
+    CompositionLocalProvider(LocalFormState provides formState) {
         EmailField()
         PasswordField()
-        Spacer(modifier = Modifier.height(16.dp))
+        TermsAndConditionsText()
         SignUpButton()
-
     }
-    TextDivider(stringResource(R.string.or))
-    SocialSignInButton(
-        authProvider = AuthProvider.google(),
-        iconId = R.drawable.ic_sso_google,
-        buttonTextId = R.string.continue_with_google,
-        elementId = Identifiers.Screens.SignIn.googleSsoButton
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-    SocialSignInButton(
-        authProvider = AuthProvider.facebook(),
-        iconId = R.drawable.ic_sso_facebook,
-        buttonTextId = R.string.continue_with_facebook,
-        elementId = Identifiers.Screens.SignIn.facebookSsoButton
-    )
 }
 
 @Composable
-private fun SignUpTitle() {
-    Row(
-        Modifier
-            .fillMaxWidth()
-    ) {
-        Text(
-            text = stringResource(R.string.sign_up),
-            style = typography(TextVariant.Heading2),
-            modifier = Modifier.padding(horizontal = 16.dp)
+private fun TermsAndConditionsText() {
+    val context = LocalContext.current
+
+    val annotatedString = buildAnnotatedString {
+        append(
+            buildString {
+                append(stringResource(R.string.by_registering))
+                append(" ")
+            }
         )
+
+        pushStringAnnotation(tag = TERMS_TAG, annotation = TERMS_URL)
+        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+            append(stringResource(R.string.terms_of_use))
+        }
+        pop()
+
+        append(
+            buildString {
+                append(" ")
+                append(stringResource(R.string.and))
+                append(" ")
+            }
+        )
+
+        pushStringAnnotation(tag = PRIVACY_TAG, annotation = PRIVACY_URL)
+        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+            append(stringResource(R.string.privacy_policy))
+        }
+        pop()
+
+        append(".")
     }
+
+    ClickableText(
+        text = annotatedString,
+        style = typography(TextVariant.CaptionSemiBold).copy(
+            color = MaterialTheme.colorScheme.onSurface,
+        ),
+        onClick = { offset ->
+            annotatedString.getStringAnnotations(tag = TERMS_TAG, start = offset, end = offset)
+                .firstOrNull()?.let { annotation ->
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+                    context.startActivity(intent)
+                }
+            annotatedString.getStringAnnotations(tag = PRIVACY_TAG, start = offset, end = offset)
+                .firstOrNull()?.let { annotation ->
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+                    context.startActivity(intent)
+                }
+        }
+    )
 }
 
 @Composable
@@ -166,7 +201,7 @@ private fun EmailField() {
                         context.getString(R.string.error_invalid_email)
                 }
                 formState.email.value = it
-            }
+            },
         ) {
             Text(
                 stringResource(R.string.email_label),
@@ -214,6 +249,29 @@ private fun PasswordField() {
 }
 
 @Composable
+private fun LoginButton() {
+    val navController = LocalUnauthNavController.current
+    Row {
+        Text(
+            text = stringResource(R.string.account_have_account),
+            style = typography(TextVariant.BodySmall),
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(
+            text = stringResource(R.string.sign_in),
+            style = typography(TextVariant.BodySmall).copy(
+                textDecoration = TextDecoration.Underline
+            ),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable {
+                navController.navigate(Screen.SignIn.route)
+            }
+        )
+    }
+}
+
+@Composable
 fun SignUpButton() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
     val isSubmitting = authSessionModel.isAuthenticating.collectAsState()
@@ -222,7 +280,8 @@ fun SignUpButton() {
 
     Button(
         modifier = Modifier
-            .buttonDefault()
+            .padding(vertical = 24.dp)
+            .height(45.dp)
             .fillMaxWidth()
             .testTag(Identifiers.Screens.SignUp.submitButton),
         type = ButtonType.Primary,

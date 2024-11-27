@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,16 +17,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.growthday.LocalAuthSession
 import com.growthday.R
+import com.growthday.navigation.BackNavButton
 import com.growthday.navigation.LocalForgotPasswordState
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
@@ -58,60 +57,44 @@ fun ForgotPasswordScreen() {
         Modifier
             .screenDefault()
             .testTag(Identifiers.Screens.ForgotPassword.title),
-        contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.fillMaxHeight()) {
-            Spacer(modifier = Modifier.padding(vertical = 40.dp))
+        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+            BackNavButton()
             Title()
-            Spacer(modifier = Modifier.padding(3.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Subtitle()
+            Spacer(modifier = Modifier.height(24.dp))
             ForgotPasswordForm()
         }
-        Row(Modifier.align(Alignment.BottomCenter)) {
-            BackToLogInButton()
-        }
     }
+}
+
+@Composable
+private fun Title() {
+    Text(
+        text = stringResource(R.string.forgot_password),
+        style = typography(TextVariant.Heading1),
+    )
+}
+
+@Composable
+private fun Subtitle() {
+    Text(
+        text = stringResource(R.string.forgot_password_subtitle),
+        style = typography(TextVariant.Caption),
+        color = MaterialTheme.colorScheme.onSurface
+    )
 }
 
 @Composable
 private fun ForgotPasswordForm() {
     var resetPasswordError by remember { mutableStateOf<String?>(null) }
+
     EmailField(resetPasswordError)
-    Spacer(modifier = Modifier.padding(8.dp))
+    Spacer(modifier = Modifier.height(16.dp))
     NextButton { resetPasswordError = it }
+    Spacer(modifier = Modifier.height(8.dp))
     HaveCodeButton()
-}
-
-@Composable
-private fun Title() {
-    val context = LocalContext.current
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
-    ) {
-        Text(
-            text = context.getString(R.string.forgot_password),
-            style = typography(TextVariant.Heading2),
-            modifier = Modifier.padding(horizontal = 16.dp),
-            textAlign = TextAlign.Left
-        )
-    }
-}
-
-@Composable
-private fun Subtitle() {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
-    ) {
-        Text(
-            text = stringResource(R.string.forgot_password_subtitle),
-            style = typography(TextVariant.Caption),
-            modifier = Modifier.padding(horizontal = 16.dp),
-            textAlign = TextAlign.Left,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-    }
 }
 
 @Composable
@@ -163,9 +146,11 @@ private fun NextButton(onResetPasswordError: (String?) -> Unit) {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
     val scope = rememberCoroutineScope()
+
     Button(
         modifier = Modifier
-            .buttonDefault()
+            .padding(vertical = 8.dp)
+            .height(45.dp)
             .fillMaxWidth()
             .testTag(Identifiers.Screens.ForgotPassword.sendCodeButton),
         type = ButtonType.Primary,
@@ -228,40 +213,6 @@ private fun HaveCodeButton() {
             Text(
                 text = stringResource(R.string.already_have_a_code),
                 style = typography(TextVariant.ButtonSmall)
-            )
-        }
-    }
-}
-
-@Composable
-private fun BackToLogInButton(modifier: Modifier = Modifier) {
-    val navController: NavHostController = LocalUnauthNavController.current
-    val context = LocalContext.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .testTag(Identifiers.Screens.ForgotPassword.backToSignInButton),
-            onClick = {
-                navController.navigateUp()
-                AnalyticsService.track(
-                    Click(
-                        elementId = Identifiers.Screens.ForgotPassword.backToSignInButton,
-                        type = ElementType.BUTTON,
-                        name = context.getString(R.string.back_to_sign_in)
-                    )
-                )
-            },
-            type = ButtonType.Ghost
-        ) {
-            Text(
-                text = stringResource(R.string.back_to_sign_in),
-                style = typography(TextVariant.Caption),
-                color = MaterialTheme.colorScheme.primary
             )
         }
     }

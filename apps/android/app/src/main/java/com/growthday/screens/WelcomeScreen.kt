@@ -1,310 +1,228 @@
 package com.growthday.screens
 
-import android.util.Log
-import androidx.compose.foundation.ExperimentalFoundationApi
+import EmailButton
+import SocialSignInButton
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.ClickableText
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImagePainter
-import coil.compose.SubcomposeAsyncImage
-import coil.compose.SubcomposeAsyncImageContent
+import androidx.compose.ui.unit.sp
+import com.amplifyframework.auth.AuthProvider
 import com.growthday.R
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
-import com.growthday.services.analytics.AnalyticsService
-import com.growthday.services.analytics.Click
-import com.growthday.services.analytics.ElementType
-import com.growthday.services.analytics.ElementVisible
-import com.growthday.services.analytics.InteractionType
-import com.growthday.services.analytics.Scroll
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Identifiers
-import com.growthday.utils.kebabToTitleCase
-import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
-import com.growthday.views.modifiers.ButtonType
-import org.jetbrains.annotations.NonNls
-
-val tag = "WelcomeScreen"
+import com.growthday.utils.HideStatusBar
+import com.growthday.views.LogoView
 
 @Composable
 fun WelcomeScreen() {
-    val scrollState = rememberScrollState()
+    val navController = LocalUnauthNavController.current
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-        modifier = Modifier
-            .fillMaxHeight()
-            .verticalScroll(scrollState)
-    ) {
-        WelcomeCarousel()
-        Spacer(Modifier.padding(14.dp))
-        PickPlanButton()
-        SignInButton()
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun WelcomeCarousel() {
-    val cards = listOf(
-        WelcomeCard.Card0,
-        WelcomeCard.Card1,
-        WelcomeCard.Card2,
-        WelcomeCard.Card3
-    )
-    val context = LocalContext.current
-    val pagerState = rememberPagerState(
-        initialPage = cards.first().order,
-        pageCount = { cards.size }
-    )
-
-    LaunchedEffect(pagerState.settledPage) {
-        @NonNls val elementId =
-            "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.settledPage}"
-        AnalyticsService.track(
-            ElementVisible(
-                elementId = elementId,
-                type = ElementType.CARD,
-                index = pagerState.settledPage,
-                name = context.getString(cards[pagerState.settledPage].titleResId),
-                parentId = Identifiers.Screens.Welcome.carousel,
-                parentName = Identifiers.Screens.Welcome.carousel.kebabToTitleCase()
-            )
-        )
-    }
-
-    LaunchedEffect(pagerState.targetPage) {
-        if (pagerState.targetPage != pagerState.currentPage) {
-            @NonNls val elementId =
-                "${Identifiers.Screens.Welcome.carouselCard}-${pagerState.currentPage}"
-            AnalyticsService.track(
-                Scroll(
-                    elementId = elementId,
-                    type = InteractionType.Swipe
-                )
-            )
-        }
-    }
+    HideStatusBar()
 
     Box(
-        Modifier
-            .fillMaxWidth()
-            .height(500.dp)
-            .padding(horizontal = 8.dp)
-    )
-    {
-        HorizontalPager(
-            modifier = Modifier
-                .testTag(Identifiers.Screens.Welcome.carousel),
-            state = pagerState
-        ) {
-            WelcomeCard(cards[it])
-        }
-        Row(
-            Modifier
-                .wrapContentHeight()
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter),
-            horizontalArrangement = Arrangement.Center
-        ) {
-            repeat(pagerState.pageCount) { iteration ->
-                val color =
-                    if (pagerState.currentPage == iteration) Color.DarkGray else Color.LightGray
-                Box(
-                    modifier = Modifier
-                        .padding(2.dp)
-                        .clip(CircleShape)
-                        .background(color)
-                        .size(8.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun WelcomeCard(card: WelcomeCard) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color.Black, Color.Transparent)
+                )
+            )
     ) {
-        Row {
-            Box(
-                Modifier
-                    .size(345.dp),
-                contentAlignment = Alignment.Center,
+        Image(
+            painter = painterResource(R.drawable.background_step1),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .offset(y = -(70).dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                SubcomposeAsyncImage(
-                    model = stringResource(card.urlResId),
-                    contentDescription = stringResource(card.descriptionResId),
-                    filterQuality = FilterQuality.High,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    val state = painter.state
-                    if (state is AsyncImagePainter.State.Error) {
-                        state.result.throwable.message?.let { Log.e(tag, it) }
-                        CircularProgressIndicator() // TODO: Find sadcloud image
-                    } else {
-                        SubcomposeAsyncImageContent(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp)),
-                            contentScale = ContentScale.Fit,
+                    LogoView(60.dp)
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    Text(
+                        text = stringResource(R.string.welcome_title),
+                        style = typography(TextVariant.Heading1).copy(fontSize = 40.sp),
+                        textAlign = TextAlign.Center,
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Text(
+                        text = stringResource(R.string.welcome_message),
+                        style = typography(TextVariant.Body),
+                        textAlign = TextAlign.Center,
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(42.dp))
+
+                    SocialSignInButton(
+                        authProvider = AuthProvider.google(),
+                        iconId = R.drawable.ic_sso_google,
+                        buttonTextId = R.string.continue_with_google,
+                        elementId = "welcome_google_button"
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    SocialSignInButton(
+                        authProvider = AuthProvider.facebook(),
+                        iconId = R.drawable.ic_sso_facebook,
+                        buttonTextId = R.string.continue_with_facebook,
+                        elementId = "welcome_facebook_button"
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    EmailButton {
+                        navController.navigate(Screen.SignUp.route)
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Row {
+                        Text(
+                            text = stringResource(R.string.account_have_account),
+                            style = typography(TextVariant.Body),
+                            color = Color.White
+                        )
+
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Text(
+                            text = stringResource(R.string.sign_in_title),
+                            style = typography(TextVariant.Body).copy(
+                                textDecoration = TextDecoration.Underline
+                            ),
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable {
+                                navController.navigate(Screen.SignIn.route)
+                            }
                         )
                     }
                 }
             }
-        }
-        Spacer(Modifier.padding(8.dp))
-        Row(Modifier.fillMaxWidth()) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = stringResource(card.titleResId),
-                    textAlign = TextAlign.Center,
-                    style = typography(TextVariant.Heading3),
-                )
-                Spacer(Modifier.padding(10.dp))
-                Text(
-                    text = stringResource(card.descriptionResId),
-                    textAlign = TextAlign.Center,
-                    style = typography(TextVariant.BodySmall),
-                )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter),
+            ) {
+                TermsAndConditionsText()
             }
         }
     }
 }
 
 @Composable
-private fun PickPlanButton() {
-    val navController = LocalUnauthNavController.current
+private fun TermsAndConditionsText() {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    Row(
-        Modifier.fillMaxWidth()
-    ) {
-        Button(
-            modifier = Modifier
-                .fillMaxWidth()
-                .buttonDefault()
-                .testTag(Identifiers.Screens.Welcome.pickPlanButton),
-            type = ButtonType.Primary,
-            onClick = {
-                AnalyticsService.track(
-                    Click(
-                        elementId = Identifiers.Screens.Welcome.pickPlanButton,
-                        type = ElementType.BUTTON,
-                        name = context.getString(R.string.pick_your_plan),
-                    )
-                )
-                navController.navigate(Screen.SignUp.route)
-            })
-        {
-            Text(
-                text = stringResource(R.string.pick_your_plan),
-                style = typography(TextVariant.ButtonSmall)
-            )
+
+    val annotatedString = buildAnnotatedString {
+        append(stringResource(R.string.terms_message))
+
+        pushStringAnnotation(tag = TERMS_TAG, annotation = TERMS_URL)
+        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+            append(stringResource(R.string.terms_of_use))
         }
+        pop()
+
+        append(
+            buildString {
+                append(" ")
+                append(stringResource(R.string.and))
+                append(" ")
+            }
+        )
+
+        pushStringAnnotation(tag = PRIVACY_TAG, annotation = PRIVACY_URL)
+        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+            append(stringResource(R.string.privacy_policy))
+        }
+        pop()
+
+        append(".")
     }
+
+    ClickableText(
+        text = annotatedString,
+        style = typography(TextVariant.BodySmall).copy(
+            color = Color.White,
+            textAlign = TextAlign.Center
+        ),
+        modifier = Modifier.padding(bottom = 40.dp),
+        onClick = { offset ->
+            annotatedString.getStringAnnotations(tag = TERMS_TAG, start = offset, end = offset)
+                .firstOrNull()?.let { annotation ->
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+                    context.startActivity(intent)
+                }
+            annotatedString.getStringAnnotations(tag = PRIVACY_TAG, start = offset, end = offset)
+                .firstOrNull()?.let { annotation ->
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+                    context.startActivity(intent)
+                }
+        }
+    )
 }
 
+const val TERMS_TAG = "terms"
+const val PRIVACY_TAG = "privacy"
+const val TERMS_URL = "https://www.growthday.com/terms"
+const val PRIVACY_URL = "https://www.growthday.com/privacy"
+
+@Preview(showBackground = true)
 @Composable
-private fun SignInButton() {
-    val navController = LocalUnauthNavController.current
-    val context = LocalContext.current
-    Row(
-        Modifier.fillMaxWidth()
-    ) {
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .fillMaxWidth()
-                .testTag(Identifiers.Screens.Welcome.signInButton),
-            type = ButtonType.Ghost,
-            onClick = {
-                AnalyticsService.track(
-                    Click(
-                        elementId = Identifiers.Screens.Welcome.signInButton,
-                        type = ElementType.BUTTON,
-                        name = context.getString(R.string.sign_in)
-                    )
-                )
-                navController.navigate(Screen.SignIn.route)
-            })
-        {
-            Text(
-                text = stringResource(R.string.sign_in),
-                style = typography(TextVariant.ButtonSmall)
-            )
-        }
-    }
-}
-
-private sealed class WelcomeCard(
-    val urlResId: Int,
-    val titleResId: Int,
-    val descriptionResId: Int,
-    val order: Int
-) {
-    data object Card0 : WelcomeCard(
-        urlResId = R.string.welcome_card_0_url,
-        titleResId = R.string.welcome_card_0_title,
-        descriptionResId = R.string.welcome_card_0_description,
-        order = 0
-    )
-
-    data object Card1 : WelcomeCard(
-        urlResId = R.string.welcome_card_1_url,
-        titleResId = R.string.welcome_card_1_title,
-        descriptionResId = R.string.welcome_card_1_description,
-        order = 1
-    )
-
-    data object Card2 : WelcomeCard(
-        urlResId = R.string.welcome_card_2_url,
-        titleResId = R.string.welcome_card_2_title,
-        descriptionResId = R.string.welcome_card_2_description,
-        order = 2
-    )
-
-    data object Card3 : WelcomeCard(
-        urlResId = R.string.welcome_card_3_url,
-        titleResId = R.string.welcome_card_3_title,
-        descriptionResId = R.string.welcome_card_3_description,
-        order = 3
-    )
+fun WelcomeScreenPreview() {
+    WelcomeScreen()
 }

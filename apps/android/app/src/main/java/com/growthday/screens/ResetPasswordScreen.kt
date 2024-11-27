@@ -2,13 +2,14 @@ package com.growthday.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import com.amplifyframework.auth.cognito.exceptions.service.CodeMismatchExceptio
 import com.amplifyframework.auth.cognito.exceptions.service.InvalidPasswordException
 import com.growthday.LocalAuthSession
 import com.growthday.R
+import com.growthday.navigation.BackNavButton
 import com.growthday.navigation.LocalForgotPasswordState
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
@@ -49,7 +51,6 @@ import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.utils.isValidPassword
 import com.growthday.views.modifiers.Button
-import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
 import com.growthday.views.modifiers.ScreenModifiers.screenDefault
 import com.growthday.views.modifiers.TextField
@@ -60,7 +61,7 @@ import kotlinx.coroutines.launch
 private data class ResetPasswordScreenState(
     val confirmationCode: MutableState<String> = mutableStateOf(""),
     val passwordError: MutableState<String?> = mutableStateOf(null),
-    val confirmationCodeError: MutableState<String?> = mutableStateOf(null)
+    val confirmationCodeError: MutableState<String?> = mutableStateOf(null),
 )
 
 private val LocalFormState = compositionLocalOf { ResetPasswordScreenState() }
@@ -71,80 +72,61 @@ fun ResetPasswordScreen() {
         Modifier
             .screenDefault()
             .testTag(Identifiers.Screens.ResetPassword.title),
-        contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.fillMaxHeight()) {
-            Spacer(Modifier.padding(vertical = 40.dp))
+        Column {
+            BackNavButton()
             Title()
+            Spacer(modifier = Modifier.height(4.dp))
             Subtitle()
-            Spacer(Modifier.padding(4.dp))
+            Spacer(modifier = Modifier.height(24.dp))
             ResetPasswordForm()
         }
-        Row(Modifier.align(Alignment.BottomCenter)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter),
+        ) {
             Footer()
         }
     }
 }
 
 @Composable
-private fun ResetPasswordForm() {
-    CompositionLocalProvider(
-        LocalFormState provides remember { ResetPasswordScreenState() }
-    ) {
-        ConfirmationCodeField()
-        ResendCodeButton()
-        PasswordField()
-        ConfirmPasswordField()
-        Spacer(modifier = Modifier.padding(8.dp))
-        NextButton()
-    }
-}
-
-@Composable
 private fun Title() {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
-    ) {
-        Text(
-            text = stringResource(R.string.enter_confirmation_code),
-            style = typography(TextVariant.Heading2),
-            modifier = Modifier.padding(horizontal = 16.dp)
-        )
-    }
+    Text(
+        text = stringResource(R.string.enter_confirmation_code),
+        style = typography(TextVariant.Heading1),
+    )
 }
 
 @Composable
 private fun Subtitle() {
     val email = LocalForgotPasswordState.current.verificationEmailAddress
     val navController = LocalUnauthNavController.current
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
-    ) {
+    Row(Modifier.fillMaxWidth()) {
         AnnotatedText(
-            modifier = Modifier
-                .padding(horizontal = 17.dp)
-                .testTag(Identifiers.Screens.ResetPassword.changeEmailButton),
             annotationTag = "CHANGE", // NON-NLS
             annotation = Screen.ForgotPassword.route,
             nonClickableText = stringResource(R.string.check_email_for_code, email.value),
             clickableText = stringResource(R.string.change),
-            style = typography(TextVariant.Caption).copy(textAlign = TextAlign.Start)
+            style = typography(TextVariant.Caption)
         ) { annotation ->
-            scope.launch {
-                navController.popBackStack(annotation.item, false)
-                AnalyticsService.track(
-                    Click(
-                        elementId = Identifiers.Screens.ResetPassword.changeEmailButton,
-                        type = ElementType.BUTTON,
-                        name = context.getString(R.string.change)
-                    )
-                )
-            }
+            navController.popBackStack(annotation.item, false)
         }
+    }
+}
+
+@Composable
+private fun ResetPasswordForm() {
+    CompositionLocalProvider(LocalFormState provides remember { ResetPasswordScreenState() }) {
+        ConfirmationCodeField()
+        ResendCodeButton()
+        Spacer(modifier = Modifier.height(8.dp))
+        PasswordField()
+        Spacer(modifier = Modifier.height(8.dp))
+        ConfirmPasswordField()
+        Spacer(modifier = Modifier.height(16.dp))
+        NextButton()
     }
 }
 
@@ -196,15 +178,16 @@ private fun ResendCodeButton() {
     val authSession = LocalAuthSession.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(Identifiers.Screens.ResetPassword.resendCodeButton),
         horizontalArrangement = Arrangement.End
     ) {
-        Button(
-            modifier = Modifier
-                .buttonDefault()
-                .testTag(Identifiers.Screens.ResetPassword.resendCodeButton),
-            type = ButtonType.Ghost,
-            onClick = {
+        Text(
+            text = stringResource(R.string.resend_code),
+            style = typography(TextVariant.Caption),
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.clickable {
                 scope.launch {
                     authSession.sendVerificationCode(email.value)
                     AnalyticsService.track(
@@ -216,12 +199,7 @@ private fun ResendCodeButton() {
                     )
                 }
             }
-        ) {
-            Text(
-                stringResource(R.string.resend_code),
-                style = typography(TextVariant.Caption)
-            )
-        }
+        )
     }
 }
 
@@ -311,13 +289,13 @@ private fun NextButton() {
     val (
         confirmationCode,
         passwordError,
-        confirmCodeError
+        confirmCodeError,
     ) = LocalFormState.current
     val scope = rememberCoroutineScope()
     Button(
         modifier = Modifier
-            .buttonDefault()
             .fillMaxWidth()
+            .height(45.dp)
             .testTag(Identifiers.Screens.ResetPassword.submitCodeButton),
         type = ButtonType.Primary,
         enabled = (
@@ -371,7 +349,7 @@ private fun Footer(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 8.dp),
+            .padding(bottom = 40.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
         val context = LocalContext.current
@@ -398,7 +376,7 @@ fun AnnotatedText(
     nonClickableText: String,
     clickableText: String,
     style: TextStyle,
-    onClick: (AnnotatedString.Range<String>) -> Unit
+    onClick: (AnnotatedString.Range<String>) -> Unit,
 ) {
     val annotatedString = buildAnnotatedString {
         // Non-clickable text

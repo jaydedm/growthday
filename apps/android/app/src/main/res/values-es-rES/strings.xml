@@ -18,6 +18,7 @@
   <string name="ambassador_program">Programa de embajadores</string>
   <string name="ambassadors">Embajadores</string>
   <string name="ambassadors_link">Enlace de embajadores</string>
+  <string name="and">y</string>
   <string name="back">Volver</string>
   <string name="back_nav_content_desc">Regresar</string>
   <string name="back_to_sign_in">Volver para iniciar sesión</string>
@@ -27,6 +28,7 @@
   <string name="brendonai_webview">Vista web de BrendoNai</string>
   <string name="build_high">Construye en lo alto</string>
   <string name="buyers_label">Compradores: %%1$d</string>
+  <string name="by_registering">Al registrarte, aceptas nuestros</string>
   <string name="cancel">Cancelar</string>
   <string name="cancel_rsvp">Cancelar RSVP</string>
   <string name="challenge_label">Desafío</string>
@@ -58,15 +60,15 @@
   <string name="community_guidelines">Normas de la Comunidad</string>
   <string name="community_label">Comunidad</string>
   <string name="community_ultra_locked_message">Este es un espacio privado solo para miembros ULTRA</string>
+  <string name="complete_profile">Perfil completo</string>
   <string name="complete_todays_tasks">Completa las tareas de hoy</string>
   <string name="complete_your_next_daily_growth_streak">¡Completa tu próxima racha de crecimiento diario!</string>
-  <string name="complete_profile">Perfil completo</string>
   <string name="completed_label">Completado</string>
   <string name="confidence">Confianza</string>
   <string name="confirm_password">confirmar Contraseña</string>
   <string name="confirmation_code_label">Código de 6 dígitos</string>
-  <string name="continue_label">Continuar</string>
   <string name="continue_button_text">Continuar</string>
+  <string name="continue_label">Continuar</string>
   <string name="continue_learning">Continuar aprendiendo</string>
   <string name="continue_to_app">Continúe con la aplicación</string>
   <string name="continue_watching">Seguir viendo</string>
@@ -79,6 +81,7 @@
   <string name="copy_referral_link">Copia tu enlace de recomendación personalizado</string>
   <string name="courses">Clases</string>
   <string name="create_entry">Crear Entrada</string>
+  <string name="create_new_account">Crear nueva cuenta</string>
   <string name="create_your_checklist_for_today">Crea tu lista de verificación para hoy</string>
   <string name="customize_referral_link">Personaliza tu enlace de recomendación</string>
   <string name="daily_camera_preview">Vista previa de la cámara</string>
@@ -186,13 +189,13 @@
   <string name="in_6_days">En 6 días</string>
   <string name="in_7_days">En 7 días</string>
   <string name="inappropriate_content">Contenido inapropiado</string>
+  <string name="incentive_card_details">Gana rachas completando todas las tareas de tu panel de control. Las tablas de clasificación se restablecen todos los meses. Las ganancias en monedas influyen en los empates de racha.</string>
   <string name="intent_collection_title">Vamos a trabajar. ¡Selecciona \n las áreas en las que deseas \n trabajar MÁS!</string>
   <string name="interest_brendon">Uniéndose a la mente maestra privada de Brendon</string>
   <string name="interest_certificate">Convertirse en un entrenador certificado</string>
   <string name="interest_coaching">Recibir un entrenamiento personalizado 1 a 1</string>
   <string name="interest_community">Organizar reuniones de la comunidad</string>
   <string name="interest_events">Asistir a eventos y talleres en vivo</string>
-  <string name="incentive_card_details">Gana rachas completando todas las tareas de tu panel de control. Las tablas de clasificación se restablecen todos los meses. Las ganancias en monedas influyen en los empates de racha.</string>
   <string name="introduction_label">Introducción</string>
   <string name="invalid_link">Enlace no válido</string>
   <string name="invalid_phone_number">Número de teléfono no válido</string>
@@ -213,8 +216,8 @@
   <string name="last_name_required">Apellido*</string>
   <string name="last_name_required_error">El apellido es obligatorio.</string>
   <string name="latest_classes">Últimas clases</string>
-  <string name="leadership">Liderazgo</string>
   <string name="leaderboards">Tablas de plomo</string>
+  <string name="leadership">Liderazgo</string>
   <string name="leads">Produce</string>
   <string name="leads_label">Clientes potenciales: %%1$d</string>
   <string name="learn_label">Aprender</string>
@@ -352,6 +355,7 @@
   <string name="privacy_message_three">Puedes publicar comentarios para los entrenadores y la comunidad de GrowthDay con cualquier nombre.</string>
   <string name="privacy_message_two">Nadie de la comunidad de GrowthDay, incluidos nuestros entrenadores, puede ver ninguna de tus actividades, aparte de los comentarios públicos que hagas.</string>
   <string name="privacy_more_info">Para obtener más información, lea nuestra </string>
+  <string name="privacy_policy">política de privacidad</string>
   <string name="privacy_title">¿Cómo protegemos tu información?</string>
   <string name="proceed">Proceder</string>
   <string name="productivity">Productividad</string>
@@ -447,10 +451,10 @@
   <string name="step_1">Paso 1</string>
   <string name="step_2">Paso 2</string>
   <string name="step_3">Paso 3</string>
-  <string name="stress">Estrés</string>
   <string name="streak_reset_message">¡El nuevo mes acaba de empezar! ¡Sé el primero en completar tus rachas de crecimiento diarias y liderar el camino!</string>
   <string name="streaks">Rayas</string>
   <string name="streaks_and_leaderboard">Rachas y clasificación</string>
+  <string name="stress">Estrés</string>
   <string name="subject">Sujeto</string>
   <string name="submit">Enviar</string>
   <string name="summary">Resumen</string>
@@ -459,6 +463,8 @@
   <string name="take_notes_label">Toma notas</string>
   <string name="tasks_completed">¡Tareas completadas!</string>
   <string name="tasks_label">Tareas</string>
+  <string name="terms_message">«Estás a un paso de un crecimiento extraordinario en tu vida. Date de baja en cualquier momento Al registrarte, aceptas nuestra»</string>
+  <string name="terms_of_use">condiciones de uso</string>
   <string name="test_video">Probar video</string>
   <string name="this_month">Este mes</string>
   <string name="this_month_rewards">Las recompensas de este mes</string>
@@ -514,6 +520,8 @@
   <string name="welcome_card_2_title">Herramientas de crecimiento personal</string>
   <string name="welcome_card_3_description">Únase a clases en vivo y bajo demanda de famosos expertos en bienestar, mentores de negocios y entrenadores de vida para mantenerse motivado y en crecimiento</string>
   <string name="welcome_card_3_title">Clases EN VIVO todas las semanas</string>
+  <string name="welcome_message">El sistema #1 del mundo para la superación personal</string>
+  <string name="welcome_title">Crea una cuenta gratuita de GrowthDay</string>
   <string name="you">(Tú)</string>
   <string name="you_are_attending">Estás asistiendo</string>
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>

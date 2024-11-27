@@ -43,7 +43,7 @@ fun Button(
             modifier = modifier,
             enabled = enabled,
             shape = shape,
-            colors = if (colors != null) colors else style.colors,
+            colors = colors ?: style.colors,
             border = style.border,
         ) {
             content()
@@ -54,7 +54,7 @@ fun Button(
             modifier = modifier,
             enabled = enabled,
             shape = shape,
-            colors = if (colors != null) colors else style.colors,
+            colors = colors ?: style.colors,
             border = style.border
         ) {
             content()
