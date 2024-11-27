@@ -12,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.SyncLeaderboard
-import com.growthday.models.state.LeaderboardType
 import com.growthday.models.state.SyncLeaderboardsState
 
 // Function to handle common leaderboard content

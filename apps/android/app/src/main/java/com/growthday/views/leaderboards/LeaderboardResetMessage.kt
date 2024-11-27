@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.R
-import com.growthday.models.state.LeaderboardType
+import com.growthday.enums.LeaderboardType
 import com.growthday.screens.LocalCloseLeaderboardScreenProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -47,65 +47,23 @@ fun LeaderboardResetMessage(
                 .align(Alignment.TopCenter)
                 .padding(24.dp)
         ) {
-            ResetMessageIcon(
-                type = type,
+            Icon(
+                painter = painterResource(type.resetIconResId),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(50.dp)
             )
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
-            ResetMessageText(
-                type = type,
+            Text(
+                text = stringResource(type.resetMessageResId),
+                style = typography(TextVariant.Body),
+                textAlign = TextAlign.Center
             )
             if (type == LeaderboardType.STREAKS) {
                 Spacer(modifier = Modifier.padding(vertical = 16.dp))
-                StreakResetButton(
-                )
+                StreakResetButton()
             }
         }
-    }
-}
-
-@Composable
-private fun ResetMessageIcon(
-    type: LeaderboardType,
-) {
-    val size = 50.dp
-    when (type) {
-        LeaderboardType.STREAKS -> {
-            Icon(
-                painter = painterResource(R.drawable.streak_icon_gray),
-                contentDescription = "Streaks",
-                tint = Color.Unspecified,
-                modifier = Modifier.size(size)
-            )
-        }
-
-        LeaderboardType.COINS -> {
-            Icon(
-                painter = painterResource(id = R.drawable.growthcoin_gray),
-                contentDescription = "Coins",
-                tint = Color.Unspecified,
-                modifier = Modifier.size(size)
-            )
-        }
-
-        else -> {}
-    }
-}
-
-@Composable
-private fun ResetMessageText(
-    type: LeaderboardType,
-) {
-    val content = when (type) {
-        LeaderboardType.STREAKS -> stringResource(R.string.streak_reset_message)
-        LeaderboardType.COINS -> stringResource(R.string.coin_reset_message)
-        else -> null
-    }
-    content?.let {
-        Text(
-            text = it,
-            style = typography(TextVariant.Body),
-            textAlign = TextAlign.Center
-        )
     }
 }
 

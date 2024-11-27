@@ -1,7 +1,7 @@
 package com.growthday.models.state
 
 import com.braze.models.cards.Card
-import com.growthday.R
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.SyncLeaderboard
 import java.util.Date
 
@@ -39,9 +39,3 @@ sealed interface SyncLeaderboardsState {
 data class LeaderboardsUIState(
     val selectedTab: LeaderboardType = LeaderboardType.STREAKS,
 )
-
-enum class LeaderboardType(val titleResId: Int) {
-    STREAKS(R.string.streaks),
-    COINS(R.string.coins),
-    AMBASSADORS(R.string.ambassadors);
-}

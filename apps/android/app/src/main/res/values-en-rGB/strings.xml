@@ -15,7 +15,9 @@
   <string name="all">All</string>
   <string name="all_workshops">All Workshops</string>
   <string name="already_have_a_code">Already have a code?</string>
+  <string name="ambassador_program">Ambassador Program</string>
   <string name="ambassadors">Ambassadors</string>
+  <string name="ambassadors_link">Ambassadors Link</string>
   <string name="back">Back</string>
   <string name="back_nav_content_desc">Go back</string>
   <string name="back_to_sign_in">Back to Sign in</string>
@@ -72,6 +74,7 @@
   <string name="continue_with_google">Continue with Google</string>
   <string name="copied_message">Referral link copied to clipboard</string>
   <string name="copied_title">Copied!</string>
+  <string name="copy_link">Copy Link</string>
   <string name="copy_link_button">Copy Link</string>
   <string name="copy_referral_link">Copy your custom referral link</string>
   <string name="courses">Courses</string>
@@ -111,6 +114,7 @@
   <string name="enter_confirmation_code">Enter the 6-digit code</string>
   <string name="enter_growthday">Enter GrowthDay!</string>
   <string name="enter_paypal_address">Just enter your PayPal address below (required for us to pay you), and our system will generate your referral link below!</string>
+  <string name="enter_paypal_email_address">Enter paypal email address</string>
   <string name="enter_paypal_email_description">Enter your PayPal email address so we can pay you.</string>
   <string name="enter_paypal_email_hint">Enter your PayPal email</string>
   <string name="entrepreneurship">Entrepreneurship</string>
@@ -163,6 +167,7 @@
   <string name="growthday_pro_monthly">GrowthDay Pro Monthly: $29/mo</string>
   <string name="guest">Guest</string>
   <string name="guidelines_agree_text">I have read and agree with the community guidelines</string>
+  <string name="guidelines_and_stats">Guidelines and Stats</string>
   <string name="guidelines_content">By participating in the GrowthDay Referral Program, you agree to the following terms outlined in our [Referral Partner Agreement](https://www.growthday.com/partners). For additional information, please visit the [GrowthDay Referral Program FAQs](https://www.growthday.com/referral-faqs).\n\nAll commissions are subject to the terms of our Referral Program Agreement. All annual subscription commissions are on the first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.\n\nPlease note: You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you, and you forfeit all referral rewards.</string>
   <string name="guidelines_title">Guidelines</string>
   <string name="habits">Habits</string>
@@ -181,7 +186,6 @@
   <string name="in_6_days">In 6 days</string>
   <string name="in_7_days">In 7 days</string>
   <string name="inappropriate_content">Inappropriate Content</string>
-  <string name="incentive_card_details">Earn streaks by completing all of the tasks on your dashboard. Leaderboards reset every month. Coin earnings factor into streak ties.</string>
   <string name="intent_collection_title">Let\'s go to work. Select \n the areas you want to \n work on the MOST!</string>
   <string name="interest_brendon">Joining Brendon\'s Private Mastermind</string>
   <string name="interest_certificate">Becoming a Certified Coach</string>
@@ -211,6 +215,7 @@
   <string name="latest_classes">Latest Classes</string>
   <string name="leadership">Leadership</string>
   <string name="leaderboards">Leadboards</string>
+  <string name="leads">Leads</string>
   <string name="leads_label">Leads: %%1$d</string>
   <string name="learn_label">Learn</string>
   <string name="learn_more">Learn more</string>
@@ -281,7 +286,6 @@
   <string name="meetup_detail_label">Meetup Details</string>
   <string name="meetup_has_ended">Meetup has ended</string>
   <string name="membership_question">Membership/billing question</string>
-  <string name="menu_label">Menu</string>
   <string name="monthly_leaderboards">Monthly Leaderboards</string>
   <string name="mindset">Mindset</string>
   <string name="more">More</string>
@@ -293,6 +297,7 @@
   <string name="name_phone">Phone</string>
   <string name="new_to_growthday">"New to GrowthDay? "</string>
   <string name="next">Next</string>
+  <string name="next_payday">Next Payday</string>
   <string name="next_payout">Next payout</string>
   <string name="no_completed_challenges_message">Finish a challenge to see your accomplishments here!</string>
   <string name="no_completed_challenges_title">No Completed Challenges</string>
@@ -365,8 +370,10 @@
   <string name="public_profile_label">Public Profile</string>
   <string name="recommended_for_you">Recommended for You</string>
   <string name="referral_code_label">Referral Code</string>
+  <string name="referral_leaderboard_header">Get 50%% commission for referring anyone to GrowthDay via your link! You will need a Paypal account to receive commissions. Enter it below.</string>
   <string name="referral_program">Ambassador Program</string>
   <string name="referral_program_title">REFERRAL PROGRAM</string>
+  <string name="referral_reset_message">Rise and shine! It\'s the first of the month—time to share GrowthDay and spark your path to success! Fresh month, fresh momentum! Lead with GrowthDay, inspire others, and watch your impact (and earnings) grow!</string>
   <string name="referral_rewards">Referral Rewards</string>
   <string name="referral_rewards_description">Track the number of people who signed up for GrowthDay with your link and get paid!</string>
   <string name="remove">Remove</string>

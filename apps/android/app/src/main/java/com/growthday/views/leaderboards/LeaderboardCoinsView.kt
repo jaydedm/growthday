@@ -24,8 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.R
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.state.LeaderboardState
-import com.growthday.models.state.LeaderboardType
 import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.SyncLeaderboardsState
 import com.growthday.screens.LocalLeaderboardViewModelProvider
@@ -76,7 +76,7 @@ fun LeaderboardCoinsView() {
 
             item {
                 LeaderboardListHeader(
-                    isMonthSelectable = false
+                    leaderboardType = LeaderboardType.COINS
                 )
             }
 

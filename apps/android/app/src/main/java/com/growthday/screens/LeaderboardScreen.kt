@@ -24,9 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.LeaderboardViewModel
 import com.growthday.models.state.LeaderboardState
-import com.growthday.models.state.LeaderboardType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.leaderboards.LeaderboardAmbassadorsView

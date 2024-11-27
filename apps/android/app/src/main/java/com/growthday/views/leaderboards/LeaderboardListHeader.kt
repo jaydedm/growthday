@@ -16,12 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.growthday.R
+import com.growthday.enums.LeaderboardType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
 fun LeaderboardListHeader(
-    isMonthSelectable: Boolean
+    leaderboardType: LeaderboardType,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -53,7 +54,7 @@ fun LeaderboardListHeader(
                 )
             }
 
-            if (isMonthSelectable) {
+            if (leaderboardType.isMonthSelectable) {
                 LeaderboardMonthPicker()
             } else {
                 Text(stringResource(R.string.this_month))

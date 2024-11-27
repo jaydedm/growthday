@@ -9,13 +9,16 @@ import com.braze.models.cards.Card
 import com.growthday.domain.repository.LeaderboardRepository
 import com.growthday.domain.repository.StreaksRepository
 import com.growthday.domain.usecase.CancelBrazeSubscriptionUseCase
+import com.growthday.domain.usecase.GetReferralsInfoUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.SubscribeToBrazeContentCardsUseCase
+import com.growthday.domain.usecase.UpsertReferralProfileUseCase
 import com.growthday.enums.BrazeCardType
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.state.LeaderboardState
-import com.growthday.models.state.LeaderboardType
 import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.LeaderboardsUIState
+import com.growthday.models.state.ReferralInfoState
 import com.growthday.models.state.StreakState
 import com.growthday.models.state.SyncLeaderboardsState
 import com.growthday.services.api.response.Response
@@ -37,8 +40,11 @@ class LeaderboardViewModel @Inject constructor(
     private val subscribeToBrazeContentCardsUseCase: SubscribeToBrazeContentCardsUseCase,
     private val cancelBrazeSubscriptionUseCase: CancelBrazeSubscriptionUseCase,
     private val getUserProfileUseCase: GetUserProfileUseCase,
+    private val getReferralsInfoUseCase: GetReferralsInfoUseCase,
+    private val upsertReferralProfileUseCase: UpsertReferralProfileUseCase,
 ) : ViewModel() {
     val userProfile = MutableStateFlow<UserProfile?>(null)
+    val referralInfo = MutableStateFlow<ReferralInfoState>(ReferralInfoState.Loading)
     private val incentiveCard = MutableStateFlow<Card?>(null)
     private val selectedDateState = MutableStateFlow<Date>(Date())
     private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
@@ -98,16 +104,17 @@ class LeaderboardViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             subscribeToBrazeContentCardsUseCase.invoke(brazeCardSubscriber)
-            fetchStreakData()
-            fetchUserProfile()
+            getStreakData()
+            getUserProfile()
             getOwnerLeaderboard()
             getStreaksLeaderboard()
             getCoinsLeaderboard()
             getReferralsLeaderboard()
+            getReferralInfo()
         }
     }
 
-    suspend fun fetchStreakData() {
+    suspend fun getStreakData() {
         streakRepository.getStreakStateFlow().collect {
             when (it) {
                 is Response.Loading -> {}
@@ -119,7 +126,7 @@ class LeaderboardViewModel @Inject constructor(
         }
     }
 
-    suspend fun fetchUserProfile() {
+    suspend fun getUserProfile() {
         getUserProfileUseCase.invoke().collect {
             when (it) {
                 is Response.Success -> {
@@ -127,6 +134,41 @@ class LeaderboardViewModel @Inject constructor(
                 }
 
                 else -> {}
+            }
+        }
+    }
+
+    fun upsertReferralProfile(
+        paypalEmail: String,
+        referralCode: String
+    ) {
+        viewModelScope.launch {
+            val updatedProfile = upsertReferralProfileUseCase.invoke(paypalEmail, referralCode)
+            if (updatedProfile != null) {
+                (referralInfo.value as? ReferralInfoState.Data)?.let {
+                    referralInfo.value = ReferralInfoState.Data(
+                        updatedProfile,
+                        it.referralEarningsSummary
+                    )
+                }
+            }
+        }
+    }
+
+    suspend fun getReferralInfo() {
+        getReferralsInfoUseCase.invoke().collect {
+            referralInfo.value = when (it) {
+                is Response.Success -> {
+                    ReferralInfoState.Data(it.data.referralProfile, it.data.referralEarningsSummary)
+                }
+
+                is Response.Loading -> {
+                    ReferralInfoState.Loading
+                }
+
+                is Response.Error -> {
+                    ReferralInfoState.Error
+                }
             }
         }
     }

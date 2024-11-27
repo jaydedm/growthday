@@ -26,8 +26,8 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.braze.models.cards.ImageOnlyCard
 import com.growthday.R
+import com.growthday.enums.LeaderboardType
 import com.growthday.models.state.LeaderboardState
-import com.growthday.models.state.LeaderboardType
 import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.StreakState
 import com.growthday.screens.LocalLeaderboardViewModelProvider
@@ -68,7 +68,7 @@ fun LeaderboardStreaksView() {
 
             item {
                 LeaderboardListHeader(
-                    isMonthSelectable = true
+                    leaderboardType = LeaderboardType.STREAKS
                 )
             }
 

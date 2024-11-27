@@ -15,7 +15,9 @@
   <string name="all">Tout</string>
   <string name="all_workshops">Tous les ateliers</string>
   <string name="already_have_a_code">Tu as déjà un code?</string>
+  <string name="ambassador_program">Programme Ambassador</string>
   <string name="ambassadors">Ambassadeurs</string>
+  <string name="ambassadors_link">Lien vers les ambassadeurs</string>
   <string name="back">Retour</string>
   <string name="back_nav_content_desc">Retourner</string>
   <string name="back_to_sign_in">Revenir à la connexion</string>
@@ -72,6 +74,7 @@
   <string name="continue_with_google">Continuer avec Google</string>
   <string name="copied_message">Lien de référence copié dans le presse-papiers</string>
   <string name="copied_title">Copié !</string>
+  <string name="copy_link">Copier le lien</string>
   <string name="copy_link_button">Copier le lien</string>
   <string name="copy_referral_link">Copiez votre lien de recommandation personnalisé</string>
   <string name="courses">Cours</string>
@@ -111,6 +114,7 @@
   <string name="enter_confirmation_code">Entrez le code à 6 chiffres</string>
   <string name="enter_growthday">Participez à GrowthDay !</string>
   <string name="enter_paypal_address">Entrez simplement votre adresse PayPal ci-dessous (requise pour que nous puissions vous payer), et notre système générera votre lien de recommandation ci-dessous !</string>
+  <string name="enter_paypal_email_address">Entrez votre adresse e-mail PayPal</string>
   <string name="enter_paypal_email_description">Entrez votre adresse e-mail PayPal afin que nous puissions vous payer.</string>
   <string name="enter_paypal_email_hint">Entrez votre adresse e-mail PayPal</string>
   <string name="entrepreneurship">Esprit d\'entreprise</string>
@@ -163,6 +167,7 @@
   <string name="growthday_pro_monthly">GrowthDay Pro Mensuel : 29 $/mois</string>
   <string name="guest">Invité</string>
   <string name="guidelines_agree_text">J\'ai lu et j\'accepte les directives de la communauté</string>
+  <string name="guidelines_and_stats">Directives et statistiques</string>
   <string name="guidelines_content">En participant au programme de recommandation GrowthDay, vous acceptez les conditions suivantes décrites dans notre [Accord de partenariat de recommandation] (https://www.growthday.com/partners). Pour plus d\'informations, veuillez consulter la [FAQ sur le programme de parrainage GrowthDay] (https://www.growthday.com/referral-faqs). \n\nToutes les commissions sont soumises aux termes de notre accord sur le programme de parrainage. Toutes les commissions d\'abonnement annuelles concernent le premier paiement uniquement. Les commissions concernent nos plans Pro ou Mastery. Il n\'y a aucune commission sur les essais gratuits qui annulent ou n\'aboutissent pas au paiement du forfait annuel Pro ou Mastery, ou de toute autre offre, produit ou service proposé par GrowthDay. \n\nRemarque : vous êtes payé via PayPal le 15 de chaque mois ou aux alentours de cette date. Un compte PayPal est donc requis. Si vous n\'avez pas de compte PayPal ou si vous ne saisissez pas votre adresse e-mail PayPal dans le tableau de bord de votre programme de parrainage, nous ne pouvons pas vous payer et vous perdez toutes les récompenses de parrainage.</string>
   <string name="guidelines_title">Directives</string>
   <string name="habits">Habitudes</string>
@@ -210,6 +215,7 @@
   <string name="latest_classes">Les derniers cours</string>
   <string name="leadership">Leadership</string>
   <string name="leaderboards">Tableaux de bord</string>
+  <string name="leads">Profils</string>
   <string name="leads_label">Prospects : %%1$d</string>
   <string name="learn_label">Apprendre</string>
   <string name="learn_more">En savoir plus</string>
@@ -292,6 +298,7 @@
   <string name="name_phone">Téléphone</string>
   <string name="new_to_growthday">"Nouveau sur GrowthDay? "</string>
   <string name="next">Suivant</string>
+  <string name="next_payday">Jour de paie suivant</string>
   <string name="next_payout">Prochain versement</string>
   <string name="no_completed_challenges_message">Terminez un défi pour voir vos accomplissements ici!</string>
   <string name="no_completed_challenges_title">Aucun défi terminé</string>
@@ -364,8 +371,10 @@
   <string name="public_profile_label">Profil public</string>
   <string name="recommended_for_you">Recommended for You</string>
   <string name="referral_code_label">Code de référence</string>
+  <string name="referral_leaderboard_header">Recevez une commission de 50 %% en référant quelqu\'un à GrowthDay via votre lien ! Vous aurez besoin d\'un compte Paypal pour recevoir des commissions. Entrez-le ci-dessous.</string>
   <string name="referral_program">Programme de Parrainage</string>
   <string name="referral_program_title">PROGRAMME DE RÉFÉRENCE</string>
+  <string name="referral_reset_message">Levez-vous et brillez ! C\'est le premier jour du mois, c\'est le moment de partager GrowthDay et de vous lancer sur la voie du succès ! Un nouveau mois, un nouvel élan ! Dirigez-vous avec GrowthDay, inspirez les autres et regardez votre impact (et vos revenus) augmenter !</string>
   <string name="referral_rewards">Récompenses de recommandation</string>
   <string name="referral_rewards_description">Suivez le nombre de personnes qui se sont inscrites à GrowthDay grâce à votre lien et soyez payé !</string>
   <string name="remove">Supprimer</string>

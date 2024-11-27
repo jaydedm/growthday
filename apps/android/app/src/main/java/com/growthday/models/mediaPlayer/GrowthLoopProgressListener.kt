@@ -44,7 +44,7 @@ class GrowthLoopProgressListener @Inject constructor(
                                 getDashboardCardByEntityId.invoke(entityId).collect {
                                     if (it is Response.Success) {
                                         upsertGrowthLoopProgress.invoke(
-                                            it.data.id
+                                            it.data.id,
                                         )
                                     }
                                 }

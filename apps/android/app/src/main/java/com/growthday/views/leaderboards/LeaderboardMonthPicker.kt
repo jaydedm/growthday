@@ -80,15 +80,16 @@ private fun MonthLabel(
 
 private fun getMonthLabel(month: Date): String {
     return DateTimeFormatter
-        .ofPattern("MMMM")
+        .ofPattern("MMMM yyyy")
         .format(month.toInstant().atZone(ZoneId.systemDefault()).toLocalDate())
 }
 
 private val calendar = Calendar.getInstance()
+
 private val availableMonths: List<Date>
     get() {
         val currentDate = Date()
-        return (0..11).map { monthsAgo ->
+        return (0..1).map { monthsAgo ->
             calendar.apply {
                 time = currentDate
                 add(Calendar.MONTH, -monthsAgo)
