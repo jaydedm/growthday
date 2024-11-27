@@ -2,7 +2,7 @@
 
 import { EntityType, NoteParentType } from '@/__generated__/API';
 import { SearchInput } from '@/components/search-input';
-import { NoteFilterType, noteStore } from '@/stores/note-store';
+import { noteStore } from '@/stores/note-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
@@ -42,20 +42,33 @@ export function NotePageHeaderMobile() {
 
   const handleChangeFilter = (event: SelectChangeEvent) => {
     const value = event.target.value;
-    if (value === 'all') {
-      noteStore.set.filter(undefined);
-    } else if (value === 'meetup') {
-      noteStore.set.filter({
-        entityType: undefined,
-        parentType: NoteParentType.MEETUP
-      });
-    } else {
-      noteStore.set.filter({
-        entityType: value as EntityType,
-        parentType: NoteParentType.ENTITY
-      });
+    switch (value) {
+      case 'all':
+        noteStore.set.filter(undefined);
+        break;
+      case NoteParentType.MEETUP:
+        noteStore.set.filter({
+          entityType: undefined,
+          parentType: NoteParentType.MEETUP
+        });
+        break;
+      case EntityType.EVENT:
+        noteStore.set.filter({
+          entityType: [EntityType.EVENT, EntityType.REPLAY],
+          parentType: NoteParentType.ENTITY
+        });
+        break;
+      default:
+        noteStore.set.filter({
+          entityType: [value as EntityType],
+          parentType: NoteParentType.ENTITY
+        });
     }
   };
+
+  const selectValue = filter?.entityType
+    ? filter.entityType[0]
+    : filter?.parentType || 'all';
 
   return (
     <>
@@ -89,7 +102,7 @@ export function NotePageHeaderMobile() {
           <Select
             id="notes-filter"
             displayEmpty
-            value={filter?.entityType || filter?.parentType || 'all'}
+            value={selectValue}
             onChange={handleChangeFilter}
             sx={{ height: '30px', mt: 2 }}
           >
@@ -99,10 +112,10 @@ export function NotePageHeaderMobile() {
             <MenuItem value={EntityType.DAILYFIRE}>
               <Trans id="notes.daily-fire">Daily Fire</Trans>
             </MenuItem>
-            <MenuItem value={EntityType.COURSE}>
+            <MenuItem value={EntityType.COURSE_LESSON}>
               <Trans id="notes.courses">Courses</Trans>
             </MenuItem>
-            <MenuItem value={EntityType.REPLAY}>
+            <MenuItem value={EntityType.EVENT}>
               <Trans id="notes.events">Events</Trans>
             </MenuItem>
             <MenuItem value={EntityType.FEATURED_VIDEO}>

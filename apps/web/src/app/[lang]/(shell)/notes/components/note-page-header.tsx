@@ -12,7 +12,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import FormGroup from '@mui/material/FormGroup';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { renderEditBooleanCell } from '@mui/x-data-grid';
 import { ChangeEvent, KeyboardEvent, useRef } from 'react';
 
 function isEntityType(
@@ -21,7 +20,7 @@ function isEntityType(
 ) {
   return !!(
     filter?.parentType === NoteParentType.ENTITY &&
-    filter?.entityType === entityType
+    (filter?.entityType || []).includes(entityType)
   );
 }
 
@@ -98,7 +97,7 @@ export function NotePageHeader() {
               noteStore.set.filter(undefined);
             }}
           >
-            {i18n.t('notes.all')}
+            {i18n.t({ id: 'notes.all', message: 'All Notes' })}
           </Button>
           <Button
             data-testid="notes-filter-by-daily-fire-button"
@@ -114,12 +113,12 @@ export function NotePageHeader() {
                 type: 'BUTTON'
               });
               noteStore.set.filter({
-                entityType: EntityType.DAILYFIRE,
+                entityType: [EntityType.DAILYFIRE],
                 parentType: NoteParentType.ENTITY
               });
             }}
           >
-            {i18n.t('notes.daily-fire')}
+            {i18n.t({ id: 'notes.daily-fire', message: 'Daily Fire' })}
           </Button>
           <Button
             data-testid="notes-filter-by-featured-button"
@@ -137,7 +136,7 @@ export function NotePageHeader() {
                 type: 'BUTTON'
               });
               noteStore.set.filter({
-                entityType: EntityType.FEATURED_VIDEO,
+                entityType: [EntityType.FEATURED_VIDEO],
                 parentType: NoteParentType.ENTITY
               });
             }}
@@ -164,12 +163,12 @@ export function NotePageHeader() {
                 type: 'BUTTON'
               });
               noteStore.set.filter({
-                entityType: EntityType.COURSE_LESSON,
+                entityType: [EntityType.COURSE_LESSON],
                 parentType: NoteParentType.ENTITY
               });
             }}
           >
-            {i18n.t('notes.courses')}
+            {i18n.t({ id: 'notes.courses', message: 'Courses' })}
           </Button>
           <Button
             data-testid="notes-filter-by-event-button"
@@ -178,8 +177,7 @@ export function NotePageHeader() {
             variant="filter"
             className={
               [
-                isEntityType(filter, EntityType.EVENT),
-                isEntityType(filter, EntityType.REPLAY)
+                isEntityType(filter, EntityType.EVENT)
               ].some(Boolean)
                 ? 'Mui-selected'
                 : ''
@@ -190,12 +188,12 @@ export function NotePageHeader() {
                 type: 'BUTTON'
               });
               noteStore.set.filter({
-                entityType: EntityType.REPLAY,
+                entityType: [EntityType.EVENT, EntityType.REPLAY],
                 parentType: NoteParentType.ENTITY
               });
             }}
           >
-            {i18n.t('notes.events')}
+            {i18n.t({ id: 'notes.events', message: 'Events' })}
           </Button>
           <Button
             data-testid="notes-filter-by-meetup-button"
@@ -207,7 +205,7 @@ export function NotePageHeader() {
             }
             onClick={() => {
               analytics.track('Click', {
-                element_id: 'notes-filter-by-event-button',
+                element_id: 'notes-filter-by-meetup-button',
                 type: 'BUTTON'
               });
               noteStore.set.filter({
@@ -216,7 +214,7 @@ export function NotePageHeader() {
               });
             }}
           >
-            {i18n.t('notes.meetups')}
+            {i18n.t({ id: 'notes.meetups', message: 'Meetups' })}
           </Button>
         </Stack>
         <Box sx={{ mt: 2 }}>
@@ -224,7 +222,7 @@ export function NotePageHeader() {
             <FormControlLabel
               label={
                 <Typography sx={{ fontSize: '14px' }}>
-                  {i18n.t('notes.pinned')}
+                  {i18n.t({ id: 'notes.pinned', message: 'Pinned' })}
                 </Typography>
               }
               control={
@@ -240,7 +238,7 @@ export function NotePageHeader() {
                     });
                     noteStore.set.pinned(event.target.checked);
                   }}
-                  inputProps={{ 'aria-label': i18n.t('notes.pinned') }}
+                  inputProps={{ 'aria-label': i18n.t({ id: 'notes.pinned', message: 'Pinned' }) }}
                 />
               }
             />

@@ -1,7 +1,5 @@
 import {
-  EntityType,
   ListNotesByOwnerQueryVariables,
-  NoteParentType,
   SearchNotesPinnedState,
   SearchNotesQueryVariables
 } from '@/__generated__/API';
@@ -16,12 +14,12 @@ export function searchNotesQueryVariables(
   filter: NoteFilterType | undefined,
   pinned: boolean
 ) {
-  const queryVariables: SearchNotesQueryVariables = {
+  let queryVariables: SearchNotesQueryVariables = {
     size: 10,
     sortFields: ['createdAt'],
     sortDirections: ['desc'],
     ...(query ? { query } : {}),
-    ...(filter?.entityType ? { entityType: [filter.entityType] } : {}),
+    ...(filter?.entityType ? { entityType: filter.entityType } : {}),
     ...(filter?.parentType ? { parentType: [filter.parentType] } : {}),
     ...(pinned ? { pinnedState: SearchNotesPinnedState.PINNED } : {})
   };
@@ -63,15 +61,17 @@ export function listNotesByOwnerQueryVariables(
   };
 
   if (filter?.entityType) {
-    variables.filter!.entityType = { eq: filter.entityType };
+    variables.filter!.entityType = { eq: filter.entityType[0] };
   }
 
   if (filter?.parentType) {
     variables.filter!.parentType = { eq: filter.parentType };
   }
+
   // if (pinned === true) {
   //   variables.filter!.pinned = { eq: pinned };
   // }
+
   return variables;
 }
 

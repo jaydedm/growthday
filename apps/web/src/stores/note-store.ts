@@ -3,7 +3,7 @@ import { createStore } from 'zustand-x';
 import { NoteItem } from '@/api/notes/types';
 
 export type NoteFilterType = {
-  entityType: EntityType | undefined;
+  entityType: EntityType[] | undefined;
   parentType: NoteParentType | undefined;
 };
 
