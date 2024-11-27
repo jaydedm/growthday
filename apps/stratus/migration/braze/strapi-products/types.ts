@@ -1,13 +1,15 @@
 export enum ProductStore {
-  STRIPE_MAIN = 'STRIPE_MAIN',
-  STRIPE_OLD = 'STRIPE_OLD',
+  STRIPE_GROWTHDAYINC = 'STRIPE_GROWTHDAYINC', // this one is "main"
+  STRIPE_GROWTHDAY = 'STRIPE_GROWTHDAY',
+  STRIPE_INFLUENCERPRO = 'STRIPE_INFLUENCERPRO',
+  STRIPE_INFLUENCERPROCIRCLE = 'STRIPE_INFLUENCERPROCIRCLE',
   APP_STORE = 'APP_STORE',
   PLAY_STORE = 'PLAY_STORE',
   BODI = 'BODI',
   KAJABI = 'KAJABI'
 }
 
-export enum ProductFrequency {
+export enum BillingInterval {
   MONTH = 'MONTH',
   YEAR = 'YEAR',
   ONE_TIME = 'ONE_TIME'
@@ -17,14 +19,21 @@ export enum SubscriptionGroup {
   MEMBERSHIP_PLANS = 'MEMBERSHIP_PLANS'
 }
 
+export interface ProductNamespace {
+  id?: number;
+  name: string;
+}
+
 export interface Product {
-  title: string;
-  productNamespace: string;
+  name: string;
+  productNamespace: number;
   description: string;
+  source: ProductStore;
+  productCategory: string;
+  businessUnit: string;
+  billingInterval: BillingInterval;
   priceId?: string | null;
   productId?: string | null;
-  source: ProductStore;
-  frequency: ProductFrequency;
   subscriptionGroup?: SubscriptionGroup | null;
   entitlement: number;
 }

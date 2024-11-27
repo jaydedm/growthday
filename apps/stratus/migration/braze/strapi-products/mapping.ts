@@ -1,4 +1,10 @@
-import { Product, ProductFrequency, ProductStore } from './types';
+import {
+  Product,
+  BillingInterval,
+  ProductNamespace,
+  ProductStore
+} from './types';
+import { mapProductNamespaces } from './namespace';
 
 const entitlements = {
   '01_MASTERY': 1,
@@ -7,17 +13,39 @@ const entitlements = {
 };
 
 /**
+ * Maps a row object into a structured `ProductNamespace`.
+ */
+export function toProductNamespace(row: Record<string, any>): ProductNamespace {
+  const name = row['name']?.trim();
+
+  if (!name) {
+    console.error('ERROR: Name is empty');
+  }
+
+  if (/\s/.test(name)) {
+    console.error(`ERROR: ${name} contains whitespaces`);
+  }
+
+  return {
+    name
+  };
+}
+
+/**
  * Maps a row object into a structured `Product`.
  */
 export function toProduct(row: Record<string, any>): Product {
   return {
-    title: row['product name'],
-    productNamespace: row['product namespace'],
+    name: row['product name'],
+    productNamespace:
+      mapProductNamespaces.get(row['product namespace'].toLowerCase())?.id ?? 0,
     description: row['description'] ?? null,
+    source: toProductSource(row),
+    billingInterval: toBillingInterval(row),
+    businessUnit: row['business unit'].toUpperCase(),
+    productCategory: row['product category'].toUpperCase() ?? null,
     priceId: row['price id'] ?? null,
     productId: row['product id'] ?? null,
-    source: toProductSource(row),
-    frequency: toProductFrequency(row),
     entitlement: entitlements[row['entitlement']]
   };
 }
@@ -27,25 +55,31 @@ function toProductSource(row: Record<string, any>): ProductStore {
     case 'apple':
       return ProductStore.APP_STORE;
     case 'stripe_growthday':
-      return ProductStore.STRIPE_OLD;
+      return ProductStore.STRIPE_GROWTHDAY;
     case 'stripe_growthdayinc':
-      return ProductStore.STRIPE_MAIN;
+      return ProductStore.STRIPE_GROWTHDAYINC;
+    case 'stripe_influencerpro':
+      return ProductStore.STRIPE_INFLUENCERPRO;
+    case 'stripe_influencerprocircle':
+      return ProductStore.STRIPE_INFLUENCERPROCIRCLE;
     case 'kajabi_payments':
       return ProductStore.KAJABI;
+    case 'google_play_store':
+      return ProductStore.PLAY_STORE;
     case 'bodi':
       return ProductStore.BODI;
     default:
-      return ProductStore.STRIPE_MAIN;
+      return ProductStore.STRIPE_GROWTHDAYINC;
   }
 }
 
-function toProductFrequency(row: Record<string, any>): ProductFrequency {
+function toBillingInterval(row: Record<string, any>): BillingInterval {
   switch (row['billing interval'].toLowerCase()) {
     case 'month':
-      return ProductFrequency.MONTH;
+      return BillingInterval.MONTH;
     case 'year':
-      return ProductFrequency.YEAR;
+      return BillingInterval.YEAR;
     default:
-      return ProductFrequency.ONE_TIME;
+      return BillingInterval.ONE_TIME;
   }
 }
