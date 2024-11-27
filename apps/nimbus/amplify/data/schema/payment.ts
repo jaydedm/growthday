@@ -98,8 +98,8 @@ export const paymentSchema = {
   StripeTransactionLineItem: a.customType({
     title: a.string().required(),
     description: a.string().required(),
-    periodStart: a.string(),
-    periodEnd: a.string(),
+    periodStart: a.datetime(),
+    periodEnd: a.datetime(),
     priceId: a.string(),
     amount: a.integer().required(),
     tax: a.integer().required(),
@@ -140,16 +140,14 @@ export const paymentSchema = {
   /**
    * Represents the Stripe subscription line item
    */
-  StripeSubscriptionLineItem: a.customType({
+  StripePurchaseLineItem: a.customType({
     id: a.string().required(),
+    name: a.string().required(),
     priceId: a.string().required(),
     amount: a.integer().required(),
     quantity: a.integer().required(),
     currency: a.string().required(),
-    interval: a.enum(['day', 'month', 'week', 'year']),
-    productId: a.string().required(),
-    productName: a.string(),
-    productImage: a.string()
+    interval: a.enum(['day', 'month', 'week', 'year', 'one_time'])
   }),
 
   /**
@@ -167,15 +165,16 @@ export const paymentSchema = {
       'trialing',
       'unpaid'
     ]),
-    periodStart: a.string(),
-    periodEnd: a.string(),
-    trialStart: a.string(),
-    trialEnd: a.string(),
-    canceledAt: a.string(),
-    endedAt: a.string(),
-    createdAt: a.string(),
-    startDate: a.string(),
-    lineItems: a.ref('StripeSubscriptionLineItem').array().required()
+    periodStart: a.datetime(),
+    periodEnd: a.datetime(),
+    trialStart: a.datetime(),
+    trialEnd: a.datetime(),
+    canceledAt: a.datetime(),
+    endedAt: a.datetime(),
+    createdAt: a.datetime(),
+    startDate: a.datetime(),
+    item: a.ref('StripePurchaseLineItem').required(),
+    product: a.ref('ProductCustomType').required()
   }),
 
   /**

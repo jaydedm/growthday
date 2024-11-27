@@ -36,6 +36,23 @@ export const offeringSchema = {
       allow.group('content')
     ]),
 
+  // Product custom type to be mapped with
+  ProductCustomType: a.customType({
+    readableTitle: a.string().required(),
+    title: a.string(),
+    source: a.enum(['STRIPE_MAIN', 'STRIPE_OLD', 'BODI', 'KAJABI']),
+    frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
+    stripePriceId: a.string(),
+    stripeProductId: a.string(),
+    productSku: a.string(),
+    subscriptionGroup: a.enum(['MEMBERSHIP_PLANS']),
+    subscriptionGroupOrder: a.integer(),
+    entitlement: a.customType({
+      identifier: a.string().required(),
+      revenueCatEntitlementId: a.string()
+    })
+  }),
+
   Offering: a
     .model({
       readableTitle: a.string().required(),

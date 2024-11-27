@@ -4,6 +4,7 @@ import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
+import { toDateString } from '../../../../utils/to-date-string';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
@@ -64,26 +65,27 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
       // Map Stripe invoices to StripeTransaction type
       const items: Schema['StripeTransaction']['type'][] = invoices.data.map(
         (invoice) => {
-
-          // Map Stripe.Invoice.Status to StripeTransactionStatus defined in schema, to avoid generating enum with 
+          // Map Stripe.Invoice.Status to StripeTransactionStatus defined in schema, to avoid generating enum with
           // protected 'void' keyword in client code
-          const mapInvoiceStatus = (status: Stripe.Invoice.Status | null): Schema['StripeTransactionStatus']['type'] | null => {
+          const mapInvoiceStatus = (
+            status: Stripe.Invoice.Status | null
+          ): Schema['StripeTransactionStatus']['type'] | null => {
             switch (status) {
               case 'draft':
-                return 'TxDraft'
+                return 'TxDraft';
               case 'open':
-                return 'TxOpen'
+                return 'TxOpen';
               case 'paid':
-                return 'TxPaid'
+                return 'TxPaid';
               case 'uncollectible':
-                return 'TxUncollectible'
+                return 'TxUncollectible';
               case 'void':
-                return 'TxVoid'
+                return 'TxVoid';
               default:
-                return null
+                return null;
             }
           };
-        
+
           let lineItemDescription = invoice.lines.data
             .map((item) => (item.amount > 0 ? item.description : ''))
             .filter(Boolean)
@@ -106,12 +108,8 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
             lineItems: invoice.lines.data.map((item) => ({
               title: item.description || 'No title',
               description: item.description || 'No description',
-              periodStart: item.period?.start
-                ? new Date(item.period.start * 1000).toISOString()
-                : null,
-              periodEnd: item.period?.end
-                ? new Date(item.period.end * 1000).toISOString()
-                : null,
+              periodStart: toDateString(item.period?.start),
+              periodEnd: toDateString(item.period?.end),
               priceId: item.price?.id || null,
               amount: item.amount,
               tax: item.tax_amounts

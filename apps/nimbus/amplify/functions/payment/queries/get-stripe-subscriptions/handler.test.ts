@@ -1,5 +1,9 @@
 import Stripe from 'stripe';
-import { handler, mapSubscription } from './handler';
+import {
+  listProductBySourceGraphqlQuery,
+  ProductBySource
+} from '../../graphql/product';
+import { handler, mapStripeSubscriptions } from './handler';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 
@@ -24,6 +28,97 @@ jest.mock('@aws-lambda-powertools/logger', () => ({
   }))
 }));
 
+jest.mock('../../../utils/appsync-client', () => {
+  return {
+    appsyncClient: {
+      graphql: jest.fn()
+    }
+  };
+});
+
+const dbProductsMap: Record<string, ProductBySource> = {
+  price_123: {
+    stripePriceId: 'price_123',
+    stripeProductId: 'prod_123',
+    title: 'Product 123',
+    subscriptionGroup: null,
+    source: 'STRIPE_MAIN',
+    frequency: 'YEAR',
+    readableTitle: 'Product 123',
+    productSku: '',
+    subscriptionGroupOrder: 0,
+    entitlement: null
+  },
+  price_456: {
+    stripePriceId: 'price_456',
+    stripeProductId: 'prod_456',
+    title: 'Product 456',
+    subscriptionGroup: null,
+    source: 'STRIPE_MAIN',
+    frequency: 'YEAR',
+    readableTitle: 'Product 456',
+    productSku: '',
+    subscriptionGroupOrder: 0,
+    entitlement: null
+  }
+};
+const stripeProductsMap = {
+  prod_123: {
+    id: 'prod_123',
+    name: 'Product 123',
+    images: ['https://example.com/image.png'],
+    description: 'Product description'
+  },
+  prod_456: {
+    id: 'prod_456',
+    name: 'Product 456',
+    images: ['https://example.com/image.png'],
+    description: 'Product description'
+  }
+} as unknown as Record<string, Stripe.Product>;
+const stripeSubscriptions = [
+  {
+    id: 'sub_123',
+    canceled_at: null,
+    current_period_end: 1760097114,
+    current_period_start: 1728561114,
+    ended_at: null,
+    items: {
+      data: [
+        {
+          id: 'si_123',
+          price: {
+            id: 'price_123',
+            currency: 'usd',
+            product: 'prod_123',
+            recurring: {
+              interval: 'year'
+            },
+            unit_amount: 19900
+          },
+          quantity: 1
+        },
+        {
+          id: 'si_456',
+          price: {
+            id: 'price_456',
+            currency: 'usd',
+            product: 'prod_456',
+            recurring: {
+              interval: 'year'
+            },
+            unit_amount: 12000
+          },
+          quantity: 1
+        }
+      ]
+    },
+    status: 'active',
+    trial_end: null,
+    trial_start: null
+  }
+] as Stripe.Subscription[];
+
 // Mock the Stripe client and its methods
 const mockStripeSubscriptionsList = jest.fn();
 const mockStripeProductsList = jest.fn();
@@ -37,6 +132,30 @@ const mockStripeClient = {
 };
 
 (stripeClient as jest.Mock).mockResolvedValue(mockStripeClient);
+
+mockStripeSubscriptionsList.mockResolvedValue({ data: stripeSubscriptions });
+mockStripeProductsList.mockResolvedValue({
+  data: Object.values(stripeProductsMap)
+});
+
+// Define a mock for the graphql method of the appsyncClient
+const mockAppSyncClient: typeof import('../../../utils/appsync-client') =
+  jest.requireMock('../../../utils/appsync-client');
+
+const mockGraphql: jest.Mock<
+  { data: Record<string, any> },
+  [{ query: string; variables: Record<string, any> }]
+> = mockAppSyncClient.appsyncClient.graphql as jest.Mock;
+
+mockGraphql.mockImplementation(() => {
+  return {
+    data: {
+      listProductBySource: {
+        items: Object.values(dbProductsMap)
+      }
+    }
+  };
+});
 
 describe('ListStripeSubscriptions Handler', () => {
   const mockEvent = {
@@ -68,68 +187,7 @@ describe('ListStripeSubscriptions Handler', () => {
       'custom:stripe_customer_id': 'cus_123456'
     });
 
-    const subscriptions = [
-      {
-        id: 'sub_123',
-        canceled_at: null,
-        current_period_end: 1760097114,
-        current_period_start: 1728561114,
-        ended_at: null,
-        items: {
-          data: [
-            {
-              id: 'si_123',
-              price: {
-                id: 'price_123',
-                currency: 'usd',
-                product: 'prod_123',
-                recurring: {
-                  interval: 'year'
-                },
-                unit_amount: 19900
-              },
-              quantity: 1
-            },
-            {
-              id: 'si_456',
-              price: {
-                id: 'price_456',
-                currency: 'usd',
-                product: 'prod_456',
-                recurring: {
-                  interval: 'year'
-                },
-                unit_amount: 12000
-              },
-              quantity: 1
-            }
-          ]
-        },
-        status: 'active',
-        trial_end: null,
-        trial_start: null
-      }
-    ] as Stripe.Subscription[];
-
-    const productsMap = {
-      prod_123: {
-        id: 'prod_123',
-        name: 'Product 123',
-        images: ['https://example.com/image.png']
-      },
-      prod_456: {
-        id: 'prod_456',
-        name: 'Product 456',
-        images: ['https://example.com/image.png']
-      }
-    } as unknown as Record<string, Stripe.Product>;
-
     // Mock Stripe subscriptions list response
-    mockStripeSubscriptionsList.mockResolvedValue({ data: subscriptions });
-    // Mock Stripe products list response
-    mockStripeProductsList.mockResolvedValue({
-      data: Object.values(productsMap)
-    });
 
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
@@ -139,12 +197,21 @@ describe('ListStripeSubscriptions Handler', () => {
       limit: 100
     });
 
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: listProductBySourceGraphqlQuery,
+      variables: {}
+    });
+
     expect(mockStripeProductsList).toHaveBeenCalledWith({
       ids: ['prod_123', 'prod_456']
     });
 
     expect(result).toEqual(
-      subscriptions.map((sub) => mapSubscription(sub, productsMap))
+      mapStripeSubscriptions(
+        stripeSubscriptions,
+        stripeProductsMap,
+        dbProductsMap
+      )
     );
   });
 
@@ -154,96 +221,6 @@ describe('ListStripeSubscriptions Handler', () => {
       'custom:stripe_customer_id': 'cus_123456'
     });
 
-    const subscriptions = [
-      {
-        id: 'sub_123',
-        canceled_at: null,
-        current_period_end: 1760097114,
-        current_period_start: 1728561114,
-        ended_at: null,
-        items: {
-          data: [
-            {
-              id: 'si_123',
-              price: {
-                id: 'price_123',
-                currency: 'usd',
-                product: 'prod_123',
-                recurring: {
-                  interval: 'year'
-                },
-                unit_amount: 19900
-              },
-              quantity: 1
-            },
-            {
-              id: 'si_456',
-              price: {
-                id: 'price_456',
-                currency: 'usd',
-                product: 'prod_456',
-                recurring: {
-                  interval: 'year'
-                },
-                unit_amount: 12000
-              },
-              quantity: 1
-            }
-          ]
-        },
-        status: 'active',
-        trial_end: null,
-        trial_start: null
-      },
-      {
-        id: 'sub_789',
-        canceled_at: null,
-        current_period_end: 1760097114,
-        current_period_start: 1728561114,
-        ended_at: null,
-        items: {
-          data: [
-            {
-              id: 'si_789',
-              price: {
-                id: 'price_789',
-                currency: 'usd',
-                product: 'prod_789',
-                recurring: {
-                  interval: 'year'
-                },
-                unit_amount: 19900
-              },
-              quantity: 1
-            }
-          ]
-        },
-        status: 'incomplete',
-        trial_end: null,
-        trial_start: null
-      }
-    ] as Stripe.Subscription[];
-
-    const productsMap = {
-      prod_123: {
-        id: 'prod_123',
-        name: 'Product 123',
-        images: ['https://example.com/image.png']
-      },
-      prod_456: {
-        id: 'prod_456',
-        name: 'Product 456',
-        images: ['https://example.com/image.png']
-      }
-    } as unknown as Record<string, Stripe.Product>;
-
-    // Mock Stripe subscriptions list response
-    mockStripeSubscriptionsList.mockResolvedValue({ data: subscriptions });
-    // Mock Stripe products list response
-    mockStripeProductsList.mockResolvedValue({
-      data: Object.values(productsMap)
-    });
-
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
     expect(mockStripeSubscriptionsList).toHaveBeenCalledWith({
@@ -252,16 +229,25 @@ describe('ListStripeSubscriptions Handler', () => {
       limit: 100
     });
 
+    expect(mockGraphql).toHaveBeenCalledWith({
+      query: listProductBySourceGraphqlQuery,
+      variables: {}
+    });
+
     expect(mockStripeProductsList).toHaveBeenCalledWith({
       ids: ['prod_123', 'prod_456']
     });
 
-    const filteredSubscriptions = subscriptions.filter(
+    const filteredSubscriptions = stripeSubscriptions.filter(
       (sub) => sub.status !== 'incomplete'
     );
 
     expect(result).toEqual(
-      filteredSubscriptions.map((sub) => mapSubscription(sub, productsMap))
+      mapStripeSubscriptions(
+        filteredSubscriptions,
+        stripeProductsMap,
+        dbProductsMap
+      )
     );
   });
 
@@ -274,7 +260,7 @@ describe('ListStripeSubscriptions Handler', () => {
 
     expect(getUserAttributes).toHaveBeenCalled();
     expect(mockStripeSubscriptionsList).not.toHaveBeenCalled();
-    expect(mockStripeProductsList).not.toHaveBeenCalled();
+    expect(mockGraphql).not.toHaveBeenCalled();
   });
 
   it('should handle Stripe API errors', async () => {
@@ -292,6 +278,6 @@ describe('ListStripeSubscriptions Handler', () => {
 
     expect(getUserAttributes).toHaveBeenCalled();
     expect(mockStripeSubscriptionsList).toHaveBeenCalled();
-    expect(mockStripeProductsList).not.toHaveBeenCalled();
+    expect(mockGraphql).toHaveBeenCalled();
   });
 });
