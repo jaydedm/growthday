@@ -82,7 +82,7 @@ export class OfferingHandler extends SyncHandler {
     return {
       id: OfferingHandler.getId(entry),
       readableTitle: entry.readableTitle ?? '',
-      heading: entry.heading,
+      heading: toHTML(entry.heading),
       type: entry.type || null,
       image: entry.image
         ? {
