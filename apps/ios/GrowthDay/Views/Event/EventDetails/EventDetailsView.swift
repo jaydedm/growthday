@@ -62,9 +62,9 @@ struct EventDetailsView: View {
                                 .foregroundColor(.textPrimary)
                         }
                         .padding(.top, 16)
-
-                        RichTextReaderView(.constant(description))
+                        HTMLTextView(.constant(description))
                             .padding(.bottom, 4)
+                            .frame(maxWidth: .infinity)//, minHeight: 500)
                     }
                 }
             }

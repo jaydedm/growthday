@@ -64,7 +64,7 @@ struct MeetupDetailsView: View {
                         }
                         .padding(.top, 16)
 
-                        RichTextReaderView(.constant(meetup.agenda))
+                        HTMLTextView(.constant(meetup.agenda))
                             .padding(.bottom, 4)
                     }
                 }
