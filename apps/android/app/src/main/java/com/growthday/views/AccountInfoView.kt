@@ -105,17 +105,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
         )
 
         HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-
-        AccountInfoItem(
-            label = stringResource(R.string.settings_postal_code_label),
-            content = authSession.zipCode.value.orEmpty(),
-            onClick = {
-                navigation.navigate("account_info/zip_code")
-            }
-        )
-
-        HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-
+        
         AccountInfoItem(
             label = stringResource(R.string.settings_password_label),
             content = stringResource(R.string.settings_password_content),
