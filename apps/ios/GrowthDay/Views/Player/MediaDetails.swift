@@ -11,22 +11,7 @@ struct MediaDetails: View {
     var body: some View {
         if (viewState.isShowingDetails) {
             ZStack(alignment: .topTrailing) {
-
-                if isCompleteCtaVisible {
-                    Button(action: {
-                        Task {
-                            isUpdating = true
-                            await player.progress.update(100.0)
-                            isUpdating = false
-                        }
-                    }) {
-                        Label("Mark Complete", systemImage: "checkmark")
-                            .typography(.caption)
-                    }
-                    .buttonStyle(.inline, isDisabled: isUpdating)
-                    .disabled(isUpdating)
-                    .padding(8)
-                }
+            
                 HStack {
                     VStack(alignment: .leading) {
                         if let title = player.currentItem?.title {
@@ -52,7 +37,7 @@ struct MediaDetails: View {
                 }
                 .padding([.leading, .trailing], 16)
                 .padding(.bottom, 20)
-                .padding(.top, isCompleteCtaVisible ? 32: 20)
+                .padding(.top, 20)
             }
 
             .onAppear { updateRichTextDescription() }
@@ -83,12 +68,5 @@ struct MediaDetails: View {
             richTextDescription = description
         }
     }
-    private var isCompleteCtaVisible: Bool {
-        if let currentItem = player.currentItem,
-           currentItem.mediaType == .text,
-           let entityId = currentItem.entityId {
-            return !player.progress.isCourseLessonComplete(id: entityId)
-        }
-        return false
-    }
+   
 }

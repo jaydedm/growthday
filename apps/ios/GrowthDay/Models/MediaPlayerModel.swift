@@ -217,7 +217,12 @@ class MediaPlayerModel {
                     if self.currentItem?.liveState == EntityLiveState.live.rawValue {
                         await self.viewHeartbeat.startHeartbeat(for: newItem)
                     } else {
-                        await self.progress.create(newItem)                        
+                        await self.progress.create(newItem)
+                        if self.currentItem?.mediaType == .text,
+                           let entityId = self.currentItem?.entityId,
+                           !self.progress.isCourseLessonComplete(id: entityId) {
+                            await self.progress.update(100.0)
+                        }
                     }
                 }
             }
