@@ -1,0 +1,1 @@
+export const MASTERY_ENTITLEMENT = '01_MASTERY';

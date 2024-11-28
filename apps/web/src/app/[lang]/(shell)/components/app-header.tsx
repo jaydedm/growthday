@@ -1,11 +1,10 @@
 'use client';
 
-import { NotificationIcon } from '@/assets/icons/menu/notification-icon';
+import { SubscriptionUpgradeButton } from '@/entitlements/components/subscription-upgrade-button';
 import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
 import { SearchBar } from '../search/components/search-bar';
 import Box from '@mui/material/Box';
-import { styled, Theme } from '@mui/material/styles';
 import { drawerClasses, modalClasses } from '@mui/material';
 import ButtonBase from '@mui/material/ButtonBase';
 import Stack from '@mui/material/Stack';
@@ -135,20 +134,18 @@ export function AppHeader() {
                     <Trans id="app-header.referral">Promote GrowthDay!</Trans>
                   </Button>
 
-                  <Button
+                  <SubscriptionUpgradeButton
+                    parentId="app-header"
                     size="small"
                     variant="neutral"
                     id="nav-upgrade"
                     data-testid="nav-upgrade"
-                    href="/settings/membership-and-billing"
-                    onClick={() => {
-                      handleClick('nav-upgrade');
-                    }}
                     aria-label={i18n.t('app-header.upgrade')}
                     sx={{ borderRadius: '4px', padding: '4px 8px' }}
+                    hideIfEntitled
                   >
                     <Trans id="app-header.upgrade">Upgrade</Trans>
-                  </Button>
+                  </SubscriptionUpgradeButton>
                 </Stack>
               </>
             ) : (

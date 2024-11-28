@@ -1479,7 +1479,7 @@
         "items": "Itens",
         "order-total": "Total do pedido",
         "submit": "Confirme",
-        "subscription-quantity": "{MembersCount} x {productTitle}",
+        "subscription-quantity": "{membersCount}x {productTitle}",
         "subtitle": "Conclua o pagamento e envie seu presente!",
         "title": "Insira os detalhes do seu cartão",
         "total-price": "$0 /ano"

@@ -1,24 +1,20 @@
 'use client';
 
-import { listStripeSubscriptionsQuery } from '@/api/payments/list';
+import { useStreamingUserSubscriptions } from '@/api/payments/client';
 import { StripeSubscription } from '@/api/payments/types';
-import { getFilteredSubscription } from '../utils';
 import { ReactNode } from 'react';
 import { IntervalPayment } from './interval-payment';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 
 type RenderSubscriptionInfoProps = {
   title: ReactNode;
   amount?: number;
   currency?: string;
-  interval?: NonNullable<StripeSubscription['lineItems'][number]>['interval'];
+  interval?: NonNullable<StripeSubscription['item']>['interval'];
   isExpired?: boolean;
   isTrial?: boolean;
   isCanceled?: boolean;
@@ -110,45 +106,39 @@ function RenderSubscriptionInfo({
 }
 
 export function CurrentSubscriptionInfoContent() {
-  const userId = authStore.useTracked.userId() ?? '';
-  const graphqlClient = useGraphqlClient();
+  const { membershipSubscription, expiredSubscription } =
+    useStreamingUserSubscriptions();
 
-  const { data } = useSuspenseQuery(
-    listStripeSubscriptionsQuery(graphqlClient, userId)
-  );
-
-  const { subscription: activeSubscription, item: activeLineItem } =
-    getFilteredSubscription(data);
-
-  if (activeSubscription && activeLineItem) {
-    const isTrial = activeSubscription.status === 'trialing';
-    const isCanceled = !!activeSubscription.canceledAt;
+  if (membershipSubscription) {
+    const isTrial = membershipSubscription.status === 'trialing';
+    const isCanceled = !!membershipSubscription.canceledAt;
+    const item = membershipSubscription.item;
 
     return (
       <RenderSubscriptionInfo
-        title={activeLineItem.productName}
-        amount={activeLineItem.amount}
-        currency={activeLineItem.currency}
-        interval={activeLineItem.interval}
+        title={item.name}
+        amount={item.amount}
+        currency={item.currency}
+        interval={item.interval}
         isTrial={isTrial}
         isCanceled={isCanceled}
         date={
-          isTrial ? activeSubscription.trialEnd : activeSubscription.periodEnd
+          isTrial
+            ? membershipSubscription.trialEnd
+            : membershipSubscription.periodEnd
         }
       />
     );
   }
 
-  const { subscription: expiredSubscription, item: expiredLineItem } =
-    getFilteredSubscription(data, ['canceled']);
-
-  if (expiredSubscription && expiredLineItem) {
+  if (expiredSubscription) {
+    const item = expiredSubscription.item;
     return (
       <RenderSubscriptionInfo
-        title={expiredLineItem.productName}
-        amount={expiredLineItem.amount}
-        currency={expiredLineItem.currency}
-        interval={expiredLineItem.interval}
+        title={item.name}
+        amount={item.amount}
+        currency={item.currency}
+        interval={item.interval}
         isExpired
         date={expiredSubscription.endedAt}
       />

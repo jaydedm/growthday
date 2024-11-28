@@ -1,20 +1,16 @@
 'use client';
 
 import { useCancelSubscription } from '@/api/payments/cancel';
-import { listStripeSubscriptionsQuery } from '@/api/payments/list';
+import { useStreamingUserSubscriptions } from '@/api/payments/client';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import dayjs from 'dayjs';
-import { getFilteredSubscription } from '../utils';
 import { AlertDialog } from '@/components/alert-dialog';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import {
   bindDialog,
   bindTrigger,
@@ -24,27 +20,17 @@ import { Suspense } from 'react';
 
 export function MembershipCancellationContent() {
   const { i18n } = useLingui();
-  const userId = authStore.useTracked.userId() ?? '';
-  const graphqlClient = useGraphqlClient();
-
-  const { data } = useSuspenseQuery(
-    listStripeSubscriptionsQuery(graphqlClient, userId)
-  );
-
-  const { subscription: activeSubscription } = getFilteredSubscription(
-    data ?? []
-  );
-
+  const { membershipSubscription } = useStreamingUserSubscriptions();
   const { mutateAsync, isPending } = useCancelSubscription();
   const popupState = usePopupState({ variant: 'dialog' });
 
-  if (!activeSubscription) {
+  if (!membershipSubscription) {
     return null;
   }
 
   const handleCancel = async () => {
     try {
-      await mutateAsync({ subscriptionId: activeSubscription.id });
+      await mutateAsync({ subscriptionId: membershipSubscription.id });
     } catch (error) {
       console.error(error);
       snackbarStore.set.create(
@@ -100,7 +86,7 @@ export function MembershipCancellationContent() {
                   color="text.secondary"
                   fontWeight="normal"
                 >
-                  {dayjs.tz(activeSubscription.startDate).format('MM/YYYY')}
+                  {dayjs.tz(membershipSubscription.startDate).format('MM/YYYY')}
                 </Typography>
               </Trans>
             </Typography>

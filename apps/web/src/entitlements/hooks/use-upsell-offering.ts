@@ -13,24 +13,27 @@ export function useUpsellOffering(options: UpsellOfferingOptions = {}) {
 
   const entitlementsResult = useEntitlements(options.requiredEntitlements);
 
-  const showUpsell = useCallback(() => {
-    if (entitlementsResult.isEntitled) return;
+  const showUpsell = useCallback(
+    (forced?: boolean) => {
+      if (entitlementsResult.isEntitled && !forced) return;
 
-    const upsellOfferingId = findUpsellOfferingId(
-      config as WebUpsellOfferingMappingConfig,
-      options,
-      entitlementsResult.missingEntitlements
-    );
+      const upsellOfferingId = findUpsellOfferingId(
+        config as WebUpsellOfferingMappingConfig,
+        options,
+        entitlementsResult.missingEntitlements
+      );
 
-    if (upsellOfferingId) {
-      entitlementsStore.set.upsellOfferingModalId(upsellOfferingId);
-    }
-  }, [
-    config,
-    entitlementsResult.isEntitled,
-    entitlementsResult.missingEntitlements,
-    options
-  ]);
+      if (upsellOfferingId) {
+        entitlementsStore.set.upsellOfferingModalId(upsellOfferingId);
+      }
+    },
+    [
+      config,
+      entitlementsResult.isEntitled,
+      entitlementsResult.missingEntitlements,
+      options
+    ]
+  );
 
   return useMemo(
     () => ({ ...entitlementsResult, showUpsell }),

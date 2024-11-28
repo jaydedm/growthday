@@ -4,6 +4,8 @@ import {
   listStripeSubscriptionsQuery,
   listStripeTransactionsQuery
 } from '@/api/payments/list';
+import { SubscriptionUpgradeButton } from '@/entitlements/components/subscription-upgrade-button';
+import { AllPurchases } from './components/all-purchases';
 import { MembershipCancellation } from './components/membership-cancellation';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PurchaseHistory } from './components/purchase-history';
@@ -55,28 +57,41 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
     <HydrationBoundary state={dehydrate(queryClient)}>
       <Stack direction="column" spacing={4}>
         <Stack direction="column" spacing={2}>
-          <Box>
-            <Typography
-              data-testid="membership-and-billing-title"
-              variant="h5"
-              component="h1"
-              fontWeight={600}
-            >
-              <Trans id="settings.membership-and-billing.title">
-                Membership and Billing
-              </Trans>
-            </Typography>
-            <Typography fontWeight={300} variant="body2">
-              <Trans id="settings.membership-and-billing.description">
-                For customer support questions, email us anytime at{' '}
-                <Link href="mailto:support@growthday.com">
-                  support@growthday.com
-                </Link>
-              </Trans>
-            </Typography>
-          </Box>
+          <Stack
+            direction={{ xs: 'column', md: 'row' }}
+            alignItems="flex-end"
+            justifyContent="space-between"
+          >
+            <Box>
+              <Typography
+                data-testid="membership-and-billing-title"
+                variant="h5"
+                component="h1"
+                fontWeight={600}
+              >
+                <Trans id="settings.membership-and-billing.title">
+                  Membership and Billing
+                </Trans>
+              </Typography>
+              <Typography fontWeight={300} variant="body2">
+                <Trans id="settings.membership-and-billing.description">
+                  For customer support questions, email us anytime at{' '}
+                  <Link href="mailto:support@growthday.com">
+                    support@growthday.com
+                  </Link>
+                </Trans>
+              </Typography>
+            </Box>
+            <Suspense>
+              <SubscriptionUpgradeButton
+                id="change-plan-button"
+                parentId="membership-and-billing"
+              />
+            </Suspense>
+          </Stack>
           <CurrentSubscriptionInfo />
         </Stack>
+        <AllPurchases />
         <Stack direction="column">
           <Typography variant="h6" component="h3" fontWeight={600}>
             <Trans id="settings.membership-and-billing.creditCardInfoTitle">
