@@ -5,18 +5,18 @@ import SwiftData
 struct JournalCreate: View {
     @State private var model = CreateJournalModel()
     @State private var isPrivacyModalPresented = false
+    @State private var showJournalInput = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     var viewModel: ListJournalModel
     let localStorageKey = "journal-create"
-
+    
     var isPromptSelectable = true
     var label: String? = nil
     var imageUrl: String? = nil
     var onCreate: (() -> Void)? = nil
-
+    
     var body: some View {
-
         VStack(alignment: .leading) {
             if isPromptSelectable {
                 FilterBar(selectedItem: Binding<any Filterable>(
@@ -25,12 +25,13 @@ struct JournalCreate: View {
                 ), filterItems: $model.journalTypes)
             }
             
-            if model.selectedJournalType != .custom{
-                HStack{
+            if model.selectedJournalType != .custom {
+                HStack {
                     Spacer()
-                    Button(action: { model.handleJournalTypeChange(.custom)}) {
+                    Button(action: { model.handleJournalTypeChange(.custom) }) {
                         Text("Clear Prompt")
-                    }.buttonStyle(.inline)
+                    }
+                    .buttonStyle(.inline)
                 }
             }
             
@@ -38,7 +39,7 @@ struct JournalCreate: View {
                 ScrollView(.horizontal) {
                     HStack {
                         ForEach(model.imageInputs) { input in
-                            ImageViewer(imageInput: input, height: 60, width: 60, enableFullScreen: true, showDeleteIcon: true) {_ in
+                            ImageViewer(imageInput: input, height: 60, width: 60, enableFullScreen: true, showDeleteIcon: true) { _ in
                                 model.imageInputs.removeAll { $0.id == input.id }
                                 saveToLocalStorage()
                             }
@@ -49,32 +50,44 @@ struct JournalCreate: View {
                 }
                 
                 ZStack {
-                    JournalInput(
-                        questions: model.questions,
-                        responses: $model.responses,
-                        currentQuestionIndex: $model.currentQuestionIndex,
-                        saveToLocalStorage: saveToLocalStorage,
-                        label: label,
-                        imageUrl: imageUrl
-                    )
+                    if showJournalInput {
+                        JournalInput(
+                            questions: model.questions,
+                            responses: $model.responses,
+                            currentQuestionIndex: $model.currentQuestionIndex,
+                            saveToLocalStorage: saveToLocalStorage,
+                            label: label,
+                            imageUrl: imageUrl
+                        )
+                    }
+                    
                     JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage, onCreate: onCreate)
                 }
             }
+            
             Spacer()
         }
         .background(Color(UIColor.systemBackground))
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .onAppear(perform: loadFromLocalStorage)
+        .onAppear {
+            loadFromLocalStorage()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                withAnimation {
+                    showJournalInput = true
+                }
+            }
+        }
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
     }
+    
     func currentDateFormatted() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM d, yyyy"
         return formatter.string(from: Date())
     }
-
+    
     private func typeChangeAlert() -> Alert {
         Alert(
             title: Text("Change Journal Type"),
@@ -83,16 +96,15 @@ struct JournalCreate: View {
                 if let newType = model.pendingJournalTypeChange {
                     model.selectedJournalType = newType
                     model.initializeQuestionsAndResponses()
-                    model.initializeQuestionsAndResponses()
                     model.pendingJournalTypeChange = nil
                 }
             },
             secondaryButton: .cancel()
         )
     }
-
+    
     private func saveToLocalStorage() {
-        if isPromptSelectable == false{
+        if isPromptSelectable == false {
             return
         }
         let encodedImages = try? JSONEncoder().encode(model.imageInputs)
@@ -109,8 +121,7 @@ struct JournalCreate: View {
     }
 
     private func loadFromLocalStorage() {
-
-        if isPromptSelectable == false{
+        if isPromptSelectable == false {
             model.selectedJournalType = .custom
             model.initializeQuestionsAndResponses()
             return
