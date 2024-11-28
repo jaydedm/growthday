@@ -27,9 +27,9 @@ class RevenueCatService {
         Purchases.configure(withAPIKey: APIKey)
     }
     
-    static func hasValidEntitlement(_ entitlements: [Entitlement]) async -> Bool {
+    static func hasValidEntitlement(_ entitlements: [Entitlement], cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> Bool {
         do {
-            let customerInfo = try await Purchases.shared.customerInfo()
+            let customerInfo = try await Purchases.shared.customerInfo(fetchPolicy: cachePolicy)
             let requiredEntitlements = Set(entitlements.map { $0.rawValue })
             let activeEntitlements = customerInfo.entitlements.active.keys
             

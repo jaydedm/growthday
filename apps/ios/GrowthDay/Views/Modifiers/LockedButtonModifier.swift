@@ -10,20 +10,25 @@ struct LockedButtonModifier: ViewModifier {
     @State var isLocked: Bool = true
     @State var offering: RevenueCat.Offering?
     
-    func authorize() async -> Bool {
-        guard let user = authSession.user else { return true }
+    func authorize(_ cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async {
+        guard let user = authSession.user else { return }
         
         if user.isInGroup(.dev) {
-            return false
+            return
         }
         
-        return await !RevenueCatService.hasValidEntitlement(entitlements)
+        isLocked = await !RevenueCatService.hasValidEntitlement(entitlements, cachePolicy: cachePolicy)
     }
     
     func body(content: Content) -> some View {
         Group {
             if isLocked {
-                Button(action: { getOfferings(for: placement)}) {
+                Button(action: {
+                    Task {
+                        getOfferings(for: placement)
+                        
+                    }
+                }) {
                     content
                         .disabled(true)
                 }
@@ -31,13 +36,16 @@ struct LockedButtonModifier: ViewModifier {
                 content
             }
         }
-        .task { isLocked = await authorize() }
+        .task { await authorize() }
         .sheet(item: $offering) { currentOffering in
             PaywallView(offering: currentOffering)
+                .onRequestedDismissal {
+                    Task {
+                        await authorize(.fetchCurrent)
+                    }
+                }
         }
     }
-    
-    
     
     private func getOfferings(for placement: OfferPlacement) {
         Task {
