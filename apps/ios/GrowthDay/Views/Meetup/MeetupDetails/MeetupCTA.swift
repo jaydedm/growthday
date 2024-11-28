@@ -91,7 +91,7 @@ struct MeetupCTA: View {
                         meetup: viewModel.meetup,
                         url: url,
                         token: token,
-                        duration: Int((meetup.duration ?? 0) * 60.0) ,
+                        duration: 0,
                         isHost: viewModel.isHost ?? false,
                         shareUrl: meetup.shareUrl,
                         onleave: { endCall in

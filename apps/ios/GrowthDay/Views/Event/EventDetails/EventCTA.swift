@@ -5,7 +5,6 @@ struct EventCTA: View {
     @Environment(EventViewModel.self) var viewModel
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
-    @State private var isDailyCallScreenPresented: Bool = false
     @State var isGuidelinesModelPresented = false
     @State var isAttendingViewModelPresented = false
     @Environment(MediaPlayerModel.self) private var player
