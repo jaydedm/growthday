@@ -1,11 +1,11 @@
-import { jsonFromFile } from '../../test/test-utils';
+import { jsonFromFile } from '../../../common/test/test-utils';
 import {
   RcAutoRenewalStatus,
   RcPaginated,
   RcStore,
   RcSubscription,
   RcSubscriptionStatus
-} from '../../common/client/revenuecat-client';
+} from '../../../common/client/revenuecat-client';
 import { getMembershipStatusV2 } from './membership-status-v2';
 
 const EXPIRED = [

@@ -3,7 +3,7 @@ import {
   RcAutoRenewalStatus,
   RcSubscription,
   RcSubscriptionStatus
-} from '../../common/client/revenuecat-client';
+} from '../../../common/client/revenuecat-client';
 
 /**
  * A hardcoded list of entitlements for legacy products/subscriptions that

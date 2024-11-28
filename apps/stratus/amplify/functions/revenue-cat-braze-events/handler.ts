@@ -1,18 +1,18 @@
 import {
   RevenueCatEvent,
   RudderStackEvent
-} from '../common/types/types-revenue-cat';
+} from '../../common/types/types-revenue-cat';
 import {
   BrazeCustomEvent,
   BrazePurchase,
   BrazeTrackEvent,
   BrazeTrackRequest
-} from '../common/types/types-braze';
+} from '../../common/types/types-braze';
 import { mapToBrazeTrackEvent } from './transformation/mapping';
 import { SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { postBrazeUserTrack } from '../common/client/braze-client';
+import { postBrazeUserTrack } from '../../common/client/braze-client';
 
 const logger = new Logger({
   serviceName: 'RevenueCatToBrazeService',

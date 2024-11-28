@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import { RevenueCatEvent } from '../common/types/types-revenue-cat';
+import { RevenueCatEvent } from '../types/types-revenue-cat';
 
 export const RC_EVENT: RevenueCatEvent = jsonFromFile('revenue-cat-event.json');
 

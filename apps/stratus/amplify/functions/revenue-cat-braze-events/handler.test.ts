@@ -1,25 +1,24 @@
 import { SQSEvent } from 'aws-lambda';
-import * as path from 'path';
-import * as fs from 'fs';
 import {
   RevenueCatEvent,
   RudderStackEvent
-} from '../common/types/types-revenue-cat';
+} from '../../common/types/types-revenue-cat';
 import { handler } from './handler';
-import { postBrazeUserTrack } from '../common/client/braze-client';
+import { postBrazeUserTrack } from '../../common/client/braze-client';
+import { jsonFromFile } from '../../common/test/test-utils';
 
 jest.mock('axios');
-jest.mock('../common/client/braze-client', () => {
+jest.mock('../../common/client/braze-client', () => {
   return {
     postBrazeUserTrack: jest.fn().mockResolvedValue({
       data: 'Braze response'
     })
   };
 });
-jest.mock('../common/client/revenuecat-client', () => {
+jest.mock('../../common/client/revenuecat-client', () => {
   const now = new Date();
   return {
-    ...jest.requireActual('../common/client/revenuecat-client'),
+    ...jest.requireActual('../../common/client/revenuecat-client'),
     getRcCustomer: jest.fn(() => {
       return {
         activeEntitlementIds: ['entitlement-01', 'entitlement-02'],
@@ -221,10 +220,4 @@ function mockSqsEvent(
   sqsEvent.Records[0].body = JSON.stringify(rudderStackEvent);
 
   return sqsEvent;
-}
-
-function jsonFromFile<T>(fileName: string): T {
-  const dataPath = path.join(__dirname, '..', 'test', 'data', fileName);
-  const json = fs.readFileSync(dataPath, 'utf-8');
-  return JSON.parse(json);
 }
