@@ -44,6 +44,7 @@ const bugLocations = [
 export function BugForm({
   isLoading,
   userbackUtils: {
+    ub,
     isFileAttached,
     isScreenshotAttached,
     attachFile,
@@ -139,6 +140,7 @@ export function BugForm({
           )}
         </Button>
         <LoadingButton
+          disabled={!ub}
           loading={isLoading}
           type="submit"
           size="small"

@@ -25,7 +25,10 @@ const supportTopics = [
   }
 ];
 
-export function SupportForm({ isLoading }: FeedbackFormProps) {
+export function SupportForm({
+  isLoading,
+  userbackUtils: { ub }
+}: FeedbackFormProps) {
   return (
     <Stack spacing={2} direction="column">
       <div>
@@ -86,6 +89,7 @@ export function SupportForm({ isLoading }: FeedbackFormProps) {
           </Trans>
         </Typography>
         <LoadingButton
+          disabled={!ub}
           loading={isLoading}
           type="submit"
           size="small"

@@ -1,12 +1,11 @@
 'use client';
 
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { useUpdatedValue } from '@/hooks/use-updated-value';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { useUserbackWidget } from './use-userback-widget';
 import { authStore } from '@/stores/auth-store';
 import { useForcedRerendering } from '@mui/base/utils/useForcedRerendering';
-import { UserbackAfterSendData } from '@userback/widget';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 
 /**
@@ -16,7 +15,9 @@ import { useDebounceCallback } from 'usehooks-ts';
  */
 const getUserbackContainerEl = (): HTMLElement | null | undefined =>
   typeof document !== 'undefined'
-    ? document.getElementById('userback_button_container')
+    ? document.querySelector<HTMLElement>(
+        '.userback-button-container:has(> ubdiv)'
+      )
     : undefined;
 
 /**
@@ -103,9 +104,21 @@ const getDescriptionEl = (): HTMLTextAreaElement | null | undefined =>
       )
     : undefined;
 
+/**
+ * Retrieves the success element from the DOM after submitting form.
+ *
+ * @returns {HTMLTextAreaElement | null | undefined} The description textarea element if it exists, otherwise undefined.
+ */
+const getSendSuccessEl = (): HTMLElement | null | undefined =>
+  typeof document !== 'undefined'
+    ? document.querySelector<HTMLElement>(
+        'ubdiv.userback-controls-send-success'
+      )
+    : undefined;
+
 export type UseUserbackUtilsProps = {
   onClose?: () => Promise<void> | void;
-  afterSend?: (data: UserbackAfterSendData) => Promise<void> | void;
+  afterSend?: () => Promise<void> | void;
 };
 
 /**
@@ -150,8 +163,9 @@ export type UseUserbackUtilsProps = {
  * } = useUserbackUtils();
  */
 export function useUserbackUtils(props?: UseUserbackUtilsProps) {
-  const afterSendRef = useUpdatedValue(props?.afterSend);
-  const onCloseRef = useUpdatedValue(props?.onClose);
+  const isAfterSendingRef = useRef(false);
+  const afterSend = useStableCallback(props?.afterSend);
+  const onClose = useStableCallback(props?.onClose);
   const [isCapturing, setIsCapturing] = useState(false);
   const _forceUpdate = useForcedRerendering();
   const forceUpdate = useDebounceCallback(_forceUpdate, 100);
@@ -160,12 +174,9 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const { data: ub } = useUserbackWidget({
-    after_send: async (data) => {
-      await afterSendRef.current?.(data);
-      ub?.close();
-      onCloseRef.current?.();
-    },
-    on_load: () => setIsLoaded(true)
+    on_load: () => {
+      setTimeout(() => setIsLoaded(true), 300);
+    }
   });
 
   useEffect(() => {
@@ -200,7 +211,7 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
    */
   const close = () => {
     ub?.close();
-    onCloseRef.current?.();
+    onClose();
   };
 
   /**
@@ -294,6 +305,12 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
           } else {
             setIsCapturing(false);
           }
+          if (!isAfterSendingRef.current && getSendSuccessEl()) {
+            isAfterSendingRef.current = true;
+            afterSend();
+            ub?.close();
+            onClose();
+          }
           forceUpdate();
         };
         observer = new MutationObserver(callback);
@@ -303,9 +320,10 @@ export function useUserbackUtils(props?: UseUserbackUtilsProps) {
         observer?.disconnect();
       };
     }
-  }, [isLoaded, afterSendRef, forceUpdate, onCloseRef, ub]);
+  }, [isLoaded, afterSend, forceUpdate, onClose, ub]);
 
   return {
+    ub,
     isOpen,
     open,
     close,

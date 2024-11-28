@@ -32,6 +32,7 @@ const feedbackTypes = [
 export function FeedbackForm({
   isLoading,
   userbackUtils: {
+    ub,
     isFileAttached,
     isScreenshotAttached,
     attachFile,
@@ -131,6 +132,7 @@ export function FeedbackForm({
           )}
         </Button>
         <LoadingButton
+          disabled={!ub}
           loading={isLoading}
           type="submit"
           size="small"

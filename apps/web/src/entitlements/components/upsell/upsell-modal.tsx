@@ -83,7 +83,7 @@ function UpsellOfferingContentSkeleton() {
 
 export function UpsellModal({ offeringId, ...dialogProps }: UpsellModalProps) {
   return (
-    <Dialog scroll="body" fullWidth maxWidth="sm" {...dialogProps}>
+    <Dialog fullWidth maxWidth="sm" {...dialogProps}>
       <Suspense fallback={<UpsellOfferingContentSkeleton />}>
         <UpsellOfferingContent offeringId={offeringId} />
       </Suspense>

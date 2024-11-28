@@ -3,10 +3,10 @@ import {
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
 import { useCreateGrowthCoinTransactionMutation } from '@/api/growth-coin-transactions/create';
+import { useFormPersist } from '@/hooks/use-form-persist';
 import { FeedbackFormValues } from '../types';
 import { useUserbackUtils } from '../hooks/use-userback-utils';
 import { validationSchemaResolver } from '../utils/validations';
-import { appStore } from '@/stores/app-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -24,7 +24,6 @@ import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutline
 import compact from 'lodash-es/compact';
 import { useState } from 'react';
 import { FormContainer, useForm } from 'react-hook-form-mui';
-import useFormPersist from 'react-hook-form-persist';
 import { SupportForm } from '../forms/support-form';
 import { FeedbackForm } from '../forms/feedback-form';
 import { BugForm } from '../forms/bug-form';
@@ -48,11 +47,7 @@ export function FeedbackModal(props: Partial<DialogProps>) {
     resolver: validationSchemaResolver(i18n)
   });
 
-  const formPersist = useFormPersist('feedback-form', {
-    watch: form.watch,
-    setValue: form.setValue,
-    storage: typeof window !== 'undefined' ? window.localStorage : undefined
-  });
+  const { setStorageValues } = useFormPersist('feedback-form', form);
 
   const type = form.watch('type');
 
@@ -70,16 +65,12 @@ export function FeedbackModal(props: Partial<DialogProps>) {
 
   const handleClose = () => {
     setIsLoading(false);
-    formPersist.clear();
     props.onClose?.({}, 'backdropClick');
   };
 
   const userbackUtils = useUserbackUtils({
     onClose: handleClose,
-    afterSend: async () => {
-      form.reset({ ...defaultValues, type });
-      setIsLoading(false);
-
+    afterSend: () => {
       if (['feedback', 'bug'].includes(type)) {
         createGrowthCoinTransaction({
           coinsAdded: 1,
@@ -108,6 +99,7 @@ export function FeedbackModal(props: Partial<DialogProps>) {
           </Trans>
         )
       );
+      setStorageValues({ ...defaultValues, type });
     }
   });
 

@@ -164,6 +164,11 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
+    MuiDialog: {
+      defaultProps: {
+        scroll: 'body'
+      }
+    },
     MuiFormLabel: {
       styleOverrides: {
         asterisk: ({ theme }) => ({
@@ -221,11 +226,6 @@ const baseThemeOptions: ThemeOptions = {
         }
       }
     },
-    MuiSkeleton: {
-      defaultProps: {
-        animation: 'wave'
-      }
-    },
     MuiOutlinedInput: {
       styleOverrides: {
         notchedOutline: {
@@ -235,6 +235,11 @@ const baseThemeOptions: ThemeOptions = {
             opacity: 0
           }
         }
+      }
+    },
+    MuiSkeleton: {
+      defaultProps: {
+        animation: 'wave'
       }
     },
     MuiStack: {
