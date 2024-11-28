@@ -18,7 +18,7 @@ export function reduceToObject<T>(list: T[]): Record<number, T> {
 export function readCsv(inputFile: string, delimiter = ',') {
   return fs.createReadStream(path.join(__dirname, inputFile)).pipe(
     parse({
-      columns: (header) => header.map((it) => it.toLowerCase()),
+      columns: (header) => header.map((it) => it.trim().toLowerCase()),
       delimiter
     })
   );
