@@ -61,7 +61,7 @@ struct MonthlyActivityScores: View {
     @State private var expandedSections: [Int:Bool] = [:]
     
     var body: some View {
-        ForEach(0...6, id: \.self) { index in
+        ForEach(0..<monthlyLifeScores.count, id: \.self) { index in
             let mostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index)
             let secondMostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - (index + 1))
             
