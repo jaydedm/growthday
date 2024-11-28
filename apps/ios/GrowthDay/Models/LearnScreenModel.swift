@@ -108,10 +108,8 @@ import Amplify
     }
     
     func fetchRecentlyPlayed() async {
-        let response = await GrowthDayAPI.query(request: .listRecentlyPlayed())
-        
-        if let recentlyPlayedEntities = response {
-            recentlyPlayed = recentlyPlayedEntities.items.filter({item in item.entityType != .event})
+        if let response = await GrowthDayAPI.query(request: .listRecentlyPlayed()) {
+            recentlyPlayed = response.items
         }
     }
 }

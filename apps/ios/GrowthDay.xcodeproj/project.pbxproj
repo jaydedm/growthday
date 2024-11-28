@@ -64,6 +64,7 @@
 		52144F862C405C1500B2F364 /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52144F852C405C1500B2F364 /* TabBar.swift */; };
 		521536862C32F19600B4FE0C /* CommentListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536852C32F19600B4FE0C /* CommentListViewModel.swift */; };
 		521536882C33040200B4FE0C /* CommentRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536872C33040200B4FE0C /* CommentRequests.swift */; };
+		521654372CF67C0700BA77B7 /* RecentlyPlayedRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */; };
 		5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */ = {isa = PBXBuildFile; productRef = 5219E8CE2CA2F8D700FF579B /* JWTDecode */; };
 		5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */; };
 		5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */; };
@@ -345,7 +346,6 @@
 		529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745932BE954D3005E7730 /* GrowthDayAPI.swift */; };
 		5297459A2BE95731005E7730 /* DashboardMediaRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745962BE95731005E7730 /* DashboardMediaRequests.swift */; };
 		5297459B2BE95731005E7730 /* SearchEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529745972BE95731005E7730 /* SearchEntities.swift */; };
-		5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */; };
 		529A4C1C2CDE6B8000FDF926 /* DailyStreakStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C1A2CDE6B8000FDF926 /* DailyStreakStatus.swift */; };
 		529A4C1D2CDE6B8000FDF926 /* DaysOfWeekEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C1B2CDE6B8000FDF926 /* DaysOfWeekEnum.swift */; };
 		529A4C1F2CDEA55A00FDF926 /* DashboardStreakRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4C1E2CDEA55A00FDF926 /* DashboardStreakRequests.swift */; };
@@ -367,8 +367,6 @@
 		52A2E3DB2C56F16C00DD8537 /* LifeScoreChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3DA2C56F16C00DD8537 /* LifeScoreChart.swift */; };
 		52A2E3DD2C58388D00DD8537 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3DC2C58388D00DD8537 /* DateExtension.swift */; };
 		52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */; };
-		52A94F6B2C20736400ADDB13 /* ListRecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94F6A2C20736400ADDB13 /* ListRecentlyPlayed.swift */; };
-		52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94F6C2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift */; };
 		52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94F6E2C20E63700ADDB13 /* Progress.swift */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
@@ -1089,6 +1087,7 @@
 		52144F852C405C1500B2F364 /* TabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBar.swift; sourceTree = "<group>"; };
 		521536852C32F19600B4FE0C /* CommentListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentListViewModel.swift; sourceTree = "<group>"; };
 		521536872C33040200B4FE0C /* CommentRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentRequests.swift; sourceTree = "<group>"; };
+		521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedRequests.swift; sourceTree = "<group>"; };
 		5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerControls.swift; sourceTree = "<group>"; };
 		5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerModel.swift; sourceTree = "<group>"; };
 		5229A6892B3B35DE005FE8B4 /* GrowthDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrowthDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1373,7 +1372,6 @@
 		529745932BE954D3005E7730 /* GrowthDayAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GrowthDayAPI.swift; sourceTree = "<group>"; };
 		529745962BE95731005E7730 /* DashboardMediaRequests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardMediaRequests.swift; sourceTree = "<group>"; };
 		529745972BE95731005E7730 /* SearchEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchEntities.swift; sourceTree = "<group>"; };
-		5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetRecentlyPlayed.swift; sourceTree = "<group>"; };
 		529A4C1A2CDE6B8000FDF926 /* DailyStreakStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStreakStatus.swift; sourceTree = "<group>"; };
 		529A4C1B2CDE6B8000FDF926 /* DaysOfWeekEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaysOfWeekEnum.swift; sourceTree = "<group>"; };
 		529A4C1E2CDEA55A00FDF926 /* DashboardStreakRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardStreakRequests.swift; sourceTree = "<group>"; };
@@ -1394,8 +1392,6 @@
 		52A2E3DA2C56F16C00DD8537 /* LifeScoreChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeScoreChart.swift; sourceTree = "<group>"; };
 		52A2E3DC2C58388D00DD8537 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
 		52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListEntitiesByEntityTypeAndPublishAt.swift; sourceTree = "<group>"; };
-		52A94F6A2C20736400ADDB13 /* ListRecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListRecentlyPlayed.swift; sourceTree = "<group>"; };
-		52A94F6C2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateRecentlyPlayed.swift; sourceTree = "<group>"; };
 		52A94F6E2C20E63700ADDB13 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
@@ -2864,6 +2860,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */,
 				7CF85A662CE89E27006A0A91 /* GetDailyFire.swift */,
 				52B9A8C72CE7DF9F00D335AB /* DelphiRequests.swift */,
 				C017DEC82CE55CCB00661952 /* CognitoUserRequests.swift */,
@@ -2883,13 +2880,10 @@
 				7CA846982C3515C80071FA9E /* NoteQueries.swift */,
 				529745962BE95731005E7730 /* DashboardMediaRequests.swift */,
 				529745972BE95731005E7730 /* SearchEntities.swift */,
-				5297459C2BE958B1005E7730 /* GetRecentlyPlayed.swift */,
-				52A94F6A2C20736400ADDB13 /* ListRecentlyPlayed.swift */,
 				52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */,
 				52D522D12C11DB52007D7ECA /* GetEntity.swift */,
 				52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */,
 				5207769A2C81FE6E005AD34E /* LearnScreenRequests.swift */,
-				52A94F6C2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift */,
 				7CE0546B2C22C88F007B7A1F /* GetNote.swift */,
 				521536872C33040200B4FE0C /* CommentRequests.swift */,
 				7CA846AB2C35B28D0071FA9E /* GetNoteEntity.swift */,
@@ -4071,6 +4065,7 @@
 				52FC58CF2BC032A20000BC4D /* SearchForm.swift in Sources */,
 				7C218B732C25700D00869501 /* DebounceText.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
+				521654372CF67C0700BA77B7 /* RecentlyPlayedRequests.swift in Sources */,
 				7C2A76852C730E0400A9786C /* ReferralStep2.swift in Sources */,
 				4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */,
 				522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */,
@@ -4171,12 +4166,10 @@
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				527071A12CDC0A4700787177 /* DashboardJournalScreen.swift in Sources */,
 				7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */,
-				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7C6566BD2CB686AF00F55025 /* DailyCallOptions.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7CA846AC2C35B28D0071FA9E /* GetNoteEntity.swift in Sources */,
-				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				52F1494A2C3CC48D00FFC7CB /* EntityLikesView.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
@@ -4193,7 +4186,6 @@
 				52796FA82CA60D5E00209F8E /* PaywallScreen.swift in Sources */,
 				529A4C1F2CDEA55A00FDF926 /* DashboardStreakRequests.swift in Sources */,
 				528443842C5C178600484671 /* JournalToolbar.swift in Sources */,
-				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				7C2B308E2C934C54006A2134 /* ViewFirstAppearModifier.swift in Sources */,
 				52CC8B942B5F043000530B76 /* YouStack.swift in Sources */,
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
@@ -4201,7 +4193,6 @@
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				C01147062CDEE6A3001E892B /* TrialStartedScreen.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
-				52A94F6D2C207D0000ADDB13 /* UpdateRecentlyPlayed.swift in Sources */,
 				1A175279C638A7CC885564DB /* (null) in Sources */,
 				52E080322CB5B22C0056B4B8 /* AppEnvironment.swift in Sources */,
 				16828BD794F2A1191927ED71 /* (null) in Sources */,
@@ -4482,7 +4473,6 @@
 				52EE48B22BC58C54007368D1 /* PlaybackContents.swift in Sources */,
 				528D1BD72C939DBF00FC44B4 /* SubscriptionPlan.swift in Sources */,
 				52A2E3DB2C56F16C00DD8537 /* LifeScoreChart.swift in Sources */,
-				52A94F6B2C20736400ADDB13 /* ListRecentlyPlayed.swift in Sources */,
 				7C12B7C52C4FBA41005316EC /* JournalInput.swift in Sources */,
 				52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */,
 				7C96E3952C6B51B0002241F1 /* UserBackService.swift in Sources */,
@@ -4495,7 +4485,6 @@
 				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
 				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
 				528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */,
-				5297459D2BE958B1005E7730 /* GetRecentlyPlayed.swift in Sources */,
 				7C2FA0602C80580D009DE413 /* UserPublicProfileView.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
 				525C679B2C45A40100C06569 /* ToolBars.swift in Sources */,

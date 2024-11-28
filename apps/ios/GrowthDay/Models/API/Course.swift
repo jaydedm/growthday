@@ -82,7 +82,8 @@ struct Course: Searchable, Playable {
                 if let matchedChild = recentlyPlayedLessons?.first(where: { $0?.entityId == child.id }) {
                     playbackPercentage = matchedChild?.playbackPercentage ?? 0
                 }
-                lessons.append(CourseLesson(from: child, playbackPercentage: playbackPercentage))
+                let _lesson = CourseLesson(from: child, playbackPercentage: playbackPercentage)
+                lessons.append(_lesson)
             case .courseChapter:
                 CourseChapter(child).lessons.forEach { lesson in
                     if let matchingChild = recentlyPlayedLessons?.first(where: { $0?.entityId == lesson.id }) {
@@ -138,8 +139,14 @@ struct Course: Searchable, Playable {
                 player.errorMessage = "Course not found"
                 return
             }
-            let instance = Course(from: entity)
-            player.add(instance.AVPlayerItems)
+            
+            if let progress = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: id)) {
+                let instance = Course(from: entity, recentlyPlayedLessons: progress.items.first?.children)
+                player.add(instance.AVPlayerItems)
+            } else {
+                let instance = Course(from: entity)
+                player.add(instance.AVPlayerItems)
+            }
         }
     }
 }

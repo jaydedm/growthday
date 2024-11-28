@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Amplify
 
-struct DailyFire: Searchable, Playable {
+class DailyFire: Searchable, Playable {
     var id: String = ""
     var title: String
     var description: String?
@@ -64,11 +64,17 @@ struct DailyFire: Searchable, Playable {
 
         player.reset()
         
-        if isExternal ?? false {
-            player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
-        } else {
-            guard player.currentItem == nil else { return }
-            player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
+        Task {
+            if let response = await GrowthDayAPI.query(request: .getRecentlyPlayed(entityId: id)) {
+                self.playbackPercentage = response.items.first?.playbackPercentage ?? 0
+            }
+                
+            if isExternal ?? false {
+                player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
+            } else {
+                guard player.currentItem == nil else { return }
+                player.add(self.AVPlayerItems, playerMode: .minimized, autoPlay: true)
+            }
         }
     }
 }

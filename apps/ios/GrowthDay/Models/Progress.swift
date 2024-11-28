@@ -20,7 +20,7 @@ class Progress {
         if existingRecentlyPlayed == nil, let currentEntity {
             switch currentEntity.entityType {
             case .dailyfire:
-                return
+                recentlyPlayed = RecentlyPlayed(from: currentEntity)
             case .courseLesson:
                 guard let parentId = currentEntity.rootEntityId else { return }
                 guard let parentEntity = await GrowthDayAPI.query(request: .getEntity(id: parentId)) else { return }
@@ -37,7 +37,7 @@ class Progress {
             }
             
             await updateCoursePlaybackProgress()
-            if let response = await GrowthDayAPI.mutate(request: .create(recentlyPlayed!, modelSchema: RecentlyPlayed.schema, authMode: .amazonCognitoUserPools)) {
+            if let response = await GrowthDayAPI.mutate(request: .createRecentlyPlayed(recentlyPlayed: recentlyPlayed!)!) {
                 self.recentlyPlayed = response
             }
         }

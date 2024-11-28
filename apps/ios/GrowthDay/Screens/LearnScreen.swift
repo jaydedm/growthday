@@ -44,7 +44,10 @@ struct LearnScreen: View {
             Toolbars.learnToolbar(isShowingBrendonAI: $isShowingBrendonAI, dismiss: dismiss)
         }
         .refreshable {
-            print("refreshing")
+            Task {
+                await learnData.fetchRecentlyPlayed()
+                await learnData.fetchLearnScreenEntities() 
+            }
         }
     }
 }
