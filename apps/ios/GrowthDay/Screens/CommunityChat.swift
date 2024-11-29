@@ -39,7 +39,7 @@ struct CommunityChat: View {
     
     @ViewBuilder
     private var generalChat: some View {
-        CommentListView(focusedField: $focusedField, parentId: "general-community-chat", parentType: .communityChat)
+        CommentListView(focusedField: $focusedField, parentId: "general-community-chat", parentType: .communityChat, openReplyInSheet: true)
             .onTapGesture {
                 focusedField = nil
             }
@@ -53,7 +53,7 @@ struct CommunityChat: View {
                 url: URL(string: "https://www.growthday.com/chp")!
             )
         } else {
-            CommentListView(focusedField: $focusedField, parentId: "chpc-community-chat", parentType: .communityChat)
+            CommentListView(focusedField: $focusedField, parentId: "chpc-community-chat", parentType: .communityChat, openReplyInSheet: true)
                 .onTapGesture {
                     focusedField = nil
                 }
@@ -68,7 +68,7 @@ struct CommunityChat: View {
                 url: URL(string: "https://www.growthday.com/ultra")!
             )
         } else {
-            CommentListView(focusedField: $focusedField, parentId: "ultra-community-chat", parentType: .communityChat)
+            CommentListView(focusedField: $focusedField, parentId: "ultra-community-chat", parentType: .communityChat, openReplyInSheet: true)
                 .onTapGesture {
                     focusedField = nil
                 }
