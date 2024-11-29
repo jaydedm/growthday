@@ -37,6 +37,7 @@ struct MeetupScreen: View {
         .task {
             await loadMeetupData()
         }
+        .onAppear(perform: { Task {await viewModel.refreshMeetup() }})
         .environment(viewModel)
     }
 

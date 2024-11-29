@@ -16,6 +16,9 @@ struct DailyInCallView: View {
             GridLayoutView(isParticipantListPresented: $isParticipantListPresented)
             Spacer()
             DailyInCallBottomBar()
+            if let meetupId = model.meetup?.id{
+                MeetupStateView(meetupId: meetupId , onleave: leaveCall)
+            }
         }
         .alert("Ready to finish the meetup?", isPresented:  $isLeaveActionSheetPresented) {
             Button("Leave Quietly", role: .cancel) {

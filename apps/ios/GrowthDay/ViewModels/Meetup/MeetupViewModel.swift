@@ -68,7 +68,13 @@ class MeetupViewModel {
             print("Failed to fetch author data: \(error)")
         }
     }
-
+    
+    func refreshMeetup() async {
+        if let meetupId = meetup?.id{
+            self.meetup = await GrowthDayAPI.query(request: .getMeetup(id: meetupId))
+        }
+    }
+    
     func getMeetupRSVP() async {
         guard let owner = owner, let meetupId = meetup?.id else { return }
         rsvpLoading = true

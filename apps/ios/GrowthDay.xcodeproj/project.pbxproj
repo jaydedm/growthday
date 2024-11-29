@@ -651,6 +651,8 @@
 		7CB485EA2CDCAF1100B9E4F1 /* CommentLikeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */; };
 		7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CCC82222CF7782E00BFB792 /* MeetupStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */; };
+		7CCC82242CF7784B00BFB792 /* MeetupStateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCC82232CF7784B00BFB792 /* MeetupStateViewModel.swift */; };
 		7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */; };
 		7CCDCBF42C8F316000B93AA0 /* ChallengeDayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */; };
 		7CCDCBF52C8F316000B93AA0 /* ChallengeTasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */; };
@@ -1654,6 +1656,8 @@
 		7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentLikeRequests.swift; sourceTree = "<group>"; };
 		7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyScreen.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
+		7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupStateView.swift; sourceTree = "<group>"; };
+		7CCC82232CF7784B00BFB792 /* MeetupStateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupStateViewModel.swift; sourceTree = "<group>"; };
 		7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RestrictChallengeTask.swift; sourceTree = "<group>"; };
 		7CCDCBEF2C8F316000B93AA0 /* ChallengeDayView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeDayView.swift; sourceTree = "<group>"; };
 		7CCDCBF02C8F316000B93AA0 /* ChallengeTasksView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChallengeTasksView.swift; sourceTree = "<group>"; };
@@ -3255,6 +3259,7 @@
 		7C3AEB6F2CAD652600B1AF5C /* Meetup */ = {
 			isa = PBXGroup;
 			children = (
+				7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */,
 				7C3AEB882CAD950800B1AF5C /* MeetupDetails */,
 				7C3AEB842CAD749F00B1AF5C /* MeetupAuthorAndJoinCount.swift */,
 				7C3AEB852CAD749F00B1AF5C /* MeetupCard.swift */,
@@ -3266,6 +3271,7 @@
 		7C3AEB762CAD658800B1AF5C /* Meetup */ = {
 			isa = PBXGroup;
 			children = (
+				7CCC82232CF7784B00BFB792 /* MeetupStateViewModel.swift */,
 				7C3AEB952CAD953900B1AF5C /* MeetupViewModel.swift */,
 				7C3AEB772CAD659C00B1AF5C /* MeetupListViewModel.swift */,
 			);
@@ -4132,6 +4138,7 @@
 				7C0CE1BA2C81C6F5001682DD /* ChallengeScreen.swift in Sources */,
 				C017DEC52CE4FE5600661952 /* PostPurchaseSurveyScreen.swift in Sources */,
 				4C76D0B62CA1FDC700BF7122 /* DeveloperOptionsScreen.swift in Sources */,
+				7CCC82242CF7784B00BFB792 /* MeetupStateViewModel.swift in Sources */,
 				7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */,
 				7CDE985C2CB3BCFB00221F6A /* DailyVideoView.swift in Sources */,
 				7CDE985D2CB3BCFB00221F6A /* ParticipantView.swift in Sources */,
@@ -4175,6 +4182,7 @@
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
 				7CDE98532CB3BCED00221F6A /* CallParticipantListView.swift in Sources */,
 				529A4C2A2CE0445600FDF926 /* LeaderboardStreaksView.swift in Sources */,
+				7CCC82222CF7782E00BFB792 /* MeetupStateView.swift in Sources */,
 				7CDE98542CB3BCED00221F6A /* DailyInCallBottomBar.swift in Sources */,
 				7CDE98552CB3BCED00221F6A /* DailyInCallHeader.swift in Sources */,
 				7CDE98562CB3BCED00221F6A /* DailyInCallView.swift in Sources */,
