@@ -21,7 +21,8 @@ type ListStripeTransactionPage = {
 
 export function listStripeTransactionsQuery(
   graphqlClient: GraphqlClient,
-  owner: string
+  owner: string,
+  stripeCustomerId: string | undefined
 ): UseSuspenseInfiniteQueryOptions<
   ListStripeTransactionPage,
   DefaultError,
@@ -30,12 +31,12 @@ export function listStripeTransactionsQuery(
   ListStripeTransactionsQueryKey,
   ListStripeTransactionPage['pageParam']
 > {
-  const queryKey = listStripeTransactionsQueryKey(owner);
+  const queryKey = listStripeTransactionsQueryKey(owner, stripeCustomerId);
   return {
     initialPageParam: undefined,
     queryKey,
     queryFn: async ({ pageParam }) => {
-      if (!owner) {
+      if (!owner || !stripeCustomerId) {
         return { transactions: [], pageParam: undefined };
       }
       const { data, errors } =
@@ -60,18 +61,19 @@ export function listStripeTransactionsQuery(
 
 export function listStripeSubscriptionsQuery(
   graphqlClient: GraphqlClient,
-  owner: string
+  owner: string,
+  stripeCustomerId: string | undefined
 ): UseSuspenseQueryOptions<
   StripeSubscription[] | null,
   DefaultError,
   StripeSubscription[] | null,
   ListStripeSubscriptionsQueryKey
 > {
-  const queryKey = listStripeSubscriptionsQueryKey(owner);
+  const queryKey = listStripeSubscriptionsQueryKey(owner, stripeCustomerId);
   return {
     queryKey,
     queryFn: async () => {
-      if (!owner) {
+      if (!owner || !stripeCustomerId) {
         return [];
       }
       const { data, errors } =

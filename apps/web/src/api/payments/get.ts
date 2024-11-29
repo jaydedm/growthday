@@ -10,14 +10,14 @@ import { PaymentMethod } from './types';
 export function getPaymentMethodQuery(
   graphqlClient: GraphqlClient,
   owner: string,
-  paymentMethodId?: string
+  paymentMethodId: string | undefined
 ): UseSuspenseQueryOptions<
   PaymentMethod | null,
   DefaultError,
   PaymentMethod | null,
   GetPaymentMethodQueryKey
 > {
-  const queryKey = getPaymentMethodQueryKey(owner);
+  const queryKey = getPaymentMethodQueryKey(owner, paymentMethodId);
   return {
     queryKey,
     queryFn: async () => {

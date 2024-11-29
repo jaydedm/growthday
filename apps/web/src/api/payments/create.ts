@@ -23,8 +23,11 @@ export function useCreatePaymentMethod() {
       return data;
     },
     onSuccess: async (data) => {
-      queryClient.setQueryData(getPaymentMethodQueryKey(owner), data);
       if (data) {
+        queryClient.setQueryData(
+          getPaymentMethodQueryKey(owner, data.id),
+          data
+        );
         await updateSession({
           'custom:stripe_payment_id': data.id
         });

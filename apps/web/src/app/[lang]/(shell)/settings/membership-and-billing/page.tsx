@@ -35,6 +35,7 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
   const userId = user?.id;
   if (userId) {
     const paymentMethodId = user['custom:stripe_payment_id'];
+    const stripeCustomerId = user['custom:stripe_customer_id'];
 
     if (paymentMethodId) {
       queryClient.prefetchQuery(
@@ -43,11 +44,11 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
     }
 
     queryClient.prefetchQuery(
-      listStripeSubscriptionsQuery(graphqlClient, userId)
+      listStripeSubscriptionsQuery(graphqlClient, userId, stripeCustomerId)
     );
 
     queryClient.prefetchInfiniteQuery(
-      listStripeTransactionsQuery(graphqlClient, userId)
+      listStripeTransactionsQuery(graphqlClient, userId, stripeCustomerId)
     );
   }
 

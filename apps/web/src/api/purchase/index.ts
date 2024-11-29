@@ -10,6 +10,8 @@ import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { compact, maxBy, partition } from 'lodash-es';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { usePurchaseOffers, useUpdateSubscription } from './mutations';
 import { PurchaseFlowState, PurchaseOfferingProduct } from './types';
@@ -88,6 +90,8 @@ export function usePurchaseProducts() {
   const { data: stripe } = useStripeSdk();
   const queryClient = useQueryClient();
   const linguiCtx = useLingui();
+  const { update: updateSession } = useSession();
+  const router = useRouter();
 
   return useCallback(
     async (offeringProducts: PurchaseOfferingProduct[]) => {
@@ -139,6 +143,11 @@ export function usePurchaseProducts() {
           paymentMethodId: user['custom:stripe_payment_id']
         });
 
+        if (!user['custom:stripe_customer_id']) {
+          await updateSession();
+          router.refresh();
+        }
+
         // Invalidate relevant queries after successful purchase
         const queries = [
           getEntitlementsQueryKey(user.id),
@@ -162,6 +171,8 @@ export function usePurchaseProducts() {
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,
+      updateSession,
+      router,
       queryClient,
       linguiCtx.i18n
     ]

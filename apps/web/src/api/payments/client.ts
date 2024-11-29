@@ -26,9 +26,14 @@ export function getFilteredSubscriptions(
 
 export function useStreamingUserSubscriptions() {
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.useTracked.userId() ?? '';
+  const user = authStore.useTracked.user();
+  const stripeCustomerId = user?.['custom:stripe_customer_id'];
   const { data } = useSuspenseQuery(
-    listStripeSubscriptionsQuery(graphqlClient, userId)
+    listStripeSubscriptionsQuery(
+      graphqlClient,
+      user?.id ?? '',
+      stripeCustomerId
+    )
   );
 
   const { membershipSubscription, subscriptions } =
