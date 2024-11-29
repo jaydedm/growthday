@@ -118,8 +118,7 @@ class CourseLesson: Searchable, Playable {
             /// Get the full course from API, then sort by order.
             guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id)) else { return }
             let instance = Course(from: entity)
-            guard var lessons = instance.children?.entities.items else { return }
-            lessons.sort { $0.order < $1.order }
+            let lessons = instance.lessons
 
 
             /// Make the tapped course lesson the first in the playlist
@@ -130,7 +129,7 @@ class CourseLesson: Searchable, Playable {
             var nextAVPlayerItems: [AVPlayerItem?] = []
 
             for lesson in nextLessons {
-                if let lessonAVPlayerItem = CourseLesson(from: lesson).asAVPlayerItem() {
+                if let lessonAVPlayerItem = lesson.asAVPlayerItem() {
                     nextAVPlayerItems.append(lessonAVPlayerItem)
                 }
             }

@@ -2935,6 +2935,9 @@
     "Comment" : {
 
     },
+    "Comment Reply" : {
+
+    },
     "Comments" : {
       "localizations" : {
         "de" : {
@@ -7143,6 +7146,9 @@
     "Live" : {
 
     },
+    "LIVE" : {
+
+    },
     "LIVE Classes Every Week" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9275,9 +9281,6 @@
           }
         }
       }
-    },
-    "Replies" : {
-
     },
     "Resend Code" : {
       "localizations" : {
