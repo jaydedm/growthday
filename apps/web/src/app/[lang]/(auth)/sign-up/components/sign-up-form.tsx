@@ -1,5 +1,6 @@
 'use client';
 
+import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { useBoolean } from 'usehooks-ts';
 import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
@@ -17,12 +18,10 @@ import Typography from '@mui/material/Typography';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
-import PasswordElement from '../../components/password-element';
 import * as yup from 'yup';
 
 type SignUpFormInput = {
   email: string;
-  password: string;
 };
 
 function validationSchemaResolver(i18n: I18n) {
@@ -30,11 +29,7 @@ function validationSchemaResolver(i18n: I18n) {
     email: yup
       .string()
       .required(i18n.t('validations.required'))
-      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email')),
-    password: yup
-      .string()
-      .required(i18n.t('validations.required'))
-      .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password'))
+      .matches(EMAIL_REGEX, i18n.t('validations.invalid-email'))
   });
   return yupResolver(schema);
 }
@@ -71,7 +66,7 @@ export function SignUpForm() {
 
       await authStore.set.signUp({
         username: data.email,
-        password: data.password,
+        password: generatePassword(),
         locale,
         isRecaptchaEnabled,
         captcha
@@ -123,22 +118,6 @@ export function SignUpForm() {
             onClick={() => {
               analytics.track('Click', {
                 element_id: 'email-input',
-                type: 'TEXT',
-                parent_id: 'sign-up-page'
-              });
-            }}
-          />
-          <PasswordElement
-            id="password-input"
-            data-testid="password-input"
-            name="password"
-            placeholder={i18n.t('sign-up.password-placeholder')}
-            margin="none"
-            aria-label={i18n.t('sign-up.password-placeholder')}
-            required
-            onClick={() => {
-              analytics.track('Click', {
-                element_id: 'password-input',
                 type: 'TEXT',
                 parent_id: 'sign-up-page'
               });
