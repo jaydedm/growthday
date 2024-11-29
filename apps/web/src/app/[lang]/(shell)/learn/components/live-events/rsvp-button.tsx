@@ -16,12 +16,14 @@ import {
   usePopupState
 } from 'material-ui-popup-state/hooks';
 import { EntityItem } from '@/api/entities/types';
-import { EntityLiveState, EventRsvpParentType } from '@/__generated__/API';
+import { EntityLiveState, EventRsvpParentType, EntityType } from '@/__generated__/API';
 import { CreateRSVPInput, useCreateRsvp } from '@/api/events/rsvp/create';
 import { DeleteRSVPInput, useDeleteRsvp } from '@/api/events/rsvp/delete';
 import { useGetEventRsvp } from '@/api/events/rsvp/read-client';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { RSVPDialog } from './rsvp-dialog';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 
 type RSVPButtonProps = {
   entity: EntityItem;
@@ -46,6 +48,14 @@ export function RSVPButton({
   const { mutateAsync: deleteRSVP } = useDeleteRsvp();
   const { i18n } = useLingui();
 
+  const { isUltraOrCHPCUser, isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: entity.requiredEntitlements as string[] | null | undefined,
+    entityId: entity.id,
+    entityType: entity.entityType as EntityType
+  });
+
+  const entitlementsRef = useUpdatedValue({ isUltraOrCHPCUser, isEntitled });
+
   const handleClickRSVP = async (event: MouseEvent<HTMLButtonElement>) => {
     analytics.track('RSVP', {
       event_name: entity.id,
@@ -61,19 +71,25 @@ export function RSVPButton({
       // RSVP does not exist
       // Create RSVP and display snackbar on error
       try {
-        const createInput: CreateRSVPInput = {
-          parentId: entity.id,
-          parentType: EventRsvpParentType.EVENT,
-          eventStartTime: entity.startTime ?? ''
-        };
-        await createRSVP(createInput);
-        // open dialog
-        setRSVPDialogOpen(true);
-        analytics.track('Element Visible', {
-          element_id: `rsvp-dialog`,
-          parent_id: 'Events',
-          type: 'MODAL'
-        });
+        // if the user has the correct entitlements
+        if (entitlementsRef.current.isEntitled) {
+          const createInput: CreateRSVPInput = {
+            parentId: entity.id,
+            parentType: EventRsvpParentType.EVENT,
+            eventStartTime: entity.startTime ?? ''
+          };
+          await createRSVP(createInput);
+          // open dialog
+          setRSVPDialogOpen(true);
+          analytics.track('Element Visible', {
+            element_id: `rsvp-dialog`,
+            parent_id: 'Events',
+            type: 'MODAL'
+          });
+        } else {
+          // if the user does not have the correct entitlements, show upsell
+          showUpsell();
+        }
       } catch (e) {
         console.error(e);
         snackbarStore.set.create(

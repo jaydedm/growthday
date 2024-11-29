@@ -7,7 +7,7 @@ import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Suspense } from 'react';
 import { listRecentlyPlayed } from './api/recently-played/list-recently-played';
@@ -282,7 +282,14 @@ export default async function LearnPage(
               />
             </>
           )}
-
+          {isDevUser && (
+            <Box>
+              <Typography variant="h5">
+                Dev Tools
+              </Typography>
+              <SelectUserEntitlements />
+            </Box>
+          )}
         </HydrationBoundary>
       </PageLayout>
     </Box>
