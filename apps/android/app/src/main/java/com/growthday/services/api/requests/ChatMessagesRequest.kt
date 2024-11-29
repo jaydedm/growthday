@@ -101,15 +101,13 @@ data class ListChatMessageResponse(
 
 suspend fun listChatMessageByRoomIdAndPinnedState(
     roomId: String,
-    pinnedState: MessagePinnedState,
-    sortDirection: String? = "DESC",
     limit: Int? = 25,
     nextToken: String? = null,
 ): ListMessageResponse? {
     val operationName = "listMessageByRoomIdAndPinnedState"
     val document = """
-        query ListMessageByRoomIdAndPinnedState(${'$'}roomId: ID!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken: String) {
-            $operationName(roomId: ${'$'}roomId, sortDirection: ${'$'}sortDirection, limit: ${'$'}limit, nextToken: ${'$'}nextToken) {
+        query ListMessageByRoomIdAndPinnedState(${'$'}roomId: ID!, ${'$'}sortDirection: ModelSortDirection, ${'$'}limit: Int, ${'$'}nextToken: String, ${'$'}pinnedState: ModelStringKeyConditionInput) {
+            $operationName(roomId: ${'$'}roomId, sortDirection: ${'$'}sortDirection, limit: ${'$'}limit, nextToken: ${'$'}nextToken, pinnedState: ${'$'}pinnedState) {
                 nextToken
                 items {
                   type
@@ -140,10 +138,10 @@ suspend fun listChatMessageByRoomIdAndPinnedState(
         }
     """.trimIndent()
 
-    val variables = mutableMapOf<String, Any?>(
+    val variables = mutableMapOf(
         "roomId" to roomId,
-        "pinnedState" to pinnedState.name,
-        "sortDirection" to sortDirection,
+        "pinnedState" to mapOf("eq" to "PINNED"),
+        "sortDirection" to "DESC",
         "limit" to limit
     )
 

@@ -50,7 +50,7 @@ fun ChatMessageActions(
                     DropdownMenuItem(
                         text = {
                             Text(
-                                if (message.messagePinnedState == MessagePinnedState.PINNED) {
+                                if (message.pinnedState == MessagePinnedState.PINNED) {
                                     stringResource(R.string.unpin)
                                 } else {
                                     stringResource(R.string.pin)
@@ -91,10 +91,10 @@ fun ChatMessageActions(
 }
 
 fun pinUnPinMessage(message: ChatMessage, viewModel: ChatMessageViewModel) {
-    val messagePinnedState = when (message.messagePinnedState) {
+    val messagePinnedState = when (message.pinnedState) {
         MessagePinnedState.PINNED -> MessagePinnedState.UNPINNED
         else -> MessagePinnedState.PINNED
     }
-    val updatedMessage = message.copy(messagePinnedState = messagePinnedState)
+    val updatedMessage = message.copy(pinnedState = messagePinnedState)
     viewModel.editMessage(updatedMessage)
 }

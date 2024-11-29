@@ -6,7 +6,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.ChatRoom
-import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.api.GrowthDayAPI
@@ -113,8 +112,7 @@ class ChatMessageViewModel @Inject constructor(
         viewModelScope.launch {
             val messageResponse = listChatMessageByRoomIdAndPinnedState(
                 roomId = roomId,
-                limit = 50,
-                pinnedState = MessagePinnedState.PINNED
+                limit = 50
             )
 
             messageResponse?.let {
@@ -183,13 +181,13 @@ class ChatMessageViewModel @Inject constructor(
     fun editMessage(message: ChatMessage) {
         viewModelScope.launch {
             val response =
-                updateChatMessage(message.id, message.content, message.messagePinnedState)
+                updateChatMessage(message.id, message.content, message.pinnedState)
             response?.let {
                 _list.value = _list.value.toMutableList().apply {
                     val index = indexOfFirst { it.id == message.id }
                     if (index >= 0) {
                         this[index].content = it.content
-                        this[index].messagePinnedState = it.messagePinnedState
+                        this[index].pinnedState = it.pinnedState
                     }
                 }
             }

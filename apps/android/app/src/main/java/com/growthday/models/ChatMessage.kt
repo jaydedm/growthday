@@ -13,7 +13,7 @@ data class ChatMessage(
     val mediaPosition: Int,
     val metadata: String? = null,
     val type: MessageType,
-    var messagePinnedState: MessagePinnedState? = null,
+    var pinnedState: MessagePinnedState? = null,
     val author: ChatMessageUserProfile? = null,
     val createdAt: Temporal.DateTime?,
     val updatedAt: Temporal.DateTime?,
