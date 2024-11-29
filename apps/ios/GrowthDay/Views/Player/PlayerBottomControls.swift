@@ -46,7 +46,19 @@ struct PlayerBottomControls: View {
                 HStack {
                     if isLiveEvent {
                         HStack(spacing:16){
-                            PlayerCurrentTime(currentTime: Formatters.toPlaybackTime(seconds: player.currentPosition))
+                           HStack(spacing: 4) {
+                               Circle()
+                                   .fill(.white)
+                                   .frame(width: 8, height: 8)
+                               
+                               Text("LIVE")
+                                   .foregroundColor(.white)
+                                   .typography(.caption)
+                           }
+                           .padding(.horizontal, 12)
+                           .padding(.vertical, 6)
+                           .background(Color.red)
+                           .cornerRadius(10)
                             PlayerViewerCount()
                         }
                     } else {

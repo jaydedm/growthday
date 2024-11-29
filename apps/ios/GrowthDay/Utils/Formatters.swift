@@ -83,7 +83,7 @@ struct Formatters {
 
     static func roundedWithAbbreviations(_ value: Int) -> String {
         if value <= 0 {
-            return "1"
+            return "0"
         }
         
         let number = Double(value)

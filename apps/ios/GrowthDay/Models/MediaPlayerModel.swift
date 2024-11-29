@@ -211,9 +211,9 @@ class MediaPlayerModel {
         self.currentItemObservation = AVPlayerInstance.observe(\.currentItem, options: [.new]) {item, change in
             DispatchQueue.main.async {
                 guard let newItem = change.newValue as? AVPlayerItem else { return }
-                self.currentItem = CurrentItem(playerItem: newItem)
-
                 Task {
+                    let currentItem = await CurrentItem.create(playerItem: newItem)
+                    self.currentItem = currentItem
                     if self.currentItem?.liveState == EntityLiveState.live.rawValue {
                         await self.viewHeartbeat.startHeartbeat(for: newItem)
                     } else {
@@ -291,33 +291,41 @@ class CurrentItem {
     var mediaType: AVMediaType = .video
     var liveState: String? = nil
 
+    /// Empty initializer
     @MainActor
-    init(playerItem: AVPlayerItem) {
-        Task {
-            do {
-                let metadata = playerItem.externalMetadata
-                let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
-                let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
-                let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
-                let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
-                let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
-                let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
-                let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
+    init() {
+    }
 
-                if let title = try await titleItems.first?.load(.value) as? String { self.title = title }
-                if let description = try await descriptionItems.first?.load(.value) as? String { self.description = description }
-                if let shareUrl = try await sharingItems.first?.load(.stringValue) { self.shareUrl = shareUrl }
-                if let id = try await idItems.first?.load(.value) as? String { self.entityId = id }
-                if let entityType = try await entityTypeItems.first?.load(.value) { self.entityType =  EntityType(rawValue: entityType as! String) }
-                if let liveState = try await liveStateItems.first?.load(.stringValue) { self.liveState = liveState }
+    /// Asynchronous factory method to create a CurrentItem instance with all properties set
+    @MainActor
+    static func create(playerItem: AVPlayerItem) async -> CurrentItem {
+        let currentItem = CurrentItem()
+        do {
+            let metadata = playerItem.externalMetadata
 
-                self.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
+            let titleItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierTitle)
+            let descriptionItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierDescription)
+            let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
+            let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
+            let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
+            let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
+            let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
 
-                if let mediaType = try await mediaTypeItems.first?.load(.value) { self.mediaType =  AVMediaType(rawValue: mediaType as! String) }
-            } catch {
-                print("Error loading metadata: \(error)")
-            }
+            if let title = try await titleItems.first?.load(.value) as? String { currentItem.title = title }
+            if let description = try await descriptionItems.first?.load(.value) as? String { currentItem.description = description }
+            if let shareUrl = try await sharingItems.first?.load(.stringValue) { currentItem.shareUrl = shareUrl }
+            if let id = try await idItems.first?.load(.value) as? String { currentItem.entityId = id }
+            if let entityType = try await entityTypeItems.first?.load(.value) { currentItem.entityType =  EntityType(rawValue: entityType as! String) }
+            if let liveState = try await liveStateItems.first?.load(.stringValue) { currentItem.liveState = liveState }
+
+            currentItem.mediaType = playerItem.tracks.first?.assetTrack?.mediaType ?? .video
+
+            if let mediaType = try await mediaTypeItems.first?.load(.value) { currentItem.mediaType =  AVMediaType(rawValue: mediaType as! String) }
+
+        } catch {
+            print("Error loading metadata: \(error)")
         }
+        return currentItem
     }
 }
 
