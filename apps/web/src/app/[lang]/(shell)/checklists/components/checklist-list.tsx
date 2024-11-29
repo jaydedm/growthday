@@ -207,7 +207,7 @@ export function ChecklistList({
           const validEndRange = checklistItem.endDate
             ? dayjs
                 .tz(selectedDate)
-                .isSameOrBefore(dayjs.tz(checklistItem.endDate), 'day')
+                .isBefore(dayjs.tz(checklistItem.endDate), 'day')
             : true;
           const isOnCreatedDate = checklistItem.date === selectedDate;
           return (
