@@ -1,4 +1,3 @@
-import { JournalType } from '@/__generated__/API';
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/macro';
 

@@ -10,7 +10,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
-import { isAndroid, isIOS } from 'react-device-detect';
+import { isAndroid, isIOS, deviceType, isMacOs } from 'react-device-detect';
 
 const IOS_DOWNLOAD_URL =
   'https://apps.apple.com/us/app/growthday-personal-development/id1543291315';
@@ -18,10 +18,53 @@ const ANDROID_DOWNLOAD_URL =
   'https://play.google.com/store/apps/details?id=com.growthday';
 
 export function MobileAppDownload() {
-  const downloadUrl = isAndroid ? ANDROID_DOWNLOAD_URL : IOS_DOWNLOAD_URL;
+  const downloadUrl =
+    isIOS || isMacOs ? IOS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
 
   const handleClose = () => {
+    analytics.track('Click', {
+      element_id: 'continue-browser-button',
+      type: 'BUTTON',
+      parent_id: 'Onboarding Modal',
+      context: {
+        isMacOs,
+        isIOS,
+        isAndroid,
+        deviceType
+      }
+    });
     appStore.set.onboardingOpen(false);
+  };
+
+  const handleClick = (platform: 'iOS' | 'Android') => {
+    analytics.track('Click', {
+      element_id: `${platform.toLowerCase()}-store-link`,
+      type: 'BUTTON',
+      parent_id: 'Onboarding Modal',
+      context: {
+        platform,
+        deviceType,
+        isMacOs,
+        isIOS,
+        isAndroid
+      }
+    });
+  };
+
+  const handleDownloadClick = () => {
+    analytics.track('Click', {
+      element_id: 'download-app-button',
+      type: 'BUTTON',
+      parent_id: 'Onboarding Modal',
+      context: {
+        downloadUrl,
+        deviceType,
+        isMacOs,
+        isIOS,
+        isAndroid
+      }
+    });
+    handleClose();
   };
 
   return (
@@ -50,6 +93,7 @@ export function MobileAppDownload() {
             target="_blank"
             sx={{ flex: 1, display: 'block', maxWidth: 240 }}
             href={IOS_DOWNLOAD_URL}
+            onClick={() => handleClick('iOS')}
           >
             <AspectRatio ratio={[iosImage.width, iosImage.height]}>
               <Image
@@ -66,6 +110,7 @@ export function MobileAppDownload() {
             target="_blank"
             sx={{ flex: 1, display: 'block', maxWidth: 240 }}
             href={ANDROID_DOWNLOAD_URL}
+            onClick={() => handleClick('Android')}
           >
             <AspectRatio ratio={[androidImage.width, androidImage.height]}>
               <Image
@@ -78,7 +123,7 @@ export function MobileAppDownload() {
           </Link>
         )}
       </Stack>
-      <Button target="_blank" href={downloadUrl} onClick={handleClose}>
+      <Button target="_blank" href={downloadUrl} onClick={handleDownloadClick}>
         <Trans id="onboarding.mobile-app-download.download-button">
           Get the app
         </Trans>

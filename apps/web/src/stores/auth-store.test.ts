@@ -89,7 +89,9 @@ describe('authStore', () => {
         password: 'password123',
         locale: 'en-US',
         isRecaptchaEnabled: false,
-        captcha: ''
+        captcha: '',
+        element_id: 'signup-button',
+        parent_id: 'Sign Up Page'
       });
 
       const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -112,7 +114,10 @@ describe('authStore', () => {
           }
         }
       });
-      expect(trackSignup).toHaveBeenCalledWith('testuser');
+      expect(trackSignup).toHaveBeenCalledWith('testuser', {
+        element_id: 'signup-button',
+        parent_id: 'Sign Up Page'
+      });
       expect(window.location.pathname).toBe('/');
     });
     it('should reset the authentication state', () => {
@@ -176,7 +181,9 @@ describe('authStore', () => {
           password: 'password123',
           locale: 'en-US',
           isRecaptchaEnabled: false,
-          captcha: ''
+          captcha: '',
+          element_id: 'signup-button',
+          parent_id: 'Sign Up Page'
         })
       ).rejects.toThrow('signup failed');
     });

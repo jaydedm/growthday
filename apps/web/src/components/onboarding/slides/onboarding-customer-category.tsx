@@ -18,15 +18,38 @@ export function OnboardingCustomerCategory() {
     label: i18n.t(category.title)
   }));
 
+  const handleCategoryChange = (
+    category: string | (typeof options)[number] | undefined
+  ) => {
+    const categoryId = typeof category === 'string' ? category : category?.id;
+    if (categoryId)
+      analytics.track('Click', {
+        element_id: `customer-category-${categoryId}`,
+        type: 'RADIO_BUTTONS',
+        parent_id: 'Onboarding Modal',
+        context: {
+          selectedCategory: categoryId
+        }
+      });
+  };
+
   return (
     <Stack direction="column" spacing={3}>
       <Typography textAlign="center" variant="h6">
         <Trans id="onboarding.customer-category.title">Are you:</Trans>
       </Typography>
       <Box display="flex" gap={1} flexWrap="wrap">
-        <RadioButtonGroup options={options} name="surveyCustCategory" />
+        <RadioButtonGroup
+          options={options}
+          name="surveyCustCategory"
+          onChange={handleCategoryChange}
+        />
       </Box>
-      <Button onClick={() => swiper.slideNext()} disabled={!value}>
+      <Button
+        id="category-next-button"
+        onClick={() => swiper.slideNext()}
+        disabled={!value}
+      >
         <Trans id="onboarding.customer-category.next">NEXT</Trans>
       </Button>
     </Stack>

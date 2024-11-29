@@ -44,10 +44,24 @@ declare global {
   }
 }
 
-export function trackSignup(email: string) {
+export function trackSignup(
+  email: string,
+  { parent_id, element_id }: { parent_id: string; element_id: string }
+) {
   setTimeout(() => {
     try {
       if (typeof window !== 'undefined' && window.$FPROM?.trackSignup) {
+        analytics.track('FirstPromoter Signup', {
+          parent_id,
+          element_id,
+          context: {
+            email,
+            ref_id: window.$FPROM.data.ref_id,
+            url_ref_id: window.$FPROM.data.url_ref_id,
+            tid: window.$FPROM.data.tid,
+            $FPROM: window.$FPROM.data
+          }
+        });
         window.$FPROM.trackSignup({ email });
       }
     } catch (e: any) {}

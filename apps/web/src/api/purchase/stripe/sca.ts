@@ -13,8 +13,23 @@ import { processPaymentIntent, processPaymentIntents } from './intent';
 export async function handleSCAFlow(
   stripe: Stripe | null | undefined,
   responses: PurchaseResponse[],
-  paymentMethodId?: string
+  paymentMethodId: string | null | undefined,
+  parent_id: string
 ): Promise<PurchaseFlowState> {
+  analytics.track('SCA Flow Start', {
+    element_id: 'sca-flow',
+    type: 'FORM',
+    parent_id,
+    context: {
+      hasPaymentMethod: !!paymentMethodId,
+      responseTypes: responses.map((r) => r.type),
+      totalPaymentIntents: responses.reduce(
+        (acc, r) => acc + (r.result?.paymentIntents?.length || 0),
+        0
+      )
+    }
+  });
+
   if (!stripe) throw new Error('STRIPE_NOT_INITIALIZED');
 
   const result: PurchaseFlowState = {};
@@ -23,39 +38,96 @@ export async function handleSCAFlow(
     const paymentIntents = compact(response.result?.paymentIntents);
     if (!paymentIntents.length) continue;
 
-    const confirmedIntents = await processPaymentIntents(
-      stripe,
-      paymentIntents,
-      paymentMethodId
-    );
-
-    if (confirmedIntents.length) {
-      // Update state based on product type (membership or offer)
-      if (response.type === 'membership') {
-        const [intent] = confirmedIntents;
-        result.subscription = {
-          ...(response.input as Schema['updateSubscription']['args']),
-          paymentIntentId: intent.id,
-          intentType: intent.type
-        };
-      } else {
-        result.offers = {
-          ...(response.input as Schema['purchaseOffer']['args']),
-          stripeIntentClientSecrets: confirmedIntents.map(
-            (pi) => pi.clientSecret!
-          ),
-          stripeIntentIds: confirmedIntents.map((pi) => pi.id!),
-          stripeIntentInvoiceIds: confirmedIntents.map((pi) => pi.invoiceId!),
-          stripeIntentTypes: confirmedIntents.map((pi) => pi.type!),
-          stripeIntentOfferIds: confirmedIntents.map((pi) => pi.offerId!)
-        };
+    analytics.track('SCA Intent Processing', {
+      element_id: 'sca-flow',
+      type: 'FORM',
+      parent_id,
+      context: {
+        responseType: response.type,
+        intentCount: paymentIntents.length
       }
+    });
+
+    try {
+      const confirmedIntents = await processPaymentIntents(
+        stripe,
+        paymentIntents,
+        paymentMethodId
+      );
+
+      if (confirmedIntents.length) {
+        // Update state based on product type (membership or offer)
+        if (response.type === 'membership') {
+          const [intent] = confirmedIntents;
+          result.subscription = {
+            ...(response.input as Schema['updateSubscription']['args']),
+            paymentIntentId: intent.id,
+            intentType: intent.type
+          };
+
+          analytics.track('SCA Intent Confirmed', {
+            element_id: 'sca-flow',
+            type: 'FORM',
+            parent_id,
+            context: {
+              responseType: 'membership',
+              intentId: intent.id,
+              intentType: intent.type
+            }
+          });
+        } else {
+          result.offers = {
+            ...(response.input as Schema['purchaseOffer']['args']),
+            stripeIntentClientSecrets: confirmedIntents.map(
+              (pi) => pi.clientSecret!
+            ),
+            stripeIntentIds: confirmedIntents.map((pi) => pi.id!),
+            stripeIntentInvoiceIds: confirmedIntents.map((pi) => pi.invoiceId!),
+            stripeIntentTypes: confirmedIntents.map((pi) => pi.type!),
+            stripeIntentOfferIds: confirmedIntents.map((pi) => pi.offerId!)
+          };
+
+          analytics.track('SCA Intent Confirmed', {
+            element_id: 'sca-flow',
+            type: 'FORM',
+            parent_id,
+            context: {
+              responseType: 'offer',
+              confirmedIntents: confirmedIntents.map((intent) => ({
+                id: intent.id,
+                type: intent.type,
+                hasInvoice: !!intent.invoiceId
+              }))
+            }
+          });
+        }
+      }
+    } catch (error) {
+      analytics.track('SCA Intent Error', {
+        element_id: 'sca-flow',
+        type: 'FORM',
+        parent_id,
+        context: {
+          error: error instanceof Error ? error.message : 'Unknown error',
+          responseType: response.type
+        }
+      });
+      throw error;
     }
   }
 
-  if (!result.offers && !result.subscription) {
-    throw new Error('PAYMENT_VERIFICATION_FAILED');
-  }
+  analytics.track('SCA Flow Complete', {
+    element_id: 'sca-flow',
+    type: 'FORM',
+    parent_id,
+    context: {
+      hasOffers: !!result.offers,
+      hasMembership: !!result.subscription,
+      totalConfirmedIntents:
+        (result.offers?.stripeIntentIds?.length || 0) +
+        (result.subscription ? 1 : 0)
+    }
+  });
 
   return result;
 }

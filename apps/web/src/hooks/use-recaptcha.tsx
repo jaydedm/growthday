@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCurrentLocale } from '@/i18n';
 
-export function useRecaptcha() {
+export function useRecaptcha({ parent_id }: { parent_id: string }) {
   const googleRecaptchaSiteKey =
     process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? '';
   const isRecaptchaEnabled = !!googleRecaptchaSiteKey;
@@ -34,10 +34,19 @@ export function useRecaptcha() {
         return;
       }
 
+      analytics.track('Recaptcha Submit', {
+        element_id: 'recaptcha',
+        type: 'FORM',
+        parent_id,
+        context: {
+          isEnabled: isRecaptchaEnabled
+        }
+      });
+
       recaptchaPromiseRef.current = { resolve, reject };
       recaptchaRef.current.execute();
     });
-  }, [isRecaptchaEnabled]);
+  }, [isRecaptchaEnabled, parent_id]);
 
   const recaptchaElement = isRecaptchaEnabled ? (
     <ReCAPTCHA

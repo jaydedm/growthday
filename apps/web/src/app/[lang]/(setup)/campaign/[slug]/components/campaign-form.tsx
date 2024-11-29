@@ -66,7 +66,7 @@ export function CampaignForm({
     variant: 'dialog'
   });
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
-    useRecaptcha();
+    useRecaptcha({ parent_id: 'Campaign Page' });
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const user = authStore.useTracked.user();
@@ -96,20 +96,37 @@ export function CampaignForm({
       }
     }
 
+    analytics.track('Click', {
+      element_id: 'campaign-submit-button',
+      type: 'BUTTON',
+      parent_id: 'Campaign Page',
+      context: {
+        email: data.email,
+        skipPaymentMethod,
+        isUserLoggedIn: !!user,
+        hasPaymentMethod: !!user?.['custom:stripe_payment_id']
+      }
+    });
+
     // Step 3: If user is not logged in, create a new account
     if (!user) {
       try {
         const captcha = await executeRecaptcha();
+
         await authStore.set.signUp(
           {
             username: data.email,
             password: generatePassword(),
             locale,
             isRecaptchaEnabled,
-            captcha
+            captcha,
+
+            parent_id: 'Campaign Page',
+            element_id: 'campaign-submit-button'
           },
           true
         );
+
         router.refresh();
       } catch (error: AuthError) {
         // Step 4: If account exists, open up sign in form
@@ -161,6 +178,14 @@ export function CampaignForm({
   };
 
   const handleAfterSignIn = async () => {
+    analytics.track('Sign In Success', {
+      element_id: 'campaign-form',
+      type: 'FORM',
+      parent_id: 'Campaign Page',
+      context: {
+        email: form.getValues().email
+      }
+    });
     popupState.close();
     router.refresh();
   };
@@ -216,7 +241,7 @@ export function CampaignForm({
               analytics.track('Click', {
                 element_id: 'email-input',
                 type: 'TEXT',
-                parent_id: 'campaign-page'
+                parent_id: 'Campaign Page'
               });
             }}
             InputProps={{ readOnly: !!user?.email }}

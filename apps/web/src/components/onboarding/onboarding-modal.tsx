@@ -29,6 +29,13 @@ const defaultValues: UserAttributesInput = {
   surveyInterests: []
 };
 
+const slideNames = [
+  'intent',
+  'customer-category',
+  'survey-interests',
+  'mobile-app-download'
+];
+
 function validationSchemaResolver(i18n: I18n) {
   const schema = yup.object().shape({
     intents: yup
@@ -60,6 +67,16 @@ export function OnboardingModal(props: OnboardingModalProps) {
   });
 
   useEffect(() => {
+    if (props.open) {
+      analytics.track('Element Visible', {
+        element_id: 'onboarding-modal',
+        type: 'MODAL',
+        parent_id: 'Onboarding Modal'
+      });
+    }
+  }, [props.open]);
+
+  useEffect(() => {
     if (userProfile?.attributes) {
       form.reset({
         intents: compact(
@@ -77,7 +94,27 @@ export function OnboardingModal(props: OnboardingModalProps) {
 
   const handleSubmit = async (values: UserAttributesInput) => {
     try {
+      analytics.track('Click', {
+        element_id: 'onboarding-submit-button',
+        type: 'BUTTON',
+        parent_id: 'Onboarding Modal',
+        context: {
+          intents: values.intents,
+          surveyCustCategory: values.surveyCustCategory,
+          surveyInterests: values.surveyInterests
+        }
+      });
       await updateUserProfile({ attributes: values });
+      analytics.track('Onboarding Completed', {
+        element_id: 'onboarding-flow',
+        type: 'FORM',
+        parent_id: 'Onboarding Modal',
+        context: {
+          intents: values.intents,
+          surveyCustCategory: values.surveyCustCategory,
+          surveyInterests: values.surveyInterests
+        }
+      });
     } catch (error) {
       console.error(error);
       // Silently fail and let user move through the flow
@@ -102,6 +139,30 @@ export function OnboardingModal(props: OnboardingModalProps) {
               slidesPerViewPerBreakpoint={1}
               hideNavigation
               autoHeight
+              onInit={(swiper) => {
+                analytics.track('Element Visible', {
+                  element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
+                  type: 'CAROUSEL',
+                  parent_id: 'Onboarding Modal',
+                  context: {
+                    slideIndex: swiper.activeIndex,
+                    slideName: slideNames[swiper.activeIndex],
+                    formValues: form.getValues()
+                  }
+                });
+              }}
+              onSlideChange={(swiper) => {
+                analytics.track('Element Visible', {
+                  element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
+                  type: 'CAROUSEL',
+                  parent_id: 'Onboarding Modal',
+                  context: {
+                    slideIndex: swiper.activeIndex,
+                    slideName: slideNames[swiper.activeIndex],
+                    formValues: form.getValues()
+                  }
+                });
+              }}
             >
               <OnboardingIntent />
               <OnboardingCustomerCategory />

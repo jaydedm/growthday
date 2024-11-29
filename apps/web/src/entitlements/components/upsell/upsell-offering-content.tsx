@@ -1,10 +1,10 @@
 import { getPaymentMethodQuery } from '@/api/payments/get';
+import { Product } from '@/api/payments/types';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import Button from '@mui/material/Button';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -18,7 +18,7 @@ import { RenderHTML } from '@/libs/editor/html';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledRadio } from './styled-radio';
 import { useStreamGetOffering } from '@/entitlements/api/get';
@@ -38,7 +38,6 @@ const PaymentMethodUpdateDialog = dynamic(
 export function UpsellOfferingContent({
   offeringId
 }: UpsellOfferingContentProps) {
-  const { i18n } = useLingui();
   const user = authStore.useTracked.user();
   const {
     value: loading,
@@ -52,29 +51,110 @@ export function UpsellOfferingContent({
 
   const paymentMethodId = user?.['custom:stripe_payment_id'];
   const graphqlClient = useGraphqlClient();
-  const { data: paymentMethod } = useQuery({
+  const { data: paymentMethod, isLoading } = useQuery({
     ...getPaymentMethodQuery(graphqlClient, user?.id ?? '', paymentMethodId),
     enabled: Boolean(paymentMethodId && offering)
   });
 
-  const purchaseProducts = usePurchaseProducts();
+  const purchaseProducts = usePurchaseProducts({ parent_id: 'Upsell Modal' });
 
   const [selectedProduct, setSelectedProduct] = useState(
     offering?.products?.[0]?.product
   );
 
-  const handleClose = () => entitlementsStore.set.upsellOfferingModalId('');
+  useEffect(() => {
+    if (offering && !isLoading) {
+      analytics.track('Element Visible', {
+        element_id: 'upsell-offering-modal',
+        type: 'MODAL',
+        parent_id: 'Upsell Modal',
+        context: {
+          offeringId: offering.id,
+          offeringName: offering.readableTitle,
+          products: offering.products.map((item) => ({
+            id: item.product.id,
+            priceId: item.product.stripePriceId,
+            title: item.product.title
+          })),
+          hasPaymentMethod: !!paymentMethod
+        }
+      });
+    }
+  }, [offering, isLoading, paymentMethod]);
+
+  const handleClose = () => {
+    if (offering) {
+      analytics.track('Click', {
+        element_id: 'upsell-modal-close',
+        type: 'BUTTON',
+        parent_id: 'Upsell Modal',
+        context: {
+          offeringId: offering.id,
+          offeringName: offering.readableTitle,
+          products: offering.products.map((item) => ({
+            id: item.product.id,
+            priceId: item.product.stripePriceId,
+            title: item.product.title
+          }))
+        }
+      });
+    }
+    entitlementsStore.set.upsellOfferingModalId('');
+  };
+
+  const handleProductSelect = (product: Product) => {
+    if (offering) {
+      analytics.track('Click', {
+        element_id: 'upsell-product-option',
+        type: 'RADIO_BUTTONS',
+        parent_id: 'Upsell Modal',
+        context: {
+          offeringId: offering.id,
+          offeringName: offering.readableTitle,
+          productId: product.id,
+          productTitle: product.title
+        }
+      });
+    }
+    setSelectedProduct(product);
+  };
 
   const handleSubmit = async () => {
     if (!paymentMethod) {
+      if (offering) {
+        analytics.track('Click', {
+          element_id: 'add-payment-method-button',
+          type: 'BUTTON',
+          parent_id: 'Upsell Modal',
+          context: {
+            offeringId: offering.id,
+            offeringName: offering.readableTitle,
+            selectedProductId: selectedProduct?.id ?? '',
+            selectedProductTitle: selectedProduct?.title ?? '',
+            selectedPriceId: selectedProduct?.stripePriceId ?? ''
+          }
+        });
+      }
       paymentDialogState.open();
       return;
     }
     startLoading();
-    if (selectedProduct) {
+    if (offering && selectedProduct) {
       try {
+        analytics.track('Click', {
+          element_id: 'upsell-purchase-button',
+          type: 'BUTTON',
+          parent_id: 'Upsell Modal',
+          context: {
+            offeringId: offering.id,
+            offeringName: offering.readableTitle,
+            selectedProductId: selectedProduct.id,
+            selectedProductTitle: selectedProduct.title,
+            selectedPriceId: selectedProduct.stripePriceId
+          }
+        });
         await purchaseProducts([{ offeringId, product: selectedProduct }]);
-        handleClose();
+        entitlementsStore.set.upsellOfferingModalId('');
       } catch (e) {
         stopLoading();
       }
@@ -140,7 +220,7 @@ export function UpsellOfferingContent({
                 <StyledRadio
                   checked={selectedProduct?.id === offeringProduct.product.id}
                   value={offeringProduct.product.id}
-                  onChange={() => setSelectedProduct(offeringProduct.product)}
+                  onChange={() => handleProductSelect(offeringProduct.product)}
                   name={offering.id}
                   key={offeringProduct.product.id}
                   label={offeringProduct.product.title}

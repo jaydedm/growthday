@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Product } from '@/api/payments/types';
 import { StyledRadio } from './styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
@@ -18,6 +19,62 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
   const [selectedProduct, setSelectedProduct] = useState(
     offering.products?.items?.[0]?.product
   );
+
+  useEffect(() => {
+    analytics.track('Element Visible', {
+      element_id: 'upsell-offering',
+      type: 'CARD',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        products:
+          offering.products?.items?.map((item) => ({
+            id: item.product.id,
+            priceId: item.product.stripePriceId,
+            title: item.product.title
+          })) ?? []
+      }
+    });
+  }, [offering]);
+
+  const handleProductSelect = (product: Product) => {
+    analytics.track('Click', {
+      element_id: 'upsell-product-option',
+      type: 'RADIO_BUTTONS',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        productId: product.id,
+        productTitle: product.title,
+        priceId: product.stripePriceId
+      }
+    });
+    setSelectedProduct(product);
+  };
+
+  const handleResponse = (accept: boolean) => {
+    analytics.track('Click', {
+      element_id: accept ? 'upsell-accept-button' : 'upsell-decline-button',
+      type: 'BUTTON',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        response: accept ? 'ACCEPTED' : 'DECLINED',
+        selectedProductId: selectedProduct?.id,
+        selectedProductTitle: selectedProduct?.title
+      }
+    });
+
+    if (accept) {
+      onNext?.(offering.id, selectedProduct);
+    } else {
+      onNext?.();
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -42,7 +99,7 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
             <StyledRadio
               checked={selectedProduct?.id === offeringProduct.product.id}
               value={offeringProduct.product.id}
-              onChange={() => setSelectedProduct(offeringProduct.product)}
+              onChange={() => handleProductSelect(offeringProduct.product)}
               name={offering.id}
               key={offeringProduct.product.id}
               label={offeringProduct.product.title}
@@ -51,13 +108,10 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         </Stack>
       )}
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <Button
-        size="large"
-        onClick={() => onNext?.(offering.id, selectedProduct)}
-      >
+      <Button size="large" onClick={() => handleResponse(true)}>
         {offering.cta}
       </Button>
-      <Button size="large" variant="text" onClick={() => onNext?.()}>
+      <Button size="large" variant="text" onClick={() => handleResponse(false)}>
         <Trans id="campaign.offering.noThanks">No, Thanks</Trans>
       </Button>
     </Box>

@@ -18,6 +18,16 @@ export function OnboardingIntent() {
   const { i18n } = useLingui();
 
   const handleClick = (intentId: string) => {
+    analytics.track('Click', {
+      element_id: `intent-chip-${intentId}`,
+      type: 'CHIPS',
+      parent_id: 'Onboarding Modal',
+      context: {
+        intentId,
+        selected: !value?.includes(intentId),
+        currentSelections: value
+      }
+    });
     onChange(xor(value, [intentId]));
     setTimeout(() => swiper.updateAutoHeight(), 200);
   };
@@ -57,7 +67,11 @@ export function OnboardingIntent() {
           );
         })}
       </Box>
-      <Button onClick={() => swiper.slideNext()} disabled={!value?.length}>
+      <Button
+        id="intent-next-button"
+        onClick={() => swiper.slideNext()}
+        disabled={!value?.length}
+      >
         <Trans id="onboarding.intent.next">NEXT</Trans>
       </Button>
     </Stack>

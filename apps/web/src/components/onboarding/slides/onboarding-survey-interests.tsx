@@ -26,6 +26,17 @@ export function OnboardingSurveyInterests({
     label: i18n.t(interest.title)
   }));
 
+  const handleInterestChange = (interests: string[]) => {
+    analytics.track('Click', {
+      element_id: 'survey-interests',
+      type: 'CHECKBOX',
+      parent_id: 'Onboarding Modal',
+      context: {
+        selectedInterests: interests
+      }
+    });
+  };
+
   return (
     <Stack direction="column" spacing={3}>
       <Typography textAlign="center" variant="h6">
@@ -34,16 +45,21 @@ export function OnboardingSurveyInterests({
         </Trans>
       </Typography>
       <Box display="flex" gap={1} flexWrap="wrap">
-        <CheckboxButtonGroup options={options} name="surveyInterests" />
+        <CheckboxButtonGroup
+          options={options}
+          name="surveyInterests"
+          onChange={handleInterestChange}
+        />
       </Box>
       <LoadingButton
+        id="survey-submit-button"
         loading={isLoading}
         type="submit"
         form={formId}
         disabled={!value?.length}
         onClick={() => swiper.slideNext()}
       >
-        <Trans id="onboarding.survey-interest.next">Next</Trans>
+        <Trans id="onboarding.survey-interest.next">NEXT</Trans>
       </LoadingButton>
     </Stack>
   );

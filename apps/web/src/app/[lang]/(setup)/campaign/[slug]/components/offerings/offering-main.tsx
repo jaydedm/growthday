@@ -1,5 +1,4 @@
 import { Product } from '@/api/payments/types';
-import useStableCallback from '@/hooks/use-stable-callback';
 import Stack from '@mui/material/Stack';
 import { StyledRadio } from './styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
@@ -8,7 +7,7 @@ import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useState, useEffect } from 'react';
 import { CampaignForm } from '../campaign-form';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { Offering } from '../../api/types';
@@ -33,14 +32,67 @@ export function OfferingMain({
     offering.products?.[0]?.product
   );
 
+  useEffect(() => {
+    analytics.track('Element Visible', {
+      element_id: 'main-offering',
+      type: 'CARD',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        offeringType: isFree ? 'FREE' : 'PAID',
+        products: offering.products.map((item) => ({
+          id: item.product.id,
+          priceId: item.product.stripePriceId,
+          title: item.product.title
+        }))
+      }
+    });
+  }, [offering, isFree]);
+
+  const handleProductSelect = (product: Product) => {
+    analytics.track('Click', {
+      element_id: 'main-product-option',
+      type: 'RADIO_BUTTONS',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        productId: product.id,
+        productTitle: product.title,
+        priceId: product.stripePriceId
+      }
+    });
+    setSelectedProduct(product);
+  };
+
+  const handleSubmit = async () => {
+    analytics.track('Click', {
+      element_id: 'main-offering-submit',
+      type: 'BUTTON',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        offeringType: isFree ? 'FREE' : 'PAID',
+        selectedProductId: selectedProduct?.id,
+        selectedProductTitle: selectedProduct?.title,
+        selectedPriceId: selectedProduct?.stripePriceId
+      }
+    });
+  };
+
   const ctaButton = (
-    <LoadingButton size="large" form={formId} type="submit" loading={loading}>
+    <LoadingButton
+      id="main-offering-submit"
+      size="large"
+      form={formId}
+      type="submit"
+      loading={loading}
+      onClick={handleSubmit}
+    >
       {offering.cta}
     </LoadingButton>
-  );
-
-  const handleAfterSubmit = useStableCallback(() =>
-    afterSubmit?.(offering.id, selectedProduct)
   );
 
   return (
@@ -65,7 +117,7 @@ export function OfferingMain({
       />
       <CampaignForm
         skipPaymentMethod={isFree}
-        afterSubmit={handleAfterSubmit}
+        afterSubmit={() => afterSubmit?.(offering.id, selectedProduct)}
         formId={formId}
       />
       {offering.products.length > 1 && (
@@ -74,7 +126,7 @@ export function OfferingMain({
             <StyledRadio
               checked={selectedProduct?.id === offeringProduct.product.id}
               value={offeringProduct.product.id}
-              onChange={() => setSelectedProduct(offeringProduct.product)}
+              onChange={() => handleProductSelect(offeringProduct.product)}
               name={offering.id}
               key={offeringProduct.product.id}
               label={offeringProduct.product.title}

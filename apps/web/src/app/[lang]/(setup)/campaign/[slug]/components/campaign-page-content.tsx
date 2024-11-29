@@ -25,13 +25,27 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const mainOffering = offeringStack?.offering as Offering;
   const orderBump = offeringStack?.orderBump as Offering;
   const isFree = isFreeCampaign(mainOffering);
-  const purchaseProducts = usePurchaseProducts();
+  const purchaseProducts = usePurchaseProducts({ parent_id: 'Campaign Page' });
   const [isOrderBumpSelected, setIsOrderBumpSelected] = useState(false);
 
   // Lazy load upsells for speeding up upsells on next page
   useGetOfferingStackUpsell(slug);
 
   const handleFinish = () => {
+    analytics.track('Campaign Flow Complete', {
+      element_id: 'campaign-flow',
+      type: 'FLOW',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: mainOffering?.id,
+        offeringName: mainOffering?.readableTitle,
+        hasUpsell: !!campaign?.offeringStack.upsell,
+        hasOrderBump: !!orderBump,
+        orderBumpSelected: isOrderBumpSelected,
+        orderBumpId: orderBump?.id,
+        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
+      }
+    });
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {

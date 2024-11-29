@@ -1,5 +1,5 @@
-import { PaymentIntent } from '../types';
 import { Stripe } from '@stripe/stripe-js';
+import { PaymentIntent } from '../types';
 
 /**
  * Process a single payment intent with Stripe
@@ -8,7 +8,7 @@ import { Stripe } from '@stripe/stripe-js';
 export async function processPaymentIntent(
   stripe: Stripe,
   intent: PaymentIntent,
-  paymentMethodId?: string
+  paymentMethodId: string | null | undefined
 ) {
   const confirmMethod =
     intent.type === 'setup' ? stripe.confirmSetup : stripe.confirmPayment;
@@ -18,7 +18,7 @@ export async function processPaymentIntent(
     clientSecret: intent.clientSecret!,
     confirmParams: {
       return_url: window.location.href,
-      payment_method: paymentMethodId
+      payment_method: paymentMethodId ?? ''
     }
   });
 
@@ -34,7 +34,7 @@ export async function processPaymentIntent(
 export async function processPaymentIntents(
   stripe: Stripe,
   intents: PaymentIntent[],
-  paymentMethodId?: string
+  paymentMethodId: string | null | undefined
 ) {
   const confirmedIntents: PaymentIntent[] = [];
 

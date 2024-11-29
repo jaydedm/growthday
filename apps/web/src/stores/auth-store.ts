@@ -41,6 +41,10 @@ export type SignUpInput = {
   locale: string;
   captcha: string;
   isRecaptchaEnabled: boolean;
+
+  // Marketing input
+  parent_id: string;
+  element_id: string;
 };
 
 /**
@@ -211,7 +215,10 @@ export const authStore = createStore('auth')<AuthStore>({
         }
       });
 
-      trackSignup(input.username);
+      trackSignup(input.username, {
+        parent_id: input.parent_id,
+        element_id: input.element_id
+      });
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {

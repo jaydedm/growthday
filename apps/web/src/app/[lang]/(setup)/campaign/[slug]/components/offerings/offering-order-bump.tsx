@@ -2,6 +2,7 @@ import { StyledCheckbox } from './styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
 import Box from '@mui/material/Box';
 import { Offering } from '../../api/types';
+import { ChangeEvent, useEffect } from 'react';
 
 export type OfferingOrderBumpProps = {
   offering: Offering;
@@ -12,6 +13,36 @@ export function OfferingOrderBump({
   offering,
   onSelect
 }: OfferingOrderBumpProps) {
+  useEffect(() => {
+    analytics.track('Element Visible', {
+      element_id: 'order-bump',
+      type: 'CARD',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle
+      }
+    });
+  }, [offering]);
+
+  const handleCheckboxChange = (
+    _event: ChangeEvent<HTMLInputElement>,
+    isChecked: boolean
+  ) => {
+    analytics.track('Click', {
+      element_id: 'order-bump-checkbox',
+      type: 'CHECKBOX',
+      parent_id: 'Campaign Page',
+      context: {
+        offeringId: offering.id,
+        offeringName: offering.readableTitle,
+        selected: isChecked
+      }
+    });
+
+    onSelect?.(isChecked);
+  };
+
   return (
     <Box
       sx={{
@@ -28,10 +59,7 @@ export function OfferingOrderBump({
       }}
     >
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <StyledCheckbox
-        label={offering.cta}
-        onChange={(_event, selected) => onSelect?.(selected)}
-      />
+      <StyledCheckbox label={offering.cta} onChange={handleCheckboxChange} />
     </Box>
   );
 }

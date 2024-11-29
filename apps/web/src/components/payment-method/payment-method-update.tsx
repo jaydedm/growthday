@@ -103,6 +103,15 @@ function PaymentMethodForm({
     if (card && stripe && !isLoading && latestUser) {
       setIsLoading(true);
 
+      analytics.track('Click', {
+        element_id: 'payment-method-submit',
+        type: 'BUTTON',
+        parent_id: 'Payment Method',
+        context: {
+          isUpdate: !!existingPaymentMethod
+        }
+      });
+
       const payload = await stripe.createPaymentMethod({
         type: 'card',
         card,
@@ -124,9 +133,27 @@ function PaymentMethodForm({
           paymentMethod = await updatePaymentMethod({
             paymentMethodId: stripeCard.id
           });
+          analytics.track('Payment Method Updated', {
+            element_id: 'payment-method-form',
+            type: 'FORM',
+            parent_id: 'Payment Method',
+            context: {
+              last4: stripeCard.card?.last4,
+              brand: stripeCard.card?.brand
+            }
+          });
         } else {
           paymentMethod = await createPaymentMethod({
             paymentMethodId: stripeCard.id
+          });
+          analytics.track('Payment Method Created', {
+            element_id: 'payment-method-form',
+            type: 'FORM',
+            parent_id: 'Payment Method',
+            context: {
+              last4: stripeCard.card?.last4,
+              brand: stripeCard.card?.brand
+            }
           });
         }
         return paymentMethod;
@@ -160,6 +187,13 @@ function PaymentMethodForm({
             message: 'Name'
           })}
           name="name"
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'payment-name-input',
+              type: 'INPUT',
+              parent_id: 'Payment Method'
+            });
+          }}
         />
       )}
       <MuiCardElement
@@ -169,6 +203,13 @@ function PaymentMethodForm({
           setError(event.error);
           setCardComplete(event.complete);
         }}
+        onFocus={() => {
+          analytics.track('Click', {
+            element_id: 'card-element-input',
+            type: 'TEXT',
+            parent_id: 'Payment Method'
+          });
+        }}
       />
       {!showOnlyCard && (
         <PhoneNumberElement
@@ -177,6 +218,13 @@ function PaymentMethodForm({
             message: 'Phone Number'
           })}
           name="phoneNumber"
+          onClick={() => {
+            analytics.track('Click', {
+              element_id: 'payment-phone-input',
+              type: 'TEXT',
+              parent_id: 'Payment Method'
+            });
+          }}
         />
       )}
     </Stack>

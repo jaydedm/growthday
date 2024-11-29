@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { CompleteProfileInput, useCompleteProfile } from '../api/complete';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
@@ -59,15 +60,36 @@ export function ProfileForm() {
   });
   const { mutateAsync: completeProfile } = useCompleteProfile();
 
+  useEffect(() => {
+    analytics.track('Element Visible', {
+      element_id: 'complete-profile-form',
+      type: 'FORM',
+      parent_id: 'Complete Profile Page',
+      context: {
+        hasPrefilledData: !!(
+          user?.given_name ||
+          user?.family_name ||
+          user?.phone_number
+        )
+      }
+    });
+  }, [user]);
+
   const handleSubmit = async (data: CompleteProfileInput) => {
     startLoading();
     try {
       analytics.track('Click', {
         element_id: 'complete-profile-button',
-        type: 'BUTTON'
+        type: 'BUTTON',
+        parent_id: 'Complete Profile Page'
       });
       snackbarStore.set.close();
       await completeProfile(data);
+      analytics.track('Profile Completed', {
+        element_id: 'complete-profile',
+        type: 'FORM',
+        parent_id: 'Complete Profile Page'
+      });
       router.refresh();
       router.replace('/');
     } catch (error: any) {
@@ -108,7 +130,7 @@ export function ProfileForm() {
               analytics.track('Click', {
                 element_id: 'first-name-input',
                 type: 'TEXT',
-                parent_id: 'profile-complete-page'
+                parent_id: 'Complete Profile Page'
               });
             }}
             sx={{
@@ -139,7 +161,7 @@ export function ProfileForm() {
               analytics.track('Click', {
                 element_id: 'last-name-input',
                 type: 'TEXT',
-                parent_id: 'profile-complete-page'
+                parent_id: 'Complete Profile Page'
               });
             }}
             sx={{
@@ -170,7 +192,7 @@ export function ProfileForm() {
             analytics.track('Click', {
               element_id: 'password-input',
               type: 'TEXT',
-              parent_id: 'profile-complete-page'
+              parent_id: 'Complete Profile Page'
             });
           }}
         />
@@ -198,7 +220,7 @@ export function ProfileForm() {
             analytics.track('Click', {
               element_id: 'phone-number-input',
               type: 'TEXT',
-              parent_id: 'profile-complete-page'
+              parent_id: 'Complete Profile Page'
             });
           }}
         />

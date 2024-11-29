@@ -36,7 +36,7 @@ function validationSchemaResolver(i18n: I18n) {
 
 export function SignUpForm() {
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
-    useRecaptcha();
+    useRecaptcha({ parent_id: 'Sign Up Page' });
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const {
@@ -58,7 +58,7 @@ export function SignUpForm() {
       analytics.track('Click', {
         element_id: 'sign-up-button',
         type: 'BUTTON',
-        parent_id: 'sign-up-page'
+        parent_id: 'Sign Up Page'
       });
       snackbarStore.set.close();
 
@@ -69,7 +69,10 @@ export function SignUpForm() {
         password: generatePassword(),
         locale,
         isRecaptchaEnabled,
-        captcha
+        captcha,
+
+        parent_id: 'Sign Up Page',
+        element_id: 'sign-up-button'
       });
     } catch (error: any) {
       console.log('error: ', error);
@@ -81,6 +84,14 @@ export function SignUpForm() {
       snackbarStore.set.create('error', message);
       endLoading();
     }
+  };
+
+  const handleLinkClick = (linkType: 'terms' | 'privacy') => {
+    analytics.track('Click', {
+      element_id: `${linkType}-link`,
+      type: 'BUTTON',
+      parent_id: 'Sign Up Page'
+    });
   };
 
   return (
@@ -119,7 +130,7 @@ export function SignUpForm() {
               analytics.track('Click', {
                 element_id: 'email-input',
                 type: 'TEXT',
-                parent_id: 'sign-up-page'
+                parent_id: 'Sign Up Page'
               });
             }}
           />
@@ -135,6 +146,7 @@ export function SignUpForm() {
                 target="_blank"
                 href="https://www.growthday.com/terms"
                 aria-label={i18n.t('sign-up.aria.terms-of-use')}
+                onClick={() => handleLinkClick('terms')}
               >
                 terms of use
               </Link>{' '}
@@ -143,6 +155,7 @@ export function SignUpForm() {
                 target="_blank"
                 href="https://www.growthday.com/privacy"
                 aria-label={i18n.t('sign-up.aria.privacy-policy')}
+                onClick={() => handleLinkClick('privacy')}
               >
                 privacy policy
               </Link>

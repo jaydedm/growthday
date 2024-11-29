@@ -8,7 +8,7 @@ import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { compact, maxBy, partition } from 'lodash-es';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -30,13 +30,15 @@ async function executePurchase({
   purchaseOffers,
   updateSubscription,
   state,
-  paymentMethodId
+  paymentMethodId,
+  parent_id
 }: {
   stripe: Stripe | null | undefined;
   purchaseOffers: ReturnType<typeof usePurchaseOffers>['mutateAsync'];
   updateSubscription: ReturnType<typeof useUpdateSubscription>['mutateAsync'];
   state: PurchaseFlowState;
   paymentMethodId?: string;
+  parent_id: string;
 }) {
   // Create and execute purchase promises for both offers and subscriptions
   const promises = compact([
@@ -62,7 +64,12 @@ async function executePurchase({
   );
 
   if (requiresSCA) {
-    const scaResult = await handleSCAFlow(stripe, responses, paymentMethodId);
+    const scaResult = await handleSCAFlow(
+      stripe,
+      responses,
+      paymentMethodId,
+      parent_id
+    );
     // If SCA generated new purchase requirements, rerun the purchase flow
     if (scaResult.offers || scaResult.subscription) {
       return executePurchase({
@@ -70,7 +77,8 @@ async function executePurchase({
         purchaseOffers,
         updateSubscription,
         state: scaResult,
-        paymentMethodId
+        paymentMethodId,
+        parent_id
       });
     }
   }
@@ -84,7 +92,7 @@ async function executePurchase({
  * 4. Executes purchase
  * 5. Invalidates relevant queries after success
  */
-export function usePurchaseProducts() {
+export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
   const { data: stripe } = useStripeSdk();
@@ -96,6 +104,21 @@ export function usePurchaseProducts() {
   return useCallback(
     async (offeringProducts: PurchaseOfferingProduct[]) => {
       try {
+        analytics.track('Purchase Start', {
+          element_id: 'purchase-flow',
+          type: 'FORM',
+          parent_id,
+          context: {
+            products: offeringProducts.map((item) => ({
+              offeringId: item.offeringId,
+              productId: item.product.id,
+              productTitle: item.product.title,
+              priceId: item.product.stripePriceId,
+              isMembership: isMembershipProduct(item.product)
+            }))
+          }
+        });
+
         // Validate user and input
         const user = authStore.get.user();
         if (!user) throw new Error('UNAUTHORIZED');
@@ -134,13 +157,43 @@ export function usePurchaseProducts() {
           };
         }
 
+        analytics.track('Purchase Processing', {
+          element_id: 'purchase-flow',
+          type: 'FORM',
+          parent_id,
+          context: {
+            hasOffers: !!state.offers,
+            hasMembership: !!state.subscription,
+            offerTypes: state.offers?.offerTypes,
+            membershipOffering: membershipProduct?.offeringId
+          }
+        });
+
         // Execute the purchase flow
         await executePurchase({
+          parent_id,
           stripe,
           purchaseOffers: purchaseOffers.mutateAsync,
           updateSubscription: updateSubscription.mutateAsync,
           state,
           paymentMethodId: user['custom:stripe_payment_id']
+        });
+
+        // Track successful purchase
+        analytics.track('Purchase Success', {
+          element_id: 'purchase-flow',
+          type: 'FORM',
+          parent_id,
+          context: {
+            products: offeringProducts.map((item) => ({
+              offeringId: item.offeringId,
+              productId: item.product.id,
+              productTitle: item.product.title,
+              priceId: item.product.stripePriceId
+            })),
+            hasOffers: !!state.offers,
+            hasMembership: !!state.subscription
+          }
         });
 
         if (!user['custom:stripe_customer_id']) {
@@ -157,6 +210,18 @@ export function usePurchaseProducts() {
           queryClient.invalidateQueries({ queryKey })
         );
       } catch (error) {
+        analytics.track('Purchase Error', {
+          element_id: 'purchase-flow',
+          type: 'FORM',
+          parent_id,
+          context: {
+            error: error instanceof Error ? error.message : 'Unknown error',
+            products: offeringProducts.map((item) => ({
+              offeringId: item.offeringId,
+              productId: item.product.id
+            }))
+          }
+        });
         console.error(error);
         const message = getPurchaseErrorMessage({
           error,
@@ -168,6 +233,7 @@ export function usePurchaseProducts() {
       }
     },
     [
+      parent_id,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,
