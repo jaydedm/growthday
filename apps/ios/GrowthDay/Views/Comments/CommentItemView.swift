@@ -128,7 +128,7 @@ struct CommentItemView: View {
                         VStack{
                             HStack{
                                 Spacer()
-                                Text("Replies")
+                                Text("Comment Reply")
                                     .typography(.heading6)
                                 Spacer()
                             }
@@ -137,7 +137,8 @@ struct CommentItemView: View {
                                 parentId: model.selectedCommentForReply?.id ?? comment.id,
                                 threadId: model.threadId,
                                 parentType: .comment,
-                                showImagePicker: showImagePicker
+                                showImagePicker: showImagePicker,
+                                parentComment: comment
                             )
                         }
                         .padding(.vertical)
@@ -149,7 +150,9 @@ struct CommentItemView: View {
                         parentId: model.selectedCommentForReply?.id ?? comment.id,
                         threadId: model.threadId,
                         parentType: .comment,
-                        showImagePicker: showImagePicker
+                        showImagePicker: showImagePicker,
+                        parentComment: comment
+
                     ),
                     isActive: Binding(
                         get: { model.selectedCommentForReply != nil },

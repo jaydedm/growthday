@@ -10,10 +10,11 @@ struct CommentReplyScreen: View {
     var showImagePicker = false
     var title: String = "Replies"
     var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
+    var parentComment: CommentItem? = nil
 
 
     var body: some View {
-        CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker)
+        CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker, parentComment: parentComment)
             .padding(.vertical, 16)
             .navigationTitle(title)
             .id(parentId)

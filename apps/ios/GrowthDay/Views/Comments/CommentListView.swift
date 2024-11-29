@@ -19,7 +19,8 @@ struct CommentListView: View {
     var showImagePicker = false
     var openReplyInSheet: Bool = false
     var keyboardAware: Bool = false
-
+    var parentComment: CommentItem? = nil
+    
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
     @State private var isUserAtBottom = true
@@ -98,6 +99,10 @@ struct CommentListView: View {
     @ViewBuilder
     private func CommentItems(proxy: ScrollViewProxy) -> some View {
         ScrollView {
+            if let comment = parentComment {
+                CommentItemView(comment: comment, showImagePicker: false, openReplyInSheet: openReplyInSheet)
+                    .padding( .leading, 8)
+            }
             LazyVStack(spacing: 0) {
                 ForEach(commentModel.list, id: \.id) { comment in
                     CommentItemView(comment: comment, showImagePicker: showImagePicker, openReplyInSheet: openReplyInSheet)
@@ -119,6 +124,7 @@ struct CommentListView: View {
             }
             .id(commentModel.list.count / 200)
             .padding(.horizontal, 16)
+            .padding( .leading, parentComment == nil ? 0 : 24)
             .background(
                 GeometryReader { geo in
                     Color.clear
