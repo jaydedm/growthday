@@ -2,6 +2,7 @@ package com.growthday.views.chat
 
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,17 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.UserProfileBadges
 import com.growthday.R
 import com.growthday.models.ChatMessage
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
-import com.growthday.views.CHPCBadgeView
 import com.growthday.views.MessageNameAndBadgeView
 import com.growthday.views.ProfileImageComponent
-import com.growthday.views.TeamBadgeView
-import com.growthday.views.UltraBadgeView
 
 @Composable
 fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
@@ -49,14 +46,20 @@ fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                MessageNameAndBadgeView(
-                    displayName = message.author?.displayName.takeIf { !it.isNullOrEmpty() } ?: stringResource(R.string.guest),
-                    badges = message.author?.badges
-                )
+                Box(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    MessageNameAndBadgeView(
+                        displayName = message.author?.displayName.takeIf { !it.isNullOrEmpty() }
+                            ?: stringResource(R.string.guest),
+                        badges = message.author?.badges
+                    )
+                }
                 Text(
                     text = message.createdAt?.let { howLongAgo(it) }.orEmpty(),
                     style = typography(textVariant = TextVariant.Caption),
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(start = 8.dp)
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))

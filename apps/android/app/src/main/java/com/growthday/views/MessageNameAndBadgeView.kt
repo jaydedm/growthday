@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.UserProfileBadges
 import com.growthday.styles.TextVariant
@@ -24,11 +25,7 @@ fun MessageNameAndBadgeView(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
-                text = displayName,
-                style = typography(textVariant = TextVariant.SubHeading2),
-                color = MaterialTheme.colorScheme.onBackground
-            )
+            DisplayName(displayName)
             badgeViews.firstOrNull()?.invoke()
         }
     } else if (badgeViews.size > 1) {
@@ -36,22 +33,25 @@ fun MessageNameAndBadgeView(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             horizontalAlignment = Alignment.Start
         ) {
-            Text(
-                text = displayName,
-                style = typography(textVariant = TextVariant.SubHeading2),
-                color = MaterialTheme.colorScheme.onBackground
-            )
+            DisplayName(displayName)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 badgeViews.forEach { badgeView -> badgeView.invoke() }
             }
         }
     } else {
-        Text(
-            text = displayName,
-            style = typography(textVariant = TextVariant.SubHeading2),
-            color = MaterialTheme.colorScheme.onBackground
-        )
+        DisplayName(displayName)
     }
+}
+
+@Composable
+private fun DisplayName(displayName: String) {
+    Text(
+        text = displayName,
+        style = typography(textVariant = TextVariant.SubHeading2),
+        color = MaterialTheme.colorScheme.onBackground,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
 }
 
 private fun generateBadgeViews(badges: UserProfileBadges?): List<@Composable () -> Unit> {
