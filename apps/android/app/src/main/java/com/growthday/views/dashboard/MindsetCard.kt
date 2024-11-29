@@ -1,14 +1,18 @@
 package com.growthday.views.dashboard
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,17 +34,25 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.flow.map
 
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MindsetCard(
     cardState: DashboardCardItemState,
     growthLoopState: GrowthLoopState?,
     onSetGrowthLoopStep: (GrowthLoopStep) -> Unit,
+    isScrollTarget: Boolean
 ) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val searchJournalModel = LocalSearchJournalViewModelProvider.current
 
     when (cardState) {
         is DashboardCardItemState.Data -> {
 
+            LaunchedEffect(isScrollTarget) {
+                if (isScrollTarget) {
+                    bringIntoViewRequester.bringIntoView()
+                }
+            }
             val growthLoopJournalId = dashboardParentId(cardState.id)
 
             val status = remember(growthLoopState) {
@@ -68,7 +80,11 @@ fun MindsetCard(
                 GrowthLoopContentType.MINDSET_JOURNAL_CREATE
             }
 
-            Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Row(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .bringIntoViewRequester(bringIntoViewRequester)
+            ) {
                 StreakIndicator(
                     dots = 10,
                     status = status

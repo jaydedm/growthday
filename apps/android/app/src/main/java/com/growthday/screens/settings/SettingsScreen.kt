@@ -18,9 +18,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.growthday.R
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.state.ProfileSettingsState
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.views.AccountInfoView
+import com.growthday.views.TopBar
 import com.growthday.views.feedback.FeedbackSettingView
 
 @Composable
@@ -60,8 +63,18 @@ fun SettingsScreen(
 @Composable
 fun SettingsScreenContent(avatar: String?, username: String?) {
     val scrollState = rememberScrollState()
+    val navController = LocalAuthNavController.current
 
-    Scaffold { innerPadding ->
+    Scaffold(
+        topBar = {
+            TopBar(
+                titleResId = R.string.settings,
+                onBackTap = {
+                    navController.popBackStack()
+                }
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()

@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,6 +40,7 @@ import com.growthday.R
 import com.growthday.models.SnackbarManager
 import com.growthday.models.Timezone
 import com.growthday.models.Timezone.Companion.getAllTimezones
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.modifiers.TextField
@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ChangeTimezoneScreen() {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val authSession = LocalAuthSession.current
     var selectedTimezone by remember { mutableStateOf<Timezone?>(null) }
     var searchQuery by remember { mutableStateOf("") }

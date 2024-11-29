@@ -1,6 +1,5 @@
 package com.growthday.views
 
-import LocalYouScreenNavController
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +33,7 @@ import com.growthday.styles.typography
 @Composable
 fun AccountInfoView(avatar: String?, username: String?) {
     val authNavController = LocalAuthNavController.current
-    val navigation = LocalYouScreenNavController.current
+    val navigation = LocalAuthNavController.current
     val subscriptionPlan = LocalSubscriptionPlan.current
     val authSession = LocalAuthSession.current
 
@@ -105,7 +104,7 @@ fun AccountInfoView(avatar: String?, username: String?) {
         )
 
         HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
-        
+
         AccountInfoItem(
             label = stringResource(R.string.settings_password_label),
             content = stringResource(R.string.settings_password_content),

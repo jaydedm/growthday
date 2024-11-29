@@ -18,8 +18,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.growthday.R
+import com.growthday.extensions.handleNavigation
 import com.growthday.navigation.Screen
-import com.growthday.navigation.handleNavigation
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CastButton

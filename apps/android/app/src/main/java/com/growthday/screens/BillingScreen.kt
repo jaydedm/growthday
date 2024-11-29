@@ -1,6 +1,5 @@
 package com.growthday.screens
 
-import LocalYouScreenNavController
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,24 +16,36 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import com.growthday.LocalAuthSession
+import com.growthday.R
 import com.growthday.models.SubscriptionStatus
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSubscriptionPlan
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.TopBar
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun BillingScreen() {
     val authSessionModel = LocalAuthSession.current
-    val navController = LocalYouScreenNavController.current
+    val navController = LocalAuthNavController.current
     val subscriptionPlan = LocalSubscriptionPlan.current
     val uriHandler = LocalUriHandler.current
 
     var name = subscriptionPlan.name.collectAsState()
     var subscriptionStatus = subscriptionPlan.status.collectAsState()
 
-    Scaffold { innerPadding ->
+    Scaffold(
+        topBar = {
+            TopBar(
+                titleResId = R.string.billing_membership,
+                onBackTap = {
+                    navController.popBackStack()
+                }
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(top = innerPadding.calculateTopPadding() + 24.dp)

@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +28,7 @@ import com.growthday.R
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.SnackbarManager
 import com.growthday.models.state.ProfileSettingsState
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isValidFullName
@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 fun ChangeNameScreen(
     viewModel: ProfileSettingsViewModel = hiltViewModel(),
 ) {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val state by viewModel.state.collectAsState()
 
     var name by remember { mutableStateOf("") }

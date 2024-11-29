@@ -33,7 +33,7 @@ fun NavGraphBuilder.journalGraph(navController: NavHostController) {
             )
         }
         composable(
-            route = Screen.JournalUpdate.routeTemplate,
+            route = "${Screen.JournalUpdate.route}/{journalId}",
             arguments = Screen.JournalUpdate.navArgs
         ) { backStackEntry ->
             val journalId = backStackEntry.arguments?.getString("journalId")

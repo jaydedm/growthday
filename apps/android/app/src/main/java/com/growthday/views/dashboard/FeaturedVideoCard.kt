@@ -1,5 +1,6 @@
 package com.growthday.views.dashboard
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -67,15 +70,27 @@ import com.growthday.views.SkeletonView
 import kotlinx.coroutines.launch
 
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FeaturedVideoCard(
     cardState: DashboardCardItemState,
     growthLoopState: GrowthLoopState?,
-    autoplay: Boolean = false
+    isScrollTarget: Boolean
 ) {
-    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .bringIntoViewRequester(bringIntoViewRequester)
+    ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
+
+                LaunchedEffect(isScrollTarget) {
+                    if (isScrollTarget) {
+                        bringIntoViewRequester.bringIntoView()
+                    }
+                }
 
                 val status = remember(growthLoopState) {
                     growthLoopState?.getIndicatorStatusBy(cardState.id)
@@ -90,7 +105,7 @@ fun FeaturedVideoCard(
                     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                     FeaturedVideoCardContent(
                         featuredVideo = it,
-                        autoplay = autoplay
+                        autoplay = isScrollTarget
                     )
                 }
             }

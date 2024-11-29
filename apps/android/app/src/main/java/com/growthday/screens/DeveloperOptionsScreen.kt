@@ -1,14 +1,17 @@
 package com.growthday.screens
 
-import LocalYouScreenNavController
 import ToolBar
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -26,13 +29,15 @@ import com.growthday.R
 import com.growthday.models.DevToolCategory
 import com.growthday.models.DevToolOption
 import com.growthday.models.LocalDeveloperOptionsProvider
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.EnvironmentPicker
 
 @Composable
 fun DeveloperOptionsScreen() {
-    val navController = LocalYouScreenNavController.current
+    val navController = LocalAuthNavController.current
     val optionCategories = listOf(
         checklistCategory(),
         challengeCategory()
@@ -55,6 +60,10 @@ fun DeveloperOptionsScreen() {
         ) {
             item {
                 EnvironmentPicker()
+            }
+
+            item {
+                DeepLinkTesterButton()
             }
 
             optionCategories.forEach { optionCategory ->
@@ -109,6 +118,34 @@ private fun CategoryOption(option: DevToolOption) {
                     option.onToggle()
                 }
             )
+        }
+    )
+}
+
+@Composable
+private fun DeepLinkTesterButton() {
+    val navController = LocalAuthNavController.current
+    ListItem(
+        colors = ListItemDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.background,
+        ),
+        headlineContent = {
+            Text(
+                text = stringResource(R.string.deep_link_tester),
+                modifier = Modifier
+                    .padding(16.dp)
+            )
+        },
+        trailingContent = {
+            Icon(
+                imageVector = Icons.AutoMirrored.Default.ArrowForward,
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(16.dp)
+            )
+        },
+        modifier = Modifier.clickable {
+            navController.navigate(Screen.DeepLinkTester.route)
         }
     )
 }

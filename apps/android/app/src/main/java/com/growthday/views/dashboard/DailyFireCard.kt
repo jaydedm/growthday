@@ -1,12 +1,16 @@
 package com.growthday.views.dashboard
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -18,15 +22,27 @@ import com.growthday.models.state.getIndicatorStatusBy
 import com.growthday.views.SkeletonView
 import com.growthday.views.player.DailyFirePlayer
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DailyFireCard(
     cardState: DashboardCardItemState,
+    isScrollTarget: Boolean = false,
     growthLoopState: GrowthLoopState?,
-    autoplay: Boolean = false
 ) {
-    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .bringIntoViewRequester(bringIntoViewRequester)
+    ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
+
+                LaunchedEffect(isScrollTarget) {
+                    if (isScrollTarget) {
+                        bringIntoViewRequester.bringIntoView()
+                    }
+                }
 
                 val status = remember(growthLoopState) {
                     growthLoopState?.getIndicatorStatusBy(cardState.id)
@@ -41,7 +57,7 @@ fun DailyFireCard(
                     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                     DailyFirePlayer(
                         dailyFire = it,
-                        autoplay = autoplay
+                        autoplay = isScrollTarget
                     )
                 }
             }

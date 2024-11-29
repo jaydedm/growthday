@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Intent
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import com.growthday.services.replicator.BranchReplicator
 import io.branch.referral.Branch
 
 object BranchService {
@@ -35,10 +36,15 @@ object BranchService {
                         Log.i(TAG, "control params " + linkProperties.controlParams)
                     }
                 }
-            }.withData(activity.intent.data).init()
+            }
+            .withData(activity.intent.data).init()
     }
 
-    fun handleNewIntent(activity: AppCompatActivity, intent: Intent) {
+    fun handleNewIntent(
+        activity: AppCompatActivity,
+        intent: Intent,
+        branchReplicator: BranchReplicator
+    ) {
         activity.intent = intent;
         if (intent.hasExtra("branch_force_new_session") && intent.getBooleanExtra(
                 "branch_force_new_session", false
@@ -48,7 +54,10 @@ object BranchService {
                 if (error != null) {
                     Log.e(TAG, error.message)
                 } else if (referringParams != null) {
-                    Log.i(TAG, referringParams.toString())
+                    val uriString = referringParams.optString("${'$'}android_deeplink_path")
+                    if (!uriString.isNullOrBlank()) {
+                        branchReplicator.sendEvent(uriString)
+                    }
                 }
             }.reInit()
         }

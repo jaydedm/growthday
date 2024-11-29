@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +27,7 @@ import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.SnackbarManager
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isValidEmail
@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ChangeEmailScreen() {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val authSession = LocalAuthSession.current
     var email by remember { mutableStateOf("") }
     var confirmationCode by remember { mutableStateOf("") }
@@ -89,7 +89,11 @@ fun ChangeEmailScreen() {
                 isVisible = true,
                 title = stringResource(R.string.settings_email_title),
                 onBackClick = { youNavController.popBackStack() },
-                actions = { ChangeEmailActions(buttonTitle = buttonTitle, onClick = { handleSave() }) }
+                actions = {
+                    ChangeEmailActions(
+                        buttonTitle = buttonTitle,
+                        onClick = { handleSave() })
+                }
             )
         }
     ) { innerPadding ->
@@ -100,7 +104,7 @@ fun ChangeEmailScreen() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.Start
         ) {
-           if (!isEmailConfirmationSent) {
+            if (!isEmailConfirmationSent) {
                 TextField(
                     modifier = Modifier
                         .textFieldDefault(),

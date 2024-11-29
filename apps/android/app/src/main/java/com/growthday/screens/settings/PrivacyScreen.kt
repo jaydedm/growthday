@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -33,8 +32,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
 import com.growthday.models.PrivacyEditNameViewModel
 import com.growthday.models.state.PrivacyProfileState
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.TopBar
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
@@ -43,7 +44,7 @@ import com.growthday.views.modifiers.ButtonType
 fun PrivacyScreen(
     viewModel: PrivacyEditNameViewModel = hiltViewModel()
 ) {
-    val navigation = LocalYouScreenNavController.current
+    val navigation = LocalAuthNavController.current
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
     var displayName = remember { mutableStateOf("") }
@@ -52,7 +53,14 @@ fun PrivacyScreen(
         displayName.value = (state as? PrivacyProfileState.Data)?.profile?.displayName.orEmpty()
     }
 
-    Scaffold { innerPadding ->
+    Scaffold(
+        topBar = {
+            TopBar(
+                onBackTap = { navigation.popBackStack() },
+                titleResId = R.string.privacy,
+            )
+        }
+    ) { innerPadding ->
         Column(
             Modifier
                 .fillMaxSize()
@@ -66,7 +74,7 @@ fun PrivacyScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(onClick = {navigation.navigate("privacy/protect-privacy")})
+                        .clickable(onClick = { navigation.navigate("privacy/protect-privacy") })
                         .padding(top = 24.dp, bottom = 24.dp, start = 16.dp, end = 24.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -95,7 +103,12 @@ fun PrivacyScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(onClick = {
-                            navigation.navigate("privacy/edit-name/{initialName}".replace(oldValue = "{initialName}", newValue = displayName.value))
+                            navigation.navigate(
+                                "privacy/edit-name/{initialName}".replace(
+                                    oldValue = "{initialName}",
+                                    newValue = displayName.value
+                                )
+                            )
                         })
                         .padding(top = 24.dp, bottom = 24.dp, start = 16.dp, end = 24.dp),
                     verticalAlignment = Alignment.CenterVertically,

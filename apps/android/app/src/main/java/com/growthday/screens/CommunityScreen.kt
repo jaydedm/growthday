@@ -37,9 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.amplifyframework.datastore.generated.model.Meetup
-import com.google.gson.Gson
 import com.growthday.R
 import com.growthday.extensions.getShareUrl
 import com.growthday.models.CommunityViewModel
@@ -63,6 +61,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun CommunityScreen(
     onBottomBarVisibilityChange: (Boolean) -> Unit,
+    tab: Tab = Tab.Feed,
     viewModel: CommunityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -74,6 +73,10 @@ fun CommunityScreen(
 
     LaunchedEffect(Unit) {
         viewModel.initialize()
+    }
+
+    LaunchedEffect(tab) {
+        viewModel.onTabSelected(tab)
     }
 
     Scaffold(
@@ -105,7 +108,13 @@ fun CommunityScreen(
                             goingMeetupList = data.goingMeetupList,
                             hostingMeetupList = data.hostingMeetupList,
                             navigateToMeetupDetail = { slugId ->
-                                authNavController.navigate("${Screen.MeetupDetails.route}/$slugId")
+                                authNavController.navigate(
+                                    Screen.MeetupDetails.createRoute(
+                                        mapOf(
+                                            "meetupId" to slugId
+                                        )
+                                    )
+                                )
                             },
                             onCreateRSVP = viewModel::onCreateRSVP
                         )

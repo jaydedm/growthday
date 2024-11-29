@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
 import com.growthday.models.PrivacyEditNameViewModel
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -43,7 +43,7 @@ import com.growthday.styles.typography
 fun PrivacyEditNameScreen(
     viewModel: PrivacyEditNameViewModel = hiltViewModel(),
 ) {
-    val navigation = LocalYouScreenNavController.current
+    val navigation = LocalAuthNavController.current
     val profileState by viewModel.state.collectAsState()
     val isUpdateComplete by viewModel.isUpdateComplete.collectAsState()
     val initialNameValue =

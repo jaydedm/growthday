@@ -116,7 +116,13 @@ fun JournalDetail(
                         modifier = Modifier
                             .padding(horizontal = 8.dp)
                             .clickable {
-                                navController.navigate("${Screen.JournalUpdate.route}/${journal.id}")
+                                navController.navigate(
+                                    Screen.JournalUpdate.createRoute(
+                                        mapOf(
+                                            "journalId" to journal.id
+                                        )
+                                    )
+                                )
                             },
                         verticalAlignment = Alignment.CenterVertically
                     ) {

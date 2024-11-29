@@ -27,6 +27,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,15 +57,20 @@ import com.growthday.styles.typography
 import com.growthday.utils.LifescoreCalculator
 import com.growthday.utils.LifescoreMetric
 import com.growthday.views.ExpandableCard
+import com.growthday.views.TopBar
 import com.growthday.views.journal.CreateJournal
 import com.growthday.views.lifescores.LifescoreChart
+import com.growthday.views.lifescores.LifescoreTimeRangeFilter
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.round
 
 @Composable
-fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
+fun LifescoreHistoryScreen(
+    frequencyFromDeeplink: String? = null,
+    onBackTap: () -> Unit
+) {
 
     val viewModel = LocalLifescoreViewModelProvider.current
     var lifescoreType = viewModel.lifescoreType.collectAsState()
@@ -88,61 +94,73 @@ fun LifescoreHistoryScreen(frequencyFromDeeplink: String? = null) {
         )
     }
 
-    Box(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Column(
+    Scaffold(
+        topBar = {
+            TopBar(
+                titleResId = R.string.life_scores_label,
+                onBackTap = { onBackTap() },
+                actions = { LifescoreTimeRangeFilter() }
+            )
+        }
+    ) { padding ->
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .padding(padding)
         ) {
-            LifescoreTabs(
-                selectedTab = lifescoreType.value,
-                onClick = { lifescoreType ->
-                    viewModel.setLifescoreType(lifescoreType)
-                    viewModel.setLifescoreMetricFilter(AssessmentPrompt.ALL)
-                    viewModel.setTimeRangeFilter(LifescoreTimeRange.THIRTY_DAYS)
-                }
-            )
-            LifescoreMetricFilter()
-            LifescoreChart(
-                lifescoreLoading = lifescoreLoading,
-                verticalAxisStep = 25.0,
-                modifierCallback = { lifescoreData ->
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                }
-            )
-            AverageScoreCard()
-
-            Text(
-                text = stringResource(R.string.lifescore_history_activity_section),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
+            Column(
                 modifier = Modifier
-                    .align(Alignment.Start)
-                    .padding(16.dp)
-            )
-
-            lifescores.mapIndexed { index, lifescore ->
-                val previousLifescore = if (index != lifescores.size - 1) {
-                    lifescores[index + 1]
-                } else {
-                    null
-                }
-
-                ExpandableCard(
-                    CardHeader = {
-                        LifescoreMetricCardHeader(lifescore)
-                    },
-                    CardContent = {
-                        LifescoreMetricCardContent(lifescore, previousLifescore)
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                LifescoreTabs(
+                    selectedTab = lifescoreType.value,
+                    onClick = { lifescoreType ->
+                        viewModel.setLifescoreType(lifescoreType)
+                        viewModel.setLifescoreMetricFilter(AssessmentPrompt.ALL)
+                        viewModel.setTimeRangeFilter(LifescoreTimeRange.THIRTY_DAYS)
                     }
                 )
-            }
+                LifescoreMetricFilter()
+                LifescoreChart(
+                    lifescoreLoading = lifescoreLoading,
+                    verticalAxisStep = 25.0,
+                    modifierCallback = { lifescoreData ->
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp)
+                    }
+                )
+                AverageScoreCard()
 
+                Text(
+                    text = stringResource(R.string.lifescore_history_activity_section),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .align(Alignment.Start)
+                        .padding(16.dp)
+                )
+
+                lifescores.mapIndexed { index, lifescore ->
+                    val previousLifescore = if (index != lifescores.size - 1) {
+                        lifescores[index + 1]
+                    } else {
+                        null
+                    }
+
+                    ExpandableCard(
+                        CardHeader = {
+                            LifescoreMetricCardHeader(lifescore)
+                        },
+                        CardContent = {
+                            LifescoreMetricCardContent(lifescore, previousLifescore)
+                        }
+                    )
+                }
+
+            }
         }
     }
 }

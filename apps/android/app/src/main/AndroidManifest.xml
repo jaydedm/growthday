@@ -70,10 +70,10 @@
         <category android:name="android.intent.category.BROWSABLE" />
 
         <data
-          android:host="ucymk.app.link"
+          android:host="growthday.app.link"
           android:scheme="https" />
         <data
-          android:host="ucymk-alternate.app.link"
+          android:host="growthday-alternate.app.link"
           android:scheme="https" />
       </intent-filter>
 
@@ -85,10 +85,10 @@
         <category android:name="android.intent.category.BROWSABLE" />
 
         <data
-          android:host="ucymk.test-app.link"
+          android:host="growthday.test-app.link"
           android:scheme="https" />
         <data
-          android:host="ucymk-alternate.test-app.link"
+          android:host="growthday-alternate.test-app.link"
           android:scheme="https" />
       </intent-filter>
 

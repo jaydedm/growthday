@@ -1,7 +1,6 @@
 package com.growthday.views.dashboard
 
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,11 +24,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.braze.enums.CardType
@@ -38,9 +35,9 @@ import com.braze.models.cards.Card
 import com.braze.models.cards.ImageOnlyCard
 import com.braze.models.cards.ShortNewsCard
 import com.braze.models.cards.TextAnnouncementCard
+import com.growthday.extensions.handleNavigation
 import com.growthday.models.RecommendedShelfViewModel
 import com.growthday.navigation.LocalAuthNavController
-import com.growthday.navigation.ROOT_URL
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -70,7 +67,6 @@ fun RecommendedShelf(viewModel: RecommendedShelfViewModel = hiltViewModel()) {
 
 @Composable
 fun Card.View() {
-    val uriHandler = LocalUriHandler.current
     val navController = LocalAuthNavController.current
     val cardModifier = Modifier
         .background(
@@ -78,7 +74,7 @@ fun Card.View() {
             shape = RoundedCornerShape(12.dp)
         )
         .clickable {
-            this.handleClick(navController, uriHandler)
+            this.handleClick(navController)
         }
 
     @Composable
@@ -193,29 +189,10 @@ fun Card.View() {
 
 /**
  * Attempts to navigate to the deeplink if one is set (Card.url)
- * If no matching deeplink is found, attempts to redirect to the provided URL
  * */
-fun Card.handleClick(navController: NavController, uriHandler: UriHandler) {
+fun Card.handleClick(navController: NavHostController) {
     this.logClick()
     this.logImpression()
     if (url.isNullOrBlank()) return
-
-    navController.apply {
-        try {
-            navigate(Uri.parse("$ROOT_URL/$url"))
-        } catch (e: IllegalArgumentException) {
-            try {
-                if (url!!.startsWith("https")) {
-                    uriHandler.openUri(url!!)
-                } else {
-                    uriHandler.openUri("$ROOT_URL/$url")
-                }
-            } catch (e: IllegalArgumentException) {
-                Log.e(
-                    "BrazeContentCard",
-                    "No matching deeplink found for, and unable to redirect to: $url"
-                )
-            }
-        }
-    }
+    navController.handleNavigation(Uri.parse(url))
 }

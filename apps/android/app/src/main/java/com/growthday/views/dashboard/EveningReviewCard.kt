@@ -1,11 +1,14 @@
 package com.growthday.views.dashboard
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -31,21 +34,34 @@ import com.growthday.styles.typography
 import com.growthday.views.SkeletonView
 import kotlinx.coroutines.flow.map
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EveningReviewCard(
     cardState: DashboardCardItemState,
     growthLoopState: GrowthLoopState?,
-    onSetGrowthLoopStep: (GrowthLoopStep) -> Unit = {}
+    onSetGrowthLoopStep: (GrowthLoopStep) -> Unit = {},
+    isScrollTarget: Boolean
 ) {
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val lifescoresViewModel = LocalLifescoreViewModelProvider.current
 
     LaunchedEffect(Unit) {
         lifescoresViewModel.getDailyLifescores(1)
     }
 
-    Row(modifier = Modifier.padding(horizontal = 16.dp)) {
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .bringIntoViewRequester(bringIntoViewRequester)
+    ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
+
+                LaunchedEffect(isScrollTarget) {
+                    if (isScrollTarget) {
+                        bringIntoViewRequester.bringIntoView()
+                    }
+                }
 
                 val parentId = dashboardParentId(cardState.id)
 

@@ -1,9 +1,6 @@
-import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,34 +9,26 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavDeepLink
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.screens.BillingScreen
+import com.growthday.screens.CheckListScreen
 import com.growthday.screens.DeveloperOptionsScreen
 import com.growthday.screens.FeedbackScreen
 import com.growthday.screens.GiftScreen
-import com.growthday.screens.NotesScreen
+import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.ReferralScreen
-import com.growthday.screens.YouScreen
 import com.growthday.screens.settings.ChangeEmailScreen
 import com.growthday.screens.settings.ChangeNameScreen
 import com.growthday.screens.settings.ChangePasswordScreen
@@ -56,60 +45,8 @@ import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
-import com.growthday.views.PaywallView
 import com.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
-
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@Composable
-fun YouStack() {
-    val youNavController = rememberNavController()
-    val youStackScreens = YouStackScreens.All.getItems()
-    val currentRoute = youNavController.currentDestination?.route
-    val title = youStackScreens.find { it.route == currentRoute }?.title ?: ""
-    val backStackEntry by youNavController.currentBackStackEntryAsState()
-    val canPop = backStackEntry != null && youNavController.previousBackStackEntry != null
-    val showTopBar = youStackScreens.find { it.route == currentRoute }?.showTopBar ?: true
-
-    CompositionLocalProvider(LocalYouScreenNavController provides youNavController) {
-        Scaffold(
-            topBar = {
-                ToolBar(
-                    isVisible = canPop && showTopBar,
-                    title = title,
-                    onBackClick = { youNavController.popBackStack() }
-                )
-            },
-        ) {
-            NavHost(
-                navController = youNavController,
-                startDestination = "you_screen",
-            ) {
-                composable("you_screen") {
-                    YouScreen()
-                }
-
-                composable(route = "paywall") {
-                    PaywallView(dismissRequest = { youNavController.popBackStack() })
-                }
-
-                youStackScreens.forEach { item ->
-                    composable(
-                        route = item.route,
-                        enterTransition = { ->
-                            slideInHorizontally(initialOffsetX = { it })
-                        },
-                        exitTransition = {
-                            slideOutHorizontally(targetOffsetX = { it })
-                        }
-                    ) {
-                        item.screen()
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable
 fun ToolBar(
@@ -177,25 +114,22 @@ sealed class YouStackScreens() {
     data object TopSection : YouStackScreens() {
         @Composable
         override fun getItems(): List<MenuItemData> {
-            val authNavController = LocalAuthNavController.current
+            val navController = LocalAuthNavController.current
 
             return listOf(
                 MenuItemData(
                     title = stringResource(R.string.my_profile),
                     icon = R.drawable.my_profile,
                     route = Screen.MyProfile.route,
-                    screen = { },
+                    screen = { MyProfileScreen() },
                     showTopBar = false,
                     testTag = Identifiers.Screens.You.myProfileButton,
-                    onClick = {
-                        authNavController.navigate(Screen.MyProfile.route)
-                    }
                 ),
                 MenuItemData(
                     title = stringResource(R.string.notes),
                     icon = R.drawable.notes,
-                    route = "detail_screen/Notes",
-                    screen = { NotesScreen() },
+                    route = Screen.NotesStack.routeTemplate,
+                    screen = {},
                     showTopBar = false,
                     testTag = Identifiers.Screens.You.notesButton
                 ),
@@ -203,22 +137,21 @@ sealed class YouStackScreens() {
                     title = stringResource(R.string.checklists),
                     icon = R.drawable.ic_checklist,
                     route = Screen.Checklist.routeTemplate,
-                    screen = {},
+                    deepLinks = Screen.Checklist.deepLinks,
+                    screen = {
+                        CheckListScreen(
+                            onBackTap = { navController.popBackStack() },
+                        )
+                    },
                     showTopBar = false,
                     testTag = Identifiers.Screens.You.checklistsButton,
-                    onClick = {
-                        authNavController.navigate(Screen.Checklist.routeTemplate)
-                    }
                 ),
                 MenuItemData(
                     title = stringResource(R.string.life_scores_label),
                     icon = R.drawable.lifescore,
-                    route = Screen.LifeScores.route,
+                    route = Screen.LifeScoreStack.route,
                     screen = {},
                     testTag = Identifiers.Screens.You.lifeScoresButton,
-                    onClick = {
-                        authNavController.navigate(Screen.LifeScores.route)
-                    }
                 ),
                 MenuItemData(
                     title = stringResource(R.string.give_a_gift),
@@ -399,11 +332,8 @@ data class MenuItemData(
     val title: String,
     val icon: Int,
     val route: String,
+    val deepLinks: List<NavDeepLink> = emptyList(),
     val screen: @Composable () -> Unit,
     val onClick: (() -> Unit)? = null,
     val showTopBar: Boolean? = true
 )
-
-val LocalYouScreenNavController = compositionLocalOf<NavHostController> {
-    error("NavController not provided")
-}

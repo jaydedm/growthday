@@ -9,7 +9,8 @@ import androidx.navigation.navDeepLink
 import com.growthday.R
 import org.jetbrains.annotations.NonNls
 
-const val ROOT_URL = "https://app.growthday.com"
+//const val ROOT_URL = "https://app.growthday.com"
+
 
 sealed class Screen(
     @NonNls val route: String,
@@ -49,8 +50,13 @@ sealed class Screen(
     )
 
     data object SignIn : Screen(
-        "Sign In",
+        "/sign-in",
         R.string.sign_in,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI${DeepLinks.Unauthenticated.SIGN_IN.value}"
+            }
+        )
     )
 
     data object SignUp : Screen(
@@ -74,28 +80,42 @@ sealed class Screen(
     )
 
     data object Dashboard : Screen(
-        "Dashboard",
+        "/{card}",
         R.string.home_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = ROOT_URL
+                uriPattern = "$ROOT_URI/{card}"
             },
-
-            navDeepLink {
-                uriPattern = "$ROOT_URL/{autoplay}"
-            }
         ),
         navArgs = listOf(
-            navArgument("autoplay") {
+            navArgument("card") {
                 type = NavType.StringType
                 nullable = true
-            },
+                defaultValue = null
+            }
         )
     )
 
     data object LifescoreAssessment : Screen(
-        "Lifescore Assessment",
-        R.string.lifescores_label
+        "/you/life-scores/assessments/{frequency}",
+        R.string.lifescores_label,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern =
+                    "$ROOT_URI${DeepLinks.Authenticated.LIFE_SCORE_ASSESSMENT.value}"
+            }
+        ),
+        navArgs = listOf(
+            navArgument("frequency") {
+                type = NavType.StringType
+                defaultValue = "daily"
+            }
+        )
+    )
+
+    data object LifeScoreStack : Screen(
+        "you/life-scores",
+        R.string.life_scores_label,
     )
 
     data object Journal : Screen(
@@ -103,10 +123,10 @@ sealed class Screen(
         R.string.journal_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/journal"
+                uriPattern = "$ROOT_URI/journal"
             },
             navDeepLink { // TODO: Refactor nav, should go directly to journal create screen
-                uriPattern = "$ROOT_URL/journal/add"
+                uriPattern = "$ROOT_URI/journal/add"
             }
         )
     )
@@ -151,51 +171,23 @@ sealed class Screen(
     )
 
     data object LifeScores : Screen(
-        "Life Scores",
+        "/you/life-scores/summary",
         R.string.life_scores_label,
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern =
-                    "$ROOT_URL/life-scores"
-            },
-            navDeepLink {
-                uriPattern =
-                    "$ROOT_URL/life-scores/{assessments}/{frequency}"
-            },
-            navDeepLink {
-                uriPattern =
-                    "$ROOT_URL/life-scores/{assessments}/{history}/{frequency}"
-            },
-        ),
-        navArgs = listOf(
-            navArgument("assessments") {
-                type = NavType.StringType
-                nullable = true
-            },
-            navArgument("history") {
-                type = NavType.StringType
-                nullable = true
-            },
-            navArgument("frequency") {
-                type = NavType.StringType
-                nullable = true
-            }
-        )
     )
 
     data object Learn : Screen(
-        "Learn",
+        "/learn/{entityType}/{entityId}/{childEntityId}",
         R.string.learn_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/learn"
+                uriPattern = "$ROOT_URI/learn"
             },
             navDeepLink {
-                uriPattern = "$ROOT_URL/learn/{entityType}/{entityId}"
+                uriPattern = "$ROOT_URI/learn/{entityType}/{entityId}"
             },
             navDeepLink {
                 uriPattern =
-                    "$ROOT_URL/learn/{entityType}/{entityId}/{childEntityId}"
+                    "$ROOT_URI/learn/{entityType}/{entityId}/{childEntityId}"
             }
         ),
         navArgs = listOf(
@@ -215,26 +207,45 @@ sealed class Screen(
     )
 
     data object Checklist : Screen(
-        "Checklist",
-        R.string.checklist
+        "/you/checklist",
+        R.string.checklist,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI${DeepLinks.Authenticated.CHECKLIST.value}"
+            },
+        ),
+    )
+
+    data object YouStack : Screen(
+        "/you",
+        R.string.you_label
     )
 
     data object Community : Screen(
-        "Community",
+        "/community/{tab}",
         R.string.community_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/community"
+                uriPattern = "$ROOT_URI/community"
+            },
+            navDeepLink {
+                uriPattern = "$ROOT_URI/community/{tab}"
+            }
+        ),
+        navArgs = listOf(
+            navArgument("tab") {
+                type = NavType.StringType
+                nullable = true
             }
         )
     )
 
     data object BrendonAIWebView : Screen(
-        "BrendonAI WebView",
+        "/ai/{id}",
         R.string.brendonai_webview,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/ai/{id}"
+                uriPattern = "$ROOT_URI/ai/{id}"
             }
         ),
         navArgs = listOf(
@@ -250,28 +261,53 @@ sealed class Screen(
         R.string.notifications_label
     )
 
+    data object NoteDetail : Screen(
+        "/notes/detail/{noteId}",
+        R.string.notes_label,
+        navArgs = listOf(
+            navArgument("noteId") {
+                type = NavType.StringType
+            }
+        )
+    )
+
+    data object NotesScreen : Screen(
+        "/notes/view",
+        R.string.notes_label,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/notes/view"
+            }
+        )
+    )
+
+    data object NotesStack : Screen(
+        "/notes",
+        R.string.notes_label
+    )
+
     data object You : Screen(
-        "You",
+        "menu",
         R.string.you_label
     )
 
     data object ViewAll : Screen(
-        "View All",
+        "/learn/{entityType}",
         R.string.view_all,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/learn/{entityType}"
+                uriPattern = "$ROOT_URI/learn/{entityType}"
             }
         ),
         navArgs = listOf(navArgument("entityType") { type = NavType.StringType })
     )
 
     data object ViewAllChallenges : Screen(
-        "View All Challenges",
+        "/learn/challenges",
         R.string.view_all_challenges,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/learn/challenges"
+                uriPattern = "$ROOT_URI/learn/challenges"
             },
         ),
     )
@@ -281,7 +317,7 @@ sealed class Screen(
         R.string.view_all_events,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/learn/events"
+                uriPattern = "$ROOT_URI/learn/events"
             },
         ),
     )
@@ -291,7 +327,7 @@ sealed class Screen(
         R.string.my_profile_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/profile"
+                uriPattern = "$ROOT_URI/profile"
             }
         )
     )
@@ -301,7 +337,7 @@ sealed class Screen(
         R.string.referral_program,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/settings/referral"
+                uriPattern = "$ROOT_URI/settings/referral"
             }
         )
     )
@@ -316,7 +352,7 @@ sealed class Screen(
         R.string.challenge_label,
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URL/challenges/view/{challengeId}"
+                uriPattern = "$ROOT_URI/challenges/view/{challengeId}"
             }
         ),
         navArgs = listOf(navArgument("challengeId") { type = NavType.StringType })
@@ -328,8 +364,19 @@ sealed class Screen(
     )
 
     data object MeetupDetails : Screen(
-        "Meetup Details",
-        R.string.meetup_detail_label
+        "/community/meetup/{meetupId}",
+        R.string.meetup_detail_label,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/community/meetup/{meetupId}"
+            }
+        ),
+        navArgs = listOf(navArgument("meetupId") { type = NavType.StringType })
+    )
+
+    data object DeepLinkTester : Screen(
+        "Deep Link Tester",
+        R.string.deep_link_tester
     )
 
     data object DailyCall : Screen(

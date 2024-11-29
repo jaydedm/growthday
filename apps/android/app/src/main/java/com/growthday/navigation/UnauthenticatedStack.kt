@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
@@ -28,6 +29,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.growthday.R
+import com.growthday.extensions.handleNavigation
+import com.growthday.models.UnauthenticatedViewModel
 import com.growthday.screens.ForgotPasswordScreen
 import com.growthday.screens.PasswordChangeCompleteScreen
 import com.growthday.screens.ResetPasswordScreen
@@ -35,6 +38,7 @@ import com.growthday.screens.SignInScreen
 import com.growthday.screens.SignUpScreen
 import com.growthday.screens.WelcomeScreen
 import com.growthday.services.analytics.AnalyticsService
+import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
 
 data class ForgotPasswordState(
@@ -48,7 +52,9 @@ val LocalUnauthNavController =
     compositionLocalOf<NavHostController> { error("No Unauthenticated Nav Controller provided") }
 
 @Composable
-fun UnauthenticatedStack() {
+fun UnauthenticatedStack(
+    viewModel: UnauthenticatedViewModel = hiltViewModel()
+) {
     val navController = rememberNavController()
 
     navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, _: Bundle? ->
@@ -93,6 +99,14 @@ fun UnauthenticatedStack() {
                 content = { PasswordChangeCompleteScreen() }
             )
         }
+        DeepLinkHandler(
+            deepLinkFlow = viewModel.branchDeeplinkUri,
+            excludedPaths = DeepLinks.Authenticated.entries.map { it.value },
+            handle = {
+                navController.handleNavigation(it)
+                viewModel.clearBranchEvent()
+            }
+        )
     }
 }
 

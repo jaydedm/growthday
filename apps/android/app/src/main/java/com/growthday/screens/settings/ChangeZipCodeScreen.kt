@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +23,7 @@ import com.amplifyframework.auth.result.step.AuthUpdateAttributeStep
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.SnackbarManager
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isValidZipCode
@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ChangeZipCodeScreen() {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val authSession = LocalAuthSession.current
     var zipcode by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }

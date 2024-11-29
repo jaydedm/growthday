@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -21,11 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -47,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
 import com.growthday.extensions.TimeOfDay
+import com.growthday.extensions.handleNavigation
 import com.growthday.extensions.timeOfDay
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.state.DashboardCardState
@@ -57,9 +57,9 @@ import com.growthday.models.state.ProfileState
 import com.growthday.models.state.StreakState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
-import com.growthday.navigation.handleNavigation
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.LockInPortraitMode
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.views.CastButton
 import com.growthday.views.SkeletonView
@@ -74,9 +74,6 @@ import com.growthday.views.dashboard.GrowthLoopCompletionModal
 import com.growthday.views.dashboard.GrowthLoopStep
 import com.growthday.views.dashboard.LeaderboardCard
 import com.growthday.views.dashboard.MindsetCard
-import com.growthday.views.dashboard.GrowthLoopBottomSheet
-import com.growthday.views.dashboard.LeaderboardCard
-import com.growthday.views.dashboard.MindsetCard
 import com.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
 import java.time.LocalTime
@@ -86,8 +83,7 @@ import java.util.Date
 @Composable
 fun DashboardScreen(
     viewModel: DashboardScreenModel,
-    startDailyFire: Boolean = false,
-    startFeaturedVideo: Boolean = false,
+    cardScrollTarget: String? = null,
     navigateToLeaderboard: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
@@ -107,6 +103,8 @@ fun DashboardScreen(
             isShowingCompletionModal = it
         }
     }
+
+    LockInPortraitMode()
 
     val uiState = remember(scrollState.value, scrollState.maxValue, currentShelf) {
         DashboardUIState(
@@ -155,16 +153,17 @@ fun DashboardScreen(
                     state = state,
                     uiState = uiState,
                     scrollState = scrollState,
+                    onShelfSelected = { currentShelf = it },
+                    navigateToLeaderboard = navigateToLeaderboard,
+                    cardScrollTarget = cardScrollTarget,
                     onGrowthLoopStepSelected = {
                         scope.launch {
                             activeGrowthLoopStep = it
                         }
                     },
-                    onShelfSelected = { currentShelf = it },
-                    startDailyFire = startDailyFire,
-                    startFeaturedVideo = startFeaturedVideo,
-                    modifier = Modifier.padding(padding),
-                    navigateToLeaderboard = navigateToLeaderboard
+                    modifier = Modifier.padding(
+                        top = padding.calculateTopPadding(),
+                    ),
                 )
             }
         }
@@ -178,10 +177,9 @@ private fun Content(
     scrollState: ScrollState,
     onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
     onShelfSelected: (DashboardShelf) -> Unit,
-    startDailyFire: Boolean,
-    startFeaturedVideo: Boolean,
     modifier: Modifier,
-    navigateToLeaderboard: () -> Unit = {}
+    navigateToLeaderboard: () -> Unit = {},
+    cardScrollTarget: String? = null
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -207,8 +205,7 @@ private fun Content(
                     cardState = state.dashboardCardState,
                     growthLoopState = state.growthLoopState,
                     onGrowthLoopStepSelected = onGrowthLoopStepSelected,
-                    startDailyFire = startDailyFire,
-                    startFeaturedVideo = startFeaturedVideo
+                    cardScrollTarget = cardScrollTarget
                 )
 
                 when (state.streakState) {
@@ -230,44 +227,49 @@ private fun Content(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Cards(
     cardState: DashboardCardState?,
     growthLoopState: GrowthLoopState?,
     onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
-    startDailyFire: Boolean,
-    startFeaturedVideo: Boolean
+    cardScrollTarget: String? = null
 ) {
+
     when (cardState) {
         is DashboardCardState.Data -> {
+
             DailyFireCard(
                 cardState = cardState.dailyFireState,
                 growthLoopState = growthLoopState,
-                autoplay = startDailyFire
+                isScrollTarget = cardScrollTarget == "daily-fire",
             )
 
             MindsetCard(
                 cardState = cardState.mindsetCardState,
                 growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected
+                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                isScrollTarget = cardScrollTarget == "morning-mindset"
             )
 
             ChecklistCard(
                 cardState = cardState.checklistCardState,
                 growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected
+                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                isScrollTarget = cardScrollTarget == "checklist"
             )
 
             FeaturedVideoCard(
                 cardState = cardState.featuredVideo,
                 growthLoopState = growthLoopState,
-                autoplay = startFeaturedVideo
+                isScrollTarget = cardScrollTarget == "featured-video"
             )
 
             EveningReviewCard(
                 cardState = cardState.eveningReviewCardState,
                 growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected
+                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                isScrollTarget = cardScrollTarget == "evening-reflection"
             )
         }
 

@@ -22,6 +22,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,11 +41,12 @@ import com.growthday.R
 import com.growthday.enums.OfferPlacement
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
-import com.growthday.navigation.LocalLifescoreNavController
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.navigation.Screen
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.LocalPaywallProviderModel
+import com.growthday.views.TopBar
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
 import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.modifiers.Button
@@ -57,7 +59,7 @@ import java.util.Locale
 @Composable
 fun LifeScoreScreen() {
     val paywallProvider = LocalPaywallProviderModel.current
-    val navController = LocalLifescoreNavController.current
+    val navController = LocalAuthNavController.current
     val viewModel = LocalLifescoreViewModelProvider.current
     val lifescoreType by viewModel.lifescoreType.collectAsState()
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
@@ -79,77 +81,97 @@ fun LifeScoreScreen() {
         viewModel.getWholeLifeLifescores(30 * 6)
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            LifescoreTabs(
-                lifescoreType,
-                { lifescoreType -> viewModel.setLifescoreType(lifescoreType) })
-        }
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.primary)
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant),
-        ) {
-            Text(
-                text = formattedDate,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+    Scaffold(
+        topBar = {
+            TopBar(
+                titleResId = R.string.life_scores_label,
+                onBackTap = { navController.popBackStack() }
             )
         }
-
+    ) { paddingValues ->
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceEvenly,
             modifier = Modifier
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState())
+                .fillMaxSize()
+                .padding(paddingValues)
         ) {
-            if (lifescores.isEmpty() && !lifescoreLoading) {
-                FirstLifescoreTipSheet()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                LifescoreTabs(
+                    lifescoreType,
+                    { lifescoreType -> viewModel.setLifescoreType(lifescoreType) })
             }
-            LifescoreCard()
-            LifescoreChart(
-                lifescoreLoading = lifescoreLoading,
-                modifierCallback = { lifescoreData ->
-                    Modifier.padding(horizontal = 16.dp)
-                })
-            Button(modifier = Modifier
-                .padding(vertical = 0.dp)
-                .buttonDefault()
-                .fillMaxWidth(),
-                type = ButtonType.Primary,
-                onClick = {
-                    paywallProvider.showPaywallForLockedContent(
-                        placement = OfferPlacement.LIFESCORES,
-                        validEntitlementsClickHandler = {
-                            navController.navigate(
-                                Screen.LifescoreAssessment.routeTemplate,
-                            )
-                        },
-                        onComplete = { hasPurchased ->
-                            if (hasPurchased) {
-                                navController.navigate(
-                                    Screen.LifescoreAssessment.routeTemplate,
-                                )                            }
-                        }
-                    )
-                }) {
-                Text(stringResource(R.string.lifescores_take_assessment_button_text))
-            }
-        }
-        GrowthCoinSnackbar(title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
-            coinCount = 1,
-            visible = growthCoin != null,
-            onDismiss = { viewModel.resetGrowthCoin() })
 
+            HorizontalDivider(color = MaterialTheme.colorScheme.primary)
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Text(
+                    text = formattedDate,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                )
+            }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceEvenly,
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                if (lifescores.isEmpty() && !lifescoreLoading) {
+                    FirstLifescoreTipSheet()
+                }
+                LifescoreCard()
+                LifescoreChart(
+                    lifescoreLoading = lifescoreLoading,
+                    modifierCallback = { lifescoreData ->
+                        Modifier.padding(horizontal = 16.dp)
+                    })
+                Button(modifier = Modifier
+                    .padding(vertical = 0.dp)
+                    .buttonDefault()
+                    .fillMaxWidth(),
+                    type = ButtonType.Primary,
+                    onClick = {
+                        paywallProvider.showPaywallForLockedContent(
+                            placement = OfferPlacement.LIFESCORES,
+                            validEntitlementsClickHandler = {
+                                navController.navigate(
+                                    Screen.LifescoreAssessment.createRoute(
+                                        mapOf(
+                                            "frequency" to lifescoreType.shortName
+                                        )
+                                    ),
+                                )
+                            },
+                            onComplete = { hasPurchased ->
+                                if (hasPurchased) {
+                                    navController.navigate(
+                                        Screen.LifescoreAssessment.createRoute(
+                                            mapOf(
+                                                "frequency" to lifescoreType.shortName
+                                            )
+                                        ),
+                                    )
+                                }
+                            }
+                        )
+                    }) {
+                    Text(stringResource(R.string.lifescores_take_assessment_button_text))
+                }
+            }
+            GrowthCoinSnackbar(title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
+                coinCount = 1,
+                visible = growthCoin != null,
+                onDismiss = { viewModel.resetGrowthCoin() })
+
+        }
     }
 }
 
@@ -180,7 +202,7 @@ fun LifescoreTabs(
 @Composable
 fun LifescoreCard() {
     val viewModel = LocalLifescoreViewModelProvider.current
-    val navController = LocalLifescoreNavController.current
+    val navController = LocalAuthNavController.current
     val (averagePercent, pastDaysStringId, scores) = getLifescoreCardData(viewModel)
 
     val scoreText = "$scores " + if (scores != 1) stringResource(R.string.lifescore_plural_score)

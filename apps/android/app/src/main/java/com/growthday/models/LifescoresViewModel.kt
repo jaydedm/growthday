@@ -270,9 +270,13 @@ data class LifescoreMetricFilter(
     val filterDbField: String
 )
 
-enum class LifescoreType(val value: Int, val displayName: String) {
-    DAILY(0, "Daily Habit Score"),
-    WHOLE_LIFE(1, "Whole Life Score")
+enum class LifescoreType(
+    val value: Int,
+    val displayName: String,
+    val shortName: String
+) {
+    DAILY(0, "Daily Habit Score", "daily"),
+    WHOLE_LIFE(1, "Whole Life Score", "monthly")
 }
 
 enum class LifescoreTimeRange(val displayName: String, val daysInt: Int) {

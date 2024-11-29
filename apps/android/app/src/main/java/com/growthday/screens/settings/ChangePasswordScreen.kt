@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,7 +46,7 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun ChangePasswordScreen() {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val authNavController = LocalAuthNavController.current
     var currentPassword by remember { mutableStateOf("") }
     var newPassword by remember { mutableStateOf("") }
@@ -58,12 +57,14 @@ fun ChangePasswordScreen() {
 
     fun validatePasswords() {
         if (!isValidPassword(currentPassword)) {
-            errorMessage = "Current password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
+            errorMessage =
+                "Current password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
             return
         }
 
         if (!isValidPassword(newPassword)) {
-            errorMessage = "New password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
+            errorMessage =
+                "New password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
             return
         }
 

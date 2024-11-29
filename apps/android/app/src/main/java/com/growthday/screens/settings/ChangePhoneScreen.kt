@@ -1,6 +1,5 @@
 package com.growthday.screens.settings
 
-import LocalYouScreenNavController
 import ToolBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +32,7 @@ import com.amplifyframework.auth.result.step.AuthUpdateAttributeStep
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.SnackbarManager
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isValidPhoneNumber
@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ChangePhoneScreen() {
-    val youNavController = LocalYouScreenNavController.current
+    val youNavController = LocalAuthNavController.current
     val authSession = LocalAuthSession.current
     var phoneNumber by remember { mutableStateOf("") }
     var countryCode by remember { mutableStateOf("") }

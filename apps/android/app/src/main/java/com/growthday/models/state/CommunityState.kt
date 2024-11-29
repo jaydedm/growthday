@@ -20,6 +20,10 @@ sealed interface CommunityState {
 
 data class TabState(val selectedTab: Tab = Tab.Feed)
 
-enum class Tab {
-    Feed, Chat, Meetup
+enum class Tab(val value: String) {
+    Feed("feed"), Chat("chat"), Meetup("meetup");
+
+    companion object {
+        fun fromValue(value: String) = Tab.entries.firstOrNull { it.value == value }
+    }
 }

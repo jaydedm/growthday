@@ -1,6 +1,5 @@
 package com.growthday.screens
 
-import LocalYouScreenNavController
 import MenuItemData
 import YouStackScreens
 import androidx.compose.foundation.background
@@ -42,6 +41,7 @@ import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.ProfileSettingsViewModel
 import com.growthday.models.state.ProfileSettingsState
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.utils.Identifiers
 import com.growthday.views.ProfileImageComponent
 
@@ -172,7 +172,7 @@ fun MenuSection(title: String? = null, items: List<MenuItemData>) {
 
 @Composable
 fun MenuItem(item: MenuItemData) {
-    val navController = LocalYouScreenNavController.current
+    val navController = LocalAuthNavController.current
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically,
