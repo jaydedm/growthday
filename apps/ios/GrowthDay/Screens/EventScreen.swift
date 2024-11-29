@@ -16,13 +16,13 @@ struct EventScreen: View {
                 VStack {
                     Spacer()
                     EventBottomBar()
-                        .background(.neutral50)
                         .frame(maxWidth: .infinity)
                 }.onAppear{
                     if let redirectId =  event.redirectId, event.liveState == .redirect {
                         processEventRedirection(redirectId: redirectId)
                     }
                 }
+                .padding(.bottom, 16)
             }
         }
         .sheet(isPresented: $viewModel.isOptionsModalPresented) {
@@ -37,7 +37,7 @@ struct EventScreen: View {
                 dismiss: dismiss
             )
         }
-        .edgesIgnoringSafeArea(.top)
+        .edgesIgnoringSafeArea([.top, .bottom])
         .onTapGesture {
             dismissKeyboard()
         }

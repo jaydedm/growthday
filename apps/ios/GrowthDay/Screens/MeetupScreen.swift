@@ -18,6 +18,7 @@ struct MeetupScreen: View {
                     .background(.neutral50)
                     .frame(maxWidth: .infinity)
             }
+            .padding(.bottom, 16)
         }
         .sheet(isPresented: $viewModel.isOptionsModalPresented) {
             if viewModel.meetup != nil {
@@ -30,7 +31,7 @@ struct MeetupScreen: View {
                 dismiss: dismiss
             )
         }
-        .edgesIgnoringSafeArea(.top)
+        .edgesIgnoringSafeArea([.top, .bottom])
         .onTapGesture {
             dismissKeyboard()
         }

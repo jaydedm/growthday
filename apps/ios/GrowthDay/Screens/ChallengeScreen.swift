@@ -37,6 +37,7 @@ struct ChallengeScreen: View {
                     .padding(.bottom, 60)
 
                     ChallengeBottomBar()
+                    .padding(.bottom, 16)
                 }
                 .onChange(of: viewModel.growthCoin?.coinsAdded) { coinsAdded in
                     if let coinsAdded {
@@ -47,6 +48,7 @@ struct ChallengeScreen: View {
             }
             Spacer()
         }
+        .edgesIgnoringSafeArea( .bottom)
         .ignoresSafeArea(.keyboard)
         .task {
             await viewModel.loadChallenge(challengeId: challengeId, initialProgress: challengeProgress)
