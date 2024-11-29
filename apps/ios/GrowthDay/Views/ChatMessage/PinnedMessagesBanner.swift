@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PinnedMessagesBanner: View {
-    var pinnedMessages: [ChatMessage]
+    var pinnedMessages: [String: ChatMessage]
     @State private var isExpanded: Bool = false
 
     var body: some View {
@@ -29,7 +29,7 @@ struct PinnedMessagesBanner: View {
                 .frame(width: 14, height: 14)
                 .foregroundColor(.white)
                 .rotationEffect(.degrees(45))
-
+            
             Text("\(pinnedMessages.count)")
                 .typography(.body)
                 .foregroundColor(.white)
@@ -51,7 +51,13 @@ struct PinnedMessagesBanner: View {
     private var MessagesScrollView: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading) {
-                ForEach(pinnedMessages, id: \.id) { message in
+                ForEach(
+                    pinnedMessages.values
+                        .sorted(by: {
+                            ($0.createdAt ?? .now()) > ($1.createdAt ?? .now())
+                        }),
+                    id: \.id
+                ) { message in
                     VStack(alignment: .leading) {
                         
                         MessageItemView(message: message)
