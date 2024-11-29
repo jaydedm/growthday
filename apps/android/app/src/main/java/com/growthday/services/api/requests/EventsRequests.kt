@@ -98,6 +98,7 @@ suspend fun listEvents(nextToken: String? = null, limit: Int = 20): List<Event>?
                   title
                   order
                   visibility
+                  duration
                   images {
                     url
                     imageType

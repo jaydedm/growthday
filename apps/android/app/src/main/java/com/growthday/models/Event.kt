@@ -50,7 +50,8 @@ data class Event(
                     add(Calendar.MINUTE, it.toInt())
                 }.formattedAsHMM()
 
-                "$startTimeString - $endDate"
+                val date = "$startTimeString - $endDate"
+                date.replace("PM", "pm").replace("AM", "am")
             } ?: startTimeString
         }
 
