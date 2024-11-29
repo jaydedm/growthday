@@ -44,6 +44,7 @@ class ChatMessageViewModel @Inject constructor(
     var isModerator by mutableStateOf(false)
     var isBanned by mutableStateOf(false)
     var pinnedMessageList by mutableStateOf(emptyList<ChatMessage>())
+    private val createdMessageIds = mutableSetOf<String>()
 
     private var onMessageCreateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onChatRoomUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
@@ -129,8 +130,13 @@ class ChatMessageViewModel @Inject constructor(
         onMessageCreateSubscriptionJob?.cancel()
         onMessageCreateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(onChatMessageCreateSubscription(id))?.collect { event ->
-                _list.value = _list.value.toMutableList().apply {
-                    add(event.data.mediaPosition, event.data)
+                val message = event.data
+                if (!createdMessageIds.contains(message.id)) {
+                    _list.value = _list.value.toMutableList().apply {
+                        add(event.data.mediaPosition, event.data)
+                    }
+                } else {
+                    createdMessageIds.remove(message.id)
                 }
             }
             onMessageCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
@@ -197,7 +203,11 @@ class ChatMessageViewModel @Inject constructor(
     fun create(content: String) {
         val roomId = chatRoom?.id ?: return
         viewModelScope.launch {
-            createChatMessage(content = content, roomId = roomId)
+            val response = createChatMessage(content = content, roomId = roomId)
+            response?.let {
+                createdMessageIds.add(it.id)
+                _list.value = _list.value.toMutableList().apply { add(0, it) }
+            }
         }
     }
 
