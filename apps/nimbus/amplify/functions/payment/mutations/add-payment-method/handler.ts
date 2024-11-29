@@ -62,11 +62,12 @@ export const handler: Schema['addPaymentMethod']['functionHandler'] = async (
       await stripe.paymentMethods.attach(paymentMethodId, {
         customer: stripeCustomerId
       });
-      // Set the new payment method as the default for the customer
-      await stripe.customers.update(stripeCustomerId, {
-        invoice_settings: { default_payment_method: paymentMethodId }
-      });
     }
+
+    // Set the new payment method as the default for the customer
+    await stripe.customers.update(stripeCustomerId, {
+      invoice_settings: { default_payment_method: paymentMethodId }
+    });
 
     // Update user attributes in Cognito with the new Stripe information
     await updateUserAttributes(
