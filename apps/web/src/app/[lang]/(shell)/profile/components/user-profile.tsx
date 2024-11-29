@@ -29,6 +29,8 @@ export function UserProfile({ profile, isOwner }: UserProfileProps) {
     coverRef.current?.edit();
   });
 
+  const formattedStriverSince = dayjs(profile.createdAt).tz().format('YYYY');
+
   return (
     <Card>
       <Box position="relative">
@@ -87,7 +89,7 @@ export function UserProfile({ profile, isOwner }: UserProfileProps) {
               sx={{ textAlign: { xs: 'center', md: 'start' } }}
             >
               <Trans id={'user-profile.striving-since-text'}>
-                Striving since {dayjs(profile.createdAt).tz().format('YYYY')}
+                Striving since {formattedStriverSince}
               </Trans>
             </Typography>
           </Box>

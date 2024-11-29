@@ -3,6 +3,9 @@ const output = require('./src/__generated__/amplify_outputs.json');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  sassOptions: {
+    silenceDeprecations: ['legacy-js-api']
+  },
   transpilePackages: ['mui-one-time-password-input'],
   output: 'standalone',
   reactStrictMode: false,

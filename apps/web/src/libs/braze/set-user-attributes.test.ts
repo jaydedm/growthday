@@ -3,7 +3,7 @@ import {
   setBrazeUserAttributes,
   setBrazeUserAttributesFromSession
 } from './set-user-attributes';
-import type BrazeType from '@braze/web-sdk';
+import type * as BrazeType from '@braze/web-sdk';
 
 describe('Braze User Attributes', () => {
   let mockBrazeUser: BrazeType.User;

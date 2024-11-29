@@ -7,7 +7,6 @@ import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import { Stack, Typography } from '@mui/material';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Metadata } from 'next';
@@ -57,7 +56,6 @@ export default async function LifescoresPage(
 ) {
   const lang = props.params?.lang || 'en';
   await getI18nServer(lang);
-  const { i18n } = useLingui();
   const user = await getCurrentUserServer();
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();

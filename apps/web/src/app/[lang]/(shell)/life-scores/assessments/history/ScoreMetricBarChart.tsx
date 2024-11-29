@@ -130,6 +130,9 @@ export function LifescoreMetricBarChart({
     const dataPoint = data[index];
 
     const previousScore = dataPoint?.unalteredPreviousScore;
+    const currentScore = dataPoint?.currentScore;
+    const unalteredPreviousScore = dataPoint?.unalteredPreviousScore;
+    const percentDifference = dataPoint?.percentDifference;
 
     return (
       <Box
@@ -150,7 +153,7 @@ export function LifescoreMetricBarChart({
 
         <Typography>
           <Trans id="life-scores.history.tooltip.current-score">
-            Current: {dataPoint.currentScore}%
+            Current: {currentScore}%
           </Trans>
         </Typography>
 
@@ -158,12 +161,12 @@ export function LifescoreMetricBarChart({
           <>
             <Typography>
               <Trans id="life-scores.history.tooltip.previous-score">
-                Previous: {dataPoint.unalteredPreviousScore}%
+                Previous: {unalteredPreviousScore}%
               </Trans>
             </Typography>
             <Typography>
               <Trans id="life-scores.history.tooltip.percent-change">
-                Percent Change: {dataPoint.percentDifference}%
+                Percent Change: {percentDifference}%
               </Trans>
             </Typography>
           </>

@@ -13,6 +13,9 @@ export function ChallengeCompletedOn({
   color = 'inherit',
   ...typographyProps
 }: ChallengeCompletedOnProps) {
+  const formattedCompletionTime = dayjs
+    .tz(completionTime)
+    .format('MMM DD, YYYY');
   return (
     <Typography
       whiteSpace="nowrap"
@@ -22,7 +25,7 @@ export function ChallengeCompletedOn({
     >
       <AccessTimeIcon sx={{ fontSize: 15, verticalAlign: 'text-top' }} />{' '}
       <Trans id="challenge.completedTime">
-        Completed {dayjs.tz(completionTime).format('MMM DD, YYYY')}
+        Completed {formattedCompletionTime}
       </Trans>
     </Typography>
   );

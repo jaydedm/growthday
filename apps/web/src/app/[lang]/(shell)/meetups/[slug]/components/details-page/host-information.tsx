@@ -14,6 +14,7 @@ export function HostInformationLoggedIn({
   serverMeetup
 }: HostInformationProps) {
   const author = serverMeetup.author;
+  const displayName = author?.displayName || '';
 
   const profileUrl = urlJoin('profile', author.publicProfileId);
 
@@ -21,11 +22,11 @@ export function HostInformationLoggedIn({
     <Stack direction={'row'} alignItems={'center'} spacing={1}>
       <ProfileAvatar
         profileImage={author.profileImage}
-        displayName={author?.displayName || ''}
+        displayName={displayName}
       />
       <Typography variant="body2">
         <Trans id="meetups.details.hosted-by">
-          Hosted by <Link href={profileUrl}>{author?.displayName}</Link>
+          Hosted by <Link href={profileUrl}>{displayName}</Link>
         </Trans>
       </Typography>
     </Stack>

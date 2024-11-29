@@ -91,6 +91,10 @@ export function DifferentTimezoneDetectDialog() {
     setShouldShowWarning(false);
   };
 
+  const userName = user?.name;
+  const guessedTimezoneLabel = guessedTimezone?.label;
+  const userTimezoneLabel = userTimezone?.label;
+
   return (
     <Dialog open={open} onClose={handleClose}>
       <DialogTitle>
@@ -99,7 +103,7 @@ export function DifferentTimezoneDetectDialog() {
         </Box>
         <Typography variant="h6" align={'center'} component={'p'}>
           <Trans id={'different-timezone-detect-modal.title'}>
-            Hi {user?.name}, We detected a different Timezone
+            Hi {userName}, We detected a different Timezone
           </Trans>
         </Typography>
       </DialogTitle>
@@ -112,13 +116,13 @@ export function DifferentTimezoneDetectDialog() {
         <Typography variant="body2" textAlign={'center'}>
           <Trans id={'different-timezone-detect-modal.local-timezone-info'}>
             We currently detect that you&apos;re in{' '}
-            <strong>{guessedTimezone?.label}</strong>
+            <strong>{guessedTimezoneLabel}</strong>
           </Trans>
           <br />
           <br />
           <Trans id={'different-timezone-detect-modal.app-timezone-info'}>
             Your GrowthDay account is set in{' '}
-            <strong>{userTimezone?.label}</strong>
+            <strong>{userTimezoneLabel}</strong>
           </Trans>
           <br />
           <br />
@@ -128,7 +132,7 @@ export function DifferentTimezoneDetectDialog() {
             }
           >
             Would you like to change your timezone to{' '}
-            <strong>{guessedTimezone?.label}</strong>?
+            <strong>{guessedTimezoneLabel}</strong>?
           </Trans>
         </Typography>
         <Box my={2}>

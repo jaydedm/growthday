@@ -1,7 +1,7 @@
 'use client';
 
 import { useCurrentLocale } from '@/i18n';
-import type BrazeType from '@braze/web-sdk';
+import type * as BrazeType from '@braze/web-sdk';
 import { useQuery } from '@tanstack/react-query';
 
 // Note that environment variables cannot be destructured for client-side usage

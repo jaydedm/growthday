@@ -248,6 +248,8 @@ export function NavbarPopoverMenu() {
       ? theme.palette.grey[500]
       : theme.palette.common.white;
 
+  const selectedLocaleName = localeNameMap[locale];
+
   return (
     <>
       <IconButton
@@ -400,8 +402,8 @@ export function NavbarPopoverMenu() {
           {...bindTrigger(languagePopupState)}
           aria-label={i18n.t({
             id: 'user-profile-menu.languageSelected',
-            message: 'Language: {0}',
-            values: { 0: localeNameMap[locale] }
+            message: 'Language: {selectedLocaleName}',
+            values: { selectedLocaleName }
           })}
         >
           <ListItemIcon>
@@ -409,7 +411,7 @@ export function NavbarPopoverMenu() {
           </ListItemIcon>
           <ListItemText>
             <Trans id="user-profile-menu.languageSelected">
-              Language: {localeNameMap[locale]}
+              Language: {selectedLocaleName}
             </Trans>
           </ListItemText>
           <Typography ml={2} variant="body2" color="text.secondary">

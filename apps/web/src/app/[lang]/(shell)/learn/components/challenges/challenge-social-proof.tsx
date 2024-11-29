@@ -23,6 +23,7 @@ export function ChallengeSocialProof({
   ...stackProps
 }: ChallengeSocialProofProps) {
   const locale = useCurrentLocale();
+  const formattedJoinCount = formatNumber(joinCount ?? 0, locale);
   return (
     <Stack spacing={2} {...stackProps}>
       {/* Display the total number of days for the challenge */}
@@ -57,9 +58,7 @@ export function ChallengeSocialProof({
             verticalAlign: 'text-top'
           }}
         />{' '}
-        <Trans id="challenge.joinedCount">
-          {formatNumber(joinCount ?? 0, locale)} joined
-        </Trans>
+        <Trans id="challenge.joinedCount">{formattedJoinCount} joined</Trans>
       </Typography>
     </Stack>
   );

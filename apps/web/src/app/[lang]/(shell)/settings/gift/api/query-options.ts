@@ -1,10 +1,9 @@
 import { OfferingType } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
-import { UseInfiniteQueryOptions } from '@tanstack/react-query';
+import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/api';
 import { compact } from 'lodash-es';
-import { giftSubscriptionSchema } from '../../../../../../../../nimbus/amplify/data/schema/gift-subscriptions';
 
 export const giftOfferingSelectionSet = [
   'readableTitle',
@@ -89,7 +88,7 @@ export type ListGiftRecipientPage = {
 export function listGiftRecipientsQuery(
   graphqlClient: GraphqlClient,
   owner: string | null | undefined
-): UseInfiniteQueryOptions<
+): UseSuspenseInfiniteQueryOptions<
   ListGiftRecipientPage,
   unknown,
   GiftRecipient[],

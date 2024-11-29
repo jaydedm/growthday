@@ -1,7 +1,7 @@
 'use client';
 
 import { useBrazeSdk } from '@/libs/braze/use-braze-sdk';
-import type BrazeType from '@braze/web-sdk';
+import type * as BrazeType from '@braze/web-sdk';
 import Box from '@mui/material/Box';
 import Card, { CardProps } from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';

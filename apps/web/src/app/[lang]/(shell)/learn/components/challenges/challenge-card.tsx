@@ -40,6 +40,8 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
     startTime
   } = challengeUtils(entity, progress);
 
+  const coinsEarned = progress?.coinsEarned;
+
   return (
     <Card sx={{ backgroundColor: 'grey.800' }}>
       <CardActionArea href={href ?? ''}>
@@ -104,7 +106,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                       sx={{ fontSize: 14, verticalAlign: 'sub' }}
                     />{' '}
                     <Trans id="challenge.coinsCountOnly">
-                      {progress.coinsEarned} coins
+                      {coinsEarned} coins
                     </Trans>
                   </Typography>
                   {completionTime && (
@@ -148,7 +150,7 @@ export function ChallengeCard({ entity, progress }: ChallengeCardProps) {
                       sx={{ fontSize: 14, verticalAlign: 'sub' }}
                     />{' '}
                     <Trans id="challenge.coinsCount">
-                      {progress.coinsEarned}/{totalDaysCount} coins
+                      {coinsEarned}/{totalDaysCount} coins
                     </Trans>
                   </Typography>
                 </Stack>

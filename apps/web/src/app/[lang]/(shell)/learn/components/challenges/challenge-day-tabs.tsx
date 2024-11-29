@@ -107,7 +107,7 @@ export function ChallengeDayTabs({
                         >
                           <Typography variant="caption" align="center">
                             <Trans id="challenge.days-header.task-count">
-                              {completedTasks} of {day.children.entities.length}
+                              {completedTasks} of {totalTasks}
                             </Trans>
                           </Typography>
                           {isComplete && (

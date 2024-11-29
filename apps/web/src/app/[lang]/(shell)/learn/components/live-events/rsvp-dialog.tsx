@@ -19,6 +19,7 @@ type RSVPDialogProps = {
 };
 
 export function RSVPDialog({ open, onClose, entity }: RSVPDialogProps) {
+  const entityTitle = entity.title;
   return (
     <Dialog
       id="rsvp-dialog"
@@ -42,7 +43,7 @@ export function RSVPDialog({ open, onClose, entity }: RSVPDialogProps) {
       </IconButton>
       <DialogTitle textAlign="center" sx={{ pt: 5, pb: 0 }}>
         <Trans id="rsvp-dialog.title">
-          You are attending <strong>{entity.title}</strong>!
+          You are attending <strong>{entityTitle}</strong>!
         </Trans>
       </DialogTitle>
       <DialogContent>

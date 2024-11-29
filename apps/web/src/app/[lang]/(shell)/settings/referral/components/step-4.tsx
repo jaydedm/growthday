@@ -16,6 +16,8 @@ export function ReferralStep4() {
   const { data: summary, isPending } = useGetReferralEarningsSummary();
   const { data: referralProfile } = useGetReferralProfile();
 
+  const paypalEmail = referralProfile?.paypalEmail;
+
   return (
     <Stack spacing={2} direction="column">
       <Typography color="secondary.main" variant="body2" fontWeight="bold">
@@ -47,7 +49,7 @@ export function ReferralStep4() {
                 fontStyle="italic"
               >
                 <Trans id="referral.step4.paidTo">
-                  Paid to PayPal {referralProfile?.paypalEmail}
+                  Paid to PayPal {paypalEmail}
                 </Trans>
               </Typography>
             </Stack>

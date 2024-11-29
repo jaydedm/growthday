@@ -47,7 +47,7 @@ export function SubscriptionUpgradeButton({
       {buttonProps.children || membershipSubscription ? (
         <Trans id="entitlments.button.changePlan">Change Plan</Trans>
       ) : (
-        <Trans id="entitlments.button.upgrade">Upgrade</Trans>
+        <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>
       )}
     </Button>
   );

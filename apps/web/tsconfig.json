@@ -19,7 +19,7 @@
     ],
     "paths": {
       /** Alias to import styles from 'mui-tiptap'. */
-      "mui-tiptap-styles": ["./node_modules/mui-tiptap/dist/styles"],
+      "mui-tiptap-styles": ["./node_modules/mui-tiptap/dist/cjs/styles"],
       /** Alias for jest related imports. */
       "@/jest/*": ["./jest/*"],
       /** Alias for source directory imports. */
@@ -38,5 +38,5 @@
     ".next/types/**/*.ts",
     "tools/generate-lighthouse-report"
   ],
-  "exclude": ["node_modules", "amplify/**/*","sst.config.ts"]
+  "exclude": ["node_modules", "amplify/**/*", "sst.config.ts"]
 }

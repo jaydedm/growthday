@@ -9,7 +9,6 @@ export type StripeTransactionsResponse =
 export type StripeTransaction = Schema['StripeTransaction']['type'];
 
 export type StripeSubscription = Schema['StripeSubscription']['type'];
-export type StripeOneTimePurchase = Schema['StripeOneTimePurchase']['type'];
 
 export const productSelectionSet = [
   'id',

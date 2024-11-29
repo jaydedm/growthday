@@ -80,14 +80,13 @@ export default function LifescoreHistoryPage() {
   }, [lifescores, lifescoreHistoryMetricFilter, lifescoreType]);
 
   const [expandedMap, setExpandedMap] = useState<Record<number, boolean>>({
-    0: true,
+    0: true
   });
-
 
   const toggleExpanded = (index: number) => {
     setExpandedMap((prev) => ({
       ...prev,
-      [index]: !prev[index],
+      [index]: !prev[index]
     }));
   };
 
@@ -158,7 +157,7 @@ export default function LifescoreHistoryPage() {
                   lifescoreMetrics={lifescoreMetrics}
                   isFirstCard={index === 0}
                   onToggle={() => toggleExpanded(index)}
-                  expanded={!!expandedMap[index]} 
+                  expanded={!!expandedMap[index]}
                 />
               </Box>
             )}
@@ -318,6 +317,10 @@ function HistoryGraphFooter({
 
   if (!lifescoresIsLoading && !mostRecentLifescore) return null;
 
+  const renderedMostRecentPercentDifference = renderPercentDifference(
+    mostRecentLifescorePercentDifference!
+  );
+
   return (
     <Box
       sx={(theme) => ({
@@ -355,10 +358,7 @@ function HistoryGraphFooter({
                 {Number(mostRecentLifescorePercentDifference) > 0 && (
                   <Trans id="life-scores.assessments.average-improvement">
                     Your scores have improved{' '}
-                    {renderPercentDifference(
-                      mostRecentLifescorePercentDifference!
-                    )}{' '}
-                    since your last time.
+                    {renderedMostRecentPercentDifference} since your last time.
                   </Trans>
                 )}
 
@@ -371,10 +371,7 @@ function HistoryGraphFooter({
                 {Number(mostRecentLifescorePercentDifference) < 0 && (
                   <Trans id="life-scores.assessments.average-unimprovement">
                     Your scores have decreased{' '}
-                    {renderPercentDifference(
-                      mostRecentLifescorePercentDifference!
-                    )}{' '}
-                    since your last time.
+                    {renderedMostRecentPercentDifference} since your last time.
                   </Trans>
                 )}
               </Typography>

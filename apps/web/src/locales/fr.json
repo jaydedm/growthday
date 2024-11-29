@@ -67,18 +67,18 @@
   "challenge": {
     "activeEmptyStateSubtitle": "Nous travaillons sur une nouvelle série de défis. Revenez bientôt!",
     "activeEmptyStateTitle": "Aucun défi actif",
-    "coinsCount": "{0}/{totalDaysCount} pièces",
-    "coinsCountOnly": "{0} pièces",
+    "coinsCount": "pièces {coinsEarned}/{totalDaysCount}",
+    "coinsCountOnly": "coinsEarned} pièces",
     "completedEmptyStateSubtitle": "Terminez un défi pour voir vos réalisations ici!",
     "completedEmptyStateTitle": "Aucun défi terminé",
-    "completedTime": "Terminé {0}",
+    "completedTime": "Terminé {formattedCompletionTime}",
     "days-header": {
-      "task-count": "{completedTasks} de {0}"
+      "task-count": "{completedTasks} de {totalTasks}"
     },
     "daysCount": "{totalDaysCount, plural, other {# jours} one {# jour}}",
     "daysCountLong": "{totalDaysCount, plural, other {Défi du nombre de jours} one {# défi d'une journée}}",
     "joinChallenge": "Participez au défi",
-    "joinedCount": "{0} a rejoint",
+    "joinedCount": "{formattedJoinCount} a rejoint",
     "locked": "Déverrouille <0/>",
     "progressAriaLabel": "{completedTasksCount} tâches terminées sur {totalTasksCount}",
     "retakeChallenge": "Relever le défi",
@@ -229,7 +229,7 @@
     "share": "Partagez",
     "shareOn": "Partagez sur:",
     "shares": "partage",
-    "timeAgo": "il y a {0}"
+    "timeAgo": "{formattedElapsedSeconds} il y a"
   },
   "community": {
     "chat": {
@@ -321,14 +321,14 @@
     "tabNotes": "Remarques"
   },
   "different-timezone-detect-modal": {
-    "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{0}</0>",
+    "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{userTimezoneLabel}</0>",
     "cancel-button": "Non, ne modifiez pas mes paramètres",
     "confirm-button": "Oui, modifier mes paramètres",
     "description": "GrowthDay utilise des fuseaux horaires pour vos notifications et vos événements.",
-    "local-timezone-info": "Nous détectons actuellement que vous êtes dans <0>{0}</0>",
+    "local-timezone-info": "Nous détectons actuellement que vous êtes dans <0>{guessedTimezoneLabel}</0>",
     "settings-caption": "Remarque: Vous pouvez modifier ce paramètre de fuseau horaire à tout moment en accédant aux paramètres",
-    "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{0}</0>?",
-    "title": "Bonjour {0}, nous avons détecté un fuseau horaire différent",
+    "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{guessedTimezoneLabel}</0>?",
+    "title": "Bonjour {UserName}, nous avons détecté un fuseau horaire différent",
     "update-success-message": "Fuseau horaire mis à jour!"
   },
   "drawer-layout": {
@@ -386,6 +386,12 @@
   "ended-overlay": {
     "description": "L'événement est terminé.",
     "title": "Regardez le replay"
+  },
+  "entitlments": {
+    "button": {
+      "buyPlan": "Plan d'achat",
+      "changePlan": "Plan de changement"
+    }
   },
   "entity-comment": {
     "cancel": "Annuler",
@@ -535,7 +541,7 @@
     "otp-label": "Code à 6 chiffres",
     "otp-placeholder": "Entrez le code à 6 chiffres",
     "resend-code": "Renvoyer le code",
-    "resend-code-disabled": "Renvoyer le code dans {0}",
+    "resend-code-disabled": "Renvoyer le code dans {formattedCount}",
     "send-otp": "Envoyer OTP",
     "verificationMessage": "Vérifiez votre e-mail pour obtenir un code de vérification."
   },
@@ -854,9 +860,9 @@
       }
     },
     "assessments": {
-      "average-improvement": "Vos scores se sont améliorés de {0} depuis votre dernière fois.",
+      "average-improvement": "Vos scores se sont améliorés {renderedMostRecentPercentDifference} depuis votre dernière fois.",
       "average-score": "SCORE MOYEN",
-      "average-unimprovement": "Vos scores ont diminué de {0} depuis votre dernière fois.",
+      "average-unimprovement": "Vos scores ont diminué {renderedMostRecentPercentDifference} depuis votre dernière fois.",
       "daily": {
         "step": "{assessmentStep} de 10",
         "title": "Habitudes quotidiennes"
@@ -970,9 +976,9 @@
       "loadingOverlayMessage": "Chargement des données...",
       "noDataOverlayMessage": "Aucune donnée à afficher",
       "tooltip": {
-        "current-score": "Actuel: {0}%",
-        "percent-change": "Variation en pourcentage: {0}%",
-        "previous-score": "Précédent: {0}%"
+        "current-score": "Actuel: {currentScore} %",
+        "percent-change": "Variation en pourcentage: {percentDifference} %",
+        "previous-score": "Précédent: {unalteredPreviousScore} %"
       }
     },
     "monthly": {
@@ -1167,7 +1173,7 @@
         }
       },
       "ended-thumbnail-banner": "Le meetup est terminé",
-      "hosted-by": "Organisé par <0>{0}</0>",
+      "hosted-by": "Hébergé par <0>{displayName}</0>",
       "join-button": "Rejoignez Meetup",
       "rsvp-button": "RSVP",
       "rsvp-status": {
@@ -1176,9 +1182,8 @@
       },
       "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVP}}",
       "rsvpSuccess": {
-        "addToCalendar": "Ajouter au calendrier",
         "invite": "Invitez plus d'amis",
-        "title": "Vous participez à <0>{0}</0>"
+        "title": "Vous participez à <0>{title}</0>"
       },
       "start-button": "Démarrer Meetup"
     },
@@ -1445,7 +1450,7 @@
       "nextPayout": "Prochain versement",
       "paidRewards": "Récompenses payantes",
       "paidSubscriber": "Abonnés payants",
-      "paidTo": "Payé à PayPal {0}",
+      "paidTo": "Payé à PayPal {PayPaleMail}",
       "table": {
         "amount": "Montant",
         "buyers": "Acheteurs",
@@ -1463,7 +1468,7 @@
     "emptyStateTitle": "Aucune rediffusion n'a été trouvée"
   },
   "rsvp-dialog": {
-    "title": "Vous participez à <0>{0}</0>!"
+    "title": "Vous participez à <0>{entityTitle}</0>!"
   },
   "search": {
     "inputPlaceholder": "Rechercher des sujets pour les enseignants",
@@ -1504,7 +1509,6 @@
           "first-name-placeholder": "Prénom (facultatif)",
           "label": "Destinataire {entryNumber}",
           "last-name-placeholder": "Nom de famille (facultatif)",
-          "name-placeholder": "Nom (facultatif)",
           "remove": "Supprimer"
         },
         "recipients": {
@@ -1536,10 +1540,11 @@
       "giftSubscriptionEmptyState": "Aucun bénéficiaire pour l'instant!",
       "giftSubscriptionFirstName": "Prénom",
       "giftSubscriptionLastName": "Nom de famille",
-      "memberSince": "Membre depuis <0>{memberSince}</0>",
+      "memberSince": "Membre depuis <0>{formattedMembershipStartDate}</0>",
       "membershipCancelDescription": "Désolée de te voir partir! Vous pourrez toujours participer aux Meetups communautaires et relever des défis gratuits, mais vous ne pourrez pas utiliser les outils de croissance ni accéder à du contenu premium",
       "membershipCancelTitle": "Avant d'annuler",
       "membershipTitle": "Adhésion",
+      "myPurchasesTab": "Mes achats",
       "nextPaymentDue": "Prochain paiement dû",
       "noSubscription": "Pas d'abonnement",
       "paymentFrequencyDaily": "Paiement quotidien",
@@ -1689,7 +1694,7 @@
     "close": "Fermer",
     "darkTheme": "Thème sombre",
     "language": "Langue",
-    "languageSelected": "Langue: {0}",
+    "languageSelected": "Langue: {selectedLocaleName}",
     "lightTheme": "Thème de la lumière",
     "logout": "Déconnectez-vous",
     "profile": "Profil",
@@ -1759,7 +1764,7 @@
       "website-placeholder": "Site Web",
       "x-placeholder": "nom d'utilisateur"
     },
-    "striving-since-text": "Nous nous efforçons depuis {0}"
+    "striving-since-text": "En lutte depuis {FormattedStriverSince}"
   },
   "validations": {
     "character-length": "Doit contenir {length} caractères",

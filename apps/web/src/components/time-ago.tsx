@@ -48,9 +48,11 @@ export function TimeAgo({ time, format = 'human' }: TimeAgoProps) {
     };
   }, [getElapsedSeconds, elapsedSeconds]);
 
-  return (
-    <Trans id="common.timeAgo">
-      {formatDuration(elapsedSeconds, locale, format)} ago
-    </Trans>
+  const formattedElapsedSeconds = formatDuration(
+    elapsedSeconds,
+    locale,
+    format
   );
+
+  return <Trans id="common.timeAgo">{formattedElapsedSeconds} ago</Trans>;
 }

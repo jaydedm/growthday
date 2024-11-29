@@ -28,6 +28,7 @@ export function RsvpCelebrationDialog({
   ...props
 }: RsvpCelebrationDialogProps) {
   const duration = meetup?.duration || 0;
+  const title = meetup?.title || '';
 
   return (
     <Dialog fullWidth {...props}>
@@ -50,7 +51,7 @@ export function RsvpCelebrationDialog({
             sx={{ mb: 3 }}
           >
             <Trans id={'meetups.details.rsvpSuccess.title'}>
-              You are attending <strong>{meetup.title}</strong>
+              You are attending <strong>{title}</strong>
             </Trans>
           </Typography>
           <Box>
@@ -82,11 +83,7 @@ export function RsvpCelebrationDialog({
                 description={meetup.agenda}
               >
                 {(props) => (
-                  <Button
-                    fullWidth
-                    {...props}
-                    size="large"
-                  >
+                  <Button fullWidth {...props} size="large">
                     <Trans id="meetups.details.rsvpSuccess.invite">
                       Invite more friends
                     </Trans>

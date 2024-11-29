@@ -43,6 +43,10 @@ export function MembershipCancellationContent() {
     }
   };
 
+  const formattedMembershipStartDate = dayjs
+    .tz(membershipSubscription.startDate)
+    .format('MM/YYYY');
+
   return (
     <>
       <AlertDialog
@@ -86,7 +90,7 @@ export function MembershipCancellationContent() {
                   color="text.secondary"
                   fontWeight="normal"
                 >
-                  {dayjs.tz(membershipSubscription.startDate).format('MM/YYYY')}
+                  {formattedMembershipStartDate}
                 </Typography>
               </Trans>
             </Typography>

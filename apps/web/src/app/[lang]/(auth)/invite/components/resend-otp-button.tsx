@@ -55,6 +55,8 @@ export function ResendOtpButton({
     }
   };
 
+  const formattedCount = formatTime(count);
+
   return (
     <Link
       component="button"
@@ -71,7 +73,7 @@ export function ResendOtpButton({
     >
       {isDisabled ? (
         <Trans id="invite.resend-code-disabled">
-          Resend Code in {formatTime(count)}
+          Resend Code in {formattedCount}
         </Trans>
       ) : (
         <Trans id="invite.resend-code">Resend Code</Trans>

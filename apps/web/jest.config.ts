@@ -35,7 +35,7 @@ const config: Config = {
   moduleNameMapper: {
     '#node-web-compat': './node-web-compat-node.js',
     '^@/jest/(.*)$': '<rootDir>/jest/$1',
-    'mui-tiptap-styles': '<rootDir>/node_modules/mui-tiptap/dist/styles',
+    'mui-tiptap-styles': '<rootDir>/node_modules/mui-tiptap/dist/cjs/styles',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^~/(.*)$': '<rootDir>/public/$1',
     '#(.*)': '<rootDir>/node_modules/$1',

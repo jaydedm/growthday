@@ -55,12 +55,16 @@ export function Bricked({
         const muteButtonElement = player?.el?.querySelector(
           '.vds-mute-button'
         ) as HTMLButtonElement;
-        const playButtonElement = player?.el?.querySelector('.vds-play-button:not(.vds-big-play-button)');
-        const bigPlayButtonElement = player?.el?.querySelector('.vds-big-play-button');
+        const playButtonElement = player?.el?.querySelector(
+          '.vds-play-button:not(.vds-big-play-button)'
+        );
+        const bigPlayButtonElement = player?.el?.querySelector(
+          '.vds-big-play-button'
+        );
 
         const shouldBrickAudio =
           player?.currentTime && player.currentTime >= cutoffTime;
-          
+
         if (shouldBrickAudio) {
           remote.mute();
           if (muteButtonElement) {
@@ -77,7 +81,6 @@ export function Bricked({
             muteButtonElement.classList.remove('hidden');
           }
         }
-
       } else {
         setBricked(false);
       }
@@ -178,7 +181,7 @@ export function Bricked({
                 flexGrow={1}
                 justifyContent="center"
                 sx={{ mt: 2 }}
-                onClick={showUpsell}
+                onClick={() => showUpsell()}
               >
                 <Button>
                   <Trans id="bricked.upgrade-button-text">

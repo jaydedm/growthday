@@ -12,11 +12,7 @@ import {
   listStripeSubscriptionsQueryKey,
   ListStripeSubscriptionsQueryKey
 } from './query-options';
-import {
-  StripeTransaction,
-  StripeSubscription,
-  StripeOneTimePurchase
-} from './types';
+import { StripeTransaction, StripeSubscription } from './types';
 
 type ListStripeTransactionPage = {
   transactions: StripeTransaction[];

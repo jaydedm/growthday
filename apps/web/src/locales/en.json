@@ -67,18 +67,18 @@
   "challenge": {
     "activeEmptyStateSubtitle": "We're working on a new round of challenges. Check back soon!",
     "activeEmptyStateTitle": "No Active Challenges",
-    "coinsCount": "{0}/{totalDaysCount} coins",
-    "coinsCountOnly": "{0} coins",
+    "coinsCount": "{coinsEarned}/{totalDaysCount} coins",
+    "coinsCountOnly": "{coinsEarned} coins",
     "completedEmptyStateSubtitle": "Finish a challenge to see your accomplishments here!",
     "completedEmptyStateTitle": "No Completed Challenges",
-    "completedTime": "Completed {0}",
+    "completedTime": "Completed {formattedCompletionTime}",
     "days-header": {
-      "task-count": "{completedTasks} of {0}"
+      "task-count": "{completedTasks} of {totalTasks}"
     },
     "daysCount": "{totalDaysCount, plural, other {# days} one {# day}}",
     "daysCountLong": "{totalDaysCount, plural, other {# days challenge} one {# day challenge}}",
     "joinChallenge": "Join Challenge",
-    "joinedCount": "{0} joined",
+    "joinedCount": "{formattedJoinCount} joined",
     "locked": "Unlocks in <0/>",
     "progressAriaLabel": "{completedTasksCount} out of {totalTasksCount} tasks completed",
     "retakeChallenge": "Retake Challenge",
@@ -229,7 +229,7 @@
     "share": "Share",
     "shareOn": "Share On:",
     "shares": "shares",
-    "timeAgo": "{0} ago"
+    "timeAgo": "{formattedElapsedSeconds} ago"
   },
   "community": {
     "chat": {
@@ -321,14 +321,14 @@
     "tabNotes": "Notes"
   },
   "different-timezone-detect-modal": {
-    "app-timezone-info": "Your GrowthDay account is set in <0>{0}</0>",
+    "app-timezone-info": "Your GrowthDay account is set in <0>{userTimezoneLabel}</0>",
     "cancel-button": "No, do not change my settings",
     "confirm-button": "Yes, Change my settings",
     "description": "GrowthDay uses timezones for your notifications and events.",
-    "local-timezone-info": "We currently detect that you're in <0>{0}</0>",
+    "local-timezone-info": "We currently detect that you're in <0>{guessedTimezoneLabel}</0>",
     "settings-caption": "Note: You can change this timezone setting at any time by visiting settings",
-    "timezone-change-confirm-message": "Would you like to change your timezone to <0>{0}</0>?",
-    "title": "Hi {0}, We detected a different Timezone",
+    "timezone-change-confirm-message": "Would you like to change your timezone to <0>{guessedTimezoneLabel}</0>?",
+    "title": "Hi {userName}, We detected a different Timezone",
     "update-success-message": "Timezone updated!"
   },
   "drawer-layout": {
@@ -386,6 +386,12 @@
   "ended-overlay": {
     "description": "The event has ended.",
     "title": "Watch the replay"
+  },
+  "entitlments": {
+    "button": {
+      "buyPlan": "Buy Plan",
+      "changePlan": "Change Plan"
+    }
   },
   "entity-comment": {
     "cancel": "Cancel",
@@ -535,7 +541,7 @@
     "otp-label": "6-digit code",
     "otp-placeholder": "Enter 6-digit code",
     "resend-code": "Resend Code",
-    "resend-code-disabled": "Resend Code in {0}",
+    "resend-code-disabled": "Resend Code in {formattedCount}",
     "send-otp": "Send OTP",
     "verificationMessage": "Check your email for a verification code."
   },
@@ -854,9 +860,9 @@
       }
     },
     "assessments": {
-      "average-improvement": "Your scores have improved {0} since your last time.",
+      "average-improvement": "Your scores have improved {renderedMostRecentPercentDifference} since your last time.",
       "average-score": "AVG SCORE",
-      "average-unimprovement": "Your scores have decreased {0} since your last time.",
+      "average-unimprovement": "Your scores have decreased {renderedMostRecentPercentDifference} since your last time.",
       "daily": {
         "step": "{assessmentStep} of 10",
         "title": "Daily Habits"
@@ -970,9 +976,9 @@
       "loadingOverlayMessage": "Loading data...",
       "noDataOverlayMessage": "No data to display",
       "tooltip": {
-        "current-score": "Current: {0}%",
-        "percent-change": "Percent Change: {0}%",
-        "previous-score": "Previous: {0}%"
+        "current-score": "Current: {currentScore}%",
+        "percent-change": "Percent Change: {percentDifference}%",
+        "previous-score": "Previous: {unalteredPreviousScore}%"
       }
     },
     "monthly": {
@@ -1167,7 +1173,7 @@
         }
       },
       "ended-thumbnail-banner": "The meetup has ended",
-      "hosted-by": "Hosted by <0>{0}</0>",
+      "hosted-by": "Hosted by <0>{displayName}</0>",
       "join-button": "Join",
       "rsvp-button": "RSVP",
       "rsvp-status": {
@@ -1176,9 +1182,8 @@
       },
       "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}",
       "rsvpSuccess": {
-        "addToCalendar": "Add to calendar",
         "invite": "Invite more friends",
-        "title": "You are attending <0>{0}</0>"
+        "title": "You are attending <0>{title}</0>"
       },
       "start-button": "Start"
     },
@@ -1445,7 +1450,7 @@
       "nextPayout": "Next payout",
       "paidRewards": "Paid rewards",
       "paidSubscriber": "Paid Subscribers",
-      "paidTo": "Paid to PayPal {0}",
+      "paidTo": "Paid to PayPal {paypalEmail}",
       "table": {
         "amount": "Amount",
         "buyers": "Buyers",
@@ -1463,7 +1468,7 @@
     "emptyStateTitle": "No replays found"
   },
   "rsvp-dialog": {
-    "title": "You are attending <0>{0}</0>!"
+    "title": "You are attending <0>{entityTitle}</0>!"
   },
   "search": {
     "inputPlaceholder": "Search Topics or Teachers",
@@ -1504,7 +1509,6 @@
           "first-name-placeholder": "First Name (Optional)",
           "label": "Recipient {entryNumber}",
           "last-name-placeholder": "Last Name (Optional)",
-          "name-placeholder": "Name (Optional)",
           "remove": "Remove"
         },
         "recipients": {
@@ -1536,10 +1540,11 @@
       "giftSubscriptionEmptyState": "No Recipients yet!",
       "giftSubscriptionFirstName": "First Name",
       "giftSubscriptionLastName": "Last Name",
-      "memberSince": "Member since <0>{memberSince}</0>",
+      "memberSince": "Member since <0>{formattedMembershipStartDate}</0>",
       "membershipCancelDescription": "Sorry to see you go! You'll still have access to attend community Meetups and take free challenges, however you won't be able to use Growth Tools or access premium content",
       "membershipCancelTitle": "Before You Cancel",
       "membershipTitle": "Membership",
+      "myPurchasesTab": "My Purchases",
       "nextPaymentDue": "Next Payment Due",
       "noSubscription": "No Subscription",
       "paymentFrequencyDaily": "Daily Payment",
@@ -1689,7 +1694,7 @@
     "close": "Close",
     "darkTheme": "Dark theme",
     "language": "Language",
-    "languageSelected": "Language: {0}",
+    "languageSelected": "Language: {selectedLocaleName}",
     "lightTheme": "Light theme",
     "logout": "Log out",
     "profile": "Profile",
@@ -1759,7 +1764,7 @@
       "website-placeholder": "Website",
       "x-placeholder": "username"
     },
-    "striving-since-text": "Striving since {0}"
+    "striving-since-text": "Striving since {formattedStriverSince}"
   },
   "validations": {
     "character-length": "Should be {length} characters",

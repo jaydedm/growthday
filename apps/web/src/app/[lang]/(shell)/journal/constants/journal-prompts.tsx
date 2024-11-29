@@ -498,6 +498,7 @@ export const journalPromptQuestions: Record<JournalType, MessageDescriptor[]> =
     [JournalType.CUSTOM]: [
       msg({
         id: 'journal.custom.prompt1',
+        // eslint-disable-next-line lingui/no-single-variables-to-translate
         message: ``
       })
     ]
