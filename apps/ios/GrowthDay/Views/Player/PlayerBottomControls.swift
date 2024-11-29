@@ -83,13 +83,15 @@ struct PlayerBottomControls: View {
                         }
                     }
                     
-                    Button(action: toggleFullscreen) {
-                        SwiftUI.Image(systemName: "viewfinder")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .fontWeight(.thin)
-                            .tint(.iconPrimary)
+                    if player.mode != .landscapeFocused{
+                        Button(action: toggleFullscreen) {
+                            SwiftUI.Image(systemName: "viewfinder")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .fontWeight(.thin)
+                                .tint(.iconPrimary)
+                        }
                     }
                 }
                 .padding(.horizontal, 16)

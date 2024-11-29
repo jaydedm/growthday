@@ -139,6 +139,9 @@ struct MediaPlayerView: View {
             .onChange(of: player.mode) {
                 viewState.safeAreaDimensions = geometry.size
                 viewState.updateMode(playerMode: player.mode, currentItem: player.currentItem)
+                if player.mode == .portrait && viewState.orientation.isLandscape {
+                    player.mode = .landscapeFocused
+                }
             }
             .onChange(of: player.currentItem?.mediaType) {
                 if player.currentItem?.mediaType == .text {
