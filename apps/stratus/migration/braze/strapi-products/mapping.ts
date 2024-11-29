@@ -2,7 +2,8 @@ import {
   Product,
   BillingInterval,
   ProductNamespace,
-  ProductStore
+  ProductStore,
+  SubscriptionGroup
 } from './types';
 import { mapProductNamespaces } from './namespace';
 
@@ -44,8 +45,9 @@ export function toProduct(row: Record<string, any>): Product {
     billingInterval: toBillingInterval(row),
     businessUnit: row['business unit'].toUpperCase(),
     productCategory: row['product category'].toUpperCase() ?? null,
-    priceId: row['price id'] ?? null,
+    priceId: row['price id'] && row['price id'] != '' ? row['price id'] : null,
     productId: row['product id'] ?? null,
+    subscriptionGroup: SubscriptionGroup.NONE,
     entitlement: entitlements[row['entitlement']]
   };
 }

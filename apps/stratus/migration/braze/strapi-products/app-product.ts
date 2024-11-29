@@ -57,7 +57,12 @@ export const processCsv = async (filePath: string) => {
 
 function sortByProductNamespace(list: Product[]): Product[] {
   return list.sort((a, b) => {
-    return a.productNamespace - b.productNamespace;
+    // sort by product namespace, e.g. `01_Mastery_monthly`
+    if (a.productNamespace !== b.productNamespace) {
+      return a.productNamespace - b.productNamespace;
+    }
+    // then sort by name
+    return a.name.localeCompare(b.name);
   });
 }
 

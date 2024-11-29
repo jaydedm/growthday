@@ -16,7 +16,8 @@ export enum BillingInterval {
 }
 
 export enum SubscriptionGroup {
-  MEMBERSHIP_PLANS = 'MEMBERSHIP_PLANS'
+  MEMBERSHIP_PLANS = 'MEMBERSHIP_PLANS',
+  NONE = 'NONE'
 }
 
 export interface ProductNamespace {
@@ -34,6 +35,6 @@ export interface Product {
   billingInterval: BillingInterval;
   priceId?: string | null;
   productId?: string | null;
-  subscriptionGroup?: SubscriptionGroup | null;
+  subscriptionGroup: SubscriptionGroup;
   entitlement: number;
 }
