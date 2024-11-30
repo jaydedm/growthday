@@ -44,6 +44,7 @@ interface PurchaseResult {
 interface Offer {
   id: string;
   type: string;
+  offeringId: string;
 }
 
 interface StripeIntent {
@@ -72,12 +73,17 @@ export const handler: Schema['purchaseOffer']['functionHandler'] = async (
     const { username } = event.identity as AppSyncIdentityCognito;
     const {
       offerIds,
+      offeringIds,
       offerTypes,
       stripeIntentIds,
       stripeIntentTypes,
       stripeIntentClientSecrets,
       stripeIntentInvoiceIds,
-      stripeIntentOfferIds
+      stripeIntentOfferIds,
+
+      campaignId,
+      offeringStackId,
+      marketingData
     } = event.arguments;
 
     const userInfo = await getUserInfo(username);
@@ -90,14 +96,19 @@ export const handler: Schema['purchaseOffer']['functionHandler'] = async (
       stripeIntentTypes,
       stripeIntentClientSecrets,
       stripeIntentInvoiceIds,
-      stripeIntentOfferIds
+      stripeIntentOfferIds,
+      offeringIds
     );
 
     if (stripeIntents && stripeIntents.length > 0) {
       return await verifyPaymentIntent(stripe, stripeIntents, userInfo.uuid);
     }
 
-    return await processOffers(stripe, offers, userInfo);
+    return await processOffers(stripe, offers, userInfo, {
+      campaignId,
+      offeringStackId,
+      marketingData
+    });
   } catch (error) {
     logger.error('Error in PurchaseOffer handler', { error });
     throw error;
@@ -197,21 +208,41 @@ async function verifyPaymentIntent(
  * @param stripe - The Stripe instance.
  * @param offers list of offer Ids and offer type
  * @param userInfo - The user information.
+ * @param campaignId - The campaign id.
+ * @param offeringStackId - The offering stack id.
+ * @param marketingData - Marketing data object.
  * @returns A promise that resolves to the PurchaseResult.
  */
 async function processOffers(
   stripe: Stripe,
   offers: Offer[],
-  userInfo: UserInfo
+  userInfo: UserInfo,
+  {
+    campaignId,
+    offeringStackId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    marketingData?: any;
+  }
 ): Promise<PurchaseResult> {
   const intentResponses: StripeIntentResponse[] = [];
 
   for (const offer of offers) {
     if (offer.type === 'ONE_TIME') {
-      const response = await processOneTimeOffer(stripe, offer, userInfo);
+      const response = await processOneTimeOffer(stripe, offer, userInfo, {
+        campaignId,
+        offeringStackId,
+        marketingData
+      });
       if (response) intentResponses.push(response);
     } else {
-      const response = await processRecurringOffer(stripe, offer, userInfo);
+      const response = await processRecurringOffer(stripe, offer, userInfo, {
+        campaignId,
+        offeringStackId,
+        marketingData
+      });
       if (response) intentResponses.push(response);
     }
   }
@@ -237,14 +268,30 @@ async function processOffers(
  * @param stripe - The Stripe instance.
  * @param offer - The offer details.
  * @param userInfo - The user information.
+ * @param campaignId - The campaign id.
+ * @param offeringStackId - The offering stack id.
+ * @param marketingData - Marketing data object.
  * @returns A promise that resolves to a StripeIntentResponse if further action is required, or null if successful.
  */
 async function processOneTimeOffer(
   stripe: Stripe,
-  offer: any,
-  userInfo: UserInfo
+  offer: Offer,
+  userInfo: UserInfo,
+  {
+    campaignId,
+    offeringStackId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    marketingData?: any;
+  }
 ): Promise<StripeIntentResponse | null> {
-  const invoice = await createAndPayInvoice(stripe, offer, userInfo);
+  const invoice = await createAndPayInvoice(stripe, offer, userInfo, {
+    campaignId,
+    offeringStackId,
+    marketingData
+  });
 
   if (invoice.status === 'paid') {
     return null;
@@ -274,17 +321,39 @@ async function processOneTimeOffer(
  * @param stripe - The Stripe instance.
  * @param offer - The offer details.
  * @param userInfo - The user information.
+ * @param campaignId - The campaign id.
+ * @param offeringStackId - The offering stack id.
+ * @param marketingData - Marketing data object.
  * @returns A promise that resolves to the Stripe Invoice.
  */
 async function createAndPayInvoice(
   stripe: Stripe,
-  offer: any,
-  userInfo: UserInfo
+  offer: Offer,
+  userInfo: UserInfo,
+  {
+    campaignId,
+    offeringStackId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    marketingData?: any;
+  }
 ): Promise<Stripe.Invoice> {
   const invoice = await stripe.invoices.create({
     customer: userInfo.stripeCustomerId,
     auto_advance: false,
-    default_payment_method: userInfo.paymentMethodId
+    default_payment_method: userInfo.paymentMethodId,
+    metadata: marketingData
+      ? {
+          campaign_data: JSON.stringify({
+            ...marketingData,
+            campaign_id: campaignId,
+            offering_id: offer.offeringId,
+            offer_stack_id: offeringStackId
+          })
+        }
+      : {}
   });
 
   await stripe.invoiceItems.create({
@@ -313,15 +382,31 @@ async function createAndPayInvoice(
  * @param stripe - The Stripe instance.
  * @param offer - The offer details.
  * @param userInfo - The user information.
+ * @param campaignId - The campaign id.
+ * @param offeringStackId - The offering stack id.
+ * @param marketingData - Marketing data object.
  * @returns A promise that resolves to a StripeIntentResponse if further action is required, or null if successful.
  * @throws Error if there's an issue with the subscription or payment intent.
  */
 async function processRecurringOffer(
   stripe: Stripe,
-  offer: any,
-  userInfo: UserInfo
+  offer: Offer,
+  userInfo: UserInfo,
+  {
+    campaignId,
+    offeringStackId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    marketingData?: any;
+  }
 ): Promise<StripeIntentResponse | null> {
-  const subscription = await createSubscription(stripe, offer, userInfo);
+  const subscription = await createSubscription(stripe, offer, userInfo, {
+    campaignId,
+    offeringStackId,
+    marketingData
+  });
 
   if (
     subscription.status !== StripeSubscriptionStatus.ACTIVE &&
@@ -367,12 +452,24 @@ async function processRecurringOffer(
  * @param stripe - The Stripe instance.
  * @param offer - The offer details.
  * @param userInfo - The user information.
+ * @param campaignId - The campaign id.
+ * @param offeringStackId - The offering stack id.
+ * @param marketingData - Marketing data object.
  * @returns A promise that resolves to the created Stripe Subscription.
  */
 async function createSubscription(
   stripe: Stripe,
-  offer: any,
-  userInfo: UserInfo
+  offer: Offer,
+  userInfo: UserInfo,
+  {
+    campaignId,
+    offeringStackId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    marketingData?: any;
+  }
 ): Promise<Stripe.Subscription> {
   const subscriptionParams: Stripe.SubscriptionCreateParams = {
     customer: userInfo.stripeCustomerId,
@@ -384,7 +481,17 @@ async function createSubscription(
     },
     expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
     default_payment_method: userInfo.paymentMethodId,
-    automatic_tax: { enabled: true }
+    automatic_tax: { enabled: true },
+    metadata: marketingData
+      ? {
+          campaign_data: JSON.stringify({
+            ...marketingData,
+            campaign_id: campaignId,
+            offering_id: offer.offeringId,
+            offer_stack_id: offeringStackId
+          })
+        }
+      : {}
   };
 
   return await stripe.subscriptions.create(subscriptionParams);
@@ -400,6 +507,7 @@ async function createSubscription(
  * @param stripeIntentClientSecrets - Stripe Intent client secrets
  * @param stripeIntentInvoiceIds - Stripe Intent invoice Ids
  * @param stripeIntentOfferIds - Stripe Intent offer Ids
+ * @param offeringIds - Appsync offer Ids
  * @returns Offer and StripeIntentResponse objects
  */
 function processInput(
@@ -409,7 +517,8 @@ function processInput(
   stripeIntentTypes: any,
   stripeIntentClientSecrets: any,
   stripeIntentInvoiceIds: any,
-  stripeIntentOfferIds: any
+  stripeIntentOfferIds: any,
+  offeringIds?: Array<string | null | undefined> | null
 ): { offers: Offer[]; stripeIntents: StripeIntent[] | null } {
   // Validate input lengths
   if (offerIds.length !== offerTypes.length) {
@@ -423,7 +532,8 @@ function processInput(
   // Construct offers array
   const offers: Offer[] = offerIds.map((id, index) => ({
     id,
-    type: offerTypes[index]
+    type: offerTypes[index],
+    offeringId: offerTypes[index]
   }));
 
   if (!stripeIntentIds) {

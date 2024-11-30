@@ -29,7 +29,7 @@ interface OfferingOverrides {
   trialFrequency?: TrialFrequency;
 }
 
-const getOfferingQuery = `
+const getOfferingQuery = /* GraphQL */ `
   query GetOffering($id: ID!) {
     getOffering(id: $id) {
       overrides {
@@ -150,7 +150,18 @@ async function verifyPaymentIntent(paymentIntentId: string, intentType: any) {
 async function createStripeSubscription(
   stripeCustomerId: string,
   priceId: string,
-  trialDays: number
+  trialDays: number,
+  {
+    campaignId,
+    offeringStackId,
+    offeringId,
+    marketingData
+  }: {
+    campaignId?: string | null;
+    offeringStackId?: string | null;
+    offeringId?: string | null;
+    marketingData?: any;
+  }
 ) {
   const stripe = await stripeClient();
 
@@ -159,7 +170,17 @@ async function createStripeSubscription(
     items: [{ price: priceId }],
     payment_behavior: 'error_if_incomplete',
     expand: ['latest_invoice.payment_intent'],
-    trial_period_days: trialDays ?? 0
+    trial_period_days: trialDays ?? 0,
+    metadata: marketingData
+      ? {
+          campaign_data: JSON.stringify({
+            ...marketingData,
+            campaign_id: campaignId,
+            offering_id: offeringId,
+            offer_stack_id: offeringStackId
+          })
+        }
+      : {}
   });
 
   if (
@@ -224,8 +245,15 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
   try {
     assertAuthValidation(event);
     const { username } = event.identity as AppSyncIdentityCognito;
-    const { priceId, offeringId, paymentIntentId, intentType } =
-      event.arguments;
+    const {
+      priceId,
+      offeringId,
+      paymentIntentId,
+      intentType,
+      campaignId,
+      offeringStackId,
+      marketingData
+    } = event.arguments;
 
     const userAttributes = await getUserAttributes({ userPoolId, username });
     const uuid = userAttributes['custom:uuid'];
@@ -252,7 +280,17 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       return { success: true };
     }
 
-    return await createStripeSubscription(stripeCustomerId, priceId, trialDays);
+    return await createStripeSubscription(
+      stripeCustomerId,
+      priceId,
+      trialDays,
+      {
+        offeringId,
+        campaignId,
+        offeringStackId,
+        marketingData
+      }
+    );
   } catch (error) {
     logger.error('Error in Update Subscription handler', { error });
     throw error;

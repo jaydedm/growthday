@@ -1,6 +1,6 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { getCampaignQuery, getOfferingStackUpsellQuery } from './query-options';
+import { getCampaignQuery, getOfferingStackQuery } from './query-options';
 
 export function useStreamingGetCampaign(id: string) {
   const graphqlClient = useGraphqlClient();
@@ -8,16 +8,14 @@ export function useStreamingGetCampaign(id: string) {
   return useSuspenseQuery(getCampaignQuery(graphqlClient, id));
 }
 
-export function useGetOfferingStackUpsell(campaignId: string) {
+export function useGetOfferingStack(campaignId: string) {
   const graphqlClient = useGraphqlClient();
 
-  return useQuery(getOfferingStackUpsellQuery(graphqlClient, campaignId));
+  return useQuery(getOfferingStackQuery(graphqlClient, campaignId));
 }
 
-export function useStreamingGetOfferingStackUpsell(campaignId: string) {
+export function useStreamingGetOfferingStack(campaignId: string) {
   const graphqlClient = useGraphqlClient();
 
-  return useSuspenseQuery(
-    getOfferingStackUpsellQuery(graphqlClient, campaignId)
-  );
+  return useSuspenseQuery(getOfferingStackQuery(graphqlClient, campaignId));
 }

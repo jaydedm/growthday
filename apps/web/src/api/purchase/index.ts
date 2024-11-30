@@ -92,7 +92,13 @@ async function executePurchase({
  * 4. Executes purchase
  * 5. Invalidates relevant queries after success
  */
-export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
+export function usePurchaseProducts({
+  parent_id,
+  marketingData
+}: {
+  parent_id: string;
+  marketingData?: Record<string, string>;
+}) {
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
   const { data: stripe } = useStripeSdk();
@@ -102,7 +108,10 @@ export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
   const router = useRouter();
 
   return useCallback(
-    async (offeringProducts: PurchaseOfferingProduct[]) => {
+    async (
+      offeringProducts: PurchaseOfferingProduct[],
+      ids?: { campaignId: string; offeringStackId?: string | null }
+    ) => {
       try {
         analytics.track('Purchase Start', {
           element_id: 'purchase-flow',
@@ -137,9 +146,13 @@ export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
           state.offers = offerProducts.reduce<
             NonNullable<PurchaseFlowState['offers']>
           >(
-            (acc, { product }) => ({
+            (acc, { product, offeringId }) => ({
               offerIds: [...acc.offerIds, product.stripePriceId],
-              offerTypes: [...acc.offerTypes, getOfferType(product)]
+              offerTypes: [...acc.offerTypes, getOfferType(product)],
+              offeringIds: [...acc.offeringIds, offeringId],
+              marketingData,
+              offeringStackId: ids?.offeringStackId,
+              campaignId: ids?.campaignId
             }),
             { offerIds: [], offerTypes: [] }
           );
@@ -153,7 +166,10 @@ export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
         if (membershipProduct) {
           state.subscription = {
             offeringId: membershipProduct.offeringId,
-            priceId: membershipProduct.product.stripePriceId!
+            priceId: membershipProduct.product.stripePriceId!,
+            marketingData,
+            offeringStackId: ids?.offeringStackId,
+            campaignId: ids?.campaignId
           };
         }
 
@@ -237,6 +253,7 @@ export function usePurchaseProducts({ parent_id }: { parent_id: string }) {
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,
+      marketingData,
       updateSession,
       router,
       queryClient,

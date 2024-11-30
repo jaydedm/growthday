@@ -1,5 +1,6 @@
 'use client';
 
+import { getMarketingReferralCookie } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
@@ -15,7 +16,7 @@ import { MutableRefObject, useEffect, useRef, useState } from 'react';
 import { SwiperRef } from 'swiper/react';
 import { OfferingUpsell } from '../../components/offerings/offering-upsell';
 import { OfferingStackUpsell } from '../../api/types';
-import { useStreamingGetOfferingStackUpsell } from '../../api/get';
+import { useStreamingGetOfferingStack } from '../../api/get';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 
 export type CampaignPageContentProps = {
@@ -27,9 +28,15 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const { i18n } = useLingui();
   const popupState = usePopupState({ variant: 'dialog' });
 
-  const { data: offeringStackUpsell } =
-    useStreamingGetOfferingStackUpsell(slug);
-  const purchaseProducts = usePurchaseProducts({ parent_id: 'Upsell Page' });
+  const { data: offeringStack } = useStreamingGetOfferingStack(slug);
+
+  const offeringStackUpsell = offeringStack?.upsell;
+
+  const marketingData = getMarketingReferralCookie();
+  const purchaseProducts = usePurchaseProducts({
+    parent_id: 'Upsell Page',
+    marketingData
+  });
 
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const [initialSlide, setInitialSlide] = useState(1);
@@ -74,7 +81,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   };
 
   const handleSubmit = async () => {
-    if (selectedOfferingProductsRef.current.length) {
+    if (selectedOfferingProductsRef.current.length && offeringStack) {
       try {
         analytics.track('Click', {
           element_id: 'upsell-purchase-button',
@@ -92,7 +99,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           }
         });
         popupState.open();
-        await purchaseProducts(selectedOfferingProductsRef.current);
+        await purchaseProducts(selectedOfferingProductsRef.current, {
+          campaignId: slug,
+          offeringStackId: offeringStack.id
+        });
         setOrderProcessed(true);
       } catch (e) {
         popupState.close();

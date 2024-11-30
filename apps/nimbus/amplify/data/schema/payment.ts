@@ -305,6 +305,10 @@ export const paymentSchema = {
     .arguments({
       offerIds: a.string().array().required(),
       offerTypes: a.string().array().required(),
+      offeringIds: a.string().array(),
+      marketingData: a.json(),
+      offeringStackId: a.string(),
+      campaignId: a.string(),
       stripeIntentIds: a.string().array(),
       stripeIntentTypes: a.string().array(),
       stripeIntentClientSecrets: a.string().array(),
@@ -338,6 +342,9 @@ export const paymentSchema = {
     .arguments({
       priceId: a.string().required(),
       offeringId: a.string().required(),
+      marketingData: a.json(),
+      offeringStackId: a.string(),
+      campaignId: a.string(),
       paymentIntentId: a.string(),
       subscriptionId: a.string(),
       intentType: a.string()

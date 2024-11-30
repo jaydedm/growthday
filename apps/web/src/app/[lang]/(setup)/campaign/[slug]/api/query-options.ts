@@ -6,7 +6,8 @@ import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
   Campaign,
   OfferingStackUpsell,
-  getCampaignSelectionSet
+  getCampaignSelectionSet,
+  OfferingStack
 } from './types';
 
 export const getCampaignQueryKey = (id: string) => {
@@ -50,25 +51,25 @@ export function getCampaignQuery(
   };
 }
 
-export const getOfferingStackUpsellQueryKey = (id: string) => {
-  return ['GetOfferingStackUpsell', { id }] as const;
+export const getOfferingStackQueryKey = (campaignId: string) => {
+  return ['GetOfferingStack', { campaignId }] as const;
 };
 
-export type GetOfferingStackUpsellQueryKey = ReturnType<
-  typeof getOfferingStackUpsellQueryKey
+export type GetOfferingStackQueryKey = ReturnType<
+  typeof getOfferingStackQueryKey
 >;
 
-export function getOfferingStackUpsellQuery(
+export function getOfferingStackQuery(
   graphqlClient: GraphqlClient,
   campaignId: string
 ): UseSuspenseQueryOptions<
-  OfferingStackUpsell | null,
+  OfferingStack | null,
   DefaultError,
-  OfferingStackUpsell | null,
-  GetOfferingStackUpsellQueryKey
+  OfferingStack | null,
+  GetOfferingStackQueryKey
 > {
   return {
-    queryKey: getOfferingStackUpsellQueryKey(campaignId),
+    queryKey: getOfferingStackQueryKey(campaignId),
     queryFn: async () => {
       if (!campaignId) {
         return null;
@@ -78,7 +79,7 @@ export function getOfferingStackUpsellQuery(
         query: getOfferingStackUpsellGraphqlQuery,
         variables: { campaignId }
       })) as GraphQLResult<{
-        getCampaign: { offeringStack: { upsell: OfferingStackUpsell } };
+        getCampaign: { offeringStack: OfferingStack };
       }>;
 
       if (errors?.length) {
@@ -88,7 +89,7 @@ export function getOfferingStackUpsellQuery(
         );
       }
 
-      return data?.getCampaign?.offeringStack?.upsell || null;
+      return data?.getCampaign?.offeringStack || null;
     }
   };
 }

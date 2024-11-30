@@ -3,6 +3,7 @@ import { OverridePathToArray } from '@/types';
 import { SelectionSet } from 'aws-amplify/data';
 
 export const getCampaignSelectionSet = [
+  'id',
   'offeringStackId',
 
   // Main Offering
@@ -55,13 +56,16 @@ export type Campaign = SelectionSet<
   typeof getCampaignSelectionSet
 >;
 
-export type OfferingStack = Campaign['offeringStack'];
+export type CampaignOfferingStack = Campaign['offeringStack'];
 
-export type Offering = OfferingStack['offering'];
+export type Offering = CampaignOfferingStack['offering'];
 
-export type OfferingGql = Omit<OfferingStack['offering'], 'products'> & {
+export type OfferingGql = Omit<
+  CampaignOfferingStack['offering'],
+  'products'
+> & {
   products: {
-    items: OfferingStack['offering']['products'];
+    items: CampaignOfferingStack['offering']['products'];
   };
 };
 
@@ -69,4 +73,9 @@ export type OfferingStackUpsell = {
   offering: OfferingGql;
   upsellYes?: OfferingStackUpsell | null;
   upsellNo?: OfferingStackUpsell | null;
+};
+
+export type OfferingStack = {
+  id: string;
+  upsell?: OfferingStackUpsell;
 };
