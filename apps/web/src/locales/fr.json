@@ -52,12 +52,20 @@
     "email-placeholder": "Entrez votre adresse e-mail"
   },
   "campaign": {
+    "aria": {
+      "privacy-policy": "",
+      "terms-of-use": ""
+    },
     "offering": {
       "confirmOrder": "Confirmez votre commande",
-      "noThanks": "Non, merci"
+      "freeAccess": "Obtenez un accès gratuit",
+      "noThanks": "Non, merci",
+      "signUp": "INSCRIVEZ-VOUS",
+      "whatsYourEmail": "Quel est ton e-mail?"
     },
     "orderProcessed": "Commande traitée avec succès! <0/>Redirection...",
-    "orderProcessing": "Traitement de votre commande..."
+    "orderProcessing": "Traitement de votre commande...",
+    "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."
   },
   "cdnImageUpload": {
     "error": "Échec du chargement",
@@ -1655,7 +1663,6 @@
     "h1": "Quel est ton e-mail",
     "login-cta": "Vous avez déjà un compte? <0>Connectez-vous</0>",
     "or": "Ou",
-    "password-placeholder": "Mot de passe",
     "sign-up-button": "INSCRIVEZ-VOUS",
     "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>."
   },

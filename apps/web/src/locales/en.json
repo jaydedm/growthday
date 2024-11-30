@@ -52,12 +52,20 @@
     "email-placeholder": "Enter email address"
   },
   "campaign": {
+    "aria": {
+      "privacy-policy": "",
+      "terms-of-use": ""
+    },
     "offering": {
       "confirmOrder": "Confirm your order",
-      "noThanks": "No, Thanks"
+      "freeAccess": "Get Free Access",
+      "noThanks": "No, Thanks",
+      "signUp": "Sign Up",
+      "whatsYourEmail": "What's your email?"
     },
     "orderProcessed": "Order processed successfully!<0/>Redirecting...",
-    "orderProcessing": "Processing your order..."
+    "orderProcessing": "Processing your order...",
+    "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },
   "cdnImageUpload": {
     "error": "Upload Failed",
@@ -1655,7 +1663,6 @@
     "h1": "What's your email",
     "login-cta": "Already have an account? <0>Log in</0>",
     "or": "Or",
-    "password-placeholder": "Password",
     "sign-up-button": "Sign Up",
     "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>."
   },
