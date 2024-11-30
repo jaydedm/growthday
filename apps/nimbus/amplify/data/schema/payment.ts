@@ -5,6 +5,7 @@ import { updatePaymentMethodHandler } from '../../functions/payment/mutations/up
 import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
+import { getStripeSubscriptionProratedAmountHandler } from '../../functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripePriceHandler } from '../../functions/payment/queries/get-stripe-price/resource';
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
@@ -191,6 +192,16 @@ export const paymentSchema = {
   }),
 
   /**
+   * Represents the subscription prorated amount object
+   */
+  StripeSubscriptionProratedAmount: a.customType({
+    totalInCents: a.integer(),
+    subTotalInCents: a.integer(),
+    taxInCents: a.integer(),
+    currency: a.string()
+  }),
+
+  /**
    * Represents the offer renewal response
    */
   RenewOfferResponse: a.customType({
@@ -259,6 +270,21 @@ export const paymentSchema = {
     })
     .returns(a.ref('StripeTransactionsResponse'))
     .handler(a.handler.function(getStripeTransactionsHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to prorated amount before subscription update
+   */
+  getStripeSubscriptionProratedAmount: a
+    .query()
+    .arguments({
+      subscriptionId: a.string().required(),
+      subscriptionItemId: a.string().required(),
+      stripePriceId: a.string().required(),
+      newQuantity: a.integer().required()
+    })
+    .returns(a.ref('StripeSubscriptionProratedAmount'))
+    .handler(a.handler.function(getStripeSubscriptionProratedAmountHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**
