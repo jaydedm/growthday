@@ -45,7 +45,9 @@ import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
 import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
+import { teamSchema } from './schema/team';
 import { giftSubscriptionSchema } from './schema/gift-subscriptions';
+import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 
 const schema = a
   .schema({
@@ -73,7 +75,8 @@ const schema = a
     ...offeringSchema,
     ...meetupSchema,
     ...delphiSchema,
-    ...giftSubscriptionSchema
+    ...giftSubscriptionSchema,
+    ...teamSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
@@ -90,7 +93,8 @@ const schema = a
     allow.resource(getCommunityFeedHandler),
     allow.resource(hasNewFeedItems),
     allow.resource(sendViewHeartbeatHandler),
-    allow.resource(updateSubscriptionHandler)
+    allow.resource(updateSubscriptionHandler),
+    allow.resource(purchaseTeamHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

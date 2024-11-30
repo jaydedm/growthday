@@ -53,6 +53,7 @@ import { overrideParameterStorePermissions } from './utils/override-parameter-st
 import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
 import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
 import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
+import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -104,7 +105,9 @@ const backend = defineBackend({
 
   getDelphiJWTHandler,
 
-  createGiftSubscriptionsHandler
+  createGiftSubscriptionsHandler,
+
+  purchaseTeamHandler
 });
 
 export type Backend = typeof backend;
@@ -165,7 +168,8 @@ overrideParameterStorePermissions(
   backend.joinMeetupHandler.resources.lambda,
   socialProofLambdas.viewSessionWatchdogHandler.handler,
   backend.getRecommendationsHandler.resources.lambda,
-  backend.updateSubscriptionHandler.resources.lambda
+  backend.updateSubscriptionHandler.resources.lambda,
+  backend.purchaseTeamHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

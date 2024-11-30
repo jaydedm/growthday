@@ -24,6 +24,7 @@ import { getRecommendationsHandler } from '../functions/queries/get-recommendati
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import { getResourceName } from '../utils/get-resource-name';
+import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 
 const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday-elrond' } =
   process.env;
@@ -154,6 +155,7 @@ export const auth = defineAuth({
     allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),
     allow.resource(getDelphiJWTHandler).to(['getUser']),
-    allow.resource(getCommunityFeedHandler).to(['getUser'])
+    allow.resource(getCommunityFeedHandler).to(['getUser']),
+    allow.resource(purchaseTeamHandler).to(['getUser'])
   ]
 });
