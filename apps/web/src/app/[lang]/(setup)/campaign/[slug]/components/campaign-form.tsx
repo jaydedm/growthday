@@ -5,7 +5,7 @@ import { SignInDialog } from '@/app/[lang]/(auth)/sign-in/components/sign-in-dia
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { PaymentMethodSkeleton } from '@/components/payment-method/payment-method-skeleton';
-import { InputLabel } from '@mui/material';
+import { Collapse, InputLabel } from '@mui/material';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
 import { campaignStore } from '../store/campaign-store';
@@ -23,7 +23,7 @@ import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import * as yup from 'yup';
 
@@ -37,14 +37,16 @@ const InlinePaymentMethod = dynamic(
   }
 );
 
-export type CampaignFormProps = {
-  formId: string;
-  afterSubmit?: () => void | Promise<void>;
-  skipPaymentMethod?: boolean;
+export type CampaignFormInput = {
+  email: string;
 };
 
-type CampaignFormInput = {
-  email: string;
+export type CampaignFormProps = {
+  formId: string;
+  onSubmit?: (data: CampaignFormInput) => void;
+  afterSubmit?: () => void | Promise<void>;
+  skipPaymentMethod?: boolean;
+  email?: string;
 };
 
 function validationSchemaResolver(i18n: I18n) {
@@ -60,7 +62,9 @@ function validationSchemaResolver(i18n: I18n) {
 export function CampaignForm({
   formId,
   afterSubmit,
-  skipPaymentMethod
+  skipPaymentMethod,
+  onSubmit,
+  email
 }: CampaignFormProps) {
   const popupState = usePopupState({
     variant: 'dialog'
@@ -74,7 +78,7 @@ export function CampaignForm({
 
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const form = useForm<CampaignFormInput>({
-    defaultValues: { email: '' },
+    defaultValues: { email: email || '' },
     resolver: validationSchemaResolver(i18n)
   });
 
@@ -85,6 +89,11 @@ export function CampaignForm({
   }, [form, user?.email]);
 
   const handleSubmit = async (data: CampaignFormInput) => {
+    if (onSubmit) {
+      onSubmit(data);
+      return;
+    }
+
     // Step 1: Set campaign loading to true
     campaignStore.set.loading(true);
     // Step 2: Validate payment method if card doesn't exist
@@ -246,7 +255,7 @@ export function CampaignForm({
             }}
             InputProps={{ readOnly: !!user?.email }}
           />
-          {!skipPaymentMethod && (
+          <Collapse in={!skipPaymentMethod} mountOnEnter>
             <Box
               sx={{
                 display: 'flex',
@@ -261,7 +270,7 @@ export function CampaignForm({
                 paymentMethodRef={paymentMethodRef}
               />
             </Box>
-          )}
+          </Collapse>
         </Box>
         {recaptchaElement}
       </FormContainer>

@@ -1,32 +1,33 @@
 import { Product } from '@/api/payments/types';
-import Stack from '@mui/material/Stack';
-import { StyledRadio } from './styled-radio';
-import { RenderHTML } from '@/libs/editor/html';
-import { campaignStore } from '../../store/campaign-store';
-import { Trans } from '@lingui/macro';
-import LoadingButton from '@mui/lab/LoadingButton';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import { ReactNode, useState, useEffect } from 'react';
-import { CampaignForm } from '../campaign-form';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
+import { RenderHTML } from '@/libs/editor/html';
+import { useLingui } from '@lingui/react';
+import LoadingButton from '@mui/lab/LoadingButton';
+import Stack from '@mui/material/Stack';
+import { ReactNode, useEffect, useState } from 'react';
 import { Offering } from '../../api/types';
+import { campaignStore } from '../../store/campaign-store';
+import { CampaignForm } from '../campaign-form';
+import { StyledRadio } from './styled-radio';
 
 export type OfferingMainProps = {
+  email?: string;
   offering: Offering;
   isFree: boolean;
   children?: ReactNode;
+  formId: string;
   afterSubmit?: (offeringId: string, product: Product) => void;
 };
 
-const formId = 'campaign-form';
-
 export function OfferingMain({
+  email,
   offering,
   isFree,
   children,
+  formId,
   afterSubmit
 }: OfferingMainProps) {
+  const { i18n } = useLingui();
   const loading = campaignStore.useTracked.loading();
   const [selectedProduct, setSelectedProduct] = useState(
     offering.products?.[0]?.product
@@ -96,19 +97,7 @@ export function OfferingMain({
   );
 
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: { xs: 1.5, sm: 2, md: 3 },
-        maxWidth: 560,
-        marginX: 'auto',
-        pb: 4
-      }}
-    >
-      <Typography variant="h6" textAlign="center">
-        <Trans id="campaign.offering.confirmOrder">Confirm your order</Trans>
-      </Typography>
+    <>
       <OfferingMedia
         id={offering.id}
         image={offering.image}
@@ -116,6 +105,7 @@ export function OfferingMain({
         media={offering.media}
       />
       <CampaignForm
+        email={email}
         skipPaymentMethod={isFree}
         afterSubmit={() => afterSubmit?.(offering.id, selectedProduct)}
         formId={formId}
@@ -138,6 +128,6 @@ export function OfferingMain({
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
       {children}
       {!isFree && ctaButton}
-    </Box>
+    </>
   );
 }

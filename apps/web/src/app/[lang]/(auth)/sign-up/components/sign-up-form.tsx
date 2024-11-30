@@ -5,7 +5,7 @@ import { useBoolean } from 'usehooks-ts';
 import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { authStore } from '@/stores/auth-store';
-import { EMAIL_REGEX, PASSWORD_REGEX } from '@/utils/regex';
+import { EMAIL_REGEX } from '@/utils/regex';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
 import { yupResolver } from '@hookform/resolvers/yup';

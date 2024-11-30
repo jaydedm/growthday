@@ -28,48 +28,53 @@ export function CampaignSkeleton() {
           width={200}
         />
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: { xs: 1.5, sm: 2 },
-          borderColor: 'divider',
-          borderWidth: 1,
-          borderStyle: 'solid',
-          borderRadius: 2,
-          p: { xs: 1.5, sm: 2, md: 3 }
-        }}
-      >
-        <AspectRatio
-          sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
-          ratio={[16, 9]}
+      {isSignedIn && (
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: { xs: 1.5, sm: 2 },
+            borderColor: 'divider',
+            borderWidth: 1,
+            borderStyle: 'solid',
+            borderRadius: 2,
+            p: { xs: 1.5, sm: 2, md: 3 }
+          }}
         >
-          <Skeleton sx={{ width: '100%', height: '100%' }} variant="rounded" />
-        </AspectRatio>
-        <Box>
-          <Typography variant="body2" textAlign="center">
+          <AspectRatio
+            sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
+            ratio={[16, 9]}
+          >
             <Skeleton
-              sx={{ display: 'inline-block', maxWidth: '100%' }}
+              sx={{ width: '100%', height: '100%' }}
               variant="rounded"
-              width={220}
             />
-          </Typography>
-          <Typography textAlign="center">
-            <Skeleton
-              sx={{ display: 'inline-block', maxWidth: '100%' }}
-              variant="rounded"
-              width={80}
-            />
-          </Typography>
-          <Typography textAlign="center">
-            <Skeleton
-              sx={{ display: 'inline-block', maxWidth: '100%' }}
-              variant="rounded"
-              width={400}
-            />
-          </Typography>
+          </AspectRatio>
+          <Box>
+            <Typography variant="body2" textAlign="center">
+              <Skeleton
+                sx={{ display: 'inline-block', maxWidth: '100%' }}
+                variant="rounded"
+                width={220}
+              />
+            </Typography>
+            <Typography textAlign="center">
+              <Skeleton
+                sx={{ display: 'inline-block', maxWidth: '100%' }}
+                variant="rounded"
+                width={80}
+              />
+            </Typography>
+            <Typography textAlign="center">
+              <Skeleton
+                sx={{ display: 'inline-block', maxWidth: '100%' }}
+                variant="rounded"
+                width={400}
+              />
+            </Typography>
+          </Box>
         </Box>
-      </Box>
+      )}
       {!isSignedIn && <SocialSignupSkeleton />}
       <Box
         sx={{
@@ -94,31 +99,44 @@ export function CampaignSkeleton() {
           </FormLabel>
           <Skeleton variant="rounded" width="100%" height={56} />
         </Box>
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 0.5
-          }}
-        >
-          <FormLabel sx={{ fontSize: '0.875rem' }}>
-            <Skeleton
-              sx={{ display: 'inline-block', maxWidth: '100%' }}
-              variant="rounded"
-              width={80}
-            />
-          </FormLabel>
-          <Skeleton variant="rounded" width="100%" height={56} />
-        </Box>
+        {isSignedIn && (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.5
+            }}
+          >
+            <FormLabel sx={{ fontSize: '0.875rem' }}>
+              <Skeleton
+                sx={{ display: 'inline-block', maxWidth: '100%' }}
+                variant="rounded"
+                width={80}
+              />
+            </FormLabel>
+            <Skeleton variant="rounded" width="100%" height={56} />
+          </Box>
+        )}
       </Box>
 
-      <Skeleton variant="rounded" width="100%" height={300} />
+      {isSignedIn && <Skeleton variant="rounded" width="100%" height={300} />}
       <Skeleton
         variant="circular"
         width="100%"
         height={42}
         sx={{ borderRadius: '4rem' }}
       />
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}
+      >
+        <Skeleton variant="text" width="100%" />
+        <Skeleton variant="text" width="80%" />
+      </Box>
     </Box>
   );
 }
