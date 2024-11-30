@@ -28,6 +28,7 @@ import { renewOfferHandler } from './functions/payment/mutations/renew-offer/res
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
+import { getStripePriceHandler } from './functions/payment/queries/get-stripe-price/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
 import {
@@ -84,6 +85,7 @@ const backend = defineBackend({
   getEntitlementsHandler,
   getStripeTransactionsHandler,
   getStripeSubscriptionsHandler,
+  getStripePriceHandler,
   renewOfferHandler,
   updateSubscriptionHandler,
 
@@ -154,6 +156,7 @@ overrideParameterStorePermissions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripePriceHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
   backend.startMeetupHandler.resources.lambda,
   backend.joinMeetupHandler.resources.lambda,
@@ -183,6 +186,7 @@ addBaselineTagsToFunctions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripePriceHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
   backend.postSignupConfirmation.resources.lambda,
   backend.addMessageHandler.resources.lambda,
