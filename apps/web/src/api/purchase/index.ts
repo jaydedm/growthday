@@ -149,7 +149,7 @@ export function usePurchaseProducts({
             (acc, { product, offeringId }) => ({
               offerIds: [...acc.offerIds, product.stripePriceId],
               offerTypes: [...acc.offerTypes, getOfferType(product)],
-              offeringIds: [...acc.offeringIds, offeringId],
+              offeringIds: [...(acc.offeringIds ?? []), offeringId],
               marketingData,
               offeringStackId: ids?.offeringStackId,
               campaignId: ids?.campaignId
