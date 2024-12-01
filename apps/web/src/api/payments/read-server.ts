@@ -1,0 +1,16 @@
+import { auth } from '@/auth';
+import { getServerGraphqlClient } from '@/libs/amplify/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
+import { getPaymentMethodQuery } from './get';
+
+export async function streamPaymentMethod() {
+  const graphqlClient = await getServerGraphqlClient();
+  const session = await auth();
+  const queryClient = getServerQueryClient();
+  const user = session?.user;
+  const userId = user?.sub ?? '';
+  const paymentMethodId = user?.['custom:stripe_payment_id'];
+  queryClient.prefetchQuery(
+    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
+  );
+}

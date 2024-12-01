@@ -10,7 +10,7 @@ import {
 import { Control, useController } from 'react-hook-form-mui';
 import { GiftSubscriptionFormValues } from './gift-subscription-form';
 import { useMemo } from 'react';
-import { useStreamGiftSubscriptionOfferings } from '../api/read-client';
+import { useStreamGiftSubscriptionOffering } from '../api/read-client';
 
 const StyledFormControlLabel = styled(FormControlLabel)(({ theme }) => ({
   padding: theme.spacing(2),
@@ -39,7 +39,7 @@ export type GiftSubscriptionOfferingsElementProps = {
 export function GiftSubscriptionOfferingsElement({
   control
 }: GiftSubscriptionOfferingsElementProps) {
-  const { data } = useStreamGiftSubscriptionOfferings();
+  const { data } = useStreamGiftSubscriptionOffering();
 
   const offerings = useMemo(
     () =>

@@ -1576,7 +1576,8 @@
       "membership-and-billing": "Membership and billing",
       "privacy": "Privacy",
       "referral-program": "Ambassador Program",
-      "sign-in-and-security": "Sign in & security"
+      "sign-in-and-security": "Sign in & security",
+      "teams": "Teams"
     },
     "privacy": {
       "policy": "For more information, read our <0>Privacy Policy</0>.",
@@ -1635,7 +1636,66 @@
         "timezoneLabel": "Timezone"
       }
     },
-    "teams-title": "Teams"
+    "teams-title": "Teams",
+    "teams": {
+      "buy-alt": "Teams",
+      "buy": {
+        "card-label": "Card Details",
+        "helper-text": "Questions? Reach out to us at <0>teams@growthday.com</0>.",
+        "label": "Number of Seats",
+        "placeholder": "Minimum 10",
+        "step-one": "<0>Step One:</0> Choose how many people you want to purchase seats for:",
+        "subtitle": "Provide the Tactical Personal Development Tools, Strategies, Coaching, and Habits that Measurably Improve Mindset and Performance for Your Team"
+      },
+      "manage": {
+        "cancel-renewal": "Cancel Renewal ({selectedCount})",
+        "canceled": "Canceled",
+        "description": "Your team's complete GrowthDay experience, including all tools, live workshops, and the exclusive Teams course, is ready to empower high performance and growth.",
+        "email": "Email",
+        "empty": {
+          "subtitle": "Invite yourself if you wish to be on the team",
+          "title": "Invite your first team member"
+        },
+        "firstName": "First Name",
+        "heading": "GrowthDay Teams",
+        "invite-cta": "Invite Members",
+        "invite": {
+          "add": "Add Member",
+          "cancel": "Cancel",
+          "email": {
+            "label": "Email",
+            "placeholder": "email@example.com"
+          },
+          "first-name": {
+            "label": "First Name",
+            "placeholder": "Enter First Name"
+          },
+          "last-name": {
+            "label": "Last Name",
+            "placeholder": "Enter Last Name"
+          },
+          "min-members": "At least one member must be invited",
+          "prorated-amount": {
+            "description": "Prorated amount for additional seats: $0",
+            "title": "{extraSeats, plural, one {Purchase # seat} other {Purchase # seats}}"
+          },
+          "remove": {
+            "aria-label": "Remove"
+          },
+          "send-invites": "{membersCount, plural, one {Send # Invite} other {Send # Invites}}",
+          "success": "Invites will be sent",
+          "title": "Invite Team Members"
+        },
+        "lastName": "Last Name",
+        "renewal-canceled": "Renewal canceled",
+        "seat-count": "{seats} seats available",
+        "team-members-tab": "Team Members ({membersCount})",
+        "watch-course": "View Course"
+      },
+      "meta": {
+        "title": "Teams | GrowthDay Personal Development"
+      }
+    }
   },
   "setup": {
     "logoutCta": "Logout"
@@ -1684,6 +1744,11 @@
   },
   "state-select-element": {
     "no-selection": "Select a state"
+  },
+  "teams": {
+    "buy": {
+      "min-seat": "At least 10 seats required"
+    }
   },
   "upsell": {
     "modal": {

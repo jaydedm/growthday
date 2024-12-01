@@ -1576,7 +1576,8 @@
       "membership-and-billing": "Adhésion et facturation",
       "privacy": "Confidentialité",
       "referral-program": "Programme Ambassadeur",
-      "sign-in-and-security": "Connexion et sécurité"
+      "sign-in-and-security": "Connexion et sécurité",
+      "teams": "Équipes"
     },
     "privacy": {
       "policy": "Pour plus d'informations, consultez notre <0>Politique de confidentialité</0>.",
@@ -1635,7 +1636,66 @@
         "timezoneLabel": "Fuseau horaire"
       }
     },
-    "teams-title": "Équipes"
+    "teams-title": "Équipes",
+    "teams": {
+      "buy-alt": "Équipes",
+      "buy": {
+        "card-label": "Détails de la carte",
+        "helper-text": "Des questions? Contactez-nous à l'<0>adresse teams@growthday.com</0>.",
+        "label": "Nombre de sièges",
+        "placeholder": "Minimum 10",
+        "step-one": "<0>Première étape:</0> Choisissez le nombre de personnes pour lesquelles vous souhaitez acheter des sièges :",
+        "subtitle": "Fournissez les outils, les stratégies, le coaching et les habitudes de développement personnel tactiques qui améliorent de manière mesurable l'état d'esprit et les performances de votre équipe"
+      },
+      "manage": {
+        "cancel-renewal": "Annuler le renouvellement ({selectedCount})",
+        "canceled": "Annulé",
+        "description": "L'expérience GrowthDay complète de votre équipe, y compris tous les outils, les ateliers en direct et le cours exclusif Teams, est prête à favoriser la performance et la croissance.",
+        "email": "Courrier électronique",
+        "empty": {
+          "subtitle": "Invite-toi si tu souhaites faire partie de l'équipe",
+          "title": "Invitez votre premier membre de l'équipe"
+        },
+        "firstName": "Prénom",
+        "heading": "Les équipes de GrowthDay",
+        "invite-cta": "Inviter des membres",
+        "invite": {
+          "add": "Ajouter un membre",
+          "cancel": "Annuler",
+          "email": {
+            "label": "Courrier électronique",
+            "placeholder": "email@example.com"
+          },
+          "first-name": {
+            "label": "Prénom",
+            "placeholder": "Entrez votre prénom"
+          },
+          "last-name": {
+            "label": "Nom de famille",
+            "placeholder": "Entrez votre nom de famille"
+          },
+          "min-members": "Au moins un membre doit être invité",
+          "prorated-amount": {
+            "description": "Montant calculé au prorata pour les sièges supplémentaires: 0$",
+            "title": "{extraSeats, plural, one {Achetez le siège} other {Achetez le nombre de sièges}}"
+          },
+          "remove": {
+            "aria-label": "Supprimer"
+          },
+          "send-invites": "{membersCount, plural, one {Envoyer # Inviter} other {Envoyer le nombre d'invitations}}",
+          "success": "Les invitations seront envoyées",
+          "title": "Inviter des membres de l'équipe"
+        },
+        "lastName": "Nom de famille",
+        "renewal-canceled": "Renouvellement annulé",
+        "seat-count": "{places} places disponibles",
+        "team-members-tab": "Membres de l'équipe ({membersCount})",
+        "watch-course": "Afficher le cours"
+      },
+      "meta": {
+        "title": "Équipes | Développement personnel de GrowthDay"
+      }
+    }
   },
   "setup": {
     "logoutCta": "Déconnexion"
@@ -1684,6 +1744,11 @@
   },
   "state-select-element": {
     "no-selection": "Sélectionnez un état"
+  },
+  "teams": {
+    "buy": {
+      "min-seat": "Au moins 10 places sont requises"
+    }
   },
   "upsell": {
     "modal": {

@@ -1,0 +1,147 @@
+import { OfferingType } from '@/__generated__/API';
+import { GraphqlClient } from '@/libs/amplify/types';
+import { Schema } from '@/schema';
+import { InfiniteData, UseInfiniteQueryOptions } from '@tanstack/react-query';
+import { SelectionSet } from 'aws-amplify/api';
+import { compact } from 'lodash-es';
+
+export const teamSelectionSet = ['totalSeats', 'usedSeats', 'id'] as const;
+export type Team = SelectionSet<
+  Schema['Team']['type'],
+  typeof teamSelectionSet
+>;
+
+export function getTeamQueryKey() {
+  return ['teams', 'details'];
+}
+
+export function getTeamQuery(
+  graphql: GraphqlClient,
+  owner: string | null | undefined
+) {
+  return {
+    queryKey: getTeamQueryKey(),
+    async queryFn() {
+      const { data, errors } = await graphql.models.Team.listTeamByOwner(
+        {
+          owner: owner ?? ''
+        },
+        { selectionSet: teamSelectionSet }
+      );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return data.at(0);
+    }
+  };
+}
+
+export function getTeamOfferingQueryKey() {
+  return ['teams', 'offering'];
+}
+
+export const teamOfferingSelectionSet = [
+  'heading',
+  'description',
+  'image.*',
+  'products.product.readableTitle',
+  'products.product.stripePriceId',
+  'cta'
+] as const;
+
+export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
+  return {
+    queryKey: getTeamOfferingQueryKey(),
+    async queryFn() {
+      const { errors, data } =
+        await graphqlClient.models.Offering.listOfferingByType(
+          {
+            type: OfferingType.TEAM
+          },
+          {
+            limit: 1,
+            selectionSet: teamOfferingSelectionSet
+          }
+        );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return data.at(0) ?? null;
+    }
+  };
+}
+
+export const teamMemberSelectionSet = [
+  'id',
+  'email',
+  'firstName',
+  'lastName',
+  'subscriptionState'
+] as const;
+export type TeamMember = SelectionSet<
+  Schema['TeamMember']['type'],
+  typeof teamMemberSelectionSet
+>;
+
+export function listTeamMembersQueryKey() {
+  return ['teams', 'members'];
+}
+
+export type ListTeamMemberPage = {
+  data: TeamMember[];
+  nextToken: string | null | undefined;
+};
+
+export const TeamMemberPageSize = 10;
+
+export function listTeamMembersQuery(
+  graphqlClient: GraphqlClient,
+  teamId: string | null | undefined
+): UseInfiniteQueryOptions<
+  ListTeamMemberPage,
+  unknown,
+  TeamMember[],
+  ListTeamMemberPage,
+  ReturnType<typeof listTeamMembersQueryKey>,
+  string | null | undefined
+> {
+  return {
+    initialPageParam: null,
+    queryKey: listTeamMembersQueryKey(),
+    async queryFn({ pageParam }) {
+      if (!teamId) {
+        return { data: [], nextToken: null };
+      }
+      const { errors, data, nextToken } =
+        await graphqlClient.models.TeamMember.listTeamMemberByTeamIdAndCreatedAt(
+          {
+            teamId
+          },
+          {
+            sortDirection: 'DESC',
+            selectionSet: teamMemberSelectionSet,
+            nextToken: pageParam,
+            limit: TeamMemberPageSize
+          }
+        );
+
+      if (errors?.length) {
+        throw errors;
+      }
+
+      return {
+        data: compact(data),
+        nextToken
+      };
+    },
+    enabled: !!teamId,
+    select: (infiniteData) =>
+      compact(infiniteData.pages.flatMap((page) => page.data)),
+
+    getNextPageParam: (lastPage) => lastPage.nextToken
+  };
+}

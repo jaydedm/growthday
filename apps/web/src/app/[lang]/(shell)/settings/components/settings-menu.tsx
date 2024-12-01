@@ -30,13 +30,12 @@ const menuItems = [
     id: 'referral-program',
     label: <Trans id="settings.menu.referral-program">Ambassador Program</Trans>,
     link: '/referral'
-  } /*
+  },
   {
     id: 'teams',
     label: <Trans id="settings.menu.teams">Teams</Trans>,
     link: '/teams'
-  }
-  */,
+  },
   {
     id: 'privacy',
     label: <Trans id="settings.menu.privacy">Privacy</Trans>,

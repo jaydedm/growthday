@@ -1,0 +1,148 @@
+'use client';
+
+import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import {
+  Box,
+  Typography,
+  Card,
+  CardContent,
+  Skeleton,
+  Link
+} from '@mui/material';
+import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
+import LoadingButton from '@mui/lab/LoadingButton';
+import { useStreamTeamOffering } from '../../api/read/read-client';
+import { Suspense, useMemo, useRef } from 'react';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { usePurchaseTeam } from '../../api/create';
+import { snackbarStore } from '@/stores/snackbar-store';
+import * as yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useRouter } from 'next-nprogress-bar';
+import { InlinePaymentMethod } from '@/components/payment-method/inline-payment-method';
+import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
+
+export type BuyTeamsFormValues = {
+  seats?: number;
+};
+
+// Todo: Process subscription purchase with SCA
+const defaultValues: BuyTeamsFormValues = {};
+export function BuyTeamsForm() {
+  const { data: offering } = useStreamTeamOffering();
+  const priceId = offering?.products.at(0)?.product.stripePriceId ?? '';
+
+  const lingui = useLingui();
+  const resolver = useMemo(() => {
+    const schema: yup.ObjectSchema<BuyTeamsFormValues> = yup.object().shape({
+      seats: yup
+        .number()
+        .required(lingui.i18n.t(`validations.required`))
+        .min(
+          10,
+          lingui.i18n.t({
+            id: 'teams.buy.min-seat',
+            message: 'At least 10 seats required'
+          })
+        )
+    });
+
+    return yupResolver(schema);
+  }, [lingui]);
+
+  const formContext = useForm({
+    defaultValues,
+    resolver
+  });
+
+  const submitDisabled = !formContext.formState.isDirty;
+  const { mutateAsync: buyTeams, isPending: submitLoading } = usePurchaseTeam();
+  const router = useRouter();
+
+  const handleSubmit = useStableCallback(async (values: BuyTeamsFormValues) => {
+    const totalSeats = values.seats;
+
+    if (!totalSeats) {
+      return;
+    }
+    try {
+      await buyTeams({ totalSeats, priceId });
+      router.refresh();
+    } catch {
+      snackbarStore.set.create(
+        'error',
+        lingui.i18n.t(`error.something-went-wrong`)
+      );
+    }
+  });
+
+  const paymentMethodRef = useRef<PaymentMethodRef>(null);
+
+  return (
+    <FormContainer formContext={formContext} onSuccess={handleSubmit}>
+      <Box
+        mt={3}
+        p={3}
+        sx={(theme) => ({
+          borderRadius: 2,
+          background:
+            theme.palette.mode === 'dark'
+              ? theme.palette.background.paper
+              : theme.palette.background.default
+        })}
+      >
+        <Card>
+          <CardContent>
+            <Typography variant="body2" gutterBottom>
+              <Trans id="settings.teams.buy.step-one">
+                <strong>Step One:</strong> Choose how many people you want to
+                purchase seats for:
+              </Trans>
+            </Typography>
+            <TextFieldElement
+              name="seats"
+              type="number"
+              fullWidth
+              helperText={
+                <Trans id="settings.teams.buy.helper-text">
+                  Questions? Reach out to us at{' '}
+                  <Link href="mailto:teams@growthday.com">
+                    teams@growthday.com
+                  </Link>
+                  .
+                </Trans>
+              }
+              placeholder={lingui.i18n.t({
+                id: 'settings.teams.buy.placeholder',
+                message: 'Minimum 10'
+              })}
+              label={lingui.i18n.t({
+                id: 'settings.teams.buy.label',
+                message: 'Number of Seats'
+              })}
+            />
+          </CardContent>
+        </Card>
+        <Box mt={2} p={2}>
+          <Typography variant="caption" color="text.secondary">
+            <Trans id="settings.teams.buy.card-label">Card Details</Trans>
+          </Typography>
+          <InlinePaymentMethod paymentMethodRef={paymentMethodRef} />
+        </Box>
+        <Box mt={2}>
+          <Suspense fallback={<Skeleton variant="rounded" height={37} />}>
+            <LoadingButton
+              type="submit"
+              fullWidth
+              disabled={submitDisabled}
+              loading={submitLoading}
+            >
+              {offering?.cta}
+            </LoadingButton>
+          </Suspense>
+        </Box>
+      </Box>
+    </FormContainer>
+  );
+}
