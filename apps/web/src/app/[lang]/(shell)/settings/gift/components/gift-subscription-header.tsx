@@ -2,10 +2,10 @@
 import { i18n } from '@lingui/core';
 import { AspectRatio } from '@/components/aspect-ratio';
 import Image from 'next/image';
-import { useStreamGiftSubscriptionOffering } from '../api/read-client';
+import { useStreamGiftSubscriptionOfferings } from '../api/read-client';
 
 export function GiftSubscriptionHeader() {
-  const { data } = useStreamGiftSubscriptionOffering();
+  const { data } = useStreamGiftSubscriptionOfferings();
 
   const image = data?.image;
   if (!image?.url) {

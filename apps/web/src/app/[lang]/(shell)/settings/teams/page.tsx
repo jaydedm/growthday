@@ -27,7 +27,7 @@ export default async function TeamsPage({ params }: PageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(getServerQueryClient())}>
-      <Box>{!team ? <ManageTeam teamId={team.id} /> : <BuyTeams />}</Box>
+      <Box>{team ? <ManageTeam teamId={team.id} /> : <BuyTeams />}</Box>
     </HydrationBoundary>
   );
 }

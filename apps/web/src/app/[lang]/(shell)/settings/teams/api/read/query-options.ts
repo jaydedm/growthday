@@ -1,7 +1,7 @@
 import { OfferingType } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
-import { InfiniteData, UseInfiniteQueryOptions } from '@tanstack/react-query';
+import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/api';
 import { compact } from 'lodash-es';
 
@@ -101,7 +101,7 @@ export const TeamMemberPageSize = 10;
 export function listTeamMembersQuery(
   graphqlClient: GraphqlClient,
   teamId: string | null | undefined
-): UseInfiniteQueryOptions<
+): UseSuspenseInfiniteQueryOptions<
   ListTeamMemberPage,
   unknown,
   TeamMember[],
@@ -138,7 +138,6 @@ export function listTeamMembersQuery(
         nextToken
       };
     },
-    enabled: !!teamId,
     select: (infiniteData) =>
       compact(infiniteData.pages.flatMap((page) => page.data)),
 

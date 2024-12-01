@@ -4,7 +4,7 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { GiftSubscriptionForm } from './components/gift-subscription-form';
-import { streamGiftSubscriptionOffering } from './api/read-server';
+import { streamGiftSubscriptionOfferings } from './api/read-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { GiftSubscriptionHeader } from './components/gift-subscription-header';
@@ -15,7 +15,7 @@ export default async function GiftSubscriptionPage({ params }: PageProps) {
   // Set up server side i18n
   await Promise.all([
     getI18nServer(params.lang),
-    streamGiftSubscriptionOffering()
+    streamGiftSubscriptionOfferings()
   ]);
   const queryClient = getServerQueryClient();
 
