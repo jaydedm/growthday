@@ -7,7 +7,7 @@ import { stripeClient } from '../../../utils/stripe';
 import { AppSyncIdentityCognito } from 'aws-lambda';
 import { assertAuthValidation } from '../../../utils/validations';
 import type { Schema } from '../../../../data/resource';
-import { createTeam } from './graphql/mutations';
+import { createTeam } from './graphql/graphql-mutations';
 
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
