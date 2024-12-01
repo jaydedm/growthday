@@ -11,6 +11,7 @@ import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
 import { createRudderstackRole } from './resources/rudderstack-role';
 import { addBaselineTags } from './utils/tags';
+import { PartnerIntegrationConstruct } from './resources/partner-integration-construct';
 
 /**
  * Creates the root stack for `stratus` app
@@ -37,18 +38,22 @@ overrideParameterStorePermissions(
 
 export type Backend = typeof backend;
 
-const integrationStack = backend.createStack('braze');
+const brazeStack = backend.createStack('braze');
+const partnerStack = backend.createStack('partner');
 const paymentStack = backend.createStack('payment');
 
 const paymentWebhook = new PaymentConstruct(paymentStack, 'PaymentWebhooks');
 
-const brazeIntegrationConstruct = new BrazeIntegrationConstruct(
-  integrationStack
+const brazeIntegrationConstruct = new BrazeIntegrationConstruct(brazeStack);
+
+const partnerIntegrationConstruct = new PartnerIntegrationConstruct(
+  partnerStack
 );
 
 // Create a shared RudderStack role
 createRudderstackRole(backend.stack, [
   brazeIntegrationConstruct.revenueCatToBrazeBus,
+  partnerIntegrationConstruct.partnerEventsBus,
   paymentWebhook.eventBus
 ]);
 
