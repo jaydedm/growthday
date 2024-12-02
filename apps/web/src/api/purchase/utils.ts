@@ -9,5 +9,5 @@ export function isMembershipProduct(product: Product) {
 }
 
 export function getOfferType(product: Product): PurchaseOfferType {
-  return product.frequency === 'ONE_TIME' ? 'ONE_TIME' : 'RECURRING';
+  return product.billingInterval === 'ONE_TIME' ? 'ONE_TIME' : 'RECURRING';
 }

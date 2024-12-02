@@ -40,11 +40,10 @@ export const getOfferingSelectionSet = [
   'description',
   'cta',
   'products.product.id',
-  'products.product.title',
-  'products.product.frequency',
-  'products.product.stripePriceId',
+  'products.product.name',
+  'products.product.billingInterval',
+  'products.product.priceId',
   'products.product.subscriptionGroup',
-  'products.product.subscriptionGroupOrder',
   'overrides.skipCreditCard'
 ] as const;
 

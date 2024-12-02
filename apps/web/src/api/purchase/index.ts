@@ -121,8 +121,8 @@ export function usePurchaseProducts({
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product.id,
-              productTitle: item.product.title,
-              priceId: item.product.stripePriceId,
+              productName: item.product.name,
+              priceId: item.product.priceId,
               isMembership: isMembershipProduct(item.product)
             }))
           }
@@ -147,7 +147,7 @@ export function usePurchaseProducts({
             NonNullable<PurchaseFlowState['offers']>
           >(
             (acc, { product, offeringId }) => ({
-              offerIds: [...acc.offerIds, product.stripePriceId],
+              offerIds: [...acc.offerIds, product.priceId],
               offerTypes: [...acc.offerTypes, getOfferType(product)],
               offeringIds: [...(acc.offeringIds ?? []), offeringId],
               marketingData,
@@ -166,7 +166,7 @@ export function usePurchaseProducts({
         if (membershipProduct) {
           state.subscription = {
             offeringId: membershipProduct.offeringId,
-            priceId: membershipProduct.product.stripePriceId!,
+            priceId: membershipProduct.product.priceId!,
             marketingData,
             offeringStackId: ids?.offeringStackId,
             campaignId: ids?.campaignId
@@ -204,8 +204,8 @@ export function usePurchaseProducts({
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product.id,
-              productTitle: item.product.title,
-              priceId: item.product.stripePriceId
+              productName: item.product.name,
+              priceId: item.product.priceId
             })),
             hasOffers: !!state.offers,
             hasMembership: !!state.subscription

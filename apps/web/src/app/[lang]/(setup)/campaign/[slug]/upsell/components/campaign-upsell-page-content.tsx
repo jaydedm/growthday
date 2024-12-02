@@ -92,8 +92,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               (item) => ({
                 offeringId: item.offeringId,
                 productId: item.product.id,
-                productTitle: item.product.title,
-                priceId: item.product.stripePriceId
+                productName: item.product.name,
+                priceId: item.product.priceId
               })
             )
           }
@@ -126,8 +126,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         offeringName: upsell.offering.readableTitle,
         response: selectedProduct ? 'ACCEPTED' : 'DECLINED',
         selectedProductId: selectedProduct?.id,
-        selectedProductTitle: selectedProduct?.title,
-        selectedPriceId: selectedProduct?.stripePriceId,
+        selectedProductName: selectedProduct?.name,
+        selectedPriceId: selectedProduct?.priceId,
         upsellIndex: upsellsList.length,
         hasNextUpsell: !!(selectedProduct ? upsell.upsellYes : upsell.upsellNo)
       }

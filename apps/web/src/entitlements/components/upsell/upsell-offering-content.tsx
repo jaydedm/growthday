@@ -73,8 +73,8 @@ export function UpsellOfferingContent({
           offeringName: offering.readableTitle,
           products: offering.products.map((item) => ({
             id: item.product.id,
-            priceId: item.product.stripePriceId,
-            title: item.product.title
+            priceId: item.product.priceId,
+            name: item.product.name
           })),
           hasPaymentMethod: !!paymentMethod
         }
@@ -93,8 +93,8 @@ export function UpsellOfferingContent({
           offeringName: offering.readableTitle,
           products: offering.products.map((item) => ({
             id: item.product.id,
-            priceId: item.product.stripePriceId,
-            title: item.product.title
+            priceId: item.product.priceId,
+            name: item.product.name
           }))
         }
       });
@@ -112,7 +112,8 @@ export function UpsellOfferingContent({
           offeringId: offering.id,
           offeringName: offering.readableTitle,
           productId: product.id,
-          productTitle: product.title
+          productName: product.name,
+          priceId: product.priceId
         }
       });
     }
@@ -130,8 +131,8 @@ export function UpsellOfferingContent({
             offeringId: offering.id,
             offeringName: offering.readableTitle,
             selectedProductId: selectedProduct?.id ?? '',
-            selectedProductTitle: selectedProduct?.title ?? '',
-            selectedPriceId: selectedProduct?.stripePriceId ?? ''
+            selectedProductName: selectedProduct?.name ?? '',
+            selectedPriceId: selectedProduct?.priceId ?? ''
           }
         });
       }
@@ -149,8 +150,8 @@ export function UpsellOfferingContent({
             offeringId: offering.id,
             offeringName: offering.readableTitle,
             selectedProductId: selectedProduct.id,
-            selectedProductTitle: selectedProduct.title,
-            selectedPriceId: selectedProduct.stripePriceId
+            selectedProductName: selectedProduct.name,
+            selectedPriceId: selectedProduct.priceId
           }
         });
         await purchaseProducts([{ offeringId, product: selectedProduct }]);
@@ -223,7 +224,7 @@ export function UpsellOfferingContent({
                   onChange={() => handleProductSelect(offeringProduct.product)}
                   name={offering.id}
                   key={offeringProduct.product.id}
-                  label={offeringProduct.product.title}
+                  label={offeringProduct.product.name}
                 />
               ))}
             </Stack>

@@ -31,8 +31,8 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         products:
           offering.products?.items?.map((item) => ({
             id: item.product.id,
-            priceId: item.product.stripePriceId,
-            title: item.product.title
+            priceId: item.product.priceId,
+            name: item.product.name
           })) ?? []
       }
     });
@@ -47,8 +47,8 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         productId: product.id,
-        productTitle: product.title,
-        priceId: product.stripePriceId
+        productName: product.name,
+        priceId: product.priceId
       }
     });
     setSelectedProduct(product);
@@ -64,7 +64,7 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         offeringName: offering.readableTitle,
         response: accept ? 'ACCEPTED' : 'DECLINED',
         selectedProductId: selectedProduct?.id,
-        selectedProductTitle: selectedProduct?.title
+        selectedProductName: selectedProduct?.name
       }
     });
 
@@ -102,7 +102,7 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
               onChange={() => handleProductSelect(offeringProduct.product)}
               name={offering.id}
               key={offeringProduct.product.id}
-              label={offeringProduct.product.title}
+              label={offeringProduct.product.name}
             />
           ))}
         </Stack>

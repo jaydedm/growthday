@@ -44,8 +44,8 @@ export function GiftSubscriptionOfferingsElement({
   const offerings = useMemo(
     () =>
       data?.products.flatMap(({ product }) => ({
-        id: product.stripePriceId,
-        label: product.readableTitle
+        id: product.priceId,
+        label: product.name
       })),
     [data]
   );

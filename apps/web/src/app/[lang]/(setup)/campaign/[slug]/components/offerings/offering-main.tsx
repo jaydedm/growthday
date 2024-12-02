@@ -44,8 +44,8 @@ export function OfferingMain({
         offeringType: isFree ? 'FREE' : 'PAID',
         products: offering.products.map((item) => ({
           id: item.product.id,
-          priceId: item.product.stripePriceId,
-          title: item.product.title
+          priceId: item.product.priceId,
+          name: item.product.name
         }))
       }
     });
@@ -60,8 +60,8 @@ export function OfferingMain({
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         productId: product.id,
-        productTitle: product.title,
-        priceId: product.stripePriceId
+        productName: product.name,
+        priceId: product.priceId
       }
     });
     setSelectedProduct(product);
@@ -77,8 +77,8 @@ export function OfferingMain({
         offeringName: offering.readableTitle,
         offeringType: isFree ? 'FREE' : 'PAID',
         selectedProductId: selectedProduct?.id,
-        selectedProductTitle: selectedProduct?.title,
-        selectedPriceId: selectedProduct?.stripePriceId
+        selectedProductName: selectedProduct?.name,
+        selectedPriceId: selectedProduct?.priceId
       }
     });
   };
@@ -119,7 +119,7 @@ export function OfferingMain({
               onChange={() => handleProductSelect(offeringProduct.product)}
               name={offering.id}
               key={offeringProduct.product.id}
-              label={offeringProduct.product.title}
+              label={offeringProduct.product.name}
             />
           ))}
         </Stack>

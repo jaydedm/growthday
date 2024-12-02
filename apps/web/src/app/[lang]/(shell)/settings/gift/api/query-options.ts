@@ -8,8 +8,8 @@ import { compact } from 'lodash-es';
 export const giftOfferingSelectionSet = [
   'readableTitle',
   'image.*',
-  'products.product.readableTitle',
-  'products.product.stripePriceId'
+  'products.product.name',
+  'products.product.priceId'
 ] as const;
 
 export type GiftOffering = SelectionSet<

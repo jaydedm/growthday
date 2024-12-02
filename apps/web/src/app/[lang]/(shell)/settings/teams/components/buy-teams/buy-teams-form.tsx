@@ -31,7 +31,7 @@ export type BuyTeamsFormValues = {
 const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
   const { data: offering } = useStreamTeamOffering();
-  const priceId = offering?.products.at(0)?.product.stripePriceId ?? '';
+  const priceId = offering?.products.at(0)?.product.priceId ?? '';
 
   const lingui = useLingui();
   const resolver = useMemo(() => {

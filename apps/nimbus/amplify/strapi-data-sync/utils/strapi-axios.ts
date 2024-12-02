@@ -109,6 +109,7 @@ export const strapiModelMap = {
     'prompt',
     'prompts-category',
     'product',
+    'product-namespace',
     'recommended-resource',
     'shareable-card',
     'signup-component',

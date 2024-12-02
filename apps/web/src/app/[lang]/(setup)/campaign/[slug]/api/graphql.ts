@@ -25,9 +25,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
               items {
                 product {
                   id
-                  title
-                  frequency
-                  stripePriceId
+                  name
+                  billingInterval
+                  priceId
                   subscriptionGroup
                 }
               }
@@ -56,9 +56,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 items {
                   product {
                     id
-                    title
-                    frequency
-                    stripePriceId
+                    name
+                    billingInterval
+                    priceId
                     subscriptionGroup
                   }
                 }
@@ -87,9 +87,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   items {
                     product {
                       id
-                      title
-                      frequency
-                      stripePriceId
+                      name
+                      billingInterval
+                      priceId
                       subscriptionGroup
                     }
                   }
@@ -118,9 +118,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -150,9 +150,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -183,9 +183,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   items {
                     product {
                       id
-                      title
-                      frequency
-                      stripePriceId
+                      name
+                      billingInterval
+                      priceId
                       subscriptionGroup
                     }
                   }
@@ -214,9 +214,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -246,9 +246,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -280,9 +280,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 items {
                   product {
                     id
-                    title
-                    frequency
-                    stripePriceId
+                    name
+                    billingInterval
+                    priceId
                     subscriptionGroup
                   }
                 }
@@ -311,9 +311,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   items {
                     product {
                       id
-                      title
-                      frequency
-                      stripePriceId
+                      name
+                      billingInterval
+                      priceId
                       subscriptionGroup
                     }
                   }
@@ -342,9 +342,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -374,9 +374,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -407,9 +407,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   items {
                     product {
                       id
-                      title
-                      frequency
-                      stripePriceId
+                      name
+                      billingInterval
+                      priceId
                       subscriptionGroup
                     }
                   }
@@ -438,9 +438,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }
@@ -470,9 +470,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     items {
                       product {
                         id
-                        title
-                        frequency
-                        stripePriceId
+                        name
+                        billingInterval
+                        priceId
                         subscriptionGroup
                       }
                     }

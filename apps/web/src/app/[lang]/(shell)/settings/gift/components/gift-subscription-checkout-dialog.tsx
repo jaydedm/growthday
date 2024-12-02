@@ -63,12 +63,12 @@ function OrderSummary({ control }: OrderSummaryProps) {
   const selectedProduct = useMemo(
     () =>
       offering?.products.find(
-        ({ product }) => product.stripePriceId === stripePriceId
+        ({ product }) => product.priceId === stripePriceId
       ),
     [offering?.products, stripePriceId]
   );
 
-  const productTitle = selectedProduct?.product.readableTitle;
+  const productName = selectedProduct?.product.name;
 
   return (
     <Box mt={2}>
@@ -83,7 +83,7 @@ function OrderSummary({ control }: OrderSummaryProps) {
         </Typography>
         <Typography variant="body2" color="text.secondary" gutterBottom>
           <Trans id="settings.gift-subscription.confirm.subscription-quantity">
-            {membersCount}x {productTitle}
+            {membersCount}x {productName}
           </Trans>
         </Typography>
       </Box>

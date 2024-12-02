@@ -8,10 +8,16 @@ import { appsyncClient } from '../../utils/appsync-client';
 export const listProductBySourceGraphqlQuery = /* GraphQL */ `
   query ListProductBySourceQuery(
     $source: ProductSource = STRIPE_GROWTHDAYINC
+    $subscriptionGroup: String = "MEMBERSHIP_PLANS"
     $limit: Int = 500
   ) {
-    listProductBySource(source: $source, limit: $limit) {
+    listProductBySourceAndSubscriptionGroup(
+      source: $source
+      limit: $limit
+      subscriptionGroup: { eq: $subscriptionGroup }
+    ) {
       items {
+        id
         name
         productNamespace
         source
@@ -30,6 +36,7 @@ export const listProductBySourceGraphqlQuery = /* GraphQL */ `
 `;
 
 const productSelectionSet = [
+  'id',
   'name',
   'productNamespace',
   'source',
@@ -59,7 +66,7 @@ export async function listProductBySource(
         limit
       }
     })) as GraphQLResult<{
-      listProductBySource?: { items?: ProductBySource[] };
+      listProductBySourceAndSubscriptionGroup?: { items?: ProductBySource[] };
     }>;
 
     if (errors?.length) {

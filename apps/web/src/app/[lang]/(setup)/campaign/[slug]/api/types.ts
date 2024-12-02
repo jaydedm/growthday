@@ -20,11 +20,10 @@ export const getCampaignSelectionSet = [
   'offeringStack.offering.description',
   'offeringStack.offering.cta',
   'offeringStack.offering.products.product.id',
-  'offeringStack.offering.products.product.title',
-  'offeringStack.offering.products.product.frequency',
-  'offeringStack.offering.products.product.stripePriceId',
+  'offeringStack.offering.products.product.name',
+  'offeringStack.offering.products.product.billingInterval',
+  'offeringStack.offering.products.product.priceId',
   'offeringStack.offering.products.product.subscriptionGroup',
-  'offeringStack.offering.products.product.subscriptionGroupOrder',
   'offeringStack.offering.overrides.skipCreditCard',
 
   // Order Bump
@@ -40,11 +39,10 @@ export const getCampaignSelectionSet = [
   'offeringStack.orderBump.description',
   'offeringStack.orderBump.cta',
   'offeringStack.orderBump.products.product.id',
-  'offeringStack.orderBump.products.product.title',
-  'offeringStack.orderBump.products.product.frequency',
-  'offeringStack.orderBump.products.product.stripePriceId',
+  'offeringStack.orderBump.products.product.name',
+  'offeringStack.orderBump.products.product.billingInterval',
+  'offeringStack.orderBump.products.product.priceId',
   'offeringStack.orderBump.products.product.subscriptionGroup',
-  'offeringStack.orderBump.products.product.subscriptionGroupOrder',
   'offeringStack.orderBump.overrides.skipCreditCard',
 
   // Upsell
