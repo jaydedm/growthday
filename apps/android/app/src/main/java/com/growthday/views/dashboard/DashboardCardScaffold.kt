@@ -61,7 +61,6 @@ fun DashboardCardScaffold(
             .fillMaxWidth()
             .heightIn(
                 min = 115.dp,
-                max = 300.dp
             ),
         shape = RoundedCornerShape(12.dp),
         onClick = { onClick() },

@@ -8,10 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -22,9 +19,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +43,7 @@ import com.growthday.screens.LocalDialogVariantProvider
 import com.growthday.screens.PlaceholderCheckListItem
 import com.growthday.views.SkeletonView
 import com.growthday.views.checklist.ChecklistDialogVariant
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -130,9 +127,26 @@ private fun ChecklistCardContent(
     val checkListViewModel = LocalCheckListViewModelProvider.current
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
     val placeholderItemCount by checkListViewModel.placeholderItemCount.collectAsState()
-    var shouldRequestFocus by remember { mutableStateOf(false) }
+    var shouldScrollToBottom by remember { mutableStateOf(false) }
+    var focusedItemIndex by remember { mutableStateOf<Int?>(null) }
+    var previousTotalItemCount by remember { mutableIntStateOf(0) }
     val listState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
+
+    val currentTotalItemCount by remember(
+        placeholderItemCount,
+        checklistItems
+    ) { mutableIntStateOf(checklistItems.filter { it.value.itemCompletion.deleted.not() }.size + placeholderItemCount) }
+
+    LaunchedEffect(placeholderItemCount) {
+        // Don't scroll to bottom when an item is deleted
+        if (currentTotalItemCount > previousTotalItemCount && shouldScrollToBottom) {
+            focusedItemIndex = placeholderItemCount - 1
+            delay(500)
+            listState.animateScrollToItem(currentTotalItemCount + 1)
+        }
+        previousTotalItemCount = currentTotalItemCount
+        shouldScrollToBottom = false
+    }
 
     Column(
         verticalArrangement = Arrangement.SpaceEvenly,
@@ -145,34 +159,25 @@ private fun ChecklistCardContent(
             containerHeight = 50.dp
         )
 
-
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .heightIn(
-                    min = 125.dp,
-                    max = 200.dp
-                )
-
-        ) {
-            items(checklistItems.values.toList(), key = { it.checklistItem.id }) { item ->
-                val isTodayOrFuture =
-                    LocalDate.parse(item.checklistItem.date) <= selectedDate
-                if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
-                    CheckListItem(
-                        item = item,
-                        styles = itemStyles,
-                        growthLoopStepId = cardData.id,
-                        swipeActionsEnabled = false
-                    )
+        Column {
+            checklistItems.values.toList().filter { it.itemCompletion.deleted.not() }
+                .forEach { item ->
+                    val isTodayOrFuture =
+                        LocalDate.parse(item.checklistItem.date) <= selectedDate
+                    if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
+                        CheckListItem(
+                            item = item,
+                            styles = itemStyles,
+                            growthLoopStepId = cardData.id,
+                            swipeActionsEnabled = false
+                        )
+                    }
                 }
-            }
 
-            items(placeholderItemCount) { index ->
+            for (i in 0 until placeholderItemCount) {
                 PlaceholderCheckListItem(
                     styles = itemStyles,
-                    shouldRequestFocus = index == placeholderItemCount - 1 && shouldRequestFocus,
-                    onFocusHandled = { shouldRequestFocus = false }
+                    shouldRequestFocus = i == focusedItemIndex,
                 )
             }
         }
@@ -181,13 +186,8 @@ private fun ChecklistCardContent(
             modifier = Modifier.height(45.dp),
             backgroundColor = Color.Transparent,
             onAddClicked = {
+                shouldScrollToBottom = true
                 checkListViewModel.incrementNewItemCount()
-                coroutineScope.launch {
-                    shouldRequestFocus = true
-                    listState.animateScrollToItem(
-                        index = checklistItems.size + placeholderItemCount + 1,
-                    )
-                }
             }
         )
     }

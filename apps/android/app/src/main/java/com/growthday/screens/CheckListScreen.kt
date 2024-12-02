@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -54,13 +53,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -87,9 +86,9 @@ import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SnackbarManager
-import com.growthday.navigation.LocalAuthNavController
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.ClearFocusOnTap
 import com.growthday.utils.getCurrentLocalDate
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.WeeklyCalendarView
@@ -97,6 +96,7 @@ import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
 import com.growthday.views.player.HideMiniPlayer
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
@@ -138,6 +138,7 @@ fun CheckListScreen(
                 .fillMaxSize()
                 .consumeWindowInsets(PaddingValues(bottom = (120).dp))
                 .imePadding(),
+
             topBar = {
                 ToolBar(
                     title = stringResource(R.string.checklists),
@@ -187,6 +188,7 @@ fun CheckListScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CheckListContent(
     checklistItems: List<CompletableChecklistItem>,
@@ -196,9 +198,26 @@ private fun CheckListContent(
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val placeholderItemCount by checklistViewModel.placeholderItemCount.collectAsState()
     val isLoading by checklistViewModel.isLoading.collectAsState()
-    var shouldRequestFocus by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
+    var focusedItemIndex by remember { mutableStateOf<Int?>(null) }
+    var shouldScrollToBottom by remember { mutableStateOf(false) }
+    var previousTotalItemCount by remember { mutableIntStateOf(0) }
+    val currentTotalItemCount by remember(
+        placeholderItemCount,
+        checklistItems
+    ) { mutableIntStateOf(checklistItems.filter { it.itemCompletion.deleted.not() }.size + placeholderItemCount) }
+
+    LaunchedEffect(placeholderItemCount) {
+        // Don't scroll to bottom when an item is deleted
+        if (currentTotalItemCount > previousTotalItemCount && shouldScrollToBottom) {
+            focusedItemIndex = placeholderItemCount - 1
+            delay(500)
+            listState.animateScrollToItem(currentTotalItemCount + 1)
+        }
+        previousTotalItemCount = currentTotalItemCount
+        shouldScrollToBottom = false
+    }
 
     Column(
         modifier = Modifier
@@ -212,13 +231,16 @@ private fun CheckListContent(
                     .padding(horizontal = 12.dp, vertical = 12.dp)
             )
         } else {
+
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
             ) {
-                items(checklistItems, key = { it.checklistItem.id }) { item ->
+                items(
+                    checklistItems.filter { it.itemCompletion.deleted.not() },
+                    key = { it.checklistItem.id }) { item ->
                     val isTodayOrFuture = LocalDate.parse(item.checklistItem.date) <= selectedDate
                     if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
                         CheckListItem(
@@ -229,24 +251,21 @@ private fun CheckListContent(
                 }
                 items(placeholderItemCount) { index ->
                     PlaceholderCheckListItem(
-                        shouldRequestFocus = index == placeholderItemCount - 1 && shouldRequestFocus,
-                        onFocusHandled = { shouldRequestFocus = false }
+                        shouldRequestFocus = index == focusedItemIndex,
                     )
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(30.dp))
                 }
             }
             AddChecklistItemButton(
                 modifier = Modifier.heightIn(45.dp),
                 onAddClicked = {
+                    shouldScrollToBottom = true
                     checklistViewModel.incrementNewItemCount()
-                    shouldRequestFocus = true
                 }
             )
-        }
-    }
-
-    LaunchedEffect(placeholderItemCount) {
-        if (shouldRequestFocus) {
-            listState.animateScrollToItem(checklistItems.size + placeholderItemCount - 1)
         }
     }
 }
@@ -413,14 +432,13 @@ fun CheckListItem(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PlaceholderCheckListItem(
     styles: ChecklistItemStyles = ChecklistItemStyles(),
     shouldRequestFocus: Boolean,
-    onFocusHandled: () -> Unit
 ) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    val placeholderString = stringResource(R.string.checklist_item_placeholder)
     var taskName by remember { mutableStateOf("") }
     var isEditing by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
@@ -428,9 +446,10 @@ fun PlaceholderCheckListItem(
     LaunchedEffect(shouldRequestFocus) {
         if (shouldRequestFocus) {
             focusRequester.requestFocus() // Request focus on this item
-            onFocusHandled()
         }
     }
+
+
     ListItem(
         colors = ListItemDefaults.colors(
             containerColor = styles.containerColor ?: MaterialTheme.colorScheme.background,
@@ -442,7 +461,7 @@ fun PlaceholderCheckListItem(
             Checkbox(
                 checked = false,
                 onCheckedChange = {},
-                enabled = false
+                enabled = false,
             )
         },
         headlineContent = {
@@ -454,11 +473,11 @@ fun PlaceholderCheckListItem(
                     if (!isFocused) {
                         if (taskName.isNotEmpty()) {
                             checklistViewModel.add(taskName = taskName)
+                            taskName = ""
                         }
                     }
                 },
                 focusRequester = focusRequester,
-                placeholder = placeholderString
             )
         }
     )
@@ -483,15 +502,15 @@ private fun EditableTaskTitle(
     onValueChange: (String) -> Unit,
     onFocusChanged: (Boolean) -> Unit,
     focusRequester: FocusRequester,
-    placeholder: String? = null
 ) {
     val maxChars = 300
-    var shouldShowPlaceholder by remember { mutableStateOf(true) }
+    var isFocused by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .wrapContentHeight()
+            .height(48.dp),
+        contentAlignment = Alignment.CenterStart
     ) {
         BasicTextField(
             value = value,
@@ -500,25 +519,34 @@ private fun EditableTaskTitle(
                     onValueChange(newVal)
                 }
             },
+            decorationBox = { innerTextField ->
+                Box {
+                    innerTextField()
+                    if (value.isEmpty()) {
+                        Text(
+                            text = "Add a task",
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        )
+                    }
+                }
+            },
             singleLine = false,
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            textStyle = typography(textVariant = TextVariant.Body).copy(color = MaterialTheme.colorScheme.onSurface),
+            textStyle = typography(textVariant = TextVariant.Body).copy(
+                color = MaterialTheme.colorScheme.onSurface,
+            ),
             modifier = Modifier
                 .focusRequester(focusRequester)
-                .onFocusChanged {
-                    shouldShowPlaceholder = !it.isFocused && value.isEmpty()
-                    onFocusChanged(it.isFocused)
-                }
                 .fillMaxWidth()
-                .wrapContentHeight()
+                .align(Alignment.CenterStart)
+                .onFocusChanged {
+                    isFocused = it.isFocused
+                    onFocusChanged(isFocused)
+                }
         )
 
-        if (placeholder != null && shouldShowPlaceholder) {
-            Text(
-                text = placeholder,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.alpha(0.5f)
-            )
+        if (isFocused) {
+            ClearFocusOnTap()
         }
     }
 }

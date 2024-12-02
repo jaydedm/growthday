@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -144,6 +145,7 @@ fun WeekView(
 @Composable
 // TODO: Localize
 fun DayView(date: LocalDate, futureDatesEnabled: Boolean) {
+    val focusManager = LocalFocusManager.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val currentDate = getCurrentLocalDate()
@@ -161,9 +163,14 @@ fun DayView(date: LocalDate, futureDatesEnabled: Boolean) {
     }
 
     val clickable = if (date <= currentDate || futureDatesEnabled) {
-        Modifier.clickable { calendarViewModel.selectDate(date) }
+        Modifier.clickable {
+            calendarViewModel.selectDate(date)
+            focusManager.clearFocus()
+        }
     } else {
-        Modifier
+        Modifier.clickable {
+            focusManager.clearFocus()
+        }
     }
 
     val bubbleColor = if (date == selectedDate)
