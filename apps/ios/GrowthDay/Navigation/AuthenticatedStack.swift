@@ -6,7 +6,7 @@ import RevenueCatUI
 
 struct AuthenticatedStack: View {
     @State var mainTabNavigator = MainTabNavigator()
-    @State var player = MediaPlayerModel()
+    @Environment(MediaPlayerModel.self) private var player
     @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
@@ -73,7 +73,6 @@ struct AuthenticatedStack: View {
             .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
         }
-        .environment(player)
         .environment(growthCoinSnackbar)
         .environment(userProfileViewModel)
         .environment(subscriptionPlan)

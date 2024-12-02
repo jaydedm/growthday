@@ -1,8 +1,11 @@
 import SwiftUI
+import UIKit
 import BranchSDK
 
 @main
 struct GrowthDayApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State var player = MediaPlayerModel()
     let authSession: AuthSessionModel
 
     init() {
@@ -28,8 +31,11 @@ struct GrowthDayApp: App {
                         .environment(authSession)
                         .environment(\.safeAreaInsets, geo.safeAreaInsets)
                         .onOpenURL(perform: BranchService.handleDeeplink)
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .orientationLock()
             }
+            .environment(player)
         }
     }
 }
@@ -42,6 +48,14 @@ extension EnvironmentValues {
     var safeAreaInsets: EdgeInsets {
         get { self[SafeAreaInsetsKey.self] }
         set { self[SafeAreaInsetsKey.self] = newValue }
+    }
+}
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    static var orientationLock = UIInterfaceOrientationMask.portrait
+    
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        return AppDelegate.orientationLock
     }
 }
 

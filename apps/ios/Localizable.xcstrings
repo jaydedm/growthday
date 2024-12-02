@@ -100,6 +100,7 @@
       }
     },
     "[How we protect your information?](%@)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6288,6 +6289,9 @@
     "Hosted by" : {
 
     },
+    "How we protect your information?" : {
+
+    },
     "I have read and agree with the community guideline" : {
 
     },
@@ -7390,9 +7394,6 @@
       }
     },
     "Manage" : {
-
-    },
-    "Mark Complete" : {
 
     },
     "Maybe Later" : {
@@ -8604,7 +8605,6 @@
       }
     },
     "Please try your search again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11419,7 +11419,6 @@
 
     },
     "We couldn't find results for %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

@@ -65,6 +65,7 @@
 		521536862C32F19600B4FE0C /* CommentListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536852C32F19600B4FE0C /* CommentListViewModel.swift */; };
 		521536882C33040200B4FE0C /* CommentRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521536872C33040200B4FE0C /* CommentRequests.swift */; };
 		521654372CF67C0700BA77B7 /* RecentlyPlayedRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */; };
+		5216543D2CF7CBCC00BA77B7 /* OrientationLockModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5216543C2CF7CBCC00BA77B7 /* OrientationLockModifier.swift */; };
 		5219E8CF2CA2F8D700FF579B /* JWTDecode in Frameworks */ = {isa = PBXBuildFile; productRef = 5219E8CE2CA2F8D700FF579B /* JWTDecode */; };
 		5222C8872B6C277F003C2A0E /* VideoPlayerControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */; };
 		5222C8892B6C2C25003C2A0E /* MediaPlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */; };
@@ -1090,6 +1091,7 @@
 		521536852C32F19600B4FE0C /* CommentListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentListViewModel.swift; sourceTree = "<group>"; };
 		521536872C33040200B4FE0C /* CommentRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentRequests.swift; sourceTree = "<group>"; };
 		521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedRequests.swift; sourceTree = "<group>"; };
+		5216543C2CF7CBCC00BA77B7 /* OrientationLockModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationLockModifier.swift; sourceTree = "<group>"; };
 		5222C8862B6C277F003C2A0E /* VideoPlayerControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerControls.swift; sourceTree = "<group>"; };
 		5222C8882B6C2C25003C2A0E /* MediaPlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerModel.swift; sourceTree = "<group>"; };
 		5229A6892B3B35DE005FE8B4 /* GrowthDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrowthDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -3099,6 +3101,7 @@
 				524A58A02BA9E02D00009493 /* TextFieldModifier.swift */,
 				5207769F2C8745EF005AD34E /* PaywallModifier.swift */,
 				52796FA92CA9E78800209F8E /* LockedButtonModifier.swift */,
+				5216543C2CF7CBCC00BA77B7 /* OrientationLockModifier.swift */,
 				52E080252CB486890056B4B8 /* ScrollViewModifier.swift */,
 			);
 			path = Modifiers;
@@ -4031,6 +4034,7 @@
 				7C4F3D1C2CBE87F70063397A /* AttendingMeetupView.swift in Sources */,
 				5203D7322B98E643009101A6 /* GrowthDayLogo.swift in Sources */,
 				7C2FA0572C80525E009DE413 /* UserProfileOptionsSheet.swift in Sources */,
+				5216543D2CF7CBCC00BA77B7 /* OrientationLockModifier.swift in Sources */,
 				526137582C3C2AE200319D27 /* EntityLikesViewModel.swift in Sources */,
 				7C1C20E92C89D6C000F55C44 /* ChallengeUnlocksIn.swift in Sources */,
 				7CDE98692CB3BF7400221F6A /* DailyCallParticipantModel.swift in Sources */,
