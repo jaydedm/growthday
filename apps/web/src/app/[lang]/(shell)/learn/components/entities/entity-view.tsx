@@ -11,6 +11,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
 import Box from '@mui/material/Box';
+import { EntityCompleteCheck } from './entity-complete-check';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -21,6 +22,7 @@ export async function EntityView({ parentEntity, entity }: EntityViewProps) {
   const resources = findEntityAssets(entity, AssetType.PDF_URL);
   return (
     <Card sx={{ overflow: 'visible' }}>
+      <EntityCompleteCheck entity={entity} parentEntity={parentEntity} />
       <EntityPlayback
         title={entity.title}
         subtitle={parentEntity?.title}
