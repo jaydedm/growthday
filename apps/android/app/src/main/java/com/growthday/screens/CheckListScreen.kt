@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -71,6 +73,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -290,7 +293,7 @@ fun CheckListItem(
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val focusRequester = remember { FocusRequester() }
     var taskName by remember { mutableStateOf(item.checklistItem.title) }
-    var editedTaskName by remember { mutableStateOf(item.checklistItem.title) }
+    var editedTaskName by remember { mutableStateOf(TextFieldValue(text = item.checklistItem.title)) }
     var completed by remember { mutableStateOf(item.itemCompletion.completed) }
 
     // Calculate the number of visible swipe action buttons
@@ -367,14 +370,14 @@ fun CheckListItem(
                     }
                     Spacer(modifier = Modifier.padding(2.dp))
                     if (isEditing) {
-                        SaveTaskButton(enabled = editedTaskName.isNotEmpty()) {
+                        SaveTaskButton(enabled = editedTaskName.text.isNotEmpty()) {
                             if (item.checklistItem.frequency == ItemFrequency.NONE || selectedDate < currentDate) {
                                 scope.launch {
                                     checklistViewModel.changeTaskTitle(
-                                        editedTaskName,
+                                        editedTaskName.text,
                                         item.checklistItem.id
                                     )
-                                    taskName = editedTaskName
+                                    taskName = editedTaskName.text
                                     focusManager.clearFocus()
                                     SnackbarManager.show("Task saved")
                                 }
@@ -383,7 +386,7 @@ fun CheckListItem(
                                     ChecklistDialogVariant.EditTaskConfirmation(
                                         handleSingleInstanceSave = {
                                             checklistViewModel.changeTaskTitle(
-                                                editedTaskName,
+                                                editedTaskName.text,
                                                 item.checklistItem.id
                                             )
                                             focusManager.clearFocus()
@@ -391,7 +394,7 @@ fun CheckListItem(
                                         },
                                         handleAllInstancesSave = {
                                             checklistViewModel.changeTaskTitle(
-                                                editedTaskName,
+                                                editedTaskName.text,
                                                 item.checklistItem.id,
                                                 includeAllFutureInstances = true
                                             )
@@ -411,7 +414,7 @@ fun CheckListItem(
                     onFocusChanged = { isFocused ->
                         isEditing = isFocused
                         if (!isFocused) {
-                            editedTaskName = taskName
+                            editedTaskName = TextFieldValue(text = taskName)
                         }
                     },
                     focusRequester = focusRequester
@@ -439,7 +442,7 @@ fun PlaceholderCheckListItem(
     shouldRequestFocus: Boolean,
 ) {
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    var taskName by remember { mutableStateOf("") }
+    var taskName by remember { mutableStateOf(TextFieldValue()) }
     var isEditing by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
 
@@ -471,9 +474,9 @@ fun PlaceholderCheckListItem(
                 onFocusChanged = { isFocused ->
                     isEditing = isFocused
                     if (!isFocused) {
-                        if (taskName.isNotEmpty()) {
-                            checklistViewModel.add(taskName = taskName)
-                            taskName = ""
+                        if (taskName.text.isNotEmpty()) {
+                            checklistViewModel.add(taskName = taskName.text)
+                            taskName = TextFieldValue("")
                         }
                     }
                 },
@@ -496,33 +499,35 @@ private fun SaveTaskButton(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EditableTaskTitle(
-    value: String,
-    onValueChange: (String) -> Unit,
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     onFocusChanged: (Boolean) -> Unit,
     focusRequester: FocusRequester,
 ) {
+    val scope = rememberCoroutineScope()
     val maxChars = 300
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
     var isFocused by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .height(48.dp),
+            .fillMaxWidth(),
         contentAlignment = Alignment.CenterStart
     ) {
         BasicTextField(
             value = value,
             onValueChange = { newVal ->
-                if (newVal.length <= maxChars) {
+                if (newVal.text.length <= maxChars) {
                     onValueChange(newVal)
                 }
             },
             decorationBox = { innerTextField ->
                 Box {
                     innerTextField()
-                    if (value.isEmpty()) {
+                    if (value.text.isEmpty()) {
                         Text(
                             text = "Add a task",
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
@@ -531,11 +536,21 @@ private fun EditableTaskTitle(
                 }
             },
             singleLine = false,
+            onTextLayout = { res ->
+                if (isFocused) {
+                    val cursorRect =
+                        res.getCursorRect(value.selection.start) // Get Text Field cursor position
+                    scope.launch {
+                        bringIntoViewRequester.bringIntoView(cursorRect) // Scroll to Text Field cursor position by typing
+                    }
+                }
+            },
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             textStyle = typography(textVariant = TextVariant.Body).copy(
                 color = MaterialTheme.colorScheme.onSurface,
             ),
             modifier = Modifier
+                .bringIntoViewRequester(bringIntoViewRequester)
                 .focusRequester(focusRequester)
                 .fillMaxWidth()
                 .align(Alignment.CenterStart)
