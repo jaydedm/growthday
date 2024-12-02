@@ -53,7 +53,7 @@ function getSearchParams(ctx) {
       filter.push({ terms: { parentType } });
     }
     if (pinnedState) {
-      filter.push({ terms: { pinnedState }})
+      filter.push({ term: { pinnedState }})
     }
 
     return filter;
