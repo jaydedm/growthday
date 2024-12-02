@@ -33,8 +33,9 @@ struct ChatListView: View {
 
                         if !isUserAtBottom {
                             ChevronButton { scrollToBottom(proxy: proxy) }
+                                .padding(.bottom, 60)
                         }
-                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty && focusedField?.wrappedValue != .chats ? 40: 0)
+                    }.padding(.top, !viewModel.pinnedMessageList.isEmpty && focusedField?.wrappedValue != .chats ? 36: 0)
                 }
 
                 if !viewModel.pinnedMessageList.isEmpty {
@@ -45,11 +46,7 @@ struct ChatListView: View {
                     }
             }
             }
-            if viewModel.isBanned == false {
-                ChatMessageInput(focusedField: focusedField) {
-                    val in sendMessage(messageText: val)
-                }
-            }
+            
         }
         .environment(viewModel)
         .onTapGesture {
@@ -79,6 +76,7 @@ struct ChatListView: View {
                                 loadOlderMessages(proxy: proxy)
                             }
                         }
+                        .animation(nil)
                         .contentShape(Rectangle())
                         .contextMenu {
                             ChatMessageActions(message: message, onEdit: {
@@ -90,24 +88,26 @@ struct ChatListView: View {
                 }
                 VStack{}
                     .id("bottom")
-                    .frame(height: 32)
+                    .frame(height: 8)
+                    .onAppear {
+                        if !isUserAtBottom {
+                            isUserAtBottom = true
+                        }
+                    }
+                    .onDisappear {
+                        if isUserAtBottom {
+                            isUserAtBottom = false
+                        }
+                    }
             }
             .id(viewModel.list.count / 200)
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(GeometryReader { geo in
-                Color.clear
-                    .onChange(of: geo.frame(in: .global).minY) { minY in
-                        let contentHeight = geo.size.height
-                        let scrollViewHeight = UIScreen.main.bounds.height - geo.safeAreaInsets.bottom - 90
-                        isUserAtBottom = minY + contentHeight <= scrollViewHeight + 50
-                    }
-            })
             .task {
                 if let selfPublicProfileId = userProfileViewModel.userProfile?.publicProfileId {
                     let isModerator = authSession.user?.isInGroup(.admin) == true ||
                                       authSession.user?.isInGroup(.content) == true
-                    
+
                     // Fetch initial messages
                     await viewModel.getMessageList(selfPublicProfileId: selfPublicProfileId, parentId: entityId, isModerator: isModerator)
 
@@ -132,7 +132,22 @@ struct ChatListView: View {
                     scrollToBottom(proxy: proxy)
                 }
             }
+            .onChange(of: focusedField?.wrappedValue) { _ in
+                  if focusedField?.wrappedValue == .chats {
+                      scrollToBottom(proxy: proxy)
+                  }
+              }
         }
+        .defaultScrollAnchor(.bottom)
+        .safeAreaInset(edge: .bottom) {
+            if viewModel.isBanned == false {
+                ChatMessageInput(focusedField: focusedField) {
+                    val in sendMessage(messageText: val, proxy: proxy)
+                }.ignoresSafeArea()
+            }
+                   
+        }
+
     }
 
     @ViewBuilder
@@ -154,9 +169,10 @@ struct ChatListView: View {
         .animation(.default, value: isUserAtBottom)
     }
 
-    private func sendMessage(messageText: String) {
+    private func sendMessage(messageText: String, proxy: ScrollViewProxy) {
         withAnimation {
             viewModel.create(content: messageText, parentId: entityId, mediaPosition: player.currentPosition)
+            scrollToBottom(proxy: proxy)
         }
     }
 
@@ -176,11 +192,10 @@ struct ChatListView: View {
     }
 
     private func scrollToBottom(proxy: ScrollViewProxy) {
-            if let lastMessage = viewModel.list.last {
-                proxy.scrollTo(lastMessage.id, anchor: .bottom)
-                isUserAtBottom = true
-            }
-
+        withAnimation(.snappy) {
+            proxy.scrollTo("bottom", anchor: .bottom)
+            isUserAtBottom = true
+        }
     }
 
     private func saveEditedMessage() {

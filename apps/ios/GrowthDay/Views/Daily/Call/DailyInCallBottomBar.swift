@@ -30,6 +30,7 @@ struct DailyInCallBottomBar: View {
                 if let entityId = model.entity?.id ?? model.meetup?.id {
                     ChatListView(entityId: entityId)
                         .presentationDragIndicator(.visible)
+                        .padding(.top, 16)
                 } else {
                     ProgressView().padding(.top, 40)
                 }

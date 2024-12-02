@@ -10,64 +10,66 @@ struct CommentListView: View {
     @State var isImageProcessing: Bool = false
     @State private var selectedCommentForEdit: CommentItem?
     @State private var editedCommentText = ""
-
+    
     var parentId: String
     var threadId: String? = nil
     var parentType: CommentParentType = .entity
     var commentType: CommentType = .comment
-
+    
     var showImagePicker = false
     var openReplyInSheet: Bool = false
     var keyboardAware: Bool = false
     var parentComment: CommentItem? = nil
     
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-
+    
     @State private var isUserAtBottom = true
     @State private var isLoadingOlderComments = false
-
-
+    
+    
     var body: some View {
         VStack(spacing: 0) {
-            ZStack(alignment: .top) {
-                if commentModel.isLoading {
-                    ProgressView()
-                        .padding(.top, 36)
-                }
-
-                ScrollViewReader { proxy in
+            ScrollViewReader { proxy in
+                ZStack(alignment: .top) {
+                    if commentModel.isLoading {
+                        ProgressView()
+                            .padding(.top, 36)
+                    }
+                    
+                    
                     NavigationStack{
                         CommentItems(proxy: proxy)
+                        
                     }
                 }
-            }
-
-            if commentModel.selectedCommentForReply == nil {
-                if keyboardAware {
-                    CommentInputView(
-                        commentText: $commentText,
-                        imageInputs: $imageInputs,
-                        isImageProcessing: $isImageProcessing,
-                        focusedField: focusedField,
-                        commentType: commentType,
-                        showImagePicker: showImagePicker,
-                        onCommentSubmit: handleCommentSubmit
-                    )
-                    .keyboardAware()
-                }else{
-                    CommentInputView(
-                        commentText: $commentText,
-                        imageInputs: $imageInputs,
-                        isImageProcessing: $isImageProcessing,
-                        focusedField: focusedField,
-                        commentType: commentType,
-                        showImagePicker: showImagePicker,
-                        onCommentSubmit: handleCommentSubmit
-                    )
+                
+                if commentModel.selectedCommentForReply == nil {
+                    if keyboardAware {
+                        CommentInputView(
+                            commentText: $commentText,
+                            imageInputs: $imageInputs,
+                            isImageProcessing: $isImageProcessing,
+                            focusedField: focusedField,
+                            commentType: commentType,
+                            showImagePicker: showImagePicker,
+                            onCommentSubmit: {handleCommentSubmit(proxy: proxy)}
+                        )
+                        .keyboardAware()
+                    }else{
+                        CommentInputView(
+                            commentText: $commentText,
+                            imageInputs: $imageInputs,
+                            isImageProcessing: $isImageProcessing,
+                            focusedField: focusedField,
+                            commentType: commentType,
+                            showImagePicker: showImagePicker,
+                            onCommentSubmit: {handleCommentSubmit(proxy: proxy)}
+                        )
+                    }
+                    
                 }
-
             }
-
+            
         }
         .padding(.top, 16)
         .sheet(isPresented: Binding(get: { selectedCommentForEdit != nil }, set: { _ in selectedCommentForEdit = nil })) {
@@ -93,9 +95,9 @@ struct CommentListView: View {
         }
         .environment(commentModel)
     }
-
-
-
+    
+    
+    
     @ViewBuilder
     private func CommentItems(proxy: ScrollViewProxy) -> some View {
         ScrollView {
@@ -107,6 +109,7 @@ struct CommentListView: View {
                 ForEach(commentModel.list, id: \.id) { comment in
                     CommentItemView(comment: comment, showImagePicker: showImagePicker, openReplyInSheet: openReplyInSheet)
                         .id(comment.id)
+                        .animation(nil)
                         .onAppear {
                             if comment == commentModel.list.first {
                                 loadOlderComments(proxy: proxy)
@@ -119,8 +122,21 @@ struct CommentListView: View {
                                 editedCommentText = comment.content
                             })
                         }
-                       
+                    
                 }
+                VStack{}
+                    .id("bottom")
+                    .frame(height: 8)
+                    .onAppear {
+                        if !isUserAtBottom {
+                            isUserAtBottom = true
+                        }
+                    }
+                    .onDisappear {
+                        if isUserAtBottom {
+                            isUserAtBottom = false
+                        }
+                    }
             }
             .id(commentModel.list.count / 200)
             .padding(.horizontal, 16)
@@ -145,23 +161,23 @@ struct CommentListView: View {
             }
         }
     }
-
+    
     private func loadOlderComments(proxy: ScrollViewProxy) {
         guard !isLoadingOlderComments, !commentModel.list.isEmpty, !isUserAtBottom else { return }
         isLoadingOlderComments = true
-
+        
         let currentTopCommentID = commentModel.list.first?.id
         Task {
             await commentModel.loadMoreComments()
-
+            
             if let currentTopCommentID {
                 proxy.scrollTo(currentTopCommentID, anchor: UnitPoint(x: 0.5, y: -250 / UIScreen.main.bounds.height))
             }
             isLoadingOlderComments = false
-
+            
         }
     }
-
+    
     private func scrollToBottom(proxy: ScrollViewProxy) {
         withAnimation(.snappy) {
             if let lastComment = commentModel.list.last {
@@ -170,24 +186,25 @@ struct CommentListView: View {
             }
         }
     }
-
+    
     private func saveEditedComment() {
         guard let comment = selectedCommentForEdit else { return }
         var updatedComment = comment
         updatedComment.content = editedCommentText
-
+        
         Task {
             await commentModel.edit(comment: updatedComment)
             selectedCommentForEdit = nil
             editedCommentText = ""
         }
     }
-    private func handleCommentSubmit() {
+    private func handleCommentSubmit(proxy: ScrollViewProxy) {
         withAnimation(.snappy) {
             commentModel.create(content: commentText, commentType: commentType, imageInputs: imageInputs)
             commentText = ""
             imageInputs = []
             focusedField?.wrappedValue = .none
+            scrollToBottom(proxy: proxy)
         }
     }
 }
