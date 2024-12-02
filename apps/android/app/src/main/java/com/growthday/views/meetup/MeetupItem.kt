@@ -134,7 +134,7 @@ private fun MeetupItemContent(
                 }
 
                 Text(
-                    text = formatEventTime(context, item.meetup.startTime, item.meetup.duration),
+                    text = formatEventTime(item.meetup.startTime, item.meetup.duration),
                     style = typography(textVariant = TextVariant.Caption),
                     color = item.meetup.getDateColor() ?: MaterialTheme.colorScheme.onBackground
                 )

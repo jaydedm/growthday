@@ -27,14 +27,13 @@ import com.growthday.views.ProfileImageComponent
 
 @Composable
 fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
-    val context = LocalContext.current
     Column(
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
         MeetupTitleSection(data.meetupTitle)
 
         MeetupTimeSection(
-            formatEventTime(context, data.meetupStartTime, data.meetupDuration)
+            formatEventTime(data.meetupStartTime, data.meetupDuration)
         )
 
         HorizontalDivider(

@@ -36,7 +36,6 @@ fun EventDetailsContent(data: EventDetailsState.Data) {
 
         EventTimeSection(
             eventTime = formatEventTime(
-                context = context,
                 startTime = data.eventStartTime,
                 durationMinutes = data.eventDuration
             )

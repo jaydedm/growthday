@@ -83,7 +83,7 @@ fun AttendingSheet(
                 contentDescription = "calendar icon"
             )
             Text(
-                text = formatEventTime(context, startTime, duration),
+                text = formatEventTime(startTime, duration),
                 style = typography(textVariant = TextVariant.Button)
             )
         }

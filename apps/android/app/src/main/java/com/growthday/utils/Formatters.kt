@@ -1,16 +1,14 @@
 package com.growthday.utils
 
-import android.content.Context
 import com.amplifyframework.core.model.temporal.Temporal
-import com.growthday.R
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Calendar
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
@@ -74,29 +72,19 @@ object Formatters {
         }.orEmpty()
     }
 
-    fun formatEventTime(context: Context, startTime: Temporal.DateTime?, durationMinutes: Double?): String {
-        if (startTime != null && durationMinutes != null) {
-            val startDateTime = ZonedDateTime.parse(startTime.format())
-            val endDateTime = startDateTime.plusMinutes(durationMinutes.toLong())
+    fun formatEventTime(startTime: Temporal.DateTime?, durationMinutes: Double?): String {
+        val startDate = startTime?.toFoundationDate() ?: return ""
+        val startTimeString = startTime.formattedAsDateAndTime
 
-            val today = ZonedDateTime.now().toLocalDate()
-            val eventDay = startDateTime.toLocalDate()
+        return durationMinutes?.let {
+            val endDate = Calendar.getInstance().apply {
+                time = startDate
+                add(Calendar.MINUTE, it.toInt())
+            }.formattedAsHMM()
 
-            val timeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault())
-
-            return if (today.isEqual(eventDay)) {
-                val startText = startDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
-                val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
-                context.getString(R.string.today_date, startText, endText)
-            } else {
-                val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d • h:mm a", Locale.US)
-                val startText = startDateTime.format(dateFormatter).replace("AM", "am").replace("PM", "pm")
-                val endText = endDateTime.format(timeFormatter).replace("AM", "am").replace("PM", "pm")
-                "$startText - $endText"
-            }
-        } else {
-            return ""
-        }
+            val date = "$startTimeString - $endDate"
+            date.replace("PM", "pm").replace("AM", "am")
+        } ?: startTimeString
     }
 
     fun formatViewerCount(value: Int): String {
