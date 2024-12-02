@@ -16,7 +16,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.NavHostController
 import com.growthday.domain.usecase.InitializeMediaControllerUseCase
 import com.growthday.models.AuthSessionModel
 import com.growthday.models.mediaPlayer.CastPlayerViewModel
@@ -40,14 +39,11 @@ class MainActivity : AppCompatActivity() {
     private val authSession: AuthSessionModel by viewModels()
     private val exoPlayerViewModel: ExoPlayerViewModel by viewModels()
     private val castPlayerViewModel: CastPlayerViewModel by viewModels()
-    private lateinit var navController: NavHostController
-    private val navControllerBundleKey = "navControllerBundleKey"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // TODO: Determine how to change color of system bar icons to white
         super.onCreate(savedInstanceState)
         initializeMediaController.invoke()
-
 
         // Fetch user's auth session, set in state, then compose app content
         lifecycleScope.launch {
@@ -78,11 +74,6 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         BranchService.handleNewIntent(this, intent, branchReplicator)
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putBundle(navControllerBundleKey, navController.saveState())
-        super.onSaveInstanceState(outState)
     }
 }
 

@@ -84,6 +84,7 @@ private fun YouScreenContent(avatar: String?, username: String?) {
     val authSession = LocalAuthSession.current
     val userGroups by authSession.groups.observeAsState()
     val appVersion = BuildConfig.VERSION_NAME
+    val versionCode = BuildConfig.VERSION_CODE
     val name = username ?: "John Doe"
 
     Column(
@@ -142,7 +143,9 @@ private fun YouScreenContent(avatar: String?, username: String?) {
                 .padding(vertical = 20.dp)
         ) {
             Text(
-                text = "${stringResource(R.string.growthday_version)} $appVersion",
+                text = "${stringResource(R.string.growthday_version)} $appVersion.${
+                    versionCode.toString().takeLast(3).toInt()
+                }",
                 fontSize = 12.sp,
                 color = Color.Gray
             )
