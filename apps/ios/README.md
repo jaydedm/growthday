@@ -10,6 +10,9 @@ Next, generate models (Like amplifyconfiguration.json, these will also need to b
 npx amplify generate graphql-client-code --format=modelgen --model-target=swift --out=apps/ios
 ```
 
+#### Prod Environment
+The production environment app id is `dydv7v85qzfcy`
+
 ### Sandbox Development
 
 First you want to generate the config that points at your backend:

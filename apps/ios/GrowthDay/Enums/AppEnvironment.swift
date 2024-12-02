@@ -13,13 +13,17 @@ enum AppEnvironment: String, CaseIterable {
         }
     }
     
+    static var defaultEnvironment: AppEnvironment {
+        .prod
+    }
+    
     static var storageKey: String {
         "appEnvironment"
     }
     
     static func load() -> AppEnvironment {
         let storedResult = UserDefaults.standard.string(forKey: self.storageKey) ?? ""
-        return AppEnvironment(rawValue: storedResult) ?? .dev
+        return AppEnvironment(rawValue: storedResult) ?? defaultEnvironment
     }
     
     static func save(_ environment: AppEnvironment) {
