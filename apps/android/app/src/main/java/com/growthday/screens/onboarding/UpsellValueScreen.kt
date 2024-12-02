@@ -1,8 +1,6 @@
 package com.growthday.screens.onboarding
 
 import android.net.Uri
-import android.view.ViewGroup
-import android.widget.FrameLayout
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -29,7 +26,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -42,7 +38,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player.REPEAT_MODE_ALL
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+import androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT
 import androidx.media3.ui.PlayerView
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
@@ -108,15 +104,12 @@ fun UpsellValueScreen(navigate: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(listOf(Color.Black, Color.Transparent))
-            )
+            .background(Color.Black)
     ) {
         HorizontalPager(
             count = videoData.size,
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
-            userScrollEnabled = false
         ) { page ->
             Box(modifier = Modifier.fillMaxSize()) {
                 AndroidView(
@@ -124,14 +117,10 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                         PlayerView(context).apply {
                             player = players[page]
                             useController = false
-                            resizeMode = RESIZE_MODE_ZOOM
-                            layoutParams = FrameLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT
-                            )
+                            resizeMode = RESIZE_MODE_FIT
                         }
                     },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxWidth()
                 )
 
                 if (pagerState.currentPage == 0) {
@@ -154,7 +143,7 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = 24.dp)
                         .offset(y = -(60).dp)
                         .align(Alignment.BottomCenter),
                     verticalArrangement = Arrangement.Bottom,
@@ -174,7 +163,7 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                         textAlign = TextAlign.Center
                     )
 
-                    Spacer(modifier = Modifier.height(34.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -193,7 +182,7 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(34.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
 
                     Button(
                         onClick = {
@@ -206,7 +195,6 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                             }
                         },
                         modifier = Modifier
-                            .padding(horizontal = 24.dp)
                             .fillMaxWidth()
                             .height(46.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF770E))
@@ -217,7 +205,7 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                             color = Color.White
                         )
                     }
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
             }
         }

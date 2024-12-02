@@ -498,7 +498,7 @@
   <string name="upgrade_to_ultra">Upgrade to Ultra</string>
   <string name="upload_cover_image">Upload cover image</string>
   <string name="upload_profile_image">Upload profile image</string>
-  <string name="upsell_header">The World\'s #1 Membership for Advanced Personal Growth &amp;amp; Success</string>
+  <string name="upsell_header"><![CDATA[The World\'s #1 Membership for Advanced Personal Growth & Success]]></string>
   <string name="upsell_message_one">Get access to world-class strategies from top performers anytime to stay ahead and grow faster!</string>
   <string name="upsell_message_three">Stay on track with research-backed tools to measure progress and celebrate every win.</string>
   <string name="upsell_message_two">Fuel your day with insights from the world’s top coaches and build momentum toward your best self.</string>

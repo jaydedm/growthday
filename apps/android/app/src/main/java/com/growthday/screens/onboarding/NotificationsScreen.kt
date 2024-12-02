@@ -13,17 +13,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -97,10 +98,10 @@ fun NotificationsScreen(navigate: () -> Unit) {
                 )
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(modifier = Modifier.height(70.dp))
+
                     Box(
-                        modifier = Modifier
-                            .size(70.dp)
-                            .offset(y = 90.dp),
+                        modifier = Modifier.size(70.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Image(
@@ -112,12 +113,12 @@ fun NotificationsScreen(navigate: () -> Unit) {
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(120.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 30.dp),
+                            .padding(horizontal = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
@@ -137,7 +138,7 @@ fun NotificationsScreen(navigate: () -> Unit) {
 
                         Text(
                             text = stringResource(R.string.best_results_message),
-                            style = typography(TextVariant.Heading4),
+                            style = typography(TextVariant.Heading5),
                             textAlign = TextAlign.Center,
                             color = Color.Black,
                         )
@@ -150,7 +151,7 @@ fun NotificationsScreen(navigate: () -> Unit) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 40.dp, end = 30.dp, start = 40.dp),
+                            .padding(top = 24.dp, end = 30.dp, start = 40.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
@@ -211,10 +212,10 @@ fun NotificationsScreen(navigate: () -> Unit) {
 
         Column(
             modifier = Modifier
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .padding(WindowInsets.navigationBars.asPaddingValues())
                 .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .padding(horizontal = 24.dp)
-                .offset(y = -(80).dp),
+                .align(Alignment.BottomCenter),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Button(
@@ -245,7 +246,7 @@ fun NotificationsScreen(navigate: () -> Unit) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = stringResource(R.string.maybe_later),

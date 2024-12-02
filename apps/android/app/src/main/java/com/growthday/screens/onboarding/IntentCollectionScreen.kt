@@ -22,7 +22,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.OnboardingViewModel
@@ -73,14 +72,14 @@ fun IntentCollectionScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(60.dp))
+            Spacer(modifier = Modifier.height(40.dp))
 
-            LogoView(48.dp)
+            LogoView(40.dp)
 
-            Spacer(modifier = Modifier.height(100.dp))
+            Spacer(modifier = Modifier.height(40.dp))
 
             Text(
                 text = stringResource(R.string.intent_collection_title),
@@ -88,6 +87,7 @@ fun IntentCollectionScreen(
                 color = Color.White,
                 textAlign = TextAlign.Center
             )
+
             Spacer(modifier = Modifier.height(24.dp))
 
             FlowRow(
@@ -110,32 +110,33 @@ fun IntentCollectionScreen(
                     }
                 }
             }
-        }
 
-        Button(
-            onClick = {
-                viewModel.updateIntents(
-                    intents = selectedIntents.value.map { it },
-                    onUpdated = navigate
+            Spacer(modifier = Modifier.weight(1f))
+
+            Button(
+                onClick = {
+                    viewModel.updateIntents(
+                        intents = selectedIntents.value.map { it },
+                        onUpdated = navigate
+                    )
+                },
+                enabled = isNextEnabled,
+                modifier = Modifier
+                    .padding(horizontal = 24.dp)
+                    .padding(WindowInsets.navigationBars.asPaddingValues())
+                    .fillMaxWidth()
+                    .height(46.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = DayBreak,
+                    disabledContainerColor = DayBreak.copy(alpha = 0.5f)
+                ),
+            ) {
+                Text(
+                    text = stringResource(R.string.next),
+                    style = typography(TextVariant.ButtonSmall),
+                    color = Color.White
                 )
-            },
-            enabled = isNextEnabled,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(46.dp)
-                .align(Alignment.BottomCenter)
-                .offset(y = (-100).dp)
-                .padding(horizontal = 24.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = DayBreak,
-                disabledContainerColor = DayBreak.copy(alpha = 0.5f)
-            ),
-        ) {
-            Text(
-                text = stringResource(R.string.next),
-                style = typography(TextVariant.ButtonSmall),
-                color = Color.White
-            )
+            }
         }
     }
 }
@@ -150,7 +151,7 @@ fun TagView(tag: String, isSelected: Boolean, onClick: () -> Unit) {
                 shape = RoundedCornerShape(20.dp)
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isSelected) {
@@ -160,7 +161,7 @@ fun TagView(tag: String, isSelected: Boolean, onClick: () -> Unit) {
                 tint = Color(0xFFBF590B),
                 modifier = Modifier.size(16.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(6.dp))
         }
         Text(
             text = tag,

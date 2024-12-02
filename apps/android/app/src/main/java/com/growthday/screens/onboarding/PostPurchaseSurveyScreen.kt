@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -80,7 +79,7 @@ fun PostPurchaseSurveyScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFFFCD8B8), Color.White)))
+            .background(Brush.verticalGradient(listOf(Color(0xFFFAD1AC), Color.White)))
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxWidth()) {
@@ -203,7 +202,10 @@ private fun QuestionSet1(
 }
 
 @Composable
-private fun QuestionSet2(interestOptions: List<String>, selectedInterests: SnapshotStateList<String>) {
+private fun QuestionSet2(
+    interestOptions: List<String>,
+    selectedInterests: SnapshotStateList<String>,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
