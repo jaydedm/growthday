@@ -7,20 +7,19 @@ import { appsyncClient } from '../../utils/appsync-client';
 
 export const listProductBySourceGraphqlQuery = /* GraphQL */ `
   query ListProductBySourceQuery(
-    $source: ProductSource = STRIPE_MAIN
+    $source: ProductSource = STRIPE_GROWTHDAYINC
     $limit: Int = 500
   ) {
     listProductBySource(source: $source, limit: $limit) {
       items {
-        readableTitle
-        title
+        name
+        productNamespace
         source
-        frequency
-        stripePriceId
-        stripeProductId
-        productSku
+        billingInterval
+        businessUnit
+        priceId
+        productId
         subscriptionGroup
-        subscriptionGroupOrder
         entitlement {
           identifier
           revenueCatEntitlementId
@@ -31,15 +30,13 @@ export const listProductBySourceGraphqlQuery = /* GraphQL */ `
 `;
 
 const productSelectionSet = [
-  'readableTitle',
-  'title',
+  'name',
+  'productNamespace',
   'source',
-  'frequency',
-  'stripePriceId',
-  'stripeProductId',
-  'productSku',
+  'billingInterval',
+  'priceId',
+  'productId',
   'subscriptionGroup',
-  'subscriptionGroupOrder',
   'entitlement.identifier',
   'entitlement.revenueCatEntitlementId'
 ] as const;

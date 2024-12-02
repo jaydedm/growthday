@@ -38,27 +38,23 @@ jest.mock('../../../utils/appsync-client', () => {
 
 const dbProductsMap: Record<string, ProductBySource> = {
   price_123: {
-    stripePriceId: 'price_123',
-    stripeProductId: 'prod_123',
-    title: 'Product 123',
+    priceId: 'price_123',
+    productId: 'prod_123',
+    name: 'Product 123',
     subscriptionGroup: null,
-    source: 'STRIPE_MAIN',
-    frequency: 'YEAR',
-    readableTitle: 'Product 123',
-    productSku: '',
-    subscriptionGroupOrder: 0,
+    source: 'STRIPE_GROWTHDAYINC',
+    billingInterval: 'YEAR',
+    productNamespace: 'Product_123',
     entitlement: null
   },
   price_456: {
-    stripePriceId: 'price_456',
-    stripeProductId: 'prod_456',
-    title: 'Product 456',
+    priceId: 'price_456',
+    productId: 'prod_456',
+    name: 'Product 456',
     subscriptionGroup: null,
-    source: 'STRIPE_MAIN',
-    frequency: 'YEAR',
-    readableTitle: 'Product 456',
-    productSku: '',
-    subscriptionGroupOrder: 0,
+    source: 'STRIPE_GROWTHDAYINC',
+    billingInterval: 'YEAR',
+    productNamespace: 'Product_456',
     entitlement: null
   }
 };

@@ -41,7 +41,7 @@ export class OfferingHandler extends SyncHandler {
     const offeringProducts: CreateOfferingProductInput[] = [];
 
     entry.products?.forEach((product) => {
-      if (entry.id && (product.productSku || product.stripePriceId)) {
+      if (entry.id && (product.productId || product.priceId)) {
         offeringProducts.push({
           offeringId: OfferingHandler.getId(entry),
           productId: ProductHandler.getId(product)

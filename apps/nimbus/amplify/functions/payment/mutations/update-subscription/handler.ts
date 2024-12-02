@@ -40,7 +40,7 @@ const getOfferingQuery = /* GraphQL */ `
       products {
         items {
           product {
-            stripePriceId
+            priceId
             entitlement {
               identifier
             }

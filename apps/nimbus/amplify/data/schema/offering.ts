@@ -8,15 +8,24 @@ export const offeringSchema = {
   }),
   Product: a
     .model({
-      readableTitle: a.string().required(),
-      title: a.string(),
-      source: a.enum(['STRIPE_MAIN', 'STRIPE_OLD', 'BODI', 'KAJABI']),
-      frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
-      stripePriceId: a.string(),
-      stripeProductId: a.string(),
-      productSku: a.string(),
-      subscriptionGroup: a.enum(['MEMBERSHIP_PLANS']),
-      subscriptionGroupOrder: a.integer(),
+      name: a.string().required(),
+      productNamespace: a.string().required(),
+      source: a.enum([
+        'STRIPE_GROWTHDAYINC',
+        'STRIPE_GROWTHDAY',
+        'STRIPE_INFLUENCERPRO',
+        'STRIPE_INFLUENCERPROCIRCLE',
+        'APP_STORE',
+        'PLAY_STORE',
+        'BODI',
+        'KAJABI'
+      ]),
+      productCategory: a.string(),
+      billingInterval: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
+      businessUnit: a.enum(['GD', 'BODI']),
+      priceId: a.string(),
+      productId: a.string().required(),
+      subscriptionGroup: a.enum(['MEMBERSHIP_PLANS', 'NONE']),
       entitlement: a.customType({
         identifier: a.string().required(),
         revenueCatEntitlementId: a.string()
@@ -24,10 +33,8 @@ export const offeringSchema = {
       offerings: a.hasMany('OfferingProduct', 'productId')
     })
     .secondaryIndexes((index) => [
-      index('stripePriceId'),
-      index('source'),
-      index('productSku'),
-      index('subscriptionGroup')
+      index('productId').sortKeys(['source', 'priceId']),
+      index('source').sortKeys(['subscriptionGroup'])
     ])
     .authorization((allow) => [
       allow.guest().to(['read']),
@@ -38,15 +45,24 @@ export const offeringSchema = {
 
   // Product custom type to be mapped with
   ProductCustomType: a.customType({
-    readableTitle: a.string().required(),
-    title: a.string(),
-    source: a.enum(['STRIPE_MAIN', 'STRIPE_OLD', 'BODI', 'KAJABI']),
-    frequency: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
-    stripePriceId: a.string(),
-    stripeProductId: a.string(),
-    productSku: a.string(),
-    subscriptionGroup: a.enum(['MEMBERSHIP_PLANS']),
-    subscriptionGroupOrder: a.integer(),
+    name: a.string().required(),
+    productNamespace: a.string().required(),
+    source: a.enum([
+      'STRIPE_GROWTHDAYINC',
+      'STRIPE_GROWTHDAY',
+      'STRIPE_INFLUENCERPRO',
+      'STRIPE_INFLUENCERPROCIRCLE',
+      'APP_STORE',
+      'PLAY_STORE',
+      'BODI',
+      'KAJABI'
+    ]),
+    productCategory: a.string(),
+    billingInterval: a.enum(['MONTH', 'YEAR', 'ONE_TIME']),
+    businessUnit: a.enum(['GD', 'BODI']),
+    priceId: a.string(),
+    productId: a.string().required(),
+    subscriptionGroup: a.enum(['MEMBERSHIP_PLANS', 'NONE']),
     entitlement: a.customType({
       identifier: a.string().required(),
       revenueCatEntitlementId: a.string()

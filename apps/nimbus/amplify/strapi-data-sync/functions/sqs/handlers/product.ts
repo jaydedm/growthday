@@ -17,37 +17,29 @@ export class ProductHandler extends SyncHandler {
   transform(entry: IProduct): CreateProductInput {
     super.transform(entry);
 
-    if (!entry.productSku && !entry.stripePriceId) {
-      this.logger.error(
-        'Invalid entry: either of product sku or stripe price id required',
-        { entry }
-      );
-      throw new Error(
-        'Invalid entry: either of product sku or stripe price id required'
-      );
+    if (!entry.productId && !entry.priceId) {
+      const msg = 'Invalid entry: either of product id or price id required';
+      this.logger.error(msg, { entry });
+      throw new Error(msg);
     }
 
-    if (entry.stripePriceId && !entry.stripeProductId) {
-      this.logger.error(
-        'Invalid entry: stripe product id required if stripe price id is defined',
-        { entry }
-      );
-      throw new Error(
-        'Invalid entry: stripe product id required if stripe price id is defined'
-      );
+    if (entry.priceId && !entry.productId) {
+      const msg = 'Invalid entry: product id required if price id is defined';
+      this.logger.error(msg, { entry });
+      throw new Error(msg);
     }
 
     return {
       id: ProductHandler.getId(entry),
-      readableTitle: entry.readableTitle ?? '',
-      title: entry.title,
+      name: entry.name ?? '',
+      productNamespace: entry.productNamespace?.name ?? '',
       source: entry.source,
-      frequency: entry.frequency,
-      stripePriceId: entry.stripePriceId,
-      stripeProductId: entry.stripeProductId,
-      productSku: entry.productSku,
+      billingInterval: entry.billingInterval,
+      businessUnit: entry.businessUnit,
+      productCategory: entry.productCategory,
+      priceId: entry.priceId,
+      productId: entry.productId ?? '',
       subscriptionGroup: entry.subscriptionGroup,
-      subscriptionGroupOrder: entry.subscriptionGroupOrder,
       ...(entry.entitlement
         ? {
             entitlement: {

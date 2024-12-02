@@ -5,15 +5,15 @@ export const ProductModel: AppSyncModel = {
   primaryKey: 'id',
   selectionSet: [
     'id',
-    'readableTitle',
-    'title',
+    'name',
+    'productNamespace',
     'source',
-    'frequency',
-    'stripePriceId',
-    'stripeProductId',
-    'productSku',
+    'billingInterval',
+    'businessUnit',
+    'productCategory',
+    'priceId',
+    'productId',
     'subscriptionGroup',
-    'subscriptionGroupOrder',
     'entitlement.identifier',
     'entitlement.revenueCatEntitlementId'
   ]
