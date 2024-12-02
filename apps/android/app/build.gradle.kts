@@ -31,7 +31,7 @@ android {
     minSdk = 29
     targetSdk = 34
     versionCode = 5
-    versionName = "3.0.0"
+    versionName = "3.0.0.1"
     multiDexEnabled = true
     ndk {
       debugSymbolLevel = "FULL"
@@ -93,8 +93,8 @@ datadog {
 dependencies {
 
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.2")
-    implementation("androidx.recyclerview:recyclerview:1.2.1")
-    val composeBom = platform("androidx.compose:compose-bom:2024.10.00")
+  implementation("androidx.recyclerview:recyclerview:1.2.1")
+  val composeBom = platform("androidx.compose:compose-bom:2024.10.00")
   val navVersion = "2.8.3"
   val hiltVersion = "2.52"
   val androidxHiltVersion = "1.2.0"

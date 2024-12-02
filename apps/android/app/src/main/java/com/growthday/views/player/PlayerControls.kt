@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
@@ -431,6 +432,7 @@ private fun PlayButton() {
 @Composable
 fun CloseButton() {
     val exoPlayerModel = LocalExoPlayerViewModel.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val castPlayerModel = LocalCastPlayerViewModel.current
     Box(
         Modifier
@@ -438,6 +440,7 @@ fun CloseButton() {
         contentAlignment = Alignment.Center
     ) {
         IconButton(onClick = {
+            keyboardController?.hide()
             MediaPlayerUIState.reset()
             exoPlayerModel.stop()
             castPlayerModel.stop()
