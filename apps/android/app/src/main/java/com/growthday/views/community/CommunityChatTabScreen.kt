@@ -20,6 +20,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,7 +34,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.services.RevenueCatService
+import com.growthday.views.comments.ChpcCommentListView
 import com.growthday.views.comments.CommentListView
+import com.growthday.views.comments.UltraCommentListView
 
 private const val ULTRA_CHAT_ID = "ultra-community-chat"
 private const val GENERAL_CHAT_ID = "general-community-chat"
@@ -42,8 +47,13 @@ private const val CHPC_CHAT_ID = "chpc-community-chat"
 @Composable
 fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
     var selectedTab by remember { mutableStateOf(CommunityChatTabs.GENERAL) }
-    val isChpcChatLocked by remember { mutableStateOf(true) }
-    val isUltraChatLocked by remember { mutableStateOf(true) }
+    var isChpcChatLocked by remember { mutableStateOf(true) }
+    var isUltraChatLocked by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        isChpcChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.CHPC))
+        isUltraChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.ULTRA))
+    }
 
     DisposableEffect(Unit) {
         onBottomBarVisibilityChange(false)
@@ -77,14 +87,14 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
         }
 
         when (selectedTab) {
-            CommunityChatTabs.GENERAL -> CommentScreen(GENERAL_CHAT_ID)
+            CommunityChatTabs.GENERAL -> CommentScreen()
             CommunityChatTabs.CHPC -> if (isChpcChatLocked) {
                 LockedChatView(
                     message = stringResource(R.string.community_chpc_locked_message),
                     url = "https://www.growthday.com/chp"
                 )
             } else {
-                CommentScreen(CHPC_CHAT_ID)
+                ChpcCommentScreen()
             }
 
             CommunityChatTabs.ULTRA -> if (isUltraChatLocked) {
@@ -93,14 +103,58 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
                     url = "https://www.growthday.com/ultra"
                 )
             } else {
-                CommentScreen(ULTRA_CHAT_ID)
+                UltraCommentScreen()
             }
         }
     }
 }
 
 @Composable
-private fun CommentScreen(id: String) {
+private fun ChpcCommentScreen() {
+    Row(
+        Modifier
+            .fillMaxSize()
+            .imePadding(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        ChpcCommentListView(
+            parentId = CHPC_CHAT_ID,
+            threadId = CHPC_CHAT_ID,
+            showImagePicker = false,
+            commentParentType = CommentParentType.COMMUNITY_CHAT,
+            navigateToPublicProfile = {},
+            modifier = Modifier
+                .fillMaxSize()
+                .offset(y = (8).dp)
+        )
+    }
+}
+
+@Composable
+private fun UltraCommentScreen() {
+    Row(
+        Modifier
+            .fillMaxSize()
+            .imePadding(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        UltraCommentListView(
+            parentId = ULTRA_CHAT_ID,
+            threadId = ULTRA_CHAT_ID,
+            showImagePicker = false,
+            commentParentType = CommentParentType.COMMUNITY_CHAT,
+            navigateToPublicProfile = {},
+            modifier = Modifier
+                .fillMaxSize()
+                .offset(y = (8).dp)
+        )
+    }
+}
+
+@Composable
+private fun CommentScreen() {
     Row(
         Modifier
             .fillMaxSize()
@@ -109,8 +163,8 @@ private fun CommentScreen(id: String) {
         horizontalArrangement = Arrangement.Center
     ) {
         CommentListView(
-            parentId = id,
-            threadId = id,
+            parentId = GENERAL_CHAT_ID,
+            threadId = GENERAL_CHAT_ID,
             showImagePicker = false,
             commentParentType = CommentParentType.COMMUNITY_CHAT,
             navigateToPublicProfile = {},
