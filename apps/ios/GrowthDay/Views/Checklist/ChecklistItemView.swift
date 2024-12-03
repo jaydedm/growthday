@@ -179,21 +179,7 @@ struct ChecklistItemView: View {
     
     @ViewBuilder
     private var Checkbox: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(complete ? .blue : Color.clear)
-                .stroke(complete ? .clear : .textPrimary, lineWidth: 1)
-                .frame(width: 24, height: 24)
-                .foregroundColor(.textPrimary)
-
-            if complete {
-                Image(systemName: "checkmark")
-                    .resizable()
-                    .frame(width: 15, height: 15)
-                    .foregroundColor(.white)
-            }
-        }
-        .onTapGesture {
+        Button {
             complete.toggle()
             checklistModel.setItemCompleted(
                 itemId: item.checklistItem.id,
@@ -205,6 +191,21 @@ struct ChecklistItemView: View {
                     snackbarModel.title = "Awesome effort! Task completed!"
                 }
             }
+        } label: {
+            RoundedRectangle(cornerRadius: 6)
+                .fill(complete ? .blue : Color.clear)
+                .stroke(complete ? .clear : .textPrimary, lineWidth: 1)
+                .frame(width: 24, height: 24)
+                .foregroundColor(.textPrimary)
+                .overlay {            
+                    if complete {
+                        Image(systemName: "checkmark")
+                            .resizable()
+                            .frame(width: 15, height: 15)
+                            .foregroundColor(.white)
+                    }
+                }
+
         }
     }
     
