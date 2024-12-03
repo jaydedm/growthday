@@ -9,7 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.growthday.utils.SimpleHtmlTextComponent
+import com.growthday.utils.CustomHtmlTextComponent
 
 @Composable
 fun DailyAgendaSheet(agenda: String) {
@@ -20,6 +20,6 @@ fun DailyAgendaSheet(agenda: String) {
             .padding(horizontal = 24.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        SimpleHtmlTextComponent(html = agenda)
+        CustomHtmlTextComponent(html = agenda)
     }
 }

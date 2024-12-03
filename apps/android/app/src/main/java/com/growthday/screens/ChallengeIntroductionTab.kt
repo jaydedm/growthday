@@ -38,7 +38,7 @@ import com.growthday.models.state.ChallengeUiState
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.SimpleHtmlTextComponent
+import com.growthday.utils.CustomHtmlTextComponent
 
 @Composable
 fun ChallengeIntroductionTab(
@@ -69,7 +69,7 @@ fun ChallengeIntroductionTab(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            SimpleHtmlTextComponent(html = challenge?.description.orEmpty())
+            CustomHtmlTextComponent(html = challenge?.description.orEmpty())
 
             challenge?.let {
                 Row(

@@ -1,0 +1,107 @@
+package com.growthday.utils
+
+import android.widget.TextView
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.text.HtmlCompat
+import com.growthday.styles.TextVariant
+
+@Composable
+fun CustomHtmlTextComponent(
+    modifier: Modifier = Modifier,
+    html: String,
+    textVariant: TextVariant = TextVariant.BodySmall,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    linkColor: Color = MaterialTheme.colorScheme.primary,
+) {
+    val processedHtml = preprocessHtml(html)
+    val parts = processedHtml.split(Regex("<hr */?>", RegexOption.IGNORE_CASE))
+
+    Column(modifier = modifier) {
+        parts.forEachIndexed { index, part ->
+            AndroidView(
+                factory = { context ->
+                    TextView(context).apply {
+                        setTextColor(textColor.toArgb())
+                        textSize = when (textVariant) {
+                            TextVariant.BodySmall -> 14f
+                            TextVariant.Body -> 16f
+                            else -> 14f
+                        }
+                        setLineSpacing(1f, 1f)
+                        movementMethod = android.text.method.LinkMovementMethod.getInstance()
+                        textAlignment = TextView.TEXT_ALIGNMENT_TEXT_START
+                        setPadding(0, 0, 0, 0)
+                    }
+                },
+                update = { textView ->
+                    val formattedHtml =
+                        HtmlCompat.fromHtml(part.trim(), HtmlCompat.FROM_HTML_MODE_LEGACY)
+                    textView.text = formattedHtml
+                    textView.setLinkTextColor(linkColor.toArgb())
+                },
+                modifier = Modifier.padding(bottom = if (index < parts.size - 1) 4.dp else 0.dp)
+            )
+
+            if (index < parts.size - 1) {
+                HorizontalDivider(
+                    modifier = Modifier.offset(y = (-20).dp),
+                    thickness = 1.dp,
+                    color = textColor
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Preprocess HTML to fix issues that Android doesn't handle well.
+ */
+fun preprocessHtml(html: String): String {
+    var processedHtml = html
+
+    // Remove <p> tags inside <li> to avoid extra padding or margins in lists
+    processedHtml =
+        processedHtml.replace(Regex("<li>\\s*<p>(.*?)</p>\\s*</li>", RegexOption.DOT_MATCHES_ALL)) {
+            "<li>${it.groups[1]?.value}</li>"
+        }
+
+    // Process ordered lists (<ol>) to convert <li> into numbered items with <br> for spacing
+    // Example:
+    // Input: <ol><li>Item 1</li><li>Item 2</li></ol>
+    // Output: 1. Item 1<br><br>2. Item 2<br><br>
+    processedHtml = processedHtml.replace(
+        Regex("<ol>(.*?)</ol>", RegexOption.DOT_MATCHES_ALL)
+    ) { matchResult ->
+        Regex("<li>(.*?)</li>", RegexOption.DOT_MATCHES_ALL)
+            .findAll(matchResult.value)
+            .mapIndexed { index, item ->
+                "${index + 1}. ${item.groups[1]?.value}<br><br>"
+            }
+            .joinToString("")
+    }
+
+    // Process unordered lists (<ul>) to convert <li> into bullets with <br> for spacing
+    // Example:
+    // Input: <ul><li>Item 1</li><li>Item 2</li></ul>
+    // Output: • Item 1<br><br>• Item 2<br><br>
+    processedHtml = processedHtml.replace(
+        Regex("<ul>(.*?)</ul>", RegexOption.DOT_MATCHES_ALL)
+    ) { matchResult ->
+        Regex("<li>(.*?)</li>", RegexOption.DOT_MATCHES_ALL)
+            .findAll(matchResult.value)
+            .map { "• ${it.groups[1]?.value}<br><br>" }
+            .joinToString("")
+    }
+
+    return processedHtml
+}

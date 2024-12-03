@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.SimpleHtmlTextComponent
+import com.growthday.utils.CustomHtmlTextComponent
 import com.growthday.views.DynamicButton
 
 @Composable
@@ -124,7 +124,7 @@ private fun CommunityGuidelinesContent() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        SimpleHtmlTextComponent(html = meetupGuidelinesContent)
+        CustomHtmlTextComponent(html = meetupGuidelinesContent)
     }
 }
 

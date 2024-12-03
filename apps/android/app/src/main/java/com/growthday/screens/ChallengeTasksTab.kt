@@ -62,7 +62,7 @@ import com.growthday.styles.DayBreak
 import com.growthday.styles.DeepBlue
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.SimpleHtmlTextComponent
+import com.growthday.utils.CustomHtmlTextComponent
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.ShareContent
 import com.growthday.views.player.TaskDailyFirePlayer
@@ -286,7 +286,7 @@ fun TaskItem(
                 )
                 .padding(16.dp)
         ) {
-            SimpleHtmlTextComponent(html = task.description.orEmpty())
+            CustomHtmlTextComponent(html = task.description.orEmpty())
 
             when (task.entityType) {
                 EntityType.CHALLENGE_TASK_ITEM -> {

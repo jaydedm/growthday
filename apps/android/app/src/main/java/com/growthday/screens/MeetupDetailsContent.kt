@@ -21,7 +21,7 @@ import com.growthday.models.state.MeetupDetailsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.formatEventTime
-import com.growthday.utils.SimpleHtmlTextComponent
+import com.growthday.utils.CustomHtmlTextComponent
 import com.growthday.views.ProfileImageComponent
 
 @Composable
@@ -72,7 +72,7 @@ private fun AgendaSection(meetupDescription: String) {
             modifier = Modifier.padding(start = 8.dp)
         )
     }
-    SimpleHtmlTextComponent(
+    CustomHtmlTextComponent(
         modifier = Modifier.padding(top = 16.dp, start = 6.dp),
         html = meetupDescription,
         textVariant = TextVariant.Body,
