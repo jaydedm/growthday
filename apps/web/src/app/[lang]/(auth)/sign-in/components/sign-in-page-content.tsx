@@ -22,6 +22,7 @@ export function SignInPageContent() {
               href="/sign-up"
               color="text.secondary"
               underline="always"
+              prefetch={false}
               onClick={() => {
                 analytics.track('Click', {
                   element_id: 'free-trial-button',

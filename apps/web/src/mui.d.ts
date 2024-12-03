@@ -13,6 +13,12 @@ declare module '@mui/material/Button' {
   }
 }
 
+declare module '@mui/material/Link' {
+  interface LinkOwnProps {
+    prefetch?: boolean;
+  }
+}
+
 declare module '@mui/material/styles' {
   interface PaletteColor {
     lighter?: string;
