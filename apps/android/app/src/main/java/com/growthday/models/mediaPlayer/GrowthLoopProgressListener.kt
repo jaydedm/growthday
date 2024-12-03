@@ -20,7 +20,7 @@ class GrowthLoopProgressListener @Inject constructor(
 ) : BasePlayerListener() {
     override val TAG = "GrowthLoopProgressListener"
     override var job: Job? = null
-    private val growthLoopStepCompletionThreshold = 10.0
+    private val growthLoopStepCompletionThreshold = 2 * 60 * 1000L
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
@@ -38,8 +38,7 @@ class GrowthLoopProgressListener @Inject constructor(
             while (isPlaying) {
                 try {
                     currentMediaItem?.mediaId?.let { entityId ->
-                        val currentPlaybackPercentage = getCurrentPlaybackPercentage()
-                        if (currentPlaybackPercentage >= growthLoopStepCompletionThreshold) {
+                        if (currentPosition >= growthLoopStepCompletionThreshold) {
                             withContext(Dispatchers.IO) {
                                 getDashboardCardByEntityId.invoke(entityId).collect {
                                     if (it is Response.Success) {

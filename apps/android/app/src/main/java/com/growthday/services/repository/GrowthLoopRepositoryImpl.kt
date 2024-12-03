@@ -83,9 +83,14 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     override suspend fun fetchProgress() {
         try {
             val userId = Amplify.Auth.getCurrentUser().userId
-            DashboardRequests.getDashboardProgressBy(userId, Date())?.let {
+            val res = DashboardRequests.getDashboardProgressBy(userId, Date())
+            if (res == null) {
                 withContext(Dispatchers.IO) {
-                    storeProgress(it)
+                    growthLoopDao.deleteProgressBy(userId, Date().formattedAsYYYYMMDD())
+                }
+            } else {
+                withContext(Dispatchers.IO) {
+                    storeProgress(res)
                 }
             }
         } catch (e: Exception) {

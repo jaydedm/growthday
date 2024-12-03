@@ -35,6 +35,18 @@ interface GrowthLoopDao {
         insertAll(steps)
     }
 
+    @Query("DELETE FROM growth_loop_step WHERE date = :date")
+    suspend fun deleteStepsBy(date: String)
+
+    @Query("DELETE FROM growth_loop WHERE owner = :owner AND date = :date")
+    suspend fun deleteLoopBy(owner: String, date: String)
+
+    @Transaction
+    suspend fun deleteProgressBy(owner: String, date: String) {
+        deleteStepsBy(date)
+        deleteLoopBy(owner, date)
+    }
+
     @Query("DELETE FROM growth_loop")
     suspend fun clearAll()
 }
