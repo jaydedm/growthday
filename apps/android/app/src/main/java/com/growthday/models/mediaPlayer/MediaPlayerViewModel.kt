@@ -99,6 +99,11 @@ abstract class MediaPlayerViewModel(
      * Stops the player, clears the media items, and resets the player state.
      * */
     fun stop() {
+        currentMediaItem.value?.let {
+            viewModelScope.launch {
+                progressListener.updatePlaybackProgress()
+            }
+        }
         mediaController?.apply {
             stop()
             clearMediaItems()
@@ -170,6 +175,9 @@ abstract class MediaPlayerViewModel(
         mediaController?.apply {
             if (MediaPlayerUIState.mode.value == PlayerMode.Bricked) {
                 MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+            }
+            currentMediaItem?.let { currentMediaItem ->
+                progressListener.updatePlaybackProgress()
             }
             _currentMediaItems.value?.let { mediaItems ->
                 val existingItemIndex = mediaItems.indexOfFirst { it.mediaId == newMediaId }

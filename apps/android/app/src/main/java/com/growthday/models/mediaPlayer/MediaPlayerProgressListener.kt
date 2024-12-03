@@ -81,16 +81,19 @@ abstract class MediaPlayerProgressListener(
     override fun startJob(): Job {
         return CoroutineScope(Dispatchers.Main).launch {
             while (isPlaying || currentMediaItem?.isTextLesson() == true) {
-                recentlyPlayedForCurrentMedia?.entityType?.let {
-                    when (it) {
-                        EntityType.REPLAY -> updateReplayPlaybackProgress()
-                        EntityType.COURSE -> updateCoursePlaybackProgress()
-                        EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
-                        EntityType.DAILYFIRE -> updateDailyFirePlaybackProgress()
-                        else -> {}
-                    }
-                }
+                updatePlaybackProgress()
                 delay(15000)
+            }
+        }
+    }
+
+    suspend fun updatePlaybackProgress() {
+        recentlyPlayedForCurrentMedia?.entityType?.let {
+            when (it) {
+                EntityType.REPLAY -> updateReplayPlaybackProgress()
+                EntityType.COURSE -> updateCoursePlaybackProgress()
+                EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
+                else -> {}
             }
         }
     }
