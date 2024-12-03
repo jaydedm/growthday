@@ -32,6 +32,6 @@ export function writeJsonToFile<T>(obj: T, outputFile: string) {
       console.error('Error writing file:', err);
       return;
     }
-    console.info('JSON data has been written to data.json');
+    console.info(`JSON data has been written to ${outputFile}`);
   });
 }

@@ -3,7 +3,8 @@ import {
   BillingInterval,
   ProductNamespace,
   ProductStore,
-  SubscriptionGroup
+  SubscriptionGroup,
+  Entitlement
 } from './types';
 import { mapProductNamespaces } from './namespace';
 
@@ -14,18 +15,29 @@ const entitlements = {
 };
 
 /**
+ * Maps a row object into `Entitlement`.
+ */
+export function toEntitlement(row: Record<string, any>): Entitlement {
+  const identifier = row['name']?.trim();
+  const revenueCatEntitlementId = row['revenuecat id']?.trim();
+  const description = row['description']?.trim();
+
+  checkNoWhitespaces(identifier, 'Identifier');
+
+  return {
+    identifier,
+    revenueCatEntitlementId,
+    description
+  };
+}
+
+/**
  * Maps a row object into a structured `ProductNamespace`.
  */
 export function toProductNamespace(row: Record<string, any>): ProductNamespace {
   const name = row['name']?.trim();
 
-  if (!name) {
-    console.error('ERROR: Name is empty');
-  }
-
-  if (/\s/.test(name)) {
-    console.error(`ERROR: ${name} contains whitespaces`);
-  }
+  checkNoWhitespaces(name, 'Name');
 
   return {
     name
@@ -83,5 +95,15 @@ function toBillingInterval(row: Record<string, any>): BillingInterval {
       return BillingInterval.YEAR;
     default:
       return BillingInterval.ONE_TIME;
+  }
+}
+
+function checkNoWhitespaces(value: string, fieldName: string) {
+  if (!value) {
+    console.error(`ERROR: ${fieldName} is empty`);
+  }
+
+  if (/\s/.test(value)) {
+    console.error(`ERROR: ${fieldName} contains whitespaces: '${value}'`);
   }
 }

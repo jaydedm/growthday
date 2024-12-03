@@ -20,6 +20,13 @@ export enum SubscriptionGroup {
   NONE = 'NONE'
 }
 
+export interface Entitlement {
+  id?: number;
+  identifier: string;
+  revenueCatEntitlementId: string;
+  description: string;
+}
+
 export interface ProductNamespace {
   id?: number;
   name: string;
