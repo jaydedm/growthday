@@ -21,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.text.HtmlCompat
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -137,7 +138,10 @@ private fun HeaderText(
 
         subtitleResId?.let {
             Text(
-                text = stringResource(subtitleResId),
+                text = HtmlCompat.fromHtml(
+                    stringResource(subtitleResId),
+                    HtmlCompat.FROM_HTML_MODE_COMPACT
+                ).toString(),
                 style = typography(TextVariant.Caption),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
