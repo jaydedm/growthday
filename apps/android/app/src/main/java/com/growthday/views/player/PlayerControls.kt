@@ -4,6 +4,7 @@ import SocialProofViewModel
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -44,6 +47,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -60,7 +64,7 @@ import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
 import com.growthday.styles.DayBreak
-import com.growthday.styles.Orange700
+import com.growthday.styles.Neutral300
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CastButton
@@ -189,7 +193,10 @@ fun CenterControls() {
         horizontalArrangement = Arrangement.SpaceEvenly,
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp)
+            .heightIn(
+                min = 50.dp,
+                max = 100.dp
+            )
     ) {
         IconButton(onClick = {
             MediaPlayerUIState.resetLastControlInteractionTime()
@@ -284,6 +291,19 @@ fun BottomControls(isLiveEvent: Boolean) {
             }
         }
     }
+}
+
+@Composable
+fun PlaybackTimeIndicator() {
+    val playerModel = rememberPlayerViewModel()
+    val currentTime by playerModel.currentPosition.observeAsState(0L)
+    val duration by playerModel.mediaItemDuration.observeAsState(0L)
+
+    Text(
+        text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
+        color = rememberButtonTint(),
+        style = typography(TextVariant.Caption),
+    )
 }
 
 @Composable
@@ -455,6 +475,7 @@ fun CloseButton() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressSlider() {
     val isShowingControlOverlay = MediaPlayerUIState.controlsOverlayVisible
@@ -466,16 +487,17 @@ fun ProgressSlider() {
     val isDailyFireSlider =
         currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
 
-
     var colors: SliderColors = SliderDefaults.colors().copy(
         thumbColor = MaterialTheme.colorScheme.secondary,
-        activeTrackColor = MaterialTheme.colorScheme.secondary
+        activeTrackColor = MaterialTheme.colorScheme.secondary,
+        inactiveTrackColor = Neutral300
     )
 
     if (isDailyFireSlider) {
         colors = SliderDefaults.colors().copy(
-            thumbColor = Orange700,
-            activeTrackColor = Orange700,
+            thumbColor = Neutral300,
+            activeTrackColor = Neutral300.copy(alpha = 0.8f),
+            inactiveTrackColor = Neutral300.copy(alpha = 0.5f)
         )
     }
 
@@ -487,14 +509,26 @@ fun ProgressSlider() {
             MediaPlayerUIState.resetLastControlInteractionTime()
         },
         colors = colors,
+        thumb = {
+            SliderDefaults.Thumb(
+                interactionSource = remember { MutableInteractionSource() },
+                enabled = true,
+                thumbSize = DpSize(5.dp, 20.dp),
+                modifier = Modifier.padding(0.dp),
+                colors = colors
+            )
+        },
         modifier = Modifier
             .fillMaxWidth()
-            .height(4.dp),
+            .height(4.dp)
     )
 }
 
 @Composable
-fun PlaybackProgressIndicator(modifier: Modifier) {
+fun PlaybackProgressIndicator(
+    modifier: Modifier,
+    color: Color = MaterialTheme.colorScheme.secondary
+) {
     val playerModel = rememberPlayerViewModel()
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
@@ -504,7 +538,8 @@ fun PlaybackProgressIndicator(modifier: Modifier) {
             progress = { progress },
             modifier = modifier
                 .fillMaxWidth(),
-            color = MaterialTheme.colorScheme.secondary,
+            color = color,
+            trackColor = Neutral300
         )
     }
 }

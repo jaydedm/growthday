@@ -20,6 +20,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -58,23 +59,20 @@ fun PlayerDetailsView(navigateToPublicProfile: (String) -> Unit) {
 }
 
 @Composable
-fun Title() {
+fun Title(
+    variant: TextVariant = TextVariant.Heading3,
+    color: Color = Color.Unspecified
+) {
     val playerModel = rememberPlayerViewModel()
-    val mode by MediaPlayerUIState.mode.observeAsState()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val title = currentMediaItem?.mediaMetadata?.title?.toString()
-    val isMinimized = (mode == PlayerMode.PortraitMini) or (mode == PlayerMode.LandscapeMini)
-    val textStyle =
-        if (isMinimized)
-            typography(TextVariant.Heading5)
-        else
-            typography(TextVariant.Heading3)
 
     title?.let {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = title,
-                style = textStyle
+                style = typography(variant),
+                color = color
             )
         }
     }

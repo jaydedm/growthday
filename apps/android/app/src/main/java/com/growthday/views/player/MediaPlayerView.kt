@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -58,6 +60,7 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.AssetType
 import com.amplifyframework.datastore.generated.model.EntityType
+import com.growthday.R
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
@@ -67,6 +70,8 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.services.MediaPlayerService
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.utils.KeepScreenOn
 import com.growthday.views.ShimmerLoadingIndicator
 import kotlinx.coroutines.delay
@@ -119,7 +124,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     val screenWidthPx = with(screenDensity) { configuration.screenWidthDp.dp.roundToPx() }
     val maxHeight = screenHeightPx.dp - WindowInsetsCompat.Type.systemBars().dp
     val maxWidth = screenWidthPx.dp
-    val minHeight = 65.dp
+    val minHeight = 70.dp
     val minWidth = 120.dp
     val maxLandscapeMiniPlayerWidth = 400.dp
     val shouldApplyWindowInsets by MediaPlayerUIState.shouldApplyWindowInsets.observeAsState(true)
@@ -279,7 +284,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                                 minHeight, maxHeight
                             )
                         MediaPlayerUIState.playerContainerHeight.postValue(newHeight)
-                        
+
                         val heightRatio = (newHeight - minHeight) / (maxHeight - minHeight)
                         MediaPlayerUIState.playerWidth.postValue(minWidth + (maxWidth - minWidth) * heightRatio)
                     }
@@ -314,19 +319,19 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                                 FullScreenDailyFirePlayer()
                             } else {
                                 Player(isLiveEvent)
+                                if (currentMode == PlayerMode.PortraitFull) {
+                                    Box {
+                                        if (!MediaPlayerUIState.controlsOverlayVisible) {
+                                            PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
+                                        }
+                                        ProgressSlider()
+                                    }
+                                    Spacer(modifier = Modifier.padding(6.dp))
+                                }
                             }
                         }
 
                         else -> {}
-                    }
-                    if (currentMode == PlayerMode.PortraitFull) {
-                        if (playerState == PlayerState.READY) {
-                            Box {
-                                PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
-                                ProgressSlider()
-                            }
-                        }
-                        Spacer(modifier = Modifier.padding(6.dp))
                     }
                     if (currentMode == PlayerMode.PortraitFull || currentMode == PlayerMode.Bricked) {
                         PlayerDetailsView {
@@ -388,22 +393,53 @@ private fun MiniPlayerContentView(maxWidth: Dp, maxLandscapeMiniPlayerWidth: Dp,
                         )
                     }
                     mod
-                }
-                .padding(start = 16.dp), contentAlignment = Alignment.Center
+                },
+            contentAlignment = Alignment.Center
         ) {
-            Row(
+            Column(
                 Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
+                Row(
                     Modifier
-                        .fillMaxWidth(0.6F)
-                        .basicMarquee()
+                        .fillMaxWidth()
+                        .height(65.dp)
+                        .padding(start = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Title()
+                    Box(
+                        Modifier
+                            .fillMaxWidth(0.6F)
+                            .basicMarquee()
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE) {
+                                Text(
+                                    text = "🔥",
+                                    style = typography(TextVariant.Heading3),
+                                )
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.daily_fire),
+                                        style = typography(TextVariant.Heading5)
+                                    )
+                                    Title(
+                                        variant = TextVariant.BodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            } else {
+                                Title(variant = TextVariant.Heading5)
+                            }
+                        }
+                    }
+                    MiniPlayerControls()
                 }
-                MiniPlayerControls()
+                PlaybackProgressIndicator(modifier = Modifier.height(2.dp))
             }
         }
     }

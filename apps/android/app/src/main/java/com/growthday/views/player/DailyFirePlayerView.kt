@@ -54,6 +54,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
+import com.growthday.styles.Neutral300
 import com.growthday.styles.TextVariant
 import com.growthday.styles.dailyFireDarkOrange
 import com.growthday.styles.dailyFirelightOrange
@@ -225,7 +226,6 @@ fun FullScreenDailyFirePlayer() {
                 TopControls()
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                     Column(
-                        modifier = Modifier.padding(top = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
@@ -242,7 +242,23 @@ fun FullScreenDailyFirePlayer() {
                     }
                 }
                 CenterControls()
-                BottomControls(isLiveEvent = false)
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp)
+                ) {
+                    PlaybackTimeIndicator()
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SettingsButton(modifier = Modifier.size(24.dp))
+                        ToggleFullScreenButton(modifier = Modifier.size(24.dp))
+                    }
+                }
+                ProgressSlider()
+                Spacer(modifier = Modifier.padding(bottom = 6.dp))
             }
         }
     }
@@ -268,7 +284,7 @@ private fun PlayPauseButton(
                     playerModel.add(it)
                 }
             }
-            MediaPlayerUIState.playerContainerHeight.postValue(65.dp)
+            MediaPlayerUIState.playerContainerHeight.postValue(70.dp)
             MediaPlayerUIState.isVisible.postValue(true)
             return
         } else {
@@ -416,11 +432,15 @@ private fun getButtonColors(): IconButtonColors {
 private fun ProgressIndicator(mediaItemType: EntityType?) {
     if (mediaItemType == EntityType.DAILYFIRE) {
         PlaybackProgressIndicator(
-            Modifier
+            color = dailyFirelightOrange,
+            modifier = Modifier
                 .height(2.dp)
                 .padding(horizontal = 14.dp)
         )
     } else {
-        HorizontalDivider(modifier = Modifier.padding(horizontal = 14.dp))
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 14.dp),
+            color = Neutral300
+        )
     }
 }
