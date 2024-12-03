@@ -2,17 +2,23 @@ package com.growthday.extensions
 
 import android.content.Context
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.growthday.R
 import com.growthday.models.Challenge.Companion.MINUTES_IN_DAY
 import com.growthday.models.Challenge.Companion.MINUTES_IN_HOUR
 import com.growthday.models.Challenge.Companion.MINUTES_IN_WEEK
+import com.growthday.models.Event
+import com.growthday.utils.isToday
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Calendar
+import java.util.Date
 
 fun Temporal.DateTime?.getStartsInMessage(context: Context): String? {
     return this?.let {
-        val meetupStartDateTime = OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        val meetupStartDateTime =
+            OffsetDateTime.parse(it.format(), DateTimeFormatter.ISO_OFFSET_DATE_TIME)
         val duration = ChronoUnit.MINUTES.between(OffsetDateTime.now(), meetupStartDateTime)
 
         when {
@@ -54,4 +60,20 @@ fun Temporal.DateTime?.getStartsInMessage(context: Context): String? {
             else -> null
         }
     }
+}
+
+fun List<Event>.formatOrder(): List<Event> {
+    return this
+        .filter { event ->
+            event.liveState != EntityLiveState.ENDED
+        }
+        .filter { event ->
+            val startDate = event.startTime?.toDate()
+            startDate != null && (startDate.after(Date()) || Calendar.getInstance().isToday(startDate))
+        }
+        .sortedWith(
+            compareByDescending<Event> { event ->
+                event.liveState == EntityLiveState.LIVE
+            }.thenBy { event -> event.startTime }
+        )
 }

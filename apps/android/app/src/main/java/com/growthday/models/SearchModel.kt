@@ -102,6 +102,6 @@ class SearchModel {
         status.postValue(FetchStatus.NO_QUERY)
         searchResults.postValue(emptyList())
         total.postValue(0)
-        resultPage.postValue(1)
+        resultPage.postValue(0)
     }
 }

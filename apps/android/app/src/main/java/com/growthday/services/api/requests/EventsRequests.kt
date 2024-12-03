@@ -97,6 +97,7 @@ suspend fun listEvents(nextToken: String? = null, limit: Int = 20): List<Event>?
                   id
                   title
                   order
+                  liveState
                   visibility
                   duration
                   images {

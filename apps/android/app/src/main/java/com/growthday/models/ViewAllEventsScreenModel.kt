@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
+import com.growthday.extensions.formatOrder
 import com.growthday.models.state.EventRSVPState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.requests.createEventRsvp
@@ -32,10 +33,12 @@ class ViewAllEventsScreenModel : ViewModel() {
                     }
 
                     else -> {
-                        events.postValue(it)
+                        val eventList = it.formatOrder()
+
+                        events.postValue(eventList)
                         eventsFetchStatus.postValue(FetchStatus.SUCCESS)
 
-                        loadRSVPStatuses(it)
+                        loadRSVPStatuses(eventList)
                     }
                 }
             } ?: eventsFetchStatus.postValue(FetchStatus.ERROR)

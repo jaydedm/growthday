@@ -14,6 +14,7 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.extensions.formatOrder
 import com.growthday.models.state.EventRSVPState
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
@@ -191,10 +192,11 @@ class LearnScreenModel @Inject constructor(
                     }
 
                     else -> {
-                        events.postValue(it)
+                        val eventList = it.formatOrder()
+                        events.postValue(eventList)
                         eventsFetchStatus.postValue(FetchStatus.SUCCESS)
 
-                        loadRSVPStatuses(it)
+                        loadRSVPStatuses(eventList)
                     }
                 }
             } ?: eventsFetchStatus.postValue(FetchStatus.ERROR)
