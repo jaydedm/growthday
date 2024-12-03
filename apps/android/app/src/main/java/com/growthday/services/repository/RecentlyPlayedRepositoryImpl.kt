@@ -187,6 +187,31 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
         return result
     }
 
+    override suspend fun createDailyFireRecentlyPlayed(dailyFire: Entity): RecentlyPlayed? {
+        var result: RecentlyPlayed? = null
+        try {
+            coroutineScope.launch {
+                val owner = Amplify.Auth.getCurrentUser().userId
+                val input = CreateRecentlyPlayedInput(
+                    images = dailyFire.images ?: emptyList(),
+                    entityType = EntityType.FEATURED_VIDEO,
+                    entityId = dailyFire.id,
+                    owner = owner,
+                    lastPlayedAt = isoTemporalDateTime(),
+                    playbackPercentage = 0.0
+                )
+                result = createRecentlyPlayed(input)
+            }
+        } catch (e: Exception) {
+            Log.e(
+                "RecentlyPlayedRepository",
+                "Failed to create RecentlyPlayed for Daily Fire",
+                e
+            )
+        }
+        return result
+    }
+
     override fun getRecentlyPlayedBy(entityId: String): RecentlyPlayed? {
         return _items.value?.firstOrNull { it.entityId == entityId }
     }

@@ -86,6 +86,7 @@ abstract class MediaPlayerProgressListener(
                         EntityType.REPLAY -> updateReplayPlaybackProgress()
                         EntityType.COURSE -> updateCoursePlaybackProgress()
                         EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
+                        EntityType.DAILYFIRE -> updateDailyFirePlaybackProgress()
                         else -> {}
                     }
                 }
@@ -125,6 +126,20 @@ abstract class MediaPlayerProgressListener(
      * Stores the updated [RecentlyPlayed] in internal state
      */
     private suspend fun updateFeaturedVideoPlaybackProgress() {
+        recentlyPlayedForCurrentMedia?.let {
+            val input = UpdateRecentlyPlayedInput(
+                images = it.images ?: emptyList(),
+                entityType = it.entityType,
+                entityId = it.entityId,
+                lastPlayedAt = isoTemporalDateTime(),
+                playbackPercentage = getCurrentPlaybackPercentage(),
+                id = it.id
+            )
+            updateRecentlyPlayed(it, input)
+        }
+    }
+
+    private suspend fun updateDailyFirePlaybackProgress() {
         recentlyPlayedForCurrentMedia?.let {
             val input = UpdateRecentlyPlayedInput(
                 images = it.images ?: emptyList(),

@@ -262,6 +262,7 @@ private fun PlayPauseButton(
         if (mediaItemType != EntityType.DAILYFIRE) {
             MediaPlayerUIState.reset()
             dailyFire?.apply {
+                playerModel.recordRecentlyPlayed(this)
                 getMediaItems().let {
                     playerModel.initialize()
                     playerModel.add(it)

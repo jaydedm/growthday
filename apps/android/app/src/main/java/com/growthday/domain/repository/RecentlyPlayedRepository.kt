@@ -18,5 +18,6 @@ interface RecentlyPlayedRepository {
     suspend fun createLessonRecentlyPlayed(course: Entity, selectedLesson: Entity): RecentlyPlayed?
     suspend fun createReplayRecentlyPlayed(replay: Entity): RecentlyPlayed?
     suspend fun createFeaturedVideoRecentlyPlayed(featuredVideo: Entity): RecentlyPlayed?
+    suspend fun createDailyFireRecentlyPlayed(dailyFire: Entity): RecentlyPlayed?
     fun getRecentlyPlayedBy(entityId: String): RecentlyPlayed?
 }
