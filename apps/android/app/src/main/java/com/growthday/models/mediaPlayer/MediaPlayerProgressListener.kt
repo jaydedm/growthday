@@ -59,6 +59,13 @@ abstract class MediaPlayerProgressListener(
         super.onTracksChanged(tracks)
         if (tracks.isEmpty) return
         try {
+            currentMediaItem?.let {
+                if (it.isTextLesson()) {
+                    CoroutineScope(Dispatchers.Main).launch {
+                        updateCoursePlaybackProgress()
+                    }
+                }
+            }
             recentlyPlayedForCurrentMedia?.let { recentlyPlayed ->
                 val playbackPercentage = recentlyPlayed.children
                     ?.firstOrNull { it.entityId == player.currentMediaItem?.mediaId }
