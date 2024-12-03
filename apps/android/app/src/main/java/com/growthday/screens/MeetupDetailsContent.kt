@@ -13,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -22,7 +21,7 @@ import com.growthday.models.state.MeetupDetailsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.formatEventTime
-import com.growthday.utils.HtmlTextComponent
+import com.growthday.utils.SimpleHtmlTextComponent
 import com.growthday.views.ProfileImageComponent
 
 @Composable
@@ -73,11 +72,10 @@ private fun AgendaSection(meetupDescription: String) {
             modifier = Modifier.padding(start = 8.dp)
         )
     }
-    HtmlTextComponent(
+    SimpleHtmlTextComponent(
+        modifier = Modifier.padding(top = 16.dp, start = 6.dp),
         html = meetupDescription,
         textVariant = TextVariant.Body,
-        showHyphen = true,
-        modifier = Modifier.padding(top = 16.dp, start = 6.dp),
     )
 }
 

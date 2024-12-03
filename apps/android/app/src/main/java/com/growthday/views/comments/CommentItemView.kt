@@ -38,7 +38,7 @@ import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
-import com.growthday.utils.HtmlTextComponent
+import com.growthday.utils.SimpleHtmlTextComponent
 import com.growthday.views.MessageNameAndBadgeView
 import com.growthday.views.ProfileImageComponent
 import kotlinx.coroutines.launch
@@ -104,7 +104,7 @@ fun CommentItemView(
             }
             Spacer(modifier = Modifier.height(4.dp))
 
-            HtmlTextComponent(html = comment.content)
+            SimpleHtmlTextComponent(html = comment.content)
 
             val hasImage = !comment.images.isNullOrEmpty()
 

@@ -1,6 +1,5 @@
 package com.growthday.models
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -36,7 +35,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -110,32 +108,21 @@ class MeetupDetailsViewModel @Inject constructor(
 
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(meetupSubscription(id))
-                ?.catch {
-                    Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
+            GrowthDayAPI.subscribe(meetupSubscription(id))?.collect { meetup ->
+                val data = meetup.data
+                data.liveState?.let { state ->
+                    liveState.update { state }
                 }
-                ?.collect { meetup ->
-                    liveState.update {
-                        meetup.data.liveState
+                meetup.data.rsvpCount?.let { count ->
+                    meetupRsvpState.update {
+                        MeetupRSVPState(
+                            count = count,
+                            hasRSVP = it.hasRSVP
+                        )
                     }
-                    updateRsvpState(
-                        meetup = meetup.data,
-                        profile = profile
-                    )
                 }
+            }
             onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
-        }
-    }
-
-    private fun updateRsvpState(
-        meetup: Meetup,
-        profile: UserProfile?,
-    ) {
-        meetupRsvpState.update {
-            MeetupRSVPState(
-                count = meetup.rsvpCount,
-                hasRSVP = meetup.hasRsvp(profile?.publicProfileId)
-            )
         }
     }
 
@@ -148,10 +135,13 @@ class MeetupDetailsViewModel @Inject constructor(
                 hostResponse.value = it.items.firstOrNull()
             }
             getUserProfileUseCase.invoke().collect { userResponse ->
-                updateRsvpState(
-                    meetup = response,
-                    profile = (userResponse as Response.Success).data
-                )
+                meetupRsvpState.update {
+                    val publicProfileId = (userResponse as? Response.Success)?.data?.publicProfileId
+                    MeetupRSVPState(
+                        count = response.rsvpCount,
+                        hasRSVP = response.hasRsvp(publicProfileId)
+                    )
+                }
                 currentUserState.update {
                     userResponse
                 }

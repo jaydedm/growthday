@@ -14,8 +14,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -25,38 +23,27 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
 @Composable
-fun HtmlTextComponent(
+fun HtmlChatComponent(
     modifier: Modifier = Modifier,
     html: String,
     textVariant: TextVariant = TextVariant.BodySmall,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
-    showHyphen: Boolean = false,
-    showMaxLines: Boolean = false
 ) {
-    val modifiedHtml = if (showHyphen) {
-        html.replace("<li>", "<li> - ")
-    } else {
-        html
-    }
-
-    val spannedText = HtmlCompat.fromHtml(modifiedHtml, HtmlCompat.FROM_HTML_MODE_LEGACY)
+    val spannedText = HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY)
     val annotatedString = buildAnnotatedString { append(spannedText.toString()) }
 
-    val plainText = HtmlCompat.fromHtml(modifiedHtml, HtmlCompat.FROM_HTML_MODE_LEGACY).toString()
+    val plainText = HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY).toString()
     val plainAnnotatedString = buildAnnotatedString { append(plainText) }
 
     var expanded by remember { mutableStateOf(false) }
     var isTextOverflow by remember { mutableStateOf(false) }
 
-    // Invisible text, just for the line count calculus
     Text(
         text = plainAnnotatedString,
         style = typography(textVariant),
         maxLines = Int.MAX_VALUE,
         onTextLayout = { textLayoutResult ->
-            if (showMaxLines) {
-                isTextOverflow = textLayoutResult.lineCount > 3
-            }
+            isTextOverflow = textLayoutResult.lineCount > 3
         },
         modifier = Modifier
             .padding(0.dp)
@@ -68,12 +55,12 @@ fun HtmlTextComponent(
             text = annotatedString,
             style = typography(textVariant),
             color = textColor,
-            maxLines = if (showMaxLines && !expanded) 3 else Int.MAX_VALUE,
+            maxLines = if (!expanded) 3 else Int.MAX_VALUE,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
         )
 
-        if (showMaxLines && isTextOverflow) {
+        if (isTextOverflow) {
             Text(
                 text = if (expanded) {
                     stringResource(R.string.see_less)

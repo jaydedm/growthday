@@ -77,8 +77,9 @@ class CommunityViewModel @Inject constructor(
                         )
                     )
                 }
-
-                meetupsState.update { meetups }
+                meetupsState.update {
+                    meetups.sortedBy { it.meetup.startTime }
+                }
                 currentUseState.update { userResponse }
             }
         }

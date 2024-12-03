@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CommunityItem
-import com.growthday.utils.HtmlTextComponent
+import com.growthday.utils.HtmlChatComponent
 import com.growthday.views.comments.CommentImagePickerRow
 
 @Composable
@@ -34,7 +34,7 @@ fun CommunityFeedComment(item: CommunityItem) {
         Spacer(modifier = Modifier.height(8.dp))
 
         item.content?.let { content ->
-            HtmlTextComponent(html = content, showMaxLines = true)
+            HtmlChatComponent(html = content)
         }
     }
 }

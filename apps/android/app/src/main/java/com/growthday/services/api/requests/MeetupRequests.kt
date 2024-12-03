@@ -2,8 +2,11 @@ package com.growthday.services.api.requests
 
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
+import com.amplifyframework.core.model.Model
+import com.amplifyframework.datastore.generated.model.EventRsvp
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.Meetup
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
 import com.google.gson.reflect.TypeToken
 import com.growthday.services.api.GrowthDayAPI
@@ -96,7 +99,7 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
-suspend fun endMeetup(slugId: String): Meetup? {
+suspend fun endMeetup(slugId: String): MeetupLiveStateResponse? {
     val document = """
             mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
                 updateMeetup(input: ${'$'}input) {
@@ -116,11 +119,12 @@ suspend fun endMeetup(slugId: String): Meetup? {
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.updateMeetup
+    return GrowthDayAPI.mutate(request)
 }
 
 data class MeetupLiveStateResponse(
-    val updateMeetup: Meetup,
+    val slugId: String?,
+    val liveState: MeetupLiveState?
 )
 
 data class StartResponse(
@@ -180,7 +184,7 @@ data class GetMeetupResponse(
     val getMeetup: Meetup,
 )
 
-fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
+fun meetupSubscription(slugId: String): SimpleGraphQLRequest<MeetupSubscriptionResponse> {
     val operationName = "onUpdateMeetup"
     val document = """
         subscription UpdateMeetup(${'$'}slugId: ID!) {
@@ -196,10 +200,20 @@ fun meetupSubscription(slugId: String): SimpleGraphQLRequest<Meetup> {
         }
     """.trimIndent()
 
-    return SimpleGraphQLRequest<Meetup>(
+    return SimpleGraphQLRequest(
         document,
         mapOf("slugId" to slugId),
-        object : TypeToken<Meetup>() {}.type,
+        object : TypeToken<MeetupSubscriptionResponse>() {}.type,
         GsonVariablesSerializer()
     )
 }
+
+data class MeetupSubscriptionResponse(
+    val liveState: MeetupLiveState?,
+    val rsvpCount: Int?,
+    val rsvps: RsvpItemsWrapper?
+): Model
+
+data class RsvpItemsWrapper(
+    val items: List<EventRsvp>?
+)

@@ -23,7 +23,7 @@ import com.growthday.models.state.EventDetailsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.formatEventTime
-import com.growthday.utils.HtmlTextComponent
+import com.growthday.utils.SimpleHtmlTextComponent
 import com.growthday.utils.addToCalendar
 
 @Composable
@@ -78,11 +78,10 @@ private fun OverviewSection(eventOverview: String) {
             modifier = Modifier.padding(start = 8.dp)
         )
     }
-    HtmlTextComponent(
+    SimpleHtmlTextComponent(
+        modifier = Modifier.padding(top = 16.dp, start = 6.dp),
         html = eventOverview,
         textVariant = TextVariant.Body,
-        showHyphen = true,
-        modifier = Modifier.padding(top = 16.dp, start = 6.dp),
     )
 }
 

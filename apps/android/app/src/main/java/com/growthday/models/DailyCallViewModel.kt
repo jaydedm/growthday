@@ -1,6 +1,5 @@
 package com.growthday.models
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -27,7 +26,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -94,16 +92,12 @@ class DailyCallViewModel @Inject constructor(
 
         onMeetupUpdateSubscriptionJob?.cancel()
         onMeetupUpdateSubscriptionJob = viewModelScope.launch {
-            GrowthDayAPI.subscribe(meetupSubscription(id))
-                ?.catch {
-                    Log.e(DailyCallViewModel::class.java.name, it.message.orEmpty())
+            GrowthDayAPI.subscribe(meetupSubscription(id))?.collect { response ->
+                val data = response.data
+                if (data.liveState == MeetupLiveState.ENDED || data.liveState == MeetupLiveState.CANCELED) {
+                    endCallState.value = EndCallState.Success
                 }
-                ?.collect { response ->
-                    val data = response.data
-                    if (data.liveState == MeetupLiveState.ENDED || data.liveState == MeetupLiveState.CANCELED) {
-                        endCallState.value = EndCallState.Success
-                    }
-                }
+            }
             onMeetupUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
