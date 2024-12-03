@@ -100,6 +100,7 @@ abstract class MediaPlayerProgressListener(
                 EntityType.REPLAY -> updateReplayPlaybackProgress()
                 EntityType.COURSE -> updateCoursePlaybackProgress()
                 EntityType.FEATURED_VIDEO -> updateFeaturedVideoPlaybackProgress()
+                EntityType.DAILYFIRE -> updateDailyFirePlaybackProgress()
                 else -> {}
             }
         }

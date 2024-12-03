@@ -151,7 +151,7 @@ abstract class MediaPlayerViewModel(
                     }
 
                     EntityType.DAILYFIRE -> {
-                        recentlyPlayedRepository.createFeaturedVideoRecentlyPlayed(entity)
+                        recentlyPlayedRepository.createDailyFireRecentlyPlayed(entity)
                     }
 
                     else -> null
