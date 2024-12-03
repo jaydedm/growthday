@@ -1,14 +1,15 @@
 package com.growthday.views
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
+import coil.compose.AsyncImagePainter
 import com.growthday.R
 import com.growthday.models.ImageInput
 import com.growthday.services.AmplifyImageService
@@ -43,111 +45,89 @@ fun ImageViewer(
     enableFullScreen: Boolean = false,
     showDeleteIcon: Boolean = false,
     onDelete: ((ImageInput) -> Unit)? = null,
-    cornerRadius: Dp = 8.dp,
-    withBorder: Color? = null,
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val imageService = remember { AmplifyImageService(context) }
 
-    val isCDNImage = !imageInput.cdnId.isNullOrEmpty()
-
     var isFullScreen by remember { mutableStateOf(false) }
     var imageUrl by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(true) }
+    var hasError by remember { mutableStateOf(false) }
 
-    LaunchedEffect(imageInput.url, isCDNImage) {
-        coroutineScope.launch {
-            imageUrl = if (isCDNImage) {
-                imageService.download(imageInput.url)
-            } else {
-                imageInput.url
-            }
-        }
+    LaunchedEffect(imageInput.url) {
+        imageUrl = imageService.download(imageInput.url)
     }
 
-    Box {
-        if (enableFullScreen) {
+    Box(modifier = Modifier.size(width, height)) {
+        if (imageUrl != null && !hasError) {
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
                 modifier = Modifier
                     .size(width, height)
-                    .clip(RoundedCornerShape(cornerRadius))
-                    .clickable { isFullScreen = true },
-                contentScale = ContentScale.Crop
-            )
-
-            if (isFullScreen) {
-                Dialog(onDismissRequest = { isFullScreen = false }) {
-                    FullScreenImageViewer(
-                        imageInput,
-                        imageUrl,
-                        onDismiss = { isFullScreen = false },
-                        onDelete = onDelete
-                    )
-                }
-            }
-        } else {
-            AsyncImage(
-                model = imageUrl,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(width, height)
-                    .clip(RoundedCornerShape(cornerRadius))
-                    .then(
-                        withBorder?.let {
-                            Modifier.border(
-                                width = 2.dp,
-                                color = it,
-                                shape = RoundedCornerShape(cornerRadius)
-                            )
-                        } ?: run {
-                            Modifier
-                        }
-                    ),
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { if (enableFullScreen) isFullScreen = true },
                 contentScale = ContentScale.Crop,
-                onLoading = {
-                    isLoading = true
-                },
-                onSuccess = {
-                    isLoading = false
-                },
-                onError = {
-                    isLoading = false
+                onState = { state ->
+                    isLoading = state is AsyncImagePainter.State.Loading
+                    hasError = state is AsyncImagePainter.State.Error
                 }
             )
-            if (isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center)
+        }
+
+        if (isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.Center)
+            )
+        }
+
+        if (hasError) {
+            Box(
+                modifier = Modifier
+                    .size(width, height)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color.Gray),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Error,
+                    contentDescription = "error",
+                    tint = Color.Red,
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }
 
-        if (showDeleteIcon) {
+        if (isFullScreen) {
+            Dialog(onDismissRequest = { isFullScreen = false }) {
+                FullScreenImageViewer(
+                    imageInput = imageInput,
+                    imageUrl = imageUrl,
+                    onDismiss = { isFullScreen = false },
+                    onDelete = onDelete
+                )
+            }
+        }
+
+        if (showDeleteIcon && !isLoading) {
             Icon(
                 imageVector = Icons.Default.Close,
                 contentDescription = stringResource(R.string.delete),
                 modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .clip(CircleShape)
+                    .background(Color.White)
                     .clickable {
+                        onDelete?.invoke(imageInput)
                         coroutineScope.launch {
                             imageService.remove(imageInput.url)
-                            if (onDelete != null) {
-                                onDelete(imageInput)
-                            }
                         }
                     }
-                    .align(Alignment.TopEnd)
-                    .clip(RoundedCornerShape(cornerRadius))
-                    .background(Color.White)
-                    .padding(2.dp)
-                    .size(14.dp),
+                    .padding(4.dp)
+                    .size(16.dp),
                 tint = Color.Black
             )
-        }
-
-        if (imageUrl == null) {
-            CircularProgressIndicator()
         }
     }
 }
