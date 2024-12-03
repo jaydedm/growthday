@@ -7,6 +7,7 @@ import com.braze.events.IEventSubscriber
 import com.braze.models.cards.Card
 import com.growthday.domain.usecase.CancelBrazeSubscriptionUseCase
 import com.growthday.domain.usecase.SubscribeToBrazeContentCardsUseCase
+import com.growthday.enums.BrazeCardType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -20,7 +21,8 @@ class RecommendedShelfViewModel @Inject constructor(
     val contentCards = MutableStateFlow<List<Card>>(emptyList())
 
     private val cardSubscriber = IEventSubscriber<ContentCardsUpdatedEvent> { event ->
-        contentCards.value = event.allCards
+        contentCards.value =
+            event.allCards.filter { it.extras["type"] == BrazeCardType.RECOMMENDED.label }
     }
 
     init {
