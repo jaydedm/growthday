@@ -51,7 +51,9 @@ export function toProduct(row: Record<string, any>): Product {
   return {
     name: row['product name'],
     productNamespace:
-      mapProductNamespaces.get(row['product namespace'].toLowerCase())?.id ?? 0,
+      mapProductNamespaces.get(
+        row['base product namespace'].toLowerCase().trim()
+      )?.id ?? 0,
     description: row['description'] ?? null,
     source: toProductSource(row),
     billingInterval: toBillingInterval(row),
