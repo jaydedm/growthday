@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "amplify-pull": "npx tsx tools/amplify-pull.ts",
     "build": "tsc",
-    "test": "jest",
-    "sandbox": "npx tsx tools/sandbox.ts"
+    "prepare": "npm run amplify-pull",
+    "sandbox": "npx tsx tools/sandbox.ts",
+    "test": "jest"
   },
   "keywords": [],
   "author": "",

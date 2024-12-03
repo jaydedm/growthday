@@ -71,7 +71,10 @@ export const handler = async (sqsEvent: SQSEvent) => {
       })
     };
   } catch (error: any) {
-    logger.error('Error while processing RevenueCat event', error);
+    logger.error(
+      `Error while processing RevenueCat event ${error.message}`,
+      error
+    );
     throw error;
   }
 };

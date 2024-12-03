@@ -5,9 +5,12 @@ import {
 } from '../../common/types/types-revenue-cat';
 import { handler } from './handler';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
-import { jsonFromFile } from '../../common/test/test-utils';
+import { deepCopy, jsonFromFile, RC_EVENT } from '../../common/test/test-utils';
+import { BrazeEventName } from '../../common/types/types-braze';
+import { mapToBrazePurchase } from './transformation/mapping';
 
 jest.mock('axios');
+
 jest.mock('../../common/client/braze-client', () => {
   return {
     postBrazeUserTrack: jest.fn().mockResolvedValue({
@@ -15,6 +18,7 @@ jest.mock('../../common/client/braze-client', () => {
     })
   };
 });
+
 jest.mock('../../common/client/revenuecat-client', () => {
   const now = new Date();
   return {
@@ -36,6 +40,23 @@ jest.mock('../../common/client/revenuecat-client', () => {
             store: 'APP_STORE'
           }
         ]
+      };
+    })
+  };
+});
+
+jest.mock('../../common/client/nimbus-client', () => {
+  return {
+    fetchProduct: jest.fn(() => {
+      return {
+        name: 'Apple Mastery monthly',
+        productNamespace: '01_Mastery_month_GD_Direct',
+        source: 'APP_STORE',
+        billingInterval: 'MONTH',
+        businessUnit: 'GD',
+        productCategory: 'CORE_APP_SUBSCRIPTION',
+        priceId: 'com.growthday.app.mastery.monthly',
+        productId: 'com.growthday.app.mastery.monthly'
       };
     })
   };
@@ -90,11 +111,17 @@ describe('handler', () => {
           purchases: [
             expect.objectContaining({
               external_id: USER_ID,
-              product_id: 'com.growthday.app.mastery.monthly',
+              product_id: '01_Mastery_month_GD_Direct',
               currency: 'USD',
               price: 29,
               quantity: 1,
-              properties: expect.objectContaining({ type: expectedType }),
+              properties: expect.objectContaining({
+                billing_interval: 'MONTH',
+                source_price_id: 'com.growthday.app.mastery.monthly',
+                source_product_id: 'com.growthday.app.mastery.monthly',
+                store: 'APP_STORE',
+                type: expectedType
+              }),
               time: '2024-09-16T16:06:00.000Z'
             })
           ]
@@ -109,32 +136,27 @@ describe('handler', () => {
     {
       rcEventType: 'INITIAL_PURCHASE',
       periodType: 'TRIAL',
-      expectedType: 'trial_started',
-      expectedMembershipStatus: 'active'
+      expectedType: 'trial_started'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'TRIAL',
-      expectedType: 'trial_cancelled',
-      expectedMembershipStatus: 'active'
+      expectedType: 'trial_cancelled'
     },
     {
       rcEventType: 'CANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'cancellation',
-      expectedMembershipStatus: 'active'
+      expectedType: 'cancellation'
     },
     {
       rcEventType: 'UNCANCELLATION',
       periodType: 'NORMAL',
-      expectedType: 'uncancellation',
-      expectedMembershipStatus: 'active'
+      expectedType: 'uncancellation'
     },
     {
       rcEventType: 'SUBSCRIPTION_PAUSED',
       periodType: 'NORMAL',
-      expectedType: 'subscription_paused',
-      expectedMembershipStatus: 'active'
+      expectedType: 'subscription_paused'
     },
     {
       rcEventType: 'EXPIRATION',
@@ -151,26 +173,12 @@ describe('handler', () => {
     {
       rcEventType: 'PRODUCT_CHANGE',
       periodType: 'NORMAL',
-      expectedType: 'product_change',
-      expectedMembershipStatus: 'active'
-    },
-    {
-      rcEventType: 'NON_RENEWING_PURCHASE',
-      periodType: 'PROMOTIONAL',
-      store: 'PROMOTIONAL',
-      expectedType: 'promo_granted',
-      expectedMembershipStatus: undefined
+      expectedType: 'product_change'
     }
   ])(
     'should handle $rcEventType events as custom events',
-    async ({
-      rcEventType,
-      periodType,
-      store,
-      expectedType,
-      expectedMembershipStatus
-    }) => {
-      const sqsEvent = mockSqsEvent(rcEventType, periodType, store);
+    async ({ rcEventType, periodType, expectedType }) => {
+      const sqsEvent = mockSqsEvent(rcEventType, periodType);
 
       const response = await handler(sqsEvent);
 
@@ -179,7 +187,7 @@ describe('handler', () => {
           attributes: [
             {
               ...attributes,
-              gd_membership_status: expectedMembershipStatus
+              gd_membership_status: 'active'
             }
           ],
           events: [
@@ -196,6 +204,26 @@ describe('handler', () => {
       expect(response.statusCode).toBe(200);
     }
   );
+
+  it('should not send custom or purchase events for PROMOTIONAL', async () => {
+    const sqsEvent = mockSqsEvent(
+      'NON_RENEWING_PURCHASE',
+      'PROMOTIONAL',
+      'PROMOTIONAL'
+    );
+
+    const response = await handler(sqsEvent);
+
+    expect(postBrazeUserTrack).toHaveBeenCalledWith(
+      expect.objectContaining({
+        attributes: [{ ...attributes }],
+        events: [],
+        purchases: []
+      })
+    );
+
+    expect(response.statusCode).toBe(200);
+  });
 });
 
 function mockSqsEvent(

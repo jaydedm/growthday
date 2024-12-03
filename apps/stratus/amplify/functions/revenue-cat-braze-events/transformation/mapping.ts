@@ -12,6 +12,12 @@ import {
 import { convertToSnakeCaseKey, formatGender, splitName } from '../utils';
 import { getRcCustomer } from '../../../common/client/revenuecat-client';
 import { getMembershipStatusV2 } from './membership-status-v2';
+import {
+  fetchProduct,
+  NimbusProduct
+} from '../../../common/client/nimbus-client';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 
 /**
  * A set of event types that represent a purchase in Braze.
@@ -23,6 +29,11 @@ const PURCHASE_EVENTS: (BrazeEventName | string)[] = [
   BrazeEventName.RENEWAL,
   BrazeEventName.NON_SUBSCRIPTION_PURCHASE
 ];
+
+const logger = new Logger({
+  serviceName: 'RevenueCatToBrazeService',
+  logLevel: process.env.LOG_LEVEL as LogLevel
+});
 
 /**
  * A set of properties that are not needed for Braze custom event props.
@@ -38,11 +49,44 @@ const PROPERTIES_TO_EXCLUDE = [
 export async function mapToBrazeTrackEvent(
   event: RevenueCatEvent
 ): Promise<BrazeTrackEvent> {
+  const props = event.properties;
   const brazeEventName = toBrazeEventName(event);
+
+  if (!props.productId) {
+    throw new Error('Product ID is missing');
+  }
+
+  if (!props.store) {
+    throw new Error('Store is missing');
+  }
+
+  // Stripe or BODi promotion grant (from RC webhook) is skipped for purchase
+  // These events should be sent to Braze explicitly by Stripe or BODi lambdas
+  if (props.store === 'PROMOTIONAL') {
+    logger.info('PROMOTIONAL, not sending custom and purchase events', {
+      priceId: props.priceId,
+      productId: props.productId,
+      userId: props.appUserId
+    });
+
+    return {
+      attributes: await mapToBrazeAttribute(event, brazeEventName),
+      event: null,
+      purchase: null
+    };
+  }
+
+  // We don't define products with store `PROMOTIONAL` in Strapi
+  const product = await fetchProduct(
+    props.store,
+    props.productId,
+    props.priceId
+  );
+
   return {
     attributes: await mapToBrazeAttribute(event, brazeEventName),
-    event: mapToBrazeCustomEvent(event, brazeEventName),
-    purchase: mapToBrazePurchase(event, brazeEventName)
+    event: mapToBrazeCustomEvent(event, brazeEventName, product),
+    purchase: mapToBrazePurchase(event, brazeEventName, product)
   };
 }
 
@@ -158,12 +202,13 @@ export async function mapToBrazeAttribute(
  *
  * @param {RevenueCatEvent} event - RevenueCat input event
  * @param {BrazeEventName | string} eventName - mapped Braze event type
- *
+ * @param {NimbusProduct} product - The product fetched from nimbus
  * @return {BrazePurchase | null} Braze purchase object, or `null` if not a purchase event
  */
 export function mapToBrazePurchase(
   event: RevenueCatEvent,
-  eventName: BrazeEventName | string
+  eventName: BrazeEventName | string,
+  product: NimbusProduct
 ): BrazePurchase | null {
   if (!PURCHASE_EVENTS.includes(eventName)) {
     return null;
@@ -171,30 +216,28 @@ export function mapToBrazePurchase(
 
   const props = event.properties;
 
-  // Stripe promotion grant (from RC webhook) is skipped for purchase
-  // Only `NON_SUBSCRIPTION_PURCHASE` purchase event can be triggered for store `PROMOTIONAL`
-  if (props.store === 'PROMOTIONAL') {
-    return null;
-  }
-
   return {
     external_id: props.appUserId,
-    product_id: props.productId || null,
+    product_id: product.productNamespace,
     currency: props.currency || 'USD',
     price: props.priceInPurchasedCurrency || 0,
     quantity: props.quantity || 1,
     // date in ISO 8601 format
-    //TODO: purchased might be completely different to timestamp
     time: props.purchasedAtMs
       ? new Date(props.purchasedAtMs).toISOString()
       : event.timestamp,
     properties: {
+      billing_interval: product.billingInterval,
+      business_unit: product.businessUnit,
+      category: product.productCategory,
       original_transaction_id: props.originalTransactionId,
       offer_code: props.offerCode,
       period_type: props.periodType,
       presented_offering_id: props.presentedOfferingId,
       price_in_purchased_currency: props.priceInPurchasedCurrency,
       renewal_number: props.renewalNumber,
+      source_price_id: product.priceId,
+      source_product_id: props.productId,
       store: props.store,
       transaction_id: props.transactionId,
       tax_percentage: props.taxPercentage,
@@ -208,11 +251,13 @@ export function mapToBrazePurchase(
  *
  * @param {RevenueCatEvent} event - RevenueCat input event
  * @param {BrazeEventName|string} eventName - mapped Braze event type
+ * @param {NimbusProduct} product - The product fetched from nimbus
  * @return {BrazeCustomEvent} - Braze custom derived from input event
  */
 export function mapToBrazeCustomEvent(
   event: RevenueCatEvent,
-  eventName: BrazeEventName | string
+  eventName: BrazeEventName | string,
+  product: NimbusProduct
 ): BrazeCustomEvent {
   const props = event.properties;
 
@@ -225,14 +270,20 @@ export function mapToBrazeCustomEvent(
     }
   }
 
-  // override RC webhook event type to mapped Braze event type
-  brazeProps['type'] = eventName;
-
   return {
     external_id: props.appUserId,
     name: eventName,
     // date in ISO 8601 format
     time: event.originalTimestamp,
-    properties: brazeProps
+    properties: {
+      ...brazeProps,
+      billing_interval: product.billingInterval,
+      business_unit: product.businessUnit,
+      category: product.productCategory,
+      source_price_id: product.priceId,
+      source_product_id: product.productId,
+      // override RC webhook event type to mapped Braze event type
+      type: eventName
+    }
   };
 }

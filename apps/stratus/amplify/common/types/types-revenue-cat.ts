@@ -83,6 +83,7 @@ export interface RevenueCatProperties {
   periodType?: string;
   presentedOfferingId?: null | string;
   price?: number;
+  priceId?: string | null;
   priceInPurchasedCurrency?: number;
   productId?: string;
   purchasedAtMs?: number;

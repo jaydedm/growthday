@@ -11,6 +11,17 @@ import {
 import { BrazeEventName } from '../../../common/types/types-braze';
 import { deepCopy, RC_EVENT } from '../../../common/test/test-utils';
 
+const appleProduct = {
+  name: 'Apple Mastery monthly',
+  productNamespace: '01_Mastery_month_GD_Direct',
+  source: 'APP_STORE',
+  billingInterval: 'MONTH',
+  businessUnit: 'GD',
+  productCategory: 'CORE_APP_SUBSCRIPTION',
+  priceId: 'com.growthday.app.mastery.monthly',
+  productId: 'com.growthday.app.mastery.monthly'
+};
+
 jest.mock('../../../common/client/revenuecat-client', () => {
   return {
     ...jest.requireActual('../../../common/client/revenuecat-client'),
@@ -211,22 +222,27 @@ describe('mapToBrazePurchase', () => {
     rcEvent.properties.subscriberAttributes = subscriberAttributes;
     const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
 
-    const purchaseEvent = mapToBrazePurchase(rcEvent, eventName);
+    const purchaseEvent = mapToBrazePurchase(rcEvent, eventName, appleProduct);
 
     expect(purchaseEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
-      product_id: 'com.growthday.app.mastery.monthly',
+      product_id: '01_Mastery_month_GD_Direct',
       currency: 'USD',
       price: 29,
       quantity: 1,
       time: '2024-09-16T16:06:00.000Z',
       properties: {
+        billing_interval: 'MONTH',
+        business_unit: 'GD',
+        category: 'CORE_APP_SUBSCRIPTION',
         offer_code: null,
         original_transaction_id: 'si_QrQHd7k9ngCeRl',
         period_type: 'NORMAL',
         presented_offering_id: null,
         price_in_purchased_currency: 29,
         renewal_number: 1,
+        source_price_id: 'com.growthday.app.mastery.monthly',
+        source_product_id: 'com.growthday.app.mastery.monthly',
         store: 'APP_STORE',
         tax_percentage: null,
         transaction_id: 'si_QrQHd7k9ngCeRl',
@@ -241,7 +257,7 @@ describe('mapToBrazeCustomEvent', () => {
     const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
     const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
 
-    const customEvent = mapToBrazeCustomEvent(rcEvent, eventName);
+    const customEvent = mapToBrazeCustomEvent(rcEvent, eventName, appleProduct);
 
     expect(customEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
@@ -249,6 +265,9 @@ describe('mapToBrazeCustomEvent', () => {
       time: '2024-09-17T15:00:00.000Z',
       properties: {
         app_id: 'app2d5eebb13a',
+        billing_interval: 'MONTH',
+        business_unit: 'GD',
+        category: 'CORE_APP_SUBSCRIPTION',
         commission_percentage: null,
         country_code: 'SK',
         currency: 'USD',
@@ -270,6 +289,8 @@ describe('mapToBrazeCustomEvent', () => {
         product_id: 'com.growthday.app.mastery.monthly',
         purchased_at_ms: 1726502760000,
         renewal_number: 1,
+        source_price_id: 'com.growthday.app.mastery.monthly',
+        source_product_id: 'com.growthday.app.mastery.monthly',
         store: 'APP_STORE',
         takehome_percentage: 0.9607,
         tax_percentage: null,
