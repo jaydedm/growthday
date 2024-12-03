@@ -2,13 +2,15 @@ import { config } from 'dotenv';
 
 config({ path: ['.env', '.env.local'] });
 
-const defaultAwsProfile = process.env.CI ? '' : 'elrond-dev/gd-elrond';
+const NIMBUS_DEV_APP_ID = 'd9hho3eated2o';
+
+const DEFAULT_AWS_PROFILE = process.env.CI ? '' : 'elrond-dev/gd-elrond';
 
 export const {
-  AWS_PROFILE = defaultAwsProfile,
+  AWS_PROFILE = DEFAULT_AWS_PROFILE,
   AWS_REGION = 'us-east-1',
-  NIMBUS_AMPLIFY_APP_ID = 'd9hho3eated2o',
-  NIMBUS_AMPLIFY_BACKEND_APP_ID,
-  NIMBUS_AMPLIFY_BRANCH = 'main',
-  NIMBUS_AMPLIFY_SANDBOX_STACK_ID = ''
+  NIMBUS_APP_ID = NIMBUS_DEV_APP_ID,
+  NIMBUS_BRANCH = 'main',
+  NIMBUS_SANDBOX_STACK_ID = '',
+  SANDBOX_IDENTIFIER = null
 } = process.env;

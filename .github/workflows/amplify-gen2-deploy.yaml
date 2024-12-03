@@ -63,6 +63,10 @@ jobs:
           aws-region: us-east-1
 
       - name: Install dependencies
+        env:
+          CIRRUS_APP_ID: ${{ vars.CIRRUS_APP_ID }}
+          NIMBUS_APP_ID: ${{ vars.AMPLIFY_APP_ID }}
+          STRATUS_APP_ID: ${{ vars.STRATUS_APP_ID }}
         run: npm ci
 
       - name: Deploy Amplify Backend Resources
