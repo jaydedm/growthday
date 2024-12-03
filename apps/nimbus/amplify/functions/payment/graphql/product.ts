@@ -11,7 +11,7 @@ export const listProductBySourceGraphqlQuery = /* GraphQL */ `
     $subscriptionGroup: String = "MEMBERSHIP_PLANS"
     $limit: Int = 500
   ) {
-    listProductBySourceAndSubscriptionGroup(
+    listProductBySource: listProductBySourceAndSubscriptionGroup(
       source: $source
       limit: $limit
       subscriptionGroup: { eq: $subscriptionGroup }
@@ -66,7 +66,7 @@ export async function listProductBySource(
         limit
       }
     })) as GraphQLResult<{
-      listProductBySourceAndSubscriptionGroup?: { items?: ProductBySource[] };
+      listProductBySource?: { items?: ProductBySource[] };
     }>;
 
     if (errors?.length) {
@@ -76,11 +76,13 @@ export async function listProductBySource(
       throw new Error(errors.map((error) => error.message).join(', '));
     }
 
+    const products = data?.listProductBySource?.items ?? [];
+
     logger.debug('Listed products: ', {
-      products: data
+      products
     });
 
-    return data;
+    return products;
   } catch (error: any) {
     logger.error('Error occurred while listing products', {
       errorMessage: error.message,

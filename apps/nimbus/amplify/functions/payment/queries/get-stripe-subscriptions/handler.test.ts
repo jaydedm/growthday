@@ -38,6 +38,7 @@ jest.mock('../../../utils/appsync-client', () => {
 
 const dbProductsMap: Record<string, ProductBySource> = {
   price_123: {
+    id: 'random_id_123',
     priceId: 'price_123',
     productId: 'prod_123',
     name: 'Product 123',
@@ -48,6 +49,7 @@ const dbProductsMap: Record<string, ProductBySource> = {
     entitlement: null
   },
   price_456: {
+    id: 'random_id_456',
     priceId: 'price_456',
     productId: 'prod_456',
     name: 'Product 456',

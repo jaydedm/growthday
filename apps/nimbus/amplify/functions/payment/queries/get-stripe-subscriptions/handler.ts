@@ -123,10 +123,7 @@ export const handler: Schema['getStripeSubscriptions']['functionHandler'] =
           )
         ) ?? [];
 
-      const dbProductsMap = keyBy(
-        dbProducts?.listProductBySource?.items,
-        'priceId'
-      );
+      const dbProductsMap = keyBy(dbProducts, 'priceId');
 
       // Fetch products to get their name. We cannot expand products in subscriptions list as stripe does not allow
       // expansion to more that 4 levels deep.
