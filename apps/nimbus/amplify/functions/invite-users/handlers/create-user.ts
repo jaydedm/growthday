@@ -9,12 +9,13 @@ import {
 } from '../../auth/utils';
 import { appsyncClient } from '../../utils/appsync-client';
 import { createUser } from '../../utils/cognito';
+import { v4 } from 'uuid';
 
 export interface CreateUserInput {
   firstName?: string;
   lastName?: string;
   email: string;
-  uuid: string;
+  uuid?: string;
 }
 
 export interface CreateUserOutput {
@@ -42,7 +43,7 @@ export const handler: Handler<CreateUserInput, CreateUserOutput> = async (
   logger.addContext(context);
   logger.info('Received event', { event });
 
-  const { email, uuid, firstName, lastName } = event;
+  const { email, uuid = v4(), firstName, lastName } = event;
 
   const formattedName = formatUserName(
     {

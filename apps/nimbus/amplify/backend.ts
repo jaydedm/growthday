@@ -54,6 +54,8 @@ import { updateSubscriptionHandler } from './functions/payment/mutations/update-
 import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
 import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
 import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/resource';
+import { inviteTeamMembersHandler } from './functions/mutations/teams/invite-team-members/resource';
+import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -107,7 +109,8 @@ const backend = defineBackend({
 
   createGiftSubscriptionsHandler,
 
-  purchaseTeamHandler
+  purchaseTeamHandler,
+  inviteTeamMembersHandler
 });
 
 export type Backend = typeof backend;
@@ -215,3 +218,4 @@ enabledXrayInLambdas(
 );
 
 createGiftSubscriptionWorkflow(backend);
+createTeamInviteWorkflow(backend);

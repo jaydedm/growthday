@@ -1,5 +1,6 @@
 import { a } from '@aws-amplify/backend';
 import { purchaseTeamHandler } from '../../functions/mutations/teams/purchase-team/resource';
+import { inviteTeamMembersHandler } from '../../functions/mutations/teams/invite-team-members/resource';
 
 export const teamSchema = {
   TeamMember: a
@@ -9,10 +10,13 @@ export const teamSchema = {
       firstName: a.string(),
       lastName: a.string(),
       subscriptionState: a.enum(['CANCELED', 'ACTIVE']),
-      createdAt: a.datetime().required(),
-      team: a.belongsTo('Team', 'teamId')
+      team: a.belongsTo('Team', 'teamId'),
+      uuid: a.string().required()
     })
-    .secondaryIndexes((index) => [index('teamId').sortKeys(['createdAt'])])
+    .identifier(['uuid'])
+    .secondaryIndexes((index) => [
+      index('teamId').sortKeys(['firstName', 'lastName'])
+    ])
     .authorization((allow) => [
       allow.owner(),
       allow.group('content'),
@@ -21,13 +25,16 @@ export const teamSchema = {
     ]),
   Team: a
     .model({
+      version: a.integer().default(1),
       id: a.id().required(),
       totalSeats: a.integer(),
       usedSeats: a.integer(),
       owner: a.string().required(),
       members: a.hasMany('TeamMember', 'teamId'),
       stripePriceId: a.string(),
-      subscriptionId: a.string()
+      subscriptionId: a.string(),
+      // Flag to enforce mutex between invitation workflows
+      invitationState: a.enum(['PENDING', 'PROCESSED'])
     })
     .secondaryIndexes((index) => [index('owner')])
     .authorization((allow) => [
@@ -44,5 +51,20 @@ export const teamSchema = {
     })
     .returns(a.ref('Team'))
     .handler(a.handler.function(purchaseTeamHandler))
+    .authorization((allow) => [allow.authenticated()]),
+  inviteTeamMembers: a
+    .mutation()
+    .arguments({
+      firstNames: a.string().array(),
+      lastNames: a.string().array(),
+      emails: a.string().array(),
+      teamId: a.string().required()
+    })
+    .returns(
+      a.customType({
+        executionArn: a.string()
+      })
+    )
+    .handler(a.handler.function(inviteTeamMembersHandler))
     .authorization((allow) => [allow.authenticated()])
 };

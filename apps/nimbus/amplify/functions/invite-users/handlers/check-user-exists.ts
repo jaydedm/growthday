@@ -5,10 +5,7 @@ import { findUserByEmail } from '../../utils/cognito';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 
 export interface CheckUserExistsInput {
-  firstName?: string;
-  lastName?: string;
   email: string;
-  uuid: string;
 }
 
 export interface CheckUserExistsOutput {
