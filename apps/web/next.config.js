@@ -43,6 +43,71 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/signup/campaign/pl-annual-trial',
+        destination: '/campaign/annual-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/pl-monthly-trial',
+        destination: '/campaign/monthly-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/mastery-monthly-trial',
+        destination: '/campaign/monthly-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/aa-trial',
+        destination: '/campaign/annual-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/all-access-annual',
+        destination: '/campaign/annual',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/mastery-monthly',
+        destination: '/campaign/monthly',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/fb-mastery-monthly-trial',
+        destination: '/campaign/monthly-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/mm-trial-4',
+        destination: '/campaign/monthly-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/courses',
+        destination: '/campaign/monthly-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/fb-mastery-monthly',
+        destination: '/campaign/monthly',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/aa-trial-9',
+        destination: '/campaign/annual-trial',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/mastery-monthly-10',
+        destination: '/campaign/monthly',
+        permanent: false
+      },
+      {
+        source: '/signup/campaign/:slug*',
+        destination: '/campaign/:slug*',
+        permanent: false
+      },
+      {
         source: '/login',
         destination: '/sign-in',
         permanent: false
