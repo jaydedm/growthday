@@ -81,12 +81,20 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       parent_id: 'Campaign Page',
       context: {
         offeringId: mainOffering?.id,
+        campaignId: campaign?.id,
+        offeringStackId: campaign?.offeringStackId,
         offeringName: mainOffering?.readableTitle,
         hasUpsell: !!campaign?.offeringStack.upsell,
         hasOrderBump: !!orderBump,
         orderBumpSelected: isOrderBumpSelected,
         orderBumpId: orderBump?.id,
-        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
+        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME',
+        campaign_data: {
+          ...marketingData,
+          offeringId: mainOffering?.id,
+          campaignId: campaign?.id,
+          offeringStackId: campaign?.offeringStackId
+        }
       }
     });
     if (campaign?.offeringStack.upsell) {

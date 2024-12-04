@@ -2,9 +2,9 @@ import { ProductSubscriptionGroup } from '@/__generated__/API';
 import { Product } from '@/api/payments/types';
 import { PurchaseOfferType } from './types';
 
-export function isMembershipProduct(product: Product) {
+export function isMembershipProduct(product?: Product) {
   return (
-    product.subscriptionGroup === ProductSubscriptionGroup.MEMBERSHIP_PLANS
+    product?.subscriptionGroup === ProductSubscriptionGroup.MEMBERSHIP_PLANS
   );
 }
 

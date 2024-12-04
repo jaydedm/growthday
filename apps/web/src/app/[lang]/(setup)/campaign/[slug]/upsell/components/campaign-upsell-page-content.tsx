@@ -1,5 +1,6 @@
 'use client';
 
+import { isMembershipProduct } from '@/api/purchase/utils';
 import { getMarketingReferralCookie } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
@@ -7,7 +8,6 @@ import { Product } from '@/api/payments/types';
 import { AlertDialog } from '@/components/alert-dialog';
 import { Loading } from '@/components/loading';
 import { Trans } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { Carousel } from '@/components/carousel';
@@ -25,7 +25,6 @@ export type CampaignPageContentProps = {
 
 export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const router = useRouter();
-  const { i18n } = useLingui();
   const popupState = usePopupState({ variant: 'dialog' });
 
   const { data: offeringStack } = useStreamingGetOfferingStack(slug);
@@ -91,9 +90,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             selectedProducts: selectedOfferingProductsRef.current.map(
               (item) => ({
                 offeringId: item.offeringId,
-                productId: item.product.id,
-                productName: item.product.name,
-                priceId: item.product.priceId
+                productId: item.product?.id ?? '',
+                productName: item.product?.name ?? '',
+                priceId: item.product?.priceId ?? '',
+                isMembership: isMembershipProduct(item.product)
               })
             )
           }
@@ -102,6 +102,29 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         await purchaseProducts(selectedOfferingProductsRef.current, {
           campaignId: slug,
           offeringStackId: offeringStack.id
+        });
+        analytics.track('Upsell Flow Complete', {
+          element_id: 'upsell-flow',
+          type: 'FLOW',
+          parent_id: 'Upsell Page',
+          context: {
+            selectedProducts: selectedOfferingProductsRef.current.map(
+              (item) => ({
+                offeringId: item.offeringId,
+                productId: item.product?.id ?? '',
+                productName: item.product?.name ?? '',
+                priceId: item.product?.priceId ?? '',
+                isMembership: isMembershipProduct(item.product)
+              })
+            ),
+            campaignId: slug,
+            offeringStackId: offeringStack?.id,
+            campaign_data: {
+              ...marketingData,
+              campaignId: slug,
+              offeringStackId: offeringStack?.id
+            }
+          }
         });
         setOrderProcessed(true);
       } catch (e) {
@@ -125,9 +148,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         offeringId: upsell.offering.id,
         offeringName: upsell.offering.readableTitle,
         response: selectedProduct ? 'ACCEPTED' : 'DECLINED',
-        selectedProductId: selectedProduct?.id,
-        selectedProductName: selectedProduct?.name,
-        selectedPriceId: selectedProduct?.priceId,
+        selectedProductId: selectedProduct?.id ?? '',
+        selectedProductName: selectedProduct?.name ?? '',
+        selectedPriceId: selectedProduct?.priceId ?? '',
+        selectedProductIsMembership: isMembershipProduct(selectedProduct),
         upsellIndex: upsellsList.length,
         hasNextUpsell: !!(selectedProduct ? upsell.upsellYes : upsell.upsellNo)
       }

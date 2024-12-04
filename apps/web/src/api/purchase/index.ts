@@ -120,9 +120,9 @@ export function usePurchaseProducts({
           context: {
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
-              productId: item.product.id,
-              productName: item.product.name,
-              priceId: item.product.priceId,
+              productId: item.product?.id ?? '',
+              productName: item.product?.name ?? '',
+              priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product)
             }))
           }
@@ -133,9 +133,13 @@ export function usePurchaseProducts({
         if (!user) throw new Error('UNAUTHORIZED');
         if (!offeringProducts.length) throw new Error('NO_PRODUCTS');
 
+        const offeringWithProducts = offeringProducts.filter(
+          ({ product }) => product
+        );
+
         // Separate products into memberships and offers
         const [membershipProducts, offerProducts] = partition(
-          offeringProducts,
+          offeringWithProducts,
           ({ product }) => isMembershipProduct(product)
         );
 
@@ -203,9 +207,10 @@ export function usePurchaseProducts({
           context: {
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
-              productId: item.product.id,
-              productName: item.product.name,
-              priceId: item.product.priceId
+              productId: item.product?.id ?? '',
+              productName: item.product?.name ?? '',
+              priceId: item.product?.priceId ?? '',
+              isMembership: isMembershipProduct(item.product)
             })),
             hasOffers: !!state.offers,
             hasMembership: !!state.subscription
@@ -234,7 +239,10 @@ export function usePurchaseProducts({
             error: error instanceof Error ? error.message : 'Unknown error',
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
-              productId: item.product.id
+              productId: item.product?.id ?? '',
+              productName: item.product?.name ?? '',
+              priceId: item.product?.priceId ?? '',
+              isMembership: isMembershipProduct(item.product)
             }))
           }
         });

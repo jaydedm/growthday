@@ -1,3 +1,4 @@
+import { isMembershipProduct } from '@/api/purchase/utils';
 import { useEffect } from 'react';
 import { Product } from '@/api/payments/types';
 import { StyledRadio } from './styled-radio';
@@ -48,7 +49,8 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         offeringName: offering.readableTitle,
         productId: product.id,
         productName: product.name,
-        priceId: product.priceId
+        priceId: product.priceId,
+        isMembership: isMembershipProduct(product)
       }
     });
     setSelectedProduct(product);
