@@ -14,7 +14,7 @@ export const ProductModel: AppSyncModel = {
     'priceId',
     'productId',
     'subscriptionGroup',
-    'entitlement.identifier',
-    'entitlement.revenueCatEntitlementId'
+    'entitlements.identifier',
+    'entitlements.revenueCatEntitlementId'
   ]
 };

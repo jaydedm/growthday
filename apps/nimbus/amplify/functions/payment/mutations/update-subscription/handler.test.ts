@@ -72,9 +72,11 @@ describe('Update Subscription Handler', () => {
         {
           product: {
             stripePriceId: 'price_123',
-            entitlement: {
-              identifier: 'entitlement_123'
-            }
+            entitlements: [
+              {
+                identifier: 'entitlement_123'
+              }
+            ]
           }
         }
       ]

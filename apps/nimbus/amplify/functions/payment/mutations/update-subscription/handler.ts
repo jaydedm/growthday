@@ -24,6 +24,7 @@ const logger = new Logger({
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 type TrialFrequency = 'DAY' | 'MONTH' | 'YEAR';
+
 interface OfferingOverrides {
   trialDuration?: number;
   trialFrequency?: TrialFrequency;
@@ -41,7 +42,7 @@ const getOfferingQuery = /* GraphQL */ `
         items {
           product {
             priceId
-            entitlement {
+            entitlements {
               identifier
             }
           }
@@ -80,7 +81,8 @@ async function getOfferingDetails(offeringId: string, priceId: string) {
     return {
       skipCreditCard: offering.overrides?.skipCreditCard ?? false,
       trialDays,
-      entitlementId: product.entitlement?.identifier
+      //TODO: Is valid in case of multiple entitlements?
+      entitlementId: product.entitlements[0]?.identifier
     };
   } catch (error) {
     logger.error('Error fetching offering details', { error, offeringId });
