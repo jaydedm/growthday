@@ -207,9 +207,7 @@ describe('mapToBrazeAttribute', () => {
         gender: 'M',
         phone: '+12345678900',
         active_entitlement_ids: ['entitlement-01', 'entitlement-02'],
-        gd_membership_status: includeMembershipStatus ? 'none' : undefined,
-        attribute_without_dollar: 'value',
-        attribute_mixed_casing: 'value'
+        gd_membership_status: includeMembershipStatus ? 'none' : undefined
       });
     }
   );

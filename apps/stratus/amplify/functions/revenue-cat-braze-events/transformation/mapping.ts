@@ -36,6 +36,22 @@ const logger = new Logger({
 });
 
 /**
+ * Allowlist for RevenueCat customer attributes that should propagate to Braze.
+ * We don't need all attributes to be synced, for example intents are not
+ * needed in Braze.
+ */
+const ATTRIBUTES_SYNCED_TO_BRAZE = new Set([
+  'active_entitlement_ids',
+  'display_name',
+  'email',
+  'first_name',
+  'gd_membership_status',
+  'gender',
+  'last_name',
+  'phone_number'
+]);
+
+/**
  * A set of properties that are not needed for Braze custom event props.
  */
 const PROPERTIES_TO_EXCLUDE = [
@@ -170,7 +186,10 @@ export async function mapToBrazeAttribute(
         attributes['gender'] = formatGender(value);
         break;
       default:
-        attributes[convertToSnakeCaseKey(key)] = value;
+        const attrName = convertToSnakeCaseKey(key);
+        if (ATTRIBUTES_SYNCED_TO_BRAZE.has(attrName)) {
+          attributes[attrName] = value;
+        }
         break;
     }
   }
