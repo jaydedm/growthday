@@ -119,8 +119,10 @@ internal fun LifescoreChart(
                                 LineCartesianLayer.point(
                                     component = ShapeComponent(
                                         shape = CorneredShape.Pill,
-                                        color = Color.Transparent.toArgb(),
-                                        strokeColor = if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb(),
+                                        fill = Fill(Color.Transparent.toArgb()),
+                                        strokeFill = if (x.sum() > 0f) Fill(MaterialTheme.colorScheme.primary.toArgb()) else Fill(
+                                            Color.Transparent.toArgb()
+                                        ),
                                         strokeThicknessDp = 1.5f
                                     )
                                 )
@@ -137,7 +139,7 @@ internal fun LifescoreChart(
                         padding = dimensions(horizontal = 4.dp),
                     ),
                     guideline = LineComponent(
-                        color = Color.Gray.toArgb(), shape = Shape.Rectangle
+                        fill = Fill(Color.Gray.toArgb()), shape = Shape.Rectangle
                     )
                 ),
                 bottomAxis = HorizontalAxis.rememberBottom(
@@ -298,8 +300,8 @@ fun getChartMarkerData(
         if (x.sum() > 0f) MaterialTheme.colorScheme.primary.toArgb() else Color.Transparent.toArgb()
     val indicator = ShapeComponent(
         shape = CorneredShape.Pill,
-        color = Color.Transparent.toArgb(),
-        strokeColor = indicatorStrokeColor,
+        fill = Fill(Color.Transparent.toArgb()),
+        strokeFill = Fill(indicatorStrokeColor),
         strokeThicknessDp = 1.5f
     )
 
