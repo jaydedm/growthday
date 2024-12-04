@@ -66,7 +66,7 @@ struct ChatMessageInput: View {
                 .padding(.leading, 8)
             }
         }
-        .padding( .top , 12)
+        .padding( .vertical , 8)
         .padding( .horizontal , 12)
         .background(Color.neutral50)
     }

@@ -46,6 +46,8 @@ struct EventBottomBar: View {
             Spacer()
             EventCTA()
         }
+        .padding(.top, 12)
+        .background(Color(UIColor.systemBackground))
         .padding(12)
     }
 
