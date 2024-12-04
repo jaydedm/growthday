@@ -111,36 +111,54 @@ const entitlements = {
   },
   '18': {
     id: 18,
-    identifier: '03_CHPC',
-    revenueCatEntitlementId: 'entl190a6166d7',
-    description: 'Future Certified High Performance Coach'
+    identifier: '03_CHPC_ACTIVE',
+    revenueCatEntitlementId: 'entl55d741a146',
+    description: 'Active CHPC Coach'
   },
   '19': {
     id: 19,
-    identifier: '03_CHPC_CERT',
-    revenueCatEntitlementId: 'entl1520001d9d',
-    description: 'Certified CHPC'
+    identifier: '03_CHPC_CHARGE',
+    revenueCatEntitlementId: 'entl8ac5c40294',
+    description: 'CHPC Charge bonus course'
   },
   '20': {
     id: 20,
+    identifier: '03_CHPC_DECLARATION',
+    revenueCatEntitlementId: 'entl98f5c473ed',
+    description: 'CHPC Declaration Bonus course'
+  },
+  '21': {
+    id: 21,
+    identifier: '03_CHPC_LEADERSHIP',
+    revenueCatEntitlementId: 'entl1afd1dd2ed',
+    description: 'CHPC Leadership Bonus Course'
+  },
+  '22': {
+    id: 22,
+    identifier: '03_CHPC_NEW',
+    revenueCatEntitlementId: 'entl599c6c30ac',
+    description: 'New CHPC'
+  },
+  '23': {
+    id: 23,
     identifier: '05_TEAMS',
     revenueCatEntitlementId: 'entla538d953a4',
     description: 'Access to the Teams admin experience'
   },
-  '21': {
-    id: 21,
+  '24': {
+    id: 24,
     identifier: '06_ULTRA',
     revenueCatEntitlementId: 'entlca19688456',
     description: 'ULTRA Member'
   },
-  '22': {
-    id: 22,
+  '25': {
+    id: 25,
     identifier: '11_AUDIOBOOKS',
     revenueCatEntitlementId: 'entla8c5d8662a',
     description: 'Audiobooks Upgrade'
   },
-  '23': {
-    id: 23,
+  '26': {
+    id: 26,
     identifier: '11_VIDEO_COURSES',
     revenueCatEntitlementId: 'entlff5a02bb91',
     description: 'Video Courses Upgrade'
