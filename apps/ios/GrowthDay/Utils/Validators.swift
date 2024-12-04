@@ -32,4 +32,10 @@ struct Validators {
     static func validateTimezone(_ timezone: String) -> Bool {
         return !timezone.isEmpty
     }
+    
+    static func validateDisplayName(_ name: String) -> Bool {
+        let regex = "^[a-zA-Z0-9 ]+$"
+        let nameTest = NSPredicate(format: "SELF MATCHES %@", regex)
+        return !name.isEmpty && nameTest.evaluate(with: name)
+    }
 }
