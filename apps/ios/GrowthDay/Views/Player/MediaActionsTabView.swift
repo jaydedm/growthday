@@ -8,6 +8,12 @@ struct MediaActionsTabView: View {
     @State private var socialProofModel = SocialProofModel()
     @State private var entityLikesModel = EntityLikesViewModel()
 
+    var isChatVisible: Bool { player.currentItem?.entityType == .event &&
+        (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
+         player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
+         player.currentItem?.liveState == EntityLiveState.ended.rawValue)
+    }
+    
     func handleFocusChange(_ value: MediaActionsTextInputs?) {
         switch value {
         case .comments:
@@ -35,10 +41,13 @@ struct MediaActionsTabView: View {
                     CourseOutlineView()
                         .tag(MediaActions.outline)
                 }
-                MediaCommentView(focusedField: $focusedField)
-                    .tag(MediaActions.comments)
-                MediaChatView(focusedField: $focusedField)
-                    .tag(MediaActions.chats)
+                if isChatVisible{
+                    MediaChatView(focusedField: $focusedField)
+                        .tag(MediaActions.chats)
+                }else{
+                    MediaCommentView(focusedField: $focusedField)
+                        .tag(MediaActions.comments)
+                }              
                 NotesView()
                     .tag(MediaActions.notes)
               
@@ -72,10 +81,7 @@ struct MediaActionsTabView: View {
     func TabBar() -> some View {
         ZStack {
             GeometryReader {
-                let isChatVisible: Bool = player.currentItem?.entityType == .event &&
-                    (player.currentItem?.liveState == EntityLiveState.live.rawValue ||
-                     player.currentItem?.liveState == EntityLiveState.onDemand.rawValue ||
-                     player.currentItem?.liveState == EntityLiveState.ended.rawValue)
+              
 
                 let tabs: [MediaActions] =  isChatVisible ? [.outline, .chats, .notes]: [.outline, .comments, .notes]
 
