@@ -7,12 +7,7 @@ import {
   Entitlement
 } from './types';
 import { mapProductNamespaces } from './namespace';
-
-const entitlements = {
-  '01_MASTERY': 1,
-  '01_PRO': 2,
-  '01_STARTER': 3
-};
+import { mapEntitlements } from './entitlement';
 
 /**
  * Maps a row object into `Entitlement`.
@@ -55,18 +50,21 @@ export function toProduct(row: Record<string, any>): Product {
         row['base product namespace'].toLowerCase().trim()
       )?.id ?? 0,
     description: row['description'] ?? null,
-    source: toProductSource(row),
+    store: toProductStore(row),
     billingInterval: toBillingInterval(row),
     businessUnit: row['business unit'].toUpperCase(),
     productCategory: row['product category'].toUpperCase() ?? null,
     priceId: row['price id'] && row['price id'] != '' ? row['price id'] : null,
     productId: row['product id'] ?? null,
     subscriptionGroup: SubscriptionGroup.NONE,
-    entitlement: entitlements[row['entitlement']]
+    entitlements: [
+      mapEntitlements.get(row['revenuecat entitlement'].toLowerCase().trim())
+        ?.id ?? null
+    ].filter((it) => it !== null)
   };
 }
 
-function toProductSource(row: Record<string, any>): ProductStore {
+function toProductStore(row: Record<string, any>): ProductStore {
   switch (row['source relation'].toLowerCase()) {
     case 'apple':
       return ProductStore.APP_STORE;

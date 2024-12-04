@@ -36,12 +36,12 @@ export interface Product {
   name: string;
   productNamespace: number;
   description: string;
-  source: ProductStore;
+  store: ProductStore;
   productCategory: string;
   businessUnit: string;
   billingInterval: BillingInterval;
   priceId?: string | null;
   productId?: string | null;
   subscriptionGroup: SubscriptionGroup;
-  entitlement: number;
+  entitlements: number[];
 }

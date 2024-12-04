@@ -24,7 +24,7 @@ const JSON_OUTPUT = './output/strapi-products.json';
  *         "productCategory": "CORE_APP_SUBSCRIPTION",
  *         "priceId": null,
  *         "productId": null,
- *         "entitlement": 2
+ *         "entitlement": [2]
  *       }
  *     }
  *   }

@@ -50,90 +50,97 @@ const entitlements = {
   },
   '8': {
     id: 8,
+    identifier: '02_HIGH_PERFORMANCE_SYSTEM',
+    revenueCatEntitlementId: 'entl89035de8f6',
+    description:
+      'Habit-BuilderCourse, LifeScores, High Performance Habits Audio Books, and Transformation Week.'
+  },
+  '9': {
+    id: 9,
     identifier: '02_MINDSET_RESILIENCE_MASTERCLASS',
     revenueCatEntitlementId: 'entlb9a2081398',
     description: 'Mindset & Resilience Masterclass'
   },
-  '9': {
-    id: 9,
+  '10': {
+    id: 10,
     identifier: '02_OVERCOME_STRESS_MASTERCLASS',
     revenueCatEntitlementId: 'entl128f8a1133',
     description: 'Overcome Stress & Overwhelm Masterclass'
   },
-  '10': {
-    id: 10,
+  '11': {
+    id: 11,
     identifier: '02_PERSUASION_MASTERCLASS',
     revenueCatEntitlementId: 'entlc58f4deb58',
     description: "Brendon Burchard's Persuasion Masterclass"
   },
-  '11': {
-    id: 11,
+  '12': {
+    id: 12,
     identifier: '02_PRODUCTIVITY_MASTERCLASS',
     revenueCatEntitlementId: 'entlaba5b92874',
     description: 'PMC'
   },
-  '12': {
-    id: 12,
+  '13': {
+    id: 13,
     identifier: '02_RELATIONSHIP_EVENT',
     revenueCatEntitlementId: 'entl80f6085a7e',
     description: 'Relationship Masterclass'
   },
-  '13': {
-    id: 13,
+  '14': {
+    id: 14,
     identifier: '02_SECRETS_OF_THE_TOP_TWO',
     revenueCatEntitlementId: 'entl13c1867699',
     description: 'Secrets of the Top 2%'
   },
-  '14': {
-    id: 14,
+  '15': {
+    id: 15,
     identifier: '02_SELF_DISCIPLINE_MASTERY_COLLECTION',
     revenueCatEntitlementId: 'entl50058fc5c6',
     description: "Brendon's Self-Discipline & Mastery Collection"
   },
-  '15': {
-    id: 15,
+  '16': {
+    id: 16,
     identifier: '02_SUCCESS_ACCELERATOR',
     revenueCatEntitlementId: 'entlc59c547968',
     description: 'Success Accelerator'
   },
-  '16': {
-    id: 16,
+  '17': {
+    id: 17,
     identifier: '02_WEALTH_HABIT_MASTERCLASS',
     revenueCatEntitlementId: 'entl60b4f71c98',
     description: 'Wealth Habit Masterclass'
   },
-  '17': {
-    id: 17,
+  '18': {
+    id: 18,
     identifier: '03_CHPC',
     revenueCatEntitlementId: 'entl190a6166d7',
     description: 'Future Certified High Performance Coach'
   },
-  '18': {
-    id: 18,
+  '19': {
+    id: 19,
     identifier: '03_CHPC_CERT',
     revenueCatEntitlementId: 'entl1520001d9d',
     description: 'Certified CHPC'
   },
-  '19': {
-    id: 19,
+  '20': {
+    id: 20,
     identifier: '05_TEAMS',
     revenueCatEntitlementId: 'entla538d953a4',
     description: 'Access to the Teams admin experience'
   },
-  '20': {
-    id: 20,
+  '21': {
+    id: 21,
     identifier: '06_ULTRA',
     revenueCatEntitlementId: 'entlca19688456',
     description: 'ULTRA Member'
   },
-  '21': {
-    id: 21,
+  '22': {
+    id: 22,
     identifier: '11_AUDIOBOOKS',
     revenueCatEntitlementId: 'entla8c5d8662a',
     description: 'Audiobooks Upgrade'
   },
-  '22': {
-    id: 22,
+  '23': {
+    id: 23,
     identifier: '11_VIDEO_COURSES',
     revenueCatEntitlementId: 'entlff5a02bb91',
     description: 'Video Courses Upgrade'
