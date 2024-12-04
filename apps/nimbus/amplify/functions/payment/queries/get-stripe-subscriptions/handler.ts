@@ -11,7 +11,7 @@ import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import type Stripe from 'stripe';
-import { listProductBySource, ProductBySource } from '../../graphql/product';
+import { listProductByStore, ProductByStore } from '../../graphql/product';
 
 const logger = new Logger({
   serviceName: 'GetStripeSubscriptionsHandler',
@@ -29,7 +29,7 @@ const logger = new Logger({
 export function mapStripeSubscriptions(
   stripeSubscriptions: Stripe.Subscription[],
   stripeProductsMap: Record<string, Stripe.Product>,
-  dbProductsMap: Record<string, ProductBySource>
+  dbProductsMap: Record<string, ProductByStore>
 ): Schema['StripeSubscription']['type'][] {
   const mappedSubscriptions =
     stripeSubscriptions.flatMap((subscription) =>
@@ -111,7 +111,7 @@ export const handler: Schema['getStripeSubscriptions']['functionHandler'] =
           status: 'all',
           limit: 100
         }),
-        listProductBySource(logger)
+        listProductByStore(logger)
       ]);
 
       // We only need active, canceled, trialing, paused and past_due subscriptions

@@ -7,7 +7,7 @@ export const ProductModel: AppSyncModel = {
     'id',
     'name',
     'productNamespace',
-    'source',
+    'store',
     'billingInterval',
     'businessUnit',
     'productCategory',

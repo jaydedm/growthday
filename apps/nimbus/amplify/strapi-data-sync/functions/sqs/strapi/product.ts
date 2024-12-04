@@ -9,20 +9,20 @@ export interface IProduct {
   name: string;
   description?: string;
   productNamespace?: IProductNamespace;
-  source: EnumProductSource;
+  store: EnumProductStore;
   billingInterval?: EnumProductBillingInterval;
   businessUnit: EnumProductBusinessUnit;
   productCategory: EnumProductProductCategory;
   priceId?: string;
   productId?: string;
   subscriptionGroup: EnumProductSubscriptionGroup;
-  entitlement?: IEntitlement;
+  entitlements?: IEntitlement[];
   createdAt?: string | null;
   updatedAt?: string | null;
   publishedAt?: string | null;
 }
 
-export enum EnumProductSource {
+export enum EnumProductStore {
   STRIPE_GROWTHDAYINC = 'STRIPE_GROWTHDAYINC',
   STRIPE_GROWTHDAY = 'STRIPE_GROWTHDAY',
   STRIPE_INFLUENCERPRO = 'STRIPE_INFLUENCERPRO',

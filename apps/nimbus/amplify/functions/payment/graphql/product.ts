@@ -2,17 +2,18 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { SelectionSet } from '@aws-amplify/data-schema/runtime';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Schema } from '../../../data/resource';
-import { EnumProductSource } from '../../../strapi-data-sync/functions/sqs/strapi';
+import { EnumProductStore } from '../../../strapi-data-sync/functions/sqs/strapi';
+import { OverridePathToArray } from '../../../types';
 import { appsyncClient } from '../../utils/appsync-client';
 
-export const listProductBySourceGraphqlQuery = /* GraphQL */ `
-  query ListProductBySourceQuery(
-    $source: ProductSource = STRIPE_GROWTHDAYINC
+export const listProductByStoreGraphqlQuery = /* GraphQL */ `
+  query ListProductByStoreQuery(
+    $store: ProductStore = STRIPE_GROWTHDAYINC
     $subscriptionGroup: String = "MEMBERSHIP_PLANS"
     $limit: Int = 500
   ) {
-    listProductBySource: listProductBySourceAndSubscriptionGroup(
-      source: $source
+    listProductByStore: listProductByStoreAndSubscriptionGroup(
+      store: $store
       limit: $limit
       subscriptionGroup: { eq: $subscriptionGroup }
     ) {
@@ -20,13 +21,13 @@ export const listProductBySourceGraphqlQuery = /* GraphQL */ `
         id
         name
         productNamespace
-        source
+        store
         billingInterval
         businessUnit
         priceId
         productId
         subscriptionGroup
-        entitlement {
+        entitlements {
           identifier
           revenueCatEntitlementId
         }
@@ -39,34 +40,34 @@ const productSelectionSet = [
   'id',
   'name',
   'productNamespace',
-  'source',
+  'store',
   'billingInterval',
   'priceId',
   'productId',
   'subscriptionGroup',
-  'entitlement.identifier',
-  'entitlement.revenueCatEntitlementId'
+  'entitlements.identifier',
+  'entitlements.revenueCatEntitlementId'
 ] as const;
 
-export type ProductBySource = SelectionSet<
-  Schema['Product']['type'],
-  typeof productSelectionSet
+export type ProductByStore = OverridePathToArray<
+  SelectionSet<Schema['Product']['type'], typeof productSelectionSet>,
+  'entitlements'
 >;
 
-export async function listProductBySource(
+export async function listProductByStore(
   logger: Logger,
-  { source, limit }: { source?: EnumProductSource; limit?: number } = {}
+  { store: store, limit }: { store?: EnumProductStore; limit?: number } = {}
 ) {
   try {
-    logger.info(`Listing products:`, { source, limit });
+    logger.info(`Listing products:`, { store: store, limit });
     const { data, errors } = (await appsyncClient.graphql({
-      query: listProductBySourceGraphqlQuery,
+      query: listProductByStoreGraphqlQuery,
       variables: {
-        source,
+        store: store,
         limit
       }
     })) as GraphQLResult<{
-      listProductBySource?: { items?: ProductBySource[] };
+      listProductByStore?: { items?: ProductByStore[] };
     }>;
 
     if (errors?.length) {
@@ -76,7 +77,7 @@ export async function listProductBySource(
       throw new Error(errors.map((error) => error.message).join(', '));
     }
 
-    const products = data?.listProductBySource?.items ?? [];
+    const products = data?.listProductByStore?.items ?? [];
 
     logger.debug('Listed products: ', {
       products

@@ -33,21 +33,20 @@ export class ProductHandler extends SyncHandler {
       id: ProductHandler.getId(entry),
       name: entry.name ?? '',
       productNamespace: entry.productNamespace?.name ?? '',
-      source: entry.source,
+      store: entry.store,
       billingInterval: entry.billingInterval,
       businessUnit: entry.businessUnit,
       productCategory: entry.productCategory,
       priceId: entry.priceId,
       productId: entry.productId ?? '',
       subscriptionGroup: entry.subscriptionGroup,
-      ...(entry.entitlement
-        ? {
-            entitlement: {
-              identifier: entry.entitlement.identifier,
-              revenueCatEntitlementId: entry.entitlement.revenueCatEntitlementId
-            }
-          }
-        : {})
+      entitlements:
+        entry.entitlements?.map((it) => {
+          return {
+            identifier: it.identifier,
+            revenueCatEntitlementId: it.revenueCatEntitlementId
+          };
+        }) ?? []
     };
   }
 }

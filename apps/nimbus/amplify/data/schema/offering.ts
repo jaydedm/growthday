@@ -10,7 +10,7 @@ export const offeringSchema = {
     .model({
       name: a.string().required(),
       productNamespace: a.string().required(),
-      source: a.enum([
+      store: a.enum([
         'STRIPE_GROWTHDAYINC',
         'STRIPE_GROWTHDAY',
         'STRIPE_INFLUENCERPRO',
@@ -26,15 +26,12 @@ export const offeringSchema = {
       priceId: a.string(),
       productId: a.string().required(),
       subscriptionGroup: a.enum(['MEMBERSHIP_PLANS', 'NONE']),
-      entitlement: a.customType({
-        identifier: a.string().required(),
-        revenueCatEntitlementId: a.string()
-      }),
+      entitlements: a.ref('EntitlementCustomType').array(),
       offerings: a.hasMany('OfferingProduct', 'productId')
     })
     .secondaryIndexes((index) => [
-      index('productId').sortKeys(['source', 'priceId']),
-      index('source').sortKeys(['subscriptionGroup'])
+      index('productId').sortKeys(['store', 'priceId']),
+      index('store').sortKeys(['subscriptionGroup'])
     ])
     .authorization((allow) => [
       allow.guest().to(['read']),
@@ -47,7 +44,7 @@ export const offeringSchema = {
   ProductCustomType: a.customType({
     name: a.string().required(),
     productNamespace: a.string().required(),
-    source: a.enum([
+    store: a.enum([
       'STRIPE_GROWTHDAYINC',
       'STRIPE_GROWTHDAY',
       'STRIPE_INFLUENCERPRO',
@@ -63,10 +60,12 @@ export const offeringSchema = {
     priceId: a.string(),
     productId: a.string().required(),
     subscriptionGroup: a.enum(['MEMBERSHIP_PLANS', 'NONE']),
-    entitlement: a.customType({
-      identifier: a.string().required(),
-      revenueCatEntitlementId: a.string()
-    })
+    entitlements: a.ref('EntitlementCustomType').array()
+  }),
+
+  EntitlementCustomType: a.customType({
+    identifier: a.string().required(),
+    revenueCatEntitlementId: a.string()
   }),
 
   Offering: a

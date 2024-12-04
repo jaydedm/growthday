@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import {
-  listProductBySourceGraphqlQuery,
-  ProductBySource
+  listProductByStoreGraphqlQuery,
+  ProductByStore
 } from '../../graphql/product';
 import { handler, mapStripeSubscriptions } from './handler';
 import { getUserAttributes } from '../../../utils/cognito';
@@ -36,17 +36,17 @@ jest.mock('../../../utils/appsync-client', () => {
   };
 });
 
-const dbProductsMap: Record<string, ProductBySource> = {
+const dbProductsMap: Record<string, ProductByStore> = {
   price_123: {
     id: 'random_id_123',
     priceId: 'price_123',
     productId: 'prod_123',
     name: 'Product 123',
     subscriptionGroup: null,
-    source: 'STRIPE_GROWTHDAYINC',
+    store: 'STRIPE_GROWTHDAYINC',
     billingInterval: 'YEAR',
     productNamespace: 'Product_123',
-    entitlement: null
+    entitlements: []
   },
   price_456: {
     id: 'random_id_456',
@@ -54,10 +54,10 @@ const dbProductsMap: Record<string, ProductBySource> = {
     productId: 'prod_456',
     name: 'Product 456',
     subscriptionGroup: null,
-    source: 'STRIPE_GROWTHDAYINC',
+    store: 'STRIPE_GROWTHDAYINC',
     billingInterval: 'YEAR',
     productNamespace: 'Product_456',
-    entitlement: null
+    entitlements: []
   }
 };
 const stripeProductsMap = {
@@ -148,7 +148,7 @@ const mockGraphql: jest.Mock<
 mockGraphql.mockImplementation(() => {
   return {
     data: {
-      listProductBySource: {
+      listProductByStore: {
         items: Object.values(dbProductsMap)
       }
     }
@@ -162,7 +162,7 @@ describe('ListStripeSubscriptions Handler', () => {
       username: 'testUser',
       sub: 'sub_1232143214'
     },
-    source: null,
+    store: null,
     request: {
       headers: { 'x-api-key': 'da1-test123456' }
     },
@@ -196,7 +196,7 @@ describe('ListStripeSubscriptions Handler', () => {
     });
 
     expect(mockGraphql).toHaveBeenCalledWith({
-      query: listProductBySourceGraphqlQuery,
+      query: listProductByStoreGraphqlQuery,
       variables: {}
     });
 
@@ -228,7 +228,7 @@ describe('ListStripeSubscriptions Handler', () => {
     });
 
     expect(mockGraphql).toHaveBeenCalledWith({
-      query: listProductBySourceGraphqlQuery,
+      query: listProductByStoreGraphqlQuery,
       variables: {}
     });
 
