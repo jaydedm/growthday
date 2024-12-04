@@ -15,6 +15,8 @@ import Tab, { tabClasses } from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import dynamic from 'next/dynamic';
 import { SyntheticEvent, useCallback, useState } from 'react';
+import { TabsEnum, TabsEntityId } from './components/thread'
+import { ChatThread } from './components/thread'
 
 const CreateComment = dynamic(
   () =>
@@ -30,17 +32,6 @@ const UnsubscribeView = dynamic(
   { ssr: false }
 );
 
-enum TabsEntityId {
-  General = 'general-community-chat',
-  CHPC = 'chpc-community-chat',
-  ULTRA = 'ultra-community-chat'
-}
-
-enum TabsEnum {
-  General = 'General',
-  CHPC = 'CHPC',
-  ULTRA = 'ULTRA'
-}
 
 const StyledTab = styled(Tab)(({ theme }) => ({
   [`&.${tabClasses.root}`]: {
@@ -62,7 +53,7 @@ const StyledChatContainer = styled(Card)(({ theme }) => ({
   }
 }));
 
-export default function ChatPage({}) {
+export default function ChatPage({ }) {
   const muiTheme = useTheme();
   const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.up('sm'));
 
@@ -131,11 +122,12 @@ export default function ChatPage({}) {
             flexDirection: 'column',
             display: 'flex',
             width: '100%',
-            gap: 1
+            gap: 1,
+
           }}
         >
           <Box sx={{}}>
-            <TabPanel value={TabsEnum.General}>
+            <TabPanel value={TabsEnum.General} sx={{ padding: "1rem" }}>
               <Card
                 sx={{
                   padding: '1rem',
@@ -167,7 +159,7 @@ export default function ChatPage({}) {
               <UnsubscribeView chatTitle={TabsEnum.CHPC} />
             </TabPanel>
             <TabPanel value={TabsEnum.ULTRA}>
-              <UnsubscribeView chatTitle={TabsEnum.ULTRA} />
+              <ChatThread viewType={TabsEnum.ULTRA} />
             </TabPanel>
           </Box>
         </Stack>
