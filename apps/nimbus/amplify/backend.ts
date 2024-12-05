@@ -56,6 +56,8 @@ import { createGiftSubscriptionsHandler } from './functions/mutations/create-gif
 import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/resource';
 import { inviteTeamMembersHandler } from './functions/mutations/teams/invite-team-members/resource';
 import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
+import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
+import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -110,7 +112,8 @@ const backend = defineBackend({
   createGiftSubscriptionsHandler,
 
   purchaseTeamHandler,
-  inviteTeamMembersHandler
+  inviteTeamMembersHandler,
+  generateCourseCertificateHandler
 });
 
 export type Backend = typeof backend;
@@ -121,6 +124,9 @@ overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
 overrideGetRecommendationsHandler(backend);
 overrideGetDelphiJWTHander(backend);
+grantGenerateCertificateLambdaInvoke(
+  backend.generateCourseCertificateHandler.resources.lambda
+);
 
 const strapiDataSync = new StrapiDataSync(
   backend.createStack('StrapiDataSyncStack'),
@@ -202,7 +208,8 @@ addBaselineTagsToFunctions(
   backend.postSignupConfirmation.resources.lambda,
   backend.addMessageHandler.resources.lambda,
   backend.getRecommendationsHandler.resources.lambda,
-  backend.updateSubscriptionHandler.resources.lambda
+  backend.updateSubscriptionHandler.resources.lambda,
+  backend.generateCourseCertificateHandler.resources.lambda
 );
 
 // Integrate a SQS queue with event bridge to listen to incoming events

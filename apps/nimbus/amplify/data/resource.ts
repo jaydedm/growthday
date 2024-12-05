@@ -28,6 +28,7 @@ import { chatSchema } from './schema/chat';
 import { checklistSchema } from './schema/checklist';
 import { cognitoUserSchema } from './schema/cognito-user';
 import { commentSchema } from './schema/comment';
+import { courseCertificateSchema } from './schema/course-certificate';
 import { dashboardSchema } from './schema/dashboard';
 import { delphiSchema } from './schema/delphi';
 import { entitySchema } from './schema/entity';
@@ -48,6 +49,7 @@ import { updateSubscriptionHandler } from '../functions/payment/mutations/update
 import { teamSchema } from './schema/team';
 import { giftSubscriptionSchema } from './schema/gift-subscriptions';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
+import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
 
 const schema = a
   .schema({
@@ -76,7 +78,8 @@ const schema = a
     ...meetupSchema,
     ...delphiSchema,
     ...giftSubscriptionSchema,
-    ...teamSchema
+    ...teamSchema,
+    ...courseCertificateSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),
@@ -94,7 +97,8 @@ const schema = a
     allow.resource(hasNewFeedItems),
     allow.resource(sendViewHeartbeatHandler),
     allow.resource(updateSubscriptionHandler),
-    allow.resource(purchaseTeamHandler)
+    allow.resource(purchaseTeamHandler),
+    allow.resource(generateCourseCertificateHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;
