@@ -51,7 +51,7 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
     var isUltraChatLocked by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        isChpcChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.CHPC))
+        isChpcChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.CHPC_ACTIVE))
         isUltraChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.ULTRA))
     }
 

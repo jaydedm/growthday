@@ -5,6 +5,7 @@ enum class Entitlement(val value: String) {
     PRO("01_PRO"),
     MASTERY("01_MASTERY"),
     CHPC("03_CHPC"),
+    CHPC_ACTIVE("03_CHPC_ACTIVE"),
     ULTRA(value = "06_ULTRA"),
     TEAMS(value = "05_TEAMS"),
     AUDIO_COURSES(value = "01_AUDIO_COURSES"),
