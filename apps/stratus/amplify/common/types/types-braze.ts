@@ -65,9 +65,10 @@ export interface BrazeCustomEvent {
 export interface BrazeUserAttributes {
   external_id: string;
   email?: string;
-  phone?: string;
+  phone?: string | null;
   first_name?: string | null;
   last_name?: string | null;
+  country?: string | null;
   active_entitlement_ids?: string[] | null;
   gd_membership_status?: string | null;
   _update_existing_only?: boolean;

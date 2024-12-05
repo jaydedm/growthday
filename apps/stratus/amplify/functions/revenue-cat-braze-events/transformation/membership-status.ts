@@ -1,4 +1,4 @@
-import { RevenueCatEvent } from '../../../common/types/types-revenue-cat';
+import { MembershipStatus, RevenueCatEvent } from '../../../common/types/types-revenue-cat';
 import { BrazeEventName } from '../../../common/types/types-braze';
 
 /**
@@ -11,43 +11,6 @@ const SUBSCRIPTIONS_WITHOUT_STATUS = [
   'com.growthday.app.audiobooksupgrade.recurring',
   'com.growthday.app.gdcourses.recurring'
 ];
-
-/**
- * An enum representing GD membership (subscription) status.
- *
- * @see {@link https://www.revenuecat.com/docs/integrations/third-party-integrations/braze#subscription-status-attribute}
- */
-// noinspection JSUnusedGlobalSymbols
-export enum MembershipStatus {
-  // active, paid subscription which is set to renew
-  ACTIVE = 'active',
-  // active, paid subscription through introductory offer
-  INTRO = 'intro',
-  // paid subscription which is set to expire
-  CANCELLED = 'cancelled',
-  // paid subscription in grace period
-  GRACE_PERIOD = 'grace_period',
-  // trial period
-  TRIAL = 'trial',
-  // cancelled_trial
-  CANCELLED_TRIAL = 'cancelled_trial',
-  // was in a trial and has entered grace period
-  GRACE_PERIOD_TRIAL = 'grace_period_trial',
-  // subscription expired
-  EXPIRED = 'expired',
-  // granted entitlement
-  // - Stripe free sharing (7-d trial) or 6 month free access period
-  // - evergreen users, etc.
-  PROMOTIONAL = 'promotional',
-  // expired granted entitlement
-  EXPIRED_PROMOTIONAL = 'expired_promotional',
-  // paid subscription which has been paused
-  PAUSED = 'paused',
-  // customer never had a subscription
-  NONE = 'none',
-  // fallback value
-  UNKNOWN = 'unknown'
-}
 
 /**
  * Determines the `gd_membership_status` user attribute given an event

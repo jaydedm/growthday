@@ -5,7 +5,7 @@ import { Entitlement } from './types';
  *
  * Copy this from output of `output/strapi-entitlements.json`
  */
-const entitlements = {
+export const entitlements: Record<string, Entitlement> = {
   '1': {
     id: 1,
     identifier: '01_MASTERY',

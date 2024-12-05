@@ -1,5 +1,4 @@
 
 cert/
 data/
-failure.csv
-success.csv
+output/

@@ -1,9 +1,9 @@
-import { MembershipStatus } from './membership-status';
 import {
   RcAutoRenewalStatus,
   RcSubscription,
   RcSubscriptionStatus
 } from '../../../common/client/revenuecat-client';
+import { MembershipStatus } from '../../../common/types/types-revenue-cat';
 
 /**
  * A hardcoded list of entitlements for legacy products/subscriptions that
@@ -18,7 +18,7 @@ import {
  *
  * Note: We need to keep this list in sync with RC manually !!!
  */
-const ENTITLEMENTS_TO_SKIP = new Set(['01_VIDEO_COURSES', '01_AUDIO_COURSES']);
+const ENTITLEMENTS_TO_SKIP = new Set(['11_AUDIO_COURSES', '11_VIDEO_COURSES']);
 
 /**
  * An array containing the subscription statuses that give access to a user.
