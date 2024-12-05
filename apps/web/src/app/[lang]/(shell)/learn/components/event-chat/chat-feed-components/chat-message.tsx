@@ -19,6 +19,20 @@ import {
 } from './virtuoso-message-list-components';
 import { RenderHTML } from '@/libs/editor/html';
 
+export const formatLongDisplayName = (author: Author) => {
+  let maxLength = 32;
+
+  if (author?.badges?.chpc) maxLength -= 3;
+  if (author?.badges?.ultra) maxLength -= 3;
+  if (author?.badges?.chpc && author?.badges?.ultra) maxLength -= 5;
+  if (author?.badges?.growthday) maxLength -= 3;
+
+  let displayName = author?.displayName;
+  return displayName.length > maxLength
+    ? displayName.slice(0, maxLength - 3) + '...'
+    : displayName;
+}
+
 export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   data: message,
   context: { messageListRef }
@@ -34,19 +48,6 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
 
   const [expanded, setExpanded] = useState<boolean>(false);
 
-  function formatLongDisplayName(author: Author) {
-    let maxLength = 32;
-
-    if (author?.badges?.chpc) maxLength -= 3;
-    if (author?.badges?.ultra) maxLength -= 3;
-    if (author?.badges?.chpc && author?.badges?.ultra) maxLength -= 5;
-    if (author?.badges?.growthday) maxLength -= 3;
-
-    let displayName = author?.displayName;
-    return displayName.length > maxLength
-      ? displayName.slice(0, maxLength - 3) + '...'
-      : displayName;
-  }
 
   const messageDisplayName = formatLongDisplayName(message?.author);
 
@@ -181,7 +182,7 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
             <RenderHTML
               sx={{
                 fontSize: '14px',
-                '& span': { 
+                '& span': {
                   fontSize: '12px',
                   opacity: '.5',
                   wordBreak: 'break-word'

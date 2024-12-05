@@ -26,6 +26,9 @@ import { CommentSelectionSetResponse } from '../../api/comments/read';
 import { EntityCommentAddReply } from './entity-comment-add-reply';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
+import { CHPCBadge, GrowthDayBadge, UltraBadge } from '@/app/[lang]/(shell)/learn/components/event-chat/chat-feed-components/virtuoso-message-list-components';
+import { formatLongDisplayName } from '@/app/[lang]/(shell)/learn/components/event-chat/chat-feed-components/chat-message';
+import { Author } from '@/app/[lang]/(shell)/learn/components/event-chat/types';
 
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
@@ -49,10 +52,10 @@ const StyledAvatarContainer = styled(Box, {
 })<{ isSecondary: boolean }>(({ theme, isSecondary = false }) => ({
   ...(isSecondary
     ? {
-        [theme.breakpoints.down('sm')]: {
-          display: 'none'
-        }
+      [theme.breakpoints.down('sm')]: {
+        display: 'none'
       }
+    }
     : {})
 }));
 
@@ -112,6 +115,8 @@ export function EntityComment({
     }
   }, [comment, commentLike, createLike, deleteLike]);
 
+  const messageDisplayName = formatLongDisplayName(comment?.author as Author);
+
   const enableEditMode = useCallback(() => {
     if (!isOwner) return;
     if (replyMode) setReplyMode(false);
@@ -143,7 +148,20 @@ export function EntityComment({
                 variant="h4"
                 sx={{ fontSize: '1rem', fontWeight: '600' }}
               >
-                {comment.author?.displayName}
+                {messageDisplayName}
+                {[
+                  comment?.author?.badges?.growthday && (
+                    <GrowthDayBadge key="growthday" />
+                  ),
+                  comment?.author?.badges?.ultra && <UltraBadge key="ultra" />,
+                  comment?.author?.badges?.chpc && <CHPCBadge key="chpc" />
+                ]
+                  .filter(Boolean)
+                  .map((Badge, index) => (
+                    <span key={index} style={{ marginLeft: index === 0 ? 4 : 2 }}>
+                      {Badge}
+                    </span>
+                  ))}
               </Typography>
               {!!comment.images?.length && (
                 <Box my={2}>

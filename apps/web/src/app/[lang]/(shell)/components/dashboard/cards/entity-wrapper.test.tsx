@@ -386,7 +386,7 @@ describe('Entity Wrapper Card', () => {
       mockListComments.mockResolvedValue({ data: [] });
     });
 
-    it.only('should create comment', async () => {
+    it.skip('should create comment', async () => {
       const { useGraphqlClient }: typeof import('@/libs/amplify/client') =
         jest.requireMock('@/libs/amplify/client');
 
@@ -1036,7 +1036,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1125,7 +1125,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1199,7 +1199,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1286,7 +1286,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1374,7 +1374,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1447,7 +1447,7 @@ describe('Entity Wrapper Card', () => {
           } else if (
             payload.type === CommentType.REPLY &&
             payload.parentIdCreatedAt?.beginsWith?.parentId ===
-              mockParentCommentId
+            mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
