@@ -3,11 +3,9 @@ package com.growthday.views.community
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.ContentAlpha
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.R
 import com.growthday.models.CommunityFeedListViewModel
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.utils.Formatters
 import com.growthday.views.ProfileImageComponent
 
@@ -39,9 +39,10 @@ fun CommunityFeedCardHeader(item: CommunityItem, viewModel: CommunityFeedListVie
 
             Column(verticalArrangement = Arrangement.Center) {
                 Text(
-                    text = item.displayName.takeIf { !it.isNullOrEmpty() } ?: stringResource(R.string.guest),
-                    style = MaterialTheme.typography.h6,
-                    color = MaterialTheme.colors.onSurface.copy(alpha = ContentAlpha.medium),
+                    text = item.displayName.takeIf { !it.isNullOrEmpty() }
+                        ?: stringResource(R.string.guest),
+                    style = typography(TextVariant.Heading6),
+                    color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = 200.dp)
@@ -55,8 +56,8 @@ fun CommunityFeedCardHeader(item: CommunityItem, viewModel: CommunityFeedListVie
         ) {
             Text(
                 text = Formatters.howLongAgo(item.createdAt),
-                style = MaterialTheme.typography.caption,
-                color = MaterialTheme.colors.onSurface.copy(alpha = ContentAlpha.medium)
+                style = typography(TextVariant.Caption),
+                color = MaterialTheme.colorScheme.tertiary,
             )
             CommunityFeedItemOptions(item = item, viewModel = viewModel)
         }

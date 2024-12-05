@@ -84,7 +84,7 @@ fun MediaCard(entityInfo: CommunityItemEntityInfo) {
             .clip(RoundedCornerShape(8.dp))
             .border(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.6f),
                 shape = RoundedCornerShape(8.dp)
             )
             .padding(vertical = 12.dp)
