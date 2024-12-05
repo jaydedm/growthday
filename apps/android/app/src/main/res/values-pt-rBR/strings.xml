@@ -39,6 +39,7 @@
   <string name="change_journal_type">Mudar Tipo de Diário</string>
   <string name="change_name_message">Seu nome é exibido no seu perfil, nos seus comentários na comunidade e nas comunicações que enviamos a você.</string>
   <string name="change_phone_message">Seu número pode ser usado para enviar notificações importantes, ajudar você a fazer login e muito mais</string>
+  <string name="chat_label">Bate-papo</string>
   <string name="chat_room_not_active">Sala de Chat não está ativa</string>
   <string name="chat_save_message">Edite a mensagem acima. Clique em Salvar quando terminar.</string>
   <string name="check_email_for_code">Verifique %1$s para obter um código de verificação.</string>
@@ -137,6 +138,7 @@
   <string name="feature_suggestion">Sugestão de recurso</string>
   <string name="featured_video_thumbnail_image">Imagem em miniatura do vídeo em destaque</string>
   <string name="feed_details">Detalhes do Feed</string>
+  <string name="feed_label">Alimentação</string>
   <string name="feedback">Feedback</string>
   <string name="feedback_label">Feedback</string>
   <string name="feedback_submitted">Feedback enviado</string>
@@ -168,6 +170,7 @@
   <string name="growthday_mastery_monthly">GrowthDay Mastery Monthly: $49/mês</string>
   <string name="growthday_pro_annual">GrowthDay Pro anual: $299/ano</string>
   <string name="growthday_pro_monthly">GrowthDay Pro Mensalmente: $29/mês</string>
+  <string name="growthday_version">Versão GrowthDay</string>
   <string name="guest">Convidado</string>
   <string name="guidelines_agree_text">Eu li e concordo com as diretrizes da comunidade</string>
   <string name="guidelines_and_stats">Diretrizes e estatísticas</string>
@@ -288,6 +291,7 @@
   <string name="meetup_call">Chamada de Encontro</string>
   <string name="meetup_detail_label">Detalhes do encontro</string>
   <string name="meetup_has_ended">O Meetup terminou</string>
+  <string name="meetups_label">Encontros</string>
   <string name="membership_question">Pergunta sobre associação/cobrança</string>
   <string name="mindset">Mentalidade</string>
   <string name="monthly_leaderboards">Tabelas de classificação mensais</string>

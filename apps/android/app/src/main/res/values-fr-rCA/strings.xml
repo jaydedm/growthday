@@ -39,6 +39,7 @@
   <string name="change_journal_type">Changer le Type de Journal</string>
   <string name="change_name_message">Votre nom est affiché sur votre profil, dans vos commentaires de communauté, et dans les communications que nous vous envoyons.</string>
   <string name="change_phone_message">Votre numéro peut être utilisé pour envoyer des notifications importantes, vous aider à vous connecter, et plus encore</string>
+  <string name="chat_label">Discussion</string>
   <string name="chat_room_not_active">Salle de clavardage inactive</string>
   <string name="chat_save_message">Modifiez le message ci-dessus. Cliquez sur Enregistrer quand vous avez terminé.</string>
   <string name="check_email_for_code">Vérifiez %1$s pour un code de vérification.</string>
@@ -137,6 +138,7 @@
   <string name="feature_suggestion">Suggestion de fonctionnalité</string>
   <string name="featured_video_thumbnail_image">Image miniature vidéo en vedette</string>
   <string name="feed_details">Détails du flux</string>
+  <string name="feed_label">Aliments</string>
   <string name="feedback">Retour</string>
   <string name="feedback_label">Retour d\'information</string>
   <string name="feedback_submitted">Rétroaction soumise</string>
@@ -168,6 +170,7 @@
   <string name="growthday_mastery_monthly">CrowthDay Mastery Mensuel : 49 $/mois</string>
   <string name="growthday_pro_annual">CrowthDay Pro annuel : 299 $/an</string>
   <string name="growthday_pro_monthly">GrowthDay Pro Mensuel : 29 $/mois</string>
+  <string name="growthday_version">Version du jour de la croissance</string>
   <string name="guest">Invité</string>
   <string name="guidelines_agree_text">J\'ai lu et j\'accepte les directives de la communauté</string>
   <string name="guidelines_and_stats">Lignes directrices et statistiques</string>
@@ -288,6 +291,7 @@
   <string name="meetup_call">Appel de Rencontre</string>
   <string name="meetup_detail_label">Détails de la rencontre</string>
   <string name="meetup_has_ended">Le Meetup est terminé</string>
+  <string name="meetups_label">Rencontre</string>
   <string name="membership_question">Question sur l\'adhésion et la facturation</string>
   <string name="menu_label">Menu</string>
   <string name="mindset">État d\'esprit</string>

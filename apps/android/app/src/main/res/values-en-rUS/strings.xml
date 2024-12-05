@@ -40,6 +40,7 @@
   <string name="change_journal_type">Change Journal Type</string>
   <string name="change_name_message">Your name is displayed on your profile, your community comments, and on communications we send to you.</string>
   <string name="change_phone_message">Your number can be used to deliver important notifications, help you sign in, and more</string>
+  <string name="chat_label">Chat</string>
   <string name="chat_room_not_active">Chat Room not active</string>
   <string name="chat_save_message">Edit the message above. Click Save when you\'re done.</string>
   <string name="check_email_for_code">Check %1$s for a verification code.</string>
@@ -138,6 +139,7 @@
   <string name="feature_suggestion">Feature suggestion</string>
   <string name="featured_video_thumbnail_image">Featured Video Thumbnail Image</string>
   <string name="feed_details">Feed Details</string>
+  <string name="feed_label">Feed</string>
   <string name="feedback">Feedback</string>
   <string name="feedback_label">Feedback</string>
   <string name="feedback_submitted">Feedback Submitted</string>
@@ -169,6 +171,7 @@
   <string name="growthday_mastery_monthly">GrowthDay Mastery Monthly: $49/mo</string>
   <string name="growthday_pro_annual">GrowthDay Pro Annual: $299/yr</string>
   <string name="growthday_pro_monthly">GrowthDay Pro Monthly: $29/mo</string>
+  <string name="growthday_version">GrowthDay version</string>
   <string name="guest">Guest</string>
   <string name="guidelines_agree_text">I have read and agree with the community guidelines</string>
   <string name="guidelines_and_stats">Guidelines and Stats</string>
@@ -290,6 +293,7 @@
   <string name="meetup_call">Meetup Call</string>
   <string name="meetup_detail_label">Meetup Details</string>
   <string name="meetup_has_ended">Meetup has ended</string>
+  <string name="meetups_label">Meetups</string>
   <string name="membership_question">Membership/billing question</string>
   <string name="mindset">Mindset</string>
   <string name="monthly_leaderboards">Monthly Leaderboards</string>

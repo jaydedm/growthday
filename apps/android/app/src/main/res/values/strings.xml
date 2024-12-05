@@ -593,4 +593,7 @@
   <string name="by_registering">By registering, you agree to our</string>
   <string name="deep_link_tester" translatable="false">Deep Link Tester</string>
   <string name="growthday_version">GrowthDay version</string>
+  <string name="feed_label">Feed</string>
+  <string name="chat_label">Chat</string>
+  <string name="meetups_label">Meetups</string>
 </resources>

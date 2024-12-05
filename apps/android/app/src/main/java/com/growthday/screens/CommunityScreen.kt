@@ -274,9 +274,9 @@ private fun TabsSection(
                 text = {
                     Text(
                         text = when (tab) {
-                            Tab.Feed -> "Feed"
-                            Tab.Chat -> "Chat"
-                            Tab.Meetup -> "Meetup"
+                            Tab.Feed -> stringResource(R.string.feed_label)
+                            Tab.Chat -> stringResource(R.string.chat_label)
+                            Tab.Meetup -> stringResource(R.string.meetups_label)
                         }
                     )
                 }

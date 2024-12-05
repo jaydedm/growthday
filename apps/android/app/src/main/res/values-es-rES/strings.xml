@@ -39,6 +39,7 @@
   <string name="change_journal_type">Cambiar Tipo de Diario</string>
   <string name="change_name_message">Su nombre se muestra en su perfil, en sus comentarios de la comunidad y en las comunicaciones que le enviamos.</string>
   <string name="change_phone_message">Su número puede ser utilizado para enviar notificaciones importantes, ayudarle a iniciar sesión, y más</string>
+  <string name="chat_label">Charla</string>
   <string name="chat_room_not_active">Sala de chat inactiva</string>
   <string name="chat_save_message">Edita el mensaje arriba. Haz clic en Guardar cuando hayas terminado.</string>
   <string name="check_email_for_code">Busca en %1$s un código de verificación.</string>
@@ -137,6 +138,7 @@
   <string name="feature_suggestion">Sugerencia de funciones</string>
   <string name="featured_video_thumbnail_image">Imagen en miniatura del vídeo destacado</string>
   <string name="feed_details">Detalles del feed</string>
+  <string name="feed_label">Alimentar</string>
   <string name="feedback">Retroalimentación</string>
   <string name="feedback_label">Retroalimentación</string>
   <string name="feedback_submitted">Feedback enviado</string>
@@ -168,6 +170,7 @@
   <string name="growthday_mastery_monthly">GrowthDay Mastery Monthly: 49 USD al mes</string>
   <string name="growthday_pro_annual">GrowthDay Pro anual: 299 dólares/año</string>
   <string name="growthday_pro_monthly">GrowthDay Pro mensual: 29 USD al mes</string>
+  <string name="growthday_version">Versión GrowthDay</string>
   <string name="guest">Invitado</string>
   <string name="guidelines_agree_text">He leído y estoy de acuerdo con las directrices de la comunidad</string>
   <string name="guidelines_and_stats">Pautas y estadísticas</string>
@@ -288,6 +291,7 @@
   <string name="meetup_call">Llamada de Encuentro</string>
   <string name="meetup_detail_label">Detalles del encuentro</string>
   <string name="meetup_has_ended">El Meetup ha terminado</string>
+  <string name="meetups_label">Meetups</string>
   <string name="membership_question">Pregunta sobre membresía/facturación</string>
   <string name="menu_label">Menú</string>
   <string name="mindset">Mentalidad</string>
