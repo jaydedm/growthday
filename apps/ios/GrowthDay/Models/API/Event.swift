@@ -139,4 +139,16 @@ extension EventEntity {
 
         return .textSecondary
     }
+    
+    func getDateTextColor(liveState: EntityLiveState) -> Color  {
+        if liveState == .live {
+            return .red
+        }
+
+        if let startTime, Calendar.current.isToday(startTime) {
+            return .accent
+        }
+
+        return .textSecondary
+    }
 }

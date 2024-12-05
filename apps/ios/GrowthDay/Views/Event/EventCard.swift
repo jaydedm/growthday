@@ -10,6 +10,7 @@ struct EventCard: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @State var eventRSPV: EventRsvp? = nil
     @State var isRSVPLoading: Bool = true
+    @State private var liveState: EntityLiveState?
 
     private var cardWidth: CGFloat {
         width ?? UIScreen.main.bounds.width
@@ -61,6 +62,9 @@ struct EventCard: View {
                 )
             )
         }
+        .onAppear {
+            initializeLiveState()
+        }
     }
 
     @ViewBuilder
@@ -75,7 +79,7 @@ struct EventCard: View {
     private var eventDetails: some View {
         VStack(alignment: .leading) {
             HStack {
-                if item.liveState == .live {
+                if liveState == .live {
                     Text("Live")
                         .typography(.caption)
                         .foregroundStyle(.white)
@@ -85,7 +89,7 @@ struct EventCard: View {
                 }
                 Text(item.formattedTime)
                     .typography(.body)
-                    .foregroundColor(item.dateTextColor)
+                    .foregroundColor(liveState != nil ? item.getDateTextColor(liveState: liveState!) : item.dateTextColor)
             }
             .padding(.vertical, 4)
 
@@ -100,7 +104,7 @@ struct EventCard: View {
         VStack {
             Divider()
             HStack {
-                if item.liveState == .upcoming && !isRSVPLoading {
+                if liveState == .upcoming && !isRSVPLoading {
                     if eventRSPV != nil {
                         goingBadge
                     } else {
@@ -206,5 +210,16 @@ struct EventCard: View {
             interactionSessionId: item.recommendationId,
             name: item.title
         ))
+    }
+    
+    private func initializeLiveState() {
+        liveState = item.liveState
+        // get latest live state
+        Task {
+            if let response = await GrowthDayAPI.query(request: .getEventLiveState(id: item.id)) {
+                liveState = response.liveState
+            }
+        }
+        
     }
 }
