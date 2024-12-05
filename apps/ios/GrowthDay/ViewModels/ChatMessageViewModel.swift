@@ -115,6 +115,7 @@ class ChatMessageViewModel {
         guard let roomId = chatRoom?.id else { return }
         Task {
             if let response = await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId, mediaPosition: mediaPosition)){
+                list.append(response)
                 createdMessageIds.insert(response.id)
             }
         }
