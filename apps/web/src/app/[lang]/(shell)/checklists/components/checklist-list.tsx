@@ -27,7 +27,7 @@ import { Trans } from '@lingui/macro';
 import AddIcon from '@mui/icons-material/Add';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -39,6 +39,10 @@ import { ChecklistListItem } from './checklist-list-item';
 import { ChecklistNewItem } from './checklist-new-item';
 import { ChecklistNewRecurringItem } from './checklist-new-recurring-item';
 import { ChecklistCelebrationDialog } from './dialogs/checklist-celebration-dialog';
+import {
+  dashboardCardItemCompleted,
+  sendBrazeDashboardTaskStartedEvent
+} from '../../components/dashboard/utils/send-braze-dashboard-events';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -66,6 +70,7 @@ export function ChecklistList({
   const selectedDate = todayDate || checklistStore.use.selectedDate();
   const minPlaceholderCount = checklistStore.use.minPlaceholderCount();
   const onCompleteRef = useUpdatedValue(onComplete);
+  const queryClient = useQueryClient();
 
   const { data: checklist } = useSuspenseQuery(
     getChecklistQuery(graphqlClient, userId || '', selectedDate)
@@ -95,7 +100,12 @@ export function ChecklistList({
           completed: false,
           items: [newChildItem]
         };
+
         await createChecklist({ input: newChecklist, updates: [] });
+        const isCompleted = dashboardCardItemCompleted(queryClient, 'CHECKLIST');
+        if (!isCompleted) {
+          sendBrazeDashboardTaskStartedEvent(queryClient, 'CHECKLIST');
+        }
       } else {
         const updatedChecklistItems = [...checklist.items, newChildItem];
         const updatedChecklist: PopulatedChecklist = {

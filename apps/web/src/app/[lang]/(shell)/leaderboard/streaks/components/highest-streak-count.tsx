@@ -1,5 +1,4 @@
 'use client';
-
 import { getLeaderboardQuery } from '@/api/leaderboard/get-leaderboard';
 import { useOnUpdateLeaderboard } from '@/api/leaderboard/use-on-update-leaderboard';
 import { useGraphqlClient } from '@/libs/amplify/client';

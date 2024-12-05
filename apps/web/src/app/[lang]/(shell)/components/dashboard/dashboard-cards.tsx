@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { DashboardCardItemType } from '@/__generated__/API';
 import { getDashboardProgressQuery } from '@/api/dashboard/get-dashboard';
 import { DashboardCardItem } from '@/api/dashboard/types';
@@ -17,6 +18,10 @@ import { authStore } from '@/stores/auth-store';
 import { keyBy } from 'lodash-es';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
+import { useQueryClient } from '@tanstack/react-query';
+import { sendBrazeDashboardCompleteEvents } from './utils/send-braze-dashboard-events';
+import { dashboardDevToolStore } from '@/stores/dashboard-dev-tool-store';
+import { isUserDev } from '@/utils/acl';
 
 const cardComponentMap: Record<
   DashboardCardItemType,
@@ -35,7 +40,11 @@ export type DashboardCardsProps = {
 
 export function DashboardCards({ date, cards }: DashboardCardsProps) {
   const graphqlClient = useGraphqlClient();
-  const userId = authStore.useTracked.userId() ?? '';
+  const queryClient = useQueryClient();
+  const user = authStore.useTracked.user();
+  const userId = user?.id || '';
+  const isDevUser = isUserDev(user);
+
   const { data: progress } = useQuery(
     getDashboardProgressQuery(graphqlClient, userId, date)
   );
@@ -56,15 +65,35 @@ export function DashboardCards({ date, cards }: DashboardCardsProps) {
   const onComplete = useCallback(
     async (itemId: string) => {
       if (isPending) return;
-
+      
       if (progress) {
         await updateProgress(itemId);
       } else {
         await createProgress(itemId);
+      }      
+
+      if (cards) {
+        sendBrazeDashboardCompleteEvents(queryClient, itemId, date);
       }
+
     },
-    [isPending, progress, createProgress, updateProgress]
+    [
+      isPending,
+      progress,
+      createProgress,
+      updateProgress,
+      queryClient,
+      cards,
+      date
+    ]
   );
+
+  useEffect(() => {
+    // required to make the dashboard dev tool date sync with checklists page
+    if (isDevUser) {
+      dashboardDevToolStore.set.date(date);
+    }
+  }, [date, isDevUser]);
 
   return (
     <div>

@@ -10,8 +10,14 @@ import { DashboardCardProps } from './types';
 import { JournalPrivacy } from '@/app/[lang]/(shell)/journal/components/journal-privacy';
 import { CommentParentType } from '@/__generated__/API';
 import { DashboardCardWrapper } from './card-wrapper';
+import {
+  dashboardCardItemCompleted,
+  sendBrazeDashboardTaskStartedEvent
+} from '../utils/send-braze-dashboard-events';
+import { useQueryClient } from '@tanstack/react-query';
 
 export function JournalCard({ card, onComplete }: DashboardCardProps) {
+  const queryClient = useQueryClient();
   const parentId = `dashboard#${card.date}#${card.id}`;
   const title = (
     <Typography variant="h6" fontWeight={600}>
@@ -43,7 +49,14 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
           title={title}
           action={<JournalPrivacy />}
         />
-        <CardContent>
+        <CardContent
+          onClick={() => {
+            const isComplete = dashboardCardItemCompleted(queryClient, 'JOURNAL');
+            if (!isComplete) {
+              sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
+            }
+          }}
+        >
           <JournalInlineEditor
             parentId={parentId}
             customPrompt={card.customPrompt}

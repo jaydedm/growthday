@@ -320,7 +320,7 @@ export function VidstackPlayer({
   const shouldShowEndedOverlay =
     entityId &&
     entityLiveState === EntityLiveState.ON_DEMAND &&
-    entityType === EntityType.EVENT ;
+    entityType === EntityType.EVENT;
 
   return (
     <Box

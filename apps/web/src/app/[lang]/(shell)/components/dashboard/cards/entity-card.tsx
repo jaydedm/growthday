@@ -14,12 +14,13 @@ import { RenderHTML } from '@/libs/editor/html';
 import { CardHeader } from '@mui/material';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { MediaEvent, MediaTimeUpdateEventDetail } from '@vidstack/react';
 import { useCallback, useRef } from 'react';
 import { DashboardLoading } from './card-loading';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
+import { dashboardCardItemCompleted, sendBrazeDashboardTaskStartedEvent } from '../utils/send-braze-dashboard-events';
 
 // Media play time needed to be played by the user to mark the
 // task as completed
@@ -34,6 +35,7 @@ export function EntityCard({
   const entityId = card.entityId ?? '';
   const onStableComplete = useStableCallback(onComplete);
   const lastMediaCompleteRef = useRef(isComplete);
+  const queryClient = useQueryClient();
 
   const { data: entity, isLoading: isEntityLoading } = useQuery(
     getEntityQuery(graphqlClient, {
@@ -49,6 +51,18 @@ export function EntityCard({
 
   const isLoading = isEntityLoading || isParentLoading;
 
+  const checkForDashboardTaskStarted = useCallback((detail: MediaTimeUpdateEventDetail) => {
+    if (detail.currentTime <= 0.05 && entity?.id && entity?.entityType) {
+      const isCompleted = dashboardCardItemCompleted(queryClient, 'ENTITY', entity.id);
+      if (!isCompleted) {
+        sendBrazeDashboardTaskStartedEvent(queryClient, 'ENTITY', entity.entityType as EntityType, entity.id);
+      }
+    }
+  }, [
+    entity,
+    queryClient,
+  ]);
+
   const onTimeUpdate = useCallback(
     (
       detail: MediaTimeUpdateEventDetail,
@@ -57,6 +71,8 @@ export function EntityCard({
       if (!event.target.duration) return;
 
       let mediaComplete: boolean;
+
+      checkForDashboardTaskStarted(detail);
 
       // Check if the media duration exceeds the default completion duration
       if (event.target.duration > DEFAULT_COMPLETION_DURATION) {
@@ -73,7 +89,7 @@ export function EntityCard({
         onStableComplete();
       }
     },
-    [onStableComplete]
+    [onStableComplete, checkForDashboardTaskStarted]
   );
 
   const deepLinkId = useCallback(() => {

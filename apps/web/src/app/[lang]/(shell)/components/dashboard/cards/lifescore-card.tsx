@@ -25,6 +25,11 @@ import { AssessmentTopScoreSectionContainer } from '@/app/[lang]/(shell)/life-sc
 import { LifescoreHistoryCard } from '@/app/[lang]/(shell)/life-scores/components/lifescore-history-card';
 import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
+import {
+  dashboardCardItemCompleted,
+  sendBrazeDashboardTaskStartedEvent
+} from '../utils/send-braze-dashboard-events';
+import { useQueryClient } from '@tanstack/react-query';
 import './lifescore-card.scss';
 
 type LifescoreCreateCardProps = {
@@ -42,6 +47,7 @@ function LifescoreCreateCard({
 }: LifescoreCreateCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
+  const queryClient = useQueryClient();
 
   const onStepsComplete = useCallback(
     (nextStep: number) => lifescoresStore.set.assessmentStep(nextStep),
@@ -76,6 +82,12 @@ function LifescoreCreateCard({
   const onSlideChange = (swiperClass: SwiperClass) => {
     const newIndex = swiperClass.activeIndex;
     const newStep = newIndex + 1;
+    if (newStep === 2) {
+      const isComplete = dashboardCardItemCompleted(queryClient, 'LIFESCORE');
+      if (!isComplete) {
+        sendBrazeDashboardTaskStartedEvent(queryClient, 'LIFESCORE');
+      }
+    }
     if (newStep !== currentStep) {
       lifescoresStore.set.assessmentStep(newStep);
     }
