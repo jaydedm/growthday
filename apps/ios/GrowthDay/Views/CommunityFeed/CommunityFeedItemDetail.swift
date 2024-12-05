@@ -15,10 +15,8 @@ struct CommunityFeedItemDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16){
             VStack(alignment: .leading){
+                CommunityFeedCardHeader(item: $item)
                 if focusedField != .comments{
-                    
-                    CommunityFeedCardHeader(item: $item)
-                    
                     ScrollView(showsIndicators: false){
                         VStack(alignment: .leading){
                             CommunityFeedEntityDetails(item: item, navigateToEntity: {
@@ -38,7 +36,8 @@ struct CommunityFeedItemDetail: View {
                         }, isReply: true)
                         Divider()
                     }
-                    
+                }else{
+                    CommunityFeedComment(item: item, lineLimit: nil)
                 }
             }
             .padding(.horizontal, 16)
@@ -52,6 +51,7 @@ struct CommunityFeedItemDetail: View {
                 title: "",
                 focusedField: $focusedField
             )
+            .padding(.leading, focusedField == .comments ? 20 : 0)
             .onTapGesture {
                 focusedField = .none
             }
