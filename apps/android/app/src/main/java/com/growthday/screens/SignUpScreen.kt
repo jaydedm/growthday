@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.ClickableText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -81,7 +83,11 @@ fun SignUpScreen() {
             .imePadding()
             .testTag(Identifiers.Screens.SignUp.title),
     ) {
-        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 16.dp)
+        ) {
             BackNavButton()
             SignUpTitle()
             Spacer(modifier = Modifier.height(4.dp))

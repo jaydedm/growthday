@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,9 +59,14 @@ fun ForgotPasswordScreen() {
     Box(
         Modifier
             .screenDefault()
+            .imePadding()
             .testTag(Identifiers.Screens.ForgotPassword.title),
     ) {
-        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 16.dp)
+        ) {
             BackNavButton()
             Title()
             Spacer(modifier = Modifier.height(4.dp))
