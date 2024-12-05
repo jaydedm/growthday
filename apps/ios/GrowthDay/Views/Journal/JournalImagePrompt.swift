@@ -14,6 +14,7 @@ struct JournalImagePrompt: View {
                 .lineLimit(10)
                 .truncationMode(.tail)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
         }
         .frame(height: 124)
         .frame(maxWidth: .infinity)

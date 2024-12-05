@@ -14,7 +14,7 @@ struct ChallengeJournalTask: View {
         self.question = question
         self.isReadOnly = isReadOnly
         self.onCreate = onCreate
-        _viewModel = State(initialValue: ListJournalModel(parentId: parentId))
+        _viewModel = State(initialValue: ListJournalModel(source: .challengeTask, parentId: parentId))
     }
     
     var body: some View {
@@ -28,12 +28,13 @@ struct ChallengeJournalTask: View {
                     NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
                         JournalCard(journal: $journal, showTypeChip: false)
                             .applyListRowStyling()
-                            .onAppear {
+                            .task {
                                 if journal == viewModel.journals.last {
-                                    viewModel.loadMore()
+                                    await viewModel.loadMore()
                                 }
                             }
                     }
+                    .buttonStyle(.plain)
                 }
             }
             
@@ -58,8 +59,15 @@ struct ChallengeJournalTask: View {
                 .buttonStyle(.primary)
             }
         }
-        .onFirstAppear{
-            viewModel.search()
+        .onFirstAppear {
+            Task {
+                await viewModel.search()
+            }
+        }
+        .onAppear {
+            Task {
+                await viewModel.refetchIfNeeded()                
+            }
         }
         .environment(viewModel)
     }

@@ -12,7 +12,9 @@ struct JournalSearchBar: View {
                 .foregroundColor(.gray)
 
             TextField("Search", text: $viewModel.query, onCommit: {
-                viewModel.search()
+                Task {
+                    await viewModel.search()
+                }
             })
             .focused($fieldIsFocused)
             .keyboardType(.default)
@@ -21,8 +23,10 @@ struct JournalSearchBar: View {
 
             if !viewModel.query.isEmpty {
                 Button(action: {
-                    viewModel.query = ""
-                    viewModel.search()
+                    Task {
+                        viewModel.query = ""
+                        await viewModel.search()
+                    }
                 }) {
                     Image(systemName: "xmark.circle.fill").foregroundColor(.accentColor)
                 }

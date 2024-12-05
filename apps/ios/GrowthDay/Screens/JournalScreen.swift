@@ -2,22 +2,18 @@ import SwiftUI
 import Amplify
 
 struct JournalScreen: View {
-    @State private var viewModel = ListJournalModel()
+    @State private var viewModel = ListJournalModel(source: .listView)
     @State private var isPrivacyModalPresented = false
 
     var body: some View {
         JournalList()
-            .onFirstAppear{
-                viewModel.search()
+            .onFirstAppear {
+                Task {
+                    await viewModel.search()
+                }
             }
-            .onAppear{
-                guard let refetchJournal = UserDefaults.standard.bool(forKey: "refetch-journal") as? Bool else {
-                    return
-                }
-                if refetchJournal {
-                    viewModel.search()
-                    UserDefaults.standard.removeObject(forKey: "refetch-journal")
-                }
+            .task {
+                await viewModel.refetchIfNeeded()
             }
             .environment(viewModel)
             .toolbar { Toolbars.journalToolBar(isPrivacyModalPresented: $isPrivacyModalPresented) }

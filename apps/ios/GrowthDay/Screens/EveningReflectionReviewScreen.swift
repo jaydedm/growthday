@@ -1,17 +1,18 @@
 import SwiftUI
 import SwiftData
+import Amplify
 
 struct EveningReflectionReviewScreen: View {
     var dailyLifeScore: DailyLifescore?
-    var listJournalModel: ListJournalModel?
+    @Environment(ListJournalModel.self) private var listJournalModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openUrl
     @Query var cards: [DashboardCardItemModel]
     @State var dailyLifeScores: [DailyLifescore] = []
-    @State var journal: Journal?
+    @State var journal: WrappedStruct<Journal> = WrappedStruct(withItem: Journal(datetime: Temporal.DateTime.now(), journalType: JournalType.custom))
     
-    init(dailyLifeScore: DailyLifescore?, listJournalModel: ListJournalModel?) {
+    init(dailyLifeScore: DailyLifescore?) {
         self.dailyLifeScore = dailyLifeScore
-        self.listJournalModel = listJournalModel
         let order = GrowthLoopStep.evening.order
         let filter = #Predicate<DashboardCardItemModel> { $0.order == order }
     
@@ -26,29 +27,27 @@ struct EveningReflectionReviewScreen: View {
         ScrollView {
             VStack {
                 Spacer(minLength: 12)
-                if let listJournalModel,
-                   let journal
-                {
-                    NavigationLink(destination:
+                
+                NavigationLink(destination: {
                         JournalUpdate(
-                            journal: Binding($journal)!,
+                            journal: Binding($journal.item)!,
                             viewModel: listJournalModel,
                             label: label,
                             imageUrl: imageUrl
                         )
-                    ) {
-                        JournalCard(
-                            journal: Binding($journal)!,
-                            showTypeChip: false,
-                            label: label,
-                            imageUrl: imageUrl
-                        )
-                        .environment(listJournalModel)
-                        .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
-                    }
-                        
-                    Spacer(minLength: 24)
+                }) {
+                    JournalCard(
+                        journal: Binding($journal.item)!,
+                        showTypeChip: false,
+                        label: label,
+                        imageUrl: imageUrl
+                    )
+                    .environment(listJournalModel)
+                    .shadow(color: .black.opacity(0.1), radius: 15, x: 0, y: 10)
+                    
                 }
+                        
+                Spacer(minLength: 24)
                 
                 if !dailyLifeScores.isEmpty,
                    let dailyLifeScore
@@ -78,8 +77,13 @@ struct EveningReflectionReviewScreen: View {
                 getJournal()
                 getLifeScores()
             }
+            .onChange(of: listJournalModel.journals) { getJournal() }
             .toolbar {
-                Toolbars.eveningReviewToolbar("Evening Review", dismiss: dismiss)
+                Toolbars.eveningReviewToolbar(
+                    "Evening Review",
+                    dismiss: dismiss,
+                    openUrl: openUrl
+                )
             }
         }
         .frame(maxWidth: .infinity)
@@ -87,10 +91,11 @@ struct EveningReflectionReviewScreen: View {
     }
     
     private func getJournal() {
-        if let journal = listJournalModel?.journals.first {
-            withAnimation {
-                self.journal = journal
-            }
+        if var _journal = listJournalModel.journals.first,
+           let _parentId = listJournalModel.parentId
+        {
+            _journal.parentId = _parentId
+            self.journal.item = _journal
         }
     }
     

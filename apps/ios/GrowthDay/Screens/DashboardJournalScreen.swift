@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import SwiftData
+import Amplify
 
 struct DashboardJournalScreen: View {
     @Query var cards: [DashboardCardItemModel]
@@ -9,7 +10,7 @@ struct DashboardJournalScreen: View {
     @Environment(ListJournalModel.self) private var listJournalModel
     @State private var createJournalModel = CreateJournalModel()
     @State private var status: StreakIndicatorStatus
-    @State var journal: Journal?
+    @State var journal: WrappedStruct<Journal?> = WrappedStruct(withItem: nil)
     var step: GrowthLoopStep
     var onComplete: (() -> Void)? = nil
     
@@ -44,10 +45,10 @@ struct DashboardJournalScreen: View {
                     )
                 } else {
                     if let imageUrl,
-                       let journal
+                       var journalBinding = journal.item
                     {
                         JournalUpdate(
-                            journal: Binding($journal)!,
+                            journal: Binding(get: { journalBinding! }, set: { journalBinding = $0 }),
                             viewModel: listJournalModel,
                             label: label,
                             imageUrl: imageUrl
@@ -66,12 +67,22 @@ struct DashboardJournalScreen: View {
     }
     
     private func getJournal() {
-        if let journal = listJournalModel.journals.first {
-            self.journal = journal
+        if var _journal = listJournalModel.journals.first {
+            _journal.parentId = listJournalModel.parentId
+            self.journal.item = _journal
         }
     }
     
     private func handleComplete() {
         growthLoop.complete(step)
+    }
+}
+
+@Observable
+class WrappedStruct<T> {
+    var item: T?
+    
+    init(withItem item: T?) {
+        self.item = item
     }
 }

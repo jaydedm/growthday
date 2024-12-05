@@ -19,13 +19,20 @@ struct JournalList: View {
                     .applyListRowStyling()
             } else {
                 ForEach($viewModel.journals) { $journal in
-                    JournalCard(journal: $journal)
-                        .applyListRowStyling()
-                        .onAppear {
-                            if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
-                                    viewModel.loadMore()
-                                }
+                    ZStack {
+                        NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
+                            EmptyView()
                         }
+                        .opacity(0)
+
+                        JournalCard(journal: $journal)
+                            .task {
+                                if !viewModel.journals.isEmpty, journal == viewModel.journals.last {
+                                   await viewModel.loadMore()
+                                }
+                            }
+                    }
+                    .applyListRowStyling()
                 }
                 if viewModel.isLoadingMore {
                     loadingSection
@@ -34,7 +41,9 @@ struct JournalList: View {
             }
         }
         .refreshable {
-            viewModel.search()
+            Task {
+                await viewModel.search()
+            }
         }
         .onChange(of: viewModel.growthCoin?.coinsAdded) {
             growthCoinSnackBar.title = "Journal Submitted"
@@ -124,15 +133,19 @@ struct JournalList: View {
     private var journalTypeMenu: some View {
         Menu {
             Button(action: {
-                viewModel.selectedJournalType = nil
-                viewModel.search()
+                Task {
+                    viewModel.selectedJournalType = nil
+                    await viewModel.search()
+                }
             }) {
                 Text("All")
             }
             ForEach(JournalType.allCases, id: \.self) { type in
                 Button(action: {
-                    viewModel.selectedJournalType = type
-                    viewModel.search()
+                    Task {
+                        viewModel.selectedJournalType = type
+                        await viewModel.search()                        
+                    }
                 }) {
                     Text(type.text)
                 }

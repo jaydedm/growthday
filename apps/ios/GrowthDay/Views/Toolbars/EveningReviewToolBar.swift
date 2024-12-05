@@ -2,7 +2,7 @@ import SwiftUI
 
 extension Toolbars {
     @ToolbarContentBuilder
-    static func eveningReviewToolbar(_ title: String? = nil, dismiss: DismissAction) -> some ToolbarContent {
+    static func eveningReviewToolbar(_ title: String? = nil, dismiss: DismissAction, openUrl: OpenURLAction) -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             HStack {
                 Image(systemName: "chevron.left")
@@ -21,7 +21,11 @@ extension Toolbars {
 
         ToolbarItem(placement: .topBarTrailing) {
             Button("View All Entries") {
-                print("open")
+                openUrl(URL(string: "growthday://journal")!)
+
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    dismiss()
+                }
             }
             .buttonStyle(.inline)
         }

@@ -16,33 +16,27 @@ struct JournalCard: View {
     }
 
     var body: some View {
-        ZStack {
-            VStack(alignment: .leading, spacing: 10) {
-                headerView
-                
-                if showTypeChip {
-                    JournalTypeChip(journalType: journal.journalType)
-                }
-                
-                if let imageUrl, let label {
-                    JournalImagePrompt(label: label, imageUrl: imageUrl)
-                }
-                
-                JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
-                JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
+        VStack(alignment: .leading, spacing: 10) {
+            headerView
+            
+            if showTypeChip {
+                JournalTypeChip(journalType: journal.journalType)
             }
-            .padding()
-            .background(Color(UIColor.systemBackground))
-            .cornerRadius(8)
-            .padding(.horizontal)
-            .padding(.vertical, 4)
-            .foregroundColor(.primary)
-            .allowsHitTesting(false)
-            NavigationLink(destination: JournalDetail(journal: $journal, viewModel: viewModel)) {
-                EmptyView()
+            
+            if let imageUrl, let label {
+                JournalImagePrompt(label: label, imageUrl: imageUrl)
+                    .padding(.vertical, 8)
             }
-            .opacity(0)
+            
+            JournalResponseListView(questions: questions, responses: journal.responses?.compactMap { $0 } ?? [], lineLimit: 4, hideEmpty: true)
+            JournalImageGalleryView(journal: $journal, enableFullScreen: false, showAddImage: false)
         }
+        .padding()
+        .background(Color(UIColor.systemBackground))
+        .cornerRadius(8)
+        .padding(.horizontal)
+        .padding(.vertical, 4)
+        .foregroundColor(.primary)
     }
 
 
@@ -77,8 +71,10 @@ struct JournalImageGalleryView: View {
                         enableFullScreen: enableFullScreen
                     ) { imageInput in
                         if let index = journal.images?.firstIndex(where: { $0?.s3Key == imageInput.URL }) {
-                            journal.images?.remove(at: index)
-                            viewModel?.update(journal: journal) // Update if viewModel is provided
+                            Task {
+                                journal.images?.remove(at: index)
+                                await viewModel?.update(journal: journal) // Update if viewModel is provided
+                            }
                         }
                     }
                 }
@@ -91,8 +87,10 @@ struct JournalImageGalleryView: View {
                                 let newImages = inputs.map { input in
                                     JournalImage(height: input.height, width: input.width, s3Key: input.URL)
                                 }
-                                journal.images?.append(contentsOf: newImages)
-                                viewModel?.update(journal: journal)
+                                Task {
+                                    journal.images?.append(contentsOf: newImages)
+                                    await viewModel?.update(journal: journal)                                    
+                                }
                             }
                         },
                         featureName: "journal",

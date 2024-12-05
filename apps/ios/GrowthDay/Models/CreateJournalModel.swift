@@ -75,17 +75,17 @@ class CreateJournalModel {
         }
 
         let images: [JournalImage?] = imageInputs.map {
-                   JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
-               }
-               // Call the createJournal function from viewModel
-               viewModel.create(journal: Journal(
-                   owner: owner,
-                   images: images,
-                   datetime: Temporal.DateTime.now(),
-                   journalType: selectedJournalType,
-                   customPrompts: customPrompts,
-                   responses: responses
-               ))
+           JournalImage(height: $0.height, width: $0.width, s3Key: $0.URL)
+           }
+           // Call the createJournal function from viewModel
+           await viewModel.create(journal: Journal(
+               owner: owner,
+               images: images,
+               datetime: Temporal.DateTime.now(),
+               journalType: selectedJournalType,
+               customPrompts: customPrompts,
+               responses: responses
+           ))
         await dismissKeyboard()
         selectedJournalType = .custom
         initializeQuestionsAndResponses()

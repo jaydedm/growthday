@@ -86,8 +86,17 @@ struct MindsetJournalCard: View {
             }
             .onChange(of: cards) {
                 let parentId = "dashboard#\(Date().formattedAsYYYYMMDD)#\(cards.first?.id ?? "")"
-                listJournalModel = ListJournalModel(parentId: parentId)
-                listJournalModel?.search()
+                listJournalModel = ListJournalModel(source: .dashboardMindset ,parentId: parentId)
+                Task {
+                    await listJournalModel?.search()
+                }
+            }
+            .task {
+                await listJournalModel?.refetchIfNeeded()
+                if let responses = listJournalModel?.journals.first?.responses {
+                    self.response = responses[0]
+                    self.journal = listJournalModel?.journals[0]
+                }
             }
         }
         .padding(.bottom, 20)

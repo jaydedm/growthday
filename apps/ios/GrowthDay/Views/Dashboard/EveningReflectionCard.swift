@@ -24,20 +24,27 @@ struct EveningReflectionCard: View {
                     cardContent
                 }
             } else {
-                NavigationLink(destination: {
-                    EveningReflectionReviewScreen(
-                        dailyLifeScore: dailyLifeScore,
-                        listJournalModel: listJournalModel
-                    )
-                }) {
-                    cardContent
+                if let listJournalModel {
+                    NavigationLink(destination: {
+                        EveningReflectionReviewScreen(
+                            dailyLifeScore: dailyLifeScore
+                        )
+                        .environment(listJournalModel)
+                    }) {
+                        cardContent
+                    }
                 }
             }
         }
         .fullScreenCover(isPresented: $isTakingLifeScoreAssessment) {
             assessmentView
         }
-        .onChange(of: cards) { getJournal() }
+        .onChange(of: cards) {
+            Task { await getJournal() }
+        }
+        .task {
+            await listJournalModel?.refetchIfNeeded()
+        }
         .onChange(of: parentId) { getLifeScoreValue() }
         .onChange(of: status) { getLifeScoreValue() }
         .id(DeepLinks.eveningReflection.rawValue)
@@ -116,10 +123,10 @@ struct EveningReflectionCard: View {
         }
     }
     
-    private func getJournal() {
+    private func getJournal() async {
         parentId = "dashboard#\(Date().formattedAsYYYYMMDD)#\(cards.first?.id ?? "")"
-        listJournalModel = ListJournalModel(parentId: parentId)
-        listJournalModel?.search()
+        listJournalModel = ListJournalModel(source: .dashboardEveningReflection , parentId: parentId)
+        await listJournalModel?.search()
     }
     
     private func getLifeScoreValue() {

@@ -120,8 +120,10 @@ struct JournalUpdate: View {
                 ForEach(images.compactMap { $0 }.map { ImageInput(height: $0.height, width: $0.width, URL: $0.s3Key) }) { imageInput in
                     ImageViewer(imageInput: imageInput, height: 60, width: 60, enableFullScreen: true, showDeleteIcon: true) { imageInput in
                         if let index = journal.images?.firstIndex(where: { $0?.s3Key == imageInput.URL }) {
-                            journal.images?.remove(at: index)
-                            updateJournal()
+                            Task {
+                                journal.images?.remove(at: index)
+                                await updateJournal()
+                            }
                         }
                     }
                     .padding(.horizontal, 2)
@@ -144,8 +146,10 @@ struct JournalUpdate: View {
                             let newImages = inputs.map { input in
                                 JournalImage(height: input.height, width: input.width, s3Key: input.URL)
                             }
-                            journal.images?.append(contentsOf: newImages)
-                            updateJournal()
+                            Task {
+                                journal.images?.append(contentsOf: newImages)
+                                await updateJournal()
+                            }
                         },
                         featureName: "journal",
                         access: .private,
@@ -161,9 +165,11 @@ struct JournalUpdate: View {
                     if currentQuestionIndex < journal.questions.count - 1 {
                         currentQuestionIndex += 1
                     } else {
-                        updateJournal()
-                        clearLocalStorage()
-                        dismiss()
+                        Task {
+                            await updateJournal()
+                            clearLocalStorage()
+                            dismiss()
+                        }
                     }
                 }) {
                     Text(currentQuestionIndex < journal.questions.count - 1 ? "Next" : "Update")
@@ -177,9 +183,9 @@ struct JournalUpdate: View {
     }
 
 
-    private func updateJournal() {
+    private func updateJournal() async {
         journal.responses = editedResponses
-        viewModel.update(journal: journal)
+        await viewModel.update(journal: journal)
     }
     private func loadFromLocalStorage() {
         do {

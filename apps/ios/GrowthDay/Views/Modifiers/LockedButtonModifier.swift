@@ -14,7 +14,7 @@ struct LockedButtonModifier: ViewModifier {
         guard let user = authSession.user else { return }
         
         if user.isInGroup(.dev) {
-            return
+            return isLocked = false
         }
         
         isLocked = await !RevenueCatService.hasValidEntitlement(entitlements, cachePolicy: cachePolicy)
