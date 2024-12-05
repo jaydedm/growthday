@@ -1193,7 +1193,8 @@
         "invite": "Invitez plus d'amis",
         "title": "Vous participez à <0>{title}</0>"
       },
-      "start-button": "Démarrer Meetup"
+      "start-button": "Démarrer Meetup",
+      "startTime": "{StartTime} À {EndTime}"
     },
     "edit": {
       "breadcrumb": {

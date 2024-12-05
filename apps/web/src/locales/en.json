@@ -1193,7 +1193,8 @@
         "invite": "Invite more friends",
         "title": "You are attending <0>{title}</0>"
       },
-      "start-button": "Start"
+      "start-button": "Start",
+      "startTime": "{startTime} TO {endTime}"
     },
     "edit": {
       "breadcrumb": {

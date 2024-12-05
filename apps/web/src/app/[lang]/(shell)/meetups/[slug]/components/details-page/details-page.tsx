@@ -1,9 +1,8 @@
 import { AspectRatio } from '@/components/aspect-ratio';
 import { RenderHTML } from '@/libs/editor/html';
 import { staticImages } from '@/utils/static-images';
-import { Plural, Trans } from '@lingui/macro';
+import { Trans } from '@lingui/macro';
 import {
-  AccessTime,
   AssignmentOutlined,
   CalendarToday
 } from '@mui/icons-material';
@@ -13,7 +12,6 @@ import dayjs from 'dayjs';
 import Image from 'next/image';
 import { Suspense } from 'react';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
-import { TimezoneLabel } from '../../../components/timezone-label';
 import { MeetupHeaderBanner } from './meetup-header-banner';
 import { EndedCanceledThumbnailBanner } from './ended-canceled-thumbnail-banner';
 import { HostInformation } from './host-information';
@@ -23,6 +21,7 @@ import { MeetupUpdater } from './meetup-updater';
 import { RsvpCount } from './rsvp-count';
 import { RsvpStatus } from './rsvp-status';
 import { HostMeetupMenu } from './meetup-menu';
+import { MeetupTime } from './meetup-time';
 
 type MeetupHeaderProps = Pick<DetailsPageProps, 'serverMeetup'>;
 
@@ -40,7 +39,7 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
       >
         <Grid container spacing={{ xs: 1, sm: 2 }} sx={{ minHeight: 40 }}>
           <Grid xs={12} sm={'auto'}>
-            <Typography variant="body2" alignItems={'center'} display={'flex'}>
+            <Typography variant="body2" alignItems={'center'} display={'flex'} sx={{ mt: 0.5 }}>
               <CalendarToday
                 fontSize="small"
                 sx={{ mr: 0.5, display: 'inline-block' }}
@@ -48,23 +47,13 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
               {dayjs
                 .utc(serverMeetup.startTime)
                 .tz()
-                .format('dddd, MMM D, YYYY H:mma')}
-              <TimezoneLabel />
+                .format('dddd, MMM D, YYYY')}
             </Typography>
           </Grid>
           <Grid xs={12} sm={'auto'}>
-            <Typography variant="body2" alignItems={'center'} display={'flex'}>
-              <AccessTime
-                fontSize="small"
-                sx={{ mr: 0.5, display: 'inline-block' }}
-              />
-              <Plural
-                id="meetups.details.duration"
-                value={duration}
-                one="# minute"
-                other="# minutes"
-              />
-            </Typography>
+            <Box sx={{ mt: 0.5 }}>
+              <MeetupTime meetup={serverMeetup} duration={duration} />
+            </Box>
           </Grid>
           {serverMeetup.liveState === 'LIVE' && (
             <Grid>

@@ -1193,7 +1193,8 @@
         "invite": "Convide mais amigos",
         "title": "Você está participando de <0>{title}</0>"
       },
-      "start-button": "Comece o Meetup"
+      "start-button": "Comece o Meetup",
+      "startTime": "{startTime} ATÉ {endTime}"
     },
     "edit": {
       "breadcrumb": {

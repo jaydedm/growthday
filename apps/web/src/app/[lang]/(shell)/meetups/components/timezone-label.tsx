@@ -5,7 +5,14 @@ import { getTimezoneInfo } from '@/components/forms/timezone-select/utils/get-ti
 import dayjs from 'dayjs';
 import { NoSsr } from '@mui/material';
 
-export function TimezoneLabel() {
+export type TimezoneLabelWrapper = 'parenthesis' | 'none';
+
+
+export type TimezoneLabelProps = {
+  wrapper?: TimezoneLabelWrapper; 
+}
+
+export function TimezoneLabel({ wrapper = 'parenthesis' }: TimezoneLabelProps) {
   const { options: timezones } = useTimezoneSelect({ labelStyle: 'abbrev' });
 
   const currentTimezone = useMemo(
@@ -13,5 +20,11 @@ export function TimezoneLabel() {
     [timezones]
   );
 
-  return <NoSsr>{!!currentTimezone && ` (${currentTimezone.abbrev})`}</NoSsr>;
+  const label = currentTimezone
+    ? wrapper === 'parenthesis'
+      ? ` (${currentTimezone.abbrev})`
+      : ` ${currentTimezone.abbrev}`
+    : null;
+
+  return <NoSsr>{!!currentTimezone && label}</NoSsr>;
 }
