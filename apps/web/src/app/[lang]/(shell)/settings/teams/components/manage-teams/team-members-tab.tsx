@@ -39,7 +39,7 @@ export function TeamMembersTabs({
   const onCancel = useStableCallback(async () => {
     try {
       await Promise.all(
-        Array.from(selectedMemberIds).map((id) => cancelRenewal({ id }))
+        Array.from(selectedMemberIds).map((uuid) => cancelRenewal({ uuid }))
       );
       onCanceled?.();
       snackbarStore.set.create(

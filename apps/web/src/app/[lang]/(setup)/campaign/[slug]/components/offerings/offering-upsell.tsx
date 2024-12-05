@@ -99,16 +99,18 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
       />
       {!!offering.products?.items?.length && (
         <Stack direction="column">
-          {offering.products.items.map((offeringProduct) => (
-            <StyledRadio
-              checked={selectedProduct?.id === offeringProduct.product.id}
-              value={offeringProduct.product.id}
-              onChange={() => handleProductSelect(offeringProduct.product)}
-              name={offering.id}
-              key={offeringProduct.product.id}
-              label={offeringProduct.product.name}
-            />
-          ))}
+          {offering.products.items
+            ?.filter((offeringProduct) => offeringProduct.product)
+            ?.map((offeringProduct) => (
+              <StyledRadio
+                checked={selectedProduct?.id === offeringProduct.product.id}
+                value={offeringProduct.product.id}
+                onChange={() => handleProductSelect(offeringProduct.product)}
+                name={offering.id}
+                key={offeringProduct.product.id}
+                label={offeringProduct.product.name}
+              />
+            ))}
         </Stack>
       )}
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}

@@ -113,7 +113,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
               (member) =>
                 member.subscriptionState === TeamMemberSubscriptionState.ACTIVE
             )
-            .map((member) => member.id)
+            .map((member) => member.uuid)
         )
       );
     } else {
@@ -164,7 +164,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
     const isCanceled =
       member.subscriptionState === TeamMemberSubscriptionState.CANCELED;
     const labelId = `team-member-${index}`;
-    const isSelected = selectedMemberIds.has(member.id);
+    const isSelected = selectedMemberIds.has(member.uuid);
 
     return (
       <>
@@ -173,7 +173,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
             disabled={isCanceled}
             color="primary"
             checked={isSelected}
-            onChange={() => toggleMemberSelection(member.id)}
+            onChange={() => toggleMemberSelection(member.uuid)}
             inputProps={{
               'aria-labelledby': labelId
             }}

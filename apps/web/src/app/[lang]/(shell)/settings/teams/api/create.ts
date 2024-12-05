@@ -2,11 +2,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import {
-  PurchaseTeamMutationVariables, CreateTeamMemberInput,
+  PurchaseTeamMutationVariables,
+  CreateTeamMemberInput,
   TeamMemberSubscriptionState
 } from '@/__generated__/API';
+import { v4 } from 'uuid';
 import { getTeamQueryKey, Team } from './read/query-options';
-import dayjs from 'dayjs';
 
 export function usePurchaseTeam() {
   const graphql = useGraphqlClient();
@@ -36,8 +37,8 @@ export function useCreateTeamMember(teamId: string) {
     ) {
       const { errors, data } = await graphql.models.TeamMember.create({
         subscriptionState: TeamMemberSubscriptionState.ACTIVE,
-        createdAt: dayjs.tz().toISOString(),
         teamId,
+        uuid: v4(),
         ...input
       });
 

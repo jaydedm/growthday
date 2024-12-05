@@ -46,7 +46,7 @@ export function OfferingMain({
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFree ? 'FREE' : 'PAID',
-        products: offering.products?.items
+        products: offering.products
           ?.filter((item) => item.product)
           ?.map((item) => ({
             id: item.product.id,

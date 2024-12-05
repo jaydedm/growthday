@@ -76,7 +76,7 @@ export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
 }
 
 export const teamMemberSelectionSet = [
-  'id',
+  'uuid',
   'email',
   'firstName',
   'lastName',
@@ -117,12 +117,12 @@ export function listTeamMembersQuery(
         return { data: [], nextToken: null };
       }
       const { errors, data, nextToken } =
-        await graphqlClient.models.TeamMember.listTeamMemberByTeamIdAndCreatedAt(
+        await graphqlClient.models.TeamMember.listTeamMemberByTeamIdAndFirstNameAndLastName(
           {
             teamId
           },
           {
-            sortDirection: 'DESC',
+            sortDirection: 'ASC',
             selectionSet: teamMemberSelectionSet,
             nextToken: pageParam,
             limit: TeamMemberPageSize

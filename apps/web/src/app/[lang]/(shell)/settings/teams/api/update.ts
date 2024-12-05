@@ -19,7 +19,7 @@ export function useCancelTeamMemberRenewal() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    async mutationFn(input: Pick<UpdateTeamMemberInput, 'id'>) {
+    async mutationFn(input: Pick<UpdateTeamMemberInput, 'uuid'>) {
       const { data, errors } = await graphqlClient.models.TeamMember.update({
         ...input,
         subscriptionState: TeamMemberSubscriptionState.CANCELED
@@ -50,7 +50,7 @@ export function useCancelTeamMemberRenewal() {
             if (!draft) return;
             draft.pages.forEach((page) => {
               page.data.forEach((member) => {
-                if (input.id === member.id) {
+                if (input.uuid === member.uuid) {
                   member.subscriptionState =
                     TeamMemberSubscriptionState.CANCELED;
                 }
