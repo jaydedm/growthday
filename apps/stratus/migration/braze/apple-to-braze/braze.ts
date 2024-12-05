@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getEntitlementsWithCache } from './utils/entitlements';
+import { getEntitlementsWithCache } from '../../common/entitlements';
 import { getSubscriptionsWithCache } from './utils/subscription';
 import { getMembershipStatusWithCache } from './utils/membership-status';
 import phone from 'phone';
@@ -9,7 +9,7 @@ import {
   BrazeTrackRequest,
   BrazeUserAttributes
 } from '@/common/types/types-braze';
-import { PRODUCTS_MAP } from './utils/products';
+import { PRODUCTS_MAP } from '../../common/products';
 
 enum PurchaseEventType {
   CANCELLED = 'cancellation',

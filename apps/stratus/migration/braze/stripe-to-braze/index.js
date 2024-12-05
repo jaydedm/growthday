@@ -1,9 +1,14 @@
 import { promises as fs } from 'fs';
 import pLimit from 'p-limit';
 import Stripe from 'stripe';
-import axios from 'axios';
-import { parse as csvParse } from 'csv-parse';
-import { createObjectCsvWriter } from 'csv-writer';
+import { buildBrazeAttributes } from './braze.js';
+import {
+  failureWriter,
+  parseCSV,
+  saveProcessedItems,
+  successWriter
+} from './utils/csv-utils.js';
+import { sendToBraze } from '../../common/braze-client.js';
 
 // Initialize Stripe with API key
 const STRIPE_KEY = process.env.STRIPE_SECRET_KEY;
@@ -16,52 +21,6 @@ const stripe = new Stripe(STRIPE_KEY);
 // Constants and Enums
 const BATCH_SIZE = 5;
 const RETRY_DELAY = 5000;
-
-const ENTITLEMENT_MAP = {
-  entl0195e6c83b: '01_STARTER',
-  entl06593db927: '02_CONFIDENCE_MASTERCLASS',
-  entl122ff218ed: '01_MASTERY',
-  entl128f8a1133: '02_OVERCOME_STRESS_MASTERCLASS',
-  entl1482a0322e: '02_HIGH_PERFORMANCE_GPS',
-  entl190a6166d7: '03_CHPC',
-  entl20055c1c56: '02_HPS',
-  entl4decbc2157: '01_PRO',
-  entl50058fc5c6: '02_SELF_DISCIPLINE_MASTERY_COLLECTION',
-  entl5c855ad6da: '02_FOCUS_DISCIPLINE_MASTERCLASS',
-  entl60b4f71c98: '02_WEALTH_HABIT_MASTERCLASS',
-  entl80f6085a7e: '02_RELATIONSHIP_EVENT',
-  entl9df49d5481: '01_AUDIO_COURSES',
-  entla538d953a4: '05_TEAMS',
-  entlaba5b92874: '02_PRODUCTIVITY_MASTERCLASS',
-  entlb5e47058f6: '02_ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS',
-  entlb9a2081398: '02_MINDSET_RESILIENCE_MASTERCLASS',
-  entlc58f4deb58: '02_PERSUASION_MASTERCLASS',
-  entlc59c547968: '02_SUCCESS_ACCELERATOR',
-  entlca19688456: '06_ULTRA',
-  entld40f1b969f: '02_SECRETS_OF_THE_TOP_2',
-  entlf8f52a393a: '01_VIDEO_COURSES'
-};
-
-const ENTITLEMENTS_TO_SKIP = new Set([
-  'price_1JRuTlFBHm5Si8uCKGgCc7OG',
-  'price_1JEU1LFBHm5Si8uChLD1Neak',
-  'price_1JRuUHFBHm5Si8uCW7Gt4zWs',
-  'price_1JETzmFBHm5Si8uCJmwJ4eW0'
-]);
-
-const MembershipStatus = {
-  NONE: 'none',
-  ACTIVE: 'active',
-  TRIAL: 'trial',
-  CANCELLED: 'cancelled',
-  CANCELLED_TRIAL: 'cancelled_trial',
-  GRACE_PERIOD: 'grace_period',
-  GRACE_PERIOD_TRIAL: 'grace_period_trial',
-  EXPIRED: 'expired',
-  EXPIRED_PROMOTIONAL: 'expired_promotional',
-  PAUSED: 'paused',
-  UNKNOWN: 'unknown'
-};
 
 const SubscriptionEventType = {
   INITIAL_PURCHASE: 'initial_purchase',
@@ -79,62 +38,6 @@ const processedSubscriptions = new Set();
 const processedInvoices = new Set();
 const customerUuidMap = new Map();
 const userDataMap = new Map();
-const entitlementsCache = new Map();
-const membershipStatusCache = new Map();
-
-// CSV Writers setup
-const successfulMigrationsWriter = createObjectCsvWriter({
-  path: 'successful_migrations.csv',
-  append: true,
-  header: [
-    { id: 'customerId', title: 'Customer ID' },
-    { id: 'subscriptionId', title: 'Subscription ID' },
-    { id: 'uuid', title: 'UUID' },
-    { id: 'timestamp', title: 'Timestamp' }
-  ]
-});
-
-const failedMigrationsWriter = createObjectCsvWriter({
-  path: 'failed_migrations.csv',
-  append: true,
-  header: [
-    { id: 'customerId', title: 'Customer ID' },
-    { id: 'subscriptionId', title: 'Subscription ID' },
-    { id: 'uuid', title: 'UUID' },
-    { id: 'error', title: 'Error' },
-    { id: 'timestamp', title: 'Timestamp' }
-  ]
-});
-
-const processedItemsWriter = createObjectCsvWriter({
-  path: 'processed_items.csv',
-  append: true,
-  header: [
-    { id: 'id', title: 'ID' },
-    { id: 'type', title: 'Type' },
-    { id: 'timestamp', title: 'Timestamp' }
-  ]
-});
-
-function parseCSV(csvData) {
-  return new Promise((resolve, reject) => {
-    csvParse(
-      csvData,
-      {
-        columns: true, // Treat first line as headers
-        skip_empty_lines: true,
-        trim: true
-      },
-      (error, records) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve(records);
-        }
-      }
-    );
-  });
-}
 
 // Cache initialization and management
 async function initializeCache() {
@@ -176,34 +79,10 @@ async function initializeCache() {
   }
 }
 
-async function saveProcessedItems(items, type) {
-  const records = items.map((id) => ({
-    id,
-    type,
-    timestamp: new Date().toISOString()
-  }));
-  await processedItemsWriter.writeRecords(records);
-}
-
-// Utility functions
-function splitName(fullName) {
-  if (!fullName) return { firstName: '', lastName: '' };
-  const parts = fullName.trim().split(/\s+/);
-  return parts.length === 1
-    ? { firstName: parts[0], lastName: '' }
-    : { firstName: parts[0], lastName: parts.slice(1).join(' ') };
-}
-
 function isWithinDays(timestamp1, timestamp2, days) {
   const diffMs = Math.abs(timestamp1 - timestamp2) * 1000;
   const dayMs = days * 24 * 60 * 60 * 1000;
   return diffMs <= dayMs;
-}
-
-function isVideoOrAudioCourse(subscription) {
-  return subscription.items.data.some((item) =>
-    ENTITLEMENTS_TO_SKIP.has(item.price.id)
-  );
 }
 
 // Main entry point
@@ -327,7 +206,7 @@ async function processInvoiceChunk(invoices) {
           processedInvoices.add(invoice.id);
           newlyProcessed.add(invoice.id);
 
-          await successfulMigrationsWriter.writeRecords([
+          await successWriter.writeRecords([
             {
               customerId,
               subscriptionId: invoice.id,
@@ -336,7 +215,7 @@ async function processInvoiceChunk(invoices) {
             }
           ]);
         } catch (error) {
-          await failedMigrationsWriter.writeRecords([
+          await failureWriter.writeRecords([
             {
               customerId: invoice.customer,
               subscriptionId: invoice.id,
@@ -495,7 +374,7 @@ async function processSubscription(subscription) {
       await sendToBraze(brazeTrackRequest);
     }
 
-    await successfulMigrationsWriter.writeRecords([
+    await successWriter.writeRecords([
       {
         customerId,
         subscriptionId: subscription.id,
@@ -507,7 +386,7 @@ async function processSubscription(subscription) {
     processedSubscriptions.add(subscription.id);
     return 'success';
   } catch (error) {
-    await failedMigrationsWriter.writeRecords([
+    await failureWriter.writeRecords([
       {
         customerId,
         subscriptionId: subscription.id,
@@ -517,30 +396,6 @@ async function processSubscription(subscription) {
       }
     ]);
     return 'failed';
-  }
-}
-
-async function sendToBraze(trackRequest) {
-  try {
-    const response = await axios.post(
-      `${BRAZE_URL}/users/track`,
-      trackRequest,
-      {
-        headers: {
-          Authorization: `Bearer ${BRAZE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    );
-
-    if (response.data.message !== 'success') {
-      throw new Error(`Braze API returned: ${response.data.message}`);
-    }
-
-    return response.data;
-  } catch (error) {
-    console.error(`Error sending to Braze: ${error.message}`);
-    throw error;
   }
 }
 
@@ -731,142 +586,4 @@ function determineStripeEventType(invoice, allInvoices, subscription) {
   }
 
   return null;
-}
-
-async function buildBrazeAttributes(uuid, customerId) {
-  const userData = userDataMap.get(uuid);
-  if (!userData) return {};
-
-  const [activeEntitlements, membershipStatus] = await Promise.all([
-    getEntitlementsWithCache(uuid),
-    getMembershipStatusWithCache(uuid, customerId)
-  ]);
-
-  // Split the full name into first and last name
-  const { firstName, lastName } = splitName(userData.fullName);
-
-  return {
-    external_id: uuid,
-    email: userData.email,
-    first_name: firstName,
-    last_name: lastName,
-    phone: userData.phone,
-    active_entitlement_ids: activeEntitlements,
-    gd_membership_status: membershipStatus,
-    stripe_customer_id: customerId
-  };
-}
-
-// Cache handlers
-async function getEntitlementsWithCache(uuid) {
-  if (entitlementsCache.has(uuid)) {
-    return entitlementsCache.get(uuid);
-  }
-  const data = await getActiveEntitlements(uuid);
-  entitlementsCache.set(uuid, data);
-  return data;
-}
-
-async function getMembershipStatusWithCache(uuid, customerId) {
-  if (membershipStatusCache.has(uuid)) {
-    return membershipStatusCache.get(uuid);
-  }
-  const status = await calculateMembershipStatus(uuid, customerId);
-  membershipStatusCache.set(uuid, status);
-  return status;
-}
-
-// Fetch active entitlements from RevenueCat
-async function getActiveEntitlements(uuid) {
-  try {
-    const response = await axios.get(
-      `https://api.revenuecat.com/v2/projects/625793d6/customers/${uuid}/active_entitlements`,
-      {
-        headers: {
-          Authorization: `Bearer ${RC_V2_KEY}`
-        }
-      }
-    );
-
-    return response.data.items
-      .map((item) => ENTITLEMENT_MAP[item.entitlement_id])
-      .filter(Boolean);
-  } catch (error) {
-    console.error(
-      `Failed to fetch active entitlements for UUID ${uuid}:`,
-      error.message
-    );
-    return [];
-  }
-}
-
-// Calculate membership status from Stripe subscriptions
-async function calculateMembershipStatus(uuid, customerId) {
-  try {
-    // Fetch all subscriptions for the customer
-    const subscriptions = await stripe.subscriptions.list({
-      customer: customerId,
-      limit: 100
-    });
-
-    if (subscriptions.data.length === 0) {
-      return MembershipStatus.NONE;
-    }
-
-    // Filter and sort subscriptions
-    const filteredSubs = subscriptions.data
-      .filter((sub) => !isVideoOrAudioCourse(sub))
-      .sort((a, b) => b.current_period_end - a.current_period_end);
-
-    if (filteredSubs.length === 0) {
-      return MembershipStatus.EXPIRED;
-    }
-
-    const activeSubs = filteredSubs.filter((sub) =>
-      ['active', 'trialing', 'past_due'].includes(sub.status)
-    );
-
-    if (activeSubs.length === 0) {
-      return MembershipStatus.EXPIRED;
-    }
-
-    const latestActiveSub = filteredSubs[0];
-    return determineSubscriptionStatus(latestActiveSub);
-  } catch (error) {
-    console.error(
-      `Failed to calculate membership status for UUID ${uuid}:`,
-      error
-    );
-    return MembershipStatus.UNKNOWN;
-  }
-}
-
-function determineSubscriptionStatus(subscription) {
-  const willNotRenew = subscription.cancel_at_period_end;
-
-  switch (subscription.status) {
-    case 'active':
-      return willNotRenew
-        ? MembershipStatus.CANCELLED
-        : MembershipStatus.ACTIVE;
-    case 'trialing':
-      return willNotRenew
-        ? MembershipStatus.CANCELLED_TRIAL
-        : MembershipStatus.TRIAL;
-    case 'past_due':
-      if (
-        subscription.trial_end &&
-        Date.now() / 1000 < subscription.trial_end
-      ) {
-        return willNotRenew
-          ? MembershipStatus.GRACE_PERIOD_TRIAL
-          : MembershipStatus.GRACE_PERIOD;
-      }
-      return MembershipStatus.GRACE_PERIOD;
-    case 'incomplete':
-    case 'incomplete_expired':
-      return MembershipStatus.PAUSED;
-    default:
-      return MembershipStatus.UNKNOWN;
-  }
 }

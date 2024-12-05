@@ -1,5 +1,5 @@
-import strapiProducts from '../../strapi-products/output/strapi-products.json';
-import strapiProductNamespaces from '../../strapi-products/output/strapi-product-namespaces.json';
+import strapiProducts from '../braze/strapi-products/output/strapi-products.json';
+import strapiProductNamespaces from '../braze/strapi-products/output/strapi-product-namespaces.json';
 
 export interface Product {
   billingInterval: string;

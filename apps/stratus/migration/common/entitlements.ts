@@ -1,4 +1,4 @@
-import { entitlements } from '../../strapi-products/entitlement';
+import { entitlements } from '../braze/strapi-products/entitlement';
 import axios from 'axios';
 
 // In mem cache
