@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.growthday.R
 import com.growthday.styles.DayBreak
+import com.growthday.styles.Neutral200_Dark
+import com.growthday.styles.Neutral600
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isValidPhoneNumber
@@ -112,7 +114,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             Text(
                                 text = stringResource(id = R.string.first_name_required),
                                 style = typography(TextVariant.BodySmall),
-                                color = Color.Gray,
+                                color = Neutral200_Dark
                             )
                         },
                         isError = showValidationErrors && firstNameError,
@@ -122,11 +124,12 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White,
-                            errorContainerColor = Color.White,
+                            focusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            errorContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            focusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
-                            unfocusedBorderColor = Color.Gray,
+                            unfocusedBorderColor = Neutral600,
                         )
                     )
 
@@ -148,7 +151,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             Text(
                                 text = stringResource(id = R.string.last_name_required),
                                 style = typography(TextVariant.BodySmall),
-                                color = Color.Gray
+                                color = Neutral200_Dark
                             )
                         },
                         isError = showValidationErrors && lastNameError,
@@ -158,11 +161,12 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White,
-                            errorContainerColor = Color.White,
+                            focusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            errorContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            focusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
-                            unfocusedBorderColor = Color.Gray
+                            unfocusedBorderColor = Neutral600
                         )
                     )
 
@@ -186,7 +190,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             Text(
                                 text = "${stringResource(R.string.phone_number)}*",
                                 style = typography(TextVariant.BodySmall),
-                                color = Color.Gray,
+                                color = Neutral200_Dark
                             )
                         },
                         prefix = {
@@ -214,11 +218,12 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White,
-                            errorContainerColor = Color.White,
+                            focusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            errorContainerColor = MaterialTheme.colorScheme.onSecondary,
+                            focusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
-                            unfocusedBorderColor = Color.Gray
+                            unfocusedBorderColor = Neutral600
                         )
                     )
 
