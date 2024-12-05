@@ -7,9 +7,9 @@ import { EntityType } from '@/__generated__/API';
 import { getDashboardProgressQueryKey } from '@/api/dashboard/query-options';
 import { getDashboardCardQueryKey } from '@/api/dashboard/query-options';
 import { getDashboardStreakQueryKey } from '@/api/dashboard/query-options';
-import { GetLeaderboard } from '@/api/leaderboard/types';
 import dayjs from 'dayjs';
 import { dashboardDevToolStore } from '@/stores/dashboard-dev-tool-store';
+import { DashboardStreak } from '@/api/dashboard/types';
 
 /**
  * Map app specific feature labels to braze feature labels.
@@ -51,7 +51,7 @@ export function sendBrazeDashboardCompleteEvents(
   const cards = sortBy(dashboardCard?.children, 'order').filter(
     (card) => card.type
   );
-  
+
   const selectedCard = cards?.find(card => card.id === itemId);
   const tasksCompleted = progress
     ? (progress.children || []).filter(child => child.completeTime !== null).length
@@ -133,8 +133,8 @@ export function getEntityFromCache(queryClient: QueryClient, card: DashboardCard
 export function getStreakCountFromCache(queryClient: QueryClient, date: string) {
   const startOfWeek = dayjs.tz(date).startOf('week').format('YYYY-MM-DD');
   const dashboardStreakQueryKey = getDashboardStreakQueryKey(startOfWeek);
-  const streakData = queryClient.getQueryData<GetLeaderboard>(dashboardStreakQueryKey);
-  const streakCount = streakData?.highestStreakCount || 0;
+  const streakData = queryClient.getQueryData<DashboardStreak>(dashboardStreakQueryKey);
+  const streakCount = streakData?.count || 0;
   return streakCount;
 }
 
