@@ -74,7 +74,7 @@ fun MeetupDetailsBottomBar(
                         text = it,
                         fontStyle = FontStyle.Italic,
                         style = typography(textVariant = TextVariant.SubHeading2),
-                        color = MaterialTheme.colorScheme.onSecondary
+                        color = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }
