@@ -11,7 +11,6 @@ import { getLeaderboardQueryKey } from './query-options';
 import { GetLeaderboard, getLeaderboardSelectionSet } from './types';
 
 export function useOnUpdateLeaderboard(owner: string, month: string) {
-  const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const queryKey = getLeaderboardQueryKey(month);
   const graphqlClient = useGraphqlClient();
@@ -21,7 +20,7 @@ export function useOnUpdateLeaderboard(owner: string, month: string) {
       queryClient.setQueryData<GetLeaderboard>(queryKey, (data) => {
         if (
           data &&
-          data.owner === userId &&
+          updatedLeaderboard?.owner === owner &&
           dayjs(updatedLeaderboard.updatedAt).isAfter(data.updatedAt)
         ) {
           return produce(data, (draft) => {
@@ -31,7 +30,7 @@ export function useOnUpdateLeaderboard(owner: string, month: string) {
         return data;
       });
     },
-    [queryClient, queryKey, userId]
+    [queryClient, queryKey, owner]
   );
 
   useEffect(() => {

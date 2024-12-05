@@ -32,7 +32,9 @@ export const dashboardStreakSelectionSet = [
   'id',
   'startDate',
   'lastActiveDate',
-  'count'
+  'owner',
+  'count',
+  'updatedAt'
 ] as const;
 
 export type DashboardStreak = SelectionSet<

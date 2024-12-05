@@ -3,6 +3,7 @@
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQueryClient } from '@tanstack/react-query';
+import dayjs from 'dayjs';
 import { produce } from 'immer';
 import { useCallback, useEffect } from 'react';
 import { getDashboardStreakQueryKey } from './query-options';
@@ -21,13 +22,16 @@ export function useOnUpdateDashboardStreak(
   const onSubscribe = useCallback(
     (streak: DashboardStreak) => {
       queryClient.setQueryData<DashboardStreak[]>(queryKey, (data) => {
-        if (data) {
+        if (data && streak?.owner === owner) {
           return produce(data, (draft) => {
             const index = draft.findIndex(
               (draftStreak) => draftStreak.id === streak.id
             );
+
             if (index > -1) {
-              draft[index] = streak;
+              if (dayjs(streak.updatedAt).isAfter(draft[index].updatedAt)) {
+                draft[index] = streak;
+              }
             } else {
               draft.push(streak);
             }
@@ -37,7 +41,7 @@ export function useOnUpdateDashboardStreak(
       });
       stableCallback?.(streak);
     },
-    [queryClient, queryKey, stableCallback]
+    [queryClient, queryKey, owner, stableCallback]
   );
 
   useEffect(() => {
