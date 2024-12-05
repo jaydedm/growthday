@@ -1,17 +1,15 @@
 'use client';
 
+import { OfferingMain } from './offerings/offering-main';
+import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { authStore } from '@/stores/auth-store';
-import { Collapse } from '@mui/material';
-import { styled } from '@mui/material/styles';
-import { CampaignStep1 } from './campaign-step-1';
-import { CampaignStep2 } from './campaign-step-2';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { useBoolean } from 'usehooks-ts';
-import { usePurchaseProducts } from '../../../../../../api/purchase';
+import { usePurchaseProducts } from '@/api/purchase';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { Product } from '@/api/payments/types';
 import { campaignStore } from '../store/campaign-store';
@@ -24,18 +22,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CampaignOfferingStack, Offering } from '../api/types';
 import { useGetOfferingStack, useStreamingGetCampaign } from '../api/get';
-
-const Container = styled(Box)(({ theme: { breakpoints } }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 12,
-  [breakpoints.up('sm')]: {
-    gap: 16
-  },
-  [breakpoints.up('md')]: {
-    gap: 24
-  }
-}));
 
 export type CampaignPageContentProps = {
   slug: string;
@@ -61,15 +47,15 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   });
   const [isOrderBumpSelected, setIsOrderBumpSelected] = useState(false);
 
-  const { value: isExpanded, setTrue: setExpanded } = useBoolean(
+  const { value: isOptedIn, setTrue: setIsOptedIn } = useBoolean(
     isFree || isSignedIn
   );
-  const [email, setEmail] = useState('');
+
   useEffect(() => {
     if (isFree) {
-      setExpanded();
+      setIsOptedIn();
     }
-  }, [isFree, setExpanded]);
+  }, [isFree, setIsOptedIn]);
 
   // Lazy load upsells for speeding up upsells on next page
   useGetOfferingStack(slug);
@@ -149,38 +135,41 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     return null;
   }
 
+  const title = !isOptedIn ? (
+    <Trans id="campaign.offering.whatsYourEmail">What&apos;s your email?</Trans>
+  ) : isFree ? (
+    <Trans id="campaign.offering.freeAccess">Get Free Access</Trans>
+  ) : (
+    <Trans id="campaign.offering.confirmOrder">Confirm your order</Trans>
+  );
+
   return (
-    <Container
-      sx={{
-        maxWidth: 560,
-        marginX: 'auto',
-        pb: 4
-      }}
+    <Box
+      display="flex"
+      flexDirection="column"
+      gap={{ xs: 1.5, sm: 2, md: 3 }}
+      maxWidth={560}
+      marginX="auto"
+      pb={4}
     >
-      <Collapse in={!isExpanded} mountOnEnter unmountOnExit>
-        <Container>
-          <CampaignStep1
-            formId={formId}
-            onNext={(email) => {
-              setEmail(email);
-              setExpanded();
-            }}
+      <Typography variant="h6" textAlign="center">
+        {title}
+      </Typography>
+      <OfferingMain
+        isOptedIn={isOptedIn}
+        offering={mainOffering}
+        isFree={isFree}
+        formId={formId}
+        afterSubmit={handleAfterSubmit}
+        setIsOptedIn={setIsOptedIn}
+      >
+        {orderBump && (
+          <OfferingOrderBump
+            offering={orderBump}
+            onSelect={setIsOrderBumpSelected}
           />
-        </Container>
-      </Collapse>
-      <Collapse in={isExpanded} mountOnEnter unmountOnExit>
-        <Container>
-          <CampaignStep2
-            email={email}
-            formId={formId}
-            isFree={isFree}
-            offering={mainOffering}
-            afterSubmit={handleAfterSubmit}
-            orderBump={orderBump}
-            setIsOrderBumpSelected={setIsOrderBumpSelected}
-          />
-        </Container>
-      </Collapse>
+        )}
+      </OfferingMain>
       <Typography textAlign="center" color="text.secondary" variant="caption">
         <Trans id="campaign.spam-warning">
           You&apos;re one step away from extraordinary growth in your life.
@@ -205,6 +194,6 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           .
         </Trans>
       </Typography>
-    </Container>
+    </Box>
   );
 }

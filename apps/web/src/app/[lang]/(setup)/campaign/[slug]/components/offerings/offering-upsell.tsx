@@ -30,11 +30,13 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         products:
-          offering.products?.items?.map((item) => ({
-            id: item.product.id,
-            priceId: item.product.priceId,
-            name: item.product.name
-          })) ?? []
+          offering.products?.items
+            ?.filter((item) => item.product)
+            ?.map((item) => ({
+              id: item.product.id,
+              priceId: item.product.priceId,
+              name: item.product.name
+            })) ?? []
       }
     });
   }, [offering]);

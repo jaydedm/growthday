@@ -1,33 +1,37 @@
 import { Product } from '@/api/payments/types';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { RenderHTML } from '@/libs/editor/html';
-import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { Collapse } from '@mui/material';
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { ReactNode, useEffect, useState } from 'react';
 import { Offering } from '../../api/types';
 import { campaignStore } from '../../store/campaign-store';
-import { CampaignForm } from '../campaign-form';
+import { CampaignForm, CampaignFormInput } from '../campaign-form';
 import { StyledRadio } from './styled-radio';
 
 export type OfferingMainProps = {
   email?: string;
   offering: Offering;
+  isOptedIn?: boolean;
   isFree: boolean;
   children?: ReactNode;
   formId: string;
   afterSubmit?: (offeringId: string, product: Product) => void;
+  setIsOptedIn?: () => void;
 };
 
 export function OfferingMain({
   email,
   offering,
+  isOptedIn,
   isFree,
   children,
   formId,
-  afterSubmit
+  afterSubmit,
+  setIsOptedIn
 }: OfferingMainProps) {
-  const { i18n } = useLingui();
   const loading = campaignStore.useTracked.loading();
   const [selectedProduct, setSelectedProduct] = useState(
     offering.products?.[0]?.product
@@ -42,11 +46,13 @@ export function OfferingMain({
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFree ? 'FREE' : 'PAID',
-        products: offering.products.map((item) => ({
-          id: item.product.id,
-          priceId: item.product.priceId,
-          name: item.product.name
-        }))
+        products: offering.products?.items
+          ?.filter((item) => item.product)
+          ?.map((item) => ({
+            id: item.product.id,
+            priceId: item.product.priceId,
+            name: item.product.name
+          }))
       }
     });
   }, [offering, isFree]);
@@ -67,20 +73,36 @@ export function OfferingMain({
     setSelectedProduct(product);
   };
 
-  const handleSubmit = async () => {
-    analytics.track('Click', {
-      element_id: 'main-offering-submit',
-      type: 'BUTTON',
-      parent_id: 'Campaign Page',
-      context: {
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFree ? 'FREE' : 'PAID',
-        selectedProductId: selectedProduct?.id,
-        selectedProductName: selectedProduct?.name,
-        selectedPriceId: selectedProduct?.priceId
-      }
-    });
+  const handleClick = async () => {
+    if (isOptedIn) {
+      analytics.track('Click', {
+        element_id: 'main-offering-submit',
+        type: 'BUTTON',
+        parent_id: 'Campaign Page',
+        context: {
+          offeringId: offering.id,
+          offeringName: offering.readableTitle,
+          offeringType: isFree ? 'FREE' : 'PAID',
+          selectedProductId: selectedProduct?.id,
+          selectedProductName: selectedProduct?.name,
+          selectedPriceId: selectedProduct?.priceId
+        }
+      });
+    }
+  };
+
+  const handleOptIn = async (data: CampaignFormInput) => {
+    if (!isOptedIn) {
+      analytics.track('Email Opt-In', {
+        element_id: 'email-open-in-button',
+        type: 'FORM',
+        parent_id: 'Campaign Page',
+        context: {
+          email: data.email
+        }
+      });
+      setIsOptedIn?.();
+    }
   };
 
   const ctaButton = (
@@ -90,7 +112,7 @@ export function OfferingMain({
       form={formId}
       type="submit"
       loading={loading}
-      onClick={handleSubmit}
+      onClick={handleClick}
     >
       {offering.cta}
     </LoadingButton>
@@ -106,7 +128,8 @@ export function OfferingMain({
       />
       <CampaignForm
         email={email}
-        skipPaymentMethod={isFree}
+        skipPaymentMethod={!isOptedIn || isFree}
+        onSubmit={!isOptedIn ? handleOptIn : undefined}
         afterSubmit={() => afterSubmit?.(offering.id, selectedProduct)}
         formId={formId}
       />
@@ -125,8 +148,20 @@ export function OfferingMain({
         </Stack>
       )}
       {isFree && ctaButton}
-      {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      {children}
+      {(offering.description || children) && (
+        <Collapse in={isOptedIn || isFree} mountOnEnter unmountOnExit>
+          {offering.description && (
+            <Box
+              display="flex"
+              flexDirection="column"
+              gap={{ xs: 1.5, sm: 2, md: 3 }}
+            >
+              <RenderHTML>{offering.description}</RenderHTML>
+              {children}
+            </Box>
+          )}
+        </Collapse>
+      )}
       {!isFree && ctaButton}
     </>
   );

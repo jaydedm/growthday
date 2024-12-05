@@ -28,53 +28,49 @@ export function CampaignSkeleton() {
           width={200}
         />
       </Typography>
-      {isSignedIn && (
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: { xs: 1.5, sm: 2 },
-            borderColor: 'divider',
-            borderWidth: 1,
-            borderStyle: 'solid',
-            borderRadius: 2,
-            p: { xs: 1.5, sm: 2, md: 3 }
-          }}
+
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: { xs: 1.5, sm: 2 },
+          borderColor: 'divider',
+          borderWidth: 1,
+          borderStyle: 'solid',
+          borderRadius: 2,
+          p: { xs: 1.5, sm: 2, md: 3 }
+        }}
+      >
+        <AspectRatio
+          sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
+          ratio={[16, 9]}
         >
-          <AspectRatio
-            sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
-            ratio={[16, 9]}
-          >
+          <Skeleton sx={{ width: '100%', height: '100%' }} variant="rounded" />
+        </AspectRatio>
+        <Box>
+          <Typography variant="body2" textAlign="center">
             <Skeleton
-              sx={{ width: '100%', height: '100%' }}
+              sx={{ display: 'inline-block', maxWidth: '100%' }}
               variant="rounded"
+              width={220}
             />
-          </AspectRatio>
-          <Box>
-            <Typography variant="body2" textAlign="center">
-              <Skeleton
-                sx={{ display: 'inline-block', maxWidth: '100%' }}
-                variant="rounded"
-                width={220}
-              />
-            </Typography>
-            <Typography textAlign="center">
-              <Skeleton
-                sx={{ display: 'inline-block', maxWidth: '100%' }}
-                variant="rounded"
-                width={80}
-              />
-            </Typography>
-            <Typography textAlign="center">
-              <Skeleton
-                sx={{ display: 'inline-block', maxWidth: '100%' }}
-                variant="rounded"
-                width={400}
-              />
-            </Typography>
-          </Box>
+          </Typography>
+          <Typography textAlign="center">
+            <Skeleton
+              sx={{ display: 'inline-block', maxWidth: '100%' }}
+              variant="rounded"
+              width={80}
+            />
+          </Typography>
+          <Typography textAlign="center">
+            <Skeleton
+              sx={{ display: 'inline-block', maxWidth: '100%' }}
+              variant="rounded"
+              width={400}
+            />
+          </Typography>
         </Box>
-      )}
+      </Box>
       {!isSignedIn && <SocialSignupSkeleton />}
       <Box
         sx={{
