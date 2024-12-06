@@ -14,7 +14,7 @@ class ChatMessageViewModel {
     var onMessageUpdateSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<ChatMessage>>?
     var onMessageUpdateSubscriptionState: SubscriptionConnectionState = .disconnected
     
-    var onMessageDeleteSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<ChatMessage>>?
+    var onMessageDeleteSubscription: AmplifyAsyncThrowingSequence<GraphQLSubscriptionEvent<DeleteChatMessageResponse>>?
     var onMessageDeleteSubscriptionState: SubscriptionConnectionState = .disconnected
     
     var isLoading: Bool = true
@@ -136,6 +136,7 @@ class ChatMessageViewModel {
             if let index = list.firstIndex(where: { $0.id == message.id }) {
                 list[index].content = response.content
                 list[index].pinnedState = response.pinnedState
+                list[index].updatedAt = response.updatedAt
             }
             if response.pinnedState == .pinned {
                 pinnedMessageList[response.id] = response
@@ -219,7 +220,9 @@ class ChatMessageViewModel {
             switch result {
             case .success(let message):
                 if let index = list.firstIndex(where: { $0.id == message.id }) {
-                    list[index] = message
+                    list[index].content = message.content
+                    list[index].pinnedState = message.pinnedState
+                    list[index].updatedAt = message.updatedAt
                 }
                 if message.pinnedState == .pinned {
                     pinnedMessageList[message.id] = message
@@ -279,7 +282,7 @@ class ChatMessageViewModel {
         }
     }
     
-    private func handleMessageDeletionEvent(_ event: GraphQLSubscriptionEvent<ChatMessage>) {
+    private func handleMessageDeletionEvent(_ event: GraphQLSubscriptionEvent<DeleteChatMessageResponse>) {
         switch event {
         case .data(let result):
             switch result {

@@ -100,7 +100,7 @@ struct ChatListView: View {
                         }
                     }
             }
-            .id(viewModel.list.count / 200)
+            .id(Int(viewModel.list.count / 100))
             .padding(.horizontal, 16)
             .padding(.top, 8)
             .task {
@@ -129,7 +129,13 @@ struct ChatListView: View {
             }
             .onChange(of: viewModel.list.count) { _ in
                 if isUserAtBottom {
-                    scrollToBottom(proxy: proxy)
+                    if viewModel.list.count % 100 == 0{
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            scrollToBottom(proxy: proxy)
+                        }
+                    }else{
+                        scrollToBottom(proxy: proxy)
+                    }
                 }
             }
             .onChange(of: focusedField?.wrappedValue) { _ in
