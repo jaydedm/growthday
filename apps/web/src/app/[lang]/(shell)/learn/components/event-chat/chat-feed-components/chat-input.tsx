@@ -234,6 +234,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
             />
             {isChatMod ? (
               <Editor
+                ContainerProps={{sx: {width: '100%'}}}
                 ref={editorRef}
                 content={adminTextInput}
                 onChange={(e) => {
