@@ -19,7 +19,7 @@ class Streaks {
     @MainActor
     func updateStreaks() async {
         if let response = await GrowthDayAPI.query(request: .listDashboardStreaks()) {
-            streaks.append(contentsOf: response.elements)
+            streaks = response.elements
         }
     }
     
@@ -47,14 +47,39 @@ class Streaks {
         let today = calendar.startOfDay(for: Date())
         
         weeklyStreakStatus = currentWeek.map { date in
+            var status: DailyStreakStatus = .incomplete
+            
             if calendar.isDate(date, inSameDayAs: today) {
-                return .current
+                withAnimation {
+                    status = .current
+                }
             }
             
-            return activeDays.contains(where: {
+            if activeDays.contains(where: {
                 calendar.isDate($0, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: date)!)
-            }) ? .complete : .incomplete
+            }) {
+                withAnimation {
+                    status = .complete                    
+                }
+            }
+            
+            return status
         }
+    }
+    
+    @MainActor
+    func addOptimisticStreak() {
+        activeCount += 1
+        streaks.append(
+            DashboardStreak(
+                startDate: Temporal.Date.now(),
+                lastActiveDate: Temporal.Date.now(),
+                count: 0,
+                owner: ""
+            )
+        )
+        
+        updateWeeklyStreakStatus()
     }
 
     private func getActiveDays() -> Set<Date> {
@@ -78,18 +103,21 @@ class Streaks {
     private func getCurrentWeek() -> [Date] {
         let calendar = Calendar.current
         let today = Date()
-        
-        let previousSunday = calendar.nextDate(
-            after: today,
-            matching: DateComponents(weekday: 1),
-            matchingPolicy: .nextTime,
-            direction: .backward
-        )!
+        var startDate = calendar.startOfDay(for: today)
+
+        if calendar.component(.weekday, from: today) != 1 {
+            startDate = calendar.nextDate(
+                after: today,
+                matching: DateComponents(weekday: 1),
+                matchingPolicy: .nextTime,
+                direction: .backward
+            )!
+        }
         
         var weekDates: [Date] = []
         
         for index in 0...6 {
-            let newDate = calendar.date(byAdding: .day, value: index, to: previousSunday)!
+            let newDate = calendar.date(byAdding: .day, value: index, to: startDate)!
             weekDates.append(calendar.startOfDay(for: newDate))
         }
         
