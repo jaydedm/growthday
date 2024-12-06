@@ -12,7 +12,8 @@ jobs:
     name: iOS App Deploy
     environment: prod
     concurrency:
-      group: ios-deploy
+      # group: ios-deploy
+      group: nimbus
       cancel-in-progress: true
     permissions:
       contents: read
