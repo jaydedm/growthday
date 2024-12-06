@@ -91,7 +91,7 @@ configureDynamoStreamEntityPutItem(
 configureDynamoStreamUserLifescoreSync(
   backend,
   ssmParamResolver,
-  personalizeStack.datasetItems.attrDatasetArn
+  personalizeStack.datasetUserLifescores.attrDatasetArn
 );
 configureEventTrackerEntityInteractions(
   backend,

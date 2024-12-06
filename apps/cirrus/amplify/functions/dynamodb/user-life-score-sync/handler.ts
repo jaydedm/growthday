@@ -125,10 +125,12 @@ async function putUserToDataset(
     logger.info(`Successfully imported user ${user.userId}`);
 
     return response;
-  } catch (err: any) {
+  } catch (error: any) {
     logger.error(`Error while importing to dataset ${datasetArn}`, {
-      errorMessage: err.message,
-      errorStack: err.stack
+      errorMessage: error.message,
+      errorStack: error.stack
     });
+
+    throw error;
   }
 }

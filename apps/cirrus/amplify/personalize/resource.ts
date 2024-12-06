@@ -31,7 +31,7 @@ export class PersonalizeStack extends constructs.Construct {
 
   readonly datasetItems: CfnDataset;
   readonly datasetItemInteractions: CfnDataset;
-  readonly datasetUserLifescores: CfnDataset | null;
+  readonly datasetUserLifescores: CfnDataset;
 
   readonly eventTracker: EventTracker;
   readonly publishedFilter: Filter;
