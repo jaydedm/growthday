@@ -71,7 +71,7 @@ describe('Update Subscription Handler', () => {
       items: [
         {
           product: {
-            stripePriceId: 'price_123',
+            priceId: 'price_123',
             entitlements: [
               {
                 identifier: 'entitlement_123'
@@ -117,7 +117,11 @@ describe('Update Subscription Handler', () => {
       payment_behavior: 'error_if_incomplete',
       expand: ['latest_invoice.payment_intent'],
       trial_period_days: 7,
-      metadata: {}
+      metadata: {
+        campaign_id: '',
+        offer_stack_id: '',
+        offering_id: 'offering_123'
+      }
     });
   });
 

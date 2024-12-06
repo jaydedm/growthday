@@ -124,7 +124,10 @@ export function usePurchaseProducts({
               productName: item.product?.name ?? '',
               priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product)
-            }))
+            })),
+            campaign_data: marketingData,
+            campaignId: ids?.campaignId,
+            offeringStackId: ids?.offeringStackId
           }
         });
 
@@ -185,7 +188,10 @@ export function usePurchaseProducts({
             hasOffers: !!state.offers,
             hasMembership: !!state.subscription,
             offerTypes: state.offers?.offerTypes,
-            membershipOffering: membershipProduct?.offeringId
+            membershipOffering: membershipProduct?.offeringId,
+            campaign_data: marketingData,
+            campaignId: ids?.campaignId,
+            offeringStackId: ids?.offeringStackId
           }
         });
 
@@ -213,7 +219,10 @@ export function usePurchaseProducts({
               isMembership: isMembershipProduct(item.product)
             })),
             hasOffers: !!state.offers,
-            hasMembership: !!state.subscription
+            hasMembership: !!state.subscription,
+            campaign_data: marketingData,
+            campaignId: ids?.campaignId,
+            offeringStackId: ids?.offeringStackId
           }
         });
 
@@ -242,7 +251,10 @@ export function usePurchaseProducts({
               productId: item.product?.id ?? '',
               productName: item.product?.name ?? '',
               priceId: item.product?.priceId ?? '',
-              isMembership: isMembershipProduct(item.product)
+              isMembership: isMembershipProduct(item.product),
+              campaign_data: marketingData,
+              campaignId: ids?.campaignId,
+              offeringStackId: ids?.offeringStackId
             }))
           }
         });

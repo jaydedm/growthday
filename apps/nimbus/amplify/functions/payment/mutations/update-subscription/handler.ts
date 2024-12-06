@@ -95,8 +95,8 @@ async function getOfferingDetails(offeringId: string, priceId: string) {
  */
 function findMatchingProduct(offering: any, priceId: string) {
   const product = offering.products?.items.find(
-    (item: { product: { stripePriceId: string } }) => {
-      return item.product?.stripePriceId === priceId;
+    (item: { product: { priceId: string } }) => {
+      return item.product?.priceId === priceId;
     }
   )?.product;
 
@@ -173,16 +173,16 @@ async function createStripeSubscription(
     payment_behavior: 'error_if_incomplete',
     expand: ['latest_invoice.payment_intent'],
     trial_period_days: trialDays ?? 0,
-    metadata: marketingData
-      ? {
-          campaign_data: JSON.stringify({
-            ...marketingData,
-            campaign_id: campaignId,
-            offering_id: offeringId,
-            offer_stack_id: offeringStackId
-          })
-        }
-      : {}
+    metadata: {
+      campaign_id: campaignId ?? '',
+      offering_id: offeringId ?? '',
+      offer_stack_id: offeringStackId ?? '',
+      ...(marketingData
+        ? {
+            campaign_data: JSON.stringify(marketingData)
+          }
+        : {})
+    }
   });
 
   if (

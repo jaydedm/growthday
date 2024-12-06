@@ -344,16 +344,16 @@ async function createAndPayInvoice(
     customer: userInfo.stripeCustomerId,
     auto_advance: false,
     default_payment_method: userInfo.paymentMethodId,
-    metadata: marketingData
-      ? {
-          campaign_data: JSON.stringify({
-            ...marketingData,
-            campaign_id: campaignId,
-            offering_id: offer.offeringId,
-            offer_stack_id: offeringStackId
-          })
-        }
-      : {}
+    metadata: {
+      campaign_id: campaignId ?? '',
+      offering_id: offer.offeringId ?? '',
+      offer_stack_id: offeringStackId ?? '',
+      ...(marketingData
+        ? {
+            campaign_data: JSON.stringify(marketingData)
+          }
+        : {})
+    }
   });
 
   await stripe.invoiceItems.create({
@@ -482,16 +482,16 @@ async function createSubscription(
     expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
     default_payment_method: userInfo.paymentMethodId,
     automatic_tax: { enabled: true },
-    metadata: marketingData
-      ? {
-          campaign_data: JSON.stringify({
-            ...marketingData,
-            campaign_id: campaignId,
-            offering_id: offer.offeringId,
-            offer_stack_id: offeringStackId
-          })
-        }
-      : {}
+    metadata: {
+      campaign_id: campaignId ?? '',
+      offering_id: offer.offeringId ?? '',
+      offer_stack_id: offeringStackId ?? '',
+      ...(marketingData
+        ? {
+            campaign_data: JSON.stringify(marketingData)
+          }
+        : {})
+    }
   };
 
   return await stripe.subscriptions.create(subscriptionParams);

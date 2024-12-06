@@ -1,6 +1,5 @@
 'use client';
 
-import { campaignStore } from '@/app/[lang]/(setup)/campaign/[slug]/store/campaign-store';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';

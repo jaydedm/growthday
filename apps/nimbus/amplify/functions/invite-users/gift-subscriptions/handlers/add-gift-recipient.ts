@@ -13,10 +13,8 @@ const logger = new Logger({
   serviceName: 'create-gift-subscription'
 });
 
-const createGiftRecipientMutation = `
-  mutation CreateGiftRecipient(
-    $input: CreateGiftRecipientInput!
-  ) {
+const createGiftRecipientMutation = /* GraphQL */ `
+  mutation CreateGiftRecipient($input: CreateGiftRecipientInput!) {
     createGiftRecipient(input: $input) {
       id
       firstName

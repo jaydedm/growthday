@@ -349,7 +349,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
     backend.createGiftSubscriptionsHandler.resources.lambda;
 
   /*
-    To avoid circular dependency loop, a custom resource will update the lambda's permissions and 
+    To avoid circular dependency loop, a custom resource will update the lambda's permissions and
     environment variables. It is set to deploy after the data and invitation stack
   */
 

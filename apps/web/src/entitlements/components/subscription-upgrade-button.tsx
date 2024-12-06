@@ -44,11 +44,12 @@ export function SubscriptionUpgradeButton({
         ...(Array.isArray(buttonProps.sx) ? buttonProps.sx : [buttonProps.sx])
       ]}
     >
-      {buttonProps.children || membershipSubscription ? (
-        <Trans id="entitlments.button.changePlan">Change Plan</Trans>
-      ) : (
-        <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>
-      )}
+      {buttonProps.children ||
+        (membershipSubscription ? (
+          <Trans id="entitlments.button.changePlan">Change Plan</Trans>
+        ) : (
+          <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>
+        ))}
     </Button>
   );
 }
