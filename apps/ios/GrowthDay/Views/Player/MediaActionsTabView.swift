@@ -83,7 +83,7 @@ struct MediaActionsTabView: View {
             GeometryReader {
               
 
-                let tabs: [MediaActions] =  isChatVisible ? [.outline, .chats, .notes]: [.outline, .comments, .notes]
+                let tabs: [MediaActions] =  isChatVisible ? [.chats, .notes]: [.outline, .comments, .notes]
 
                 let width = $0.size.width
                 let borderWidth = width / CGFloat(tabs.count)
