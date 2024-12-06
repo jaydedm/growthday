@@ -7,7 +7,7 @@ export const listMessageByRoomIdAndMediaPositionQuery = /* GraphQL */ `
     listMessageByRoomIdAndMediaPosition(
       roomId: $roomId
       sortDirection: $sortDirection
-      limit: 50
+      limit: 200
       nextToken: $nextToken
     ) {
       nextToken

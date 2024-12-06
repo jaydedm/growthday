@@ -25,14 +25,13 @@ import {
   useTheme
 } from '@mui/material';
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
-import {
-  VirtuosoMessageListMethods
-} from '@virtuoso.dev/message-list';
+import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
 import { RichTextEditorRef } from 'mui-tiptap';
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/read/client';
 import {
   isUserAdminOrContentModerator,
+  truncateVirtuoso,
   useGetChatRoomBannedUsers
 } from '../event-chat-helpers';
 import {
@@ -73,11 +72,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const { data: currentUserProfile } = useGetCurrentUserProfile();
 
-  const addChatMessageMutation = useAddChatMessageMutation(
-    graphQl,
-    roomId,
-    messageListRef
-  );
+  const addChatMessageMutation = useAddChatMessageMutation(graphQl);
 
   const { mutate, isPending } = addChatMessageMutation;
   const { mutate: editMutate } = useEditMessageMutation(messageListRef, roomId);
@@ -134,6 +129,9 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       chatStore.set.isEditing('');
       clearInput();
     } else {
+      if (event?.liveState === 'LIVE') {
+        truncateVirtuoso(messageListRef);
+      }
       messageListRef.current?.data.append([newMessage], () => 'instant');
       mutate(newMessage);
       clearInput();

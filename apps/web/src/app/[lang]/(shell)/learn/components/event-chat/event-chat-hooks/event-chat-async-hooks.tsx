@@ -9,7 +9,6 @@ import {
 } from '@tanstack/react-query';
 import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
 import { GraphQLResult } from 'aws-amplify/api';
-import { produce } from 'immer';
 import { RefObject } from 'react';
 import {
   banUser,
@@ -167,8 +166,6 @@ export const useGetInitialChatRoomPinnedMessages = (
 
 export function useAddChatMessageMutation(
   graphQl: any,
-  roomId: string,
-  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>
 ) {
   const queryClient = useQueryClient();
   const { i18n } = useLingui();
@@ -180,82 +177,9 @@ export function useAddChatMessageMutation(
       return response;
     },
     onSettled: ({ data: incomingProcessedNewMessage }) => {
-      queryClient.setQueryData(['chatRoomMessages', roomId], (oldData: any) => {
-        if (!oldData) return;
-        let placeholderMessageFound = false;
-
-        const updatedPages = oldData.pages.map((page: any) => {
-          const updatedItems = page.items.map((msg: EventChatMessage) => {
-            if (
-              (msg.id && msg.id === incomingProcessedNewMessage.id) || 
-              (!msg.id && 
-                msg.content === incomingProcessedNewMessage.content &&
-                msg.owner === incomingProcessedNewMessage.owner &&
-                msg.placeholderId)
-            ) {
-              placeholderMessageFound = true;
-              const { placeholderId, ...cleanedMessage } = msg; 
-              return {
-                ...cleanedMessage,
-                ...incomingProcessedNewMessage, 
-                author: msg.author
-              };
-            }
-            return msg; 
-          });
-
-          return { ...page, items: updatedItems };
-        });
-
-        if (placeholderMessageFound) {
-          return { ...oldData, pages: updatedPages };
-        }
-
-        return {
-          ...oldData,
-          pages: [
-            {
-              ...oldData.pages[0],
-              items: [...oldData.pages[0].items, incomingProcessedNewMessage]
-            },
-            ...oldData.pages.slice(1)
-          ]
-        };
-      });
-
-      if (messageListRef.current?.data) {
-        messageListRef.current.data.map((currentItem: EventChatMessage) =>
-          currentItem.owner === incomingProcessedNewMessage.owner &&
-          currentItem.content === incomingProcessedNewMessage.content &&
-          currentItem.placeholderId
-            ? { ...incomingProcessedNewMessage, author: currentItem.author }
-            : currentItem
-        );
-      }
-
       if (incomingProcessedNewMessage.pinnedState === 'PINNED') {
         queryClient.invalidateQueries({ queryKey: pinnedChatQueryKey });
       }
-    },
-    onMutate: async (chatMessage) => {
-      await queryClient.cancelQueries({
-        queryKey: ['chatRoomMessages', roomId]
-      });
-
-      queryClient.setQueryData(['chatRoomMessages', roomId], (old: any) => {
-        if (!old) return old;
-
-        return produce(old, (draft: any) => {
-          draft.pages[0].items.push(chatMessage);
-        });
-      });
-
-      const previousMessages = queryClient.getQueryData([
-        'chatRoomMessages',
-        roomId
-      ]);
-
-      return { previousMessages };
     },
     onError: (error) => {
       console.error('error:', error);
@@ -309,12 +233,12 @@ export function useEditMessageMutation(
       const originalMessage = messageListRef?.current?.data.find(
         (item: EventChatMessage) => item.id === messageToUpdate.id
       );
-      updateMessageState(messageToUpdate, roomId);
+      updateMessageState(messageToUpdate);
       return { originalMessage };
     },
     onError: (error, variables, context) => {
       if (context?.originalMessage) {
-        updateMessageState(context.originalMessage, roomId);
+        updateMessageState(context.originalMessage);
       }
       console.error('error:', error);
       snackbarStore.set.create(

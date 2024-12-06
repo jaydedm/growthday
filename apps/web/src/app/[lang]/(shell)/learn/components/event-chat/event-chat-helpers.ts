@@ -2,7 +2,9 @@ import { useParams } from 'next/navigation';
 import { useChatRoomDetails } from './event-chat-hooks/event-chat-async-hooks';
 import { hasUserRole } from '@/utils/acl';
 import { User, UserRole } from '@/types';
-import { useEffect, useState } from 'react';
+import { RefObject, useEffect, useState } from 'react';
+import { VirtuosoMessageListMethods } from '@virtuoso.dev/message-list';
+import { EventChatMessage } from './types';
 
 export function useGetRoomId() {
   const [roomId, setRoomId] = useState('');
@@ -46,4 +48,12 @@ export function isUserAdminOrContentModerator(user?: User | null) {
 export function useGetPinnedChatQueryKey() {
   const roomId = useGetRoomId();
   return ['chatRoomPinnedMessages', roomId];
+}
+
+export function truncateVirtuoso(
+  messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>
+) {
+  if (messageListRef.current?.data.get().length && messageListRef.current?.data.get().length > 199) {
+    messageListRef.current?.data.findAndDelete((item, index) => index === 0);
+  }
 }

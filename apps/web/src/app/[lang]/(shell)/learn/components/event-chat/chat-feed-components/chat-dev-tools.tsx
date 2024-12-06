@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import { EventChatMessage } from '../types';
 import Chance from 'chance';
 import { ChatDevPortal } from './chat-dev-portal';
-import { useGetRoomId } from '../event-chat-helpers';
+import { truncateVirtuoso, useGetRoomId } from '../event-chat-helpers';
 import { useDeleteMessageMutation } from '../event-chat-hooks/event-chat-async-hooks';
 
 const chance = new Chance();
@@ -57,6 +57,7 @@ const ChatDevTools = forwardRef<any, ChatDevToolsProps>(({ composeMessage, sendM
       const composedMessage = composeMessage();
       const sentences = chance.integer({ min: 1, max: 9 });
       const message = { ...composedMessage, content: `${i + 1}/${messageCount} - ${chance.paragraph({ sentences })}` };
+      truncateVirtuoso(messageListRef)
       messageListRef.current?.data.append([message], () => 'instant');
       sendMessage(message);
     }

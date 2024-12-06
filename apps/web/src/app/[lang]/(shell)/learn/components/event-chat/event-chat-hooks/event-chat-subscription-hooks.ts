@@ -18,21 +18,29 @@ import {
   OnUpdateChatRoomSubscriptionResponse,
   OnUpdateMessageSubscriptionResponse
 } from '../types';
-import { useAddMessageToStateWithVirtuoso, useUpdateDeleteStateWithVirtuoso, useUpdateMessageStateWithVirtuoso, } from './event-chat-hook-utils';
+import {
+  useAddMessageToStateWithVirtuoso,
+  useUpdateDeleteStateWithVirtuoso,
+  useUpdateMessageStateWithVirtuoso
+} from './event-chat-hook-utils';
 
 export const useMessageSubscription = (
   roomId: string,
   messageListRef: RefObject<VirtuosoMessageListMethods<EventChatMessage, {}>>,
-  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>
+  setUnseenMessages: React.Dispatch<React.SetStateAction<number>>,
+  liveState: string
 ) => {
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
 
-  const addMessageToState = useAddMessageToStateWithVirtuoso(messageListRef, setUnseenMessages);
+  const addMessageToState = useAddMessageToStateWithVirtuoso(
+    messageListRef,
+    setUnseenMessages,
+    liveState
+  );
 
   useEffect(() => {
     if (!roomId) return;
-
     const subscription = graphqlClient.graphql({
       query: onCreateMessageSubscription,
       variables: { roomId }
@@ -46,7 +54,7 @@ export const useMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const newMessage = data.onCreateMessage;
-        addMessageToState(newMessage, roomId);
+        addMessageToState(newMessage);
       },
       error: (error) => {
         console.error('Subscription error:', error);
@@ -64,9 +72,8 @@ export const useMessageSubscription = (
     return () => {
       sub.unsubscribe();
     };
-  }, [roomId, graphqlClient, addMessageToState, i18n]);
+  }, [roomId, i18n, graphqlClient, addMessageToState]);
 };
-
 
 export const useOnUpdateMessageSubscription = (
   roomId: string,
@@ -97,8 +104,8 @@ export const useOnUpdateMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const updatedMessage = data.onUpdateMessage;
-        queryClient.invalidateQueries({queryKey: pinnedMessageQueryKey})
-        updateMessageState(updatedMessage, roomId);
+        queryClient.invalidateQueries({ queryKey: pinnedMessageQueryKey });
+        updateMessageState(updatedMessage);
       },
       error: (error) => {
         snackbarStore.set.create(
@@ -148,7 +155,7 @@ export const useOnDeleteMessageSubscription = (
       next: ({ data }) => {
         const deletedMessage = data.onDeleteMessage;
         updateDeleteState(deletedMessage.id, roomId);
-        queryClient.invalidateQueries({queryKey: pinnedMessageQueryKey})
+        queryClient.invalidateQueries({ queryKey: pinnedMessageQueryKey });
       },
       error: (error) => {
         console.error('Error with message subscription:', error);
@@ -184,14 +191,16 @@ export const useOnUpdateChatRoomSubscription = (roomId: string) => {
       }
     }) as {
       subscribe: (callbacks: {
-        next: (response: { data: OnUpdateChatRoomSubscriptionResponse }) => void;
+        next: (response: {
+          data: OnUpdateChatRoomSubscriptionResponse;
+        }) => void;
         error: (error: any) => void;
       }) => { unsubscribe: () => void };
     };
 
     const sub = subscription.subscribe({
       next: ({ data }) => {
-        queryClient.invalidateQueries({queryKey: ["chatRoomDetails"]})
+        queryClient.invalidateQueries({ queryKey: ['chatRoomDetails'] });
       },
       error: (error) => {
         console.error('Error with message subscription:', error);
@@ -208,6 +217,5 @@ export const useOnUpdateChatRoomSubscription = (roomId: string) => {
     return () => {
       sub.unsubscribe();
     };
-  }),
-    [roomId, graphqlClient, i18n];
+  }, [roomId, graphqlClient, i18n, queryClient],);
 };

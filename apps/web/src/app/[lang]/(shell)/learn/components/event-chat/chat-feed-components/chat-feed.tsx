@@ -2,6 +2,7 @@
 import { chatStore } from '@/stores/chat-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   ListScrollLocation,
   VirtuosoMessageList,
@@ -11,7 +12,10 @@ import {
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGetRoomId } from '../event-chat-helpers';
-import { useGetInitialChatRoomMessages, useGetInitialChatRoomPinnedMessages } from '../event-chat-hooks/event-chat-async-hooks';
+import {
+  useGetInitialChatRoomMessages,
+  useGetInitialChatRoomPinnedMessages
+} from '../event-chat-hooks/event-chat-async-hooks';
 import {
   useMessageSubscription,
   useOnDeleteMessageSubscription,
@@ -25,8 +29,7 @@ import {
   Header,
   StickyFooter
 } from './virtuoso-message-list-components';
-import { useQueryClient } from '@tanstack/react-query';
-import { Pages } from '@mui/icons-material';
+import { useGetEntity } from '@/api/entities/use-get-entity';
 
 const licenseKey = process.env.NEXT_PUBLIC_VIRTUOSO_LICENSE_KEY as string;
 
@@ -45,8 +48,8 @@ function ChatFeed() {
   const slugId = params.slug;
   const roomId = useGetRoomId();
 
-  const { data: pinnedChats } =
-    useGetInitialChatRoomPinnedMessages(roomId);
+  const { data: event } = useGetEntity({ id: slugId });
+  const { data: pinnedChats } = useGetInitialChatRoomPinnedMessages(roomId);
 
   const {
     data: initialChatMessages,
@@ -70,16 +73,18 @@ function ChatFeed() {
       ) {
         setLoadingNewer(true);
         try {
-          const result = await fetchNextPage();
-          let newMessages: EventChatMessage[] = [];
-          if (result?.data) {
-            newMessages =
-              result?.data.pages[result?.data.pages.length - 1].items;
-          }
+          if (event?.liveState !== 'LIVE') {
+            const result = await fetchNextPage();
+            let newMessages: EventChatMessage[] = [];
+            if (result?.data) {
+              newMessages =
+                result?.data.pages[result?.data.pages.length - 1].items;
+            }
 
-          if (newMessages.length) {
-            firstMessageId.current = newMessages[0].id;
-            messageListRef.current?.data.prepend(newMessages);
+            if (newMessages.length) {
+              firstMessageId.current = newMessages[0].id;
+              messageListRef.current?.data.prepend(newMessages);
+            }
           }
         } catch (error) {
           console.error('Error fetching new page:', error);
@@ -96,17 +101,18 @@ function ChatFeed() {
         }
       }
     },
-    [loadingNewer, fetchNextPage, hasNextPage, i18n]
+    [loadingNewer, fetchNextPage, hasNextPage, i18n, event?.liveState]
   );
 
-  useMessageSubscription(roomId, messageListRef, setUnseenMessages);
+  useMessageSubscription(roomId, messageListRef, setUnseenMessages, event?.liveState ?? '');
   useOnUpdateMessageSubscription(roomId, messageListRef);
   useOnDeleteMessageSubscription(roomId, messageListRef);
 
   useEffect(() => {
     if (initialChatMessages?.pages[0]?.items?.length && !initiallyLoaded) {
       messageListRef.current?.data.append(
-        initialChatMessages?.pages[0].items as any
+        initialChatMessages?.pages[0].items as any,
+        true
       );
       firstMessageId.current = initialChatMessages?.pages[0].items[0].id;
       setContext(true);
@@ -116,7 +122,10 @@ function ChatFeed() {
       initiallyLoaded
     ) {
       messageListRef.current?.data.replace(
-        initialChatMessages?.pages[0].items as any
+        initialChatMessages?.pages[0].items as any,
+        {
+          initialLocation: { index: 'LAST' }
+        }
       );
     }
     if (isFetched) {
@@ -156,7 +165,7 @@ function ChatFeed() {
           ref={messageListRef}
           initialData={initialChatMessages?.pages[0].items}
           computeItemKey={({ data }) =>
-            data.id ? data.id : `${data.owner}-OptimisticTempKey`
+            data.id ? data.id : `${self.crypto.randomUUID()}-OptimisticTempKey`
           }
           EmptyPlaceholder={EmptyPlaceholder}
           ItemContent={ChatMessage}
