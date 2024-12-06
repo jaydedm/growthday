@@ -1,8 +1,14 @@
-import { getPaymentMethodQuery } from '@/api/payments/get';
+import {
+  useGetPaymentMethod,
+  useListStripePrices
+} from '@/api/payments/client';
 import { Product } from '@/api/payments/types';
+import { StripePrice } from '@/entitlements/components/stripe-price';
+import { useFormatCurrency } from '@/hooks/use-format-currency';
+import { keyBy } from 'lodash-es';
+import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
-import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
@@ -10,7 +16,6 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Typography from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
 import { OfferingMedia } from '../offerings/offering-media';
@@ -18,7 +23,7 @@ import { RenderHTML } from '@/libs/editor/html';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledRadio } from './styled-radio';
 import { useStreamGetOffering } from '@/entitlements/api/get';
@@ -48,15 +53,22 @@ export function UpsellOfferingContent({
     variant: 'dialog'
   });
   const { data: offering } = useStreamGetOffering(offeringId);
+  const formatCurrency = useFormatCurrency();
 
   const paymentMethodId = user?.['custom:stripe_payment_id'];
-  const graphqlClient = useGraphqlClient();
-  const { data: paymentMethod, isLoading } = useQuery({
-    ...getPaymentMethodQuery(graphqlClient, user?.id ?? '', paymentMethodId),
+  const { data: paymentMethod, isLoading } = useGetPaymentMethod({
     enabled: Boolean(paymentMethodId && offering)
   });
 
   const purchaseProducts = usePurchaseProducts({ parent_id: 'Upsell Modal' });
+
+  const stripePriceIds = compact(
+    offering?.products?.map(
+      (offeringProduct) => offeringProduct.product?.priceId
+    )
+  );
+
+  const priceIdsMap = useListStripePrices(stripePriceIds);
 
   const [selectedProduct, setSelectedProduct] = useState(
     offering?.products?.[0]?.product
@@ -217,16 +229,30 @@ export function UpsellOfferingContent({
           )}
           {offering.products.length > 1 && (
             <Stack>
-              {offering.products.map((offeringProduct) => (
-                <StyledRadio
-                  checked={selectedProduct?.id === offeringProduct.product.id}
-                  value={offeringProduct.product.id}
-                  onChange={() => handleProductSelect(offeringProduct.product)}
-                  name={offering.id}
-                  key={offeringProduct.product.id}
-                  label={offeringProduct.product.name}
-                />
-              ))}
+              {offering.products.map((offeringProduct) => {
+                const stripePriceData = offeringProduct.product.priceId
+                  ? priceIdsMap[offeringProduct.product.priceId]
+                  : undefined;
+
+                return (
+                  <StyledRadio
+                    checked={selectedProduct?.id === offeringProduct.product.id}
+                    value={offeringProduct.product.id}
+                    onChange={() =>
+                      handleProductSelect(offeringProduct.product)
+                    }
+                    name={offering.id}
+                    key={offeringProduct.product.id}
+                    label={offeringProduct.product.name}
+                    subLabel={
+                      <StripePrice
+                        stripePrice={stripePriceData?.data}
+                        isLoading={stripePriceData?.isLoading}
+                      />
+                    }
+                  />
+                );
+              })}
             </Stack>
           )}
           <LoadingButton onClick={handleSubmit} size="large" loading={loading}>

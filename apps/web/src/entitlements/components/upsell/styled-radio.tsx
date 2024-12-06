@@ -1,14 +1,16 @@
 import { RadioProps } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import Radio from '@mui/material/Radio';
+import Typography from '@mui/material/Typography';
 import { ReactNode } from 'react';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 export type StyledRadioProps = RadioProps & {
   label?: ReactNode;
+  subLabel?: ReactNode;
 };
 
-export function StyledRadio({ label, ...props }: StyledRadioProps) {
+export function StyledRadio({ label, subLabel, ...props }: StyledRadioProps) {
   return (
     <Alert
       component="label"
@@ -33,7 +35,10 @@ export function StyledRadio({ label, ...props }: StyledRadioProps) {
         px: 1
       }}
     >
-      {label}
+      <Typography>{label}</Typography>
+      <Typography variant="body2" color="text.secondary">
+        {subLabel}
+      </Typography>
     </Alert>
   );
 }

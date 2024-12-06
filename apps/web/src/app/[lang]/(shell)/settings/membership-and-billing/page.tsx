@@ -1,15 +1,13 @@
-import { getCurrentUserServer } from '@/actions/get-current-user-server';
-import { getPaymentMethodQuery } from '@/api/payments/get';
 import {
-  listStripeSubscriptionsQuery,
-  listStripeTransactionsQuery
-} from '@/api/payments/list';
+  streamPaymentMethod,
+  streamStripeSubscriptions,
+  streamStripeTransactions
+} from '@/api/payments/read-server';
 import { SubscriptionUpgradeButton } from '@/entitlements/components/subscription-upgrade-button';
 import { AllPurchases } from './components/all-purchases';
 import { MembershipCancellation } from './components/membership-cancellation';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { PurchaseHistory } from './components/purchase-history';
-import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { CreditCardInfo } from './components/credit-card-info';
 import { CurrentSubscriptionInfo } from './components/current-subscription-info';
@@ -27,32 +25,15 @@ import { Suspense } from 'react';
 export default async function MembershipAndBillingPage({ params }: PageProps) {
   // Set up server i18n instance to use translation
   await getI18nServer(params.lang);
-  const user = await getCurrentUserServer();
 
-  const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
 
-  const userId = user?.id;
-  if (userId) {
-    const paymentMethodId = user['custom:stripe_payment_id'];
-    const stripeCustomerId = user['custom:stripe_customer_id'];
-
-    if (paymentMethodId) {
-      queryClient.prefetchQuery(
-        getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
-      );
-    }
-
-    queryClient.prefetchQuery(
-      listStripeSubscriptionsQuery(graphqlClient, userId, stripeCustomerId)
-    );
-
-    queryClient.prefetchInfiniteQuery(
-      listStripeTransactionsQuery(graphqlClient, userId, stripeCustomerId)
-    );
-  }
-
-  await streamListGiftRecipients();
+  await Promise.all([
+    streamPaymentMethod(),
+    streamStripeSubscriptions(),
+    streamStripeTransactions(),
+    streamListGiftRecipients()
+  ]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

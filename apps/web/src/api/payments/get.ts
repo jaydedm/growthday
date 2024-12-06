@@ -3,9 +3,11 @@ import type { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
   GetPaymentMethodQueryKey,
-  getPaymentMethodQueryKey
+  getPaymentMethodQueryKey,
+  getStripePriceQueryKey,
+  GetStripePriceQueryKey
 } from './query-options';
-import { PaymentMethod } from './types';
+import { PaymentMethod, StripePrice } from './types';
 
 export function getPaymentMethodQuery(
   graphqlClient: GraphqlClient,
@@ -33,6 +35,33 @@ export function getPaymentMethodQuery(
         console.error(errors);
       }
       return data as PaymentMethod;
+    }
+  };
+}
+
+export function getStripePriceQuery(
+  graphqlClient: GraphqlClient,
+  stripePriceId: string
+): UseSuspenseQueryOptions<
+  StripePrice | null,
+  DefaultError,
+  StripePrice | null,
+  GetStripePriceQueryKey
+> {
+  const queryKey = getStripePriceQueryKey(stripePriceId);
+  return {
+    queryKey,
+    queryFn: async () => {
+      if (!stripePriceId) {
+        return null;
+      }
+      const { data, errors } = await graphqlClient.queries.getStripePrice({
+        stripePriceId
+      });
+      if (errors?.length) {
+        console.error(errors);
+      }
+      return data as StripePrice;
     }
   };
 }

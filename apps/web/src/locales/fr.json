@@ -53,14 +53,13 @@
   },
   "campaign": {
     "aria": {
-      "privacy-policy": "",
-      "terms-of-use": ""
+      "privacy-policy": "Politique de confidentialité",
+      "terms-of-use": "Conditions d'utilisation"
     },
     "offering": {
       "confirmOrder": "Confirmez votre commande",
       "freeAccess": "Obtenez un accès gratuit",
       "noThanks": "Non, merci",
-      "signUp": "INSCRIVEZ-VOUS",
       "whatsYourEmail": "Quel est ton e-mail?"
     },
     "orderProcessed": "Commande traitée avec succès! <0/>Redirection...",
@@ -1296,6 +1295,15 @@
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
     }
   },
+  "payment": {
+    "interval": {
+      "day": "jour",
+      "month": "mois",
+      "oneTime": "Une fois",
+      "week": "semaine",
+      "year": "année"
+    }
+  },
   "paymentMethod": {
     "addTitle": "Ajouter un mode de paiement",
     "cancelButton": "Annuler",
@@ -1493,7 +1501,7 @@
         "items": "Objets",
         "order-total": "Total de la commande",
         "submit": "Confirmer",
-        "subscription-quantity": "{membersCount}x {productTitle}",
+        "subscription-quantity": "{membersCount}x {productName}",
         "subtitle": "Effectuez le paiement et envoyez votre cadeau!",
         "title": "Entrez les informations de votre carte",
         "total-price": "0$ par année"
@@ -1637,7 +1645,6 @@
         "timezoneLabel": "Fuseau horaire"
       }
     },
-    "teams-title": "Équipes",
     "teams": {
       "buy-alt": "Équipes",
       "buy": {
@@ -1645,8 +1652,7 @@
         "helper-text": "Des questions? Contactez-nous à l'<0>adresse teams@growthday.com</0>.",
         "label": "Nombre de sièges",
         "placeholder": "Minimum 10",
-        "step-one": "<0>Première étape:</0> Choisissez le nombre de personnes pour lesquelles vous souhaitez acheter des sièges :",
-        "subtitle": "Fournissez les outils, les stratégies, le coaching et les habitudes de développement personnel tactiques qui améliorent de manière mesurable l'état d'esprit et les performances de votre équipe"
+        "step-one": "<0>Première étape:</0> Choisissez le nombre de personnes pour lesquelles vous souhaitez acheter des sièges :"
       },
       "manage": {
         "cancel-renewal": "Annuler le renouvellement ({selectedCount})",

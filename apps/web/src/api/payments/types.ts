@@ -24,3 +24,4 @@ export type Product = SelectionSet<
 >;
 
 export type PurchaseResult = Schema['PurchaseResult']['type'];
+export type StripePrice = Schema['StripePrice']['type'];

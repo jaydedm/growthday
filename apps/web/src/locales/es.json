@@ -53,14 +53,13 @@
   },
   "campaign": {
     "aria": {
-      "privacy-policy": "",
-      "terms-of-use": ""
+      "privacy-policy": "Política de privacidad",
+      "terms-of-use": "Condiciones de uso"
     },
     "offering": {
       "confirmOrder": "Confirma tu pedido",
       "freeAccess": "Obtenga acceso gratuito",
       "noThanks": "No, gracias",
-      "signUp": "Inscríbase",
       "whatsYourEmail": "¿Cuál es tu correo electrónico?"
     },
     "orderProcessed": "¡El pedido se procesó correctamente! <0/>Redirigiendo...",
@@ -1296,6 +1295,15 @@
       "password-visibility-toggle": "Alternar la visibilidad de la contraseña"
     }
   },
+  "payment": {
+    "interval": {
+      "day": "día",
+      "month": "mes",
+      "oneTime": "Una vez",
+      "week": "semana",
+      "year": "año"
+    }
+  },
   "paymentMethod": {
     "addTitle": "Añadir método de pago",
     "cancelButton": "Cancelar",
@@ -1493,7 +1501,7 @@
         "items": "Artículos",
         "order-total": "Total del pedido",
         "submit": "Confirmar",
-        "subscription-quantity": "{membersCount}x {productTitle}",
+        "subscription-quantity": "{membersCount}x {productName}",
         "subtitle": "¡Complete el pago y envíe su regalo!",
         "title": "Introduce los datos de tu tarjeta",
         "total-price": "0$/año"
@@ -1637,7 +1645,6 @@
         "timezoneLabel": "Zona horaria"
       }
     },
-    "teams-title": "Equipos",
     "teams": {
       "buy-alt": "Equipos",
       "buy": {
@@ -1645,8 +1652,7 @@
         "helper-text": "¿Preguntas? Ponte en contacto con nosotros en <0>teams@growthday.com</0>.",
         "label": "Cantidad de asientos",
         "placeholder": "Mínimo 10",
-        "step-one": "<0>Primer paso:</0> elige para cuántas personas quieres comprar asientos:",
-        "subtitle": "Proporcione las herramientas tácticas de desarrollo personal, las estrategias, el entrenamiento y los hábitos que mejoren de manera mensurable la mentalidad y el rendimiento de su equipo"
+        "step-one": "<0>Primer paso:</0> elige para cuántas personas quieres comprar asientos:"
       },
       "manage": {
         "cancel-renewal": "Cancelar renovación ({selectedCount})",

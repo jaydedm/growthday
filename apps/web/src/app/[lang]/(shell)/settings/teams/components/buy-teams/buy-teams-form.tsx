@@ -1,5 +1,7 @@
 'use client';
 
+import { campaignStore } from '@/app/[lang]/(setup)/campaign/[slug]/store/campaign-store';
+import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -12,6 +14,7 @@ import {
 } from '@mui/material';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { useBoolean } from 'usehooks-ts';
 import { useStreamTeamOffering } from '../../api/read/read-client';
 import { Suspense, useMemo, useRef } from 'react';
 import useStableCallback from '@/hooks/use-stable-callback';
@@ -30,9 +33,10 @@ export type BuyTeamsFormValues = {
 // Todo: Process subscription purchase with SCA
 const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
+  const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const { data: offering } = useStreamTeamOffering();
   const priceId = offering?.products.at(0)?.product.priceId ?? '';
-
+  const user = authStore.useTracked.user();
   const lingui = useLingui();
   const resolver = useMemo(() => {
     const schema: yup.ObjectSchema<BuyTeamsFormValues> = yup.object().shape({
@@ -56,8 +60,10 @@ export function BuyTeamsForm() {
     resolver
   });
 
+  const { value: submitLoading, setValue: setLoading } = useBoolean();
+
   const submitDisabled = !formContext.formState.isDirty;
-  const { mutateAsync: buyTeams, isPending: submitLoading } = usePurchaseTeam();
+  const { mutateAsync: buyTeams } = usePurchaseTeam();
   const router = useRouter();
 
   const handleSubmit = useStableCallback(async (values: BuyTeamsFormValues) => {
@@ -66,7 +72,16 @@ export function BuyTeamsForm() {
     if (!totalSeats) {
       return;
     }
+    setLoading(true);
     try {
+      if (!user?.['custom:stripe_payment_id'] && paymentMethodRef.current) {
+        const isValid = paymentMethodRef.current.validate();
+        if (!isValid) {
+          setLoading(false);
+          return;
+        }
+        await paymentMethodRef.current.submit();
+      }
       await buyTeams({ totalSeats, priceId });
       router.refresh();
     } catch {
@@ -75,9 +90,8 @@ export function BuyTeamsForm() {
         lingui.i18n.t(`error.something-went-wrong`)
       );
     }
+    setLoading(false);
   });
-
-  const paymentMethodRef = useRef<PaymentMethodRef>(null);
 
   return (
     <FormContainer formContext={formContext} onSuccess={handleSubmit}>

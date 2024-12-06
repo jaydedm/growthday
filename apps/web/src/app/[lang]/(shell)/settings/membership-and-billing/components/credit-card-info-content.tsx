@@ -1,14 +1,11 @@
 'use client';
 
-import { getPaymentMethodQuery } from '@/api/payments/get';
+import { useStreamingPaymentMethod } from '@/api/payments/client';
 import { PaymentMethodInfo } from '@/components/payment-method/payment-method-info';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { Button, Stack } from '@mui/material';
 import AddOutlined from '@mui/icons-material/AddOutlined';
 import Box from '@mui/material/Box';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { PaymentIcon } from 'react-svg-credit-card-payment-icons';
 import {
@@ -31,13 +28,7 @@ export function CreditCardInfoContent() {
   const popupState = usePopupState({
     variant: 'dialog'
   });
-  const graphqlClient = useGraphqlClient();
-  const user = authStore.useTracked.user();
-  const userId = user?.id ?? '';
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
-  const { data } = useSuspenseQuery(
-    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
-  );
+  const { data } = useStreamingPaymentMethod();
 
   if (!data) {
     return (

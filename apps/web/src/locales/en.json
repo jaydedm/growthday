@@ -53,14 +53,13 @@
   },
   "campaign": {
     "aria": {
-      "privacy-policy": "",
-      "terms-of-use": ""
+      "privacy-policy": "Privacy Policy",
+      "terms-of-use": "Terms of use"
     },
     "offering": {
       "confirmOrder": "Confirm your order",
       "freeAccess": "Get Free Access",
       "noThanks": "No, Thanks",
-      "signUp": "Sign Up",
       "whatsYourEmail": "What's your email?"
     },
     "orderProcessed": "Order processed successfully!<0/>Redirecting...",
@@ -178,7 +177,7 @@
     },
     "recurring-saved": "Recurring task saved",
     "task-completed": "Awesome effort! Task completed!",
-    "task-item": "Add a task"
+    "task-item": "Task Item"
   },
   "checklist-new-item": {
     "save": "Save"
@@ -241,7 +240,7 @@
   },
   "community": {
     "chat": {
-      "link": "Learn more",
+      "link": "Learn More",
       "lockedCHCP": "This is a private space for CHPC members only",
       "lockedUltra": "This is a private space for ULTRA members only",
       "tabs": {
@@ -286,7 +285,7 @@
         "exploreSubtitle": "Follow the easy step and get started!",
         "exploreTitle": "Want to host your own Meetup?",
         "goingSubtitle": "Explore what we have or start your own!",
-        "goingTitle": "You don't have any upcoming Meetups",
+        "goingTitle": "You don&t have any upcoming Meetups",
         "hostingSubtitle": "Follow the easy step and get started!",
         "hostingTitle": "Want to host your own Meetup?",
         "schedule": "Schedule"
@@ -306,7 +305,7 @@
     "emptyStateTitle": "No classes found"
   },
   "dashboard": {
-    "checklistTitle": "Today's Checklist",
+    "checklistTitle": "Today's Checklist Comments",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comment} other {# Comments}}",
     "continueWatchingTab": "Continue Watching",
     "dashboard-streak-title": "Your Daily Growth Streak",
@@ -382,12 +381,12 @@
     "menuSelectHeading": {
       "ariaLabel": "Text headings",
       "empty": "Change",
-      "heading1": "Heading 1",
-      "heading2": "Heading 2",
-      "heading3": "Heading 3",
-      "heading4": "Heading 4",
-      "heading5": "Heading 5",
-      "heading6": "Heading 6",
+      "heading1": "H1",
+      "heading2": "H2",
+      "heading3": "H3",
+      "heading4": "H4",
+      "heading5": "H5",
+      "heading6": "H6",
       "paragraph": "Paragraph"
     }
   },
@@ -410,7 +409,7 @@
     "errors": {
       "create": "Error creating comment. Please try again later!",
       "delete": "Error deleting comment. Please try again later!",
-      "edit": "Error editting comment. Please try again later!",
+      "edit": "Error editing comment. Please try again later!",
       "list": "Error retrieving comments. Please try again later!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
@@ -423,7 +422,7 @@
     "something-went-wrong": "Something went wrong! Please try again."
   },
   "events": {
-    "emptyStateTitle": "No event found",
+    "emptyStateTitle": "No courses found",
     "emptyStateTitleAlt": "No events found"
   },
   "feedback": {
@@ -545,7 +544,7 @@
     "continue-button": "Continue",
     "email-label": "Email Address",
     "email-placeholder": "Enter email address",
-    "heading": "Welcome to GrowthDay",
+    "heading": "Welcome to GrowthDay!",
     "otp-label": "6-digit code",
     "otp-placeholder": "Enter 6-digit code",
     "resend-code": "Resend Code",
@@ -583,7 +582,7 @@
     "emptyStateSubtitleWithType": "Why not start now? Choose this prompt to create a new Journal entry.",
     "emptyStateTitle": "Ready to reflect?",
     "emptyStateTitleWithQuery": "No results found for \"{query}\"",
-    "emptyStateTitleWithType": "You haven’t used this prompt yet.",
+    "emptyStateTitleWithType": "You haven't used this prompt yet.",
     "errors": {
       "create": "Error creating journal. Please try again later!",
       "delete": "Error deleting journal. Please try again later!",
@@ -872,7 +871,7 @@
       "average-score": "AVG SCORE",
       "average-unimprovement": "Your scores have decreased {renderedMostRecentPercentDifference} since your last time.",
       "daily": {
-        "step": "{assessmentStep} of 10",
+        "step": "{assessmentStep} of {amountOfSteps}",
         "title": "Daily Habits"
       },
       "high": "High",
@@ -991,7 +990,7 @@
     },
     "monthly": {
       "time": "PAST 6 MONTHS",
-      "title": "Whole Life"
+      "title": "Monthly Whole Life Habits"
     },
     "page-description": "Track and score your mindset, habits, and mood. Daily and weekly life scores give you recommendations that change your life!",
     "page-title": "Powerful Tools to Measure Your Habits, Mood, and Productivity",
@@ -1146,7 +1145,7 @@
         "helperText": "Add a thumbnail photo to your Meetup",
         "label": "Image"
       },
-      "title": "Schedule a Meetup",
+      "title": "Schedule Meetup",
       "visibility": {
         "helperText": {
           "private": "Private Meetups can only be seen and accessed with an invitation link.",
@@ -1296,6 +1295,15 @@
       "password-visibility-toggle": "Toggle password visibility"
     }
   },
+  "payment": {
+    "interval": {
+      "day": "day",
+      "month": "month",
+      "oneTime": "One Time",
+      "week": "week",
+      "year": "year"
+    }
+  },
   "paymentMethod": {
     "addTitle": "Add Payment Method",
     "cancelButton": "Cancel",
@@ -1426,7 +1434,7 @@
         "item1": "Send people your affiliate link on this page to people. When they buy via your link you get paid.",
         "item2": "Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!",
         "item3": "Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).",
-        "item4": "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a paid subscriber' to show up below depending on when/where they purchase."
+        "item4": "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a 'paid subscriber' to show up below depending on when/where they purchase."
       },
       "subHeading": "Get paid for promoting GrowthDay!",
       "title": "Ambassador Program"
@@ -1493,7 +1501,7 @@
         "items": "Items",
         "order-total": "Order Total",
         "submit": "Confirm",
-        "subscription-quantity": "{membersCount}x {productTitle}",
+        "subscription-quantity": "{membersCount}x {productName}",
         "subtitle": "Complete Payment, and send your gift!",
         "title": "Enter your card details",
         "total-price": "$0 / year"
@@ -1587,7 +1595,7 @@
       "protect-section-item-3": "You can post comments to coaches and the GrowthDay community under any name.",
       "protect-section-title": "How we protect you",
       "subtitle": "Learn how your data is used and download it any time.",
-      "support": "Have additional questions, please contact <0>support@growthday.com</0>."
+      "support": "Have additional questions, please contact<0>support@growthday.com.</0>"
     },
     "sign-in-and-security": {
       "login-info": {
@@ -1637,7 +1645,6 @@
         "timezoneLabel": "Timezone"
       }
     },
-    "teams-title": "Teams",
     "teams": {
       "buy-alt": "Teams",
       "buy": {
@@ -1645,8 +1652,7 @@
         "helper-text": "Questions? Reach out to us at <0>teams@growthday.com</0>.",
         "label": "Number of Seats",
         "placeholder": "Minimum 10",
-        "step-one": "<0>Step One:</0> Choose how many people you want to purchase seats for:",
-        "subtitle": "Provide the Tactical Personal Development Tools, Strategies, Coaching, and Habits that Measurably Improve Mindset and Performance for Your Team"
+        "step-one": "<0>Step One:</0> Choose how many people you want to purchase seats for:"
       },
       "manage": {
         "cancel-renewal": "Cancel Renewal ({selectedCount})",

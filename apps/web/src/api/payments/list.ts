@@ -14,7 +14,7 @@ import {
 } from './query-options';
 import { StripeTransaction, StripeSubscription } from './types';
 
-type ListStripeTransactionPage = {
+export type ListStripeTransactionPage = {
   transactions: StripeTransaction[];
   pageParam: string | null | undefined;
 };

@@ -38,6 +38,12 @@ export function DashboardStreakModal({
     }
   });
 
+  const currentStreakCount = (
+    <Suspense fallback={<Skeleton width={20} />}>
+      <CurrentStreakCount date={date} weekDates={weekDates} />
+    </Suspense>
+  );
+
   return (
     <Dialog maxWidth="sm" fullWidth {...bindDialog(dialogState)}>
       <DialogContent>
@@ -68,11 +74,7 @@ export function DashboardStreakModal({
           <Stack textAlign="center" direction="column">
             <Typography variant="h6" fontWeight={600}>
               <Trans id="dashboard.streak-celebration-title">
-                You hit a{' '}
-                <Suspense fallback={<Skeleton width={20} />}>
-                  <CurrentStreakCount date={date} weekDates={weekDates} />
-                </Suspense>{' '}
-                Day Streak!
+                You hit a {currentStreakCount} Day Streak!
               </Trans>
             </Typography>
             <Typography>
