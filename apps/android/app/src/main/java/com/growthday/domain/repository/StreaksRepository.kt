@@ -1,9 +1,9 @@
 package com.growthday.domain.repository
 
+import com.amplifyframework.datastore.generated.model.DashboardStreak
 import com.growthday.models.state.StreakState
-import com.growthday.services.api.response.Response
-import kotlinx.coroutines.flow.Flow
 
 interface StreaksRepository {
-    suspend fun getStreakStateFlow(): Flow<Response<StreakState>>
+    suspend fun updateStreakState(streakState: StreakState.Data): StreakState.Data
+    fun buildStreakState(streaks: List<DashboardStreak>): StreakState
 }

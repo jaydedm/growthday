@@ -101,6 +101,9 @@ fun DashboardScreen(
     ) {
         growthLoopState?.isShowingCompletionModal?.let {
             isShowingCompletionModal = it
+            if (it) {
+                viewModel.updateStreakState()
+            }
         }
     }
 

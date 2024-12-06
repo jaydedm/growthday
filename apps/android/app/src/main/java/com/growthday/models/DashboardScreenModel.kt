@@ -11,6 +11,7 @@ import com.growthday.domain.usecase.GetDailyFireUseCase
 import com.growthday.domain.usecase.GetDashboardCardsByDateUseCase
 import com.growthday.domain.usecase.GetFeaturedVideoUseCase
 import com.growthday.domain.usecase.GetGrowthLoopProgressUseCase
+import com.growthday.domain.usecase.GetStreakStateUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.IdentifyBrazeUserUseCase
 import com.growthday.domain.usecase.StartGrowthLoopSubscriptionsUseCase
@@ -22,8 +23,6 @@ import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
 import com.growthday.models.state.StreakState
 import com.growthday.services.api.response.Response
-import com.growthday.services.datastore.StreakPreferencesData
-import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.formattedAsYYYYMMDD
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,7 +32,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
@@ -53,6 +51,7 @@ class DashboardScreenModel @Inject constructor(
     private val getFeaturedVideoUseCase: GetFeaturedVideoUseCase,
     private val getGrowthLoopProgressUseCase: GetGrowthLoopProgressUseCase,
     private val getDashboardCardsByDateUseCase: GetDashboardCardsByDateUseCase,
+    private val getStreakStateUseCase: GetStreakStateUseCase,
     private val startDashboardProgressSubscriptionUseCase: StartGrowthLoopSubscriptionsUseCase,
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
 ) : ViewModel() {
@@ -147,9 +146,6 @@ class DashboardScreenModel @Inject constructor(
             startDashboardProgressSubscriptionUseCase.invoke()
             observeGrowthLoopState()
         }
-        viewModelScope.launch {
-            observeStreakCount()
-        }
     }
 
     fun hideGrowthLoopCompletionModal() {
@@ -158,8 +154,16 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
+    fun updateStreakState() {
+        viewModelScope.launch {
+            (streakState.value as? StreakState.Data)?.let {
+                streakState.value = streakRepository.updateStreakState(it)
+            }
+        }
+    }
+
     private suspend fun fetchDashboardStreakData() {
-        streakRepository.getStreakStateFlow().collect {
+        getStreakStateUseCase.invoke().collect {
             when (it) {
                 is Response.Loading -> {}
                 is Response.Error -> {}
@@ -246,7 +250,6 @@ class DashboardScreenModel @Inject constructor(
         }
     }
 
-
     @OptIn(ExperimentalCoroutinesApi::class)
     private suspend fun observeGrowthLoopState() {
         val userId = Amplify.Auth.getCurrentUser().userId
@@ -276,29 +279,6 @@ class DashboardScreenModel @Inject constructor(
         } catch (e: Exception) {
             println("Error in observeGrowthLoopState: $e")
             growthLoopProgressState.value = GrowthLoopState.Error
-        }
-    }
-
-    private suspend fun observeStreakCount() {
-        val userId = Amplify.Auth.getCurrentUser().userId
-        val streakCountKey = StreakPreferencesData.STREAK_COUNT.createKey(userId)
-        combine(
-            context.streakDataStore.data.map { data ->
-                data[streakCountKey]?.toInt() ?: 0
-            },
-            streakState
-        ) { localActiveCount, currentStreakState ->
-            when (currentStreakState) {
-                is StreakState.Data -> StreakState.Data(
-                    streaks = currentStreakState.streaks,
-                    activeCount = localActiveCount,
-                    weeklyStreakStatus = currentStreakState.weeklyStreakStatus
-                )
-
-                else -> currentStreakState
-            }
-        }.collect { newState ->
-            streakState.value = newState
         }
     }
 }

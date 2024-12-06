@@ -10,6 +10,7 @@ import com.growthday.domain.repository.LeaderboardRepository
 import com.growthday.domain.repository.StreaksRepository
 import com.growthday.domain.usecase.CancelBrazeSubscriptionUseCase
 import com.growthday.domain.usecase.GetReferralsInfoUseCase
+import com.growthday.domain.usecase.GetStreakStateUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.SubscribeToBrazeContentCardsUseCase
 import com.growthday.domain.usecase.UpsertReferralProfileUseCase
@@ -36,6 +37,7 @@ import javax.inject.Inject
 @HiltViewModel
 class LeaderboardViewModel @Inject constructor(
     private val leaderboardRepository: LeaderboardRepository,
+    private val getStreakStateUseCase: GetStreakStateUseCase,
     private val streakRepository: StreaksRepository,
     private val subscribeToBrazeContentCardsUseCase: SubscribeToBrazeContentCardsUseCase,
     private val cancelBrazeSubscriptionUseCase: CancelBrazeSubscriptionUseCase,
@@ -115,7 +117,7 @@ class LeaderboardViewModel @Inject constructor(
     }
 
     suspend fun getStreakData() {
-        streakRepository.getStreakStateFlow().collect {
+        getStreakStateUseCase.invoke().collect {
             when (it) {
                 is Response.Loading -> {}
                 is Response.Error -> {}

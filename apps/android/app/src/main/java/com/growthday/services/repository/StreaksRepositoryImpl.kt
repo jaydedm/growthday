@@ -1,20 +1,19 @@
 package com.growthday.services.repository
 
 import android.content.Context
+import androidx.datastore.preferences.core.edit
+import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DashboardStreak
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.StreaksRepository
 import com.growthday.enums.DailyStreakStatus
 import com.growthday.models.state.StreakState
-import com.growthday.services.api.requests.DashboardRequests
-import com.growthday.services.api.response.Response
 import com.growthday.services.datastore.StreakPreferencesData
 import com.growthday.services.datastore.readFromStreakDataStore
 import com.growthday.services.datastore.saveToStreakDataStore
+import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.getCurrentWeek
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
@@ -26,48 +25,82 @@ class StreaksRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context
 ) : StreaksRepository {
 
-    override suspend fun getStreakStateFlow(): Flow<Response<StreakState>> = flow {
-        emit(Response.Loading)
-        try {
-            val owner = Amplify.Auth.getCurrentUser().userId
-            DashboardRequests.listDashboardStreaks(owner).let { streaks ->
-                val streaks = streaks
-                var activeCount: Int = 0
-                streaks.firstOrNull()?.let {
-                    activeCount = getActiveStreakCount(it)
-                }
-                val dailyStreakStatus = getWeeklyStreakStatus(streaks)
-
-                emit(Response.Success(StreakState.Data(streaks, activeCount, dailyStreakStatus)))
-            }
-        } catch (e: Exception) {
-            emit(Response.Error(e))
+    /**
+     * The primary purpose of this method is to allow for the optimistic update of the UI
+     * Increments the active streak count in data store, adds a new streak to the streaks in the
+     * provided streakState, updates the weekly streak status, and returns the updated streak state.
+     * */
+    override suspend fun updateStreakState(streakState: StreakState.Data): StreakState.Data {
+        val owner = Amplify.Auth.getCurrentUser().userId
+        val streaks = streakState.streaks.toMutableList()
+        var activeCount: Int = streaks.firstOrNull()?.let { getActiveStreakCount(it) } ?: 0
+        activeCount += 1
+        context.streakDataStore.edit {
+            val key = StreakPreferencesData.STREAK_COUNT.createKey(owner)
+            it[key] = activeCount.toString()
         }
+        streaks.add(
+            DashboardStreak.builder()
+                .startDate(Temporal.Date(Date()))
+                .lastActiveDate(Temporal.Date(Date()))
+                .count(0)
+                .owner(owner)
+                .build()
+        )
+        val dailyStreakStatus = getWeeklyStreakStatus(streaks)
+        return StreakState.Data(streaks, activeCount, dailyStreakStatus)
     }
 
+    /**
+     * Calculates the current active streak count based on streak data and local storage.
+     * The active streak count represents consecutive days of activity and is maintained
+     * through a combination of backend streak data and local persistence.
+     *
+     * The method determines activity status by comparing the streak's last active date
+     * with today and yesterday. It then reconciles this with locally stored count data,
+     * choosing the higher value between backend and local storage when the streak is active.
+     *
+     * Key behaviors:
+     * - A streak is considered "recently active" if the last activity was today or yesterday
+     * - If not recently active, the streak count resets to 0
+     * - If recently active, uses the whichever value is higher (local count from datastore or count from db)
+     * - Local storage is updated to maintain consistency across app sessions
+     *
+     * @param streak The DashboardStreak object containing backend streak information
+     * @return The current active streak count. Returns:
+     *         - 0 if the streak is not recently active
+     *         - The locally stored count if recently active and higher than backend
+     *         - The backend count if recently active and higher than local storage
+     *         - 0 if an error occurs during processing
+     */
     fun getActiveStreakCount(streak: DashboardStreak): Int {
+        val today = LocalDate.now(ZoneId.systemDefault())
+        val yesterday = LocalDate.now(ZoneId.systemDefault()).minusDays(1)
+        val lastActive = streak.lastActiveDate.toDate().toInstant()
+            .atZone(ZoneId.of("UTC"))
+            .toLocalDate()
+        val isRecentlyActive = lastActive.equals(today) || lastActive.equals(yesterday)
         var activeCount: Int = 0
+
         try {
-            val activeCountFromRemote = streak.count
+
             val activeCountFromLocal = context.readFromStreakDataStore(
                 StreakPreferencesData.STREAK_COUNT,
                 Int::class.java
             ) ?: 0
 
-            if (activeCountFromRemote == 0) {
+            activeCount = activeCountFromLocal
+
+            if (!isRecentlyActive) {
                 context.saveToStreakDataStore(StreakPreferencesData.STREAK_COUNT, 0)
-                return 0
+                activeCount = 0
             }
 
-            // return whichever is larger
-            if (activeCountFromRemote > activeCountFromLocal) {
-                activeCount = activeCountFromRemote
-            } else {
-                activeCount = activeCountFromLocal
+            if (isRecentlyActive && streak.count > activeCountFromLocal) {
+                context.saveToStreakDataStore(StreakPreferencesData.STREAK_COUNT, streak.count)
+                activeCount = streak.count
             }
 
-            // save to local storage
-            context.saveToStreakDataStore(StreakPreferencesData.STREAK_COUNT, activeCount)
         } catch (e: Exception) {
             println("Error getting active streak count: ${e.message}")
         }
@@ -91,16 +124,14 @@ class StreaksRepositoryImpl @Inject constructor(
         return currentWeek.map { date ->
 
             val localDate = date.toInstant()
-                .atZone(ZoneId.systemDefault())
+                .atZone(ZoneId.of("UTC"))
                 .toLocalDate()
 
             when {
-                localDate == today -> DailyStreakStatus.CURRENT
+                localDate == today && !activeDays.contains(today) -> DailyStreakStatus.CURRENT
 
                 activeDays.any { activeDate ->
-                    activeDate.toInstant()
-                        .atZone(ZoneId.systemDefault())
-                        .toLocalDate() == today.minusDays(1)
+                    activeDate == localDate
                 } -> DailyStreakStatus.COMPLETE
 
                 else -> DailyStreakStatus.INCOMPLETE
@@ -123,33 +154,43 @@ class StreaksRepositoryImpl @Inject constructor(
      * For a streak from 2024-01-01 to 2024-01-03, it will return a set containing:
      * [2024-01-01 00:00:00, 2024-01-02 00:00:00, 2024-01-03 00:00:00]
      */
-    private fun getActiveDays(streaks: List<DashboardStreak>): Set<Date> {
+    private fun getActiveDays(streaks: List<DashboardStreak>): Set<LocalDate> {
         return streaks.flatMap { streak ->
             val startDate = streak.startDate.toDate().toInstant()
-                .atZone(ZoneId.systemDefault())
+                .atZone(ZoneId.of("UTC"))
                 .toLocalDate()
 
             val lastActiveDate = streak.lastActiveDate.toDate().toInstant()
-                .atZone(ZoneId.systemDefault())
+                .atZone(ZoneId.of("UTC"))
                 .toLocalDate()
 
             if (startDate.isBefore(lastActiveDate) || startDate.isEqual(lastActiveDate)) {
-                val dates = mutableListOf<Date>()
+                val dates = mutableListOf<LocalDate>()
                 var currentDate = startDate
 
                 while (!currentDate.isAfter(lastActiveDate)) {
                     dates.add(
-                        Date.from(
-                            currentDate.atStartOfDay(ZoneId.systemDefault())
-                                .toInstant()
-                        )
+                        currentDate.atStartOfDay(ZoneId.of("UTC")).toLocalDate()
                     )
                     currentDate = currentDate.plusDays(1)
                 }
                 dates
             } else {
-                listOf(streak.startDate.toDate())
+                listOf(
+                    streak.startDate.toDate().toInstant()
+                        .atZone(ZoneId.of("UTC"))
+                        .toLocalDate()
+                )
             }
         }.toSet()
+    }
+
+    override fun buildStreakState(streaks: List<DashboardStreak>): StreakState {
+        var activeCount: Int = 0
+        streaks.firstOrNull()?.let {
+            activeCount = getActiveStreakCount(it)
+        }
+        val dailyStreakStatus = getWeeklyStreakStatus(streaks)
+        return StreakState.Data(streaks, activeCount, dailyStreakStatus)
     }
 }
