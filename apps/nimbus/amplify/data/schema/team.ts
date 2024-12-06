@@ -1,15 +1,17 @@
 import { a } from '@aws-amplify/backend';
 import { purchaseTeamHandler } from '../../functions/mutations/teams/purchase-team/resource';
 import { inviteTeamMembersHandler } from '../../functions/mutations/teams/invite-team-members/resource';
+import { purchaseTeamSeatsHandler } from '../../functions/mutations/teams/purchase-team-seats/resource';
 
 export const teamSchema = {
+  TeamSubscriptionState: a.enum(['CANCELED', 'ACTIVE']),
   TeamMember: a
     .model({
       email: a.email(),
       teamId: a.id().required(),
       firstName: a.string(),
       lastName: a.string(),
-      subscriptionState: a.enum(['CANCELED', 'ACTIVE']),
+      subscriptionState: a.ref('TeamSubscriptionState'),
       team: a.belongsTo('Team', 'teamId'),
       uuid: a.string().required()
     })
@@ -33,8 +35,10 @@ export const teamSchema = {
       members: a.hasMany('TeamMember', 'teamId'),
       stripePriceId: a.string(),
       subscriptionId: a.string(),
+      subscriptionItemId: a.string(),
       // Flag to enforce mutex between invitation workflows
-      invitationState: a.enum(['PENDING', 'PROCESSED'])
+      invitationState: a.enum(['PENDING', 'PROCESSED']),
+      subscriptionState: a.ref('TeamSubscriptionState')
     })
     .secondaryIndexes((index) => [index('owner')])
     .authorization((allow) => [
@@ -66,5 +70,14 @@ export const teamSchema = {
       })
     )
     .handler(a.handler.function(inviteTeamMembersHandler))
+    .authorization((allow) => [allow.authenticated()]),
+  purchaseTeamSeats: a
+    .mutation()
+    .arguments({
+      totalSeats: a.integer().required(),
+      teamId: a.string().required()
+    })
+    .returns(a.ref('Team'))
+    .handler(a.handler.function(purchaseTeamSeatsHandler))
     .authorization((allow) => [allow.authenticated()])
 };

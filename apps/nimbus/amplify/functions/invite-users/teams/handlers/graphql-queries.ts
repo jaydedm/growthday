@@ -22,6 +22,8 @@ export const getTeamQuery = /* GraphQL */ `query GetTeam($id: ID!) {
     updatedAt
     usedSeats
     version
+    subscriptionState
+    subscriptionItemId
     __typename
   }
 }

@@ -31,6 +31,8 @@ export const updateTeamMutation = /* GraphQL */ `mutation UpdateTeam(
     usedSeats
     invitationState
     version
+    subscriptionState
+    subscriptionItemId
     __typename
   }
 }
@@ -58,7 +60,7 @@ export async function updateTeam(
     }
 
     logger.info('Team updated successfully', { teamId: input.id });
-    return response.data;
+    return response.data.updateTeam;
   } catch (error) {
     logger.error('Exception occurred while updating team', { error });
     throw error;
@@ -91,6 +93,8 @@ export const createTeamMemberMutation =
       totalSeats
       updatedAt
       usedSeats
+      subscriptionState
+      subscriptionItemId
       __typename
     }
     teamId

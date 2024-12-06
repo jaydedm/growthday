@@ -52,6 +52,11 @@ export const handler: Handler<
     throw new Error(`Previous invites are being processed`);
   }
 
+  if (team.subscriptionState === 'CANCELED') {
+    logger.error('Team subscription is canceled', { teamId });
+    throw new Error(`Team subscription is canceled`);
+  }
+
   logger.info('Updating team invitation state to PENDING', { teamId });
   // Mark invitation state as pending - start invitation process
   await updateTeam(

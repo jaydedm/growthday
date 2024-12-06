@@ -21,7 +21,11 @@ export async function createTeamSubscription(
   priceId: string,
   seatCount: number
 ) {
-  logger.debug('Starting createTeamSubscription', { username, priceId, seatCount });
+  logger.debug('Starting createTeamSubscription', {
+    username,
+    priceId,
+    seatCount
+  });
 
   const userAttributes = await getUserAttributes({ userPoolId, username });
   logger.debug('Retrieved user attributes', { userAttributes });
@@ -58,11 +62,16 @@ export async function createTeamSubscription(
       ]
     });
 
-    logger.debug('Subscription created', { subscriptionId: subscription.id, status: subscription.status });
+    logger.debug('Subscription created', {
+      subscriptionId: subscription.id,
+      status: subscription.status
+    });
 
     // Validate subscription status
     if (subscription.status !== 'active') {
-      logger.error('Invalid subscription status', { status: subscription.status });
+      logger.error('Invalid subscription status', {
+        status: subscription.status
+      });
       throw new Error(`Invalid subscription status: ${subscription.status}`);
     }
 
@@ -93,12 +102,16 @@ export const handler: Schema['purchaseTeam']['functionHandler'] = async (
     priceId,
     totalSeats
   );
+
+  const subscriptionItemId = subscription.items.data.at(0)?.id;
+
   const team = await createTeam(
     {
       stripePriceId: priceId,
       totalSeats: totalSeats,
       usedSeats: 0,
       subscriptionId: subscription.id,
+      subscriptionItemId,
       owner
     },
     logger

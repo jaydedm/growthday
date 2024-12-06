@@ -50,6 +50,7 @@ import { teamSchema } from './schema/team';
 import { giftSubscriptionSchema } from './schema/gift-subscriptions';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
+import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
 
 const schema = a
   .schema({
@@ -98,6 +99,7 @@ const schema = a
     allow.resource(sendViewHeartbeatHandler),
     allow.resource(updateSubscriptionHandler),
     allow.resource(purchaseTeamHandler),
+    allow.resource(purchaseTeamSeatsHandler),
     allow.resource(generateCourseCertificateHandler)
   ]);
 

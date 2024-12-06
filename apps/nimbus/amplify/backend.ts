@@ -58,6 +58,7 @@ import { inviteTeamMembersHandler } from './functions/mutations/teams/invite-tea
 import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
 import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
+import { purchaseTeamSeatsHandler } from './functions/mutations/teams/purchase-team-seats/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -111,7 +112,9 @@ const backend = defineBackend({
 
   createGiftSubscriptionsHandler,
 
+  // Teams
   purchaseTeamHandler,
+  purchaseTeamSeatsHandler,
   inviteTeamMembersHandler,
   generateCourseCertificateHandler
 });
@@ -178,7 +181,8 @@ overrideParameterStorePermissions(
   socialProofLambdas.viewSessionWatchdogHandler.handler,
   backend.getRecommendationsHandler.resources.lambda,
   backend.updateSubscriptionHandler.resources.lambda,
-  backend.purchaseTeamHandler.resources.lambda
+  backend.purchaseTeamHandler.resources.lambda,
+  backend.purchaseTeamSeatsHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

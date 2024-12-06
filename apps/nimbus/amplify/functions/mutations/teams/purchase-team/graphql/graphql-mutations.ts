@@ -2,9 +2,9 @@ import type { Logger } from '@aws-lambda-powertools/logger';
 import type { Schema } from '../../../../../data/resource';
 import { AppsyncMutation } from '../../../../types/graphql-types';
 import { appsyncClient } from '../../../../utils/appsync-client';
+import type { Team } from '../../../../invite-users/teams/handlers/graphql-queries';
 
 export type CreateTeamInput = Schema['Team']['createType'];
-export type Team = Schema['Team']['type'];
 
 export const createTeamMutation = /* GraphQL */ `mutation CreateTeam(
   $condition: ModelTeamConditionInput
@@ -21,6 +21,10 @@ export const createTeamMutation = /* GraphQL */ `mutation CreateTeam(
     totalSeats
     updatedAt
     usedSeats
+    version
+    invitationState
+    subscriptionState
+    subscriptionItemId
     __typename
   }
 }
