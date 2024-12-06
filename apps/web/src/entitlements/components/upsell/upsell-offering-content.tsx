@@ -3,9 +3,9 @@ import {
   useListStripePrices
 } from '@/api/payments/client';
 import { Product } from '@/api/payments/types';
+import { isMembershipProduct } from '@/api/purchase/utils';
+import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { StripePrice } from '@/entitlements/components/stripe-price';
-import { useFormatCurrency } from '@/hooks/use-format-currency';
-import { keyBy } from 'lodash-es';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
@@ -53,14 +53,32 @@ export function UpsellOfferingContent({
     variant: 'dialog'
   });
   const { data: offering } = useStreamGetOffering(offeringId);
-  const formatCurrency = useFormatCurrency();
 
   const paymentMethodId = user?.['custom:stripe_payment_id'];
   const { data: paymentMethod, isLoading } = useGetPaymentMethod({
     enabled: Boolean(paymentMethodId && offering)
   });
 
-  const purchaseProducts = usePurchaseProducts({ parent_id: 'Upsell Modal' });
+  const eventData: Record<string, any> = useMemo(
+    () => ({
+      offeringId: offering?.id,
+      offeringName: offering?.readableTitle,
+      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      products: offering?.products
+        ?.filter((item) => item.product)
+        ?.map((item) => ({
+          priceId: item.product.priceId,
+          name: item.product.name,
+          isMembership: isMembershipProduct(item.product)
+        }))
+    }),
+    [offering]
+  );
+
+  const purchaseProducts = usePurchaseProducts({
+    parent_id: 'Upsell Modal',
+    eventData
+  });
 
   const stripePriceIds = compact(
     offering?.products?.map(
@@ -81,18 +99,12 @@ export function UpsellOfferingContent({
         type: 'MODAL',
         parent_id: 'Upsell Modal',
         context: {
-          offeringId: offering.id,
-          offeringName: offering.readableTitle,
-          products: offering.products.map((item) => ({
-            id: item.product.id,
-            priceId: item.product.priceId,
-            name: item.product.name
-          })),
+          ...eventData,
           hasPaymentMethod: !!paymentMethod
         }
       });
     }
-  }, [offering, isLoading, paymentMethod]);
+  }, [offering, isLoading, paymentMethod, eventData]);
 
   const handleClose = () => {
     if (offering) {
@@ -100,15 +112,7 @@ export function UpsellOfferingContent({
         element_id: 'upsell-modal-close',
         type: 'BUTTON',
         parent_id: 'Upsell Modal',
-        context: {
-          offeringId: offering.id,
-          offeringName: offering.readableTitle,
-          products: offering.products.map((item) => ({
-            id: item.product.id,
-            priceId: item.product.priceId,
-            name: item.product.name
-          }))
-        }
+        context: eventData
       });
     }
     entitlementsStore.set.upsellOfferingModalId('');
@@ -121,8 +125,7 @@ export function UpsellOfferingContent({
         type: 'RADIO_BUTTONS',
         parent_id: 'Upsell Modal',
         context: {
-          offeringId: offering.id,
-          offeringName: offering.readableTitle,
+          ...eventData,
           productId: product.id,
           productName: product.name,
           priceId: product.priceId
@@ -140,11 +143,10 @@ export function UpsellOfferingContent({
           type: 'BUTTON',
           parent_id: 'Upsell Modal',
           context: {
-            offeringId: offering.id,
-            offeringName: offering.readableTitle,
-            selectedProductId: selectedProduct?.id ?? '',
+            ...eventData,
             selectedProductName: selectedProduct?.name ?? '',
-            selectedPriceId: selectedProduct?.priceId ?? ''
+            selectedPriceId: selectedProduct?.priceId ?? '',
+            selectedProductIsMembership: isMembershipProduct(selectedProduct)
           }
         });
       }
@@ -159,11 +161,10 @@ export function UpsellOfferingContent({
           type: 'BUTTON',
           parent_id: 'Upsell Modal',
           context: {
-            offeringId: offering.id,
-            offeringName: offering.readableTitle,
-            selectedProductId: selectedProduct.id,
-            selectedProductName: selectedProduct.name,
-            selectedPriceId: selectedProduct.priceId
+            ...eventData,
+            selectedProductName: selectedProduct?.name ?? '',
+            selectedPriceId: selectedProduct?.priceId ?? '',
+            selectedProductIsMembership: isMembershipProduct(selectedProduct)
           }
         });
         await purchaseProducts([{ offeringId, product: selectedProduct }]);

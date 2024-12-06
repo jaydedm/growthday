@@ -6,6 +6,7 @@ import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { Nullable } from '@/types';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
@@ -94,10 +95,12 @@ async function executePurchase({
  */
 export function usePurchaseProducts({
   parent_id,
+  eventData,
   marketingData
 }: {
   parent_id: string;
-  marketingData?: Record<string, string>;
+  marketingData?: string | null;
+  eventData?: Record<string, any>;
 }) {
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
@@ -118,16 +121,14 @@ export function usePurchaseProducts({
           type: 'FORM',
           parent_id,
           context: {
+            ...eventData,
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
               productName: item.product?.name ?? '',
               priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product)
-            })),
-            campaign_data: marketingData,
-            campaignId: ids?.campaignId,
-            offeringStackId: ids?.offeringStackId
+            }))
           }
         });
 
@@ -185,13 +186,11 @@ export function usePurchaseProducts({
           type: 'FORM',
           parent_id,
           context: {
+            ...eventData,
             hasOffers: !!state.offers,
             hasMembership: !!state.subscription,
             offerTypes: state.offers?.offerTypes,
-            membershipOffering: membershipProduct?.offeringId,
-            campaign_data: marketingData,
-            campaignId: ids?.campaignId,
-            offeringStackId: ids?.offeringStackId
+            membershipOffering: membershipProduct?.offeringId
           }
         });
 
@@ -211,6 +210,7 @@ export function usePurchaseProducts({
           type: 'FORM',
           parent_id,
           context: {
+            ...eventData,
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
@@ -219,10 +219,7 @@ export function usePurchaseProducts({
               isMembership: isMembershipProduct(item.product)
             })),
             hasOffers: !!state.offers,
-            hasMembership: !!state.subscription,
-            campaign_data: marketingData,
-            campaignId: ids?.campaignId,
-            offeringStackId: ids?.offeringStackId
+            hasMembership: !!state.subscription
           }
         });
 
@@ -245,6 +242,7 @@ export function usePurchaseProducts({
           type: 'FORM',
           parent_id,
           context: {
+            ...eventData,
             error: error instanceof Error ? error.message : 'Unknown error',
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
@@ -270,6 +268,7 @@ export function usePurchaseProducts({
     },
     [
       parent_id,
+      eventData,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,

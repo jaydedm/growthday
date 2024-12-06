@@ -1,5 +1,6 @@
 'use client';
 
+import { Nullable } from '@/types';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { authStore } from '@/stores/auth-store';
@@ -15,11 +16,11 @@ import { Product } from '@/api/payments/types';
 import { campaignStore } from '../store/campaign-store';
 import {
   skipOnboarding,
-  isFreeCampaign,
+  isFreeOffering,
   getMarketingReferralCookie
 } from '../utils';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CampaignOfferingStack, Offering } from '../api/types';
 import { useGetOfferingStack, useStreamingGetCampaign } from '../api/get';
 
@@ -39,11 +40,43 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const offeringStack = campaign?.offeringStack as CampaignOfferingStack;
   const mainOffering = offeringStack?.offering as Offering;
   const orderBump = offeringStack?.orderBump as Offering;
-  const isFree = isFreeCampaign(mainOffering);
+  const isFree = isFreeOffering(mainOffering);
   const marketingData = getMarketingReferralCookie();
+
+  const eventData: Record<string, any> = useMemo(
+    () => ({
+      campaignId: campaign?.id,
+      offeringStackId: campaign?.offeringStackId,
+      offeringId: mainOffering?.id,
+      offeringName: mainOffering?.readableTitle,
+      offeringType: isFree ? 'FREE' : 'PAID',
+      products:
+        mainOffering?.products
+          ?.filter((item) => item.product)
+          ?.map((item) => ({
+            priceId: item.product.priceId,
+            name: item.product.name,
+            isMembership: isMembershipProduct(item.product)
+          })) ?? [],
+      orderBumpId: orderBump?.id,
+      campaign_data: marketingData
+    }),
+    [
+      campaign?.id,
+      campaign?.offeringStackId,
+      isFree,
+      mainOffering?.id,
+      mainOffering?.products,
+      mainOffering?.readableTitle,
+      marketingData,
+      orderBump?.id
+    ]
+  );
+
   const purchaseProducts = usePurchaseProducts({
     parent_id: 'Campaign Page',
-    marketingData
+    marketingData,
+    eventData
   });
   const [isOrderBumpSelected, setIsOrderBumpSelected] = useState(false);
 
@@ -66,21 +99,11 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       type: 'FLOW',
       parent_id: 'Campaign Page',
       context: {
-        offeringId: mainOffering?.id,
-        campaignId: campaign?.id,
-        offeringStackId: campaign?.offeringStackId,
-        offeringName: mainOffering?.readableTitle,
+        ...eventData,
         hasUpsell: !!campaign?.offeringStack.upsell,
         hasOrderBump: !!orderBump,
         orderBumpSelected: isOrderBumpSelected,
-        orderBumpId: orderBump?.id,
-        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME',
-        campaign_data: {
-          ...marketingData,
-          offeringId: mainOffering?.id,
-          campaignId: campaign?.id,
-          offeringStackId: campaign?.offeringStackId
-        }
+        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
       }
     });
     if (campaign?.offeringStack.upsell) {
@@ -156,6 +179,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         {title}
       </Typography>
       <OfferingMain
+        eventData={eventData}
         isOptedIn={isOptedIn}
         offering={mainOffering}
         isFree={isFree}
@@ -165,6 +189,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       >
         {orderBump && (
           <OfferingOrderBump
+            eventData={eventData}
             offering={orderBump}
             onSelect={setIsOrderBumpSelected}
           />

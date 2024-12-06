@@ -1,3 +1,5 @@
+import { isFreeOffering } from '../../utils';
+import { Nullable } from '@/types';
 import { StyledCheckbox } from './styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
 import Box from '@mui/material/Box';
@@ -7,9 +9,11 @@ import { ChangeEvent, useEffect } from 'react';
 export type OfferingOrderBumpProps = {
   offering: Offering;
   onSelect?: (selected: boolean) => void;
+  eventData?: Record<string, any>;
 };
 
 export function OfferingOrderBump({
+  eventData,
   offering,
   onSelect
 }: OfferingOrderBumpProps) {
@@ -19,11 +23,13 @@ export function OfferingOrderBump({
       type: 'CARD',
       parent_id: 'Campaign Page',
       context: {
+        ...eventData,
         offeringId: offering.id,
-        offeringName: offering.readableTitle
+        offeringName: offering.readableTitle,
+        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
       }
     });
-  }, [offering]);
+  }, [eventData, offering]);
 
   const handleCheckboxChange = (
     _event: ChangeEvent<HTMLInputElement>,
@@ -34,8 +40,10 @@ export function OfferingOrderBump({
       type: 'CHECKBOX',
       parent_id: 'Campaign Page',
       context: {
+        ...eventData,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
+        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         selected: isChecked
       }
     });

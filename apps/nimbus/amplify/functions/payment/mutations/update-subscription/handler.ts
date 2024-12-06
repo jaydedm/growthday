@@ -176,7 +176,7 @@ async function createStripeSubscription(
     metadata: {
       campaign_id: campaignId ?? '',
       offering_id: offeringId ?? '',
-      offer_stack_id: offeringStackId ?? '',
+      offering_stack_id: offeringStackId ?? '',
       ...(marketingData
         ? {
             campaign_data: JSON.stringify(marketingData)

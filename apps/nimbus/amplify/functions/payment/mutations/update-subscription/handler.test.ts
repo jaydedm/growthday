@@ -119,7 +119,7 @@ describe('Update Subscription Handler', () => {
       trial_period_days: 7,
       metadata: {
         campaign_id: '',
-        offer_stack_id: '',
+        offering_stack_id: '',
         offering_id: 'offering_123'
       }
     });

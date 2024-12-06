@@ -1,7 +1,11 @@
 'use client';
 
 import { isMembershipProduct } from '@/api/purchase/utils';
-import { getMarketingReferralCookie } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
+import {
+  getMarketingReferralCookie,
+  isFreeOffering
+} from '@/app/[lang]/(setup)/campaign/[slug]/utils';
+import { Nullable } from '@/types';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
@@ -12,7 +16,7 @@ import Box from '@mui/material/Box';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { Carousel } from '@/components/carousel';
 import { useRouter } from 'next/navigation';
-import { MutableRefObject, useEffect, useRef, useState } from 'react';
+import { MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { SwiperRef } from 'swiper/react';
 import { OfferingUpsell } from '../../components/offerings/offering-upsell';
 import { OfferingStackUpsell } from '../../api/types';
@@ -32,11 +36,6 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const offeringStackUpsell = offeringStack?.upsell;
 
   const marketingData = getMarketingReferralCookie();
-  const purchaseProducts = usePurchaseProducts({
-    parent_id: 'Upsell Page',
-    marketingData
-  });
-
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const [initialSlide, setInitialSlide] = useState(1);
   const [upsellsList, setUpsellsList] = useState<OfferingStackUpsell[]>([]);
@@ -45,24 +44,31 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   );
   const [orderProcessed, setOrderProcessed] = useState(false);
 
-  useEffect(() => {
-    if (offeringStackUpsell) {
-      analytics.track('Element Visible', {
-        element_id: 'upsell-flow',
-        type: 'CAROUSEL',
-        parent_id: 'Upsell Page',
-        context: {
-          offeringId: offeringStackUpsell.offering.id,
-          offeringName: offeringStackUpsell.offering.readableTitle,
-          totalUpsells: upsellsList.length,
-          upsellChain: upsellsList.map((upsell) => ({
-            id: upsell.offering.id,
-            name: upsell.offering.readableTitle
-          }))
-        }
-      });
-    }
-  }, [offeringStackUpsell, upsellsList]);
+  const eventData: Record<string, any> = useMemo(() => {
+    const offering = offeringStackUpsell?.offering;
+    return {
+      campaignId: slug,
+      offeringStackId: offeringStack?.id,
+      offeringId: offering?.id,
+      offeringName: offering?.readableTitle,
+      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      products:
+        offering?.products?.items
+          ?.filter((item) => item.product)
+          ?.map((item) => ({
+            priceId: item.product.priceId,
+            name: item.product.name,
+            isMembership: isMembershipProduct(item.product)
+          })) ?? [],
+      campaign_data: marketingData
+    };
+  }, [marketingData, offeringStack?.id, offeringStackUpsell?.offering, slug]);
+
+  const purchaseProducts = usePurchaseProducts({
+    parent_id: 'Upsell Page',
+    marketingData,
+    eventData
+  });
 
   useEffect(() => {
     if (offeringStackUpsell) {
@@ -71,6 +77,17 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       setInitialSlide(1);
     }
   }, [offeringStackUpsell]);
+
+  useEffect(() => {
+    if (offeringStackUpsell) {
+      analytics.track('Element Visible', {
+        element_id: 'upsell-flow',
+        type: 'CAROUSEL',
+        parent_id: 'Upsell Page',
+        context: eventData
+      });
+    }
+  }, [eventData, offeringStackUpsell, upsellsList]);
 
   const nextSlide = () => {
     window.scrollTo(0, 0);
@@ -87,15 +104,16 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           type: 'BUTTON',
           parent_id: 'Upsell Page',
           context: {
-            selectedProducts: selectedOfferingProductsRef.current.map(
-              (item) => ({
-                offeringId: item.offeringId,
-                productId: item.product?.id ?? '',
-                productName: item.product?.name ?? '',
-                priceId: item.product?.priceId ?? '',
-                isMembership: isMembershipProduct(item.product)
-              })
-            )
+            ...eventData,
+            selectedProducts:
+              selectedOfferingProductsRef.current
+                ?.filter((item) => item.product)
+                ?.map((item) => ({
+                  offeringId: item.offeringId,
+                  priceId: item.product.priceId,
+                  name: item.product.name,
+                  isMembership: isMembershipProduct(item.product)
+                })) ?? []
           }
         });
         popupState.open();
@@ -108,22 +126,16 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           type: 'FLOW',
           parent_id: 'Upsell Page',
           context: {
-            selectedProducts: selectedOfferingProductsRef.current.map(
-              (item) => ({
-                offeringId: item.offeringId,
-                productId: item.product?.id ?? '',
-                productName: item.product?.name ?? '',
-                priceId: item.product?.priceId ?? '',
-                isMembership: isMembershipProduct(item.product)
-              })
-            ),
-            campaignId: slug,
-            offeringStackId: offeringStack?.id,
-            campaign_data: {
-              ...marketingData,
-              campaignId: slug,
-              offeringStackId: offeringStack?.id
-            }
+            ...eventData,
+            selectedProducts:
+              selectedOfferingProductsRef.current
+                ?.filter((item) => item.product)
+                ?.map((item) => ({
+                  offeringId: item.offeringId,
+                  priceId: item.product.priceId,
+                  name: item.product.name,
+                  isMembership: isMembershipProduct(item.product)
+                })) ?? []
           }
         });
         setOrderProcessed(true);
@@ -145,12 +157,13 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       type: 'BUTTON',
       parent_id: 'Upsell Page',
       context: {
+        ...eventData,
         offeringId: upsell.offering.id,
         offeringName: upsell.offering.readableTitle,
+        offeringType: isFreeOffering(upsell.offering) ? 'FREE' : 'PAID',
         response: selectedProduct ? 'ACCEPTED' : 'DECLINED',
-        selectedProductId: selectedProduct?.id ?? '',
         selectedProductName: selectedProduct?.name ?? '',
-        selectedPriceId: selectedProduct?.priceId ?? '',
+        selectedProductPriceId: selectedProduct?.priceId ?? '',
         selectedProductIsMembership: isMembershipProduct(selectedProduct),
         upsellIndex: upsellsList.length,
         hasNextUpsell: !!(selectedProduct ? upsell.upsellYes : upsell.upsellNo)
@@ -211,29 +224,33 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         hideNavigation
         initialSlide={initialSlide}
         onInit={(swiper) => {
+          const offering = upsellsList[swiper.activeIndex]?.offering;
           analytics.track('Element Visible', {
             element_id: 'upsell-slide',
             type: 'CAROUSEL',
             parent_id: 'Upsell Page',
             context: {
+              ...eventData,
               slideIndex: swiper.activeIndex,
-              offeringId: upsellsList[swiper.activeIndex]?.offering.id,
-              offeringName:
-                upsellsList[swiper.activeIndex]?.offering.readableTitle
+              offeringId: offering.id,
+              offeringName: offering.readableTitle,
+              offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
             }
           });
         }}
         onSlideChange={(swiper) => {
           setInitialSlide(swiper.activeIndex + 1);
+          const offering = upsellsList[swiper.activeIndex]?.offering;
           analytics.track('Element Visible', {
             element_id: 'upsell-slide',
             type: 'CAROUSEL',
             parent_id: 'Upsell Page',
             context: {
+              ...eventData,
               slideIndex: swiper.activeIndex,
-              offeringId: upsellsList[swiper.activeIndex]?.offering.id,
-              offeringName:
-                upsellsList[swiper.activeIndex]?.offering.readableTitle
+              offeringId: offering.id,
+              offeringName: offering.readableTitle,
+              offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
             }
           });
         }}
@@ -241,6 +258,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         {upsellsList.map((upsell, index) => (
           <OfferingUpsell
             key={index}
+            eventData={eventData}
             offering={upsell.offering}
             onNext={(offeringId, selectedProduct) =>
               handleNext(upsell, offeringId, selectedProduct)

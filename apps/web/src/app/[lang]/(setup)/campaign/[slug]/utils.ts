@@ -1,8 +1,7 @@
 import jsCookie from 'js-cookie';
-import * as querystring from 'node:querystring';
-import { Offering } from './api/types';
+import { Offering, OfferingGql } from './api/types';
 
-export function isFreeCampaign(offering?: Offering | null) {
+export function isFreeOffering(offering?: Offering | OfferingGql | null) {
   // TODO: Add more conditions to free offerings
   return Boolean(offering?.overrides?.skipCreditCard);
 }
@@ -11,14 +10,14 @@ export function skipOnboarding() {
   jsCookie.set('skip-onboarding', 'true');
 }
 
-export function getMarketingReferralCookie():
-  | Record<string, string>
-  | undefined {
+export function getMarketingReferralCookie(): string | null {
   const referralUrl = jsCookie.get('__referralurl');
   if (referralUrl) {
     try {
       const url = new URL(referralUrl);
-      return Object.fromEntries(url.searchParams);
+      return JSON.stringify(Object.fromEntries(url.searchParams));
     } catch {}
   }
+
+  return null;
 }

@@ -120,7 +120,7 @@ export function Providers({
                   <FeedbackProvider />
                   <UpsellProvider />
                 </CssVarsProvider>
-                {/*<ReactQueryDevtools initialIsOpen={false} />*/}
+                <ReactQueryDevtools initialIsOpen={false} />
               </ReactQueryStreamedHydration>
             </QueryClientProvider>
           </AppRouterCacheProvider>

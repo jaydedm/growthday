@@ -1,6 +1,8 @@
 import { Product } from '@/api/payments/types';
+import { isMembershipProduct } from '@/api/purchase/utils';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { RenderHTML } from '@/libs/editor/html';
+import { Nullable } from '@/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Collapse } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -13,6 +15,7 @@ import { StyledRadio } from './styled-radio';
 
 export type OfferingMainProps = {
   email?: string;
+  eventData?: Record<string, any>;
   offering: Offering;
   isOptedIn?: boolean;
   isFree: boolean;
@@ -24,6 +27,7 @@ export type OfferingMainProps = {
 
 export function OfferingMain({
   email,
+  eventData,
   offering,
   isOptedIn,
   isFree,
@@ -43,19 +47,18 @@ export function OfferingMain({
       type: 'CARD',
       parent_id: 'Campaign Page',
       context: {
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFree ? 'FREE' : 'PAID',
-        products: offering.products
-          ?.filter((item) => item.product)
-          ?.map((item) => ({
-            id: item.product.id,
-            priceId: item.product.priceId,
-            name: item.product.name
-          }))
+        ...eventData,
+        products:
+          offering.products
+            ?.filter((item) => item.product)
+            ?.map((item) => ({
+              priceId: item.product.priceId,
+              name: item.product.name,
+              isMembership: isMembershipProduct(item.product)
+            })) ?? []
       }
     });
-  }, [offering, isFree]);
+  }, [offering, isFree, eventData]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
@@ -63,11 +66,10 @@ export function OfferingMain({
       type: 'RADIO_BUTTONS',
       parent_id: 'Campaign Page',
       context: {
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        productId: product.id,
-        productName: product.name,
-        priceId: product.priceId
+        ...eventData,
+        selectedProductName: product.name,
+        selectedProductPriceId: product.priceId,
+        selectedProductIsMembership: isMembershipProduct(product)
       }
     });
     setSelectedProduct(product);
@@ -80,12 +82,10 @@ export function OfferingMain({
         type: 'BUTTON',
         parent_id: 'Campaign Page',
         context: {
-          offeringId: offering.id,
-          offeringName: offering.readableTitle,
-          offeringType: isFree ? 'FREE' : 'PAID',
-          selectedProductId: selectedProduct?.id,
+          ...eventData,
           selectedProductName: selectedProduct?.name,
-          selectedPriceId: selectedProduct?.priceId
+          selectedProductPriceId: selectedProduct?.priceId,
+          selectedProductIsMembership: isMembershipProduct(selectedProduct)
         }
       });
     }
@@ -98,6 +98,7 @@ export function OfferingMain({
         type: 'FORM',
         parent_id: 'Campaign Page',
         context: {
+          ...eventData,
           email: data.email
         }
       });

@@ -347,7 +347,7 @@ async function createAndPayInvoice(
     metadata: {
       campaign_id: campaignId ?? '',
       offering_id: offer.offeringId ?? '',
-      offer_stack_id: offeringStackId ?? '',
+      offering_stack_id: offeringStackId ?? '',
       ...(marketingData
         ? {
             campaign_data: JSON.stringify(marketingData)
@@ -485,7 +485,7 @@ async function createSubscription(
     metadata: {
       campaign_id: campaignId ?? '',
       offering_id: offer.offeringId ?? '',
-      offer_stack_id: offeringStackId ?? '',
+      offering_stack_id: offeringStackId ?? '',
       ...(marketingData
         ? {
             campaign_data: JSON.stringify(marketingData)
@@ -533,7 +533,7 @@ function processInput(
   const offers: Offer[] = offerIds.map((id, index) => ({
     id,
     type: offerTypes[index],
-    offeringId: offerTypes[index]
+    offeringId: offeringIds?.[index] ?? ''
   }));
 
   if (!stripeIntentIds) {

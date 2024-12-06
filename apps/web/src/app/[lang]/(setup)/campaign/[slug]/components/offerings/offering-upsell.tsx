@@ -1,4 +1,6 @@
 import { isMembershipProduct } from '@/api/purchase/utils';
+import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
+import { Nullable } from '@/types';
 import { useEffect } from 'react';
 import { Product } from '@/api/payments/types';
 import { StyledRadio } from './styled-radio';
@@ -14,9 +16,14 @@ import { OfferingGql } from '../../api/types';
 export type OfferingUpsellProps = {
   offering: OfferingGql;
   onNext?: (offeringId?: string, selectedProduct?: Product) => void;
+  eventData?: Record<string, any>;
 };
 
-export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
+export function OfferingUpsell({
+  offering,
+  onNext,
+  eventData
+}: OfferingUpsellProps) {
   const [selectedProduct, setSelectedProduct] = useState(
     offering.products?.items?.[0]?.product
   );
@@ -27,19 +34,21 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
       type: 'CARD',
       parent_id: 'Campaign Page',
       context: {
+        ...eventData,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
+        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         products:
           offering.products?.items
             ?.filter((item) => item.product)
             ?.map((item) => ({
-              id: item.product.id,
               priceId: item.product.priceId,
-              name: item.product.name
+              name: item.product.name,
+              isMembership: isMembershipProduct(item.product)
             })) ?? []
       }
     });
-  }, [offering]);
+  }, [eventData, offering]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
@@ -47,12 +56,13 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
       type: 'RADIO_BUTTONS',
       parent_id: 'Campaign Page',
       context: {
+        ...eventData,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
-        productId: product.id,
-        productName: product.name,
-        priceId: product.priceId,
-        isMembership: isMembershipProduct(product)
+        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+        selectedProductName: product.name,
+        selectedProductPriceId: product.priceId,
+        selectedProductIsMembership: isMembershipProduct(product)
       }
     });
     setSelectedProduct(product);
@@ -64,11 +74,14 @@ export function OfferingUpsell({ offering, onNext }: OfferingUpsellProps) {
       type: 'BUTTON',
       parent_id: 'Campaign Page',
       context: {
+        ...eventData,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
+        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         response: accept ? 'ACCEPTED' : 'DECLINED',
-        selectedProductId: selectedProduct?.id,
-        selectedProductName: selectedProduct?.name
+        selectedProductName: selectedProduct?.name,
+        selectedProductPriceId: selectedProduct?.priceId,
+        selectedProductIsMembership: isMembershipProduct(selectedProduct)
       }
     });
 
