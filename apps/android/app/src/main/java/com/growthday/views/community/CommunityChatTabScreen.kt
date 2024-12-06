@@ -91,7 +91,7 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
             CommunityChatTabs.CHPC -> if (isChpcChatLocked) {
                 LockedChatView(
                     message = stringResource(R.string.community_chpc_locked_message),
-                    url = "https://www.growthday.com/chp"
+                    url = "https://www.growthday.com/chpc"
                 )
             } else {
                 ChpcCommentScreen()
