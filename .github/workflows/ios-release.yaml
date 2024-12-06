@@ -7,9 +7,20 @@ on:
       - 'apps/ios/**'
       - '.github/workflows/ios-release.yaml'
 jobs:
+  wait-for-nimbus-dev:
+    uses: ./.github/workflows/wait-for-nimbus.yaml
+    with:
+      environment: dev
+    secrets: inherit
+  wait-for-nimbus-prod:
+    uses: ./.github/workflows/wait-for-nimbus.yaml
+    with:
+      environment: prod
+    secrets: inherit
   ios-deploy:
     runs-on: macos-15
     name: iOS App Deploy
+    needs: [wait-for-nimbus-dev, wait-for-nimbus-prod]
     environment: prod
     concurrency:
       group: ios-deploy

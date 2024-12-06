@@ -1,0 +1,24 @@
+name: Wait for Nimbus
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        description: Environment to wait on
+        required: true
+
+jobs:
+  wait-for-nimbus:
+    runs-on: ubuntu-latest
+    environment: ${{inputs.environment}}
+    permissions:
+      id-token: write
+    steps:
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{vars.AWS_ACCOUNT_ID}}:role/deployment-roles/cloudformation-pipeline-execution-role
+          aws-region: us-east-1
+      - name: Wait for stack update to complete
+        run: aws cloudformation wait stack-update-complete --stack-name ${{vars.NIMBUS_STACK_ARN}}
