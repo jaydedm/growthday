@@ -68,6 +68,8 @@ export class CourseHandler extends SyncHandler {
           lessons[lesson.id] = {
             rootEntityId,
             rootKeywordGroups: course.keywordGroups,
+            requiredEntitlements: toRequiredEntitlements(course.entitlement),
+            enforceEntitlementsAt: course.entitlement?.enforceEntitlementsAt,
             ...lesson
           };
         }
