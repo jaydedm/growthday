@@ -125,7 +125,7 @@ extension GraphQLRequest {
         var recentlyPlayedDocument: String {
           """
             query ListRecentlyPlayedByOwnerAndLastPlayedAt($owner: String!) {
-              \(operationName)(owner: $owner, sortDirection: DESC, filter: {or: [{entityType: {eq: REPLAY}}, {entityType: {eq: COURSE}}]}) {
+              \(operationName)(owner: $owner, sortDirection: DESC, filter: {or: [{entityType: {eq: REPLAY}}, {entityType: {eq: COURSE}}, {entityType: {eq: GROWTH_REC}}]}) {
                 items {
                   id
                   owner
