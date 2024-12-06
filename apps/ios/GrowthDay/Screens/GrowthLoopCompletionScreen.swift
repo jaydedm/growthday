@@ -30,7 +30,7 @@ struct GrowthLoopCompletionScreen: View {
                 Image("growthcoin")
                     .resizable()
                     .frame(width: 20, height: 20)
-                Text("+1 GrowthCoin")
+                Text("+5 GrowthCoin")
                     .typography(.bodySmall)
             }
             .padding(6)

@@ -126,7 +126,15 @@ struct DashboardScreen: View {
             }
             .onChange(of: growthLoop.isShowingCompletionAlert) {
                 if growthLoop.isShowingCompletionAlert {
-                    streaks.activeCount += 1                    
+                    streaks.activeCount += 1
+                    Task {
+                        await GrowthCoinModel.createTransaction(
+                            coinsAdded: 5,
+                            source: .dashboard,
+                            sourceEvent: .growthLoopCompleted,
+                            validator: .oncePerDay
+                        )
+                    }
                 }
             }
             .toolbar {
