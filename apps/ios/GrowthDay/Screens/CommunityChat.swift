@@ -50,7 +50,7 @@ struct CommunityChat: View {
         if isChpcChatLocked {
             lockedChatView(
                 message: "This is a private space for CHPC members only",
-                url: URL(string: "https://www.growthday.com/chp")!
+                url: URL(string: "https://www.growthday.com/chpc")!
             )
         } else {
             CommentListView(focusedField: $focusedField, parentId: "chpc-community-chat", parentType: .communityChat, openReplyInSheet: true)
