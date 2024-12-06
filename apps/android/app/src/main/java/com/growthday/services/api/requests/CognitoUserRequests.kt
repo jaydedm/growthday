@@ -7,8 +7,8 @@ import com.google.gson.reflect.TypeToken
 import com.growthday.services.api.GrowthDayAPI
 
 suspend fun completeProfile(
-    familyName: String?,
     givenName: String?,
+    familyName: String?,
     phoneNumber: String?,
 ): CompleteProfileReturnType? {
     val document = """

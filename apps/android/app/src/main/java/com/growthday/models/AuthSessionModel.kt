@@ -88,7 +88,11 @@ class AuthSessionModel @Inject constructor(
         phoneNumber: String,
     ) {
         viewModelScope.launch {
-            requestCompleteProfile(firstName, lastName, phoneNumber)?.let {
+            requestCompleteProfile(
+                givenName = firstName,
+                familyName = lastName,
+                phoneNumber = phoneNumber
+            )?.let {
                 populateUserAttributes().also {
                     authStatus.value = AuthStatus.ONBOARDED
                 }

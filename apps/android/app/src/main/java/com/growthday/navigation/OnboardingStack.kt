@@ -15,7 +15,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.growthday.LocalAuthSession
-import com.growthday.enums.OfferPlacement
 import com.growthday.models.OnboardingViewModel
 import com.growthday.screens.onboarding.IntentCollectionScreen
 import com.growthday.screens.onboarding.NotificationsScreen
