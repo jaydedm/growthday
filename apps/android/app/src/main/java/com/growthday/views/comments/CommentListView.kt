@@ -16,6 +16,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.growthday.models.CommentViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun CommentListView(
@@ -37,6 +38,23 @@ fun CommentListView(
     val isAtBottom by remember {
         derivedStateOf {
             listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
+        }
+    }
+
+    LaunchedEffect(comments.size) {
+        if (comments.isNotEmpty()) {
+            if (isAtBottom) {
+                coroutineScope.launch {
+                    listState.animateScrollToItem(0)
+                }
+            } else {
+                val firstVisibleItemIndex = listState.firstVisibleItemIndex
+                val firstVisibleItemScrollOffset = listState.firstVisibleItemScrollOffset
+
+                coroutineScope.launch {
+                    listState.scrollToItem(firstVisibleItemIndex + 1, firstVisibleItemScrollOffset)
+                }
+            }
         }
     }
 

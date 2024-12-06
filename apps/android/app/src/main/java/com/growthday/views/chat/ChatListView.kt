@@ -67,6 +67,23 @@ fun ChatListView(
         }
     }
 
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty()) {
+            if (isAtBottom) {
+                coroutineScope.launch {
+                    listState.animateScrollToItem(0)
+                }
+            } else {
+                val firstVisibleItemIndex = listState.firstVisibleItemIndex
+                val firstVisibleItemScrollOffset = listState.firstVisibleItemScrollOffset
+
+                coroutineScope.launch {
+                    listState.scrollToItem(firstVisibleItemIndex + 1, firstVisibleItemScrollOffset)
+                }
+            }
+        }
+    }
+
     LaunchedEffect(Unit) {
         if (messages.isEmpty()) {
             viewModel.getMessageList(entityId)
