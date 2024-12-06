@@ -39,7 +39,9 @@ export function EntityCompleteCheck({ entity, parentEntity }: EntityCompleteChec
     const isTextLesson = entity.entityType === EntityType.COURSE_LESSON 
       && entity.assets.length === 0;
     const isCompleted = recentPlayed?.playbackPercentage === 100;
-    if (!isLoading && !recentPlayed && isTextLesson && !isCompleted) {
+    const hasBeenRecentlyPlayed = recentPlayed?.playbackPercentage
+      && recentPlayed.playbackPercentage > 0;
+    if (!isLoading && !hasBeenRecentlyPlayed && isTextLesson && !isCompleted) {
       // mark text course lesson complete on first view
       await updateProgress(100);
     }
