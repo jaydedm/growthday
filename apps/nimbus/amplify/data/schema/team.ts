@@ -2,6 +2,7 @@ import { a } from '@aws-amplify/backend';
 import { purchaseTeamHandler } from '../../functions/mutations/teams/purchase-team/resource';
 import { inviteTeamMembersHandler } from '../../functions/mutations/teams/invite-team-members/resource';
 import { purchaseTeamSeatsHandler } from '../../functions/mutations/teams/purchase-team-seats/resource';
+import { cancelTeamMemberRenewals } from '../../functions/mutations/teams/cancel-team-member-renewals/resource';
 
 export const teamSchema = {
   TeamSubscriptionState: a.enum(['CANCELED', 'ACTIVE']),
@@ -70,6 +71,15 @@ export const teamSchema = {
       })
     )
     .handler(a.handler.function(inviteTeamMembersHandler))
+    .authorization((allow) => [allow.authenticated()]),
+  cancelTeamMemberRenewals: a
+    .mutation()
+    .arguments({
+      uuids: a.string().array(),
+      teamId: a.string()
+    })
+    .returns(a.ref('Team'))
+    .handler(a.handler.function(cancelTeamMemberRenewals))
     .authorization((allow) => [allow.authenticated()]),
   purchaseTeamSeats: a
     .mutation()

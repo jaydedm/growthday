@@ -5,7 +5,15 @@ import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
 import { SelectionSet } from 'aws-amplify/api';
 import { compact } from 'lodash-es';
 
-export const teamSelectionSet = ['totalSeats', 'usedSeats', 'id'] as const;
+export const teamSelectionSet = [
+  'totalSeats',
+  'usedSeats',
+  'id',
+  'subscriptionState',
+  'stripePriceId',
+  'subscriptionId',
+  'subscriptionItemId'
+] as const;
 export type Team = SelectionSet<
   Schema['Team']['type'],
   typeof teamSelectionSet
@@ -51,6 +59,11 @@ export const teamOfferingSelectionSet = [
   'cta'
 ] as const;
 
+export type TeamOffering = SelectionSet<
+  Schema['Offering']['type'],
+  typeof teamOfferingSelectionSet
+>;
+
 export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
   return {
     queryKey: getTeamOfferingQueryKey(),
@@ -70,7 +83,7 @@ export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
         throw errors;
       }
 
-      return data.at(0) ?? null;
+      return (data.at(0) as TeamOffering) ?? null;
     }
   };
 }
@@ -142,5 +155,31 @@ export function listTeamMembersQuery(
       compact(infiniteData.pages.flatMap((page) => page.data)),
 
     getNextPageParam: (lastPage) => lastPage.nextToken
+  };
+}
+
+export type TeamProratedAmountInput =
+  Schema['getStripeSubscriptionProratedAmount']['args'];
+
+export function getTeamProratedPriceQueryKey(seatCount: number) {
+  return ['teams', 'protated-price', seatCount];
+}
+
+export function getTeamProratedPriceKey(
+  graphql: GraphqlClient,
+  input: TeamProratedAmountInput,
+  enabled = true
+) {
+  return {
+    queryKey: getTeamProratedPriceQueryKey(input.newQuantity),
+    queryFn: async () => {
+      // Hide errors
+      const { data } =
+        await graphql.queries.getStripeSubscriptionProratedAmount(input);
+
+      return data;
+    },
+    enabled,
+    keepPreviousData: false
   };
 }

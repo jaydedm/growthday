@@ -9,6 +9,7 @@ import {
   bindTrigger,
   usePopupState
 } from 'material-ui-popup-state/hooks';
+import { getTeamRemainingSeats } from '../../utils/team-seats';
 
 export function ManageTeamHeader() {
   const { data: team } = useGetTeam();
@@ -18,15 +19,11 @@ export function ManageTeamHeader() {
     return null;
   }
 
-  const seats = (team.totalSeats ?? 0) - (team.usedSeats ?? 0);
+  const seats = getTeamRemainingSeats(team);
 
   return (
     <>
-      <InviteTeamMembersDialog
-        teamId={team.id}
-        availableSeats={seats}
-        {...bindDialog(dialogState)}
-      />
+      <InviteTeamMembersDialog team={team} {...bindDialog(dialogState)} />
       <Grid
         container
         alignItems="center"

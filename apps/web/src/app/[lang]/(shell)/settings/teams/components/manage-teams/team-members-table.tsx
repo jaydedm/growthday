@@ -21,7 +21,7 @@ import { AspectRatio } from '@/components/aspect-ratio';
 import Image from 'next/image';
 import { TableVirtuoso, TableComponents } from 'react-virtuoso';
 import { TeamMember } from '../../api/read/query-options';
-import { TeamMemberSubscriptionState } from '@/__generated__/API';
+import { TeamSubscriptionState } from '@/__generated__/API';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { TeamMembersTabs } from './team-members-tab';
 
@@ -81,6 +81,8 @@ const VirtuosoTableComponents: TableComponents<
   ))
 };
 
+export type SelectedTeamMember = Pick<TeamMember, 'uuid' | 'email'>;
+
 export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   const {
     data: members,
@@ -88,46 +90,52 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
     fetchNextPage,
     isFetchingNextPage
   } = useStreamTeamMembers(teamId);
-  const [selectedMemberIds, setSelectedMemberIds] = useState<Set<string>>(
-    new Set()
-  );
 
-  const toggleMemberSelection = useStableCallback((memberId: string) => {
-    setSelectedMemberIds((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(memberId)) {
-        newSet.delete(memberId);
-      } else {
-        newSet.add(memberId);
-      }
-      return newSet;
-    });
-  });
+  const [selectedMembers, setSelectedMembers] = useState<
+    Map<string, SelectedTeamMember>
+  >(new Map());
+
+  const toggleMemberSelection = useStableCallback(
+    (selectedMember: SelectedTeamMember) => {
+      setSelectedMembers((prev) => {
+        const uuid = selectedMember.uuid;
+        const newMap = new Map(prev);
+        if (newMap.has(uuid)) {
+          newMap.delete(uuid);
+        } else {
+          newMap.set(uuid, selectedMember);
+        }
+        return newMap;
+      });
+    }
+  );
 
   const handleSelectAll = useStableCallback((checked: boolean) => {
     if (checked) {
-      setSelectedMemberIds(
-        new Set(
+      setSelectedMembers(
+        new Map(
           members
             .filter(
               (member) =>
-                member.subscriptionState === TeamMemberSubscriptionState.ACTIVE
+                member.subscriptionState === TeamSubscriptionState.ACTIVE
             )
-            .map((member) => member.uuid)
+            .map((member) => [
+              member.uuid,
+              { uuid: member.uuid, email: member.email }
+            ])
         )
       );
     } else {
-      setSelectedMemberIds(new Set());
+      setSelectedMembers(new Map());
     }
   });
 
-  const unselectAll = useStableCallback(() => setSelectedMemberIds(new Set()));
+  const unselectAll = useStableCallback(() => setSelectedMembers(new Map()));
 
   const selectableMembers = useMemo(
     () =>
       members.filter(
-        (member) =>
-          member.subscriptionState === TeamMemberSubscriptionState.ACTIVE
+        (member) => member.subscriptionState !== TeamSubscriptionState.CANCELED
       ).length,
     [members]
   );
@@ -139,10 +147,10 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
           <Checkbox
             color="primary"
             indeterminate={
-              selectedMemberIds.size > 0 &&
-              selectedMemberIds.size < selectableMembers
+              selectedMembers.size > 0 &&
+              selectedMembers.size < selectableMembers
             }
-            checked={selectedMemberIds.size === selectableMembers}
+            checked={selectedMembers.size === selectableMembers}
             onChange={(_, checked) => handleSelectAll(checked)}
           />
         </TableCell>
@@ -157,14 +165,14 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
         </TableCell>
       </TableRow>
     ),
-    [handleSelectAll, selectableMembers, selectedMemberIds.size]
+    [handleSelectAll, selectableMembers, selectedMembers.size]
   );
 
   const rowContent = useStableCallback((index: number, member: TeamMember) => {
     const isCanceled =
-      member.subscriptionState === TeamMemberSubscriptionState.CANCELED;
+      member.subscriptionState === TeamSubscriptionState.CANCELED;
     const labelId = `team-member-${index}`;
-    const isSelected = selectedMemberIds.has(member.uuid);
+    const isSelected = selectedMembers.has(member.uuid);
 
     return (
       <>
@@ -173,7 +181,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
             disabled={isCanceled}
             color="primary"
             checked={isSelected}
-            onChange={() => toggleMemberSelection(member.uuid)}
+            onChange={() => toggleMemberSelection(member)}
             inputProps={{
               'aria-labelledby': labelId
             }}
@@ -220,7 +228,8 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   return (
     <>
       <TeamMembersTabs
-        selectedMemberIds={selectedMemberIds}
+        teamId={teamId}
+        selectedMembers={selectedMembers}
         onCanceled={unselectAll}
       />
       <Box my={2} border={'solid'} borderColor={'divider'} borderRadius={1}>

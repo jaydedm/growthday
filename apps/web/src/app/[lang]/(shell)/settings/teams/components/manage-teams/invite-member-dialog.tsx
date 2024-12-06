@@ -23,17 +23,25 @@ import {
   Collapse,
   DialogProps,
   Unstable_Grid2 as Grid,
-  IconButton
+  IconButton,
+  Skeleton
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { useLingui } from '@lingui/react';
 import { Plural, Trans } from '@lingui/macro';
-import { TeamMember } from '../../api/read/query-options';
+import { Team } from '../../api/read/query-options';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { Close } from '@mui/icons-material';
-import { useCreateTeamMember } from '../../api/create';
+import { useInviteTeamMembers } from '../../api/create';
 import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { useGetTeamProratedPrice } from '../../api/read/read-client';
+import { useFormatCurrency } from '@/hooks/use-format-currency';
+import {
+  getTeamNewTotalSeats,
+  getTeamRemainingSeats
+} from '../../utils/team-seats';
+import { usePurchaseTeamSeats } from '../../api/update';
 
 export type MembersListProps = {
   control: Control<InviteTeamMembersFormValues>;
@@ -126,13 +134,31 @@ function MembersList({ control }: MembersListProps) {
 
 export type ProratedAmountProps = {
   watch: UseFormWatch<InviteTeamMembersFormValues>;
-} & Pick<InviteTeamMembersDialogProps, 'availableSeats'>;
+} & Pick<InviteTeamMembersDialogProps, 'team'>;
 
-function ProratedAmount({ availableSeats, watch }: ProratedAmountProps) {
+function ProratedAmount({ team, watch }: ProratedAmountProps) {
   const members = watch('members');
+
+  const availableSeats = getTeamRemainingSeats(team);
   const extraSeats = members.length - availableSeats;
+  const newSeats = getTeamNewTotalSeats(team, members.length);
   const showProratedAmount = extraSeats > 0;
 
+  const formatCurrency = useFormatCurrency();
+  const { data: proration, isLoading } = useGetTeamProratedPrice(
+    {
+      newQuantity: newSeats,
+      stripePriceId: team.stripePriceId ?? '',
+      subscriptionId: team.subscriptionId ?? '',
+      subscriptionItemId: team.subscriptionItemId ?? ''
+    },
+    showProratedAmount
+  );
+
+  const proratedPrice = formatCurrency(
+    (proration?.totalInCents ?? 0) / 100,
+    'USD'
+  );
   return (
     <Collapse in={showProratedAmount}>
       <Box mt={2} px={3} py={2} mx={-3} bgcolor={'background.default'}>
@@ -145,9 +171,13 @@ function ProratedAmount({ availableSeats, watch }: ProratedAmountProps) {
           />
         </Typography>
         <Typography>
-          <Trans id="settings.teams.manage.invite.prorated-amount.description">
-            Prorated amount for additional seats: $0
-          </Trans>
+          {isLoading ? (
+            <Skeleton variant="text" sx={{ fontSize: 'inherit' }} width={400} />
+          ) : (
+            <Trans id="settings.teams.manage.invite.prorated-amount.description">
+              Prorated amount for additional seats: {proratedPrice}
+            </Trans>
+          )}
         </Typography>
       </Box>
     </Collapse>
@@ -183,13 +213,11 @@ const defaultValues: InviteTeamMembersFormValues = {
 };
 
 export type InviteTeamMembersDialogProps = DialogProps & {
-  availableSeats: number;
-  teamId: string;
+  team: Team;
 };
 
 export function InviteTeamMembersDialog({
-  availableSeats,
-  teamId,
+  team,
   ...props
 }: InviteTeamMembersDialogProps) {
   const lingui = useLingui();
@@ -237,13 +265,27 @@ export function InviteTeamMembersDialog({
 
   const close = useStableCallback(() => props.onClose?.({}, 'backdropClick'));
 
-  const { mutateAsync: sendInvites, isPending: submitLoading } =
-    useCreateTeamMember(teamId);
+  const { mutateAsync: sendInvites } = useInviteTeamMembers();
+  const { mutateAsync: purchaseSeats } = usePurchaseTeamSeats();
+
+  const submitLoading = formContext.formState.isSubmitting;
 
   const onSubmit = useStableCallback(
     async (data: InviteTeamMembersFormValues) => {
       try {
-        await Promise.all(data.members.map((member) => sendInvites(member)));
+        const members = data.members;
+        if (members.length > getTeamRemainingSeats(team)) {
+          await purchaseSeats({
+            teamId: team.id,
+            totalSeats: getTeamNewTotalSeats(team, members.length)
+          });
+        }
+        await sendInvites({
+          teamId: team.id,
+          firstNames: members.map((member) => member.firstName),
+          lastNames: members.map((member) => member.lastName),
+          emails: members.map((member) => member.email)
+        });
         snackbarStore.set.create(
           'success',
           lingui.i18n.t({
@@ -251,13 +293,13 @@ export function InviteTeamMembersDialog({
             message: `Invites will be sent`
           })
         );
+        close();
       } catch {
         snackbarStore.set.create(
           'error',
           lingui.i18n.t(`error.something-went-wrong`)
         );
       }
-      close();
     }
   );
 
@@ -273,7 +315,7 @@ export function InviteTeamMembersDialog({
       <FormContainer formContext={formContext} onSuccess={onSubmit}>
         <DialogContent>
           <MembersList control={control} />
-          <ProratedAmount availableSeats={availableSeats} watch={watch} />
+          <ProratedAmount team={team} watch={watch} />
         </DialogContent>
         <DialogActions>
           <Button onClick={close} variant="text">

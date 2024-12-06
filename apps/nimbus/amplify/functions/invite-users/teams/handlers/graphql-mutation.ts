@@ -133,3 +133,70 @@ export async function createTeamMember(
     throw error;
   }
 }
+
+export type UpdateTeamMemberInput = Schema['TeamMember']['updateType'];
+
+export const updateTeamMemberMutation =
+  /* GraphQL */ `mutation UpdateTeamMember(
+  $condition: ModelTeamMemberConditionInput
+  $input: UpdateTeamMemberInput!
+) {
+  updateTeamMember(condition: $condition, input: $input) {
+    createdAt
+    email
+    firstName
+    lastName
+    owner
+    subscriptionState
+    team {
+      createdAt
+      id
+      invitationState
+      owner
+      stripePriceId
+      subscriptionId
+      subscriptionItemId
+      subscriptionState
+      totalSeats
+      updatedAt
+      usedSeats
+      version
+      __typename
+    }
+    teamId
+    updatedAt
+    uuid
+    __typename
+  }
+}
+` as AppsyncMutation<
+    { input: UpdateTeamMemberInput },
+    { updateTeamMember: TeamMember }
+  >;
+
+export async function updateTeamMember(
+  input: CreateTeamMemberInput,
+  logger: Logger
+) {
+  logger.debug('Updating team member', { input });
+
+  try {
+    const response = await appsyncClient.graphql({
+      query: updateTeamMemberMutation,
+      variables: {
+        input
+      }
+    });
+
+    if (response.errors?.length) {
+      logger.error('Error updating team member', { errors: response.errors });
+      throw response.errors;
+    }
+
+    logger.info('Team member updated successfully', { uuid: input.uuid });
+    return response.data;
+  } catch (error) {
+    logger.error('Exception occurred while updating team member', { error });
+    throw error;
+  }
+}

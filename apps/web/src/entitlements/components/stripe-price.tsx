@@ -1,11 +1,14 @@
 import { StripePrice as StripePriceType } from '@/api/payments/types';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
 import { Trans } from '@lingui/macro';
+import { SxProps, Theme } from '@mui/material';
 import Skeleton from '@mui/material/Skeleton';
+import { SystemStyleObject } from '@mui/system';
 
 export type StripePriceProps = {
   stripePrice?: StripePriceType | null;
   isLoading?: boolean;
+  skeletonStyles?: SystemStyleObject<Theme>;
 };
 
 function getInterval(interval?: StripePriceType['interval']) {
@@ -23,7 +26,11 @@ function getInterval(interval?: StripePriceType['interval']) {
   return <Trans id="payment.interval.oneTime">One Time</Trans>;
 }
 
-export function StripePrice({ stripePrice, isLoading }: StripePriceProps) {
+export function StripePrice({
+  stripePrice,
+  isLoading,
+  skeletonStyles = {}
+}: StripePriceProps) {
   const formatCurrency = useFormatCurrency();
 
   const formattedPrice = formatCurrency(
@@ -34,7 +41,10 @@ export function StripePrice({ stripePrice, isLoading }: StripePriceProps) {
   const interval = getInterval(stripePrice?.interval);
 
   return isLoading ? (
-    <Skeleton variant="text" sx={{ maxWidth: 120, width: '100%' }} />
+    <Skeleton
+      variant="text"
+      sx={[{ maxWidth: 120, width: '100%' }, skeletonStyles]}
+    />
   ) : (
     <>
       {formattedPrice} / {interval}

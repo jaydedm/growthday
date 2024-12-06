@@ -5,8 +5,10 @@ import {
 } from '@tanstack/react-query';
 import {
   getTeamOfferingQuery,
+  getTeamProratedPriceKey,
   getTeamQuery,
-  listTeamMembersQuery
+  listTeamMembersQuery,
+  TeamProratedAmountInput
 } from './query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
@@ -27,4 +29,13 @@ export function useStreamTeamMembers(teamId: string | null | undefined) {
   const graphqlClient = useGraphqlClient();
 
   return useSuspenseInfiniteQuery(listTeamMembersQuery(graphqlClient, teamId));
+}
+
+export function useGetTeamProratedPrice(
+  input: TeamProratedAmountInput,
+  enabled = true
+) {
+  const graphql = useGraphqlClient();
+
+  return useQuery(getTeamProratedPriceKey(graphql, input, enabled));
 }

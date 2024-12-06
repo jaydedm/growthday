@@ -1,6 +1,5 @@
 import {
-  TeamMemberSubscriptionState,
-  UpdateTeamMemberInput
+  TeamSubscriptionState,
 } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
@@ -10,20 +9,21 @@ import {
 } from '@tanstack/react-query';
 import {
   listTeamMembersQueryKey,
-  ListTeamMemberPage
+  ListTeamMemberPage,
+  getTeamQueryKey,
+  Team
 } from './read/query-options';
 import { produce } from 'immer';
+import type { Schema } from '@/schema';
 
-export function useCancelTeamMemberRenewal() {
+export function useCancelTeamMemberRenewals() {
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
 
   return useMutation({
-    async mutationFn(input: Pick<UpdateTeamMemberInput, 'uuid'>) {
-      const { data, errors } = await graphqlClient.models.TeamMember.update({
-        ...input,
-        subscriptionState: TeamMemberSubscriptionState.CANCELED
-      });
+    async mutationFn(input: Schema['cancelTeamMemberRenewals']['args']) {
+      const { data, errors } =
+        await graphqlClient.mutations.cancelTeamMemberRenewals(input);
       if (errors?.length) {
         throw errors;
       }
@@ -38,27 +38,32 @@ export function useCancelTeamMemberRenewal() {
         InfiniteData<ListTeamMemberPage>
       >(listTeamMembersQueryKey());
 
-      // Optimistically update to the new value
-      queryClient.setQueryData<InfiniteData<ListTeamMemberPage>>(
-        listTeamMembersQueryKey(),
-        (old) => {
-          if (!old) {
-            return old;
-          }
+      input.uuids?.map((uuid) => {
+        if (!uuid) {
+          return;
+        }
+        // Optimistically update to the new value
+        queryClient.setQueryData<InfiniteData<ListTeamMemberPage>>(
+          listTeamMembersQueryKey(),
+          (old) => {
+            if (!old) {
+              return old;
+            }
 
-          return produce(old, (draft) => {
-            if (!draft) return;
-            draft.pages.forEach((page) => {
-              page.data.forEach((member) => {
-                if (input.uuid === member.uuid) {
-                  member.subscriptionState =
-                    TeamMemberSubscriptionState.CANCELED;
-                }
+            return produce(old, (draft) => {
+              if (!draft) return;
+              draft.pages.forEach((page) => {
+                page.data.forEach((member) => {
+                  if (uuid === member.uuid) {
+                    member.subscriptionState =
+                      TeamSubscriptionState.CANCELED;
+                  }
+                });
               });
             });
-          });
-        }
-      );
+          }
+        );
+      });
 
       // Return a context object with the snapshotted value
       return { previousTeamMembers };
@@ -70,5 +75,24 @@ export function useCancelTeamMemberRenewal() {
         context?.previousTeamMembers
       );
     }
+  });
+}
+
+export type PurchaseTeamMutationInput = Schema['purchaseTeamSeats']['args'];
+
+export function usePurchaseTeamSeats() {
+  const graphqlClient = useGraphqlClient();
+
+  return useMutation({
+    async mutationFn(input: PurchaseTeamMutationInput) {
+      const { data, errors } =
+        await graphqlClient.mutations.purchaseTeamSeats(input);
+
+      if (errors) {
+        throw errors;
+      }
+
+      return data;
+    },
   });
 }

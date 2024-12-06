@@ -9,7 +9,8 @@ import {
   Card,
   CardContent,
   Skeleton,
-  Link
+  Link,
+  Chip
 } from '@mui/material';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -24,6 +25,9 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useRouter } from 'next-nprogress-bar';
 import { InlinePaymentMethod } from '@/components/payment-method/inline-payment-method';
 import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
+import { StripePrice } from '@/entitlements/components/stripe-price';
+import { useListStripePrices } from '@/api/payments/client';
+import { getTeamStripePriceId } from './team-offering';
 
 export type BuyTeamsFormValues = {
   seats?: number;
@@ -34,7 +38,7 @@ const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const { data: offering } = useStreamTeamOffering();
-  const priceId = offering?.products.at(0)?.product.priceId ?? '';
+  const priceId = getTeamStripePriceId(offering);
   const user = authStore.useTracked.user();
   const lingui = useLingui();
   const resolver = useMemo(() => {
@@ -92,6 +96,8 @@ export function BuyTeamsForm() {
     setLoading(false);
   });
 
+  const priceIdsMap = useListStripePrices([priceId]);
+
   return (
     <FormContainer formContext={formContext} onSuccess={handleSubmit}>
       <Box
@@ -112,6 +118,28 @@ export function BuyTeamsForm() {
                 <strong>Step One:</strong> Choose how many people you want to
                 purchase seats for:
               </Trans>
+            </Typography>
+            <Typography display={'flex'} alignItems={'center'}>
+              <Trans id="settings.teams.buy.price">
+                <StripePrice
+                  stripePrice={priceIdsMap[priceId]?.data}
+                  isLoading={priceIdsMap[priceId]?.isLoading}
+                  skeletonStyles={{ display: 'inline-block', mr: 1 }}
+                />{' '}
+                per seat
+              </Trans>
+              <Chip
+                color="secondary"
+                sx={{
+                  borderRadius: 0.5,
+                  ml: 1,
+                  height: 'auto'
+                }}
+                label={lingui.i18n.t({
+                  id: `settings.teams.buy.teams-tag`,
+                  message: 'GrowthDay Teams'
+                })}
+              />
             </Typography>
             <TextFieldElement
               name="seats"
