@@ -18,6 +18,10 @@ struct FullScreenImageViewer: View {
 
     private var isValidImageURL: Bool {
         guard let url = URL(string: imageInput.URL) else { return false }
+        guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
+            return false
+        }
+        
         let validExtensions = ["jpg", "jpeg", "png", "webp"]
         return validExtensions.contains(url.pathExtension.lowercased())
     }
