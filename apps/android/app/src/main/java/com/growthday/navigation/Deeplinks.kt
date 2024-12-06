@@ -32,6 +32,9 @@ object DeepLinks {
         NOTES {
             override val value: String = "/you/notes"
         },
+        EVENT {
+            override val value: String = "/event/{id}"
+        },
         LIFE_SCORE_ASSESSMENT {
             override val value: String = "/you/life-scores/assessments/{frequency}"
         };

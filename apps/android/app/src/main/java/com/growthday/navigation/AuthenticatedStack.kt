@@ -525,7 +525,8 @@ fun AuthenticatedStack(
                 }
                 composable(
                     route = "${Screen.EventDetails.route}/{id}",
-                    arguments = listOf(navArgument("id") { type = NavType.StringType })
+                    arguments = Screen.EventDetails.navArgs,
+                    deepLinks = Screen.EventDetails.deepLinks
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("id")?.let { id ->

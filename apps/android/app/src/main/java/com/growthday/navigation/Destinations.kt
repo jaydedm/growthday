@@ -313,7 +313,7 @@ sealed class Screen(
     )
 
     data object ViewAllEvents : Screen(
-        "View All Events",
+        "/events",
         R.string.view_all_events,
         deepLinks = listOf(
             navDeepLink {
@@ -390,8 +390,14 @@ sealed class Screen(
     )
 
     data object EventDetails : Screen(
-        "Event Details",
-        R.string.event_detail_label
+        "/event",
+        R.string.event_detail_label,
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/event/{id}"
+            }
+        ),
+        navArgs = listOf(navArgument("id") { type = NavType.StringType })
     )
 
     data object FeedDetails : Screen(
