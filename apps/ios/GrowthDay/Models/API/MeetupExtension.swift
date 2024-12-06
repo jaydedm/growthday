@@ -16,18 +16,21 @@ extension Meetup: Identifiable{
     var meetupFormattedTime: String {
         
         let startDate = self.startTime.foundationDate
-        var endDate: Date? = nil
-        endDate = Calendar.current.date(byAdding: .minute, value: Int(self.duration), to: startDate)
-        
         let startTimeString = startTime.formattedAsDateAndTime
         
-        if let endDate = endDate {
-            
+        // Calculate the end date and time
+        guard let endDate = Calendar.current.date(byAdding: .minute, value: Int(duration), to: startDate) else {
+            return startTimeString
+        }
+        
+        if Calendar.current.isDate(startDate, inSameDayAs: endDate) {
+            // Same day, return time only
             let endTimeString = endDate.formattedAsHMM
-            
             return "\(startTimeString) - \(endTimeString)"
         } else {
-            return startTimeString
+            // Different days, include full date and time
+            let endDateString = Temporal.DateTime(endDate).formattedAsDateAndTime
+            return "\(startTimeString) - \(endDateString)"
         }
     }
     

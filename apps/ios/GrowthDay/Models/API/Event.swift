@@ -120,12 +120,22 @@ extension EventEntity {
         guard let duration = duration else {
             return startTimeString
         }
-
-        if let endDateString = Calendar.current.date(byAdding: .minute, value: Int(duration), to: startDate)?.formattedAsHMM {
+        
+        // Calculate the end date and time
+        guard let endDate = Calendar.current.date(byAdding: .minute, value: Int(duration), to: startDate) else {
+            return startTimeString
+        }
+        
+        if Calendar.current.isDate(startDate, inSameDayAs: endDate) {
+            // Same day, return time only
+            let endTimeString = endDate.formattedAsHMM
+            return "\(startTimeString) - \(endTimeString)"
+        } else {
+            // Different days, include full date and time
+            let endDateString = Temporal.DateTime(endDate).formattedAsDateAndTime
             return "\(startTimeString) - \(endDateString)"
         }
 
-        return startTimeString
     }
 
     var dateTextColor: Color  {
