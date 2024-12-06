@@ -438,6 +438,7 @@ fun CheckListItem(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PlaceholderCheckListItem(
+    growthLoopStepId: String? = null,
     styles: ChecklistItemStyles = ChecklistItemStyles(),
     shouldRequestFocus: Boolean,
 ) {
@@ -475,7 +476,10 @@ fun PlaceholderCheckListItem(
                     isEditing = isFocused
                     if (!isFocused) {
                         if (taskName.text.isNotEmpty()) {
-                            checklistViewModel.add(taskName = taskName.text)
+                            checklistViewModel.add(
+                                taskName = taskName.text,
+                                growthLoopStepId = growthLoopStepId
+                            )
                             taskName = TextFieldValue("")
                         }
                     }

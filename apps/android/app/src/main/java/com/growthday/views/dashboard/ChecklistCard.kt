@@ -177,6 +177,7 @@ private fun ChecklistCardContent(
             for (i in 0 until placeholderItemCount) {
                 PlaceholderCheckListItem(
                     styles = itemStyles,
+                    growthLoopStepId = cardData.id,
                     shouldRequestFocus = i == focusedItemIndex,
                 )
             }

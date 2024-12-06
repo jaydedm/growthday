@@ -7,6 +7,6 @@ class GetGrowthLoopProgressUseCase @Inject constructor(
     private val growthLoopRepository: GrowthLoopRepository
 ) {
     suspend fun invoke() {
-        growthLoopRepository.fetchProgress()
+        growthLoopRepository.updateLocalProgress()
     }
 }

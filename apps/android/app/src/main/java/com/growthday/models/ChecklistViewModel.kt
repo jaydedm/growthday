@@ -8,10 +8,12 @@ import com.amplifyframework.datastore.generated.model.DayOfWeek
 import com.amplifyframework.datastore.generated.model.ItemCompletion
 import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.domain.usecase.GetGrowthLoopStepByIdUseCase
+import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.extensions.getLocalDate
 import com.growthday.extensions.getLocalEndDate
 import com.growthday.models.room.entities.GrowthLoopStepModel
+import com.growthday.services.analytics.GrowthLoopEventType
 import com.growthday.services.api.requests.CheckListRequests
 import com.growthday.utils.getCurrentLocalDate
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,7 +33,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ChecklistViewModel @Inject constructor(
     private val getGrowthLoopStepByIdUseCase: GetGrowthLoopStepByIdUseCase,
-    private val upsertProgressUseCase: UpsertGrowthLoopProgressUseCase
+    private val upsertProgressUseCase: UpsertGrowthLoopProgressUseCase,
+    private val trackGrowthLoopStepEventUseCase: TrackGrowthLoopStepEventUseCase
 ) : ViewModel() {
     companion object {
         private val CURRENT_DATE = getCurrentLocalDate()
@@ -186,7 +189,10 @@ class ChecklistViewModel @Inject constructor(
         }
     }
 
-    fun add(taskName: String) {
+    fun add(
+        taskName: String,
+        growthLoopStepId: String? = null
+    ) {
         viewModelScope.launch {
             val owner = AuthSessionModel.getUser().userId
             val dateString = _selectedDate.value.format(LocalDate.Formats.ISO)
@@ -206,6 +212,15 @@ class ChecklistViewModel @Inject constructor(
                 .completed(false)
                 .deleted(false)
                 .build()
+
+            growthLoopStepId?.let {
+                if (_checklistItems.value.isEmpty()) {
+                    trackGrowthLoopStepEventUseCase.invoke(
+                        cardId = it,
+                        eventType = GrowthLoopEventType.TASK_STARTED
+                    )
+                }
+            }
 
             // Add the new ChecklistItem to the local state
             _checklistItems.value = _checklistItems.value.toMutableMap().apply {
@@ -554,6 +569,10 @@ class ChecklistViewModel @Inject constructor(
         val step: GrowthLoopStepModel? = getGrowthLoopStepByIdUseCase.invoke(stepId)
         if (step != null && step.completeTime != null) return
         upsertProgressUseCase.invoke(stepId)
+        trackGrowthLoopStepEventUseCase.invoke(
+            cardId = stepId,
+            eventType = GrowthLoopEventType.TASK_COMPLETED
+        )
     }
 }
 

@@ -41,6 +41,23 @@ data class Click(
     }
 }
 
+data class GrowthLoopEvent(
+    val stepsCompleted: Int,
+    val streakCount: Int,
+    val type: GrowthLoopEventType,
+    val stepId: String? = null,
+) : Trackable {
+    override var eventName: String = type.value
+    override var properties = buildRudderProperties()
+    override fun buildRudderProperties(): RudderProperty {
+        val propertyMap = mutableMapOf<String, Any>()
+        stepId?.let { propertyMap["task_id"] = it }
+        propertyMap["tasks_completed"] = stepsCompleted
+        propertyMap["streak_count"] = streakCount
+        return RudderProperty().putValue(propertyMap)
+    }
+}
+
 // TODO: Learn Shelves
 // TODO: View All
 // TODO: Search
@@ -157,4 +174,10 @@ enum class PlaybackEventType(val value: String) {
     BUFFER_COMPLETED("Video Playback Buffer Completed"),
     SEEK_STARTED("Video Playback Seek Started"),
     SEEK_COMPLETED("Video Playback Seek Completed")
+}
+
+enum class GrowthLoopEventType(val value: String) {
+    TASK_STARTED("dashboard_task_start"),
+    TASK_COMPLETED("dashboard_task_completed"),
+    LOOP_COMPLETED("dashboard_streak_completed");
 }

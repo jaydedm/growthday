@@ -73,7 +73,7 @@ class StreaksRepositoryImpl @Inject constructor(
      *         - The backend count if recently active and higher than local storage
      *         - 0 if an error occurs during processing
      */
-    fun getActiveStreakCount(streak: DashboardStreak): Int {
+    override fun getActiveStreakCount(streak: DashboardStreak): Int {
         val today = LocalDate.now(ZoneId.systemDefault())
         val yesterday = LocalDate.now(ZoneId.systemDefault()).minusDays(1)
         val lastActive = streak.lastActiveDate.toDate().toInstant()

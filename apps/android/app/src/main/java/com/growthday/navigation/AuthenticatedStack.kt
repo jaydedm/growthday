@@ -174,7 +174,9 @@ fun AuthenticatedStack(
         ->
         navDestination.route?.let {
             currentRoute.value = it
-            AnalyticsService.screen(it)
+            Screen.getReadableName(it)?.let { readableName ->
+                AnalyticsService.screen(readableName)
+            }
         }
     }
 

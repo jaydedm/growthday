@@ -9,7 +9,9 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
 import com.amplifyframework.datastore.generated.model.JournalType
+import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
+import com.growthday.services.analytics.GrowthLoopEventType
 import com.growthday.services.datastore.JournalPreferencesKeys
 import com.growthday.services.datastore.readFromJournalDataStore
 import com.growthday.services.datastore.saveToJournalDataStore
@@ -30,7 +32,8 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class CreateJournalViewModel @Inject constructor(
-    private val upsertGrowthLoopProgressUseCase: UpsertGrowthLoopProgressUseCase
+    private val upsertGrowthLoopProgressUseCase: UpsertGrowthLoopProgressUseCase,
+    private val trackGrowthLoopStepEventUseCase: TrackGrowthLoopStepEventUseCase
 ) : ViewModel() {
     // Mutable state variables for managing the UI state
     var localSelectedJournalType = mutableStateOf(JournalType.CUSTOM)
@@ -208,6 +211,10 @@ class CreateJournalViewModel @Inject constructor(
     fun upsertGrowthLoopProgress(id: String) {
         viewModelScope.launch {
             upsertGrowthLoopProgressUseCase.invoke(id)
+            trackGrowthLoopStepEventUseCase.invoke(
+                cardId = id,
+                eventType = GrowthLoopEventType.TASK_COMPLETED
+            )
         }
     }
 

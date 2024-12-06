@@ -162,6 +162,7 @@ fun DashboardScreen(
                     onGrowthLoopStepSelected = {
                         scope.launch {
                             activeGrowthLoopStep = it
+                            viewModel.recordGrowthLoopStepStarted(it.data.id)
                         }
                     },
                     modifier = Modifier.padding(

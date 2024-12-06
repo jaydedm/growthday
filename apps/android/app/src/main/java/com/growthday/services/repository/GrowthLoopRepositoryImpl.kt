@@ -17,6 +17,9 @@ import com.growthday.models.room.entities.DashboardCardItemModel
 import com.growthday.models.room.entities.GrowthLoopModel
 import com.growthday.models.room.entities.GrowthLoopProgressModel
 import com.growthday.models.room.entities.GrowthLoopStepModel
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.GrowthLoopEvent
+import com.growthday.services.analytics.GrowthLoopEventType
 import com.growthday.services.api.requests.DashboardProgressInput
 import com.growthday.services.api.requests.DashboardProgressItem
 import com.growthday.services.api.requests.DashboardRequests
@@ -80,7 +83,7 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     }
 
     // Fetches DashboardProgress from dynamo and updates local db with the response
-    override suspend fun fetchProgress() {
+    override suspend fun updateLocalProgress() {
         try {
             val userId = Amplify.Auth.getCurrentUser().userId
             val res = DashboardRequests.getDashboardProgressBy(userId, Date())
@@ -98,20 +101,36 @@ class GrowthLoopRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getLocalProgress(): GrowthLoopProgressModel? {
+        var progress: GrowthLoopProgressModel? = null
+        val userId = Amplify.Auth.getCurrentUser().userId
+        withContext(Dispatchers.IO) {
+            progress = growthLoopDao.getProgressBy(userId, Date().formattedAsYYYYMMDD())
+        }
+        return progress
+    }
+
     override suspend fun upsertProgress(id: String) {
         withContext(Dispatchers.IO) {
             val userId = Amplify.Auth.getCurrentUser().userId
+
             val currentProgress =
                 growthLoopDao.getProgressBy(userId, Date().formattedAsYYYYMMDD())
+
             val localDashboardCards =
                 dashboardCardItemDao.getBy(Date().formattedAsYYYYMMDD())
+
             if (currentProgress == null) {
                 createProgress(
                     owner = userId,
-                    stepId = id,
+                    cardId = id,
                     dashboardCards = localDashboardCards
                 )
-            } else if (currentProgress.growthLoop.completeTime == null) {
+            } else if (
+            // Only update progress if the growth loop has not been completed, and the growth loop step hasn't previously been completed
+                currentProgress.growthLoop.completeTime == null &&
+                currentProgress.growthLoopSteps.firstOrNull { it.stepId == id }?.completeTime == null
+            ) {
                 updateProgress(
                     owner = userId,
                     cardId = id,
@@ -123,12 +142,12 @@ class GrowthLoopRepositoryImpl @Inject constructor(
 
     private suspend fun createProgress(
         owner: String,
-        stepId: String,
+        cardId: String,
         dashboardCards: List<DashboardCardItemModel>,
     ) {
         val dashboardSteps = dashboardCards.map { card ->
             var stepCompleteTime =
-                if (card.id == stepId) Temporal.DateTime(Date().toISOString()) else null
+                if (card.id == cardId) Temporal.DateTime(Date().toISOString()) else null
             DashboardProgressItem(
                 parentId = card.id,
                 completeTime = stepCompleteTime
@@ -173,6 +192,13 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                 it[key] = localActiveStreakCount.toString()
             }
             _isShowingCompletionModal.value = true
+            AnalyticsService.track(
+                GrowthLoopEvent(
+                    stepsCompleted = updatedDashboardSteps.size,
+                    streakCount = localActiveStreakCount,
+                    type = GrowthLoopEventType.LOOP_COMPLETED
+                )
+            )
         }
 
         DashboardRequests.updateDashboardProgress(

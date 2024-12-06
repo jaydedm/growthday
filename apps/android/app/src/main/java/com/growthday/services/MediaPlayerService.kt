@@ -19,6 +19,7 @@ import com.growthday.domain.usecase.BrickMediaUseCase
 import com.growthday.domain.usecase.GetDashboardCardItemByEntityIdUseCase
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.domain.usecase.IsMediaBrickedUseCase
+import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.domain.usecase.UpsertGrowthLoopProgressUseCase
 import com.growthday.models.mediaPlayer.CastPlayerProgressListener
 import com.growthday.models.mediaPlayer.CastPlayerStatusListener
@@ -44,6 +45,9 @@ class MediaPlayerService : MediaSessionService() {
 
     @Inject
     lateinit var upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase
+
+    @Inject
+    lateinit var trackGrowthLoopStepEventUseCase: TrackGrowthLoopStepEventUseCase
 
     @Inject
     lateinit var isMediaBricked: IsMediaBrickedUseCase
@@ -112,6 +116,7 @@ class MediaPlayerService : MediaSessionService() {
                 GrowthLoopProgressListener(
                     upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                     getDashboardCardByEntityId = getDashboardCardByEntityId,
+                    trackGrowthLoopStepEvent = trackGrowthLoopStepEventUseCase,
                     player = player
                 )
             )
@@ -152,6 +157,7 @@ class MediaPlayerService : MediaSessionService() {
                     GrowthLoopProgressListener(
                         upsertGrowthLoopProgress = upsertGrowthLoopProgress,
                         getDashboardCardByEntityId = getDashboardCardByEntityId,
+                        trackGrowthLoopStepEvent = trackGrowthLoopStepEventUseCase,
                         player = this@apply
                     )
                 )

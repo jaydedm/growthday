@@ -15,6 +15,7 @@ import com.growthday.domain.usecase.GetStreakStateUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.IdentifyBrazeUserUseCase
 import com.growthday.domain.usecase.StartGrowthLoopSubscriptionsUseCase
+import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.models.room.dao.GrowthLoopDao
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.DashboardCardState
@@ -22,6 +23,7 @@ import com.growthday.models.state.DashboardState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.ProfileState
 import com.growthday.models.state.StreakState
+import com.growthday.services.analytics.GrowthLoopEventType
 import com.growthday.services.api.response.Response
 import com.growthday.utils.formattedAsYYYYMMDD
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -54,6 +56,7 @@ class DashboardScreenModel @Inject constructor(
     private val getStreakStateUseCase: GetStreakStateUseCase,
     private val startDashboardProgressSubscriptionUseCase: StartGrowthLoopSubscriptionsUseCase,
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
+    private val trackGrowthLoopStepEvent: TrackGrowthLoopStepEventUseCase
 ) : ViewModel() {
 
     private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
@@ -159,6 +162,15 @@ class DashboardScreenModel @Inject constructor(
             (streakState.value as? StreakState.Data)?.let {
                 streakState.value = streakRepository.updateStreakState(it)
             }
+        }
+    }
+
+    fun recordGrowthLoopStepStarted(stepId: String) {
+        viewModelScope.launch {
+            trackGrowthLoopStepEvent.invoke(
+                cardId = stepId,
+                eventType = GrowthLoopEventType.TASK_STARTED
+            )
         }
     }
 

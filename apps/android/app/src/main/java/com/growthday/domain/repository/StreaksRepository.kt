@@ -6,4 +6,5 @@ import com.growthday.models.state.StreakState
 interface StreaksRepository {
     suspend fun updateStreakState(streakState: StreakState.Data): StreakState.Data
     fun buildStreakState(streaks: List<DashboardStreak>): StreakState
+    fun getActiveStreakCount(streak: DashboardStreak): Int
 }

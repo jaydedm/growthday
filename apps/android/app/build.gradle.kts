@@ -146,6 +146,7 @@ dependencies {
 
   // Core deps
   implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
+  implementation("org.jetbrains.kotlin:kotlin-reflect:2.1.0")
   implementation("com.google.code.gson:gson:2.11.0")
   implementation("androidx.core:core-ktx:1.15.0")
   implementation("androidx.appcompat:appcompat:1.7.0")
