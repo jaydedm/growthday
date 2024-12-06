@@ -74,7 +74,7 @@ from daily_habits dh
           on dh.user_id = le.user_id and dh.received_at = le.latest_created_at
 order by dh.user_id);
 
-copy into 's3://snowflake-unload-851725370094-us-east-1/user-life-scores/life-scores.csv'
+copy into 's3://snowflake-unload-{{accountId}}-us-east-1/user-life-scores/life-scores.csv'
   from view_user_life_scores
   storage_integration = AWS_ELROND_DEV_ACCOUNT
   file_format = (type = csv compression = none)

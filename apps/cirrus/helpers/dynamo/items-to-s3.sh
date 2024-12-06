@@ -11,7 +11,7 @@ fi
 AWS_REGION=us-east-1
 
 # Bucket with initial load datasets
-BUCKET_PERSONALIZE="personalize-datasets-$AWS_ACCOUNT_ID-$AWS_REGION"
+BUCKET_PERSONALIZE="snowflake-unload-$AWS_ACCOUNT_ID-$AWS_REGION"
 
 temp_dir=temp
 file_dynamo_export=$temp_dir/dynamo-entity-export.json

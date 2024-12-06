@@ -56,11 +56,11 @@ cat course-lessons-3.json | jq -r '
   ]) | @csv' >> course-lessons.csv
 
 # Upload to Redshift
-copy strapi_course_lessons
-from 's3://personalize-datasets-339712879782-us-east-1/strapi/course-lessons.csv'
-iam_role 'arn:aws:iam::339712879782:role/AmazonRedshift-CommandsAccessRole'
-csv
-quote '"'
-delimiter ','
-timeformat 'auto'
-ignoreheader 1;
+#copy strapi_course_lessons
+#from 's3://personalize-datasets-339712879782-us-east-1/strapi/course-lessons.csv'
+#iam_role 'arn:aws:iam::339712879782:role/AmazonRedshift-CommandsAccessRole'
+#csv
+#quote '"'
+#delimiter ','
+#timeformat 'auto'
+#ignoreheader 1;

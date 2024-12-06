@@ -8,7 +8,8 @@
 -- USER_ID,ITEM_ID,ENTITY_TYPE,CHANNEL,PLAN_LEVEL,EVENT_SOURCE,TIMESTAMP
 -------
 
-use database rudder_events;
+use
+database rudder_events;
 
 drop view if exists view_strapi_tables cascade;
 drop view if exists view_web_search_clsearch_icks cascade;
@@ -51,7 +52,8 @@ from strapi_events);
 -- MOBILE search click events used as `watch` for training
 -------
 
-create or replace view view_mobile_search_clicks as
+create
+or replace view view_mobile_search_clicks as
 (
 select
   a.user_id,
@@ -74,7 +76,8 @@ where a.parent_id IN ('Search Results')
 -- WEB search click events used as `watch` for training
 -------
 
-create or replace view view_web_search_clicks as
+create
+or replace view view_web_search_clicks as
 (
 select
   user_id,
@@ -119,7 +122,8 @@ from view_mobile_search_clicks);
 -- Interaction events enriched by count of events per user
 -------
 
-create or replace view view_interaction_search_with_counts as
+create
+or replace view view_interaction_search_with_counts as
 (
 select *,
        count(*) over (partition by user_id) as events_count,
@@ -134,7 +138,8 @@ from view_interaction_search_without_count);
 -- https://docs.aws.amazon.com/personalize/latest/dg/interactions-datasets.html
 -------
 
-create or replace view view_interaction_search as
+create
+or replace view view_interaction_search as
 (
 select distinct
   user_id,
@@ -149,14 +154,19 @@ from view_interaction_search_with_counts
 where events_count > 2
   and row_num <= 100
   and item_id is not null
+  and substring(received_at, 1, 7) = '{{month}}'
 order by user_id, timestamp);
 
-copy into 's3://snowflake-unload-851725370094-us-east-1/entity-interactions/interactions-search'
+-- Set the params:
+-- - AWS account ID
+-- - Snowflake storage integration
+-- - month in exported file name
+copy into 's3://snowflake-unload-{{accountId}}-us-east-1/entity-interactions/interactions-search-{{month}}.csv'
   from view_interaction_search
-    partition by (to_char(to_timestamp(timestamp), 'YYYY-MM'))
   storage_integration = AWS_ELROND_DEV_ACCOUNT
   file_format = (type = csv compression = none)
-  header = true;
+  header = true
+  single = true;
 
 -- data account
 -- AWS_DATA_ACCOUNT

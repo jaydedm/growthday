@@ -9,7 +9,8 @@
 -- USER_ID,ITEM_ID,ENTITY_TYPE,CHANNEL,PLAN_LEVEL,EVENT_SOURCE,TIMESTAMP
 -------
 
-use database rudder_events;
+use
+database rudder_events;
 
 drop view if exists strapi_tables cascade;
 drop view if exists view_course_content_start_all cascade;
@@ -24,7 +25,8 @@ drop view if exists view_interaction_courses cascade;
 -- Union of Strapi tables: courses, course-lessons, events
 -------
 
-create or replace view strapi_tables as
+create
+or replace view strapi_tables as
 (
 select
   id,
@@ -57,7 +59,8 @@ from strapi_events);
 -- Union of all tables with 'course content start' events
 -------
 
-create or replace view view_course_content_start_all as
+create
+or replace view view_course_content_start_all as
 (
 select
   user_id,
@@ -86,7 +89,8 @@ from growth_day_web_production.course_content_start);
 -- source_type is 'live events'
 -------
 
-create or replace view view_course_content_start_replay as
+create
+or replace view view_course_content_start_replay as
 (
 select distinct
   user_id,
@@ -108,7 +112,8 @@ where user_id is not null
 -- course_name includes 'welcome' or 'introduction' which indicates first lesson
 -------
 
-create or replace view view_course_content_start_course as
+create
+or replace view view_course_content_start_course as
 (
 select distinct
   user_id,
@@ -132,7 +137,8 @@ where user_id is not null
 -- course_name does NOT include 'welcome' or 'introduction'
 -------
 
-create or replace view view_course_content_start_course_lesson as
+create
+or replace view view_course_content_start_course_lesson as
 (
 select distinct
   user_id,
@@ -157,7 +163,8 @@ where user_id is not null
 -- Union of all interaction events
 -------
 
-create or replace view view_interaction_courses_all AS
+create
+or replace view view_interaction_courses_all AS
 (
 select *
 from view_course_content_start_replay
@@ -172,7 +179,8 @@ from view_course_content_start_course_lesson);
 -- Interaction events enriched by count of events per user
 -------
 
-create or replace view view_interaction_courses_with_counts as
+create
+or replace view view_interaction_courses_with_counts as
 (
 select *,
        count(*) over (partition by user_id) AS events_count,
@@ -187,7 +195,8 @@ from view_interaction_courses_all);
 -- https://docs.aws.amazon.com/personalize/latest/dg/interactions-datasets.html
 -------
 
-create or replace view view_interaction_courses as
+create
+or replace view view_interaction_courses as
 (
 select distinct
   user_id,
@@ -202,15 +211,20 @@ from view_interaction_courses_with_counts
 where events_count > 2
   and row_num <= 100
   and item_id is not null
-  and substring(received_at, 1, 7) >= '2024-09'
+  -- Specify month to export
+  and substring(received_at, 1, 7) = '{{month}}'
 order by user_id, timestamp);
 
-copy into 's3://snowflake-unload-851725370094-us-east-1/entity-interactions/interactions-courses'
+-- Set the params:
+-- - AWS account ID
+-- - Snowflake storage integration
+-- - month in exported file name
+copy into 's3://snowflake-unload-{{accountId}}-us-east-1/entity-interactions/interactions-courses-{{month}}.csv'
   from view_interaction_courses
-    partition by (to_char(to_timestamp(timestamp), 'YYYY-MM'))
   storage_integration = AWS_ELROND_DEV_ACCOUNT
   file_format = (type = csv compression = none)
-  header = true;
+  header = true
+  single = true;
 
 -- data account
 -- AWS_DATA_ACCOUNT
