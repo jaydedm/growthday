@@ -133,7 +133,7 @@ class ChatMessageViewModel @Inject constructor(
                 val message = event.data
                 if (!createdMessageIds.contains(message.id)) {
                     _list.value = _list.value.toMutableList().apply {
-                        add(event.data.mediaPosition, event.data)
+                        add(0, event.data)
                     }
                 } else {
                     createdMessageIds.remove(message.id)

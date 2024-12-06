@@ -211,8 +211,8 @@ fun onChatMessageCreateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
 fun onChatRoomUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatRoom> {
     val operationName = "onUpdateChatRoom"
     val document = """
-        subscription OnUpdateChatRoom(${'$'}roomId: ID!) {
-            $operationName(filter: {roomId: {eq: ${'$'}roomId}}) {
+        subscription OnUpdateChatRoom(${'$'}id: ID!) {
+            $operationName(filter: {id: {eq: ${'$'}id}}) {
                 bannedUsers
                 createdAt
                 entityId
@@ -225,7 +225,7 @@ fun onChatRoomUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatRoom>
 
     return SimpleGraphQLRequest<ChatRoom>(
         document,
-        mapOf("roomId" to roomId),
+        mapOf("id" to roomId),
         object : TypeToken<ChatRoom>() {}.type,
         GsonVariablesSerializer()
     )
@@ -246,20 +246,6 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 updatedAt
                 mediaPosition
                 owner
-                author {
-                    displayName
-                    owner
-                    publicProfileId
-                    profileImage {
-                        cdnId
-                        url
-                    }
-                    badges {
-                        chpc
-                        growthday
-                        ultra
-                    }
-                }
             }
         }
     """.trimIndent()
