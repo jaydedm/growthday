@@ -1,6 +1,7 @@
 import { env } from '$amplify/env/update-payment-method';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
+import Stripe from 'stripe';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
@@ -17,6 +18,25 @@ const logger = new Logger({
 });
 
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
+
+async function updateSubscriptions(
+  stripe: Stripe,
+  stripeCustomerId: string,
+  paymentMethodId: string
+) {
+  // Update all active subscriptions with the new payment method
+  const subscriptions = await stripe.subscriptions.list({
+    customer: stripeCustomerId,
+    status: 'active'
+  });
+  await Promise.all(
+    subscriptions.data.map((subscription) =>
+      stripe.subscriptions.update(subscription.id, {
+        default_payment_method: paymentMethodId
+      })
+    )
+  );
+}
 
 /**
  * Handler for the updatePaymentMethod mutation.
@@ -45,10 +65,7 @@ export const handler: Schema['updatePaymentMethod']['functionHandler'] = async (
       username
     });
 
-    const {
-      'custom:stripe_customer_id': stripeCustomerId,
-      'custom:stripe_payment_id': oldPaymentMethodId
-    } = userAttributes;
+    const { 'custom:stripe_customer_id': stripeCustomerId } = userAttributes;
 
     if (!stripeCustomerId) {
       logger.error('Stripe customer ID not found');
@@ -68,27 +85,17 @@ export const handler: Schema['updatePaymentMethod']['functionHandler'] = async (
       invoice_settings: { default_payment_method: paymentMethodId }
     });
 
-    // Update all active subscriptions with the new payment method
-    const subscriptions = await stripe.subscriptions.list({
-      customer: stripeCustomerId,
-      status: 'active'
-    });
-    for (const subscription of subscriptions.data) {
-      await stripe.subscriptions.update(subscription.id, {
-        default_payment_method: paymentMethodId
-      });
-    }
-
-    // Update user attributes in Cognito with the new payment method information
-    await updateUserAttributes(
-      { userPoolId, username },
-      {
-        'custom:stripe_payment_id': paymentMethodId
-      }
-    );
-
-    // Retrieve the updated payment method details from Stripe
-    const paymentMethod = await stripe.paymentMethods.retrieve(paymentMethodId);
+    // Parallelizing the API calls to reduce timeout
+    const [paymentMethod] = await Promise.all([
+      stripe.paymentMethods.retrieve(paymentMethodId),
+      updateUserAttributes(
+        { userPoolId, username },
+        {
+          'custom:stripe_payment_id': paymentMethodId
+        }
+      ),
+      updateSubscriptions(stripe, stripeCustomerId, paymentMethodId)
+    ]);
 
     // Map Stripe payment method to our PaymentMethod type
     return mapStripePaymentMethod(paymentMethod);
