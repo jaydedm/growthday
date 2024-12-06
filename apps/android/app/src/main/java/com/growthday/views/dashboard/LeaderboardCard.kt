@@ -91,53 +91,52 @@ private fun Content(
     val ownerLeaderboard =
         (leaderboards?.ownerLeaderboard as? SyncLeaderboardsState.Data)?.items?.firstOrNull()
 
-    ownerLeaderboard?.let {
+    val streakCount = ownerLeaderboard?.let {
         val highestStreakCount = it.highestStreakCount
-
-        val streakCount = if (activeStreakCount > highestStreakCount) {
+        if (activeStreakCount > highestStreakCount) {
             activeStreakCount
         } else {
             highestStreakCount
         }
+    } ?: activeStreakCount
 
-        Spacer(modifier = Modifier.padding(top = 10.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+    Spacer(modifier = Modifier.padding(top = 10.dp))
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .border(
+                    width = 1.dp,
+                    color = Color.LightGray,
+                    shape = RoundedCornerShape(8.dp)
+                )
+                .height(50.dp)
+                .width(50.dp)
+                .padding(4.dp)
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
+            ActiveStreakCounter(
+                streakCount,
+                countTextVariant = TextVariant.Heading3,
+                spacing = 4.dp,
                 modifier = Modifier
-                    .border(
-                        width = 1.dp,
-                        color = Color.LightGray,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .height(50.dp)
-                    .width(50.dp)
-                    .padding(4.dp)
-            ) {
-                ActiveStreakCounter(
-                    streakCount,
-                    countTextVariant = TextVariant.Heading3,
-                    spacing = 4.dp,
-                    modifier = Modifier
-                        .height(40.dp)
-                        .width(30.dp)
-                )
-            }
-            Column(
-                horizontalAlignment = Alignment.Start,
-                modifier = Modifier.padding(start = 12.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.highest_streak_this_month),
-                    style = typography(TextVariant.Heading6).copy(fontWeight = FontWeight.Bold),
-                )
-                Text(
-                    text = stringResource(R.string.complete_your_next_daily_growth_streak),
-                    style = typography(TextVariant.Caption),
-                )
-            }
+                    .height(40.dp)
+                    .width(30.dp)
+            )
+        }
+        Column(
+            horizontalAlignment = Alignment.Start,
+            modifier = Modifier.padding(start = 12.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.highest_streak_this_month),
+                style = typography(TextVariant.Heading6).copy(fontWeight = FontWeight.Bold),
+            )
+            Text(
+                text = stringResource(R.string.complete_your_next_daily_growth_streak),
+                style = typography(TextVariant.Caption),
+            )
         }
     }
 }

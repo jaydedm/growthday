@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -29,7 +30,6 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.growthday.R
 import com.growthday.models.state.StreakState
-import com.growthday.styles.Neutral100
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.GrowthCoinIcon
@@ -119,13 +119,13 @@ private fun GrowthCoinChip() {
             .height(35.dp)
             .width(165.dp)
             .background(
-                color = Neutral100,
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(8.dp)
             )
     ) {
         GrowthCoinIcon()
         Text(
-            text = "+1 Growthcoin",
+            text = "+5 Growthcoins",
             style = typography(TextVariant.Body).copy(fontWeight = FontWeight.Bold)
         )
     }

@@ -77,7 +77,7 @@ fun ChecklistCard(
                 }
 
                 StreakIndicator(
-                    dots = 30,
+                    dots = 26,
                     status = status
                 )
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))

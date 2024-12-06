@@ -3,6 +3,8 @@ package com.growthday.models
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
+import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.GrowthLoopRepository
 import com.growthday.domain.repository.RecentlyPlayedRepository
@@ -38,6 +40,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Date
 import javax.inject.Inject
 
@@ -58,7 +62,7 @@ class DashboardScreenModel @Inject constructor(
     private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
     private val trackGrowthLoopStepEvent: TrackGrowthLoopStepEventUseCase
 ) : ViewModel() {
-
+    private var growthCoinTransactionModel = GrowthCoinTransactionModel()
     private val streakState = MutableStateFlow<StreakState>(StreakState.Loading)
     private val mindsetCardState =
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
@@ -74,6 +78,26 @@ class DashboardScreenModel @Inject constructor(
         MutableStateFlow<DashboardCardItemState>(DashboardCardItemState.Loading)
     private val growthLoopProgressState = MutableStateFlow<GrowthLoopState>(GrowthLoopState.Loading)
     private val isShowingCompletionModal = growthLoopRepository.isShowingCompletionModal
+
+    private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback =
+        { _, mostRecentTransactionBySourceEvent, _ ->
+            if (mostRecentTransactionBySourceEvent != null) {
+                val coinsLastAwardedAt = mostRecentTransactionBySourceEvent.createdAt
+                    .toDate()
+                    .toInstant()
+                    .atZone(ZoneId.of("UTC"))
+                    .toLocalDate()
+                    .atStartOfDay()
+
+                val today = LocalDate
+                    .now(ZoneId.of("UTC"))
+                    .atStartOfDay()
+
+                coinsLastAwardedAt.equals(today)
+            } else {
+                false
+            }
+        }
 
     private val growthLoopState = combine(
         growthLoopProgressState,
@@ -162,6 +186,17 @@ class DashboardScreenModel @Inject constructor(
             (streakState.value as? StreakState.Data)?.let {
                 streakState.value = streakRepository.updateStreakState(it)
             }
+        }
+    }
+
+    fun awardGrowthCoins() {
+        viewModelScope.launch {
+            growthCoinTransactionModel.createGrowthCoinTransaction(
+                coinsAdded = 5,
+                source = GrowthCoinTransactionSource.DASHBOARD,
+                sourceEvent = GrowthCoinTransactionSourceEvent.GROWTH_LOOP_COMPLETED,
+                shouldNotAddCoinsCallback = shouldNotAddCoinsCallback
+            )
         }
     }
 
