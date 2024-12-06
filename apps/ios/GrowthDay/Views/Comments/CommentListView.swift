@@ -32,14 +32,24 @@ struct CommentListView: View {
             ScrollViewReader { proxy in
                 ZStack(alignment: .top) {
                     if commentModel.isLoading {
-                        ProgressView()
-                            .padding(.top, 36)
-                    }
-                    
-                    
-                    NavigationStack{
-                        CommentItems(proxy: proxy)
-                        
+                        VStack{
+                            ProgressView()
+                                .padding(.top, 36)
+                            Spacer()
+                        }
+                    }else if commentModel.list.count == 0 {
+                        VStack{
+                            Spacer()
+                        }
+                        .frame(width: UIScreen.main.bounds.width)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            focusedField?.wrappedValue = .none
+                        }
+                    }else{
+                        NavigationStack{
+                            CommentItems(proxy: proxy)
+                        }
                     }
                 }
                 
