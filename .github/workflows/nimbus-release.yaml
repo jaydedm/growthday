@@ -13,8 +13,7 @@ jobs:
   nimbus-deploy-dev:
     name: Dev Nimbus Deploy
     concurrency:
-      # group: dev-nimbus-deploy
-      group: nimbus
+      group: dev-nimbus-deploy
       cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:
@@ -26,8 +25,7 @@ jobs:
     name: Prod Nimbus Deploy
     needs: [nimbus-deploy-dev]
     concurrency:
-      # group: prod-nimbus-deploy
-      group: nimbus
+      group: prod-nimbus-deploy
       cancel-in-progress: false
     uses: ./.github/workflows/amplify-gen2-deploy.yaml
     with:

@@ -12,8 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: prod
     concurrency:
-      # group: android-deploy
-      group: nimbus
+      group: android-deploy
       cancel-in-progress: false
     permissions:
       contents: read

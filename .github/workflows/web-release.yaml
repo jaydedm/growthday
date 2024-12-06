@@ -13,8 +13,7 @@ jobs:
   web-deploy-dev:
     name: Deploy Web Dev
     concurrency:
-        # group: dev-web-deploy
-        group: nimbus
+        group: dev-web-deploy
         cancel-in-progress: false
     uses: ./.github/workflows/web-vercel-deploy.yaml
     with:
@@ -24,8 +23,7 @@ jobs:
     name: Deploy Web Prod
     needs: [web-deploy-dev]
     concurrency:
-        # group: prod-web-deploy
-        group: nimbus
+        group: prod-web-deploy
         cancel-in-progress: false
     uses: ./.github/workflows/web-vercel-deploy.yaml
     with:
