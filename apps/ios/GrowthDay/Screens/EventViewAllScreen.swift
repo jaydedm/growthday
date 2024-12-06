@@ -1,30 +1,33 @@
-    import SwiftUI
+import SwiftUI
 import Amplify
 
 struct EventViewAllScreen: View {
-    @State var feedItems: [EventEntity] = []
-    @State var nextToken: String? = nil
-    @State var isPaginationComplete = false
-    var total: Int?
-    var title = "All Workshops"
-    
+    @State private var feedItems: [EventEntity] = []
+    @State private var hasMoreData = true
+    @State private var currentFrom = 0
+
+    private let title = "All Workshops"
+    private let pageSize = 20
+
     func fetchEntities() async {
-        if isPaginationComplete { return }
-        
-        let response = await GrowthDayAPI.query(request: .listEntitiesByEntityTypeAndPublishAt(entityType:.event, nextToken: nextToken))
-        response?.items.forEach {item in
-            switch item.entityType {
-            case .event:
-                feedItems.append(EventEntity(from: item))
-            default:
-                return
+        guard hasMoreData else { return }
+
+        if let eventResults = await GrowthDayAPI.query(request: .browseEntity(for: .event, pageSize: pageSize, pageStart: currentFrom, sortField: "startTime", sortDirection: "ASC")),
+           let hits = eventResults.hits {
+            let newEvents = hits.compactMap { hit -> EventEntity? in
+                guard hit?._source?.entityType == .event, let source = hit?._source else { return nil }
+                return EventEntity(from: source)
             }
-        }
-        
-        if response?.nextToken == nil {
-            isPaginationComplete = true
+
+            await MainActor.run {
+                feedItems.append(contentsOf: newEvents)
+                hasMoreData = newEvents.count == pageSize
+                if hasMoreData {
+                    currentFrom += pageSize
+                }
+            }
         } else {
-            nextToken = response?.nextToken
+            await MainActor.run { hasMoreData = false }
         }
     }
     
@@ -42,9 +45,12 @@ struct EventViewAllScreen: View {
                         }
                         .padding(.bottom, 8)
                 }
-            }.padding()
+            }
+            .padding()
         }
-        .onAppear(perform: { Task { await fetchEntities() }})
+        .onAppear {
+            Task { await fetchEntities() }
+        }
         .navigationTitle(title)
     }
 }

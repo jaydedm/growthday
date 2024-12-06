@@ -12,7 +12,7 @@ extension GraphQLRequest {
           trending: \(getDocument(for: .trendingNow))
           popular: \(getDocument(for: .mostPopular))
           masterclass: \(browseEntities(for: .course, tags: ["masterclass"]))
-          events: \(browseEntities(for: .event))
+          events: \(browseEntities(for: .event, sortField: "startTime", sortDirection: "ASC"  ))
           challenges: \(browseEntities(for: .challenge))
         }
         """
