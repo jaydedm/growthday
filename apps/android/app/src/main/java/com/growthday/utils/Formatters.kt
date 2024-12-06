@@ -77,13 +77,23 @@ object Formatters {
         val startTimeString = startTime.formattedAsDateAndTime
 
         return durationMinutes?.let {
-            val endDate = Calendar.getInstance().apply {
+            val calendar = Calendar.getInstance().apply {
                 time = startDate
                 add(Calendar.MINUTE, it.toInt())
-            }.formattedAsHMM()
+            }
+            val endDate = calendar.time
 
-            val date = "$startTimeString - $endDate"
-            date.replace("PM", "pm").replace("AM", "am")
+            return if (Calendar.getInstance().run {
+                    time = startDate
+                    isSameDayAs(calendar)
+                }
+            ) {
+                val endTimeString = endDate.formattedAsHMM()
+                "$startTimeString - $endTimeString"
+            } else {
+                val endDateString = endDate.toTemporalDateTime().formattedAsDateAndTime
+                "$startTimeString - $endDateString"
+            }.replace("PM", "pm").replace("AM", "am")
         } ?: startTimeString
     }
 

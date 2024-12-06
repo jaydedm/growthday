@@ -95,6 +95,22 @@ fun Calendar.isToday(date: Date?): Boolean {
         today.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)
 }
 
+fun Calendar.isSameDayAs(other: Calendar): Boolean {
+    return this.get(Calendar.YEAR) == other.get(Calendar.YEAR) &&
+        this.get(Calendar.DAY_OF_YEAR) == other.get(Calendar.DAY_OF_YEAR)
+}
+
+fun Date.toTemporalDateTime(): Temporal.DateTime {
+    val iso8601Format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+    val formattedDate = iso8601Format.format(this)
+    return Temporal.DateTime(formattedDate)
+}
+
+fun Date.formattedAsHMM(): String {
+    val formatter = SimpleDateFormat("h:mm a", Locale.getDefault())
+    return formatter.format(this)
+}
+
 /**
  * Gets an array of dates for the current week (Sunday through Saturday).
  * All dates are normalized to start of day.
