@@ -130,7 +130,7 @@ struct ChatListView: View {
             .onChange(of: viewModel.list.count) { _ in
                 if isUserAtBottom {
                     if viewModel.list.count % 100 == 0{
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                             scrollToBottom(proxy: proxy)
                         }
                     }else{

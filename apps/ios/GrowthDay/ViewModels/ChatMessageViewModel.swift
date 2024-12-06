@@ -114,7 +114,8 @@ class ChatMessageViewModel {
     func create(content: String, parentId: String, mediaPosition: Double = 0) {
         guard let roomId = chatRoom?.id else { return }
         Task {
-            if let response = await GrowthDayAPI.mutate(request: .createChatMessage(content: content, roomId: roomId, mediaPosition: mediaPosition)){
+            let htmlContent = "<p>\(content.replacingOccurrences(of: "\n", with: "<br>"))</p>"
+            if let response = await GrowthDayAPI.mutate(request: .createChatMessage(content: htmlContent, roomId: roomId, mediaPosition: mediaPosition)){
                 list.append(response)
                 createdMessageIds.insert(response.id)
             }

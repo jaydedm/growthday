@@ -52,7 +52,7 @@ struct CommentItemView: View {
                 imageGallerySection
                 actionButtonsSection
             }
-            .offset(y: -24)
+            .padding(.bottom, 20)
         }
     }
 

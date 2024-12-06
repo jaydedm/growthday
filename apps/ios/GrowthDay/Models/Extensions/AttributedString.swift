@@ -17,6 +17,9 @@ extension AttributedString {
                         h1, h2, h3, h4, h5, h6 {
                             font-weight: normal;
                         }
+                        p {
+                            display: inline;
+                        }
                     </style>
                 </head>
                 <body>
@@ -34,7 +37,9 @@ extension AttributedString {
             }
             
             let mutableAttributedString = NSMutableAttributedString(attributedString: nsAttributedString)
-            
+
+
+
             mutableAttributedString.enumerateAttributes(in: NSRange(location: 0, length: mutableAttributedString.length), options: []) { attributes, range, _ in
                 if attributes[.link] != nil {
                     mutableAttributedString.addAttribute(.foregroundColor, value: linkColor, range: range)

@@ -46,11 +46,11 @@ struct MessageItemView: View {
                         }
                     }
                 }
-                .padding(.bottom, 2)
+                
 
                 RichTextReaderView(.constant(message.content))
                     .typography(.body)
-                    .offset(y: -8)
+                    .padding(.bottom, 2)
             }
         }
         .onFirstAppear {
