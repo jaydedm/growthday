@@ -5,52 +5,54 @@ struct DashboardStreakCard: View {
     @Environment(Streaks.self) private var streaks
     
     var body: some View {
-        VStack {
-            HStack {
-                HStack(spacing: 12) {
-                    Text("\(streaks.activeCount)")
-                        .typography(.heading5)
-                        .foregroundColor(.textPrimary)
-                    Image(systemName: "flame.fill")
-                        .resizable()
-                        .frame(width: 16, height: 20)
-                        .foregroundColor(.orange)
-                }
-                
-                Spacer()
-                
-                VStack {
-                    Rectangle()
-                        .frame(width: 1, height: 36)
-                        .foregroundColor(.neutral200)
-                }
-                
-                Spacer()
-                
-                ForEach(DaysOfWeekEnum.allCases, id: \.self) { day in
-                    if let status = streaks.weeklyStreakStatus[safe: DaysOfWeekEnum.allCases.firstIndex(of: day)!] {
-                        HStack {
-                            VStack {
-                                Text(day.abbreviation)
-                                    .foregroundStyle(textColor(for: status))
-                                    .typography(.caption)
-                            }
-                            .frame(width: 32, height: 32)
-                            .background {
-                                Circle()
-                                    .strokeBorder(strokeColor(for: day, status: status), lineWidth: 1)
-                                    .background(Circle().foregroundColor(circleColor(for: status)))
+        NavigationLink(destination: LeaderboardScreen()) {
+            VStack {
+                HStack {
+                    HStack(spacing: 12) {
+                        Text("\(streaks.activeCount)")
+                            .typography(.heading5)
+                            .foregroundColor(.textPrimary)
+                        Image(systemName: "flame.fill")
+                            .resizable()
+                            .frame(width: 16, height: 20)
+                            .foregroundColor(.orange)
+                    }
+                    
+                    Spacer()
+                    
+                    VStack {
+                        Rectangle()
+                            .frame(width: 1, height: 36)
+                            .foregroundColor(.neutral200)
+                    }
+                    
+                    Spacer()
+                    
+                    ForEach(DaysOfWeekEnum.allCases, id: \.self) { day in
+                        if let status = streaks.weeklyStreakStatus[safe: DaysOfWeekEnum.allCases.firstIndex(of: day)!] {
+                            HStack {
+                                VStack {
+                                    Text(day.abbreviation)
+                                        .foregroundStyle(textColor(for: status))
+                                        .typography(.caption)
+                                }
+                                .frame(width: 32, height: 32)
+                                .background {
+                                    Circle()
+                                        .strokeBorder(strokeColor(for: day, status: status), lineWidth: 1)
+                                        .background(Circle().foregroundColor(circleColor(for: status)))
+                                }
                             }
                         }
                     }
+                    
+                    Spacer()
                 }
-                
-                Spacer()
             }
+            .frame(height: 60)
+            .padding(.horizontal, 20)
+            .background(.elevation1)
         }
-        .frame(height: 60)
-        .padding(.horizontal, 20)
-        .background(.elevation1)
     }
     
     private func strokeColor(for day: DaysOfWeekEnum, status: DailyStreakStatus) -> Color {
