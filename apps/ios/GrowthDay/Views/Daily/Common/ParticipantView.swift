@@ -61,22 +61,23 @@ struct ParticipantView: View {
                                 .padding(.trailing, 4)
                         }
                         else{
-                        Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash")
-                            .frame(width: 24, height: 24)
+                            Image(systemName: participant.hasAudio ? "mic.fill" : "mic.slash")
+                                .frame(width: 24, height: 24)
 
-                        if shouldShowName {
-                            Text(participant.username)
-                                .font(.system(size: 12))
-                                .padding(.trailing, 4)
+                            if shouldShowName {
+                                Text(participant.username)
+                                    .font(.system(size: 12))
+                                    .padding(.trailing, 4)
+                            }
                         }
-                    }
+                        Spacer()
                     }
                     .padding(4)
                     .padding(.leading, 12)
                     .foregroundStyle(.white)
                     .background(.black.opacity(0.3))
 
-                    Spacer()
+                    
                 }
             }
         }
