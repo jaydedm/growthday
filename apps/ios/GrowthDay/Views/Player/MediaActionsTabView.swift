@@ -156,7 +156,7 @@ struct MediaActionsTabView: View {
                 VStack {
                     Spacer()
                     Rectangle()
-                        .fill(.black)
+                        .fill(.neutral900)
                         .frame(width: borderWidth, height: 2)
                         .offset(x: borderWidth * CGFloat(selectedTabIndex), y: 0.5)
                         .edgesIgnoringSafeArea(.horizontal)
