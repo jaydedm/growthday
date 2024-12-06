@@ -156,7 +156,7 @@ export default function ChatPage({ }) {
               </Card>
             </TabPanel>
             <TabPanel value={TabsEnum.CHPC}>
-              <UnsubscribeView chatTitle={TabsEnum.CHPC} />
+            <ChatThread viewType={TabsEnum.CHPC} />
             </TabPanel>
             <TabPanel value={TabsEnum.ULTRA}>
               <ChatThread viewType={TabsEnum.ULTRA} />

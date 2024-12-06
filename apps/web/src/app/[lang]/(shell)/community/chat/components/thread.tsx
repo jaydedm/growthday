@@ -2,6 +2,7 @@
 
 import { CommentParentType } from '@/__generated__/API';
 import { EntityComments } from '@/app/[lang]/(shell)/learn/components/comments/entity-comments';
+import { CHPC_CHAT_ENTITLEMENT, ULTRA_CHAT_ENTITLEMENT } from '@/entitlements/constants';
 import { useEntitlements } from '@/entitlements/hooks/use-entitlements';
 import TabPanel from '@mui/lab/TabPanel';
 import Card from '@mui/material/Card';
@@ -41,13 +42,13 @@ export function ChatThread({
   viewType,
 }: ChatThreadProps) {
 
-  const isEntitled = useEntitlements([viewType]);
+  const entitlements = useEntitlements([viewType]);
   let displayChat = false;
 
   if (viewType === TabsEnum.CHPC) {
-    displayChat = isEntitled.isCHPCUser;
+    displayChat = entitlements.userEntitlements?.includes(CHPC_CHAT_ENTITLEMENT);
   } else {
-    displayChat = isEntitled.isUltraUser;
+    displayChat = entitlements.userEntitlements?.includes(ULTRA_CHAT_ENTITLEMENT);
   }
 
   return (
