@@ -44,6 +44,7 @@ import { useOnUpdateChatRoomSubscription } from '../event-chat-hooks/event-chat-
 import { EventChatMessage, PinnedState } from '../types';
 import { isUserDev } from '@/utils/acl';
 import { ChatDevTools } from './chat-dev-tools';
+import { useGetEntity } from '@/api/entities/use-get-entity';
 
 interface ChatInputProps {
   slugId: string;
@@ -54,6 +55,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const theme = useTheme();
   const { i18n } = useLingui();
   const graphQl = useGraphqlClient();
+  const { data: event } = useGetEntity({ id: slugId });
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const playerInstancesMap = playerStore.use.playerInstancesMap();
   const roomId = chatRoomDetails?.[0]?.id ?? '';
@@ -97,9 +99,9 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       roomId,
       type: 'TEXT',
       createdAt: new Date().toISOString(),
-      mediaPosition: Math.round(
+      mediaPosition: event?.liveState === "LIVE" ?  Math.round(
         playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
-      ),
+      ) : event?.liveState === 'UPCOMING' ? 0 : Math.pow(2, 31) - 1,
       content: adminTextInput || userTextInputValue,
       id: id || undefined,
       placeholderId,
