@@ -23,18 +23,18 @@ enum DashboardTaskId {
 }
 
 /**
- * The base analytics payload for a braze dashboard feature event.
+ * The analytics payload for braze dashboard_task_start and dashboard_task_completed event.
  */
-type DashboardTaskBasePayload = {
+type DashboardTaskPayload = {
+  task_id: DashboardTaskId
   tasks_completed: number;
-  streak_count: number;
 }
 
 /**
- * The analytics payload for braze dashboard feature events.
+ * The analytics payload for braze dashboard_streak_completed event.
  */
-type DashboardTaskPayload = DashboardTaskBasePayload & {
-  task_id: DashboardTaskId
+type DashboardStreakPayload = {
+  streak_count: number;
 }
 
 /**
@@ -57,29 +57,27 @@ export function sendBrazeDashboardCompleteEvents(
     ? (progress.children || []).filter(child => child.completeTime !== null).length
     : 0;
 
-  const basePayload: DashboardTaskBasePayload = {
-    tasks_completed: tasksCompleted,
-    streak_count: streakCount
-  };
-
   // on task complete
   if (selectedCard?.entityId) {
     const entity = getEntityFromCache(queryClient, selectedCard);
     if (entity) {
       const taskId = cardTypeToTaskId(selectedCard.type, entity.entityType as EntityType);
-      const payload: DashboardTaskPayload = { ...basePayload, task_id: taskId };
+      const payload: DashboardTaskPayload = { task_id: taskId, tasks_completed: tasksCompleted };
       analytics.track('dashboard_task_completed', payload);
     }
   } else if (selectedCard?.type) {
     const taskId = cardTypeToTaskId(selectedCard.type);
-    const payload = { ...basePayload, task_id: taskId };
+    const payload: DashboardTaskPayload = { task_id: taskId, tasks_completed: tasksCompleted };
     analytics.track('dashboard_task_completed', payload);
   }
 
   // on all tasks complete
   const dashboardCompleted = dashboardCardCompleted(queryClient);
   if (tasksCompleted === 5 && !dashboardCompleted) {
-    analytics.track('dashboard_streak_completed', { ...basePayload, streakCount: streakCount });
+    const payload: DashboardStreakPayload = {
+      streak_count: streakCount
+    };
+    analytics.track('dashboard_streak_completed', payload);
   }
 
 }
@@ -114,8 +112,7 @@ export function sendBrazeDashboardTaskStartedEvent(
 
       const payload: DashboardTaskPayload = {
         task_id: taskId,
-        tasks_completed: tasksCompleted,
-        streak_count: streakCount
+        tasks_completed: tasksCompleted
       };
       analytics.track('dashboard_task_start', payload);
     }
