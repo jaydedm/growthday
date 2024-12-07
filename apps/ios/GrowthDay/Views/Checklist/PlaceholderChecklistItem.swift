@@ -7,6 +7,7 @@ struct PlaceholderCheckListItem: View {
     @Binding var isEditing: Bool
     @State private var title = ""
     @Environment(ChecklistViewModel.self) var checklistModel
+    @Environment(GrowthLoop.self) private var growthLoop
     var removeFocus: () -> Void
     var setFocus: () -> Void
     @FocusState private var isfieldFocused: Bool
@@ -52,7 +53,10 @@ struct PlaceholderCheckListItem: View {
                     }
                 }
             }
-            .onTapGesture(perform: { setFocus() })
+            .onTapGesture(perform: {
+                setFocus()
+                growthLoop.trackTaskProgress(.checklist, status: .taskStart)
+            })
     }
     
     private func saveTask() {

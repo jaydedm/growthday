@@ -5,6 +5,7 @@ struct ChecklistContent: View {
     var isMiniView: Bool
     @Environment(ChecklistViewModel.self) private var checklistModel
     @Environment(CalendarViewModel.self) private var calendarModel
+    @Environment(GrowthLoop.self) private var growthLoop
     @FocusState private var focusedChecklistItem: String?
     @State private var newItemIndex: Int?
     @State private var scrollTarget: ChecklistItem?
@@ -83,7 +84,7 @@ struct ChecklistContent: View {
                 isEditing: .constant(focusedChecklistItem == item.id),
                 removeFocus: removeFocus,
                 setFocus: {
-                    focusedChecklistItem = item.id;
+                    focusedChecklistItem = item.id
                 }
             )
             .focused($focusedChecklistItem, equals: item.id)

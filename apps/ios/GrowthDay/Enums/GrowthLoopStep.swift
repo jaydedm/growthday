@@ -25,4 +25,19 @@ enum GrowthLoopStep: CaseIterable {
         case .evening: return 5
         }
     }
+    
+    var analyticsEventName: String {
+        switch self {
+        case .dailyFire:
+            "daily_fire"
+        case .morningMindset:
+            "morning_journal"
+        case .checklist:
+            "checklist"
+        case .featuredVideo:
+            "featured_training"
+        case .evening:
+            "evening_reflection"
+        }
+    }
 }

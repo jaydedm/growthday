@@ -14,6 +14,9 @@ struct Click: Trackable {
     var parentId: String? = nil
     var parentName: String? = nil
     var interactionSessionId: String?
+    var taskId: String?
+    var tasksCompleted: Int?
+    var streakCount: Int?
     var name: String
     var value: String? = nil
     var context: Any? = nil
@@ -28,6 +31,9 @@ struct Click: Trackable {
         eventProperties["index"] = index
         eventProperties["name"] = name
         interactionSessionId.map { eventProperties["interactionSessionId"] = $0 }
+        taskId.map { eventProperties["task_id"] = $0 }
+        eventProperties["tasks_completed"] = tasksCompleted
+        eventProperties["streak_count"] = streakCount
         parentId.map { eventProperties["parent_id"] = $0 }
         parentName.map { eventProperties["parent_name"] = $0 }
         value.map { eventProperties["value"] = $0 }
@@ -94,6 +100,25 @@ struct ElementVisible: Trackable {
         interactionSessionId.map { eventProperties["interactionSessionId"] = $0 }
         parentId.map { eventProperties["parent_id"] = $0 }
         parentName.map { eventProperties["parent_name"] = $0 }
+        return eventProperties
+    }
+}
+
+struct GrowthLoopEvent: Trackable {
+    let eventName: String
+    var taskId: String?
+    var tasksCompleted: Int?
+    var streakCount: Int?
+    var properties: [String: Any] {
+        return buildRudderProperties()
+    }
+    
+    func buildRudderProperties() -> [String: Any] {
+        var eventProperties = [String: Any]()
+        taskId.map { eventProperties["task_id"] = $0 }
+        eventProperties["tasks_completed"] = tasksCompleted
+        eventProperties["streak_count"] = streakCount
+        
         return eventProperties
     }
 }

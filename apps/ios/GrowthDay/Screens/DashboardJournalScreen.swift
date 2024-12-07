@@ -6,6 +6,7 @@ import Amplify
 struct DashboardJournalScreen: View {
     @Query var cards: [DashboardCardItemModel]
     @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(Streaks.self) private var streaks
     @Environment(\.dismiss) var dismiss
     @Environment(ListJournalModel.self) private var listJournalModel
     @State private var createJournalModel = CreateJournalModel()
@@ -61,6 +62,7 @@ struct DashboardJournalScreen: View {
         .onAppear {
             createJournalModel.selectedJournalType = .custom
             createJournalModel.initializeQuestionsAndResponses()
+            growthLoop.trackTaskProgress(step, status: .taskStart)
             getJournal()
         }
         .onChange(of: listJournalModel.journals) { getJournal() }

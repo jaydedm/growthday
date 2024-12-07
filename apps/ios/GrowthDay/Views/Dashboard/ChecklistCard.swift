@@ -4,6 +4,7 @@ struct ChecklistCard: View {
     @State var calendarModel = CalendarViewModel()
     @State var checklistModel = ChecklistViewModel()
     @State var snackbarModel = ChecklistSnackbarModel()
+    @Environment(GrowthLoop.self) private var growthLoop
     
     var body: some View {
             VStack(alignment: .leading) {
@@ -28,6 +29,9 @@ struct ChecklistCard: View {
                         calendarModel.initialize()
                     }
             }
+            .simultaneousGesture(TapGesture().onEnded {
+                growthLoop.trackTaskProgress(.checklist, status: .taskStart)
+            })
             .environment(checklistModel)
             .environment(calendarModel)
             .environment(snackbarModel)

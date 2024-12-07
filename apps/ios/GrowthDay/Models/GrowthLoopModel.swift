@@ -19,6 +19,7 @@ class GrowthLoop {
     @MainActor
     func complete(_ step: GrowthLoopStep) {
         guard completionStatus[step] != .complete else { return }
+        trackTaskProgress(step, status: .taskCompleted)
         completionStatus[step] = .complete
         let stepItem = dashboardCards.first(where: { $0.order == step.order })
         
@@ -86,7 +87,7 @@ class GrowthLoop {
     }
     
     @MainActor
-    func syncCompletionStatus() async {
+    func syncCompletionStatus() {
         let sortedStatus: [GrowthLoopStep: StreakIndicatorStatus] = Dictionary(uniqueKeysWithValues: dashboardCards.map { (card) in
             let key = GrowthLoopStep(from: card.order)
             let progress = dashboardProgressItems.first(where: { $0.parentId == card.id })?.completeTime ?? nil
@@ -109,6 +110,30 @@ class GrowthLoop {
         }
     }
     
+    func trackTaskProgress(_ step: GrowthLoopStep, status: dashboardAnalyticsStatus) {
+        let completedTasks = completionStatus.values.filter { $0 == .complete }
+        let _tasksCompleted = status == .taskCompleted ? completedTasks.count + 1 : completedTasks.count
+        
+        if completionStatus[step] != .complete {
+            Analytics.track(
+                event: GrowthLoopEvent(
+                    eventName: status.rawValue,
+                    taskId: step.analyticsEventName,
+                    tasksCompleted: _tasksCompleted
+                )
+            )
+        }
+    }
+    
+    func trackStreakProgress(streakCount: Int) {
+        Analytics.track(
+            event: GrowthLoopEvent(
+                eventName: dashboardAnalyticsStatus.streakCompleted.rawValue,
+                streakCount: streakCount
+            )
+        )
+    }
+    
     func addMediaListener() {
         guard let player else {
             return logger.error("Tried to add growth loop media listeners without a player instance. Call configure() first.")
@@ -117,6 +142,7 @@ class GrowthLoop {
         let interval = CMTime(seconds: 30, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
         self.mediaObserver = player.AVPlayerInstance.addPeriodicTimeObserver(forInterval: interval, queue: .main) { time in
             let entityType = player.currentItem?.entityType
+            
             guard time.seconds > 120 else { return }
             
             DispatchQueue.main.async {
@@ -158,9 +184,17 @@ class GrowthLoop {
         
         if !dashboardProgressItems.isEmpty {
             try? modelContext.delete(model: DashboardProgressItemModel.self)
-            dashboardProgressItems.forEach { modelContext.insert($0) }
+            dashboardProgressItems.forEach {
+                modelContext.insert($0)
+            }
         } else {
             try? modelContext.delete(model: DashboardProgressItemModel.self)
         }
     }
+}
+
+enum dashboardAnalyticsStatus: String {
+    case taskStart = "dashboard_task_start"
+    case taskCompleted = "dashboard_task_completed"
+    case streakCompleted = "dashboard_streak_completed"
 }

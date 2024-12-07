@@ -107,9 +107,9 @@ struct DashboardScreen: View {
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)
             .onChange(of: dashboardProgressItems) {
-                Task {
+                if dashboardProgressItems.count < 6 {
                     growthLoop.dashboardProgressItems = dashboardProgressItems
-                    await growthLoop.syncCompletionStatus()
+                    growthLoop.syncCompletionStatus()
                 }
             }
             .fullScreenCover(isPresented: $growthLoopBinding.isShowingCompletionAlert) {
@@ -118,11 +118,9 @@ struct DashboardScreen: View {
                 }
             }
             .onChange(of: dashboardCards) {
-                Task {
-                    growthLoop.setDashboardCards(dashboardCards)
-                    dashboardScreenModel.fetchDashboardMedia(dashboardCards)
-                    await growthLoop.syncCompletionStatus()
-                }
+                growthLoop.setDashboardCards(dashboardCards)
+                dashboardScreenModel.fetchDashboardMedia(dashboardCards)
+                growthLoop.syncCompletionStatus()
             }
             .onChange(of: growthLoop.isShowingCompletionAlert) {
                 if growthLoop.isShowingCompletionAlert {
@@ -135,6 +133,7 @@ struct DashboardScreen: View {
                             sourceEvent: .growthLoopCompleted,
                             validator: .oncePerDay
                         )
+                        growthLoop.trackStreakProgress(streakCount: streaks.activeCount)
                     }
                 }
             }

@@ -5,6 +5,7 @@ import AVFoundation
 struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(Streaks.self) private var streaks
     @Environment(\.modelContext) private var modelContext
     @Binding var dailyFire: DailyFire?
     @State private var hasLikedDailyFire = false
@@ -236,6 +237,7 @@ struct DailyFirePlayer: View {
         
         if let dailyFire {
             dailyFire.action(context: SearchContext(player: player))
+            growthLoop.trackTaskProgress(.dailyFire, status: .taskStart)
         }
     }
     

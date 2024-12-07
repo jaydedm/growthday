@@ -150,6 +150,7 @@ struct ChecklistItemView: View {
         TextField(item.checklistItem.title, text: $title, axis: .vertical)
         .onTapGesture {
             setFocus()
+            growthLoop.trackTaskProgress(.checklist, status: .taskStart)
         }
         .foregroundColor(.textPrimary)
         .onChange(of: title) {

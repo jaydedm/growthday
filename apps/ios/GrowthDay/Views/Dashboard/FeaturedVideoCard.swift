@@ -4,6 +4,8 @@ import AVKit
 
 struct FeaturedVideoCard: View {
     @Environment(MediaPlayerModel.self) private var player
+    @Environment(GrowthLoop.self) private var growthLoop
+    @Environment(Streaks.self) private var streaks
     @State var featuredVideo: FeaturedVideo
     @State private var duration: Double? = nil
     
@@ -15,6 +17,7 @@ struct FeaturedVideoCard: View {
                 name: featuredVideo.title
             )
         )
+        growthLoop.trackTaskProgress(.featuredVideo, status: .taskStart)
         await featuredVideo.action(context: SearchContext(player: player))
     }
     

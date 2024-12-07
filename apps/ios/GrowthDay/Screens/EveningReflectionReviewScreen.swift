@@ -5,6 +5,7 @@ import Amplify
 struct EveningReflectionReviewScreen: View {
     var dailyLifeScore: DailyLifescore?
     @Environment(ListJournalModel.self) private var listJournalModel
+    @Environment(GrowthLoop.self) private var growthLoop
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openUrl
     @Query var cards: [DashboardCardItemModel]
@@ -76,6 +77,7 @@ struct EveningReflectionReviewScreen: View {
             .onAppear {
                 getJournal()
                 getLifeScores()
+                growthLoop.trackTaskProgress(.evening, status: .taskStart)
             }
             .onChange(of: listJournalModel.journals) { getJournal() }
             .toolbar {
