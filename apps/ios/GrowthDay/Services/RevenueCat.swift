@@ -10,8 +10,12 @@ class RevenueCatService {
     
     static let logger = Logger(subsystem: "RevenueCat Service", category: "Payments")
     
-    static func signIn(_ userId: String) async {
-        let _ = try? await Purchases.shared.logIn(userId)
+    static func signIn(_ user: User) async {
+        let _ = try? await Purchases.shared.logIn(user.userId!)
+        let name = user.firstName! + " " + user.lastName!
+        Purchases.shared.attribution.setEmail(user.email!)
+        Purchases.shared.attribution.setDisplayName(name)
+        Purchases.shared.attribution.setPhoneNumber(user.phoneNumber)
     }
     
     static func signOut() {

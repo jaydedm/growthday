@@ -30,7 +30,7 @@ struct AppNavigator: View {
     }
 
     private func signInUser(_ userId: String, _ user: User) async {
-        await RevenueCatService.signIn(userId)
+        await RevenueCatService.signIn(user)
         StatsigService.identify(user)
         DatadogService.identify(user)
         Analytics.identify(userId: userId)
