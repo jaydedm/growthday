@@ -3,15 +3,21 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { appsyncClient } from './appsync-client';
 
+export interface NimbusEntitlements {
+  identifier: string;
+  revenueCatEntitlementId: string;
+}
+
 export interface NimbusProduct {
   billingInterval: string;
   businessUnit: string;
+  entitlements: NimbusEntitlements[];
   name: string;
   priceId: string;
   productCategory: string;
   productId: string;
   productNamespace: string;
-  source: string;
+  store: string;
 }
 
 const logger = new Logger({
@@ -46,32 +52,36 @@ export async function fetchProduct(
     return result;
   } else {
     throw new Error(
-      `Product for ${store} productId: ${productId} priceId: ${productId} not found.`
+      `Product for ${store} productId: ${productId} priceId: ${priceId} not found.`
     );
   }
 }
 
 export const fetchProductQuery = /* GraphQL */ `
   query fetchProduct(
-    $store: ProductSource!
+    $store: ProductStore!
     $productId: String!
     $priceId: String
   ) {
-    listProductByProductIdAndSourceAndPriceId(
+    listProductByProductIdAndStoreAndPriceId(
       productId: $productId
-      filter: { source: { eq: $store }, priceId: { eq: $priceId } }
+      filter: { store: { eq: $store }, priceId: { eq: $priceId } }
       limit: 1000
     ) {
       items {
         id
         billingInterval
         businessUnit
+        entitlements {
+          identifier
+          revenueCatEntitlementId
+        }
         name
         priceId
         productCategory
         productId
         productNamespace
-        source
+        store
       }
     }
   }

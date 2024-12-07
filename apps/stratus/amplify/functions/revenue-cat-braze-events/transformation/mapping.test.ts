@@ -12,14 +12,20 @@ import { BrazeEventName } from '../../../common/types/types-braze';
 import { deepCopy, RC_EVENT } from '../../../common/test/test-utils';
 
 const appleProduct = {
-  name: 'Apple Mastery monthly',
-  productNamespace: '01_Mastery_month_GD_Direct',
-  source: 'APP_STORE',
   billingInterval: 'MONTH',
   businessUnit: 'GD',
-  productCategory: 'CORE_APP_SUBSCRIPTION',
+  entitlements: [
+    {
+      identifier: '01_MASTERY',
+      revenueCatEntitlementId: 'entl122ff218ed'
+    }
+  ],
+  name: 'Apple Mastery monthly',
   priceId: 'com.growthday.app.mastery.monthly',
-  productId: 'com.growthday.app.mastery.monthly'
+  productCategory: 'CORE_APP_SUBSCRIPTION',
+  productNamespace: '01_Mastery_month_GD_Direct',
+  productId: 'com.growthday.app.mastery.monthly',
+  store: 'APP_STORE'
 };
 
 jest.mock('../../../common/client/revenuecat-client', () => {

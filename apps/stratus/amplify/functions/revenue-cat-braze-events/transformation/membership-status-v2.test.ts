@@ -80,8 +80,8 @@ describe('getMembershipStatusV2', () => {
 
   it('audio and video recurring courses are not considered', () => {
     const subscriptions = [
-      mockSubscription('active', '2025-01-01', '01_AUDIO_COURSES'),
-      mockSubscription('active', '2025-01-01', '01_VIDEO_COURSES'),
+      mockSubscription('active', '2025-01-01', '11_AUDIO_COURSES'),
+      mockSubscription('active', '2025-01-01', '11_VIDEO_COURSES'),
       ...EXPIRED
     ];
     expect(getMembershipStatusV2(subscriptions)).toBe('expired');
