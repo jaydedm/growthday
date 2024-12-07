@@ -7,6 +7,7 @@ import { addBaselineTags } from './tags';
 import { getResourceNameWithContextPrefix } from './naming';
 import { aws_iam as iam } from 'aws-cdk-lib';
 
+const DEFAULT_LAMBDA_BATCH_SIZE = 10;
 const DEFAULT_MAX_RECEIVE_COUNT = 5;
 const VISIBILITY_TIMEOUT_30_MINS = cdk.Duration.minutes(30);
 
@@ -14,10 +15,14 @@ const VISIBILITY_TIMEOUT_30_MINS = cdk.Duration.minutes(30);
  * Configures SQS event source mappings between provided queues and
  * Lambda functions with a batch size of 10
  */
-export function subscribeLambda(lambda: IFunction, queue: Queue) {
+export function subscribeLambda(
+  lambda: IFunction,
+  queue: Queue,
+  batchSize: number = DEFAULT_LAMBDA_BATCH_SIZE
+) {
   lambda.addEventSource(
     new SqsEventSource(queue, {
-      batchSize: 10
+      batchSize
     })
   );
 }

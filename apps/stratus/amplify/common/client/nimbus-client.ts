@@ -26,7 +26,9 @@ const logger = new Logger({
 });
 
 /**
- * Fetches product mapping by its ID using the provided AppSync client.
+ * Fetches product mapping by a combination of product id, price id and store.
+ * Only Stripe products do have `priceId`. For all other products,
+ * the `priceId` is `null` or empty.
  */
 export async function fetchProduct(
   store: string,
@@ -34,18 +36,22 @@ export async function fetchProduct(
   priceId: string | null | undefined = null
 ): Promise<NimbusProduct> {
   const response = (await appsyncClient.graphql({
-    query: fetchProductQuery,
-    variables: { store, productId, priceId }
+    query: priceId
+      ? fetchProductByProductIdAndPriceIdQuery
+      : fetchProductByProductIdQuery,
+    variables: priceId ? { store, productId, priceId } : { store, productId }
   })) as GraphQLResult<{
-    listProductByProductIdAndSourceAndPriceId: {
+    listProductByProductIdAndStoreAndPriceId: {
       items: NimbusProduct[];
     };
   }>;
 
-  logger.info('Appsync Response: ', { response });
+  logger.info('Appsync Response', {
+    data: JSON.stringify(response?.data, null, 2)
+  });
 
   const result =
-    (response?.data?.listProductByProductIdAndSourceAndPriceId
+    (response?.data?.listProductByProductIdAndStoreAndPriceId
       ?.items[0] as NimbusProduct) ?? null;
 
   if (result) {
@@ -57,7 +63,33 @@ export async function fetchProduct(
   }
 }
 
-export const fetchProductQuery = /* GraphQL */ `
+export const fetchProductByProductIdQuery = /* GraphQL */ `
+  query fetchProduct($store: ProductStore!, $productId: String!) {
+    listProductByProductIdAndStoreAndPriceId(
+      productId: $productId
+      filter: { store: { eq: $store } }
+      limit: 1000
+    ) {
+      items {
+        id
+        billingInterval
+        businessUnit
+        entitlements {
+          identifier
+          revenueCatEntitlementId
+        }
+        name
+        priceId
+        productCategory
+        productId
+        productNamespace
+        store
+      }
+    }
+  }
+`;
+
+export const fetchProductByProductIdAndPriceIdQuery = /* GraphQL */ `
   query fetchProduct(
     $store: ProductStore!
     $productId: String!

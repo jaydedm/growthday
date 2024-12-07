@@ -9,6 +9,14 @@ export const revenueCatToBrazeHandler = defineFunction({
   entry: './handler.ts'
 });
 
+/**
+ * Braze events must be delivered exactly once, as Braze does not deduplicate
+ * purchase events. Since we do not have comprehensive logic in the lambda
+ * to successfully process only a subset of received events,
+ * we limit the batch size to 1.
+ */
+const BATCH_SIZE = 1;
+
 export const configureRevenueCatBrazeEvents = (
   backend: Backend,
   queue: Queue
@@ -23,5 +31,5 @@ export const configureRevenueCatBrazeEvents = (
     })
   );
 
-  subscribeLambda(lambda.resources.lambda, queue);
+  subscribeLambda(lambda.resources.lambda, queue, BATCH_SIZE);
 };

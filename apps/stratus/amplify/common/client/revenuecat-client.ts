@@ -108,10 +108,10 @@ const logger = new Logger({
   logLevel: process.env.LOG_LEVEL as LogLevel
 });
 
-const THIRTY_SECONDS = 60 * 1000;
+const ONE_MINUTE = 60 * 1000;
 const CACHE_ENTITLEMENTS = 'entitlements';
 
-const cache = new Keyv<Record<string, string>>({ ttl: THIRTY_SECONDS });
+const cache = new Keyv<Record<string, string>>({ ttl: ONE_MINUTE });
 
 /**
  * Retrieves the customer "full-picture" from RevenueCat.
@@ -160,9 +160,13 @@ export async function getAllEntitlements(): Promise<Record<string, string>> {
   // Currently, we have around 23 entitlements
   const response: RcEntitlement[] = await fetchAll(
     `entitlements?limit=50`,
-    rcParams
+    rcParams,
+    (it) => {
+      return {
+        lookup_key: it.lookup_key
+      };
+    }
   );
-
   const newEntitlements = response.reduce(
     (acc, item) => {
       acc[item.id] = item.lookup_key;
@@ -175,7 +179,11 @@ export async function getAllEntitlements(): Promise<Record<string, string>> {
   return newEntitlements;
 }
 
-async function fetchAll<T>(url: string, rcParams: RcParams): Promise<T[]> {
+async function fetchAll<T>(
+  url: string,
+  rcParams: RcParams,
+  logMapFn: (it: T) => any = (it: T): T => it
+): Promise<T[]> {
   const allItems: T[] = [];
   let nextPageUrl: string | null =
     `${rcParams.host}/v2/projects/${rcParams.projectId}/${url}`;
@@ -195,8 +203,12 @@ async function fetchAll<T>(url: string, rcParams: RcParams): Promise<T[]> {
       nextPageUrl = next_page;
     }
 
-    logger.info(`Fetched ${allItems.length} items for path: ${url}`, {
-      items: allItems
+    logger.info(`Fetched ${allItems.length} items for path /${url}`, {
+      items: JSON.stringify(
+        allItems.map((it) => logMapFn(it)),
+        null,
+        2
+      )
     });
     return allItems;
   } catch (error: any) {

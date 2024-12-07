@@ -15,7 +15,7 @@ export async function postBrazeUserTrack(request: BrazeTrackRequest) {
   const url = `${brazeUrl}/users/track`;
 
   logger.info(`POST ${url}`, {
-    payload: toLogPayload(request)
+    payload: JSON.stringify(toLogPayload(request), null, 2)
   });
   logger.debug('Braze request payload', { payload: request });
 

@@ -49,14 +49,14 @@ jest.mock('../../common/client/nimbus-client', () => {
   return {
     fetchProduct: jest.fn(() => {
       return {
-        name: 'Apple Mastery monthly',
-        productNamespace: '01_Mastery_month_GD_Direct',
-        source: 'APP_STORE',
         billingInterval: 'MONTH',
         businessUnit: 'GD',
-        productCategory: 'CORE_APP_SUBSCRIPTION',
+        name: 'Apple Mastery monthly',
         priceId: 'com.growthday.app.mastery.monthly',
-        productId: 'com.growthday.app.mastery.monthly'
+        productCategory: 'CORE_APP_SUBSCRIPTION',
+        productId: 'com.growthday.app.mastery.monthly',
+        productNamespace: '01_Mastery_month_GD_Direct',
+        store: 'APP_STORE'
       };
     })
   };

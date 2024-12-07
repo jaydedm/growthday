@@ -1,5 +1,8 @@
 import {
+  RcWebhookEventType,
+  RevenueCatContext,
   RevenueCatEvent,
+  RevenueCatProperties,
   RudderStackEvent
 } from '../../common/types/types-revenue-cat';
 import {
@@ -31,7 +34,7 @@ const logger = new Logger({
  */
 export const handler = async (sqsEvent: SQSEvent) => {
   logger.info(`Received ${sqsEvent.Records.length} records`);
-  logger.debug(`SQS event`, sqsEvent as any);
+  logger.debug('SQS event', sqsEvent as any);
 
   try {
     const rudderStackEvents: RudderStackEvent[] = sqsEvent.Records.map((it) =>
@@ -42,6 +45,11 @@ export const handler = async (sqsEvent: SQSEvent) => {
       await Promise.all(
         rudderStackEvents.map((it) => {
           const rcEvent = toRevenueCatEvent(it);
+
+          logger.info('RevenueCat event', {
+            rcEvent: JSON.stringify(toLogPayload(rcEvent), null, 2)
+          });
+
           return rcEvent !== null
             ? mapToBrazeTrackEvent(rcEvent)
             : Promise.resolve(null);
@@ -88,4 +96,36 @@ function toRevenueCatEvent(
     return null;
   }
   return event;
+}
+
+/**
+ * We log only a subset of original fields.
+ * If full payload is needed, use DEBUG log.
+ */
+function toLogPayload(rcEvent: RevenueCatEvent | null) {
+  if (!rcEvent) {
+    return rcEvent;
+  }
+  const props = rcEvent.properties;
+  return {
+    event: rcEvent.event,
+    messageId: rcEvent.messageId,
+    originalTimestamp: rcEvent.originalTimestamp,
+    properties: {
+      appId: props.appId,
+      appUserId: props.appUserId,
+      entitlementIds: props.entitlementIds,
+      environment: props.environment,
+      price: props.price,
+      priceId: props.priceId,
+      productId: props.productId,
+      purchasedAtMs: props.purchasedAtMs,
+      store: props.store,
+      type: props.type
+    },
+    receivedAt: rcEvent.receivedAt,
+    timestamp: rcEvent.timestamp,
+    type: rcEvent.type,
+    userId: rcEvent.userId
+  };
 }
