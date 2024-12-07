@@ -71,7 +71,7 @@ export async function listProductByStore(
     }>;
 
     if (errors?.length) {
-      logger.error('GraphQL update mutation returned errors', {
+      logger.error('GraphQL query returned errors', {
         errors
       });
       throw new Error(errors.map((error) => error.message).join(', '));

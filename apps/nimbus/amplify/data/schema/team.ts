@@ -14,17 +14,17 @@ export const teamSchema = {
       lastName: a.string(),
       subscriptionState: a.ref('TeamSubscriptionState'),
       team: a.belongsTo('Team', 'teamId'),
-      uuid: a.string().required()
+      owner: a.string().required()
     })
-    .identifier(['uuid'])
+    .identifier(['owner', 'teamId'])
     .secondaryIndexes((index) => [
+      index('owner').sortKeys(['teamId']),
       index('teamId').sortKeys(['firstName', 'lastName'])
     ])
     .authorization((allow) => [
-      allow.owner(),
+      allow.owner().to(['read']),
       allow.group('content'),
-      allow.authenticated().to(['read']),
-      allow.publicApiKey().to(['read'])
+      allow.authenticated().to(['read'])
     ]),
   Team: a
     .model({
@@ -32,7 +32,14 @@ export const teamSchema = {
       id: a.id().required(),
       totalSeats: a.integer(),
       usedSeats: a.integer(),
-      owner: a.string().required(),
+      owner: a
+        .string()
+        .required()
+        .authorization((allow) => [
+          allow.authenticated().to(['read']),
+          allow.group('content'),
+          allow.owner().to(['read'])
+        ]),
       members: a.hasMany('TeamMember', 'teamId'),
       stripePriceId: a.string(),
       subscriptionId: a.string(),
@@ -45,8 +52,7 @@ export const teamSchema = {
     .authorization((allow) => [
       allow.owner(),
       allow.group('content'),
-      allow.authenticated().to(['read']),
-      allow.publicApiKey().to(['read'])
+      allow.authenticated().to(['read'])
     ]),
   purchaseTeam: a
     .mutation()
@@ -75,7 +81,7 @@ export const teamSchema = {
   cancelTeamMemberRenewals: a
     .mutation()
     .arguments({
-      uuids: a.string().array(),
+      ids: a.string().array(),
       teamId: a.string()
     })
     .returns(a.ref('Team'))

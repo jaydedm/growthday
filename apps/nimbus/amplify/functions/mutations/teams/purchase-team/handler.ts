@@ -1,3 +1,4 @@
+import { v4 } from 'uuid';
 import { getUserAttributes } from '../../../utils/cognito';
 import { env } from '$amplify/env/purchase-team';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
@@ -16,15 +17,29 @@ const logger = new Logger({
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
-export async function createTeamSubscription(
-  username: string,
-  priceId: string,
-  seatCount: number
-) {
+type CreateTeamSubscriptionInput = {
+  username: string;
+  priceId: string;
+  seatCount: number;
+  teamId: string;
+  uuid: string;
+  email: string;
+};
+
+export async function createTeamSubscription({
+  username,
+  priceId,
+  seatCount,
+  teamId,
+  uuid,
+  email
+}: CreateTeamSubscriptionInput) {
   logger.debug('Starting createTeamSubscription', {
     username,
     priceId,
-    seatCount
+    seatCount,
+    teamId,
+    uuid
   });
 
   const userAttributes = await getUserAttributes({ userPoolId, username });
@@ -59,7 +74,12 @@ export async function createTeamSubscription(
           price: priceId,
           quantity: seatCount
         }
-      ]
+      ],
+      metadata: {
+        team_id: teamId,
+        team_owner_uuid: uuid,
+        team_owner_email: email
+      }
     });
 
     logger.debug('Subscription created', {
@@ -97,16 +117,32 @@ export const handler: Schema['purchaseTeam']['functionHandler'] = async (
   const owner = (event.identity as AppSyncIdentityCognito).sub;
   const { totalSeats, priceId } = event.arguments;
 
-  const subscription = await createTeamSubscription(
+  logger.debug('Fetching user attributes', { username, userPoolId });
+
+  // Retrieve user attributes from Cognito
+  const userAttributes = await getUserAttributes({
+    userPoolId,
+    username
+  });
+
+  const { email, 'custom:uuid': uuid } = userAttributes;
+
+  const teamId = v4();
+
+  const subscription = await createTeamSubscription({
     username,
     priceId,
-    totalSeats
-  );
+    teamId,
+    seatCount: totalSeats,
+    email,
+    uuid
+  });
 
   const subscriptionItemId = subscription.items.data.at(0)?.id;
 
-  const team = await createTeam(
+  return createTeam(
     {
+      id: teamId,
       stripePriceId: priceId,
       totalSeats: totalSeats,
       usedSeats: 0,
@@ -116,6 +152,4 @@ export const handler: Schema['purchaseTeam']['functionHandler'] = async (
     },
     logger
   );
-
-  return team;
 };

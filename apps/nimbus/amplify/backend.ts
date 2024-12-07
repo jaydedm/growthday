@@ -28,6 +28,7 @@ import { renewOfferHandler } from './functions/payment/mutations/renew-offer/res
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
+import { getStripeExternalSubscriptionsHandler } from './functions/payment/queries/get-stripe-external-subscriptions/resource';
 import { getStripeSubscriptionProratedAmountHandler } from './functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripePriceHandler } from './functions/payment/queries/get-stripe-price/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
@@ -92,6 +93,7 @@ const backend = defineBackend({
   getEntitlementsHandler,
   getStripeTransactionsHandler,
   getStripeSubscriptionsHandler,
+  getStripeExternalSubscriptionsHandler,
   getStripeSubscriptionProratedAmountHandler,
   getStripePriceHandler,
   renewOfferHandler,
@@ -173,6 +175,7 @@ overrideParameterStorePermissions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripeExternalSubscriptionsHandler.resources.lambda,
   backend.getStripeSubscriptionProratedAmountHandler.resources.lambda,
   backend.getStripePriceHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,
@@ -206,6 +209,7 @@ addBaselineTagsToFunctions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripeExternalSubscriptionsHandler.resources.lambda,
   backend.getStripeSubscriptionProratedAmountHandler.resources.lambda,
   backend.getStripePriceHandler.resources.lambda,
   backend.renewOfferHandler.resources.lambda,

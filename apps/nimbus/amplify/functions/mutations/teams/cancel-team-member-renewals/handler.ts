@@ -21,21 +21,21 @@ export const handler: Schema['cancelTeamMemberRenewals']['functionHandler'] =
       logger.info('Handler invoked', { event });
       assertAuthValidation(event);
 
-      const { uuids, teamId } = event.arguments;
+      const { ids, teamId } = event.arguments;
       if (!teamId) {
         logger.error('Team ID not found');
         throw new Error('team ID not found');
       }
 
-      const uuidsToInvite = compact(uuids ?? []);
-      logger.info('Processing team member renewals', { teamId, uuidsToInvite });
+      const idsToCancel = compact(ids ?? []);
+      logger.info('Processing team member renewals', { teamId, idsToCancel });
 
       await Promise.all(
-        uuidsToInvite.map((uuid) => {
-          logger.debug('Updating team member', { uuid, teamId });
+        idsToCancel.map((id) => {
+          logger.debug('Updating team member', { id, teamId });
           return updateTeamMember(
             {
-              uuid: uuid ?? '',
+              owner: id ?? '',
               subscriptionState: 'CANCELED',
               teamId: teamId ?? ''
             },
@@ -47,7 +47,8 @@ export const handler: Schema['cancelTeamMemberRenewals']['functionHandler'] =
       logger.info('Fetching team details', { teamId });
       const team = await getTeam({ id: teamId ?? '' }, logger);
 
-      const updatedUsedSeats = (team.usedSeats ?? 0) - (uuids?.length ?? 0);
+      const updatedUsedSeats =
+        (team.usedSeats ?? 0) - (idsToCancel?.length ?? 0);
       logger.info('Updating team', { teamId, updatedUsedSeats });
       await updateTeam(
         {

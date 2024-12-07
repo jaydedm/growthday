@@ -9,6 +9,7 @@ import { getStripeSubscriptionProratedAmountHandler } from '../../functions/paym
 import { getStripePriceHandler } from '../../functions/payment/queries/get-stripe-price/resource';
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
+import { getStripeExternalSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-external-subscriptions/resource';
 import { renewOfferHandler } from '../../functions/payment/mutations/renew-offer/resource';
 import { updateSubscriptionHandler } from '../../functions/payment/mutations/update-subscription/resource';
 
@@ -188,7 +189,8 @@ export const paymentSchema = {
     createdAt: a.datetime(),
     startDate: a.datetime(),
     item: a.ref('StripePurchaseLineItem').required(),
-    product: a.ref('ProductCustomType').required()
+    product: a.ref('ProductCustomType').required(),
+    type: a.enum(['MEMBERSHIP', 'TEAMS', 'GIFT_SUBSCRIPTION', 'NONE'])
   }),
 
   /**
@@ -241,6 +243,16 @@ export const paymentSchema = {
     .query()
     .returns(a.ref('StripeSubscription').array().required())
     .handler(a.handler.function(getStripeSubscriptionsHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to retrieve the teams or gifted subscriptions that are not directly linked to user's stripe account
+   * but linked to buyer's stripe account
+   */
+  getStripeExternalSubscriptions: a
+    .query()
+    .returns(a.ref('StripeSubscription').array().required())
+    .handler(a.handler.function(getStripeExternalSubscriptionsHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**

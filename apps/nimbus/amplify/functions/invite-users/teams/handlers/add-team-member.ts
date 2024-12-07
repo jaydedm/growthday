@@ -18,17 +18,11 @@ export type AddTeamMemberInput = {
     firstName?: string;
     lastName?: string;
   };
-  userResult: {
-    payload: {
-      customUuid: string;
-    };
-  };
   owner: string;
   teamId: string;
 };
 
 export type AddTeamMemberOutput = {
-  uuid: string;
   teamId: string;
   success: boolean;
 };
@@ -41,9 +35,6 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
   const {
     user: { firstName, lastName, email },
     owner,
-    userResult: {
-      payload: { customUuid: uuid }
-    },
     teamId
   } = event;
 
@@ -52,11 +43,10 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
     firstName: firstName || null,
     lastName: lastName || null,
     owner,
-    uuid,
     teamId
   };
 
   await createTeamMember(input, logger);
 
-  return { uuid, teamId, success: true };
+  return { teamId, success: true };
 };

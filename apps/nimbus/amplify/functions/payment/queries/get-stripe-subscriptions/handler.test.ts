@@ -3,9 +3,10 @@ import {
   listProductByStoreGraphqlQuery,
   ProductByStore
 } from '../../graphql/product';
-import { handler, mapStripeSubscriptions } from './handler';
+import { handler } from './handler';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
+import { mapStripeSubscriptions } from '../../utils';
 
 // Mock the dependencies
 jest.mock('../../../utils/cognito');
@@ -205,10 +206,10 @@ describe('ListStripeSubscriptions Handler', () => {
     });
 
     expect(result).toEqual(
-      mapStripeSubscriptions(
+      await mapStripeSubscriptions(
+        mockStripeClient as any,
         stripeSubscriptions,
-        stripeProductsMap,
-        dbProductsMap
+        Object.values(dbProductsMap)
       )
     );
   });
@@ -236,15 +237,11 @@ describe('ListStripeSubscriptions Handler', () => {
       ids: ['prod_123', 'prod_456']
     });
 
-    const filteredSubscriptions = stripeSubscriptions.filter(
-      (sub) => sub.status !== 'incomplete'
-    );
-
     expect(result).toEqual(
-      mapStripeSubscriptions(
-        filteredSubscriptions,
-        stripeProductsMap,
-        dbProductsMap
+      await mapStripeSubscriptions(
+        mockStripeClient as any,
+        stripeSubscriptions,
+        Object.values(dbProductsMap)
       )
     );
   });

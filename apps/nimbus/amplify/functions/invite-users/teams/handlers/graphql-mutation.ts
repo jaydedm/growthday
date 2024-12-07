@@ -79,7 +79,6 @@ export const createTeamMemberMutation =
     createdAt
     email
     firstName
-    uuid
     lastName
     owner
     subscriptionState
@@ -126,7 +125,7 @@ export async function createTeamMember(
       throw response.errors;
     }
 
-    logger.info('Team member added successfully', { uuid: input.uuid });
+    logger.info('Team member added successfully', { owner: input.owner });
     return response.data;
   } catch (error) {
     logger.error('Exception occurred while creating team member', { error });
@@ -165,7 +164,6 @@ export const updateTeamMemberMutation =
     }
     teamId
     updatedAt
-    uuid
     __typename
   }
 }
@@ -193,7 +191,7 @@ export async function updateTeamMember(
       throw response.errors;
     }
 
-    logger.info('Team member updated successfully', { uuid: input.uuid });
+    logger.info('Team member updated successfully', { owner: input.owner });
     return response.data;
   } catch (error) {
     logger.error('Exception occurred while updating team member', { error });

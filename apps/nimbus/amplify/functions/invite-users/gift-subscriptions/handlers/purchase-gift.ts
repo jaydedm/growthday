@@ -87,7 +87,8 @@ export const handler: Handler = async (
         default_payment_method: paymentMethodId,
         automatic_tax: { enabled: true },
         metadata: {
-          gift_subscription_receiver_email: receiverEmail
+          gift_subscription_receiver_email: receiverEmail,
+          gift_subscription_receiver_uuid: uuid
         }
       }
     );
