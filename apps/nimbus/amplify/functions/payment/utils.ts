@@ -52,10 +52,11 @@ export async function mapStripeSubscriptions(
         let type: Schema['StripeSubscription']['type']['type'] = 'NONE';
 
         switch (true) {
-          case !!stripeProduct.metadata?.['team_id']:
+          case !!subscription.metadata?.['team_id']:
             type = 'TEAMS';
             break;
-          case !!stripeProduct.metadata?.['gift_subscription_receiver_email']:
+          case !!subscription.metadata?.['GIFT_SUBSCRIPTION_RECEIVER_EMAIL']: // backward compatibility
+          case !!subscription.metadata?.['gift_subscription_receiver_email']:
             type = 'GIFT_SUBSCRIPTION';
             break;
           case dbProduct.subscriptionGroup === 'MEMBERSHIP_PLANS':

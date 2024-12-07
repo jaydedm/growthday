@@ -9,13 +9,11 @@ import { appsyncClient } from '../../utils/appsync-client';
 export const listProductByStoreGraphqlQuery = /* GraphQL */ `
   query ListProductByStoreQuery(
     $store: ProductStore = STRIPE_GROWTHDAYINC
-    $subscriptionGroup: String = "MEMBERSHIP_PLANS"
     $limit: Int = 500
   ) {
     listProductByStore: listProductByStoreAndSubscriptionGroup(
       store: $store
       limit: $limit
-      subscriptionGroup: { eq: $subscriptionGroup }
     ) {
       items {
         id
