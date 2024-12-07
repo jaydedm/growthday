@@ -18,9 +18,6 @@ import { LiveEventHeader } from './live-event-header';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useParams } from 'next/navigation';
 import { useOnUpdateSocialProof } from '@/api/social-proof/use-on-update-social-proof';
-import { SelectUserEntitlements } from '@/entitlements/devtools/select-user-entitlements';
-import { authStore } from '@/stores/auth-store';
-import { isUserDev } from '@/utils/acl';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -30,8 +27,6 @@ export type EntityViewProps = {
 export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
   const params = useParams<{ slug: string }>();
   const { data: entityData } = useGetEntity({ id: params.slug });
-  const user = authStore.useTracked.user();
-  const isDev = isUserDev(user);
 
   useOnUpdateSocialProof(params.slug);
 
@@ -111,17 +106,6 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
           </Stack>
         </CardContent>
       </Card>
-      {isDev && (
-        <Card sx={{ mt: 3 }}>
-          <CardContent>
-            <Typography gutterBottom variant="h6" component="div">
-              Dev Tools
-            </Typography>
-            <SelectUserEntitlements />
-            <div id="chat-dev-tools"></div>
-          </CardContent>
-        </Card>
-      )}
     </>
   );
 }

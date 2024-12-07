@@ -7,7 +7,7 @@ import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { Suspense } from 'react';
 import { listRecentlyPlayed } from './api/recently-played/list-recently-played';
@@ -20,7 +20,6 @@ import { RecentlyPlayedCarousel } from './components/recently-played/recently-pl
 import { LiveEventCard } from './components/live-events/live-event-card';
 import { getEntitlements } from '@/entitlements/server/get-entitlements';
 import { isUserDev } from '@/utils/acl';
-import { SelectUserEntitlements } from '@/entitlements/devtools/select-user-entitlements';
 
 const NUMBER_OF_ITEMS = 16;
 export default async function LearnPage(
@@ -281,14 +280,6 @@ export default async function LearnPage(
                 sortDirection="DESC"
               />
             </>
-          )}
-          {isDevUser && (
-            <Box>
-              <Typography variant="h5">
-                Dev Tools
-              </Typography>
-              <SelectUserEntitlements />
-            </Box>
           )}
         </HydrationBoundary>
       </PageLayout>

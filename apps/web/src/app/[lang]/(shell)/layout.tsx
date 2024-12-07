@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import { AppHeader } from './components/app-header';
 import { LeftNav } from './components/left-nav';
 import dynamic from 'next/dynamic';
+import { AppDevTools } from '@/components/dev-tools/app-dev-tools';
 
 const DifferentTimezoneDetectDialog = dynamic(
   () =>
@@ -34,6 +35,7 @@ export default async function ShellLayout({ children }: LayoutProps) {
         position={'relative'}
       >
         {children}
+        <AppDevTools />
       </Box>
     </Box>
   );

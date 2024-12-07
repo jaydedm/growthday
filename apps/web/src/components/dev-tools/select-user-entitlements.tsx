@@ -2,11 +2,15 @@
 
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { Theme, useTheme } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { isUserDev } from '@/utils/acl';
+import { authStore } from '@/stores/auth-store';
 
 const entitlementsList = [
   '01_MASTERY',
@@ -41,6 +45,8 @@ export function SelectUserEntitlements() {
   const theme = useTheme();
   const devEntitlements = entitlementsStore.useTracked.devEntitlements();
   const devOverride = entitlementsStore.useTracked.devOverride();
+  const user = authStore.useTracked.user();
+  const isDev = isUserDev(user);
 
   const getStyles = (name: string, personName: string[], theme: Theme) => {
     return {
@@ -49,6 +55,8 @@ export function SelectUserEntitlements() {
         : theme.typography.fontWeightRegular
     };
   };
+
+  if (!isDev) return null;
 
   return (
     <Stack direction="column">
