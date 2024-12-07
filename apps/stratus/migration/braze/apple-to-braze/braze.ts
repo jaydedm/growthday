@@ -9,7 +9,7 @@ import {
   BrazeTrackRequest,
   BrazeUserAttributes
 } from '@/common/types/types-braze';
-import { PRODUCTS_MAP } from '../../common/products';
+import { APPLE_PRODUCTS_MAP } from '../../common/products';
 
 enum PurchaseEventType {
   CANCELLED = 'cancellation',
@@ -64,7 +64,7 @@ export function analyzeSubscriptionHistory(
   for (const transaction of sortedTransactions) {
     const eventType = determineEventType(transaction, sortedTransactions);
     const eventTime = new Date(transaction.purchaseDate).toISOString();
-    const product = PRODUCTS_MAP.get(transaction.productId);
+    const product = APPLE_PRODUCTS_MAP.get(transaction.productId);
 
     if (!product) {
       throw new Error(

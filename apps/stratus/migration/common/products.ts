@@ -1,5 +1,6 @@
 import strapiProducts from '../braze/strapi-products/output/strapi-products.json';
 import strapiProductNamespaces from '../braze/strapi-products/output/strapi-product-namespaces.json';
+import { BrazeStore } from '@/common/types/types-braze';
 
 export interface Product {
   billingInterval: string;
@@ -20,13 +21,27 @@ export const PRODUCT_NAMESPACES_MAP: Map<number, string> =
   toProductNamespaceMap();
 
 /**
- * The map of products synced from Product Catalog in Airtable.
+ * The map of APP_STORE products synced from Product Catalog in Airtable.
+ * Key in the map is `productId` !!!
+ *
  * For more details check `strapi-products` migration script.
  *
  * Note: The file is not synced to repo, must be generated first!
  */
-export const PRODUCTS_MAP: Map<string, Product> =
-  toProductNamespaceMapByProductId();
+export const APPLE_PRODUCTS_MAP: Map<string, Product> = toProductMapByProductId(
+  BrazeStore.APP_STORE
+);
+
+/**
+ * The map of STRIPE_GROWTHDAYINC products synced from Product Catalog in Airtable.
+ * Key in the map is `priceId` !!!
+ *
+ * For more details check `strapi-products` migration script.
+ *
+ * Note: The file is not synced to repo, must be generated first!
+ */
+export const STRIPE_GROWTHDAYINC_PRODUCTS_MAP: Map<string, Product> =
+  toProductMapByPriceId(BrazeStore.STRIPE_GROWTHDAYINC);
 
 function toProductNamespaceMap(): Map<number, string> {
   const productsNamespaces =
@@ -39,13 +54,13 @@ function toProductNamespaceMap(): Map<number, string> {
   );
 }
 
-function toProductNamespaceMapByProductId(): Map<string, Product> {
+function toProductMapByProductId(store: BrazeStore): Map<string, Product> {
   const products = strapiProducts['data']['api::product.product'];
   return new Map(
     Object.keys(products)
       .map((it) => {
         const product = products[it];
-        return product.store === 'APP_STORE'
+        return product.store === store
           ? [
               product.productId,
               {
@@ -61,4 +76,24 @@ function toProductNamespaceMapByProductId(): Map<string, Product> {
   );
 }
 
-console.log(PRODUCTS_MAP.get('com.growthday.app.mastery.monthly.trial'));
+function toProductMapByPriceId(store: BrazeStore): Map<string, Product> {
+  const products = strapiProducts['data']['api::product.product'];
+  return new Map(
+    Object.keys(products)
+      .map((it) => {
+        const product = products[it];
+        return product.store === store
+          ? [
+              product.priceId,
+              {
+                ...product,
+                productNamespace: PRODUCT_NAMESPACES_MAP.get(
+                  product.productNamespace
+                )
+              }
+            ]
+          : [];
+      })
+      .filter((it) => it.length === 2) as [string, Product][]
+  );
+}

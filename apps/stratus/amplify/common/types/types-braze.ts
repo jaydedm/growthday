@@ -39,6 +39,17 @@ export enum BrazeEventName {
   PROMO_GRANTED = 'promo_granted'
 }
 
+export enum BrazeStore {
+  STRIPE_GROWTHDAYINC = 'STRIPE_GROWTHDAYINC',
+  STRIPE_GROWTHDAY = 'STRIPE_GROWTHDAY',
+  STRIPE_INFLUENCERPRO = 'STRIPE_INFLUENCERPRO',
+  STRIPE_INFLUENCERPROCIRCLE = 'STRIPE_INFLUENCERPROCIRCLE',
+  APP_STORE = 'APP_STORE',
+  PLAY_STORE = 'PLAY_STORE',
+  BODI = 'BODI',
+  KAJABI = 'KAJABI'
+}
+
 /**
  * Braze custom event object.
  *
@@ -72,6 +83,7 @@ export interface BrazeUserAttributes {
   active_entitlement_ids?: string[] | null;
   gd_membership_status?: string | null;
   _update_existing_only?: boolean;
+  stripe_customer_id?: string;
 }
 
 /**
@@ -104,5 +116,13 @@ export interface UserAlias {
 }
 
 export interface BrazeProperties {
+  billing_interval: string;
+  business_unit: string;
+  category: string;
+  product_id?: string;
+  source_price_id: string;
+  source_product_id: string;
+  store: BrazeStore;
+
   [key: string]: any;
 }

@@ -40,7 +40,7 @@ export const processedWriter = createObjectCsvWriter({
   ]
 });
 
-export function parseCSV(csvData: any) {
+export function parseCSV(csvData: any): Promise<any> {
   return new Promise((resolve, reject) => {
     csvParse(
       csvData,

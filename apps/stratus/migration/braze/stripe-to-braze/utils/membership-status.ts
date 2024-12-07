@@ -24,7 +24,7 @@ export async function getMembershipStatusWithCache(
 }
 
 // Calculate membership status from Stripe subscriptions
-async function calculateMembershipStatus(uuid, customerId) {
+async function calculateMembershipStatus(uuid: string, customerId: string) {
   try {
     // Fetch all subscriptions for the customer
     // @ts-ignore

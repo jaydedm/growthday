@@ -1,7 +1,13 @@
 import { BrazeTrackRequest } from '@/common/types/types-braze';
 import axios from 'axios';
 
-export async function sendToBraze(trackRequest: BrazeTrackRequest, config) {
+export async function sendToBraze(
+  trackRequest: BrazeTrackRequest,
+  config: {
+    BRAZE_API_ENDPOINT: string;
+    BRAZE_API_KEY: string;
+  }
+) {
   try {
     const response = await axios.post(
       `${config.BRAZE_API_ENDPOINT}/users/track`,

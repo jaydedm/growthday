@@ -17,7 +17,7 @@ export const ENTITLEMENT_MAP: Map<string, string> = new Map(
 
 export async function getEntitlementsWithCache(
   uuid: string,
-  config: any
+  config: { RC_V2_KEY: string }
 ): Promise<string[]> {
   if (entitlementsCache.has(uuid)) {
     return entitlementsCache.get(uuid) ?? [];
@@ -29,7 +29,9 @@ export async function getEntitlementsWithCache(
 
 async function getActiveEntitlements(
   uuid: string,
-  config: any
+  config: {
+    RC_V2_KEY: string;
+  }
 ): Promise<string[]> {
   try {
     const response = await axios.get(
