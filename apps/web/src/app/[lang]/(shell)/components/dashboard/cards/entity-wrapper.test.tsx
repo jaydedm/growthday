@@ -1035,8 +1035,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1124,8 +1123,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1198,8 +1196,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1285,8 +1282,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1373,8 +1369,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {
@@ -1446,8 +1441,7 @@ describe('Entity Wrapper Card', () => {
             };
           } else if (
             payload.type === CommentType.REPLY &&
-            payload.parentIdCreatedAt?.beginsWith?.parentId ===
-            mockParentCommentId
+            payload.filter?.parentId?.eq === mockParentCommentId
           ) {
             return { data: [mockReplyComment] };
           } else {

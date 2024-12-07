@@ -89,7 +89,7 @@ export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
 }
 
 export const teamMemberSelectionSet = [
-  'uuid',
+  'owner',
   'email',
   'firstName',
   'lastName',

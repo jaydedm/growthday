@@ -4,6 +4,7 @@ import { getVttContent } from './get-vtt-content';
 describe('getVttContent', () => {
   it('should generate valid VTT content for a given ThumbPreview input', () => {
     const thumbPreview: ThumbPreview = {
+      __typename: 'ThumbPreview',
       url: 'path/to/sprite.png',
       frameHeight: 90,
       width: 1920,
@@ -31,6 +32,7 @@ describe('getVttContent', () => {
   // Additional test case to verify the details of the generated VTT content
   it('should correctly calculate frame positions and timings in the VTT content', () => {
     const thumbPreview: ThumbPreview = {
+      __typename: 'ThumbPreview',
       url: 'path/to/sprite.png',
       frameHeight: 90,
       width: 320,

@@ -1,6 +1,4 @@
-import {
-  TeamSubscriptionState,
-} from '@/__generated__/API';
+import { TeamSubscriptionState } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
   useMutation,
@@ -38,8 +36,8 @@ export function useCancelTeamMemberRenewals() {
         InfiniteData<ListTeamMemberPage>
       >(listTeamMembersQueryKey());
 
-      input.uuids?.map((uuid) => {
-        if (!uuid) {
+      input.ids?.map((id) => {
+        if (!id) {
           return;
         }
         // Optimistically update to the new value
@@ -54,9 +52,8 @@ export function useCancelTeamMemberRenewals() {
               if (!draft) return;
               draft.pages.forEach((page) => {
                 page.data.forEach((member) => {
-                  if (uuid === member.uuid) {
-                    member.subscriptionState =
-                      TeamSubscriptionState.CANCELED;
+                  if (id === member.owner) {
+                    member.subscriptionState = TeamSubscriptionState.CANCELED;
                   }
                 });
               });
@@ -93,6 +90,6 @@ export function usePurchaseTeamSeats() {
       }
 
       return data;
-    },
+    }
   });
 }

@@ -81,7 +81,7 @@ const VirtuosoTableComponents: TableComponents<
   ))
 };
 
-export type SelectedTeamMember = Pick<TeamMember, 'uuid' | 'email'>;
+export type SelectedTeamMember = Pick<TeamMember, 'owner' | 'email'>;
 
 export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   const {
@@ -98,12 +98,12 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   const toggleMemberSelection = useStableCallback(
     (selectedMember: SelectedTeamMember) => {
       setSelectedMembers((prev) => {
-        const uuid = selectedMember.uuid;
+        const owner = selectedMember.owner;
         const newMap = new Map(prev);
-        if (newMap.has(uuid)) {
-          newMap.delete(uuid);
+        if (newMap.has(owner)) {
+          newMap.delete(owner);
         } else {
-          newMap.set(uuid, selectedMember);
+          newMap.set(owner, selectedMember);
         }
         return newMap;
       });
@@ -120,8 +120,8 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
                 member.subscriptionState === TeamSubscriptionState.ACTIVE
             )
             .map((member) => [
-              member.uuid,
-              { uuid: member.uuid, email: member.email }
+              member.owner,
+              { owner: member.owner, email: member.email }
             ])
         )
       );
@@ -172,7 +172,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
     const isCanceled =
       member.subscriptionState === TeamSubscriptionState.CANCELED;
     const labelId = `team-member-${index}`;
-    const isSelected = selectedMembers.has(member.uuid);
+    const isSelected = selectedMembers.has(member.owner);
 
     return (
       <>

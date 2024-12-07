@@ -42,8 +42,8 @@ export const CancelRenewalDialog: React.FC<CancelRenewalDialogProps> = ({
 
   const handleConfirm = useStableCallback(async () => {
     try {
-      const uuids = membersToCancel.map((member) => member.uuid);
-      await cancelRenewals({ uuids, teamId });
+      const ids = membersToCancel.map((member) => member.owner);
+      await cancelRenewals({ ids, teamId });
       onCanceled?.();
     } catch {
       snackbarStore.set.create(
@@ -68,7 +68,7 @@ export const CancelRenewalDialog: React.FC<CancelRenewalDialogProps> = ({
         </Typography>
         <List sx={{ backgroundColor: 'background.default', borderRadius: 1 }}>
           {membersToCancel.map((member) => (
-            <ListItem sx={{ py: 0 }} key={member.uuid}>
+            <ListItem sx={{ py: 0 }} key={member.owner}>
               <ListItemText color="secondary" primary={member.email} />
             </ListItem>
           ))}
