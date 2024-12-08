@@ -4,7 +4,10 @@ import {
   PutUsersCommand
 } from '@aws-sdk/client-personalize-events';
 import { PutUsersCommandInput } from '@aws-sdk/client-personalize-events/dist-types/commands/PutUsersCommand';
-import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
+import {
+  AttributeValue,
+  DynamoDBRecord
+} from 'aws-lambda/trigger/dynamodb-stream';
 import { DailyLifescoreProps, User } from '../../types';
 
 import type {
@@ -12,6 +15,9 @@ import type {
   DynamoDBStreamEvent,
   DynamoDBStreamHandler
 } from 'aws-lambda';
+import { toInt } from '../mapping';
+import { chunks } from '../../../utils/common';
+import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
 
 const logger = new Logger({
   logLevel: 'INFO',
@@ -36,33 +42,18 @@ export const handler: DynamoDBStreamHandler = async (
   logger.info(`Received ${event.Records.length} records`, {
     event: JSON.stringify(event, null, 2)
   });
+
   const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
+  const recordChunks = [...chunks(event.Records, LIMIT_DATASET_PUT_ITEMS)];
 
-  // Iterate over each record in the event
-  for (const record of event.Records) {
-    logger.info(
-      `Processing record: ${record.eventID} type: ${record.eventName}`
-    );
+  for (const records of recordChunks) {
+    logger.info(`Processing chunk of ${records.length} records`);
 
-    let userLifescore: User<DailyLifescoreProps> | null = null;
-    switch (record.eventName) {
-      case 'INSERT':
-        userLifescore = toEntity(record.dynamodb?.NewImage);
-        logEvent(record.eventName, userLifescore);
-        break;
-      case 'MODIFY':
-        userLifescore = toEntity(record.dynamodb?.NewImage);
-        logEvent(record.eventName, userLifescore);
-        break;
-      case 'REMOVE':
-        userLifescore = toEntity(record.dynamodb?.OldImage);
-        logEvent(record.eventName, userLifescore);
-        break;
-      default:
-        logger.info(`Unknown event type ${record.eventName}`);
+    const users = records.map(toUser).filter((it) => it !== null);
+
+    if (users?.length) {
+      await putUserToDataset(users, DATASET_ARN);
     }
-
-    userLifescore && (await putUserToDataset(userLifescore, DATASET_ARN));
   }
 
   logger.info(`Processed ${event.Records.length} records.`);
@@ -74,7 +65,31 @@ function logEvent(eventName: string, user: User<any> | null) {
   logger.info(`${eventName} user ${user?.userId}`);
 }
 
-function toEntity(
+function toUser(record: DynamoDBRecord): User<DailyLifescoreProps> | null {
+  logger.info(`Processing record: ${record.eventID} type: ${record.eventName}`);
+
+  let userLifescore: User<DailyLifescoreProps> | null = null;
+
+  switch (record.eventName) {
+    case 'INSERT':
+      userLifescore = toUserFromDbItem(record.dynamodb?.NewImage);
+      logEvent(record.eventName, userLifescore);
+      break;
+    case 'MODIFY':
+      userLifescore = toUserFromDbItem(record.dynamodb?.NewImage);
+      logEvent(record.eventName, userLifescore);
+      break;
+    case 'REMOVE':
+      logger.info(`User life score removed, skipping`);
+      break;
+    default:
+      logger.info(`Unknown event type ${record.eventName}`);
+  }
+
+  return userLifescore;
+}
+
+function toUserFromDbItem(
   dbImage: { [key: string]: AttributeValue } | undefined
 ): User<DailyLifescoreProps> | null {
   if (!dbImage) {
@@ -91,43 +106,46 @@ function toEntity(
   return {
     userId,
     properties: {
-      averageScore: dbImage.averageScorePercentage.N,
-      clarityScore: dbImage.clarityScore.N,
-      courageScore: dbImage.courageScore.N,
-      energyScore: dbImage.energyScore.N,
-      influenceScore: dbImage.influenceScore.N,
-      moodScore: dbImage.moodScore.N,
-      movementScore: dbImage.movementScore.N,
-      necessityScore: dbImage.necessityScore.N,
-      nutritionScore: dbImage.nutritionScore.N,
-      productivityScore: dbImage.productivityScore.N,
-      sleepScore: dbImage.sleepScore.N
+      averageScore: toInt(dbImage, 'averageScorePercentage'),
+      clarityScore: toInt(dbImage, 'clarityScore'),
+      courageScore: toInt(dbImage, 'courageScore'),
+      energyScore: toInt(dbImage, 'energyScore'),
+      influenceScore: toInt(dbImage, 'influenceScore'),
+      moodScore: toInt(dbImage, 'moodScore'),
+      movementScore: toInt(dbImage, 'movementScore'),
+      necessityScore: toInt(dbImage, 'necessityScore'),
+      nutritionScore: toInt(dbImage, 'nutritionScore'),
+      productivityScore: toInt(dbImage, 'productivityScore'),
+      sleepScore: toInt(dbImage, 'sleepScore')
     }
   };
 }
 
 async function putUserToDataset(
-  user: User<DailyLifescoreProps>,
+  users: User<DailyLifescoreProps>[],
   datasetArn: string
 ): Promise<any> {
   try {
     const params: PutUsersCommandInput = {
       datasetArn,
-      users: [
-        {
-          userId: user.userId,
-          properties: JSON.stringify(user.properties)
-        }
-      ]
+      users: users.map((it) => {
+        return {
+          userId: it.userId,
+          properties: JSON.stringify(it.properties)
+        };
+      })
     };
 
-    logger.info(`Putting user ${user.userId} to users dataset`, {
+    logger.info(`Putting users to users dataset`, {
       input: JSON.stringify(params, null, 2)
     });
 
     const response = await personalizeEvents.send(new PutUsersCommand(params));
 
-    logger.info(`Successfully imported user ${user.userId}`);
+    logger.info(
+      `Successfully imported ${users.length} users`,
+      JSON.stringify(users.map((it) => it.userId))
+    );
 
     return response;
   } catch (error: any) {

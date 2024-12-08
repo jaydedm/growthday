@@ -48,3 +48,29 @@ function joinTags(tags: AttributeValue[] | undefined): string | null {
     LIMIT_CATEGORICAL_DATA
   );
 }
+
+/**
+ * Converts Dynamo DB attribute number from "N" (which is a string) to number.
+ *
+ * @param dbImage - The table row
+ * @param key - The name of table column
+ */
+export function toInt(
+  dbImage: { [key: string]: AttributeValue },
+  key: string
+): number | null {
+  try {
+    const value = dbImage[key].N;
+    if (value) {
+      const number = Number(value);
+      if (isNaN(number)) {
+        logger.warn(`${key} with value: ${value} is not a number`);
+        return null;
+      }
+      return Math.trunc(number);
+    }
+    return null;
+  } catch (error: any) {
+    return null;
+  }
+}

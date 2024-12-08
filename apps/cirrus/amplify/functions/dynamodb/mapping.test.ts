@@ -1,5 +1,6 @@
-import { toEntityFromDbItem } from './mapping';
+import { toEntityFromDbItem, toInt } from './mapping';
 import { Entity, EntityType } from '../types';
+import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
 
 const dbItem = {
   id: { S: 'entity-id' },
@@ -33,5 +34,17 @@ describe('toEntityFromDbItem', () => {
   it('sets publishAt to null if unpublish flag is true', () => {
     const result = toEntityFromDbItem(dbItem, true);
     expect(result?.publishAt).toBeNull();
+  });
+});
+
+describe('toInt', () => {
+  test.each([
+    { value: '10', expected: 10 },
+    { value: '10.4', expected: 10 },
+    { value: undefined, expected: null },
+    { value: 'abc', expected: null }
+  ])('converts $value to $expected', async ({ value, expected }) => {
+    const dbImage: { [key: string]: AttributeValue } = { score: { N: value } };
+    expect(toInt(dbImage, 'score')).toBe(expected);
   });
 });

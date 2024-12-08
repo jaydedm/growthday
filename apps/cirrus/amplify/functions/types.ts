@@ -61,15 +61,15 @@ export type User<T> = {
  * Represents properties from `DailyLifescore` table in `nimbus`.
  */
 export type DailyLifescoreProps = {
-  averageScore?: string | null;
-  clarityScore?: string | null;
-  courageScore?: string | null;
-  energyScore?: string | null;
-  influenceScore?: string | null;
-  moodScore?: string | null;
-  movementScore?: string | null;
-  necessityScore?: string | null;
-  nutritionScore?: string | null;
-  productivityScore?: string | null;
-  sleepScore?: string | null;
+  averageScore?: number | null;
+  clarityScore?: number | null;
+  courageScore?: number | null;
+  energyScore?: number | null;
+  influenceScore?: number | null;
+  moodScore?: number | null;
+  movementScore?: number | null;
+  necessityScore?: number | null;
+  nutritionScore?: number | null;
+  productivityScore?: number | null;
+  sleepScore?: number | null;
 };
