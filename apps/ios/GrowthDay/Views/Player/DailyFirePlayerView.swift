@@ -194,11 +194,10 @@ struct DailyFirePlayer: View {
     
     @ViewBuilder
     private func descriptionView(_ description: String) -> some View {
-        ZStack(alignment: .center) {
+        VStack(alignment: .center) {
             Rectangle()
                 .fill(.white.opacity(0.4))
                 .frame(height: 1)
-                .offset(y: -22)
             
             VStack {
                 Spacer()
@@ -210,13 +209,14 @@ struct DailyFirePlayer: View {
                     foregroundColor: .white,
                     linkColor: .white
                 )
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
                 .allowsHitTesting(true)
                 
                 Spacer()
             }
         }
         .background(.ultraThinMaterial.opacity(0.8))
-        .frame(height: 44)
         .clipped()
     }
     
