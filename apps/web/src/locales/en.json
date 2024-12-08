@@ -1520,7 +1520,7 @@
           "title": "Select a Mastery Plan"
         },
         "recipient-helper-contact-support": "Contact support",
-        "recipient-helper-text": "Save 10% off each membership when you gift to 5 people or more. Save 15% off when gifting to more than 10 people. Limit 20 gifts. More than 20?",
+        "recipient-helper-text": "Save 10% off each membership when you gift to 5 people or more. Save 15% off when gifting to more than 10 people. Limit {MaxGiftRecipients}gifts. More than {MaxGiftRecipients}?",
         "recipient": {
           "email-placeholder": "Email",
           "first-name-placeholder": "First Name (Optional)",
@@ -1538,6 +1538,7 @@
       "title": "Give the gift of <0>personal growth!</0>"
     },
     "gift-subscriptions": {
+      "emails-max-size": "Cannot invite more than {MaxGiftRecipients} emails",
       "emails-min-size": "The should be at least 1 email to invite"
     },
     "gift-subscripton": {
@@ -1652,10 +1653,16 @@
         "helper-text": "Questions? Reach out to us at <0>teams@growthday.com</0>.",
         "label": "Number of Seats",
         "placeholder": "Minimum 10",
-        "step-one": "<0>Step One:</0> Choose how many people you want to purchase seats for:"
+        "price": "<0/> per seat",
+        "step-one": "<0>Step One:</0> Choose how many people you want to purchase seats for:",
+        "teams-tag": "GrowthDay Teams"
       },
       "manage": {
         "cancel-renewal": "Cancel Renewal ({selectedCount})",
+        "cancel-renewal-cancel": "Cancel",
+        "cancel-renewal-confirm": "Confirm",
+        "cancel-renewal-description": "The following emails will be removed:",
+        "cancel-renewal-title": "Cancel Renewal?",
         "canceled": "Canceled",
         "description": "Your team's complete GrowthDay experience, including all tools, live workshops, and the exclusive Teams course, is ready to empower high performance and growth.",
         "email": "Email",
@@ -1683,7 +1690,7 @@
           },
           "min-members": "At least one member must be invited",
           "prorated-amount": {
-            "description": "Prorated amount for additional seats: $0",
+            "description": "Prorated amount for additional seats: {proratedPrice}",
             "title": "{extraSeats, plural, one {Purchase # seat} other {Purchase # seats}}"
           },
           "remove": {

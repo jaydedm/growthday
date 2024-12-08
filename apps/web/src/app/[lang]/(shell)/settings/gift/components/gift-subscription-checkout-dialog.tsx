@@ -16,7 +16,14 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { useStreamGiftSubscriptionOfferings } from '../api/read-client';
 import { GiftSubscriptionFormValues } from './gift-subscription-form';
 import { Control, useWatch } from 'react-hook-form-mui';
-import { Suspense, useMemo } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
+import { InlinePaymentMethod } from '@/components/payment-method/inline-payment-method';
+import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
+import { authStore } from '@/stores/auth-store';
+import LoadingButton from '@mui/lab/LoadingButton';
+import { useBoolean } from 'usehooks-ts';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { useLingui } from '@lingui/react';
 
 function OrderSummarySkeleton() {
   return (
@@ -121,9 +128,38 @@ export function GiftSubscriptionCheckoutDialog({
 }: GiftSubscriptionCheckoutDialog) {
   const close = useStableCallback(() => props.onClose?.({}, 'backdropClick'));
 
-  // Todo: Reuse streaming code from teams
+  const user = authStore.useTracked.user();
+  const lingui = useLingui();
+
+  const {
+    value: loading,
+    setTrue: startLoading,
+    setFalse: endLoading
+  } = useBoolean();
+  const confirm = useStableCallback(async () => {
+    startLoading();
+    try {
+      if (!user?.['custom:stripe_payment_id'] && paymentMethodRef.current) {
+        const isValid = paymentMethodRef.current.validate();
+        if (isValid) {
+          await paymentMethodRef.current.submit();
+        }
+      }
+    } catch {
+      snackbarStore.set.create(
+        'error',
+        lingui.i18n.t('error.something-went-wrong')
+      );
+    } finally {
+      endLoading();
+      onConfirm?.();
+    }
+  });
+
+  const paymentMethodRef = useRef<PaymentMethodRef>(null);
+
   return (
-    <Dialog {...props}>
+    <Dialog fullWidth maxWidth="sm" {...props}>
       <DialogTitle>
         <Trans id="settings.gift-subscription.confirm.title">
           Enter your card details
@@ -135,7 +171,7 @@ export function GiftSubscriptionCheckoutDialog({
             Complete Payment, and send your gift!
           </Trans>
         </Typography>
-        <CreditCardInfo />
+        <InlinePaymentMethod paymentMethodRef={paymentMethodRef} />
         <Suspense fallback={<OrderSummarySkeleton />}>
           <OrderSummary control={control} />
         </Suspense>
@@ -144,9 +180,9 @@ export function GiftSubscriptionCheckoutDialog({
         <Button variant="text" onClick={close}>
           <Trans id="settings.gift-subscription.confirm.cancel">Cancel</Trans>
         </Button>
-        <Button onClick={onConfirm}>
+        <LoadingButton loading={loading} onClick={confirm}>
           <Trans id="settings.gift-subscription.confirm.submit">Confirm</Trans>
-        </Button>
+        </LoadingButton>
       </DialogActions>
     </Dialog>
   );

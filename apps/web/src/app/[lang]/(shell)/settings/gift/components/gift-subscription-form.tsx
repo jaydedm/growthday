@@ -38,6 +38,8 @@ import { useCreateGiftSubscriptions } from '../api/create';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { snackbarStore } from '@/stores/snackbar-store';
 
+const MaxGiftRecipients = 20;
+
 type SectionHeadingProps = PropsWithChildren<{
   icon: ReactNode;
   title: ReactNode;
@@ -195,26 +197,29 @@ function RecipientList({ control }: RecipientListProps) {
             </Box>
           );
         })}
-        <Box display="flex" justifyContent="space-between" my={1.5}>
-          <Button
-            startIcon={<AddIcon />}
-            onClick={() => append({ firstName: '', lastName: '', email: '' })}
-            variant="outlined"
-            size="small"
-          >
-            {i18n.t({
-              id: 'settings.gift-subscription.form.add-recipient',
-              message: 'Add recipient'
-            })}
-          </Button>
-        </Box>
+        {fields.length < MaxGiftRecipients && (
+          <Box my={1.5}>
+            <Button
+              startIcon={<AddIcon />}
+              onClick={() => append({ firstName: '', lastName: '', email: '' })}
+              variant="outlined"
+              size="small"
+            >
+              {i18n.t({
+                id: 'settings.gift-subscription.form.add-recipient',
+                message: 'Add recipient'
+              })}
+            </Button>
+          </Box>
+        )}
         <FormHelperText error={!!recipientErrorMessage}>
           {recipientErrorMessage ?? (
             <>
               <Trans id="settings.gift-subscription.form.recipient-helper-text">
                 Save 10% off each membership when you gift to 5 people or more.
-                Save 15% off when gifting to more than 10 people. Limit 20
-                gifts. More than 20?
+                Save 15% off when gifting to more than 10 people. Limit{' '}
+                {MaxGiftRecipients}
+                gifts. More than {MaxGiftRecipients}?
               </Trans>{' '}
               <Link href="mailto:support@growthday.com">
                 <Trans id="settings.gift-subscription.form.recipient-helper-contact-support">
@@ -305,6 +310,14 @@ export function GiftSubscriptionForm() {
             lingui.i18n.t({
               id: `settings.gift-subscriptions.emails-min-size`,
               message: `The should be at least 1 email to invite`
+            })
+          )
+          .max(
+            MaxGiftRecipients,
+            lingui.i18n.t({
+              id: `settings.gift-subscriptions.emails-max-size`,
+              message: `Cannot invite more than {MaxGiftRecipients} emails`,
+              values: { MaxGiftRecipients }
             })
           )
           .defined(),

@@ -1520,7 +1520,7 @@
           "title": "Sélectionnez un plan de maîtrise"
         },
         "recipient-helper-contact-support": "Contacter le support",
-        "recipient-helper-text": "Économisez 10% sur chaque abonnement lorsque vous offrez un cadeau à 5 personnes ou plus. Économisez 15 % lorsque vous offrez un cadeau à plus de 10 personnes. Limite de 20 cadeaux. Plus de 20 ?",
+        "recipient-helper-text": "Économisez 10% sur chaque abonnement lorsque vous offrez un cadeau à 5 personnes ou plus. Économisez 15 % lorsque vous offrez un cadeau à plus de 10 personnes. Limitez les cadeaux de {MaxGiftRecipients}. Plus que {MaxGiftRecipients} ?",
         "recipient": {
           "email-placeholder": "Courrier électronique",
           "first-name-placeholder": "Prénom (facultatif)",
@@ -1538,6 +1538,7 @@
       "title": "Offrez le cadeau de la <0>croissance personnelle!</0>"
     },
     "gift-subscriptions": {
+      "emails-max-size": "Impossible d'inviter plus de {maxGiftRecipients} e-mails",
       "emails-min-size": "Il doit y avoir au moins un e-mail pour inviter"
     },
     "gift-subscripton": {
@@ -1652,10 +1653,16 @@
         "helper-text": "Des questions? Contactez-nous à l'<0>adresse teams@growthday.com</0>.",
         "label": "Nombre de sièges",
         "placeholder": "Minimum 10",
-        "step-one": "<0>Première étape:</0> Choisissez le nombre de personnes pour lesquelles vous souhaitez acheter des sièges :"
+        "price": "<0/>par siège",
+        "step-one": "<0>Première étape:</0> Choisissez le nombre de personnes pour lesquelles vous souhaitez acheter des sièges :",
+        "teams-tag": "Les équipes de GrowthDay"
       },
       "manage": {
         "cancel-renewal": "Annuler le renouvellement ({selectedCount})",
+        "cancel-renewal-cancel": "Annuler",
+        "cancel-renewal-confirm": "Confirmer",
+        "cancel-renewal-description": "Les e-mails suivants seront supprimés:",
+        "cancel-renewal-title": "Annuler le renouvellement?",
         "canceled": "Annulé",
         "description": "L'expérience GrowthDay complète de votre équipe, y compris tous les outils, les ateliers en direct et le cours exclusif Teams, est prête à favoriser la performance et la croissance.",
         "email": "Courrier électronique",
@@ -1683,7 +1690,7 @@
           },
           "min-members": "Au moins un membre doit être invité",
           "prorated-amount": {
-            "description": "Montant calculé au prorata pour les sièges supplémentaires: 0$",
+            "description": "Montant calculé au prorata pour les sièges supplémentaires: {proratedPrice}",
             "title": "{extraSeats, plural, one {Achetez le siège} other {Achetez le nombre de sièges}}"
           },
           "remove": {

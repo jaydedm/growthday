@@ -1520,7 +1520,7 @@
           "title": "Selecione um plano de domínio"
         },
         "recipient-helper-contact-support": "Contate o suporte",
-        "recipient-helper-text": "Economize 10% em cada assinatura ao presentear 5 pessoas ou mais. Economize 15% ao presentear mais de 10 pessoas. Limite de 20 presentes. Mais de 20?",
+        "recipient-helper-text": "Economize 10% em cada assinatura ao presentear 5 pessoas ou mais. Economize 15% ao presentear mais de 10 pessoas. Limite de {maxGiftRecipients} presentes. Mais de {maxGiftRecipients}?",
         "recipient": {
           "email-placeholder": "E-mail",
           "first-name-placeholder": "Primeiro nome (opcional)",
@@ -1538,6 +1538,7 @@
       "title": "Dê o presente do <0>crescimento pessoal!</0>"
     },
     "gift-subscriptions": {
+      "emails-max-size": "Não é possível convidar mais de {maxGiftRecipients} e-mails",
       "emails-min-size": "Deve haver pelo menos 1 e-mail para convidar"
     },
     "gift-subscripton": {
@@ -1652,10 +1653,16 @@
         "helper-text": "Perguntas? Entre em contato conosco pelo <0>e-mail teams@growthday.com</0>.",
         "label": "Número de assentos",
         "placeholder": "Mínimo 10",
-        "step-one": "<0>Primeiro passo:</0> escolha para quantas pessoas você quer comprar assentos:"
+        "price": "<0/>por assento",
+        "step-one": "<0>Primeiro passo:</0> escolha para quantas pessoas você quer comprar assentos:",
+        "teams-tag": "Equipes do GrowthDay"
       },
       "manage": {
         "cancel-renewal": "Cancelar renovação ({selectedCount})",
+        "cancel-renewal-cancel": "Cancelar",
+        "cancel-renewal-confirm": "Confirme",
+        "cancel-renewal-description": "Os seguintes e-mails serão removidos:",
+        "cancel-renewal-title": "Cancelar renovação?",
         "canceled": "Cancelado",
         "description": "A experiência completa do GrowthDay de sua equipe, incluindo todas as ferramentas, workshops ao vivo e o curso exclusivo Teams, está pronta para potencializar o alto desempenho e o crescimento.",
         "email": "E-mail",
@@ -1683,7 +1690,7 @@
           },
           "min-members": "Pelo menos um membro deve ser convidado",
           "prorated-amount": {
-            "description": "Valor proporcional para assentos adicionais: $0",
+            "description": "Valor proporcional para assentos adicionais: {proratedPrice}",
             "title": "{extraSeats, plural, one {Compre nº de assento} other {Compre o número de assentos}}"
           },
           "remove": {

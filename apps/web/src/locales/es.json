@@ -1520,7 +1520,7 @@
           "title": "Selecciona un plan de maestría"
         },
         "recipient-helper-contact-support": "Contactar con el soporte",
-        "recipient-helper-text": "Ahorra un 10% en cada membresía cuando regales a 5 personas o más. Ahorra un 15% al regalar a más de 10 personas. Límite de 20 regalos. ¿Más de 20?",
+        "recipient-helper-text": "Ahorra un 10% en cada membresía cuando regales a 5 personas o más. Ahorra un 15% al regalar a más de 10 personas. Limite los regalos de {maxGiftRecipients}. ¿Más de {maxGiftRecipients}?",
         "recipient": {
           "email-placeholder": "Correo electrónico",
           "first-name-placeholder": "Nombre (opcional)",
@@ -1538,6 +1538,7 @@
       "title": "¡Regala el <0>crecimiento personal!</0>"
     },
     "gift-subscriptions": {
+      "emails-max-size": "No se pueden invitar más de {maxGiftRecipients} correos electrónicos",
       "emails-min-size": "Debe haber al menos 1 correo electrónico para invitar"
     },
     "gift-subscripton": {
@@ -1652,10 +1653,16 @@
         "helper-text": "¿Preguntas? Ponte en contacto con nosotros en <0>teams@growthday.com</0>.",
         "label": "Cantidad de asientos",
         "placeholder": "Mínimo 10",
-        "step-one": "<0>Primer paso:</0> elige para cuántas personas quieres comprar asientos:"
+        "price": "<0/>por asiento",
+        "step-one": "<0>Primer paso:</0> elige para cuántas personas quieres comprar asientos:",
+        "teams-tag": "Equipos de GrowthDay"
       },
       "manage": {
         "cancel-renewal": "Cancelar renovación ({selectedCount})",
+        "cancel-renewal-cancel": "Cancelar",
+        "cancel-renewal-confirm": "Confirmar",
+        "cancel-renewal-description": "Se eliminarán los siguientes correos electrónicos:",
+        "cancel-renewal-title": "¿Cancelar la renovación?",
         "canceled": "Cancelado",
         "description": "La experiencia completa de GrowthDay de su equipo, que incluye todas las herramientas, los talleres en vivo y el curso exclusivo de Teams, está lista para impulsar el alto rendimiento y el crecimiento.",
         "email": "Correo electrónico",
@@ -1683,7 +1690,7 @@
           },
           "min-members": "Debe invitarse al menos a un miembro",
           "prorated-amount": {
-            "description": "Importe prorrateado para asientos adicionales: 0$",
+            "description": "Importe prorrateado para asientos adicionales: {ProratedPrice}",
             "title": "{extraSeats, plural, one {Nº de compra: asiento} other {Número de compra de asientos}}"
           },
           "remove": {
