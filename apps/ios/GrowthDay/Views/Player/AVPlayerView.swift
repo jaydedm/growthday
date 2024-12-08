@@ -9,6 +9,8 @@ struct AVPlayerView: UIViewControllerRepresentable {
         controller.player = player.AVPlayerInstance
         controller.showsPlaybackControls = false
         controller.allowsVideoFrameAnalysis = false
+        controller.allowsPictureInPicturePlayback = true
+        controller.canStartPictureInPictureAutomaticallyFromInline = true
         
         return controller
     }
