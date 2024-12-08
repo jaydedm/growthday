@@ -7,9 +7,6 @@ struct ReferralHeader: View {
                 .typography(.heading3)
                 .multilineTextAlignment(.center)
             
-            VideoPlayerInlineView(urlString: "https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8")
-                .frame(height: 200)
-            
             
             VStack(alignment: .leading, spacing: 16) {
                 Text("Get paid for promoting GrowthDay!")
