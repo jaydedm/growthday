@@ -33,7 +33,9 @@ const personalizeEvents = new PersonalizeEventsClient({
 export const handler: DynamoDBStreamHandler = async (
   event: DynamoDBStreamEvent
 ) => {
-  logger.info(`Processing event: ${JSON.stringify(event)}`);
+  logger.info(`Received ${event.Records.length} records`, {
+    event: JSON.stringify(event, null, 2)
+  });
   const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
 
   // Iterate over each record in the event
@@ -109,8 +111,6 @@ async function putUserToDataset(
   datasetArn: string
 ): Promise<any> {
   try {
-    logger.info(`Put user ${user.userId} to users dataset`);
-
     const params: PutUsersCommandInput = {
       datasetArn,
       users: [
@@ -120,6 +120,11 @@ async function putUserToDataset(
         }
       ]
     };
+
+    logger.info(`Putting user ${user.userId} to users dataset`, {
+      input: JSON.stringify(params, null, 2)
+    });
+
     const response = await personalizeEvents.send(new PutUsersCommand(params));
 
     logger.info(`Successfully imported user ${user.userId}`);

@@ -86,12 +86,14 @@ configureRecommenderCreator(
 configureDynamoStreamEntityPutItem(
   backend,
   ssmParamResolver,
-  personalizeStack.datasetItems.attrDatasetArn
+  personalizeStack.datasetItems.attrDatasetArn,
+  eventStack.dynamoStreamEntityDlq
 );
 configureDynamoStreamUserLifescoreSync(
   backend,
   ssmParamResolver,
-  personalizeStack.datasetUserLifescores.attrDatasetArn
+  personalizeStack.datasetUserLifescores.attrDatasetArn,
+  eventStack.dynamoStreamUserLifescoreDlq
 );
 configureEventTrackerEntityInteractions(
   backend,

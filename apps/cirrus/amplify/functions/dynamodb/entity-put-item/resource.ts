@@ -3,10 +3,8 @@ import { Backend } from '../../../backend';
 import { SsmParameterResolver } from '../../../utils/parameter-store';
 import { configureDynamoStreamDatasetSyncLambda } from '../common';
 import { DatasetType } from '../../types';
-import {
-  ENTITY_TABLE_SSM_KEY,
-  LIMIT_DATASET_PUT_ITEMS
-} from '../../../constants';
+import { ENTITY_TABLE_SSM_KEY } from '../../../constants';
+import { IQueue } from 'aws-cdk-lib/aws-sqs';
 
 export const dynamoStreamEntityPutItem = defineFunction({
   name: 'dynamo-stream-entity-put-item',
@@ -16,7 +14,8 @@ export const dynamoStreamEntityPutItem = defineFunction({
 export const configureDynamoStreamEntityPutItem = (
   backend: Backend,
   ssmParamResolver: SsmParameterResolver,
-  datasetArn: string
+  datasetArn: string,
+  dlq: IQueue
 ) => {
   configureDynamoStreamDatasetSyncLambda(
     backend.dynamoStreamEntityPutItem,
@@ -24,6 +23,6 @@ export const configureDynamoStreamEntityPutItem = (
     'Entity',
     ssmParamResolver.valueFromLookup(ENTITY_TABLE_SSM_KEY),
     datasetArn,
-    LIMIT_DATASET_PUT_ITEMS
+    dlq
   );
 };

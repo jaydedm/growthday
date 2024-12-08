@@ -39,7 +39,9 @@ const personalizeEvents = new PersonalizeEventsClient({
 export const handler: DynamoDBStreamHandler = async (
   event: DynamoDBStreamEvent
 ) => {
-  logger.info(`Received ${event.Records.length} records`, { event });
+  logger.info(`Received ${event.Records.length} records`, {
+    event: JSON.stringify(event, null, 2)
+  });
 
   const errors: DynamoDBBatchResponse = { batchItemFailures: [] };
   const recordChunks = [...chunks(event.Records, LIMIT_DATASET_PUT_ITEMS)];
@@ -98,8 +100,6 @@ async function putItemsToDataset(
   datasetArn: string
 ): Promise<any> {
   try {
-    logger.info(`Put ${entities.length} items to dataset`);
-
     const params: PutItemsCommandInput = {
       datasetArn,
       items: entities.map((entity) => {
@@ -115,6 +115,10 @@ async function putItemsToDataset(
         };
       })
     };
+
+    logger.info(`Putting ${entities.length} items to dataset`, {
+      input: JSON.stringify(params, null, 2)
+    });
 
     const response = await personalizeEvents.send(new PutItemsCommand(params));
 

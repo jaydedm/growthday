@@ -7,6 +7,7 @@ import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
 import { SsmParameterResolver } from '../utils/parameter-store';
 import { TableV2 } from 'aws-cdk-lib/aws-dynamodb';
 import { createEntityInteractionEventTable } from './data/entity-interaction-table';
+import { createDeadLetterQueue } from '../utils/sqs-resource';
 
 /**
  * Event bus is created as a shared resource, defined in `apps/shared/`.
@@ -17,7 +18,8 @@ const SSM_KEY_EVENT_BUS = '/shared/event-bus/custom-main';
  * Represents a class that encapsulates event related entities like:
  * - event bus
  * - event bus rules
- * - queues, etc.
+ * - queues
+ * - DLQs for `nimbus` dynamo streams
  *
  * @class EventStack
  */
@@ -25,8 +27,12 @@ export class EventStack extends constructs.Construct {
   readonly id: string;
   readonly stack: cdk.Stack;
 
-  readonly interactionEventTable: TableV2;
+  readonly dynamoStreamEntityDlq;
+  readonly dynamoStreamUserLifescoreDlq;
+
   readonly eventBusRule: Rule;
+
+  readonly interactionEventTable: TableV2;
   readonly interactionsQueue: sqs.Queue;
   readonly ssmParamResolver: SsmParameterResolver;
 
@@ -39,6 +45,16 @@ export class EventStack extends constructs.Construct {
     this.id = id;
     this.ssmParamResolver = ssmParamResolver;
     this.stack = cdk.Stack.of(this);
+
+    //Initialize Dynamo streams DLQ
+    this.dynamoStreamEntityDlq = createDeadLetterQueue(
+      this,
+      'CirrusDynamoStreamEntity'
+    );
+    this.dynamoStreamUserLifescoreDlq = createDeadLetterQueue(
+      this,
+      'CirrusDynamoStreamUserLifescore'
+    );
 
     // Initialize Dynamo tables
     this.interactionEventTable = createEntityInteractionEventTable(this);

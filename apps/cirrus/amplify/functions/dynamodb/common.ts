@@ -1,7 +1,9 @@
 import { getDynamoStreamArnForTable } from '../../utils/dynamo-resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { StartingPosition } from 'aws-cdk-lib/aws-lambda';
+import { SqsDlq } from 'aws-cdk-lib/aws-lambda-event-sources';
 import { DatasetType } from '../types';
+import { IQueue } from 'aws-cdk-lib/aws-sqs';
 
 const DEFAULT_BATCH_SIZE = 5;
 
@@ -14,6 +16,7 @@ const DEFAULT_BATCH_SIZE = 5;
  * @param {string} datasetName - The name of the DynamoDB table.
  * @param {string} tableArn - The ARN of the DynamoDB table.
  * @param {string} datasetArn - The ARN of the dataset.
+ * @param {IQueue} dlq - The DLQ to re-drive unprocessed events
  * @param {number} batchSize - The batch size, 10 by default
  */
 export function configureDynamoStreamDatasetSyncLambda(
@@ -22,6 +25,7 @@ export function configureDynamoStreamDatasetSyncLambda(
   datasetName: string,
   tableArn: string,
   datasetArn: string,
+  dlq: IQueue,
   batchSize: number = DEFAULT_BATCH_SIZE
 ) {
   const stack = lambda.resources.lambda.stack;
@@ -67,6 +71,7 @@ export function configureDynamoStreamDatasetSyncLambda(
       startingPosition: StartingPosition.LATEST,
       batchSize,
       bisectBatchOnError: true,
+      onFailure: new SqsDlq(dlq),
       retryAttempts: 10
     }
   );

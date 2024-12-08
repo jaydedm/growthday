@@ -21,3 +21,8 @@ export const LIMIT_CATEGORICAL_DATA = 1000;
  */
 export const ENTITY_TABLE_SSM_KEY =
   '/amplify/nimbus/main-branch/dynamo-table/Entity';
+
+/**
+ * Retention period for failed events from Dynamo streams.
+ */
+export const DLQ_RETENTION_DAYS = 14;
