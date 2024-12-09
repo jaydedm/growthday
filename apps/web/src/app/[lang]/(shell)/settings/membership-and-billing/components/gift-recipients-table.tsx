@@ -73,11 +73,11 @@ export function GiftRecipientsTable({
 
             const { date, dateLabel } = getSubscriptionStatus(subscription);
 
+            const name = `${member.firstName} ${member.lastName}`;
+
             return (
               <TableRow key={member.id}>
-                <TableCell>
-                  {member.firstName} {member.lastName}
-                </TableCell>
+                <TableCell>{name}</TableCell>
                 <TableCell>{member.email}</TableCell>
                 <TableCell>
                   <Typography variant="caption">
@@ -94,7 +94,10 @@ export function GiftRecipientsTable({
                   </Typography>
                 </TableCell>
                 <TableCell>
-                  <SubscriptionCancellation subscription={subscription} />
+                  <SubscriptionCancellation
+                    subscription={subscription}
+                    userName={name}
+                  />
                 </TableCell>
               </TableRow>
             );

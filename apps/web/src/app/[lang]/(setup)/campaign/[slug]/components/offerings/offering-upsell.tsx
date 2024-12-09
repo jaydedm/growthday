@@ -3,7 +3,7 @@ import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { Nullable } from '@/types';
 import { useEffect } from 'react';
 import { Product } from '@/api/payments/types';
-import { StyledRadio } from './styled-radio';
+import { StyledRadio } from '../../../../../../../components/styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';

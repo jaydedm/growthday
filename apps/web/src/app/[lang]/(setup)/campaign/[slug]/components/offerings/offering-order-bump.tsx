@@ -1,6 +1,6 @@
 import { isFreeOffering } from '../../utils';
 import { Nullable } from '@/types';
-import { StyledCheckbox } from './styled-checkbox';
+import { StyledCheckbox } from '../../../../../../../components/styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
 import Box from '@mui/material/Box';
 import { Offering } from '../../api/types';

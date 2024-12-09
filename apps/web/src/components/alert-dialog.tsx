@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/macro';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { ButtonProps } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog, { DialogProps } from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -16,6 +17,9 @@ export type AlertDialogProps = Omit<DialogProps, 'title'> & {
   confirmText?: ReactNode;
   onConfirm?: () => void;
   hideActions?: boolean;
+  invertActions?: boolean;
+  confirmButtonProps?: ButtonProps;
+  cancelButtonProps?: ButtonProps;
 };
 
 export function AlertDialog({
@@ -26,6 +30,9 @@ export function AlertDialog({
   confirmText,
   onConfirm,
   hideActions,
+  invertActions,
+  confirmButtonProps,
+  cancelButtonProps,
   ...dialogProps
 }: AlertDialogProps) {
   const handleClose = (event: MouseEvent<HTMLButtonElement>) => {
@@ -49,15 +56,34 @@ export function AlertDialog({
         </DialogContentText>
       </DialogContent>
       {!hideActions && (
-        <DialogActions>
-          <Button variant="text" size="small" onClick={handleClose}>
-            {cancelText || <Trans id="common.alert.cencelText">Cancel</Trans>}
-          </Button>
-          <LoadingButton loading={loading} onClick={handleConfirm} autoFocus>
+        <DialogActions
+          disableSpacing
+          sx={{
+            flexDirection: invertActions ? 'column-reverse' : 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 2,
+            pb: 2
+          }}
+        >
+          <LoadingButton
+            loading={loading}
+            {...(invertActions ? { variant: 'text', size: 'small' } : {})}
+            {...confirmButtonProps}
+            onClick={handleConfirm}
+          >
             {confirmText || (
               <Trans id="common.alert.confirmText">Confirm</Trans>
             )}
           </LoadingButton>
+          <Button
+            autoFocus
+            {...(invertActions ? {} : { variant: 'text', size: 'small' })}
+            {...cancelButtonProps}
+            onClick={handleClose}
+          >
+            {cancelText || <Trans id="common.alert.cencelText">Cancel</Trans>}
+          </Button>
         </DialogActions>
       )}
     </Dialog>

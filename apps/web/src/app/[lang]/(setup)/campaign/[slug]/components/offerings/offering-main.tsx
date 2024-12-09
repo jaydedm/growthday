@@ -11,7 +11,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { Offering } from '../../api/types';
 import { campaignStore } from '../../store/campaign-store';
 import { CampaignForm, CampaignFormInput } from '../campaign-form';
-import { StyledRadio } from './styled-radio';
+import { StyledRadio } from '../../../../../../../components/styled-radio';
 
 export type OfferingMainProps = {
   email?: string;

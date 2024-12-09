@@ -55,14 +55,7 @@ export function MembershipCancellation() {
               </Trans>
             </Typography>
           </Stack>
-          <SubscriptionCancellation
-            subscription={membershipSubscription}
-            buttonText={
-              <Trans id="settings.membership-and-billing.cancelMembership">
-                Cancel Membership
-              </Trans>
-            }
-          />
+          <SubscriptionCancellation subscription={membershipSubscription} />
         </Box>
       </Stack>
     </>
