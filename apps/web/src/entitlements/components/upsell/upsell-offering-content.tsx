@@ -28,6 +28,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledRadio } from './styled-radio';
 import { useStreamGetOffering } from '@/entitlements/api/get';
+import { useRouter } from 'next/navigation';
 
 export type UpsellOfferingContentProps = {
   offeringId: string;
@@ -50,6 +51,7 @@ export function UpsellOfferingContent({
     setTrue: startLoading,
     setFalse: stopLoading
   } = useBoolean();
+  const router = useRouter();
   const paymentDialogState = usePopupState({
     variant: 'dialog'
   });
