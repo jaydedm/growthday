@@ -62,6 +62,8 @@ export function ReferralHeader() {
           </Stack>
         </Stack >
       </Paper>
+      {
+      /* TO BRING BACK WHEN BRENDON RECORDS A NEW VIDEO POST LAUNCH
       <Stack alignItems="center" direction="column" pt="1.5rem">
         <iframe
           src="//fast.wistia.net/embed/iframe/2adqekqxth?seo=true&videoFoam=false"
@@ -74,7 +76,7 @@ export function ReferralHeader() {
           width="640"
           height="360">
         </iframe>
-      </Stack>
+      </Stack> */}
     </Stack>
   );
 }
