@@ -6,6 +6,7 @@ import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { StripePrice } from '@/entitlements/components/stripe-price';
+import jsCookie from 'js-cookie';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
@@ -169,6 +170,11 @@ export function UpsellOfferingContent({
         });
         await purchaseProducts([{ offeringId, product: selectedProduct }]);
         entitlementsStore.set.upsellOfferingModalId('');
+        const redirectUrl = jsCookie.get('redirect-url');
+        if (redirectUrl) {
+          jsCookie.remove('redirect-url');
+          router.replace(redirectUrl);
+        }
       } catch (e) {
         stopLoading();
       }

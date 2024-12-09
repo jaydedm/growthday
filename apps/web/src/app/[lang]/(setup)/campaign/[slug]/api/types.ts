@@ -9,6 +9,7 @@ export const getCampaignSelectionSet = [
   // Main Offering
   'offeringStack.offering.id',
   'offeringStack.offering.readableTitle',
+  'offeringStack.offering.redirectUrl',
   'offeringStack.offering.image.url',
   'offeringStack.offering.image.width',
   'offeringStack.offering.image.height',

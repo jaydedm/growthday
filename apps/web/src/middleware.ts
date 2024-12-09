@@ -19,12 +19,6 @@ export default auth(async (request) => {
     const isAuthPage = authRoutes.some((route) =>
       matchPath(request.nextUrl.pathname, route)
     );
-
-    // If user lands on auth page, and is logged in, redirect them to dashboard
-    if (user && isAuthPage) {
-      return NextResponse.redirect(new URL('/', request.nextUrl));
-    }
-
     // If user lands on any app page other than auth or public page, and is
     // not logged in, redirect them to login
     if (!user && !isAuthPage) {
@@ -47,9 +41,17 @@ export default auth(async (request) => {
     }
 
     // If user has completed the profile and is logged in,
-    // redirect them back to home page
-    if (user && isProfileComplete && isProfileCompletePage) {
-      return NextResponse.redirect(new URL('/', request.nextUrl));
+    // or if lands on auth page
+    // redirect them back to home page (or redirect url from cookie)
+    if (user && ((isProfileComplete && isProfileCompletePage) || isAuthPage)) {
+      const redirectUrl = request.cookies.get('redirect-url')?.value;
+      const response = NextResponse.redirect(
+        new URL(redirectUrl || '/', request.nextUrl)
+      );
+      if (redirectUrl) {
+        response.cookies.delete('redirect-url');
+      }
+      return response;
     }
   }
 

@@ -29,6 +29,7 @@ export type UpsellOfferingOptions = {
 export const getOfferingSelectionSet = [
   'id',
   'readableTitle',
+  'redirectUrl',
   'image.url',
   'image.width',
   'image.height',

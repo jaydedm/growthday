@@ -5,7 +5,7 @@ import {
   getMarketingReferralCookie,
   isFreeOffering
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
-import { Nullable } from '@/types';
+import jsCookie from 'js-cookie';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
@@ -144,7 +144,11 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         return;
       }
     }
-    router.replace('/');
+    const redirectUrl = jsCookie.get('redirect-url');
+    if (redirectUrl) {
+      jsCookie.remove('redirect-url');
+    }
+    router.replace(redirectUrl || '/');
   };
 
   const handleNext = (

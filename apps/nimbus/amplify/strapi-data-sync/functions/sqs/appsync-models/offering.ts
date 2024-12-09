@@ -18,6 +18,7 @@ export const OfferingModel: AppSyncModel = {
     'description',
     'cta',
     'type',
+    'redirectUrl',
     'overrides.skipCreditCard',
     'overrides.trialDuration',
     'overrides.trialFrequency'

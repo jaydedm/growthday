@@ -140,6 +140,7 @@ export * from './plan';
 export * from './plan-select';
 export * from './plan-tabs';
 export * from './product';
+export * from './product-namespace';
 export * from './prompts';
 export * from './prompts-categories';
 export * from './purchase';

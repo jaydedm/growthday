@@ -30,6 +30,7 @@ describe('Next Middleware', () => {
     (i18nRouter as jest.Mock).mockReturnValue(mockNextResponse);
 
     mockRequest = {
+      cookies: { get: () => '' },
       nextUrl: new URL('http://example.com'),
       auth: { user: { 'custom:profile_completed': 'true' } }
     } as unknown as AuthRequest;

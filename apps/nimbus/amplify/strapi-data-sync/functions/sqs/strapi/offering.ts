@@ -16,6 +16,7 @@ export interface IOffering {
   heading?: string;
   description?: string;
   cta?: string;
+  redirectUrl?: string;
   products?: IProduct[];
   overrides?: IOfferingOverrides;
   createdAt?: string | null;

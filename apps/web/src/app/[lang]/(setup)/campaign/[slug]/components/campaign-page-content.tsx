@@ -1,6 +1,6 @@
 'use client';
 
-import { Nullable } from '@/types';
+import jsCookie from 'js-cookie';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { authStore } from '@/stores/auth-store';
@@ -106,10 +106,14 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
       }
     });
+    const redirectUrl = mainOffering?.redirectUrl;
+    if (redirectUrl) {
+      jsCookie.set('redirect-url', redirectUrl);
+    }
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
-      router.replace('/');
+      router.replace(redirectUrl || '/');
     }
   };
 
