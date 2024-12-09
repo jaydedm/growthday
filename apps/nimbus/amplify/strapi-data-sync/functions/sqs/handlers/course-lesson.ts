@@ -1,11 +1,11 @@
 import dayjs from 'dayjs';
-import { EntityModel } from '../appsync-models/entity';
-import { CreateEntityInput } from '../types';
 import { toHTML } from '../../../../utils/html';
+import { EntityModel } from '../appsync-models/entity';
 import { toEntityImage } from '../custom-types/entity-image';
 import { SyncHandler } from '../sync-handler';
-import { AssetHandler } from './asset';
+import { CreateEntityInput } from '../types';
 import { AssetsBuilder } from '../utils/asset-builder';
+import { AssetHandler } from './asset';
 
 export class CourseLessonHandler extends SyncHandler {
   constructor() {
@@ -79,6 +79,8 @@ export class CourseLessonHandler extends SyncHandler {
       entityType: 'COURSE_LESSON',
       visibility: 'PUBLIC',
       liveState: 'ON_DEMAND',
+      requiredEntitlements: entry.requiredEntitlements,
+      enforceEntitlementsAt: entry.enforceEntitlementsAt,
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,
