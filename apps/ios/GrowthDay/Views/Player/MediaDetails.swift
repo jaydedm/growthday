@@ -9,7 +9,7 @@ struct MediaDetails: View {
 
 
     var body: some View {
-        if (viewState.isShowingDetails) {
+        if (viewState.isShowingDetails && player.currentItem?.entityType != .dailyfire) {
             ZStack(alignment: .topTrailing) {
             
                 HStack {

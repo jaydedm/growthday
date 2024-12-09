@@ -181,9 +181,7 @@ struct DailyFirePlayer: View {
                     if let sharesCount = socialProofModel.socialProof?.sharesCount, sharesCount > 0 {
                         Text("\(sharesCount)")
                             .typography(.captionSemibold)
-                    } else {
-                        Text("")
-                    }
+                    } 
                 }.simultaneousGesture(TapGesture().onEnded {
                     handleShareIconTapped(entityId: dailyFire?.id)
                 })
