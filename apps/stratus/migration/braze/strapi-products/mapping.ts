@@ -56,7 +56,7 @@ export function toProduct(row: Record<string, any>): Product {
     productCategory: row['product category'].toUpperCase() ?? null,
     priceId: row['price id'] && row['price id'] != '' ? row['price id'] : null,
     productId: row['product id'] ?? null,
-    subscriptionGroup: SubscriptionGroup.NONE,
+    subscriptionGroup: row['subscription group'],
     entitlements: [
       mapEntitlements.get(row['revenuecat entitlement'].toLowerCase().trim())
         ?.id ?? null
