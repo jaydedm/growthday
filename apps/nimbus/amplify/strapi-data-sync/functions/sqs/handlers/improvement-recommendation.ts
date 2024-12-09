@@ -85,6 +85,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
   getMediaAssets(
     entry: IImprovementRecommendations,
     assets: any[],
+    images: { url: string; width: number; height: number }[],
     entityId: string
   ): void {
     if (entry.wistiaLink) {
@@ -100,6 +101,14 @@ export class ImprovementRecommendationHandler extends SyncHandler {
         url: entry.improvementTypeLink,
         parentId: entityId,
         entryType: entryType
+      });
+    }
+    if (entry.wistiaThumbnail) {
+      this.logger.info('WistiaThumbnail', { thumbnail: entry.wistiaThumbnail });
+      images.push({
+        url: entry.wistiaThumbnail.url,
+        width: entry.wistiaThumbnail.width ?? 0,
+        height: entry.wistiaThumbnail.height ?? 0
       });
     }
   }
@@ -185,8 +194,9 @@ export class ImprovementRecommendationHandler extends SyncHandler {
   async transformRawEntry(entry: IImprovementRecommendations): Promise<any> {
     super.transformRawEntry(entry);
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = this.getSlugId(entry);
-    this.getMediaAssets(entry, assets, entityId);
+    this.getMediaAssets(entry, assets, images, entityId);
 
     const data = await this.fetchWistiaData(entry);
 
@@ -204,7 +214,7 @@ export class ImprovementRecommendationHandler extends SyncHandler {
     const transformedEntry = {
       ...entry,
       entityId,
-      images: data?.images,
+      images: images.length > 0 ? images : data?.images,
       duration: data?.duration,
       stats: data?.stats,
       assets

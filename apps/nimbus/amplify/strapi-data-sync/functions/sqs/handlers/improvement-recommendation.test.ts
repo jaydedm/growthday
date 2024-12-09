@@ -131,9 +131,10 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       wistiaLink: 'tb3okmo461'
     };
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, entityId);
+    handler.getMediaAssets(entry, assets, images, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
@@ -149,9 +150,10 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/video.mp4'
     };
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, entityId);
+    handler.getMediaAssets(entry, assets, images, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
@@ -168,9 +170,10 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/audio.mp3'
     };
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, entityId);
+    handler.getMediaAssets(entry, assets, images, entityId);
 
     expect(assets).toHaveLength(1);
     expect(assets[0]).toEqual({
@@ -188,9 +191,10 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       improvementTypeLink: 'http://example.com/video.mp4'
     };
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, entityId);
+    handler.getMediaAssets(entry, assets, images, entityId);
 
     expect(assets).toHaveLength(2);
     expect(assets[0]).toEqual({
@@ -209,9 +213,10 @@ describe('ImprovementRecommendationHandler - getMediaAssets', () => {
       id: 1
     };
     const assets: any[] = [];
+    const images: { url: string; width: number; height: number }[] = [];
     const entityId = 'test-slug-id';
 
-    handler.getMediaAssets(entry, assets, entityId);
+    handler.getMediaAssets(entry, assets, images, entityId);
 
     expect(assets).toHaveLength(0);
   });
