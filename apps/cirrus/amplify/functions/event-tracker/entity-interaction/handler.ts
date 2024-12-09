@@ -22,15 +22,12 @@ export const handler: SQSHandler = async (event) => {
   logger.info(`Received ${event.Records.length} SQS events`);
 
   for (const record of event.Records) {
-    logger.info(
-      `Record messageId: ${record.messageId}, event source: ${record.eventSourceARN}`
-    );
+    //TODO: change to debug
+    logger.info('Event body', JSON.stringify(record.body, null, 2));
 
-    logger.info(record.body);
+    const rudderStackEvent: RudderStackEvent = JSON.parse(record.body);
 
-    const rudderstackEvent: RudderStackEvent = JSON.parse(record.body);
-
-    await processEvent(rudderstackEvent);
+    await processEvent(rudderStackEvent);
   }
 
   logger.info(`Processed ${event.Records.length} SQS events`);

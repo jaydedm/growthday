@@ -63,14 +63,19 @@ export async function putInteractionEventToDynamo(
   event: RudderStackEventDetail
 ): Promise<any> {
   try {
-    logger.info(`Store entity interaction event for user: ${event.userId}`);
+    const item = toDynamoItem(event);
+    if (!item) {
+      return;
+    }
 
     const params = {
-      Item: toDynamoItem(event),
+      Item: item,
       TableName: ENTITY_INTERACTION_TABLE
     };
 
-    logger.info(`Store params: ${JSON.stringify(params)}`);
+    logger.info(`Storing interaction event for user: ${event.userId}`, {
+      params: JSON.stringify(params, null, 2)
+    });
 
     const response = await dynamodbClient.send(new PutItemCommand(params));
 
@@ -87,14 +92,16 @@ export async function putInteractionEventToDynamo(
 
 function toDynamoItem(
   event: RudderStackEventDetail
-): Record<string, AttributeValue> {
+): Record<string, AttributeValue> | null {
   const props = event.properties;
 
   if (!props.interactionSessionId) {
-    throw new Error('Interaction session ID is missing');
+    logger.warn('Interaction session ID is missing');
+    return null;
   }
   if (!props.element_id) {
-    throw new Error('Element ID is missing');
+    logger.warn('Interaction session ID is missing');
+    return null;
   }
 
   return {

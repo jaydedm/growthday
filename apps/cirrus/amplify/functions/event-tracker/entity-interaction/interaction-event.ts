@@ -22,9 +22,6 @@ export async function putEventToDataset(
   impression: string[]
 ): Promise<any> {
   try {
-    logger.info(`Put event for user: ${event.userId} item: ${event.itemId}`);
-    logger.info('Impression', impression as any);
-
     // Set put events parameters.
     const params = {
       eventList: [
@@ -38,7 +35,7 @@ export async function putEventToDataset(
           eventType: event.eventType,
           // Entity ID retrieved from event `element_id`
           itemId: event.itemId,
-          impression,
+          impression: impression?.length > 0 ? impression : undefined,
           // Properties are optional
           properties: JSON.stringify({
             channel: event.channel,
@@ -54,7 +51,10 @@ export async function putEventToDataset(
       userId: event.userId
     };
 
-    logger.info(`Put event: ${JSON.stringify(params)}`);
+    logger.info(`Put event for user: ${event.userId} item: ${event.itemId}`, {
+      impression: JSON.stringify(impression),
+      input: JSON.stringify(params, null, 2)
+    });
 
     const response = await personalizeClient.send(new PutEventsCommand(params));
 
