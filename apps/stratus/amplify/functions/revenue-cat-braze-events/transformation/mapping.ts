@@ -6,6 +6,7 @@ import {
   BrazeCustomEvent,
   BrazeEventName,
   BrazePurchase,
+  BrazeStore,
   BrazeTrackEvent,
   BrazeUserAttributes
 } from '../../../common/types/types-braze';
@@ -257,7 +258,7 @@ export function mapToBrazePurchase(
       renewal_number: props.renewalNumber,
       source_price_id: product.priceId,
       source_product_id: props.productId,
-      store: props.store,
+      store: props.store as BrazeStore,
       transaction_id: props.transactionId,
       tax_percentage: props.taxPercentage,
       type: eventName
@@ -301,6 +302,7 @@ export function mapToBrazeCustomEvent(
       category: product.productCategory,
       source_price_id: product.priceId,
       source_product_id: product.productId,
+      store: product.store as BrazeStore,
       // override RC webhook event type to mapped Braze event type
       type: eventName
     }

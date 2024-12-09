@@ -122,7 +122,7 @@ export interface RevenueCatProperties {
   price?: number;
   priceId?: string | null;
   priceInPurchasedCurrency?: number;
-  productId?: string;
+  productId: string;
   purchasedAtMs?: number;
   quantity?: number;
   renewalNumber?: number;
