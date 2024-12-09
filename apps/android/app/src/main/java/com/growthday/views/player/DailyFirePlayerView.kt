@@ -145,7 +145,11 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                         entityLikesViewModel,
                         EntityLikesThemeVariant.White
                     )
-                    CommentButton(mediaItemType = mediaItemType, isPlaying = isPlaying)
+                    CommentButton(
+                        mediaItemType = mediaItemType,
+                        isPlaying = isPlaying,
+                        commentCount = socialProof?.commentsCount ?: 0
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -341,7 +345,7 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
 }
 
 @Composable
-private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
+private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commentCount: Int) {
     val scope = rememberCoroutineScope()
     val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
@@ -381,7 +385,7 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean) {
             )
         }
         Text(
-            text = "24",
+            text = commentCount.toString(),
             color = MaterialTheme.colorScheme.onSecondary,
             style = typography(TextVariant.Caption)
         )
