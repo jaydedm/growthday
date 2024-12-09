@@ -5,6 +5,17 @@ struct LeaderboardListView: View {
     @Binding var leaderboard: [SyncLeaderboard]
     var onScrollEnd: (() -> Void)?
     var type: LeaderboardType = .streaks
+
+    let january1st2025: Date = {
+        var components = DateComponents()
+        components.year = 2025
+        components.month = 1
+        components.day = 1
+        components.hour = 0
+        components.minute = 0
+        components.second = 0
+        return Calendar.current.date(from: components)!
+    }()
     
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
@@ -37,7 +48,7 @@ struct LeaderboardListView: View {
             
             Spacer()
             
-            if type.isMonthSelectable {
+            if type.isMonthSelectable && Date() >= january1st2025 {
                 LeaderboardMonthPicker()
             } else {
                 Text("This Month")
