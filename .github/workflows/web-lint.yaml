@@ -64,6 +64,9 @@ jobs:
         with:
           role-to-assume: ${{steps.get-amplify-pipeline-role.outputs.amplify-pipeline-role}}
           aws-region: us-east-1
+      - name: Install Nimbus dependencies
+        working-directory: apps/nimbus
+        run: npm ci
       - name: Install dependencies
         run: npm ci
       - name: Run npm lint
