@@ -1,6 +1,8 @@
-import { toEntityFromDbItem, toInt } from './mapping';
+import { toEntityFromDbItem, toInt, toUserId } from './mapping';
 import { Entity, EntityType } from '../types';
 import { AttributeValue } from 'aws-lambda/trigger/dynamodb-stream';
+
+const USER_ID = 'a4a85458-1071-70cc-3973-9ec837a7f4ac';
 
 const dbItem = {
   id: { S: 'entity-id' },
@@ -34,6 +36,17 @@ describe('toEntityFromDbItem', () => {
   it('sets publishAt to null if unpublish flag is true', () => {
     const result = toEntityFromDbItem(dbItem, true);
     expect(result?.publishAt).toBeNull();
+  });
+});
+
+describe('toUserId', () => {
+  test.each([
+    { owner: `${USER_ID}::${USER_ID}`, expected: USER_ID },
+    { owner: USER_ID, expected: USER_ID },
+    { owner: 'a', expected: 'a' },
+    { owner: '', expected: null }
+  ])('converts $owner to $expected', async ({ owner, expected }) => {
+    expect(toUserId(owner)).toBe(expected);
   });
 });
 

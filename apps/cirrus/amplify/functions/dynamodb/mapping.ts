@@ -4,6 +4,8 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { joinToString } from '../../utils/common';
 import { LIMIT_CATEGORICAL_DATA } from '../../constants';
 
+const USER_ID_SEP = '::';
+
 const logger = new Logger({
   logLevel: 'INFO',
   serviceName: 'EntityMapper'
@@ -47,6 +49,16 @@ function joinTags(tags: AttributeValue[] | undefined): string | null {
     tags.map((it) => it?.S).filter((it) => it) as string[],
     LIMIT_CATEGORICAL_DATA
   );
+}
+
+/**
+ * Retrieves userId from `owner` in the form `{uuid}::{uuid}`.
+ */
+export function toUserId(owner: string | undefined): string | null {
+  if (!owner) {
+    return null;
+  }
+  return owner.includes(USER_ID_SEP) ? owner.split(USER_ID_SEP)[0] : owner;
 }
 
 /**

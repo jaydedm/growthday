@@ -15,7 +15,7 @@ import type {
   DynamoDBStreamEvent,
   DynamoDBStreamHandler
 } from 'aws-lambda';
-import { toInt } from '../mapping';
+import { toInt, toUserId } from '../mapping';
 import { chunks } from '../../../utils/common';
 import { LIMIT_DATASET_PUT_ITEMS } from '../../../constants';
 
@@ -96,7 +96,7 @@ function toUserFromDbItem(
     return null;
   }
 
-  const userId = dbImage.id.S;
+  const userId = toUserId(dbImage.owner.S);
 
   if (!userId) {
     logger.info(`User ID is empty, cannot be process`);

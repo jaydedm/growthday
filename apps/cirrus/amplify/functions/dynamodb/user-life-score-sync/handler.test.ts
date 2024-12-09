@@ -11,7 +11,7 @@ import { DynamoDBRecord } from 'aws-lambda/trigger/dynamodb-stream';
 
 type DynamoEventName = 'INSERT' | 'MODIFY' | 'REMOVE';
 
-const USER_ID = 'user-id';
+const USER_ID = 'a4a85458-1071-70cc-3973-9ec837a7f4ac';
 
 const personalizeClientMock = mockClient(PersonalizeEventsClient);
 
@@ -115,7 +115,8 @@ function mockDynamoStreamRecord(
 ): DynamoDBRecord {
   const nowISO = now.toISOString();
   let record: any = {
-    id: { S: USER_ID },
+    id: { S: '123' },
+    owner: { S: `${USER_ID}::${USER_ID}` },
 
     // Intentionally float, should be converted to int
     averageScorePercentage: { N: '100.5' },
