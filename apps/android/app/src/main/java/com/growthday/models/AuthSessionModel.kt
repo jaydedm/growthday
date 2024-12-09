@@ -1,6 +1,7 @@
 package com.growthday.models
 
 import android.app.Activity
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -21,10 +22,13 @@ import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import com.growthday.enums.ParameterStoreKey
-import com.growthday.services.api.response.Response
+import com.growthday.services.BrazeService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -32,6 +36,7 @@ import com.growthday.services.api.requests.completeProfile as requestCompletePro
 
 @HiltViewModel
 class AuthSessionModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
     private val getUserProfilerUseCase: GetUserProfileUseCase,
@@ -57,6 +62,7 @@ class AuthSessionModel @Inject constructor(
     val phone = MutableLiveData<String?>(null)
     val groups = MutableLiveData<List<String?>>(emptyList())
     val profileCompleted = MutableLiveData(false)
+    val userUuid = MutableLiveData<String?>(null)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -112,6 +118,7 @@ class AuthSessionModel @Inject constructor(
         fetchUserPhone()
         fetchProfileCompleted()
         fetchHasOnboarded()
+        fetchUserUuid()
         return user
     }
 
@@ -127,8 +134,12 @@ class AuthSessionModel @Inject constructor(
     fun identify() {
         viewModelScope.launch {
             val user = Amplify.Auth.getCurrentUser()
+            userUuid.value?.let {
+                RevenueCatService.signIn(it)
+                BrazeService.identifyUser(context, it)
+                AnalyticsService.identify(it)
+            }
             StatsigService.identify(user.userId, email.value)
-            RevenueCatService.signIn(user.userId)
         }
     }
 
@@ -145,7 +156,6 @@ class AuthSessionModel @Inject constructor(
                 val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
                     populateUserAttributes().also {
-                        RevenueCatService.signIn(it.userId)
                         authStatus.value = AuthStatus.SIGNED_IN
                     }
                 }
@@ -210,6 +220,19 @@ class AuthSessionModel @Inject constructor(
             profileCompleted.value = profileCompletedAttribute?.value == "true"
         } catch (e: Exception) {
             println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun fetchUserUuid() {
+        try {
+            val userId = Amplify.Auth.getCurrentUser().userId
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
+            val uuidString = attributesResult.firstOrNull {
+                it.key == AuthUserAttributeKey.custom("uuid")
+            }
+            userUuid.value = uuidString?.value ?: userId
+        } catch (e: Exception) {
+            println("Error fetching user's uuid: ${e.message}")
         }
     }
 

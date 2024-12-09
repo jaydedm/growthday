@@ -14,7 +14,6 @@ import androidx.compose.ui.platform.testTag
 import com.growthday.LocalAuthSession
 import com.growthday.models.AuthStatus
 import com.growthday.services.DataDogService
-import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.Identifiers
 import com.growthday.views.PaywallProvider
 
@@ -29,7 +28,6 @@ fun AppNavigator() {
     LaunchedEffect(userId.value) {
         if (userId.value != null) {
             authSession.identify()
-            AnalyticsService.identify(userId.value!!)
             DataDogService.identify(userId.value!!, email = email.value)
         }
     }

@@ -31,7 +31,7 @@ object BrazeService {
 
     fun identifyUser(context: Context, userId: String) {
         val instance = Braze.getInstance(context)
-        instance.changeUser(userId)  // TODO: Should only be called on sign in success
+        instance.changeUser(userId)
     }
 
     /**
