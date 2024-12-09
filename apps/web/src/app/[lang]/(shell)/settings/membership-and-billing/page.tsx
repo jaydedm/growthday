@@ -87,7 +87,9 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
           </Typography>
           <PurchaseHistory />
         </Stack>
-        <MembershipCancellation />
+        <Suspense>
+          <MembershipCancellation />
+        </Suspense>
       </Stack>
     </HydrationBoundary>
   );

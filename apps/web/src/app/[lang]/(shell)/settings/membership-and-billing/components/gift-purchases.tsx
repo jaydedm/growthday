@@ -4,7 +4,6 @@ import { useStreamingUserSubscriptions } from '@/api/payments/client';
 import { GiftRecipientsTable } from './gift-recipients-table';
 import { useStreamListGiftRecipients } from '../../gift/api/read-client';
 import groupBy from 'lodash-es/groupBy';
-import keyBy from 'lodash-es/keyBy';
 import { useMemo } from 'react';
 import { IntervalPayment } from './interval-payment';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
@@ -25,13 +24,8 @@ export function GiftPurchases() {
   } = useStreamingUserSubscriptions();
   const { data: giftRecipients } = useStreamListGiftRecipients();
 
-  const {
-    subscriptionsGroupByPriceId,
-    recipientsGroupByPriceId,
-    subscriptionMapById
-  } = useMemo(
+  const { subscriptionsGroupByPriceId, recipientsGroupByPriceId } = useMemo(
     () => ({
-      subscriptionMapById: keyBy(giftSubscriptions, 'id'),
       subscriptionsGroupByPriceId: groupBy(
         giftSubscriptions,
         'product.priceId'
@@ -98,7 +92,7 @@ export function GiftPurchases() {
                   <StyledAccordionDetails>
                     <GiftRecipientsTable
                       recipients={recipients}
-                      subscriptionsMsp={subscriptionMapById}
+                      subscriptions={giftSubscriptions}
                     />
                   </StyledAccordionDetails>
                 </StyledAccordion>

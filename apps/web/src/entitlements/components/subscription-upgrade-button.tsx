@@ -18,12 +18,16 @@ export function SubscriptionUpgradeButton({
   hideIfEntitled,
   ...buttonProps
 }: UpsellButtonProps) {
-  const { membershipSubscription } = useStreamingUserSubscriptions();
+  const {
+    active: { memberships }
+  } = useStreamingUserSubscriptions();
   const { showUpsell, isEntitled } = useUpsellOffering({
     requiredEntitlements: [MASTERY_ENTITLEMENT]
   });
 
   if (isEntitled && hideIfEntitled) return null;
+
+  const hasPurchaseMembership = memberships.length > 0;
 
   return (
     <Button
@@ -37,7 +41,7 @@ export function SubscriptionUpgradeButton({
         });
         showUpsell(true);
       }}
-      variant={membershipSubscription ? 'outlined' : 'contained'}
+      variant={hasPurchaseMembership ? 'outlined' : 'contained'}
       {...buttonProps}
       sx={[
         { whiteSpace: 'nowrap' },
@@ -45,7 +49,7 @@ export function SubscriptionUpgradeButton({
       ]}
     >
       {buttonProps.children ||
-        (membershipSubscription ? (
+        (hasPurchaseMembership ? (
           <Trans id="entitlments.button.changePlan">Change Plan</Trans>
         ) : (
           <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>

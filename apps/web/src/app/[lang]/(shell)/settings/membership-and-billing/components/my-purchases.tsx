@@ -1,4 +1,6 @@
 import { useStreamingUserSubscriptions } from '@/api/payments/client';
+import Box from '@mui/material/Box';
+import { SubscriptionCancellation } from './subscription-cancellation';
 import { getSubscriptionStatus } from '../utils/subscription';
 import { IntervalPayment } from './interval-payment';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
@@ -70,6 +72,10 @@ export function MyPurchases() {
                       subscription.item.currency
                     )}
                   </Typography>
+                </div>
+                <Box flex={1} />
+                <div>
+                  <SubscriptionCancellation subscription={subscription} />
                 </div>
               </Stack>
             </CardContent>

@@ -118,11 +118,9 @@ export function LinkList(props: ListProps) {
       const pathnameWithoutLocale = pathname.replace(/\/(es|pt|fr)(\/|$)/, '/');
       const selected =
         !!href &&
-        (
-          hrefWithoutLocale === '/'
-            ? pathnameWithoutLocale === hrefWithoutLocale
-            : pathnameWithoutLocale.startsWith(hrefWithoutLocale)
-        );
+        (hrefWithoutLocale === '/'
+          ? pathnameWithoutLocale === hrefWithoutLocale
+          : pathnameWithoutLocale.startsWith(hrefWithoutLocale));
 
       const color = selected ? 'secondary' : undefined;
       return (
@@ -135,11 +133,20 @@ export function LinkList(props: ListProps) {
               sx={{
                 borderRadius: 1,
                 px: 1.5,
-                [`&.${listItemButtonClasses.selected}, &.${listItemButtonClasses.selected}:hover, &:hover`]:
-                  {
+                [`&.${listItemButtonClasses.selected}`]: {
+                  backgroundColor:
+                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                },
+                [`&, &.${listItemButtonClasses.selected}`]: {
+                  '&:hover': {
                     backgroundColor:
-                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-hoverOpacity))'
+                  },
+                  '&:focus': {
+                    backgroundColor:
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-focusOpacity))'
                   }
+                }
               }}
               onClick={(event) => {
                 analytics.track('Click', {

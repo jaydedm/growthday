@@ -1,11 +1,45 @@
 'use client';
 
+import { StripeSubscription } from '@/api/payments/types';
 import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { authStore } from '@/stores/auth-store';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  QueryClient,
+  useMutation,
+  useQueryClient
+} from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import { produce } from 'immer';
 import { listStripeSubscriptionsQueryKey } from './query-options';
+
+function updateSubscriptionStatus(
+  queryClient: QueryClient,
+  userId?: string,
+  subscriptionId?: string
+) {
+  if (!userId || !subscriptionId) return;
+
+  const queriesData = queryClient.getQueriesData<StripeSubscription[]>({
+    queryKey: listStripeSubscriptionsQueryKey(userId)
+  });
+
+  queriesData.forEach(([queryKey, queryData]) => {
+    if (queryData?.length) {
+      queryClient.setQueryData<StripeSubscription[]>(
+        queryKey,
+        produce((draft) => {
+          draft?.forEach((subscription) => {
+            if (subscription.id === subscriptionId) {
+              subscription.canceledAt = dayjs().toISOString();
+            }
+          });
+        })
+      );
+    }
+  });
+}
 
 export function useCancelSubscription() {
   const graphqlClient = useGraphqlClient();
@@ -21,7 +55,8 @@ export function useCancelSubscription() {
       }
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
+      updateSubscriptionStatus(queryClient, userId, variables?.subscriptionId);
       queryClient.invalidateQueries({
         queryKey: getEntitlementsQueryKey(userId)
       });

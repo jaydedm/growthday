@@ -1,5 +1,7 @@
 'use client';
 
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import { GiftPurchases } from './gift-purchases';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
@@ -12,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import range from 'lodash-es/range';
 import { Fragment, Suspense, useState } from 'react';
 import { MyPurchases } from './my-purchases';
+import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 
 function PurchasesSkeleton() {
   const skeletonCard = (
@@ -53,7 +56,14 @@ export function AllPurchases() {
   const [tab, setTab] = useState<'purchases' | 'gifts'>('purchases');
 
   return (
-    <Stack direction="column" spacing={2}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 2,
+        position: 'relative'
+      }}
+    >
       <TabContext value={tab}>
         <TabList
           sx={{
@@ -84,6 +94,23 @@ export function AllPurchases() {
             }
           />
         </TabList>
+        <Button
+          color="secondary"
+          href="/settings/gift"
+          size="small"
+          startIcon={<CardGiftcardIcon />}
+          sx={{
+            position: 'absolute',
+            top: 8,
+            right: 0,
+            zIndex: 1,
+            borderRadius: 1
+          }}
+        >
+          <Trans id="settings.membership-and-billing.buyMoreGiftsButton">
+            Buy more Gifts
+          </Trans>
+        </Button>
         <TabPanel sx={{ p: 0 }} value="purchases">
           <Suspense fallback={<PurchasesSkeleton />}>
             <MyPurchases />
@@ -95,6 +122,6 @@ export function AllPurchases() {
           </Suspense>
         </TabPanel>
       </TabContext>
-    </Stack>
+    </Box>
   );
 }

@@ -1,4 +1,5 @@
 import { StripeSubscription } from '@/api/payments/types';
+import { SubscriptionCancellation } from './subscription-cancellation';
 import { Trans } from '@lingui/macro';
 import {
   Table,
@@ -10,26 +11,37 @@ import {
 } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
+import keyBy from 'lodash-es/keyBy';
+import { useMemo } from 'react';
 import { GiftRecipient } from '../../gift/api/query-options';
 import { getSubscriptionStatus } from '../utils/subscription';
 
 export type GiftRecipientsTableProps = {
-  subscriptionsMsp: Record<string, StripeSubscription>;
+  subscriptions: StripeSubscription[];
   recipients: GiftRecipient[];
 };
 
 export function GiftRecipientsTable({
-  subscriptionsMsp,
+  subscriptions,
   recipients
 }: GiftRecipientsTableProps) {
+  const subscriptionsMap = useMemo(
+    () => keyBy(subscriptions, 'id'),
+    [subscriptions]
+  );
+
   return (
     <TableContainer
       sx={{
         maxHeight: 440
       }}
     >
-      <Table stickyHeader>
-        <TableHead sx={{ '.MuiTableCell-root': { fontWeight: 500 } }}>
+      <Table size="small" stickyHeader>
+        <TableHead
+          sx={{
+            '.MuiTableCell-root': { fontWeight: 500, fontSize: '0.875rem' }
+          }}
+        >
           <TableRow>
             <TableCell>
               <Trans id="settings.membership-and-billing.giftSubscriptionName">
@@ -46,12 +58,17 @@ export function GiftRecipientsTable({
                 Status
               </Trans>
             </TableCell>
+            <TableCell />
           </TableRow>
         </TableHead>
-        <TableBody sx={{ '.MuiTableCell-root': { border: 'none' } }}>
+        <TableBody
+          sx={{
+            '.MuiTableCell-root': { border: 'none', fontSize: '0.875rem' }
+          }}
+        >
           {recipients.map((member) => {
             const subscription = member.subscriptionId
-              ? subscriptionsMsp[member.subscriptionId]
+              ? subscriptionsMap[member.subscriptionId]
               : undefined;
 
             const { date, dateLabel } = getSubscriptionStatus(subscription);
@@ -63,17 +80,21 @@ export function GiftRecipientsTable({
                 </TableCell>
                 <TableCell>{member.email}</TableCell>
                 <TableCell>
-                  <Typography variant="body2">
+                  <Typography variant="caption">
                     <Typography
                       component="span"
                       variant="inherit"
                       color="text.secondary"
                       fontStyle="italic"
                     >
-                      {dateLabel}:
-                    </Typography>{' '}
+                      {dateLabel}
+                    </Typography>
+                    <br />
                     {dayjs.tz(date).format('MMM DD, YYYY')}
                   </Typography>
+                </TableCell>
+                <TableCell>
+                  <SubscriptionCancellation subscription={subscription} />
                 </TableCell>
               </TableRow>
             );
