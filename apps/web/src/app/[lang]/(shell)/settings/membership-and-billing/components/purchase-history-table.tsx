@@ -18,6 +18,7 @@ import {
 import Skeleton from '@mui/material/Skeleton';
 import dayjs from 'dayjs';
 import range from 'lodash-es/range';
+import { RefObject } from 'react';
 
 export type PurchaseHistoryTableProps = {
   isLoading: boolean;
@@ -25,6 +26,7 @@ export type PurchaseHistoryTableProps = {
   fetchNextPage: () => void;
   hasNextPage: boolean;
   items: StripeTransaction[];
+  tableContainerRef?: RefObject<HTMLDivElement>;
 };
 
 export function PurchaseHistoryTable({
@@ -32,11 +34,13 @@ export function PurchaseHistoryTable({
   isFetchingNextPage,
   fetchNextPage,
   hasNextPage,
-  items
+  items,
+  tableContainerRef
 }: PurchaseHistoryTableProps) {
   const formatCurrency = useFormatCurrency();
   return (
     <TableContainer
+      ref={tableContainerRef}
       sx={{
         maxHeight: 440,
         borderWidth: 1,

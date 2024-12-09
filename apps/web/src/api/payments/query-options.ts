@@ -43,6 +43,14 @@ export type ListStripeSubscriptionsQueryKey = ReturnType<
   typeof listStripeSubscriptionsQueryKey
 >;
 
+export function listStripeExternalSubscriptionsQueryKey(owner: string) {
+  return ['ListStripeExternalSubscriptions', owner] as const;
+}
+
+export type ListStripeExternalSubscriptionsQueryKey = ReturnType<
+  typeof listStripeExternalSubscriptionsQueryKey
+>;
+
 export function getStripePriceQueryKey(stripePriceId: string) {
   return ['GetStripePrice', stripePriceId] as const;
 }

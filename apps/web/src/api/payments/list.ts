@@ -10,7 +10,9 @@ import {
   ListStripeTransactionsQueryKey,
   listStripeTransactionsQueryKey,
   listStripeSubscriptionsQueryKey,
-  ListStripeSubscriptionsQueryKey
+  ListStripeSubscriptionsQueryKey,
+  listStripeExternalSubscriptionsQueryKey,
+  ListStripeExternalSubscriptionsQueryKey
 } from './query-options';
 import { StripeTransaction, StripeSubscription } from './types';
 
@@ -78,6 +80,33 @@ export function listStripeSubscriptionsQuery(
       }
       const { data, errors } =
         await graphqlClient.queries.getStripeSubscriptions();
+      if (errors?.length) {
+        console.error(errors);
+      }
+      return data as StripeSubscription[];
+    }
+  };
+}
+
+export function listStripeExternalSubscriptionsQuery(
+  graphqlClient: GraphqlClient,
+  owner: string
+): UseSuspenseQueryOptions<
+  StripeSubscription[] | null,
+  DefaultError,
+  StripeSubscription[] | null,
+  ListStripeExternalSubscriptionsQueryKey
+> {
+  const queryKey = listStripeExternalSubscriptionsQueryKey(owner);
+  return {
+    queryKey,
+    queryFn: async () => {
+      if (!owner) {
+        return [];
+      }
+      const { data, errors } =
+        await graphqlClient.queries.getStripeExternalSubscriptions();
+
       if (errors?.length) {
         console.error(errors);
       }

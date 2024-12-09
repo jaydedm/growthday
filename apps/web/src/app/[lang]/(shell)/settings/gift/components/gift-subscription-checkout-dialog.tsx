@@ -1,3 +1,5 @@
+import { useGetStripePrice } from '@/api/payments/client';
+import { StripePrice } from '@/entitlements/components/stripe-price';
 import { Trans } from '@lingui/macro';
 import {
   Box,
@@ -67,6 +69,9 @@ function OrderSummary({ control }: OrderSummaryProps) {
     name: 'stripePriceId'
   });
 
+  const { data: stripePriceIdData, isLoading: stripePriceIdDataLoading } =
+    useGetStripePrice(stripePriceId);
+
   const selectedProduct = useMemo(
     () =>
       offering?.products.find(
@@ -107,9 +112,11 @@ function OrderSummary({ control }: OrderSummaryProps) {
           </Trans>
         </Typography>
         <Typography variant="subtitle1" fontWeight="bold">
-          <Trans id="settings.gift-subscription.confirm.total-price">
-            $0 / year
-          </Trans>
+          <StripePrice
+            quantity={membersCount}
+            stripePrice={stripePriceIdData}
+            isLoading={stripePriceIdDataLoading}
+          />
         </Typography>
       </Box>
     </Box>

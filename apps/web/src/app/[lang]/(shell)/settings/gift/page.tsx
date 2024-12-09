@@ -21,7 +21,7 @@ export default async function GiftSubscriptionPage({ params }: PageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Box mx={{ xs: -2, md: -4 }} mt={-4}>
+      <Box mx={{ xs: -2, md: -4 }} mt={-4} mb={4}>
         <Suspense fallback={<GiftSubscriptionHeaderLoading />}>
           <GiftSubscriptionHeader />
         </Suspense>

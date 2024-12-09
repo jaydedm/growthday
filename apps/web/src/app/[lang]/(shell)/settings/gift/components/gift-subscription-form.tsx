@@ -375,6 +375,10 @@ export function GiftSubscriptionForm() {
           message: `Gifts will be sent!`
         })
       );
+      formContext.reset({
+        ...defaultValues,
+        stripePriceId: formContext.getValues('stripePriceId')
+      });
     } catch {
       snackbarStore.set.create(
         'error',

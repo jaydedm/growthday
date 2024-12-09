@@ -110,7 +110,7 @@ export function listGiftRecipientsQuery(
       const { data, nextToken, errors } =
         await graphqlClient.models.GiftRecipient.listGiftRecipientByOwnerAndCreatedAt(
           { owner },
-          { nextToken: pageParam, limit: 10 }
+          { nextToken: pageParam, limit: 100 }
         );
 
       if (errors?.length) {

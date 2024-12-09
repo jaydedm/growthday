@@ -20,9 +20,13 @@ import { Suspense } from 'react';
 
 export function MembershipCancellationContent() {
   const { i18n } = useLingui();
-  const { membershipSubscription } = useStreamingUserSubscriptions();
+  const {
+    active: { memberships: membershipSubscriptions }
+  } = useStreamingUserSubscriptions();
   const { mutateAsync, isPending } = useCancelSubscription();
   const popupState = usePopupState({ variant: 'dialog' });
+
+  const membershipSubscription = membershipSubscriptions[0];
 
   if (!membershipSubscription) {
     return null;

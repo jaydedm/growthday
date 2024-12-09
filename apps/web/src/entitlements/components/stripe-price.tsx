@@ -6,6 +6,7 @@ import Skeleton from '@mui/material/Skeleton';
 import { SystemStyleObject } from '@mui/system';
 
 export type StripePriceProps = {
+  quantity?: number;
   stripePrice?: StripePriceType | null;
   isLoading?: boolean;
   skeletonStyles?: SystemStyleObject<Theme>;
@@ -27,6 +28,7 @@ function getInterval(interval?: StripePriceType['interval']) {
 }
 
 export function StripePrice({
+  quantity,
   stripePrice,
   isLoading,
   skeletonStyles = {}
@@ -34,7 +36,7 @@ export function StripePrice({
   const formatCurrency = useFormatCurrency();
 
   const formattedPrice = formatCurrency(
-    (stripePrice?.amount ?? 0) / 100,
+    ((stripePrice?.amount ?? 0) / 100) * (quantity || 1),
     stripePrice?.currency
   );
 

@@ -1,6 +1,6 @@
 import {
   listStripeSubscriptionsQuery,
-  listStripeTransactionsQuery
+  listStripeExternalSubscriptionsQuery
 } from './list';
 import { auth } from '@/auth';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
@@ -31,14 +31,13 @@ export async function streamStripeSubscriptions() {
   );
 }
 
-export async function streamStripeTransactions() {
+export async function streamStripeExternalSubscriptions() {
   const graphqlClient = await getServerGraphqlClient();
   const session = await auth();
   const queryClient = getServerQueryClient();
   const user = session?.user;
   const userId = user?.id ?? '';
-  const stripeCustomerId = user?.['custom:stripe_customer_id'];
-  queryClient.prefetchInfiniteQuery(
-    listStripeTransactionsQuery(graphqlClient, userId, stripeCustomerId)
+  queryClient.prefetchQuery(
+    listStripeExternalSubscriptionsQuery(graphqlClient, userId)
   );
 }

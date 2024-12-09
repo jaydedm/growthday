@@ -1,7 +1,7 @@
 import {
   streamPaymentMethod,
-  streamStripeSubscriptions,
-  streamStripeTransactions
+  streamStripeExternalSubscriptions,
+  streamStripeSubscriptions
 } from '@/api/payments/read-server';
 import { SubscriptionUpgradeButton } from '@/entitlements/components/subscription-upgrade-button';
 import { AllPurchases } from './components/all-purchases';
@@ -18,8 +18,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Link from '@mui/material/Link';
-import { streamListGiftRecipients } from '../gift/api/read-server';
-import { GiftRecipients } from './components/gift-recipients';
 import { Suspense } from 'react';
 
 export default async function MembershipAndBillingPage({ params }: PageProps) {
@@ -31,8 +29,7 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
   await Promise.all([
     streamPaymentMethod(),
     streamStripeSubscriptions(),
-    streamStripeTransactions(),
-    streamListGiftRecipients()
+    streamStripeExternalSubscriptions()
   ]);
 
   return (
@@ -90,9 +87,6 @@ export default async function MembershipAndBillingPage({ params }: PageProps) {
           </Typography>
           <PurchaseHistory />
         </Stack>
-        <Suspense>
-          <GiftRecipients />
-        </Suspense>
         <MembershipCancellation />
       </Stack>
     </HydrationBoundary>
