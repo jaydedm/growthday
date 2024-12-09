@@ -44,10 +44,13 @@ abstract class BaseCommentsViewModel : ViewModel() {
     private var onDeleteSubscriptionJob: Job? = null
 
     open fun getCommentsList(parentId: String, threadId: String) {
+        if (parentId != this.parentId && threadId != this.threadId) {
+            _comments.value = emptyList()
+        }
         this.parentId = parentId
         this.threadId = threadId
 
-        loadMoreComments()
+        fetchComments(parentId, threadId)
         subscribeToCommentCreateEvents(threadId)
         subscribeToCommentUpdateEvents(threadId)
         subscribeToCommentDeleteEvents(threadId)
@@ -62,6 +65,13 @@ abstract class BaseCommentsViewModel : ViewModel() {
             return
         }
 
+        fetchComments(id, thread)
+    }
+
+    private fun fetchComments(
+        id: String,
+        thread: String,
+    ) {
         viewModelScope.launch {
             val response = listCommentsForEntity(
                 parentId = id,
@@ -69,7 +79,8 @@ abstract class BaseCommentsViewModel : ViewModel() {
                 nextToken = if (nextToken.isNullOrEmpty()) null else nextToken
             )
             response?.let {
-                _comments.value = _comments.value.toMutableList().apply { addAll(it.items) }
+                _comments.value =
+                    _comments.value.toMutableList().apply { addAll(it.items) }.distinctBy { it.id }
                 nextToken = it.nextToken
                 _isLoading.value = false
             } ?: run {

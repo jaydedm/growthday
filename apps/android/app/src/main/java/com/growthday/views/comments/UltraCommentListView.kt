@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
@@ -28,6 +27,7 @@ fun UltraCommentListView(
     navigateToPublicProfile: (String) -> Unit,
 ) {
     val comments by viewModel.comments.collectAsState()
+    var shouldDisplayLoadingIndicator by remember { mutableStateOf(true) }
     val isLoading by viewModel.isLoading.collectAsState()
     var isLoadingOlderComments by remember { mutableStateOf(false) }
 
@@ -40,29 +40,19 @@ fun UltraCommentListView(
         }
     }
 
+    LaunchedEffect(isLoading) {
+        if (!isLoading) {
+            shouldDisplayLoadingIndicator = false
+        }
+    }
+
     LaunchedEffect(Unit) {
         viewModel.getCommentsList(parentId, threadId)
     }
 
-    LaunchedEffect(listState) {
-        snapshotFlow {
-            Triple(
-                listState.firstVisibleItemIndex,
-                isLoadingOlderComments,
-                isAtBottom
-            )
-        }.collect { (firstVisibleItemIndex, isLoading, atBottom) ->
-            if (firstVisibleItemIndex <= 5 && !isLoading && !atBottom) {
-                isLoadingOlderComments = true
-                viewModel.loadMoreComments()
-                isLoadingOlderComments = false
-            }
-        }
-    }
-
     CommentContent(
         threadId = threadId,
-        isLoading = isLoading,
+        isLoading = shouldDisplayLoadingIndicator,
         showImagePicker = showImagePicker,
         coroutineScope = coroutineScope,
         listState = listState,
@@ -84,6 +74,11 @@ fun UltraCommentListView(
         onEditComment = viewModel::editComment,
         onLikeComment = viewModel::likeComment,
         onUnLikeComment = viewModel::unlikeComment,
+        loadMore = {
+            isLoadingOlderComments = true
+            viewModel.loadMoreComments()
+            isLoadingOlderComments = false
+        },
         showReplies = true,
         modifier = modifier
     )

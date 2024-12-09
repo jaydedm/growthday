@@ -59,6 +59,7 @@ fun CommentContent(
     onEditComment: (CommentItem) -> Unit,
     onLikeComment: (CommentItem) -> Unit,
     onUnLikeComment: (String) -> Unit,
+    loadMore: () -> Unit,
     showReplies: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -107,9 +108,8 @@ fun CommentContent(
                             .weight(1f)
                             .padding(horizontal = 16.dp)
                     ) {
-                        itemsIndexed(comments) { _, comment ->
+                        itemsIndexed(comments) { index, comment ->
                             var showCommentActions by remember { mutableStateOf(false) }
-
                             CommentItemView(
                                 comment = comment,
                                 navigateToPublicProfile = navigateToPublicProfile,
@@ -122,7 +122,13 @@ fun CommentContent(
                                 onLikeComment = onLikeComment,
                                 onUnLikeComment = onUnLikeComment,
                                 showReplies = showReplies
-                            )
+                            ).apply {
+                                if (index == comments.size - 3) {
+                                    coroutineScope.launch {
+                                        loadMore()
+                                    }
+                                }
+                            }
 
                             Spacer(modifier = Modifier.height(8.dp))
 
