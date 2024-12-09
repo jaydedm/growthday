@@ -1,29 +1,20 @@
 package com.growthday.views.referral
 
-import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.media3.common.MediaItem
-import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.PlayerView
 import com.growthday.R
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -31,25 +22,25 @@ import com.growthday.styles.typography
 @OptIn(UnstableApi::class)
 @Composable
 fun ReferralHeader() {
-    val context = LocalContext.current
+//    val context = LocalContext.current
 
     // Initialize ExoPlayer
-    val exoPlayer = ExoPlayer.Builder(context).build().apply {
-        val mediaItem = MediaItem.Builder()
-            .setUri(Uri.parse("https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8"))
-            .setMimeType(MimeTypes.APPLICATION_M3U8)
-            .build()
-        setMediaItem(mediaItem)
-        prepare()
-        playWhenReady = false
-    }
+//    val exoPlayer = ExoPlayer.Builder(context).build().apply {
+//        val mediaItem = MediaItem.Builder()
+//            .setUri(Uri.parse("https://fast.wistia.com/embed/medias/wt3jvq9bfi.m3u8"))
+//            .setMimeType(MimeTypes.APPLICATION_M3U8)
+//            .build()
+//        setMediaItem(mediaItem)
+//        prepare()
+//        playWhenReady = false
+//    }
 
     // Release ExoPlayer resources when the composable leaves the composition
-    DisposableEffect(Unit) {
-        onDispose {
-            exoPlayer.release()
-        }
-    }
+//    DisposableEffect(Unit) {
+//        onDispose {
+//            exoPlayer.release()
+//        }
+//    }
 
     Column(
         modifier = Modifier
@@ -65,17 +56,17 @@ fun ReferralHeader() {
         )
 
 
-        AndroidView(
-            factory = { ctx ->
-                PlayerView(ctx).apply {
-                    player = exoPlayer
-                    showController()
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp)
-        )
+//        AndroidView(
+//            factory = { ctx ->
+//                PlayerView(ctx).apply {
+//                    player = exoPlayer
+//                    showController()
+//                }
+//            },
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .height(200.dp)
+//        )
 
         Text(
             text = stringResource(R.string.get_paid_promoting_growthday),
