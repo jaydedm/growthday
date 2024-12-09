@@ -17,7 +17,6 @@ import { SelectedTeamMember } from './team-members-table';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { grey } from '@mui/material/colors';
 import LoadingButton from '@mui/lab/LoadingButton';
 
 export type CancelRenewalDialogProps = DialogProps & {
@@ -42,7 +41,7 @@ export const CancelRenewalDialog: React.FC<CancelRenewalDialogProps> = ({
 
   const handleConfirm = useStableCallback(async () => {
     try {
-      const ids = membersToCancel.map((member) => member.owner);
+      const ids = membersToCancel.map((member) => member.id);
       await cancelRenewals({ ids, teamId });
       onCanceled?.();
     } catch {
@@ -68,7 +67,7 @@ export const CancelRenewalDialog: React.FC<CancelRenewalDialogProps> = ({
         </Typography>
         <List sx={{ backgroundColor: 'background.default', borderRadius: 1 }}>
           {membersToCancel.map((member) => (
-            <ListItem sx={{ py: 0 }} key={member.owner}>
+            <ListItem sx={{ py: 0 }} key={member.id}>
               <ListItemText color="secondary" primary={member.email} />
             </ListItem>
           ))}

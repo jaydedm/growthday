@@ -1,4 +1,4 @@
-import { Box, Typography, Unstable_Grid2 as Grid, Button } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import { streamTeamMembers } from '../../api/read/read-server';
 import { TeamMembersTable } from './team-members-table';

@@ -16,7 +16,6 @@ export const teamSchema = {
       team: a.belongsTo('Team', 'teamId'),
       owner: a.string().required()
     })
-    .identifier(['owner', 'teamId'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['teamId']),
       index('teamId').sortKeys(['firstName', 'lastName'])

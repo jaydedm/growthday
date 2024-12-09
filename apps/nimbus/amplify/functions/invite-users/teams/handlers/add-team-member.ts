@@ -39,6 +39,8 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
   } = event;
 
   const input = {
+    // constructing unique id for team member per team
+    id: `${owner}::${teamId}`,
     email,
     firstName: firstName || null,
     lastName: lastName || null,

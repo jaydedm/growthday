@@ -89,6 +89,7 @@ export function getTeamOfferingQuery(graphqlClient: GraphqlClient) {
 }
 
 export const teamMemberSelectionSet = [
+  'id',
   'owner',
   'email',
   'firstName',
@@ -162,7 +163,7 @@ export type TeamProratedAmountInput =
   Schema['getStripeSubscriptionProratedAmount']['args'];
 
 export function getTeamProratedPriceQueryKey(seatCount: number) {
-  return ['teams', 'protated-price', seatCount];
+  return ['teams', 'prorated-price', seatCount];
 }
 
 export function getTeamProratedPriceKey(

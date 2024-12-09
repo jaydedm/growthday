@@ -76,6 +76,7 @@ export const createTeamMemberMutation =
   $input: CreateTeamMemberInput!
 ) {
   createTeamMember(condition: $condition, input: $input) {
+    id
     createdAt
     email
     firstName
@@ -141,6 +142,7 @@ export const updateTeamMemberMutation =
   $input: UpdateTeamMemberInput!
 ) {
   updateTeamMember(condition: $condition, input: $input) {
+    id
     createdAt
     email
     firstName
@@ -173,7 +175,7 @@ export const updateTeamMemberMutation =
   >;
 
 export async function updateTeamMember(
-  input: CreateTeamMemberInput,
+  input: UpdateTeamMemberInput,
   logger: Logger
 ) {
   logger.debug('Updating team member', { input });

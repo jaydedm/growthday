@@ -35,9 +35,8 @@ export const handler: Schema['cancelTeamMemberRenewals']['functionHandler'] =
           logger.debug('Updating team member', { id, teamId });
           return updateTeamMember(
             {
-              owner: id ?? '',
-              subscriptionState: 'CANCELED',
-              teamId: teamId ?? ''
+              id: id,
+              subscriptionState: 'CANCELED'
             },
             logger
           );
