@@ -60,6 +60,10 @@ struct EventEntity: Searchable, Playable {
         self.images = searchEntity.images
         self.rootEntityId = searchEntity.rootEntityId
         self.playbackPercentage = playbackPercentage
+        self.startTime = searchEntity.startTime
+        self.liveState = searchEntity.liveState
+        self.duration = searchEntity.duration
+
     }
 
     func externalMetadata() -> [AVMetadataItem] {

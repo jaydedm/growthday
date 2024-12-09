@@ -11,6 +11,7 @@ struct EventCard: View {
     @State var eventRSPV: EventRsvp? = nil
     @State var isRSVPLoading: Bool = true
     @State private var liveState: EntityLiveState?
+    @State private var socialProofModel = SocialProofModel()
 
     private var cardWidth: CGFloat {
         width ?? UIScreen.main.bounds.width
@@ -62,6 +63,11 @@ struct EventCard: View {
                 )
             )
         }
+        .onFirstAppear {
+            Task {
+                await socialProofModel.getOrCreate(item.id)
+            }
+        }
         .onAppear {
             initializeLiveState()
         }
@@ -89,6 +95,7 @@ struct EventCard: View {
                 }
                 Text(item.formattedTime)
                     .typography(.body)
+                    .lineLimit(1)
                     .foregroundColor(liveState != nil ? item.getDateTextColor(liveState: liveState!) : item.dateTextColor)
             }
             .padding(.vertical, 4)
@@ -97,6 +104,13 @@ struct EventCard: View {
                 .typography(.heading5)
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.leading)
+            
+            
+            Text("\(socialProofModel.socialProof?.rsvpCount ?? 0) attending • \(socialProofModel.socialProof?.sharesCount ?? 0) share\((socialProofModel.socialProof?.sharesCount ?? 0 ) > 1 ? "s": "")")
+                .typography(.body)
+                .foregroundColor(.textPrimary)
+                .multilineTextAlignment(.leading)
+                .padding(.top, 2)
         }
     }
 
@@ -165,7 +179,7 @@ struct EventCard: View {
     // MARK: - Functions
     private func shareEventLink() {
         guard let shareUrl = item.shareUrl, let url = URL(string: shareUrl) else { return }
-
+        socialProofModel.incrementShareCount()
         let activityViewController = UIActivityViewController(activityItems: [url], applicationActivities: nil)
 
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

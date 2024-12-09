@@ -352,6 +352,16 @@
         }
       }
     },
+    "%lld attending • %lld share%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld attending • %2$lld share%3$@"
+          }
+        }
+      }
+    },
     "%lld Comment%@" : {
       "localizations" : {
         "en" : {
