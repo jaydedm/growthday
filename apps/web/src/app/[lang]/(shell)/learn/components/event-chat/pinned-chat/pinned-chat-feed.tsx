@@ -51,7 +51,10 @@ export function PinnedChatMessages() {
               marginTop: '8px',
               cursor: initialPinnedChatMessages?.items.length
                 ? 'pointer'
-                : 'default'
+                : 'default',
+                '& .MuiCardContent-root:last-child': {
+                  paddingBottom: 0
+                },
             }}
             onClick={toggleExpand}
           >
@@ -141,7 +144,8 @@ export function PinnedChatMessages() {
                       ? theme.palette.secondary.lighter
                       : theme.palette.secondary.darker,
                   overflowY: 'scroll',
-                  cursor: 'default'
+                  cursor: 'default',
+                  padding: 0,
                 }}
                 onClick={(event) => event.stopPropagation()} 
               >
