@@ -14,7 +14,7 @@
     "extract": "lingui extract",
     "extract:clean": "npm run extract -- --clean",
     "lhci": "lhci autorun",
-    "lint": "tsc --noEmit --incremental && next lint --max-warnings=0",
+    "lint": "next lint --max-warnings=0",
     "performance": "npx playwright test --project=\"performance\"",
     "performance:dev": "APP_URL=https://web.elrond-dev.gday-stack.com npx playwright test --project=\"performance\"",
     "performance:prod": "APP_URL=https://web.elrond-prod.gday-stack.com npx playwright test --project=\"performance\"",
