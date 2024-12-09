@@ -89,10 +89,16 @@ private val calendar = Calendar.getInstance()
 private val availableMonths: List<Date>
     get() {
         val currentDate = Date()
-        return (0..1).map { monthsAgo ->
+        return (0..0).map { monthsAgo ->
             calendar.apply {
                 time = currentDate
                 add(Calendar.MONTH, -monthsAgo)
             }.time
         }
+//        return (0..1).map { monthsAgo ->
+//            calendar.apply {
+//                time = currentDate
+//                add(Calendar.MONTH, -monthsAgo)
+//            }.time
+//        }
     }
