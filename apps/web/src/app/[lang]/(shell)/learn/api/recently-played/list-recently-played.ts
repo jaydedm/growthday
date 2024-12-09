@@ -34,6 +34,9 @@ export function listRecentlyPlayed(
                 },
                 {
                   entityType: { eq: 'REPLAY' }
+                },
+                {
+                  entityType: { eq: 'GROWTH_REC' }
                 }
               ]
             },
