@@ -31,5 +31,7 @@ export const configureRevenueCatBrazeEvents = (
     })
   );
 
+  lambda.addEnvironment('DATA_GRAPHQL_ENDPOINT', backend.data.graphqlUrl);
+
   subscribeLambda(lambda.resources.lambda, queue, BATCH_SIZE);
 };
