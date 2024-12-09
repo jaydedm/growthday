@@ -111,42 +111,6 @@ function useRemoveCommentFromStore() {
         })
       ]);
 
-      const previousCommentsData =
-        queryClient.getQueriesData<InfiniteCommentsPaginatedResponse>({
-          queryKey: commentsQueryKeyPrefix
-        });
-
-      previousCommentsData.forEach(([queryKey, previousComments]) => {
-        if (previousComments) {
-          // Update the comments list query with the new comment
-          queryClient.setQueryData<InfiniteCommentsPaginatedResponse>(
-            queryKey,
-            () => {
-              return produce(previousComments, (draft) => {
-                // decrement parent reply count
-                for (const page of draft.pages) {
-                  for (const comment of page.comments) {
-                    if (comment.id === parentId) {
-                      comment.commentsCount = (comment.commentsCount ?? 0) - 1;
-                    }
-                  }
-                }
-
-                for (const page of draft.pages) {
-                  const index = page.comments.findIndex(
-                    (pageComment) => pageComment.id === feed.commentId
-                  );
-                  if (index !== -1) {
-                    page.comments.splice(index, 1);
-                    break;
-                  }
-                }
-              });
-            }
-          );
-        }
-      });
-
       const previousCommunityFeed = queryClient.getQueriesData<
         InfiniteData<FlattenedCommunityFeedData> | undefined
       >({
@@ -165,20 +129,13 @@ function useRemoveCommentFromStore() {
           }
           return produce(old, (draft) => {
             for (const page of draft.pages) {
-              const comment = page.itemsMap?.[parentId];
-              if (comment) {
-                comment.commentsCount = (comment.commentsCount ?? 0) - 1;
-              }
+              delete  page.itemsMap?.[feed?.commentId]
             }
           });
         }
       );
 
       return () => {
-        // Revert comments state
-        for (const [key, data] of previousCommentsData) {
-          queryClient.setQueryData(key, data);
-        }
 
         // Revert community feed
         for (const [key, data] of previousCommunityFeed) {

@@ -24,7 +24,7 @@ import { CommunityFeedCardFooter } from './feed-card-footer';
 import { DailyFirePost } from './post/daily-fire';
 import { FeatureVideoPost } from './post/feature-video';
 import { ChallengeFeedPost } from './post/challenge';
-// import { useDeleteFeedPostMutation } from '../../api/community-feed';
+import { useDeleteFeedPostMutation } from '../../api/community-feed';
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -48,12 +48,12 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
     [userProfileId, item?.authorId]
   );
 
-  // const { mutate: deleteCommentMutation } = useDeleteCommentMutation();
+  const { mutate: deleteCommentMutation } = useDeleteFeedPostMutation();
 
   const validateUserAction = (mode: string) => {
     if (!isOwner) return;
     if (mode === 'delete') {
-      // deleteCommentMutation({ feed: item });
+      deleteCommentMutation({ feed: item });
     } else {
       setActionMode('edit');
       open();
