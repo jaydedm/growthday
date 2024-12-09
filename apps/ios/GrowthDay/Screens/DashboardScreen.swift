@@ -80,7 +80,6 @@ struct DashboardScreen: View {
                         /// Evening Reflection
                         StreakIndicator(dots: 10, status: $growthLoopBinding.completionStatus[.evening])
                         EveningReflectionCard(status: growthLoop.completionStatus[.evening])
-                            .locked(for: .lifescores)
                     }
                     .padding(.horizontal, 16)
                     .padding(.bottom, 20)

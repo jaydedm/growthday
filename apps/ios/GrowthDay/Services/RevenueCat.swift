@@ -12,10 +12,18 @@ class RevenueCatService {
     
     static func signIn(_ user: User) async {
         let _ = try? await Purchases.shared.logIn(user.userId!)
-        let name = user.firstName! + " " + user.lastName!
-        Purchases.shared.attribution.setEmail(user.email!)
-        Purchases.shared.attribution.setDisplayName(name)
-        Purchases.shared.attribution.setPhoneNumber(user.phoneNumber)
+        if let firstName = user.firstName, let lastName = user.lastName {
+            let name = "\(firstName) \(lastName)"
+            Purchases.shared.attribution.setDisplayName(name)
+        }
+        
+        if let email = user.email {
+            Purchases.shared.attribution.setEmail(email)
+        }
+        
+        if let phoneNumber = user.phoneNumber {
+            Purchases.shared.attribution.setPhoneNumber(phoneNumber)
+        }
     }
     
     static func signOut() {

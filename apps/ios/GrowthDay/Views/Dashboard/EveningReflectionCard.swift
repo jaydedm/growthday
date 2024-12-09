@@ -23,16 +23,19 @@ struct EveningReflectionCard: View {
                 Button(action: { isTakingLifeScoreAssessment = true }) {
                     cardContent
                 }
+                .locked(for: .lifescores)
             } else {
                 if let listJournalModel {
                     NavigationLink(destination: {
                         EveningReflectionReviewScreen(
                             dailyLifeScore: dailyLifeScore
                         )
+                        
                         .environment(listJournalModel)
                     }) {
                         cardContent
                     }
+                    .locked(for: .lifescores)
                 }
             }
         }
