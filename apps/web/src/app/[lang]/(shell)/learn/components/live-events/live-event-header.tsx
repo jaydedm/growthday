@@ -104,7 +104,7 @@ export function LiveEventHeader({ entity }: LiveEventHeaderProps) {
       // Create RSVP and display snackbar on error
       try {
         // if the user has the correct entitlements
-        if (entitlementsRef.current.isEntitled) {
+        if (!(entity.requiredEntitlements || []).length || entitlementsRef.current.isEntitled) {
           const createInput: CreateRSVPInput = {
             parentId: entity.id,
             parentType: EventRsvpParentType.EVENT,
