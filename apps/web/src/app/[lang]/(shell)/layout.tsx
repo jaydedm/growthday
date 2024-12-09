@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import { AppHeader } from './components/app-header';
 import { LeftNav } from './components/left-nav';
 import dynamic from 'next/dynamic';
-import { AppDevTools } from '@/components/dev-tools/app-dev-tools';
 
 const DifferentTimezoneDetectDialog = dynamic(
   () =>
@@ -17,6 +16,14 @@ const OnboardingProvider = dynamic(
   () =>
     import('@/components/onboarding/onboarding-provider').then(
       (mod) => mod.OnboardingProvider
+    ),
+  { ssr: false }
+);
+
+const AppDevTools = dynamic(
+  () =>
+    import('@/components/dev-tools/app-dev-tools').then(
+      (mod) => mod.AppDevTools
     ),
   { ssr: false }
 );
