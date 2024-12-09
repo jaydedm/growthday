@@ -92,6 +92,9 @@ enum OfferPlacement: String {
     case journal
     case mediaPlayer = "media-player"
     case none = "default"
+    case brendonAI = "brendon-ai"
+    case featuredVideo = "featured-video"
+    case eventRSVP = "event-rsvp"
 }
 
 enum Entitlement: String, CaseIterable {

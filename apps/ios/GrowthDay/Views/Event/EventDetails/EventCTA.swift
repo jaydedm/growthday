@@ -21,6 +21,7 @@ struct EventCTA: View {
                                 isAttendingViewModelPresented = true
                             }
                         }
+                        .locked([.mastery], for: .eventRSVP)
                     }else{
                         actionButton(title: "Join Live", disabled: true){}
                     }

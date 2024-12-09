@@ -36,6 +36,7 @@ extension Toolbars {
                         .aspectRatio(contentMode: .fit)
                         .frame(height: 24)
                 }
+                .locked([.mastery], for: .brendonAI)
                 .foregroundColor(.textPrimary)
                 .fullScreenCover(isPresented: isShowingBrendonAI) { BrendonAIWebView() }
                 
