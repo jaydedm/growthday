@@ -13,13 +13,14 @@ enum class AppEnvironment(val rawValue: String) {
         }
 
     companion object {
+        val defaultEnvironment = PROD
         fun fromRawValue(value: String): AppEnvironment {
             return values().find { it.rawValue == value } ?: DEV
         }
 
         fun load(context: Context): AppEnvironment {
             val preferences = context.getSharedPreferences("user_settings", Context.MODE_PRIVATE)
-            val env = preferences.getString("appEnvironment", DEV.rawValue)
+            val env = preferences.getString("appEnvironment", defaultEnvironment.rawValue)
 
             return if (env == DEV.rawValue) {
                 DEV
