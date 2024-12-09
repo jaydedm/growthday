@@ -81,6 +81,12 @@ Or you can set the secrets in one go using the steps below:
    # Google
    GOOGLE_CLIENT_ID="xxxxxxx"
    GOOGLE_CLIENT_SECRET="xxxxxxx"
+
+   # Apple
+   SIWA_CLIENT_ID="xxxxxxxx"
+   SIWA_KEY_ID="xxxxxxxx"
+   SIWA_TEAM_ID="xxxxxxxx"
+   SIWA_PRIVATE_KEY="xxxxxxxx"
    ```
 
 2. **Assume Role**:

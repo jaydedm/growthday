@@ -64,11 +64,26 @@ export const auth = defineAuth({
           profilePicture: 'picture'
         }
       },
+      signInWithApple: {
+        clientId: secret('SIWA_CLIENT_ID'),
+        teamId: secret('SIWA_TEAM_ID'),
+        keyId: secret('SIWA_KEY_ID'),
+        privateKey: secret('SIWA_PRIVATE_KEY'),
+        scopes: ['email', 'name'],
+        attributeMapping: {
+          email: 'email',
+          familyName: 'lastName',
+          givenName: 'firstName',
+          fullname: 'name',
+          profilePicture: 'picture'
+        }
+      },
       callbackUrls: [
         ...APP_SCHEME.split(',').map((scheme) => `${scheme.trim()}://callback`),
         ...APP_URL.split(',').flatMap((domain) => [
           `${domain.trim()}/api/auth/callback/google`,
-          `${domain.trim()}/api/auth/callback/facebook`
+          `${domain.trim()}/api/auth/callback/facebook`,
+          `${domain.trim()}/api/auth/callback/apple`
         ])
       ],
       logoutUrls: [
