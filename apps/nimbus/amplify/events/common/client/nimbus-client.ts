@@ -1,7 +1,7 @@
 import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { appsyncClient } from './appsync-client';
+import { appsyncClient } from '../../../functions/utils/appsync-client';
 
 export interface NimbusEntitlements {
   identifier: string;

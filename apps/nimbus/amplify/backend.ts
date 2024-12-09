@@ -60,6 +60,12 @@ import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-i
 import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 import { purchaseTeamSeatsHandler } from './functions/mutations/teams/purchase-team-seats/resource';
+import { BrazeEventsConstruct } from './events/resources/braze-events-construct';
+import { createRudderstackRole } from './events/resources/rudderstack-role';
+import {
+  configureRevenueCatBrazeEvents,
+  revenueCatToBrazeHandler
+} from './events/functions/revenue-cat-braze-events/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -118,7 +124,10 @@ const backend = defineBackend({
   purchaseTeamHandler,
   purchaseTeamSeatsHandler,
   inviteTeamMembersHandler,
-  generateCourseCertificateHandler
+  generateCourseCertificateHandler,
+
+  // Event handlers
+  revenueCatToBrazeHandler
 });
 
 export type Backend = typeof backend;
@@ -157,6 +166,18 @@ createOpenSearchResources(backend);
 // Share resources via Parameter Store
 addTablesToParameterStore(backend);
 
+// Events
+const eventsStack = backend.createStack('events');
+const brazeEventsConstruct = new BrazeEventsConstruct(eventsStack);
+
+configureRevenueCatBrazeEvents(
+  backend,
+  brazeEventsConstruct.revenueCatToBrazeQueue
+);
+
+// Create a shared RudderStack role
+createRudderstackRole(eventsStack, [brazeEventsConstruct.revenueCatToBrazeBus]);
+
 overrideParameterStorePermissions(
   backend.postSignupConfirmation.resources.lambda,
   backend.preSignUp.resources.lambda,
@@ -185,7 +206,8 @@ overrideParameterStorePermissions(
   backend.getRecommendationsHandler.resources.lambda,
   backend.updateSubscriptionHandler.resources.lambda,
   backend.purchaseTeamHandler.resources.lambda,
-  backend.purchaseTeamSeatsHandler.resources.lambda
+  backend.purchaseTeamSeatsHandler.resources.lambda,
+  backend.revenueCatToBrazeHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

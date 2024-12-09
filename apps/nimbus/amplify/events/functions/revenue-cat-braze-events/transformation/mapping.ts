@@ -286,6 +286,7 @@ export function mapToBrazeCustomEvent(
   for (const key in props) {
     const keyInSnakeCase = convertToSnakeCaseKey(key);
     if (!PROPERTIES_TO_EXCLUDE.includes(keyInSnakeCase)) {
+      // @ts-ignore
       brazeProps[keyInSnakeCase] = props[key];
     }
   }

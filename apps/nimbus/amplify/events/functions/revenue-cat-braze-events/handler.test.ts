@@ -5,11 +5,20 @@ import {
 } from '../../common/types/types-revenue-cat';
 import { handler } from './handler';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
-import { deepCopy, jsonFromFile, RC_EVENT } from '../../common/test/test-utils';
-import { BrazeEventName } from '../../common/types/types-braze';
-import { mapToBrazePurchase } from './transformation/mapping';
+import { jsonFromFile } from '../../common/test/test-utils';
 
 jest.mock('axios');
+
+jest.mock('@aws-lambda-powertools/logger', () => {
+  return {
+    Logger: jest.fn().mockImplementation(() => ({
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn()
+    }))
+  };
+});
 
 jest.mock('../../common/client/braze-client', () => {
   return {

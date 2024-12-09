@@ -1,8 +1,8 @@
 import { defineFunction } from '@aws-amplify/backend';
-import { Backend } from '../../backend';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { subscribeLambda } from '../../utils/sqs-resource';
 import { Queue } from 'aws-cdk-lib/aws-sqs';
+import { Backend } from '../../../backend';
 
 export const revenueCatToBrazeHandler = defineFunction({
   name: 'revenueCatToBrazeHandler',

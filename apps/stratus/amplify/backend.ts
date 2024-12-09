@@ -1,16 +1,10 @@
 import { defineBackend } from '@aws-amplify/backend';
 import { storage } from './storage/resource';
-import {
-  configureRevenueCatBrazeEvents,
-  revenueCatToBrazeHandler
-} from './functions/revenue-cat-braze-events/resource';
 import { PaymentConstruct } from './resources/payment-construct';
-import { BrazeIntegrationConstruct } from './resources/braze-integration-construct';
 import { applePaymentApiHandler } from './functions/apple-payment-api-events/resource';
 import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
 import { createRudderstackRole } from './resources/rudderstack-role';
-import { addBaselineTags } from './utils/tags';
 import { PartnerIntegrationConstruct } from './resources/partner-integration-construct';
 
 /**
@@ -27,8 +21,7 @@ const backend = defineBackend({
 
   // Lambdas
   applePaymentApiHandler,
-  applePaymentRevenueCatHandler,
-  revenueCatToBrazeHandler
+  applePaymentRevenueCatHandler
 });
 
 overrideParameterStorePermissions(
@@ -38,13 +31,10 @@ overrideParameterStorePermissions(
 
 export type Backend = typeof backend;
 
-const brazeStack = backend.createStack('braze');
 const partnerStack = backend.createStack('partner');
 const paymentStack = backend.createStack('payment');
 
 const paymentWebhook = new PaymentConstruct(paymentStack, 'PaymentWebhooks');
-
-const brazeIntegrationConstruct = new BrazeIntegrationConstruct(brazeStack);
 
 const partnerIntegrationConstruct = new PartnerIntegrationConstruct(
   partnerStack
@@ -52,15 +42,6 @@ const partnerIntegrationConstruct = new PartnerIntegrationConstruct(
 
 // Create a shared RudderStack role
 createRudderstackRole(backend.stack, [
-  brazeIntegrationConstruct.revenueCatToBrazeBus,
   partnerIntegrationConstruct.partnerEventsBus,
   paymentWebhook.eventBus
 ]);
-
-// Configure lambdas (in nimbus it's called override)
-configureRevenueCatBrazeEvents(
-  backend,
-  brazeIntegrationConstruct.revenueCatToBrazeQueue
-);
-
-addBaselineTags(backend.revenueCatToBrazeHandler.resources.lambda);

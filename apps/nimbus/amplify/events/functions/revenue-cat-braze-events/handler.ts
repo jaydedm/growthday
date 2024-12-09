@@ -1,8 +1,5 @@
 import {
-  RcWebhookEventType,
-  RevenueCatContext,
   RevenueCatEvent,
-  RevenueCatProperties,
   RudderStackEvent
 } from '../../common/types/types-revenue-cat';
 import {

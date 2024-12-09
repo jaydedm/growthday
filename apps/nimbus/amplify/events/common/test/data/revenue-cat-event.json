@@ -1,0 +1,79 @@
+{
+  "context": {
+    "externalId": [
+      {
+        "id": "4c6a8c7d-825f-4c19-b783-de13d1af28e8",
+        "type": "revenuecatAppUserId"
+      }
+    ],
+    "integration": {
+      "name": "RevenueCat"
+    },
+    "library": {
+      "name": "unknown",
+      "version": "unknown"
+    }
+  },
+  "event": "INITIAL_PURCHASE",
+  "integrations": {
+    "RevenueCat": false
+  },
+  "messageId": "95BD171B-964B-4DDE-9E42-A12B507F5460",
+  "originalTimestamp": "2024-09-17T15:00:00.000Z",
+  "properties": {
+    "aliases": [
+      "4c6a8c7d-825f-4c19-b783-de13d1af28e8"
+    ],
+    "appId": "app2d5eebb13a",
+    "appUserId": "4c6a8c7d-825f-4c19-b783-de13d1af28e8",
+    "commissionPercentage": null,
+    "countryCode": "SK",
+    "currency": "USD",
+    "entitlementId": null,
+    "entitlementIds": [
+      "com.growthday.app.standard.annual",
+      "rc_promo_01_MASTERY"
+    ],
+    "environment": "SANDBOX",
+    "eventTimestampMs": 1726503106884,
+    "expirationAtMs": 1729094760000,
+    "id": "95BD171B-964B-4DDE-9E42-A12B507F5460",
+    "isFamilyShare": false,
+    "offerCode": null,
+    "originalAppUserId": "4c6a8c7d-825f-4c19-b783-de13d1af28e8",
+    "originalTransactionId": "si_QrQHd7k9ngCeRl",
+    "periodType": "NORMAL",
+    "presentedOfferingId": null,
+    "price": 29,
+    "priceInPurchasedCurrency": 29,
+    "productId": "com.growthday.app.mastery.monthly",
+    "purchasedAtMs": 1726502760000,
+    "renewalNumber": 1,
+    "store": "APP_STORE",
+    "subscriberAttributes": {
+      "$displayName": {
+        "updated_at_ms": 1729600265663,
+        "value": "John Michael Doe"
+      },
+      "$email": {
+        "updated_at_ms": 1729600265663,
+        "value": "johndoe@example.com"
+      },
+      "$phoneNumber": {
+        "updated_at_ms": 1729600265663,
+        "value": "+12345678900"
+      }
+    },
+    "takehomePercentage": 0.9607,
+    "taxPercentage": null,
+    "transactionId": "si_QrQHd7k9ngCeRl",
+    "type": "INITIAL_PURCHASE"
+  },
+  "receivedAt": "2024-09-17T15:00:00.000Z",
+  "request_ip": "52.203.254.240",
+  "rudderId": "9aef9fcb-a624-4fb0-92dc-6e2ce0086aa2",
+  "sentAt": "2024-09-17T15:00:00.000Z",
+  "timestamp": "2024-09-17T15:00:00.000Z",
+  "type": "track",
+  "userId": "4c6a8c7d-825f-4c19-b783-de13d1af28e8"
+}
