@@ -128,6 +128,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
                             errorContainerColor = MaterialTheme.colorScheme.onSecondary,
                             focusedTextColor = Neutral200_Dark,
+                            unfocusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
                             unfocusedBorderColor = Neutral600,
                         )
@@ -165,6 +166,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
                             errorContainerColor = MaterialTheme.colorScheme.onSecondary,
                             focusedTextColor = Neutral200_Dark,
+                            unfocusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
                             unfocusedBorderColor = Neutral600
                         )
@@ -222,6 +224,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                             unfocusedContainerColor = MaterialTheme.colorScheme.onSecondary,
                             errorContainerColor = MaterialTheme.colorScheme.onSecondary,
                             focusedTextColor = Neutral200_Dark,
+                            unfocusedTextColor = Neutral200_Dark,
                             focusedBorderColor = Color(0xFFFF770E),
                             unfocusedBorderColor = Neutral600
                         )
