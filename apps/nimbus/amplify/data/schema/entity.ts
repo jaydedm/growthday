@@ -140,6 +140,7 @@ export const entitySchema = {
    * @param {number} [args.pageStart] - The starting point for pagination. Example: 0 for the first page, 10 for the second page if pageSize is 10.
    * @param {boolean} [args.enableSuggestions] - Whether to enable suggestions in case of no results.
    * @param {boolean} [args.autocomplete] - Whether to give autocompletion in results.
+   * @param {array} [args.userEntitlements] - List of the user's active entitlements.
    */
   searchEntities: a
     .query()
@@ -148,7 +149,8 @@ export const entitySchema = {
       pageSize: a.integer(),
       pageStart: a.integer(),
       enableSuggestions: a.boolean(),
-      enableAutocomplete: a.boolean()
+      enableAutocomplete: a.boolean(),
+      userEntitlements: a.string().array()
     })
     .returns(a.ref('searchResults'))
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
@@ -168,6 +170,7 @@ export const entitySchema = {
    * @param [pageStart=0] - The starting point (offset) for paginated results. Optional, defaults to 0.
    * @param [sortField] - The field by which the results should be sorted (e.g., 'startTime'). Optional.
    * @param [sortDirection] - The direction to sort the results, either 'asc' (ascending) or 'desc' (descending). Optional.
+   * @param [userEntitlements] - List of the user's active entitlements.
    *
    * @returns A paginated list of entities with the applied filters and sorting criteria.
    */
@@ -180,7 +183,8 @@ export const entitySchema = {
       pageSize: a.integer(),
       pageStart: a.integer(),
       sortField: a.string(),
-      sortDirection: a.string()
+      sortDirection: a.string(),
+      userEntitlements: a.string().array()
     })
     .returns(a.ref('searchResults'))
     .authorization((allow) => [allow.publicApiKey(), allow.authenticated()])
