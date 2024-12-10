@@ -1,6 +1,6 @@
 import { v5 as uuidV5 } from 'uuid';
-import { IDailyFires, IDashboard, IFeaturedVideo } from '../strapi';
-import { CreateDashboardItemCardInput } from '../types';
+import { IDashboard, IFeaturedVideo } from '../strapi';
+import { CreateDashboardItemCardInput, DailyFireEntry } from '../types';
 import { UUID_NAMESPACE } from './uuid-namespace';
 
 function getCardItemId(date: string, ...input: Array<string | number>) {
@@ -9,7 +9,9 @@ function getCardItemId(date: string, ...input: Array<string | number>) {
 
 export function buildDailyfireCardItem(
   entry: IDashboard
-): CreateDashboardItemCardInput & { dailyFire: IDailyFires } {
+): CreateDashboardItemCardInput & {
+  dailyFire: DailyFireEntry;
+} {
   if (!entry.dailyFire) {
     throw new Error(`Dailyfire not found in dashboard entry: ${entry.id}`);
   }
@@ -24,7 +26,8 @@ export function buildDailyfireCardItem(
       publish_at: entry.date,
       audioLink: entry.dailyFire.url,
       title: entry.dailyFire.title,
-      subTitle: entry.dailyFire.description
+      subTitle: entry.dailyFire.description,
+      entitlement: entry.dailyFire.entitlement
     }
   };
 }
@@ -66,7 +69,9 @@ export function buildChecklistCardItem(
 
 export function buildFeaturedVideoCardItem(
   entry: IDashboard
-): CreateDashboardItemCardInput & { featuredVideo: IFeaturedVideo } {
+): CreateDashboardItemCardInput & {
+  featuredVideo: IFeaturedVideo;
+} {
   if (!entry.featuredVideo) {
     throw new Error(`Featured Video not found in dashboard entry: ${entry.id}`);
   }
@@ -82,7 +87,8 @@ export function buildFeaturedVideoCardItem(
       title: entry.featuredVideo.title,
       description: entry.featuredVideo.description,
       media: entry.featuredVideo.media,
-      levels: []
+      levels: [],
+      entitlement: entry.featuredVideo.entitlement
     }
   };
 }

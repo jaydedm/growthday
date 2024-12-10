@@ -22,7 +22,7 @@ export class FeaturedVideoHandler extends SyncHandler {
     });
   }
 
-  getSlugId(entry: any) {
+  getSlugId(entry: IFeaturedVideo) {
     return uuidV5('FEATURED_VIDEO' + entry.publish_at, UUID_NAMESPACE);
   }
 

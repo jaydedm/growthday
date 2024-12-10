@@ -2,10 +2,10 @@ import path from 'path';
 import { v5 as uuidV5 } from 'uuid';
 import { toHTML } from '../../../../utils/html';
 import { EntityModel } from '../appsync-models/entity';
+import { toRequiredEntitlements } from '../custom-types/required-entitlements';
 import { toShareContent } from '../custom-types/share-content';
-import { IDailyFires } from '../strapi';
 import { SyncHandler } from '../sync-handler';
-import { CreateEntityInput } from '../types';
+import { CreateEntityInput, DailyFireEntry } from '../types';
 import { UUID_NAMESPACE } from '../utils/uuid-namespace';
 import { AssetHandler } from './asset';
 
@@ -21,11 +21,11 @@ export class DailyFireHandler extends SyncHandler {
     });
   }
 
-  getSlugId(entry: IDailyFires) {
+  getSlugId(entry: DailyFireEntry) {
     return uuidV5('DAILYFIRE' + entry.publish_at, UUID_NAMESPACE);
   }
 
-  transformRawEntry(entry: IDailyFires): any {
+  transformRawEntry(entry: DailyFireEntry): any {
     super.transformRawEntry(entry);
     const entityId = this.getSlugId(entry);
     let asset = entry?.audioContent as any;
@@ -53,7 +53,7 @@ export class DailyFireHandler extends SyncHandler {
     return transformedEntry;
   }
 
-  transform(entry: IDailyFires): CreateEntityInput {
+  transform(entry: DailyFireEntry): CreateEntityInput {
     super.transform(entry);
 
     return {
@@ -68,7 +68,9 @@ export class DailyFireHandler extends SyncHandler {
       publishAt: entry.publish_at,
       shareContent: entry.shareContent
         ? toShareContent(entry.shareContent)
-        : null
+        : null,
+      requiredEntitlements: toRequiredEntitlements(entry.entitlement),
+      enforceEntitlementsAt: entry.entitlement?.enforceEntitlementsAt
     };
   }
 }

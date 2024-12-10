@@ -1,4 +1,5 @@
 import type { Schema } from '../../../data/resource';
+import { IDailyFires, IEntitlementCheck } from './strapi';
 import { SyncHandler } from './sync-handler';
 
 // Strapi Typings
@@ -98,3 +99,7 @@ export type CreateDashboardCardInput = Schema['DashboardCard']['createType'];
 
 export type CreateDashboardItemCardInput =
   Schema['DashboardCardItem']['createType'];
+
+export type DailyFireEntry = IDailyFires & {
+  entitlement?: IEntitlementCheck;
+};
