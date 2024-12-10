@@ -42,17 +42,17 @@ fun AppNavigator() {
             CircularProgressIndicator()
         }
 
-        AuthStatus.SIGNED_IN -> if (hasUserOnboarded.value) {
-            NavigateToAuthenticatedStack()
-        } else {
-            PaywallProvider {
-                OnboardingStack { (firstName, lastName, phone) ->
-                    authSession.completeProfile(firstName, lastName, phone)
+        AuthStatus.SIGNED_IN -> {
+            if (hasUserOnboarded.value) {
+                NavigateToAuthenticatedStack()
+            } else {
+                PaywallProvider {
+                    OnboardingStack { (firstName, lastName, phone) ->
+                        authSession.completeProfile(firstName, lastName, phone)
+                    }
                 }
             }
         }
-
-        AuthStatus.ONBOARDED -> authSession.changeAuthStatus(AuthStatus.SIGNED_IN)
 
         AuthStatus.SIGNED_OUT -> UnauthenticatedStack()
     }

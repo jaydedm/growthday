@@ -2,7 +2,6 @@ package com.growthday.services
 
 import android.content.Context
 import android.util.Log
-import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
 import com.revenuecat.purchases.CacheFetchPolicy
@@ -69,10 +68,9 @@ class RevenueCatService {
         }
 
 
-        suspend fun signOut() {
+        fun signOut() {
             try {
-                val userId = Amplify.Auth.getCurrentUser().userId
-                Purchases.sharedInstance.awaitLogIn(userId)
+                Purchases.sharedInstance.logOut()
             } catch (e: UninitializedPropertyAccessException) {
                 Log.e(
                     "RevenueCatService",

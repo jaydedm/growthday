@@ -110,6 +110,7 @@ fun OnboardingStack(
             }
             composable(OnboardingScreens.PostPurchaseSurvey.route) {
                 PostPurchaseSurveyScreen(viewModel) {
+                    viewModel.showLoading()
                     onComplete(
                         Triple(firstNameState.value, lastNameState.value, phoneState.value)
                     )

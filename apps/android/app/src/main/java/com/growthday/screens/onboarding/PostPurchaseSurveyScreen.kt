@@ -137,7 +137,7 @@ fun PostPurchaseSurveyScreen(
                                     onUpdated = navigate
                                 )
                             } ?: kotlin.run {
-                                navigate
+                                navigate()
                             }
                         }
                     },

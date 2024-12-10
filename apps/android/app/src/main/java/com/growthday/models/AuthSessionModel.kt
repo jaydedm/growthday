@@ -99,9 +99,7 @@ class AuthSessionModel @Inject constructor(
                 familyName = lastName,
                 phoneNumber = phoneNumber
             )?.let {
-                populateUserAttributes().also {
-                    authStatus.value = AuthStatus.ONBOARDED
-                }
+                populateUserAttributes()
             } ?: run {
                 authStatus.value = AuthStatus.SIGNED_OUT
             }
@@ -215,7 +213,7 @@ class AuthSessionModel @Inject constructor(
         try {
             val attributesResult = Amplify.Auth.fetchUserAttributes()
             val profileCompletedAttribute = attributesResult.firstOrNull {
-                it.key == AuthUserAttributeKey.custom("profile_completed")
+                it.key == AuthUserAttributeKey.custom("custom:profile_completed")
             }
             profileCompleted.value = profileCompletedAttribute?.value == "true"
         } catch (e: Exception) {
@@ -228,7 +226,7 @@ class AuthSessionModel @Inject constructor(
             val userId = Amplify.Auth.getCurrentUser().userId
             val attributesResult = Amplify.Auth.fetchUserAttributes()
             val uuidString = attributesResult.firstOrNull {
-                it.key == AuthUserAttributeKey.custom("uuid")
+                it.key == AuthUserAttributeKey.custom("custom:uuid")
             }
             userUuid.value = uuidString?.value ?: userId
         } catch (e: Exception) {
@@ -334,11 +332,13 @@ class AuthSessionModel @Inject constructor(
 
     suspend fun signOut() {
         recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
+        RevenueCatService.signOut()
         stopGrowthLoopSubscriptionsUseCase.invoke()
         Amplify.Auth.signOut()
         authStatus.value = AuthStatus.SIGNED_OUT
         userId.value = null
         hasOnboarded.value = false
+        profileCompleted.value = false
     }
 
     suspend fun updateTimezone(timezone: String): AuthUpdateAttributeResult {
@@ -379,7 +379,6 @@ class AuthSessionModel @Inject constructor(
 }
 
 enum class AuthStatus {
-    ONBOARDED,
     SIGNED_IN,
     SIGNED_OUT,
     INITIALIZING

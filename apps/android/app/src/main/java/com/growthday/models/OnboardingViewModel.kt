@@ -28,6 +28,8 @@ class OnboardingViewModel @Inject constructor(
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
 
+    private val intentsList = mutableListOf<String>()
+
     init {
         viewModelScope.launch {
             _loading.value = true
@@ -56,6 +58,7 @@ class OnboardingViewModel @Inject constructor(
 
     fun updateIntents(intents: List<String>, onUpdated: () -> Unit) {
         val profile = userProfile.value
+        intentsList.addAll(intents)
 
         val userAttributes = UserAttributes.builder()
             .intents(intents)
@@ -70,9 +73,10 @@ class OnboardingViewModel @Inject constructor(
                 val intentMap = intents.associate { intent ->
                     "intent_${intent.lowercase()}" to "true"
                 }
+
                 RevenueCatService.setAttributes(intentMap)
-                onUpdated()
             }
+            onUpdated()
         } ?: run {
             onUpdated()
         }
@@ -84,8 +88,8 @@ class OnboardingViewModel @Inject constructor(
         onUpdated: () -> Unit,
     ) {
         val profile = userProfile.value
-
         val userAttributes = UserAttributes.builder()
+            .intents(intentsList)
             .surveyInterests(interests)
             .surveyCustCategory(role)
             .build()
@@ -99,5 +103,9 @@ class OnboardingViewModel @Inject constructor(
         } ?: kotlin.run {
             onUpdated()
         }
+    }
+
+    fun showLoading() {
+        _loading.value = true
     }
 }
