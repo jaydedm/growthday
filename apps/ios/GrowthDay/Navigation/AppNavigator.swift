@@ -17,11 +17,9 @@ struct AppNavigator: View {
                 await userProfileViewModel.refetch()
 
                 transitionScreen(
-                    to: userProfileViewModel.hasOnboarded
+                    to: userProfileViewModel.hasOnboarded && (authSession.user?.profileCompleted ?? false)
                         ? .authenticated : .onboarding)
             } else if authSession.authStatus == .signedOut {
-                signOutUser()
-
                 transitionScreen(to: .unauthenticated)
             } else if authSession.authStatus == .initializing {
                 transitionScreen(to: .initializing)
@@ -67,8 +65,9 @@ struct AppNavigator: View {
                 OnboardingStack(
                     onComplete: {
                         transitionScreen(to: .authenticated)
-                    }, userProfileViewModel: userProfileViewModel
+                    }
                 )
+                .environment(userProfileViewModel)
                 .environment(authSession)
             case .authenticated:
                 AuthenticatedStack()

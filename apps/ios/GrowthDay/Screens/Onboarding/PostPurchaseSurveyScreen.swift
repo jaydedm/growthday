@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PostPurchaseSurveyScreen: View {
     var onComplete: () -> Void
-    @State var userProfileViewModel: UserProfileViewModel
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
     @State private var currentStep: Int = 1 // Step 1 or Step 2
     @State private var selectedRole: UserAttributesSurveyCustCategory? = nil
     @State private var selectedInterests: [String] = []
@@ -165,5 +165,6 @@ struct CheckBox: View {
 }
 
 #Preview {
-    PostPurchaseSurveyScreen(onComplete: {}, userProfileViewModel: UserProfileViewModel())
+    PostPurchaseSurveyScreen(onComplete: {})
+        .environment(UserProfileViewModel())
 }

@@ -12,7 +12,7 @@ struct IntentCollectionScreen: View {
     @State private var hasError = false
     @State private var errorMessage = ""
     @State private var selectedIntents: Set<String> = []
-    @State var userProfileViewModel: UserProfileViewModel
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
     
     let intents = [
         IntentModel(key: "PRODUCTIVITY", localizedString: "Productivity"),
@@ -130,16 +130,14 @@ struct IntentCollectionScreen: View {
             return
         }
         
-        var userProfile = userProfileViewModel.userProfile
-        if userProfile?.attributes == nil {
-            userProfile?.attributes = UserAttributes()
+        var _userProfile = userProfileViewModel.userProfile
+        if _userProfile?.attributes == nil {
+            _userProfile?.attributes = UserAttributes()
         }
         let intentArray: [String?] = selectedIntents.map { $0 as String? }
-        userProfile?.attributes?.intents = intentArray
+        _userProfile?.attributes?.intents = intentArray
         
-        if let userProfile {
-            await userProfileViewModel.update(profile: userProfile)            
-        }
+        await userProfileViewModel.update(profile: _userProfile!)
         
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
         RevenueCatService.setAttributes(intentDictionary)
@@ -181,6 +179,7 @@ struct TagView: View {
 }
 
 #Preview {
-    IntentCollectionScreen(onComplete: {}, userProfileViewModel: UserProfileViewModel())
+    IntentCollectionScreen(onComplete: {})
         .environment(AuthSessionModel())
+        .environment(UserProfileViewModel())
 }

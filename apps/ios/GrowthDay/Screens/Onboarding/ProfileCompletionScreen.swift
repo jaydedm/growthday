@@ -4,13 +4,13 @@ import iPhoneNumberField
 struct ProfileCompletionScreen: View {
     var onComplete: () -> Void
     @Environment(AuthSessionModel.self) private var authSession
-    @State var firstName: String
-    @State var lastName: String
-    @State var phoneNumber: String
+    @Environment(UserProfileViewModel.self) var userProfileViewModel
+    @State var firstName: String = ""
+    @State var lastName: String = ""
+    @State var phoneNumber: String = ""
     @State private var formattedPhoneNumber = ""
     @State private var hasError = false
     @State private var errorMessage = ""
-    @State var userProfileViewModel: UserProfileViewModel
     @FocusState private var focusedField: ProfileField?
     
     var body: some View {
@@ -204,6 +204,12 @@ struct ProfileCompletionScreen: View {
         
         // Save the profile information in the user profile
         await authSession.completeProfile(firstName: firstName, lastName: lastName, phoneNumber: formattedPhoneNumber)
+        var _userProfile = userProfileViewModel.userProfile
+        _userProfile?.displayName = "\(firstName) \(lastName)"
+        
+        if let _userProfile {
+            await userProfileViewModel.update(profile: _userProfile)            
+        }
         
         onComplete()
     }
@@ -227,6 +233,7 @@ struct ProfileCompletionScreen: View {
 
 #Preview {
     ProfileCompletionScreen(
-        onComplete: {}, firstName: "", lastName: "", phoneNumber: "", userProfileViewModel: UserProfileViewModel())
+        onComplete: {})
     .environment(AuthSessionModel())
+    .environment(UserProfileViewModel())
 }

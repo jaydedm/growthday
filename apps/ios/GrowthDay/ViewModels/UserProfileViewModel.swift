@@ -34,7 +34,10 @@ class UserProfileViewModel {
     
     // Update the user's profile on the server
     func update(profile: UserProfile) async {
-        if let updatedProfile = await GrowthDayAPI.mutate(request: .update(profile, authMode: .amazonCognitoUserPools)){
+        let request = await GraphQLRequest<UserProfile>.updateUserProfile(profile: profile)
+        print("REQUEST: \(request?.document)")
+        if let request,
+           let updatedProfile = await GrowthDayAPI.mutate(request: request) {
             DispatchQueue.main.async {
                 self.userProfile = updatedProfile
             }
