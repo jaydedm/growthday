@@ -3,7 +3,6 @@ package com.growthday.services.api.requests
 import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.core.model.Model
-import com.amplifyframework.datastore.generated.model.EventRsvp
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
@@ -99,32 +98,34 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
-suspend fun endMeetup(slugId: String): Boolean {
+suspend fun endMeetup(slugId: String): MeetupLiveStateResponse? {
     val document = """
         mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
             updateMeetup(input: ${'$'}input) {
                 liveState
+                slugId
             }
         }
     """.trimIndent()
 
-    val input = mapOf(
+    val input = mapOf<String, Any>(
         "slugId" to slugId,
         "liveState" to "ENDED"
     )
-    val request = SimpleGraphQLRequest<Unit>(
+    val request = SimpleGraphQLRequest<MeetupLiveStateResponse>(
         document,
         mapOf("input" to input),
-        object : TypeToken<Unit>() {}.type,
+        object : TypeToken<MeetupSubscriptionResponse>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return try {
-        GrowthDayAPI.mutate(request) != null
-    } catch (e: Exception) {
-        false
-    }
+    return GrowthDayAPI.mutate(request)
 }
+
+data class MeetupLiveStateResponse(
+    val liveState: MeetupLiveState,
+    val slugId: String,
+) : Model
 
 data class StartResponse(
     val startMeetup: StartMeetupResponse,
@@ -186,15 +187,10 @@ data class GetMeetupResponse(
 fun meetupSubscription(slugId: String): SimpleGraphQLRequest<MeetupSubscriptionResponse> {
     val operationName = "onUpdateMeetup"
     val document = """
-        subscription UpdateMeetup(${'$'}slugId: ID!) {
+        subscription OnUpdateMeetupSubscription(${'$'}slugId: ID!) {
             $operationName(filter: {slugId: {eq: ${'$'}slugId}}) {
                 liveState
                 rsvpCount
-                rsvps {
-                    items {
-                        userProfileId
-                    }
-                }
             }
         }
     """.trimIndent()
@@ -210,9 +206,4 @@ fun meetupSubscription(slugId: String): SimpleGraphQLRequest<MeetupSubscriptionR
 data class MeetupSubscriptionResponse(
     val liveState: MeetupLiveState?,
     val rsvpCount: Int?,
-    val rsvps: RsvpItemsWrapper?
 ): Model
-
-data class RsvpItemsWrapper(
-    val items: List<EventRsvp>?
-)

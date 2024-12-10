@@ -179,7 +179,7 @@ class DailyCallViewModel @Inject constructor(
     fun endCall(id: String) {
         viewModelScope.launch {
             endCallState.value = EndCallState.Initial.Loading
-            if (endMeetup(id)) {
+            if (endMeetup(id) != null) {
                 toggleIsHostLeaving()
                 endCallState.value = EndCallState.Success
             } else {
