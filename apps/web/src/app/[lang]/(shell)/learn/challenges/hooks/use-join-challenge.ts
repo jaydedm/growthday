@@ -1,3 +1,5 @@
+'use client';
+
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';

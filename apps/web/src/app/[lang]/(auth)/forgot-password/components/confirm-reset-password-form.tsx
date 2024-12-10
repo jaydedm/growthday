@@ -102,7 +102,12 @@ export function ConfirmResetPasswordForm({
         username: email,
         password: data.newPassword
       });
-      router.push(jsCookie.get('redirect-url') || '/');
+
+      const redirectUrl = jsCookie.get('redirect-url');
+      if (redirectUrl) {
+        jsCookie.remove('redirect-url');
+      }
+      router.replace(redirectUrl || '/');
       snackbarStore.set.create(
         'success',
         i18n.t('forgot-password.password-reset-message')

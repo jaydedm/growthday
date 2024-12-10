@@ -6,7 +6,7 @@ import { useGetEntitlements } from '../api/get';
 import { useDevEntitlements } from '../devtools/use-dev-entitlements';
 
 export function useEntitlements(requiredEntitlements?: string[] | null) {
-  const { data: apiUserEntitlements = [] } = useGetEntitlements();
+  const { data: apiUserEntitlements = [], isLoading } = useGetEntitlements();
   const { isDev, devUserEntitlements } = useDevEntitlements();
 
   const userEntitlements = useMemo(
@@ -37,14 +37,16 @@ export function useEntitlements(requiredEntitlements?: string[] | null) {
       isUltraUser,
       isCHPCUser,
       isUltraOrCHPCUser: isUltraUser || isCHPCUser,
-      ...checkRequiredEntitlements(requiredEntitlements)
+      ...checkRequiredEntitlements(requiredEntitlements),
+      isLoading
     }),
     [
       checkRequiredEntitlements,
       userEntitlements,
       requiredEntitlements,
       isUltraUser,
-      isCHPCUser
+      isCHPCUser,
+      isLoading
     ]
   );
 }

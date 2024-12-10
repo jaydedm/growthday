@@ -137,8 +137,12 @@ export const authStore = createStore('auth')<AuthStore>({
       const session = await getSession();
       set.session(session);
       if (!skipRedirect) {
+        const redirectUrl = jsCookie.get('redirect-url');
+        if (redirectUrl) {
+          jsCookie.remove('redirect-url');
+        }
         window.location.search = '';
-        window.location.pathname = jsCookie.get('redirect-url') || '/';
+        window.location.pathname = redirectUrl || '/';
       }
       return session;
     }
@@ -192,8 +196,6 @@ export const authStore = createStore('auth')<AuthStore>({
      * @throws Will throw an error if signup fails.
      */
     async signUp(input: SignUpInput, skipRedirect?: boolean) {
-      let redirectUrl = jsCookie.get('redirect-url');
-
       const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
       const signUpOutput = await signUp({
@@ -219,6 +221,11 @@ export const authStore = createStore('auth')<AuthStore>({
         parent_id: input.parent_id,
         element_id: input.element_id
       });
+
+      let redirectUrl = jsCookie.get('redirect-url');
+      if (redirectUrl) {
+        jsCookie.remove('redirect-url');
+      }
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {

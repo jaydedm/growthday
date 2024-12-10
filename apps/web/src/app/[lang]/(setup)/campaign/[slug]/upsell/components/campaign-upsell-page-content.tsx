@@ -229,34 +229,38 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         initialSlide={initialSlide}
         onInit={(swiper) => {
           const offering = upsellsList[swiper.activeIndex]?.offering;
-          analytics.track('Element Visible', {
-            element_id: 'upsell-slide',
-            type: 'CAROUSEL',
-            parent_id: 'Upsell Page',
-            context: {
-              ...eventData,
-              slideIndex: swiper.activeIndex,
-              offeringId: offering.id,
-              offeringName: offering.readableTitle,
-              offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
-            }
-          });
+          if (offering) {
+            analytics.track('Element Visible', {
+              element_id: 'upsell-slide',
+              type: 'CAROUSEL',
+              parent_id: 'Upsell Page',
+              context: {
+                ...eventData,
+                slideIndex: swiper.activeIndex,
+                offeringId: offering.id,
+                offeringName: offering.readableTitle,
+                offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
+              }
+            });
+          }
         }}
         onSlideChange={(swiper) => {
           setInitialSlide(swiper.activeIndex + 1);
           const offering = upsellsList[swiper.activeIndex]?.offering;
-          analytics.track('Element Visible', {
-            element_id: 'upsell-slide',
-            type: 'CAROUSEL',
-            parent_id: 'Upsell Page',
-            context: {
-              ...eventData,
-              slideIndex: swiper.activeIndex,
-              offeringId: offering.id,
-              offeringName: offering.readableTitle,
-              offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
-            }
-          });
+          if (offering) {
+            analytics.track('Element Visible', {
+              element_id: 'upsell-slide',
+              type: 'CAROUSEL',
+              parent_id: 'Upsell Page',
+              context: {
+                ...eventData,
+                slideIndex: swiper.activeIndex,
+                offeringId: offering.id,
+                offeringName: offering.readableTitle,
+                offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
+              }
+            });
+          }
         }}
       >
         {upsellsList.map((upsell, index) => (

@@ -13,14 +13,15 @@ const analytics = {
 } as unknown as RudderAnalytics;
 global.window.analytics = analytics;
 
+jest.mock('js-cookie', () => ({
+  get: jest.fn(),
+  remove: jest.fn()
+}));
+
 jest.mock('next-auth/react', () => ({
   signIn: jest.fn(),
   signOut: jest.fn(),
   getSession: jest.fn()
-}));
-
-jest.mock('js-cookie', () => ({
-  get: jest.fn()
 }));
 
 jest.mock('aws-amplify/auth', () => ({

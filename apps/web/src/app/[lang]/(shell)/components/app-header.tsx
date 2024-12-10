@@ -35,7 +35,7 @@ export function AppHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isSignedIn = authStore.useTracked.isSignedIn();
 
-  const { showUpsell, isEntitled } = useUpsellOffering({
+  const { showUpsell, isEntitled, isLoading } = useUpsellOffering({
     requiredEntitlements: [MASTERY_ENTITLEMENT]
   });
 
@@ -139,7 +139,7 @@ export function AppHeader() {
                     <Trans id="app-header.referral">Promote GrowthDay!</Trans>
                   </Button>
 
-                  {!isEntitled && (
+                  {!isEntitled && !isLoading && (
                     <Button
                       id="nav-upgrade"
                       data-testid="nav-upgrade"

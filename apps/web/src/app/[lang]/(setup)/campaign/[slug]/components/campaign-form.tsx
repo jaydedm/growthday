@@ -179,7 +179,12 @@ export function CampaignForm({
         campaignStore.set.loading(false);
         return;
       }
-      await paymentMethodRef.current.submit();
+      try {
+        await paymentMethodRef.current.submit();
+      } catch (error) {
+        campaignStore.set.loading(false);
+        throw error;
+      }
     }
 
     // Step 6: Proceed with campaign purchase flow

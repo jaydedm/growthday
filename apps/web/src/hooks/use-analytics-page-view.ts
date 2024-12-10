@@ -1,3 +1,5 @@
+'use client';
+
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import capitalize from 'lodash-es/capitalize';

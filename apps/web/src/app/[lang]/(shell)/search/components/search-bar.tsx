@@ -1,3 +1,5 @@
+'use client';
+
 import { useSearchAutocomplete } from '@/api/entities/search-autocomplete';
 import { SearchEntityItem } from '@/api/entities/types';
 import { Nullable } from '@/types';

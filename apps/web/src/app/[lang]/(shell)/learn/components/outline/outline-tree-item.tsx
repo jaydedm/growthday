@@ -1,3 +1,5 @@
+'use client';
+
 import { EntityItem } from '@/api/entities/types';
 import { playerStore } from '@/stores/player-store';
 import { styled } from '@mui/material/styles';
