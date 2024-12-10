@@ -26,7 +26,6 @@ import com.growthday.screens.BillingScreen
 import com.growthday.screens.CheckListScreen
 import com.growthday.screens.DeveloperOptionsScreen
 import com.growthday.screens.FeedbackScreen
-import com.growthday.screens.GiftScreen
 import com.growthday.screens.MyProfileScreen
 import com.growthday.screens.ReferralScreen
 import com.growthday.screens.settings.ChangeEmailScreen
@@ -53,7 +52,7 @@ fun ToolBar(
     onBackClick: (() -> Unit)? = null,
     title: String,
     isVisible: Boolean,
-    actions: @Composable () -> Unit? = {}
+    actions: @Composable () -> Unit? = {},
 ) {
     AnimatedVisibility(
         visible = isVisible,
@@ -152,13 +151,6 @@ sealed class YouStackScreens() {
                     route = Screen.LifeScoreStack.route,
                     screen = {},
                     testTag = Identifiers.Screens.You.lifeScoresButton,
-                ),
-                MenuItemData(
-                    title = stringResource(R.string.give_a_gift),
-                    icon = R.drawable.give_gift,
-                    route = "detail_screen/GiveAGift",
-                    screen = { GiftScreen() },
-                    testTag = Identifiers.Screens.You.giveAGiftButton
                 ),
                 MenuItemData(
                     title = stringResource(R.string.referral_program),
@@ -335,5 +327,5 @@ data class MenuItemData(
     val deepLinks: List<NavDeepLink> = emptyList(),
     val screen: @Composable () -> Unit,
     val onClick: (() -> Unit)? = null,
-    val showTopBar: Boolean? = true
+    val showTopBar: Boolean? = true,
 )
