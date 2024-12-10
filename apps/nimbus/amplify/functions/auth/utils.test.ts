@@ -506,15 +506,13 @@ describe('Auth Utility Functions', () => {
       expect(result).toBe('1');
     });
 
-    it('should throw an error if the user creation fails', async () => {
+    it('should not throw an error if the user creation fails', async () => {
       (firstPromoterAxios.get as jest.Mock).mockRejectedValueOnce({});
       (firstPromoterAxios.post as jest.Mock).mockRejectedValueOnce(
         new Error('Firstpromoter API failed')
       );
 
-      await expect(
-        setupFirstpromoterAccount(input, mockLogger)
-      ).rejects.toThrow('Firstpromoter API failed');
+      expect(await setupFirstpromoterAccount(input, mockLogger)).toBe('');
     });
   });
 

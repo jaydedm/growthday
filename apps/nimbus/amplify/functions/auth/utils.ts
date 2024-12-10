@@ -549,30 +549,36 @@ export async function setupFirstpromoterAccount(
       });
     }
   } else {
-    logger.info(
-      'Firstpromoter account not found, creating new user in firstpromoter'
-    );
-    const { data: newUser } = await firstPromoterAxios.post(
-      '/promoters/create',
-      {
-        cust_id: customUuid,
-        email,
-        first_name: lastName,
-        last_name: firstName
-      }
-    );
-    firstPromoterUser = newUser;
-    logger.debug(`Firstpromoter account created with user email: ${email}`, {
-      firstPromoterUser
-    });
+    try {
+      logger.info(
+        'Firstpromoter account not found, creating new user in firstpromoter'
+      );
+      const { data: newUser } = await firstPromoterAxios.post(
+        '/promoters/create',
+        {
+          cust_id: customUuid,
+          email,
+          first_name: lastName,
+          last_name: firstName
+        }
+      );
+      firstPromoterUser = newUser;
+      logger.debug(`Firstpromoter account created with user email: ${email}`, {
+        firstPromoterUser
+      });
+    } catch {}
   }
 
   if (!firstPromoterUser?.id) {
-    logger.error('Referral program cannot be joined right now');
-    throw new Error('REFERRAL_JOIN_ERROR');
+    logger.error('Firstpromoter Signup Error', {
+      firstName,
+      lastName,
+      customUuid,
+      email
+    });
   }
 
-  return firstPromoterUser.id.toString();
+  return firstPromoterUser?.id?.toString?.() || '';
 }
 
 /**
