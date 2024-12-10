@@ -226,7 +226,8 @@ export async function getStrapiEvents(
 }
 
 const modelDepthMap: Record<string, number> = {
-  'offering-stack': 6
+  'offering-stack': 6,
+  event: 3
 };
 
 export async function getStrapiItem(model: string, id: string | number) {
