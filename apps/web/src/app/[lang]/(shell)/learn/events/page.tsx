@@ -5,15 +5,15 @@ import {
   getBrowseEntitiesInfiniteQueryKey
 } from '@/api/entities/browse-entities';
 import { GridSkeleton } from '@/app/[lang]/(shell)/learn/components/entities/skeleton-grid';
+import { PageLayout } from '@/components/layouts/page-layout';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
-import { PageProps } from '@/types';
-import { Suspense } from 'react';
-import { EntityGrid } from '../components/entities/entity-grid';
-import { PageLayout } from '@/components/layouts/page-layout';
 import { getServerQueryClient } from '@/libs/react-query/server';
+import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { Suspense } from 'react';
+import { EntityGrid } from '../components/entities/entity-grid';
 
 export default async function EventsPage(
   props: PageProps & {
@@ -27,9 +27,9 @@ export default async function EventsPage(
 
   const ENTITY_TYPE = EntityType.EVENT;
   const options: BrowseEntitiesOptions = {
-    sortField: 'publishAt',
-    sortDirection: 'DESC',
-    numResults: 24
+    sortField: 'startTime',
+    sortDirection: 'ASC',
+    numResults: 12
   };
 
   queryClient.prefetchInfiniteQuery({
@@ -62,7 +62,9 @@ export default async function EventsPage(
             entityType={ENTITY_TYPE}
             options={options}
             EmptyStateProps={{
-              title: <Trans id="events.emptyStateTitleAlt">No events found</Trans>
+              title: (
+                <Trans id="events.emptyStateTitleAlt">No events found</Trans>
+              )
             }}
           />
         </Suspense>
