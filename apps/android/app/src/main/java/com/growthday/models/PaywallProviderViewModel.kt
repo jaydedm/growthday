@@ -8,8 +8,8 @@ import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.models.StoreTransaction
-import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
 import com.revenuecat.purchases.ui.revenuecatui.PaywallListener
+import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,8 +18,8 @@ import kotlinx.coroutines.launch
 
 class PaywallProviderViewModel : ViewModel() {
 
-    private val _dialogOptions = MutableStateFlow<PaywallDialogOptions?>(null)
-    val dialogOptions: StateFlow<PaywallDialogOptions?> = _dialogOptions
+    private val _paywallOptions = MutableStateFlow<PaywallOptions?>(null)
+    val paywallOptions: StateFlow<PaywallOptions?> = _paywallOptions
     private val _requiredEntitlements = MutableStateFlow(Entitlement.baseSubscription)
     val requiredEntitlements: StateFlow<List<Entitlement>> = _requiredEntitlements
 
@@ -41,8 +41,13 @@ class PaywallProviderViewModel : ViewModel() {
             if (hasEntitlement) {
                 validEntitlementsClickHandler()
             } else {
-                _dialogOptions.value = PaywallDialogOptions.Builder()
-                    .setShouldDisplayBlock { true }
+                _paywallOptions.value = PaywallOptions.Builder(
+                    dismissRequest = {
+                        _paywallOptions.value = null
+                        onComplete(false)
+                    }
+                )
+                    .setShouldDisplayDismissButton(true)
                     .setOffering(offering)
                     .setListener(
                         object : PaywallListener {
@@ -60,19 +65,15 @@ class PaywallProviderViewModel : ViewModel() {
                             }
                         }
                     )
-                    .setDismissRequest {
-                        _dialogOptions.value = null
-                        onComplete(false)
-                    }
                     .build()
             }
         }
     }
 
     fun showPaywall() {
-        _dialogOptions.value = PaywallDialogOptions.Builder()
-            .setShouldDisplayBlock { true }
-            .setDismissRequest { _dialogOptions.value = null }
+        _paywallOptions.value = PaywallOptions.Builder(
+            dismissRequest = { _paywallOptions.value = null }
+        )
             .build()
     }
 

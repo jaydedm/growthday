@@ -161,6 +161,7 @@ dependencies {
   implementation("androidx.constraintlayout:constraintlayout:2.2.0")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.4")
+  implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
   implementation("com.rudderstack.android.sdk:core:1.25.1")
   implementation("com.revenuecat.purchases:purchases:8.10.3")
   implementation("com.revenuecat.purchases:purchases-ui:8.10.3")
