@@ -1,7 +1,4 @@
-import {
-  useGetPaymentMethod,
-  useListStripePrices
-} from '@/api/payments/client';
+import { useListStripePrices } from '@/api/payments/client';
 import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
@@ -58,9 +55,6 @@ export function UpsellOfferingContent({
   const { data: offering } = useStreamGetOffering(offeringId);
 
   const paymentMethodId = user?.['custom:stripe_payment_id'];
-  const { data: paymentMethod, isLoading } = useGetPaymentMethod({
-    enabled: Boolean(paymentMethodId && offering)
-  });
 
   const eventData: Record<string, any> = useMemo(
     () => ({
@@ -96,18 +90,18 @@ export function UpsellOfferingContent({
   );
 
   useEffect(() => {
-    if (offering && !isLoading) {
+    if (offering) {
       analytics.track('Element Visible', {
         element_id: 'upsell-offering-modal',
         type: 'MODAL',
         parent_id: 'Upsell Modal',
         context: {
           ...eventData,
-          hasPaymentMethod: !!paymentMethod
+          hasPaymentMethod: !!paymentMethodId
         }
       });
     }
-  }, [offering, isLoading, paymentMethod, eventData]);
+  }, [offering, paymentMethodId, eventData]);
 
   const handleClose = () => {
     if (offering) {
@@ -139,7 +133,9 @@ export function UpsellOfferingContent({
   };
 
   const handleSubmit = async () => {
-    if (!paymentMethod) {
+    const latestUser = authStore.get.user();
+    const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
+    if (!paymentMethodId) {
       if (offering) {
         analytics.track('Click', {
           element_id: 'add-payment-method-button',
@@ -183,6 +179,8 @@ export function UpsellOfferingContent({
     }
   };
 
+  const handlePaymentAdd = () => setTimeout(handleSubmit);
+
   if (!offering) {
     return (
       <>
@@ -214,7 +212,10 @@ export function UpsellOfferingContent({
   return (
     <>
       {paymentDialogState.isOpen && (
-        <PaymentMethodUpdateDialog {...bindDialog(paymentDialogState)} />
+        <PaymentMethodUpdateDialog
+          onComplete={handlePaymentAdd}
+          {...bindDialog(paymentDialogState)}
+        />
       )}
       <DialogContent>
         <Box

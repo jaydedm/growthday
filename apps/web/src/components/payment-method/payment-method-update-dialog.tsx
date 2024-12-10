@@ -24,12 +24,14 @@ import LoadingButton from '@mui/lab/LoadingButton';
 
 type PaymentMethodUpdateDialogProps = DialogProps & {
   paymentMethod?: PaymentMethod | null;
+  onComplete?: () => void;
 };
 
 const formId = 'payment-method-form-update';
 
 export function PaymentMethodUpdateDialog({
   paymentMethod,
+  onComplete,
   ...props
 }: PaymentMethodUpdateDialogProps) {
   const { i18n } = useLingui();
@@ -48,9 +50,10 @@ export function PaymentMethodUpdateDialog({
     props.onClose?.(event, 'backdropClick');
   };
 
-  const handleSuccess = async (data: CardFormValues) => {
+  const handleSuccess = async () => {
     const paymentMethod = await paymentMethodRef.current?.submit();
     if (paymentMethod) {
+      onComplete?.();
       handleClose({});
     }
   };
