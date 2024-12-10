@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
+import com.growthday.enums.Entitlement
 import com.growthday.models.UltraCommentViewModel
 
 @Composable
@@ -53,6 +54,7 @@ fun UltraCommentListView(
     CommentContent(
         threadId = threadId,
         isLoading = shouldDisplayLoadingIndicator,
+        requiredEntitlements = listOf(Entitlement.ULTRA),
         showImagePicker = showImagePicker,
         coroutineScope = coroutineScope,
         listState = listState,

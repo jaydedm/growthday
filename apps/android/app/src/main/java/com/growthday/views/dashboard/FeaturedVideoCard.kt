@@ -48,6 +48,8 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
@@ -154,6 +156,18 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
         disabledContentColor = Color.Transparent
     )
 
+    fun playVideo() {
+        scope.launch {
+            featuredVideo.act(
+                ActionContext(
+                    playerModel = playerModel,
+                    appContext = context,
+                    paywallProvider = paywallProvider
+                )
+            )
+        }
+    }
+
     LaunchedEffect(Unit) {
         AnalyticsService.track(
             ElementVisible(
@@ -197,15 +211,19 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
                         name = featuredVideo.title
                     )
                 )
-                scope.launch {
-                    featuredVideo.act(
-                        ActionContext(
-                            playerModel = playerModel,
-                            appContext = context,
-                            paywallProvider = paywallProvider
-                        )
-                    )
-                }
+                paywallProvider.showPaywallForLockedContent(
+                    entitlements = listOf(
+                        Entitlement.PRO,
+                        Entitlement.MASTERY
+                    ),
+                    placement = OfferPlacement.MASTERY,
+                    validEntitlementsClickHandler = { playVideo() },
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) {
+                            playVideo()
+                        }
+                    }
+                )
             }
     ) {
         Row(

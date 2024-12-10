@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
+import com.growthday.enums.Entitlement
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
@@ -79,6 +80,7 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                     CommentListView(
                         parentId = id.orEmpty(),
                         threadId = id.orEmpty(),
+                        requiredEntitlements = Entitlement.baseSubscription,
                         showImagePicker = false,
                         navigateToPublicProfile = navigateToPublicProfile
                     )

@@ -165,6 +165,7 @@ private fun CommentScreen() {
         CommentListView(
             parentId = GENERAL_CHAT_ID,
             threadId = GENERAL_CHAT_ID,
+            requiredEntitlements = Entitlement.baseSubscription,
             showImagePicker = false,
             commentParentType = CommentParentType.COMMUNITY_CHAT,
             navigateToPublicProfile = {},

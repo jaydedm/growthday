@@ -38,7 +38,8 @@ class PaywallProviderViewModel : ViewModel() {
         onComplete: (Boolean) -> Unit,
     ) {
         viewModelScope.launch {
-            val hasEntitlement = RevenueCatService.hasValidEntitlement(entitlements)
+            val hasEntitlement =
+                RevenueCatService.hasValidEntitlement(entitlements) || entitlements.isEmpty()
             val offering = RevenueCatService.currentOffering(placement)
             if (hasEntitlement) {
                 validEntitlementsClickHandler()

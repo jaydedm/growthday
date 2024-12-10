@@ -46,6 +46,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.growthday.R
+import com.growthday.enums.Entitlement
 import com.growthday.models.ChallengeViewModel
 import com.growthday.models.ChallengeViewModel.ChallengeTab
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
@@ -283,6 +284,7 @@ private fun CommentsBottomSheet(challengeId: String, openPublicProfile: (String)
             parentId = challengeId,
             threadId = challengeId,
             showImagePicker = true,
+            requiredEntitlements = Entitlement.baseSubscription,
         ) {
             openPublicProfile(it)
         }

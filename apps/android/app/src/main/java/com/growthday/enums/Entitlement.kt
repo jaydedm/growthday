@@ -4,7 +4,10 @@ enum class Entitlement(val value: String) {
     STARTER("01_STARTER"),
     PRO("01_PRO"),
     MASTERY("01_MASTERY"),
-    CHPC("03_CHPC"),
+    CHPC_CHARGE("03_CHPC_CHARGE"),
+    CHPC_LEADERSHIP("03_CHPC_LEADERSHIP"),
+    CHPC_DECLARATION("03_CHPC_DECLARATION"),
+    CHPC_NEW("03_CHPC_NEW"),
     CHPC_ACTIVE("03_CHPC_ACTIVE"),
     ULTRA(value = "06_ULTRA"),
     TEAMS(value = "05_TEAMS"),
@@ -30,6 +33,9 @@ enum class Entitlement(val value: String) {
         val baseSubscription: List<Entitlement>
             get() = listOf(STARTER, PRO, MASTERY)
 
+        val anyChpc: List<Entitlement>
+            get() = listOf(CHPC_CHARGE, CHPC_LEADERSHIP, CHPC_DECLARATION, CHPC_NEW, CHPC_ACTIVE)
+        
         fun fromValue(value: String): Entitlement? {
             return Entitlement.entries.find { it.value == value }
         }

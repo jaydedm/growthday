@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.growthday.R
+import com.growthday.enums.Entitlement
 import com.growthday.models.CommentItem
 import com.growthday.models.ImageInput
 import com.growthday.styles.TextVariant
@@ -45,6 +46,7 @@ import kotlinx.coroutines.launch
 fun CommentContent(
     threadId: String,
     isLoading: Boolean,
+    requiredEntitlements: List<Entitlement>,
     showImagePicker: Boolean,
     coroutineScope: CoroutineScope,
     listState: LazyListState,
@@ -76,6 +78,7 @@ fun CommentContent(
             if (!isLoading && selectedCommentForEditState == null) {
                 CommentMessageInput(
                     commentText = commentTextState,
+                    requiredEntitlements = requiredEntitlements,
                     onImageInputsAdded = { imageInputsState = it },
                     onCommentTextChanged = { commentTextState = it },
                     profileAvatar = profileAvatar,

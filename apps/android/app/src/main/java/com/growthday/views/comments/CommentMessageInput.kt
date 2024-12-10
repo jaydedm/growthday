@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,22 +34,29 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CdnImage
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.ImageInput
 import com.growthday.views.CdnImagePicker
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.ProfileImageComponent
+import kotlinx.coroutines.launch
 
 @Composable
 fun CommentMessageInput(
     commentText: String,
+    requiredEntitlements: List<Entitlement>,
     profileAvatar: String?,
     showImagePicker: Boolean,
     onCommentTextChanged: (String) -> Unit,
     onImageInputsAdded: (List<ImageInput>) -> Unit,
     onSend: () -> Unit,
 ) {
+    val coroutineScope = rememberCoroutineScope()
     var isFocused by remember { mutableStateOf(false) }
     var isImageProcessing by remember { mutableStateOf(false) }
     var imageInputs by remember { mutableStateOf(listOf<ImageInput>()) }
+    val paywallProvider = LocalPaywallProviderModel.current
 
     onImageInputsAdded(imageInputs)
 
@@ -141,10 +149,28 @@ fun CommentMessageInput(
 
                 Button(
                     onClick = {
-                        if (commentText.isNotEmpty() || imageInputs.isNotEmpty()) {
-                            onSend()
-                            imageInputs = emptyList()
-                            isFocused = false
+                        fun create() {
+                            if (commentText.isNotEmpty() || imageInputs.isNotEmpty()) {
+                                onSend()
+                                imageInputs = emptyList()
+                                isFocused = false
+                            }
+                        }
+                        coroutineScope.launch {
+                            if (requiredEntitlements.contains(Entitlement.ULTRA)) {
+                                paywallProvider.showUltraPaywall()
+                            } else {
+                                paywallProvider.showPaywallForLockedContent(
+                                    entitlements = requiredEntitlements,
+                                    placement = OfferPlacement.MASTERY,
+                                    validEntitlementsClickHandler = { create() },
+                                    onComplete = { hasPurchased ->
+                                        if (hasPurchased) {
+                                            create()
+                                        }
+                                    }
+                                )
+                            }
                         }
                     },
                     enabled = commentText.isNotEmpty() || imageInputs.isNotEmpty(),

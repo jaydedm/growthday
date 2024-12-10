@@ -17,6 +17,7 @@ suspend fun getEvent(id: String): Event? {
                 description
                 order
                 rootEntityId
+                requiredEntitlements
                 id
                 title
                 visibility
@@ -96,6 +97,7 @@ suspend fun listEvents(nextToken: String? = null, limit: Int = 20): List<Event>?
                   publishAt
                   id
                   title
+                  requiredEntitlements
                   order
                   liveState
                   visibility

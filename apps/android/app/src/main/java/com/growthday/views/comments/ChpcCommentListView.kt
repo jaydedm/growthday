@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
+import com.growthday.enums.Entitlement
 import com.growthday.models.ChpcCommentViewModel
 
 @Composable
@@ -53,6 +54,7 @@ fun ChpcCommentListView(
     CommentContent(
         threadId = threadId,
         isLoading = shouldDisplayLoadingIndicator,
+        requiredEntitlements = Entitlement.anyChpc,
         showImagePicker = showImagePicker,
         coroutineScope = coroutineScope,
         listState = listState,

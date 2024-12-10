@@ -44,6 +44,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getImageUrl
 import com.growthday.extensions.getMediaItems
@@ -61,6 +62,7 @@ import com.growthday.styles.dailyFirelightOrange
 import com.growthday.styles.typography
 import com.growthday.views.EntityLikesThemeVariant
 import com.growthday.views.EntityLikesView
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.ShareButton
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.launch
@@ -270,16 +272,17 @@ fun FullScreenDailyFirePlayer() {
 
 @Composable
 private fun PlayPauseButton(
-    mediaItemType: EntityType?,
+    currentMediaItemType: EntityType?,
     isPlaying: Boolean,
     autoplay: Boolean = false
 ) {
     val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
     val dailyFire = LocalDailyFire.current
     val scope = rememberCoroutineScope()
 
     suspend fun handlePlayPause() {
-        if (mediaItemType != EntityType.DAILYFIRE) {
+        if (currentMediaItemType != EntityType.DAILYFIRE) {
             MediaPlayerUIState.reset()
             dailyFire?.apply {
                 playerModel.recordRecentlyPlayed(this)
@@ -303,11 +306,21 @@ private fun PlayPauseButton(
     }
 
     IconButton(
-        onClick = { scope.launch { handlePlayPause() } },
+        onClick = {
+            paywallProvider.showPaywallForLockedContent(
+                placement = OfferPlacement.MASTERY,
+                validEntitlementsClickHandler = { scope.launch { handlePlayPause() } },
+                onComplete = { hasPurchased ->
+                    if (hasPurchased) {
+                        scope.launch { handlePlayPause() }
+                    }
+                }
+            )
+        },
         colors = getButtonColors(),
         modifier = Modifier.size(24.dp),
     ) {
-        if (!isPlaying || mediaItemType != EntityType.DAILYFIRE) {
+        if (!isPlaying || currentMediaItemType != EntityType.DAILYFIRE) {
             Icon(
                 imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = "Play Daily Fire"
@@ -347,6 +360,7 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
 @Composable
 private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commentCount: Int) {
     val scope = rememberCoroutineScope()
+    val paywallProvider = LocalPaywallProviderModel.current
     val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
 
@@ -374,7 +388,15 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commen
     ) {
         IconButton(onClick = {
             scope.launch {
-                expand()
+                paywallProvider.showPaywallForLockedContent(
+                    placement = OfferPlacement.MASTERY,
+                    validEntitlementsClickHandler = { scope.launch { expand() } },
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) {
+                            scope.launch { expand() }
+                        }
+                    }
+                )
             }
         }) {
             Icon(

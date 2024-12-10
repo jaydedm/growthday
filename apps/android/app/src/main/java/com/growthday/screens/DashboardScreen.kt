@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.TimeOfDay
 import com.growthday.extensions.handleNavigation
 import com.growthday.extensions.timeOfDay
@@ -62,6 +64,7 @@ import com.growthday.styles.typography
 import com.growthday.utils.LockInPortraitMode
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.views.CastButton
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.SkeletonView
 import com.growthday.views.dashboard.ActiveStreakIndicator
 import com.growthday.views.dashboard.ChecklistCard
@@ -384,6 +387,7 @@ private fun StatusBarBackground(alpha: Float) {
 @Composable
 private fun TopBar(viewModel: DashboardScreenModel, alpha: Float) {
     val navController = LocalAuthNavController.current
+    val paywallProvider = LocalPaywallProviderModel.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -411,7 +415,18 @@ private fun TopBar(viewModel: DashboardScreenModel, alpha: Float) {
 
         Row {
             IconButton(onClick = {
-                navController.handleNavigation(Screen.BrendonAIWebView.route)
+                paywallProvider.showPaywallForLockedContent(
+                    entitlements = listOf(Entitlement.MASTERY),
+                    placement = OfferPlacement.MASTERY,
+                    validEntitlementsClickHandler = {
+                        navController.handleNavigation(Screen.BrendonAIWebView.route)
+                    },
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) {
+                            navController.handleNavigation(Screen.BrendonAIWebView.route)
+                        }
+                    }
+                )
             }) {
                 Image(
                     painter = painterResource(R.drawable.brendon_ai),

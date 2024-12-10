@@ -445,7 +445,10 @@ fun PlaceholderCheckListItem(
     val checklistViewModel = LocalCheckListViewModelProvider.current
     var taskName by remember { mutableStateOf(TextFieldValue()) }
     var isEditing by remember { mutableStateOf(false) }
+    var isEntitled by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val paywallProviderViewModel = LocalPaywallProviderModel.current
 
     LaunchedEffect(shouldRequestFocus) {
         if (shouldRequestFocus) {
@@ -471,16 +474,34 @@ fun PlaceholderCheckListItem(
         headlineContent = {
             EditableTaskTitle(
                 value = taskName,
-                onValueChange = { taskName = it },
+                onValueChange = {
+                    taskName = it
+                },
                 onFocusChanged = { isFocused ->
-                    isEditing = isFocused
-                    if (!isFocused) {
-                        if (taskName.text.isNotEmpty()) {
-                            checklistViewModel.add(
-                                taskName = taskName.text,
-                                growthLoopStepId = growthLoopStepId
-                            )
-                            taskName = TextFieldValue("")
+                    if (!isEntitled && isFocused) {
+                        paywallProviderViewModel.showPaywallForLockedContent(
+                            placement = OfferPlacement.CHECKLIST,
+                            validEntitlementsClickHandler = {},
+                            onComplete = { hasPurchased ->
+                                if (hasPurchased) {
+                                    isEntitled = true
+                                    isEditing = isFocused
+                                } else {
+                                    focusManager.clearFocus()
+                                    taskName = TextFieldValue(text = "")
+                                }
+                            }
+                        )
+                    } else {
+                        isEditing = isFocused
+                        if (!isFocused) {
+                            if (taskName.text.isNotEmpty()) {
+                                checklistViewModel.add(
+                                    taskName = taskName.text,
+                                    growthLoopStepId = growthLoopStepId
+                                )
+                                taskName = TextFieldValue("")
+                            }
                         }
                     }
                 },

@@ -23,6 +23,7 @@ data class Event(
     var visibility: EntityVisibility? = null,
     var id: String = "",
     var title: String = "",
+    var requiredEntitlements: List<String> = emptyList(),
     var description: String? = null,
     var entityType: EntityType,
     var images: List<EntityImage?>? = null,

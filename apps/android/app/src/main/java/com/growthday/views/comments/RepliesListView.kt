@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
+import com.growthday.enums.Entitlement
 import com.growthday.models.RepliesViewModel
 
 @Composable
@@ -60,6 +61,7 @@ fun RepliesListView(
         threadId = threadId,
         isLoading = shouldDisplayLoadingIndicator,
         showImagePicker = showImagePicker,
+        requiredEntitlements = Entitlement.baseSubscription,
         coroutineScope = coroutineScope,
         listState = listState,
         comments = comments.filter { it.type == CommentType.REPLY },

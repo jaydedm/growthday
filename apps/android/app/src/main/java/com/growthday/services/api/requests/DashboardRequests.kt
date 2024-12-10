@@ -72,6 +72,7 @@ object DashboardRequests {
                     title
                     order
                     visibility
+                    requiredEntitlements
                     images {
                       url
                       imageType

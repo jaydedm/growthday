@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.ChallengeProgress
 import com.growthday.R
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.ChallengeStatsIndicator
 import com.growthday.models.DayStatus
 import com.growthday.models.state.ChallengeUiState
@@ -39,6 +40,7 @@ import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.CustomHtmlTextComponent
+import com.growthday.views.LocalPaywallProviderModel
 
 @Composable
 fun ChallengeIntroductionTab(
@@ -51,6 +53,7 @@ fun ChallengeIntroductionTab(
     val challenge = uiState.challenge
     val challengeProgress = uiState.challengeProgress
     val isChallengeLocked = challenge?.hasLockedMessage(context) != null
+    val paywallProvider = LocalPaywallProviderModel.current
 
     LazyColumn(
         modifier = Modifier
@@ -60,7 +63,19 @@ fun ChallengeIntroductionTab(
         item {
             if (challengeProgress == null) {
                 Button(
-                    onClick = { joinChallenge() },
+                    onClick = {
+                        paywallProvider.showPaywallForLockedContent(
+                            placement = OfferPlacement.MASTERY,
+                            validEntitlementsClickHandler = {
+                                joinChallenge()
+                            },
+                            onComplete = { hasPurchased ->
+                                if (hasPurchased) {
+                                    joinChallenge()
+                                }
+                            }
+                        )
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(text = stringResource(R.string.join_challenge_label))

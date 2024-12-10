@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.growthday.R
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.getIndicatorStatusBy
@@ -31,6 +32,7 @@ import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.screens.dashboardParentId
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.SkeletonView
 import kotlinx.coroutines.flow.map
 
@@ -44,6 +46,7 @@ fun EveningReviewCard(
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val lifescoresViewModel = LocalLifescoreViewModelProvider.current
+    val paywallProvider = LocalPaywallProviderModel.current
 
     LaunchedEffect(Unit) {
         lifescoresViewModel.getDailyLifescores(1)
@@ -97,12 +100,29 @@ fun EveningReviewCard(
                     titleResId = R.string.evening_reflection,
                     subtitleResId = R.string.score_your_day_capture_gratitude,
                     onClick = {
-                        handleClick(
-                            status = status,
-                            assessmentComplete = assessmentComplete.value,
-                            eveningReviewCardData = cardState,
-                            updateGrowthLoopStep = {
-                                onSetGrowthLoopStep(it)
+                        paywallProvider.showPaywallForLockedContent(
+                            placement = OfferPlacement.MASTERY,
+                            validEntitlementsClickHandler = {
+                                handleClick(
+                                    status = status,
+                                    assessmentComplete = assessmentComplete.value,
+                                    eveningReviewCardData = cardState,
+                                    updateGrowthLoopStep = {
+                                        onSetGrowthLoopStep(it)
+                                    }
+                                )
+                            },
+                            onComplete = { hasPurchased ->
+                                if (hasPurchased) {
+                                    handleClick(
+                                        status = status,
+                                        assessmentComplete = assessmentComplete.value,
+                                        eveningReviewCardData = cardState,
+                                        updateGrowthLoopStep = {
+                                            onSetGrowthLoopStep(it)
+                                        }
+                                    )
+                                }
                             }
                         )
                     },

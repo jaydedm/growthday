@@ -14,13 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
+import com.growthday.enums.Entitlement
 import com.growthday.models.CommentViewModel
+import com.growthday.views.LocalPaywallProviderModel
 import kotlinx.coroutines.launch
 
 @Composable
 fun CommentListView(
     parentId: String,
     threadId: String,
+    requiredEntitlements: List<Entitlement>,
     showImagePicker: Boolean,
     commentParentType: CommentParentType = CommentParentType.ENTITY,
     modifier: Modifier = Modifier,
@@ -28,6 +31,7 @@ fun CommentListView(
     navigateToPublicProfile: (String) -> Unit,
 ) {
     val comments by viewModel.comments.collectAsState()
+    val paywallProvider = LocalPaywallProviderModel.current
     var shouldDisplayLoadingIndicator by remember { mutableStateOf(true) }
     val isLoading by viewModel.isLoading.collectAsState()
     var isLoadingOlderComments by remember { mutableStateOf(false) }
@@ -74,6 +78,7 @@ fun CommentListView(
         threadId = threadId,
         isLoading = shouldDisplayLoadingIndicator,
         showImagePicker = showImagePicker,
+        requiredEntitlements = requiredEntitlements,
         coroutineScope = coroutineScope,
         listState = listState,
         comments = comments.filter { it.type == CommentType.COMMENT },

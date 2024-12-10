@@ -33,6 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.getStartsInMessage
 import com.growthday.models.Event
 import com.growthday.models.state.EventAction
@@ -40,6 +42,7 @@ import com.growthday.models.state.EventDetailsState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.DynamicButton
+import com.growthday.views.LocalPaywallProviderModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -55,6 +58,8 @@ fun EventDetailsBottomBar(
     onShowAttending: () -> Unit,
     onEventAction: (EventAction, Event?) -> Unit,
 ) {
+    val paywallProvider = LocalPaywallProviderModel.current
+
     Column(modifier = Modifier.navigationBarsPadding()) {
         if (data.eventLiveState == EntityLiveState.UPCOMING) {
             data.eventStartTime.getStartsInMessage(context)?.let {
@@ -141,18 +146,46 @@ fun EventDetailsBottomBar(
                         isEnabled = !isJoinDisabled,
                         isOutlined = isJoinDisabled,
                         onClick = {
-                            when {
-                                action == EventAction.RSVP -> {
-                                    scope.launch {
-                                        onShowAttending()
-                                        attendingState.show()
+                            val entitlements = data.event?.requiredEntitlements?.mapNotNull {
+                                Entitlement.fromValue(
+                                    it
+                                )
+                            } ?: emptyList()
+
+                            fun handleClick() {
+                                when {
+                                    action == EventAction.RSVP -> {
+                                        scope.launch {
+                                            onShowAttending()
+                                            attendingState.show()
+                                        }
+                                    }
+
+                                    else -> {
+                                        onEventAction(action, data.event)
                                     }
                                 }
-
-                                else -> {
-                                    onEventAction(action, data.event)
-                                }
                             }
+                            if (entitlements.contains(Entitlement.ULTRA)) {
+                                paywallProvider.showUltraPaywall()
+                                return@DynamicButton
+                            }
+                            paywallProvider.showPaywallForLockedContent(
+                                entitlements = data.event?.requiredEntitlements?.mapNotNull {
+                                    Entitlement.fromValue(
+                                        it
+                                    )
+                                } ?: emptyList(),
+                                placement = OfferPlacement.MASTERY,
+                                validEntitlementsClickHandler = {
+                                    handleClick()
+                                },
+                                onComplete = { hasPurchased ->
+                                    if (hasPurchased) {
+                                        handleClick()
+                                    }
+                                }
+                            )
                         }
                     )
                 }

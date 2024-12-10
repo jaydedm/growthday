@@ -18,14 +18,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.handleNavigation
 import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.CastButton
+import com.growthday.views.LocalPaywallProviderModel
 
 @Composable
 fun LearnToolbar(authNavController: NavHostController) {
+    val paywallProvider = LocalPaywallProviderModel.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -42,7 +46,18 @@ fun LearnToolbar(authNavController: NavHostController) {
 
         IconButton(
             onClick = {
-                authNavController.handleNavigation(Screen.BrendonAIWebView.route)
+                paywallProvider.showPaywallForLockedContent(
+                    entitlements = listOf(Entitlement.MASTERY),
+                    placement = OfferPlacement.MASTERY,
+                    validEntitlementsClickHandler = {
+                        authNavController.handleNavigation(Screen.BrendonAIWebView.route)
+                    },
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) {
+                            authNavController.handleNavigation(Screen.BrendonAIWebView.route)
+                        }
+                    }
+                )
             }
         ) {
             Image(

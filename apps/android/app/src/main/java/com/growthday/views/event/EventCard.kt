@@ -35,6 +35,8 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.growthday.R
+import com.growthday.enums.Entitlement
+import com.growthday.enums.OfferPlacement
 import com.growthday.models.Event
 import com.growthday.models.state.EventRSVPState
 import com.growthday.styles.Error400
@@ -44,6 +46,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.isToday
 import com.growthday.views.DynamicButton
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.meetup.PresenceView
 import java.util.Calendar
 
@@ -56,6 +59,7 @@ fun EventCard(
     onNavigateToDetails: (id: String) -> Unit,
 ) {
     val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
 
     val dateTextColor = when {
         event.liveState == EntityLiveState.LIVE -> Error400
@@ -154,7 +158,25 @@ fun EventCard(
                                 }
                             } else {
                                 RsvpButton {
-                                    onRsvp(event)
+                                    val reqEntitlements = event.requiredEntitlements.mapNotNull {
+                                        Entitlement.fromValue(it)
+                                    }
+                                    if (reqEntitlements.contains(Entitlement.ULTRA)) {
+                                        paywallProvider.showUltraPaywall()
+                                        return@RsvpButton
+                                    }
+                                    paywallProvider.showPaywallForLockedContent(
+                                        entitlements = reqEntitlements,
+                                        placement = OfferPlacement.MASTERY,
+                                        validEntitlementsClickHandler = {
+                                            onRsvp(event)
+                                        },
+                                        onComplete = { hasPurchased ->
+                                            if (hasPurchased) {
+                                                onRsvp(event)
+                                            }
+                                        }
+                                    )
                                 }
                             }
                         }
