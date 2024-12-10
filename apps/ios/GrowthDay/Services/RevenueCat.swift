@@ -7,7 +7,8 @@ import OSLog
 @Observable 
 class RevenueCatService {
     static let shared = RevenueCatService()
-    
+    static var isConfigured = false
+
     static let logger = Logger(subsystem: "RevenueCat Service", category: "Payments")
     
     static func signIn(_ user: User) async {
@@ -36,6 +37,7 @@ class RevenueCatService {
         let APIKey = StatsigService.store(for: .revenueCatApiKey, defaultValue: "")
         
         Purchases.logLevel = .error
+        isConfigured = !APIKey.isEmpty
         Purchases.configure(withAPIKey: APIKey)
     }
     
@@ -89,7 +91,7 @@ class RevenueCatService {
     
     static func product(by id: String) async -> StoreProduct? {
         await Purchases.shared.products([id]).first
-    }
+            }
 }
 
 enum OfferPlacement: String {

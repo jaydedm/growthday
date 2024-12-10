@@ -9,6 +9,24 @@ struct OnboardingPaywallScreen: View {
     var body: some View {
         ZStack {
             Color.white.ignoresSafeArea()
+            VStack(alignment: .center){
+                Spacer()
+                ProgressView()
+                Spacer()
+                Button(action: {
+                    onDismiss()
+                }) {
+                    Text("Continue")
+                        .typography(.buttonSmall)
+                }
+                .buttonStyle(.primary)
+            }
+            .padding(.all, 16)
+        }
+        .onAppear{
+            if RevenueCatService.isConfigured == false{
+                onDismiss()
+            }
         }
         .presentPaywallIfNeeded(
             requiredEntitlementIdentifier: "01_MASTERY",
