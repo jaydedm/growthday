@@ -77,6 +77,7 @@ class PaywallProviderViewModel : ViewModel() {
         _paywallOptions.value = PaywallOptions.Builder(
             dismissRequest = { _paywallOptions.value = null }
         )
+            .setShouldDisplayDismissButton(true)
             .build()
     }
 
