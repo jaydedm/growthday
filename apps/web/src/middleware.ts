@@ -5,7 +5,11 @@ import { i18nRouter } from 'next-i18n-router';
 import { NextResponse } from 'next/server';
 
 const authRoutes = ['/sign-in', '/sign-up', '/forgot-password', '/invite'];
-const publicRoutes = ['/campaign', '/campaign/[slug]'];
+const publicRoutes = [
+  '/campaign',
+  '/campaign/[slug]',
+  '/campaign/[slug]/upsell'
+];
 const profileCompleteRoute = '/profile/complete';
 
 export default auth(async (request) => {
