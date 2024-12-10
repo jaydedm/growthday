@@ -369,6 +369,8 @@
 		52A2E3DD2C58388D00DD8537 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A2E3DC2C58388D00DD8537 /* DateExtension.swift */; };
 		52A94EE72C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */; };
 		52A94F6F2C20E63700ADDB13 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A94F6E2C20E63700ADDB13 /* Progress.swift */; };
+		52ACD2F52D0802310047B8FF /* UltraUpsellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ACD2F42D0802310047B8FF /* UltraUpsellView.swift */; };
+		52ACD2F72D0802550047B8FF /* UltraLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ACD2F62D0802550047B8FF /* UltraLogo.swift */; };
 		52B1D2902B46F7590021E93F /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D28F2B46F7590021E93F /* AWSAPIPlugin */; };
 		52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2912B46F7590021E93F /* AWSCloudWatchLoggingPlugin */; };
 		52B1D2942B46F7590021E93F /* AWSCognitoAuthPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 52B1D2932B46F7590021E93F /* AWSCognitoAuthPlugin */; };
@@ -1397,6 +1399,8 @@
 		52A2E3DC2C58388D00DD8537 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
 		52A94EE62C1785D400ADDB13 /* ListEntitiesByEntityTypeAndPublishAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListEntitiesByEntityTypeAndPublishAt.swift; sourceTree = "<group>"; };
 		52A94F6E2C20E63700ADDB13 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
+		52ACD2F42D0802310047B8FF /* UltraUpsellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UltraUpsellView.swift; sourceTree = "<group>"; };
+		52ACD2F62D0802550047B8FF /* UltraLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UltraLogo.swift; sourceTree = "<group>"; };
 		52B1D2992B4761630021E93F /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
 		52B1D2A62B4A54890021E93F /* AuthSessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionModel.swift; sourceTree = "<group>"; };
 		52B3AE0F2C07AFAF0086F801 /* GetCourse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCourse.swift; sourceTree = "<group>"; };
@@ -2610,6 +2614,7 @@
 		5203D7302B98E633009101A6 /* Vectors */ = {
 			isa = PBXGroup;
 			children = (
+				52ACD2F62D0802550047B8FF /* UltraLogo.swift */,
 				5203D7312B98E643009101A6 /* GrowthDayLogo.swift */,
 				52E1F5722BDAA70B0054493C /* ChatIcon.swift */,
 				52E1F5742BDAA7490054493C /* ShareIcon.swift */,
@@ -2952,6 +2957,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				52ACD2F42D0802310047B8FF /* UltraUpsellView.swift */,
 				C09E69C22CF2732000689521 /* HTMLTextView.swift */,
 				7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */,
 				7C72B3BE2CE5F09B00D9315E /* CommunityFeed */,
@@ -4370,6 +4376,7 @@
 				C02DCA132CD88F7F002E255E /* AlreadyHaveAccountView.swift in Sources */,
 				C02DCA142CD88F7F002E255E /* EmailInputField.swift in Sources */,
 				C02DCA152CD88F7F002E255E /* ErrorTextView.swift in Sources */,
+				52ACD2F52D0802310047B8FF /* UltraUpsellView.swift in Sources */,
 				C02DCA162CD88F7F002E255E /* LogoView.swift in Sources */,
 				C02DCA172CD88F7F002E255E /* PasswordInputField.swift in Sources */,
 				C02DCA182CD88F7F002E255E /* TitleView.swift in Sources */,
@@ -4534,6 +4541,7 @@
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,
 				7C0CE1C62C81C8C0001682DD /* CourseChapter.swift in Sources */,
 				52855F882C73894D00492EF3 /* AccountInfoView.swift in Sources */,
+				52ACD2F72D0802550047B8FF /* UltraLogo.swift in Sources */,
 				5287CB2E2C74FD6500DC74B2 /* Validators.swift in Sources */,
 				4C0742762C8644A9000A792E /* ChecklistSnackbar.swift in Sources */,
 				522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */,

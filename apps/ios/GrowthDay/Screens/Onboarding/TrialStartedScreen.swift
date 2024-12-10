@@ -35,7 +35,7 @@ struct TrialStartScreen: View {
             TitleView(
                 title: "Your 7 day trial has started",
                 subtitle: "First 7 days free, cancel anytime",
-                color: Color.black
+                color: Color.textPrimary
             )
             
             Spacer()
@@ -62,11 +62,11 @@ struct TrialStartScreen: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(trialSteps[index].title)
                                     .font(.headline)
-                                    .foregroundColor(.black)
+                                    .foregroundColor(.textPrimary)
                                 
                                 Text(trialSteps[index].description)
                                     .font(.body)
-                                    .foregroundColor(.black)
+                                    .foregroundColor(Color.textSecondary)
                                     .fixedSize(
                                         horizontal: false, vertical: true)
                             }

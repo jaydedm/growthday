@@ -3,10 +3,13 @@ import Amplify
 
 struct ViewAllScreen: View {
     var entityType: EntityType
+    var isUltra: Bool = false
     @State var feedItems: [any Searchable] = []
     @State var pageStart: Int = 0
     @State var allItemsFetched = false
     @State var total: Int?
+    @State var isUltraUser: Bool = false
+    @State var isShowingUltraUpsell: Bool = false
     let pageSize: Int = 20
     var title: String {
         switch entityType {
@@ -57,19 +60,38 @@ struct ViewAllScreen: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(alignment: .leading) {
                 ForEach(Array(feedItems.enumerated()), id: \.element.id) { index, item in
-                    SearchCard(item: item)
-                        .onAppear {
-                            if index == feedItems.count - 2 {
-                                Task {
-                                    await fetchEntities()
+                    VStack {
+                        SearchCard(item: item)
+                            .disabled(isUltra && !isUltraUser)
+                            .onAppear {
+                                if index == feedItems.count - 2 {
+                                    Task {
+                                        await fetchEntities()
+                                    }
                                 }
                             }
+                            .padding(.bottom, 8)
+                    }
+                    .simultaneousGesture(TapGesture().onEnded {
+                        if isUltra && !isUltraUser {
+                            isShowingUltraUpsell = true
                         }
-                        .padding(.bottom, 8)
+                    })
                 }
-            }.padding()
+            }
+            .sheet(isPresented: $isShowingUltraUpsell) {
+                UltraUpsellView()
+            }
+            .padding()
         }
         .onAppear(perform: { Task { await fetchEntities() }})
+        .onFirstAppear {
+            Task {
+                if isUltra {
+                    isUltraUser = await RevenueCatService.hasValidEntitlement([.ultra])
+                }
+            }
+        }
         .navigationTitle(title)
     }
 }

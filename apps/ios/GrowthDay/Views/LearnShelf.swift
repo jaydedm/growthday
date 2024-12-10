@@ -6,6 +6,9 @@ struct LearnShelf: View {
     var id: String? = nil
     var showAll: Bool = true
     var height: Double = 161
+    @State var isUltraUser: Bool = false
+    @State var isShowingUltraUpsell: Bool = false
+    
     var body: some View {
         if !items.isEmpty {
             VStack(alignment: .leading) {
@@ -19,7 +22,7 @@ struct LearnShelf: View {
                     
                     
                     if showAll, let entityType = items.first?.entityType {
-                        NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType)) {
+                        NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType, isUltra: title == "ULTRA")) {
                             Text("View All")
                         }.buttonStyle(.inline)
                     }
@@ -35,13 +38,29 @@ struct LearnShelf: View {
                                     EventCard(item: eventItem, index: index, width: 286)
                                 } else {
                                     LearnCard(item: items[index], index: index, parentId: id)
+                                        .disabled(!isUltraUser)
                                 }
                             }
+                            .sheet(isPresented: $isShowingUltraUpsell) {
+                                UltraUpsellView()
+                            }
+                            .simultaneousGesture(TapGesture().onEnded {
+                                if !isUltraUser && title == "ULTRA" {
+                                    isShowingUltraUpsell = true
+                                }
+                            })
                         }
                     }
                 }
                 .contentMargins(.horizontal, 16)
                 .frame(height: height)
+            }
+            .onFirstAppear {
+                Task {
+                    if title == "ULTRA" {
+                        isUltraUser = await RevenueCatService.hasValidEntitlement([.ultra])
+                    }
+                }
             }
         }
     }

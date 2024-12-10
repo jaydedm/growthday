@@ -11,13 +11,13 @@ struct LearnStack: View {
             LearnScreen()
                 .navigationDestination(for: LearnStackNavigationPath.self) { destination in
                     switch destination {
-                    case .viewAll(let entityType):
+                    case .viewAll(let entityType, let isUltra):
                         if entityType == .challenge {
                             ChallengeViewAllScreen()
                         }else if entityType == .event {
                             EventViewAllScreen()
                         }  else {
-                            ViewAllScreen(entityType: entityType)
+                            ViewAllScreen(entityType: entityType, isUltra: isUltra)
                         }
                     case .challengeDetail(let challengeId):
                         ChallengeScreen(challengeId: challengeId)
@@ -32,7 +32,7 @@ struct LearnStack: View {
 }
 
 enum LearnStackNavigationPath: Hashable {
-    case viewAll(entityType: EntityType)
+    case viewAll(entityType: EntityType, isUltra: Bool = false)
     case challengeDetail(challengeId: String)
     case eventDetail(eventId: String)
     

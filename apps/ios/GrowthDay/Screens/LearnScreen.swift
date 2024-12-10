@@ -27,6 +27,8 @@ struct LearnScreen: View {
                     LearnShelf(items: learnData.popular, title: "Popular", id: "recommendations-entity-carousel", showAll: false)
                     LearnShelf(items: learnData.masterclass, title: "Masterclass Series")
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
+                    LearnShelf(items: learnData.ultra, title: "ULTRA")
+                    LearnShelf(items: learnData.chpc, title: "CHPC")
                 }
             }
         }
@@ -43,11 +45,11 @@ struct LearnScreen: View {
         .toolbar {
             Toolbars.learnToolbar(isShowingBrendonAI: $isShowingBrendonAI, dismiss: dismiss)
         }
+        .onFirstAppear {
+            learnData.onAppear()
+        }
         .refreshable {
-            Task {
-                await learnData.fetchRecentlyPlayed()
-                await learnData.fetchLearnScreenEntities() 
-            }
+            learnData.onAppear()
         }
     }
 }

@@ -11,22 +11,26 @@ import Amplify
     var masterclass: [any Searchable] = []
     var challenges: [any Searchable] = []
     var events: [any Searchable] = []
+    var chpc: [any Searchable] = []
+    var ultra: [any Searchable] = []
     var recommendationId: String?
     
-    init() {
+    func onAppear() {
         Task {
             await fetchRecentlyPlayed()
         }
         
         Task {
-            await (
-                fetchLearnScreenEntities()
-            )
+            await fetchInitialLearnScreenEntities()
+        }
+        
+        Task {
+            await fetchDeferredLearnScreenEntities()
         }
     }
     
-    func fetchLearnScreenEntities() async {
-        let response = await GrowthDayAPI.query(request: .getLearnScreenEntities())
+    func fetchInitialLearnScreenEntities() async {
+        let response = await GrowthDayAPI.query(request: .getInitialLearnScreenEntities())
         
         if let courseResults = response?.courses {
             courses = getConcreteModels(for: courseResults)
@@ -35,6 +39,14 @@ import Amplify
         if let replayResults = response?.replays {
             replays = getConcreteModels(for: replayResults)
         }
+        
+        if let eventResults = response?.events {
+            events = getConcreteModels(for: eventResults)
+        }
+    }
+    
+    func fetchDeferredLearnScreenEntities() async {
+        let response = await GrowthDayAPI.query(request: .getDeferredLearnScreenEntities())
         
         if let topPicksResults = response?.topPicks {
             topPicks = getConcreteModels(for: topPicksResults)
@@ -56,8 +68,12 @@ import Amplify
             challenges = getConcreteModels(for: challengeResults)
         }
         
-        if let eventResults = response?.events {
-            events = getConcreteModels(for: eventResults)
+        if let chpcResults = response?.chpc {
+            chpc = getConcreteModels(for: chpcResults)
+        }
+        
+        if let ultraResults = response?.ultra {
+            ultra = getConcreteModels(for: ultraResults)
         }
     }
     

@@ -3,28 +3,48 @@ import Amplify
 import AWSPluginsCore
 
 extension GraphQLRequest {
-    static func getLearnScreenEntities() -> GraphQLRequest<LearnScreenResponse> {
+    static func getInitialLearnScreenEntities() async -> GraphQLRequest<LearnScreenInitialResponse> {
+        let isUserCHPCOrULTRA = await RevenueCatService.hasValidEntitlement(Entitlement.chpcOrUltra)
+        let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key } ?? []
         let document = """
-        query GetCoursesAndReplaysAndChallenges {
-          courses: \(browseEntities(for: .course))
-          replays: \(browseEntities(for: .replay))
-          topPicks: \(getDocument(for: .topPicks))
-          trending: \(getDocument(for: .trendingNow))
-          popular: \(getDocument(for: .mostPopular))
-          masterclass: \(browseEntities(for: .course, tags: ["masterclass"]))
-          events: \(browseEntities(for: .event, sortField: "startTime", sortDirection: "ASC"  ))
-          challenges: \(browseEntities(for: .challenge))
+        query GetInitialLearnScreenEntities {
+          courses: \(browseEntities(for: .course, userEntitlements: userEntitlements))
+          replays: \(browseEntities(for: .replay, userEntitlements: userEntitlements))
+          events: \(browseEntities(for: .event, sortField: "startTime", sortDirection: "ASC", userEntitlements: userEntitlements))
         }
         """
 
-        return GraphQLRequest<LearnScreenResponse>(
+        return GraphQLRequest<LearnScreenInitialResponse>(
             document: document,
-            responseType: LearnScreenResponse.self,
+            responseType: LearnScreenInitialResponse.self,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
     }
     
-    static func browseEntity(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC") -> GraphQLRequest<searchResults> {
+    static func getDeferredLearnScreenEntities() async -> GraphQLRequest<LearnScreenDeferredResponse> {
+        let isUserCHPCOrULTRA = await RevenueCatService.hasValidEntitlement(Entitlement.chpcOrUltra)
+        let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key } ?? []
+        let document = """
+        query GetDeferredLearnScreenEntities {
+          topPicks: \(getDocument(for: .topPicks))
+          trending: \(getDocument(for: .trendingNow))
+          popular: \(getDocument(for: .mostPopular))
+          masterClass: \(browseEntities(for: .course, tags: ["masterclass"]))
+          challenges: \(browseEntities(for: .challenge, userEntitlements: userEntitlements))
+          chpc: \(browseEntities(for: .course, tags: ["chpc"]))
+          ultra: \(browseEntities(for: .course, tags: ["ultra"]))
+        }
+        """
+
+        return GraphQLRequest<LearnScreenDeferredResponse>(
+            document: document,
+            responseType: LearnScreenDeferredResponse.self,
+            authMode: AWSAuthorizationType.amazonCognitoUserPools
+        )
+    }
+    
+    static func browseEntity(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC") async -> GraphQLRequest<searchResults> {
+        let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key }
         let document = """
         query BrowseEntities {
           \(browseEntities(
@@ -34,7 +54,8 @@ extension GraphQLRequest {
                 pageSize: pageSize,
                 pageStart: pageStart,
                 sortField: sortField,
-                sortDirection: sortDirection
+                sortDirection: sortDirection,
+                userEntitlements: userEntitlements ?? []
             ))
         }
         """
@@ -47,9 +68,9 @@ extension GraphQLRequest {
         )
     }
     
-    private static func browseEntities(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC") -> String {
+    private static func browseEntities(for entityType: EntityType, tags: [String] = [], liveState: EntityLiveState? = nil, pageSize: Int? = 12, pageStart: Int = 0, sortField: String? = "publishAt", sortDirection: String? = "DESC", userEntitlements: [String] = []) -> String {
         let doc = """
-          browseEntities(tags: \(tags), entityType: "\(entityType.rawValue)", liveState: "\(liveState != nil ? "\(liveState!.rawValue)" : "")", pageSize: \(pageSize!), pageStart: \(pageStart), sortField: "\(sortField!)", sortDirection: "\(sortDirection!)") {
+          browseEntities(tags: \(tags), entityType: "\(entityType.rawValue)", liveState: "\(liveState != nil ? "\(liveState!.rawValue)" : "")", pageSize: \(pageSize!), pageStart: \(pageStart), sortField: "\(sortField!)", sortDirection: "\(sortDirection!)", userEntitlements: \(userEntitlements)) {
             total
             took
             suggest
@@ -127,13 +148,18 @@ extension GraphQLRequest {
     }
 }
 
-struct LearnScreenResponse: Codable {
+struct LearnScreenInitialResponse: Codable {
     var courses: searchResults
     var replays: searchResults
+    var events: searchResults
+}
+
+struct LearnScreenDeferredResponse: Codable {
     var topPicks: RecommendedResult
     var trending: RecommendedResult
     var popular: RecommendedResult
-    var masterclass: searchResults
+    var masterclass: searchResults?
     var challenges: searchResults
-    var events: searchResults
+    var chpc: searchResults?
+    var ultra: searchResults?
 }

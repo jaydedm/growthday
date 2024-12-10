@@ -109,7 +109,11 @@ enum Entitlement: String, CaseIterable {
     case starter = "01_STARTER"
     case pro = "01_PRO"
     case mastery = "01_MASTERY"
-    case chpc = "03_CHPC"
+    case chpcActive = "03_CHPC_ACTIVE"
+    case chpcNew = "03_CHPC_NEW"
+    case chpcCharge = "03_CHPC_CHARGE"
+    case chpcDeclaration = "03_CHPC_DECLARATION"
+    case chpcLeadership = "03_CHPC_LEADERSHIP"
     case ultra = "06_ULTRA"
     case teams = "05_TEAMS"
     case audioCourses = "01_AUDIO_COURSES"
@@ -132,6 +136,10 @@ enum Entitlement: String, CaseIterable {
     
     static var baseSubscription: [Entitlement] {
         [.starter, .pro, .mastery]
+    }
+    
+    static var chpcOrUltra: [Entitlement] {
+        [.chpcActive, .chpcNew, .ultra]
     }
     
     static var mediaPlayback: [Entitlement] {
