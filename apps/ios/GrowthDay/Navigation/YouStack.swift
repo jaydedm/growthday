@@ -41,7 +41,7 @@ struct YouStack: View {
                     MenuItem(iconName: "notes", title: "Notes", destination: .searchNotes)
                     MenuItem(iconName: "checklist", title: "Checklist", destination: .checklist)
                     MenuItem(iconName: "lifescore", title: "Life Scores", destination: .lifeScores)
-                    MenuItem(iconName: "give_gift", title: "Give a Gift", destination: .giveAGift)
+//                    MenuItem(iconName: "give_gift", title: "Give a Gift", destination: .giveAGift)
                     MenuItem(iconName: "referral_program", title: "Ambassador Program", destination: .referral)
                 }
                 .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 24))
