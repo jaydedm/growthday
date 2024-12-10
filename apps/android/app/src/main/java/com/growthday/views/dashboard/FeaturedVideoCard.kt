@@ -66,6 +66,7 @@ import com.growthday.styles.Neutral50_Dark
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.SkeletonView
 import kotlinx.coroutines.launch
 
@@ -132,6 +133,7 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
     val playerModel = rememberPlayerViewModel()
     val scope = rememberCoroutineScope()
     val cornerRadius = with(density) { 12.dp.toPx() }
+    val paywallProvider = LocalPaywallProviderModel.current
 
     val gradientColors =
         if (isSystemInDarkTheme())
@@ -166,7 +168,9 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
         if (autoplay) {
             featuredVideo.act(
                 ActionContext(
-                    playerModel = playerModel, appContext = context
+                    playerModel = playerModel,
+                    appContext = context,
+                    paywallProvider = paywallProvider
                 )
             )
         }
@@ -196,7 +200,9 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
                 scope.launch {
                     featuredVideo.act(
                         ActionContext(
-                            playerModel = playerModel, appContext = context
+                            playerModel = playerModel,
+                            appContext = context,
+                            paywallProvider = paywallProvider
                         )
                     )
                 }

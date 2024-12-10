@@ -12,11 +12,13 @@ import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.views.LocalPaywallProviderModel
 
 
 @Composable
 fun RecentlyPlayedShelf(recentlyPlayed: List<RecentlyPlayed>, modifier: Modifier = Modifier) {
     val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
     val context = LocalContext.current
     LazyRow(
         modifier = modifier
@@ -30,7 +32,8 @@ fun RecentlyPlayedShelf(recentlyPlayed: List<RecentlyPlayed>, modifier: Modifier
                         recentlyPlayed[it].act(
                             ActionContext(
                                 appContext = context,
-                                playerModel = playerModel
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
                             )
                         )
                     },

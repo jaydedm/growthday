@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.models.CommunityFeedListViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.views.LocalPaywallProviderModel
 import kotlinx.coroutines.launch
 
 @Composable
@@ -26,6 +27,7 @@ fun CommunityFeedCard(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val player = rememberPlayerViewModel()
+    val paywallModel = LocalPaywallProviderModel.current
 
     Column(
         modifier = Modifier
@@ -44,7 +46,8 @@ fun CommunityFeedCard(
                         viewModel.navigateToEntity(
                             entityId = item.entityInfo?.entityId,
                             player = player,
-                            context = context
+                            context = context,
+                            paywallProvider = paywallModel
                         )
                     }
                 }
@@ -67,7 +70,8 @@ fun CommunityFeedCard(
                     viewModel.navigateToEntity(
                         entityId = item.entityInfo?.entityId,
                         player = player,
-                        context = context
+                        context = context,
+                        paywallProvider = paywallModel
                     )
                 }
             },

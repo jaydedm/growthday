@@ -70,6 +70,7 @@ import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.event.EventCard
 import com.growthday.views.learn.EntityCard
 import com.growthday.views.learn.LearnSearchView
@@ -90,6 +91,7 @@ fun LearnScreen(
     childEntityId: String? = null,
 ) {
     val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
     val learnModel: LearnScreenModel = hiltViewModel()
     val searchModel = remember { SearchModel() }
 
@@ -132,7 +134,8 @@ fun LearnScreen(
             act(
                 ActionContext(
                     appContext = context,
-                    playerModel = playerModel
+                    playerModel = playerModel,
+                    paywallProvider = paywallProvider
                 )
             )
         }
@@ -374,6 +377,7 @@ private fun ChallengeShelf(
 @Composable
 private fun MasterclassShelf(hits: List<SearchHit>) {
     val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
     val playerModel = rememberPlayerViewModel()
     LazyRow(
         Modifier
@@ -389,7 +393,8 @@ private fun MasterclassShelf(hits: List<SearchHit>) {
                         entity.act(
                             ActionContext(
                                 appContext = context,
-                                playerModel = playerModel
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
                             )
                         )
                     },
@@ -405,6 +410,7 @@ private fun MasterclassShelf(hits: List<SearchHit>) {
 private fun RecommendedShelf(items: List<RecommendedItem>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
     LazyRow(
         Modifier
             .height(180.dp)
@@ -418,7 +424,8 @@ private fun RecommendedShelf(items: List<RecommendedItem>) {
                         items[it].act(
                             ActionContext(
                                 appContext = context,
-                                playerModel = playerModel
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
                             )
                         )
                     },
@@ -435,6 +442,7 @@ private fun RecommendedShelf(items: List<RecommendedItem>) {
 private fun EntityShelf(entities: List<Entity>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
     LazyRow(
         Modifier
             .height(180.dp)
@@ -448,7 +456,8 @@ private fun EntityShelf(entities: List<Entity>) {
                         entities[it].act(
                             ActionContext(
                                 appContext = context,
-                                playerModel = playerModel
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
                             )
                         )
                     },

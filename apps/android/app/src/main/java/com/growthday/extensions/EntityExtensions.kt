@@ -23,8 +23,11 @@ import com.amplifyframework.datastore.generated.model.EntityRelations
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.enums.Entitlement
 import com.growthday.models.Challenge
+import com.growthday.models.PaywallProviderViewModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
+import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
@@ -34,9 +37,21 @@ private const val TAG = "EntityExtensions"
 private const val TEXT_LESSON_URL = "https://fast.wistia.com/embed/medias/ujef37gur7.m3u8"
 
 suspend fun Entity.act(context: ActionContext) {
+    
+    if (requiredEntitlements.contains("06_ULTRA") && !RevenueCatService.hasValidEntitlement(
+            listOf(
+                Entitlement.ULTRA
+            )
+        )
+    ) {
+        context.paywallProvider.showUltraPaywall()
+        return
+    }
+
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
+
     when (entityType) {
         EntityType.REPLAY -> {
             try {
@@ -143,10 +158,10 @@ suspend fun Entity.actDailyFire(context: ActionContext) {
     context.playerModel?.stop()
     MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
     MediaPlayerUIState.isVisible.postValue(true)
-        this.getMediaItems().let { items ->
-            context.playerModel?.initialize()
-            context.playerModel?.add(items)
-        }
+    this.getMediaItems().let { items ->
+        context.playerModel?.initialize()
+        context.playerModel?.add(items)
+    }
 }
 
 fun Entity.getImageUrl(): String? = images?.firstOrNull()?.url
@@ -356,6 +371,7 @@ fun CommunityItemEntityInfo.getThumbImageUrl(): String? =
 data class ActionContext(
     val playerModel: MediaPlayerViewModel? = null,
     val navController: NavHostController? = null,
+    val paywallProvider: PaywallProviderViewModel,
     val appContext: Context,
 )
 

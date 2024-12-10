@@ -41,6 +41,7 @@ suspend fun listEntitiesByType(
                             SelectionSet("validUntil"),
                             SelectionSet("liveState"),
                             SelectionSet("duration"),
+                            SelectionSet("requiredEntitlements"),
                             SelectionSet(
                                 "assets",
                                 hashSetOf(

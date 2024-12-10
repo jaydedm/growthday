@@ -64,6 +64,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.CustomHtmlTextComponent
 import com.growthday.views.GrowthCoinSnackbar
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.ShareContent
 import com.growthday.views.player.TaskDailyFirePlayer
 import kotlinx.coroutines.async
@@ -90,7 +91,10 @@ fun ChallengeTasksTab(
     val hasCompletedPreviousDay = selectedDayStatus?.isEnabled ?: true
     val restrictionMessage = when {
         !isUserInChallenge -> stringResource(R.string.join_challenge_to_unlock)
-        uiState.challenge?.hasLockedMessage(context) != null -> uiState.challenge.hasLockedMessage(context)
+        uiState.challenge?.hasLockedMessage(context) != null -> uiState.challenge.hasLockedMessage(
+            context
+        )
+
         selectedDayStatus?.nextDayRestrictionMessage != null -> selectedDayStatus.nextDayRestrictionMessage
         !hasCompletedPreviousDay -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null
@@ -194,6 +198,7 @@ fun TaskItem(
     var playbackImage by remember { mutableStateOf<String?>(null) }
     var isMediaLoading by remember { mutableStateOf(false) }
     var isCompleteLoading by remember { mutableStateOf(false) }
+    val paywallProvider = LocalPaywallProviderModel.current
 
     val handleCompleteClick = {
         isCompleteLoading = true
@@ -300,7 +305,8 @@ fun TaskItem(
                                     task.act(
                                         ActionContext(
                                             playerModel = playerModel,
-                                            appContext = context
+                                            appContext = context,
+                                            paywallProvider = paywallProvider
                                         )
                                     )
                                 }

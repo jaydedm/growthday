@@ -42,9 +42,9 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.onCommentUpdateSubscriptionById
-import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.comments.RepliesListView
 import com.growthday.views.community.CommunityFeedCardHeader
 import com.growthday.views.community.CommunityFeedComment
@@ -55,7 +55,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommunityFeedDetailScreen() {
-    val viewModel = hiltViewModel<CommunityFeedListViewModel>(LocalContext.current as ComponentActivity)
+    val viewModel =
+        hiltViewModel<CommunityFeedListViewModel>(LocalContext.current as ComponentActivity)
 
     val item by viewModel.communityItem.collectAsState()
 
@@ -63,6 +64,7 @@ fun CommunityFeedDetailScreen() {
     var likesCount by remember { mutableIntStateOf(item?.likesCount ?: 0) }
     var commentsCount by remember { mutableIntStateOf(item?.commentsCount ?: 0) }
     var onCommentUpdateSubscriptionState by remember { mutableStateOf(SubscriptionConnectionState.DISCONNECTED) }
+    val paywallProvider = LocalPaywallProviderModel.current
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
     val player = rememberPlayerViewModel()
@@ -142,7 +144,8 @@ fun CommunityFeedDetailScreen() {
                                     viewModel.navigateToEntity(
                                         entityId = updatedItem.entityInfo?.entityId,
                                         player = player,
-                                        context = context
+                                        context = context,
+                                        paywallProvider = paywallProvider
                                     )
                                 }
                             }
@@ -162,7 +165,8 @@ fun CommunityFeedDetailScreen() {
                                 viewModel.navigateToEntity(
                                     entityId = updatedItem.entityInfo?.entityId,
                                     player = player,
-                                    context = context
+                                    context = context,
+                                    paywallProvider = paywallProvider
                                 )
                             }
                         },

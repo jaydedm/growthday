@@ -84,6 +84,7 @@ fun EntityInfiniteScrollCard(entity: Entity) {
     val authNavController = LocalAuthNavController.current
 
     val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     Row(
@@ -95,15 +96,18 @@ fun EntityInfiniteScrollCard(entity: Entity) {
                     EntityType.CHALLENGE -> {
                         authNavController.navigate("${Screen.Challenge.route}/${entity.id}")
                     }
+
                     EntityType.EVENT -> {
                         authNavController.navigate("${Screen.EventDetails.route}/${entity.id}")
                     }
+
                     else -> {
                         scope.launch {
                             entity.act(
                                 ActionContext(
                                     playerModel = playerModel,
                                     appContext = context,
+                                    paywallProvider = paywallProvider
                                 )
                             )
                             navController.popBackStack()

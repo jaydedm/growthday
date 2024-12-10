@@ -25,7 +25,7 @@ import javax.inject.Inject
 import kotlin.math.max
 
 @HiltViewModel
-class CommunityFeedListViewModel @Inject constructor(): ViewModel() {
+class CommunityFeedListViewModel @Inject constructor() : ViewModel() {
 
     private val _communityItems = MutableStateFlow<List<CommunityItem>>(emptyList())
     val communityItems: StateFlow<List<CommunityItem>> = _communityItems
@@ -177,6 +177,7 @@ class CommunityFeedListViewModel @Inject constructor(): ViewModel() {
         entityId: String?,
         context: Context,
         player: MediaPlayerViewModel,
+        paywallProvider: PaywallProviderViewModel
     ) {
         currentJob?.cancel()
         currentJob = viewModelScope.launch {
@@ -187,7 +188,8 @@ class CommunityFeedListViewModel @Inject constructor(): ViewModel() {
                         entity.act(
                             ActionContext(
                                 playerModel = player,
-                                appContext = context
+                                appContext = context,
+                                paywallProvider = paywallProvider
                             )
                         )
                     }
@@ -196,7 +198,8 @@ class CommunityFeedListViewModel @Inject constructor(): ViewModel() {
                         entity.actDailyFire(
                             ActionContext(
                                 playerModel = player,
-                                appContext = context
+                                appContext = context,
+                                paywallProvider = paywallProvider
                             )
                         )
                     }

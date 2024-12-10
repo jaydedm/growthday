@@ -4,6 +4,8 @@ import android.util.Log
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.enums.Entitlement
+import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.PlayerMode
@@ -11,16 +13,20 @@ import com.growthday.views.player.PlayerMode
 private val TAG = "RecentlyPlayedExtensions"
 
 suspend fun RecentlyPlayed.act(context: ActionContext) {
-    context.playerModel?.stop()
-    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
-    MediaPlayerUIState.isVisible.postValue(true)
     when (entityType) {
         EntityType.COURSE -> {
+
             try {
                 getEntity(
                     slugId = entityId,
                     withChildren = true
                 )?.let { course ->
+
+                    if (requiresUltraEntitlement(course.requiredEntitlements)) {
+                        context.paywallProvider.showUltraPaywall()
+                        return
+                    }
+
                     val childList = course.getChildList().sortedBy { it.order }
 
                     // Create a map of entityId to RecentlyPlayedChild for quick lookup
@@ -47,7 +53,13 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
 
         EntityType.REPLAY -> {
             try {
-                getEntity(entityId)?.getMediaItems()
+                getEntity(entityId)?.let { replay ->
+                    if (requiresUltraEntitlement(replay.requiredEntitlements)) {
+                        context.paywallProvider.showUltraPaywall()
+                        return
+                    }
+                    replay.getMediaItems()
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing Replay media items from RecentlyPlayed: ${e.message}")
                 emptyList()
@@ -56,6 +68,9 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
 
         else -> null
     }?.let { mediaItems ->
+        context.playerModel?.stop()
+        MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+        MediaPlayerUIState.isVisible.postValue(true)
         if (mediaItems.isNotEmpty()) {
             context.playerModel?.initialize()
             context.playerModel?.add(mediaItems)
@@ -63,6 +78,15 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
     }
 }
 
+private suspend fun requiresUltraEntitlement(
+    requiredEntitlements: List<String>,
+): Boolean {
+    return requiredEntitlements.contains("06_ULTRA") && !RevenueCatService.hasValidEntitlement(
+        listOf(
+            Entitlement.ULTRA
+        )
+    )
+}
 
 fun RecentlyPlayed.getImageUrl(): String? {
     return images?.firstOrNull()?.url

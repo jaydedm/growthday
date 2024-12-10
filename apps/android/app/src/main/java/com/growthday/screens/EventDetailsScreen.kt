@@ -37,6 +37,7 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.EventAction
 import com.growthday.models.state.EventDetailsState
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.MediaNote
 import com.growthday.views.event.EventDetailsBottomBar
 import com.growthday.views.event.EventDetailsTopBar
@@ -56,6 +57,7 @@ fun EventDetailsScreen(
     var showNotes by remember { mutableStateOf(false) }
     var showAttending by remember { mutableStateOf(false) }
     var showMeetupOptions by remember { mutableStateOf(false) }
+    val paywallProvider = LocalPaywallProviderModel.current
     val notesSheetState = rememberModalBottomSheetState()
     val meetupOptionState = rememberModalBottomSheetState()
     val attendingState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -114,7 +116,8 @@ fun EventDetailsScreen(
                                     event?.act(
                                         ActionContext(
                                             playerModel = playerModel,
-                                            appContext = context
+                                            appContext = context,
+                                            paywallProvider = paywallProvider
                                         )
                                     )
                                 }

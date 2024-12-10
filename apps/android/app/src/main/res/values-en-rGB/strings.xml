@@ -491,6 +491,7 @@
   <string name="trial_title">Your 7 Day Trial \n has started</string>
   <string name="trial_today_message">Unlock our full suite of tools, Brendon AI, LIVE coaching, and on-demand courses.</string>
   <string name="type">Type</string>
+  <string name="ultra_paywall_details">Join Brendon Burchard\'s private group and success accelerator to advance your life and business!</string>
   <string name="unlock_after_finishing_the_previous_day">Unlock after finishing the previous day</string>
   <string name="unpin">UnPin</string>
   <string name="unsaved_change">Unsaved Changes</string>
@@ -500,7 +501,7 @@
   <string name="upgrade_to_ultra">Upgrade to Ultra</string>
   <string name="upload_cover_image">Upload cover image</string>
   <string name="upload_profile_image">Upload profile image</string>
-  <string name="upsell_header"><![CDATA[The World\'s #1 Membership for Advanced Personal Growth & Success]]></string>
+  <string name="upsell_header">The World\'s #1 Membership for Advanced Personal Growth &amp; Success</string>
   <string name="upsell_message_one">Get access to world-class strategies from top performers anytime to stay ahead and grow faster!</string>
   <string name="upsell_message_three">Stay on track with research-backed tools to measure progress and celebrate every win.</string>
   <string name="upsell_message_two">Fuel your day with insights from the world’s top coaches and build momentum toward your best self.</string>

@@ -45,11 +45,17 @@ import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.services.api.queries.getEntity
+import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.SkeletonCardView
 import kotlinx.coroutines.launch
 
 @Composable
-fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickable: Boolean = true) {
+fun NoteEntityCard(
+    note: Note,
+    showPin: Boolean,
+    showChevron: Boolean,
+    isClickable: Boolean = true
+) {
     var entity by remember { mutableStateOf<Entity?>(null) }
     var course by remember { mutableStateOf<Entity?>(null) }
     var isLoading by remember { mutableStateOf(true) }
@@ -58,6 +64,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
     val scope = rememberCoroutineScope()
     val playerModel = rememberPlayerViewModel()
     val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
 
     val entityTypeBadgeMap = mapOf(
         EntityType.DAILYFIRE to "DAILY FIRE",
@@ -102,6 +109,7 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
                                         ActionContext(
                                             playerModel = playerModel,
                                             appContext = context,
+                                            paywallProvider = paywallProvider
                                         )
                                     )
                                 }
@@ -149,7 +157,9 @@ fun NoteEntityCard(note: Note, showPin: Boolean, showChevron: Boolean, isClickab
                             Icon(
                                 imageVector = Icons.Filled.PushPin,
                                 contentDescription = "Filter",
-                                modifier = Modifier.size(16.dp).rotate(45F),
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .rotate(45F),
 
                                 )
                         }

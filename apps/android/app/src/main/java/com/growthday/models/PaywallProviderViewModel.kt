@@ -19,8 +19,10 @@ import kotlinx.coroutines.launch
 class PaywallProviderViewModel : ViewModel() {
 
     private val _paywallOptions = MutableStateFlow<PaywallOptions?>(null)
-    val paywallOptions: StateFlow<PaywallOptions?> = _paywallOptions
     private val _requiredEntitlements = MutableStateFlow(Entitlement.baseSubscription)
+    private val _showUltraPaywall = MutableStateFlow(false)
+    val paywallOptions: StateFlow<PaywallOptions?> = _paywallOptions
+    val showUltraPaywall: StateFlow<Boolean> = _showUltraPaywall
     val requiredEntitlements: StateFlow<List<Entitlement>> = _requiredEntitlements
 
     private fun fetchCustomerInfo() {
@@ -75,6 +77,14 @@ class PaywallProviderViewModel : ViewModel() {
             dismissRequest = { _paywallOptions.value = null }
         )
             .build()
+    }
+
+    fun showUltraPaywall() {
+        _showUltraPaywall.value = true
+    }
+
+    fun hideUltraPaywall() {
+        _showUltraPaywall.value = false
     }
 
     fun getRequiredEntitlementsFor(entityId: String) {
