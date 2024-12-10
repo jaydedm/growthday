@@ -16,6 +16,7 @@ import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.formatOrder
 import com.growthday.models.state.EventRSVPState
+import com.growthday.services.RevenueCatService
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.SearchHit
@@ -49,6 +50,8 @@ class LearnScreenModel @Inject constructor(
     val challenges = MutableLiveData(emptyList<ChallengeWithProof>())
     val events = MutableLiveData(emptyList<Event>())
     val masterclass = MutableLiveData(emptyList<SearchHit>())
+    val ultra = MutableLiveData(emptyList<SearchHit>())
+    val chpc = MutableLiveData(emptyList<SearchHit>())
 
     val courseFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val replayFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
@@ -58,6 +61,8 @@ class LearnScreenModel @Inject constructor(
     val challengesFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val eventsFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
     val masterclassFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val ultraFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+    val chpcFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
 
     private val _eventRSVPStates = MutableStateFlow<Map<String, EventRSVPState>>(emptyMap())
     val eventRSVPStates: StateFlow<Map<String, EventRSVPState>> = _eventRSVPStates
@@ -96,7 +101,11 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            browseEntity(entityType = EntityType.COURSE, tags = listOf("masterclass"))?.let {
+            browseEntity(
+                entityType = EntityType.COURSE,
+                tags = listOf("masterclass"),
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )?.let {
                 when {
                     it.isEmpty() -> {
                         masterclassFetchStatus.postValue(FetchStatus.NO_RESULTS)
@@ -108,6 +117,44 @@ class LearnScreenModel @Inject constructor(
                     }
                 }
             } ?: masterclassFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            browseEntity(
+                entityType = EntityType.COURSE,
+                tags = listOf("ultra"),
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )?.let {
+                when {
+                    it.isEmpty() -> {
+                        ultraFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        ultra.postValue(it)
+                        ultraFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: ultraFetchStatus.postValue(FetchStatus.ERROR)
+        }
+
+        viewModelScope.launch {
+            browseEntity(
+                entityType = EntityType.COURSE,
+                tags = listOf("chpc"),
+                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            )?.let {
+                when {
+                    it.isEmpty() -> {
+                        chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        chpc.postValue(it)
+                        chpcFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: chpcFetchStatus.postValue(FetchStatus.ERROR)
         }
 
         viewModelScope.launch {

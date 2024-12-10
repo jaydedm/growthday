@@ -6,9 +6,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.MutableLiveData
 import com.amplifyframework.api.ApiException
 import com.amplifyframework.datastore.generated.model.Entity
-import com.growthday.services.api.FetchStatus
+import com.growthday.services.RevenueCatService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Search
+import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.searchEntitiesRequest
 import kotlinx.coroutines.Job
@@ -34,32 +35,34 @@ class SearchModel {
         try {
             val offset = (resultPage.value ?: 0) * limit
             val totalResults = (total.value ?: 0)
-            GrowthDayAPI.query(searchEntitiesRequest(limit, query.value, offset))?.let {
-                AnalyticsService.track(
-                    Search(
-                        debouncedQuery.value,
-                        it.result.total.toInt()
+            val entitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            GrowthDayAPI.query(searchEntitiesRequest(limit, query.value, entitlements, offset))
+                ?.let {
+                    AnalyticsService.track(
+                        Search(
+                            debouncedQuery.value,
+                            it.result.total.toInt()
+                        )
                     )
-                )
 
-                val filteredResults = it.result.hits.filter { hit ->
-                    hit._source.entityType != null &&
-                        hit._source.images.isNotEmpty()
-                }
+                    val filteredResults = it.result.hits.filter { hit ->
+                        hit._source.entityType != null &&
+                            hit._source.images.isNotEmpty()
+                    }
 
-                if (filteredResults.isEmpty()) {
-                    status.postValue(FetchStatus.NO_RESULTS)
-                } else {
-                    val currentResults = searchResults.value
-                    val updatedResults = currentResults?.plus(
-                        filteredResults.map { hit -> hit._source }
-                    )
-                    status.postValue(FetchStatus.SUCCESS)
-                    resultPage.postValue(resultPage.value?.plus(1))
-                    total.postValue(totalResults.plus(it.result.total.toInt()))
-                    searchResults.postValue(updatedResults)
+                    if (filteredResults.isEmpty()) {
+                        status.postValue(FetchStatus.NO_RESULTS)
+                    } else {
+                        val currentResults = searchResults.value
+                        val updatedResults = currentResults?.plus(
+                            filteredResults.map { hit -> hit._source }
+                        )
+                        status.postValue(FetchStatus.SUCCESS)
+                        resultPage.postValue(resultPage.value?.plus(1))
+                        total.postValue(totalResults.plus(it.result.total.toInt()))
+                        searchResults.postValue(updatedResults)
+                    }
                 }
-            }
         } catch (e: ApiException) {
             Log.e(tag, e.toString())
         }
@@ -72,7 +75,8 @@ class SearchModel {
         try {
             val offset = (resultPage.value ?: 1) * limit
             val totalResults = (total.value ?: 0)
-            GrowthDayAPI.query(searchEntitiesRequest(limit, query.value, offset))
+            val entitlements = RevenueCatService.getUserEntitlements().map { it.value }
+            GrowthDayAPI.query(searchEntitiesRequest(limit, query.value, entitlements, offset))
                 ?.let {
                     val currentResults = searchResults.value
 

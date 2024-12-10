@@ -106,6 +106,8 @@ fun LearnScreen(
     val trending by learnModel.trending.observeAsState()
     val popular by learnModel.popular.observeAsState()
     val masterclass by learnModel.masterclass.observeAsState()
+    val ultra by learnModel.ultra.observeAsState()
+    val chcp by learnModel.chpc.observeAsState()
 
     val courseFetchStatus by learnModel.courseFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val replayFetchStatus by learnModel.replayFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
@@ -115,6 +117,8 @@ fun LearnScreen(
     val trendingFetchStatus by learnModel.trendingFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val popularFetchStatus by learnModel.popularFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
     val masterclassFetchStatus by learnModel.masterclassFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val ultraFetchStatus by learnModel.ultraFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+    val chcpFetchStatus by learnModel.chpcFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
 
     val authNavController = LocalAuthNavController.current
     val searchResults by searchModel.searchResults.observeAsState(emptyList())
@@ -148,7 +152,6 @@ fun LearnScreen(
                 .testTag(Identifiers.Screens.Learn.title)
         ) {
             LearnToolbar(authNavController)
-
             LearnContent(
                 isSearching = isSearching,
                 searchStatus = searchStatus,
@@ -172,7 +175,11 @@ fun LearnScreen(
                 popular = popular,
                 popularFetchStatus = popularFetchStatus,
                 masterclass = masterclass,
-                masterclassFetchStatus = masterclassFetchStatus
+                masterclassFetchStatus = masterclassFetchStatus,
+                ultra = ultra,
+                ultraFetchStatus = ultraFetchStatus,
+                chcp = chcp,
+                chcpFetchStatus = chcpFetchStatus
             )
         }
     }
@@ -203,6 +210,10 @@ private fun LearnContent(
     popularFetchStatus: FetchStatus,
     masterclass: List<SearchHit>?,
     masterclassFetchStatus: FetchStatus,
+    ultra: List<SearchHit>?,
+    ultraFetchStatus: FetchStatus,
+    chcp: List<SearchHit>?,
+    chcpFetchStatus: FetchStatus,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -221,24 +232,9 @@ private fun LearnContent(
                 searchModel = searchModel
             )
         } else {
-            events?.let { eventsList ->
-                Spacer(modifier = Modifier.padding(top = 8.dp))
-                EventsShelfHeader()
-                when (eventsFetchStatus) {
-                    FetchStatus.LOADING_DATA -> LoadingIndicator()
-                    FetchStatus.SUCCESS -> EventShelf(
-                        events = eventsList,
-                        onNavigateToDetails = {
-                            authNavController.navigate("${Screen.EventDetails.route}/$it")
-                        }
-                    )
-
-                    else -> NoContentView()
-                }
-            }
             recentlyPlayed?.let {
                 if (it.isNotEmpty()) {
-                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    Spacer(modifier = Modifier.padding(top = 8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -254,6 +250,21 @@ private fun LearnContent(
                         recentlyPlayed = it,
                         modifier = Modifier.height(180.dp)
                     )
+                }
+            }
+            events?.let { eventsList ->
+                Spacer(modifier = Modifier.padding(top = 24.dp))
+                EventsShelfHeader()
+                when (eventsFetchStatus) {
+                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                    FetchStatus.SUCCESS -> EventShelf(
+                        events = eventsList,
+                        onNavigateToDetails = {
+                            authNavController.navigate("${Screen.EventDetails.route}/$it")
+                        }
+                    )
+
+                    else -> NoContentView()
                 }
             }
             replays?.let {
@@ -346,6 +357,34 @@ private fun LearnContent(
                         }
 
                     else -> NoContentView()
+                }
+            }
+            ultra?.let {
+                if (ultra.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    UltraShelfHeader(
+                        hits = ultra,
+                        status = ultraFetchStatus
+                    )
+                    when (ultraFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> UltraShelf(hits = it)
+                        else -> NoContentView()
+                    }
+                }
+            }
+            chcp?.let {
+                if (chcp.isNotEmpty()) {
+                    Spacer(modifier = Modifier.padding(top = 24.dp))
+                    ChcpShelfHeader(
+                        hits = chcp,
+                        status = chcpFetchStatus
+                    )
+                    when (chcpFetchStatus) {
+                        FetchStatus.LOADING_DATA -> LoadingIndicator()
+                        FetchStatus.SUCCESS -> ChcpShelf(hits = it)
+                        else -> NoContentView()
+                    }
                 }
             }
         }
@@ -555,6 +594,140 @@ private fun MasterclassShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
                 }
             ) {
                 ViewAllLabel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun UltraShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
+    val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.ultra_courses),
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
+        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
+            val entityType = hits.first()._source?.entityType?.name
+            Button(
+                modifier = Modifier
+                    .height(35.dp)
+                    .padding(end = 16.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/$entityType"
+                        )
+                    }
+                }
+            ) {
+                ViewAllLabel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChcpShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
+    val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.chcp_courses),
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
+        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
+            val entityType = hits.first()._source?.entityType?.name
+            Button(
+                modifier = Modifier
+                    .height(35.dp)
+                    .padding(end = 16.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/$entityType"
+                        )
+                    }
+                }
+            ) {
+                ViewAllLabel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun UltraShelf(hits: List<SearchHit>) {
+    val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
+    val playerModel = rememberPlayerViewModel()
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = hits.size) {
+            val entity = hits[it]._source
+            entity?.getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        entity.act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
+                            )
+                        )
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = entity.description
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChcpShelf(hits: List<SearchHit>) {
+    val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
+    val playerModel = rememberPlayerViewModel()
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = hits.size) {
+            val entity = hits[it]._source
+            entity?.getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        entity.act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
+                            )
+                        )
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = entity.description
+                )
             }
         }
     }

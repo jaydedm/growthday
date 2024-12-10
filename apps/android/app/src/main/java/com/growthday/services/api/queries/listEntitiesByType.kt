@@ -124,6 +124,7 @@ suspend fun getRecommendations(
 suspend fun browseEntity(
     entityType: EntityType,
     tags: List<String>,
+    userEntitlements: List<String>,
     sortDirection: String = "DESC",
     pageSize: Int = 20,
     pageStart: Int = 0,
@@ -131,12 +132,15 @@ suspend fun browseEntity(
 ): List<SearchHit>? {
     val operationName = "browseEntities"
     val tagsJson = tags.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
+    val entitlementsJson =
+        userEntitlements.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
 
     val document = """
         query BrowseEntities {
             $operationName(
                 entityType: "$entityType",
                 tags: $tagsJson,
+                userEntitlements: $entitlementsJson
                 sortDirection: "$sortDirection",
                 pageSize: $pageSize,
                 pageStart: $pageStart,

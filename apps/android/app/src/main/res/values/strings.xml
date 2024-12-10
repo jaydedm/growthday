@@ -597,4 +597,6 @@
   <string name="chat_label">Chat</string>
   <string name="meetups_label">Meetups</string>
   <string name="ultra_paywall_details">Join Brendon Burchard\'s private group and success accelerator to advance your life and business!</string>
+  <string name="ultra_courses">ULTRA Courses</string>
+  <string name="chcp_courses">CHCP Courses</string>
 </resources>

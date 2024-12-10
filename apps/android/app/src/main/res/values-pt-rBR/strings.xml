@@ -42,6 +42,7 @@
   <string name="chat_label">Bate-papo</string>
   <string name="chat_room_not_active">Sala de Chat não está ativa</string>
   <string name="chat_save_message">Edite a mensagem acima. Clique em Salvar quando terminar.</string>
+  <string name="chcp_courses">Cursos CHCP</string>
   <string name="check_email_for_code">Verifique %1$s para obter um código de verificação.</string>
   <string name="checklist">Lista de verificação</string>
   <string name="checklist_item_placeholder">Nova tarefa</string>
@@ -491,6 +492,7 @@
   <string name="trial_title">Seu teste de 7 dias \n começou</string>
   <string name="trial_today_message">Desbloqueie nosso conjunto completo de ferramentas, Brendon AI, treinamento AO VIVO e cursos sob demanda.</string>
   <string name="type">Tipo</string>
+  <string name="ultra_courses">Cursos ULTRA</string>
   <string name="ultra_paywall_details">Junte-se ao grupo privado e acelerador de sucesso de Brendon Burchard para melhorar sua vida e seus negócios!</string>
   <string name="unlock_after_finishing_the_previous_day">Desbloqueie após finalizar o dia anterior</string>
   <string name="unpin">Desafixar</string>

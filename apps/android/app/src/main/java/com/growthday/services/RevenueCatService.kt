@@ -42,6 +42,22 @@ class RevenueCatService {
             return false
         }
 
+        suspend fun getUserEntitlements(): List<Entitlement> {
+            return try {
+                val customerInfo = Purchases.sharedInstance.awaitCustomerInfo()
+                customerInfo.entitlements.active.keys.mapNotNull { Entitlement.fromValue(it) }
+            } catch (e: UninitializedPropertyAccessException) {
+                Log.e(
+                    "RevenueCatService",
+                    "Purchases not initialized, attempting to configure: $e"
+                )
+                return emptyList()
+            } catch (e: Exception) {
+                print("Error checking entitlements: $e")
+                return emptyList()
+            }
+        }
+
         suspend fun configure(context: Context, apiKey: String) {
             try {
                 Purchases.logLevel == LogLevel.INFO

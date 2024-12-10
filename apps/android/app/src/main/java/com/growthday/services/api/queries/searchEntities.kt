@@ -4,33 +4,41 @@ import com.amplifyframework.api.aws.GsonVariablesSerializer
 import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.datastore.generated.model.Entity
 
-fun searchEntitiesRequest(limit: Int, query: String, offset: Int): SimpleGraphQLRequest<SearchResponse> {
+fun searchEntitiesRequest(
+    limit: Int,
+    query: String,
+    userEntitlements: List<String>,
+    offset: Int
+): SimpleGraphQLRequest<SearchResponse> {
+    val entitlementsJson =
+        userEntitlements.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
+
     val queryDocument = (
         "query Search {" +
-            "result: searchEntities(query: \"$query\", enableSuggestions: false, pageSize: $limit, pageStart: $offset) {" +
-                "suggest," +
-                "total," +
-                "hits {" +
-                    "_source {" +
-                        "title," +
-                        "entityType," +
-                        "description," +
-                        "visibility," +
-                        "id," +
-                        "rootEntityId," +
-                        "order," +
-                        "images {" +
-                            "height," +
-                            "imageType," +
-                            "url," +
-                            "width" +
-                        "}" +
-                    "}" +
-                "}" +
+            "result: searchEntities(query: \"$query\", enableSuggestions: false, pageSize: $limit, pageStart: $offset, userEntitlements: $entitlementsJson) {" +
+            "suggest," +
+            "total," +
+            "hits {" +
+            "_source {" +
+            "title," +
+            "entityType," +
+            "description," +
+            "visibility," +
+            "id," +
+            "rootEntityId," +
+            "order," +
+            "images {" +
+            "height," +
+            "imageType," +
+            "url," +
+            "width" +
             "}" +
-        "}"
-    )
-    return SimpleGraphQLRequest<SearchResponse> (
+            "}" +
+            "}" +
+            "}" +
+            "}"
+        )
+    return SimpleGraphQLRequest<SearchResponse>(
         queryDocument,
         SearchResponse::class.java,
         GsonVariablesSerializer()
