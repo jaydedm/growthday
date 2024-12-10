@@ -5,6 +5,7 @@ import {
   getBrowseEntitiesInfiniteQueryKey
 } from '@/api/entities/browse-entities';
 import { PageLayout } from '@/components/layouts/page-layout';
+import { getEntitlements } from '@/entitlements/server/get-entitlements';
 import { getI18nServer } from '@/i18n/server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -23,13 +24,15 @@ export default async function TagBrowsePage(
   await getI18nServer(lang);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
+  const { userEntitlements } = await getEntitlements();
 
   const ENTITY_TYPE = EntityType.COURSE;
   const options: BrowseEntitiesOptions = {
     tags,
     sortField: 'publishAt',
     sortDirection: 'DESC',
-    numResults: 24
+    numResults: 16,
+    userEntitlements
   };
   // Masterclasses shelf
   queryClient.prefetchInfiniteQuery({
@@ -41,40 +44,18 @@ export default async function TagBrowsePage(
   const getTitle = () => {
     switch (tags[0]) {
       case 'audio':
-        return (
-          <Trans id="learn.audioCoursesTitle">
-            Audio Courses
-          </Trans>
-        );
+        return <Trans id="learn.audioCoursesTitle">Audio Courses</Trans>;
       case 'chpc':
-        return (
-          <Trans id="learn.chpcCoursesTitle">
-            CHPC Courses
-          </Trans>
-        );
+        return <Trans id="learn.chpcCoursesTitle">CHPC Courses</Trans>;
       case 'clarity':
-        return (
-          <Trans id="learn.clarityCoursesTitle">
-            Clarity Courses
-          </Trans>
-        );
+        return <Trans id="learn.clarityCoursesTitle">Clarity Courses</Trans>;
       case 'courage':
-        return (
-          <Trans id="learn.courageCoursesTitle">
-            Courage Courses
-          </Trans>
-        );
+        return <Trans id="learn.courageCoursesTitle">Courage Courses</Trans>;
       case 'energy':
-        return (
-          <Trans id="learn.energyCoursesTitle">
-            Energy Courses
-          </Trans>
-        );
+        return <Trans id="learn.energyCoursesTitle">Energy Courses</Trans>;
       case 'influence':
         return (
-          <Trans id="learn.influenceCoursesTitle">
-            Influence Courses
-          </Trans>
+          <Trans id="learn.influenceCoursesTitle">Influence Courses</Trans>
         );
       case 'masterclass':
         return (
@@ -83,35 +64,15 @@ export default async function TagBrowsePage(
           </Trans>
         );
       case 'most popular':
-        return (
-          <Trans id="learn.mostPopularCoursesTitle">
-            Most Popular
-          </Trans>
-        );
+        return <Trans id="learn.mostPopularCoursesTitle">Most Popular</Trans>;
       case 'necessity':
-        return (
-          <Trans id="learn.necessityCoursesTitle">
-            Necessity
-          </Trans>
-        );
+        return <Trans id="learn.necessityCoursesTitle">Necessity</Trans>;
       case 'productivity':
-        return (
-          <Trans id="learn.productivityCoursesTitle">
-            Productivity
-          </Trans>
-        );
+        return <Trans id="learn.productivityCoursesTitle">Productivity</Trans>;
       case 'ultra':
-        return (
-          <Trans id="learn.ultraCoursesTitle">
-            Ultra Courses
-          </Trans>
-        );
+        return <Trans id="learn.ultraCoursesTitle">Ultra Courses</Trans>;
       default:
-        return (
-          <Trans id="learn.continueLearning">
-            Continue Learning
-          </Trans>
-        );
+        return <Trans id="learn.continueLearning">Continue Learning</Trans>;
     }
   };
 
@@ -135,7 +96,9 @@ export default async function TagBrowsePage(
             entityType={ENTITY_TYPE}
             options={options}
             EmptyStateProps={{
-              title: <Trans id="courses.emptyStateTitle">No classes found</Trans>
+              title: (
+                <Trans id="courses.emptyStateTitle">No classes found</Trans>
+              )
             }}
           />
         </Suspense>

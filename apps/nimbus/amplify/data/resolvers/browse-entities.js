@@ -1,5 +1,13 @@
 import { util } from '@aws-appsync/utils';
 
+const restrictedEntitlements = [
+  '03_CHPC_NEW',
+  '03_CHPC_ACTIVE',
+  '03_CHPC_CHARGE',
+  '03_CHPC_DECLARATION',
+  '03_CHPC_LEADERSHIP'
+];
+
 /**
  * Validates whether the given value is a valid non-empty string.
  *
@@ -28,7 +36,8 @@ function getSearchParams(ctx) {
     pageSize = 1,
     pageStart = 0,
     sortField,
-    sortDirection = 'desc'
+    sortDirection = 'desc',
+    userEntitlements = []
   } = ctx.arguments || {};
 
   const filters = [];
@@ -50,44 +59,22 @@ function getSearchParams(ctx) {
             {
               bool: {
                 must: [
-                  {
-                    terms: {
-                      entityType: ['EVENT']
-                    }
-                  },
-                  {
-                    term: {
-                      liveState: 'LIVE'
-                    }
-                  }
+                  { terms: { entityType: ['EVENT'] } },
+                  { term: { liveState: 'LIVE' } }
                 ]
               }
             },
             {
               bool: {
                 must: [
-                  {
-                    terms: {
-                      entityType: ['EVENT']
-                    }
-                  },
-                  {
-                    range: {
-                      startTime: {
-                        gt: 'now'
-                      }
-                    }
-                  }
+                  { terms: { entityType: ['EVENT'] } },
+                  { range: { startTime: { gt: 'now' } } }
                 ]
               }
             },
             {
               bool: {
-                must_not: {
-                  terms: {
-                    entityType: ['EVENT']
-                  }
-                }
+                must_not: { terms: { entityType: ['EVENT'] } }
               }
             }
           ]
@@ -105,6 +92,36 @@ function getSearchParams(ctx) {
   if (Array.isArray(tags) && tags.length > 0) {
     filters.push({
       terms: { tags }
+    });
+  }
+
+  if (restrictedEntitlements.length > 0) {
+    filters.push({
+      bool: {
+        should: [
+          // Include documents without restricted entitlements
+          {
+            bool: {
+              must_not: {
+                terms: { requiredEntitlements: restrictedEntitlements }
+              }
+            }
+          },
+          // Include documents with restricted entitlements only if the user has them
+          {
+            bool: {
+              must: [
+                {
+                  terms: { requiredEntitlements: restrictedEntitlements }
+                },
+                {
+                  terms: { requiredEntitlements: userEntitlements }
+                }
+              ]
+            }
+          }
+        ]
+      }
     });
   }
 

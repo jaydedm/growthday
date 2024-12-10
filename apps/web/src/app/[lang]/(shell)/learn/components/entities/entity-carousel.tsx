@@ -22,6 +22,7 @@ export type EntityCarouselProps<T = SearchHitEntity, P = {}> = {
   tags?: string[];
   sortField?: string | undefined;
   sortDirection?: 'ASC' | 'DESC' | undefined;
+  userEntitlements?: string[];
   numItems?: number;
   path?: string;
   Component?: ComponentType<P>;
@@ -36,6 +37,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
   tags,
   sortField,
   sortDirection,
+  userEntitlements,
   numItems = 12,
   path,
   Component = EntityCard as ComponentType<P>,
@@ -49,6 +51,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
       tags,
       sortField,
       sortDirection,
+      userEntitlements,
       numResults: numItems
     })
   );

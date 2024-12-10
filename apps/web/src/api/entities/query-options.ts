@@ -10,20 +10,23 @@ export type SearchEntitiesFilterInput = {
   pageSize?: number;
   pageStart?: number;
   enableSuggestions?: boolean;
+  userEntitlements?: string[];
 };
 
 export function searchEntitiesVariables({
   query,
   pageSize,
   pageStart,
-  enableSuggestions
+  enableSuggestions,
+  userEntitlements
 }: SearchEntitiesFilterInput) {
   return {
     query,
     pageSize: pageSize || 48,
     pageStart: pageStart || 0,
     enableSuggestions:
-      enableSuggestions !== undefined ? enableSuggestions : true
+      enableSuggestions !== undefined ? enableSuggestions : true,
+    userEntitlements
   };
 }
 

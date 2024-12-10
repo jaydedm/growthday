@@ -1,5 +1,13 @@
 import { util } from '@aws-appsync/utils';
 
+const restrictedEntitlements = [
+  '03_CHPC_NEW',
+  '03_CHPC_ACTIVE',
+  '03_CHPC_CHARGE',
+  '03_CHPC_DECLARATION',
+  '03_CHPC_LEADERSHIP'
+];
+
 /**
  * Generates the search parameters for an AWS AppSync request based on the
  * context arguments.
@@ -14,8 +22,14 @@ import { util } from '@aws-appsync/utils';
  * @returns {object} The search parameters including query and optional suggestion configuration.
  */
 function getSearchParams(ctx) {
-  const { query, pageSize, pageStart, enableSuggestions, enableAutocomplete } =
-    ctx.arguments || {};
+  const {
+    query,
+    pageSize,
+    pageStart,
+    enableSuggestions,
+    enableAutocomplete,
+    userEntitlements = []
+  } = ctx.arguments || {};
 
   /**
    * Constructs the OpenSearch query for autocomplete.
@@ -139,6 +153,33 @@ function getSearchParams(ctx) {
                   entityType: ['EVENT']
                 }
               }
+            }
+          }
+        ]
+      }
+    },
+    {
+      bool: {
+        should: [
+          // Include documents without restricted entitlements
+          {
+            bool: {
+              must_not: {
+                terms: { requiredEntitlements: restrictedEntitlements }
+              }
+            }
+          },
+          // Include documents with restricted entitlements only if the user has them
+          {
+            bool: {
+              must: [
+                {
+                  terms: { requiredEntitlements: restrictedEntitlements }
+                },
+                {
+                  terms: { requiredEntitlements: userEntitlements }
+                }
+              ]
             }
           }
         ]

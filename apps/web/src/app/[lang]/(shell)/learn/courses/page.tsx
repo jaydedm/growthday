@@ -5,6 +5,7 @@ import {
   getBrowseEntitiesInfiniteQueryKey
 } from '@/api/entities/browse-entities';
 import { PageLayout } from '@/components/layouts/page-layout';
+import { getEntitlements } from '@/entitlements/server/get-entitlements';
 import { getI18nServer } from '@/i18n/server/i18n-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
@@ -24,12 +25,14 @@ export default async function CoursesPage(
   await getI18nServer(lang);
   const graphqlClient = await getServerGraphqlClient();
   const queryClient = getServerQueryClient();
+  const { userEntitlements } = await getEntitlements();
 
   const ENTITY_TYPE = EntityType.COURSE;
   const options: BrowseEntitiesOptions = {
     sortField: 'publishAt',
     sortDirection: 'DESC',
-    numResults: 24
+    numResults: 16,
+    userEntitlements
   };
 
   queryClient.prefetchInfiniteQuery({

@@ -17,6 +17,7 @@ export type BrowseEntitiesOptions = {
   sortDirection?: 'ASC' | 'DESC';
   numResults?: number;
   pageStart?: number;
+  userEntitlements?: string[];
 };
 /**
  * Constructs the query key used for the `browseEntities` query.
@@ -34,6 +35,7 @@ function browseEntitiesQueryKey(
     tags,
     sortField,
     sortDirection,
+    userEntitlements,
     numResults = 12,
     pageStart = 0
   } = options;
@@ -44,7 +46,9 @@ function browseEntitiesQueryKey(
     tags,
     sortField,
     sortDirection,
-    numResults
+    userEntitlements,
+    numResults,
+    pageStart
   ] as QueryKey;
 }
 
@@ -58,6 +62,7 @@ function browseEntitiesQueryKey(
  * @param options.sortField - The field to sort the results by (optional).
  * @param options.sortDirection - The direction to sort the results, either 'ASC' or 'DESC' (optional).
  * @param options.numResults - The number of results to retrieve (defaults to 12).
+ * @param options.userEntitlements - The entitlements for the user.
  * @returns A query configuration object for use with `useSuspenseQuery` or `prefetchQuery`.
  */
 export function browseEntities(
@@ -75,6 +80,7 @@ export function browseEntities(
     tags,
     sortField,
     sortDirection,
+    userEntitlements,
     numResults = 12,
     pageStart = 0
   } = options;
@@ -84,6 +90,7 @@ export function browseEntities(
     tags,
     sortField,
     sortDirection,
+    userEntitlements,
     numResults,
     pageStart
   });
@@ -98,7 +105,8 @@ export function browseEntities(
         pageSize: numResults,
         pageStart,
         sortField,
-        sortDirection
+        sortDirection,
+        userEntitlements
       });
 
       if (errors && errors.length) {
@@ -134,7 +142,8 @@ export function browseEntitiesInfiniteQueryFn(
       pageSize,
       pageStart: pageParam,
       sortField: options.sortField,
-      sortDirection: options.sortDirection
+      sortDirection: options.sortDirection,
+      userEntitlements: options.userEntitlements
     });
 
     if (errors && errors.length) {

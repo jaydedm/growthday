@@ -1,6 +1,7 @@
 'use client';
 
 import { useSearchEntities } from '@/api/entities/search';
+import { useGetEntitlements } from '@/entitlements/api/get';
 import { Paper, Stack } from '@mui/material';
 import { useEffect } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
@@ -16,10 +17,12 @@ interface SearchResultsProps {
 }
 
 const SearchResults = ({ searchTerm, suggest }: SearchResultsProps) => {
+  const userEntitlements = useGetEntitlements().data;
   const variables = {
     query: searchTerm,
     pageSize: RESULTS_PER_PAGE,
-    enableSuggestions: suggest
+    enableSuggestions: suggest,
+    userEntitlements
   };
   const { data, fetchNextPage, hasNextPage, isLoading } =
     useSearchEntities(variables);
