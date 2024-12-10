@@ -122,15 +122,14 @@ private fun YouScreenContent(avatar: String?, username: String?) {
         )
         MenuSection(items = YouStackScreens.AccountSection.getItems())
 
-        Text(
-            text = stringResource(R.string.developers),
-            fontSize = 10.sp,
-            modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 8.dp)
-        )
-
         userGroups?.let {
             if (it.contains(stringResource(R.string.dev))) {
+                Text(
+                    text = stringResource(R.string.developers),
+                    fontSize = 10.sp,
+                    modifier = Modifier
+                        .padding(horizontal = 20.dp, vertical = 8.dp)
+                )
                 MenuSection(items = YouStackScreens.DeveloperSection.getItems())
                 Spacer(modifier = Modifier.padding(vertical = 6.dp))
             }
