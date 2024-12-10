@@ -7,11 +7,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.daily.model.Participant
 import co.daily.settings.InputSettings
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.extensions.getOwner
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
 import com.growthday.models.state.ParticipantsState
@@ -67,7 +65,7 @@ class DailyCallViewModel @Inject constructor(
                             allParticipants = listOf(participantsEvent.currentParticipant) + participantsEvent.visibleParticipants
                         ),
                         settingsState = settingsEvent,
-                        isHost = userEvent.data?.owner == meetupEvent?.getOwner()
+                        isHost = userEvent.data?.owner == meetupEvent?.author?.owner
                     )
                 }
 
@@ -181,10 +179,10 @@ class DailyCallViewModel @Inject constructor(
     fun endCall(id: String) {
         viewModelScope.launch {
             endCallState.value = EndCallState.Initial.Loading
-            endMeetup(id)?.let {
+            if (endMeetup(id)) {
                 toggleIsHostLeaving()
                 endCallState.value = EndCallState.Success
-            } ?: kotlin.run {
+            } else {
                 endCallState.value = EndCallState.Initial.Error
             }
         }

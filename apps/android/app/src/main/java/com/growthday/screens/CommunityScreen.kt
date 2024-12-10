@@ -37,10 +37,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
-import com.growthday.extensions.getShareUrl
 import com.growthday.models.CommunityViewModel
+import com.growthday.models.Meetup
 import com.growthday.models.SnackbarManager
 import com.growthday.models.state.CommunityState
 import com.growthday.models.state.RSVPActionState
@@ -184,7 +183,7 @@ fun CommunityScreen(
             sheetState = attendingState
         ) {
             AttendingMeetupBottomSheet(
-                meetupTitle = it.title.orEmpty(),
+                meetupTitle = it.title,
                 meetupStartTime = it.startTime,
                 meetupDuration = it.duration,
                 meetupAgenda = it.agenda,

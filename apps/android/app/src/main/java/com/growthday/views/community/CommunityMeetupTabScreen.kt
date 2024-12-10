@@ -21,8 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.growthday.R
+import com.growthday.models.Meetup
 import com.growthday.models.MeetupDetails
 import com.growthday.views.meetup.MeetupItem
 

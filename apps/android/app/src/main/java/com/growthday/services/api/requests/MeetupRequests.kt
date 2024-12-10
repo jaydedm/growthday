@@ -5,10 +5,10 @@ import com.amplifyframework.api.graphql.SimpleGraphQLRequest
 import com.amplifyframework.core.model.Model
 import com.amplifyframework.datastore.generated.model.EventRsvp
 import com.amplifyframework.datastore.generated.model.JoinMeetupResponse
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.amplifyframework.datastore.generated.model.StartMeetupResponse
 import com.google.gson.reflect.TypeToken
+import com.growthday.models.Meetup
 import com.growthday.services.api.GrowthDayAPI
 
 suspend fun searchMeetups(): List<Meetup> {
@@ -19,8 +19,15 @@ suspend fun searchMeetups(): List<Meetup> {
                 createdAt
                 duration
                 liveState
+                slugId
+                title
+                visibility
+                thumbnail {
+                    url
+                }
                 owner
                 roomUrl
+                startTime
                 author {
                     publicProfileId
                     owner
@@ -30,20 +37,13 @@ suspend fun searchMeetups(): List<Meetup> {
                         url
                     }
                 }
-                slugId
                 rsvpCount
                 rsvps {
                     items {
                         userProfileId
                     }
                 }
-                startTime
-                title
-                thumbnail {
-                    url
-                }
                 version
-                visibility
             }
         }
     """.trimIndent()
@@ -99,33 +99,32 @@ suspend fun startMeetup(slugId: String): StartMeetupResponse? {
     return GrowthDayAPI.mutate(request)?.startMeetup
 }
 
-suspend fun endMeetup(slugId: String): MeetupLiveStateResponse? {
+suspend fun endMeetup(slugId: String): Boolean {
     val document = """
-            mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
-                updateMeetup(input: ${'$'}input) {
-                    liveState
-                }
+        mutation UpdateMeetup(${'$'}input: UpdateMeetupInput!) {
+            updateMeetup(input: ${'$'}input) {
+                liveState
             }
-        """.trimIndent()
+        }
+    """.trimIndent()
 
     val input = mapOf(
         "slugId" to slugId,
         "liveState" to "ENDED"
     )
-    val request = SimpleGraphQLRequest<MeetupLiveStateResponse>(
+    val request = SimpleGraphQLRequest<Unit>(
         document,
         mapOf("input" to input),
-        object : TypeToken<MeetupLiveStateResponse>() {}.type,
+        object : TypeToken<Unit>() {}.type,
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)
+    return try {
+        GrowthDayAPI.mutate(request) != null
+    } catch (e: Exception) {
+        false
+    }
 }
-
-data class MeetupLiveStateResponse(
-    val slugId: String?,
-    val liveState: MeetupLiveState?
-)
 
 data class StartResponse(
     val startMeetup: StartMeetupResponse,

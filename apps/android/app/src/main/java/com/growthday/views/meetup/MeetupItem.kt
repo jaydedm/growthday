@@ -25,23 +25,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
-import com.growthday.extensions.getDateColor
-import com.growthday.extensions.getDisplayName
-import com.growthday.extensions.getOwner
-import com.growthday.extensions.getProfileImage
+import com.growthday.models.Meetup
 import com.growthday.models.MeetupDetails
+import com.growthday.styles.DayBreak
 import com.growthday.styles.Error400
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.formatEventTime
+import com.growthday.utils.isToday
 import com.growthday.views.CoverComponent
 import com.growthday.views.ProfileImageComponent
 
@@ -52,7 +49,7 @@ fun MeetupItem(
     navigateToMeetupDetails: (String) -> Unit,
     onCreateRSVP: (Meetup) -> Unit,
 ) {
-    if (!item.hasRsvp && item.meetup.getOwner() != item.userProfile?.owner) {
+    if (!item.hasRsvp && item.meetup.author?.owner != item.userProfile?.owner) {
         val swipeableState = rememberSwipeableState(initialValue = 0f)
         Box(
             modifier = Modifier
@@ -103,7 +100,12 @@ private fun MeetupItemContent(
     item: MeetupDetails,
     navigateToMeetupDetails: (String) -> Unit,
 ) {
-    val context = LocalContext.current
+    val dateColor = when {
+        item.meetup.liveState == MeetupLiveState.LIVE -> Error400
+        isToday(item.meetup.startTime) -> DayBreak
+        else -> null
+    }
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -136,12 +138,12 @@ private fun MeetupItemContent(
                 Text(
                     text = formatEventTime(item.meetup.startTime, item.meetup.duration),
                     style = typography(textVariant = TextVariant.Caption),
-                    color = item.meetup.getDateColor() ?: MaterialTheme.colorScheme.onBackground
+                    color = dateColor ?: MaterialTheme.colorScheme.onBackground
                 )
             }
 
             Text(
-                text = item.meetup.title.orEmpty(),
+                text = item.meetup.title,
                 style = typography(textVariant = TextVariant.Heading4),
                 modifier = Modifier.padding(vertical = 8.dp)
             )
@@ -155,11 +157,11 @@ private fun MeetupItemContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ProfileImageComponent(
-                        url = item.meetup.getProfileImage(),
+                        url = item.meetup.author?.profileImage?.url,
                         dimension = 24
                     )
                     Text(
-                        text = item.meetup.getDisplayName().orEmpty(),
+                        text = item.meetup.author?.displayName.orEmpty(),
                         style = typography(textVariant = TextVariant.Caption),
                         modifier = Modifier.padding(start = 8.dp),
                         maxLines = 1,

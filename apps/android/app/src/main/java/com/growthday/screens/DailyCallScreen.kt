@@ -51,7 +51,6 @@ import com.amplifyframework.datastore.generated.model.NoteParentType
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.growthday.R
-import com.growthday.extensions.getShareUrl
 import com.growthday.models.DailyCallViewModel
 import com.growthday.models.ParticipantDetails
 import com.growthday.models.ParticipantDetails.Id

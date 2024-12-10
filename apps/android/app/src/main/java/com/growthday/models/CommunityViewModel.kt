@@ -5,11 +5,9 @@ import androidx.lifecycle.viewModelScope
 import aws.smithy.kotlin.runtime.time.Instant
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
-import com.amplifyframework.datastore.generated.model.Meetup
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.extensions.getOwner
-import com.growthday.extensions.hasRsvp
+import com.growthday.extensions.getRsvpList
 import com.growthday.models.state.CommunityState
 import com.growthday.models.state.RSVPActionState
 import com.growthday.models.state.Tab
@@ -64,17 +62,17 @@ class CommunityViewModel @Inject constructor(
             CommunityState.Initial.Loading
         )
 
-    private fun isHost(profile: UserProfile?, meetup: Meetup) = profile?.owner == meetup.getOwner()
+    private fun isHost(profile: UserProfile?, meetup: Meetup) =
+        profile?.owner == meetup.author?.owner
 
     fun initialize() {
         viewModelScope.launch {
             getUserProfileUseCase.invoke().collect { userResponse ->
+                val rsvps = (userResponse as? Response.Success)?.data?.rsvps
                 val meetups = searchMeetups().map { meetup ->
                     MeetupDetails(
                         meetup = meetup,
-                        hasRsvp = meetup.hasRsvp(
-                            (userResponse as? Response.Success)?.data?.publicProfileId
-                        )
+                        hasRsvp = getRsvpList(rsvps).any { it.parentId == meetup.slugId }
                     )
                 }
                 meetupsState.update {
@@ -94,24 +92,16 @@ class CommunityViewModel @Inject constructor(
                 parentType = EventRsvpParentType.MEETUP.name,
                 socialProofId = meetup.slugId,
                 parentId = meetup.slugId,
-                eventStartTime = meetup.startTime.format()
+                eventStartTime = meetup.startTime?.format().orEmpty()
             )?.let {
                 val index = meetupsState.value.indexOfFirst { it.meetup.slugId == meetup.slugId }
                 if (index != -1) {
                     meetupsState.update { currentList ->
                         val updatedMeetupDetails = currentList[index].copy(
                             hasRsvp = true,
-                            meetup = meetup.copyOfBuilder()
-                                .title(meetup.title)
-                                .visibility(meetup.visibility)
-                                .agenda(meetup.agenda)
-                                .liveState(meetup.liveState)
-                                .roomUrl(meetup.roomUrl)
-                                .startTime(meetup.startTime)
-                                .duration(meetup.duration)
-                                .rsvpCount((meetup.rsvpCount ?: 0).plus(RSVP_COUNT))
-                                .slugId(meetup.slugId)
-                                .build()
+                            meetup = meetup.copy(
+                                rsvpCount = (meetup.rsvpCount ?: 0).plus(RSVP_COUNT)
+                            )
                         )
                         currentList.toMutableList().apply {
                             this[index] = updatedMeetupDetails
