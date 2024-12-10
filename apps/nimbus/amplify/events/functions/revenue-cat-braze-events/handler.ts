@@ -13,6 +13,12 @@ import { SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+
+const endpoint: string | undefined = getEnvVarBySuffix(
+  process.env,
+  'DATA_GRAPHQL_ENDPOINT'
+);
 
 const logger = new Logger({
   serviceName: 'RevenueCatToBrazeService',
@@ -32,6 +38,12 @@ const logger = new Logger({
 export const handler = async (sqsEvent: SQSEvent) => {
   logger.info(`Received ${sqsEvent.Records.length} records`);
   logger.debug('SQS event', sqsEvent as any);
+
+  if (!endpoint) {
+    const msg = 'Unable to find the GraphQL endpoint';
+    logger.error(msg, process.env);
+    throw new Error(msg);
+  }
 
   try {
     const rudderStackEvents: RudderStackEvent[] = sqsEvent.Records.map((it) =>

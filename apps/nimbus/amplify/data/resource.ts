@@ -53,6 +53,7 @@ import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/
 import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
 import { cancelTeamMemberRenewals } from '../functions/mutations/teams/cancel-team-member-renewals/resource';
+import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
 
 const schema = a
   .schema({
@@ -104,7 +105,9 @@ const schema = a
     allow.resource(purchaseTeamHandler),
     allow.resource(cancelTeamMemberRenewals),
     allow.resource(purchaseTeamSeatsHandler),
-    allow.resource(generateCourseCertificateHandler)
+    allow.resource(generateCourseCertificateHandler),
+    // Event handlers
+    allow.resource(revenueCatToBrazeHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

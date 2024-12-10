@@ -28,6 +28,12 @@ jest.mock('../../common/client/braze-client', () => {
   };
 });
 
+jest.mock('../../../utils/get-env-var-by-suffix', () => {
+  return {
+    getEnvVarBySuffix: jest.fn().mockResolvedValue('graphql_endpoint')
+  };
+});
+
 jest.mock('../../common/client/revenuecat-client', () => {
   const now = new Date();
   return {
@@ -64,7 +70,7 @@ jest.mock('../../common/client/nimbus-client', () => {
         priceId: 'com.growthday.app.mastery.monthly',
         productCategory: 'CORE_APP_SUBSCRIPTION',
         productId: 'com.growthday.app.mastery.monthly',
-        productNamespace: '01_Mastery_month_GD_Direct',
+        productNamespace: '01_Mastery',
         store: 'APP_STORE'
       };
     })
@@ -120,7 +126,7 @@ describe('handler', () => {
           purchases: [
             expect.objectContaining({
               external_id: USER_ID,
-              product_id: '01_Mastery_month_GD_Direct',
+              product_id: '01_Mastery',
               currency: 'USD',
               price: 29,
               quantity: 1,

@@ -57,7 +57,7 @@ const ATTRIBUTES_SYNCED_TO_BRAZE = new Set([
  */
 const PROPERTIES_TO_EXCLUDE = [
   'aliases',
-  'app_user_id',
+  'app_id',
   'entitlement_id',
   'original_app_user_id',
   'subscriber_attributes'
@@ -301,6 +301,7 @@ export function mapToBrazeCustomEvent(
       billing_interval: product.billingInterval,
       business_unit: product.businessUnit,
       category: product.productCategory,
+      product_id: product.productNamespace,
       source_price_id: product.priceId,
       source_product_id: product.productId,
       store: product.store as BrazeStore,

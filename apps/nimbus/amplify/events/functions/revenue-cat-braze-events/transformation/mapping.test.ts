@@ -23,7 +23,7 @@ const appleProduct = {
   name: 'Apple Mastery monthly',
   priceId: 'com.growthday.app.mastery.monthly',
   productCategory: 'CORE_APP_SUBSCRIPTION',
-  productNamespace: '01_Mastery_month_GD_Direct',
+  productNamespace: '01_Mastery',
   productId: 'com.growthday.app.mastery.monthly',
   store: 'APP_STORE'
 };
@@ -230,7 +230,7 @@ describe('mapToBrazePurchase', () => {
 
     expect(purchaseEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
-      product_id: '01_Mastery_month_GD_Direct',
+      product_id: '01_Mastery',
       currency: 'USD',
       price: 29,
       quantity: 1,
@@ -268,7 +268,7 @@ describe('mapToBrazeCustomEvent', () => {
       name: 'initial_purchase',
       time: '2024-09-17T15:00:00.000Z',
       properties: {
-        app_id: 'app2d5eebb13a',
+        app_user_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
         billing_interval: 'MONTH',
         business_unit: 'GD',
         category: 'CORE_APP_SUBSCRIPTION',
@@ -290,7 +290,7 @@ describe('mapToBrazeCustomEvent', () => {
         presented_offering_id: null,
         price: 29,
         price_in_purchased_currency: 29,
-        product_id: 'com.growthday.app.mastery.monthly',
+        product_id: '01_Mastery',
         purchased_at_ms: 1726502760000,
         renewal_number: 1,
         source_price_id: 'com.growthday.app.mastery.monthly',
