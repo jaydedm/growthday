@@ -111,6 +111,7 @@ struct CommentInputView: View {
             Image(systemName: "paperplane.fill")
                 .frame(width: 32, height: 32)
         }
+        .locked()
         .disabled(isImageProcessing || commentText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
     }
 }

@@ -13,10 +13,13 @@ struct PlaceholderCheckListItem: View {
     @FocusState private var isfieldFocused: Bool
     
     var body: some View {
-        HStack(alignment: .top, spacing: 16) {
+        HStack {
             Checkbox
             PlacholderTitle
+            
+            Spacer()
         }
+        .locked(for: .checklist)
         .padding(.vertical, 2)
         .frame(minHeight: 30)
         .onChange(of: $isEditing.wrappedValue) {
@@ -36,6 +39,7 @@ struct PlaceholderCheckListItem: View {
     
     private var PlacholderTitle: some View {
         TextField("Add a task", text: $title, axis: .vertical)
+            .multilineTextAlignment(.leading)
             .foregroundColor(.primary)
             .onChange(of: title) {
                 title = String(title.prefix(checklistModel.checklistItemTitleCharLimit))

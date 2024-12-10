@@ -36,6 +36,7 @@ struct ChallengeIntroductionView: View {
                 Text("Join Challenge")
             }
             .buttonStyle(.primary, isDisabled: isJoining)
+            .locked()
             .disabled(isJoining)
         }
     }

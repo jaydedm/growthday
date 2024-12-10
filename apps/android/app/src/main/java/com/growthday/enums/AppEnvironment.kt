@@ -1,6 +1,7 @@
 package com.growthday.enums
 
 import android.content.Context
+import android.os.Build
 
 enum class AppEnvironment(val rawValue: String) {
     DEV("dev"),
@@ -13,7 +14,7 @@ enum class AppEnvironment(val rawValue: String) {
         }
 
     companion object {
-        val defaultEnvironment = PROD
+        val defaultEnvironment = if (BuildConfig.DEBUG) DEV else PROD
         fun fromRawValue(value: String): AppEnvironment {
             return values().find { it.rawValue == value } ?: DEV
         }

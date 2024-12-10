@@ -14,7 +14,11 @@ enum AppEnvironment: String, CaseIterable {
     }
     
     static var defaultEnvironment: AppEnvironment {
-        .prod
+        #if DEBUG
+        return .dev
+        #else
+        return .prod
+        #endif
     }
     
     static var storageKey: String {

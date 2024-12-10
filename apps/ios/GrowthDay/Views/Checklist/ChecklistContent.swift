@@ -91,7 +91,6 @@ struct ChecklistContent: View {
             .listRowSeparator(.hidden)
             .frame(minHeight: 20)
             .padding(.bottom, 8)
-
         }
     }
     

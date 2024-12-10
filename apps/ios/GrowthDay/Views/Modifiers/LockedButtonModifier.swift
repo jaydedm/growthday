@@ -26,7 +26,6 @@ struct LockedButtonModifier: ViewModifier {
                 Button(action: {
                     Task {
                         getOfferings(for: placement)
-                        
                     }
                 }) {
                     content
