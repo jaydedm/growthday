@@ -83,7 +83,7 @@ export async function createDailyRoom(
       eject_at_room_exp: true,
       enable_people_ui: true,
       enable_emoji_reactions: true,
-      enable_pip_ui: true,
+      enable_pip_ui: false,
       enable_hand_raising: false,
       enable_live_captions_ui: true,
       enable_network_ui: false,
