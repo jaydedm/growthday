@@ -61,7 +61,7 @@ struct EmailSignupScreen: View {
         }
     }
 
-    private func handleCreateAccount() {
+    private func handleCreateAccount() async {
         guard !email.isEmpty, !password.isEmpty else {
             errorMessage = "Please enter both email and password."
             hasError = true
@@ -87,16 +87,14 @@ struct EmailSignupScreen: View {
                 name: "Create Account"
             ))
 
-        Task {
-            do {
-                try await authSession.signUp(email: email, password: password)
-
-            } catch let error as AuthError {
-                withAnimation { hasError = true }
-                errorMessage = error.errorDescription
-                return
-            }
+        do {
+            try await authSession.signUp(email: email, password: password)
+        } catch let error {
+            withAnimation { hasError = true }
+            errorMessage = error.localizedDescription
+            return
         }
+        
         onAccountCreated()
     }
 }

@@ -21,13 +21,19 @@ struct ActionButton: View {
                 }
             }
         }) {
-            Text(isPending ? "Loading..." : text)
-                .foregroundColor(.white)
-                .fontWeight(.semibold)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(isPending || !isEnabled ? Color.gray : color)
-                .cornerRadius(30)
+            HStack {
+                if isPending {
+                    ProgressView()
+                } else {
+                    Text(text)
+                }
+            }
+            .foregroundColor(.white)
+            .fontWeight(.semibold)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(isPending || !isEnabled ? Color.gray : color)
+            .cornerRadius(30)
         }
         .padding(.bottom, 24)
         .disabled(isPending || !isEnabled)
