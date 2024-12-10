@@ -9,23 +9,20 @@ import Button, { ButtonProps } from '@mui/material/Button';
 export type UpsellButtonProps = ButtonProps & {
   id: string;
   parentId: string;
-  hideIfEntitled?: boolean;
 };
 
 export function SubscriptionUpgradeButton({
   id,
   parentId,
-  hideIfEntitled,
   ...buttonProps
 }: UpsellButtonProps) {
   const {
     active: { memberships }
   } = useStreamingUserSubscriptions();
-  const { showUpsell, isEntitled } = useUpsellOffering({
+
+  const { showUpsell } = useUpsellOffering({
     requiredEntitlements: [MASTERY_ENTITLEMENT]
   });
-
-  if (isEntitled && hideIfEntitled) return null;
 
   const hasPurchaseMembership = memberships.length > 0;
 
@@ -42,18 +39,14 @@ export function SubscriptionUpgradeButton({
         showUpsell(true);
       }}
       variant={hasPurchaseMembership ? 'outlined' : 'contained'}
+      sx={{ whiteSpace: 'nowrap' }}
       {...buttonProps}
-      sx={[
-        { whiteSpace: 'nowrap' },
-        ...(Array.isArray(buttonProps.sx) ? buttonProps.sx : [buttonProps.sx])
-      ]}
     >
-      {buttonProps.children ||
-        (hasPurchaseMembership ? (
-          <Trans id="entitlments.button.changePlan">Change Plan</Trans>
-        ) : (
-          <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>
-        ))}
+      {hasPurchaseMembership ? (
+        <Trans id="entitlments.button.changePlan">Change Plan</Trans>
+      ) : (
+        <Trans id="entitlments.button.buyPlan">Buy Plan</Trans>
+      )}
     </Button>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { SubscriptionUpgradeButton } from '@/entitlements/components/subscription-upgrade-button';
+import { MASTERY_ENTITLEMENT } from '@/entitlements/constants';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
 import { SearchBar } from '../search/components/search-bar';
@@ -33,6 +34,10 @@ export function AppHeader() {
   const { i18n } = useLingui();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isSignedIn = authStore.useTracked.isSignedIn();
+
+  const { showUpsell, isEntitled } = useUpsellOffering({
+    requiredEntitlements: [MASTERY_ENTITLEMENT]
+  });
 
   const handleClick = (element_id: string) => {
     jsCookie.set('redirect-url', window.location.pathname, {
@@ -134,18 +139,30 @@ export function AppHeader() {
                     <Trans id="app-header.referral">Promote GrowthDay!</Trans>
                   </Button>
 
-                  <SubscriptionUpgradeButton
-                    parentId="app-header"
-                    size="small"
-                    variant="neutral"
-                    id="nav-upgrade"
-                    data-testid="nav-upgrade"
-                    aria-label={i18n.t('app-header.upgrade')}
-                    sx={{ borderRadius: '4px', padding: '4px 8px' }}
-                    hideIfEntitled
-                  >
-                    <Trans id="app-header.upgrade">Upgrade</Trans>
-                  </SubscriptionUpgradeButton>
+                  {!isEntitled && (
+                    <Button
+                      id="nav-upgrade"
+                      data-testid="nav-upgrade"
+                      size="small"
+                      variant="neutral"
+                      aria-label={i18n.t('app-header.upgrade')}
+                      onClick={() => {
+                        analytics.track('Click', {
+                          element_id: 'nav-upgrade',
+                          parent_id: 'app-header',
+                          type: 'BUTTON'
+                        });
+                        showUpsell(true);
+                      }}
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        borderRadius: '4px',
+                        padding: '4px 8px'
+                      }}
+                    >
+                      <Trans id="app-header.upgrade">Upgrade</Trans>
+                    </Button>
+                  )}
                 </Stack>
               </>
             ) : (
