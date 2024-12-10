@@ -13,7 +13,8 @@ extension RecentlyPlayed: Searchable {
             return URL(string: url)
         } else { return nil }
     }
-    
+    var requiredEntitlements: [String?]? { nil }
+
     /// Initializer for Entities, used by the `Progress` class to perform mutations
     init(from entity: EntityWithoutChildren) {
         self.lastPlayedAt = Temporal.DateTime.now()

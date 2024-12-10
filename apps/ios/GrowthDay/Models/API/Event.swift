@@ -22,6 +22,7 @@ struct EventEntity: Searchable, Playable {
         "https://app.growthday.com/learn/events/\(id)"
     }
     var playbackPercentage: Double?
+    var requiredEntitlements: [String?]? = nil
 
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
@@ -38,6 +39,7 @@ struct EventEntity: Searchable, Playable {
         self.liveState = entity.liveState
         self.duration = entity.duration
         self.redirectId = entity.redirectId
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -49,6 +51,8 @@ struct EventEntity: Searchable, Playable {
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
         self.recommendationId = recommendationId
+        self.requiredEntitlements = recommendedItem.requiredEntitlements
+
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
@@ -63,6 +67,8 @@ struct EventEntity: Searchable, Playable {
         self.startTime = searchEntity.startTime
         self.liveState = searchEntity.liveState
         self.duration = searchEntity.duration
+        self.requiredEntitlements = searchEntity.requiredEntitlements
+
 
     }
 

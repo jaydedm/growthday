@@ -2,11 +2,12 @@ import Foundation
 import Amplify
 
 extension GraphQLRequest {
-    static func searchEntities(query: String, pageStart: Int? = 0, pageSize: Int? = 15, enableSuggestions: Bool = false) -> GraphQLRequest<SearchEntitiesResponse> {
+    static func searchEntities(query: String, pageStart: Int? = 0, pageSize: Int? = 15, enableSuggestions: Bool = false) async -> GraphQLRequest<SearchEntitiesResponse> {
+        let userEntitlements = await RevenueCatService.customerInfo()?.entitlements.all.map { $0.key } ?? []
         let operationName = "searchEntities"
         let document = """
-            query SearchEntities($query: String!, $pageStart: Int = 0, $pageSize: Int = 10, $enableSuggestions: Boolean = false) {
-              \(operationName)(query: $query, pageStart: $pageStart, pageSize: $pageSize, enableSuggestions: $enableSuggestions) {
+            query SearchEntities($query: String!, $pageStart: Int = 0, $pageSize: Int = 10, $enableSuggestions: Boolean = false, $userEntitlements: [String] = "") {
+              \(operationName)(query: $query, pageStart: $pageStart, pageSize: $pageSize, enableSuggestions: $enableSuggestions, userEntitlements: $userEntitlements) {
                 suggest
                 took
                 total
@@ -18,6 +19,8 @@ extension GraphQLRequest {
                     rootEntityId
                     entityType
                     visibility
+                    requiredEntitlements
+                    tags
                     images {
                       url
                       imageType
@@ -34,7 +37,8 @@ extension GraphQLRequest {
                 "query": query,
                 "pageStart": pageStart as Any,
                 "pageSize": pageSize as Any,
-                "enableSuggestions": enableSuggestions
+                "enableSuggestions": enableSuggestions,
+                "userEntitlements": userEntitlements
             ],
             responseType: SearchEntitiesResponse.self,
             decodePath: operationName

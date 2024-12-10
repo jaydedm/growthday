@@ -15,6 +15,7 @@ protocol Searchable: Codable {
     var imageUrl: URL? { get }
     var recommendationId: String? { get }
     var imagePortraitUrl: URL? { get }
+    var requiredEntitlements: [String?]? { get }
 
     /// Used by any `Searchable` to perform actions when item is shown in the UI as a card.
     func action(context: SearchContext) async

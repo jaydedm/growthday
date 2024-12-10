@@ -17,6 +17,7 @@ struct Course: Searchable, Playable {
     var playbackPercentage: Double?
     var recommendationId: String?
     var shareUrl: String? { nil }
+    var requiredEntitlements: [String?]? = nil
 
     /// Initializer for a full Course with Chapters and Lessons.
     init(from entity: CourseEntity, recentlyPlayedLessons: [RecentlyPlayedChild?]? = []) {
@@ -44,6 +45,8 @@ struct Course: Searchable, Playable {
         self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.order = entity.order
+        self.order = entity.order
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -56,6 +59,7 @@ struct Course: Searchable, Playable {
         self.rootEntityId = recommendedItem.rootEntityId
         self.recommendationId = recommendationId
         self.order = recommendedItem.order ?? 0
+        self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
@@ -68,6 +72,7 @@ struct Course: Searchable, Playable {
         self.rootEntityId = searchEntity.rootEntityId
         self.playbackPercentage = playbackPercentage
         self.order = searchEntity.order ?? 0
+        self.requiredEntitlements = searchEntity.requiredEntitlements
     }
     
     var lessons: [CourseLesson] {

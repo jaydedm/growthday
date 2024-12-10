@@ -15,7 +15,7 @@ class DailyFire: Searchable, Playable {
     var shareUrl: String? { "https://app.growthday.com/dailyfire" }
     var recommendationId: String?
     var isExternal: Bool?
-
+    var requiredEntitlements: [String?]? = nil
     init(from entity: EntityWithoutChildren, isExternal: Bool) {
         self.id = entity.id
         self.title = entity.title
@@ -25,6 +25,7 @@ class DailyFire: Searchable, Playable {
         self.assets = entity.assets
         self.rootEntityId = entity.rootEntityId
         self.isExternal = isExternal
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     

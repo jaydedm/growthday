@@ -6,11 +6,12 @@ struct LearnShelf: View {
     var id: String? = nil
     var showAll: Bool = true
     var height: Double = 161
-    @State var isUltraUser: Bool = false
+    var tag: LearnShelfTag  = .none
+    @State var canOpen: Bool = false
     @State var isShowingUltraUpsell: Bool = false
     
     var body: some View {
-        if !items.isEmpty {
+        if !items.isEmpty && (tag != .chpc || canOpen) {
             VStack(alignment: .leading) {
                 HStack {
                     if let title {
@@ -19,10 +20,8 @@ struct LearnShelf: View {
                         
                         Spacer()
                     }
-                    
-                    
                     if showAll, let entityType = items.first?.entityType {
-                        NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType, isUltra: title == "ULTRA")) {
+                        NavigationLink(value: LearnStackNavigationPath.viewAll(entityType: entityType, tag: tag)) {
                             Text("View All")
                         }.buttonStyle(.inline)
                     }
@@ -38,14 +37,14 @@ struct LearnShelf: View {
                                     EventCard(item: eventItem, index: index, width: 286)
                                 } else {
                                     LearnCard(item: items[index], index: index, parentId: id)
-                                        .disabled(!isUltraUser)
+                                        .disabled(!canOpen)
                                 }
                             }
                             .sheet(isPresented: $isShowingUltraUpsell) {
                                 UltraUpsellView()
                             }
                             .simultaneousGesture(TapGesture().onEnded {
-                                if !isUltraUser && title == "ULTRA" {
+                                if !canOpen && tag == .ultra {
                                     isShowingUltraUpsell = true
                                 }
                             })
@@ -57,11 +56,24 @@ struct LearnShelf: View {
             }
             .onFirstAppear {
                 Task {
-                    if title == "ULTRA" {
-                        isUltraUser = await RevenueCatService.hasValidEntitlement([.ultra])
+                    if tag == .ultra {
+                        canOpen = await RevenueCatService.hasValidEntitlement([.ultra])
+                    }else if tag == .chpc {
+                        canOpen = await RevenueCatService.hasValidEntitlement([.chpcNew, .chpcActive])
+                    }else{
+                        canOpen = true
                     }
                 }
             }
         }
     }
+}
+
+
+
+public enum LearnShelfTag: String {
+  case masterclass = "masterclass"
+  case chpc = "chpc"
+  case ultra = "ultra"
+  case none = "none"
 }

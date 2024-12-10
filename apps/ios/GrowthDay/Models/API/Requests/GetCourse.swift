@@ -67,6 +67,7 @@ extension GraphQLRequest {
                 id
                 title
                 visibility
+                requiredEntitlements
               }
             }
         """
@@ -100,5 +101,6 @@ struct CourseEntity: Codable, Identifiable {
     var images: [EntityImage?]?
     var visibility: EntityVisibility
     var assets: Items<Asset>?
+    var requiredEntitlements: [String?]?
 }
 

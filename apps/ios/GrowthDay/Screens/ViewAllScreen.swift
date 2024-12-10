@@ -3,13 +3,11 @@ import Amplify
 
 struct ViewAllScreen: View {
     var entityType: EntityType
-    var isUltra: Bool = false
+    var tag: LearnShelfTag = .none
     @State var feedItems: [any Searchable] = []
     @State var pageStart: Int = 0
     @State var allItemsFetched = false
     @State var total: Int?
-    @State var isUltraUser: Bool = false
-    @State var isShowingUltraUpsell: Bool = false
     let pageSize: Int = 20
     var title: String {
         switch entityType {
@@ -25,7 +23,7 @@ struct ViewAllScreen: View {
     func fetchEntities() async {
         if allItemsFetched { return }
         
-        if let response = await GrowthDayAPI.query(request: .browseEntity(for: entityType, pageSize: pageSize, pageStart: pageStart)),
+        if let response = await GrowthDayAPI.query(request: .browseEntity(for: entityType, tags: tag == .none ? [] : [tag.rawValue], pageSize: pageSize, pageStart: pageStart  )),
            let hits = response.hits
         {
             pageStart += response.hits!.count
@@ -62,7 +60,6 @@ struct ViewAllScreen: View {
                 ForEach(Array(feedItems.enumerated()), id: \.element.id) { index, item in
                     VStack {
                         SearchCard(item: item)
-                            .disabled(isUltra && !isUltraUser)
                             .onAppear {
                                 if index == feedItems.count - 2 {
                                     Task {
@@ -72,26 +69,11 @@ struct ViewAllScreen: View {
                             }
                             .padding(.bottom, 8)
                     }
-                    .simultaneousGesture(TapGesture().onEnded {
-                        if isUltra && !isUltraUser {
-                            isShowingUltraUpsell = true
-                        }
-                    })
                 }
-            }
-            .sheet(isPresented: $isShowingUltraUpsell) {
-                UltraUpsellView()
             }
             .padding()
         }
         .onAppear(perform: { Task { await fetchEntities() }})
-        .onFirstAppear {
-            Task {
-                if isUltra {
-                    isUltraUser = await RevenueCatService.hasValidEntitlement([.ultra])
-                }
-            }
-        }
         .navigationTitle(title)
     }
 }

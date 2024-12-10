@@ -15,6 +15,7 @@ class GrowthRecommendation: Searchable, Playable {
     var rootEntityId: String?
     var playbackPercentage: Double?
     var recommendationId: String?
+    var requiredEntitlements: [String?]? = nil
     
     init(from entity: EntityWithoutChildren) {
         self.id = entity.id
@@ -26,6 +27,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.order = entity.order
         self.assets = entity.assets
         self.visibility = entity.visibility
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -38,6 +40,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.rootEntityId = recommendedItem.rootEntityId
         self.order = recommendedItem.order ?? 0
         self.recommendationId = recommendationId
+        self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
@@ -50,6 +53,7 @@ class GrowthRecommendation: Searchable, Playable {
         self.rootEntityId = searchEntity.rootEntityId
         self.playbackPercentage = playbackPercentage
         self.order = searchEntity.order ?? 0
+        self.requiredEntitlements = searchEntity.requiredEntitlements
     }
     
     func getPlaybackUrl() async -> URL? {

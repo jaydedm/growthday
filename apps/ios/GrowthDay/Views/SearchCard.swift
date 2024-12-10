@@ -6,14 +6,29 @@ struct SearchCard: View {
     var item: any Searchable
     var onTap: (() -> Void)?
     @Environment(MediaPlayerModel.self) private var player
-    
-    func handlePress() async {
-        let context = SearchContext(
-            player: player
-        )
+    @State var isShowingUltraUpsell: Bool = false
 
-        await item.action(context: context)
-        onTap?()
+    func handlePress(item: Searchable) async {
+        let context = SearchContext(player: player)
+        
+        let requiredEntitlements = item.requiredEntitlements?
+            .compactMap { $0 }
+            .compactMap { Entitlement(rawValue: $0) } ?? []
+        
+        if requiredEntitlements.isEmpty {
+            await item.action(context: context)
+            onTap?()
+        } else {
+            // Validate entitlements
+            let canAccess = await RevenueCatService.hasValidEntitlement(requiredEntitlements)
+            
+            if canAccess {
+                await item.action(context: context)
+                onTap?()
+            } else if requiredEntitlements.contains(.ultra) {
+                isShowingUltraUpsell = true
+            }
+        }
     }
 
     var body: some View {
@@ -27,10 +42,13 @@ struct SearchCard: View {
                             .foregroundColor(.textPrimary)
                     }
                 } else {
-                    Button(action: { Task { await handlePress() } }) {
+                    Button(action: { Task { await handlePress(item: item) } }) {
                         cardContent(url: url, title: item.title)
                     }
                     .buttonStyle(PlainButtonStyle())
+                    .sheet(isPresented: $isShowingUltraUpsell) {
+                        UltraUpsellView()
+                    }
                 }
             }
         }

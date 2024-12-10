@@ -30,7 +30,7 @@ struct FeaturedVideo: Searchable, Playable {
             let formattedDate = String(format: "%02d%02d%02d", day, month, year)
             return "https://app.growthday.com/featured?dt=\(formattedDate)"
     }
-    
+    var requiredEntitlements: [String?]? = nil
     init(from entity: EntityWithoutChildren) {
         self.visibility = entity.visibility
         self.id = entity.id

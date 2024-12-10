@@ -16,6 +16,8 @@ struct Replay: Searchable, Playable {
     var shareUrl: String? {
         "https://app.growthday.com/learn/replays/\(id)"
     }
+    var requiredEntitlements: [String?]? = nil
+
 
     init(from entity: EntityWithoutChildren, playbackPercentage: Double? = 0) {
         self.visibility = entity.visibility
@@ -27,6 +29,7 @@ struct Replay: Searchable, Playable {
         self.rootEntityId = entity.rootEntityId
         self.assets = entity.assets
         self.playbackPercentage = playbackPercentage
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -38,6 +41,7 @@ struct Replay: Searchable, Playable {
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
         self.recommendationId = recommendationId
+        self.requiredEntitlements = recommendedItem.requiredEntitlements
     }
     
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
@@ -49,6 +53,8 @@ struct Replay: Searchable, Playable {
         self.images = searchEntity.images
         self.rootEntityId = searchEntity.rootEntityId
         self.playbackPercentage = playbackPercentage
+        self.requiredEntitlements = searchEntity.requiredEntitlements
+
     }
 
     @MainActor

@@ -20,7 +20,7 @@ class CourseLesson: Searchable, Playable {
         }
         return nil
     }
-    
+    var requiredEntitlements: [String?]? = nil
     init(from entity: EntityWithoutChildren) {
         self.id = entity.id
         self.title = entity.title
@@ -31,6 +31,7 @@ class CourseLesson: Searchable, Playable {
         self.order = entity.order
         self.assets = entity.assets
         self.visibility = entity.visibility
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
@@ -41,6 +42,7 @@ class CourseLesson: Searchable, Playable {
         self.entityType = recommendedItem.entityType
         self.images = recommendedItem.images
         self.rootEntityId = recommendedItem.rootEntityId
+        self.requiredEntitlements = recommendedItem.requiredEntitlements
         self.order = recommendedItem.order ?? 0
         self.recommendationId = recommendationId
     }
@@ -55,6 +57,7 @@ class CourseLesson: Searchable, Playable {
         self.rootEntityId = searchEntity.rootEntityId
         self.playbackPercentage = playbackPercentage
         self.order = searchEntity.order ?? 0
+        self.requiredEntitlements = searchEntity.requiredEntitlements
     }
 
     init(from entity: CourseEntity, playbackPercentage: Double? = 0) {
@@ -68,6 +71,7 @@ class CourseLesson: Searchable, Playable {
         self.assets = entity.assets
         self.visibility = entity.visibility
         self.playbackPercentage = playbackPercentage
+        self.requiredEntitlements = entity.requiredEntitlements
     }
     
     func getPlaybackUrl() -> URL? {

@@ -20,6 +20,7 @@ struct Challenge: Searchable {
     var progress: ChallengeProgress?
     var socialProof: SocialProof?
     var recommendationId: String?
+    var requiredEntitlements: [String?]? = nil
 
     /// Initializer for showing shallow representations of a challenge in Search and Learn UI.
     init(from entity: EntityWithoutChildren) {
