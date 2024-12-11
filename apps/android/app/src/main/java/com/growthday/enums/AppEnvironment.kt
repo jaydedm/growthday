@@ -1,7 +1,7 @@
 package com.growthday.enums
 
 import android.content.Context
-import android.os.Build
+import com.growthday.BuildConfig
 
 enum class AppEnvironment(val rawValue: String) {
     DEV("dev"),
