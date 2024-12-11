@@ -7,11 +7,16 @@ import TabPanel from '@mui/lab/TabPanel';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
-import { SyntheticEvent, useState } from 'react';
+import { SyntheticEvent, useEffect, useState } from 'react';
 import { isMeetupLive } from '@/app/[lang]/(shell)/meetups/utils/meetup-state';
 import { MeetupSelectedSet } from '../../api/get/query-options';
 import { useStreamMeetup } from '../../api/get/get-client';
 import { EntityType, NoteParentType } from '@/__generated__/API';
+
+const RenderHTML = dynamic(
+  () => import('@/libs/editor/html').then((mod) => mod.RenderHTML),
+  { ssr: false }
+);
 
 const NotesEditorWithApi = dynamic(
   () =>
@@ -39,7 +44,8 @@ type MeetupSidebarBaseProps = {
 
 enum MeetupsTabEnum {
   Chat = 'chat',
-  Notes = 'notes'
+  Notes = 'notes',
+  Agenda = 'agenda'
 }
 
 function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
@@ -50,6 +56,12 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
   };
 
   const isLive = isMeetupLive(meetup);
+
+  useEffect(() => {
+    if (!isLive && value !== MeetupsTabEnum.Notes) {
+      setValue(MeetupsTabEnum.Notes);
+    }
+  }, [isLive, value]);
 
   return (
     <TabContext value={value}>
@@ -64,6 +76,12 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         }}
       >
         <TabList onChange={handleChange}>
+          {isLive && (
+            <Tab
+              label={<Trans id="meetups.tabAgenda">Agenda</Trans>}
+              value={MeetupsTabEnum.Agenda}
+            />
+          )}
           <Tab
             label={<Trans id="meetups.tabNotes">Notes</Trans>}
             value={MeetupsTabEnum.Notes}
@@ -76,6 +94,11 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
           )}
         </TabList>
       </Box>
+      {isLive && (
+        <TabPanel sx={{ px: 0 }} value={MeetupsTabEnum.Agenda}>
+          <RenderHTML>{meetup.agenda}</RenderHTML>
+        </TabPanel>
+      )}
       <TabPanel sx={{ p: 0 }} value={MeetupsTabEnum.Notes}>
         <NotesEditorWithApi
           parentType={NoteParentType.MEETUP}
