@@ -32,12 +32,45 @@ describe('getMembershipStatusV2', () => {
     expect(getMembershipStatusV2(subscriptions)).toBe('cancelled');
   });
 
+  it('promotional subs are not included in status', () => {
+    const subscriptions = [
+      mockSubscription(
+        'active',
+        '2025-01-01',
+        '01_MASTERY',
+        'has_already_renewed'
+      ),
+      mockSubscription(
+        'active',
+        '2100-01-01',
+        '01_MASTERY',
+        'will_not_renew',
+        RcStore.PROMOTIONAL
+      ),
+      ...EXPIRED
+    ];
+    expect(getMembershipStatusV2(subscriptions)).toBe('active');
+  });
+
   it('renewing trial sub returns trial status', () => {
     const subscriptions = [
       ...EXPIRED,
       mockSubscription('trialing', '2025-01-01', '01_MASTERY', 'will_renew')
     ];
     expect(getMembershipStatusV2(subscriptions)).toBe('trial');
+  });
+
+  it('converted trial sub returns active status', () => {
+    const subscriptions = [
+      ...EXPIRED,
+      mockSubscription(
+        'trialing',
+        '2025-01-01',
+        '01_MASTERY',
+        'has_already_renewed'
+      )
+    ];
+    expect(getMembershipStatusV2(subscriptions)).toBe('active');
   });
 
   it('not renewing trial sub returns cancelled_trial status', () => {
