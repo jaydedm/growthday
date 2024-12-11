@@ -6,9 +6,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
@@ -70,7 +72,10 @@ fun PaywallProvider(content: @Composable () -> Unit) {
         CompositionLocalProvider(LocalPaywallProviderModel provides paywallProviderViewModel) {
             content()
         }
-        UltraPaywall(paywallProviderViewModel)
+        UltraPaywall(
+            paywallProviderViewModel,
+            padding
+        )
 
         paywallOptions?.let {
             Dialog(
@@ -99,7 +104,10 @@ fun PaywallProvider(content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UltraPaywall(paywallProvider: PaywallProviderViewModel) {
+private fun UltraPaywall(
+    paywallProvider: PaywallProviderViewModel,
+    paddingValues: PaddingValues
+) {
     val context = LocalContext.current
     val showUltraPaywall by paywallProvider.showUltraPaywall.collectAsState(false)
     if (showUltraPaywall) {
@@ -112,7 +120,9 @@ private fun UltraPaywall(paywallProvider: PaywallProviderViewModel) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp)
+                    .padding(horizontal = 20.dp)
+                    .navigationBarsPadding()
+                    .padding(bottom = paddingValues.calculateBottomPadding())
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.ultra),
