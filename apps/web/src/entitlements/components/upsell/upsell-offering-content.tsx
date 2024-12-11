@@ -25,7 +25,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledRadio } from './styled-radio';
 import { useStreamGetOffering } from '@/entitlements/api/get';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 export type UpsellOfferingContentProps = {
   offeringId: string;

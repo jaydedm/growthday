@@ -22,7 +22,7 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import { useEffect, useRef } from 'react';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import * as yup from 'yup';

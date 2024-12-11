@@ -17,7 +17,7 @@ import dayjs from 'dayjs';
 import Image from 'next/image';
 import urlJoin from 'proper-url-join';
 import { MeetupCtaWithEntity } from '../../../meetups/[slug]/components/details-page/meetup-cta';
-import { useRouter } from 'next-nprogress-bar';
+import { useRouter } from '@/hooks/use-router';
 import { Suspense, useMemo } from 'react';
 import { RsvpStatusWithMeetup } from '../../../meetups/[slug]/components/details-page/rsvp-status';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';

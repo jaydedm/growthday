@@ -10,7 +10,7 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import urlJoin from 'proper-url-join';
 import { useGetMeetup } from '../../../api/get/get-client';
 import { MeetupSelectedSet } from '../../../api/get/query-options';

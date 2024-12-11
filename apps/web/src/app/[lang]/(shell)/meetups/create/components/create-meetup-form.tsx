@@ -11,7 +11,7 @@ import {
 import { useCreateAndUploadCdnImage } from '@/api/cdn/create';
 import { useCreateMeetup } from '../../api/create';
 import { useLingui } from '@lingui/react';
-import { useRouter } from 'next-nprogress-bar';
+import { useRouter } from '@/hooks/use-router';
 
 export function CreateMeetupForm() {
   const lingui = useLingui();

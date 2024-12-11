@@ -13,7 +13,7 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import {
   FormContainer,
   PasswordElement,

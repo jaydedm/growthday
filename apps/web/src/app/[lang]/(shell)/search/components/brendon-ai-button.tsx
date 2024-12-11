@@ -2,7 +2,7 @@ import brendonAI from '@/assets/icons/brendon-ai.webp';
 import { i18n } from '@lingui/core';
 import IconButton from '@mui/material/IconButton';
 import Image from 'next/legacy/image';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 type BrendonAIButtonProps = {
   parent_id: string;

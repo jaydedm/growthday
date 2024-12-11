@@ -6,9 +6,9 @@ import { useGraphqlClient } from '@/libs/amplify/client';
 import english from '@/locales/en.json';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import { authStore } from '@/stores/auth-store';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

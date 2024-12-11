@@ -3,7 +3,7 @@
 import useStableCallback from '@/hooks/use-stable-callback';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { useUpdateMeetup } from '../../../api/update';
 import {

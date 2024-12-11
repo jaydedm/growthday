@@ -1,8 +1,8 @@
 import { renderHook } from '@testing-library/react';
 import { useChangeLocale } from './use-change-locale';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

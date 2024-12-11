@@ -6,7 +6,8 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { authStore } from '@/stores/auth-store';
 import { challengesStore } from '@/stores/challenges-store';
 import dayjs from 'dayjs';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import {

@@ -12,6 +12,10 @@ jest.mock('@/libs/amplify/client', () => ({
   useGraphqlClient: jest.fn()
 }));
 
+jest.mock('@/hooks/use-router', () => ({
+  useRouter: jest.fn()
+}));
+
 describe('UserProfileSocialLinks', () => {
   beforeEach(() => {
     jest.clearAllMocks();

@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { DayCalendarSkeleton } from '@mui/x-date-pickers/DayCalendarSkeleton';
 import { PickersDay, PickersDayProps } from '@mui/x-date-pickers/PickersDay';
 import Badge from '@mui/material/Badge';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 export type DashboardDatepickerProps = {
   date: string;

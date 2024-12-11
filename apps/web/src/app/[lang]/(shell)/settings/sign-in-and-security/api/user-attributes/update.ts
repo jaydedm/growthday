@@ -8,7 +8,7 @@ import {
 } from '@aws-amplify/auth';
 import { User } from '@/types';
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 /**
  * Custom hook for updating user attributes.

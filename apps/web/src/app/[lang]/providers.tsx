@@ -27,6 +27,7 @@ import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { StatsigProvider } from '@/providers/statsig-provider';
 import { useDeepLink } from '@/hooks/use-deep-link';
+import { ConfirmNavigationProvider } from '@/providers/confirm-navigation-provider';
 
 const UpsellProvider = dynamic(
   () =>
@@ -107,23 +108,28 @@ export function Providers({
         <InitializeDayjs lang={lang} />
         <DayjsUpdater />
         <I18nProvider {...i18nSetupData}>
-          <AppRouterCacheProvider>
-            <QueryClientProvider client={queryClient}>
-              <ReactQueryStreamedHydration>
-                <InitializeBraze />
-                <CssVarsProvider defaultMode={colorMode} theme={localizedTheme}>
-                  <CssBaseline />
-                  <WebVitals />
-                  {children}
-                  <PlayerProvider />
-                  <AppSnackbarProvider />
-                  <FeedbackProvider />
-                  <UpsellProvider />
-                </CssVarsProvider>
-                <ReactQueryDevtools initialIsOpen={false} />
-              </ReactQueryStreamedHydration>
-            </QueryClientProvider>
-          </AppRouterCacheProvider>
+          <ConfirmNavigationProvider>
+            <AppRouterCacheProvider>
+              <QueryClientProvider client={queryClient}>
+                <ReactQueryStreamedHydration>
+                  <InitializeBraze />
+                  <CssVarsProvider
+                    defaultMode={colorMode}
+                    theme={localizedTheme}
+                  >
+                    <CssBaseline />
+                    <WebVitals />
+                    {children}
+                    <PlayerProvider />
+                    <AppSnackbarProvider />
+                    <FeedbackProvider />
+                    <UpsellProvider />
+                  </CssVarsProvider>
+                  <ReactQueryDevtools initialIsOpen={false} />
+                </ReactQueryStreamedHydration>
+              </QueryClientProvider>
+            </AppRouterCacheProvider>
+          </ConfirmNavigationProvider>
         </I18nProvider>
       </StatsigProvider>
     </AuthProvider>

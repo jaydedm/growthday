@@ -2,11 +2,15 @@ import { AspectRatio } from '@/components/aspect-ratio';
 import { RenderHTML } from '@/libs/editor/html';
 import { staticImages } from '@/utils/static-images';
 import { Trans } from '@lingui/macro';
+import { AssignmentOutlined, CalendarToday } from '@mui/icons-material';
 import {
-  AssignmentOutlined,
-  CalendarToday
-} from '@mui/icons-material';
-import { Box, Card, CardContent, Chip, Divider, Typography } from '@mui/material';
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Typography
+} from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2/Grid2';
 import dayjs from 'dayjs';
 import Image from 'next/image';
@@ -22,6 +26,7 @@ import { RsvpCount } from './rsvp-count';
 import { RsvpStatus } from './rsvp-status';
 import { HostMeetupMenu } from './meetup-menu';
 import { MeetupTime } from './meetup-time';
+import { DetailsHeaderLiveTag } from './details-header-live-tag';
 
 type MeetupHeaderProps = Pick<DetailsPageProps, 'serverMeetup'>;
 
@@ -39,7 +44,12 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
       >
         <Grid container spacing={{ xs: 1, sm: 2 }} sx={{ minHeight: 40 }}>
           <Grid xs={12} sm={'auto'}>
-            <Typography variant="body2" alignItems={'center'} display={'flex'} sx={{ mt: 0.5 }}>
+            <Typography
+              variant="body2"
+              alignItems={'center'}
+              display={'flex'}
+              sx={{ mt: 0.5 }}
+            >
               <CalendarToday
                 fontSize="small"
                 sx={{ mr: 0.5, display: 'inline-block' }}
@@ -55,18 +65,7 @@ function MeetupHeader({ serverMeetup }: MeetupHeaderProps) {
               <MeetupTime meetup={serverMeetup} duration={duration} />
             </Box>
           </Grid>
-          {serverMeetup.liveState === 'LIVE' && (
-            <Grid>
-              <Chip
-                color="error"
-                size="small"
-                sx={{
-                  borderRadius: 1
-                }}
-                label={<Trans id="community.meetups.card.liveBadge">LIVE</Trans>}
-              />
-            </Grid>
-          )}
+          <DetailsHeaderLiveTag meetupSlug={serverMeetup.slugId} />
         </Grid>
         <Grid xs={'auto'}>
           <Suspense fallback={null}>

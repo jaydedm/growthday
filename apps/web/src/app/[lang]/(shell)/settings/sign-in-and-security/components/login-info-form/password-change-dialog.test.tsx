@@ -6,9 +6,9 @@ import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
 import english from '@/locales/en.json';
 import { updatePassword, UpdatePasswordInput } from '@aws-amplify/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

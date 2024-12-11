@@ -3,7 +3,7 @@
 import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 export function LogoutButton() {
   const isSignedIn = authStore.useTracked.isSignedIn();

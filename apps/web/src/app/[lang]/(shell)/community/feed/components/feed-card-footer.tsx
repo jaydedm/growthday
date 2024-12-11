@@ -2,7 +2,7 @@ import { ReadMore } from '@/components/read-more';
 import React, { useCallback } from 'react';
 import { Plural, Trans } from '@lingui/macro';
 import { EntityType } from '@/__generated__/API';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import {
   ChatBubbleOutlineOutlined,
   FavoriteBorderOutlined,

@@ -13,7 +13,7 @@ import {
 } from 'material-ui-popup-state/hooks';
 import { UserProfileProps } from '../types';
 import urlJoin from 'proper-url-join';
-import { useRouter } from 'next-nprogress-bar';
+import { useRouter } from '@/hooks/use-router';
 
 export type UserProfileEditMenuProps = Pick<UserProfileProps, 'profile'> & {
   onEditProfilePicture(): void;
@@ -69,9 +69,10 @@ export function UserProfileEditMenu({
       <Box position={'absolute'} right={8} top={8} zIndex={1}>
         <IconButton
           {...bindTrigger(menuPopupState)}
-          aria-label={
-            i18n.t({ id: 'user-profile.edit-menu.edit-profile-photo', message: 'Edit Profile Photo'})
-          }
+          aria-label={i18n.t({
+            id: 'user-profile.edit-menu.edit-profile-photo',
+            message: 'Edit Profile Photo'
+          })}
           sx={{
             backgroundColor: '#FFF',
             color: '#000',

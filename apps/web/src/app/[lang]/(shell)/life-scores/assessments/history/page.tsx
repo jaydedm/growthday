@@ -17,7 +17,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { useLifescoreHistory } from '../../api/read';

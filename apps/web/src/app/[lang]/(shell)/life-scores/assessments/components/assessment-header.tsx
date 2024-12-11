@@ -4,11 +4,10 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import { pageTitleStyles } from '../../styles';
 import LinearProgress from '@mui/material/LinearProgress';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { IconButton } from '@mui/material';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 export function AssessmentHeader({
   HeaderTitle,

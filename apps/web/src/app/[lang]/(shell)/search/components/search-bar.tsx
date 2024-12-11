@@ -15,8 +15,8 @@ import { Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
-
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { BrendonAIButton } from './brendon-ai-button';
 import { SearchInput } from './search-input';

@@ -15,7 +15,7 @@ import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { Carousel } from '@/components/carousel';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import { MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { SwiperRef } from 'swiper/react';
 import { OfferingUpsell } from '../../components/offerings/offering-upsell';

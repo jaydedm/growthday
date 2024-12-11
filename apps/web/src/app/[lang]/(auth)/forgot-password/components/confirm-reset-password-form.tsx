@@ -5,7 +5,7 @@ import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
 import jsCookie from 'js-cookie';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import Link from '@mui/material/Link';
 import { confirmResetPassword, resetPassword } from 'aws-amplify/auth';
 import Stack from '@mui/material/Stack';

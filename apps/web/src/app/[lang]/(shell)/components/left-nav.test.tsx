@@ -1,12 +1,15 @@
 import { render, screen, act } from '@/jest/test-utils';
 import { LeftNav } from './left-nav';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter() {
     return {
       push: () => null
     };
-  },
+  }
+}));
+
+jest.mock('next/navigation', () => ({
   usePathname() {
     return '/';
   },

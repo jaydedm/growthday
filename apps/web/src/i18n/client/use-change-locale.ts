@@ -1,7 +1,7 @@
 'use client';
 import { useCallback } from 'react';
 import { createPathWithLocale } from '../utils/create-path-with-locale';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 export function useChangeLocale() {
   const router = useRouter();

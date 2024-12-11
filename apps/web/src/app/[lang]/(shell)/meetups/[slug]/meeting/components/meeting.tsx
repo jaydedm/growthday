@@ -13,7 +13,7 @@ import Daily, {
 import { useLingui } from '@lingui/react';
 import { Box, rgbToHex, useTheme } from '@mui/material';
 import { Theme } from '@mui/material/styles';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import urlJoin from 'proper-url-join';
 import { useEffect, useRef } from 'react';
 import { useGetMeetup } from '../../../api/get/get-client';
@@ -26,6 +26,7 @@ import { EndMeetupDialog } from './end-meetup-dialog';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import endBlackIcon from '../assets/end-icon-black.svg';
 import endWhiteIcon from '../assets/end-icon-white.svg';
+import { useConfirmNavigation } from '@/providers/confirm-navigation-provider';
 
 export type MeetingBaseProps = {
   meetup: MeetupSelectedSet;
@@ -69,10 +70,8 @@ export function MeetingBase({
     } as const;
   });
 
-  const router = useRouter();
   const cleanUp = useStableCallback(() => {
     meetupsStore.set.resetMeetup(meetup.slugId);
-    router.replace(urlJoin('meetups', meetup.slugId));
   });
 
   const lingui = useLingui();
@@ -242,7 +241,10 @@ export function Meeting({ meetupSlug }: MeetingProps) {
     endDialogState.open();
   });
 
-  if (!meetup || !isMeetupLive(meetup) || !isJoined) {
+  const shouldShowMeeting = !!(meetup && isMeetupLive(meetup) && isJoined);
+  useConfirmNavigation(shouldShowMeeting && !endDialogState.isOpen);
+
+  if (!shouldShowMeeting) {
     return null;
   }
 

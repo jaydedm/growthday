@@ -19,7 +19,8 @@ import {
   isFreeOffering,
   getMarketingReferralCookie
 } from '../utils';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
+import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { CampaignOfferingStack, Offering } from '../api/types';
 import { useGetOfferingStack, useStreamingGetCampaign } from '../api/get';

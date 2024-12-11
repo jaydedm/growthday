@@ -14,9 +14,9 @@ import {
   updateUserAttributes,
   UpdateUserAttributesInput
 } from '@aws-amplify/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

@@ -7,9 +7,9 @@ import {
   setBrazeUserAttributes,
   setBrazeUserAttributesFromSession
 } from '@/libs/braze/set-user-attributes';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

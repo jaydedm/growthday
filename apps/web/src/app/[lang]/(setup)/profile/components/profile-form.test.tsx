@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 import english from '@/locales/en.json';
 import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
@@ -25,7 +25,7 @@ jest.mock('@/libs/amplify/client', () => ({
 }));
 
 jest.mock('next-auth/react');
-jest.mock('next/navigation');
+jest.mock('@/hooks/use-router');
 
 describe('ProfileForm', () => {
   beforeEach(() => {

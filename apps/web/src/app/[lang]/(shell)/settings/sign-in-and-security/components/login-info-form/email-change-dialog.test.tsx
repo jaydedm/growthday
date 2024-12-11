@@ -9,9 +9,9 @@ import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import english from '@/locales/en.json';
 import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
-jest.mock('next/navigation', () => ({
+jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 

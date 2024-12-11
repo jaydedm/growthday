@@ -22,7 +22,7 @@ import { usePurchaseTeam } from '../../api/create';
 import { snackbarStore } from '@/stores/snackbar-store';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useRouter } from 'next-nprogress-bar';
+import { useRouter } from '@/hooks/use-router';
 import { InlinePaymentMethod } from '@/components/payment-method/inline-payment-method';
 import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
 import { StripePrice } from '@/entitlements/components/stripe-price';

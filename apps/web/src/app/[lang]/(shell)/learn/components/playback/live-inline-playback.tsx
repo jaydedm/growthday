@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { QueryKey, useQuery } from '@tanstack/react-query';
 import { MediaPlayer, MediaProvider } from '@vidstack/react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/hooks/use-router';
 
 interface LiveInlinePlaybackProps {
   videoHeight?: number;
