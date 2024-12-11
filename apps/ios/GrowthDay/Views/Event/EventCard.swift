@@ -157,6 +157,17 @@ struct EventCard: View {
             Text("RSVP")
         }
         .buttonStyle(.primarySmall)
+        .locked(
+            item.requiredEntitlements?
+                .compactMap { entitlement in
+                    if let entitlement {
+                        return Entitlement(rawValue: entitlement)
+                    } else {
+                        return nil
+                    }
+                } ?? [],
+            for: .eventRSVP
+        )
     }
 
     @ViewBuilder

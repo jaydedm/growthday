@@ -42,6 +42,7 @@ class RevenueCatService {
     }
     
     static func hasValidEntitlement(_ entitlements: [Entitlement], cachePolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> Bool {
+        guard entitlements != [] else { return true }
         do {
             let customerInfo = try await Purchases.shared.customerInfo(fetchPolicy: cachePolicy)
             let requiredEntitlements = Set(entitlements.map { $0.rawValue })

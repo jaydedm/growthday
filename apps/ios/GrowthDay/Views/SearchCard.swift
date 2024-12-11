@@ -7,6 +7,7 @@ struct SearchCard: View {
     var onTap: (() -> Void)?
     @Environment(MediaPlayerModel.self) private var player
     @State var isShowingUltraUpsell: Bool = false
+    @State var isShowingPaywall: Bool = false
 
     func handlePress(item: Searchable) async {
         let context = SearchContext(player: player)
@@ -27,6 +28,8 @@ struct SearchCard: View {
                 onTap?()
             } else if requiredEntitlements.contains(.ultra) {
                 isShowingUltraUpsell = true
+            } else {
+                self.isShowingPaywall = true
             }
         }
     }
@@ -52,6 +55,7 @@ struct SearchCard: View {
                 }
             }
         }
+        .paywall(isPresenting: $isShowingPaywall)
     }
     
     @ViewBuilder
