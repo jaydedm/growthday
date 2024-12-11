@@ -45,6 +45,7 @@ struct RestrictChallengeTask: View {
                                 Label("Join Challenge to Unlock", systemImage: "lock")
                             }
                             .typography(.body)
+                            .locked()
                             .foregroundStyle(Color.black.opacity(0.75))
                             .padding(12)
                             .background(loading ? Color.gray.opacity(0.5) : .neutral100)
