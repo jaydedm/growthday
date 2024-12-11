@@ -215,7 +215,7 @@ export function EntityCommentsEditor({
             loading={onSubmitLoading}
             onClick={() => onSubmitHandler?.(value, images)}
           >
-            <Trans id="entity-comment.edit">Edit</Trans>
+            <Trans id="common.save">Save</Trans>
           </StyledActionButton>
         </StyledActionsContainer>
       )}
