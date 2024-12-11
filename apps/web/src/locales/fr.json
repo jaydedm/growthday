@@ -293,6 +293,9 @@
       "title": "Meetups"
     }
   },
+  "confirm-navigation": {
+    "message": "Êtes-vous sûr de vouloir quitter cette page?"
+  },
   "country-select-element": {
     "no-selection": "Sélectionnez un pays"
   },
@@ -1201,6 +1204,7 @@
       },
       "title": "Modifier Meetup"
     },
+    "tabAgenda": "Ordre du jour",
     "tabComments": "Discuter",
     "tabNotes": "Remarques"
   },

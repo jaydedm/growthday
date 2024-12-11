@@ -293,6 +293,9 @@
       "title": "Meetups"
     }
   },
+  "confirm-navigation": {
+    "message": "Are you sure you want to leave this page?"
+  },
   "country-select-element": {
     "no-selection": "Select a country"
   },
@@ -1201,6 +1204,7 @@
       },
       "title": "Edit Meetup"
     },
+    "tabAgenda": "Agenda",
     "tabComments": "Chat",
     "tabNotes": "Notes"
   },
