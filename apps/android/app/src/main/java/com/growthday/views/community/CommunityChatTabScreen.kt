@@ -39,6 +39,7 @@ import com.growthday.services.RevenueCatService
 import com.growthday.views.comments.ChpcCommentListView
 import com.growthday.views.comments.CommentListView
 import com.growthday.views.comments.UltraCommentListView
+import com.growthday.views.player.HideMiniPlayer
 
 private const val ULTRA_CHAT_ID = "ultra-community-chat"
 private const val GENERAL_CHAT_ID = "general-community-chat"
@@ -49,6 +50,8 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
     var selectedTab by remember { mutableStateOf(CommunityChatTabs.GENERAL) }
     var isChpcChatLocked by remember { mutableStateOf(true) }
     var isUltraChatLocked by remember { mutableStateOf(true) }
+
+    HideMiniPlayer()
 
     LaunchedEffect(Unit) {
         isChpcChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.CHPC_ACTIVE))

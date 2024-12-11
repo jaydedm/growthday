@@ -79,6 +79,7 @@ import com.growthday.views.daily.DailyParticipantsIcon
 import com.growthday.views.daily.DailyParticipantsSheet
 import com.growthday.views.daily.DailyPermissionDialog
 import com.growthday.views.meetup.MeetupOptionsSheet
+import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -107,6 +108,8 @@ fun DailyCallScreen(
     KeepScreenOn()
 
     LockInPortraitMode()
+
+    HideMiniPlayer()
 
     fun checkNavigateUp() {
         if (!hasNavigatedUp) {

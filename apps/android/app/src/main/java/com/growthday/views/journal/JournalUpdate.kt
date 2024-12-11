@@ -51,6 +51,7 @@ import com.growthday.services.datastore.readFromJournalDataStore
 import com.growthday.services.datastore.saveToJournalDataStore
 import com.growthday.styles.Error400
 import com.growthday.views.dashboard.GrowthLoopStep
+import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.launch
 
 
@@ -81,6 +82,8 @@ fun JournalUpdate(
     val imageAddedMessage = stringResource(R.string.image_added)
     val snackbarHostState = remember { SnackbarHostState() }
     val localStorageKey = createJournalKey(journal.id)
+
+    HideMiniPlayer()
 
     LaunchedEffect(Unit) {
         savedDraft =

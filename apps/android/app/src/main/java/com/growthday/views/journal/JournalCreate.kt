@@ -20,6 +20,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.screens.dashboardParentId
 import com.growthday.views.dashboard.GrowthLoopStep
+import com.growthday.views.player.HideMiniPlayer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,6 +33,8 @@ fun CreateJournal(
     modifier: Modifier? = Modifier,
 ) {
     val context = LocalContext.current
+
+    HideMiniPlayer()
 
     val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
     val createJournalViewModel: CreateJournalViewModel = hiltViewModel()
