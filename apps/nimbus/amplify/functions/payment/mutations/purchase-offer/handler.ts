@@ -345,6 +345,7 @@ async function createAndPayInvoice(
     auto_advance: false,
     default_payment_method: userInfo.paymentMethodId,
     metadata: {
+      user_uuid: userInfo.uuid,
       campaign_id: campaignId ?? '',
       offering_id: offer.offeringId ?? '',
       offering_stack_id: offeringStackId ?? '',
@@ -483,6 +484,7 @@ async function createSubscription(
     default_payment_method: userInfo.paymentMethodId,
     automatic_tax: { enabled: true },
     metadata: {
+      user_uuid: userInfo.uuid,
       campaign_id: campaignId ?? '',
       offering_id: offer.offeringId ?? '',
       offering_stack_id: offeringStackId ?? '',

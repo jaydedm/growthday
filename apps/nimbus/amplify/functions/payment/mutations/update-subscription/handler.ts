@@ -154,11 +154,13 @@ async function createStripeSubscription(
   priceId: string,
   trialDays: number,
   {
+    uuid,
     campaignId,
     offeringStackId,
     offeringId,
     marketingData
   }: {
+    uuid: string;
     campaignId?: string | null;
     offeringStackId?: string | null;
     offeringId?: string | null;
@@ -174,6 +176,7 @@ async function createStripeSubscription(
     expand: ['latest_invoice.payment_intent'],
     trial_period_days: trialDays ?? 0,
     metadata: {
+      user_uuid: uuid,
       campaign_id: campaignId ?? '',
       offering_id: offeringId ?? '',
       offering_stack_id: offeringStackId ?? '',
@@ -287,6 +290,7 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       priceId,
       trialDays,
       {
+        uuid,
         offeringId,
         campaignId,
         offeringStackId,

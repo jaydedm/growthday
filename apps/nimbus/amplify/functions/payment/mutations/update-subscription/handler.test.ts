@@ -118,6 +118,7 @@ describe('Update Subscription Handler', () => {
       expand: ['latest_invoice.payment_intent'],
       trial_period_days: 7,
       metadata: {
+        user_uuid: 'user_123',
         campaign_id: '',
         offering_stack_id: '',
         offering_id: 'offering_123'
