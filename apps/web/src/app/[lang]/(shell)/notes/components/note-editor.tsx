@@ -5,13 +5,14 @@ import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { noteStore } from '@/stores/note-store';
 import { useLingui } from '@lingui/react';
+import { FocusPosition } from '@tiptap/core';
 
 export type NoteEditorProps = {
   value?: string;
   onChange?: (value: string) => void;
   readOnly?: boolean;
   editorRef?: Ref<EditorRef>;
-  autoFocus?: boolean;
+  autoFocus?: FocusPosition;
   fill?: boolean;
 };
 
@@ -20,7 +21,7 @@ export function NoteEditor({
   onChange,
   readOnly,
   editorRef,
-  autoFocus,
+  autoFocus = 'end',
   fill
 }: NoteEditorProps) {
   const { i18n } = useLingui();
