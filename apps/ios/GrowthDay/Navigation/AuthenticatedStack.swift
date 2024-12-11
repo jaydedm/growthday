@@ -19,7 +19,7 @@ struct AuthenticatedStack: View {
     @State var streaks: Streaks = Streaks()
     @Environment(\.colorScheme) var colorScheme
     @State var deepLinkManager: DeepLinkManager = .init()
-
+    @State var nestedTabRawValue: String = ""
     @Environment(\.modelContext) private var modelContext
 
 
@@ -54,7 +54,7 @@ struct AuthenticatedStack: View {
                     }
                     .tag(AuthenticatedStackTab.journal)
 
-                CommunityStack(navigationPath: $navigationPath)
+                CommunityStack(navigationPath: $navigationPath, nestedTabRawValue: $nestedTabRawValue)
                     .tabItem {
                         Label("Community", systemImage: "person.3")
                             .accessibilityIdentifier(Identifiers.MainTabNavigator.community)
@@ -178,6 +178,7 @@ struct AuthenticatedStack: View {
                 deepLink: url.absoluteString.lowercased(),
                 navigationPath: $navigationPath,
                 selectedTab: $mainTabNavigator.selectedTab,
+                nestedTabRawValue: $nestedTabRawValue,
                 player: player,
                 publicProfileId: $publicProfileId
             )

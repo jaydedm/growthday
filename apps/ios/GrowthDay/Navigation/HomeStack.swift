@@ -11,7 +11,7 @@ struct HomeStack: View {
                     case .lifeScores:
                         LifeScoresScreen()
                     case .ai:
-                        BrendonAIWebView()
+                        BrendonAIWebView(showToolbar: false)
                     }
                 }
         }

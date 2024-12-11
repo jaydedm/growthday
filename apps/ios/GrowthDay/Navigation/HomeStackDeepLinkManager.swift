@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct HomeStackDeepLinkManager: DeepLinkFeatureManager {
-    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
         if Router.match(url: deepLink, patterns: ["/featured-video"]) != nil {
             selectedTab.wrappedValue = .home
@@ -17,7 +17,7 @@ struct HomeStackDeepLinkManager: DeepLinkFeatureManager {
             return true
         }
         
-        if Router.match(url: deepLink, patterns: ["/dailyfire"]) != nil {
+        if Router.match(url: deepLink, patterns: ["/dailyfire", "/daily-fire" ]) != nil {
             selectedTab.wrappedValue = .home
 
             if let dashboardCard = await GrowthDayAPI.query(request: .getDashboardCard()),
@@ -31,7 +31,7 @@ struct HomeStackDeepLinkManager: DeepLinkFeatureManager {
             }
             return true
         }
-        if Router.match(url: deepLink, patterns: ["/ai/*", "/ai"]) != nil {
+        if Router.match(url: deepLink, patterns: ["/ai/brendon"]) != nil {
             selectedTab.wrappedValue = .home
             navigationPath.wrappedValue.append(HomeStackNavigationPath.ai)
             return true

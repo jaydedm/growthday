@@ -49,7 +49,7 @@ enum LearnStackNavigationPath: Hashable {
 }
 
 struct LearnStackDeepLinkManager: DeepLinkFeatureManager {
-    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
                 
         if let params = Router.match(url: deepLink, patterns: ["/learn/courses/:courseId/:lessonId", "/learn/course/:courseId/:lessonId"]) {

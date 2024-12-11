@@ -236,7 +236,7 @@ struct YouStack_Previews: PreviewProvider {
 
 
 struct YouStackDeepLinkManager: DeepLinkFeatureManager {
-    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
         if Router.match(url: deepLink, patterns: ["/profile/referral"]) != nil {
             selectedTab.wrappedValue = .you
@@ -265,6 +265,12 @@ struct YouStackDeepLinkManager: DeepLinkFeatureManager {
         if Router.match(url: deepLink, patterns: ["/subscription", "/subscription/*", "/buy", "/buy/*", "/buy-subscription",  "/buy-subscription/*"]) != nil  {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.billingAndMembership)
+                   return true
+        }
+        
+        if Router.match(url: deepLink, patterns:[ "/notes", "/notes/*"]) != nil {
+            selectedTab.wrappedValue = .you
+            navigationPath.wrappedValue.append(YouStackNavigationPath.searchNotes)
                    return true
         }
         return false

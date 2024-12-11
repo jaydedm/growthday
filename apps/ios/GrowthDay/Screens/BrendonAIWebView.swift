@@ -5,7 +5,8 @@ struct BrendonAIWebView: View {
     @Environment(\.dismiss) private var dismiss
     @State var token: String? = nil
     @State var isLoading: Bool = true
-    
+    var showToolbar: Bool = true
+
     var body: some View {
         NavigationView {
             VStack {
@@ -22,7 +23,9 @@ struct BrendonAIWebView: View {
                 }
             }
             .toolbar {
-                Toolbars.secondary("Brendon AI", dismiss: { dismiss() })
+                if showToolbar {
+                    Toolbars.secondary("Brendon AI", dismiss: { dismiss() })
+                }
             }
             .onFirstAppear {
                 Task {
@@ -31,7 +34,7 @@ struct BrendonAIWebView: View {
                         isLoading = false
                     }
                 }
-            }            
+            }
         }
     }
 }

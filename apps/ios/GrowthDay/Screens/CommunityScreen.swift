@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 
 struct CommunityScreen: View {
+  @Binding var nestedTabRawValue: String
   @State var selectedTab: TabBarItem = TabBarItem(text: "Feed")
   @FocusState private var focusedField: MediaActionsTextInputs?
 
@@ -29,6 +30,18 @@ struct CommunityScreen: View {
       .onChange(of: selectedTab){ _ in
         dismissKeyboard()
       }
+      .onChange(of: nestedTabRawValue){ _ in
+          if nestedTabRawValue == "Feed"{
+              selectedTab = TabBarItem(text: "Feed")
+              nestedTabRawValue = ""
+          }else if  nestedTabRawValue == "Chat"{
+              selectedTab = TabBarItem(text: "Chat")
+              nestedTabRawValue = ""
+          }else if  nestedTabRawValue == "Meetups"{
+              selectedTab = TabBarItem(text: "Meetups")
+              nestedTabRawValue = ""
+          }
+      }
       Spacer()
     }
     .presentationDragIndicator(.visible)
@@ -40,7 +53,7 @@ struct CommunityScreen: View {
 struct CommunityScreenPreview: PreviewProvider {
   static var previews: some View {
     NavigationStack {
-      CommunityScreen()
+        CommunityScreen(nestedTabRawValue: .constant("Feed"))
     }
   }
 }

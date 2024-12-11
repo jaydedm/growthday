@@ -11,7 +11,7 @@ struct JournalStack: View {
 
 
 struct JournalStackDeepLinkManager: DeepLinkFeatureManager {
-    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
         if Router.match(url: deepLink, patterns: ["/journal", "/journals",
                                                   "/journal/*", "/journals/*"]) != nil {

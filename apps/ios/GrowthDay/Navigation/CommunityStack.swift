@@ -2,10 +2,11 @@ import SwiftUI
 
 struct CommunityStack: View {
   @Binding var navigationPath: NavigationPath
+  @Binding var nestedTabRawValue: String
   
   var body: some View {
     NavigationStack(path: $navigationPath) {
-      CommunityScreen()
+        CommunityScreen(nestedTabRawValue: $nestedTabRawValue)
         .navigationDestination(for: CommunityStackNavigationPath.self) { destination in
             switch destination {
                 case .meetupDetail(let meetupId):
@@ -27,7 +28,7 @@ enum CommunityStackNavigationPath: Hashable {
 }
 
 struct CommunityStackDeepLinkManager: DeepLinkFeatureManager {
-    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, player: MediaPlayerModel?) async -> Bool {
+    func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
                 
         if let params = Router.match(url: deepLink, patterns: ["/group/:meetupId", "/meetup/:meetupId"]),
            let meetupId = params["meetupId"] {
@@ -36,8 +37,21 @@ struct CommunityStackDeepLinkManager: DeepLinkFeatureManager {
             return true
         }
         
-        if Router.match(url: deepLink, patterns: ["/community", "/community/*"]) != nil {
+        if Router.match(url: deepLink, patterns: ["/community/meetups"]) != nil {
             selectedTab.wrappedValue = .community
+            nestedTabRawValue.wrappedValue = "Meetups"
+            return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/community/chat"]) != nil {
+            selectedTab.wrappedValue = .community
+            nestedTabRawValue.wrappedValue = "Chat"
+            return true
+        }
+        
+        if Router.match(url: deepLink, patterns: ["/community/feed", "/community", "/community/*"]) != nil {
+            selectedTab.wrappedValue = .community
+            nestedTabRawValue.wrappedValue = "Feed"
             return true
         }
         
@@ -49,7 +63,7 @@ struct CommunityStack_Previews: PreviewProvider {
   static var navigationPath = NavigationPath()
   
   static var previews: some View {
-    CommunityStack(navigationPath: .constant(navigationPath))
+      CommunityStack(navigationPath: .constant(navigationPath), nestedTabRawValue: .constant("Feed"))
   }
 }
 
