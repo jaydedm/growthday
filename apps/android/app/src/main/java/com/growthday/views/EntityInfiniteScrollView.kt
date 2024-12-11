@@ -110,7 +110,6 @@ fun EntityInfiniteScrollCard(entity: Entity) {
                                     paywallProvider = paywallProvider
                                 )
                             )
-                            navController.popBackStack()
                         }
                     }
                 }

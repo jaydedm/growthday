@@ -37,8 +37,10 @@ private const val TAG = "EntityExtensions"
 private const val TEXT_LESSON_URL = "https://fast.wistia.com/embed/medias/ujef37gur7.m3u8"
 
 suspend fun Entity.act(context: ActionContext) {
-    
-    if (requiredEntitlements.contains("06_ULTRA") && !RevenueCatService.hasValidEntitlement(
+    if (
+        requiredEntitlements != null &&
+        requiredEntitlements.contains("06_ULTRA") &&
+        !RevenueCatService.hasValidEntitlement(
             listOf(
                 Entitlement.ULTRA
             )

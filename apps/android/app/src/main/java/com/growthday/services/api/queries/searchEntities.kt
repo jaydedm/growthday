@@ -25,6 +25,8 @@ fun searchEntitiesRequest(
             "description," +
             "visibility," +
             "id," +
+            "requiredEntitlements," +
+            "enforceEntitlementsAt," +
             "rootEntityId," +
             "order," +
             "images {" +
