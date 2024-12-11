@@ -146,3 +146,9 @@ jobs:
             -H "X-GitHub-Api-Version: 2022-11-28" \
             ${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/TESTFLIGHT_BUILD_NUMBER \
             -d "{\"name\":\"TESTFLIGHT_BUILD_NUMBER\",\"value\":\"${VERSION}\"}"
+      - name: Upload dSYM Symbols to Datadog
+        uses: DataDog/upload-dsyms-github-action@v0.3.0
+        with:
+          api_key: ${{ secrets.DATADOG_API_KEY }}
+          site: datadoghq.com
+          dsym_paths: /Users/runner/work/client/client/apps/ios/GrowthDay.app.dSYM.zip
