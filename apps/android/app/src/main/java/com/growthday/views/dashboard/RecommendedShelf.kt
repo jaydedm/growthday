@@ -1,5 +1,7 @@
 package com.growthday.views.dashboard
 
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -68,13 +71,14 @@ fun RecommendedShelf(viewModel: RecommendedShelfViewModel = hiltViewModel()) {
 @Composable
 fun Card.View() {
     val navController = LocalAuthNavController.current
+    val context = LocalContext.current
     val cardModifier = Modifier
         .background(
             color = MaterialTheme.colorScheme.background,
             shape = RoundedCornerShape(12.dp)
         )
         .clickable {
-            this.handleClick(navController)
+            this.handleClick(navController, context)
         }
 
     @Composable
@@ -190,9 +194,22 @@ fun Card.View() {
 /**
  * Attempts to navigate to the deeplink if one is set (Card.url)
  * */
-fun Card.handleClick(navController: NavHostController) {
+fun Card.handleClick(navController: NavHostController, context: Context) {
     this.logClick()
     this.logImpression()
     if (url.isNullOrBlank()) return
-    navController.handleNavigation(Uri.parse(url))
+    try {
+        if (url!!.startsWith("http")) {
+            context.startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(url)
+                )
+            )
+        } else {
+            navController.handleNavigation(Uri.parse(url))
+        }
+    } catch (e: Exception) {
+        println(e.message)
+    }
 }
