@@ -14,6 +14,7 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.enums.Entitlement
 import com.growthday.extensions.formatOrder
 import com.growthday.models.state.EventRSVPState
 import com.growthday.services.RevenueCatService
@@ -139,22 +140,29 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            browseEntity(
-                entityType = EntityType.COURSE,
-                tags = listOf("chpc"),
-                userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
-            )?.let {
-                when {
-                    it.isEmpty() -> {
-                        chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
-                    }
+            val isChpcUser = RevenueCatService.hasValidEntitlement(Entitlement.anyChpc)
+            if (isChpcUser) {
+                browseEntity(
+                    entityType = EntityType.COURSE,
+                    tags = listOf("chpc"),
+                    userEntitlements = RevenueCatService.getUserEntitlements().map { it.value }
+                )?.let {
+                    when {
+                        it.isEmpty() -> {
+                            println(it)
+                            chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                        }
 
-                    else -> {
-                        chpc.postValue(it)
-                        chpcFetchStatus.postValue(FetchStatus.SUCCESS)
+                        else -> {
+                            println(it)
+                            chpc.postValue(it)
+                            chpcFetchStatus.postValue(FetchStatus.SUCCESS)
+                        }
                     }
-                }
-            } ?: chpcFetchStatus.postValue(FetchStatus.ERROR)
+                } ?: chpcFetchStatus.postValue(FetchStatus.ERROR)
+            } else {
+                chpcFetchStatus.postValue(FetchStatus.NO_RESULTS)
+            }
         }
 
         viewModelScope.launch {

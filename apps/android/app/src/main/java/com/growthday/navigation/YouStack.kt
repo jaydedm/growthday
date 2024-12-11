@@ -45,7 +45,6 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
 import com.growthday.views.player.MediaPlayerUIState
-import kotlinx.coroutines.launch
 
 @Composable
 fun ToolBar(
@@ -206,19 +205,17 @@ sealed class YouStackScreens() {
                     screen = {},
                     testTag = Identifiers.Screens.You.signOutButton,
                     onClick = {
-                        scope.launch {
-                            MediaPlayerUIState.reset()
-                            playerModel.stop()
-                            AnalyticsService.track(
-                                Click(
-                                    elementId = Identifiers.Screens.You.signOutButton,
-                                    type = ElementType.BUTTON,
-                                    name = "Sign Out"
-                                )
+                        MediaPlayerUIState.reset()
+                        playerModel.stop()
+                        AnalyticsService.track(
+                            Click(
+                                elementId = Identifiers.Screens.You.signOutButton,
+                                type = ElementType.BUTTON,
+                                name = "Sign Out"
                             )
-                            AnalyticsService.reset()
-                            authSession.signOut()
-                        }
+                        )
+                        AnalyticsService.reset()
+                        authSession.signOut()
                     }
                 )
             )

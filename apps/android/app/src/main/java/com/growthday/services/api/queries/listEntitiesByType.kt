@@ -133,7 +133,11 @@ suspend fun browseEntity(
     val operationName = "browseEntities"
     val tagsJson = tags.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
     val entitlementsJson =
-        userEntitlements.joinToString(prefix = "[\"", postfix = "\"]", separator = "\",\"")
+        if (userEntitlements.isEmpty()) "[]" else userEntitlements.joinToString(
+            prefix = "[\"",
+            postfix = "\"]",
+            separator = "\",\""
+        )
 
     val document = """
         query BrowseEntities {

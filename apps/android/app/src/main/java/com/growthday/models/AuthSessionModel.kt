@@ -16,6 +16,7 @@ import com.amplifyframework.auth.cognito.AWSCognitoAuthSession
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignInOptions
 import com.amplifyframework.auth.cognito.options.AWSCognitoAuthSignUpOptions
 import com.amplifyframework.auth.cognito.options.AuthFlowType
+import com.amplifyframework.auth.result.AuthSignUpResult
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
@@ -75,9 +76,9 @@ class AuthSessionModel @Inject constructor(
             try {
                 val session = Amplify.Auth.fetchAuthSession()
                 if (session.isSignedIn) {
-                    populateUserAttributes().also {
-                        authStatus.value = AuthStatus.SIGNED_IN
-                    }
+                    populateUserAttributes()
+                    identify()
+                    authStatus.value = AuthStatus.SIGNED_IN
                 } else {
                     authStatus.value = AuthStatus.SIGNED_OUT
                 }
@@ -129,15 +130,13 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    fun identify() {
-        viewModelScope.launch {
-            val user = Amplify.Auth.getCurrentUser()
-            userUuid.value?.let {
-                RevenueCatService.signIn(it)
-                BrazeService.identifyUser(context, it)
-                AnalyticsService.identify(it)
-            }
-            StatsigService.identify(user.userId, email.value)
+    suspend fun identify() {
+        val user = Amplify.Auth.getCurrentUser()
+        StatsigService.identify(user.userId, email.value)
+        userUuid.value?.let {
+            RevenueCatService.signIn(it)
+            BrazeService.identifyUser(context, it)
+            AnalyticsService.identify(it)
         }
     }
 
@@ -153,9 +152,9 @@ class AuthSessionModel @Inject constructor(
                     .build()
                 val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
-                    populateUserAttributes().also {
-                        authStatus.value = AuthStatus.SIGNED_IN
-                    }
+                    populateUserAttributes()
+                    identify()
+                    authStatus.value = AuthStatus.SIGNED_IN
                 }
             } catch (e: AuthException) {
                 Log.e(tag, "Failed to sign in: $e") // NON-NLS
@@ -173,9 +172,9 @@ class AuthSessionModel @Inject constructor(
         try {
             val signInResult = Amplify.Auth.signInWithSocialWebUI(authProvider, callingActivity)
             if (signInResult.isSignedIn) {
-                val user = Amplify.Auth.getCurrentUser()
+                populateUserAttributes()
+                identify()
                 authStatus.value = AuthStatus.SIGNED_IN
-                userId.value = user.userId
             }
         } catch (e: AuthException) {
             Log.e(tag, "Failed to sign in: $e") // NON-NLS
@@ -186,6 +185,7 @@ class AuthSessionModel @Inject constructor(
 
     fun signUp(email: String, password: String) {
         isAuthenticating.value = true
+        var signUpResult: AuthSignUpResult? = null
         viewModelScope.launch {
             val options = AWSCognitoAuthSignUpOptions.builder()
                 .userAttributes(
@@ -197,14 +197,14 @@ class AuthSessionModel @Inject constructor(
                 .build()
 
             try {
-                val signUpResult = Amplify.Auth.signUp(email, password, options)
-                if (signUpResult.isSignUpComplete) {
-                    signIn(email, password)
-                }
+                signUpResult = Amplify.Auth.signUp(email, password, options)
             } catch (e: AuthException) {
                 Log.e(tag, "Failed to sign up: $e") // NON-NLS
                 isAuthenticating.value = false
                 error.value = e
+            }
+            if (signUpResult?.isSignUpComplete == true) {
+                signIn(email, password)
             }
         }
     }
@@ -330,15 +330,18 @@ class AuthSessionModel @Inject constructor(
         return error
     }
 
-    suspend fun signOut() {
-        recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
-        RevenueCatService.signOut()
-        stopGrowthLoopSubscriptionsUseCase.invoke()
-        Amplify.Auth.signOut()
-        authStatus.value = AuthStatus.SIGNED_OUT
-        userId.value = null
-        hasOnboarded.value = false
-        profileCompleted.value = false
+    fun signOut() {
+        viewModelScope.launch {
+            recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
+            stopGrowthLoopSubscriptionsUseCase.invoke()
+            userId.value = null
+            userUuid.value = null
+            Amplify.Auth.signOut()
+            RevenueCatService.signOut()
+            authStatus.value = AuthStatus.SIGNED_OUT
+            hasOnboarded.value = false
+            profileCompleted.value = false
+        }
     }
 
     suspend fun updateTimezone(timezone: String): AuthUpdateAttributeResult {
@@ -371,10 +374,6 @@ class AuthSessionModel @Inject constructor(
 
     fun clearErrors() {
         error.value = null
-    }
-
-    fun changeAuthStatus(status: AuthStatus) {
-        authStatus.value = status
     }
 }
 
