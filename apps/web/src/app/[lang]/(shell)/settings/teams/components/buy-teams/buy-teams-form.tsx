@@ -33,7 +33,6 @@ export type BuyTeamsFormValues = {
   seats?: number;
 };
 
-// Todo: Process subscription purchase with SCA
 const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
   const paymentMethodRef = useRef<PaymentMethodRef>(null);

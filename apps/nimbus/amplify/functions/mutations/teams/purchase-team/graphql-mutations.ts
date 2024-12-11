@@ -1,8 +1,8 @@
 import type { Logger } from '@aws-lambda-powertools/logger';
-import type { Schema } from '../../../../../data/resource';
-import { AppsyncMutation } from '../../../../types/graphql-types';
-import { appsyncClient } from '../../../../utils/appsync-client';
-import type { Team } from '../../../../invite-users/teams/handlers/graphql-queries';
+import type { Schema } from '../../../../data/resource';
+import { AppsyncMutation } from '../../../types/graphql-types';
+import { appsyncClient } from '../../../utils/appsync-client';
+import type { Team } from '../../../invite-users/teams/handlers/graphql-queries';
 
 export type CreateTeamInput = Schema['Team']['createType'];
 

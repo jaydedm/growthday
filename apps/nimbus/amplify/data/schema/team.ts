@@ -53,15 +53,42 @@ export const teamSchema = {
       allow.group('content'),
       allow.authenticated().to(['read'])
     ]),
+
+  PurchaseTeamResponse: a.customType({
+    success: a.boolean().required(),
+    message: a.string().required(),
+    requiresAction: a.boolean().required(),
+
+    // (Optional) Team attributes
+    teamId: a.string(),
+    subscriptionId: a.string(),
+    subscriptionItemId: a.string(),
+
+    // (Optional) Intent attributes
+    stripeIntentId: a.string(),
+    stripeIntentClientSecret: a.string(),
+    stripeIntentType: a.string()
+  }),
+
   purchaseTeam: a
     .mutation()
     .arguments({
       totalSeats: a.integer().required(),
-      priceId: a.string().required()
+      priceId: a.string().required(),
+
+      // (Optional) Team attributes
+      teamId: a.string(),
+      subscriptionId: a.string(),
+      subscriptionItemId: a.string(),
+
+      // (Optional) Intent attributes
+      stripeIntentId: a.string(),
+      stripeIntentType: a.string()
     })
-    .returns(a.ref('Team'))
+    .returns(a.ref('PurchaseTeamResponse'))
     .handler(a.handler.function(purchaseTeamHandler))
     .authorization((allow) => [allow.authenticated()]),
+
   inviteTeamMembers: a
     .mutation()
     .arguments({

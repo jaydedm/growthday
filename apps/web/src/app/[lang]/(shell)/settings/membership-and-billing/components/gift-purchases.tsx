@@ -44,7 +44,7 @@ export function GiftPurchases() {
           const recipients =
             recipientsGroupByPriceId[subscriptionProduct.product.priceId];
 
-          const recipientsCount = recipients.length;
+          const recipientsCount = recipients?.length ?? 0;
 
           if (recipientsCount === 0) return null;
 

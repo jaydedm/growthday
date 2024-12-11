@@ -1,15 +1,16 @@
+import { processPaymentIntent } from '@/api/purchase/stripe/intent';
+import { getTeamQueryKey } from './read/query-options';
+import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
 import { PurchaseTeamMutationVariables } from '@/__generated__/API';
-import { v4 } from 'uuid';
-import { getTeamQueryKey, Team } from './read/query-options';
 import type { Schema } from '@/schema';
 
 export function usePurchaseTeam() {
+  const { data: stripe } = useStripeSdk();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
-  const owner = authStore.useTracked.userId();
   return useMutation({
     async mutationFn(input: PurchaseTeamMutationVariables) {
       const { errors, data } = await graphql.mutations.purchaseTeam(input);
@@ -18,10 +19,44 @@ export function usePurchaseTeam() {
         throw errors;
       }
 
+      if (data?.requiresAction) {
+        const user = authStore.get.user();
+
+        if (!user) throw new Error('UNAUTHORIZED');
+        if (!stripe) throw new Error('STRIPE_NOT_INITIALIZED');
+
+        const paymentMethodId = user?.['custom:stripe_payment_id'];
+        await processPaymentIntent(
+          stripe,
+          {
+            id: data.stripeIntentId,
+            type: data.stripeIntentType,
+            clientSecret: data.stripeIntentClientSecret
+          },
+          paymentMethodId
+        );
+
+        // if payment intent succeeded, re-process purchase
+        const result = await graphql.mutations.purchaseTeam({
+          ...input,
+          teamId: data.teamId,
+          subscriptionId: data.subscriptionId,
+          subscriptionItemId: data.subscriptionItemId,
+          stripeIntentId: data.stripeIntentId,
+          stripeIntentType: data.stripeIntentType
+        });
+
+        if (result.errors?.length) {
+          throw result.errors;
+        }
+
+        return result.data;
+      }
+
       return data;
     },
-    onSuccess(response) {
-      queryClient.setQueryData<Team>(getTeamQueryKey(), response as Team);
+    async onSuccess(response) {
+      await queryClient.invalidateQueries({ queryKey: getTeamQueryKey() });
     }
   });
 }
