@@ -1,6 +1,5 @@
 package com.growthday.models
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
@@ -29,7 +28,6 @@ import com.growthday.services.analytics.GrowthLoopEventType
 import com.growthday.services.api.response.Response
 import com.growthday.utils.formattedAsYYYYMMDD
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -47,7 +45,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DashboardScreenModel @Inject constructor(
-    @ApplicationContext private val context: Context,
     private val growthLoopDao: GrowthLoopDao,
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val growthLoopRepository: GrowthLoopRepository,

@@ -132,8 +132,8 @@ class AuthSessionModel @Inject constructor(
 
     suspend fun identify() {
         val user = Amplify.Auth.getCurrentUser()
-        StatsigService.identify(user.userId, email.value)
         userUuid.value?.let {
+            StatsigService.identify(it, email.value)
             RevenueCatService.signIn(it)
             BrazeService.identifyUser(context, it)
             AnalyticsService.identify(it)

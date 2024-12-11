@@ -19,6 +19,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.R
 import com.growthday.models.CalendarViewModel
+import com.growthday.models.CompletableChecklistItem
 import com.growthday.models.LocalCalendarViewModelProvider
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
@@ -39,10 +41,8 @@ import com.growthday.screens.AddChecklistItemButton
 import com.growthday.screens.CheckListItem
 import com.growthday.screens.ChecklistItemStyles
 import com.growthday.screens.LocalCheckListViewModelProvider
-import com.growthday.screens.LocalDialogVariantProvider
 import com.growthday.screens.PlaceholderCheckListItem
 import com.growthday.views.SkeletonView
-import com.growthday.views.checklist.ChecklistDialogVariant
 import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 
@@ -55,7 +55,6 @@ fun ChecklistCard(
     isScrollTarget: Boolean
 ) {
     val calendarViewModel: CalendarViewModel = viewModel()
-    val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     Row(
         modifier = Modifier
@@ -83,7 +82,6 @@ fun ChecklistCard(
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 CompositionLocalProvider(
                     LocalCalendarViewModelProvider provides calendarViewModel,
-                    LocalDialogVariantProvider provides confirmationDialog
                 ) {
                     DashboardCardScaffold(
                         backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -130,6 +128,7 @@ private fun ChecklistCardContent(
     var shouldScrollToBottom by remember { mutableStateOf(false) }
     var focusedItemIndex by remember { mutableStateOf<Int?>(null) }
     var previousTotalItemCount by remember { mutableIntStateOf(0) }
+    var filteredItems by remember { mutableStateOf(emptyList<CompletableChecklistItem>()) }
     val listState = rememberLazyListState()
 
     val currentTotalItemCount by remember(
@@ -148,6 +147,11 @@ private fun ChecklistCardContent(
         shouldScrollToBottom = false
     }
 
+    LaunchedEffect(checklistItems) {
+        filteredItems =
+            checklistItems.values.toList().filter { it.itemCompletion.deleted.not() }
+    }
+
     Column(
         verticalArrangement = Arrangement.SpaceEvenly,
         modifier = Modifier
@@ -160,26 +164,29 @@ private fun ChecklistCardContent(
         )
 
         Column {
-            checklistItems.values.toList().filter { it.itemCompletion.deleted.not() }
+            filteredItems
                 .forEach { item ->
-                    val isTodayOrFuture =
-                        LocalDate.parse(item.checklistItem.date) <= selectedDate
-                    if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
-                        CheckListItem(
-                            item = item,
-                            styles = itemStyles,
-                            growthLoopStepId = cardData.id,
-                            swipeActionsEnabled = false
-                        )
+                    key(item.checklistItem.id) {
+                        val isTodayOrFuture =
+                            LocalDate.parse(item.checklistItem.date) <= selectedDate
+                        if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
+                            CheckListItem(
+                                item = item,
+                                styles = itemStyles,
+                                growthLoopStepId = cardData.id,
+                                swipeActionsEnabled = false
+                            )
+                        }
                     }
                 }
-
-            for (i in 0 until placeholderItemCount) {
-                PlaceholderCheckListItem(
-                    styles = itemStyles,
-                    growthLoopStepId = cardData.id,
-                    shouldRequestFocus = i == focusedItemIndex,
-                )
+            repeat(placeholderItemCount) { index ->
+                key(index) {
+                    PlaceholderCheckListItem(
+                        styles = itemStyles,
+                        growthLoopStepId = cardData.id,
+                        shouldRequestFocus = index == focusedItemIndex,
+                    )
+                }
             }
         }
 

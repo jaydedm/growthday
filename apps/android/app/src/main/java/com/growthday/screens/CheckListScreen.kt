@@ -51,7 +51,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -93,6 +92,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.ClearFocusOnTap
 import com.growthday.utils.getCurrentLocalDate
+import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.WeeklyCalendarView
 import com.growthday.views.checklist.ChecklistCelebrationModal
@@ -122,7 +122,6 @@ fun CheckListScreen(
     val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
     val isCelebrationModalPresented by checkListViewModel.isCelebrationModalPresented.collectAsState()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val confirmationDialog = remember { mutableStateOf<ChecklistDialogVariant?>(null) }
     val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMM, yyyy", Locale.getDefault()) }
 
@@ -134,7 +133,6 @@ fun CheckListScreen(
 
     CompositionLocalProvider(
         LocalCalendarViewModelProvider provides calendarViewModel,
-        LocalDialogVariantProvider provides confirmationDialog
     ) {
         Scaffold(
             modifier = Modifier
@@ -172,12 +170,6 @@ fun CheckListScreen(
                     checklistItems.values.toList(),
                     growthLoopStepId
                 )
-                confirmationDialog.value?.let {
-                    ChecklistDialog(
-                        handleDismiss = { confirmationDialog.value = null },
-                        variant = it
-                    )
-                }
             }
             if (isCelebrationModalPresented) {
                 ChecklistCelebrationModal(
@@ -288,7 +280,7 @@ fun CheckListItem(
     val density = LocalDensity.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val checklistViewModel = LocalCheckListViewModelProvider.current
-    val confirmationDialog = LocalDialogVariantProvider.current
+    val dialogViewModel = LocalDialogModelProvider.current
     val currentDate = getCurrentLocalDate()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val focusRequester = remember { FocusRequester() }
@@ -382,26 +374,29 @@ fun CheckListItem(
                                     SnackbarManager.show("Task saved")
                                 }
                             } else {
-                                confirmationDialog.value =
-                                    ChecklistDialogVariant.EditTaskConfirmation(
-                                        handleSingleInstanceSave = {
-                                            checklistViewModel.changeTaskTitle(
-                                                editedTaskName.text,
-                                                item.checklistItem.id
-                                            )
-                                            focusManager.clearFocus()
-                                            SnackbarManager.show("Task saved")
-                                        },
-                                        handleAllInstancesSave = {
-                                            checklistViewModel.changeTaskTitle(
-                                                editedTaskName.text,
-                                                item.checklistItem.id,
-                                                includeAllFutureInstances = true
-                                            )
-                                            focusManager.clearFocus()
-                                            SnackbarManager.show("Recurring task saved")
-                                        }
+                                dialogViewModel.showDialog {
+                                    ChecklistDialog(
+                                        variant = ChecklistDialogVariant.EditTaskConfirmation(
+                                            handleSingleInstanceSave = {
+                                                checklistViewModel.changeTaskTitle(
+                                                    editedTaskName.text,
+                                                    item.checklistItem.id
+                                                )
+                                                focusManager.clearFocus()
+                                                SnackbarManager.show("Task saved")
+                                            },
+                                            handleAllInstancesSave = {
+                                                checklistViewModel.changeTaskTitle(
+                                                    editedTaskName.text,
+                                                    item.checklistItem.id,
+                                                    includeAllFutureInstances = true
+                                                )
+                                                focusManager.clearFocus()
+                                                SnackbarManager.show("Recurring task saved")
+                                            }
+                                        )
                                     )
+                                }
                             }
                         }
                     }
@@ -455,7 +450,6 @@ fun PlaceholderCheckListItem(
             focusRequester.requestFocus() // Request focus on this item
         }
     }
-
 
     ListItem(
         colors = ListItemDefaults.colors(
@@ -657,7 +651,7 @@ private fun RemoveRecurrenceButton(item: ChecklistItem, modifier: Modifier) {
 
 @Composable
 private fun DeleteTaskButton(item: ChecklistItem, modifier: Modifier) {
-    val checklistDialog = LocalDialogVariantProvider.current
+    val dialogProvider = LocalDialogModelProvider.current
     val checklistViewModel = LocalCheckListViewModelProvider.current
     val calendarViewModel = LocalCalendarViewModelProvider.current
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
@@ -667,19 +661,23 @@ private fun DeleteTaskButton(item: ChecklistItem, modifier: Modifier) {
             if (item.frequency == ItemFrequency.NONE || selectedDate < getCurrentLocalDate()) {
                 checklistViewModel.delete(item.id)
             } else {
-                checklistDialog.value = ChecklistDialogVariant.DeleteTaskConfirmation(
-                    handleSingleInstanceSave = {
-                        checklistViewModel.delete(item.id)
-                        focusManager.clearFocus()
-                    },
-                    handleAllInstancesSave = {
-                        checklistViewModel.delete(
-                            item.id,
-                            includeAllFutureInstances = true
+                dialogProvider.showDialog {
+                    ChecklistDialog(
+                        variant = ChecklistDialogVariant.DeleteTaskConfirmation(
+                            handleSingleInstanceSave = {
+                                checklistViewModel.delete(item.id)
+                                focusManager.clearFocus()
+                            },
+                            handleAllInstancesSave = {
+                                checklistViewModel.delete(
+                                    item.id,
+                                    includeAllFutureInstances = true
+                                )
+                                focusManager.clearFocus()
+                            }
                         )
-                        focusManager.clearFocus()
-                    }
-                )
+                    )
+                }
             }
         },
         icon = {
@@ -798,5 +796,3 @@ enum class DragValue { Start, End }
 
 val LocalCheckListViewModelProvider =
     compositionLocalOf<ChecklistViewModel> { error("No CheckListViewModel provided") }
-val LocalDialogVariantProvider =
-    compositionLocalOf<MutableState<ChecklistDialogVariant?>> { error("No ChecklistDialogVariant provided") }

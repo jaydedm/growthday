@@ -62,6 +62,7 @@ import com.growthday.models.AuthenticatedViewModel
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
+import com.growthday.models.DialogViewModel
 import com.growthday.models.LifescoresViewModel
 import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.SearchJournalModel
@@ -99,6 +100,8 @@ import com.growthday.services.analytics.AnalyticsService
 import com.growthday.ui.NoteDetailScreen
 import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
+import com.growthday.views.DialogContainer
+import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.PaywallView
 import com.growthday.views.player.MediaPlayerUIState
@@ -129,6 +132,7 @@ fun AuthenticatedStack(
     val developerOptionsModel: DeveloperOptionsModel = viewModel()
     val searchJournalModel: SearchJournalModel = hiltViewModel()
     val checklistViewModel: ChecklistViewModel = hiltViewModel()
+    val dialogViewModel: DialogViewModel = viewModel()
     val lifescoresViewModel: LifescoresViewModel = viewModel()
     val subscriptionPlan = SubscriptionPlan()
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
@@ -209,6 +213,7 @@ fun AuthenticatedStack(
         LocalSearchJournalViewModelProvider provides searchJournalModel,
         LocalCheckListViewModelProvider provides checklistViewModel,
         LocalLifescoreViewModelProvider provides lifescoresViewModel,
+        LocalDialogModelProvider provides dialogViewModel
     ) {
         val youStackScreens = YouStackScreens.All.getItems()
         Scaffold(
@@ -549,6 +554,7 @@ fun AuthenticatedStack(
                     authenticatedViewModel.clearBranchEvent()
                 }
             )
+            DialogContainer()
         }
     }
 }

@@ -595,6 +595,10 @@
   <string name="feed_label">Feed</string>
   <string name="chat_label">Chat</string>
   <string name="meetups_label">Meetups</string>
+  <string name="edit_recurring_task">Edit Recurring Task</string>
+  <string name="edit_today_or_all">Do you want to save this updated task for today only, or today and all future days?</string>
+  <string name="delete_recurring_task">Delete Recurring Task</string>
+  <string name="delete_today_or_all">Do you want to delete this task for today only, or today and all future days?</string>
   <string name="ultra_paywall_details">Join Brendon Burchard\'s private group and success accelerator to advance your life and business!</string>
   <string name="ultra_courses">ULTRA Courses</string>
   <string name="chcp_courses">CHCP Courses</string>
