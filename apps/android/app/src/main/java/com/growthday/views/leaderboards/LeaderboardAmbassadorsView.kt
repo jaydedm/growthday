@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -73,6 +74,7 @@ fun LeaderboardAmbassadorsView(
                     text = stringResource(R.string.referral_leaderboard_header),
                     modifier = Modifier.padding(horizontal = 24.dp),
                     style = typography(TextVariant.BodySmall),
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Left
                 )
             }
@@ -181,11 +183,11 @@ private fun AmbassadorLink(profile: ReferralProfile) {
     ) {
         AmbassadorLinkSurface(
             referralLink = referralLink,
-            modifier = Modifier.weight(.7f)
+            modifier = Modifier.weight(1f, fill = true)
         )
         AmbassadorLinkButton(
             referralLink = referralLink,
-            modifier = Modifier.weight(.3f)
+            modifier = Modifier.wrapContentWidth()
         )
     }
 }
@@ -307,6 +309,7 @@ private fun PaypalEmailInput(
 ) {
     val viewModel = LocalLeaderboardViewModelProvider.current
     var input by remember { mutableStateOf("") }
+
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -317,17 +320,20 @@ private fun PaypalEmailInput(
         TextField(
             value = input,
             onValueChange = { input = it },
-            modifier = Modifier.weight(.7f),
+            modifier = Modifier.weight(1f, fill = true),
             type = TextFieldType.Default
         ) {
-            Text(stringResource(R.string.enter_paypal_email_address))
+            Text(
+                text = stringResource(R.string.enter_paypal_email_address),
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
         Button(
             type = ButtonType.Primary,
             onClick = {
                 viewModel.upsertReferralProfile(input, profile.referralCode)
             },
-            modifier = Modifier.weight(.3f)
+            modifier = Modifier.wrapContentWidth()
         ) {
             Text(
                 text = stringResource(R.string.submit),
