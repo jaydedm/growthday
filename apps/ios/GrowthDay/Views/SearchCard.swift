@@ -23,13 +23,11 @@ struct SearchCard: View {
             // Validate entitlements
             let canAccess = await RevenueCatService.hasValidEntitlement(requiredEntitlements)
             
-            if canAccess {
-                await item.action(context: context)
-                onTap?()
-            } else if requiredEntitlements.contains(.ultra) {
+            if !canAccess && requiredEntitlements.contains(.ultra) {
                 isShowingUltraUpsell = true
             } else {
-                self.isShowingPaywall = true
+                await item.action(context: context)
+                onTap?()
             }
         }
     }
@@ -55,7 +53,6 @@ struct SearchCard: View {
                 }
             }
         }
-        .paywall(isPresenting: $isShowingPaywall)
     }
     
     @ViewBuilder
