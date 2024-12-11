@@ -99,7 +99,7 @@ dependencies {
   val hiltVersion = "2.53"
   val androidxHiltVersion = "1.2.0"
   val roomVersion = "2.6.1"
-  val lottieVersion = "6.6.0"
+  val lottieVersion = "6.6.1"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
 
@@ -161,10 +161,10 @@ dependencies {
   implementation("androidx.constraintlayout:constraintlayout:2.2.0")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.4")
+  implementation("com.rudderstack.android.sdk:core:1.26.0")
+  implementation("com.revenuecat.purchases:purchases:8.10.4")
+  implementation("com.revenuecat.purchases:purchases-ui:8.10.4")
   implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
-  implementation("com.rudderstack.android.sdk:core:1.25.1")
-  implementation("com.revenuecat.purchases:purchases:8.10.3")
-  implementation("com.revenuecat.purchases:purchases-ui:8.10.3")
   implementation("com.github.statsig-io:android-sdk:4.36.0")
   implementation("com.datadoghq:dd-sdk-android-rum:2.16.0")
   implementation("com.datadoghq:dd-sdk-android-ndk:2.16.0")
@@ -175,7 +175,7 @@ dependencies {
   implementation("org.wordpress:aztec:1094-3c5f72f2af49d7ff40783d34c44ef04aca092cff")
   implementation("com.hbb20:ccp:2.7.3")
   implementation("com.googlecode.libphonenumber:libphonenumber:8.13.51")
-  implementation("co.daily:client:0.26.0")
+  implementation("co.daily:client:0.27.0")
   implementation("com.google.accompanist:accompanist-permissions:0.36.0")
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
 
