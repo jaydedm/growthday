@@ -40,15 +40,19 @@ struct DeepLinkManager {
     private func extractRelativePath(from urlString: String) -> String {
         guard let url = URL(string: urlString) else { return urlString }
         
-        if let host = url.host {
-            // Combine the host and path to form the correct relative path
-            return "/" + host + url.path
-        } else if url.path.isEmpty, let range = urlString.range(of: "://") {
-            // Handle cases where the host and path are both embedded in the string
-            let relativePath = urlString[range.upperBound...]
-            return "/" + relativePath
-        } else {
+        if url.scheme == "https"{
             return url.path
+        }else{
+            if let host = url.host {
+                // Combine the host and path to form the correct relative path
+                return "/" + host + url.path
+            } else if url.path.isEmpty, let range = urlString.range(of: "://") {
+                // Handle cases where the host and path are both embedded in the string
+                let relativePath = urlString[range.upperBound...]
+                return "/" + relativePath
+            } else {
+                return url.path
+            }
         }
     }
 }
