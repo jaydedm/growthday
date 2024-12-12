@@ -135,6 +135,7 @@ enum Entitlement: String, CaseIterable {
     case advancedHumanBehaviorChangeMasterClass = "02_ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS"
     case relationshipEvent = "02_RELATIONSHIP_EVENT"
     case persuasionMasterClass = "02_PERSUASION_MASTERCLASS"
+    case highPerformanceSystem = "02_HIGH_PERFORMANCE_SYSTEM"
     case none
     
     static var baseSubscription: [Entitlement] {

@@ -110,20 +110,24 @@ class PlayNBrickModel {
     }
     
     private func updateEntitlementInfo() async {
-        if  let entityId = player?.currentItem?.entityId,
-            let response = await GrowthDayAPI.query(request: .getEntity(id: entityId)),
-            let _enforceEntitlementsAt = response.enforceEntitlementsAt,
-            let _requiredEntitlements = response.requiredEntitlements
-        {
+        guard let entityId = player?.currentItem?.entityId else { return }
+        guard let response = await GrowthDayAPI.query(request: .getEntity(id: entityId)) else { return }
+        
+        if let _enforceEntitlementsAt = response.enforceEntitlementsAt {
             enforceEntitlementsAt = _enforceEntitlementsAt
+        } else {
+            enforceEntitlementsAt = StatsigService.store(for: .enforceMediaEntitlementsAt, defaultValue: 0)
+        }
+        
+        if let _requiredEntitlements = response.requiredEntitlements {
             requiredEntitlements = _requiredEntitlements.compactMap {
                 Entitlement(rawValue: $0 ?? "")
             }
-            logger.info("Updated Entitlement Info, enforceEntitlementsAt: \(_enforceEntitlementsAt), requiredEntitlements: \(_requiredEntitlements)")
         } else {
-            enforceEntitlementsAt = StatsigService.store(for: .enforceMediaEntitlementsAt, defaultValue: 0)
             requiredEntitlements = []
         }
+        
+        logger.info("Updated Entitlement Info, enforceEntitlementsAt: \(self.enforceEntitlementsAt), requiredEntitlements: \(self.requiredEntitlements)")
     }
     
     private func brickMedia() {

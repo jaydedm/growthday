@@ -23,7 +23,7 @@ struct EveningReflectionCard: View {
                 Button(action: { isTakingLifeScoreAssessment = true }) {
                     cardContent
                 }
-                .locked(for: .lifescores)
+                .locked([.starter, .pro, .mastery, .highPerformanceSystem], for: .lifescores)
             } else {
                 if let listJournalModel {
                     NavigationLink(destination: {
@@ -35,7 +35,7 @@ struct EveningReflectionCard: View {
                     }) {
                         cardContent
                     }
-                    .locked(for: .lifescores)
+                    .locked([.starter, .pro, .mastery, .highPerformanceSystem], for: .lifescores)
                 }
             }
         }

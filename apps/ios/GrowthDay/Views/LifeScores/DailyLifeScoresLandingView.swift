@@ -40,7 +40,7 @@ struct DailyLifeScoresLandingView: View {
                     isTakingLifeScoreAssessment = true
                 }
                 .buttonStyle(.primary)
-                .locked(for: .lifescores)
+                .locked([.starter, .pro, .mastery, .highPerformanceSystem], for: .lifescores)
             }
             .padding([.leading, .trailing], 16)
             .padding(.bottom, 12)

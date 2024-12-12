@@ -102,7 +102,6 @@ struct FeaturedVideoCard: View {
                     )
                 )
             }
-            .locked([.pro, .mastery], for: .featuredVideo)
             .onTapGesture {
                 Task {
                     await handlePress()
