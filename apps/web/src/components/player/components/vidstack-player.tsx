@@ -1,28 +1,30 @@
 'use client';
 
-import Image from 'next/image';
+import { EntityLiveState, EntityType } from '@/__generated__/API';
+import { SocialShareButton } from '@/components/social-share/social-share-button';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { RenderHTML } from '@/libs/editor/html';
 import { useTheme } from '@mui/material';
-import { useCallback, useEffect, useRef } from 'react';
-import { usePlayerTranslations } from '../utils/use-player-translations';
+import Box from '@mui/material/Box';
 import {
   isHLSProvider,
-  MediaPlayEvent,
-  MediaPauseEvent,
-  MediaWaitingEvent,
-  MediaPlayingEvent,
-  MediaStalledEvent,
-  MediaEndedEvent,
   MediaAbortEvent,
-  MediaErrorEvent,
+  MediaEndedEvent,
   MediaErrorDetail,
-  MediaSeekingEvent,
-  MediaSeekedEvent,
+  MediaErrorEvent,
+  MediaPauseEvent,
   MediaPlayer,
   MediaPlayerProps,
   MediaPlayerQuery,
+  MediaPlayEvent,
+  MediaPlayingEvent,
   MediaProvider,
   MediaProviderAdapter,
+  MediaSeekedEvent,
+  MediaSeekingEvent,
+  MediaStalledEvent,
+  MediaWaitingEvent,
+  Poster,
   Track,
   TrackProps
 } from '@vidstack/react';
@@ -33,24 +35,22 @@ import {
   DefaultVideoLayout,
   DefaultVideoLayoutProps
 } from '@vidstack/react/player/layouts/default';
-import { Poster } from '@vidstack/react';
-import { BackwardSeekButton } from './controls/seek-button';
-import { ForwardSeekButton } from './controls/seek-button';
+import Image from 'next/image';
+import { useCallback, useEffect, useRef } from 'react';
+import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
+import { usePlayerTranslations } from '../utils/use-player-translations';
 import { BigPlayButton } from './controls/big-play-button';
+import { Bricked } from './controls/bricked';
+import { CloseButton } from './controls/close-button';
+import { DragHandle } from './controls/drag-handle';
+import { EndedOverlay } from './controls/ended-overlay';
+import { OpenLink } from './controls/open-link';
+import { BackwardSeekButton, ForwardSeekButton } from './controls/seek-button';
 import { SettingsMenu } from './controls/settings-menu';
 import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
-import { DragHandle } from './controls/drag-handle';
-import { OpenLink } from './controls/open-link';
-import { CloseButton } from './controls/close-button';
 import { UserCount } from './controls/user-count';
-import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import Box from '@mui/material/Box';
-import { Bricked } from './controls/bricked';
 import './vidstack-player.scss';
-import { EndedOverlay } from './controls/ended-overlay';
-import { EntityLiveState, EntityType } from '@/__generated__/API';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -197,7 +197,6 @@ export function VidstackPlayer({
     }
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
-      intervalRef.current = null;
     }
   };
 
@@ -439,8 +438,9 @@ export function VidstackPlayer({
             smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
             slots={{
               afterSettingsMenu: (
-                <div className="mini-buttons">
+                <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? {zIndex: 0} : {}}>
                   <OpenLink href={pathname} />
+                  <SocialShareButton isTextButton title='Share' pathname='https://app.growthday.com/campaign/daily-fire'/>
                   <DragHandle />
                   <CloseButton />
                 </div>
