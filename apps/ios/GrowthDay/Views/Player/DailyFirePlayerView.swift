@@ -173,7 +173,7 @@ struct DailyFirePlayer: View {
             Spacer(minLength: 66)
             
             if(dailyFire?.id != "" ){
-                ShareLink(item: URL(string: "https://app.growthday.com/dailyfire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
+                ShareLink(item: URL(string: "https://app.growthday.com/campaign/daily-fire")!, preview: SharePreview("Listen to Brendon Burchard\'s Daily Life Coaching Audio!", image: SwiftUI.Image("GrowthDayOrangLogo"))){
                     ShareIcon()
                         .stroke(.white, lineWidth: 1)
                         .fill(.white.opacity(0))

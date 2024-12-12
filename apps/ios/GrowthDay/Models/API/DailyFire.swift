@@ -12,7 +12,7 @@ class DailyFire: Searchable, Playable {
     var children: EntityRelations?
     var rootEntityId: String?
     var playbackPercentage: Double?
-    var shareUrl: String? { "https://app.growthday.com/dailyfire" }
+    var shareUrl: String? { "https://app.growthday.com/campaign/daily-fire" }
     var recommendationId: String?
     var isExternal: Bool?
     var requiredEntitlements: [String?]? = nil
