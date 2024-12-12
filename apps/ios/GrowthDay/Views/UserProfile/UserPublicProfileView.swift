@@ -3,7 +3,7 @@ import Amplify
 
 struct UserPublicProfileView: View {
     var publicProfileId: String
-    @State private var viewModel = UserProfileViewModel()
+    @Environment(UserProfileViewModel.self) private var viewModel
 
     var body: some View {
         ScrollView {

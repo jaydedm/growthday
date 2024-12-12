@@ -10,7 +10,6 @@ struct AuthenticatedStack: View {
     @State var growthCoinSnackbar = GrowthCoinSnackbar()
     @State var isFeedbackModalPresented: Bool = false
     @AppStorage("isShakeToFeedbackEnabled") private var isShakeToFeedbackEnabled: Bool = false
-    @State private var userProfileViewModel = UserProfileViewModel()
     @State var subscriptionPlan = SubscriptionPlan()
     @State var publicProfileId: String = ""
     @Environment(AlertPopupModel.self) private var alertPopup
@@ -74,7 +73,6 @@ struct AuthenticatedStack: View {
             .toolbarBackground(.visible, for: .tabBar)
         }
         .environment(growthCoinSnackbar)
-        .environment(userProfileViewModel)
         .environment(subscriptionPlan)
         .environment(growthLoop)
         .environment(streaks)
@@ -158,7 +156,6 @@ struct AuthenticatedStack: View {
     }
 
     private func initializeData() async {
-        await userProfileViewModel.get()
         await subscriptionPlan.get()
         await subscriptionPlan.listen()
     }

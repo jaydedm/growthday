@@ -35,7 +35,7 @@ class UserProfileViewModel {
     // Update the user's profile on the server
     func update(profile: UserProfile) async {
         let request = await GraphQLRequest<UserProfile>.updateUserProfile(profile: profile)
-        print("REQUEST: \(request?.document)")
+
         if let request,
            let updatedProfile = await GrowthDayAPI.mutate(request: request) {
             DispatchQueue.main.async {
@@ -53,6 +53,25 @@ class UserProfileViewModel {
     // Refetch the user profile from the server
     func refetch() async {
         await get()
+    }
+    
+    @MainActor
+    func create(profile: UserProfile) async {
+        if let createdProfile = await GrowthDayAPI.mutate(request: .create(profile, authMode: .amazonCognitoUserPools)) {
+            self.userProfile = createdProfile
+            self.hasOnboarded = !(createdProfile.attributes?.intents?.isEmpty ?? true)
+        }
+    }
+    
+    @MainActor
+    func createOrUpdate(profile: UserProfile) async {
+        await get()
+        
+        if self.userProfile != nil {
+            await update(profile: profile)
+        } else {
+            await create(profile: profile)
+        }
     }
 }
 

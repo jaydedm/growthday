@@ -130,14 +130,27 @@ struct IntentCollectionScreen: View {
             return
         }
         
-        var _userProfile = userProfileViewModel.userProfile
-        if _userProfile?.attributes == nil {
-            _userProfile?.attributes = UserAttributes()
-        }
         let intentArray: [String?] = selectedIntents.map { $0 as String? }
-        _userProfile?.attributes?.intents = intentArray
+        var attributes = UserAttributes()
+        attributes.intents = intentArray
         
-        await userProfileViewModel.update(profile: _userProfile!)
+        if var existingProfile = userProfileViewModel.userProfile {
+            if existingProfile.attributes == nil {
+                existingProfile.attributes = attributes
+            } else {
+                existingProfile.attributes?.intents = intentArray
+            }
+            await userProfileViewModel.createOrUpdate(profile: existingProfile)
+        } else {
+            guard let userId = await AuthSessionModel.getCurrentUser()?.userId else { return }
+            
+            let newProfile = UserProfile(
+                owner: userId,
+                publicProfileId: userId,
+                attributes: attributes
+            )
+            await userProfileViewModel.createOrUpdate(profile: newProfile)
+        }
         
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
         RevenueCatService.setAttributes(intentDictionary)

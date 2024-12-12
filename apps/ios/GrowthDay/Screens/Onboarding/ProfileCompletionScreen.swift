@@ -204,6 +204,7 @@ struct ProfileCompletionScreen: View {
         
         // Save the profile information in the user profile
         await authSession.completeProfile(firstName: firstName, lastName: lastName, phoneNumber: formattedPhoneNumber)
+        
         var _userProfile = userProfileViewModel.userProfile
         _userProfile?.displayName = "\(firstName) \(lastName)"
         

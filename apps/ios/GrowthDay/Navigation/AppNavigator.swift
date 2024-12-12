@@ -68,7 +68,6 @@ struct AppNavigator: View {
                         transitionScreen(to: .authenticated)
                     }
                 )
-                .environment(userProfileViewModel)
                 .environment(authSession)
             case .authenticated:
                 AuthenticatedStack()
@@ -83,6 +82,7 @@ struct AppNavigator: View {
             handleUserChange()
         }
         .environment(alertPopup)
+        .environment(userProfileViewModel)
         .modelContainer(for: [
             DashboardCardItemModel.self,
             UnsavedJournal.self,
