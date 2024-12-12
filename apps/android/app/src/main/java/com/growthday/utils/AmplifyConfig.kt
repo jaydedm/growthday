@@ -2,7 +2,6 @@ package com.growthday.utils
 import android.app.Application
 import android.content.Context
 import android.util.Log
-import androidx.compose.runtime.Composable
 import com.amplifyframework.AmplifyException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.auth.cognito.AWSCognitoAuthPlugin
@@ -38,6 +37,13 @@ object AmplifyConfig {
                     val newRedirectSignOutUri = JSONArray()
                     newRedirectSignOutUri.put("growthday-elrond://sign-out")
                     oauthConfig.put("redirect_sign_out_uri", newRedirectSignOutUri)
+
+                    if (oauthConfig.has("custom_domain")) {
+                        val customDomain = oauthConfig.getString("custom_domain")
+                        if (customDomain.isNotEmpty()) {
+                            oauthConfig.put("domain", customDomain)
+                        }
+                    }
 
                     // removing MFA due to parse error in amplify library: AmplifyException{message=Could not decode AmplifyOutputs, cause=kotlinx.serialization.SerializationException: com.amplifyframework.core.configuration.AmplifyOutputsData.Auth.MfaConfiguration does not contain element with name ‘OFF’ at path $.auth.mfaConfiguration, recoverySuggestion=Ensure the AmplifyOutputs data is correct}
                     if (authConfig.has("mfa_configuration")) {

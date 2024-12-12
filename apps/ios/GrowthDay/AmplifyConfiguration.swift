@@ -20,11 +20,14 @@ struct AmplifyConfiguration {
             if var auth = config["auth"] as? [String: Any],
                var oauth = auth["oauth"] as? [String: Any] {
                 oauth["redirect_sign_in_uri"] = [
-                    "growthday-elrond://callback"
+                    "growthday://callback"
                 ]
                 oauth["redirect_sign_out_uri"] = [
-                    "growthday-elrond://sign-out"
+                    "growthday://sign-out"
                 ]
+                if let customDomain = oauth["custom_domain"] as? String, !customDomain.isEmpty {
+                    oauth["domain"] = customDomain
+                }
                 auth["oauth"] = oauth
                 config["auth"] = auth
             }
