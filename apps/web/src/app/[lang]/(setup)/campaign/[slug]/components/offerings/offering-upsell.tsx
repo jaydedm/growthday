@@ -1,7 +1,7 @@
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { Nullable } from '@/types';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Product } from '@/api/payments/types';
 import { StyledRadio } from '../../../../../../../components/styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
@@ -24,8 +24,16 @@ export function OfferingUpsell({
   onNext,
   eventData
 }: OfferingUpsellProps) {
+  const filteredProducts = useMemo(
+    () =>
+      offering?.products?.items?.filter(
+        (offeringProduct) => offeringProduct.product
+      ),
+    [offering]
+  );
+
   const [selectedProduct, setSelectedProduct] = useState(
-    offering.products?.items?.[0]?.product
+    filteredProducts?.[0]?.product
   );
 
   useEffect(() => {
@@ -39,16 +47,16 @@ export function OfferingUpsell({
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         products:
-          offering.products?.items
-            ?.filter((item) => item.product)
-            ?.map((item) => ({
-              priceId: item.product.priceId,
-              name: item.product.name,
-              isMembership: isMembershipProduct(item.product)
-            })) ?? []
+          filteredProducts?.map((item) => ({
+            priceId: item.product.priceId,
+            name: item.product.name,
+            description: item.product.description,
+            productNamespace: item.product.productNamespace,
+            isMembership: isMembershipProduct(item.product)
+          })) ?? []
       }
     });
-  }, [eventData, offering]);
+  }, [eventData, filteredProducts, offering]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
@@ -61,6 +69,8 @@ export function OfferingUpsell({
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         selectedProductName: product.name,
+        selectedProductDescription: product.description,
+        selectedProductNamespace: product.productNamespace,
         selectedProductPriceId: product.priceId,
         selectedProductIsMembership: isMembershipProduct(product)
       }
@@ -80,6 +90,8 @@ export function OfferingUpsell({
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
         response: accept ? 'ACCEPTED' : 'DECLINED',
         selectedProductName: selectedProduct?.name,
+        selectedProductDescription: selectedProduct?.description,
+        selectedProductNamespace: selectedProduct?.productNamespace,
         selectedProductPriceId: selectedProduct?.priceId,
         selectedProductIsMembership: isMembershipProduct(selectedProduct)
       }
@@ -110,20 +122,18 @@ export function OfferingUpsell({
         heading={offering.heading}
         media={offering.media}
       />
-      {!!offering.products?.items?.length && (
+      {filteredProducts.length > 1 && (
         <Stack direction="column">
-          {offering.products.items
-            ?.filter((offeringProduct) => offeringProduct.product)
-            ?.map((offeringProduct) => (
-              <StyledRadio
-                checked={selectedProduct?.id === offeringProduct.product.id}
-                value={offeringProduct.product.id}
-                onChange={() => handleProductSelect(offeringProduct.product)}
-                name={offering.id}
-                key={offeringProduct.product.id}
-                label={offeringProduct.product.name}
-              />
-            ))}
+          {filteredProducts.map((offeringProduct) => (
+            <StyledRadio
+              checked={selectedProduct?.id === offeringProduct.product.id}
+              value={offeringProduct.product.id}
+              onChange={() => handleProductSelect(offeringProduct.product)}
+              name={offering.id}
+              key={offeringProduct.product.id}
+              label={offeringProduct.product.name}
+            />
+          ))}
         </Stack>
       )}
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}

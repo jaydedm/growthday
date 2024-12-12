@@ -42,6 +42,8 @@ export const getOfferingSelectionSet = [
   'cta',
   'products.product.id',
   'products.product.name',
+  'products.product.description',
+  'products.product.productNamespace',
   'products.product.billingInterval',
   'products.product.priceId',
   'products.product.subscriptionGroup',

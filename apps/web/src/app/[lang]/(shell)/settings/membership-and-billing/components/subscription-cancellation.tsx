@@ -318,6 +318,7 @@ export function SubscriptionCancellation({
     subscriptionPeriodStart: subscription.periodStart,
     subscriptionPeriodEnd: subscription.periodEnd,
     subscriptionProductName: subscription.product.name,
+    subscriptionProductDescription: subscription.product.description,
     subscriptionPriceId: subscription.product.priceId,
     subscriptionProductId: subscription.product.productId,
     subscriptionBillingInterval: subscription.product.billingInterval,

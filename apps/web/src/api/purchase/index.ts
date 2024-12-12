@@ -125,6 +125,8 @@ export function usePurchaseProducts({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
               productName: item.product?.name ?? '',
+              productDescription: item.product?.description ?? '',
+              productNamespace: item.product?.productNamespace ?? '',
               priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product)
             }))
@@ -214,6 +216,7 @@ export function usePurchaseProducts({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
               productName: item.product?.name ?? '',
+              productDescription: item.product?.description ?? '',
               priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product)
             })),
@@ -247,6 +250,7 @@ export function usePurchaseProducts({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
               productName: item.product?.name ?? '',
+              productDescription: item.product?.description ?? '',
               priceId: item.product?.priceId ?? '',
               isMembership: isMembershipProduct(item.product),
               campaign_data: marketingData,

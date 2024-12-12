@@ -13,6 +13,8 @@ export type StripeSubscription = Schema['StripeSubscription']['type'];
 export const productSelectionSet = [
   'id',
   'name',
+  'description',
+  'productNamespace',
   'billingInterval',
   'priceId',
   'subscriptionGroup'

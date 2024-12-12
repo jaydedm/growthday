@@ -58,6 +58,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           ?.map((item) => ({
             priceId: item.product.priceId,
             name: item.product.name,
+            description: item.product.description,
+            productNamespace: item.product.productNamespace,
             isMembership: isMembershipProduct(item.product)
           })) ?? [],
       campaign_data: marketingData
@@ -112,6 +114,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                   offeringId: item.offeringId,
                   priceId: item.product.priceId,
                   name: item.product.name,
+                  description: item.product.description,
+                  productNamespace: item.product.productNamespace,
                   isMembership: isMembershipProduct(item.product)
                 })) ?? []
           }
@@ -134,6 +138,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
                   offeringId: item.offeringId,
                   priceId: item.product.priceId,
                   name: item.product.name,
+                  description: item.product.description,
+                  productNamespace: item.product.productNamespace,
                   isMembership: isMembershipProduct(item.product)
                 })) ?? []
           }
@@ -167,6 +173,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         offeringType: isFreeOffering(upsell.offering) ? 'FREE' : 'PAID',
         response: selectedProduct ? 'ACCEPTED' : 'DECLINED',
         selectedProductName: selectedProduct?.name ?? '',
+        selectedProductDescription: selectedProduct?.description ?? '',
+        selectedProductNamespace: selectedProduct?.productNamespace ?? '',
         selectedProductPriceId: selectedProduct?.priceId ?? '',
         selectedProductIsMembership: isMembershipProduct(selectedProduct),
         upsellIndex: upsellsList.length,

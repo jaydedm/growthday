@@ -55,6 +55,8 @@ export const teamOfferingSelectionSet = [
   'description',
   'image.*',
   'products.product.name',
+  'products.product.description',
+  'products.product.productNamespace',
   'products.product.priceId',
   'cta'
 ] as const;

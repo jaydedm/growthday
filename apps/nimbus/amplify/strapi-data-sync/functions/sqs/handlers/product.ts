@@ -32,6 +32,7 @@ export class ProductHandler extends SyncHandler {
     return {
       id: ProductHandler.getId(entry),
       name: entry.name ?? '',
+      description: entry.description ?? '',
       productNamespace: entry.productNamespace?.name ?? '',
       store: entry.store,
       billingInterval: entry.billingInterval,

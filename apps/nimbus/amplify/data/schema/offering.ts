@@ -9,6 +9,7 @@ export const offeringSchema = {
   Product: a
     .model({
       name: a.string().required(),
+      description: a.string(),
       productNamespace: a.string().required(),
       store: a.enum([
         'STRIPE_GROWTHDAYINC',
@@ -43,6 +44,7 @@ export const offeringSchema = {
   // Product custom type to be mapped with
   ProductCustomType: a.customType({
     name: a.string().required(),
+    description: a.string(),
     productNamespace: a.string().required(),
     store: a.enum([
       'STRIPE_GROWTHDAYINC',

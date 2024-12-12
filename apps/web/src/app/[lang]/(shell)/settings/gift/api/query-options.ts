@@ -9,6 +9,8 @@ export const giftOfferingSelectionSet = [
   'readableTitle',
   'image.*',
   'products.product.name',
+  'products.product.description',
+  'products.product.productNamespace',
   'products.product.priceId'
 ] as const;
 

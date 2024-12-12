@@ -56,27 +56,6 @@ export function UpsellOfferingContent({
 
   const paymentMethodId = user?.['custom:stripe_payment_id'];
 
-  const eventData: Record<string, any> = useMemo(
-    () => ({
-      offeringId: offering?.id,
-      offeringName: offering?.readableTitle,
-      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
-      products: offering?.products
-        ?.filter((item) => item.product)
-        ?.map((item) => ({
-          priceId: item.product.priceId,
-          name: item.product.name,
-          isMembership: isMembershipProduct(item.product)
-        }))
-    }),
-    [offering]
-  );
-
-  const purchaseProducts = usePurchaseProducts({
-    parent_id: 'Upsell Modal',
-    eventData
-  });
-
   const stripePriceIds = compact(
     offering?.products?.map(
       (offeringProduct) => offeringProduct.product?.priceId
@@ -85,9 +64,38 @@ export function UpsellOfferingContent({
 
   const priceIdsMap = useListStripePrices(stripePriceIds);
 
-  const [selectedProduct, setSelectedProduct] = useState(
-    offering?.products?.[0]?.product
+  const filteredProducts = useMemo(
+    () =>
+      offering?.products?.filter(
+        (offeringProduct) => offeringProduct.product
+      ) ?? [],
+    [offering]
   );
+
+  const [selectedProduct, setSelectedProduct] = useState(
+    filteredProducts?.[0]?.product
+  );
+
+  const eventData: Record<string, any> = useMemo(
+    () => ({
+      offeringId: offering?.id,
+      offeringName: offering?.readableTitle,
+      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      products: filteredProducts?.map((item) => ({
+        priceId: item.product.priceId,
+        name: item.product.name,
+        description: item.product.description,
+        productNamespace: item.product.productNamespace,
+        isMembership: isMembershipProduct(item.product)
+      }))
+    }),
+    [offering, filteredProducts]
+  );
+
+  const purchaseProducts = usePurchaseProducts({
+    parent_id: 'Upsell Modal',
+    eventData
+  });
 
   useEffect(() => {
     if (offering) {
@@ -125,6 +133,8 @@ export function UpsellOfferingContent({
           ...eventData,
           productId: product.id,
           productName: product.name,
+          productDescription: product.description,
+          productNamespace: product.productNamespace,
           priceId: product.priceId
         }
       });
@@ -144,6 +154,8 @@ export function UpsellOfferingContent({
           context: {
             ...eventData,
             selectedProductName: selectedProduct?.name ?? '',
+            selectedProductDescription: selectedProduct?.description ?? '',
+            selectedProductNamespace: selectedProduct?.productNamespace ?? '',
             selectedPriceId: selectedProduct?.priceId ?? '',
             selectedProductIsMembership: isMembershipProduct(selectedProduct)
           }
@@ -162,6 +174,8 @@ export function UpsellOfferingContent({
           context: {
             ...eventData,
             selectedProductName: selectedProduct?.name ?? '',
+            selectedProductDescription: selectedProduct?.description ?? '',
+            selectedProductNamespace: selectedProduct?.productNamespace ?? '',
             selectedPriceId: selectedProduct?.priceId ?? '',
             selectedProductIsMembership: isMembershipProduct(selectedProduct)
           }
@@ -237,9 +251,9 @@ export function UpsellOfferingContent({
           {offering.description && (
             <RenderHTML>{offering.description}</RenderHTML>
           )}
-          {offering.products.length > 1 && (
+          {filteredProducts.length > 1 && (
             <Stack>
-              {offering.products.map((offeringProduct) => {
+              {filteredProducts.map((offeringProduct) => {
                 const stripePriceData = offeringProduct.product.priceId
                   ? priceIdsMap[offeringProduct.product.priceId]
                   : undefined;

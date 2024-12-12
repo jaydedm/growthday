@@ -6,6 +6,7 @@ export const ProductModel: AppSyncModel = {
   selectionSet: [
     'id',
     'name',
+    'description',
     'productNamespace',
     'store',
     'billingInterval',

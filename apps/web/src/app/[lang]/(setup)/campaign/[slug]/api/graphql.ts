@@ -26,6 +26,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                 product {
                   id
                   name
+                  description
+                  productNamespace
                   billingInterval
                   priceId
                   subscriptionGroup
@@ -57,6 +59,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   product {
                     id
                     name
+                    description
+                    productNamespace
                     billingInterval
                     priceId
                     subscriptionGroup
@@ -88,6 +92,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     product {
                       id
                       name
+                      description
+                      productNamespace
                       billingInterval
                       priceId
                       subscriptionGroup
@@ -119,6 +125,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -151,6 +159,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -184,6 +194,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     product {
                       id
                       name
+                      description
+                      productNamespace
                       billingInterval
                       priceId
                       subscriptionGroup
@@ -215,6 +227,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -247,6 +261,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -281,6 +297,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                   product {
                     id
                     name
+                    description
+                    productNamespace
                     billingInterval
                     priceId
                     subscriptionGroup
@@ -312,6 +330,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     product {
                       id
                       name
+                      description
+                      productNamespace
                       billingInterval
                       priceId
                       subscriptionGroup
@@ -343,6 +363,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -375,6 +397,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -408,6 +432,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                     product {
                       id
                       name
+                      description
+                      productNamespace
                       billingInterval
                       priceId
                       subscriptionGroup
@@ -439,6 +465,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup
@@ -471,6 +499,8 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
                       product {
                         id
                         name
+                        description
+                        productNamespace
                         billingInterval
                         priceId
                         subscriptionGroup

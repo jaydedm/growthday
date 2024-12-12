@@ -7,7 +7,7 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { Collapse } from '@mui/material';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { Offering } from '../../api/types';
 import { campaignStore } from '../../store/campaign-store';
 import { CampaignForm, CampaignFormInput } from '../campaign-form';
@@ -37,8 +37,14 @@ export function OfferingMain({
   setIsOptedIn
 }: OfferingMainProps) {
   const loading = campaignStore.useTracked.loading();
+  const filteredProducts = useMemo(
+    () =>
+      offering?.products?.filter((offeringProduct) => offeringProduct.product),
+    [offering]
+  );
+
   const [selectedProduct, setSelectedProduct] = useState(
-    offering.products?.[0]?.product
+    filteredProducts?.[0]?.product
   );
 
   useEffect(() => {
@@ -49,16 +55,16 @@ export function OfferingMain({
       context: {
         ...eventData,
         products:
-          offering.products
-            ?.filter((item) => item.product)
-            ?.map((item) => ({
-              priceId: item.product.priceId,
-              name: item.product.name,
-              isMembership: isMembershipProduct(item.product)
-            })) ?? []
+          filteredProducts?.map((item) => ({
+            priceId: item.product.priceId,
+            name: item.product.name,
+            description: item.product.description,
+            productNamespace: item.product.productNamespace,
+            isMembership: isMembershipProduct(item.product)
+          })) ?? []
       }
     });
-  }, [offering, isFree, eventData]);
+  }, [offering, isFree, eventData, filteredProducts]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
@@ -68,6 +74,8 @@ export function OfferingMain({
       context: {
         ...eventData,
         selectedProductName: product.name,
+        selectedProductDescription: product.description,
+        selectedProductNamespace: product.productNamespace,
         selectedProductPriceId: product.priceId,
         selectedProductIsMembership: isMembershipProduct(product)
       }
@@ -84,6 +92,8 @@ export function OfferingMain({
         context: {
           ...eventData,
           selectedProductName: selectedProduct?.name,
+          selectedProductDescription: selectedProduct?.description,
+          selectedProductNamespace: selectedProduct?.productNamespace,
           selectedProductPriceId: selectedProduct?.priceId,
           selectedProductIsMembership: isMembershipProduct(selectedProduct)
         }
@@ -134,9 +144,9 @@ export function OfferingMain({
         afterSubmit={() => afterSubmit?.(offering.id, selectedProduct)}
         formId={formId}
       />
-      {offering.products.length > 1 && (
+      {filteredProducts.length > 1 && (
         <Stack direction="column">
-          {offering.products.map((offeringProduct) => (
+          {filteredProducts.map((offeringProduct) => (
             <StyledRadio
               checked={selectedProduct?.id === offeringProduct.product.id}
               value={offeringProduct.product.id}

@@ -57,6 +57,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           ?.map((item) => ({
             priceId: item.product.priceId,
             name: item.product.name,
+            description: item.product.description,
+            productNamespace: item.product.productNamespace,
             isMembership: isMembershipProduct(item.product)
           })) ?? [],
       orderBumpId: orderBump?.id,
@@ -122,7 +124,9 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     if (campaign) {
       try {
         campaignStore.set.loading(true);
-        const orderBumpProduct = orderBump?.products?.[0]?.product;
+        const orderBumpProduct = orderBump?.products?.find(
+          (offeringProduct) => offeringProduct.product
+        )?.product;
 
         await purchaseProducts(
           [
