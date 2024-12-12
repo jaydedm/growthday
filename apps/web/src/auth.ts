@@ -29,7 +29,8 @@ if (APP_URL) {
 
 const clientId = outputs.auth.user_pool_client_id;
 const userPoolId = outputs.auth.user_pool_id;
-const domain = outputs.auth.oauth.domain;
+const domain =
+  (outputs.auth.oauth as any).custom_domain || outputs.auth.oauth.domain;
 const region = outputs.auth.aws_region;
 const issuer = `https://cognito-idp.${region}.amazonaws.com/${userPoolId}`;
 

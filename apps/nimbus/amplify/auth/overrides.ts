@@ -1,15 +1,16 @@
 import type { AuthResources } from '@aws-amplify/plugin-types/lib/auth_resources';
 import { Tags } from 'aws-cdk-lib';
 import * as certificatemanager from 'aws-cdk-lib/aws-certificatemanager';
+import { Backend } from '../backend';
 
 const { COGNITO_CUSTOM_DOMAIN, COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN } =
   process.env;
 
-export function overrideAuthResources(resources: AuthResources) {
+export function overrideAuthResources(backend: Backend) {
   const {
     cfnResources: { cfnUserPool, cfnUserPoolClient },
     userPool
-  } = resources;
+  } = backend.auth.resources;
 
   cfnUserPoolClient.explicitAuthFlows = [
     'ALLOW_CUSTOM_AUTH',
@@ -64,7 +65,7 @@ export function overrideAuthResources(resources: AuthResources) {
 
   if (COGNITO_CUSTOM_DOMAIN && COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN) {
     const certificate = certificatemanager.Certificate.fromCertificateArn(
-      resources.userPool.stack,
+      userPool.stack,
       'CognitoCustomDomainCertificate',
       COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN
     );
@@ -72,6 +73,14 @@ export function overrideAuthResources(resources: AuthResources) {
       customDomain: {
         domainName: COGNITO_CUSTOM_DOMAIN,
         certificate
+      }
+    });
+    backend.addOutput({
+      auth: {
+        oauth: {
+          // @ts-ignore
+          custom_domain: COGNITO_CUSTOM_DOMAIN
+        }
       }
     });
   }
