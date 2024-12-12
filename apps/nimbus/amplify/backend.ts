@@ -135,7 +135,7 @@ const backend = defineBackend({
 export type Backend = typeof backend;
 
 createCdnApiDataSource(backend);
-overrideAuthResources(backend.auth.resources.cfnResources);
+overrideAuthResources(backend.auth.resources);
 overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
 overrideGetRecommendationsHandler(backend);

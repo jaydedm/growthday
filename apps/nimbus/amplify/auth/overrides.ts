@@ -1,10 +1,16 @@
-import type { AuthCfnResources } from '@aws-amplify/plugin-types/lib/auth_resources';
+import type { AuthResources } from '@aws-amplify/plugin-types/lib/auth_resources';
 import { Tags } from 'aws-cdk-lib';
+import * as certificatemanager from 'aws-cdk-lib/aws-certificatemanager';
 
-export function overrideAuthResources({
-  cfnUserPool,
-  cfnUserPoolClient
-}: AuthCfnResources) {
+const { COGNITO_CUSTOM_DOMAIN, COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN } =
+  process.env;
+
+export function overrideAuthResources(resources: AuthResources) {
+  const {
+    cfnResources: { cfnUserPool, cfnUserPoolClient },
+    userPool
+  } = resources;
+
   cfnUserPoolClient.explicitAuthFlows = [
     'ALLOW_CUSTOM_AUTH',
     'ALLOW_REFRESH_TOKEN_AUTH',
@@ -55,4 +61,18 @@ export function overrideAuthResources({
       TemporaryPasswordValidityDays: 30
     }
   });
+
+  if (COGNITO_CUSTOM_DOMAIN && COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN) {
+    const certificate = certificatemanager.Certificate.fromCertificateArn(
+      resources.userPool.stack,
+      'CognitoCustomDomainCertificate',
+      COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN
+    );
+    userPool.addDomain('CognitoCustomDomain', {
+      customDomain: {
+        domainName: COGNITO_CUSTOM_DOMAIN,
+        certificate
+      }
+    });
+  }
 }
