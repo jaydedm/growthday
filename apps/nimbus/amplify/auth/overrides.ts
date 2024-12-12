@@ -38,6 +38,11 @@ export function overrideAuthResources({
       Name: 'stripe_customer_id',
       AttributeDataType: 'String',
       Mutable: true
+    },
+    {
+      Name: 'migrated_user',
+      AttributeDataType: 'Boolean',
+      Mutable: true
     }
   ]);
   cfnUserPool.addPropertyOverride('Policies', {

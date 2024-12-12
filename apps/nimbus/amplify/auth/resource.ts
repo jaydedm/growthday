@@ -3,6 +3,7 @@ import { completeProfileHandler } from '../functions/auth/complete-profile/resou
 import { createAuthChallengeHandler } from '../functions/auth/create-auth-challenge/resource';
 import { defineAuthChallengeHandler } from '../functions/auth/define-auth-challenge/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
+import { preAuthentication } from '../functions/auth/pre-authentication/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challenge/resource';
@@ -141,7 +142,8 @@ export const auth = defineAuth({
     postConfirmation: postSignupConfirmation,
     defineAuthChallenge: defineAuthChallengeHandler,
     createAuthChallenge: createAuthChallengeHandler,
-    verifyAuthChallengeResponse: verifyAuthChallengeHandler
+    verifyAuthChallengeResponse: verifyAuthChallengeHandler,
+    preAuthentication
   },
   access: (allow) => [
     allow
@@ -150,6 +152,9 @@ export const auth = defineAuth({
     allow
       .resource(preSignUp)
       .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
+    allow
+      .resource(preAuthentication)
+      .to(['updateUserAttributes', 'manageUsers', 'managePasswordRecovery']),
 
     allow.resource(joinReferralProgramHandler).to(['manageUsers']),
     allow.resource(updateReferralProfileHandler).to(['manageUsers']),
@@ -175,6 +180,6 @@ export const auth = defineAuth({
     allow.resource(getDelphiJWTHandler).to(['getUser']),
     allow.resource(getCommunityFeedHandler).to(['getUser']),
     allow.resource(purchaseTeamHandler).to(['getUser']),
-    allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
+    allow.resource(purchaseTeamSeatsHandler).to(['getUser'])
   ]
 });

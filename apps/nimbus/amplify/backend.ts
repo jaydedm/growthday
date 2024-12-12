@@ -9,6 +9,7 @@ import { addTablesToParameterStore, data } from './data/resource';
 import { enabledXrayInLambdas } from './enabledXrayInLambdas';
 import { createAuthChallengeHandler } from './functions/auth/create-auth-challenge/resource';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
+import { preAuthentication } from './functions/auth/pre-authentication/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
@@ -77,6 +78,7 @@ const backend = defineBackend({
 
   // auth triggers
   preSignUp,
+  preAuthentication,
   userMigration,
   postSignupConfirmation,
   createAuthChallengeHandler,
@@ -181,6 +183,7 @@ createRudderstackRole(eventsStack, [brazeEventsConstruct.revenueCatToBrazeBus]);
 overrideParameterStorePermissions(
   backend.postSignupConfirmation.resources.lambda,
   backend.preSignUp.resources.lambda,
+  backend.preAuthentication.resources.lambda,
   backend.createAuthChallengeHandler.resources.lambda,
   backend.userMigration.resources.lambda,
   backend.dataSyncSqsHandler.resources.lambda,
@@ -217,6 +220,7 @@ Stack.of(strapiDataSync).tags.setTag('billing', 'GrowthDay 3.0');
 // so the tags have to be added similar to the auth and storage resources
 addBaselineTagsToFunctions(
   backend.preSignUp.resources.lambda,
+  backend.preAuthentication.resources.lambda,
   backend.userMigration.resources.lambda,
   backend.dataSyncSqsHandler.resources.lambda,
   backend.joinReferralProgramHandler.resources.lambda,

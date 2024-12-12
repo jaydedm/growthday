@@ -101,6 +101,10 @@ export const { handlers, auth } = NextAuth({
               username: credentials.username as string,
               password: credentials.password as string
             });
+            if (!session) {
+              throw new AuthError('InvalidEmailOrPassword');
+            }
+
             return sessionToToken(session);
           } catch (error) {
             throw new AuthError('InvalidEmailOrPassword');
