@@ -103,7 +103,7 @@ struct EmailLoginScreen: View {
                 )
             )
         } catch let error as AuthError {
-            showError(message: error.errorDescription)
+            showError(message: "Incorrect Username or Password")
         } catch {
             showError(message: "An unexpected error occurred. Please try again.")
         }

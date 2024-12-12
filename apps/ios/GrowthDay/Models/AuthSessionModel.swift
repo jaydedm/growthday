@@ -42,16 +42,40 @@ class AuthSessionModel {
     }
 
     func signIn(email: String, password: String) async throws {
-        let option = AWSAuthSignInOptions(authFlowType: .userPassword)
-        let signInResult = try await authService.signIn(
-            username: email,
-            password: password,
-            options: AuthSignInRequest.Options(pluginOptions: option)
+        let options = AWSAuthSignInOptions(
+            authFlowType: .userPassword
         )
-
-        if signInResult.isSignedIn {
-            authStatus = .signedIn
-            await populateUserAttributes()
+        let optionsWithMetadata = AWSAuthSignInOptions(
+            metadata: [
+                "password": password,
+            ],
+            authFlowType: .userPassword
+        )
+        
+        do {
+            let signInResult = try await authService.signIn(
+                username: email,
+                password: password,
+                options: AuthSignInRequest.Options(pluginOptions: options)
+            )
+            
+            if signInResult.isSignedIn {
+                authStatus = .signedIn
+                await populateUserAttributes()
+            }
+        } catch let error as AuthError {
+            if error.errorDescription == "PreAuthentication failed with error PASSWORD_MIGRATION_REQUIRED." {
+                let signInResult = try await authService.signIn(
+                    username: email,
+                    password: password,
+                    options: AuthSignInRequest.Options(pluginOptions: optionsWithMetadata)
+                )
+                
+                if signInResult.isSignedIn {
+                    authStatus = .signedIn
+                    await populateUserAttributes()
+                }
+            }
         }
     }
 
