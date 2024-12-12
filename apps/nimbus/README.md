@@ -117,7 +117,28 @@ You should be good to go now 🚀
 
 ## Deploy Sandbox
 
-Then, utilize Amplify to create the sandbox environments where necessary:
+Then, utilize Amplify to create the sandbox environments.
+
+Unfortunately, we have reached the AWS limit on the size of resources being updated within a nested stack.
+As a result, it is currently not possible to create a sandbox from scratch using the `main` HEAD.
+To create a sandbox, the process must be split into two steps:
+
+1. Create an Amplify app from a commit that does not exceed the limit (tag: `GOOD-SANDBOX-REDEPLOY`).
+2. Deploy changes incrementally starting from that commit.
+
+```shell
+# checkout the branch that should deploy correctly
+git checkout fresh-sandbox-redeploy
+
+# mare sure APP_SCHEMA in `amplify/auth/resource.ts` is `growthday` and not `growthday-elrond`
+
+# create a sandbox (identifier is optional) 
+npx ampx sandbox --identifier {id} --once
+
+# apply the latest changes and deploy
+git checkout main
+npx ampx sandbox --identifier {id} --once
+```
 
 ### Tips
 
@@ -136,28 +157,28 @@ Datasync is setup so that strapi sends a webhook to activate the sync process in
 
 You can simulate a webhook through postman. There are a collection of postman scripts in nimbus folder at `/apps/nimbus/DataSync.postman_collection.json`
 
-1.  Setup a new environment in Postman for your sandbox
+1. Setup a new environment in Postman for your sandbox
 
-    In postman create a new environment, and name it accordingly.
+   In postman create a new environment, and name it accordingly.
 
-2.  Add 2 variables `API_URL` and `API_KEY`.
+2. Add 2 variables `API_URL` and `API_KEY`.
 
-    The API_URL should match your API Gateway's Invoke URL that can be found in the AWS console
+   The API_URL should match your API Gateway's Invoke URL that can be found in the AWS console
 
-    You need the API key and address associated with your sandbox. To get the API_KEY navigate to the [APIGateway Console](https://us-east-1.console.aws.amazon.com/apigateway/main/api-keys?api=unselected&region=us-east-1) in API Keys find the key for your sandbox or the environment you want to access. Sandboxes should all include your user name.
+   You need the API key and address associated with your sandbox. To get the API_KEY navigate to the [APIGateway Console](https://us-east-1.console.aws.amazon.com/apigateway/main/api-keys?api=unselected&region=us-east-1) in API Keys find the key for your sandbox or the environment you want to access. Sandboxes should all include your user name.
 
-3.  Deploy your sandbox
+3. Deploy your sandbox
 
-4.  At this point you should go to the Lambda service on AWS and check that a few settings are present. The previous step should have generated two lambda functions.
+4. At this point you should go to the Lambda service on AWS and check that a few settings are present. The previous step should have generated two lambda functions.
 
-    1.  You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox.
-    2.  You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
+1. You should have a lambda similar to `amplify-nimbus-nealme-san-datasyncsqslambda4BC41E7-Ld1QLjichd52` but with your own sandbox.
+2. You should also have a lambda similar to `nealmeSnsPublisherHandlerStrapiSync`
 
-5.  Trigger the data sync by hitting the API Gateway endpoint.
+5. Trigger the data sync by hitting the API Gateway endpoint.
 
-    ```bash
-    curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
-    ```
+   ```bash
+   curl -X POST -H "x-api-key: API-GATEWAY-KEY" -d '{ "model": "event" }' https://API-GATEWAY-ENDPOINT-URL/prod/sync
+   ```
 
 _Make sure to replace `API-GATEWAY-KEY` with your key and `API-GATEWAY-ENDPOINT-URL` with your url_
 
@@ -175,12 +196,12 @@ Here's an example of what **NOT** to do:
 ModelA: a
   .model({
     id: a.id(),
-    owner: a.string().required()
+    owner: a.string().required(),
     children: a.hasMany('ModelB', 'owner')
   }),
 ModelB: a
   .model({
-    owner: a.string().required()
+    owner: a.string().required(),
     parent: a.belongsTo('ModelA', 'owner'),
   })
   .identifier(['owner'])
