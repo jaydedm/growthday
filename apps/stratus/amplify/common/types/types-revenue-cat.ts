@@ -126,7 +126,7 @@ export interface RevenueCatProperties {
   purchasedAtMs?: number;
   quantity?: number;
   renewalNumber?: number;
-  store?: string;
+  store: string;
   subscriberAttributes?: any;
   takehomePercentage?: number;
   taxPercentage?: null | number;

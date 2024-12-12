@@ -6,14 +6,16 @@ jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
   return {
     SSMProvider: jest.fn(() => {
       return {
-        get: jest
-          .fn()
-          .mockReturnValueOnce('https://api.revenuecat.com')
-          .mockResolvedValueOnce('api-key')
-          .mockResolvedValueOnce('project-id')
-          .mockReturnValueOnce('https://api.revenuecat.com')
-          .mockResolvedValueOnce('api-key')
-          .mockResolvedValueOnce('project-id')
+        get: jest.fn().mockImplementation((key: string) => {
+          switch (key) {
+            case '/shared/revenuecat/host':
+              return 'https://api.revenuecat.com';
+            case '/shared/revenuecat/v2-api-key-read':
+              return 'api-key';
+            case '/shared/revenuecat/project-id':
+              return 'project-id';
+          }
+        })
       };
     })
   };

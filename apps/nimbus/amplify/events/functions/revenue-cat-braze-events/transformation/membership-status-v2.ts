@@ -5,21 +5,7 @@ import {
   RcSubscriptionStatus
 } from '../../../common/client/revenuecat-client';
 import { MembershipStatus } from '../../../common/types/types-revenue-cat';
-
-/**
- * A hardcoded list of entitlements for legacy products/subscriptions that
- * should not be reflected in membership status user attribute.
- *
- * These entitlements represent products:
- * - com.growthday.app.audiobooksupgrade.recurring
- * - com.growthday.app.gdcourses.recurring
- *
- * Using entitlements help us to avoid one additional call to RC to map
- * internal product IDs to lookup keys.
- *
- * Note: We need to keep this list in sync with RC manually !!!
- */
-const ENTITLEMENTS_TO_SKIP = new Set(['11_AUDIO_COURSES', '11_VIDEO_COURSES']);
+import { isVideoOrAudioRcSubscription } from '../../../common/entitlements';
 
 /**
  * An array containing the subscription statuses that give access to a user.
@@ -39,7 +25,7 @@ const STATUSES_WITH_USER_ACCESS = [
  */
 export function getMembershipStatusV2(subscriptions: RcSubscription[]): string {
   const subs = subscriptions
-    .filter((it) => !isVideoOrAudioCourse(it))
+    .filter((it) => !isVideoOrAudioRcSubscription(it))
     .sort((a, b) => b.current_period_ends_at - a.current_period_ends_at);
 
   if (subscriptions.length === 0) {
@@ -75,12 +61,6 @@ export function getMembershipStatusV2(subscriptions: RcSubscription[]): string {
     default:
       return MembershipStatus.UNKNOWN;
   }
-}
-
-function isVideoOrAudioCourse(sub: RcSubscription) {
-  return sub.entitlements.items
-    .map((it) => it.lookup_key)
-    .some((item) => ENTITLEMENTS_TO_SKIP.has(item));
 }
 
 function mapTrialingStatus(activeSub: RcSubscription) {

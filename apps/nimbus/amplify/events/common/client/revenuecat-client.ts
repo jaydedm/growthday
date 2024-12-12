@@ -135,11 +135,31 @@ export async function getRcCustomer(userId: string): Promise<RcCustomer> {
     ]);
 
   return {
-    activeEntitlementIds: activeEntitlements
-      .map((it) => allEntitlements[it.entitlement_id])
-      .filter((it) => it),
+    activeEntitlementIds: toEntitlementKeys(
+      activeEntitlements,
+      allEntitlements
+    ),
     subscriptions
   };
+}
+
+/**
+ * Retrieves active entitlements from RevenueCat.
+ *
+ * Note: all RC v2 endpoints are paginated
+ */
+export async function getActiveEntitlements(userId: string): Promise<string[]> {
+  const rcParams = await getRcParams();
+
+  const [activeEntitlements, allEntitlements] = await Promise.all([
+    fetchAll<RcActiveEntitlement>(
+      `customers/${userId}/active_entitlements`,
+      rcParams
+    ),
+    getAllEntitlements()
+  ]);
+
+  return toEntitlementKeys(activeEntitlements, allEntitlements);
 }
 
 /**
@@ -220,6 +240,18 @@ async function fetchAll<T>(
     );
     throw error;
   }
+}
+
+/**
+ * Maps the list entitlement RC internal IDs to lookup keys.
+ */
+function toEntitlementKeys(
+  activeEntitlements: RcActiveEntitlement[],
+  allEntitlements: Record<string, string>
+): string[] {
+  return activeEntitlements
+    .map((it) => allEntitlements[it.entitlement_id])
+    .filter((it) => it);
 }
 
 async function getRcParams(): Promise<RcParams> {

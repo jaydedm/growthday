@@ -6,6 +6,7 @@ import phone from 'phone';
 import {
   BrazeCustomEvent,
   BrazePurchase,
+  BrazeStore,
   BrazeTrackRequest,
   BrazeUserAttributes
 } from '@/common/types/types-braze';
@@ -95,7 +96,7 @@ export function analyzeSubscriptionHistory(
           price_in_purchased_currency: transaction.price / 1000 || 0,
           source_price_id: product.priceId,
           source_product_id: product.productId,
-          store: 'APP_STORE',
+          store: BrazeStore.APP_STORE,
           transaction_id: transaction.transactionId,
           type: eventType
         }
@@ -125,7 +126,7 @@ export function analyzeSubscriptionHistory(
         product_id: product.productNamespace,
         source_price_id: product.priceId,
         source_product_id: product.productId,
-        store: 'APP_STORE',
+        store: BrazeStore.APP_STORE,
         transaction_id: transaction.transactionId,
         type: eventType
       }

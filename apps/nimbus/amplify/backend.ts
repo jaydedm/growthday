@@ -67,6 +67,11 @@ import {
   configureRevenueCatBrazeEvents,
   revenueCatToBrazeHandler
 } from './events/functions/revenue-cat-braze-events/resource';
+import {
+  configureStripeWebhookHandler,
+  stripeWebhookHandler
+} from './events/functions/stripe-webhook-events/resource';
+import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -129,7 +134,8 @@ const backend = defineBackend({
   generateCourseCertificateHandler,
 
   // Event handlers
-  revenueCatToBrazeHandler
+  revenueCatToBrazeHandler,
+  stripeWebhookHandler
 });
 
 export type Backend = typeof backend;
@@ -171,11 +177,13 @@ addTablesToParameterStore(backend);
 // Events
 const eventsStack = backend.createStack('events');
 const brazeEventsConstruct = new BrazeEventsConstruct(eventsStack);
+const stripeWebhookConstruct = new StripeWebhookConstruct(eventsStack);
 
 configureRevenueCatBrazeEvents(
   backend,
   brazeEventsConstruct.revenueCatToBrazeQueue
 );
+configureStripeWebhookHandler(backend, stripeWebhookConstruct);
 
 // Create a shared RudderStack role
 createRudderstackRole(eventsStack, [brazeEventsConstruct.revenueCatToBrazeBus]);
@@ -210,7 +218,8 @@ overrideParameterStorePermissions(
   backend.updateSubscriptionHandler.resources.lambda,
   backend.purchaseTeamHandler.resources.lambda,
   backend.purchaseTeamSeatsHandler.resources.lambda,
-  backend.revenueCatToBrazeHandler.resources.lambda
+  backend.revenueCatToBrazeHandler.resources.lambda,
+  backend.stripeWebhookHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

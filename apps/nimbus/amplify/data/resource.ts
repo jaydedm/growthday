@@ -54,6 +54,7 @@ import { generateCourseCertificateHandler } from '../functions/mutations/generat
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
 import { cancelTeamMemberRenewals } from '../functions/mutations/teams/cancel-team-member-renewals/resource';
 import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
+import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 
 const schema = a
   .schema({
@@ -107,7 +108,8 @@ const schema = a
     allow.resource(purchaseTeamSeatsHandler),
     allow.resource(generateCourseCertificateHandler),
     // Event handlers
-    allow.resource(revenueCatToBrazeHandler)
+    allow.resource(revenueCatToBrazeHandler),
+    allow.resource(stripeWebhookHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

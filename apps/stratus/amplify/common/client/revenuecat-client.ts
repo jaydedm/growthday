@@ -115,10 +115,6 @@ const cache = new Keyv<Record<string, string>>({ ttl: ONE_MINUTE });
 
 /**
  * Retrieves the customer "full-picture" from RevenueCat.
- *
- * Currently, we retrieve active entitlements only. We might need to include
- * subscription info as well.
- *
  * Note: all RC v2 endpoints are paginated
  */
 export async function getRcCustomer(userId: string): Promise<RcCustomer> {
@@ -140,6 +136,26 @@ export async function getRcCustomer(userId: string): Promise<RcCustomer> {
       .filter((it) => it),
     subscriptions
   };
+}
+
+/**
+ * Retrieves active entitlements from RevenueCat.
+ * Note: all RC v2 endpoints are paginated
+ */
+export async function getActiveEntitlements(userId: string): Promise<string[]> {
+  const rcParams = await getRcParams();
+
+  const [activeEntitlements, allEntitlements] = await Promise.all([
+    fetchAll<RcActiveEntitlement>(
+      `customers/${userId}/active_entitlements`,
+      rcParams
+    ),
+    getAllEntitlements()
+  ]);
+
+  return activeEntitlements
+    .map((it) => allEntitlements[it.entitlement_id])
+    .filter((it) => it);
 }
 
 /**
@@ -212,6 +228,13 @@ async function fetchAll<T>(
     });
     return allItems;
   } catch (error: any) {
+    if (axios.isAxiosError(error)) {
+      if (error.response?.status === 404) {
+        logger.info(`Not found ${url}`);
+        return [];
+      }
+    }
+
     logger.error(
       `Error while fetching from ${nextPageUrl} ${error.message}`,
       error

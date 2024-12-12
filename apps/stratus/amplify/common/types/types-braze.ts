@@ -51,19 +51,6 @@ export enum BrazeStore {
 }
 
 /**
- * Braze custom event object.
- *
- * @see {@link https://www.braze.com/docs/api/objects_filters/event_object}
- */
-export interface BrazeCustomEvent {
-  name: BrazeEventName | string;
-  external_id?: string;
-  app_id?: string;
-  time: string;
-  properties?: BrazeProperties;
-}
-
-/**
  * Braze purchase object.
  *
  * We're not using all fields. For example, we're not explicitly setting `app _id` to one of the
@@ -87,6 +74,19 @@ export interface BrazeUserAttributes {
 }
 
 /**
+ * Braze custom event object.
+ *
+ * @see {@link https://www.braze.com/docs/api/objects_filters/event_object}
+ */
+export interface BrazeCustomEvent {
+  name: BrazeEventName | string;
+  external_id?: string;
+  app_id?: string;
+  time: string;
+  properties?: BrazeCustomEventProperties;
+}
+
+/**
  * Braze purchase object.
  *
  * We're not using all fields. For example, we're not explicitly setting `app _id` to one of the
@@ -107,7 +107,7 @@ export interface BrazePurchase {
   price: number | undefined;
   quantity: number | undefined;
   time: string;
-  properties?: BrazeProperties;
+  properties?: BrazePurchaseEventProperties;
 }
 
 export interface UserAlias {
@@ -125,4 +125,14 @@ export interface BrazeProperties {
   store: BrazeStore;
 
   [key: string]: any;
+}
+
+export interface BrazeCustomEventProperties extends BrazeProperties {
+  product_id?: string;
+}
+
+export interface BrazePurchaseEventProperties extends BrazeProperties {
+  period_type?: string | undefined;
+  price_in_purchased_currency?: number;
+  transaction_id?: string;
 }

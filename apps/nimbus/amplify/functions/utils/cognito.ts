@@ -151,14 +151,20 @@ export async function getUserAttributes({
 
   const user = await cognitoIdentityProviderClient.send(adminGetUserCommand);
 
+  return getUserAttributesObject(user.UserAttributes);
+}
+
+export function getUserAttributesObject(
+  attributes: AttributeType[] | undefined
+) {
   return (
-    user.UserAttributes?.filter(
-      (attribute) => attribute.Name && attribute.Value
-    ).reduce<Record<string, string>>((previousValue, currentValue) => {
-      return {
-        ...previousValue,
-        [currentValue.Name!]: currentValue.Value!
-      };
-    }, {}) ?? {}
+    attributes
+      ?.filter((attribute) => attribute.Name && attribute.Value)
+      .reduce<Record<string, string>>((previousValue, currentValue) => {
+        return {
+          ...previousValue,
+          [currentValue.Name!]: currentValue.Value!
+        };
+      }, {}) ?? {}
   );
 }
