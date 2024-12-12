@@ -29,8 +29,9 @@ import { getResourceName } from '../utils/get-resource-name';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
 
-const { APP_URL = 'http://localhost:3000', APP_SCHEME = 'growthday' } =
-  process.env;
+const { APP_URL = 'http://localhost:3000' } = process.env;
+
+const APP_SCHEME = 'growthday,growthday-elrond';
 
 /**
  * Define and configure your auth resource
