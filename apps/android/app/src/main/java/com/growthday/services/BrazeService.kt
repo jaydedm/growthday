@@ -12,10 +12,15 @@ object BrazeService {
     fun configure(application: Application) {
         val apiKey = StatsigService.getString(ParameterStoreKey.BRAZE_API_KEY)
         val sdkEndpoint = StatsigService.getString(ParameterStoreKey.BRAZE_SDK_ENDPOINT)
+        val messagingSenderId =
+            StatsigService.getString(ParameterStoreKey.FIREBASE_MESSAGING_SENDER_ID)
         val config = BrazeConfig.Builder()
             .setApiKey(apiKey)
             .setCustomEndpoint(sdkEndpoint)
-            .setSessionTimeout(5)
+            .setHandlePushDeepLinksAutomatically(true)
+            .setIsFirebaseCloudMessagingRegistrationEnabled(true)
+            .setFirebaseCloudMessagingSenderIdKey(messagingSenderId)
+            .setSessionTimeout(60)
             .build()
         Braze.configure(application, config)
     }

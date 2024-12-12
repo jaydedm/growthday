@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "562516021139",
+    "project_id": "pc-api-5840831002276129219-806",
+    "storage_bucket": "pc-api-5840831002276129219-806.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:562516021139:android:11b83eb4863000a333a266",
+        "android_client_info": {
+          "package_name": "com.growthday"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "562516021139-1o50h4bk65qbitv4fh0od5b0os9thc34.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEAhLl_PN4l_W0M4zUvRd43oa9mZvl7Po"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "562516021139-1o50h4bk65qbitv4fh0od5b0os9thc34.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -9,5 +9,6 @@ enum class ParameterStoreKey(val value: String) {
     RUDDERSTACK_URL("rudderstackUrl"),
     RUDDERSTACK_KEY("rudderstackKey"),
     REVENUECAT_API_KEY("revenueCatApiKey"),
+    FIREBASE_MESSAGING_SENDER_ID("firebaseMessagingSenderId"),
     ENFORCE_ENTITLEMENTS_AT("enforceMediaEntitlementsAt"),
 }

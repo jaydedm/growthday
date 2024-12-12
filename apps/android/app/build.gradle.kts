@@ -5,6 +5,7 @@ plugins {
   id("androidx.room")
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
+  id("com.google.gms.google-services")
   id("org.jetbrains.kotlin.plugin.compose")
   id("org.jetbrains.kotlin.plugin.serialization")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
@@ -91,7 +92,6 @@ datadog {
 }
 
 dependencies {
-
   implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.3")
   implementation("androidx.recyclerview:recyclerview:1.3.2")
   val composeBom = platform("androidx.compose:compose-bom:2024.11.00")
@@ -102,6 +102,9 @@ dependencies {
   val lottieVersion = "6.6.1"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
+  implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+  implementation("com.google.firebase:firebase-analytics")
+  implementation("com.google.firebase:firebase-messaging")
 
   // Room
   implementation("androidx.room:room-runtime:$roomVersion")

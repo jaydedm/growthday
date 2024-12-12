@@ -110,6 +110,14 @@
         <action android:name="androidx.media3.session.MediaSessionService" />
       </intent-filter>
     </service>
+    <service
+      android:name="com.braze.push.BrazeFirebaseMessagingService"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+
     <activity
       android:name="com.amplifyframework.auth.cognito.activities.HostedUIRedirectActivity"
       android:exported="true">
