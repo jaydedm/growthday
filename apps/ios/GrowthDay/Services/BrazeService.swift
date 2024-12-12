@@ -10,14 +10,14 @@ class BrazeService {
 
     static func configure() {
         let environment = AppEnvironment.load()
-        var apiKey: String = "814753fa-7f20-4be4-935f-6d050d040477"
+        var apiKey: String = "c7ccd743-01f8-4fc5-9046-0a9c1656d9d4"
         var endpoint: String = "sdk.iad-07.braze.com"
         
         if environment == .dev {
             apiKey = "a31ec993-2737-4970-a4f6-c0fe181f389a"
             endpoint = "sdk.iad-07.braze.com"
         } else {
-            apiKey = "814753fa-7f20-4be4-935f-6d050d040477"
+            apiKey = "c7ccd743-01f8-4fc5-9046-0a9c1656d9d4"
             endpoint = "sdk.iad-07.braze.com"
         }
 
