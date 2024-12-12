@@ -75,7 +75,7 @@ function LifescoreCreateCard({
   useEffect(() => {
     const newIndex = currentStep - 1;
     if (swiper && activeIndex !== newIndex) {
-      swiper.slideTo(newIndex);
+      swiper.slideTo(newIndex, 0);
     }
   }, [currentStep, activeIndex, swiper]);
 
@@ -114,6 +114,7 @@ function LifescoreCreateCard({
       allowSlideNext={!!sliderScore}
       swiperRef={swiperRef}
       onSlideChange={onSlideChange}
+      navigationSpeed={0}
       slidesPerViewPerBreakpoint={1}
       pagination={{ el: `.swiper-pagination-${card.id}`, type: 'bullets' }}
       ButtonContainerProps={{

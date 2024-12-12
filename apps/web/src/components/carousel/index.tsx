@@ -46,6 +46,7 @@ export type CarouselProps = SwiperProps &
     swiperRef?: MutableRefObject<SwiperRef>;
     isLoading?: boolean;
     hideNavigation?: boolean;
+    navigationSpeed?: number;
     skeletonAspectRatio?: [number, number];
   };
 
@@ -79,6 +80,7 @@ export function Carousel({
   swiperRef,
   isLoading,
   hideNavigation,
+  navigationSpeed,
   skeletonAspectRatio,
   ...props
 }: CarouselProps) {
@@ -102,13 +104,13 @@ export function Carousel({
 
   const prev = () => {
     if (navigationState.prev === 'active') {
-      ref.current?.swiper.slidePrev();
+      ref.current?.swiper.slidePrev(navigationSpeed);
     }
   };
 
   const next = () => {
     if (navigationState.next === 'active') {
-      ref.current?.swiper.slideNext();
+      ref.current?.swiper.slideNext(navigationSpeed);
     }
   };
 
