@@ -23,6 +23,8 @@ object DashboardRequests {
                     rootEntityId
                     entityType
                     publishAt
+                    requiredEntitlements
+                    enforceEntitlementsAt
                     id
                     title
                     order
@@ -73,6 +75,7 @@ object DashboardRequests {
                     order
                     visibility
                     requiredEntitlements
+                    enforceEntitlementsAt
                     images {
                       url
                       imageType

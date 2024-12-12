@@ -101,7 +101,7 @@ fun EveningReviewCard(
                     subtitleResId = R.string.score_your_day_capture_gratitude,
                     onClick = {
                         paywallProvider.showPaywallForLockedContent(
-                            placement = OfferPlacement.MASTERY,
+                            placement = OfferPlacement.LIFESCORES,
                             validEntitlementsClickHandler = {
                                 handleClick(
                                     status = status,

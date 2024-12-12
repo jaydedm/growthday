@@ -63,7 +63,7 @@ class PlayNBrickListener @Inject constructor(
                         enforceEntitlements()
                     }
                 }
-                delay(30000)
+                delay(15000)
             }
         }
     }

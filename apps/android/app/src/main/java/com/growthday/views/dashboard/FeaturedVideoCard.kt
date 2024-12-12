@@ -48,8 +48,6 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import com.amplifyframework.datastore.generated.model.Entity
 import com.growthday.R
-import com.growthday.enums.Entitlement
-import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.act
 import com.growthday.extensions.getImageUrl
@@ -211,19 +209,7 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
                         name = featuredVideo.title
                     )
                 )
-                paywallProvider.showPaywallForLockedContent(
-                    entitlements = listOf(
-                        Entitlement.PRO,
-                        Entitlement.MASTERY
-                    ),
-                    placement = OfferPlacement.MASTERY,
-                    validEntitlementsClickHandler = { playVideo() },
-                    onComplete = { hasPurchased ->
-                        if (hasPurchased) {
-                            playVideo()
-                        }
-                    }
-                )
+                playVideo()
             }
     ) {
         Row(

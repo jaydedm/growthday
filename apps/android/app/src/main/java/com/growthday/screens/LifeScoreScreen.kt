@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.growthday.R
+import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
@@ -140,6 +141,12 @@ fun LifeScoreScreen() {
                     type = ButtonType.Primary,
                     onClick = {
                         paywallProvider.showPaywallForLockedContent(
+                            entitlements = listOf(
+                                Entitlement.STARTER,
+                                Entitlement.PRO,
+                                Entitlement.MASTERY,
+                                Entitlement.HIGH_PERFORMANCE_SYSTEM
+                            ),
                             placement = OfferPlacement.LIFESCORES,
                             validEntitlementsClickHandler = {
                                 navController.navigate(

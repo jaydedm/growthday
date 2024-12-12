@@ -44,6 +44,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
+import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getImageUrl
@@ -52,6 +53,7 @@ import com.growthday.extensions.getShareUrl
 import com.growthday.extensions.toHourMinSecString
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.services.RevenueCatService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -127,7 +129,7 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                         .fillMaxWidth()
                         .padding(8.dp)
                 ) {
-                    PlayPauseButton(mediaItemType, isPlaying, autoplay)
+                    PlayPauseButton(mediaItemType, isPlaying, autoplay, dailyFire)
                     DurationIndicator(mediaItemType, mediaItemDuration)
                 }
 
@@ -274,17 +276,19 @@ fun FullScreenDailyFirePlayer() {
 private fun PlayPauseButton(
     currentMediaItemType: EntityType?,
     isPlaying: Boolean,
-    autoplay: Boolean = false
+    autoplay: Boolean = false,
+    dailyFire: Entity
 ) {
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
-    val dailyFire = LocalDailyFire.current
     val scope = rememberCoroutineScope()
+    val requiredEntitlements =
+        dailyFire.requiredEntitlements.mapNotNull { Entitlement.fromValue(it) }
 
     suspend fun handlePlayPause() {
         if (currentMediaItemType != EntityType.DAILYFIRE) {
             MediaPlayerUIState.reset()
-            dailyFire?.apply {
+            dailyFire.apply {
                 playerModel.recordRecentlyPlayed(this)
                 getMediaItems().let {
                     playerModel.initialize()
@@ -300,7 +304,7 @@ private fun PlayPauseButton(
     }
 
     LaunchedEffect(autoplay) {
-        if (autoplay) {
+        if (autoplay && RevenueCatService.hasValidEntitlement(requiredEntitlements)) {
             handlePlayPause()
         }
     }
@@ -308,6 +312,7 @@ private fun PlayPauseButton(
     IconButton(
         onClick = {
             paywallProvider.showPaywallForLockedContent(
+                entitlements = requiredEntitlements,
                 placement = OfferPlacement.MASTERY,
                 validEntitlementsClickHandler = { scope.launch { handlePlayPause() } },
                 onComplete = { hasPurchased ->
