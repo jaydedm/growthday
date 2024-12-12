@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -20,8 +18,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.WindowHeightSizeClass
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -39,7 +35,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.growthday.R
-import com.growthday.getActivity
 import com.growthday.models.PaywallProviderViewModel
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -56,16 +51,7 @@ import com.revenuecat.purchases.ui.revenuecatui.Paywall
 fun PaywallProvider(content: @Composable () -> Unit) {
     val paywallProviderViewModel: PaywallProviderViewModel = hiltViewModel()
     val paywallOptions by paywallProviderViewModel.paywallOptions.collectAsState(null)
-    val showUltraPaywall by paywallProviderViewModel.showUltraPaywall.collectAsState(false)
-    val context = LocalContext.current
-
-    val isExpandedDevice = context.getActivity()?.let {
-        val heightClass = calculateWindowSizeClass(it).heightSizeClass
-        heightClass == WindowHeightSizeClass.Expanded
-    } ?: run {
-        false
-    }
-
+    
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { padding ->
@@ -80,18 +66,15 @@ fun PaywallProvider(content: @Composable () -> Unit) {
         paywallOptions?.let {
             Dialog(
                 onDismissRequest = it.dismissRequest,
-                properties = DialogProperties(usePlatformDefaultWidth = false)
+                properties = DialogProperties(
+                    decorFitsSystemWindows = true,
+                    usePlatformDefaultWidth = false
+                )
             ) {
                 Box(
                     modifier = Modifier
-                        .imePadding()
-                        .systemBarsPadding()
-                        .then(
-                            if
-                                (isExpandedDevice) Modifier.padding(bottom = padding.calculateBottomPadding() + 50.dp)
-                            else
-                                Modifier.padding(bottom = padding.calculateBottomPadding())
-                        )
+                        .fillMaxSize(.95f)
+                        .padding(bottom = padding.calculateBottomPadding())
                 ) {
                     Paywall(
                         options = it
