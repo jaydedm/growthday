@@ -30,6 +30,24 @@ class UserRepositoryImpl @Inject constructor() : UserRepository {
             }
         }
 
+    override suspend fun createUserProfile(userProfile: UserProfile): Flow<Response<UserProfile>> =
+        flow {
+            try {
+                val req = (ModelMutation.create(userProfile) as AppSyncGraphQLRequest<UserProfile>)
+                    .newBuilder()
+                    .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
+                    .build<UserProfile>()
+                val result = GrowthDayAPI.mutate(req)
+                if (result != null) {
+                    emit(Response.Success(result))
+                } else {
+                    emit(Response.Error(Exception("Failed to create user profile")))
+                }
+            } catch (e: Exception) {
+                emit(Response.Error(e))
+            }
+        }
+
     override suspend fun updateUserProfile(userProfile: UserProfile): Flow<Response<UserProfile>> =
         flow {
             try {

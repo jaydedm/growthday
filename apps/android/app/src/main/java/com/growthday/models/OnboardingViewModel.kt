@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.UserAttributes
 import com.amplifyframework.datastore.generated.model.UserAttributesSurveyCustCategory
 import com.amplifyframework.datastore.generated.model.UserProfile
+import com.amplifyframework.kotlin.core.Amplify
+import com.growthday.domain.usecase.CreateUserProfileUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.UpdateUserProfileUseCase
 import com.growthday.services.RevenueCatService
@@ -20,6 +22,7 @@ import javax.inject.Inject
 class OnboardingViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
+    private val createUserProfileUseCase: CreateUserProfileUseCase,
 ) : ViewModel() {
 
     private val _userProfile = MutableStateFlow<UserProfile?>(null)
@@ -33,8 +36,19 @@ class OnboardingViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             _loading.value = true
-            getUserProfileUseCase.invoke().collect {
-                updateProfile(it, {})
+            getUserProfileUseCase.invoke().collect { res ->
+                if (res is Response.Success) {
+                    updateProfile(res, {})
+                } else {
+                    val owner = Amplify.Auth.getCurrentUser().userId
+                    val profile = UserProfile.builder()
+                        .owner(owner)
+                        .publicProfileId(owner)
+                        .build()
+                    createUserProfileUseCase.invoke(profile).collect {
+                        updateProfile(it, {})
+                    }
+                }
             }
         }
     }

@@ -459,8 +459,8 @@ private fun Greeting(viewModel: DashboardScreenModel) {
             val displayName = if (
                 profileState is ProfileState.Data &&
                 profileState.profile != null &&
-                profileState.profile.displayName.isNotEmpty()
-            ) profileState.profile.displayName else "Striver"
+                profileState.profile.displayName.isNullOrBlank().not()
+            ) profileState.profile.displayName else stringResource(R.string.striver)
 
             val greeting = when (timeOfDay) {
                 TimeOfDay.MORNING -> "${stringResource(R.string.good_morning)}, $displayName!"
