@@ -71,6 +71,8 @@ jobs:
 
       - name: Deploy Amplify Backend Resources
         env:
+          COGNITO_CUSTOM_DOMAIN: ${{vars.COGNITO_CUSTOM_DOMAIN}}
+          COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN: ${{vars.COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN}}
           APP_URL: ${{vars.APP_URL}}
           APP_SCHEME: ${{vars.APP_SCHEME}}
           ENVIRONMENT: ${{ inputs.environment }}
