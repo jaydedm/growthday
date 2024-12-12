@@ -139,16 +139,21 @@ class AuthSessionModel @Inject constructor(
         }
     }
 
-    fun signIn(email: String, password: String) {
+    fun signIn(
+        email: String,
+        password: String,
+        migrationOptions: AWSCognitoAuthSignInOptions? = null
+    ) {
         clearErrors()
         if (!isAuthenticating.value) {
             isAuthenticating.value = true
         }
         viewModelScope.launch {
             try {
-                val options = AWSCognitoAuthSignInOptions.builder()
-                    .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
-                    .build()
+                val options =
+                    if (migrationOptions != null) migrationOptions else AWSCognitoAuthSignInOptions.builder()
+                        .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+                        .build()
                 val signInResult = Amplify.Auth.signIn(email, password, options)
                 if (signInResult.isSignedIn) {
                     populateUserAttributes()
@@ -157,7 +162,25 @@ class AuthSessionModel @Inject constructor(
                 }
             } catch (e: AuthException) {
                 Log.e(tag, "Failed to sign in: $e") // NON-NLS
-                error.value = e
+                if (e.recoverySuggestion.contains("PASSWORD_MIGRATION_REQUIRED")) {
+                    val options = AWSCognitoAuthSignInOptions.builder()
+                        .authFlowType(AuthFlowType.USER_PASSWORD_AUTH)
+                        .metadata(
+                            mapOf(
+                                "password" to password,
+                            )
+                        )
+                        .build()
+                    signIn(email, password, options)
+                } else if (e.recoverySuggestion.contains("401")) {
+                    error.value = AuthException(
+                        message = "Incorrect username or password",
+                        recoverySuggestion = "oops"
+                    )
+                } else {
+                    println(e.message)
+                    error.value = e
+                }
             }
             isAuthenticating.value = false
         }
