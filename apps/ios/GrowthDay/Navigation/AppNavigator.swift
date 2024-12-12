@@ -33,6 +33,7 @@ struct AppNavigator: View {
         DatadogService.identify(user)
         Analytics.identify(userId: userId)
         BrazeService.Identify(user)
+        await BrazeService.requestNotificationPermission()
         await userProfileViewModel.refetch()
     }
 
