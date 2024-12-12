@@ -22,7 +22,9 @@ export function MyPurchases() {
     <Stack direction="column" spacing={2}>
       {subscriptions.map((subscription) => {
         const { date, dateLabel } = getSubscriptionStatus(subscription);
-
+        const isCurrentMembership =
+          active.memberships.length > 0 &&
+          active.memberships[0].id === subscription.id;
         return (
           <Card
             variant="outlined"
@@ -73,10 +75,14 @@ export function MyPurchases() {
                     )}
                   </Typography>
                 </div>
-                <Box flex={1} />
-                <div>
-                  <SubscriptionCancellation subscription={subscription} />
-                </div>
+                {!isCurrentMembership && (
+                  <>
+                    <Box flex={1} />
+                    <div>
+                      <SubscriptionCancellation subscription={subscription} />
+                    </div>
+                  </>
+                )}
               </Stack>
             </CardContent>
           </Card>
