@@ -268,20 +268,20 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       throw new Error('UUID_NOT_FOUND');
     }
 
+    const { skipCreditCard, trialDays, entitlementId } =
+      await getOfferingDetails(offeringId, priceId);
+
+    if (skipCreditCard) {
+      await grantEntitlement(uuid, entitlementId, getEpochTime(trialDays));
+      return { success: true };
+    }
+
     if (!stripeCustomerId) {
       throw new Error('STRIPE_CUSTOMER_ID_NOT_FOUND');
     }
 
     if (paymentIntentId) {
       await verifyPaymentIntent(paymentIntentId, intentType);
-      return { success: true };
-    }
-
-    const { skipCreditCard, trialDays, entitlementId } =
-      await getOfferingDetails(offeringId, priceId);
-
-    if (skipCreditCard) {
-      await grantEntitlement(uuid, entitlementId, getEpochTime(trialDays));
       return { success: true };
     }
 
