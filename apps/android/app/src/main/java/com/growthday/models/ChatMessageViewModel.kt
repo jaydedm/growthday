@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.datastore.generated.model.ChatRoom
+import com.amplifyframework.datastore.generated.model.MessagePinnedState
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.services.api.GrowthDayAPI
@@ -15,6 +16,7 @@ import com.growthday.services.api.requests.listChatMessageByRoomIdAndCreatedAt
 import com.growthday.services.api.requests.listChatMessageByRoomIdAndPinnedState
 import com.growthday.services.api.requests.listChatRoomsByEntity
 import com.growthday.services.api.requests.onChatMessageCreateSubscription
+import com.growthday.services.api.requests.onChatMessageDeleteSubscription
 import com.growthday.services.api.requests.onChatMessageUpdateSubscription
 import com.growthday.services.api.requests.onChatRoomUpdateSubscription
 import com.growthday.services.api.requests.updateChatMessage
@@ -49,10 +51,12 @@ class ChatMessageViewModel @Inject constructor(
     private var onMessageCreateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onChatRoomUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
     private var onMessageUpdateSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
+    private var onMessageDeleteSubscriptionState by mutableStateOf(SubscriptionConnectionState.DISCONNECTED)
 
     private var onMessageCreateSubscriptionJob: Job? = null
     private var onChatRoomUpdateSubscriptionJob: Job? = null
     private var onMessageUpdateSubscriptionJob: Job? = null
+    private var onMessageDeleteSubscriptionJob: Job? = null
 
     fun getMessageList(parentId: String?) {
         if (parentId == null) return
@@ -74,6 +78,7 @@ class ChatMessageViewModel @Inject constructor(
                     chatRoom?.let { subscribeToMessageCreateEvents(it.id) }
                     chatRoom?.let { subscribeToChatRoomUpdateEvents(it.id) }
                     chatRoom?.let { subscribeToMessageUpdateEvents(it.id) }
+                    chatRoom?.let { subscribeToMessageDeleteEvents(it.id) }
 
                     loadMoreMessages()
                     loadPinnedMessages()
@@ -131,12 +136,21 @@ class ChatMessageViewModel @Inject constructor(
         onMessageCreateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(onChatMessageCreateSubscription(id))?.collect { event ->
                 val message = event.data
-                if (!createdMessageIds.contains(message.id)) {
-                    _list.value = _list.value.toMutableList().apply {
-                        add(0, event.data)
-                    }
-                } else {
+
+                if (createdMessageIds.contains(message.id)) {
                     createdMessageIds.remove(message.id)
+                } else {
+                    _list.value = _list.value.toMutableList().apply {
+                        add(0, message)
+                    }
+                }
+
+                pinnedMessageList = pinnedMessageList.toMutableList().apply {
+                    if (message.pinnedState == MessagePinnedState.PINNED) {
+                        add(0, message)
+                    } else {
+                        removeIf { it.id == message.id }
+                    }
                 }
             }
             onMessageCreateSubscriptionState = SubscriptionConnectionState.CONNECTED
@@ -162,6 +176,19 @@ class ChatMessageViewModel @Inject constructor(
         onMessageUpdateSubscriptionJob = viewModelScope.launch {
             GrowthDayAPI.subscribe(onChatMessageUpdateSubscription(id))?.collect { event ->
                 val message = event.data
+                val isUnpinOnly = pinnedMessageList.any { it.id == message.id } ||
+                    message.pinnedState == MessagePinnedState.UNPINNED
+
+                pinnedMessageList = pinnedMessageList.toMutableList().apply {
+                    if (isUnpinOnly) {
+                        remove(message)
+                    } else if (message.pinnedState == MessagePinnedState.PINNED) {
+                        add(message)
+                    }
+                }
+
+                if (isUnpinOnly) return@collect
+
                 _list.value = _list.value.toMutableList().apply {
                     val index = indexOfFirst { it.id == message.id }
                     if (index >= 0) {
@@ -170,6 +197,25 @@ class ChatMessageViewModel @Inject constructor(
                 }
             }
             onMessageUpdateSubscriptionState = SubscriptionConnectionState.CONNECTED
+        }
+    }
+
+    private fun subscribeToMessageDeleteEvents(id: String) {
+        if (onMessageDeleteSubscriptionState != SubscriptionConnectionState.DISCONNECTED) return
+
+        onMessageDeleteSubscriptionJob?.cancel()
+        onMessageDeleteSubscriptionJob = viewModelScope.launch {
+            GrowthDayAPI.subscribe(onChatMessageDeleteSubscription(id))?.collect { event ->
+                val message = event.data
+
+                _list.value = _list.value.toMutableList().apply {
+                    val index = indexOfFirst { it.id == message.id }
+                    if (index >= 0) {
+                        removeAt(index)
+                    }
+                }
+            }
+            onMessageDeleteSubscriptionState = SubscriptionConnectionState.CONNECTED
         }
     }
 

@@ -30,11 +30,13 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.text.HtmlCompat
 import com.growthday.R
 import com.growthday.models.ChatMessage
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.cleanParagraphTags
 
 @Composable
 fun PinnedMessagesBanner(
@@ -131,7 +133,10 @@ private fun MessagesScrollView(pinnedMessages: List<ChatMessage>) {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = message.content,
+                    text = HtmlCompat.fromHtml(
+                        message.content.cleanParagraphTags(),
+                        HtmlCompat.FROM_HTML_MODE_COMPACT
+                    ).toString(),
                     style = typography(TextVariant.BodySmall),
                     color = Color.Black.copy(alpha = 0.7f),
                     modifier = Modifier.padding(10.dp)

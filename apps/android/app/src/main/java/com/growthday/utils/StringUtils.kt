@@ -11,6 +11,32 @@ fun String.initials(): String {
     }
 }
 
+/**
+ * Extension function to clean up <p> tags in a given HTML string.
+ * - Removes <p> tags if they contain only one word and nothing follows the tag in the content.
+ * - If a <p> tag is the last meaningful element in the content, it will be removed as well.
+ * - Preserves other <p> tags and their contents if more context or content follows them.
+ */
+fun String.cleanParagraphTags(): String {
+    val lines = this.lines()
+    val cleanedLines = mutableListOf<String>()
+
+    for ((index, line) in lines.withIndex()) {
+        val trimmedLine = line.trim()
+
+        if (trimmedLine.matches(Regex("<p>\\s*\\w+\\s*</p>", RegexOption.IGNORE_CASE))) {
+            val isLast = index == lines.lastIndex || lines.subList(index + 1, lines.size).all { it.isBlank() }
+            if (isLast) {
+                cleanedLines.add(trimmedLine.replace(Regex("</?p>", RegexOption.IGNORE_CASE), ""))
+                continue
+            }
+        }
+        cleanedLines.add(line)
+    }
+
+    return cleanedLines.joinToString("\n")
+}
+
 fun String.removeHtmlTagsAndEntities(): String {
     val entityMap = mapOf(
         "&nbsp;" to " ",

@@ -18,11 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.text.HtmlCompat
 import com.growthday.R
 import com.growthday.models.ChatMessage
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Formatters.howLongAgo
+import com.growthday.utils.cleanParagraphTags
 import com.growthday.views.MessageNameAndBadgeView
 import com.growthday.views.ProfileImageComponent
 
@@ -64,7 +66,10 @@ fun MessageItemView(message: ChatMessage, onLongPress: () -> Unit) {
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = message.content,
+                text = HtmlCompat.fromHtml(
+                    message.content.cleanParagraphTags(),
+                    HtmlCompat.FROM_HTML_MODE_COMPACT
+                ).toString(),
                 style = typography(textVariant = TextVariant.BodySmall),
                 color = MaterialTheme.colorScheme.onBackground
             )

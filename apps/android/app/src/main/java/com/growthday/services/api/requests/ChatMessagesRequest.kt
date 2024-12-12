@@ -246,6 +246,37 @@ fun onChatMessageUpdateSubscription(roomId: String): SimpleGraphQLRequest<ChatMe
                 updatedAt
                 mediaPosition
                 owner
+                author {
+                    displayName
+                    publicProfileId
+                    profileImage {
+                        cdnId
+                        url
+                    }
+                    badges {
+                        chpc
+                        growthday
+                        ultra
+                    }
+                }
+            }
+        }
+    """.trimIndent()
+
+    return SimpleGraphQLRequest<ChatMessage>(
+        document,
+        mapOf("roomId" to roomId),
+        object : TypeToken<ChatMessage>() {}.type,
+        GsonVariablesSerializer()
+    )
+}
+
+fun onChatMessageDeleteSubscription(roomId: String): SimpleGraphQLRequest<ChatMessage> {
+    val operationName = "onDeleteMessage"
+    val document = """
+        subscription OnDeleteMessageSubscription(${'$'}roomId: ID!) {
+            $operationName(filter: {roomId: {eq: ${'$'}roomId}}) {
+                id
             }
         }
     """.trimIndent()
