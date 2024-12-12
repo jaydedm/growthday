@@ -177,7 +177,7 @@ export const userSchema = {
           // To allow for relationships. Otherwise the schema doesn't build
           allow.authenticated().to(['read']),
           allow.group('content'),
-          allow.owner().to(['read'])
+          allow.owner().to(['read','create'])
         ]),
       displayName: a.string(),
       bio: a.string(),
