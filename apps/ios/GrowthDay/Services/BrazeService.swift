@@ -9,8 +9,17 @@ class BrazeService {
     static let logger = Logger(subsystem: "Braze Service", category: "Vendors")
 
     static func configure() {
-        let apiKey = StatsigService.store(for: .brazeApiKey, defaultValue: "")
-        let endpoint = StatsigService.store(for: .brazeSdkEndpoint, defaultValue: "")
+        let environment = AppEnvironment.load()
+        var apiKey: String = "814753fa-7f20-4be4-935f-6d050d040477"
+        var endpoint: String = "sdk.iad-07.braze.com"
+        
+        if environment == .dev {
+            apiKey = "a31ec993-2737-4970-a4f6-c0fe181f389a"
+            endpoint = "sdk.iad-07.braze.com"
+        } else {
+            apiKey = "814753fa-7f20-4be4-935f-6d050d040477"
+            endpoint = "sdk.iad-07.braze.com"
+        }
 
         let configuration = Braze.Configuration(
             apiKey: apiKey,
