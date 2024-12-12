@@ -177,7 +177,7 @@ fun Entity.getShareUrl(): String {
     return when (entityType) {
         EntityType.REPLAY -> "https://app.growthday.com/learn/replays/$id"
         EntityType.COURSE_LESSON -> "https://app.growthday.com/learn/courses/$rootEntityId/$id"
-        EntityType.DAILYFIRE -> "https://app.growthday.com/dailyfire"
+        EntityType.DAILYFIRE -> "https://app.growthday.com/campaign/daily-fire"
         EntityType.FEATURED_VIDEO -> {
             try {
                 // This gives us a string like "YYYY-MM-DD"
