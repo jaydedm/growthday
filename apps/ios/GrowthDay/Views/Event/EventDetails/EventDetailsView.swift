@@ -3,6 +3,7 @@ import SwiftUI
 struct EventDetailsView: View {
     @Environment(EventViewModel.self) var viewModel
     @Environment(AlertPopupModel.self) private var alertPopup
+    @State private var webViewHeight: CGFloat = 0.0
 
     var body: some View {
         HStack {
@@ -62,9 +63,9 @@ struct EventDetailsView: View {
                                 .foregroundColor(.textPrimary)
                         }
                         .padding(.top, 16)
-                        HTMLTextView(.constant(description))
+                        HTMLTextView(.constant(description), contentHeight: $webViewHeight)
+                            .frame(height: webViewHeight)
                             .padding(.bottom, 4)
-                            .frame(maxWidth: .infinity)//, minHeight: 500)
                     }
                 }
             }

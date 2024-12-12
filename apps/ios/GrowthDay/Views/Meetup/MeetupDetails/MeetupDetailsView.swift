@@ -3,6 +3,7 @@ import SwiftUI
 struct MeetupDetailsView: View {
     @Environment(MeetupViewModel.self) var viewModel
     @Environment(AlertPopupModel.self) private var alertPopup
+    @State private var webViewHeight: CGFloat = 0.0
 
     var body: some View {
         HStack {
@@ -63,8 +64,9 @@ struct MeetupDetailsView: View {
                                 .foregroundColor(.textPrimary)
                         }
                         .padding(.top, 16)
-
-                        HTMLTextView(.constant(meetup.agenda))
+                   
+                        HTMLTextView(.constant(meetup.agenda), contentHeight: $webViewHeight)
+                             .frame(height: webViewHeight)
                             .padding(.bottom, 4)
                     }
                 }
