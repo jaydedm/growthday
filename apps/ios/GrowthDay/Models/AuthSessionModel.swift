@@ -64,7 +64,7 @@ class AuthSessionModel {
                 await populateUserAttributes()
             }
         } catch let error as AuthError {
-            if error.errorDescription == "PreAuthentication failed with error PASSWORD_MIGRATION_REQUIRED." {
+            if error.errorDescription.contains("PASSWORD_MIGRATION_REQUIRED") {
                 let signInResult = try await authService.signIn(
                     username: email,
                     password: password,
@@ -75,6 +75,8 @@ class AuthSessionModel {
                     authStatus = .signedIn
                     await populateUserAttributes()
                 }
+            } else {
+                throw AuthError(errorDescription: "Incorrect Username or Password", error: error)
             }
         }
     }

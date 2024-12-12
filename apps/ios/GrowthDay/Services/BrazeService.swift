@@ -27,6 +27,7 @@ class BrazeService {
         )
         configuration.logger.level = .info
         configuration.push.automation = true
+        configuration.push.automation.requestAuthorizationAtLaunch = false
 
         let braze = Braze(configuration: configuration)
         shared = braze
