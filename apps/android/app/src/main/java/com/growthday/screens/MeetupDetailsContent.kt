@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.state.MeetupDetailsState
@@ -93,29 +94,39 @@ private fun HostSection(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ProfileImageComponent(url = hostAvatar, dimension = 40)
-            Column(modifier = Modifier.padding(start = 8.dp)) {
-                Text(
-                    text = stringResource(R.string.hosted_by),
-                    style = typography(textVariant = TextVariant.Caption),
-                    color = MaterialTheme.colorScheme.tertiary,
-                )
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ProfileImageComponent(url = hostAvatar, dimension = 40)
+                Column(modifier = Modifier.padding(start = 8.dp)) {
+                    Text(
+                        text = stringResource(R.string.hosted_by),
+                        style = typography(textVariant = TextVariant.Caption),
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
 
+                    Text(
+                        text = hostName,
+                        style = typography(textVariant = TextVariant.SubHeading2),
+                        modifier = Modifier.padding(top = 2.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            if (rsvpCount > 0) {
                 Text(
-                    text = hostName,
-                    style = typography(textVariant = TextVariant.SubHeading2),
-                    modifier = Modifier.padding(top = 2.dp)
+                    text = "$rsvpCount RSVP",
+                    style = typography(textVariant = TextVariant.Body),
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.padding(start = 8.dp)
                 )
             }
-        }
-        if (rsvpCount > 0) {
-            Text(
-                text = "$rsvpCount RSVP",
-                style = typography(textVariant = TextVariant.Body),
-                color = MaterialTheme.colorScheme.tertiary
-            )
         }
     }
 }

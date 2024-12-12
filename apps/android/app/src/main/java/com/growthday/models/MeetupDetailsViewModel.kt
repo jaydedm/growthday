@@ -72,7 +72,7 @@ class MeetupDetailsViewModel @Inject constructor(
                         meetupDuration = meetupEvent?.duration,
                         meetupStartTime = meetupEvent?.startTime,
                         meetupCover = meetupEvent?.thumbnail?.url,
-                        meetupShareUrl = meetupEvent?.roomUrl,
+                        meetupShareUrl = meetupEvent?.getShareUrl(),
                         meetupLiveState = liveStateEvent ?: meetupEvent?.liveState,
                         isHost = currentUserEvent.data?.owner == meetupEvent?.author?.owner,
                         hostName = hostEvent?.first.orEmpty(),
@@ -182,7 +182,9 @@ class MeetupDetailsViewModel @Inject constructor(
                 eventStartTime = meetupDetailsState.value?.startTime?.format().orEmpty()
             )?.let {
                 meetupActionState.value = MeetupActionState.Idle
-                loadRsvp(profile?.rsvps, id, meetupDetailsState.value?.rsvpCount)
+                meetupRsvpState.update {
+                    loadRsvp(profile?.rsvps, id, meetupDetailsState.value?.rsvpCount)
+                }
             } ?: kotlin.run {
                 meetupActionState.value = MeetupActionState.Error
             }
@@ -195,7 +197,9 @@ class MeetupDetailsViewModel @Inject constructor(
 
             deleteEventRsvp(id)?.let {
                 meetupActionState.value = MeetupActionState.Idle
-                loadRsvp(profile?.rsvps, id, meetupDetailsState.value?.rsvpCount)
+                meetupRsvpState.update {
+                    loadRsvp(profile?.rsvps, id, meetupDetailsState.value?.rsvpCount)
+                }
             } ?: run {
                 meetupActionState.value = MeetupActionState.Error
             }

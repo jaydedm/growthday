@@ -113,9 +113,8 @@ fun AttendingSheet(
             Text(stringResource(R.string.add_to_calendar))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
         shareUrl?.let {
+            Spacer(modifier = Modifier.height(16.dp))
             OutlinedButton(
                 onClick = { shareMeetup(context, it, title) },
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
