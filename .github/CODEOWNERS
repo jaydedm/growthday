@@ -1,4 +1,4 @@
-* @ngmeyer
+* @GrowthDay/team-elrond
 .github/ @GrowthDay/devops-team
 .github/CODEOWNERS @GrowthDay/devops-team @GrowthDay/team-elrond
 pipeline-infrastructure/ @GrowthDay/devops-team
