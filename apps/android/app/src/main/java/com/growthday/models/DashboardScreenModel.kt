@@ -285,7 +285,6 @@ class DashboardScreenModel @Inject constructor(
             profileState.value = when (response) {
                 is Response.Loading -> ProfileState.Initial.Loading
                 is Response.Success -> {
-                    identifyBrazeUserUseCase.invoke(response.data.owner) // TODO: Should be done in auth model
                     ProfileState.Data(profile = response.data)
                 }
 
