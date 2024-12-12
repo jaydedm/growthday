@@ -123,7 +123,7 @@ Unfortunately, we have reached the AWS limit on the size of resources being upda
 As a result, it is currently not possible to create a sandbox from scratch using the `main` HEAD.
 To create a sandbox, the process must be split into two steps:
 
-1. Create an Amplify app from a commit that does not exceed the limit (tag: `GOOD-SANDBOX-REDEPLOY`).
+1. Create an Amplify app from a commit that does not exceed the limit (branch: `fresh-sandbox-redeploy`).
 2. Deploy changes incrementally starting from that commit.
 
 ```shell
