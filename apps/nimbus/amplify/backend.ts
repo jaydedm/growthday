@@ -186,7 +186,10 @@ configureRevenueCatBrazeEvents(
 configureStripeWebhookHandler(backend, stripeWebhookConstruct);
 
 // Create a shared RudderStack role
-createRudderstackRole(eventsStack, [brazeEventsConstruct.revenueCatToBrazeBus]);
+createRudderstackRole(eventsStack, [
+  brazeEventsConstruct.revenueCatToBrazeBus,
+  stripeWebhookConstruct.eventBus
+]);
 
 overrideParameterStorePermissions(
   backend.postSignupConfirmation.resources.lambda,
