@@ -92,38 +92,6 @@ export function parseProviderInfo(
 }
 
 /**
- * Checks if a user exists in Keycloak by their email.
- *
- * This function queries Keycloak to determine if an account with the specified email
- * already exists. It logs the process details and returns the existence status of the user.
- *
- * @param email - The email address of the user to check.
- * @param logger - An instance of `Logger` used to log debug and error information during processing.
- * @returns A promise that resolves to `true` if the user exists in Keycloak, or `false` otherwise.
- * @throws Throws an error if there is an issue while querying Keycloak.
- */
-export async function checkUserExistenceInKeycloak(
-  email: string,
-  logger: Logger
-) {
-  logger.debug('Checking Keycloak user existence', { email });
-  try {
-    const keycloakUserExists = await checkKeycloakUserExists(email);
-    logger.debug('Keycloak user existence check result', {
-      email,
-      exists: keycloakUserExists.userExists
-    });
-
-    return keycloakUserExists.userExists;
-  } catch (error: any) {
-    logger.error('Error checking Keycloak user existence', {
-      error: error.message
-    });
-    throw error;
-  }
-}
-
-/**
  * Links a social account to an existing Cognito user.
  *
  * @param userPoolId - The user pool ID where the user resides.
@@ -474,7 +442,7 @@ export async function setBrazeUserAttributes(
       customUuid,
       attributes
     });
-    throw error;
+    // throw error; // gracefully fail rather than blocking singup flow
   }
 }
 

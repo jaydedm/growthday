@@ -9,11 +9,9 @@ import {
 } from '../utils/cognito';
 import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
-import { checkKeycloakUserExists } from '../utils/keycloak';
 import {
   getProfilePictureUrl,
   parseProviderInfo,
-  checkUserExistenceInKeycloak,
   linkUserSocialAccount,
   setCustomUUID,
   setPassword,
@@ -84,28 +82,6 @@ describe('Auth Utility Functions', () => {
       );
       expect(providerName).toBe('Google');
       expect(providerUserId).toBe('12345');
-    });
-  });
-
-  describe('checkUserExistenceInKeycloak', () => {
-    it('should throw an error if the user exists in Keycloak', async () => {
-      (checkKeycloakUserExists as jest.Mock).mockResolvedValue({
-        userExists: true
-      });
-
-      expect(
-        await checkUserExistenceInKeycloak('test@example.com', mockLogger)
-      ).toBeTruthy();
-    });
-
-    it('should not throw an error if the user does not exist in Keycloak', async () => {
-      (checkKeycloakUserExists as jest.Mock).mockResolvedValue({
-        userExists: false
-      });
-
-      await expect(
-        checkUserExistenceInKeycloak('test@example.com', mockLogger)
-      ).resolves.not.toThrow();
     });
   });
 
@@ -406,22 +382,31 @@ describe('Auth Utility Functions', () => {
       expect(result).toBe('success');
     });
 
-    it('should log and throw an error if setting Braze attributes fails', async () => {
+    it('should log and not throw error if setting Braze attributes fails', async () => {
       (brazeAxios.post as jest.Mock).mockRejectedValue(
         new Error('Braze API failed')
       );
 
-      await expect(
-        setBrazeUserAttributes(
+      const result = await setBrazeUserAttributes(
+        {
+          firstName: 'first name',
+          lastName: 'last name',
+          email: 'email',
+          customUuid: 'user-id'
+        },
+        mockLogger
+      );
+
+      expect(brazeAxios.post).toHaveBeenCalledWith('/users/track', {
+        attributes: [
           {
-            firstName: 'first name',
-            lastName: 'last name',
-            email: 'email',
-            customUuid: 'user-id'
-          },
-          mockLogger
-        )
-      ).rejects.toThrow('Braze API failed');
+            external_id: 'user-id',
+            first_name: 'first name',
+            last_name: 'last name',
+            email: 'email'
+          }
+        ]
+      });
     });
   });
 

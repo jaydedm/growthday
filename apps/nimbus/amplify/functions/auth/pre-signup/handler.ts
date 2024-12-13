@@ -9,8 +9,8 @@ import {
   findUserByEmail,
   updateUserAttributes
 } from '../../utils/cognito';
+import { checkKeycloakUserExists } from '../../utils/keycloak';
 import {
-  checkUserExistenceInKeycloak,
   upsertUserProfile,
   formatUserName,
   linkUserSocialAccount,
@@ -76,16 +76,21 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
   } else {
     logger.info('User not found in Cognito, checking Keycloak', { email });
 
-    const userExists = await checkUserExistenceInKeycloak(email, logger);
-    if (userExists) {
-      logger.error('User exists in Keycloak, aborting');
-      throw new Error('ACCOUNT_EXISTS_ERROR');
-    }
+    const keycloakUser = await checkKeycloakUserExists(email);
 
-    logger.info('User does not exist in Keycloak, creating new user');
+    logger.info('User status in Keycloak', {
+      userExists: keycloakUser.userExists,
+      userId: keycloakUser.userId
+    });
+
+    logger.info('Creating new user in Cognito');
     try {
       const formattedName = formatUserName(
-        { given_name, family_name, name },
+        {
+          given_name: keycloakUser?.firstName || given_name,
+          family_name: keycloakUser?.lastName || family_name,
+          name: keycloakUser?.name || name
+        },
         logger
       );
 
@@ -95,7 +100,10 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
           ...formattedName,
           email,
           email_verified: 'true',
-          'custom:profile_completed': 'true'
+          'custom:profile_completed': 'true',
+          ...(keycloakUser?.userId
+            ? { 'custom:uuid': keycloakUser.userId }
+            : {})
         }
       );
 
@@ -105,13 +113,14 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       logger.info('New user account created', { newUser });
 
       const username = newUser.Username;
+      const customUuid = keycloakUser?.userId || username;
 
       const firstpromoterId = await setupFirstpromoterAccount(
         {
           email,
           firstName: formattedName.given_name,
           lastName: formattedName.family_name,
-          customUuid: username
+          customUuid
         },
         logger
       );
@@ -129,13 +138,13 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
         updateUserAttributes(
           { userPoolId, username },
           {
-            'custom:uuid': username,
+            'custom:uuid': customUuid,
             'custom:first_promoter_id': firstpromoterId
           }
         ),
         setBrazeUserAttributes(
           {
-            customUuid: username,
+            customUuid,
             firstName: formattedName.given_name,
             lastName: formattedName.family_name,
             email
@@ -167,7 +176,7 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
 async function handleSignUp(event: PreSignUpTriggerEvent) {
   const { email } = event.request.userAttributes;
   logger.debug('Handling normal sign-up', { email });
-  const userExists = await checkUserExistenceInKeycloak(email, logger);
+  const { userExists } = await checkKeycloakUserExists(email);
   if (userExists) {
     logger.error('User exists in Keycloak, aborting');
     throw new Error('ACCOUNT_EXISTS_ERROR');
