@@ -1,27 +1,32 @@
 'use client';
 
 import { UserAttributesInput } from '@/__generated__/API';
+import { useStreamingUserSubscriptions } from '@/api/payments/client';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
+import { getSubscriptionStatus } from '@/app/[lang]/(shell)/settings/membership-and-billing/utils/subscription';
 import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { Carousel } from '@/components/carousel';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { useLingui } from '@lingui/react';
+import { Button, Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
-import Dialog, { DialogProps } from '@mui/material/Dialog';
+import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Stack from '@mui/material/Stack';
-import { compact } from 'lodash-es';
-import { useEffect } from 'react';
+import Typography from '@mui/material/Typography';
+import compact from 'lodash-es/compact';
+import range from 'lodash-es/range';
+import { Suspense, useEffect } from 'react';
 import { FormContainer, useForm } from 'react-hook-form-mui';
 import * as yup from 'yup';
+import { TrialTransparency } from './slides/trial-transparency';
 import { OnboardingCustomerCategory } from './slides/onboarding-customer-category';
 import { OnboardingIntent } from './slides/onboarding-intent';
 import { OnboardingSurveyInterests } from './slides/onboarding-survey-interests';
 import { MobileAppDownload } from './slides/mobile-app-download';
-
-export type OnboardingModalProps = DialogProps;
+import Skeleton from '@mui/material/Skeleton';
 
 const defaultValues: UserAttributesInput = {
   intents: [],
@@ -30,6 +35,7 @@ const defaultValues: UserAttributesInput = {
 };
 
 const slideNames = [
+  'trial-transparency',
   'intent',
   'customer-category',
   'survey-interests',
@@ -57,24 +63,28 @@ function validationSchemaResolver(i18n: I18n) {
 
 const formId = 'onboarding-form';
 
-export function OnboardingModal(props: OnboardingModalProps) {
+function OnboardingModalContent() {
   const { i18n } = useLingui();
   const { data: userProfile } = useGetCurrentUserProfile();
-  const { mutateAsync: updateUserProfile, isPending } = useUpdateUserProfile();
+  const { mutateAsync: updateUserProfile } = useUpdateUserProfile();
   const form = useForm<UserAttributesInput>({
     defaultValues,
     resolver: validationSchemaResolver(i18n)
   });
+  const {
+    active: { memberships: membershipSubscriptions }
+  } = useStreamingUserSubscriptions();
+
+  const membershipSubscription = membershipSubscriptions[0];
+  const { isTrial } = getSubscriptionStatus(membershipSubscription);
 
   useEffect(() => {
-    if (props.open) {
-      analytics.track('Element Visible', {
-        element_id: 'onboarding-modal',
-        type: 'MODAL',
-        parent_id: 'Onboarding Modal'
-      });
-    }
-  }, [props.open]);
+    analytics.track('Element Visible', {
+      element_id: 'onboarding-modal',
+      type: 'MODAL',
+      parent_id: 'Onboarding Modal'
+    });
+  }, []);
 
   useEffect(() => {
     if (userProfile?.attributes) {
@@ -122,57 +132,95 @@ export function OnboardingModal(props: OnboardingModalProps) {
   };
 
   return (
-    <Dialog fullWidth maxWidth="sm" {...props}>
+    <FormContainer
+      FormProps={{ id: formId }}
+      formContext={form}
+      onSuccess={handleSubmit}
+    >
+      <Carousel
+        grabCursor={false}
+        allowTouchMove={false}
+        slidesPerViewPerBreakpoint={1}
+        hideNavigation
+        autoHeight
+        onInit={(swiper) => {
+          analytics.track('Element Visible', {
+            element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
+            type: 'CAROUSEL',
+            parent_id: 'Onboarding Modal',
+            context: {
+              slideIndex: swiper.activeIndex,
+              slideName: slideNames[swiper.activeIndex],
+              formValues: form.getValues()
+            }
+          });
+        }}
+        onSlideChange={(swiper) => {
+          analytics.track('Element Visible', {
+            element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
+            type: 'CAROUSEL',
+            parent_id: 'Onboarding Modal',
+            context: {
+              slideIndex: swiper.activeIndex,
+              slideName: slideNames[swiper.activeIndex],
+              formValues: form.getValues()
+            }
+          });
+        }}
+      >
+        {membershipSubscription && isTrial && (
+          <TrialTransparency subscription={membershipSubscription} />
+        )}
+        <OnboardingIntent />
+        <OnboardingCustomerCategory />
+        <OnboardingSurveyInterests formId={formId} />
+        <MobileAppDownload />
+      </Carousel>
+    </FormContainer>
+  );
+}
+
+function OnboardingModalSkeleton() {
+  return (
+    <>
+      <Stack direction="column" spacing={3}>
+        <Typography variant="h6">
+          <Skeleton sx={{ maxWidth: 240, margin: 'auto' }} />
+        </Typography>
+        <Box display="flex" flexDirection="column" gap={1} flexWrap="wrap">
+          {range(4).map((index) => {
+            return (
+              <Typography key={index}>
+                <Skeleton />
+              </Typography>
+            );
+          })}
+        </Box>
+        <Button disabled>&nbsp;</Button>
+      </Stack>
+    </>
+  );
+}
+
+export function OnboardingModal() {
+  const isMobileView = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
+  return (
+    <Dialog fullWidth maxWidth="sm" open fullScreen={isMobileView}>
       <DialogContent>
         <Stack direction="column" spacing={2}>
-          <Box textAlign="center">
-            <GrowthDayLogo />
+          <Box py={1} textAlign="center">
+            <GrowthDayLogo
+              sx={{
+                height: 50.4,
+                width: 268.8
+              }}
+            />
           </Box>
-          <FormContainer
-            FormProps={{ id: formId }}
-            formContext={form}
-            onSuccess={handleSubmit}
-          >
-            <Carousel
-              grabCursor={false}
-              allowTouchMove={false}
-              slidesPerViewPerBreakpoint={1}
-              hideNavigation
-              autoHeight
-              onInit={(swiper) => {
-                analytics.track('Element Visible', {
-                  element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
-                  type: 'CAROUSEL',
-                  parent_id: 'Onboarding Modal',
-                  context: {
-                    slideIndex: swiper.activeIndex,
-                    slideName: slideNames[swiper.activeIndex],
-                    formValues: form.getValues()
-                  }
-                });
-              }}
-              onSlideChange={(swiper) => {
-                analytics.track('Element Visible', {
-                  element_id: `onboarding-slide-${slideNames[swiper.activeIndex]}`,
-                  type: 'CAROUSEL',
-                  parent_id: 'Onboarding Modal',
-                  context: {
-                    slideIndex: swiper.activeIndex,
-                    slideName: slideNames[swiper.activeIndex],
-                    formValues: form.getValues()
-                  }
-                });
-              }}
-            >
-              <OnboardingIntent />
-              <OnboardingCustomerCategory />
-              <OnboardingSurveyInterests
-                isLoading={isPending}
-                formId={formId}
-              />
-              <MobileAppDownload />
-            </Carousel>
-          </FormContainer>
+          <Suspense fallback={<OnboardingModalSkeleton />}>
+            <OnboardingModalContent />
+          </Suspense>
         </Stack>
       </DialogContent>
     </Dialog>

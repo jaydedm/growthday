@@ -77,23 +77,29 @@ export function useStreamingUserSubscriptions() {
       stripeCustomerId
     )
   );
+
+  return mapSubscriptions(stripeSubscriptions);
+}
+
+export function useStreamingExternalSubscriptions() {
+  const graphqlClient = useGraphqlClient();
+  const user = authStore.useTracked.user();
   const { data: externalSubscriptions } = useSuspenseQuery(
     listStripeExternalSubscriptionsQuery(graphqlClient, user?.id ?? '')
   );
 
-  const mappedExternalSubscriptions = mapSubscriptions(externalSubscriptions);
+  return mapSubscriptions(externalSubscriptions);
+}
 
-  const mappedStripeSubscriptions = mapSubscriptions(stripeSubscriptions);
+export function useStreamingMembershipSubscription() {
+  const userSubscriptions = useStreamingUserSubscriptions();
+  const externalSubscriptions = useStreamingExternalSubscriptions();
 
-  const membershipSubscription =
-    mappedStripeSubscriptions.active.memberships[0] ||
-    mappedExternalSubscriptions.active.teams[0] ||
-    mappedExternalSubscriptions.active.gifts[0];
-
-  return {
-    ...mappedStripeSubscriptions,
-    membershipSubscription
-  };
+  return (
+    userSubscriptions.active.memberships[0] ||
+    externalSubscriptions.active.teams[0] ||
+    externalSubscriptions.active.gifts[0]
+  );
 }
 
 export function useStreamingPaymentMethod() {

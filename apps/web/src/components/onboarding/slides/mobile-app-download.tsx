@@ -123,12 +123,17 @@ export function MobileAppDownload() {
           </Link>
         )}
       </Stack>
-      <Button target="_blank" href={downloadUrl} onClick={handleDownloadClick}>
+      <Button
+        size="large"
+        target="_blank"
+        href={downloadUrl}
+        onClick={handleDownloadClick}
+      >
         <Trans id="onboarding.mobile-app-download.download-button">
           Get the app
         </Trans>
       </Button>
-      <Button variant="outlined" onClick={handleClose}>
+      <Button size="large" variant="outlined" onClick={handleClose}>
         <Trans id="onboarding.mobile-app-download.continue-button">
           Continue in browser
         </Trans>

@@ -68,6 +68,7 @@ export function OnboardingIntent() {
         })}
       </Box>
       <Button
+        size="large"
         id="intent-next-button"
         onClick={() => swiper.slideNext()}
         disabled={!value?.length}

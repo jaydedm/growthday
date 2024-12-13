@@ -30,5 +30,5 @@ export function OnboardingProvider() {
     }
   }, [userProfile, isLoading]);
 
-  return open && <OnboardingModal open={open} />;
+  return open && <OnboardingModal />;
 }

@@ -1,4 +1,4 @@
-import LoadingButton from '@mui/lab/LoadingButton';
+import Button from '@mui/material/Button';
 import { surveyInterestList } from '../constants/survey-interests';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -10,12 +10,10 @@ import { useSwiper } from 'swiper/react';
 
 export type OnboardingSurveyInterestsProps = {
   formId: string;
-  isLoading: boolean;
 };
 
 export function OnboardingSurveyInterests({
-  formId,
-  isLoading
+  formId
 }: OnboardingSurveyInterestsProps) {
   const swiper = useSwiper();
   const value = useWatch({ name: 'surveyInterests' });
@@ -51,16 +49,16 @@ export function OnboardingSurveyInterests({
           onChange={handleInterestChange}
         />
       </Box>
-      <LoadingButton
+      <Button
+        size="large"
         id="survey-submit-button"
-        loading={isLoading}
         type="submit"
         form={formId}
         disabled={!value?.length}
         onClick={() => swiper.slideNext()}
       >
         <Trans id="onboarding.survey-interest.next">NEXT</Trans>
-      </LoadingButton>
+      </Button>
     </Stack>
   );
 }

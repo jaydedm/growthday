@@ -1,6 +1,9 @@
 'use client';
 
-import { useStreamingUserSubscriptions } from '@/api/payments/client';
+import {
+  useStreamingMembershipSubscription,
+  useStreamingUserSubscriptions
+} from '@/api/payments/client';
 import { StripeSubscription } from '@/api/payments/types';
 import { getSubscriptionStatus } from '../utils/subscription';
 import { IntervalPayment } from './interval-payment';
@@ -106,9 +109,10 @@ function RenderSubscriptionInfo({ subscription }: RenderSubscriptionInfoProps) {
 
 export function CurrentSubscriptionInfoContent() {
   const {
-    membershipSubscription,
     expired: { subscriptions: expiredSubscriptions }
   } = useStreamingUserSubscriptions();
+
+  const membershipSubscription = useStreamingMembershipSubscription();
 
   if (membershipSubscription) {
     return <RenderSubscriptionInfo subscription={membershipSubscription} />;

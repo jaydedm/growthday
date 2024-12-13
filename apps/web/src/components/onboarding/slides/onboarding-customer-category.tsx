@@ -46,6 +46,7 @@ export function OnboardingCustomerCategory() {
         />
       </Box>
       <Button
+        size="large"
         id="category-next-button"
         onClick={() => swiper.slideNext()}
         disabled={!value}
