@@ -39,6 +39,10 @@ struct CommentListView: View {
                         }
                     }else if commentModel.list.count == 0 {
                         VStack{
+                            if let comment = parentComment {
+                                CommentItemView(comment: comment, showImagePicker: false, openReplyInSheet: openReplyInSheet)
+                                    .padding( .leading, 8)
+                            }
                             Spacer()
                         }
                         .frame(width: UIScreen.main.bounds.width)
