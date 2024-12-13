@@ -24,7 +24,10 @@ export function MyPurchases() {
         const { date, dateLabel } = getSubscriptionStatus(subscription);
         const isCurrentMembership =
           active.memberships.length > 0 &&
-          active.memberships[0].id === subscription.id;
+          active.memberships.find(
+            (membership) => membership.id === subscription.id
+          );
+
         return (
           <Card
             variant="outlined"

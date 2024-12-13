@@ -95,6 +95,7 @@ describe('ProfileForm', () => {
     });
 
     expect(mockRefresh).toHaveBeenCalled();
+    await new Promise((resolve) => setTimeout(resolve, 100));
     expect(mockReplace).toHaveBeenCalledWith('/');
   });
 });

@@ -91,7 +91,7 @@ export function ProfileForm() {
         parent_id: 'Complete Profile Page'
       });
       router.refresh();
-      router.replace('/');
+      setTimeout(() => router.replace('/'), 100);
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,
