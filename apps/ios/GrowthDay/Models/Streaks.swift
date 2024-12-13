@@ -6,6 +6,7 @@ class Streaks {
     var streaks: [DashboardStreak] = []
     var activeCount: Int = 0
     var weeklyStreakStatus: [DailyStreakStatus] = []
+    let dateFormatter = DateFormatter()
     
     @MainActor
     func onAppear() {
@@ -28,13 +29,15 @@ class Streaks {
         if let activeStreak = streaks.first {
             let calendar = Calendar.current
             let today = calendar.startOfDay(for: Date())
-            let lastActive = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: activeStreak.lastActiveDate.foundationDate)!)
-            
-            let isRecentlyActive = calendar.isDate(lastActive, inSameDayAs: today) ||
-            calendar.isDate(lastActive, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: today)!)
-            
-            if isRecentlyActive && activeStreak.count > activeCount {
-                activeCount = activeStreak.count
+            let lastActiveDateString = activeStreak.lastActiveDate.iso8601FormattedString(format: .short)
+            dateFormatter.dateFormat = "yyyy-MM-dd"
+            if let lastActiveDate = dateFormatter.date(from: lastActiveDateString) {
+                let isRecentlyActive = calendar.isDate(lastActiveDate, inSameDayAs: today) ||
+                calendar.isDate(lastActiveDate, inSameDayAs: today)
+                
+                if isRecentlyActive && activeStreak.count > activeCount {
+                    activeCount = activeStreak.count
+                }
             }
         }
     }
@@ -56,7 +59,7 @@ class Streaks {
             }
             
             if activeDays.contains(where: {
-                calendar.isDate($0, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: date)!)
+                calendar.isDate($0, inSameDayAs: date)
             }) {
                 withAnimation {
                     status = .complete                    
@@ -87,13 +90,16 @@ class Streaks {
         
         for streak in streaks {
             let calendar = Calendar.current
-            let startDate = calendar.startOfDay(for: streak.startDate.foundationDate)
-            let lastActiveDate = calendar.startOfDay(for: streak.lastActiveDate.foundationDate)
-            
-            let timeBetweenDays = calendar.dateComponents([.day], from: startDate, to: lastActiveDate).day ?? 0
-            
-            for index in 0...timeBetweenDays {
-                activeDays.insert(calendar.date(byAdding: .day, value: index, to: startDate)!)
+            let startDateString = streak.startDate.iso8601FormattedString(format: .short)
+            dateFormatter.dateFormat = "yyyy-MM-dd"
+            if let startDate = dateFormatter.date(from: startDateString) {
+                let lastActiveDateString = streak.lastActiveDate.iso8601FormattedString(format: .short)
+                if let lastActiveDate = dateFormatter.date(from: lastActiveDateString) {
+                    let timeBetweenDays = calendar.dateComponents([.day], from: startDate, to: lastActiveDate).day ?? 0
+                    for index in 0...timeBetweenDays {
+                        activeDays.insert(calendar.date(byAdding: .day, value: index, to: startDate)!)
+                    }
+                }
             }
         }
 
