@@ -21,6 +21,7 @@ class MediaPlayerModel {
     var errorMessage: String = ""
     private var retryCount = 0
     private let maxRetries = 3
+    var isRestart = false
 
     @MainActor
     func onAppear(_ context: ModelContext) {
@@ -28,6 +29,7 @@ class MediaPlayerModel {
         addCurrentItemStatusObserver()
         initializeAudioSession()
         addErrorObserver()
+        addEndTimeObserver()
         playNBrick.configure(self, context: context)
     }
 
@@ -73,6 +75,28 @@ class MediaPlayerModel {
         }
     }
 
+   @MainActor
+   private func addEndTimeObserver() {
+       NotificationCenter.default.addObserver(
+           self,
+           selector: #selector(handlePlaybackDidFinish(notification:)),
+           name: .AVPlayerItemDidPlayToEndTime,
+           object: nil
+       )
+   }
+
+    @MainActor
+    @objc private func handlePlaybackDidFinish(notification: Notification) {
+        guard let currentItem = AVPlayerInstance.currentItem else { return }
+        pause()
+        AVPlayerInstance.seek(to: CMTime.zero) { [weak self] _ in
+            self?.isRestart = true
+            self?.AVPlayerInstance.replaceCurrentItem(with: currentItem)
+        }
+    }
+    
+
+    
     var playbackSpeed: Binding<Float> {
         Binding(
             get: {
@@ -199,8 +223,10 @@ class MediaPlayerModel {
                 self.setUpRemoteTransportControls()
 
                 Task {
-                    let time = await self.getAVPlayerItemStartTime(item: currentItem)
-                    await self.AVPlayerInstance.seek(to: time)
+                    if !self.isRestart{
+                        let time = await self.getAVPlayerItemStartTime(item: currentItem)
+                        await self.AVPlayerInstance.seek(to: time)
+                    }
                 }
             }
         }
@@ -257,7 +283,8 @@ class MediaPlayerModel {
                         guard Int(time.seconds) % 15 == 0 && Int(time.seconds) > 0 else { return }
                         guard let duration = self.currentItem?.duration else { return }
 
-                        await self.progress.update((time.seconds / duration) * 100)
+                        let progressPercentage = (time.seconds / duration) * 100
+                        await self.progress.update(progressPercentage > 97 ? 100: progressPercentage)
                     }
                 }
             }

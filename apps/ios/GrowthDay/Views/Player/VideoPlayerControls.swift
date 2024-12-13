@@ -45,7 +45,7 @@ struct PlayerControls: View {
                }
                .foregroundStyle(.white)
                .padding([.leading, .trailing], 16)
-           }.opacity(viewState.isShowingControls ? 1 : 0)
+           }.opacity(viewState.isShowingControls || player.currentItem?.entityType == .dailyfire ? 1 : 0)
         }
     }
 }
