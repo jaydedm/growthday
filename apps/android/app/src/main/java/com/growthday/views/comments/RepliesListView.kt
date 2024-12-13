@@ -16,6 +16,7 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.growthday.enums.Entitlement
 import com.growthday.models.RepliesViewModel
+import com.growthday.views.player.HideMiniPlayer
 
 @Composable
 fun RepliesListView(
@@ -34,6 +35,8 @@ fun RepliesListView(
 
     val coroutineScope = rememberCoroutineScope()
     val listState = rememberLazyListState()
+
+    HideMiniPlayer()
 
     val isAtBottom by remember {
         derivedStateOf {
