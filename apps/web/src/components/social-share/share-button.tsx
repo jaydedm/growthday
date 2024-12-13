@@ -29,7 +29,7 @@ export function ShareButton({
         <Button
           variant="text"
           color="inherit"
-          sx={{ color: 'text.secondary' }}
+          sx={{ color: 'text.secondary', ...sx }}
           aria-label={i18n.t('common.share')}
           startIcon={
             <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />

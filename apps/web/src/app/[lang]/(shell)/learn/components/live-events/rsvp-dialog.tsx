@@ -51,7 +51,7 @@ export function RSVPDialog({ open, onClose, entity }: RSVPDialogProps) {
           <LiveEventDatetime entity={entity} />
         </Box>
         <Box sx={{ px: 3, mt: 2 }}>
-          <SocialShareBar pathname={`/learn/events/${entity.id}`} />
+          <SocialShareBar appendedPathname={`/learn/events/${entity.id}`} />
         </Box>
         <Box
           display="flex"

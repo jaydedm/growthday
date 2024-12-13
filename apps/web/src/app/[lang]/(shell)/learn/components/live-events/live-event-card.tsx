@@ -80,7 +80,7 @@ export function LiveEventCard({ entity }: LiveEventCardProps) {
               entityId={entity.id as string}
               title={title}
               description={description}
-              pathname={`/learn/events/${entity.id}`}
+              appendedPathname={`/learn/events/${entity.id}`}
             />
           </Box>
         </Box>
@@ -99,7 +99,7 @@ export function LiveEventCard({ entity }: LiveEventCardProps) {
             entityId={entity.id as string}
             title={title}
             description={description}
-            pathname={`/learn/events/${entity.id}`}
+            appendedPathname={`/learn/events/${entity.id}`}
           />
         </Box>
       </Paper>

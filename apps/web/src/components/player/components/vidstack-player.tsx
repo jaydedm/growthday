@@ -440,7 +440,7 @@ export function VidstackPlayer({
               afterSettingsMenu: (
                 <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? {zIndex: 0} : {}}>
                   <OpenLink href={pathname} />
-                  <SocialShareButton isTextButton title='Share' pathname='https://app.growthday.com/campaign/daily-fire'/>
+                  <SocialShareButton isTextButton title='Share' appendedPathname={'/campaign/daily-fire'} sx={{color: 'white'}}/>
                   <DragHandle />
                   <CloseButton />
                 </div>
