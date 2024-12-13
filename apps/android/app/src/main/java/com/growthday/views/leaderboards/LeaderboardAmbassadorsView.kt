@@ -39,9 +39,12 @@ import com.amplifyframework.datastore.generated.model.ReferralEarningsSummary
 import com.amplifyframework.datastore.generated.model.ReferralProfile
 import com.growthday.R
 import com.growthday.enums.LeaderboardType
+import com.growthday.extensions.handleNavigation
 import com.growthday.models.state.LeaderboardState
 import com.growthday.models.state.Leaderboards
 import com.growthday.models.state.ReferralInfoState
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.screens.LocalLeaderboardViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -55,8 +58,10 @@ import java.util.Locale
 @Composable
 fun LeaderboardAmbassadorsView(
 ) {
+    val navController = LocalAuthNavController.current
+    val previousBackStackEntry = navController.previousBackStackEntry
+    val previousRoute = previousBackStackEntry?.destination?.route
     val viewModel = LocalLeaderboardViewModelProvider.current
-    var referralsSheetExpanded by remember { mutableStateOf(false) }
     val state by viewModel.state.collectAsState()
     val leaderboardState = (state as? LeaderboardState.Data)?.leaderboards
     val referralInfo by viewModel.referralInfo.collectAsState()
@@ -112,8 +117,11 @@ fun LeaderboardAmbassadorsView(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.clickable {
-//                                referralsSheetExpanded = true
-                                // Will reenable when ReferralsScreen doesn't break everything
+                                if (previousRoute != Screen.ReferralProgram.route) {
+                                    navController.handleNavigation(Screen.ReferralProgram.route)
+                                } else {
+                                    navController.popBackStack()
+                                }
                             }
                         ) {
                             Text(
@@ -163,10 +171,6 @@ fun LeaderboardAmbassadorsView(
                 }
             }
         }
-        ReferralsBottomSheet(
-            isVisible = referralsSheetExpanded,
-            onClose = { referralsSheetExpanded = false }
-        )
     }
 }
 

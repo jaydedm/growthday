@@ -154,7 +154,7 @@ sealed class YouStackScreens() {
                 MenuItemData(
                     title = stringResource(R.string.referral_program),
                     icon = R.drawable.referral_program,
-                    route = "detail_screen/ReferralProgram",
+                    route = Screen.ReferralProgram.route,
                     screen = { ReferralScreen() },
                     testTag = Identifiers.Screens.You.referralButton
                 )

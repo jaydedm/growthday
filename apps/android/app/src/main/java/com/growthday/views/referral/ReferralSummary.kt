@@ -22,6 +22,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.ReferralProfile
 import com.growthday.R
+import com.growthday.extensions.handleNavigation
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.services.api.requests.ReferralRequests
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
@@ -31,6 +34,9 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ReferralSummary() {
+    val navController = LocalAuthNavController.current
+    val previousBackStackEntry = navController.previousBackStackEntry
+    val previousRoute = previousBackStackEntry?.destination?.route
     var paypalEmail by remember { mutableStateOf("") }
     var referralCode by remember { mutableStateOf("") }
     var isUpdatingEmail by remember { mutableStateOf(false) }
@@ -45,13 +51,18 @@ fun ReferralSummary() {
             .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp)
     ) {
+
         Button(modifier = Modifier
             .padding(vertical = 0.dp)
             .buttonDefault()
             .fillMaxWidth(),
             type = ButtonType.Primary,
             onClick = {
-                // todo navigate leaderboard
+                if (previousRoute != Screen.Leaderboards.route) {
+                    navController.handleNavigation(Screen.Leaderboards.route)
+                } else {
+                    navController.popBackStack()
+                }
             }) {
             Text(stringResource(R.string.visit_leaderboard))
         }
@@ -100,9 +111,9 @@ fun ReferralSummary() {
     LaunchedEffect(Unit) {
         coroutineScope.launch {
             loadReferralProfile { profile ->
-                paypalEmail = profile.paypalEmail
+                paypalEmail = profile.paypalEmail ?: ""
                 referralCode = profile.referralCode
-                initialPaypalEmail = profile.paypalEmail
+                initialPaypalEmail = profile.paypalEmail ?: ""
             }
         }
     }

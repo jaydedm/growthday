@@ -379,7 +379,7 @@ sealed class Screen(
     )
 
     data object ReferralProgram : Screen(
-        "Referral Program",
+        "/you/referral-program",
         R.string.referral_program,
         readableName = "Referral Program",
         deepLinks = listOf(
