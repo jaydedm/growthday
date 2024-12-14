@@ -142,27 +142,29 @@ export function UpsellOfferingContent({
     setSelectedProduct(product);
   };
 
-  const handleSubmit = async () => {
-    const latestUser = authStore.get.user();
-    const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
-    if (!paymentMethodId) {
-      if (offering) {
-        analytics.track('Click', {
-          element_id: 'add-payment-method-button',
-          type: 'BUTTON',
-          parent_id: 'Upsell Modal',
-          context: {
-            ...eventData,
-            selectedProductName: selectedProduct?.name ?? '',
-            selectedProductDescription: selectedProduct?.description ?? '',
-            selectedProductNamespace: selectedProduct?.productNamespace ?? '',
-            selectedPriceId: selectedProduct?.priceId ?? '',
-            selectedProductIsMembership: isMembershipProduct(selectedProduct)
-          }
-        });
+  const handleSubmit = async (skipPaymentMethodCheck?: boolean) => {
+    if (!skipPaymentMethodCheck) {
+      const latestUser = authStore.get.user();
+      const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
+      if (!paymentMethodId) {
+        if (offering) {
+          analytics.track('Click', {
+            element_id: 'add-payment-method-button',
+            type: 'BUTTON',
+            parent_id: 'Upsell Modal',
+            context: {
+              ...eventData,
+              selectedProductName: selectedProduct?.name ?? '',
+              selectedProductDescription: selectedProduct?.description ?? '',
+              selectedProductNamespace: selectedProduct?.productNamespace ?? '',
+              selectedPriceId: selectedProduct?.priceId ?? '',
+              selectedProductIsMembership: isMembershipProduct(selectedProduct)
+            }
+          });
+        }
+        paymentDialogState.open();
+        return;
       }
-      paymentDialogState.open();
-      return;
     }
     startLoading();
     if (offering && selectedProduct) {
@@ -192,8 +194,6 @@ export function UpsellOfferingContent({
       }
     }
   };
-
-  const handlePaymentAdd = () => setTimeout(handleSubmit);
 
   if (!offering) {
     return (
@@ -227,7 +227,7 @@ export function UpsellOfferingContent({
     <>
       {paymentDialogState.isOpen && (
         <PaymentMethodUpdateDialog
-          onComplete={handlePaymentAdd}
+          onComplete={() => handleSubmit(true)}
           {...bindDialog(paymentDialogState)}
         />
       )}
@@ -279,7 +279,11 @@ export function UpsellOfferingContent({
               })}
             </Stack>
           )}
-          <LoadingButton onClick={handleSubmit} size="large" loading={loading}>
+          <LoadingButton
+            onClick={() => handleSubmit()}
+            size="large"
+            loading={loading}
+          >
             {offering.cta}
           </LoadingButton>
         </Box>

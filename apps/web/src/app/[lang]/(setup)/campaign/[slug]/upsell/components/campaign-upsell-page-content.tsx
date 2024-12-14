@@ -7,6 +7,7 @@ import {
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { authStore } from '@/stores/auth-store';
 import jsCookie from 'js-cookie';
+import dynamic from 'next/dynamic';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
@@ -24,6 +25,14 @@ import { OfferingStackUpsell } from '../../api/types';
 import { useStreamingGetOfferingStack } from '../../api/get';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 
+const PaymentMethodUpdateDialog = dynamic(
+  () =>
+    import('@/components/payment-method/payment-method-update-dialog').then(
+      (mod) => mod.PaymentMethodUpdateDialog
+    ),
+  { ssr: false }
+);
+
 export type CampaignPageContentProps = {
   slug: string;
 };
@@ -33,6 +42,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const popupState = usePopupState({ variant: 'dialog' });
 
   const { data: offeringStack } = useStreamingGetOfferingStack(slug);
+  const paymentDialogState = usePopupState({
+    variant: 'dialog'
+  });
 
   const offeringStackUpsell = offeringStack?.upsell;
 
@@ -99,8 +111,22 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     });
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (skipPaymentMethodCheck?: boolean) => {
     if (selectedOfferingProductsRef.current.length && offeringStack) {
+      if (!skipPaymentMethodCheck) {
+        const latestUser = authStore.get.user();
+        const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
+        if (!paymentMethodId) {
+          analytics.track('Click', {
+            element_id: 'add-payment-method-button',
+            type: 'BUTTON',
+            parent_id: 'Upsell Page',
+            context: eventData
+          });
+          paymentDialogState.open();
+          return;
+        }
+      }
       try {
         analytics.track('Click', {
           element_id: 'upsell-purchase-button',
@@ -205,34 +231,42 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
 
   return (
     <>
-      <AlertDialog
-        {...bindDialog(popupState)}
-        hideActions
-        title={
-          <Box textAlign="center" sx={{ mt: 2 }}>
-            {orderProcessed ? (
-              <TaskAltIcon color="success" fontSize="large" />
-            ) : (
-              <Loading />
-            )}
-          </Box>
-        }
-        description={
-          <Box textAlign="center">
-            {orderProcessed ? (
-              <Trans id="campaign.orderProcessed">
-                Order processed successfully!
-                <br />
-                Redirecting...
-              </Trans>
-            ) : (
-              <Trans id="campaign.orderProcessing">
-                Processing your order...
-              </Trans>
-            )}
-          </Box>
-        }
-      />
+      {paymentDialogState.isOpen && (
+        <PaymentMethodUpdateDialog
+          onComplete={() => handleSubmit(true)}
+          {...bindDialog(paymentDialogState)}
+        />
+      )}
+      {popupState.isOpen && (
+        <AlertDialog
+          {...bindDialog(popupState)}
+          hideActions
+          title={
+            <Box textAlign="center" sx={{ mt: 2 }}>
+              {orderProcessed ? (
+                <TaskAltIcon color="success" fontSize="large" />
+              ) : (
+                <Loading />
+              )}
+            </Box>
+          }
+          description={
+            <Box textAlign="center">
+              {orderProcessed ? (
+                <Trans id="campaign.orderProcessed">
+                  Order processed successfully!
+                  <br />
+                  Redirecting...
+                </Trans>
+              ) : (
+                <Trans id="campaign.orderProcessing">
+                  Processing your order...
+                </Trans>
+              )}
+            </Box>
+          }
+        />
+      )}
       <Carousel
         autoHeight
         slidesPerViewPerBreakpoint={1}

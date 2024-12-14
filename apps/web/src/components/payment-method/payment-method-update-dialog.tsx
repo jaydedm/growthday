@@ -1,6 +1,5 @@
 'use client';
 
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { authStore } from '@/stores/auth-store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
@@ -39,12 +38,11 @@ export function PaymentMethodUpdateDialog({
   const user = authStore.useTracked.user();
   const formContext = useForm<CardFormValues>({
     defaultValues: {
-      name: '',
+      name: user?.name,
       phoneNumber: user?.phone_number ?? ''
     },
     resolver: yupResolver(paymentMethodValidationSchema(i18n))
   });
-  const { data: profile } = useGetCurrentUserProfile();
 
   const handleClose = (event: MouseEvent<HTMLButtonElement> | {}) => {
     props.onClose?.(event, 'backdropClick');
@@ -57,12 +55,6 @@ export function PaymentMethodUpdateDialog({
       handleClose({});
     }
   };
-
-  useEffect(() => {
-    if (profile?.displayName) {
-      formContext.setValue('name', profile.displayName);
-    }
-  }, [formContext, profile?.displayName]);
 
   return (
     <Dialog maxWidth="xs" fullWidth {...props}>
