@@ -2,6 +2,7 @@
 
 import { useRouter } from '@/hooks/use-router';
 import { ConfirmNavigationContext } from '@/providers/confirm-navigation-provider';
+import { decomposeUrl } from '@/utils/decompose-url';
 import NextLink, { LinkProps as NextLinkProps } from 'next/link';
 import {
   ForwardedRef,
@@ -18,16 +19,16 @@ function LinkBehaviourInternal(
   const [shouldConfirm] = useContext(ConfirmNavigationContext);
   const router = useRouter();
 
-  const handleClick = useCallback(
+  const onClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
       if (shouldConfirm) {
         // Delegate to router for confirmation
         event.preventDefault();
-        const url = props.href.toString();
+        const href = (event.target as HTMLAnchorElement).href;
         if (props.replace) {
-          router.replace(url);
+          router.replace(href);
         } else {
-          router.push(url);
+          router.push(href);
         }
       }
       props.onClick?.(event);
@@ -42,11 +43,16 @@ function LinkBehaviourInternal(
     };
     return <a ref={ref} {...props} href="#!" onClick={preventDefault} />;
   }
+
+  const { href, isLocal, path, target } = decomposeUrl(props.href.toString());
+
   return (
     <NextLink
       ref={ref}
       {...props}
-      onClick={handleClick}
+      target={target}
+      href={isLocal ? path : href}
+      onClick={onClick}
       data-prevent-nprogress={shouldConfirm}
     />
   );

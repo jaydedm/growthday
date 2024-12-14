@@ -9,6 +9,7 @@ import { LifeScoresIcon } from '@/assets/icons/menu/life-scores-icon';
 import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
 import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
+import { getPathLocale } from '@/i18n/utils/get-path-locale';
 import { appStore } from '@/stores/app-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -114,13 +115,15 @@ export function LinkList(props: ListProps) {
 
   const renderMenuItem = useCallback(
     ({ Icon, id, href, title, divider, ariaLabel, onClick }: MenuItem) => {
-      const hrefWithoutLocale = (href || '').replace(/\/(es|pt|fr)(\/|$)/, '/');
-      const pathnameWithoutLocale = pathname.replace(/\/(es|pt|fr)(\/|$)/, '/');
+      const pathLocale = getPathLocale(pathname);
+      const pathnameWithoutLocale =
+        (pathLocale ? pathname.replace(`/${pathLocale}`, '') : pathname) || '/';
+
       const selected =
         !!href &&
-        (hrefWithoutLocale === '/'
-          ? pathnameWithoutLocale === hrefWithoutLocale
-          : pathnameWithoutLocale.startsWith(hrefWithoutLocale));
+        (href === '/'
+          ? pathnameWithoutLocale === href
+          : pathnameWithoutLocale.startsWith(href));
 
       const color = selected ? 'secondary' : undefined;
       return (

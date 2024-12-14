@@ -1,5 +1,6 @@
 'use client';
 import { ConfirmNavigationContext } from '@/providers/confirm-navigation-provider';
+import { decomposeUrl } from '@/utils/decompose-url';
 import { useRouter as useNextRouter } from 'next-nprogress-bar';
 import { useContext, useMemo } from 'react';
 import useStableCallback from './use-stable-callback';
@@ -10,10 +11,10 @@ import { useLingui } from '@lingui/react';
  * This hook patches the Next.js router to include:
  * 1. A loading progress bar for navigation
  * 2. Navigation confirmation prompts
- * 
- * It wraps the router methods (push, replace, back, forward, refresh) with 
+ *
+ * It wraps the router methods (push, replace, back, forward, refresh) with
  * confirmation checks before allowing navigation.
- * 
+ *
  * @returns A patched router object with the same interface as Next.js router
  */
 export function useRouter(): ReturnType<typeof useNextRouter> {
@@ -38,29 +39,35 @@ export function useRouter(): ReturnType<typeof useNextRouter> {
   return useMemo(
     () => ({
       ...router,
-      push(...args) {
+      push(inputHref, options, NProgressOptions) {
         if (handleConfirm()) {
-          return router.push(...args);
+          const { href, isLocal, path } = decomposeUrl(inputHref);
+          return router.push(isLocal ? path : href, options, NProgressOptions);
         }
       },
-      replace(...args) {
+      replace(inputHref, options, NProgressOptions) {
         if (handleConfirm()) {
-          return router.replace(...args);
+          const { href, isLocal, path } = decomposeUrl(inputHref);
+          return router.replace(
+            isLocal ? path : href,
+            options,
+            NProgressOptions
+          );
         }
       },
-      back(...args) {
+      back(NProgressOptions) {
         if (handleConfirm()) {
-          return router.back(...args);
+          return router.back(NProgressOptions);
         }
       },
-      forward(...args) {
+      forward() {
         if (handleConfirm()) {
-          return router.forward(...args);
+          return router.forward();
         }
       },
-      refresh(...args) {
+      refresh() {
         if (handleConfirm()) {
-          return router.refresh(...args);
+          return router.refresh();
         }
       }
     }),

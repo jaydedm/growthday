@@ -3,6 +3,7 @@
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { getEditorContent } from '@/libs/editor/utils';
+import { decomposeUrl } from '@/utils/decompose-url';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { TitleOutlined } from '@mui/icons-material';
@@ -131,7 +132,11 @@ export function InitializeEditor({
 
   const renderBubbleMenu = useCallback(
     () => (
-      <LinkBubbleMenu labels={linkBubbleMenuLabels} {...LinkBubbleMenuProps} />
+      <LinkBubbleMenu
+        formatHref={(url) => decomposeUrl(url).href}
+        labels={linkBubbleMenuLabels}
+        {...LinkBubbleMenuProps}
+      />
     ),
     [LinkBubbleMenuProps]
   );

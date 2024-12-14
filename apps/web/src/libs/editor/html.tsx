@@ -1,6 +1,14 @@
 'use client';
 
 import Box, { BoxProps } from '@mui/material/Box';
+import parse, {
+  DOMNode,
+  domToReact,
+  HTMLReactParserOptions
+} from 'html-react-parser';
+import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
+import type { Element } from 'domhandler';
 
 /**
  * Import the `getEditorStyles` function from the 'mui-tiptap/styles' package.
@@ -8,6 +16,27 @@ import Box, { BoxProps } from '@mui/material/Box';
  * defined in the `tsconfig.json` paths configuration.
  */
 import { getEditorStyles } from 'mui-tiptap-styles';
+
+const options: HTMLReactParserOptions = {
+  replace: (domNode) => {
+    if (!('name' in domNode)) return;
+    const { name, attribs, children } = domNode as Element;
+    switch (name) {
+      case 'a':
+        return (
+          <Link {...attribs}>{domToReact(children as DOMNode[], options)}</Link>
+        );
+      case 'button':
+        return (
+          <Button {...attribs}>
+            {domToReact(children as DOMNode[], options)}
+          </Button>
+        );
+      default:
+        return;
+    }
+  }
+};
 
 export function RenderHTML({
   children,
@@ -36,7 +65,8 @@ export function RenderHTML({
         },
         ...(Array.isArray(sx) ? sx : [sx])
       ]}
-      dangerouslySetInnerHTML={{ __html: children ?? '' }}
-    />
+    >
+      {parse(children || '', options)}
+    </Box>
   );
 }
