@@ -15,7 +15,7 @@ export function MembershipCancellation() {
 
   const membershipSubscription = membershipSubscriptions[0];
 
-  if (!membershipSubscription) {
+  if (!membershipSubscription || membershipSubscription.canceledAt) {
     return null;
   }
 
