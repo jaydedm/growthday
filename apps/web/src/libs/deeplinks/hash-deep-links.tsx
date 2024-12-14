@@ -1,14 +1,12 @@
-'use client';
-
-import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 
-export function useDeepLink() {
+export function HashDeepLinks() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    
+
     const handleDeepLink = () => {
       const hash = pathname?.split('#')[1];
       if (hash) {
@@ -21,4 +19,6 @@ export function useDeepLink() {
 
     handleDeepLink();
   }, [pathname]);
+
+  return null;
 }

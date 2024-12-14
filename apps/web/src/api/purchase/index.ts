@@ -1,6 +1,9 @@
 'use client';
 
-import { listStripeSubscriptionsQueryKey } from '@/api/payments/query-options';
+import {
+  listStripeSubscriptionsQueryKey,
+  listStripeTransactionsQueryKey
+} from '@/api/payments/query-options';
 import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
 import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
@@ -233,7 +236,8 @@ export function usePurchaseProducts({
         // Invalidate relevant queries after successful purchase
         const queries = [
           getEntitlementsQueryKey(user.id),
-          listStripeSubscriptionsQueryKey(user.id)
+          listStripeSubscriptionsQueryKey(user.id),
+          listStripeTransactionsQueryKey(user.id)
         ];
         queries.forEach((queryKey) =>
           queryClient.invalidateQueries({ queryKey })

@@ -9,6 +9,7 @@ import { I18nSetupData } from '@/i18n/types';
 import { configureAmplifyClient } from '@/libs/amplify/client';
 import '@/libs/dayjs';
 import { InitializeDayjs } from '@/libs/dayjs';
+import { HashDeepLinks } from '@/libs/deeplinks/hash-deep-links';
 import { getQueryClient } from '@/libs/react-query/client';
 import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 import { AuthProvider } from '@/providers/auth-provider';
@@ -26,7 +27,6 @@ import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { StatsigProvider } from '@/providers/statsig-provider';
-import { useDeepLink } from '@/hooks/use-deep-link';
 import { ConfirmNavigationProvider } from '@/providers/confirm-navigation-provider';
 
 const UpsellProvider = dynamic(
@@ -83,10 +83,11 @@ export function Providers({
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
 
-  useDeepLink();
+  if (!appStore.get.colorMode() && colorMode) {
+    appStore.set.colorModeState(colorMode);
+  }
 
-  appStore.set.colorModeState(colorMode);
-  if (session) {
+  if (!authStore.get.session() && session) {
     authStore.set.session(session);
   }
 
@@ -120,6 +121,7 @@ export function Providers({
                     <CssBaseline />
                     <WebVitals />
                     {children}
+                    <HashDeepLinks />
                     <PlayerProvider />
                     <AppSnackbarProvider />
                     <FeedbackProvider />
