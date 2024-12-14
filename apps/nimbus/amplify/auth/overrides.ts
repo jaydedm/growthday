@@ -51,7 +51,7 @@ export function overrideAuthResources(backend: Backend) {
       Mutable: true
     },
     {
-      Name: 'community_terms_accepted',
+      Name: 'community_terms_ack',
       AttributeDataType: 'DateTime',
       Mutable: true
     }
