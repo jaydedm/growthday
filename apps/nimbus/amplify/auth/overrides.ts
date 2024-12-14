@@ -1,4 +1,3 @@
-import type { AuthResources } from '@aws-amplify/plugin-types/lib/auth_resources';
 import { Tags } from 'aws-cdk-lib';
 import * as certificatemanager from 'aws-cdk-lib/aws-certificatemanager';
 import { Backend } from '../backend';
@@ -50,7 +49,13 @@ export function overrideAuthResources(backend: Backend) {
       Name: 'migrated_user',
       AttributeDataType: 'Boolean',
       Mutable: true
+    },
+    {
+      Name: 'community_terms_accepted',
+      AttributeDataType: 'DateTime',
+      Mutable: true
     }
+
   ]);
   cfnUserPool.addPropertyOverride('Policies', {
     PasswordPolicy: {
