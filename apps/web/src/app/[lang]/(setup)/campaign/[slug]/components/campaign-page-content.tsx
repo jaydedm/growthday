@@ -116,7 +116,13 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
-      router.replace(redirectUrl || '/');
+      const user = authStore.get.user();
+      const isProfileComplete = user?.['custom:profile_completed'] === 'true';
+
+      const url =
+        redirectUrl || (isProfileComplete ? '/' : '/profile/complete');
+
+      router.replace(url);
     }
   };
 

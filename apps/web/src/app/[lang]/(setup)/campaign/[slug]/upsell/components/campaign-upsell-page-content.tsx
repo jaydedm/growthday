@@ -5,6 +5,7 @@ import {
   getMarketingReferralCookie,
   isFreeOffering
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
+import { authStore } from '@/stores/auth-store';
 import jsCookie from 'js-cookie';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
@@ -154,7 +155,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     if (redirectUrl) {
       jsCookie.remove('redirect-url');
     }
-    router.replace(redirectUrl || '/');
+    const user = authStore.get.user();
+    const isProfileComplete = user?.['custom:profile_completed'] === 'true';
+    const url = redirectUrl || (isProfileComplete ? '/' : '/profile/complete');
+    router.replace(url);
   };
 
   const handleNext = (
