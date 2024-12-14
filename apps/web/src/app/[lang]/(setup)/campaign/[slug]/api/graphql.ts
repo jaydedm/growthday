@@ -3,6 +3,9 @@ export const getOfferingStackUpsellGraphqlQuery = /* GraphQL */ `
     getCampaign(id: $campaignId) {
       offeringStack {
         id
+        offering {
+          redirectUrl
+        }
         upsell {
           # Level 1 - Main Upsell
           offering {

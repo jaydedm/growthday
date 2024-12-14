@@ -184,9 +184,8 @@ export function UpsellOfferingContent({
         });
         await purchaseProducts([{ offeringId, product: selectedProduct }]);
         entitlementsStore.set.upsellOfferingModalId('');
-        const redirectUrl = jsCookie.get('redirect-url');
+        const redirectUrl = offering.redirectUrl;
         if (redirectUrl) {
-          jsCookie.remove('redirect-url');
           router.replace(redirectUrl);
         }
       } catch (e) {

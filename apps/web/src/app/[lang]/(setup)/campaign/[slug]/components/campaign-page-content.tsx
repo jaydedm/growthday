@@ -1,6 +1,5 @@
 'use client';
 
-import jsCookie from 'js-cookie';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { authStore } from '@/stores/auth-store';
@@ -109,20 +108,17 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
       }
     });
-    const redirectUrl = mainOffering?.redirectUrl;
-    if (redirectUrl) {
-      jsCookie.set('redirect-url', redirectUrl);
-    }
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
       const user = authStore.get.user();
       const isProfileComplete = user?.['custom:profile_completed'] === 'true';
 
-      const url =
-        redirectUrl || (isProfileComplete ? '/' : '/profile/complete');
+      const redirectUrl =
+        mainOffering?.redirectUrl ||
+        (isProfileComplete ? '/' : '/profile/complete');
 
-      router.replace(url);
+      router.replace(redirectUrl);
     }
   };
 

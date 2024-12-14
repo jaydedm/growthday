@@ -177,14 +177,14 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         return;
       }
     }
-    const redirectUrl = jsCookie.get('redirect-url');
-    if (redirectUrl) {
-      jsCookie.remove('redirect-url');
-    }
     const user = authStore.get.user();
     const isProfileComplete = user?.['custom:profile_completed'] === 'true';
-    const url = redirectUrl || (isProfileComplete ? '/' : '/profile/complete');
-    router.replace(url);
+
+    const redirectUrl =
+      offeringStack?.offering?.redirectUrl ||
+      (isProfileComplete ? '/' : '/profile/complete');
+
+    router.replace(redirectUrl);
   };
 
   const handleNext = (

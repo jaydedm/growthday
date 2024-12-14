@@ -80,5 +80,8 @@ export type OfferingStackUpsell = {
 
 export type OfferingStack = {
   id: string;
+  offering?: {
+    redirectUrl?: string | null;
+  };
   upsell?: OfferingStackUpsell;
 };
