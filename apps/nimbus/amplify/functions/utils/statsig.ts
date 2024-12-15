@@ -1,8 +1,6 @@
-import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import Statsig from 'statsig-node-lite';
 
-const parameterStoreKey = '/amplify/nimbus/function/prod/statsig-sdk-key';
-let statsigSdkKey: string | undefined;
+const statsigSecretKey = process.env.STATSIG_SERVER_SECRET_KEY;
 
 let initialized = false;
 const env = process.env.ENVIRONMENT || 'dev';
@@ -18,15 +16,11 @@ function getTier() {
 async function initializeStatsig() {
   if (!initialized) {
     const initStart = Date.now();
-    if (!statsigSdkKey) {
-      console.debug('Fetching Statsig SDK key', { parameterStoreKey });
-      statsigSdkKey = await getParameter(parameterStoreKey);
-      if (!statsigSdkKey) {
-        console.error('Statsig SDK key not found');
-        throw new Error('STATSIG_SDK_KEY_NOT_FOUND');
-      }
+    if (!statsigSecretKey) {
+      console.error('Statsig server secret key not found');
+      throw new Error('STATSIG_SERVER_SECRET_KEY not found');
     }
-    await Statsig.initialize(statsigSdkKey, {
+    await Statsig.initialize(statsigSecretKey, {
       environment: { tier: getTier() }
     });
     const initEnd = Date.now();
