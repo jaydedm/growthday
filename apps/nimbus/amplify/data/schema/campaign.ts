@@ -8,6 +8,7 @@ export const campaignSchema = {
       offeringStackId: a.id(),
       offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')
     })
+    .disableOperations(['subscriptions', 'delete'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),

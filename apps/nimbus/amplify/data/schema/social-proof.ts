@@ -24,6 +24,7 @@ export const socialProofSchema = {
       viewSessions: a.hasMany('ActiveViewSession', 'entityId'),
       rsvps: a.hasMany('EventRsvp', 'socialProofId')
     })
+    .disableOperations(['delete'])
     .identifier(['parentId'])
     .authorization((allow) => [
       allow.guest().to(['read']),

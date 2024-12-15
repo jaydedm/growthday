@@ -31,6 +31,7 @@ export const checklistSchema = {
       started: a.boolean().default(false),
       completed: a.boolean().default(false)
     })
+    .disableOperations(['subscriptions', 'list'])
     .identifier(['owner', 'date'])
     .authorization((allow) => [allow.owner()]),
   ChecklistItem: a
@@ -47,6 +48,7 @@ export const checklistSchema = {
       endDate: a.string(),
       weekday: a.ref('DayOfWeek').required()
     })
+    .disableOperations(['subscriptions', 'list'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['date']),
       index('owner').sortKeys(['frequency', 'weekday'])

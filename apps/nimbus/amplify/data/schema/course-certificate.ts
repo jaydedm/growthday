@@ -8,10 +8,13 @@ export const courseCertificateSchema = {
       owner: a.string().required(),
       image: a.ref('CdnImage').required()
     })
-    .disableOperations(['subscriptions', 'update', 'delete'])
+    .disableOperations(['subscriptions', 'update', 'delete', 'list'])
     .identifier(['owner', 'entityId'])
     .secondaryIndexes((index) => [index('owner')])
-    .authorization((allow) => [allow.publicApiKey().to(['read']), allow.authenticated().to(['read'])]),
+    .authorization((allow) => [
+      allow.publicApiKey().to(['read']),
+      allow.authenticated().to(['read'])
+    ]),
   generateCourseCertificate: a
     .mutation()
     .arguments({

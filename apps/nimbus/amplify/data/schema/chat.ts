@@ -24,6 +24,7 @@ export const chatSchema = {
       author: a.belongsTo('UserProfile', 'owner'),
       createdAt: a.datetime()
     })
+    .disableOperations(['list'])
     .secondaryIndexes((index) => [
       index('roomId').sortKeys(['createdAt']),
       index('roomId').sortKeys(['mediaPosition']),
@@ -43,6 +44,7 @@ export const chatSchema = {
       moderators: a.id().array(),
       createdAt: a.datetime()
     })
+    .disableOperations(['delete', 'list'])
     .secondaryIndexes((index) => [
       index('entityId')
         .sortKeys(['createdAt'])

@@ -88,6 +88,7 @@ export const entitySchema = {
       entity: a.belongsTo('Entity', 'childId'),
       entities: a.hasMany('Entity', 'parentId')
     })
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),

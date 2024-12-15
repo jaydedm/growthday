@@ -24,6 +24,7 @@ export const userSchema = {
       index('entityId').sortKeys(['userProfileId']),
       index('userProfileId')
     ])
+    .disableOperations(['subscriptions', 'list'])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
 
@@ -40,6 +41,7 @@ export const userSchema = {
       comment: a.belongsTo('Comment', 'commentId'),
       userProfile: a.belongsTo('UserProfile', 'userProfileId')
     })
+    .disableOperations(['subscriptions', 'list'])
     .secondaryIndexes((index) => [
       // Add a composite key on comment like based on comment ID and userProfile ID
       // So that model can be queried to check if a user has likes a comment
@@ -69,6 +71,7 @@ export const userSchema = {
       // Get all Active sessions by user
       index('userProfileId')
     ])
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.authenticated().to(['read']),
       allow.guest().to(['read']),
@@ -145,6 +148,7 @@ export const userSchema = {
       meetup: a.belongsTo('Meetup', 'meetupId'),
       createdAt: a.datetime().required()
     })
+    .disableOperations(['subscriptions', 'list'])
     .identifier(['owner', 'parentId'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['parentType', 'eventStartTime', 'createdAt'])
@@ -177,7 +181,7 @@ export const userSchema = {
           // To allow for relationships. Otherwise the schema doesn't build
           allow.authenticated().to(['read']),
           allow.group('content'),
-          allow.owner().to(['read','create'])
+          allow.owner().to(['read', 'create'])
         ]),
       displayName: a.string(),
       bio: a.string(),
@@ -203,6 +207,7 @@ export const userSchema = {
       leaderboards: a.hasMany('Leaderboard', 'userProfileId'),
       meetups: a.hasMany('Meetup', 'owner')
     })
+    .disableOperations(['subscriptions', 'list'])
     .identifier(['owner'])
     .authorization((allow) => [
       allow.authenticated().to(['read']),

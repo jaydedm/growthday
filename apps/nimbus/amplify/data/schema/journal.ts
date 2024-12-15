@@ -28,6 +28,7 @@ export const journalSchema = {
       responses: a.string().array(),
       parentId: a.string()
     })
+    .disableOperations(['subscriptions', 'list'])
     .secondaryIndexes((index) => [
       index('owner')
         .sortKeys(['datetime'])

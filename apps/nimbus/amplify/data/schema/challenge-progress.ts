@@ -28,6 +28,7 @@ export const challengeProgressSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
+    .disableOperations(['subscriptions', 'delete'])
     .secondaryIndexes((index) => [index('owner').sortKeys(['endTime'])])
     .authorization((allow) => [allow.owner()])
 };

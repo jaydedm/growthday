@@ -30,6 +30,7 @@ export const offeringSchema = {
       entitlements: a.ref('EntitlementCustomType').array(),
       offerings: a.hasMany('OfferingProduct', 'productId')
     })
+    .disableOperations(['subscriptions'])
     .secondaryIndexes((index) => [
       index('productId').sortKeys(['store', 'priceId']),
       index('store').sortKeys(['subscriptionGroup'])
@@ -97,6 +98,7 @@ export const offeringSchema = {
         'offeringId'
       )
     })
+    .disableOperations(['subscriptions'])
     .secondaryIndexes((index) => [index('type')])
     .authorization((allow) => [
       allow.guest().to(['read']),
@@ -112,6 +114,7 @@ export const offeringSchema = {
       offering: a.belongsTo('Offering', 'offeringId'),
       product: a.belongsTo('Product', 'productId')
     })
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -129,6 +132,7 @@ export const offeringSchema = {
       upsell: a.hasOne('OfferingStackUpsell', 'offeringStackId'),
       campaign: a.hasMany('Campaign', 'offeringStackId')
     })
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -149,6 +153,7 @@ export const offeringSchema = {
       offeringStackId: a.id(),
       offeringStack: a.belongsTo('OfferingStack', 'offeringStackId')
     })
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),

@@ -51,6 +51,7 @@ export const noteSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
+    .disableOperations(['subscriptions', 'list'])
     .identifier(['owner', 'parentId', 'entityId'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['createdAt']).queryField('listNotesByOwner'),

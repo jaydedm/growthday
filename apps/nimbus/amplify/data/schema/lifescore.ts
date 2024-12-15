@@ -22,6 +22,7 @@ export const lifescoreSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
+    .disableOperations(['subscriptions', 'update', 'list'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['createdAt']),
       index('parentId').sortKeys(['owner'])
@@ -49,6 +50,7 @@ export const lifescoreSchema = {
           allow.owner().to(['create', 'read', 'delete'])
         ])
     })
+    .disableOperations(['subscriptions', 'update', 'list'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['createdAt']),
       index('parentId').sortKeys(['owner'])

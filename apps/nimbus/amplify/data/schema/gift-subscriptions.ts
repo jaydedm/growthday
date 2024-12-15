@@ -12,6 +12,7 @@ export const giftSubscriptionSchema = {
       createdAt: a.datetime().required(),
       owner: a.string().required()
     })
+    .disableOperations(['subscriptions', 'list'])
     .authorization((allow) => [allow.authenticated().to(['read'])])
     .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])]),
 

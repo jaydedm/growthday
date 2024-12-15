@@ -6,6 +6,7 @@ export const dashboardSchema = {
       date: a.date().required(),
       children: a.hasMany('DashboardCardItem', 'date')
     })
+    .disableOperations(['subscriptions'])
     .identifier(['date'])
     .authorization((allow) => [
       allow.guest().to(['read']),
@@ -25,6 +26,7 @@ export const dashboardSchema = {
       customPrompt: a.string(),
       assessmentType: a.enum(['DAILY', 'MONTHLY'])
     })
+    .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
       allow.publicApiKey().to(['read']),
@@ -39,6 +41,7 @@ export const dashboardSchema = {
 
       owner: a.string().required()
     })
+    .disableOperations(['subscriptions', 'delete', 'list'])
     .identifier(['owner', 'date'])
     .authorization((allow) => [allow.owner()]),
   DashboardProgressItem: a.customType({

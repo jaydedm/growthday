@@ -30,6 +30,7 @@ export const growthCoinTransactionSchema = {
         .string()
         .authorization((allow) => [allow.owner().to(['create', 'read'])])
     })
+    .disableOperations(['subscriptions', 'update', 'list'])
     .secondaryIndexes((index) => [
       index('owner').sortKeys(['createdAt']),
       index('owner').sortKeys(['source', 'createdAt']),
