@@ -9,6 +9,7 @@
     "lint": "next lint",
     "test": "jest",
     "sandbox": "npx tsx tools/sandbox.ts",
+    "sandbox-delete": "npx tsx tools/sandbox-delete.ts",
     "sandbox-secrets": "npx tsx tools/sandbox-secrets.ts",
     "amplify-pull": "npx tsx tools/amplify-pull.ts",
     "fetch-strapi-typings": "npx tsx tools/strapi-typings.ts"
@@ -54,6 +55,7 @@
     "pluralize": "^8.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "statsig-node-lite": "^0.3.0",
     "stripe": "17.4.0",
     "uuid": "^11.0.3"
   },

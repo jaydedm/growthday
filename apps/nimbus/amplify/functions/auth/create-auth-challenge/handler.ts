@@ -2,14 +2,12 @@ import { env } from '$amplify/env/create-auth-challenge';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { CreateAuthChallengeTriggerHandler } from 'aws-lambda';
-import { brazeAxios } from '../../utils/braze';
+import { EmailTemplatesEnum, sendBrazeEmail } from '../../utils/email';
 
 const logger = new Logger({
   logLevel: env.LOG_LEVEL as LogLevel,
   serviceName: 'create-auth-challenge'
 });
-
-const { CAMPAIGN_ID } = env;
 
 export const handler: CreateAuthChallengeTriggerHandler = async (event) => {
   const { userName, request, response } = event;
@@ -34,52 +32,12 @@ export const handler: CreateAuthChallengeTriggerHandler = async (event) => {
         username: userName
       });
 
-      const brazePayload = {
-        campaign_id: CAMPAIGN_ID,
-        recipients: [
-          {
-            external_user_id: customUuid,
-            trigger_properties: {
-              otp
-            }
-          }
-        ]
-      };
-
-      logger.debug('Sending OTP email via Braze', {
-        email,
-        customUuid,
-        campaignId: CAMPAIGN_ID
+      await sendBrazeEmail({
+        templateName: EmailTemplatesEnum['01_OTP_VERIFY'],
+        properties: { otp },
+        logger,
+        customUuid
       });
-
-      try {
-        const { data, status } = await brazeAxios.post(
-          '/campaigns/trigger/send',
-          brazePayload
-        );
-        const { dispatch_id } = data;
-
-        logger.info('Successfully sent OTP email', {
-          username: userName,
-          email,
-          dispatchId: dispatch_id
-        });
-
-        logger.debug('Braze API response', {
-          status,
-          responseData: data
-        });
-      } catch (error: any) {
-        const { message, response: errorResponse } = error;
-
-        logger.error('Failed to send OTP email via Braze', {
-          errorMessage: message,
-          customUuid,
-          email,
-          statusCode: errorResponse?.status
-        });
-        throw new Error('Failed to send OTP email');
-      }
     } else {
       logger.info('Reusing OTP from previous session', {
         username: userName,
