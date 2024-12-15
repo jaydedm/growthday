@@ -145,7 +145,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           { campaignId: campaign.id, offeringStackId: campaign.offeringStackId }
         );
 
-        if (isMembershipProduct(product)) {
+        if (!isMembershipProduct(product)) {
           skipOnboarding();
         }
 
