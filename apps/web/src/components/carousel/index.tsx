@@ -140,6 +140,14 @@ export function Carousel({
     }
   };
 
+  const onDestroy = (swiper: SwiperClass) => {
+    // Swiper does not clean up any pagination elements that it creates, so
+    // we manually destroy any elements in case the anchor is outside the carousel
+    if (swiper.pagination?.el) {
+      swiper.pagination.el.innerHTML = ''
+    }
+  };
+
   useEffect(() => {
     const swiper = ref.current?.swiper;
     if (swiper) {
@@ -233,7 +241,7 @@ export function Carousel({
           </IconButton>
         </Stack>
       )}
-      <Swiper {...swiperProps} onInit={init} ref={ref} onSlideChange={change}>
+      <Swiper {...swiperProps} onInit={init} ref={ref} onSlideChange={change} onDestroy={onDestroy}>
         {Children.toArray(children).map((child, index) => (
           <SwiperSlide key={index}>{child}</SwiperSlide>
         ))}
