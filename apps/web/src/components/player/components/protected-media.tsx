@@ -1,9 +1,9 @@
 'use client'
 
-import { Children, ReactNode, isValidElement, cloneElement, useMemo } from 'react';
+import { Children, ReactNode, isValidElement, cloneElement, useMemo, useEffect } from 'react';
 import { Trans } from '@lingui/macro';
 import { Box, Button } from '@mui/material';
-import { EntityItem } from '@/api/entities/types';
+import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { EntityType } from '@/__generated__/API';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
@@ -11,12 +11,32 @@ import { Entitlement } from '@/entitlements/enums';
 export type ProtectedMediaProps = {
   entity: EntityItem;
   children: ReactNode;
+  parentEntity?: ParentEntityItem;
 }
 
-export function ProtectedMedia({ entity, children }: ProtectedMediaProps) {
+export function ProtectedMedia({ entity, children, parentEntity }: ProtectedMediaProps) {
 
-  const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: entity.requiredEntitlements as string[]
+  const entityToCheckEntitlements = useMemo(() => {
+    if (
+      entity.requiredEntitlements
+      && entity.requiredEntitlements.length > 0
+    ) {
+      return entity;
+    }
+    if (
+      parentEntity?.requiredEntitlements
+      && parentEntity.requiredEntitlements.length > 0
+    ) {
+      return parentEntity;
+    }
+  }, [entity, parentEntity]);
+
+  const requiredEntitlements = useMemo(() => {
+    return entityToCheckEntitlements?.requiredEntitlements as string[] || [];
+  }, [entityToCheckEntitlements?.requiredEntitlements]);
+
+  const { isEntitled, showUpsell, isLoading } = useUpsellOffering({
+    requiredEntitlements
   });
 
   const childrenWithProps = useMemo(() => {
@@ -33,6 +53,8 @@ export function ProtectedMedia({ entity, children }: ProtectedMediaProps) {
       return child;
     });
   }, [isEntitled, children]);
+
+  if (isLoading) return children;
 
   return (
     <>
