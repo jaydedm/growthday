@@ -116,6 +116,10 @@ jobs:
         run: |
           mv -v $DEV_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json GrowthDay/amplify_outputs_dev.json
           mv -v $PROD_AMPLIFY_OUTPUTS_PATH/amplify_outputs.json GrowthDay/amplify_outputs_prod.json
+      - name: DEBUG check DEV custom domain
+        run: grep "custom_domain" GrowthDay/amplify_outputs_dev.json
+      - name: DEBUG check PROD custom domain
+        run: grep "custom_domain" GrowthDay/amplify_outputs_prod.json
       - name: Download App Store Connect API Key file
         run: |
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
