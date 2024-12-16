@@ -5,7 +5,7 @@ import {
   EntityImageType,
   RecommendedItem
 } from '@/__generated__/API';
-import { ListEntityItem, SearchEntityItem } from '@/api/entities/types';
+import { EntityItem, ListEntityItem, SearchEntityItem } from '@/api/entities/types';
 import { AspectRatio } from '@/components/aspect-ratio';
 import { TypographyEllipsis } from '@/components/typography-ellipsis';
 import { findEntityImages } from '@/utils/find-entity';
@@ -15,6 +15,7 @@ import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
 import { ReactNode, useMemo } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
+import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import { useRouter } from '@/hooks/use-router';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
@@ -47,8 +48,8 @@ export function EntityCard({
   aspectRatio,
   trackingProps
 }: EntityCardProps) {
-  const router = useRouter();
   const title = entity.title ?? 'Title';
+  const router = useRouter();
 
   const {
     entityRequiresUltra,
@@ -93,6 +94,7 @@ export function EntityCard({
       type: 'CARD',
       ...trackingProps
     });
+    entitlementsStore.set.entity(entity as EntityItem);
     if (!isEntitled) {
       if (entityRequiresCHPC) {
         upsellRedirectDialogStore.set.entitlement(Entitlement.CHPC_NEW);

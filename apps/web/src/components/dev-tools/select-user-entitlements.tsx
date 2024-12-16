@@ -2,7 +2,7 @@
 
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
-import Paper from '@mui/material/Paper';
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Theme, useTheme } from '@mui/material/styles';
@@ -11,6 +11,7 @@ import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { isUserDev } from '@/utils/acl';
 import { authStore } from '@/stores/auth-store';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 const entitlementsList = [
   '01_MASTERY',
@@ -45,8 +46,13 @@ export function SelectUserEntitlements() {
   const theme = useTheme();
   const devEntitlements = entitlementsStore.useTracked.devEntitlements();
   const devOverride = entitlementsStore.useTracked.devOverride();
+  const entity = entitlementsStore.useTracked.entity();
   const user = authStore.useTracked.user();
   const isDev = isUserDev(user);
+
+  const { isEntitled, missingEntitlements, existingEntitlements } = useUpsellOffering({
+    requiredEntitlements: entity?.requiredEntitlements as string[] || []
+  })
 
   const getStyles = (name: string, personName: string[], theme: Theme) => {
     return {
@@ -60,43 +66,53 @@ export function SelectUserEntitlements() {
 
   return (
     <Stack direction="column">
-      <TextField
-        select
-        label="Set User Entitlements"
-        id="select-user-entitlement"
-        SelectProps={{ multiple: true }}
-        value={devEntitlements}
-        onChange={(event) =>
-          entitlementsStore.set.devEntitlements(
-            event.target.value as unknown as string[]
-          )
-        }
-        fullWidth
-        variant="outlined"
-      >
-        {entitlementsList.map((name) => (
-          <MenuItem
-            key={name}
-            value={name}
-            style={getStyles(name, devEntitlements, theme)}
-          >
-            {name}
-          </MenuItem>
-        ))}
-      </TextField>
-      <FormControlLabel
-        id="select-user-entitlement-ovveride-label"
-        label="Override?"
-        control={
-          <Checkbox
-            id="select-user-entitlement-ovveride"
-            checked={devOverride}
-            onChange={(_event, checked) =>
-              entitlementsStore.set.devOverride(checked)
-            }
-          />
-        }
-      />
+      <Box>
+        <TextField
+          select
+          label="Set User Entitlements"
+          id="select-user-entitlement"
+          SelectProps={{ multiple: true }}
+          value={devEntitlements}
+          onChange={(event) =>
+            entitlementsStore.set.devEntitlements(
+              event.target.value as unknown as string[]
+            )
+          }
+          fullWidth
+          variant="outlined"
+        >
+          {entitlementsList.map((name) => (
+            <MenuItem
+              key={name}
+              value={name}
+              style={getStyles(name, devEntitlements, theme)}
+            >
+              {name}
+            </MenuItem>
+          ))}
+        </TextField>
+        <FormControlLabel
+          id="select-user-entitlement-ovveride-label"
+          label="Override?"
+          control={
+            <Checkbox
+              id="select-user-entitlement-ovveride"
+              checked={devOverride}
+              onChange={(_event, checked) =>
+                entitlementsStore.set.devOverride(checked)
+              }
+            />
+          }
+        />
+      </Box>
+      <Box>
+        <Typography>Last Entitlement Check</Typography>
+        <Typography>entity.id: {entity?.id}</Typography>
+        <Typography>entity.requiredEntitlements: {(entity?.requiredEntitlements || []).join(', ') }</Typography>
+        <Typography>user.isEntitled: {isEntitled ? 'true' : 'false'}</Typography>
+        <Typography>user.existingEntitlements: {(existingEntitlements || []).join(', ')}</Typography>
+        <Typography>user.missingEntitlements: {(missingEntitlements || []).join(', ')}</Typography>
+      </Box>
     </Stack>
   );
 }

@@ -22,10 +22,14 @@ export function checkForEntitlements(
     (entitlement) => userEntitlements.includes(entitlement)
   );
 
+  const isEntitled = (requiredEntitlements || []).length > 0
+    ? existingEntitlements.length > 0
+    : true;
+
   return {
     existingEntitlements,
     missingEntitlements,
-    isEntitled: existingEntitlements.length > 0
+    isEntitled
   };
 }
 
