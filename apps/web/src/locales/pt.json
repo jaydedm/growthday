@@ -237,7 +237,8 @@
     "share": "Compartilhar",
     "shareOn": "Compartilhar em:",
     "shares": "divide",
-    "timeAgo": "{formattedLapsedSeconds} atrás"
+    "timeAgo": "{formattedLapsedSeconds} atrás",
+    "upgrade-your-plan": "Atualize seu plano"
   },
   "community": {
     "chat": {
@@ -1293,6 +1294,23 @@
       },
       "next": "PRÓXIMO",
       "title": "Em qual das seguintes opções você está interessado:"
+    },
+    "trial-transparency": {
+      "continue-button": "Continuar",
+      "step1": {
+        "description": "Desbloqueie nosso conjunto completo de ferramentas, Brendon AI, treinamento AO VIVO e cursos sob demanda.",
+        "title": "Hoje"
+      },
+      "step2": {
+        "description": "Enviaremos um lembrete de que seu teste terminará em breve.",
+        "title": "Em {trialReminderDaysLeft} dias"
+      },
+      "step3": {
+        "description": "<0>Você será cobrado em {formattedTrialEndDate}, cancele a qualquer momento antes.</0>",
+        "title": "Em {trialDaysLeft} dias"
+      },
+      "subtitle": "Primeiros {trialDays} dias grátis, depois {formattedSubscriptionAmount}/{subscriptionInterval}",
+      "title": "Seu teste de {trialDays} Day começou"
     }
   },
   "password-element": {

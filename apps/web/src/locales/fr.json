@@ -237,7 +237,8 @@
     "share": "Partagez",
     "shareOn": "Partagez sur:",
     "shares": "partage",
-    "timeAgo": "{formattedElapsedSeconds} il y a"
+    "timeAgo": "{formattedElapsedSeconds} il y a",
+    "upgrade-your-plan": "Améliorez votre plan"
   },
   "community": {
     "chat": {
@@ -1293,6 +1294,23 @@
       },
       "next": "SUIVANT",
       "title": "Parmi les propositions suivantes, laquelle vous intéresse:"
+    },
+    "trial-transparency": {
+      "continue-button": "Continuer",
+      "step1": {
+        "description": "Découvrez notre suite complète d'outils, Brendon AI, le coaching LIVE et les cours à la demande.",
+        "title": "Aujourd'hui"
+      },
+      "step2": {
+        "description": "Nous vous enverrons un rappel pour vous informer de la fin prochaine de votre période d'essai.",
+        "title": "Dans {TrialReminderDaysLeft} jours"
+      },
+      "step3": {
+        "description": "<0>Vous serez débité le {formattedTrialEndDate}, annulez à tout moment avant.</0>",
+        "title": "Dans {trialDaysLeft} jours"
+      },
+      "subtitle": "D'abord {TrialDays} jours gratuits, puis {formattedSubscriptionAmount}/{subscriptionInterval}",
+      "title": "Votre essai de {TrialDays} jours a commencé"
     }
   },
   "password-element": {

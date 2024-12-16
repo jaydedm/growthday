@@ -14,6 +14,7 @@ import {
   MediaErrorEvent,
   MediaPauseEvent,
   MediaPlayer,
+  MediaPlayerInstance,
   MediaPlayerProps,
   MediaPlayerQuery,
   MediaPlayEvent,
@@ -68,6 +69,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   entityLiveState?: EntityLiveState;
   entityType?: EntityType;
   canShowEndedOverlay?: boolean;
+  bricked?: boolean;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -116,6 +118,7 @@ export function VidstackPlayer({
   entityLiveState,
   entityType,
   canShowEndedOverlay,
+  bricked,
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
@@ -176,12 +179,17 @@ export function VidstackPlayer({
    * This event is fired when buffering ends and playback starts/resumes.
    */
   const handlePlaying = (event: MediaPlayingEvent) => {
-    if (entityId) {
-      sendPlaybackMetrics('Video Playback Buffer Completed', entityId);
-      sendPlaybackMetrics('Video Playback Started', entityId);
-    }
-    if (props.onPlaying) {
-      props.onPlaying(event);
+    if (bricked) {
+      event.target.currentTime = 0;
+      event.target.pause();
+    } else {
+      if (entityId) {
+        sendPlaybackMetrics('Video Playback Buffer Completed', entityId);
+        sendPlaybackMetrics('Video Playback Started', entityId);
+      }
+      if (props.onPlaying) {
+        props.onPlaying(event);
+      }
     }
   };
 
@@ -331,6 +339,9 @@ export function VidstackPlayer({
         height: 'auto',
         width: '100%',
         containerType: 'inline-size',
+        '& .vds-controls': {
+          display: bricked ? 'none !important' : undefined
+        },
         '@container (max-width: 439px)': {
           '.bricked-overlay': {
             height: '100%',
@@ -386,6 +397,7 @@ export function VidstackPlayer({
         </>
       ) : (
         <MediaPlayer
+          tabIndex={bricked ? -1 : undefined}
           src=""
           // @ts-ignore
           onProviderChange={onProviderChange}
@@ -438,9 +450,9 @@ export function VidstackPlayer({
             smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
             slots={{
               afterSettingsMenu: (
-                <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? {zIndex: 0} : {}}>
+                <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? { zIndex: 0 } : {}}>
                   <OpenLink href={pathname} />
-                  <SocialShareButton isTextButton title='Share' appendedPathname={'/campaign/daily-fire'} sx={{color: 'white'}}/>
+                  <SocialShareButton isTextButton title='Share' appendedPathname={'/campaign/daily-fire'} sx={{ color: 'white' }} />
                   <DragHandle />
                   <CloseButton />
                 </div>

@@ -237,7 +237,8 @@
     "share": "Share",
     "shareOn": "Share On:",
     "shares": "shares",
-    "timeAgo": "{formattedElapsedSeconds} ago"
+    "timeAgo": "{formattedElapsedSeconds} ago",
+    "upgrade-your-plan": "Upgrade Your Plan"
   },
   "community": {
     "chat": {
@@ -1293,6 +1294,23 @@
       },
       "next": "NEXT",
       "title": "Which of the following are you interested in:"
+    },
+    "trial-transparency": {
+      "continue-button": "Continue",
+      "step1": {
+        "description": "Unlock our full suite of tools, Brendon AI, LIVE coaching, and on-demand courses.",
+        "title": "Today"
+      },
+      "step2": {
+        "description": "We'll send you a reminder that your trial is ending soon.",
+        "title": "In {trialReminderDaysLeft} days"
+      },
+      "step3": {
+        "description": "You'll be charged on {formattedTrialEndDate}, <0>cancel anytime</0> before.",
+        "title": "In {trialDaysLeft} days"
+      },
+      "subtitle": "First {trialDays} days free, then {formattedSubscriptionAmount}/{subscriptionInterval}",
+      "title": "Your {trialDays} Day Trial has started"
     }
   },
   "password-element": {
