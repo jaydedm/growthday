@@ -60,7 +60,7 @@ export default async function LearnPage(
   );
   queryClient.prefetchQuery(
     browseEntities(graphqlClient, EntityType.REPLAY, {
-      sortField: 'publishAt',
+      sortField: 'startTime',
       sortDirection: 'DESC',
       numResults: NUMBER_OF_ITEMS,
       userEntitlements
@@ -124,7 +124,7 @@ export default async function LearnPage(
             path="/learn/replays"
             title={<Trans id="learn.replaysTitle">Replays</Trans>}
             entityType={EntityType.REPLAY}
-            sortField="publishAt"
+            sortField="startTime"
             sortDirection="DESC"
             numItems={NUMBER_OF_ITEMS}
             userEntitlements={userEntitlements}
@@ -212,7 +212,7 @@ export default async function LearnPage(
             path="/learn/replays/tag/ultra"
             entityType={EntityType.REPLAY}
             tags={['ultra']}
-            sortField="publishAt"
+            sortField="startTime"
             sortDirection="DESC"
             numItems={NUMBER_OF_ITEMS}
             userEntitlements={userEntitlements}
@@ -239,7 +239,7 @@ export default async function LearnPage(
                 path="/learn/replays/tag/ultra"
                 entityType={EntityType.REPLAY}
                 tags={['chpc']}
-                sortField="publishAt"
+                sortField="startTime"
                 sortDirection="DESC"
                 numItems={NUMBER_OF_ITEMS}
                 userEntitlements={userEntitlements}
