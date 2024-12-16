@@ -20,17 +20,17 @@ import com.amplifyframework.auth.result.AuthSignUpResult
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
-import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import com.growthday.enums.ParameterStoreKey
 import com.growthday.services.BrazeService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
 import com.growthday.services.analytics.AnalyticsService
-import com.growthday.services.api.response.Response
+import com.growthday.services.api.requests.hasOnboarded
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.growthday.services.api.requests.completeProfile as requestCompleteProfile
@@ -40,7 +40,6 @@ class AuthSessionModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
     private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
-    private val getUserProfilerUseCase: GetUserProfileUseCase,
 ) : ViewModel() {
 
     companion object {
@@ -76,9 +75,11 @@ class AuthSessionModel @Inject constructor(
             try {
                 val session = Amplify.Auth.fetchAuthSession()
                 if (session.isSignedIn) {
-                    populateUserAttributes()
+                    fetchHasOnboarded()
+                    fetchUserUuid()
                     identify()
                     authStatus.value = AuthStatus.SIGNED_IN
+                    populateUserAttributes()
                 } else {
                     authStatus.value = AuthStatus.SIGNED_OUT
                 }
@@ -121,13 +122,8 @@ class AuthSessionModel @Inject constructor(
         return user
     }
 
-    private suspend fun AuthSessionModel.fetchHasOnboarded() {
-        getUserProfilerUseCase.invoke().collect { response ->
-            if (response is Response.Success) {
-                val attributes = response.data.attributes
-                hasOnboarded.value = attributes?.intents?.isNotEmpty() == true
-            }
-        }
+    private suspend fun fetchHasOnboarded() {
+        hasOnboarded.update { hasOnboarded() }
     }
 
     suspend fun identify() {
@@ -142,7 +138,7 @@ class AuthSessionModel @Inject constructor(
     fun signIn(
         email: String,
         password: String,
-        migrationOptions: AWSCognitoAuthSignInOptions? = null
+        migrationOptions: AWSCognitoAuthSignInOptions? = null,
     ) {
         clearErrors()
         if (!isAuthenticating.value) {
