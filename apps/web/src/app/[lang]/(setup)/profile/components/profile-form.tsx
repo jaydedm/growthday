@@ -111,6 +111,7 @@ export function ProfileForm() {
             id="first-name-input"
             data-testid="first-name-input"
             name="given_name"
+            autoComplete='given-name'
             label={
               <Trans id="profile-complete-form.first-name-label">
                 First Name
@@ -142,6 +143,7 @@ export function ProfileForm() {
             id="last-name-input"
             data-testid="last-name-input"
             name="family_name"
+            autoComplete='family-name'
             label={
               <Trans id="profile-complete-form.last-name-label">
                 Last Name
@@ -175,6 +177,7 @@ export function ProfileForm() {
           data-testid="password-input"
           name="password"
           type="password"
+          autoComplete='new-password'
           label={
             <Trans id="profile-complete-form.password-label">Password</Trans>
           }
