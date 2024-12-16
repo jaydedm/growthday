@@ -5,13 +5,15 @@ import Foundation
 public struct StripeSubscription: Embeddable {
   var id: String
   var status: StripeSubscriptionStatus?
-  var periodStart: String?
-  var periodEnd: String?
-  var trialStart: String?
-  var trialEnd: String?
-  var canceledAt: String?
-  var endedAt: String?
-  var createdAt: String?
-  var startDate: String?
-  var lineItems: [StripeSubscriptionLineItem?]
+  var periodStart: Temporal.DateTime?
+  var periodEnd: Temporal.DateTime?
+  var trialStart: Temporal.DateTime?
+  var trialEnd: Temporal.DateTime?
+  var canceledAt: Temporal.DateTime?
+  var endedAt: Temporal.DateTime?
+  var createdAt: Temporal.DateTime?
+  var startDate: Temporal.DateTime?
+  var item: StripePurchaseLineItem
+  var product: ProductCustomType
+  var type: StripeSubscriptionType?
 }

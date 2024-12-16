@@ -12,6 +12,7 @@ public struct Meetup: Model {
   public var roomUrl: String?
   public var startTime: Temporal.DateTime
   public var duration: Double
+  public var chatRoomId: String?
   internal var _author: LazyReference<UserProfile>
   public var author: UserProfile?   {
       get async throws { 
@@ -33,6 +34,7 @@ public struct Meetup: Model {
       roomUrl: String? = nil,
       startTime: Temporal.DateTime,
       duration: Double,
+      chatRoomId: String? = nil,
       author: UserProfile? = nil,
       rsvpCount: Int? = nil,
       rsvps: List<EventRsvp>? = [],
@@ -46,6 +48,7 @@ public struct Meetup: Model {
       roomUrl: roomUrl,
       startTime: startTime,
       duration: duration,
+      chatRoomId: chatRoomId,
       author: author,
       rsvpCount: rsvpCount,
       rsvps: rsvps,
@@ -62,6 +65,7 @@ public struct Meetup: Model {
       roomUrl: String? = nil,
       startTime: Temporal.DateTime,
       duration: Double,
+      chatRoomId: String? = nil,
       author: UserProfile? = nil,
       rsvpCount: Int? = nil,
       rsvps: List<EventRsvp>? = [],
@@ -77,6 +81,7 @@ public struct Meetup: Model {
       self.roomUrl = roomUrl
       self.startTime = startTime
       self.duration = duration
+      self.chatRoomId = chatRoomId
       self._author = LazyReference(author)
       self.rsvpCount = rsvpCount
       self.rsvps = rsvps
@@ -98,6 +103,7 @@ public struct Meetup: Model {
       roomUrl = try? values.decode(String?.self, forKey: .roomUrl)
       startTime = try values.decode(Temporal.DateTime.self, forKey: .startTime)
       duration = try values.decode(Double.self, forKey: .duration)
+      chatRoomId = try? values.decode(String?.self, forKey: .chatRoomId)
       _author = try values.decodeIfPresent(LazyReference<UserProfile>.self, forKey: .author) ?? LazyReference(identifiers: nil)
       rsvpCount = try? values.decode(Int?.self, forKey: .rsvpCount)
       rsvps = try values.decodeIfPresent(List<EventRsvp>?.self, forKey: .rsvps) ?? .init()
@@ -116,6 +122,7 @@ public struct Meetup: Model {
       try container.encode(roomUrl, forKey: .roomUrl)
       try container.encode(startTime, forKey: .startTime)
       try container.encode(duration, forKey: .duration)
+      try container.encode(chatRoomId, forKey: .chatRoomId)
       try container.encode(_author, forKey: .author)
       try container.encode(rsvpCount, forKey: .rsvpCount)
       try container.encode(rsvps, forKey: .rsvps)

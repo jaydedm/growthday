@@ -27,8 +27,8 @@ extension StripeTransactionLineItem {
     model.fields(
       .field(stripeTransactionLineItem.title, is: .required, ofType: .string),
       .field(stripeTransactionLineItem.description, is: .required, ofType: .string),
-      .field(stripeTransactionLineItem.periodStart, is: .optional, ofType: .string),
-      .field(stripeTransactionLineItem.periodEnd, is: .optional, ofType: .string),
+      .field(stripeTransactionLineItem.periodStart, is: .optional, ofType: .dateTime),
+      .field(stripeTransactionLineItem.periodEnd, is: .optional, ofType: .dateTime),
       .field(stripeTransactionLineItem.priceId, is: .optional, ofType: .string),
       .field(stripeTransactionLineItem.amount, is: .required, ofType: .int),
       .field(stripeTransactionLineItem.tax, is: .required, ofType: .int),

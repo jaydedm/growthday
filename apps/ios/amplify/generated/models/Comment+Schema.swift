@@ -43,6 +43,7 @@ extension Comment {
     model.attributes(
       .index(fields: ["id"], name: nil),
       .index(fields: ["threadId", "parentId", "createdAt"], name: "commentsByThreadIdAndParentIdAndCreatedAt"),
+      .index(fields: ["threadId", "pinnedState", "createdAt"], name: "commentsByThreadIdAndPinnedStateAndCreatedAt"),
       .index(fields: ["type", "createdAt"], name: "byType"),
       .primaryKey(fields: [comment.id])
     )

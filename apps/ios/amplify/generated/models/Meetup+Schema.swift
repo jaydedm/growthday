@@ -14,6 +14,7 @@ extension Meetup {
     case roomUrl
     case startTime
     case duration
+    case chatRoomId
     case author
     case rsvpCount
     case rsvps
@@ -56,6 +57,7 @@ extension Meetup {
       .field(meetup.roomUrl, is: .optional, ofType: .string),
       .field(meetup.startTime, is: .required, ofType: .dateTime),
       .field(meetup.duration, is: .required, ofType: .double),
+      .field(meetup.chatRoomId, is: .optional, ofType: .string),
       .belongsTo(meetup.author, is: .optional, ofType: UserProfile.self, targetNames: ["owner"]),
       .field(meetup.rsvpCount, is: .optional, ofType: .int),
       .hasMany(meetup.rsvps, is: .optional, ofType: EventRsvp.self, associatedFields: [EventRsvp.keys.meetup]),
@@ -97,6 +99,9 @@ extension ModelPath where ModelType == Meetup {
     }
   public var duration: FieldPath<Double>   {
       double("duration") 
+    }
+  public var chatRoomId: FieldPath<String>   {
+      string("chatRoomId") 
     }
   public var author: ModelPath<UserProfile>   {
       UserProfile.Path(name: "author", parent: self) 

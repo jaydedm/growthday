@@ -5,7 +5,7 @@ import Foundation
 // Contains the set of classes that conforms to the `Model` protocol. 
 
 final public class AmplifyModels: AmplifyModelRegistration {
-  public let version: String = "4abc83a6c61afc7085ebd946b3054f84"
+  public let version: String = "8c2d4bb87b79455e3fba078816c1c7da"
   
   public func registerModels(registry: ModelRegistry.Type) {
     ModelRegistry.register(modelType: Asset.self)
@@ -42,5 +42,9 @@ final public class AmplifyModels: AmplifyModelRegistration {
     ModelRegistry.register(modelType: OfferingStack.self)
     ModelRegistry.register(modelType: OfferingStackUpsell.self)
     ModelRegistry.register(modelType: Meetup.self)
+    ModelRegistry.register(modelType: GiftRecipient.self)
+    ModelRegistry.register(modelType: TeamMember.self)
+    ModelRegistry.register(modelType: Team.self)
+    ModelRegistry.register(modelType: CourseCertificate.self)
   }
 }

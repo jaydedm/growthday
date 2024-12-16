@@ -10,7 +10,9 @@ extension Offering {
     case heading
     case image
     case description
+    case redirectUrl
     case cta
+    case media
     case type
     case products
     case overrides
@@ -48,7 +50,9 @@ extension Offering {
       .field(offering.heading, is: .optional, ofType: .string),
       .field(offering.image, is: .optional, ofType: .embedded(type: CdnImage.self)),
       .field(offering.description, is: .optional, ofType: .string),
+      .field(offering.redirectUrl, is: .optional, ofType: .string),
       .field(offering.cta, is: .optional, ofType: .string),
+      .hasOne(offering.media, is: .optional, ofType: Asset.self, associatedFields: [Asset.keys.offering]),
       .field(offering.type, is: .optional, ofType: .enum(type: OfferingType.self)),
       .hasMany(offering.products, is: .optional, ofType: OfferingProduct.self, associatedFields: [OfferingProduct.keys.offering]),
       .field(offering.overrides, is: .optional, ofType: .embedded(type: OfferingOverrides.self)),
@@ -81,8 +85,14 @@ extension ModelPath where ModelType == Offering {
   public var description: FieldPath<String>   {
       string("description") 
     }
+  public var redirectUrl: FieldPath<String>   {
+      string("redirectUrl") 
+    }
   public var cta: FieldPath<String>   {
       string("cta") 
+    }
+  public var media: ModelPath<Asset>   {
+      Asset.Path(name: "media", parent: self) 
     }
   public var products: ModelPath<OfferingProduct>   {
       OfferingProduct.Path(name: "products", isCollection: true, parent: self) 

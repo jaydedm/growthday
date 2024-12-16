@@ -31,6 +31,7 @@ extension ChecklistItem {
     
     model.attributes(
       .index(fields: ["owner", "date"], name: "checklistItemsByOwnerAndDate"),
+      .index(fields: ["owner", "frequency", "weekday"], name: "checklistItemsByOwnerAndFrequencyAndWeekday"),
       .primaryKey(fields: [checklistItem.id])
     )
     

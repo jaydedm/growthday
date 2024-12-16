@@ -15,7 +15,9 @@ extension StripeSubscription {
     case endedAt
     case createdAt
     case startDate
-    case lineItems
+    case item
+    case product
+    case type
   }
   
   public static let keys = CodingKeys.self
@@ -30,15 +32,17 @@ extension StripeSubscription {
     model.fields(
       .field(stripeSubscription.id, is: .required, ofType: .string),
       .field(stripeSubscription.status, is: .optional, ofType: .enum(type: StripeSubscriptionStatus.self)),
-      .field(stripeSubscription.periodStart, is: .optional, ofType: .string),
-      .field(stripeSubscription.periodEnd, is: .optional, ofType: .string),
-      .field(stripeSubscription.trialStart, is: .optional, ofType: .string),
-      .field(stripeSubscription.trialEnd, is: .optional, ofType: .string),
-      .field(stripeSubscription.canceledAt, is: .optional, ofType: .string),
-      .field(stripeSubscription.endedAt, is: .optional, ofType: .string),
-      .field(stripeSubscription.createdAt, is: .optional, ofType: .string),
-      .field(stripeSubscription.startDate, is: .optional, ofType: .string),
-      .field(stripeSubscription.lineItems, is: .required, ofType: .embeddedCollection(of: StripeSubscriptionLineItem.self))
+      .field(stripeSubscription.periodStart, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.periodEnd, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.trialStart, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.trialEnd, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.canceledAt, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.endedAt, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.createdAt, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.startDate, is: .optional, ofType: .dateTime),
+      .field(stripeSubscription.item, is: .required, ofType: .embedded(type: StripePurchaseLineItem.self)),
+      .field(stripeSubscription.product, is: .required, ofType: .embedded(type: ProductCustomType.self)),
+      .field(stripeSubscription.type, is: .optional, ofType: .enum(type: StripeSubscriptionType.self))
     )
     }
 }

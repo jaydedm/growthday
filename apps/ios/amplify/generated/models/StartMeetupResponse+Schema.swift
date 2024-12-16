@@ -7,6 +7,7 @@ extension StartMeetupResponse {
    public enum CodingKeys: String, ModelKey {
     case token
     case url
+    case chatRoomId
   }
   
   public static let keys = CodingKeys.self
@@ -20,7 +21,8 @@ extension StartMeetupResponse {
     
     model.fields(
       .field(startMeetupResponse.token, is: .optional, ofType: .string),
-      .field(startMeetupResponse.url, is: .optional, ofType: .string)
+      .field(startMeetupResponse.url, is: .optional, ofType: .string),
+      .field(startMeetupResponse.chatRoomId, is: .optional, ofType: .string)
     )
     }
 }

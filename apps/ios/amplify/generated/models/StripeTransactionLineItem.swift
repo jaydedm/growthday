@@ -5,8 +5,8 @@ import Foundation
 public struct StripeTransactionLineItem: Embeddable {
   var title: String
   var description: String
-  var periodStart: String?
-  var periodEnd: String?
+  var periodStart: Temporal.DateTime?
+  var periodEnd: Temporal.DateTime?
   var priceId: String?
   var amount: Int
   var tax: Int

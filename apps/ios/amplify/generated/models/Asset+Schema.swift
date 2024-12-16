@@ -10,6 +10,7 @@ extension Asset {
     case title
     case description
     case assetType
+    case offering
     case entity
     case createdAt
     case updatedAt
@@ -42,6 +43,7 @@ extension Asset {
       .field(asset.title, is: .optional, ofType: .string),
       .field(asset.description, is: .optional, ofType: .string),
       .field(asset.assetType, is: .required, ofType: .enum(type: AssetType.self)),
+      .belongsTo(asset.offering, is: .optional, ofType: Offering.self, targetNames: ["offeringId"]),
       .belongsTo(asset.entity, is: .optional, ofType: Entity.self, targetNames: ["entityId"]),
       .field(asset.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(asset.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -68,6 +70,9 @@ extension ModelPath where ModelType == Asset {
     }
   public var description: FieldPath<String>   {
       string("description") 
+    }
+  public var offering: ModelPath<Offering>   {
+      Offering.Path(name: "offering", parent: self) 
     }
   public var entity: ModelPath<Entity>   {
       Entity.Path(name: "entity", parent: self) 

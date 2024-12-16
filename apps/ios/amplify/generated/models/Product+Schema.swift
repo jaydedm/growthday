@@ -6,16 +6,17 @@ extension Product {
   // MARK: - CodingKeys 
    public enum CodingKeys: String, ModelKey {
     case id
-    case readableTitle
-    case title
-    case source
-    case frequency
-    case stripePriceId
-    case stripeProductId
-    case productSku
+    case name
+    case description
+    case productNamespace
+    case store
+    case productCategory
+    case billingInterval
+    case businessUnit
+    case priceId
+    case productId
     case subscriptionGroup
-    case subscriptionGroupOrder
-    case entitlement
+    case entitlements
     case offerings
     case createdAt
     case updatedAt
@@ -38,25 +39,24 @@ extension Product {
     model.syncPluralName = "Products"
     
     model.attributes(
-      .index(fields: ["source"], name: "productsBySource"),
-      .index(fields: ["stripePriceId"], name: "productsByStripePriceId"),
-      .index(fields: ["productSku"], name: "productsByProductSku"),
-      .index(fields: ["subscriptionGroup"], name: "productsBySubscriptionGroup"),
+      .index(fields: ["store", "subscriptionGroup"], name: "productsByStoreAndSubscriptionGroup"),
+      .index(fields: ["productId", "store", "priceId"], name: "productsByProductIdAndStoreAndPriceId"),
       .primaryKey(fields: [product.id])
     )
     
     model.fields(
       .field(product.id, is: .required, ofType: .string),
-      .field(product.readableTitle, is: .required, ofType: .string),
-      .field(product.title, is: .optional, ofType: .string),
-      .field(product.source, is: .optional, ofType: .enum(type: ProductSource.self)),
-      .field(product.frequency, is: .optional, ofType: .enum(type: ProductFrequency.self)),
-      .field(product.stripePriceId, is: .optional, ofType: .string),
-      .field(product.stripeProductId, is: .optional, ofType: .string),
-      .field(product.productSku, is: .optional, ofType: .string),
+      .field(product.name, is: .required, ofType: .string),
+      .field(product.description, is: .optional, ofType: .string),
+      .field(product.productNamespace, is: .required, ofType: .string),
+      .field(product.store, is: .optional, ofType: .enum(type: ProductStore.self)),
+      .field(product.productCategory, is: .optional, ofType: .string),
+      .field(product.billingInterval, is: .optional, ofType: .enum(type: ProductBillingInterval.self)),
+      .field(product.businessUnit, is: .optional, ofType: .enum(type: ProductBusinessUnit.self)),
+      .field(product.priceId, is: .optional, ofType: .string),
+      .field(product.productId, is: .required, ofType: .string),
       .field(product.subscriptionGroup, is: .optional, ofType: .enum(type: ProductSubscriptionGroup.self)),
-      .field(product.subscriptionGroupOrder, is: .optional, ofType: .int),
-      .field(product.entitlement, is: .optional, ofType: .embedded(type: ProductEntitlement.self)),
+      .field(product.entitlements, is: .optional, ofType: .embeddedCollection(of: EntitlementCustomType.self)),
       .hasMany(product.offerings, is: .optional, ofType: OfferingProduct.self, associatedFields: [OfferingProduct.keys.product]),
       .field(product.createdAt, is: .optional, isReadOnly: true, ofType: .dateTime),
       .field(product.updatedAt, is: .optional, isReadOnly: true, ofType: .dateTime)
@@ -75,23 +75,23 @@ extension ModelPath where ModelType == Product {
   public var id: FieldPath<String>   {
       string("id") 
     }
-  public var readableTitle: FieldPath<String>   {
-      string("readableTitle") 
+  public var name: FieldPath<String>   {
+      string("name") 
     }
-  public var title: FieldPath<String>   {
-      string("title") 
+  public var description: FieldPath<String>   {
+      string("description") 
     }
-  public var stripePriceId: FieldPath<String>   {
-      string("stripePriceId") 
+  public var productNamespace: FieldPath<String>   {
+      string("productNamespace") 
     }
-  public var stripeProductId: FieldPath<String>   {
-      string("stripeProductId") 
+  public var productCategory: FieldPath<String>   {
+      string("productCategory") 
     }
-  public var productSku: FieldPath<String>   {
-      string("productSku") 
+  public var priceId: FieldPath<String>   {
+      string("priceId") 
     }
-  public var subscriptionGroupOrder: FieldPath<Int>   {
-      int("subscriptionGroupOrder") 
+  public var productId: FieldPath<String>   {
+      string("productId") 
     }
   public var offerings: ModelPath<OfferingProduct>   {
       OfferingProduct.Path(name: "offerings", isCollection: true, parent: self) 
