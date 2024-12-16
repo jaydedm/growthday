@@ -20,6 +20,8 @@ import { styled } from '@mui/material/styles';
 import dayjs from 'dayjs';
 import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 export function EntityCommentsEditor({
   threadId,
@@ -59,6 +61,10 @@ export function EntityCommentsEditor({
         setImages([]);
       }
     });
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [Entitlement.MASTERY]
+  });
 
   const isEmpty = !value?.length;
   const submitComment = async () => {
@@ -122,6 +128,7 @@ export function EntityCommentsEditor({
         position: 'relative',
         color: muiTheme.palette.text.primary,
         width: '100%',
+        pointerEvents: !isEntitled ? 'none' : undefined,
         ...(isSecondary
           ? {
               marginLeft: '-0.25rem'
@@ -135,7 +142,13 @@ export function EntityCommentsEditor({
         noBorder
         ref={editorRef}
         content={value}
-        onChange={setValue}
+        onChange={(val) => {
+          if (isEntitled) {
+            setValue(val);
+          } else {
+            showUpsell();
+          }
+        }}
         placeholder={
           editorPlaceHolder || i18n.t('entity-comment.editor-placeholder')
         }

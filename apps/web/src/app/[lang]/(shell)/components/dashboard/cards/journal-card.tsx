@@ -15,6 +15,8 @@ import {
   sendBrazeDashboardTaskStartedEvent
 } from '../utils/send-braze-dashboard-events';
 import { useQueryClient } from '@tanstack/react-query';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 export function JournalCard({ card, onComplete }: DashboardCardProps) {
   const queryClient = useQueryClient();
@@ -27,6 +29,10 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
     </Typography>
   );
   const { data: list } = useListJournalsByParentId({ parentId });
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [Entitlement.MASTERY]
+  })
 
   const onStableComplete = useStableCallback(onComplete);
 
@@ -51,9 +57,13 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
         />
         <CardContent
           onClick={() => {
-            const isComplete = dashboardCardItemCompleted(queryClient, 'JOURNAL');
-            if (!isComplete) {
-              sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
+            if (!isEntitled) {
+              showUpsell();
+            } else {
+              const isComplete = dashboardCardItemCompleted(queryClient, 'JOURNAL');
+              if (!isComplete) {
+                sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
+              }
             }
           }}
         >
@@ -61,6 +71,7 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
             parentId={parentId}
             customPrompt={card.customPrompt}
             customPromptImage={card.image}
+            readOnly={!isEntitled}
           />
         </CardContent>
       </Box>

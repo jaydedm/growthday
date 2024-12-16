@@ -11,7 +11,8 @@ import { LifescoreType } from '../constants/labels';
 import upperFirst from 'lodash-es/upperFirst';
 import { dailyHabits, DailyOrMonthlyHabit } from '../constants/daily-habits';
 import { monthlyHabits } from '../constants/monthly-habits';
-import useStableCallback from '@/hooks/use-stable-callback';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 const scoreNameMap: Record<
   LifescoreType,
@@ -37,6 +38,10 @@ export function useLifescoreState(
 ) {
   const currentStep = lifescoresStore.useTracked.assessmentStep();
   const scores = lifescoresStore.useTracked.scores();
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [Entitlement.MASTERY]
+  });
 
   const {
     mutateAsync: createDailyLifescore,
@@ -94,18 +99,29 @@ export function useLifescoreState(
 
   const onScoreClick = useCallback(
     (scoreName: DailyScoreName | MonthlyScoreName, scoreValue: number) => {
-      lifescoresStore.set.updateScore(scoreName, scoreValue);
-      const nextStep = currentStep + 1;
-      if (currentStep < scoresNames.length) {
-        // If next step is available, set next step
-        lifescoresStore.set.assessmentStep(nextStep);
-      } else if (onStepsComplete) {
-        onStepsComplete(nextStep);
+      if (!isEntitled) {
+        showUpsell();
       } else {
-        handleSubmit();
+        lifescoresStore.set.updateScore(scoreName, scoreValue);
+        const nextStep = currentStep + 1;
+        if (currentStep < scoresNames.length) {
+          // If next step is available, set next step
+          lifescoresStore.set.assessmentStep(nextStep);
+        } else if (onStepsComplete) {
+          onStepsComplete(nextStep);
+        } else {
+          handleSubmit();
+        }
       }
     },
-    [onStepsComplete, currentStep, scoresNames.length, handleSubmit]
+    [
+      onStepsComplete,
+      currentStep,
+      scoresNames.length,
+      handleSubmit,
+      isEntitled,
+      showUpsell
+    ]
   );
 
   return {

@@ -15,6 +15,7 @@ import {
   getSortedChallengeDays,
   isChallengeEvergreen
 } from '../../utils/challenge-utils';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 export type UseJoinChallengeOptions = {
   entity: ParentEntityItem;
@@ -35,8 +36,13 @@ export function useJoinChallenge({
   const setWelcomeModalVisible = challengesStore.set.setWelcomeVideoVisible;
 
   const userId = authStore.useTracked.userId();
+
   const { mutateAsync: joinChallenge, isPending: isJoining } =
     useJoinChallengeMutation();
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: entity.requiredEntitlements as string[] || []
+  });
 
   useEffect(() => {
     setCurrentProgressId(entity.id, progressIdProp);
@@ -46,6 +52,10 @@ export function useJoinChallenge({
     if (!isSignedIn) {
       router.push('/sign-in');
       return;
+    }
+
+    if (!isEntitled) {
+      showUpsell();
     }
 
     // When the challenge is evergreen, progress should start at beginning of the current day

@@ -16,6 +16,8 @@ import Stack from '@mui/material/Stack';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -41,6 +43,11 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const { i18n } = useLingui();
   const isEditing = checklistStore.use.isEditing();
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [Entitlement.MASTERY]
+  });
+
   /**
    * Input properties specific to the text input, rather than it's MUI TextField component wrapper.
    */
@@ -58,7 +65,9 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   } as const;
 
   const handleCreate = async () => {
-    if (title.length > 0) {
+    if (!isEntitled) {
+      showUpsell();
+    } else if (title.length > 0) {
       analytics.track('Click', {
         element_id: 'checklist-new-item-save-button',
         parent_id: 'Checklists',
@@ -90,7 +99,10 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
    * Handle the text input keydown event.
    */
   const handleKeyDown = async (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' && title.trim()) {
+    if (!isEntitled) {
+      event.preventDefault();
+      showUpsell();
+    } else if (event.key === 'Enter' && title.trim()) {
       // shift + enter creates new line
       if (event.shiftKey) return;
       event.preventDefault();
