@@ -1,5 +1,12 @@
-import { Tags } from 'aws-cdk-lib';
+import { Duration, Tags } from 'aws-cdk-lib';
 import * as certificatemanager from 'aws-cdk-lib/aws-certificatemanager';
+import { CfnUserPool } from 'aws-cdk-lib/aws-cognito';
+import { PolicyStatement, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
+import { Alias, Key } from 'aws-cdk-lib/aws-kms';
+import { ParamsAndSecretsLayerVersion, ParamsAndSecretsVersions, Runtime, Tracing } from 'aws-cdk-lib/aws-lambda';
+import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
+import { Construct } from 'constructs';
+import { fileURLToPath } from 'url';
 import { Backend } from '../backend';
 
 const { COGNITO_CUSTOM_DOMAIN, COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN } =
@@ -88,5 +95,81 @@ export function overrideAuthResources(backend: Backend) {
         }
       }
     });
+  }
+  const kmsKey = new Key(
+    cfnUserPool,
+    'CognitoKmsKey',
+    {
+      description:
+        'KMS Key for Cognito to communicate with custom email sender Lambda',
+      enableKeyRotation: true
+    }
+  );
+  const keyAlias = kmsKey.addAlias(`alias/${backend.stack.stackName}-cognito-key`);
+  Tags.of(kmsKey).add('billing', 'GrowthDay 3.0');
+  const customEmailSenderLambda = new CustomEmailSenderConstruct(
+    backend.auth.stack,
+    'CustomEmailSender',
+    {
+      kmsKey,
+      kmsAlias: keyAlias,
+      userPool: cfnUserPool
+    }
+  )
+  cfnUserPool.addPropertyOverride(
+    'LambdaConfig',
+    {
+      PostConfirmation:
+        backend.postSignupConfirmation.resources.lambda.functionArn,
+      CustomEmailSender: {
+        LambdaArn: customEmailSenderLambda.lambdaFunction.functionArn,
+        LambdaVersion: 'V1_0'
+      },
+      KMSKeyID: kmsKey.keyArn
+    }
+  );
+}
+
+interface CustomEmailSenderProps {
+  kmsKey: Key,
+  kmsAlias: Alias,
+  userPool: CfnUserPool
+}
+
+class CustomEmailSenderConstruct extends Construct {
+  public readonly lambdaFunction: NodejsFunction;
+
+  constructor(scope: Construct, id: string, props: CustomEmailSenderProps) {
+    super(scope, id);
+    this.lambdaFunction = new NodejsFunction(this, 'CustomEmailSender', {
+      entry: fileURLToPath(new URL('../functions/auth/custom-email-sender/handler.ts', import.meta.url)),
+      memorySize: 1024,
+      timeout: Duration.seconds(10),
+      runtime: Runtime.NODEJS_20_X,
+      tracing: Tracing.ACTIVE,
+      initialPolicy: [
+        new PolicyStatement({
+          actions: ['ssm:GetParameter*'],
+          resources: [`arn:aws:ssm:${props.userPool.stack.region}:${props.userPool.stack.account}:parameter/shared/braze/*`]
+        })
+      ],
+      paramsAndSecrets: ParamsAndSecretsLayerVersion.fromVersion(ParamsAndSecretsVersions.V1_0_103),
+      environment: {
+        KMS_KEY_ARN: props.kmsKey.keyArn,
+        KMS_KEY_ALIAS: props.kmsAlias.aliasArn,
+        POWERTOOLS_SERVICE_NAME: 'custom-email-sender',
+        POWERTOOLS_LOG_LEVEL: process.env.LOG_LEVEL || 'INFO',
+      }
+    });
+    props.kmsKey.grantDecrypt(this.lambdaFunction);
+    this.lambdaFunction.addPermission('AllowCognitoServiceInvoke', {
+      principal: new ServicePrincipal('cognito-idp.amazonaws.com'),
+      action: 'lambda:InvokeFunction',
+      sourceArn: props.userPool.attrArn
+    });
+    // this.lambdaFunction.role?.addManagedPolicy({
+    //   managedPolicyArn: 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+    // });
+    Tags.of(this.lambdaFunction).add('billing', 'GrowthDay 3.0');
   }
 }
