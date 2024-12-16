@@ -105,6 +105,7 @@ export const listEntitySelectionSet = [
   'order',
   'rootEntityId',
   'liveState',
+  'requiredEntitlements',
   'images.*'
 ] as const;
 export type ListEntityItem = OverridePathToArray<

@@ -226,6 +226,7 @@
     "brendonAI": "Brendon AI",
     "cancel": "Annuler",
     "continue": "Continuer",
+    "learn-more": "En savoir plus",
     "next": "Suivant",
     "previous": "Précédent",
     "readLess": "Lire moins",
@@ -1783,6 +1784,11 @@
   "teams": {
     "buy": {
       "min-seat": "Au moins 10 places sont requises"
+    }
+  },
+  "upsell-dialog": {
+    "ultra": {
+      "description": "Rejoignez le groupe privé et l'accélérateur de réussite de Brendon Burchard pour faire avancer votre vie et votre entreprise!"
     }
   },
   "upsell": {

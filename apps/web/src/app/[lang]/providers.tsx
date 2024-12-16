@@ -36,6 +36,15 @@ const UpsellProvider = dynamic(
     ),
   { ssr: false }
 );
+
+const UpsellRedirectProvider = dynamic(
+  () =>
+    import('@/entitlements/components/upsell-redirect/upsell-redirect-provider').then(
+      (mod) => mod.UpsellRedirectProvider
+    ),
+  { ssr: false }
+);
+
 const FeedbackProvider = dynamic(
   () => import('@/libs/feedback/provider').then((mod) => mod.FeedbackProvider),
   { ssr: false }
@@ -126,6 +135,7 @@ export function Providers({
                     <AppSnackbarProvider />
                     <FeedbackProvider />
                     <UpsellProvider />
+                    <UpsellRedirectProvider />
                   </CssVarsProvider>
                   <ReactQueryDevtools initialIsOpen={false} />
                 </ReactQueryStreamedHydration>

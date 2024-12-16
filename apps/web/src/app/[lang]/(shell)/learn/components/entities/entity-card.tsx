@@ -15,6 +15,10 @@ import CardActionArea from '@mui/material/CardActionArea';
 import Image from 'next/image';
 import { ReactNode, useMemo } from 'react';
 import { useIntersectionObserver } from 'usehooks-ts';
+import { useRouter } from '@/hooks/use-router';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
+import { upsellRedirectDialogStore } from '@/stores/upsell-redirect-dialog-store';
 
 export type TrackingProps = {
   interactionSessionId?: string;
@@ -43,7 +47,17 @@ export function EntityCard({
   aspectRatio,
   trackingProps
 }: EntityCardProps) {
+  const router = useRouter();
   const title = entity.title ?? 'Title';
+
+  const {
+    entityRequiresUltra,
+    entityRequiresCHPC,
+    isEntitled,
+    showUpsell
+  } = useUpsellOffering({
+    requiredEntitlements: entity.requiredEntitlements as string[] || []
+  });
 
   const entityImage = useMemo(() => {
     const images = findEntityImages(entity, ...imageSelectionOrder);
@@ -79,12 +93,26 @@ export function EntityCard({
       type: 'CARD',
       ...trackingProps
     });
+    if (!isEntitled) {
+      if (entityRequiresCHPC) {
+        upsellRedirectDialogStore.set.entitlement(Entitlement.CHPC_NEW);
+        upsellRedirectDialogStore.set.isOpen(true);
+        return;
+      } else if (entityRequiresUltra) {
+        upsellRedirectDialogStore.set.entitlement(Entitlement.ULTRA);
+        upsellRedirectDialogStore.set.isOpen(true);
+        return;
+      } else {
+        showUpsell();
+      }
+    } else if (href) {
+      router.push(href);
+    }
   };
 
   return (
     <Card>
       <CardActionArea
-        href={href ?? ''}
         aria-label={title}
         onClick={handleClick}
       >

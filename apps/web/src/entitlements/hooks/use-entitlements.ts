@@ -4,6 +4,7 @@ import { checkForEntitlements } from '@/entitlements/utils';
 import { useCallback, useMemo } from 'react';
 import { useGetEntitlements } from '../api/get';
 import { useDevEntitlements } from '../devtools/use-dev-entitlements';
+import { Entitlement } from '../enums';
 
 export function useEntitlements(requiredEntitlements?: string[] | null) {
   const { data: apiUserEntitlements = [], isLoading } = useGetEntitlements();
@@ -30,6 +31,26 @@ export function useEntitlements(requiredEntitlements?: string[] | null) {
     [userEntitlements]
   );
 
+  const chpcEntitlements = useMemo(() => {
+    return [
+      Entitlement.CHPC_ACTIVE,
+      Entitlement.CHPC_CHARGE,
+      Entitlement.CHPC_DECLARATION,
+      Entitlement.CHPC_LEADERSHIP,
+      Entitlement.CHPC_NEW
+    ]
+  }, []);
+
+  const entityRequiresCHPC = useMemo(() => {
+    return (requiredEntitlements || [])
+      .some(requiredEntitlement => chpcEntitlements.includes(requiredEntitlement as Entitlement));
+  }, [chpcEntitlements, requiredEntitlements]);
+
+  const entityRequiresUltra = useMemo(() => {
+    return (requiredEntitlements || [])
+      .some(requiredEntitlement => requiredEntitlement as Entitlement === Entitlement.ULTRA);
+  }, [requiredEntitlements]);
+
   return useMemo(
     () => ({
       checkForEntitlements: checkRequiredEntitlements,
@@ -38,7 +59,10 @@ export function useEntitlements(requiredEntitlements?: string[] | null) {
       isCHPCUser,
       isUltraOrCHPCUser: isUltraUser || isCHPCUser,
       ...checkRequiredEntitlements(requiredEntitlements),
-      isLoading
+      isLoading,
+      chpcEntitlements,
+      entityRequiresCHPC,
+      entityRequiresUltra
     }),
     [
       checkRequiredEntitlements,
@@ -46,7 +70,10 @@ export function useEntitlements(requiredEntitlements?: string[] | null) {
       requiredEntitlements,
       isUltraUser,
       isCHPCUser,
-      isLoading
+      isLoading,
+      chpcEntitlements,
+      entityRequiresCHPC,
+      entityRequiresUltra
     ]
   );
 }
