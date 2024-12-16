@@ -92,8 +92,7 @@ export async function linkSocialAccount({
 
 export async function findUserByEmail({
   userPoolId,
-  email,
-  attributes = []
+  email
 }: {
   email: string;
   userPoolId: string;
@@ -101,7 +100,6 @@ export async function findUserByEmail({
 }): Promise<UserType | undefined> {
   const listUsersCommand = new ListUsersCommand({
     UserPoolId: userPoolId,
-    AttributesToGet: ['email', ...attributes],
     Filter: `email = "${email}"`,
     Limit: 1
   });

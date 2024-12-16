@@ -1,5 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
-import { SQSEvent, SQSRecord } from 'aws-lambda';
+import { type SQSBatchResponse, SQSEvent, SQSRecord } from 'aws-lambda';
 import { processStripeWebhook } from './stripe';
 
 export const logger = new Logger({
@@ -20,29 +20,21 @@ export const handler = async (event: SQSEvent) => {
       (messageId): messageId is string => messageId !== null
     );
 
+    const errors: SQSBatchResponse = { batchItemFailures: [] };
+
     if (failedMessageIds.length > 0) {
       logger.warn('Some records failed processing', {
         failedCount: failedMessageIds.length,
         totalCount: event.Records.length
       });
 
-      return {
-        statusCode: 207,
-        body: JSON.stringify({
-          message: `Processed ${event.Records.length} records with ${failedMessageIds.length} failures`
-        }),
-        batchItemFailures: failedMessageIds.map((messageId) => ({
-          itemIdentifier: messageId
-        }))
-      };
+      failedMessageIds.forEach((messageId) =>
+        errors.batchItemFailures.push({ itemIdentifier: messageId })
+      );
     }
 
-    return {
-      statusCode: 200,
-      body: JSON.stringify({
-        message: `Successfully processed ${event.Records.length} records`
-      })
-    };
+    logger.info('Processing finished');
+    return errors;
   } catch (error) {
     logger.error('Error processing batch', { error });
     throw error;

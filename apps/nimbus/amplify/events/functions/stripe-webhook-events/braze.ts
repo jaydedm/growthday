@@ -15,9 +15,9 @@ import { UserProfile } from '../../common/types/types-cognito';
 export function createPurchaseEvent(
   uuid: string,
   invoice: Stripe.Invoice,
-  subscription: Stripe.Subscription | null,
   eventType: BrazeEventName,
-  product: NimbusProduct
+  product: NimbusProduct,
+  campaign_id: string | undefined
 ): BrazePurchase {
   return {
     external_id: uuid,
@@ -29,6 +29,7 @@ export function createPurchaseEvent(
     properties: {
       billing_interval: product.billingInterval,
       business_unit: product.businessUnit,
+      campaign_id,
       category: product.productCategory,
       period_type: 'NORMAL',
       price_in_purchased_currency: invoice.amount_paid / 100,
@@ -46,7 +47,8 @@ export function createPurchaseEvent(
 export function createCustomEvent(
   uuid: string,
   eventType: BrazeEventName,
-  product: NimbusProduct
+  product: NimbusProduct,
+  campaign_id: string | undefined
 ): BrazeCustomEvent {
   return {
     external_id: uuid,
@@ -56,6 +58,7 @@ export function createCustomEvent(
       billing_interval: product.billingInterval,
       business_unit: product.businessUnit,
       category: product.productCategory,
+      campaign_id,
       environment: 'PRODUCTION',
       event_timestamp_ms: Date.now(),
       product_id: product.productNamespace,

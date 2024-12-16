@@ -154,8 +154,7 @@ export const handler: SQSHandler = async (event) => {
 
       const user = await findUserByEmail({
         userPoolId,
-        email: promoter.email,
-        attributes: ['zoneinfo']
+        email: promoter.email
       });
 
       if (!user) {

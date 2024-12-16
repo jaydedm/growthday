@@ -24,22 +24,12 @@ import { fetchProduct, NimbusProduct } from '../../common/client/nimbus-client';
 import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { isVideoOrAudioProduct } from '../../common/entitlements';
 import { getUserProfileFromApiService } from '../../common/client/api-service-client';
-import {
-  findUserByEmail,
-  getUserAttributesObject
-} from '../../../functions/utils/cognito';
-import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { env } from '$amplify/env/add-payment-method';
-import {
-  mapUserAttributesToUserProfile,
-  UserProfile
-} from '../../common/types/types-cognito';
+import { UserProfile } from '../../common/types/types-cognito';
+import { fetchUserProfileFromCognito } from '../../common/client/cognito-client';
 
 const stripe = new Stripe(
   await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key')
 );
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 export async function processStripeWebhook(webhookEvent: any): Promise<void> {
   const type = webhookEvent.detail.properties.type;
@@ -60,17 +50,10 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
   if (!stripeCustomer?.email) {
     throw new Error('Stripe Customer Email not found');
   }
-  let cognitoUser = await findUserByEmail({
-    userPoolId,
-    email: stripeCustomer.email
-  });
 
-  let userProfile: UserProfile | null | undefined;
-  if (cognitoUser) {
-    const userAttributes = getUserAttributesObject(cognitoUser.Attributes);
-    userProfile = mapUserAttributesToUserProfile(userAttributes);
-  }
-
+  let userProfile: UserProfile | null = await fetchUserProfileFromCognito(
+    stripeCustomer.email
+  );
   if (!userProfile) {
     //Fetch from 2.0 API first
     userProfile = await getUserProfileFromApiService(customerId);
@@ -94,18 +77,16 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         ? await stripe.subscriptions.retrieve(invoice.subscription as string)
         : null;
 
-      const giftReceiverEmail =
-        subscription?.metadata?.['GIFT_SUBSCRIPTION_RECEIVER_EMAIL'] ||
-        subscription?.metadata?.['gift_subscription_receiver_email'];
+      const giftReceiverEmail = getMetadata(
+        subscription,
+        'gift_subscription_receiver_email'
+      );
+
       if (giftReceiverEmail) {
-        const giftCognitoUser = await findUserByEmail({
-          userPoolId,
-          email: giftReceiverEmail
-        });
-        const userAttributes = getUserAttributesObject(
-          giftCognitoUser?.Attributes
-        );
-        userProfile = mapUserAttributesToUserProfile(userAttributes);
+        userProfile = await fetchUserProfileFromCognito(giftReceiverEmail);
+        if (!userProfile) {
+          throw new Error(`User profile not found for customer: ${customerId}`);
+        }
         customUUid = userProfile.uuid;
       }
 
@@ -137,21 +118,24 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         : determineStripeEventType(invoice, subscription);
 
       if (eventType) {
-        if (eventType == BrazeEventName.TRIAL_STARTED && subscription) {
-          customEvents.push(
-            createCustomEvent(userProfile.uuid, eventType, product)
-          );
-        } else {
+        const campaignId = getMetadata(subscription, 'campaign_id');
+
+        // Purchase event only for:
+        // INITIAL_PURCHASE, TRIAL_CONVERTED, NON_SUBSCRIPTION_PURCHASE
+        if (!(eventType == BrazeEventName.TRIAL_STARTED && subscription)) {
           purchaseEvents.push(
             createPurchaseEvent(
               userProfile.uuid,
               invoice,
-              subscription,
               eventType,
-              product
+              product,
+              campaignId
             )
           );
         }
+        customEvents.push(
+          createCustomEvent(userProfile.uuid, eventType, product, campaignId)
+        );
       }
 
       // Get membership status only for subscription-based invoices
@@ -180,7 +164,12 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
 
       if (eventType) {
         customEvents.push(
-          createCustomEvent(userProfile.uuid, eventType, product)
+          createCustomEvent(
+            userProfile.uuid,
+            eventType,
+            product,
+            getMetadata(subscription, 'campaign_id')
+          )
         );
       }
 
@@ -301,4 +290,12 @@ async function mapToProduct(
     throw new Error('Product id is missing on line item');
   }
   return await fetchProduct(BrazeStore.STRIPE_GROWTHDAYINC, productId, priceId);
+}
+
+function getMetadata(
+  subscription: Stripe.Subscription | null,
+  key: string
+): string | undefined {
+  const metadata = subscription?.metadata;
+  return metadata?.[key.toUpperCase()] || metadata?.[key.toLowerCase()];
 }
