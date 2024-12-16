@@ -14,6 +14,23 @@
     "user_verification_types": [
       "email"
     ],
+    "groups": [
+      {
+        "admin": {
+          "precedence": 0
+        }
+      },
+      {
+        "content": {
+          "precedence": 1
+        }
+      },
+      {
+        "dev": {
+          "precedence": 2
+        }
+      }
+    ],
     "mfa_configuration": "NONE",
     "password_policy": {
       "min_length": 8,
@@ -25,14 +42,18 @@
     "oauth": {
       "identity_providers": [
         "GOOGLE",
-        "FACEBOOK"
+        "FACEBOOK",
+        "SIGN_IN_WITH_APPLE"
       ],
       "redirect_sign_in_uri": [
+        "growthday://callback",
         "growthday-elrond://callback",
         "https://web.elrond-prod.gday-stack.com/api/auth/callback/google",
-        "https://web.elrond-prod.gday-stack.com/api/auth/callback/facebook"
+        "https://web.elrond-prod.gday-stack.com/api/auth/callback/facebook",
+        "https://web.elrond-prod.gday-stack.com/api/auth/callback/apple"
       ],
       "redirect_sign_out_uri": [
+        "growthday://sign-out",
         "growthday-elrond://sign-out",
         "https://web.elrond-prod.gday-stack.com/sign-out"
       ],
@@ -44,7 +65,8 @@
         "aws.cognito.signin.user.admin",
         "openid"
       ],
-      "domain": "521a98a3c2248d7ca7a2.auth.us-east-1.amazoncognito.com"
+      "domain": "521a98a3c2248d7ca7a2.auth.us-east-1.amazoncognito.com",
+      "custom_domain": "oauth.growthday.com"
     },
     "unauthenticated_identities_enabled": true
   },
@@ -166,7 +188,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
@@ -294,7 +318,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "delete": null
+                }
+              }
             },
             {
               "type": "auth",
@@ -428,7 +457,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "delete": null
+                }
+              }
             },
             {
               "type": "key",
@@ -687,6 +721,18 @@
             {
               "type": "key",
               "properties": {
+                "name": "commentsByThreadIdAndPinnedStateAndCreatedAt",
+                "queryField": "listCommentByThreadIdAndPinnedStateAndCreatedAt",
+                "fields": [
+                  "threadId",
+                  "pinnedState",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
                 "name": "byType",
                 "queryField": "listCommentByType",
                 "fields": [
@@ -798,7 +844,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
@@ -958,7 +1006,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "auth",
@@ -1064,7 +1114,15 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "delete": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -1597,7 +1655,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "auth",
@@ -1768,7 +1828,11 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -1778,6 +1842,28 @@
                 "fields": [
                   "roomId",
                   "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "messagesByRoomIdAndMediaPosition",
+                "queryField": "listMessageByRoomIdAndMediaPosition",
+                "fields": [
+                  "roomId",
+                  "mediaPosition"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "messagesByRoomIdAndPinnedState",
+                "queryField": "listMessageByRoomIdAndPinnedState",
+                "fields": [
+                  "roomId",
+                  "pinnedState"
                 ]
               }
             },
@@ -1895,7 +1981,14 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "mutations": {
+                  "delete": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2038,7 +2131,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2210,7 +2308,15 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "update": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2382,7 +2488,15 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "update": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2511,7 +2625,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2531,6 +2650,17 @@
                 "fields": [
                   "owner",
                   "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "notesByOwnerAndPinnedState",
+                "queryField": "listNoteByOwnerAndPinnedState",
+                "fields": [
+                  "owner",
+                  "pinnedState"
                 ]
               }
             },
@@ -2666,6 +2796,17 @@
               }
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "recentlyPlayedsByOwnerAndEntityId",
+                "queryField": "listRecentlyPlayedByOwnerAndEntityId",
+                "fields": [
+                  "owner",
+                  "entityId"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
@@ -2754,7 +2895,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2871,7 +3017,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -2881,6 +3032,18 @@
                 "fields": [
                   "owner",
                   "date"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "checklistItemsByOwnerAndFrequencyAndWeekday",
+                "queryField": "listChecklistItemByOwnerAndFrequencyAndWeekday",
+                "fields": [
+                  "owner",
+                  "frequency",
+                  "weekday"
                 ]
               }
             },
@@ -2986,7 +3149,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -3138,7 +3306,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -3289,7 +3462,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
@@ -3500,7 +3675,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -3819,7 +3999,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -4036,7 +4221,11 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "mutations": {
+                  "delete": null
+                }
+              }
             },
             {
               "type": "key",
@@ -4171,7 +4360,15 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "update": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -4188,6 +4385,30 @@
                 "queryField": "listGrowthCoinTransactionByOwnerAndCreatedAt",
                 "fields": [
                   "owner",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "growthCoinTransactionsByOwnerAndSourceAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionByOwnerAndSourceAndCreatedAt",
+                "fields": [
+                  "owner",
+                  "source",
+                  "createdAt"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "growthCoinTransactionsByOwnerAndSourceEventAndCreatedAt",
+                "queryField": "listGrowthCoinTransactionByOwnerAndSourceEventAndCreatedAt",
+                "fields": [
+                  "owner",
+                  "sourceEvent",
                   "createdAt"
                 ]
               }
@@ -4368,6 +4589,28 @@
               }
             },
             {
+              "type": "key",
+              "properties": {
+                "name": "leaderboardsByMonthAndTotalCoinsCount",
+                "queryField": "listLeaderboardByMonthAndTotalCoinsCount",
+                "fields": [
+                  "month",
+                  "totalCoinsCount"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "leaderboardsByMonthAndTotalReferralsCount",
+                "queryField": "listLeaderboardByMonthAndTotalReferralsCount",
+                "fields": [
+                  "month",
+                  "totalReferralsCount"
+                ]
+              }
+            },
+            {
               "type": "auth",
               "properties": {
                 "rules": [
@@ -4482,7 +4725,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "delete": null
+                }
+              }
             },
             {
               "type": "auth",
@@ -4530,6 +4778,13 @@
               "isRequired": true,
               "attributes": []
             },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
             "productNamespace": {
               "name": "productNamespace",
               "isArray": false,
@@ -4537,11 +4792,11 @@
               "isRequired": true,
               "attributes": []
             },
-            "source": {
-              "name": "source",
+            "store": {
+              "name": "store",
               "isArray": false,
               "type": {
-                "enum": "ProductSource"
+                "enum": "ProductStore"
               },
               "isRequired": false,
               "attributes": []
@@ -4594,14 +4849,15 @@
               "isRequired": false,
               "attributes": []
             },
-            "entitlement": {
-              "name": "entitlement",
-              "isArray": false,
+            "entitlements": {
+              "name": "entitlements",
+              "isArray": true,
               "type": {
-                "nonModel": "ProductEntitlement"
+                "nonModel": "EntitlementCustomType"
               },
               "isRequired": false,
-              "attributes": []
+              "attributes": [],
+              "isArrayNullable": true
             },
             "offerings": {
               "name": "offerings",
@@ -4641,15 +4897,17 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
               "properties": {
-                "name": "productsBySourceAndSubscriptionGroup",
-                "queryField": "listProductBySourceAndSubscriptionGroup",
+                "name": "productsByStoreAndSubscriptionGroup",
+                "queryField": "listProductByStoreAndSubscriptionGroup",
                 "fields": [
-                  "source",
+                  "store",
                   "subscriptionGroup"
                 ]
               }
@@ -4657,11 +4915,11 @@
             {
               "type": "key",
               "properties": {
-                "name": "productsByProductIdAndSourceAndPriceId",
-                "queryField": "listProductByProductIdAndSourceAndPriceId",
+                "name": "productsByProductIdAndStoreAndPriceId",
+                "queryField": "listProductByProductIdAndStoreAndPriceId",
                 "fields": [
                   "productId",
-                  "source",
+                  "store",
                   "priceId"
                 ]
               }
@@ -4749,6 +5007,13 @@
             },
             "description": {
               "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "redirectUrl": {
+              "name": "redirectUrl",
               "isArray": false,
               "type": "String",
               "isRequired": false,
@@ -4881,7 +5146,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
@@ -5017,7 +5284,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "auth",
@@ -5182,7 +5451,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "auth",
@@ -5384,7 +5655,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "auth",
@@ -5752,7 +6025,12 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null,
+                "queries": {
+                  "list": null
+                }
+              }
             },
             {
               "type": "key",
@@ -5827,16 +6105,9 @@
               "name": "subscriptionState",
               "isArray": false,
               "type": {
-                "enum": "TeamMemberSubscriptionState"
+                "enum": "TeamSubscriptionState"
               },
               "isRequired": false,
-              "attributes": []
-            },
-            "createdAt": {
-              "name": "createdAt",
-              "isArray": false,
-              "type": "AWSDateTime",
-              "isRequired": true,
               "attributes": []
             },
             "team": {
@@ -5853,6 +6124,21 @@
                   "teamId"
                 ]
               }
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
             },
             "updatedAt": {
               "name": "updatedAt",
@@ -5873,11 +6159,23 @@
             {
               "type": "key",
               "properties": {
-                "name": "teamMembersByTeamIdAndCreatedAt",
-                "queryField": "listTeamMemberByTeamIdAndCreatedAt",
+                "name": "teamMembersByTeamIdAndFirstNameAndLastName",
+                "queryField": "listTeamMemberByTeamIdAndFirstNameAndLastName",
                 "fields": [
                   "teamId",
-                  "createdAt"
+                  "firstName",
+                  "lastName"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "teamMembersByOwnerAndTeamId",
+                "queryField": "listTeamMemberByOwnerAndTeamId",
+                "fields": [
+                  "owner",
+                  "teamId"
                 ]
               }
             },
@@ -5889,13 +6187,10 @@
                     "provider": "userPools",
                     "ownerField": "owner",
                     "allow": "owner",
-                    "identityClaim": "cognito:username",
                     "operations": [
-                      "create",
-                      "update",
-                      "delete",
                       "read"
-                    ]
+                    ],
+                    "identityClaim": "cognito:username"
                   },
                   {
                     "groupClaim": "cognito:groups",
@@ -5913,13 +6208,6 @@
                   },
                   {
                     "allow": "private",
-                    "operations": [
-                      "read"
-                    ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
                     "operations": [
                       "read"
                     ]
@@ -5942,6 +6230,13 @@
               "isArray": false,
               "type": "ID",
               "isRequired": true,
+              "attributes": []
+            },
+            "version": {
+              "name": "version",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": false,
               "attributes": []
             },
             "totalSeats": {
@@ -5995,6 +6290,31 @@
               "isRequired": false,
               "attributes": []
             },
+            "subscriptionItemId": {
+              "name": "subscriptionItemId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "invitationState": {
+              "name": "invitationState",
+              "isArray": false,
+              "type": {
+                "enum": "TeamInvitationState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
+            "subscriptionState": {
+              "name": "subscriptionState",
+              "isArray": false,
+              "type": {
+                "enum": "TeamSubscriptionState"
+              },
+              "isRequired": false,
+              "attributes": []
+            },
             "createdAt": {
               "name": "createdAt",
               "isArray": false,
@@ -6017,7 +6337,9 @@
           "attributes": [
             {
               "type": "model",
-              "properties": {}
+              "properties": {
+                "subscriptions": null
+              }
             },
             {
               "type": "key",
@@ -6072,13 +6394,6 @@
                     "operations": [
                       "read"
                     ]
-                  },
-                  {
-                    "allow": "public",
-                    "provider": "apiKey",
-                    "operations": [
-                      "read"
-                    ]
                   }
                 ]
               }
@@ -6088,6 +6403,113 @@
             "isCustomPrimaryKey": false,
             "primaryKeyFieldName": "id",
             "sortKeyFieldNames": []
+          }
+        },
+        "CourseCertificate": {
+          "name": "CourseCertificate",
+          "fields": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "owner": {
+              "name": "owner",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "image": {
+              "name": "image",
+              "isArray": false,
+              "type": {
+                "nonModel": "CdnImage"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "CourseCertificates",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {
+                "subscriptions": null,
+                "mutations": {
+                  "update": null,
+                  "delete": null
+                },
+                "queries": {
+                  "list": null
+                }
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "fields": [
+                  "owner",
+                  "entityId"
+                ]
+              }
+            },
+            {
+              "type": "key",
+              "properties": {
+                "name": "courseCertificatesByOwner",
+                "queryField": "listCourseCertificateByOwner",
+                "fields": [
+                  "owner"
+                ]
+              }
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "allow": "public",
+                    "provider": "apiKey",
+                    "operations": [
+                      "read"
+                    ]
+                  },
+                  {
+                    "allow": "private",
+                    "operations": [
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": true,
+            "primaryKeyFieldName": "owner",
+            "sortKeyFieldNames": [
+              "entityId"
+            ]
           }
         }
       },
@@ -6242,6 +6664,13 @@
             "ENDED"
           ]
         },
+        "TeamSubscriptionState": {
+          "name": "TeamSubscriptionState",
+          "values": [
+            "CANCELED",
+            "ACTIVE"
+          ]
+        },
         "CommentParentType": {
           "name": "CommentParentType",
           "values": [
@@ -6349,8 +6778,8 @@
             "MEETUP"
           ]
         },
-        "ProductSource": {
-          "name": "ProductSource",
+        "ProductStore": {
+          "name": "ProductStore",
           "values": [
             "STRIPE_GROWTHDAYINC",
             "STRIPE_GROWTHDAY",
@@ -6403,11 +6832,11 @@
             "desc"
           ]
         },
-        "TeamMemberSubscriptionState": {
-          "name": "TeamMemberSubscriptionState",
+        "TeamInvitationState": {
+          "name": "TeamInvitationState",
           "values": [
-            "CANCELED",
-            "ACTIVE"
+            "PENDING",
+            "PROCESSED"
           ]
         },
         "CdnAssetUploadResponseUploadUrlRequestMethod": {
@@ -6475,6 +6904,15 @@
             "unpaid"
           ]
         },
+        "StripeSubscriptionType": {
+          "name": "StripeSubscriptionType",
+          "values": [
+            "MEMBERSHIP",
+            "TEAMS",
+            "GIFT_SUBSCRIPTION",
+            "NONE"
+          ]
+        },
         "OfferingOverridesTrialFrequency": {
           "name": "OfferingOverridesTrialFrequency",
           "values": [
@@ -6483,8 +6921,8 @@
             "YEAR"
           ]
         },
-        "ProductCustomTypeSource": {
-          "name": "ProductCustomTypeSource",
+        "ProductCustomTypeStore": {
+          "name": "ProductCustomTypeStore",
           "values": [
             "STRIPE_GROWTHDAYINC",
             "STRIPE_GROWTHDAY",
@@ -8234,6 +8672,15 @@
               },
               "isRequired": true,
               "attributes": []
+            },
+            "type": {
+              "name": "type",
+              "isArray": false,
+              "type": {
+                "enum": "StripeSubscriptionType"
+              },
+              "isRequired": false,
+              "attributes": []
             }
           }
         },
@@ -8343,6 +8790,13 @@
               "isRequired": true,
               "attributes": []
             },
+            "description": {
+              "name": "description",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
             "productNamespace": {
               "name": "productNamespace",
               "isArray": false,
@@ -8350,11 +8804,11 @@
               "isRequired": true,
               "attributes": []
             },
-            "source": {
-              "name": "source",
+            "store": {
+              "name": "store",
               "isArray": false,
               "type": {
-                "enum": "ProductCustomTypeSource"
+                "enum": "ProductCustomTypeStore"
               },
               "isRequired": false,
               "attributes": []
@@ -8407,12 +8861,32 @@
               "isRequired": false,
               "attributes": []
             },
-            "entitlement": {
-              "name": "entitlement",
-              "isArray": false,
+            "entitlements": {
+              "name": "entitlements",
+              "isArray": true,
               "type": {
-                "nonModel": "ProductCustomTypeEntitlement"
+                "nonModel": "EntitlementCustomType"
               },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": true
+            }
+          }
+        },
+        "EntitlementCustomType": {
+          "name": "EntitlementCustomType",
+          "fields": {
+            "identifier": {
+              "name": "identifier",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "revenueCatEntitlementId": {
+              "name": "revenueCatEntitlementId",
+              "isArray": false,
+              "type": "String",
               "isRequired": false,
               "attributes": []
             }
@@ -8449,6 +8923,74 @@
           "fields": {
             "token": {
               "name": "token",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "PurchaseTeamResponse": {
+          "name": "PurchaseTeamResponse",
+          "fields": {
+            "success": {
+              "name": "success",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "message": {
+              "name": "message",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "requiresAction": {
+              "name": "requiresAction",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "teamId": {
+              "name": "teamId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "subscriptionId": {
+              "name": "subscriptionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "subscriptionItemId": {
+              "name": "subscriptionItemId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "stripeIntentId": {
+              "name": "stripeIntentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "stripeIntentClientSecret": {
+              "name": "stripeIntentClientSecret",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            },
+            "stripeIntentType": {
+              "name": "stripeIntentType",
               "isArray": false,
               "type": "String",
               "isRequired": false,
@@ -8541,25 +9083,6 @@
             }
           }
         },
-        "ProductEntitlement": {
-          "name": "ProductEntitlement",
-          "fields": {
-            "identifier": {
-              "name": "identifier",
-              "isArray": false,
-              "type": "String",
-              "isRequired": true,
-              "attributes": []
-            },
-            "revenueCatEntitlementId": {
-              "name": "revenueCatEntitlementId",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            }
-          }
-        },
         "MeetupThumbnail": {
           "name": "MeetupThumbnail",
           "fields": {
@@ -8600,6 +9123,18 @@
         },
         "CreateGiftSubscriptionsReturnType": {
           "name": "CreateGiftSubscriptionsReturnType",
+          "fields": {
+            "executionArn": {
+              "name": "executionArn",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false,
+              "attributes": []
+            }
+          }
+        },
+        "InviteTeamMembersReturnType": {
+          "name": "InviteTeamMembersReturnType",
           "fields": {
             "executionArn": {
               "name": "executionArn",
@@ -8871,25 +9406,6 @@
               "attributes": []
             }
           }
-        },
-        "ProductCustomTypeEntitlement": {
-          "name": "ProductCustomTypeEntitlement",
-          "fields": {
-            "identifier": {
-              "name": "identifier",
-              "isArray": false,
-              "type": "String",
-              "isRequired": true,
-              "attributes": []
-            },
-            "revenueCatEntitlementId": {
-              "name": "revenueCatEntitlementId",
-              "isArray": false,
-              "type": "String",
-              "isRequired": false,
-              "attributes": []
-            }
-          }
         }
       },
       "queries": {
@@ -8990,6 +9506,13 @@
               "isArray": false,
               "type": "Boolean",
               "isRequired": false
+            },
+            "userEntitlements": {
+              "name": "userEntitlements",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
             }
           }
         },
@@ -9043,6 +9566,13 @@
               "isArray": false,
               "type": "String",
               "isRequired": false
+            },
+            "userEntitlements": {
+              "name": "userEntitlements",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
             }
           }
         },
@@ -9262,6 +9792,15 @@
         },
         "getStripeSubscriptions": {
           "name": "getStripeSubscriptions",
+          "isArray": true,
+          "type": {
+            "nonModel": "StripeSubscription"
+          },
+          "isRequired": false,
+          "isArrayNullable": false
+        },
+        "getStripeExternalSubscriptions": {
+          "name": "getStripeExternalSubscriptions",
           "isArray": true,
           "type": {
             "nonModel": "StripeSubscription"
@@ -9950,7 +10489,7 @@
           "name": "purchaseTeam",
           "isArray": false,
           "type": {
-            "model": "Team"
+            "nonModel": "PurchaseTeamResponse"
           },
           "isRequired": false,
           "arguments": {
@@ -9962,6 +10501,140 @@
             },
             "priceId": {
               "name": "priceId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "teamId": {
+              "name": "teamId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "subscriptionId": {
+              "name": "subscriptionId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "subscriptionItemId": {
+              "name": "subscriptionItemId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "stripeIntentId": {
+              "name": "stripeIntentId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            },
+            "stripeIntentType": {
+              "name": "stripeIntentType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "inviteTeamMembers": {
+          "name": "inviteTeamMembers",
+          "isArray": false,
+          "type": {
+            "nonModel": "InviteTeamMembersReturnType"
+          },
+          "isRequired": false,
+          "arguments": {
+            "firstNames": {
+              "name": "firstNames",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "lastNames": {
+              "name": "lastNames",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "emails": {
+              "name": "emails",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "teamId": {
+              "name": "teamId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "cancelTeamMemberRenewals": {
+          "name": "cancelTeamMemberRenewals",
+          "isArray": false,
+          "type": {
+            "model": "Team"
+          },
+          "isRequired": false,
+          "arguments": {
+            "ids": {
+              "name": "ids",
+              "isArray": true,
+              "type": "String",
+              "isRequired": false,
+              "isArrayNullable": true
+            },
+            "teamId": {
+              "name": "teamId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": false
+            }
+          }
+        },
+        "purchaseTeamSeats": {
+          "name": "purchaseTeamSeats",
+          "isArray": false,
+          "type": {
+            "model": "Team"
+          },
+          "isRequired": false,
+          "arguments": {
+            "totalSeats": {
+              "name": "totalSeats",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true
+            },
+            "teamId": {
+              "name": "teamId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            }
+          }
+        },
+        "generateCourseCertificate": {
+          "name": "generateCourseCertificate",
+          "isArray": false,
+          "type": {
+            "model": "CourseCertificate"
+          },
+          "isRequired": false,
+          "arguments": {
+            "entityId": {
+              "name": "entityId",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true
+            },
+            "fullName": {
+              "name": "fullName",
               "isArray": false,
               "type": "String",
               "isRequired": true
@@ -9978,9 +10651,99 @@
       {
         "name": "user-content",
         "bucket_name": "amplify-dydv7v85qzfcy-mai-usercontentbucket9b51065-xatelow62agt",
-        "aws_region": "us-east-1"
+        "aws_region": "us-east-1",
+        "paths": {
+          "public/*": {
+            "groupsadmin": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupscontent": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupsdev": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "guest": [
+              "get",
+              "list"
+            ],
+            "authenticated": [
+              "get",
+              "list"
+            ]
+          },
+          "protected/*": {
+            "groupsadmin": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupscontent": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupsdev": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "authenticated": [
+              "get",
+              "list"
+            ]
+          },
+          "protected/${cognito-identity.amazonaws.com:sub}/*": {
+            "entityidentity": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ]
+          },
+          "private/*": {
+            "groupsadmin": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupscontent": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ],
+            "groupsdev": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ]
+          },
+          "private/${cognito-identity.amazonaws.com:sub}/*": {
+            "entityidentity": [
+              "get",
+              "list",
+              "write",
+              "delete"
+            ]
+          }
+        }
       }
     ]
   },
-  "version": "1.1"
+  "version": "1.3"
 }
