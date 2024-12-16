@@ -1,11 +1,7 @@
 package com.growthday.extensions
 
 import android.content.Context
-import com.amplifyframework.core.model.LazyModelList
-import com.amplifyframework.core.model.LoadedModelList
-import com.amplifyframework.core.model.ModelList
 import com.amplifyframework.core.model.temporal.Temporal
-import com.amplifyframework.datastore.generated.model.EventRsvp
 import com.growthday.R
 import com.growthday.models.Challenge.Companion.MINUTES_IN_DAY
 import com.growthday.models.Challenge.Companion.MINUTES_IN_HOUR
@@ -13,20 +9,6 @@ import com.growthday.models.Challenge.Companion.MINUTES_IN_WEEK
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-
-suspend fun getRsvpList(rsvps: ModelList<EventRsvp>?): List<EventRsvp> {
-    return when (rsvps) {
-        is LazyModelList -> {
-            rsvps.fetchPage().items
-        }
-
-        is LoadedModelList -> {
-            rsvps.items
-        }
-
-        null -> emptyList()
-    }
-}
 
 fun Temporal.DateTime?.hasStartsInMessage(context: Context): String? {
     return this?.let {

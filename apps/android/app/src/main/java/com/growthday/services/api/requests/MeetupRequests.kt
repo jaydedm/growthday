@@ -39,7 +39,7 @@ suspend fun searchMeetups(): List<Meetup> {
                 rsvpCount
                 rsvps {
                     items {
-                        userProfileId
+                        owner
                     }
                 }
                 version
@@ -162,7 +162,7 @@ suspend fun getMeetup(slugId: String): Meetup? {
                 rsvpCount
                 rsvps {
                     items {
-                        userProfileId
+                        owner
                     }
                 }
            }

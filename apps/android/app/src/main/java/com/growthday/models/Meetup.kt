@@ -28,5 +28,5 @@ data class Meetup(
     fun getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
 }
 
-data class Rsvp(val userProfileId: String)
+data class Rsvp(val owner: String)
 

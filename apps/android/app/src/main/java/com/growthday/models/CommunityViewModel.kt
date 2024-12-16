@@ -7,7 +7,6 @@ import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.EventRsvpParentType
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.extensions.getRsvpList
 import com.growthday.models.state.CommunityState
 import com.growthday.models.state.RSVPActionState
 import com.growthday.models.state.Tab
@@ -68,11 +67,11 @@ class CommunityViewModel @Inject constructor(
     fun initialize() {
         viewModelScope.launch {
             getUserProfileUseCase.invoke().collect { userResponse ->
-                val rsvps = (userResponse as? Response.Success)?.data?.rsvps
+                val profile = (userResponse as? Response.Success)?.data
                 val meetups = searchMeetups().map { meetup ->
                     MeetupDetails(
                         meetup = meetup,
-                        hasRsvp = getRsvpList(rsvps).any { it.parentId == meetup.slugId }
+                        hasRsvp = meetup.rsvps?.any { it.owner == profile?.owner } == true
                     )
                 }
                 meetupsState.update {
