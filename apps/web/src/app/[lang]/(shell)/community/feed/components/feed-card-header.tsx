@@ -14,12 +14,13 @@ interface CommunityFeedCardHeaderProps {
   displayName?: Nullable<string>;
   createdAt: string;
   setMode: (value: string) => void;
+  mode: string;
   isOwner: boolean;
 }
 
 export const CommunityFeedCardHeader: React.FC<
   CommunityFeedCardHeaderProps
-> = ({ profileImage, displayName, createdAt, setMode, isOwner = false }) => {
+> = ({ profileImage, displayName, createdAt, setMode, mode, isOwner = false }) => {
   return (
     <Stack
       spacing={2}
@@ -65,7 +66,7 @@ export const CommunityFeedCardHeader: React.FC<
           <TimeAgo time={createdAt} />
         </Typography>
         {isOwner && (
-          <FeedPostMenu setMode={setMode} />
+          <FeedPostMenu setMode={setMode} mode={mode} />
         )}
       </Stack>
     </Stack>

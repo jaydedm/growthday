@@ -105,6 +105,7 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
         profileImage={item.profileImage}
         createdAt={item.createdAt}
         setMode={validateUserAction}
+        mode={actionMode}
         isOwner={isOwner}
       />
       {/** Entity Post Body Area */}

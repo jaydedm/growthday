@@ -9,9 +9,10 @@ import BorderColorOutlinedIcon from '@mui/icons-material/BorderColorOutlined';
 
 interface FeedPostMenuFooter {
   setMode: (action: string) => void;
+  mode: string;
 }
 
-export function FeedPostMenu({ setMode }: FeedPostMenuFooter) {
+export function FeedPostMenu({ setMode, mode }: FeedPostMenuFooter) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -48,10 +49,12 @@ export function FeedPostMenu({ setMode }: FeedPostMenuFooter) {
           'aria-labelledby': 'feed-post-menu',
         }}
       >
-        <MenuItem onClick={() => handleAction('edit')}>
-          <BorderColorOutlinedIcon fontSize="small" sx={{ mr: '8px' }} />
-          <Trans id="entity-comment.edit">Edit</Trans>
-        </MenuItem>
+        {mode !== 'edit' && 
+          <MenuItem onClick={() => handleAction('edit')}>
+            <BorderColorOutlinedIcon fontSize="small" sx={{ mr: '8px' }} />
+            <Trans id="entity-comment.edit">Edit</Trans>
+          </MenuItem>
+        }
         <MenuItem onClick={() => handleAction('delete')}>
           <DeleteOutlinedIcon fontSize="small" sx={{ mr: '8px' }} />
           <Trans id="entity-comment.delete">Delete</Trans>
