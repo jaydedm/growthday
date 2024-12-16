@@ -11,6 +11,7 @@ struct CommentItemView: View {
     @State private var profileImageInput: ImageInput? = nil
     @State private var userId: String? = nil
     @State private var badges: UserProfileBadges?
+    @State private var selectedComment: CommentItem? = nil
     @Environment(CommentListViewModel.self) private var model
     @Environment(UserProfileViewModel.self) var userProfileViewModel
 
@@ -122,8 +123,11 @@ struct CommentItemView: View {
             if openReplyInSheet {
                 VStack{}
                     .sheet(isPresented:Binding(
-                        get: { model.selectedCommentForReply != nil },
-                        set: { _ in model.selectedCommentForReply = nil }
+                        get: { selectedComment != nil },
+                        set: { _ in
+                            selectedComment = nil
+                            model.isCommentSelectedForReply = false
+                        }
                     ) ){
                         VStack{
                             HStack{
@@ -134,7 +138,7 @@ struct CommentItemView: View {
                             }
                             .padding(.bottom, 8)
                             CommentReplyScreen(
-                                parentId: model.selectedCommentForReply?.id ?? comment.id,
+                                parentId: selectedComment?.id ?? comment.id,
                                 threadId: model.threadId,
                                 parentType: .comment,
                                 showImagePicker: showImagePicker,
@@ -147,7 +151,7 @@ struct CommentItemView: View {
             }else{
                 NavigationLink(
                     destination: CommentReplyScreen(
-                        parentId: model.selectedCommentForReply?.id ?? comment.id,
+                        parentId: selectedComment?.id ?? comment.id,
                         threadId: model.threadId,
                         parentType: .comment,
                         showImagePicker: showImagePicker,
@@ -155,12 +159,18 @@ struct CommentItemView: View {
 
                     ),
                     isActive: Binding(
-                        get: { model.selectedCommentForReply != nil },
-                        set: { _ in model.selectedCommentForReply = nil }
+                        get: { selectedComment != nil },
+                        set: { _ in
+                            selectedComment = nil
+                            model.isCommentSelectedForReply = false
+                        }
                     )
                 ) {}.opacity(0)
             }
-            Button(action: { model.selectedCommentForReply = comment }) {
+            Button(action: {
+                selectedComment = comment
+                model.isCommentSelectedForReply = true
+            }) {
             Text(replyText(for: comment.commentsCount))
                 .typography(.captionSemibold)
                 .foregroundStyle(.textSecondary)

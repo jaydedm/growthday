@@ -57,7 +57,7 @@ struct CommentListView: View {
                     }
                 }
                 
-                if commentModel.selectedCommentForReply == nil {
+                if commentModel.isCommentSelectedForReply == false {
                     if keyboardAware {
                         CommentInputView(
                             commentText: $commentText,

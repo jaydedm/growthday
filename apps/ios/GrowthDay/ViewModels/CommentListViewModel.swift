@@ -33,7 +33,7 @@ import Amplify
     private var isFetching: Bool = false
 
     private var currentTask: Task<Void, Never>?
-    var selectedCommentForReply: CommentItem? = nil
+    var isCommentSelectedForReply: Bool = false
 
     func getCommentList(parentId: String, selfPublicProfileId: String, threadId: String, parentType: CommentParentType, commentType: CommentType) async {
         guard selfPublicProfileId != nil else { return }

@@ -13,6 +13,7 @@ struct MediaCommentView: View {
         VStack(spacing: 0) {
             if let entityId = player.currentItem?.entityId {
                 CommentListView(focusedField: $focusedField, parentId: entityId, openReplyInSheet: true, keyboardAware: true)
+                    .id(entityId)
 
             }
         }
