@@ -48,6 +48,8 @@ fun DashboardCardScaffold(
     onClick: () -> Unit,
     titleResId: Int,
     backgroundColor: Color = MaterialTheme.colorScheme.surface,
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
+    subtitleColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     subtitleResId: Int? = null,
     imageResId: Int? = null,
     modifier: Modifier = Modifier,
@@ -95,7 +97,9 @@ fun DashboardCardScaffold(
                     ) {
                         HeaderText(
                             titleResId = titleResId,
-                            subtitleResId = subtitleResId
+                            subtitleResId = subtitleResId,
+                            titleColor = titleColor,
+                            subtitleColor = subtitleColor
                         )
 
                         headerIcon?.let {
@@ -126,14 +130,16 @@ fun DashboardCardScaffold(
 @Composable
 private fun HeaderText(
     titleResId: Int,
-    subtitleResId: Int? = null
+    subtitleResId: Int? = null,
+    titleColor: Color,
+    subtitleColor: Color
 ) {
     Column {
         Text(
             text = stringResource(titleResId),
             style = typography(TextVariant.Heading5).copy(fontWeight = FontWeight.ExtraBold),
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = titleColor
         )
 
         subtitleResId?.let {
@@ -143,7 +149,7 @@ private fun HeaderText(
                     HtmlCompat.FROM_HTML_MODE_COMPACT
                 ).toString(),
                 style = typography(TextVariant.Caption),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = subtitleColor
             )
         }
     }

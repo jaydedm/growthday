@@ -251,7 +251,7 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
                             contentScale = ContentScale.Fit,
                         )
                     }
-                } ?: Box( // Add this else branch for the placeholder
+                } ?: Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)

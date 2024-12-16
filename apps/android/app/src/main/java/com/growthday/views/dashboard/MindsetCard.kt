@@ -95,6 +95,8 @@ fun MindsetCard(
                     titleResId = R.string.todays_mindset,
                     imageResId = R.drawable.journal,
                     subtitleResId = subtitleResId,
+                    titleColor = Color.Black.copy(alpha = .87f),
+                    subtitleColor = Color.Black.copy(alpha = .6f),
                     onClick = {
                         onSetGrowthLoopStep(
                             GrowthLoopStep(

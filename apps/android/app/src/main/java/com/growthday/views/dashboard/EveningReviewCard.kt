@@ -98,6 +98,8 @@ fun EveningReviewCard(
                 DashboardCardScaffold(
                     imageResId = R.drawable.evening_journal,
                     titleResId = R.string.evening_reflection,
+                    titleColor = Color.Black.copy(alpha = 0.87f),
+                    subtitleColor = Color.Black.copy(alpha = 0.6f),
                     subtitleResId = R.string.score_your_day_capture_gratitude,
                     onClick = {
                         paywallProvider.showPaywallForLockedContent(
