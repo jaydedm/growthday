@@ -6,7 +6,6 @@ import {
   isFreeOffering
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { authStore } from '@/stores/auth-store';
-import jsCookie from 'js-cookie';
 import dynamic from 'next/dynamic';
 import { usePurchaseProducts } from '../../../../../../../api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';

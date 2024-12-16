@@ -2,7 +2,7 @@ import type { Schema } from '@/schema';
 import { Stripe } from '@stripe/stripe-js';
 import { compact } from 'lodash-es';
 import { PurchaseFlowState, PurchaseResponse } from '../types';
-import { processPaymentIntent, processPaymentIntents } from './intent';
+import { processPaymentIntents } from './intent';
 
 /**
  * Handle Strong Customer Authentication (SCA) flow
@@ -82,9 +82,7 @@ export async function handleSCAFlow(
               (pi) => pi.clientSecret!
             ),
             stripeIntentIds: confirmedIntents.map((pi) => pi.id!),
-            stripeIntentInvoiceIds: confirmedIntents.map((pi) => pi.invoiceId!),
-            stripeIntentTypes: confirmedIntents.map((pi) => pi.type!),
-            stripeIntentOfferIds: confirmedIntents.map((pi) => pi.offerId!)
+            stripeIntentTypes: confirmedIntents.map((pi) => pi.type!)
           };
 
           analytics.track('SCA Intent Confirmed', {
@@ -95,8 +93,7 @@ export async function handleSCAFlow(
               responseType: 'offer',
               confirmedIntents: confirmedIntents.map((intent) => ({
                 id: intent.id,
-                type: intent.type,
-                hasInvoice: !!intent.invoiceId
+                type: intent.type
               }))
             }
           });

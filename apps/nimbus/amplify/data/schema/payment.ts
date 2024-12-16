@@ -52,7 +52,6 @@ export const paymentSchema = {
    */
   PurchaseResult: a.customType({
     success: a.boolean().required(),
-    message: a.string(),
     requiresAction: a.boolean(),
     paymentIntents: a.ref('StripeIntentResponse').array()
   }),
@@ -63,9 +62,7 @@ export const paymentSchema = {
   StripeIntentResponse: a.customType({
     id: a.string(),
     type: a.string(),
-    clientSecret: a.string(),
-    invoiceId: a.string(),
-    offerId: a.string()
+    clientSecret: a.string()
   }),
 
   /**
@@ -349,9 +346,7 @@ export const paymentSchema = {
       campaignId: a.string(),
       stripeIntentIds: a.string().array(),
       stripeIntentTypes: a.string().array(),
-      stripeIntentClientSecrets: a.string().array(),
-      stripeIntentInvoiceIds: a.string().array(),
-      stripeIntentOfferIds: a.string().array()
+      stripeIntentClientSecrets: a.string().array()
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(purchaseOfferHandler))

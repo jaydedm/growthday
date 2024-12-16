@@ -58,6 +58,7 @@ describe('Update Subscription Handler', () => {
   const mockUserAttributes = {
     'custom:uuid': 'user_123',
     'custom:stripe_customer_id': 'cus_existing123',
+    'custom:stripe_payment_id': 'pm_existing123',
     email: 'test@example.com'
   };
 
@@ -93,7 +94,13 @@ describe('Update Subscription Handler', () => {
     subscriptions: {
       create: jest.fn().mockResolvedValue({
         status: 'active',
-        id: 'sub_123'
+        id: 'sub_123',
+        items: {
+          data: []
+        }
+      }),
+      list: jest.fn().mockResolvedValue({
+        data: []
       })
     }
   };
@@ -112,15 +119,15 @@ describe('Update Subscription Handler', () => {
 
     expect(result).toEqual({ success: true });
     expect(mockStripe.subscriptions.create).toHaveBeenCalledWith({
+      automatic_tax: { enabled: true },
       customer: 'cus_existing123',
       items: [{ price: 'price_123' }],
-      payment_behavior: 'error_if_incomplete',
-      expand: ['latest_invoice.payment_intent'],
+      payment_behavior: 'allow_incomplete',
+      expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
       trial_period_days: 7,
+      default_payment_method: 'pm_existing123',
       metadata: {
         user_uuid: 'user_123',
-        campaign_id: '',
-        offering_stack_id: '',
         offering_id: 'offering_123'
       }
     });

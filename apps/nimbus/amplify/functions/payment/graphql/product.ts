@@ -2,7 +2,10 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { SelectionSet } from '@aws-amplify/data-schema/runtime';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Schema } from '../../../data/resource';
-import { EnumProductStore } from '../../../strapi-data-sync/functions/sqs/strapi';
+import {
+  EnumProductStore,
+  EnumProductSubscriptionGroup
+} from '../../../strapi-data-sync/functions/sqs/strapi';
 import { OverridePathToArray } from '../../../types';
 import { appsyncClient } from '../../utils/appsync-client';
 
@@ -10,10 +13,12 @@ export const listProductByStoreGraphqlQuery = /* GraphQL */ `
   query ListProductByStoreQuery(
     $store: ProductStore = STRIPE_GROWTHDAYINC
     $limit: Int = 500
+    $subscriptionGroup: ModelStringKeyConditionInput
   ) {
     listProductByStore: listProductByStoreAndSubscriptionGroup(
       store: $store
       limit: $limit
+      subscriptionGroup: $subscriptionGroup
     ) {
       items {
         id
@@ -54,7 +59,15 @@ export type ProductByStore = OverridePathToArray<
 
 export async function listProductByStore(
   logger: Logger,
-  { store: store, limit }: { store?: EnumProductStore; limit?: number } = {}
+  {
+    store: store,
+    limit,
+    subscriptionGroup
+  }: {
+    store?: EnumProductStore;
+    limit?: number;
+    subscriptionGroup?: EnumProductSubscriptionGroup;
+  } = {}
 ) {
   try {
     logger.info(`Listing products:`, { store: store, limit });
@@ -62,7 +75,10 @@ export async function listProductByStore(
       query: listProductByStoreGraphqlQuery,
       variables: {
         store: store,
-        limit
+        limit,
+        ...(subscriptionGroup
+          ? { subscriptionGroup: { eq: subscriptionGroup } }
+          : {})
       }
     })) as GraphQLResult<{
       listProductByStore?: { items?: ProductByStore[] };

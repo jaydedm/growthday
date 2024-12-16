@@ -32,9 +32,7 @@ describe('Purchase Offer Handler', () => {
       offerTypes: ['ONE_TIME', 'RECURRING'],
       stripeIntentIds: [],
       stripeIntentTypes: [],
-      stripeIntentClientSecrets: [],
-      stripeIntentInvoiceIds: [],
-      stripeIntentOfferIds: []
+      stripeIntentClientSecrets: []
     },
     identity: { username: 'testuser', sub: 'testuser' } as any,
     source: null,
@@ -63,7 +61,10 @@ describe('Purchase Offer Handler', () => {
     invoices: {
       create: jest.fn(),
       retrieve: jest.fn(),
-      pay: jest.fn()
+      pay: jest.fn(),
+      list: jest.fn().mockResolvedValue({
+        data: []
+      })
     },
     invoiceItems: {
       create: jest.fn()
@@ -75,7 +76,10 @@ describe('Purchase Offer Handler', () => {
       retrieve: jest.fn()
     },
     subscriptions: {
-      create: jest.fn()
+      create: jest.fn(),
+      list: jest.fn().mockResolvedValue({
+        data: []
+      })
     }
   };
 
@@ -95,6 +99,7 @@ describe('Purchase Offer Handler', () => {
     mockStripeClient.subscriptions.create.mockResolvedValue({
       id: 'sub_test123',
       status: 'active',
+      items: { data: [] },
       latest_invoice: {
         payment_intent: { id: 'pi_test123', client_secret: 'secret_test123' }
       }
@@ -103,14 +108,15 @@ describe('Purchase Offer Handler', () => {
     const result = await handler(mockEvent, {} as any, jest.fn());
 
     expect(getUserAttributes).toHaveBeenCalledWith(expect.any(Object));
+    expect(mockStripeClient.subscriptions.list).toHaveBeenCalled();
+    expect(mockStripeClient.invoices.list).toHaveBeenCalled();
     expect(mockStripeClient.invoices.create).toHaveBeenCalled();
     expect(mockStripeClient.invoiceItems.create).toHaveBeenCalled();
     expect(mockStripeClient.invoices.pay).toHaveBeenCalled();
     expect(mockStripeClient.subscriptions.create).toHaveBeenCalled();
 
     expect(result).toEqual({
-      success: true,
-      message: 'Offers purchased successfully'
+      success: true
     });
   });
 
@@ -120,8 +126,6 @@ describe('Purchase Offer Handler', () => {
     mockEvent.arguments.stripeIntentClientSecrets = [
       'secret_test123'
     ] as never[];
-    mockEvent.arguments.stripeIntentInvoiceIds = ['inv_test123'] as never[];
-    mockEvent.arguments.stripeIntentOfferIds = ['offer_1'] as never[];
 
     mockStripeClient.paymentIntents.retrieve.mockResolvedValue({
       status: 'succeeded'
@@ -134,8 +138,7 @@ describe('Purchase Offer Handler', () => {
     );
 
     expect(result).toEqual({
-      success: true,
-      message: 'All payments verified and processed successfully'
+      success: true
     });
   });
 
@@ -145,15 +148,20 @@ describe('Purchase Offer Handler', () => {
     mockEvent.arguments.stripeIntentClientSecrets = [
       'secret_test123'
     ] as never[];
-    mockEvent.arguments.stripeIntentInvoiceIds = ['inv_test123'] as never[];
-    mockEvent.arguments.stripeIntentOfferIds = ['offer_1'] as never[];
 
     mockStripeClient.paymentIntents.retrieve.mockResolvedValue({
       status: 'requires_payment_method'
     });
 
-    await expect(handler(mockEvent, {} as any, jest.fn())).rejects.toThrowError(
-      'PAYMENT_VERIFICATION_FAILED'
-    );
+    expect(await handler(mockEvent, {} as any, jest.fn())).toEqual({
+      paymentIntents: [
+        {
+          clientSecret: 'secret_test123',
+          id: 'pi_test123',
+          type: 'payment_intent'
+        }
+      ],
+      success: false
+    });
   });
 });

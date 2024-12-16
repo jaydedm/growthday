@@ -1,88 +1,58 @@
 import { env } from '$amplify/env/update-subscription';
+import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
-import { Logger } from '@aws-lambda-powertools/logger';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
-import { getUserAttributes } from '../../../utils/cognito';
-import {
-  stripeClient,
-  StripeIntentType,
-  StripeSubscriptionStatus
-} from '../../../utils/stripe';
-import { assertAuthValidation } from '../../../utils/validations';
 import { Schema } from '../../../../data/resource';
-import { appsyncClient } from '../../../utils/appsync-client';
-import { GraphQLResult } from 'aws-amplify/api';
-import Stripe from 'stripe';
+import {
+  EnumProductStore,
+  EnumProductSubscriptionGroup
+} from '../../../../strapi-data-sync/functions/sqs/strapi';
+import { coerceArray } from '../../../../utils/coerce-array';
+import { keyBy } from '../../../../utils/key-by';
 import { grantEntitlement } from '../../../utils/revenue-cat';
+import { stripeClient } from '../../../utils/stripe';
+import {
+  createStripeSubscription,
+  getUserInfo,
+  IntentResponse,
+  PurchaseMetadata,
+  updateStripeSubscription,
+  verifyPaymentIntent
+} from '../../../utils/stripe-purchase';
+import { assertAuthValidation } from '../../../utils/validations';
+import { listProductByStore } from '../../graphql/product';
+import { GetOffering, getOffering } from './graphql';
 
 const logger = new Logger({
   serviceName: 'UpdateSubscriptionHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
 
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
-
-type TrialFrequency = 'DAY' | 'MONTH' | 'YEAR';
-
-interface OfferingOverrides {
-  trialDuration?: number;
-  trialFrequency?: TrialFrequency;
-}
-
-const getOfferingQuery = /* GraphQL */ `
-  query GetOffering($id: ID!) {
-    getOffering(id: $id) {
-      overrides {
-        skipCreditCard
-        trialDuration
-        trialFrequency
-      }
-      products {
-        items {
-          product {
-            priceId
-            entitlements {
-              identifier
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-/**
- * Fetches offering details from AppSync.
- */
-async function getOffering(offeringId: string): Promise<any> {
-  const result = (await appsyncClient.graphql({
-    query: getOfferingQuery,
-    variables: { id: offeringId }
-  })) as GraphQLResult<{ getOffering: any }>;
-
-  if (!result.data?.getOffering) {
-    throw new Error(`Offering ${offeringId} was not found.`);
-  }
-
-  return result.data.getOffering;
-}
-
-/**
- * Gets offering details with matching price ID and calculates trial duration.
- */
 async function getOfferingDetails(offeringId: string, priceId: string) {
   try {
-    const offering: any = await getOffering(offeringId);
+    logger.debug('Fetching offering details', { offeringId, priceId });
 
-    const product = findMatchingProduct(offering, priceId);
-    const trialDays = calculateTrialDays(offering.overrides);
+    const offering = await getOffering(logger, offeringId);
+    logger.debug('Retrieved offering', { offering });
+
+    if (offering) {
+      const product = findMatchingProduct(offering, priceId);
+      const trialDays = calculateTrialDays(offering.overrides);
+
+      const details = {
+        skipCreditCard: offering.overrides?.skipCreditCard ?? false,
+        trialDays,
+        entitlementId: coerceArray(product.entitlements)?.[0]?.identifier
+      };
+
+      logger.debug('Calculated offering details', { details });
+      return details;
+    }
 
     return {
-      skipCreditCard: offering.overrides?.skipCreditCard ?? false,
-      trialDays,
-      //TODO: Is valid in case of multiple entitlements?
-      entitlementId: product.entitlements[0]?.identifier
+      skipCreditCard: false,
+      trialDays: 0,
+      entitlementId: ''
     };
   } catch (error) {
     logger.error('Error fetching offering details', { error, offeringId });
@@ -90,162 +60,78 @@ async function getOfferingDetails(offeringId: string, priceId: string) {
   }
 }
 
-/**
- * Finds product with matching stripe price ID.
- */
-function findMatchingProduct(offering: any, priceId: string) {
-  const product = offering.products?.items.find(
-    (item: { product: { priceId: string } }) => {
-      return item.product?.priceId === priceId;
-    }
+function findMatchingProduct(offering: GetOffering, priceId: string) {
+  logger.debug('Finding matching product', { offering, priceId });
+
+  const product = offering.products?.find(
+    (item) => item.product?.priceId === priceId
   )?.product;
 
   if (!product) {
+    logger.error('No matching product found', { priceId });
     throw new Error('INVALID_PRICE_ID');
   }
 
+  logger.debug('Found matching product', { product });
   return product;
 }
 
-/**
- * Calculates trial days based on duration and frequency.
- */
-const daysMultiplier: Record<TrialFrequency, number> = {
+const daysMultiplier: Record<
+  NonNullable<NonNullable<GetOffering['overrides']>['trialFrequency']>,
+  number
+> = {
   DAY: 1,
   MONTH: 30,
   YEAR: 365
 };
 
-function calculateTrialDays(overrides?: OfferingOverrides): number {
+function calculateTrialDays(overrides?: GetOffering['overrides']): number {
+  logger.debug('Calculating trial days', { overrides });
+
   if (!overrides?.trialDuration || !overrides?.trialFrequency) {
     return 0;
   }
 
   const multiplier = daysMultiplier[overrides.trialFrequency];
-  return multiplier ? overrides.trialDuration * multiplier : 0;
+  const days = multiplier ? overrides.trialDuration * multiplier : 0;
+
+  logger.debug('Calculated trial days', { days, multiplier, overrides });
+  return days;
 }
 
-/**
- * Verifies payment intent status.
- */
-async function verifyPaymentIntent(paymentIntentId: string, intentType: any) {
+async function findCurrentMembershipSubscription(stripeCustomerId: string) {
+  logger.debug('Finding current membership subscription', { stripeCustomerId });
+
   const stripe = await stripeClient();
+  const [stripeSubscriptions, dbProducts] = await Promise.all([
+    stripe.subscriptions.list({
+      customer: stripeCustomerId,
+      limit: 100
+    }),
+    listProductByStore(logger, {
+      store: EnumProductStore.STRIPE_GROWTHDAYINC,
+      subscriptionGroup: EnumProductSubscriptionGroup.MEMBERSHIP_PLANS
+    })
+  ]);
 
-  if (intentType === StripeIntentType.PAYMENT_INTENT) {
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
-    if (paymentIntent.status !== 'succeeded') {
-      throw new Error('PAYMENT_VERIFICATION_FAILED');
-    }
-  } else if (intentType === StripeIntentType.SETUP_INTENT) {
-    const setupIntent = await stripe.setupIntents.retrieve(paymentIntentId);
-    if (setupIntent.status !== 'succeeded') {
-      throw new Error('SETUP_VERIFICATION_FAILED');
-    }
-  } else {
-    throw new Error('INVALID_INTENT_TYPE');
-  }
-}
-
-/**
- * Creates stripe subscription and handles SCA requirements.
- */
-async function createStripeSubscription(
-  stripeCustomerId: string,
-  priceId: string,
-  trialDays: number,
-  {
-    uuid,
-    campaignId,
-    offeringStackId,
-    offeringId,
-    marketingData
-  }: {
-    uuid: string;
-    campaignId?: string | null;
-    offeringStackId?: string | null;
-    offeringId?: string | null;
-    marketingData?: any;
-  }
-) {
-  const stripe = await stripeClient();
-
-  const subscription = await stripe.subscriptions.create({
-    customer: stripeCustomerId,
-    items: [{ price: priceId }],
-    payment_behavior: 'error_if_incomplete',
-    expand: ['latest_invoice.payment_intent'],
-    trial_period_days: trialDays ?? 0,
-    metadata: {
-      user_uuid: uuid,
-      campaign_id: campaignId ?? '',
-      offering_id: offeringId ?? '',
-      offering_stack_id: offeringStackId ?? '',
-      ...(marketingData
-        ? {
-            campaign_data: JSON.stringify(marketingData)
-          }
-        : {})
-    }
+  logger.debug('Retrieved stripe and db data', {
+    subscriptionCount: stripeSubscriptions.data.length,
+    productCount: dbProducts.length
   });
 
-  if (
-    subscription.status !== StripeSubscriptionStatus.ACTIVE &&
-    subscription.status !== StripeSubscriptionStatus.TRIALING
-  ) {
-    return handleStripeSubscriptionStatus(subscription);
-  }
+  const productsByStripeId = keyBy(dbProducts, 'priceId');
+  const subscription = stripeSubscriptions.data.find((subscription) =>
+    subscription.items.data.some((item) => productsByStripeId[item.price.id])
+  );
 
-  return { success: true };
+  logger.debug('Found membership subscription', { subscription });
+  return subscription;
 }
 
-/**
- * Handles different subscription statuses and returns appropriate response.
- */
-function handleStripeSubscriptionStatus(subscription: Stripe.Subscription) {
-  if (subscription.pending_setup_intent) {
-    const setupIntent = subscription.pending_setup_intent as Stripe.SetupIntent;
-    return {
-      success: false,
-      requiresAction: true,
-      paymentIntent: {
-        id: setupIntent.id,
-        type: StripeIntentType.SETUP_INTENT,
-        clientSecret: setupIntent.client_secret,
-        invoiceId: subscription.id
-      }
-    };
-  }
-
-  if (
-    subscription.latest_invoice &&
-    typeof subscription.latest_invoice !== 'string' &&
-    subscription.latest_invoice.payment_intent &&
-    typeof subscription.latest_invoice.payment_intent !== 'string'
-  ) {
-    const paymentIntent = subscription.latest_invoice
-      .payment_intent as Stripe.PaymentIntent;
-    return {
-      success: false,
-      requiresAction: true,
-      paymentIntent: {
-        id: paymentIntent.id,
-        type: StripeIntentType.PAYMENT_INTENT,
-        clientSecret: paymentIntent.client_secret,
-        invoiceId: subscription.id
-      }
-    };
-  }
-
-  return { success: true };
-}
-
-/**
- * Main handler for updating subscription.
- */
 export const handler: Schema['updateSubscription']['functionHandler'] = async (
   event
 ) => {
-  logger.info('Update Subscription handler started');
+  logger.info('Update Subscription handler started', { event });
 
   try {
     assertAuthValidation(event);
@@ -260,52 +146,105 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       marketingData
     } = event.arguments;
 
-    const userAttributes = await getUserAttributes({ userPoolId, username });
-    const uuid = userAttributes['custom:uuid'];
-    const stripeCustomerId = userAttributes['custom:stripe_customer_id'];
+    logger.debug('Processing update subscription request', {
+      arguments: event.arguments,
+      identity: event.identity
+    });
 
-    if (!uuid) {
-      throw new Error('UUID_NOT_FOUND');
-    }
+    const userInfo = await getUserInfo(logger, username);
+    logger.debug('Retrieved user info', { userInfo });
 
     const { skipCreditCard, trialDays, entitlementId } =
       await getOfferingDetails(offeringId, priceId);
+    logger.debug('Retrieved offering details', {
+      skipCreditCard,
+      trialDays,
+      entitlementId
+    });
 
     if (skipCreditCard) {
-      await grantEntitlement(uuid, entitlementId, getEpochTime(trialDays));
+      logger.info('Skipping credit card and granting entitlement', {
+        userId: userInfo.uuid,
+        entitlementId,
+        trialDays
+      });
+
+      await grantEntitlement(
+        userInfo.uuid,
+        entitlementId,
+        getEpochTime(trialDays)
+      );
       return { success: true };
     }
 
-    if (!stripeCustomerId) {
-      throw new Error('STRIPE_CUSTOMER_ID_NOT_FOUND');
-    }
-
-    if (paymentIntentId) {
+    if (paymentIntentId && intentType) {
+      logger.debug('Verifying payment intent', {
+        paymentIntentId,
+        intentType
+      });
       await verifyPaymentIntent(paymentIntentId, intentType);
       return { success: true };
     }
 
-    return await createStripeSubscription(
-      stripeCustomerId,
-      priceId,
-      trialDays,
-      {
-        uuid,
-        offeringId,
-        campaignId,
-        offeringStackId,
-        marketingData
-      }
-    );
+    const currentMembershipSubscription =
+      await findCurrentMembershipSubscription(userInfo.stripeCustomerId);
+    logger.debug('Current membership subscription', {
+      currentMembershipSubscription
+    });
+
+    const purchaseMetadata: PurchaseMetadata = {
+      offering_id: offeringId,
+      campaign_id: campaignId,
+      offering_stack_id: offeringStackId,
+      campaign_data: marketingData
+    };
+
+    let intentResponse: IntentResponse | null | undefined;
+
+    if (currentMembershipSubscription) {
+      logger.debug('Updating existing subscription', {
+        subscription: currentMembershipSubscription,
+        metadata: purchaseMetadata,
+        priceId
+      });
+
+      intentResponse = await updateStripeSubscription({
+        subscription: currentMembershipSubscription,
+        userInfo,
+        metadata: purchaseMetadata,
+        priceId
+      });
+    } else {
+      logger.debug('Creating new subscription', {
+        userInfo,
+        metadata: purchaseMetadata,
+        priceId,
+        trialDays
+      });
+
+      intentResponse = await createStripeSubscription({
+        priceId,
+        trialDays,
+        userInfo,
+        metadata: purchaseMetadata
+      });
+    }
+
+    logger.debug('Subscription processing result', { intentResponse });
+
+    return intentResponse
+      ? {
+          success: false,
+          requiresAction: true,
+          paymentIntents: [intentResponse]
+        }
+      : { success: true };
   } catch (error) {
     logger.error('Error in Update Subscription handler', { error });
     throw error;
   }
 };
 
-/**
- * Calculates epoch time in milliseconds for given number of days from now.
- */
 export function getEpochTime(days: number): number {
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
   return Date.now() + days * MS_PER_DAY;
