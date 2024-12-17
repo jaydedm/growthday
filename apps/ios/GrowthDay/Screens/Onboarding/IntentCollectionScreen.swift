@@ -106,6 +106,9 @@ struct IntentCollectionScreen: View {
                 .scaledToFill()
                 .ignoresSafeArea()
         }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.Onboarding.intentCollectionPage)
+        }
     }
 
     @ViewBuilder
@@ -119,6 +122,13 @@ struct IntentCollectionScreen: View {
                 selectedIntents.remove(intent.key)
             } else {
                 selectedIntents.insert(intent.key)
+                Analytics.track(
+                    event: Click(
+                        id: "intent-chip-\(intent.key)",
+                        type: .chips,
+                        parentId: Identifiers.Screens.Onboarding.intentCollectionPage,
+                        name: "\(intent.localizedString)"
+                    ))
             }
         }
     }
@@ -129,6 +139,14 @@ struct IntentCollectionScreen: View {
             errorMessage = "Please select at least one intent."
             return
         }
+        Analytics.track(
+            event: Click(
+                id: Identifiers.Screens.Onboarding.intentCollectionNextButton,
+                type: .button,
+                parentId: Identifiers.Screens.Onboarding.intentCollectionPage,
+                name: "Next"
+            )
+        )
         
         let intentArray: [String?] = selectedIntents.map { $0 as String? }
         var attributes = UserAttributes()
@@ -154,7 +172,7 @@ struct IntentCollectionScreen: View {
         
         let intentDictionary: [String: String] = Dictionary(uniqueKeysWithValues: selectedIntents.map { ("intent_\($0.lowercased())", "true") })
         RevenueCatService.setAttributes(intentDictionary)
-        
+            
         onComplete()
     }
 }

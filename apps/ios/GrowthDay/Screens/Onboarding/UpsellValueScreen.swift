@@ -114,6 +114,9 @@ struct UpsellValueScreen: View {
         .onAppear {
             updatePlayer()
         }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.Onboarding.upsellValuePage)
+        }
     }
 
     private func handleNext() {
@@ -122,6 +125,14 @@ struct UpsellValueScreen: View {
                 currentVideoIndex += 1
             } else {
                 onComplete()
+                Analytics.track(
+                    event: Click(
+                        id: Identifiers.Screens.Onboarding.upsellValueNextButton,
+                        type: .button,
+                        parentId: Identifiers.Screens.Onboarding.upsellValuePage,
+                        name: "Next"
+                    )
+                )
             }
         }
     }

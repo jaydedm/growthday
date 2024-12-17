@@ -55,6 +55,17 @@ struct ProfileCompletionScreen: View {
                             }
                         }
                         .focused($focusedField, equals: ProfileField.firstName)
+                        .onChange(of: focusedField) { newFocus in
+                            if focusedField == .firstName {
+                                Analytics.track(
+                                    event: Click(
+                                        id: Identifiers.Screens.Onboarding.firstNameField,
+                                        type: .text,
+                                        parentId: Identifiers.Screens.Onboarding.profileCompletePage,
+                                        name: "First Name"
+                                    ))
+                            }
+                        }
                         .onSubmit {
                             withAnimation {
                                 focusedField = .lastName
@@ -87,6 +98,17 @@ struct ProfileCompletionScreen: View {
                             }
                         }
                         .focused($focusedField, equals: ProfileField.lastName)
+                        .onChange(of: focusedField) { newFocus in
+                            if focusedField == .lastName {
+                                Analytics.track(
+                                    event: Click(
+                                        id: Identifiers.Screens.Onboarding.LastNameField,
+                                        type: .text,
+                                        parentId: Identifiers.Screens.Onboarding.profileCompletePage,
+                                        name: "Last Name"
+                                    ))
+                            }
+                        }
                         .onSubmit {
                             withAnimation {
                                 focusedField = .phoneNumber
@@ -133,6 +155,17 @@ struct ProfileCompletionScreen: View {
                             }
                         }
                         .focused($focusedField, equals: ProfileField.phoneNumber)
+                        .onChange(of: focusedField) { newFocus in
+                            if focusedField == .phoneNumber {
+                                Analytics.track(
+                                    event: Click(
+                                        id: Identifiers.Screens.Onboarding.PhoneNumberField,
+                                        type: .text,
+                                        parentId: Identifiers.Screens.Onboarding.profileCompletePage,
+                                        name: "Phone Number"
+                                    ))
+                            }
+                        }
                     
                     if hasError {
                         ErrorTextView(errorMessage: errorMessage)
@@ -172,9 +205,20 @@ struct ProfileCompletionScreen: View {
                 Spacer()
             }
         }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.Onboarding.profileCompletePage)
+        }
     }
     
     private func handleSubmit() async {
+        Analytics.track(
+            event: Click(
+                id: Identifiers.Screens.Onboarding.profileCompleteSubmitButton,
+                type: .button,
+                parentId: Identifiers.Screens.Onboarding.profileCompletePage,
+                name: "Submit"
+            )
+        )
         if firstName.trimmingCharacters(in: .whitespaces).isEmpty {
             withAnimation {
                 hasError = true

@@ -41,6 +41,9 @@ struct SignUpScreen: View {
             
             Spacer()
         }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.SignUp.signupPage)
+        }
         .padding(.horizontal, 16)
         .background {
             Image("background-step1")
@@ -59,9 +62,21 @@ struct SignUpScreen: View {
 
     private func signInWithProvider(authProvider: AuthProvider) {
         let providerName = String(describing: authProvider).capitalized
+        let id: String
+        switch authProvider {
+        case .google:
+            id = Identifiers.Screens.SignUp.googleSignUpButton
+        case .facebook:
+            id = Identifiers.Screens.SignUp.facebookSignUpButton
+        case .apple:
+            id = Identifiers.Screens.SignUp.appleSignUpButton
+        default:
+            id = Identifiers.Screens.SignUp.googleSignUpButton
+        }
+            
         Analytics.track(
             event: Click(
-                id: Identifiers.Screens.SignIn.googleSignInButton,
+                id: id,
                 type: .button,
                 parentId: Identifiers.Screens.SignUp.signupPage,
                 name: "Continue with \(providerName)"

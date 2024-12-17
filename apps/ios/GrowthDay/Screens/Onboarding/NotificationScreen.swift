@@ -92,7 +92,7 @@ struct NotificationScreen: View {
                 asyncAction: handleNext)
             
             Button(
-                action: onComplete,
+                action: skip,
                 label: {
                     Text("Maybe Later")
                 }
@@ -113,9 +113,32 @@ struct NotificationScreen: View {
                 Spacer()
             }
         }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.Onboarding.notificationPage)
+        }
     }
     
+    private func skip() {
+        Analytics.track(
+            event: Click(
+                id: Identifiers.Screens.Onboarding.notificationSkipButton,
+                type: .text,
+                parentId: Identifiers.Screens.Onboarding.notificationPage,
+                name: "Maybe Later"
+            )
+        )
+        onComplete()
+    }
     private func handleNext() async {
+        Analytics.track(
+            event: Click(
+                id: Identifiers.Screens.Onboarding.notificationNextButton,
+                type: .button,
+                parentId: Identifiers.Screens.Onboarding.notificationPage,
+                name: "Next"
+            )
+        )
+        
         // Using BrazeSDK request notification permission
         let permission = await BrazeService.requestNotificationPermission()
         

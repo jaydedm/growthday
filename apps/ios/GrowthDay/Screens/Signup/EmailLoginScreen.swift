@@ -21,7 +21,16 @@ struct EmailLoginScreen: View {
                 .padding(.bottom, 12)
             
             VStack(spacing: 16) {
-                EmailInputField(email: $email, placeholder: "Email Address")
+                EmailInputField(email: $email, placeholder: "Email Address"){
+                    Analytics.track(
+                        event: Click(
+                            id: Identifiers.Screens.SignIn.emailField,
+                            type: .text,
+                            parentId: Identifiers.Screens.SignIn.emailSigninPage,
+                            name: "Email Address"
+                        ))
+
+                }
                 
                 PasswordInputField(
                     password: $password,
@@ -78,6 +87,9 @@ struct EmailLoginScreen: View {
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
+        }
+        .onAppear{
+            Analytics.screen(Identifiers.Screens.SignIn.emailSigninPage)
         }
     }
 

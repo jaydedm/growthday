@@ -36,6 +36,9 @@ struct PreparingExperienceScreen: View {
                     Spacer()
                 }
             }
+            .onAppear{
+                Analytics.screen(Identifiers.Screens.Onboarding.preparingExperiencePage)
+            }
     }
     
     private func handleNext() async {

@@ -47,7 +47,7 @@ struct Identifiers {
             static let googleSignInButton = "google-sign-in-button"
             static let facebookSignInButton = "facebook-sign-in-button"
             static let freeTrialButton = "free-trial-button"
-            static let emailSigninPage = "email-signup-page"
+            static let emailSigninPage = "email-sign-up-page"
         }
         
         enum SignUp {
@@ -59,10 +59,36 @@ struct Identifiers {
             static let googleSignInButton = "google-sign-in-button"
             static let facebookSignInButton = "facebook-sign-in-button"
             static let appleSignInButton = "apple-sign-in-button"
+            static let googleSignUpButton = "google-sign-up-button"
+            static let facebookSignUpButton = "facebook-sign-up-button"
+            static let appleSignUpButton = "apple-sign-up-button"
             static let emailSignInButton = "email-sign-in-button"
             static let emailSignUpButton = "email-sign-up-button"
-            static let signupPage = "signup-page"
-            static let emailSignupPage = "email-signup-page"
+            static let signupPage = "sign-up-page"
+            static let emailSignupPage = "email-sign-up-page"
+        }
+        
+        enum Onboarding {
+            static let intentCollectionPage = "onboarding-intent-page"
+            static let intentCollectionNextButton = "onboarding-intent-next-button"
+            
+            static let upsellValuePage = "upsell-value-page"
+            static let upsellValueNextButton = "upsell-value-next-button"
+            
+            
+            static let profileCompletePage = "profile-complete-page"
+            static let profileCompleteSubmitButton = "profile-complete-submit-button"
+            static let firstNameField = "first-name-input"
+            static let LastNameField = "last-name-input"
+            static let PhoneNumberField = "phone-number-input"
+            
+            static let preparingExperiencePage = "preparing-experience-page"
+            
+            static let notificationPage = "notification-page"
+            static let notificationNextButton = "notification-next-button"
+            static let notificationSkipButton = "notification-skip-button"
+
+            
         }
         
         enum Dashboard {
