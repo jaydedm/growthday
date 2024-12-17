@@ -1,10 +1,10 @@
 'use client';
 
 import { useStreamingUserSubscriptions } from '@/api/payments/client';
-import { MASTERY_ENTITLEMENT } from '@/entitlements/constants';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Trans } from '@lingui/macro';
 import Button, { ButtonProps } from '@mui/material/Button';
+import { Entitlement } from '../enums';
 
 export type UpsellButtonProps = ButtonProps & {
   id: string;
@@ -21,7 +21,7 @@ export function SubscriptionUpgradeButton({
   } = useStreamingUserSubscriptions();
 
   const { showUpsell } = useUpsellOffering({
-    requiredEntitlements: [MASTERY_ENTITLEMENT]
+    requiredEntitlements: [Entitlement.MASTERY]
   });
 
   const hasPurchaseMembership = memberships.length > 0;

@@ -2,11 +2,11 @@
 
 import { CommentParentType } from '@/__generated__/API';
 import { EntityComments } from '@/app/[lang]/(shell)/learn/components/comments/entity-comments';
-import { CHPC_CHAT_ENTITLEMENT, ULTRA_CHAT_ENTITLEMENT } from '@/entitlements/constants';
 import { useEntitlements } from '@/entitlements/hooks/use-entitlements';
 import TabPanel from '@mui/lab/TabPanel';
 import Card from '@mui/material/Card';
 import dynamic from 'next/dynamic';
+import { Entitlement } from '@/entitlements/enums';
 
 const CreateComment = dynamic(
   () =>
@@ -46,9 +46,9 @@ export function ChatThread({
   let displayChat = false;
 
   if (viewType === TabsEnum.CHPC) {
-    displayChat = entitlements.userEntitlements?.includes(CHPC_CHAT_ENTITLEMENT);
+    displayChat = entitlements.userEntitlements?.includes(Entitlement.CHPC_ACTIVE);
   } else {
-    displayChat = entitlements.userEntitlements?.includes(ULTRA_CHAT_ENTITLEMENT);
+    displayChat = entitlements.userEntitlements?.includes(Entitlement.ULTRA);
   }
 
   return (

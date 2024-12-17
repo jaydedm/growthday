@@ -1,6 +1,5 @@
 'use client';
 
-import { MASTERY_ENTITLEMENT } from '@/entitlements/constants';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { setRedirectUrl } from '@/utils/redirect';
 import dynamic from 'next/dynamic';
@@ -22,6 +21,7 @@ import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
 import { APP_HEADER_HEIGHT } from './constants';
+import { Entitlement } from '@/entitlements/enums';
 
 const NavbarPopoverMenu = dynamic(
   () => import('./navbar-popover-menu').then((mod) => mod.NavbarPopoverMenu),
@@ -36,7 +36,7 @@ export function AppHeader() {
   const isSignedIn = authStore.useTracked.isSignedIn();
 
   const { showUpsell, isEntitled, isLoading } = useUpsellOffering({
-    requiredEntitlements: [MASTERY_ENTITLEMENT]
+    requiredEntitlements: [Entitlement.MASTERY]
   });
 
   const handleClick = (element_id: string) => {
