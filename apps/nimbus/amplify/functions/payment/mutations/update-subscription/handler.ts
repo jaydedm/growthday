@@ -42,7 +42,7 @@ async function getOfferingDetails(offeringId: string, priceId: string) {
       const details = {
         skipCreditCard: offering.overrides?.skipCreditCard ?? false,
         trialDays,
-        entitlementId: coerceArray(product.entitlements)?.[0]?.identifier
+        entitlementId: coerceArray(product.entitlements)?.[0]?.identifier ?? ''
       };
 
       logger.debug('Calculated offering details', { details });
@@ -169,11 +169,13 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
         trialDays
       });
 
-      await grantEntitlement(
-        userInfo.uuid,
-        entitlementId,
-        getEpochTime(trialDays)
-      );
+      if (entitlementId) {
+        await grantEntitlement(
+          userInfo.uuid,
+          entitlementId,
+          getEpochTime(trialDays)
+        );
+      }
       return { success: true };
     }
 
