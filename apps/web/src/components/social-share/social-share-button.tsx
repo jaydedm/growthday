@@ -62,7 +62,12 @@ export function SocialShareButton({
   return (
     <SocialShareDialogTrigger {...socialShareBarProps}>
       {(props) => (
-        <ShareButton isTextButton={isTextButton} sx={sx} {...props} />
+        <ShareButton
+          isTextButton={isTextButton}
+          sx={sx}
+          {...props}
+          className="social-share-button"
+        />
       )}
     </SocialShareDialogTrigger>
   );

@@ -52,6 +52,7 @@ import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
 import { UserCount } from './controls/user-count';
 import './vidstack-player.scss';
+import { playerStore } from '@/stores/player-store';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -66,6 +67,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   requiredEntitlements?: string[];
   enforceEntitlementsAt?: number;
   showPoster?: boolean;
+  shareUrl?: string;
   entityLiveState?: EntityLiveState;
   entityType?: EntityType;
   canShowEndedOverlay?: boolean;
@@ -115,6 +117,7 @@ export function VidstackPlayer({
   requiredEntitlements,
   enforceEntitlementsAt,
   showPoster,
+  shareUrl,
   entityLiveState,
   entityType,
   canShowEndedOverlay,
@@ -452,7 +455,7 @@ export function VidstackPlayer({
               afterSettingsMenu: (
                 <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? { zIndex: 0 } : {}}>
                   <OpenLink href={pathname} />
-                  <SocialShareButton isTextButton title='Share' appendedPathname={'/campaign/daily-fire'} sx={{ color: 'white' }} />
+                  {shareUrl && <SocialShareButton isTextButton title='Share' appendedPathname={shareUrl} sx={{ color: entityType === EntityType.DAILYFIRE ? 'white': ''}} />}
                   <DragHandle />
                   <CloseButton />
                 </div>

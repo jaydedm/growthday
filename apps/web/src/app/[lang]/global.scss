@@ -14,3 +14,21 @@ body {
 body {
   overscroll-behavior: none;
 }
+
+.mini-player-root .mini-buttons .social-share-button-text {
+  display: none;
+}
+
+.mini-player-root .mini-buttons .social-share-button {
+  padding: 0;
+  min-width: 36px;
+}
+
+.mini-player-root .mini-buttons .social-share-button .MuiButton-startIcon {
+  margin-right: 0;
+}
+
+.expanded-modal .social-share-button {
+  margin-right: 48px;
+  padding: 8px
+}

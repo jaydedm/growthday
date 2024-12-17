@@ -10,6 +10,7 @@ import { MouseEvent } from 'react';
 
 export type ShareButtonProps = {
   sx?: SxProps<Theme>;
+  className?: string;
   isTextButton?: boolean;
   onClick?: (
     event: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>
@@ -19,6 +20,7 @@ export type ShareButtonProps = {
 export function ShareButton({
   sx,
   isTextButton,
+  className,
   ...buttonProps
 }: ShareButtonProps) {
   const { i18n } = useLingui();
@@ -31,12 +33,15 @@ export function ShareButton({
           color="inherit"
           sx={{ color: 'text.secondary', ...sx }}
           aria-label={i18n.t('common.share')}
+          className={className}
           startIcon={
             <ReplyRoundedIcon sx={{ transform: 'rotate(180deg) scaleY(-1)' }} />
           }
           {...buttonProps}
         >
-          <Trans id="common.share">Share</Trans>
+          <div className='social-share-button-text'>
+            <Trans id="common.share">Share</Trans>
+          </div>
         </Button>
       ) : (
         <IconButton

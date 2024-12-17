@@ -91,6 +91,7 @@ export function CardToModal({
         hideBackdrop={!isExpanded}
         onClose={handleClose}
         container={() => rootRef.current!}
+        className={isExpanded ? 'expanded-modal' : 'closed-modal'}
         sx={isExpanded ? {} : { position: 'static' }}
       >
         <Box

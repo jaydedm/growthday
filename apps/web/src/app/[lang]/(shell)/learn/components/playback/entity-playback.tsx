@@ -101,6 +101,15 @@ function EntityPlaybackChild({
 
   const isLive = entityLiveState && entityLiveState === EntityLiveState.LIVE;
 
+  function getShareUrl() {
+    switch (entityType) {
+      case EntityType.DAILYFIRE:
+        return '/campaign/daily-fire';
+      default:
+        return '';
+    }
+  }
+
   return (
     <AspectRatio
       disabled={isAudioPlayback}
@@ -117,6 +126,7 @@ function EntityPlaybackChild({
         enforceEntitlementsAt={enforceEntitlementsAt}
         entityLiveState={entityLiveState}
         entityType={entityType}
+        shareUrl={getShareUrl()}
         autoPlay={isLive}
       />
     </AspectRatio>
