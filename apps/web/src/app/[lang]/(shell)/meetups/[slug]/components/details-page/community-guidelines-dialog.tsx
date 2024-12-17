@@ -1,4 +1,5 @@
 import { RenderHTML } from '@/libs/editor/html';
+import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import {
   Dialog,
@@ -62,11 +63,13 @@ guidelines and you also agree to not encourage others to violate these guideline
 `;
 
 export type CommunityGuidelinesDialogProps = DialogProps & {
-  onAccept?(): void;
+  onAccept?: any;
+  reviewing?: boolean;
 };
 
 export function CommunityGuidelinesDialog({
   onAccept,
+  reviewing,
   ...props
 }: CommunityGuidelinesDialogProps) {
   const [isChecked, setIsChecked] = useState(false);
@@ -85,31 +88,45 @@ export function CommunityGuidelinesDialog({
     <Dialog fullWidth maxWidth="md" {...props}>
       <DialogContent>
         <RenderHTML>{guidelines}</RenderHTML>
-        <Box mt={2}>
-          <FormControlLabel
-            control={
-              <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
-            }
-            label={
-              <Trans id="meetup.details.communityGuidelines.conditions">
-                I have read and agree to the Community Guidelines
-              </Trans>
-            }
-          />
-        </Box>
+        {!reviewing && (
+          <Box mt={2}>
+            <FormControlLabel
+              control={
+                <Checkbox checked={isChecked} onChange={handleCheckboxChange} />
+              }
+              label={
+                <Trans id="meetup.details.communityGuidelines.conditions">
+                  I have read and agree to the Community Guidelines
+                </Trans>
+              }
+            />
+          </Box>
+        )}
       </DialogContent>
-      <DialogActions>
-        <Button variant="text" onClick={props.onClose as () => void}>
-          <Trans id="meetup.details.communityGuidelines.cancel">Cancel</Trans>
-        </Button>
-        <Button
-          onClick={handleAccept}
-          disabled={!isChecked}
-          color="primary"
-          variant="contained"
-        >
-          <Trans id="meetup.details.communityGuidelines.accept">Accept</Trans>
-        </Button>
+      <DialogActions sx={{ justifyContent: reviewing ? 'center' : 'flex-end' }}>
+        {!reviewing ? (
+          <>
+            <Button variant="text" onClick={props.onClose as () => void}>
+              <Trans id="meetup.details.communityGuidelines.cancel">
+                Cancel
+              </Trans>
+            </Button>
+            <Button
+              onClick={handleAccept}
+              disabled={!isChecked}
+              color="primary"
+              variant="contained"
+            >
+              <Trans id="meetup.details.communityGuidelines.accept">
+                Accept
+              </Trans>
+            </Button>
+          </>
+        ) : (
+          <Button onClick={props.onClose as () => void}>
+            <Trans id="meetup.details.communityGuidelines.close">Close</Trans>
+          </Button>
+        )}
       </DialogActions>
     </Dialog>
   );

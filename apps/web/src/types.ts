@@ -35,6 +35,7 @@ export type User = {
   // custom attributes
   'custom:uuid'?: string;
   'custom:profile_completed'?: string;
+  'custom:community_terms_ack'?: string;
   'custom:first_promoter_id'?: string;
   'custom:stripe_payment_id'?: string;
   'custom:stripe_customer_id'?: string;

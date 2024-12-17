@@ -1,12 +1,24 @@
 'use client';
-import React from 'react';
+import { MeetupLiveState } from '@/__generated__/API';
+import { useDeleteRsvp } from '@/api/events/rsvp/delete';
+import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
+import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import useStableCallback from '@/hooks/use-stable-callback';
+import { appStore } from '@/stores/app-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { Trans } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import CloseIcon from '@mui/icons-material/Close';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import FlagIcon from '@mui/icons-material/OutlinedFlag';
 import {
-  Popover,
+  IconButton,
   List,
+  ListItemButton,
   ListItemIcon,
   ListItemText,
-  IconButton,
-  ListItemButton
+  Popover
 } from '@mui/material';
 import {
   bindDialog,
@@ -14,24 +26,11 @@ import {
   bindTrigger,
   usePopupState
 } from 'material-ui-popup-state/hooks';
-import CloseIcon from '@mui/icons-material/Close';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import FlagIcon from '@mui/icons-material/OutlinedFlag';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { useGetMeetup } from '../../../api/get/get-client';
-import { isAttending, isHost } from '../../../utils/attendee-status';
-import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { appStore } from '@/stores/app-store';
-import { Trans } from '@lingui/macro';
-import { useDeleteRsvp } from '@/api/events/rsvp/delete';
-import useStableCallback from '@/hooks/use-stable-callback';
-import { snackbarStore } from '@/stores/snackbar-store';
-import { useLingui } from '@lingui/react';
-import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
-import { hasMeetupEnded, isMeetupCanceled } from '../../../utils/meetup-state';
+import { MeetupSelectedSet } from '../../../api/get/query-options';
 import { useUpdateMeetup } from '../../../api/update';
-import { MeetupLiveState } from '@/__generated__/API';
+import { isAttending, isHost } from '../../../utils/attendee-status';
+import { hasMeetupEnded, isMeetupCanceled } from '../../../utils/meetup-state';
 import { CommunityGuidelinesDialog } from './community-guidelines-dialog';
 
 type MeetupMenuProps = {
@@ -92,10 +91,12 @@ function MeetupMenu({ meetup, host, attending }: MeetupMenuProps) {
     popupState.close();
   });
 
+
   return (
     <>
       <CommunityGuidelinesDialog
         {...bindDialog(communityGuidelinesDialogState)}
+        reviewing={true}
       />
       <IconButton {...bindTrigger(popupState)}>
         <MoreVertIcon />
