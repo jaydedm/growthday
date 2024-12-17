@@ -82,7 +82,8 @@ describe('Update Payment Method Handler', () => {
       retrieve: jest.fn().mockResolvedValue(mockNewPaymentMethod)
     },
     customers: {
-      update: jest.fn().mockResolvedValue({})
+      update: jest.fn().mockResolvedValue({}),
+      create: jest.fn().mockResolvedValue({})
     },
     subscriptions: {
       list: jest
@@ -114,7 +115,8 @@ describe('Update Payment Method Handler', () => {
     expect(mockStripe.customers.update).toHaveBeenCalledWith(
       'cus_existing123',
       {
-        invoice_settings: { default_payment_method: 'pm_new123456' }
+        invoice_settings: { default_payment_method: 'pm_new123456' },
+        expand: ['tax']
       }
     );
     expect(mockStripe.subscriptions.update).toHaveBeenCalledTimes(2);
@@ -129,16 +131,6 @@ describe('Update Payment Method Handler', () => {
     });
     expect(mapStripePaymentMethod).toHaveBeenCalledWith(mockNewPaymentMethod);
     expect(result).toEqual(mockMappedPaymentMethod);
-  });
-
-  it('should throw an error if Stripe customer ID is not found', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      email: 'test@example.com'
-    });
-
-    await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
-      'STRIPE_CUSTOMER_NOT_FOUND'
-    );
   });
 
   it('should handle Stripe API errors', async () => {

@@ -262,7 +262,6 @@
     },
     "meetups": {
       "card": {
-        "canceledBadge": "CANCELED",
         "duration": "{duration, plural, one {# minute} other {# minutes}}",
         "endedBadge": "ENDED",
         "liveBadge": "LIVE",
@@ -776,7 +775,6 @@
       "incentiveDescription": "Earn streaks by completing all the tasks on your dashboard. Leaderboard restarts every month. The top 10 will receive GrowthDay gifts. If there are ties, we will factor in Coin counts to determine the top 10 incentive winners.",
       "incentiveTitle": "This month's incentive.",
       "table": {
-        "currentMonth": "Current Month",
         "emptyStateAction": "Complete Today's Tasks",
         "emptyStateSubtitleCurrent": "The new month has just begun! Be the first to complete your daily growth streaks and lead the way!",
         "name": "Name"
@@ -1316,6 +1314,24 @@
   "password-element": {
     "aria": {
       "password-visibility-toggle": "Toggle password visibility"
+    }
+  },
+  "payment-method": {
+    "errors": {
+      "attach-failed": "Failed to attach the payment method. Please try again later.",
+      "card-declined": "Your card was declined. Please use a different payment method.",
+      "create-failed": "Failed to create the payment method. Please contact support.",
+      "detach-failed": "Failed to detach the payment method. Please try again later.",
+      "expired-card": "The card has expired. Please update with a valid card.",
+      "incorrect-card-number": "The card number provided is incorrect. Please check and try again.",
+      "incorrect-cvc": "The CVC code is incorrect. Please check and try again.",
+      "insufficient-funds": "There are insufficient funds on your card. Please use a different payment method.",
+      "invalid-tax-location": "The provided tax location is invalid. Please enter correct zipcode/",
+      "payment-method-invalid": "The payment method provided is invalid. Please check and try again.",
+      "payment-method-not-available": "The selected payment method is not available. Please use a different payment method.",
+      "processing-error": "There was an error processing the payment. Please try again later.",
+      "rate-limit": "Too many requests. Please wait and try again later.",
+      "update-failed": "Failed to update the payment method. Please contact support."
     }
   },
   "payment": {

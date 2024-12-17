@@ -262,7 +262,6 @@
     },
     "meetups": {
       "card": {
-        "canceledBadge": "CANCELADO",
         "duration": "{duration, plural, one {# minuto} other {# minutos}}",
         "endedBadge": "TERMINÓ",
         "liveBadge": "VIVIR",
@@ -776,7 +775,6 @@
       "incentiveDescription": "Gana rachas completando todas las tareas de tu panel de control. La clasificación se reinicia todos los meses. Los 10 mejores recibirán regalos para el Día del Crecimiento. Si hay empates, tendremos en cuenta el recuento de monedas para determinar cuáles son los 10 ganadores del premio con más incentivos.",
       "incentiveTitle": "El incentivo de este mes.",
       "table": {
-        "currentMonth": "Mes actual",
         "emptyStateAction": "Completa las tareas de hoy",
         "emptyStateSubtitleCurrent": "¡El nuevo mes acaba de empezar! ¡Sé el primero en completar tus rachas de crecimiento diarias y liderar el camino!",
         "name": "Nombre"
@@ -1907,5 +1905,23 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
+  },
+  "payment-method": {
+    "errors": {
+      "attach-failed": "No se pudo adjuntar el método de pago. Vuelve a intentarlo más tarde.",
+      "card-declined": "Se ha rechazado tu tarjeta. Utiliza un método de pago diferente.",
+      "create-failed": "No se pudo crear el método de pago. Ponte en contacto con el servicio de asistencia.",
+      "detach-failed": "No se pudo separar el método de pago. Vuelve a intentarlo más tarde.",
+      "expired-card": "La tarjeta ha caducado. Actualiza con una tarjeta válida.",
+      "incorrect-card-number": "El número de tarjeta proporcionado es incorrecto. Compruébalo e inténtalo de nuevo.",
+      "incorrect-cvc": "El código CVC es incorrecto. Compruébalo y vuelve a intentarlo.",
+      "insufficient-funds": "No hay fondos suficientes en su tarjeta. Utilice un método de pago diferente.",
+      "invalid-tax-location": "La ubicación fiscal proporcionada no es válida. Ingresa el código postal correcto/",
+      "payment-method-invalid": "El método de pago proporcionado no es válido. Compruébalo y vuelve a intentarlo.",
+      "payment-method-not-available": "El método de pago seleccionado no está disponible. Utilice un método de pago diferente.",
+      "processing-error": "Se ha producido un error al procesar el pago. Vuelve a intentarlo más tarde.",
+      "rate-limit": "Demasiadas solicitudes. Espere e inténtelo de nuevo más tarde.",
+      "update-failed": "No se pudo actualizar el método de pago. Ponte en contacto con el servicio de asistencia."
+    }
   }
 }

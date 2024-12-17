@@ -80,8 +80,8 @@ describe('Add Payment Method Handler', () => {
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (stripeClient as jest.Mock).mockResolvedValue({
       customers: {
-        create: jest.fn().mockResolvedValue({ id: 'cus_new123456' }),
-        update: jest.fn()
+        create: jest.fn().mockResolvedValue({ id: 'cus_new123456', tax: {} }),
+        update: jest.fn().mockResolvedValue({ id: 'cus_new123456', tax: {} })
       },
       paymentMethods: {
         attach: jest.fn(),
@@ -97,7 +97,10 @@ describe('Add Payment Method Handler', () => {
     const result = await handler(mockEvent, mockContext, mockCallback);
 
     expect(updateUserAttributes).toHaveBeenCalledWith(expect.anything(), {
-      'custom:stripe_customer_id': 'cus_new123456',
+      'custom:stripe_customer_id': 'cus_new123456'
+    });
+
+    expect(updateUserAttributes).toHaveBeenCalledWith(expect.anything(), {
       'custom:stripe_payment_id': 'pm_new123456'
     });
 
@@ -121,7 +124,10 @@ describe('Add Payment Method Handler', () => {
       customer: 'cus_existing123'
     });
     expect(stripe.customers.update).toHaveBeenCalledWith('cus_existing123', {
-      invoice_settings: { default_payment_method: 'pm_new123456' }
+      invoice_settings: {
+        default_payment_method: 'pm_new123456'
+      },
+      expand: ['tax']
     });
 
     expect(mapStripePaymentMethod).toHaveBeenCalledWith(mockNewPaymentMethod);

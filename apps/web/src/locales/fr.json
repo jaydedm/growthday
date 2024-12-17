@@ -262,7 +262,6 @@
     },
     "meetups": {
       "card": {
-        "canceledBadge": "ANNULÉ",
         "duration": "{duration, plural, one {# minute} other {# minutes}}",
         "endedBadge": "TERMINÉ",
         "liveBadge": "EN DIRECT",
@@ -776,7 +775,6 @@
       "incentiveDescription": "Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Le classement redémarre tous les mois. Les 10 meilleurs recevront des cadeaux GrowthDay. En cas d'égalité, nous tiendrons compte du nombre de pièces pour déterminer les 10 meilleurs gagnants du concours.",
       "incentiveTitle": "L'incentive de ce mois-ci.",
       "table": {
-        "currentMonth": "Mois en cours",
         "emptyStateAction": "Accomplissez les tâches du jour",
         "emptyStateSubtitleCurrent": "Le nouveau mois vient de commencer! Soyez le premier à terminer vos séries de croissance quotidiennes et à montrer la voie !",
         "name": "Nom"
@@ -1907,5 +1905,23 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
+  },
+  "payment-method": {
+    "errors": {
+      "attach-failed": "Impossible de joindre le mode de paiement. Veuillez réessayer ultérieurement.",
+      "card-declined": "Votre carte a été refusée. Veuillez utiliser un autre mode de paiement.",
+      "create-failed": "Impossible de créer le mode de paiement. Veuillez contacter le support.",
+      "detach-failed": "Impossible de détacher le mode de paiement. Veuillez réessayer ultérieurement.",
+      "expired-card": "La carte a expiré. Veuillez effectuer la mise à jour avec une carte valide.",
+      "incorrect-card-number": "Le numéro de carte fourni est incorrect. Veuillez vérifier et réessayer.",
+      "incorrect-cvc": "Le code CVC est incorrect. Veuillez vérifier et réessayer.",
+      "insufficient-funds": "Les fonds de votre carte sont insuffisants. Veuillez utiliser un autre mode de paiement.",
+      "invalid-tax-location": "Le lieu fiscal indiqué n'est pas valide. Veuillez saisir le code postal correct/",
+      "payment-method-invalid": "Le mode de paiement fourni n'est pas valide. Veuillez vérifier et réessayer.",
+      "payment-method-not-available": "Le mode de paiement sélectionné n'est pas disponible. Veuillez utiliser un autre mode de paiement.",
+      "processing-error": "Une erreur s'est produite lors du traitement du paiement. Veuillez réessayer ultérieurement.",
+      "rate-limit": "Trop de demandes. Veuillez patienter et réessayer ultérieurement.",
+      "update-failed": "Impossible de mettre à jour le mode de paiement. Veuillez contacter le support."
+    }
   }
 }

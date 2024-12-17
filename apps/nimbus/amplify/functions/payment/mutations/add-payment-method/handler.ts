@@ -1,14 +1,11 @@
 import { env } from '$amplify/env/add-payment-method';
+import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
-import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
-import {
-  getUserAttributes,
-  updateUserAttributes
-} from '../../../utils/cognito';
-import { mapStripePaymentMethod, stripeClient } from '../../../utils/stripe';
+import { getUserAttributes } from '../../../utils/cognito';
+import { updateStripePaymentMethod } from '../../../utils/stripe-payment-method';
 import { assertAuthValidation } from '../../../utils/validations';
 
 const logger = new Logger({
@@ -45,46 +42,27 @@ export const handler: Schema['addPaymentMethod']['functionHandler'] = async (
       username
     });
 
-    // Initialize Stripe client
-    const stripe = await stripeClient();
+    logger.debug('User attributes retrieved', { username, userAttributes });
 
-    let { 'custom:stripe_customer_id': stripeCustomerId } = userAttributes;
+    const {
+      'custom:stripe_customer_id': existingStripeCustomerId,
+      'custom:stripe_payment_id': existingPaymentMethodId,
+      email
+    } = userAttributes;
 
-    // If the user doesn't have a Stripe customer ID, create a new customer
-    if (!stripeCustomerId) {
-      const customer = await stripe.customers.create({
-        payment_method: paymentMethodId,
-        email: userAttributes.email
-      });
-      stripeCustomerId = customer.id;
-    } else {
-      // If the user already has a Stripe customer ID, attach the new payment method
-      await stripe.paymentMethods.attach(paymentMethodId, {
-        customer: stripeCustomerId
-      });
-    }
-
-    // Set the new payment method as the default for the customer
-    await stripe.customers.update(stripeCustomerId, {
-      invoice_settings: { default_payment_method: paymentMethodId }
+    const { paymentMethod } = await updateStripePaymentMethod({
+      logger,
+      email,
+      username,
+      existingPaymentMethodId,
+      paymentMethodId,
+      existingStripeCustomerId
     });
 
-    // Update user attributes in Cognito with the new Stripe information
-    await updateUserAttributes(
-      { userPoolId, username },
-      {
-        'custom:stripe_customer_id': stripeCustomerId,
-        'custom:stripe_payment_id': paymentMethodId
-      }
-    );
-
-    // Retrieve the newly added payment method details from Stripe
-    const paymentMethod = await stripe.paymentMethods.retrieve(paymentMethodId);
-
-    // Map Stripe payment method to our PaymentMethod type
-    return mapStripePaymentMethod(paymentMethod);
-  } catch (error) {
+    return paymentMethod;
+  } catch (error: any) {
     logger.error('Error in AddPaymentMethod handler', { error });
-    throw error;
+    const stripeErrorCode = error?.code || error?.message;
+    throw new Error(stripeErrorCode || 'UNKNOWN_ERROR');
   }
 };

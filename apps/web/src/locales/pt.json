@@ -262,7 +262,6 @@
     },
     "meetups": {
       "card": {
-        "canceledBadge": "CANCELADO",
         "duration": "{duration, plural, one {# minuto} other {# minutos}}",
         "endedBadge": "TERMINOU",
         "liveBadge": "AO VIVO",
@@ -776,7 +775,6 @@
       "incentiveDescription": "Ganhe sequências concluindo todas as tarefas em seu painel. A tabela de classificação reinicia todos os meses. Os 10 melhores receberão presentes do GrowthDay. Se houver empates, levaremos em consideração a contagem de moedas para determinar os 10 principais vencedores do incentivo.",
       "incentiveTitle": "O incentivo deste mês.",
       "table": {
-        "currentMonth": "Mês atual",
         "emptyStateAction": "Conclua as tarefas de hoje",
         "emptyStateSubtitleCurrent": "O novo mês acabou de começar! Seja o primeiro a completar suas sequências diárias de crescimento e liderar o caminho!",
         "name": "Nome"
@@ -1907,5 +1905,23 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
+  },
+  "payment-method": {
+    "errors": {
+      "attach-failed": "Falha ao anexar a forma de pagamento. Tente novamente mais tarde.",
+      "card-declined": "Seu cartão foi recusado. Use um método de pagamento diferente.",
+      "create-failed": "Falha ao criar a forma de pagamento. Entre em contato com o suporte.",
+      "detach-failed": "Falha ao desvincular o método de pagamento. Tente novamente mais tarde.",
+      "expired-card": "O cartão expirou. Atualize com um cartão válido.",
+      "incorrect-card-number": "O número do cartão fornecido está incorreto. Verifique e tente novamente.",
+      "incorrect-cvc": "O código CVC está incorreto. Verifique e tente novamente.",
+      "insufficient-funds": "Não há fundos suficientes em seu cartão. Use um método de pagamento diferente.",
+      "invalid-tax-location": "O local fiscal fornecido é inválido. Por favor, insira o CEP correto/",
+      "payment-method-invalid": "O método de pagamento fornecido é inválido. Verifique e tente novamente.",
+      "payment-method-not-available": "O método de pagamento selecionado não está disponível. Use um método de pagamento diferente.",
+      "processing-error": "Houve um erro ao processar o pagamento. Tente novamente mais tarde.",
+      "rate-limit": "Muitos pedidos. Aguarde e tente novamente mais tarde.",
+      "update-failed": "Falha ao atualizar a forma de pagamento. Entre em contato com o suporte."
+    }
   }
 }
