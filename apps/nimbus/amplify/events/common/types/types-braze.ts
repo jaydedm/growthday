@@ -74,7 +74,8 @@ export interface BrazeCustomEvent {
  * @see {@link https://www.braze.com/docs/api/objects_filters/purchase_object}
  */
 export interface BrazeUserAttributes {
-  external_id: string;
+  external_id?: string;
+  braze_id?: string;
   email?: string;
   phone?: string | null;
   first_name?: string | null;
@@ -84,6 +85,12 @@ export interface BrazeUserAttributes {
   gd_membership_status?: string | null;
   _update_existing_only?: boolean;
   stripe_customer_id?: string;
+  time_zone?: string;
+  date_of_first_session?: string;
+  user_alias?: {
+    alias_name: string;
+    alias_label: string;
+  };
 }
 
 /**

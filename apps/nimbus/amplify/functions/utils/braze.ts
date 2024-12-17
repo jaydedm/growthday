@@ -1,5 +1,11 @@
+import { Logger } from '@aws-lambda-powertools/logger';
 import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
-import axios from 'axios';
+import axios, { AxiosResponse } from 'axios';
+import {
+  BrazeCustomEvent,
+  BrazePurchase,
+  BrazeUserAttributes
+} from '../../events/common/types/types-braze';
 
 /**
  * Axios instance configured for making requests to the Braze API.
@@ -41,6 +47,103 @@ brazeAxios.interceptors.request.use(async (config) => {
       throw new Error('API_KEY_NOT_FOUND');
     }
   }
+  console.log(`BRAZE_API_KEY: ${brazeApiKey}`);
   config.headers.set('Authorization', `Bearer ${brazeApiKey}`);
   return config;
 });
+
+export interface BrazeExportUserRequest {
+  external_ids?: string[];
+  user_aliases?: { alias_name: string; alias_label: string }[];
+  device_id?: string;
+  braze_id?: string;
+  email_address?: string;
+  phone?: string;
+  fields_to_export?: string[];
+}
+
+/**
+ * Exports user data to Braze. Logs the operation and result.
+ * @param brazeExportRequest - The request object for exporting user data.
+ * @param logger - Logger for tracking logs.
+ * @returns The response from the Braze API.
+ * @throws Error if the export request fails.
+ */
+export async function brazeExportUsers(
+  brazeExportRequest: BrazeExportUserRequest,
+  logger: Logger
+): Promise<AxiosResponse> {
+  try {
+    logger.info('Starting Braze user export', { brazeExportRequest });
+
+    const response = await brazeAxios.post<AxiosResponse>(
+      '/users/export/ids',
+      brazeExportRequest
+    );
+
+    logger.info('Braze user export successful', { data: response.data });
+    return response;
+  } catch (error: any) {
+    logger.error('Failed to export Braze user', { error: error.message });
+    throw new Error(`BRAZE_ERROR: Export failed - ${error.message}`);
+  }
+}
+
+export interface BrazeTrackRequest {
+  attributes?: BrazeUserAttributes[];
+  events?: BrazeCustomEvent[];
+  purchases?: BrazePurchase[];
+}
+
+/**
+ * Sends tracking data (attributes and events) to Braze. Logs the operation and result.
+ * @param brazeTrackRequest - The request object containing user attributes and events.
+ * @param logger - Logger for tracking logs.
+ * @returns The response from the Braze API.
+ * @throws Error if the track request fails.
+ */
+export async function brazeTrackUsers(
+  brazeTrackRequest: BrazeTrackRequest,
+  logger: Logger
+): Promise<AxiosResponse> {
+  try {
+    logger.info('Starting Braze user tracking', { brazeTrackRequest });
+
+    const response = await brazeAxios.post<AxiosResponse>(
+      '/users/track',
+      brazeTrackRequest
+    );
+
+    logger.info('Braze user tracking successful', { data: response.data });
+    return response;
+  } catch (error: any) {
+    logger.error('Failed to track Braze user', { error: error.message });
+    throw new Error(`BRAZE_ERROR: Track failed - ${error.message}`);
+  }
+}
+
+// Helper function to convert camelCase to snake_case
+function toSnakeCase(str: string) {
+  return str
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2') // Add _ between camelCase or PascalCase transitions
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2') // Add _ between acronyms and normal words
+    .toLowerCase();
+}
+
+export function brazeTransformEvent(event: any) {
+  let eventType = event.name;
+
+  // Transform the event name to snake_case
+  const transformedEvent = { ...event, name: toSnakeCase(eventType) };
+
+  // Transform only the properties to snake_case if they exist
+  if (event.properties) {
+    transformedEvent.properties = {};
+    for (let propKey in event.properties) {
+      const newPropKey = toSnakeCase(propKey);
+      transformedEvent.properties[newPropKey] = event.properties[propKey];
+    }
+  }
+
+  return transformedEvent;
+}

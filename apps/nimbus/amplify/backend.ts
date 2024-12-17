@@ -1,6 +1,6 @@
-import { config as readEnv } from 'dotenv';
 import { defineBackend } from '@aws-amplify/backend';
 import { Stack } from 'aws-cdk-lib';
+import { config as readEnv } from 'dotenv';
 import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
 import { overrideAuthResources } from './auth/overrides';
 import { auth } from './auth/resource';
@@ -8,13 +8,34 @@ import { createCdnApiDataSource } from './createCdnApiDataSource';
 import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
 import { enabledXrayInLambdas } from './enabledXrayInLambdas';
+import {
+  brazeEmailEventHandler,
+  configureBrazeEmailEventWebhookHandler
+} from './events/functions/braze-email-events/resource';
+import {
+  configureRevenueCatBrazeEvents,
+  revenueCatToBrazeHandler
+} from './events/functions/revenue-cat-braze-events/resource';
+import {
+  configureStripeWebhookHandler,
+  stripeWebhookHandler
+} from './events/functions/stripe-webhook-events/resource';
+import { BrazeEmailEventIntegrationConstruct } from './events/resources/braze-email-event-integration-constructs';
+import { BrazeEventsConstruct } from './events/resources/braze-events-construct';
+import { PartnerEventsConstruct } from './events/resources/partner-events-construct';
+import { createRudderstackRole } from './events/resources/rudderstack-role';
+import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
 import { createAuthChallengeHandler } from './functions/auth/create-auth-challenge/resource';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
 import { preAuthentication } from './functions/auth/pre-authentication/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
 import { userMigration } from './functions/auth/user-migration/resource';
+import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
+import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
 import { addMessageHandler } from './functions/mutations/add-message/resource';
+import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
+import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
 import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
 import {
@@ -22,17 +43,21 @@ import {
   onMeetupEndHandler,
   startMeetupHandler
 } from './functions/mutations/meetups/resource';
+import { inviteTeamMembersHandler } from './functions/mutations/teams/invite-team-members/resource';
+import { purchaseTeamSeatsHandler } from './functions/mutations/teams/purchase-team-seats/resource';
+import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/resource';
 import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
 import { renewOfferHandler } from './functions/payment/mutations/renew-offer/resource';
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
+import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from './functions/payment/queries/get-stripe-external-subscriptions/resource';
-import { getStripeSubscriptionProratedAmountHandler } from './functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripePriceHandler } from './functions/payment/queries/get-stripe-price/resource';
+import { getStripeSubscriptionProratedAmountHandler } from './functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
 import {
@@ -52,28 +77,8 @@ import { storage } from './storage/resource';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
 import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
-import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
-import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
-import { createGiftSubscriptionWorkflow } from './functions/invite-users/gift-subscriptions/gift-subscription-workflow';
-import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
-import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/resource';
-import { inviteTeamMembersHandler } from './functions/mutations/teams/invite-team-members/resource';
-import { createTeamInviteWorkflow } from './functions/invite-users/teams/teams-invite-workflow';
-import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
-import { purchaseTeamSeatsHandler } from './functions/mutations/teams/purchase-team-seats/resource';
-import { BrazeEventsConstruct } from './events/resources/braze-events-construct';
-import { createRudderstackRole } from './events/resources/rudderstack-role';
-import {
-  configureRevenueCatBrazeEvents,
-  revenueCatToBrazeHandler
-} from './events/functions/revenue-cat-braze-events/resource';
-import {
-  configureStripeWebhookHandler,
-  stripeWebhookHandler
-} from './events/functions/stripe-webhook-events/resource';
-import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
-import { PartnerEventsConstruct } from './events/resources/partner-events-construct';
+import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
 
 // Load .env file
 readEnv();
@@ -140,7 +145,8 @@ const backend = defineBackend({
 
   // Event handlers
   revenueCatToBrazeHandler,
-  stripeWebhookHandler
+  stripeWebhookHandler,
+  brazeEmailEventHandler
 });
 
 export type Backend = typeof backend;
@@ -184,12 +190,16 @@ const eventsStack = backend.createStack('events');
 const brazeEventsConstruct = new BrazeEventsConstruct(eventsStack);
 const partnerEventsConstruct = new PartnerEventsConstruct(eventsStack);
 const stripeWebhookConstruct = new StripeWebhookConstruct(eventsStack);
+const brazeEmailEventsConstruct = new BrazeEmailEventIntegrationConstruct(
+  eventsStack
+);
 
 configureRevenueCatBrazeEvents(
   backend,
   brazeEventsConstruct.revenueCatToBrazeQueue
 );
 configureStripeWebhookHandler(backend, stripeWebhookConstruct);
+configureBrazeEmailEventWebhookHandler(backend, brazeEmailEventsConstruct);
 
 // Create a shared RudderStack role
 createRudderstackRole(eventsStack, [
