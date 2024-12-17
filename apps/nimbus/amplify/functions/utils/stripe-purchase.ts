@@ -5,6 +5,7 @@ import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 import { omitEmptyFields } from '../../utils/omit-empty-fields';
 import { getUserAttributes } from './cognito';
 import { stripeClient, StripeIntentType } from './stripe';
+import { updateStripePaymentMethod } from './stripe-payment-method';
 
 const logger = new Logger({ serviceName: 'StripeService' });
 const userPoolId = getEnvVarBySuffix(process.env, 'AUTH_USERPOOL_ID');
@@ -73,7 +74,8 @@ function mapMetadata(
 
 export async function getUserInfo(
   logger: Logger,
-  username: string
+  username: string,
+  inputPaymentMethodId?: string | null
 ): Promise<UserInfo> {
   logger.debug('Fetching user info from Cognito', {
     username,
@@ -89,10 +91,11 @@ export async function getUserInfo(
     hasPaymentMethodId: !!userAttributes['custom:stripe_payment_id']
   });
 
-  const {
+  let {
     'custom:stripe_customer_id': stripeCustomerId,
     'custom:stripe_payment_id': paymentMethodId,
-    'custom:uuid': uuid
+    'custom:uuid': uuid,
+    email
   } = userAttributes;
 
   if (!uuid) {
@@ -101,6 +104,20 @@ export async function getUserInfo(
       userAttributes
     });
     throw new Error('UUID_NOT_FOUND');
+  }
+
+  if (inputPaymentMethodId && paymentMethodId !== inputPaymentMethodId) {
+    const updateStripePaymentMethodResult = await updateStripePaymentMethod({
+      logger,
+      paymentMethodId: inputPaymentMethodId,
+      existingStripeCustomerId: stripeCustomerId,
+      existingPaymentMethodId: paymentMethodId,
+      username,
+      email
+    });
+
+    stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
+    paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
   }
 
   if (!stripeCustomerId) {

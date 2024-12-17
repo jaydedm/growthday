@@ -143,7 +143,8 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       intentType,
       campaignId,
       offeringStackId,
-      marketingData
+      marketingData,
+      paymentMethodId
     } = event.arguments;
 
     logger.debug('Processing update subscription request', {
@@ -151,7 +152,7 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       identity: event.identity
     });
 
-    const userInfo = await getUserInfo(logger, username);
+    const userInfo = await getUserInfo(logger, username, paymentMethodId);
     logger.debug('Retrieved user info', { userInfo });
 
     const { skipCreditCard, trialDays, entitlementId } =

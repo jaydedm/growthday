@@ -45,7 +45,8 @@ export const handler: Schema['purchaseOffer']['functionHandler'] = async (
       stripeIntentClientSecrets,
       campaignId,
       offeringStackId,
-      marketingData
+      marketingData,
+      paymentMethodId
     } = event.arguments;
 
     logger.debug('Processing purchase offer input', {
@@ -62,14 +63,18 @@ export const handler: Schema['purchaseOffer']['functionHandler'] = async (
       stripeIntentClientSecrets
     );
 
-    logger.debug('Processed input result', { offers, stripeIntents });
+    logger.debug('Processed input result', {
+      offers,
+      stripeIntents,
+      paymentMethodId
+    });
 
     if (stripeIntents && stripeIntents.length > 0) {
       logger.debug('Processing stripe intents', { stripeIntents });
       return verifyPaymentIntents(stripeIntents);
     }
 
-    const userInfo = await getUserInfo(logger, username);
+    const userInfo = await getUserInfo(logger, username, paymentMethodId);
     logger.debug('User info retrieved', { userInfo });
 
     const purchaseMetadata: PurchaseMetadata = {

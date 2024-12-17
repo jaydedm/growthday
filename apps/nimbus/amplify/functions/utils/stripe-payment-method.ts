@@ -33,6 +33,7 @@ export async function updateStripePaymentMethod({
 
     const customer = await stripe.customers.create({
       payment_method: paymentMethodId,
+      invoice_settings: { default_payment_method: paymentMethodId },
       email,
       expand: ['tax']
     });

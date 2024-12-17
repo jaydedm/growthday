@@ -346,7 +346,8 @@ export const paymentSchema = {
       campaignId: a.string(),
       stripeIntentIds: a.string().array(),
       stripeIntentTypes: a.string().array(),
-      stripeIntentClientSecrets: a.string().array()
+      stripeIntentClientSecrets: a.string().array(),
+      paymentMethodId: a.string()
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(purchaseOfferHandler))
@@ -380,7 +381,8 @@ export const paymentSchema = {
       campaignId: a.string(),
       paymentIntentId: a.string(),
       subscriptionId: a.string(),
-      intentType: a.string()
+      intentType: a.string(),
+      paymentMethodId: a.string()
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(updateSubscriptionHandler))
