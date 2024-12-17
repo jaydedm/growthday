@@ -23,6 +23,12 @@ class ChecklistViewModel {
             sortCompletableItems()
         }
     }
+    @ObservationIgnored
+    private var source: ChecklistViewSource
+
+    init(source: ChecklistViewSource){
+        self.source = source
+    }
     
     private func sortCompletableItems() {
         sortedCompletableItems = completableChecklistItems.values
@@ -115,6 +121,7 @@ class ChecklistViewModel {
             
             await upsertChecklist(newItemCompletions: [itemCompletion])
             _ = await GrowthDayAPI.mutate(request: .create(checklistItem, authMode: .amazonCognitoUserPools))
+            UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
         }
     }
 
@@ -142,6 +149,7 @@ class ChecklistViewModel {
             if let request = GraphQLRequest<ChecklistItem>.update(checklistItem: updatedChecklistItem) {
                 Task {
                     _ = await GrowthDayAPI.mutate(request: request)
+                    UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
                 }
             }
         } else {
@@ -172,6 +180,7 @@ class ChecklistViewModel {
         if let request = GraphQLRequest<ChecklistItem>.update(checklistItem: updatedChecklistItem) {
             Task {
                 _ = await GrowthDayAPI.mutate(request: request)
+                UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
             }
         }
     }
@@ -203,6 +212,7 @@ class ChecklistViewModel {
                 await upsertChecklist(newItemCompletions: [newItemCompletion])
                 _ = await GrowthDayAPI.mutate(request: .create(newChecklistItem, authMode: .amazonCognitoUserPools))
                 _ = await GrowthDayAPI.mutate(request: request)
+                UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
             }
         }
     }
@@ -255,6 +265,7 @@ class ChecklistViewModel {
             if let request = GraphQLRequest<ChecklistItem>.update(checklistItem: originalChecklistItem) {
                 Task {
                     _ = await GrowthDayAPI.mutate(request: request)
+                    UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
                 }
             }
             
@@ -300,6 +311,7 @@ class ChecklistViewModel {
                         await upsertChecklist(newItemCompletions: [newItemCompletion])
                         _ = await GrowthDayAPI.mutate(request: .create(capturedNewChecklistItem, authMode: .amazonCognitoUserPools))
                         _ = await GrowthDayAPI.mutate(request: request)
+                        UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
                     }
                 }
                 
@@ -322,12 +334,14 @@ class ChecklistViewModel {
                 Task {
                     await upsertChecklist(newItemCompletions: [newItemCompletion, updatedItemCompletion])
                     _ = await GrowthDayAPI.mutate(request: .create(capturedNewChecklistItem, authMode: .amazonCognitoUserPools))
+                    UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
                 }
             }
             
             if let request = GraphQLRequest<ChecklistItem>.update(checklistItem: originalChecklistItem) {
                 Task {
                     _ = await GrowthDayAPI.mutate(request: request)
+                    UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
                 }
             }
         }
@@ -380,12 +394,14 @@ class ChecklistViewModel {
                 return
             }
             _ = await GrowthDayAPI.mutate(request: request)
+            UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
         } else {
             guard let owner = await AuthSessionModel.getCurrentUser()?.userId else { return }
           let newChecklist = Checklist(owner: owner, date: selectedDate.toYearMonthDay(), items: Array(updatedItemCompletionMap.values))
             checklist = newChecklist
             deriveCompletableChecklistItems()
             _ = await GrowthDayAPI.mutate(request: .create(newChecklist, authMode: .amazonCognitoUserPools))
+            UserDefaults.standard.set(source.rawValue, forKey: "refetch-checklist")
         }
     }
 
@@ -443,6 +459,16 @@ class ChecklistViewModel {
             break
         }
     }
+    
+    @MainActor
+    func refetchIfNeeded() async {
+        if let refetchChecklistRawValue = UserDefaults.standard.string(forKey: "refetch-checklist"),
+           let refetchChecklist = ChecklistViewSource(rawValue: refetchChecklistRawValue),
+           refetchChecklist != source {
+           await refreshChecklistItems()
+            UserDefaults.standard.removeObject(forKey: "refetch-checklist")
+        }
+    }
 }
 
 struct CompletableChecklistItem {
@@ -462,4 +488,10 @@ extension ChecklistItem: Identifiable, Hashable {
         hasher.combine(title)
         hasher.combine(owner)
     }
+}
+
+
+enum ChecklistViewSource: String {
+    case listView
+    case dashboard
 }

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ChecklistCard: View {
     @State var calendarModel = CalendarViewModel()
-    @State var checklistModel = ChecklistViewModel()
+    @State var checklistModel = ChecklistViewModel(source: .dashboard)
     @State var snackbarModel = ChecklistSnackbarModel()
     @Environment(GrowthLoop.self) private var growthLoop
     
@@ -32,6 +32,9 @@ struct ChecklistCard: View {
             .simultaneousGesture(TapGesture().onEnded {
                 growthLoop.trackTaskProgress(.checklist, status: .taskStart)
             })
+            .task {
+                await checklistModel.refetchIfNeeded()
+            }
             .environment(checklistModel)
             .environment(calendarModel)
             .environment(snackbarModel)

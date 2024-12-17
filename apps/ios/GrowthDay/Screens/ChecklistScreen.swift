@@ -3,7 +3,7 @@ import Foundation
 
 struct ChecklistScreen: View {
     @State var calendarModel = CalendarViewModel()
-    @State var checklistModel = ChecklistViewModel()
+    @State var checklistModel = ChecklistViewModel(source: .listView)
     @State var snackbarModel = ChecklistSnackbarModel()
     @Environment(\.dismiss) private var dismiss: DismissAction
     
@@ -32,6 +32,9 @@ struct ChecklistScreen: View {
             $0.autohideIn(3)
                 .type(.floater(verticalPadding: 20, useSafeAreaInset: true))
                 .position(.bottom)
+        }
+        .task {
+            await checklistModel.refetchIfNeeded()
         }
         .sheet(
             isPresented: $checklistModelBinding.isCelebrationPresented,
