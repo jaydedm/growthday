@@ -27,11 +27,12 @@ struct EmailLoginScreen: View {
                 VStack(spacing: 16) {
                     EmailInputField(email: $email, placeholder: "Email Address") {
                         Analytics.track(
-                        event: Click(
-                            id: Identifiers.Screens.SignIn.emailField,
-                            type: .text,
-                            parentId: Identifiers.Screens.SignIn.emailSigninPage,
-                            name: "Email Address"
+                            event: Click(
+                                id: Identifiers.Screens.SignIn.emailField,
+                                type: .text,
+                                parentId: Identifiers.Screens.SignIn.emailSigninPage,
+                                name: "Email Address"
+                            )
                         )
                     }
                     
@@ -40,67 +41,61 @@ struct EmailLoginScreen: View {
                         shouldShowPassword: $shouldShowPassword,
                         placeholder: "Password"
                     )
-                }
-                
-                PasswordInputField(
-                    password: $password,
-                    shouldShowPassword: $shouldShowPassword,
-                    placeholder: "Password"
-                )
-                
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
-                }
-                
-                Button(action: handleForgotPassword) {
-                    Text("Forgot Password?")
-                        .foregroundColor(.blue)
-                        .typography(.bodySmall)
-                        .padding(.bottom, 24)
-                }
-                .navigationDestination(
-                    isPresented: $isPasswordForgotten,
-                    destination: { ForgotPasswordScreen() }
-                )
-            }
-            
-            Spacer()
-            
-            ActionButton(
-                text: "Log in",
-                color: Color(
-                    UIColor(hexString: "#FF770E")!),
-                asyncAction: handleLogin
-            )
-            
-            HStack {
-                Text("Don't have an account?")
-                    .foregroundColor(.white)
-                Button(
-                    action: handleSignup,
-                    label: {
-                        Text("Signup")
-                            .foregroundColor(.blue)
+                    
+                    if hasError {
+                        ErrorTextView(errorMessage: errorMessage)
                     }
-                )
-                .navigationDestination(
-                    isPresented: $isEmailSignupPresented,
-                    destination: { EmailSignupScreen() }
+                    
+                    Button(action: handleForgotPassword) {
+                        Text("Forgot Password?")
+                            .foregroundColor(.blue)
+                            .typography(.bodySmall)
+                            .padding(.bottom, 24)
+                    }
+                    .navigationDestination(
+                        isPresented: $isPasswordForgotten,
+                        destination: { ForgotPasswordScreen() }
+                    )
+                }
+                
+                Spacer()
+                
+                ActionButton(
+                    text: "Log in",
+                    color: Color(
+                        UIColor(hexString: "#FF770E")!),
+                    asyncAction: handleLogin
                 )
                 
+                HStack {
+                    Text("Don't have an account?")
+                        .foregroundColor(.white)
+                    Button(
+                        action: handleSignup,
+                        label: {
+                            Text("Signup")
+                                .foregroundColor(.blue)
+                        }
+                    )
+                    .navigationDestination(
+                        isPresented: $isEmailSignupPresented,
+                        destination: { EmailSignupScreen() }
+                    )
+                    
+                }
+                .typography(.caption)
+                .padding(.bottom, 24)
             }
-            .typography(.caption)
-            .padding(.bottom, 24)
-        }
-        .padding(.horizontal, 16)
-        .background {
-            Image("background-step1")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        }
-        .onAppear{
-            Analytics.screen(Identifiers.Screens.SignIn.emailSigninPage)
+            .padding(.horizontal, 16)
+            .background {
+                Image("background-step1")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
+            .onAppear {
+                Analytics.screen(Identifiers.Screens.SignIn.emailSigninPage)
+            }
         }
     }
 

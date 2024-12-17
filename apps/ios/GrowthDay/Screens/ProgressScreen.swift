@@ -2,7 +2,6 @@ import SwiftUI
 import Lottie
 
 struct ProgressScreen: View {
-    
     var body: some View {
         VStack {
             Spacer()
@@ -16,6 +15,7 @@ struct ProgressScreen: View {
         .frame(maxWidth: .infinity)
         .ignoresSafeArea()
         .background(.neutral50)
+        .toolbar(.hidden)
     }
 }
 

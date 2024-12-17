@@ -29,14 +29,15 @@ struct EmailSignupScreen: View {
                 Spacer(minLength: 12)
                 
                 VStack(spacing: 16) {
-                    EmailInputField(email: $email, placeholder: "Email Address"){
+                    EmailInputField(email: $email, placeholder: "Email Address") {
                         Analytics.track(
                             event: Click(
                                 id: Identifiers.Screens.SignUp.emailField,
                                 type: .text,
                                 parentId: Identifiers.Screens.SignUp.emailSignupPage,
                                 name: "Email Address"
-                            ))
+                            )
+                        )
                     }
                     
                     PasswordInputField(
@@ -48,6 +49,7 @@ struct EmailSignupScreen: View {
                     if hasError {
                         ErrorTextView(errorMessage: errorMessage)
                     }
+                    
                     AlreadyHaveAccountView(
                         parentId: Identifiers.Screens.SignUp.emailSignupPage)
                 }
@@ -63,6 +65,9 @@ struct EmailSignupScreen: View {
                 
                 SignupDisclaimerTextView()
             }
+            .onAppear {
+                Analytics.screen(Identifiers.Screens.SignUp.emailSignupPage)
+            }
             .padding(.horizontal, 16)
             .background {
                 Image("background-step1")
@@ -70,9 +75,6 @@ struct EmailSignupScreen: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
-        }
-        .onAppear{
-            Analytics.screen(Identifiers.Screens.SignUp.emailSignupPage)
         }
     }
 
