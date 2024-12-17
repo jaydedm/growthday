@@ -1,6 +1,8 @@
 # Revenue Cat to Braze Migration Tool
 
-This scipt facilitates the migration of subscription data from Revenue Cat to Braze, specifically handling Apple App Store transactions. It processes historical subscription events and sends them to Braze while maintaining proper event ordering and user attributes.
+This script facilitates the migration of subscription data from _RevenueCat_ to _Braze_, specifically handling Apple App
+Store transactions. It processes historical subscription events and sends them to _Braze_ while maintaining proper event
+ordering and user attributes.
 
 ### Data Flow
 
@@ -34,8 +36,29 @@ Required CSV file with the following columns:
 
 To export it from Mongo
 
-- `select uuid, email, fullName, phoneNumber, appleSubscriptionId as transactionId from User where appleSubscriptionId is not null;`
-- `select uuid, email, fullName, phoneNumber, PurchasedOffers.subscriptionId as transactionId from PurchasedOffers inner join GrowthDay.User on user.uuid = PurchasedOffers.uuid where PurchasedOffers.paymentSystem ='APPLE' and subscriptionId is not null and subscriptionId != '';`
+```sql
+select 
+  uuid, 
+  email, 
+  fullName, 
+  phoneNumber, 
+  appleSubscriptionId as transactionId 
+from User 
+where appleSubscriptionId is not null;
+```
+
+```sql
+select 
+  uuid,
+  email, 
+  fullName, 
+  phoneNumber, 
+  PurchasedOffers.subscriptionId as transactionId 
+from PurchasedOffers inner join GrowthDay.User on user.uuid = PurchasedOffers.uuid 
+where PurchasedOffers.paymentSystem ='APPLE' 
+  and subscriptionId is not null 
+  and subscriptionId != '';
+```
 
 Then we need to club the data from both csv file into single one
 

@@ -44,7 +44,7 @@ async function getActiveEntitlements(
     );
 
     return response.data.items
-      .map((item) => ENTITLEMENT_MAP[item.entitlement_id])
+      .map((item) => ENTITLEMENT_MAP.get(item.entitlement_id))
       .filter(Boolean);
   } catch (error: any) {
     console.error(

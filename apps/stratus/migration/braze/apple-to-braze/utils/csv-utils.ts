@@ -1,13 +1,17 @@
 import { createObjectCsvWriter } from 'csv-writer';
 import { parse } from 'csv-parse';
 import fs from 'fs';
+import { AppleUser } from '../types';
+import { splitName } from '../../../common/utils';
 
 const OUTPUT_FOLDER = 'output';
+const FAILED_FILE = `${OUTPUT_FOLDER}/failed.csv`;
+const SUCCESS_FILE = `${OUTPUT_FOLDER}/success.csv`;
 const PROCESSED_FILE = `${OUTPUT_FOLDER}/processed_transactions.csv`;
 
 // CSV Writers
-export const successWriter = createObjectCsvWriter({
-  path: `${OUTPUT_FOLDER}/success.csv`,
+const successWriter = createObjectCsvWriter({
+  path: SUCCESS_FILE,
   append: true,
   header: [
     { id: 'uuid', title: 'UUID' },
@@ -15,8 +19,8 @@ export const successWriter = createObjectCsvWriter({
   ]
 });
 
-export const failureWriter = createObjectCsvWriter({
-  path: `${OUTPUT_FOLDER}/failure.csv`,
+const failureWriter = createObjectCsvWriter({
+  path: FAILED_FILE,
   append: true,
   header: [
     { id: 'uuid', title: 'UUID' },
@@ -26,8 +30,8 @@ export const failureWriter = createObjectCsvWriter({
 });
 
 // CSV Writer for processed transactions
-export const processedWriter = createObjectCsvWriter({
-  path: `${OUTPUT_FOLDER}/processed_transactions.csv`,
+const processedWriter = createObjectCsvWriter({
+  path: PROCESSED_FILE,
   append: true,
   header: [
     { id: 'uuid', title: 'UUID' },
@@ -36,9 +40,42 @@ export const processedWriter = createObjectCsvWriter({
   ]
 });
 
-export const readUsersCsv = (inputFile: string) => {
+export async function getSuccessWriter() {
+  if (!fs.existsSync(SUCCESS_FILE)) {
+    await successWriter.writeRecords([
+      { uuid: 'UUID', transactionId: 'TRANSACTION_ID' }
+    ]);
+  }
+  return successWriter;
+}
+
+export async function getFailureWriter() {
+  if (!fs.existsSync(FAILED_FILE)) {
+    await failureWriter.writeRecords([
+      { uuid: 'UUID', transactionId: 'TRANSACTION_ID', error: 'ERROR' }
+    ]);
+  }
+  return failureWriter;
+}
+
+export async function getProcessedWriter() {
+  if (!fs.existsSync(PROCESSED_FILE)) {
+    await processedWriter.writeRecords([
+      {
+        uuid: 'UUID',
+        transactionId: 'TRANSACTION_ID',
+        processedAt: 'PROCESSED_AT'
+      }
+    ]);
+  }
+  return processedWriter;
+}
+
+export const readUsersCsv = (
+  inputFile: string
+): Promise<Map<string, AppleUser>> => {
   return new Promise((resolve, reject) => {
-    const userMap = new Map();
+    const userMap: Map<string, AppleUser> = new Map();
     fs.createReadStream(inputFile)
       .pipe(
         parse({
@@ -47,14 +84,14 @@ export const readUsersCsv = (inputFile: string) => {
         })
       )
       .on('data', (row) => {
-        const [firstName, lastName] = (row.fullName || '').split(' ');
+        const { firstName, lastName } = splitName(row.fullName || '');
         userMap.set(row.uuid, {
-          uuid: row.uuid,
+          uuid: row.uuid.trim(),
           email: row.email,
-          first_name: firstName || '',
-          last_name: lastName || '',
-          phone: row.phoneNumber,
-          transactionId: row.transactionId
+          first_name: firstName,
+          last_name: lastName,
+          phone: row.phoneNumber.trim(),
+          transactionId: row.transactionId.trim()
         });
       })
       .on('end', () => {
@@ -67,9 +104,11 @@ export const readUsersCsv = (inputFile: string) => {
 };
 
 // Initialize processed transactions from CSV file
-export async function initializeProcessedTransactions() {
-  const filePath = `${OUTPUT_FOLDER}/${PROCESSED_FILE}`;
-  const processedTransactions = new Map();
+export async function initializeProcessedTransactions(): Promise<
+  Map<string, string>
+> {
+  const filePath = PROCESSED_FILE;
+  const processedTransactions = new Map<string, string>();
 
   // Check if file exists
   if (!fs.existsSync(filePath)) {

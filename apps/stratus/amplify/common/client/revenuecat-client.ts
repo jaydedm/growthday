@@ -139,6 +139,20 @@ export async function getRcCustomer(userId: string): Promise<RcCustomer> {
 }
 
 /**
+ * Retrieves customer subscriptions from RevenueCat.
+ * Note: all RC v2 endpoints are paginated
+ */
+export async function getRcSubscriptions(
+  userId: string,
+  rcParams: RcParams
+): Promise<RcSubscription[]> {
+  return await fetchAll<RcSubscription>(
+    `customers/${userId}/subscriptions`,
+    rcParams
+  );
+}
+
+/**
  * Retrieves active entitlements from RevenueCat.
  * Note: all RC v2 endpoints are paginated
  */

@@ -2,3 +2,5 @@
 cert/
 data/
 output/
+processed/
+config.ts

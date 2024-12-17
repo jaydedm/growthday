@@ -1,13 +1,15 @@
 import {
   AppStoreServerAPIClient,
-  Environment
+  Environment,
+  GetTransactionHistoryVersion,
+  Order
 } from '@apple/app-store-server-library';
 import { readFile } from '@apple/app-store-server-library/dist/tests/util.js';
 import {
-  failureWriter,
-  initializeProcessedTransactions,
-  processedWriter,
-  successWriter
+  getFailureWriter,
+  getProcessedWriter,
+  getSuccessWriter,
+  initializeProcessedTransactions
 } from './utils/csv-utils';
 import { readUsersCsv } from './utils/csv-utils';
 import {
@@ -15,61 +17,68 @@ import {
   buildBrazeAttributes,
   sendToBraze
 } from './braze';
+import {
+  AppleUser,
+  AppleConfig,
+  AppleTransaction,
+  ProcessedTransaction
+} from './types';
+import { configDev, configProd } from './config';
+import { writeLog, writeProcessed, writeProcessing } from './logger';
 
-const INPUT_FILE = 'data/apple-users.csv';
+const INPUT_FILE = 'data/apple-users-01.csv';
+
+//TODO: This must be in sync with LIVE lambda !!!
+const DEC_10_2024_UTC = new Date('2024-12-10T19:33:51Z').getTime();
 
 // Configuration and Constants
-const config = {
-  REVENUE_CAT_API_KEY: '',
-  RC_V2_KEY: '',
-  BRAZE_API_KEY: '',
-  APP_ID: 'app5022f22f04',
-  BRAZE_API_ENDPOINT: 'https://rest.iad-07.braze.com',
-  // Braze DEV
-  BRAZE_APPLE_APP_ID: 'a31ec993-2737-4970-a4f6-c0fe181f389a'
-};
-
-const issuerId = '';
-const keyId = '';
-const bundleId = 'com.growthday.app';
-const filePath = './SubscriptionKey_3F7598CRXX.p8';
+const config: AppleConfig = configProd;
 const environment = Environment.PRODUCTION;
 
 // Cache Maps
-const processedTransactions = new Map();
+let processedTransactions: Map<string, string>;
 
-//TODO: This must be in sync with LIVE lambda !!!
-const NOV_12_2024_UTC = new Date('2024-11-12T00:00:00Z').getTime();
+let successWriter;
+let failureWriter;
+let processedWriter;
 
 // Apple Client Setup
-const encodedKey = readFile(filePath);
+const encodedKey = readFile(config.APPLE_CERT_PATH);
 const client = new AppStoreServerAPIClient(
   encodedKey,
-  keyId,
-  issuerId,
-  bundleId,
+  config.APPLE_KEY_ID,
+  config.APPLE_ISSUER_ID,
+  config.APPLE_BUNDLE_ID,
   environment
 );
 
-const processSingleTransaction = async (userMap, config) => {
-  const { transactionId, uuid } = userMap;
+const processSingleTransaction = async (
+  userMap: AppleUser,
+  config: AppleConfig,
+  index: number,
+  totalCount: number
+) => {
+  const { transactionId, uuid, email } = userMap;
+
+  writeProcessing(email);
 
   try {
     const response = await client.getTransactionHistory(
       transactionId,
       null,
-      {}
+      { sort: Order.ASCENDING },
+      GetTransactionHistoryVersion.V2
     );
 
     // Track all processed transactions for this run
-    const processedInThisRun: any[] = [];
+    const processedInThisRun: ProcessedTransaction[] = [];
 
     // Decode and filter transactions
-    const validTransactions: any[] = [];
+    const validTransactions: AppleTransaction[] = [];
 
     for (const signedTransaction of response.signedTransactions ?? []) {
       const [, payload] = signedTransaction.split('.');
-      let decodedTransaction;
+      let decodedTransaction: AppleTransaction;
 
       try {
         decodedTransaction = JSON.parse(
@@ -82,7 +91,7 @@ const processSingleTransaction = async (userMap, config) => {
 
       // Check if this individual transaction is already processed
       if (processedTransactions.has(decodedTransaction.transactionId)) {
-        console.log(
+        writeLog(
           `Transaction ${decodedTransaction.transactionId} already processed, skipping`
         );
         continue;
@@ -92,9 +101,9 @@ const processSingleTransaction = async (userMap, config) => {
       const transactionDate = new Date(
         decodedTransaction.purchaseDate
       ).getTime();
-      if (transactionDate >= NOV_12_2024_UTC) {
-        console.log(
-          `Transaction ${decodedTransaction.transactionId} is after Nov 12th 2024, skipping`
+      if (transactionDate >= DEC_10_2024_UTC) {
+        writeLog(
+          `Transaction ${decodedTransaction.transactionId} is after ${DEC_10_2024_UTC}, skipping`
         );
         continue;
       }
@@ -108,24 +117,33 @@ const processSingleTransaction = async (userMap, config) => {
     }
 
     if (validTransactions.length === 0) {
-      console.log(
-        `No valid unprocessed transactions found before cutoff date for ${transactionId}`
+      writeLog(
+        `No valid unprocessed transactions found before cutoff date for transaction: ${transactionId}`
       );
+      writeProcessed(index, totalCount, email);
       return { success: true, skipped: true };
     }
 
-    const brazeEvents = analyzeSubscriptionHistory(
+    const brazeEvents = await analyzeSubscriptionHistory(
       validTransactions,
       uuid,
       config
     );
 
-    const brazeAttributes = await buildBrazeAttributes(userMap, uuid, config);
+    const brazeAttributes = await buildBrazeAttributes(
+      userMap,
+      uuid,
+      validTransactions,
+      config
+    );
+
     const brazeTrackRequest = {
       attributes: [brazeAttributes],
       purchases: brazeEvents.purchases,
       events: brazeEvents.events
     };
+
+    writeLog(`PAYLOAD: ${JSON.stringify(brazeTrackRequest)}`);
 
     await sendToBraze(brazeTrackRequest, config);
 
@@ -148,6 +166,8 @@ const processSingleTransaction = async (userMap, config) => {
       processedWriter.writeRecords(processedInThisRun)
     ]);
 
+    writeProcessed(index, totalCount, email);
+
     return { success: true };
   } catch (error: any) {
     await failureWriter.writeRecords([
@@ -165,7 +185,10 @@ const processSingleTransaction = async (userMap, config) => {
   }
 };
 
-const processTransactions = async (config, userMap) => {
+const processTransactions = async (
+  config: AppleConfig,
+  userMap: Map<string, AppleUser>
+) => {
   const batchSize = 1;
   const results: any[] = [];
   const entries: any[] = Array.from(userMap.values());
@@ -174,14 +197,14 @@ const processTransactions = async (config, userMap) => {
   for (let i = 0; i < entries.length; i += batchSize) {
     const batch = entries.slice(i, i + batchSize);
     const batchPromises = batch.map((userData) =>
-      processSingleTransaction(userData, config)
+      processSingleTransaction(userData, config, i, entries.length)
     );
 
     const batchResults = await Promise.all(batchPromises);
     results.push(...batchResults);
 
     console.log(
-      `Processed batch ${Math.floor(i / batchSize) + 1}/${totalBatches}`
+      `Processed batch ${Math.floor(i / batchSize) + 1}/${totalBatches}"`
     );
   }
 
@@ -190,13 +213,18 @@ const processTransactions = async (config, userMap) => {
 
 async function main() {
   try {
-    const [userMap, processedTransactions] = await Promise.all([
+    const [userMap, processed] = await Promise.all([
       readUsersCsv(INPUT_FILE),
       initializeProcessedTransactions()
     ]);
 
     // Make processedTransactions available to other functions
-    global.processedTransactions = processedTransactions;
+    processedTransactions = processed;
+
+    // Init writers
+    successWriter = await getSuccessWriter();
+    failureWriter = await getFailureWriter();
+    processedWriter = await getProcessedWriter();
 
     await processTransactions(config, userMap);
   } catch (error: any) {
