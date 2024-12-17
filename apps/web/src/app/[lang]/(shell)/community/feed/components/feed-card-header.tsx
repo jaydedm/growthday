@@ -53,7 +53,7 @@ export const CommunityFeedCardHeader: React.FC<
           <TimeAgo time={createdAt} />
         </Typography>
       </Stack>
-      <Stack>
+      <Stack alignItems="center">
         <Typography
           variant="body1"
           sx={{
