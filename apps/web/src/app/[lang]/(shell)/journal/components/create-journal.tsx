@@ -261,6 +261,7 @@ export function CreateJournal({
                 }
               />
             ))}
+          <StyledTab value={JournalType.CUSTOM} className="hidden" />
         </StyledTabs>
       )}
       <Paper

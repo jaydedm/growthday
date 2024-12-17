@@ -108,6 +108,9 @@ export const StyledTabs = styled(Tabs)(({ theme: { spacing } }) => ({
   },
   [`.${tabsClasses.indicator}`]: {
     display: 'none'
+  },
+  '& .hidden': {
+    background: 'inherit !important'
   }
 }));
 
