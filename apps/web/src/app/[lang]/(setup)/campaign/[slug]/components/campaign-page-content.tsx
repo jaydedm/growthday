@@ -1,5 +1,6 @@
 'use client';
 
+import urlJoin from 'proper-url-join';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { authStore } from '@/stores/auth-store';
@@ -114,9 +115,12 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       const user = authStore.get.user();
       const isProfileComplete = user?.['custom:profile_completed'] === 'true';
 
+      const offeringRedirectUrl = mainOffering?.redirectUrl
+        ? urlJoin(mainOffering?.redirectUrl, { query: { join: 'true' } })
+        : '';
+
       const redirectUrl =
-        mainOffering?.redirectUrl ||
-        (isProfileComplete ? '/' : '/profile/complete');
+        offeringRedirectUrl || (isProfileComplete ? '/' : '/profile/complete');
 
       router.replace(redirectUrl);
     }

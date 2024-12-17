@@ -1,10 +1,10 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
+import { getRedirectUrl } from '@/utils/redirect';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import jsCookie from 'js-cookie';
 import { useRouter } from '@/hooks/use-router';
 import Link from '@mui/material/Link';
 import { confirmResetPassword, resetPassword } from 'aws-amplify/auth';
@@ -103,11 +103,8 @@ export function ConfirmResetPasswordForm({
         password: data.newPassword
       });
 
-      const redirectUrl = jsCookie.get('redirect-url');
-      if (redirectUrl) {
-        jsCookie.remove('redirect-url');
-      }
-      router.replace(redirectUrl || '/');
+      const redirectUrl = getRedirectUrl();
+      router.replace(redirectUrl);
       snackbarStore.set.create(
         'success',
         i18n.t('forgot-password.password-reset-message')

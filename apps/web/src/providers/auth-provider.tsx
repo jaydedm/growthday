@@ -1,6 +1,6 @@
 import { authStore } from '@/stores/auth-store';
+import { setRedirectUrl } from '@/utils/redirect';
 import dayjs from 'dayjs';
-import jsCookie from 'js-cookie';
 import { Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
 import { ReactNode, useEffect, useRef } from 'react';
@@ -14,9 +14,7 @@ function AuthProviderListener() {
 
   useEffect(() => {
     if (error === 'RefreshAccessTokenError') {
-      jsCookie.set('redirect-url', window.location.pathname, {
-        path: '/'
-      });
+      setRedirectUrl();
       void authStore.set.signOut();
     }
   }, [error]);

@@ -2,6 +2,7 @@
 
 import { MASTERY_ENTITLEMENT } from '@/entitlements/constants';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { setRedirectUrl } from '@/utils/redirect';
 import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
 import { SearchBar } from '../search/components/search-bar';
@@ -9,7 +10,6 @@ import Box from '@mui/material/Box';
 import { drawerClasses, modalClasses } from '@mui/material';
 import ButtonBase from '@mui/material/ButtonBase';
 import Stack from '@mui/material/Stack';
-import jsCookie from 'js-cookie';
 import { useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
@@ -40,9 +40,6 @@ export function AppHeader() {
   });
 
   const handleClick = (element_id: string) => {
-    jsCookie.set('redirect-url', window.location.pathname, {
-      path: '/'
-    });
     analytics.track('Click', {
       element_id,
       parent_id: 'app-header',
@@ -173,6 +170,7 @@ export function AppHeader() {
                 color="inherit"
                 href="/sign-up"
                 onClick={() => {
+                  setRedirectUrl();
                   handleClick('nav-sign-up');
                 }}
                 aria-label={i18n.t('app-header.sign-up')}

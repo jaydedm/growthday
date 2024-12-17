@@ -119,7 +119,7 @@ describe('authStore', () => {
         element_id: 'signup-button',
         parent_id: 'Sign Up Page'
       });
-      expect(window.location.pathname).toBe('/');
+      expect(window.location.pathname).toBe('/dashboard');
     });
     it('should reset the authentication state', () => {
       authStore.store.setState(() => ({

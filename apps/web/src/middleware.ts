@@ -1,74 +1,105 @@
 import { auth } from '@/auth';
 import { i18nConfig } from '@/i18n/config';
-import { matchPath } from '@/utils/match-path';
+import { User } from '@/types';
+import { isRouteMatch, matchPath } from '@/utils/match-path';
 import { i18nRouter } from 'next-i18n-router';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  AUTH_ROUTES,
+  PROFILE_COMPLETE_ROUTE,
+  PUBLIC_ROUTES,
+  SIGNED_IN_ROUTES,
+  getExemptedRoutes
+} from './routes';
 
-const authRoutes = ['/sign-in', '/sign-up', '/forgot-password', '/invite'];
-const publicRoutes = [
-  '/campaign',
-  '/campaign/[slug]',
-  '/campaign/[slug]/upsell'
-];
-const profileCompleteRoute = '/profile/complete';
+function redirectWithCookie(request: NextRequest, redirectUrl: string) {
+  const response = NextResponse.redirect(new URL(redirectUrl, request.nextUrl));
+  const pathname = request.nextUrl.pathname;
+  const isExempted = isRouteMatch(pathname, getExemptedRoutes());
+  if (!isExempted) {
+    response.cookies.set('redirect-url', pathname);
+  }
+  return response;
+}
+
+function handleI18nResponse(request: NextRequest) {
+  const nextResponse = i18nRouter(request, i18nConfig);
+  const locale = nextResponse.headers.get('x-next-i18n-router-locale');
+
+  if (locale) {
+    const cleanPathname = request.nextUrl.pathname.replace(`/${locale}`, '');
+    nextResponse.headers.set('x-pathname', cleanPathname);
+  }
+
+  return nextResponse;
+}
+
+function handleUnauthenticatedUser(request: NextRequest) {
+  const isAuthRoute = isRouteMatch(request.nextUrl.pathname, AUTH_ROUTES);
+
+  if (!isAuthRoute) {
+    return redirectWithCookie(request, '/sign-in');
+  }
+
+  return handleI18nResponse(request);
+}
+
+function handleProfileCompleteRedirect(request: NextRequest) {
+  const redirectUrl = request.cookies.get('redirect-url')?.value || '/';
+  const response = NextResponse.redirect(new URL(redirectUrl, request.nextUrl));
+  response.cookies.delete('redirect-url');
+  return response;
+}
+
+function handleAuthenticatedUser(request: NextRequest, user: User) {
+  const isAuthRoute = isRouteMatch(request.nextUrl.pathname, AUTH_ROUTES);
+
+  if (isAuthRoute) {
+    return redirectWithCookie(request, '/');
+  }
+
+  const isSignedInRoute = isRouteMatch(
+    request.nextUrl.pathname,
+    SIGNED_IN_ROUTES
+  );
+
+  if (!isSignedInRoute) {
+    const isProfileComplete = user['custom:profile_completed'] === 'true';
+    const isProfileCompletePage = matchPath(
+      request.nextUrl.pathname,
+      PROFILE_COMPLETE_ROUTE
+    );
+
+    const shouldRedirectToProfileComplete =
+      !isProfileComplete && !isProfileCompletePage;
+
+    const shouldRedirectFromProfileComplete =
+      isProfileComplete && isProfileCompletePage;
+
+    if (shouldRedirectToProfileComplete) {
+      return redirectWithCookie(request, PROFILE_COMPLETE_ROUTE);
+    }
+
+    if (shouldRedirectFromProfileComplete) {
+      return handleProfileCompleteRedirect(request);
+    }
+  }
+
+  return handleI18nResponse(request);
+}
 
 export default auth(async (request) => {
   const user = request.auth?.user;
 
-  const isPublicPage = publicRoutes.some((route) =>
-    matchPath(request.nextUrl.pathname, route)
-  );
-
-  if (!isPublicPage) {
-    const isAuthPage = authRoutes.some((route) =>
-      matchPath(request.nextUrl.pathname, route)
-    );
-    // If user lands on any app page other than auth or public page, and is
-    // not logged in, redirect them to login
-    if (!user && !isAuthPage) {
-      return NextResponse.redirect(new URL('/sign-in', request.nextUrl));
-    }
-
-    const isProfileCompletePage = matchPath(
-      request.nextUrl.pathname,
-      profileCompleteRoute
-    );
-
-    const isProfileComplete = user?.['custom:profile_completed'] === 'true';
-
-    // If user hasn't completed the profile and is logged in,
-    // redirect them back to profile complete page
-    if (user && !isProfileComplete && !isProfileCompletePage) {
-      return NextResponse.redirect(
-        new URL(profileCompleteRoute, request.nextUrl)
-      );
-    }
-
-    // If user has completed the profile and is logged in,
-    // or if lands on auth page
-    // redirect them back to home page (or redirect url from cookie)
-    if (user && ((isProfileComplete && isProfileCompletePage) || isAuthPage)) {
-      const redirectUrl = request.cookies.get('redirect-url')?.value;
-      const response = NextResponse.redirect(
-        new URL(redirectUrl || '/', request.nextUrl)
-      );
-      if (redirectUrl) {
-        response.cookies.delete('redirect-url');
-      }
-      return response;
-    }
+  if (isRouteMatch(request.nextUrl.pathname, PUBLIC_ROUTES)) {
+    return handleI18nResponse(request);
   }
 
-  const nextResponse = i18nRouter(request, i18nConfig);
-
-  let pathname = request.nextUrl.pathname;
-  const locale = nextResponse.headers.get('x-next-i18n-router-locale');
-  if (locale) {
-    pathname = pathname.replace(`/${locale}`, '');
+  if (!user) {
+    return handleUnauthenticatedUser(request);
   }
-  nextResponse.headers.set('x-pathname', pathname);
 
-  return nextResponse;
+  return handleAuthenticatedUser(request, user);
 });
 
 export const config = {

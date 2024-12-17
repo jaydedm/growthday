@@ -5,9 +5,9 @@
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
+import { getRedirectUrl, setRedirectUrl } from '@/utils/redirect';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
 import { signUp } from 'aws-amplify/auth';
-import jsCookie from 'js-cookie';
 import { Session } from 'next-auth';
 import { signIn, signOut, getSession } from 'next-auth/react';
 import { createStore } from 'zustand-x';
@@ -137,12 +137,9 @@ export const authStore = createStore('auth')<AuthStore>({
       const session = await getSession();
       set.session(session);
       if (!skipRedirect) {
-        const redirectUrl = jsCookie.get('redirect-url');
-        if (redirectUrl) {
-          jsCookie.remove('redirect-url');
-        }
+        const redirectUrl = getRedirectUrl();
         window.location.search = '';
-        window.location.pathname = redirectUrl || '/';
+        window.location.pathname = redirectUrl;
       }
       return session;
     }
@@ -222,10 +219,7 @@ export const authStore = createStore('auth')<AuthStore>({
         element_id: input.element_id
       });
 
-      let redirectUrl = jsCookie.get('redirect-url');
-      if (redirectUrl) {
-        jsCookie.remove('redirect-url');
-      }
+      let redirectUrl = getRedirectUrl();
 
       if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
         try {
@@ -233,8 +227,8 @@ export const authStore = createStore('auth')<AuthStore>({
             { username: input.username, password: input.password },
             true
           );
-          redirectUrl = '/';
         } catch {
+          setRedirectUrl(redirectUrl);
           redirectUrl = '/sign-in';
         }
         if (!skipRedirect) {

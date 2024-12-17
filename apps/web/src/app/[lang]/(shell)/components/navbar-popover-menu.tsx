@@ -5,6 +5,7 @@ import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
+import { setRedirectUrl } from '@/utils/redirect';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -34,7 +35,6 @@ import { alpha, styled } from '@mui/material/styles';
 import { DefaultColorScheme } from '@mui/material/styles/experimental_extendTheme';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import jsCookie from 'js-cookie';
 import {
   bindPopover,
   bindTrigger,
@@ -74,9 +74,6 @@ const StyledAppBar = styled(AppBar)(({ theme }) => ({
 }));
 
 const handleClick = (element_id: string) => {
-  jsCookie.set('redirect-url', window.location.pathname, {
-    path: '/'
-  });
   analytics.track('Click', {
     element_id,
     parent_id: 'app-header',
@@ -350,6 +347,7 @@ export function NavbarPopoverMenu() {
               message: 'Sign in'
             })}
             onClick={() => {
+              setRedirectUrl();
               handleClick('nav-sign-in');
               popupState.close();
             }}
@@ -432,6 +430,7 @@ export function NavbarPopoverMenu() {
                 message: 'Log out'
               })}
               onClick={() => {
+                setRedirectUrl();
                 handleClick('nav-logout');
                 popupState.close();
               }}
@@ -458,6 +457,7 @@ export function NavbarPopoverMenu() {
             href="/sign-up"
             aria-label={i18n.t('user-profile-menu.sign-up')}
             onClick={() => {
+              setRedirectUrl();
               handleClick('nav-sign-up');
             }}
           >

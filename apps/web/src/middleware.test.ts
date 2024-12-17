@@ -21,16 +21,19 @@ describe('Next Middleware', () => {
     jest.clearAllMocks();
 
     mockNextResponse = {
-      headers: new Map()
+      headers: new Map(),
+      cookies: new Map()
     } as unknown as NextResponse;
 
-    (NextResponse.redirect as jest.Mock) = jest
-      .fn()
-      .mockReturnValue(new NextResponse());
+    (NextResponse.redirect as jest.Mock) = jest.fn().mockReturnValue({
+      cookies: new Map(),
+      headers: new Map()
+    });
+
     (i18nRouter as jest.Mock).mockReturnValue(mockNextResponse);
 
     mockRequest = {
-      cookies: { get: () => '' },
+      cookies: new Map(),
       nextUrl: new URL('http://example.com'),
       auth: { user: { 'custom:profile_completed': 'true' } }
     } as unknown as AuthRequest;
@@ -58,6 +61,8 @@ describe('Next Middleware', () => {
 
   test('should redirect authenticated user from auth routes to dashboard', async () => {
     mockRequest.nextUrl.pathname = '/sign-in';
+
+    mockRequest.auth = { user: { 'custom:profile_completed': 'true' } };
 
     await middleware(mockRequest, {});
 

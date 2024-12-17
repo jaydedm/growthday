@@ -8,7 +8,6 @@ import { challengesStore } from '@/stores/challenges-store';
 import dayjs from 'dayjs';
 import { useRouter } from '@/hooks/use-router';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import {
   calculateChallengeStartTime,
@@ -19,38 +18,30 @@ import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 export type UseJoinChallengeOptions = {
   entity: ParentEntityItem;
-  progressId?: string;
 };
 
-export function useJoinChallenge({
-  entity,
-  progressId: progressIdProp
-}: UseJoinChallengeOptions) {
+export function useJoinChallenge({ entity }: UseJoinChallengeOptions) {
   const { startTime: challengeStartTime } = calculateChallengeStartTime(entity);
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
   const pathname = usePathname();
-  const currentProgressId =
-    challengesStore.useTracked.challenge()[entity.id]?.progressId;
-  const setCurrentProgressId = challengesStore.set.setProgressId;
-  const setWelcomeModalVisible = challengesStore.set.setWelcomeVideoVisible;
 
   const userId = authStore.useTracked.userId();
 
   const { mutateAsync: joinChallenge, isPending: isJoining } =
     useJoinChallengeMutation();
 
-  const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: entity.requiredEntitlements as string[] || []
+  const { isEntitled, showUpsell, isLoading } = useUpsellOffering({
+    requiredEntitlements: (entity.requiredEntitlements as string[]) || []
   });
-
-  useEffect(() => {
-    setCurrentProgressId(entity.id, progressIdProp);
-  }, [entity.id, progressIdProp, setCurrentProgressId]);
 
   const handleJoin = useStableCallback(async () => {
     if (!isSignedIn) {
       router.push('/sign-in');
+      return;
+    }
+
+    if (isLoading) {
       return;
     }
 
@@ -95,11 +86,11 @@ export function useJoinChallenge({
       children
     });
 
-    setCurrentProgressId(entity.id, newProgress.id);
-    setWelcomeModalVisible(entity.id, true);
+    challengesStore.set.setProgressId(entity.id, newProgress.id);
+    challengesStore.set.setWelcomeVideoVisible(entity.id, true);
     router.replace(`${pathname}?ref=${newProgress.id}`);
     router.refresh();
   });
 
-  return { currentProgressId, handleJoin, isJoining };
+  return { handleJoin, isJoining };
 }

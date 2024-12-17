@@ -71,7 +71,7 @@ export default async function ChallengePage({
         }}
         drawerContent={
           <RestrictChallengeSidebar
-            challenge={challenge}
+            entity={challenge}
             progressId={progressId}
             activeProgressId={activeProgressId}
           >

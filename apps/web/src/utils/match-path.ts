@@ -18,10 +18,14 @@ export function matchPath(asPath: string, pathname: string): boolean {
   }
 
   const basePathRegex = new RegExp(
-    `^${basePathname.replace(/(\[[a-zA-Z0-9-]+\])+/g, '[a-zA-Z0-9-]+')}$`
-      .replace(/\[\[\.\.\.[a-zA-Z0-9-]+\]\]/g, '?.*')
-      .replace(/\[\.\.\.[a-zA-Z0-9-]+\]/g, '.*')
+    `^${basePathname.replace(/(\[[a-zA-Z0-9-]+])+/g, '[a-zA-Z0-9-]+')}$`
+      .replace(/\[\[\.\.\.[a-zA-Z0-9-]+]]/g, '?.*')
+      .replace(/\[\.\.\.[a-zA-Z0-9-]+]/g, '.*')
   );
 
   return basePathRegex.test(baseAsPath);
+}
+
+export function isRouteMatch(pathname: string, routes: string[]) {
+  return routes.some((route) => matchPath(pathname, route));
 }

@@ -2,7 +2,7 @@
 
 import { PageLayout, PageLayoutProps } from '@/components/layouts/page-layout';
 import { useLingui } from '@lingui/react';
-import { Backdrop, DrawerProps } from '@mui/material';
+import { Backdrop, DrawerProps, Theme, useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import Stack from '@mui/material/Stack';
@@ -10,7 +10,7 @@ import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { Breakpoint } from '@mui/system/createTheme/createBreakpoints';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
 const drawerWidth = 400;
 const headerHeight = 64;
@@ -25,6 +25,8 @@ const StyledContent = styled('div', {
 }>(({ theme, open, anchor }) => ({
   minWidth: 0,
   flexGrow: 1,
+  zIndex: 0,
+  position: 'relative',
   transition: open
     ? theme.transitions.create('margin', {
         easing: theme.transitions.easing.easeOut,
@@ -41,7 +43,7 @@ const StyledContent = styled('div', {
   }
 }));
 
-const StyledDrawer = styled(Drawer)(({ theme, open, anchor }) => ({
+const StyledDrawer = styled(Drawer)(({ theme, anchor }) => ({
   position: 'sticky',
   top: headerHeight,
   height: `calc(100vh - ${headerHeight}px)`,
@@ -50,6 +52,7 @@ const StyledDrawer = styled(Drawer)(({ theme, open, anchor }) => ({
   width: drawerWidth,
   flexShrink: 0,
   pointerEvents: 'none',
+  zIndex: theme.zIndex.drawer,
   '& > .MuiDrawer-paper': {
     boxSizing: 'border-box',
     position: 'relative',
@@ -132,8 +135,18 @@ export function DrawerLayout({
   disablePageLayout,
   ...pageLayoutProps
 }: DrawerLayoutProps) {
-  const [open, setOpen] = useState(true);
+  const isMobileView = useMediaQuery(
+    (theme: Theme) => theme.breakpoints.down('lg'),
+    {
+      noSsr: true
+    }
+  );
+  const [open, setOpen] = useState(!isMobileView);
   const { i18n } = useLingui();
+
+  useEffect(() => {
+    setOpen(!isMobileView);
+  }, [isMobileView]);
 
   const toggleDrawer = () => {
     setOpen((state) => !state);
@@ -152,7 +165,10 @@ export function DrawerLayout({
     >
       <StyledContent open={open} anchor={anchor}>
         <Backdrop
-          sx={{ display: { [breakpoint]: 'none' } }}
+          sx={{
+            display: { [breakpoint]: 'none' },
+            zIndex: (theme) => theme.zIndex.drawer
+          }}
           open={open}
           onClick={(event) => handleClose(event, 'backdropClick')}
         />

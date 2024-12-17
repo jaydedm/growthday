@@ -1,5 +1,6 @@
 'use client';
 import { ParentEntityItem } from '@/api/entities/types';
+import { useChallengeProgressId } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-challenge-progress-id';
 import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
 import { PropsWithChildren } from 'react';
 import { useGetChallengeProgress } from '@/api/challenges/get';
@@ -11,7 +12,7 @@ import { LockOutlined } from '@mui/icons-material';
 import { Trans } from '@lingui/macro';
 
 export type RestrictChallengeSidebarProps = {
-  challenge: ParentEntityItem;
+  entity: ParentEntityItem;
   // Current progress id based on ref in url
   progressId?: string;
   // Any active progress id other than the one being browsed
@@ -19,20 +20,18 @@ export type RestrictChallengeSidebarProps = {
 };
 
 export function RestrictChallengeSidebar({
-  challenge,
+  entity,
   progressId,
   children
 }: PropsWithChildren<RestrictChallengeSidebarProps>) {
-  const {
-    handleJoin,
-    currentProgressId,
-    isJoining: loadingJoin
-  } = useJoinChallenge({
-    entity: challenge,
-    progressId
+  const { handleJoin, isJoining: loadingJoin } = useJoinChallenge({
+    entity
   });
 
-  const { data: progress } = useGetChallengeProgress(currentProgressId);
+  const currentProgressId = useChallengeProgressId(entity.id, progressId);
+
+  const { data: progress, isLoading } =
+    useGetChallengeProgress(currentProgressId);
 
   if (!progress) {
     return (

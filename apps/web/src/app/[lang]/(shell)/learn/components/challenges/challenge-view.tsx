@@ -3,7 +3,10 @@
 import { useGetChallengeProgress } from '@/api/challenges/get';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
-import { useJoinChallenge } from '@/app/[lang]/(shell)/learn/challenges/hooks/use-join-challenge';
+import { useChallengeProgressId } from '../../challenges/hooks/use-challenge-progress-id';
+import { challengesStore } from '@/stores/challenges-store';
+import { useEffect, useRef } from 'react';
+import { ChallengeAutoJoin } from './challenge-auto-join';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { PageTitle } from '@/components/page-title';
 import { RenderHTML } from '@/libs/editor/html';
@@ -19,6 +22,7 @@ import { ChallengeProgressBar } from './challenge-progress-bar';
 import { ChallengeSocialProof } from './challenge-social-proof';
 import { ChallengeUnlocksIn } from './challenge-unlocks-in';
 import { ChallengeWelcomeModal } from './challenge-welcome-modal';
+import { useJoinChallenge } from '../../challenges/hooks/use-join-challenge';
 
 export type ChallengeViewProps = {
   entity: ParentEntityItem;
@@ -33,14 +37,17 @@ export function ChallengeView({
   progressId,
   activeProgressId
 }: ChallengeViewProps) {
-  const { handleJoin, currentProgressId, isJoining } = useJoinChallenge({
-    entity,
-    progressId
-  });
+  useRef(challengesStore.set.setProgressId(entity.id, progressId));
+
+  const { handleJoin, isJoining } = useJoinChallenge({ entity });
+
+  const currentProgressId = useChallengeProgressId(entity.id, progressId);
 
   const { data: progress, isLoading } =
     useGetChallengeProgress(currentProgressId);
+
   const { data: socialProof } = useGetSocialProof(entity.id);
+
   const {
     totalDaysCount,
     totalTasksCount,
@@ -51,8 +58,12 @@ export function ChallengeView({
     completionTime
   } = challengeUtils(entity, progress);
 
+  const canJoin =
+    !isLoading && (!progress || (isComplete && !activeProgressId));
+
   return (
     <>
+      <ChallengeAutoJoin entity={entity} canJoin={canJoin} />
       <Stack
         flexWrap="wrap"
         justifyContent={{ xs: 'flex-start', md: 'space-between' }}
@@ -60,7 +71,7 @@ export function ChallengeView({
         direction={{ xs: 'column', md: 'row' }}
       >
         <PageTitle title={entity.title} />
-        {!isLoading && (!progress || (isComplete && !activeProgressId)) && (
+        {canJoin && (
           <LoadingButton
             variant={isComplete ? 'outlined' : 'contained'}
             loading={isJoining}
