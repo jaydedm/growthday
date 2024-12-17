@@ -9,7 +9,7 @@ extension GraphQLRequest {
         let document = """
         query GetInitialLearnScreenEntities {
           courses: \(browseEntities(for: .course, userEntitlements: userEntitlements))
-          replays: \(browseEntities(for: .replay, userEntitlements: userEntitlements))
+          replays: \(browseEntities(for: .replay, sortField: "startTime", userEntitlements: userEntitlements))
           events: \(browseEntities(for: .event, sortField: "startTime", sortDirection: "ASC", userEntitlements: userEntitlements))
         }
         """
