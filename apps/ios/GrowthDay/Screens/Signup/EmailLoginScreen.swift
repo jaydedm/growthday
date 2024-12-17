@@ -10,26 +10,36 @@ struct EmailLoginScreen: View {
     @State private var isPasswordForgotten = false
     @State private var isEmailSignupPresented = false
     @State private var shouldShowPassword = false
+    @State private var isSigningIn = false
 
     var body: some View {
-        VStack {
-            Spacer()
-            
-            LogoView()
-            
-            TitleView(title: "Log in to your account")
-                .padding(.bottom, 12)
-            
-            VStack(spacing: 16) {
-                EmailInputField(email: $email, placeholder: "Email Address"){
-                    Analytics.track(
+        if isSigningIn {
+            ProgressScreen()
+        } else {
+            VStack {
+                Spacer()
+                
+                LogoView()
+                
+                TitleView(title: "Log in to your account")
+                    .padding(.bottom, 12)
+                
+                VStack(spacing: 16) {
+                    EmailInputField(email: $email, placeholder: "Email Address") {
+                        Analytics.track(
                         event: Click(
                             id: Identifiers.Screens.SignIn.emailField,
                             type: .text,
                             parentId: Identifiers.Screens.SignIn.emailSigninPage,
                             name: "Email Address"
-                        ))
-
+                        )
+                    }
+                    
+                    PasswordInputField(
+                        password: $password,
+                        shouldShowPassword: $shouldShowPassword,
+                        placeholder: "Password"
+                    )
                 }
                 
                 PasswordInputField(
@@ -41,7 +51,7 @@ struct EmailLoginScreen: View {
                 if hasError {
                     ErrorTextView(errorMessage: errorMessage)
                 }
-
+                
                 Button(action: handleForgotPassword) {
                     Text("Forgot Password?")
                         .foregroundColor(.blue)
@@ -60,8 +70,9 @@ struct EmailLoginScreen: View {
                 text: "Log in",
                 color: Color(
                     UIColor(hexString: "#FF770E")!),
-                asyncAction: handleLogin)
-
+                asyncAction: handleLogin
+            )
+            
             HStack {
                 Text("Don't have an account?")
                     .foregroundColor(.white)
@@ -76,7 +87,7 @@ struct EmailLoginScreen: View {
                     isPresented: $isEmailSignupPresented,
                     destination: { EmailSignupScreen() }
                 )
-
+                
             }
             .typography(.caption)
             .padding(.bottom, 24)
@@ -114,20 +125,23 @@ struct EmailLoginScreen: View {
                     name: "Log in"
                 )
             )
+            withAnimation {
+                isSigningIn = true
+            }
         } catch let error as AuthError {
             showError(message: "Incorrect Username or Password")
         } catch {
-            showError(message: "An unexpected error occurred. Please try again.")
+            showError(
+                message: "An unexpected error occurred. Please try again.")
         }
     }
-    
+
     private func showError(message: String) {
         withAnimation {
             errorMessage = message
             hasError = true
         }
     }
-
 
     private func handleForgotPassword() {
         Analytics.track(
@@ -137,7 +151,7 @@ struct EmailLoginScreen: View {
                 parentId: Identifiers.Screens.SignIn.emailSigninPage,
                 name: "Forgot Password?"
             ))
-
+        
         isPasswordForgotten = true
     }
 
@@ -149,7 +163,7 @@ struct EmailLoginScreen: View {
                 parentId: Identifiers.Screens.SignIn.emailSigninPage,
                 name: "Signup"
             ))
-
+        
         isEmailSignupPresented = true
     }
 }

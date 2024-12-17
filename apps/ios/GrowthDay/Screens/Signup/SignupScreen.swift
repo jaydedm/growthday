@@ -2,54 +2,59 @@ import Amplify
 import SwiftUI
 
 struct SignUpScreen: View {
-    var onLogin: () -> Void = {}
-    var onEmailSignup: () -> Void = {}
-    var onUserExists: () -> Void = {}
-
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.openURL) private var openUrl
     @State private var hasError = false
     @State private var errorMessage = ""
+    @State private var isSigningUp = false
+    
+    var onLogin: () -> Void = {}
+    var onEmailSignup: () -> Void = {}
+    var onUserExists: () -> Void = {}
 
     var body: some View {
-        VStack {
-            Spacer()
-            
-            LogoView()
-            
-            TitleView(
-                title: "Create a FREE GrowthDay account",
-                subtitle: "World's #1 system for self-improvement"
-            )
-            
-            Spacer(minLength: 12)
-            
-            SignInOptionsView(
-                onEmailSignup: onEmailSignup,
-                onProviderSignIn: signInWithProvider
-            )
-            
-            AlreadyHaveAccountView(
-                parentId: Identifiers.Screens.SignUp.signupPage)
-            if hasError {
-                ErrorTextView(errorMessage: errorMessage)
+        if isSigningUp {
+            ProgressScreen()
+        } else {
+            VStack {
+                Spacer()
+                
+                LogoView()
+                
+                TitleView(
+                    title: "Create a FREE GrowthDay account",
+                    subtitle: "World's #1 system for self-improvement"
+                )
+                
+                Spacer(minLength: 12)
+                
+                SignInOptionsView(
+                    onEmailSignup: onEmailSignup,
+                    onProviderSignIn: signInWithProvider
+                )
+                
+                AlreadyHaveAccountView(
+                    parentId: Identifiers.Screens.SignUp.signupPage)
+                if hasError {
+                    ErrorTextView(errorMessage: errorMessage)
+                }
+                
+                Spacer()
+                
+                SignupDisclaimerTextView()
+                
+                Spacer()
             }
-            
-            Spacer()
-            
-            SignupDisclaimerTextView()
-            
-            Spacer()
-        }
-        .onAppear{
-            Analytics.screen(Identifiers.Screens.SignUp.signupPage)
-        }
-        .padding(.horizontal, 16)
-        .background {
-            Image("background-step1")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
+            .onAppear{
+                Analytics.screen(Identifiers.Screens.SignUp.signupPage)
+            }
+            .padding(.horizontal, 16)
+            .background {
+                Image("background-step1")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
         }
     }
 
@@ -105,6 +110,7 @@ struct SignUpScreen: View {
                         parentId: Identifiers.Screens.SignUp.signupPage,
                         name: "Log in"
                     ))
+                isSigningUp = true;
                 onUserExists()
             } catch let error as AuthError {
                 print(error)
@@ -182,6 +188,7 @@ struct SignInOptionsView: View {
             )
         }
         .padding(.vertical, 8)
+
     }
 
     private func handleEmailSignup() {

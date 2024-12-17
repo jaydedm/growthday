@@ -1,6 +1,7 @@
 import Rudder
 import SwiftUI
 
+
 struct AppNavigator: View {
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(\.modelContext) private var modelContext
@@ -59,7 +60,7 @@ struct AppNavigator: View {
         Group {
             switch currentScreen {
             case .initializing:
-                ProgressView()
+                ProgressScreen()
             case .unauthenticated:
                 UnauthenticatedStack()
             case .onboarding:

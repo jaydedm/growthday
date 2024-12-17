@@ -780,6 +780,8 @@
 		C04519ED2CC8965900E12C48 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519EC2CC8965900E12C48 /* SystemConfiguration.framework */; };
 		C04519EF2CC8966700E12C48 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04519EE2CC8966700E12C48 /* CoreServices.framework */; };
 		C056EA962C5C6AB600833031 /* RevenueCat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C056EA952C5C6AB600833031 /* RevenueCat.swift */; };
+		C06428822D0C0DC500FF0F9C /* logoAnimation.json in Resources */ = {isa = PBXBuildFile; fileRef = C06428812D0C0DAB00FF0F9C /* logoAnimation.json */; };
+		C06428842D0C0F6200FF0F9C /* ProgressScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06428832D0C0F6200FF0F9C /* ProgressScreen.swift */; };
 		C0782B1E2C5C65E800930C26 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1D2C5C65E800930C26 /* RevenueCat */; };
 		C0782B202C5C65E800930C26 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = C0782B1F2C5C65E800930C26 /* RevenueCatUI */; };
 		C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0782B212C5C668B00930C26 /* StoreKit.framework */; };
@@ -1575,6 +1577,8 @@
 		C04519EC2CC8965900E12C48 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
 		C04519EE2CC8966700E12C48 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CoreServices.framework; sourceTree = DEVELOPER_DIR; };
 		C056EA952C5C6AB600833031 /* RevenueCat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCat.swift; sourceTree = "<group>"; };
+		C06428812D0C0DAB00FF0F9C /* logoAnimation.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = logoAnimation.json; sourceTree = "<group>"; };
+		C06428832D0C0F6200FF0F9C /* ProgressScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreen.swift; sourceTree = "<group>"; };
 		C0782B212C5C668B00930C26 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
 		C09E69C22CF2732000689521 /* HTMLTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLTextView.swift; sourceTree = "<group>"; };
 		F9CC59872BBF418800A98343 /* GrowthDayE2ETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowthDayE2ETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2296,6 +2300,7 @@
 		529A4C3F2CE29F9000FDF926 /* Animations */ = {
 			isa = PBXGroup;
 			children = (
+				C06428812D0C0DAB00FF0F9C /* logoAnimation.json */,
 				529A4C402CE29FAB00FDF926 /* fireStreakLoop.json */,
 			);
 			path = Animations;
@@ -2464,6 +2469,7 @@
 				4CB2697C2C7CC2AA00638041 /* ChecklistScreen.swift */,
 				C02DC9D62CD72DB1002E255E /* Signup */,
 				C02DCA1E2CD8A34D002E255E /* Onboarding */,
+				C06428832D0C0F6200FF0F9C /* ProgressScreen.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -3145,6 +3151,7 @@
 				52601BE12C4B038E0094A5D1 /* amplify_outputs_prod.json in Resources */,
 				5203D72D2B98E50C009101A6 /* Inter-Medium.ttf in Resources */,
 				5203D72E2B98E50C009101A6 /* Inter-Light.ttf in Resources */,
+				C06428822D0C0DC500FF0F9C /* logoAnimation.json in Resources */,
 				C01147002CDDD2B3001E892B /* to-do-dashboard-onboarding.mp4 in Resources */,
 				C01147022CDED955001E892B /* daily-fire-onboarding.mp4 in Resources */,
 				5203D7292B98E50C009101A6 /* Inter-Regular.ttf in Resources */,
@@ -3233,6 +3240,7 @@
 				C02DC9DA2CD72DB1002E255E /* EmailSignupScreen.swift in Sources */,
 				C02DC9DC2CD72DB1002E255E /* EmailLoginScreen.swift in Sources */,
 				C02DC9DD2CD72DB1002E255E /* ForgotPasswordScreen.swift in Sources */,
+				C06428842D0C0F6200FF0F9C /* ProgressScreen.swift in Sources */,
 				C02DC9DE2CD72DB1002E255E /* SignupScreen.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,

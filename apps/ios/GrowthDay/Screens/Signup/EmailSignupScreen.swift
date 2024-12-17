@@ -11,8 +11,12 @@ struct EmailSignupScreen: View {
     @State private var hasError = false
     @State private var errorMessage = ""
     @State private var shouldShowPassword = false
+    @State private var isSigningUp = false
 
     var body: some View {
+        if isSigningUp {
+            ProgressScreen()
+        } else {
             VStack {
                 Spacer()
                 
@@ -57,7 +61,6 @@ struct EmailSignupScreen: View {
                     asyncAction: handleCreateAccount
                 )
                 
-                
                 SignupDisclaimerTextView()
             }
             .padding(.horizontal, 16)
@@ -66,6 +69,7 @@ struct EmailSignupScreen: View {
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
+            }
         }
         .onAppear{
             Analytics.screen(Identifiers.Screens.SignUp.emailSignupPage)
@@ -105,7 +109,8 @@ struct EmailSignupScreen: View {
             errorMessage = error.localizedDescription
             return
         }
-        
+
+        isSigningUp = true;
         onAccountCreated()
     }
 }
