@@ -1,18 +1,21 @@
 'use client';
+import { useCallback, useEffect } from 'react';
 import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
-import { CalendarToday } from '@mui/icons-material';
 import {
   Button,
   Card,
   CardContent,
   Fab,
-  Paper,
   useMediaQuery,
   useTheme
 } from '@mui/material';
 import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
+import { useRouter } from '@/hooks/use-router';
+import { CalendarToday } from '@mui/icons-material';
 
 export enum MeetupTabsEnum {
   EXPLORE = 'explore',
@@ -22,10 +25,27 @@ export enum MeetupTabsEnum {
 
 export function MeetupsTabs() {
   const pathname = usePathname();
+  const router = useRouter();
   const activeTab = pathname?.split('/').at(-1) ?? MeetupTabsEnum.EXPLORE;
 
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('lg'));
+
+  const { isEntitled, showUpsell, isLoading } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
+
+  const handleClickSchedule = useCallback(() => {
+    if (isEntitled) {
+      router.push(urlJoin('meetups', 'create'));
+    } else {
+      showUpsell();
+    }
+  }, [isEntitled, router, showUpsell]);
 
   return (
     <>
@@ -71,12 +91,14 @@ export function MeetupsTabs() {
           </StyledTabs>
         </CardContent>
       </Card>
+
       {isSmallScreen ? (
         <Fab
           variant="extended"
           color="primary"
-          href={urlJoin('meetups', 'create')}
+          onClick={handleClickSchedule}
           sx={{ position: 'fixed', bottom: 12, right: 12, zIndex: 1000 }}
+          disabled={isLoading}
         >
           <CalendarToday sx={{ mr: 1 }} fontSize={'inherit'} />
           <Trans id="community.meetups.schedule">Schedule</Trans>
@@ -84,12 +106,14 @@ export function MeetupsTabs() {
       ) : (
         <Button
           fullWidth
-          href={urlJoin('meetups', 'create')}
+          onClick={handleClickSchedule}
           startIcon={<CalendarToday />}
+          disabled={isLoading}
         >
           <Trans id="community.meetups.schedule">Schedule</Trans>
         </Button>
       )}
+
     </>
   );
 }

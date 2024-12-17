@@ -23,10 +23,11 @@ import { JournalActions } from './journal-actions';
 
 export type JournalEntryProps = {
   journal: JournalItem;
+  entitled: boolean;
   cardProps?: SxProps;
 };
 
-export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
+export function JournalEntry({ journal, entitled, cardProps }: JournalEntryProps) {
   const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
 
@@ -73,29 +74,31 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
                   iconPosition="start"
                   label={i18n.t(prompt.title)}
                 />
-                <Stack alignItems="center" justifyContent="space-between">
-                  {!updateMode && draftResponses && (
-                    <Link
-                      color="text.secondary"
-                      fontSize="small"
-                      onClick={() => setUpdateMode(true)}
-                    >
-                      <EditOutlinedIcon
-                        color="inherit"
-                        sx={{
-                          verticalAlign: 'text-bottom',
-                          fontSize: 16,
-                          mr: 0.25
-                        }}
-                      />
-                      <Trans id="journal.action.draft">Draft</Trans>
-                    </Link>
-                  )}
-                  <JournalActions
-                    journalId={journal.id}
-                    onUpdate={() => setUpdateMode(true)}
-                  />
-                </Stack>
+                {entitled && (
+                  <Stack alignItems="center" justifyContent="space-between">
+                    {!updateMode && draftResponses && (
+                      <Link
+                        color="text.secondary"
+                        fontSize="small"
+                        onClick={() => setUpdateMode(true)}
+                      >
+                        <EditOutlinedIcon
+                          color="inherit"
+                          sx={{
+                            verticalAlign: 'text-bottom',
+                            fontSize: 16,
+                            mr: 0.25
+                          }}
+                        />
+                        <Trans id="journal.action.draft">Draft</Trans>
+                      </Link>
+                    )}
+                    <JournalActions
+                      journalId={journal.id}
+                      onUpdate={() => setUpdateMode(true)}
+                    />
+                  </Stack>
+                )}
               </Stack>
             )}
             {updateMode ? (

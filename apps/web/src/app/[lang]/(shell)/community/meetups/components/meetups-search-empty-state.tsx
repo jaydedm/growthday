@@ -1,13 +1,10 @@
-import React, { ReactNode } from 'react';
+'use client'
+
+import React, { ReactNode, useCallback } from 'react';
 import {
   Box,
   Typography,
-  Button,
-  Link,
-  styled,
-  useTheme,
-  useMediaQuery,
-  Card
+  Button
 } from '@mui/material';
 import Image from 'next/image';
 import Thumbnail from '../assets/meetups-search-empty.png';
@@ -15,6 +12,9 @@ import { AspectRatio } from '@/components/aspect-ratio';
 import urlJoin from 'proper-url-join';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
+import { useRouter } from '@/hooks/use-router';
 
 interface MeetupsSearchEmptyStateProps {
   title: ReactNode;
@@ -28,6 +28,24 @@ export function MeetupsSearchEmptyState({
   hideExplore
 }: MeetupsSearchEmptyStateProps) {
   const lingui = useLingui();
+  const router = useRouter();
+
+  const { isEntitled, showUpsell, missingEntitlements, existingEntitlements, isLoading } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
+
+  const handleClickSchedule = useCallback(() => {
+    if (isEntitled) {
+      router.push(urlJoin('meetups', 'create'));
+    } else {
+      showUpsell();
+    }
+  }, [isEntitled, router, showUpsell]);
+
   return (
     <Box
       display={'flex'}
@@ -57,9 +75,11 @@ export function MeetupsSearchEmptyState({
       >
         {subtitle}
       </Typography>
-      <Button href={urlJoin('meetups', 'create')} sx={{ mt: 3, mb: 1 }}>
-        <Trans id="community.meetups.searchEmpty.schedule">Schedule</Trans>
-      </Button>
+      {!isLoading && (
+        <Button onClick={handleClickSchedule} sx={{ mt: 3, mb: 1 }} disabled={isLoading}>
+          <Trans id="community.meetups.searchEmpty.schedule">Schedule</Trans>
+        </Button>
+      )}
       {!hideExplore && (
         <Button
           variant="text"

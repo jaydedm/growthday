@@ -19,6 +19,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { visuallyHidden } from '@mui/utils';
 import { SearchInput } from '@/components/search-input';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 const StyledTextField = styled(TextField)(({ theme: { palette } }) => ({
   [`.${outlinedInputClasses.root}`]: {
@@ -41,6 +43,14 @@ export function JournalHistory() {
       query,
       journalType
     });
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = (inputRef.current?.value ?? '').trim();
@@ -102,7 +112,7 @@ export function JournalHistory() {
       {!!data?.length ? (
         <Stack direction="column">
           {data.map((journal) => (
-            <JournalEntry journal={journal} key={journal.id} />
+            <JournalEntry journal={journal} entitled={isEntitled} key={journal.id} />
           ))}
           <InfiniteLoader
             isLoading={isFetchingNextPage}

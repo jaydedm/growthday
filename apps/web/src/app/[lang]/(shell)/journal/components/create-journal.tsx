@@ -30,6 +30,8 @@ import { CloseButton } from '@/components/close-button';
 import Collapse from '@mui/material/Collapse';
 import Button from '@mui/material/Button';
 import ShuffleOutlinedIcon from '@mui/icons-material/ShuffleOutlined';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 type CreateJournalProps = {
   isLoading?: boolean;
@@ -65,6 +67,7 @@ export function CreateJournal({
   const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
+  
   const {
     responses,
     customPrompts,
@@ -74,6 +77,14 @@ export function CreateJournal({
   const setCreateData = journalStore.set.setCreateData;
   const { isPending: isPendingMutation, mutateAsync } = useCreateJournal({
     onSuccess: onCreate
+  });
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
   });
 
   const isPending = isLoading || isPendingMutation;
@@ -203,7 +214,11 @@ export function CreateJournal({
 
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
-      journalStore.set.setCreateIndexedResponse(index, response, parentId);
+      if (isEntitled) {
+        journalStore.set.setCreateIndexedResponse(index, response, parentId);
+      } else {
+        showUpsell();
+      }
     },
     200
   );
@@ -349,7 +364,7 @@ export function CreateJournal({
             <ImageUploadList
               feature="journal"
               value={images}
-              onChange={handleImageChange}
+              onChange={isEntitled ? handleImageChange : undefined}
               maxFiles={10}
             >
               {submitButton}

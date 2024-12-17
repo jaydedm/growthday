@@ -12,6 +12,8 @@ import { useCreateAndUploadCdnImage } from '@/api/cdn/create';
 import { useCreateMeetup } from '../../api/create';
 import { useLingui } from '@lingui/react';
 import { useRouter } from '@/hooks/use-router';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
 
 export function CreateMeetupForm() {
   const lingui = useLingui();
@@ -20,6 +22,14 @@ export function CreateMeetupForm() {
   const { mutate: createMeetup, isPending: isCreating } = useCreateMeetup();
   const { mutateAsync: uploadCdnImage, isPending: isUploading } =
     useCreateAndUploadCdnImage();
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
 
   const handleSubmit = useStableCallback(
     async ({
@@ -30,59 +40,63 @@ export function CreateMeetupForm() {
       duration,
       thumbnail
     }: CreateEditMeetupRoomFormValues) => {
-      let thumbnailInput:
-        | UpdateMeetupMutationVariables['input']['thumbnail']
-        | null = null;
-      if (thumbnail) {
-        const partitionId = `meetups-${dayjs.tz().format('YYYY-MM')}`;
-        try {
-          const response = await uploadCdnImage({
-            partitionId,
-            filename: thumbnail.file.name,
-            file: thumbnail.file
-          });
-          thumbnailInput = {
-            height: thumbnail.height,
-            width: thumbnail.width,
-            url: response?.cdnUrl || ''
-          };
-        } catch (e) {
-          console.error(e);
-          snackbarStore.set.create(
-            'error',
-            lingui.i18n.t({
-              id: 'meetups.create.thumbnail.cdn-create-error',
-              message: 'Could not upload image. Please try again'
-            })
-          );
-          return;
-        }
-      }
-
-      createMeetup(
-        {
-          title,
-          agenda,
-          startTime: startTime.toISOString(),
-          duration,
-          visibility,
-          thumbnail: thumbnailInput
-        },
-        {
-          onSuccess: (data) => {
-            if (data?.slugId) {
-              router.push(`/meetups/${data.slugId}`);
-            }
-          },
-          onError: (e) => {
-            console.log('Error', e);
+      if (isEntitled) {
+        let thumbnailInput:
+          | UpdateMeetupMutationVariables['input']['thumbnail']
+          | null = null;
+        if (thumbnail) {
+          const partitionId = `meetups-${dayjs.tz().format('YYYY-MM')}`;
+          try {
+            const response = await uploadCdnImage({
+              partitionId,
+              filename: thumbnail.file.name,
+              file: thumbnail.file
+            });
+            thumbnailInput = {
+              height: thumbnail.height,
+              width: thumbnail.width,
+              url: response?.cdnUrl || ''
+            };
+          } catch (e) {
+            console.error(e);
             snackbarStore.set.create(
               'error',
-              lingui.i18n.t('error.something-went-wrong')
+              lingui.i18n.t({
+                id: 'meetups.create.thumbnail.cdn-create-error',
+                message: 'Could not upload image. Please try again'
+              })
             );
+            return;
           }
         }
-      );
+
+        createMeetup(
+          {
+            title,
+            agenda,
+            startTime: startTime.toISOString(),
+            duration,
+            visibility,
+            thumbnail: thumbnailInput
+          },
+          {
+            onSuccess: (data) => {
+              if (data?.slugId) {
+                router.push(`/meetups/${data.slugId}`);
+              }
+            },
+            onError: (e) => {
+              console.log('Error', e);
+              snackbarStore.set.create(
+                'error',
+                lingui.i18n.t('error.something-went-wrong')
+              );
+            }
+          }
+        );
+      } else {
+        showUpsell();
+      }
     }
   );
 
