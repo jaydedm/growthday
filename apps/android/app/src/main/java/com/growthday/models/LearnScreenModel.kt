@@ -22,6 +22,7 @@ import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.SearchHit
 import com.growthday.services.api.queries.browseEntity
+import com.growthday.services.api.queries.browseReplays
 import com.growthday.services.api.queries.getRecommendations
 import com.growthday.services.api.queries.listEntitiesByType
 import com.growthday.services.api.requests.createEventRsvp
@@ -44,7 +45,7 @@ class LearnScreenModel @Inject constructor(
     val recentlyPlayed: StateFlow<List<RecentlyPlayed>?> = recentlyPlayedRepository.items
 
     val courses = MutableLiveData(emptyList<Entity>())
-    val replays = MutableLiveData(emptyList<Entity>())
+    val replays = MutableLiveData(emptyList<SearchHit>())
     val topPicks = MutableLiveData(emptyList<RecommendedItem>())
     val trending = MutableLiveData(emptyList<RecommendedItem>())
     val popular = MutableLiveData(emptyList<RecommendedItem>())
@@ -85,15 +86,15 @@ class LearnScreenModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            listEntitiesByType(type = EntityType.REPLAY, limit = 20)?.let {
+            browseReplays(entityType = EntityType.REPLAY)?.let {
                 when {
-                    it.items.toList().isEmpty() -> {
+                    it.isEmpty() -> {
                         replayFetchStatus.postValue(FetchStatus.NO_RESULTS)
                     }
 
                     else -> {
                         replays.postValue(
-                            it.items.toList().filter { item -> item.entityType != EntityType.EVENT }
+                            it.filter { item -> item._source?.entityType != EntityType.EVENT }
                         )
                         replayFetchStatus.postValue(FetchStatus.SUCCESS)
                     }

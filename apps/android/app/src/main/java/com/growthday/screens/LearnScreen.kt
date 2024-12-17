@@ -196,7 +196,7 @@ private fun LearnContent(
     eventsFetchStatus: FetchStatus?,
     authNavController: NavHostController,
     recentlyPlayed: List<RecentlyPlayed>?,
-    replays: List<Entity>?,
+    replays: List<SearchHit>?,
     replayFetchStatus: FetchStatus,
     courses: List<Entity>?,
     courseFetchStatus: FetchStatus,
@@ -269,14 +269,13 @@ private fun LearnContent(
             }
             replays?.let {
                 Spacer(modifier = Modifier.padding(top = 24.dp))
-                EntityShelfHeader(
-                    entities = it,
-                    title = stringResource(id = R.string.latest_classes),
+                ReplaysShelfHeader(
+                    hits = it,
                     status = replayFetchStatus
                 )
                 when (replayFetchStatus) {
                     FetchStatus.LOADING_DATA -> LoadingIndicator()
-                    FetchStatus.SUCCESS -> EntityShelf(entities = it)
+                    FetchStatus.SUCCESS -> ReplaysShelf(hits = it)
                     else -> NoContentView()
                 }
             }
@@ -446,6 +445,38 @@ private fun MasterclassShelf(hits: List<SearchHit>) {
 }
 
 @Composable
+private fun ReplaysShelf(hits: List<SearchHit>) {
+    val context = LocalContext.current
+    val paywallProvider = LocalPaywallProviderModel.current
+    val playerModel = rememberPlayerViewModel()
+    LazyRow(
+        Modifier
+            .height(180.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        items(count = hits.size) {
+            val entity = hits[it]._source
+            entity?.getImageUrl()?.let { imageUrl ->
+                EntityCard(
+                    handleClick = {
+                        entity.act(
+                            ActionContext(
+                                appContext = context,
+                                playerModel = playerModel,
+                                paywallProvider = paywallProvider
+                            )
+                        )
+                    },
+                    imageUrl = imageUrl,
+                    contentDescription = entity.description
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun RecommendedShelf(items: List<RecommendedItem>) {
     val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
@@ -545,6 +576,41 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
         )
         if (status == FetchStatus.SUCCESS && entities.isNotEmpty()) {
             val entityType = entities.first().entityType.name
+            Button(
+                modifier = Modifier
+                    .height(35.dp)
+                    .padding(end = 16.dp),
+                type = ButtonType.Ghost,
+                onClick = {
+                    scope.launch {
+                        navController.navigate(
+                            "${Screen.ViewAll.route}/$entityType"
+                        )
+                    }
+                }
+            ) {
+                ViewAllLabel()
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReplaysShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
+    val navController = LocalAuthNavController.current
+    val scope = rememberCoroutineScope()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.latest_classes),
+            style = typography(TextVariant.Heading3),
+            textAlign = TextAlign.Left
+        )
+        if (status == FetchStatus.SUCCESS && hits.isNotEmpty()) {
+            val entityType = hits.first()._source?.entityType?.name
             Button(
                 modifier = Modifier
                     .height(35.dp)

@@ -217,3 +217,69 @@ data class SearchHit(
     val _score: Float?,
     val _source: Entity?
 )
+
+suspend fun browseReplays(
+    entityType: EntityType,
+    sortDirection: String = "DESC",
+    pageSize: Int = 20,
+    pageStart: Int = 0,
+    sortField: String = "startTime",
+): List<SearchHit>? {
+    val operationName = "browseEntities"
+    val document = """
+        query BrowseEntities {
+            $operationName(
+                entityType: "$entityType",
+                sortDirection: "$sortDirection",
+                pageSize: $pageSize,
+                pageStart: $pageStart,
+                sortField: "$sortField"
+            ) {
+                 total
+                 took
+                 suggest
+                 hits {
+                    _id
+                    _index
+                    _score
+                    _source {
+                        createdAt
+                        description
+                        duration
+                        enforceEntitlementsAt
+                        entityType
+                        id
+                        liveState
+                        order
+                        parentId
+                        publishAt
+                        redirectId
+                        requiredEntitlements
+                        rootEntityId
+                        startTime
+                        tags
+                        title
+                        updatedAt
+                        validUntil
+                        visibility
+                        images {
+                            height
+                            imageType
+                            url
+                            width
+                        }
+                    }
+                 }
+            }
+        }
+    """.trimIndent()
+
+    val request = SimpleGraphQLRequest<BrowseEntitiesResult>(
+        document,
+        mapOf(),
+        object : TypeToken<BrowseEntitiesResult>() {}.type,
+        GsonVariablesSerializer()
+    )
+
+    return GrowthDayAPI.query(request)?.browseEntities?.hits
+}
