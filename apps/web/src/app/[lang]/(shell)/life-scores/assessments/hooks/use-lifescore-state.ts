@@ -40,7 +40,12 @@ export function useLifescoreState(
   const scores = lifescoresStore.useTracked.scores();
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [Entitlement.MASTERY]
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.HIGH_PERFORMANCE_SYSTEM,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
   });
 
   const {
