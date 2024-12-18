@@ -65,6 +65,9 @@ export class ReplayHandler extends SyncHandler {
       publishAt: entry.publishedAt
         ? dayjs(entry.publishedAt).format('YYYY-MM-DD')
         : null,
+      startTime: entry.eventStartDate
+        ? dayjs(entry.eventStartDate).toISOString()
+        : null,
       visibility: entry.retired
         ? 'PRIVATE'
         : entry.unlisted
