@@ -16,7 +16,7 @@ struct SignUpScreen: View {
         if isSigningUp {
             ProgressScreen()
         } else {
-            VStack {
+            VStack(spacing: 28) {
                 Spacer()
                 
                 LogoView()
@@ -26,20 +26,19 @@ struct SignUpScreen: View {
                     subtitle: "World's #1 system for self-improvement"
                 )
                 
-                Spacer(minLength: 12)
                 
-                SignInOptionsView(
-                    onEmailSignup: onEmailSignup,
-                    onProviderSignIn: signInWithProvider
-                )
-                
-                AlreadyHaveAccountView(
-                    parentId: Identifiers.Screens.SignUp.signupPage)
-                if hasError {
-                    ErrorTextView(errorMessage: errorMessage)
+                VStack {
+                    SignInOptionsView(
+                        onEmailSignup: onEmailSignup,
+                        onProviderSignIn: signInWithProvider
+                    )
+                    
+                    AlreadyHaveAccountView(
+                        parentId: Identifiers.Screens.SignUp.signupPage)
+                    if hasError {
+                        ErrorTextView(errorMessage: errorMessage)
+                    }
                 }
-                
-                Spacer()
                 
                 SignupDisclaimerTextView()
                 
