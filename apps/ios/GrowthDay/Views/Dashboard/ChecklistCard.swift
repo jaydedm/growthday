@@ -10,12 +10,14 @@ struct ChecklistCard: View {
             VStack(alignment: .leading) {
                 NavigationLink(destination: ChecklistScreen()) {
                     VStack(alignment: .leading) {
-                        Text("Checklist")
-                            .typography(.heading5)
-                            .fontWeight(.regular)
-                            .foregroundStyle(.textPrimary)
-                            .padding(.bottom, 1)
-                        
+                        HStack{
+                            Text("Checklist")
+                                .typography(.heading5)
+                                .fontWeight(.regular)
+                                .foregroundStyle(.textPrimary)
+                                .padding(.bottom, 1)
+                            Spacer()
+                        }
                         Text("Create your checklist for today")
                             .multilineTextAlignment(.leading)
                             .typography(.bodySmall)
@@ -23,11 +25,11 @@ struct ChecklistCard: View {
                             .padding(.bottom, 16)
                     }
                 }
-                
                 ChecklistContent(isMiniView: true)
                     .onFirstAppear {
                         calendarModel.initialize()
                     }
+                Spacer()
             }
             .simultaneousGesture(TapGesture().onEnded {
                 growthLoop.trackTaskProgress(.checklist, status: .taskStart)
@@ -38,7 +40,6 @@ struct ChecklistCard: View {
             .environment(checklistModel)
             .environment(calendarModel)
             .environment(snackbarModel)
-            .frame(maxWidth: .infinity)
             .frame(minHeight: 200)
             .padding()
             .background(.card)

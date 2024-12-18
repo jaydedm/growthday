@@ -13,7 +13,11 @@ struct ChecklistContent: View {
     var body: some View {
         VStack(spacing: 0) {
             if checklistModel.isLoading {
-                ProgressView().frame(maxHeight: .infinity)
+                if isMiniView{
+                    ProgressView()
+                } else {
+                    ProgressView().frame(maxHeight: .infinity)
+                }
             } else if isMiniView {
                 ChecklistItems
                 PlaceholderItems
