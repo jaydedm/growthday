@@ -20,7 +20,8 @@ struct CommentListView: View {
     var openReplyInSheet: Bool = false
     var keyboardAware: Bool = false
     var parentComment: CommentItem? = nil
-    
+    var defaultScrollAnchor: UnitPoint = .top
+
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     
     @State private var isUserAtBottom = true
@@ -167,6 +168,9 @@ struct CommentListView: View {
             )
             .task {
                 scrollToBottom(proxy: proxy)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    scrollToBottom(proxy: proxy)
+                }
             }
             .onChange(of: commentModel.list.count) { _ in
                 if isUserAtBottom {
@@ -174,6 +178,7 @@ struct CommentListView: View {
                 }
             }
         }
+        .defaultScrollAnchor(defaultScrollAnchor)
     }
     
     private func loadOlderComments(proxy: ScrollViewProxy) {
