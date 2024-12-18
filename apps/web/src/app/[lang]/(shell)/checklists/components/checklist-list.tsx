@@ -43,6 +43,9 @@ import {
   dashboardCardItemCompleted,
   sendBrazeDashboardTaskStartedEvent
 } from '../../components/dashboard/utils/send-braze-dashboard-events';
+import { Entitlement } from '@/entitlements/enums';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { LockOutlined } from '@mui/icons-material';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -102,7 +105,10 @@ export function ChecklistList({
         };
 
         await createChecklist({ input: newChecklist, updates: [] });
-        const isCompleted = dashboardCardItemCompleted(queryClient, 'CHECKLIST');
+        const isCompleted = dashboardCardItemCompleted(
+          queryClient,
+          'CHECKLIST'
+        );
         if (!isCompleted) {
           sendBrazeDashboardTaskStartedEvent(queryClient, 'CHECKLIST');
         }
@@ -176,10 +182,10 @@ export function ChecklistList({
     checklist?.items.filter((checklistItem) => {
       const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
       const validEndRange = checklistItem.endDate
-      ? dayjs
-        .tz(selectedDate)
-        .isBefore(dayjs.tz(checklistItem.endDate), 'day')
-      : true;
+        ? dayjs
+            .tz(selectedDate)
+            .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+        : true;
       return isFrequency && validEndRange;
     }) || [];
 
@@ -221,8 +227,8 @@ export function ChecklistList({
             .isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
           const validEndRange = checklistItem.endDate
             ? dayjs
-              .tz(selectedDate)
-              .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+                .tz(selectedDate)
+                .isBefore(dayjs.tz(checklistItem.endDate), 'day')
             : true;
           const isOnCreatedDate = checklistItem.date === selectedDate;
           return (
@@ -238,25 +244,29 @@ export function ChecklistList({
 
   // handle click of the add new checklist item button
   const handleAddNewButtonClick = () => {
-    analytics.track('Click', {
-      element_id: 'checklist-add-new-button',
-      parent_id: 'Checklists',
-      type: 'BUTTON'
-    });
-    const totalItemCount =
-      recurringChecklistItemData.length +
-      nonRecurringChecklistItemData.length +
-      newRecurringChecklistItemData.length +
-      newChecklistItemCount;
-    checklistStore.set.minPlaceholderCount(totalItemCount + 1);
-    setTimeout(() => {
-      const inputElement = document.getElementById(
-        `new-checklist-item-input-${newChecklistItemCount + 1}`
-      );
-      if (inputElement) {
-        inputElement.focus();
-      }
-    }, 200);
+    if (!isEntitled) {
+      showUpsell();
+    } else {
+      analytics.track('Click', {
+        element_id: 'checklist-add-new-button',
+        parent_id: 'Checklists',
+        type: 'BUTTON'
+      });
+      const totalItemCount =
+        recurringChecklistItemData.length +
+        nonRecurringChecklistItemData.length +
+        newRecurringChecklistItemData.length +
+        newChecklistItemCount;
+      checklistStore.set.minPlaceholderCount(totalItemCount + 1);
+      setTimeout(() => {
+        const inputElement = document.getElementById(
+          `new-checklist-item-input-${newChecklistItemCount + 1}`
+        );
+        if (inputElement) {
+          inputElement.focus();
+        }
+      }, 200);
+    }
   };
 
   // handle editing a new recurring checklist item from a previous date
@@ -466,17 +476,17 @@ export function ChecklistList({
 
   const newRecurringChecklistItems = isClient
     ? newRecurringChecklistItemData.map((checklistItem, i) => {
-      return (
-        <ChecklistNewRecurringItem
-          key={`checklist-item-${checklistItem.id}`}
-          item={checklistItem}
-          onChange={handleChange}
-          onAdd={addChecklistItemReference}
-          onEditNew={handleEditNewRecurringItem}
-          onDelete={handleDeleteRecurringItem}
-        />
-      );
-    })
+        return (
+          <ChecklistNewRecurringItem
+            key={`checklist-item-${checklistItem.id}`}
+            item={checklistItem}
+            onChange={handleChange}
+            onAdd={addChecklistItemReference}
+            onEditNew={handleEditNewRecurringItem}
+            onDelete={handleDeleteRecurringItem}
+          />
+        );
+      })
     : [];
 
   const nonRecurringChecklistItems = nonRecurringChecklistItemData.map(
@@ -534,6 +544,14 @@ export function ChecklistList({
 
   useEffect(() => setIsClient(true), [isClient]);
 
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
+
   return (
     <>
       {isClient && (
@@ -555,7 +573,7 @@ export function ChecklistList({
           <Button
             id="checklist-add-new-button"
             variant="text"
-            startIcon={<AddIcon />}
+            startIcon={isEntitled ? <AddIcon /> : <LockOutlined />}
             onClick={handleAddNewButtonClick}
             sx={{ mt: 1 }}
           >

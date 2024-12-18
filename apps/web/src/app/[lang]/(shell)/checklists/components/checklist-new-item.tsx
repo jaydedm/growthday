@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { ChangeEvent, KeyboardEvent, useState } from 'react';
 import { v4 } from 'uuid';
@@ -27,7 +27,6 @@ dayjs.extend(timezone);
 type InputPropsType = TextFieldProps['InputProps'] & {
   maxLength?: number;
 };
-
 
 /**
  * Input properties for the ChecklistNewItem component.
@@ -65,7 +64,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
         border: '1px solid',
         borderColor: 'rgba(255, 119, 14, 0.5)'
       })
-    },
+    }
   } as const;
 
   const handleCreate = async () => {
@@ -149,8 +148,15 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   };
 
   return (
-    <Stack>
-
+    <Stack
+      sx={[!isEntitled && { cursor: 'pointer' }]}
+      onClick={(e) => {
+        if (!isEntitled) {
+          e.stopPropagation();
+          showUpsell();
+        }
+      }}
+    >
       <Box display="flex" flexDirection="column" justifyContent="center">
         <Checkbox
           id="checklist-new-item-completed-checkbox"
@@ -161,7 +167,10 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
 
       <TextField
         id={`new-checklist-item-input-${order}`}
-        placeholder={i18n.t({ id: 'checklist-item.task-item', message: 'Task Item' })}
+        placeholder={i18n.t({
+          id: 'checklist-item.task-item',
+          message: 'Task Item'
+        })}
         value={title}
         autoComplete="off"
         fullWidth
@@ -172,7 +181,12 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
         onBlur={handleBlur}
         variant="standard"
         InputProps={inputProps}
-        disabled={!authStore.useTracked.isSignedIn() || (!isFocused && isEditing)}
+        disabled={
+          !authStore.useTracked.isSignedIn() ||
+          (!isFocused && isEditing) ||
+          !isEntitled
+        }
+        sx={[!isEntitled && { pointerEvents: 'none' }]}
       />
 
       {/* If the text input has any characters added, show the save button */}
@@ -183,12 +197,12 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
             variant="contained"
             size="small"
             onClick={handleCreate}
+            disabled={!isEntitled}
           >
             <Trans id="checklist-new-item.save">Save</Trans>
           </Button>
         </Box>
       )}
-
     </Stack>
   );
 }
