@@ -22,8 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.CommunityItem
-import com.amplifyframework.datastore.generated.model.EntityType
-import com.amplifyframework.datastore.generated.model.EntityType.*
+import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE
+import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_DAY
+import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_TASK_ITEM
+import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_TASK_JOURNAL
+import com.amplifyframework.datastore.generated.model.EntityType.CHALLENGE_TASK_SHARE
+import com.amplifyframework.datastore.generated.model.EntityType.DAILYFIRE
+import com.amplifyframework.datastore.generated.model.EntityType.FEATURED_VIDEO
+import com.amplifyframework.datastore.generated.model.EntityType.valueOf
 import com.growthday.R
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -42,14 +48,14 @@ fun CommunityFeedItemActions(
             .fillMaxWidth()
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.Center
     ) {
         CommunityFeedLike(
             item = item,
             likeComment = likeComment,
             unLikeComment = unLikeComment
         )
-
+        Spacer(modifier = Modifier.width(16.dp))
         Row {
             Icon(
                 imageVector = Icons.Outlined.ChatBubbleOutline,
@@ -69,15 +75,22 @@ fun CommunityFeedItemActions(
             )
         }
 
+        if (valueOf(item.entityInfo.entityType) == FEATURED_VIDEO) {
+            return
+        }
+
         item.entityInfo?.let { entity ->
+            Spacer(modifier = Modifier.width(16.dp))
             Row(modifier = Modifier.clickable { navigateToEntity() }) {
-                val (icon, label) = when (EntityType.valueOf(entity.entityType)) {
+                val (icon, label) = when (valueOf(entity.entityType)) {
                     DAILYFIRE -> {
                         Icons.Outlined.Share to stringResource(R.string.open_daily_fire)
                     }
-                    CHALLENGE, CHALLENGE_TASK_ITEM, CHALLENGE_TASK_JOURNAL, CHALLENGE_TASK_SHARE -> {
+
+                    CHALLENGE, CHALLENGE_TASK_ITEM, CHALLENGE_TASK_JOURNAL, CHALLENGE_TASK_SHARE, CHALLENGE_DAY -> {
                         Icons.Outlined.EmojiEvents to stringResource(R.string.join_challenge_label)
                     }
+
                     else -> {
                         Icons.Outlined.PlayArrow to stringResource(R.string.play)
                     }
