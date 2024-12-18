@@ -99,67 +99,70 @@ export function ImageAdd({
   );
 }
 
-export const ImageAddItem = forwardRef<
-  HTMLButtonElement,
-  Omit<ImageAddProps, 'children'>
->((props, ref) => {
-  const { i18n } = useLingui();
-  return (
-    <ImageAdd {...props}>
-      {(getRootProps) => {
-        const { isDragActive, ...buttonProps } = getRootProps();
-        return (
-          <Tooltip
-            title={
-              buttonProps.disabled &&
-              i18n.t({
-                id: 'image-upload.max-limit',
-                message: 'You can only upload a total of {maxFiles} images',
-                values: { maxFiles: props.maxFiles }
-              })
-            }
-          >
-            <Box>
-              <Button
-                {...buttonProps}
-                ref={(instance) => {
-                  // Combine refs - external and drag ref
-                  if (typeof ref === 'function') {
-                    ref(instance);
-                  } else if (ref) {
-                    ref.current = instance;
-                  }
+export type ImageAddItemProps = Omit<ImageAddProps, 'children'> & {
+  disabled?: boolean;
+};
+export const ImageAddItem = forwardRef<HTMLButtonElement, ImageAddItemProps>(
+  ({ disabled, ...props }, ref) => {
+    const { i18n } = useLingui();
+    return (
+      <ImageAdd {...props}>
+        {(getRootProps) => {
+          const { isDragActive, ...buttonProps } = getRootProps();
+          return (
+            <Tooltip
+              title={
+                buttonProps.disabled &&
+                i18n.t({
+                  id: 'image-upload.max-limit',
+                  message: 'You can only upload a total of {maxFiles} images',
+                  values: { maxFiles: props.maxFiles }
+                })
+              }
+            >
+              <Box>
+                <Button
+                  {...buttonProps}
+                  disabled={buttonProps.disabled || disabled}
+                  ref={(instance) => {
+                    // Combine refs - external and drag ref
+                    if (typeof ref === 'function') {
+                      ref(instance);
+                    } else if (ref) {
+                      ref.current = instance;
+                    }
 
-                  if (typeof buttonProps.ref === 'function') {
-                    buttonProps.ref(instance);
-                  } else if (buttonProps.ref) {
-                    buttonProps.ref.current = instance;
+                    if (typeof buttonProps.ref === 'function') {
+                      buttonProps.ref(instance);
+                    } else if (buttonProps.ref) {
+                      buttonProps.ref.current = instance;
+                    }
+                  }}
+                  color={isDragActive ? 'primary' : 'inherit'}
+                  variant="text"
+                  fullWidth
+                  sx={{
+                    color: isDragActive ? 'primary.main' : 'text.secondary',
+                    borderRadius: 1,
+                    height: '100%',
+                    px: 2,
+                    py: 1.5
+                  }}
+                  startIcon={
+                    <AddPhotoAlternateOutlined sx={{ color: 'inherit' }} />
                   }
-                }}
-                color={isDragActive ? 'primary' : 'inherit'}
-                variant="text"
-                fullWidth
-                sx={{
-                  color: isDragActive ? 'primary.main' : 'text.secondary',
-                  borderRadius: 1,
-                  height: '100%',
-                  px: 2,
-                  py: 1.5
-                }}
-                startIcon={
-                  <AddPhotoAlternateOutlined sx={{ color: 'inherit' }} />
-                }
-              >
-                <Trans id="image-upload.placeholder">
-                  Drop your image here, or Browse
-                </Trans>
-              </Button>
-            </Box>
-          </Tooltip>
-        );
-      }}
-    </ImageAdd>
-  );
-});
+                >
+                  <Trans id="image-upload.placeholder">
+                    Drop your image here, or Browse
+                  </Trans>
+                </Button>
+              </Box>
+            </Tooltip>
+          );
+        }}
+      </ImageAdd>
+    );
+  }
+);
 
 ImageAddItem.displayName = 'ImageAddItem';

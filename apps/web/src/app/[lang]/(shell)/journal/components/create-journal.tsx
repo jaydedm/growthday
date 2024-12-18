@@ -32,6 +32,7 @@ import {
   journalPrompts
 } from '../constants/journal-prompts';
 import { JournalEditor } from './journal-editor';
+import { LockOutlined } from '@mui/icons-material';
 
 type CreateJournalProps = {
   isLoading?: boolean;
@@ -95,8 +96,8 @@ export function CreateJournal({
   );
 
   const disabledState = useMemo(
-    () => !!readOnly || (isEmptyResponse && !images.length),
-    [readOnly, images.length, isEmptyResponse]
+    () => !isEntitled || !!readOnly || (isEmptyResponse && !images.length),
+    [isEntitled, readOnly, isEmptyResponse, images.length]
   );
 
   const questions = useMemo(
@@ -209,15 +210,15 @@ export function CreateJournal({
   const handleImageChange = (
     callback: (prevState: UploadedImage[]) => UploadedImage[]
   ) => {
-    setCreateData({ images: callback(images) }, parentId);
+    if (isEntitled) {
+      setCreateData({ images: callback(images) }, parentId);
+    }
   };
 
   const handleChange = useDebounceCallback(
     (index: number, response: string) => {
       if (isEntitled) {
         journalStore.set.setCreateIndexedResponse(index, response, parentId);
-      } else {
-        showUpsell();
       }
     },
     200
@@ -225,6 +226,7 @@ export function CreateJournal({
 
   const submitButton = (
     <LoadingButton
+      startIcon={!isEntitled && <LockOutlined />}
       {...((disabledState || !isValid) && {
         disabled: true
       })}
@@ -236,7 +238,17 @@ export function CreateJournal({
   );
 
   return (
-    <Stack spacing={2} direction="column">
+    <Stack
+      spacing={2}
+      direction="column"
+      sx={[!isEntitled && { cursor: 'pointer' }]}
+      onClick={(e) => {
+        if (!isEntitled) {
+          e.stopPropagation();
+          showUpsell();
+        }
+      }}
+    >
       {!hideJournalPrompts && (
         <StyledTabs
           value={journalType}
@@ -340,7 +352,7 @@ export function CreateJournal({
                     editorRef={(ref) => {
                       editorRefMap.current[index] = ref;
                     }}
-                    editable={!isPending && !readOnly}
+                    editable={isEntitled && !isPending && !readOnly}
                     content={responses?.[index]}
                     onChange={(response) => handleChange(index, response)}
                     onSubmit={handleSave}
@@ -383,7 +395,8 @@ export function CreateJournal({
             <ImageUploadList
               feature="journal"
               value={images}
-              onChange={isEntitled ? handleImageChange : undefined}
+              onChange={handleImageChange}
+              addDisabled={!isEntitled}
               maxFiles={10}
             >
               {submitButton}

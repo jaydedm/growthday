@@ -24,6 +24,7 @@ export type ImageUploadListProps = {
   skipDelete?: boolean;
   maxFiles?: number;
   children?: ReactNode;
+  addDisabled?: boolean;
 };
 
 export function ImageUploadList({
@@ -33,7 +34,8 @@ export function ImageUploadList({
   onChange,
   skipDelete,
   maxFiles,
-  children
+  children,
+  addDisabled
 }: ImageUploadListProps) {
   const {
     value: isLightBoxOpen,
@@ -127,6 +129,7 @@ export function ImageUploadList({
           <div>
             {!readOnly && (
               <ImageAddItem
+                disabled={addDisabled}
                 maxFiles={maxFiles}
                 currentFiles={currentFiles}
                 onAdd={handleAddImageFile}
