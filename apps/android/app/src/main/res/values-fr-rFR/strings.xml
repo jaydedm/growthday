@@ -586,4 +586,5 @@
     <item quantity="one">L\'événement commence dans %d minute</item>
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
+  <string name="write_journal_entry">Écrire une entrée de journal</string>
 </resources>

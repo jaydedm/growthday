@@ -603,4 +603,5 @@
   <string name="ultra_courses">ULTRA Courses</string>
   <string name="chcp_courses">CHCP Courses</string>
   <string name="striver">Striver</string>
+    <string name="write_journal_entry">Write Journal Entry</string>
 </resources>

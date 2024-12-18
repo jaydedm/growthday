@@ -54,7 +54,6 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.extensions.ActionContext
 import com.growthday.models.ChallengeTaskModel
-import com.growthday.models.LocalDeveloperOptionsProvider
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.requests.getPlaybackMedia
@@ -82,8 +81,6 @@ fun ChallengeTasksTab(
     coinSnackState: Boolean,
     onClearCoinSnackbar: () -> Unit
 ) {
-    val devOptionsModel = LocalDeveloperOptionsProvider.current
-    val futureDaysEnabled by devOptionsModel.challengeCompleteFutureDaysEnabled.collectAsState()
     val context = LocalContext.current
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
@@ -99,6 +96,7 @@ fun ChallengeTasksTab(
         !hasCompletedPreviousDay -> stringResource(R.string.unlock_after_finishing_the_previous_day)
         else -> null
     }
+    val isReadOnly = selectedDayStatus?.isDayCompleted == true
 
     val challengeId = uiState.challenge?.id
     val progressId = uiState.challengeProgress?.id
@@ -144,7 +142,8 @@ fun ChallengeTasksTab(
                             onShareClick = {
                                 onMarkCompleteClick(selectedDayStatus.day.id, task.id)
                             },
-                            isEnabled = isEnabled
+                            isEnabled = isEnabled,
+                            isReadOnly = isReadOnly
                         )
                     }
                 }
@@ -193,6 +192,7 @@ fun TaskItem(
     onMarkCompleteClick: () -> Unit,
     onShareClick: () -> Unit,
     isEnabled: Boolean,
+    isReadOnly: Boolean,
 ) {
     val context = LocalContext.current
     var playbackImage by remember { mutableStateOf<String?>(null) }
@@ -346,12 +346,11 @@ fun TaskItem(
 
                 EntityType.CHALLENGE_TASK_JOURNAL -> {
                     val parentId = "$challengeId#$dayId#${task.id}#$progressId"
-                    val question = task.description
 
                     JournalTask(
                         parentId = parentId,
-                        question = question,
                         isEnabled = isEnabled,
+                        isReadOnly = isReadOnly,
                         onJournalCreated = onMarkCompleteClick
                     )
                 }

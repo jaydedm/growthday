@@ -32,7 +32,11 @@ import com.growthday.navigation.Screen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JournalActionButton(journal: Journal, viewModel: SearchJournalModel) {
+fun JournalActionButton(
+    journal: Journal,
+    viewModel: SearchJournalModel,
+    isFromChallenge: Boolean
+) {
     val navController = LocalAuthNavController.current
     val isActionSheetPresented = remember { mutableStateOf(false) }
     val modalBottomSheetState = rememberModalBottomSheetState()
@@ -55,7 +59,12 @@ fun JournalActionButton(journal: Journal, viewModel: SearchJournalModel) {
             Column(modifier = Modifier.padding(16.dp)) {
                 TextButton(
                     onClick = {
-                        navController.navigate("${Screen.JournalUpdate.route}/${journal.id}")
+                        if (isFromChallenge) {
+                            viewModel.shouldOpenUpdate(journal.id)
+                            navController.popBackStack()
+                        } else {
+                            navController.navigate("${Screen.JournalUpdate.route}/${journal.id}")
+                        }
                         isActionSheetPresented.value = false
                     },
                     modifier = Modifier.fillMaxWidth()

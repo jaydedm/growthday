@@ -1,61 +1,66 @@
 package com.growthday.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import com.amplifyframework.datastore.generated.model.Journal
 import com.growthday.R
-import com.growthday.models.SearchJournalModel
-import com.growthday.models.formattedDate
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
-import com.growthday.styles.TextVariant
-import com.growthday.styles.typography
-import com.growthday.ui.components.JournalCard
-import com.growthday.utils.removeHtmlTagsAndEntities
-import com.growthday.views.journal.CreateJournal
-import kotlinx.coroutines.launch
+import com.growthday.navigation.Screen
+import com.growthday.views.journal.JournalCard
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JournalTask(
     parentId: String,
-    question: String?,
+    isReadOnly: Boolean,
     isEnabled: Boolean,
-    onJournalCreated: () -> Unit
+    onJournalCreated: () -> Unit,
 ) {
+    val navController = LocalAuthNavController.current
     val viewModel = LocalSearchJournalViewModelProvider.current
-    val scope = rememberCoroutineScope()
     val journals by viewModel.journals.collectAsState()
-    var showJournalSheet by remember { mutableStateOf(false) }
-    val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var selectedJournal by remember { mutableStateOf<Journal?>(null) }
+    val isCreated by viewModel.isCreated.collectAsState()
+    val isDeleted by viewModel.isDeleted.collectAsState()
+    val shouldOpenUpdate by viewModel.shouldOpenUpdate.collectAsState()
 
-    viewModel.setParentId(parentId)
+    LaunchedEffect(parentId) {
+        viewModel.setParentId(parentId)
+    }
+
+    LaunchedEffect(shouldOpenUpdate) {
+        shouldOpenUpdate?.let {
+            viewModel.shouldOpenUpdate(null)
+            navController.navigate(
+                Screen.ChallengeJournalUpdate.createRoute(
+                    mapOf("journalId" to it)
+                )
+            )
+        }
+    }
+
+    LaunchedEffect(isCreated) {
+        if (isCreated) {
+            viewModel.cleanIsCreated()
+            viewModel.setParentId(parentId)
+            viewModel.loadMoreJournals()
+            onJournalCreated()
+        }
+    }
+
+    LaunchedEffect(isDeleted) {
+        if (isDeleted) {
+            viewModel.cleanIsDeleted()
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -69,111 +74,30 @@ fun JournalTask(
                     JournalCard(
                         journal = journal,
                         isFromChallenge = true,
+                        showTypeChip = false,
                         onJournalClick = {
-                            scope.launch {
-                                selectedJournal = journal
-                                showJournalSheet = true
-                                bottomSheetState.show()
-                            }
+                            navController.navigate(
+                                Screen.ChallengeJournalDetails.createRoute(
+                                    mapOf("journalId" to journal.id)
+                                )
+                            )
                         }
                     )
-                    LaunchedEffect(journal.id) {
-                        if (journal.id == journals.lastOrNull()?.id) {
-                            viewModel.loadMoreJournals()
-                        }
-                    }
                 }
             }
-        } else {
+        }
+
+        if (!isReadOnly) {
             Button(
                 onClick = {
                     if (isEnabled) {
-                        scope.launch {
-                            selectedJournal = null
-                            showJournalSheet = true
-                            bottomSheetState.show()
-                        }
+                        navController.navigate(Screen.ChallengeJournalCreate.route)
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(text = "Write Journal Entry")
+                Text(text = stringResource(R.string.write_journal_entry))
             }
-        }
-
-        if (showJournalSheet) {
-            ModalBottomSheet(
-                dragHandle = {},
-                onDismissRequest = {
-                    scope.launch {
-                        bottomSheetState.hide()
-                        showJournalSheet = false
-                    }
-                },
-                sheetState = bottomSheetState
-            ) {
-                JournalBottomSheet(
-                    viewModel = viewModel,
-                    question = question,
-                    selectedJournal = selectedJournal,
-                    onJournalCreated = {
-                        scope.launch {
-                            bottomSheetState.hide()
-                            showJournalSheet = false
-                        }
-                        onJournalCreated()
-                    }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun JournalBottomSheet(
-    viewModel: SearchJournalModel,
-    question: String?,
-    selectedJournal: Journal?,
-    onJournalCreated: () -> Unit,
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Text(
-            text = selectedJournal?.formattedDate ?: stringResource(R.string.create_entry),
-            style = typography(textVariant = TextVariant.Heading5),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
-        )
-
-        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-            Text(
-                text = question?.removeHtmlTagsAndEntities().orEmpty(),
-                style = typography(TextVariant.SubHeading2),
-                color = MaterialTheme.colorScheme.onBackground,
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 8,
-            )
-        }
-
-        selectedJournal?.let {
-            Text(
-                text = selectedJournal.responses.firstOrNull().orEmpty(),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Start,
-                modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
-            )
-        } ?: kotlin.run {
-            CreateJournal(
-                modifier = Modifier.fillMaxHeight(),
-                isPromptSelected = false,
-                onJournalCreated = onJournalCreated,
-                onBackNav = {}
-            )
         }
     }
 }

@@ -1,4 +1,4 @@
-package com.growthday.ui.components
+package com.growthday.views.journal
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,9 +25,6 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.styles.DeepBlue
 import com.growthday.views.dashboard.GrowthLoopStep
-import com.growthday.views.journal.JournalImageGrid
-import com.growthday.views.journal.JournalImagePrompt
-import com.growthday.views.journal.JournalTypeChip
 import dev.jeziellago.compose.markdowntext.MarkdownText
 
 @Composable
@@ -54,15 +51,14 @@ fun JournalCard(
     }
 
     val widthModifier = if (isFromChallenge) {
-        Modifier
-            .widthIn(max = screenWidth - (48.dp))
+        Modifier.widthIn(max = screenWidth - (48.dp))
     } else {
         Modifier.fillMaxWidth()
     }
 
     ElevatedCard(
         elevation = CardDefaults.elevatedCardElevation(
-            defaultElevation = 15.dp
+            defaultElevation = if (isFromChallenge) 4.dp else 15.dp
         ),
         modifier = Modifier
             .then(widthModifier)
@@ -98,7 +94,7 @@ fun JournalCard(
                     Spacer(modifier = Modifier.padding(vertical = 8.dp))
                     JournalImagePrompt(
                         label = it.data.customPrompt,
-                        imageUrl = it.data.image.url,
+                        imageUrl = it.data.image?.url.orEmpty(),
                     )
                     Spacer(modifier = Modifier.padding(vertical = 8.dp))
                 }

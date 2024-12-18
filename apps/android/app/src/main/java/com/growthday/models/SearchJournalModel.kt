@@ -28,6 +28,7 @@ import com.growthday.services.api.response.Response
 import dagger.hilt.android.lifecycle.HiltViewModel
 import journalPromptQuestions
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.time.LocalDate
@@ -43,6 +44,9 @@ class SearchJournalModel @Inject constructor(
 
     // State flows to hold the current list of journals, selected journal type, loading status, and query
     val journals = MutableStateFlow<List<Journal>>(emptyList())
+    val isCreated = MutableStateFlow(false)
+    val isDeleted = MutableStateFlow(false)
+    val shouldOpenUpdate = MutableStateFlow<String?>(null)
     val selectedJournalType = MutableStateFlow<JournalType?>(null)
     val isLoading = MutableStateFlow(false)
     private val hasMoreData = MutableStateFlow(true)
@@ -172,6 +176,8 @@ class SearchJournalModel @Inject constructor(
                 // Undo the optimistic update if the deletion fails
                 updatedJournals.add(index, removedJournal)
                 journals.value = updatedJournals
+            } else {
+                isDeleted.update { true }
             }
         }
     }
@@ -250,6 +256,7 @@ class SearchJournalModel @Inject constructor(
                 if (coinTransaction != null) {
                     growthCoin.value = coinTransaction
                 }
+                isCreated.update { true }
             }
             parentId = null
         }
@@ -271,6 +278,18 @@ class SearchJournalModel @Inject constructor(
 
     fun setParentId(parentId: String) {
         this.parentId = parentId
+    }
+
+    fun cleanIsCreated() {
+        isCreated.update { false }
+    }
+
+    fun cleanIsDeleted() {
+        isDeleted.update { false }
+    }
+
+    fun shouldOpenUpdate(id: String?) {
+        shouldOpenUpdate.update { id }
     }
 
     private val shouldNotAddCoinsCallback: ShouldNotAddCoinsCallback =

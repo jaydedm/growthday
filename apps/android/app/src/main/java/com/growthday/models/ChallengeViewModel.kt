@@ -182,7 +182,8 @@ class ChallengeViewModel : ViewModel() {
                     isEnabled = isDayEnabled,
                     totalTasks = totalTasks,
                     completedTasks = completedTasks,
-                    nextDayRestrictionMessage = unlockMessage
+                    nextDayRestrictionMessage = unlockMessage,
+                    isDayCompleted = totalTasks == completedTasks
                 )
             )
         }

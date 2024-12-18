@@ -104,6 +104,9 @@ import com.growthday.views.DialogContainer
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.PaywallView
+import com.growthday.views.journal.CreateJournal
+import com.growthday.views.journal.JournalDetail
+import com.growthday.views.journal.JournalUpdate
 import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
 import kotlinx.coroutines.launch
@@ -505,6 +508,68 @@ fun AuthenticatedStack(
                     )
                 ) { _ ->
                     BrendonAIWebView()
+                }
+                dialog(
+                    route = Screen.ChallengeJournalDetails.routeTemplate,
+                    deepLinks = Screen.ChallengeJournalDetails.deepLinks,
+                    arguments = Screen.ChallengeJournalDetails.navArgs,
+                    dialogProperties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        decorFitsSystemWindows = false
+                    )
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("journalId")?.let { id ->
+                            JournalDetail(
+                                journalId = id,
+                                isFromChallenge = true,
+                                navController = navController
+                            )
+                        }
+                    }
+                }
+                dialog(
+                    route = Screen.ChallengeJournalUpdate.routeTemplate,
+                    deepLinks = Screen.ChallengeJournalUpdate.deepLinks,
+                    arguments = Screen.ChallengeJournalUpdate.navArgs,
+                    dialogProperties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        decorFitsSystemWindows = false
+                    )
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("journalId")?.let { id ->
+                            JournalUpdate(
+                                journalId = id,
+                                isFromChallenge = true,
+                                onBackPress = {
+                                    navController.popBackStack()
+                                },
+                                onChangesSubmitted = {},
+                                onChangesAbandoned = {
+                                    navController.popBackStack()
+                                }
+                            )
+                        }
+                    }
+                }
+                dialog(
+                    route = Screen.ChallengeJournalCreate.route,
+                    deepLinks = Screen.ChallengeJournalCreate.deepLinks,
+                    dialogProperties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        decorFitsSystemWindows = false
+                    )
+                ) { _ ->
+                    CreateJournal(
+                        onBackNav = {
+                            navController.popBackStack()
+                        },
+                        onJournalCreated = {
+                            navController.popBackStack()
+                        },
+                        isPromptSelected = false
+                    )
                 }
                 composable(
                     route = "${Screen.DailyCall.route}/{url}/{token}/{id}",

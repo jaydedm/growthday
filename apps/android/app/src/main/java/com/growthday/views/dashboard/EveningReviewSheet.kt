@@ -29,7 +29,7 @@ import com.growthday.screens.LifescoreMetricsPager
 import com.growthday.screens.dashboardParentId
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.ui.components.JournalCard
+import com.growthday.views.journal.JournalCard
 import com.growthday.utils.LifescoreCalculator
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault

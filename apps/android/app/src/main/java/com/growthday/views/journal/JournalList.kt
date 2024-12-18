@@ -37,7 +37,6 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.R
 import com.growthday.models.SearchJournalModel
-import com.growthday.ui.components.JournalCard
 import com.growthday.views.SkeletonView
 
 @Composable

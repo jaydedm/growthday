@@ -3,6 +3,7 @@ package com.growthday.views.journal
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -67,6 +68,13 @@ fun CreateJournal(
         modifier = Modifier
             .fillMaxWidth()
             .background(color = MaterialTheme.colorScheme.background)
+            .then(
+                if (!isPromptSelected) {
+                    Modifier.imePadding()
+                } else {
+                    Modifier
+                }
+            )
     ) {
         if (topBar == null) {
             JournalTopAppBar(
@@ -94,7 +102,6 @@ fun CreateJournal(
         }
 
         if (questions.value.isNotEmpty()) {
-
             JournalImagePickerRow(
                 imageInputs = imageInputs.value,
                 onImageDelete = { input -> createJournalViewModel.removeImageInput(context, input) }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
@@ -60,6 +61,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun JournalUpdate(
     journalId: String,
+    isFromChallenge: Boolean = false,
     onChangesAbandoned: () -> Unit,
     onBackPress: () -> Unit,
     onChangesSubmitted: () -> Unit,
@@ -118,6 +120,13 @@ fun JournalUpdate(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
+                .then(
+                    if (isFromChallenge) {
+                        Modifier.imePadding()
+                    } else {
+                        Modifier
+                    }
+                )
         ) {
             JournalTopAppBar(
                 formattedDate = journal.formattedDate,
@@ -216,7 +225,11 @@ fun JournalUpdate(
                             updateJournal(journal, editedResponses, viewModel)
                             focusManager.clearFocus()
                             keyboardController?.hide()
-                            onChangesSubmitted()
+                            if (isFromChallenge) {
+                                onBackPress()
+                            } else {
+                                onChangesSubmitted()
+                            }
                             coroutineScope.launch {
                                 clearDataStore(context, localStorageKey)
                             }
@@ -254,7 +267,7 @@ private fun handleImageDelete(
     input: ImageInput,
     journal: Journal,
     viewModel: SearchJournalModel,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
 ) {
     val updatedImages = journal.images?.toMutableList()?.apply {
         removeIf { it.s3Key == input.url }
@@ -267,7 +280,7 @@ private fun handleImageAdd(
     images: List<ImageInput>,
     journal: Journal,
     viewModel: SearchJournalModel,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
 ) {
     val newJournalImages = images.map { imageInput ->
         JournalImage.builder().s3Key(imageInput.url)
@@ -284,7 +297,7 @@ private fun handleImageAdd(
 private fun updateJournal(
     journal: Journal,
     newResponses: List<String>,
-    viewModel: SearchJournalModel
+    viewModel: SearchJournalModel,
 ) {
     if (newResponses != journal.responses) {
         viewModel.updateJournal(journal.copyOfBuilder().responses(newResponses).build())

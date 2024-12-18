@@ -214,4 +214,5 @@ data class DayStatus(
     val totalTasks: Int,
     val completedTasks: Int,
     val nextDayRestrictionMessage: String? = null,
+    val isDayCompleted: Boolean,
 )

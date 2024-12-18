@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -55,11 +54,11 @@ import dev.jeziellago.compose.markdowntext.MarkdownText
 
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JournalDetail(
     journalId: String,
-    navController: NavController
+    isFromChallenge: Boolean = false,
+    navController: NavController,
 ) {
     val viewModel: SearchJournalModel = LocalSearchJournalViewModelProvider.current
     val journal = viewModel.journals.value.find { it.id == journalId } ?: return
@@ -95,7 +94,7 @@ fun JournalDetail(
                         contentDescription = stringResource(R.string.share)
                     )
                 }
-                JournalActionButton(journal, viewModel)
+                JournalActionButton(journal, viewModel, isFromChallenge)
             },
         )
         Column(
@@ -111,7 +110,7 @@ fun JournalDetail(
             ) {
                 JournalTypeChip(journalType = journal.journalType)
                 Spacer(modifier = Modifier.weight(1f))
-                if (isDraft) {
+                if (isDraft && !isFromChallenge) {
                     Row(
                         modifier = Modifier
                             .padding(horizontal = 8.dp)
@@ -188,7 +187,7 @@ fun DetailedJournalImageGrid(
     journalImages: List<JournalImage>,
     journal: Journal,
     editedResponses: List<String>,
-    viewModel: SearchJournalModel
+    viewModel: SearchJournalModel,
 ) {
     JournalImageGrid(
         images = journalImages,
@@ -225,7 +224,7 @@ fun DetailedJournalImageGrid(
 private fun updateJournal(
     journal: Journal,
     newResponses: List<String>,
-    viewModel: SearchJournalModel
+    viewModel: SearchJournalModel,
 ) {
     viewModel.updateJournal(journal.copyOfBuilder().responses(newResponses).build())
 }

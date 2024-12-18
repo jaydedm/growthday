@@ -300,6 +300,30 @@ sealed class Screen(
         readableName = "Notifications",
     )
 
+    data object ChallengeJournalDetails : Screen(
+        "/challenge/journal/details/{journalId}",
+        R.string.journal_label,
+        readableName = "Challenge Journal Details",
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/challenge/journal/details/{journalId}"
+            }
+        ),
+        navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+    )
+
+    data object ChallengeJournalUpdate : Screen(
+        "/challenge/journal/update/{journalId}",
+        R.string.journal_label,
+        readableName = "Challenge Journal Update",
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/challenge/journal/update/{journalId}"
+            }
+        ),
+        navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
+    )
+
     data object NoteDetail : Screen(
         "/notes/detail/{noteId}",
         R.string.notes_label,
@@ -331,6 +355,17 @@ sealed class Screen(
         "menu",
         R.string.you_label,
         readableName = "You",
+    )
+
+    data object ChallengeJournalCreate : Screen(
+        "/challenge/journal",
+        R.string.journal_label,
+        readableName = "Challenge Journal Create",
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/challenge/journal"
+            }
+        ),
     )
 
     data object ViewAll : Screen(
