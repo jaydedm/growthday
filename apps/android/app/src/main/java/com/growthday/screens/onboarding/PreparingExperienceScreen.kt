@@ -32,14 +32,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.growthday.R
+import com.growthday.services.analytics.AnalyticsService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Identifiers
 
 @Composable
 fun PreparingExperienceScreen(navigate: () -> Unit) {
     var progress by remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.Onboarding.preparingExperiencePage)
+
         val totalDuration = 5000L
         val interval = 50L
         object : CountDownTimer(totalDuration, interval) {

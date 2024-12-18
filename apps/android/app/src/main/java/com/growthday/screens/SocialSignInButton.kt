@@ -33,6 +33,7 @@ import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Identifiers
 import kotlinx.coroutines.launch
 
 @Composable
@@ -52,7 +53,8 @@ fun SocialSignInButton(authProvider: AuthProvider, iconId: Int, buttonTextId: In
                         Click(
                             elementId = elementId,
                             type = ElementType.BUTTON,
-                            name = buttonText
+                            name = buttonText,
+                            parentId = Identifiers.Screens.Welcome.welcomePage
                         )
                     )
                 } else {

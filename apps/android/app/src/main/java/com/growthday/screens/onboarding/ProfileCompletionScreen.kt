@@ -20,6 +20,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,11 +39,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.growthday.R
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.styles.DayBreak
 import com.growthday.styles.Neutral200_Dark
 import com.growthday.styles.Neutral600
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Identifiers
 import com.growthday.utils.isValidPhoneNumber
 import com.hbb20.CountryCodePicker
 
@@ -58,6 +63,10 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
     var phoneError by remember { mutableStateOf(false) }
     val phoneWithCode = "$countryCode$phoneNumber"
     var showValidationErrors by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.Onboarding.profileCompletePage)
+    }
 
     fun validateInputs(): Boolean {
         var isValid = true
@@ -107,6 +116,14 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                     OutlinedTextField(
                         value = firstName,
                         onValueChange = {
+                            AnalyticsService.track(
+                                Click(
+                                    name = "First Name",
+                                    type = ElementType.TEXT,
+                                    elementId = Identifiers.Screens.Onboarding.firstNameField,
+                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                )
+                            )
                             firstNameError = false
                             firstName = it
                         },
@@ -145,6 +162,14 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                     OutlinedTextField(
                         value = lastName,
                         onValueChange = {
+                            AnalyticsService.track(
+                                Click(
+                                    name = "Last Name",
+                                    type = ElementType.TEXT,
+                                    elementId = Identifiers.Screens.Onboarding.lastNameField,
+                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                )
+                            )
                             lastNameError = false
                             lastName = it
                         },
@@ -185,6 +210,14 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                     OutlinedTextField(
                         value = phoneNumber,
                         onValueChange = {
+                            AnalyticsService.track(
+                                Click(
+                                    name = "Phone Number",
+                                    type = ElementType.TEXT,
+                                    elementId = Identifiers.Screens.Onboarding.phoneNumberField,
+                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                )
+                            )
                             phoneError = false
                             phoneNumber = it.filter { char -> char.isDigit() }
                         },
@@ -243,6 +276,14 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                         onClick = {
                             showValidationErrors = true
                             if (validateInputs()) {
+                                AnalyticsService.track(
+                                    Click(
+                                        name = "Submit",
+                                        type = ElementType.BUTTON,
+                                        elementId = Identifiers.Screens.Onboarding.profileCompleteSubmitButton,
+                                        parentId = Identifiers.Screens.Onboarding.upsellValuePage
+                                    )
+                                )
                                 navigate(Triple(firstName, lastName, phoneWithCode))
                             }
                         },

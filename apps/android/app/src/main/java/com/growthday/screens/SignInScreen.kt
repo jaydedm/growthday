@@ -71,6 +71,10 @@ private val LocalFormState = compositionLocalOf { SignInState() }
 fun SignInScreen() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
 
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.SignIn.signinPage)
+    }
+
     DisposableEffect(Unit) {
         onDispose {
             authSessionModel.clearErrors()
@@ -136,10 +140,11 @@ private fun EmailField() {
     val context = LocalContext.current
     val formState = LocalFormState.current
     Row(Modifier.fillMaxWidth()) {
+        val element = Identifiers.Screens.SignIn.emailField
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(Identifiers.Screens.SignIn.emailField),
+                .testTag(element),
             type = TextFieldType.Default,
             value = formState.email.value,
             isError = formState.emailError.value != null,
@@ -151,6 +156,13 @@ private fun EmailField() {
                 )
             },
             onValueChange = {
+                AnalyticsService.track(
+                    Click(
+                        elementId = element,
+                        type = ElementType.TEXT,
+                        name = "Email Address"
+                    )
+                )
                 formState.email.value = (it)
                 when {
                     isValidEmail(it) || it.isEmpty() -> formState.emailError.value = null

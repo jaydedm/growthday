@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -42,9 +43,13 @@ import com.amplifyframework.auth.AuthProvider
 import com.growthday.R
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.HideStatusBar
+import com.growthday.utils.Identifiers
 import com.growthday.views.LogoView
 
 @Composable
@@ -52,6 +57,10 @@ fun WelcomeScreen() {
     val navController = LocalUnauthNavController.current
 
     HideStatusBar()
+
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.Welcome.welcomePage)
+    }
 
     Box(
         modifier = Modifier
@@ -110,7 +119,7 @@ fun WelcomeScreen() {
                         authProvider = AuthProvider.google(),
                         iconId = R.drawable.ic_sso_google,
                         buttonTextId = R.string.continue_with_google,
-                        elementId = "welcome_google_button"
+                        elementId = Identifiers.Screens.SignUp.googleSsoButton
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -119,12 +128,20 @@ fun WelcomeScreen() {
                         authProvider = AuthProvider.facebook(),
                         iconId = R.drawable.ic_sso_facebook,
                         buttonTextId = R.string.continue_with_facebook,
-                        elementId = "welcome_facebook_button"
+                        elementId = Identifiers.Screens.SignUp.facebookSsoButton,
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
 
                     EmailButton {
+                        AnalyticsService.track(
+                            Click(
+                                name = "Sign Up",
+                                type = ElementType.BUTTON,
+                                elementId = Identifiers.Screens.Welcome.signUpButton,
+                                parentId = Identifiers.Screens.Welcome.welcomePage
+                            )
+                        )
                         navController.navigate(Screen.SignUp.route)
                     }
 
@@ -146,6 +163,14 @@ fun WelcomeScreen() {
                             ),
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable {
+                                AnalyticsService.track(
+                                    Click(
+                                        name = "Sign In",
+                                        type = ElementType.BUTTON,
+                                        elementId = Identifiers.Screens.Welcome.signInButton,
+                                        parentId = Identifiers.Screens.Welcome.welcomePage
+                                    )
+                                )
                                 navController.navigate(Screen.SignIn.route)
                             }
                         )

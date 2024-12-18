@@ -12,6 +12,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -25,9 +26,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.OnboardingViewModel
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Identifiers
 import com.growthday.views.LogoView
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -53,6 +58,10 @@ fun IntentCollectionScreen(
         stringResource(R.string.confidence),
         stringResource(R.string.communication)
     )
+
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.Onboarding.intentCollectionPage)
+    }
 
     val selectedIntents = remember { mutableStateOf(setOf<String>()) }
     val isNextEnabled = selectedIntents.value.isNotEmpty()
@@ -105,6 +114,14 @@ fun IntentCollectionScreen(
                         if (selectedIntents.value.contains(intent)) {
                             selectedIntents.value -= intent
                         } else {
+                            AnalyticsService.track(
+                                Click(
+                                    name = intent,
+                                    type = ElementType.CHIPS,
+                                    elementId = "intent-chip-$intent",
+                                    parentId = Identifiers.Screens.Onboarding.intentCollectionPage
+                                )
+                            )
                             selectedIntents.value += intent
                         }
                     }
@@ -115,6 +132,14 @@ fun IntentCollectionScreen(
 
             Button(
                 onClick = {
+                    AnalyticsService.track(
+                        Click(
+                            name = "Next",
+                            type = ElementType.BUTTON,
+                            elementId = Identifiers.Screens.Onboarding.intentCollectionNextButton,
+                            parentId = Identifiers.Screens.Onboarding.intentCollectionPage
+                        )
+                    )
                     viewModel.updateIntents(
                         intents = selectedIntents.value.map { it },
                         onUpdated = navigate

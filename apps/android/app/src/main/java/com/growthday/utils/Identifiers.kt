@@ -65,6 +65,9 @@ object Identifiers {
             const val emailField = "sign-up-email-input"
             const val passwordField = "sign-up-password-input"
             const val submitButton = "sign-up-button"
+            const val googleSsoButton = "google-sign-up-button"
+            const val facebookSsoButton = "facebook-sign-up-button"
+            const val signupPage = "sign-up-page"
         }
 
         object SignIn {
@@ -72,13 +75,32 @@ object Identifiers {
             const val submitButton = "sign-in-button"
             const val emailField = "sign-in-email-input"
             const val passwordField = "sign-in-password-input"
-            const val googleSsoButton = "google-sign-in-button"
-            const val facebookSsoButton = "facebook-sign-in-button"
             const val freeTrialButton = "free-trial-button"
             const val forgotPasswordButton = "forgot-password-button"
+            const val signinPage = "sign-in-page"
+        }
+
+        object Onboarding {
+            const val paywallPage = "paywall-page"
+            const val trialStartedPage = "trial-started-page"
+            const val postPurchaseSurvayPage = "post-purchase-survay-page"
+            const val intentCollectionPage = "onboarding-intent-page"
+            const val intentCollectionNextButton = "onboarding-intent-next-button"
+            const val upsellValuePage = "upsell-value-page"
+            const val upsellValueNextButton = "upsell-value-next-button"
+            const val profileCompletePage = "profile-complete-page"
+            const val profileCompleteSubmitButton = "profile-complete-submit-button"
+            const val firstNameField = "first-name-input"
+            const val lastNameField = "last-name-input"
+            const val phoneNumberField = "phone-number-input"
+            const val preparingExperiencePage = "preparing-experience-page"
+            const val notificationPage = "notification-page"
+            const val notificationNextButton = "notification-next-button"
+            const val notificationSkipButton = "notification-skip-button"
         }
 
         object ForgotPassword {
+            const val forgotPasswordPage = "forgot-password-page"
             const val title = "Forgot Password"
             const val emailField = "forgot-password-email-input"
             const val sendCodeButton = "send-code-button"
@@ -87,6 +109,7 @@ object Identifiers {
         }
 
         object ResetPassword {
+            const val resetPasswordPage = "reset-password-page"
             const val title = "Reset Password"
             const val passwordField = "reset-password-password-input"
             const val confirmPasswordField = "reset-password-confirm-password-input"
@@ -97,14 +120,16 @@ object Identifiers {
         }
 
         object Welcome {
+            const val welcomePage = "welcome-page"
             const val title = "Welcome"
             const val carousel = "welcome-screen-carousel"
             const val carouselCard = "welcome-screen-carousel-card"
-            const val pickPlanButton = "welcome-page-pick-plan-button"
             const val signInButton = "welcome-page-sign-in-button"
+            const val signUpButton = "welcome-page-sign-up-button"
         }
 
         object PasswordChangeComplete {
+            const val passwordChangedPage = "password-changed-page"
             const val title = "Password Change Complete"
             const val continueToAppButton = "continue-to-app-button"
         }

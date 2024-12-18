@@ -45,6 +45,9 @@ import com.growthday.models.AuthSessionModel
 import com.growthday.navigation.BackNavButton
 import com.growthday.navigation.LocalUnauthNavController
 import com.growthday.navigation.Screen
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
@@ -75,6 +78,10 @@ fun SignUpScreen() {
         onDispose {
             authSessionModel.clearErrors()
         }
+    }
+
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.SignUp.signupPage)
     }
 
     Box(
@@ -186,10 +193,11 @@ private fun EmailField() {
     val context = LocalContext.current
     val formState = LocalFormState.current
     Row(Modifier.fillMaxWidth()) {
+        val element = Identifiers.Screens.SignUp.emailField
         TextField(
             modifier = Modifier
                 .textFieldDefault()
-                .testTag(Identifiers.Screens.SignUp.emailField),
+                .testTag(element),
             value = formState.email.value,
             isError = formState.emailError.value != null,
             supportingText = {
@@ -201,6 +209,13 @@ private fun EmailField() {
             },
             type = TextFieldType.Default,
             onValueChange = {
+                AnalyticsService.track(
+                    Click(
+                        elementId = element,
+                        type = ElementType.TEXT,
+                        name = "Email Address"
+                    )
+                )
                 when {
                     isValidEmail(it) || it.isEmpty() -> formState.emailError.value = null
                     !isValidEmail(it) -> formState.emailError.value =

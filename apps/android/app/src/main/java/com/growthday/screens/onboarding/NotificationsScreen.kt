@@ -29,6 +29,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -46,12 +47,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.growthday.R
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.Click
+import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.Identifiers
 
 @Composable
 fun NotificationsScreen(navigate: () -> Unit) {
     val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen(Identifiers.Screens.Onboarding.notificationPage)
+    }
 
     val requestPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -220,6 +229,14 @@ fun NotificationsScreen(navigate: () -> Unit) {
         ) {
             Button(
                 onClick = {
+                    AnalyticsService.track(
+                        Click(
+                            name = "Next",
+                            type = ElementType.BUTTON,
+                            elementId = Identifiers.Screens.Onboarding.notificationNextButton,
+                            parentId = Identifiers.Screens.Onboarding.notificationPage
+                        )
+                    )
                     if (ContextCompat.checkSelfPermission(
                             context,
                             Manifest.permission.POST_NOTIFICATIONS
@@ -253,7 +270,17 @@ fun NotificationsScreen(navigate: () -> Unit) {
                 style = typography(TextVariant.ButtonSmall),
                 color = Color(0xFF0077F7),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.clickable { navigate() }
+                modifier = Modifier.clickable {
+                    AnalyticsService.track(
+                        Click(
+                            name = "Maybe Later",
+                            type = ElementType.BUTTON,
+                            elementId = Identifiers.Screens.Onboarding.notificationSkipButton,
+                            parentId = Identifiers.Screens.Onboarding.notificationPage
+                        )
+                    )
+                    navigate()
+                }
             )
         }
     }
