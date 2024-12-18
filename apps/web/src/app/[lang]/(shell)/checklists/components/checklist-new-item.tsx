@@ -45,7 +45,11 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   const isEditing = checklistStore.use.isEditing();
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [Entitlement.MASTERY]
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
   });
 
   /**
