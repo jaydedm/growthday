@@ -1,19 +1,19 @@
-import IconButton from '@mui/material/IconButton';
-import EditIcon from '@mui/icons-material/Edit';
-import { Box, Menu, MenuItem } from '@mui/material';
+import { UserProfileEditNameDialog } from '@/app/[lang]/(shell)/profile/components/user-profile-edit-name-dialog';
+import { useRouter } from '@/hooks/use-router';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { UserProfileEditNameDialog } from '@/app/[lang]/(shell)/profile/components/user-profile-edit-name-dialog';
+import EditIcon from '@mui/icons-material/Edit';
+import { Box, Menu, MenuItem } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
 import {
   bindDialog,
   bindPopover,
   bindTrigger,
   usePopupState
 } from 'material-ui-popup-state/hooks';
-import { UserProfileProps } from '../types';
 import urlJoin from 'proper-url-join';
-import { useRouter } from '@/hooks/use-router';
+import { UserProfileProps } from '../types';
 
 export type UserProfileEditMenuProps = Pick<UserProfileProps, 'profile'> & {
   onEditProfilePicture(): void;
@@ -113,11 +113,6 @@ export function UserProfileEditMenu({
           >
             <Trans id={'user-profile.edit-menu.edit-name'}>
               Edit Display Name
-            </Trans>
-          </MenuItem>
-          <MenuItem onClick={handleViewPublicProfile}>
-            <Trans id={'user-profile.edit-menu.view-profile'}>
-              View Public Profile
             </Trans>
           </MenuItem>
         </Menu>

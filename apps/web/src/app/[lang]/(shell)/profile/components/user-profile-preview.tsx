@@ -1,11 +1,9 @@
-import { Avatar, Card, Box, Link } from '@mui/material';
-import { useS3Images } from '@/hooks/use-s3-images';
-import Typography from '@mui/material/Typography';
-import { Trans } from '@lingui/macro';
-import CardContent from '@mui/material/CardContent';
-import { UserProfileCoverImage } from '@/app/[lang]/(shell)/profile/components/user-profile-cover';
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
+import { UserProfileCoverImage } from '@/app/[lang]/(shell)/profile/components/user-profile-cover';
+import { Avatar, Box, Card } from '@mui/material';
+import CardContent from '@mui/material/CardContent';
 import Skeleton from '@mui/material/Skeleton';
+import Typography from '@mui/material/Typography';
 
 const USER_PROFILE_PREVIEW_AVATAR_SIZE = 130;
 const USER_PROFILE_PREVIEW_ASPECT_RATIO = 2.14;
@@ -104,13 +102,6 @@ export function UserProfilePreview() {
             <Typography sx={{ mt: 1.5 }} variant={'h5'} component={'p'}>
               {profile?.displayName}
             </Typography>
-            <Link href={'/profile'}>
-              <Typography component={'span'} variant={'subtitle2'}>
-                <Trans id={'user-profile.profile-preview.view-link'}>
-                  View public profile
-                </Trans>
-              </Typography>
-            </Link>
           </Box>
         </CardContent>
       </Box>
