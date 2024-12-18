@@ -1,5 +1,6 @@
 'use client';
 
+import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { useEffect, useMemo, useCallback } from 'react';
 import {
@@ -38,6 +39,7 @@ export function useLifescoreState(
 ) {
   const currentStep = lifescoresStore.useTracked.assessmentStep();
   const scores = lifescoresStore.useTracked.scores();
+  const onStepsCompleteRef = useUpdatedValue(onStepsComplete);
 
   const { isEntitled, showUpsell } = useUpsellOffering({
     requiredEntitlements: [
@@ -109,6 +111,9 @@ export function useLifescoreState(
       } else {
         lifescoresStore.set.updateScore(scoreName, scoreValue);
         const nextStep = currentStep + 1;
+
+        const onStepsComplete = onStepsCompleteRef.current;
+
         if (currentStep < scoresNames.length) {
           // If next step is available, set next step
           lifescoresStore.set.assessmentStep(nextStep);
@@ -120,7 +125,7 @@ export function useLifescoreState(
       }
     },
     [
-      onStepsComplete,
+      onStepsCompleteRef,
       currentStep,
       scoresNames.length,
       handleSubmit,

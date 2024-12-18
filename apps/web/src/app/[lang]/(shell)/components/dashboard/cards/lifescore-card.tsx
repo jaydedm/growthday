@@ -1,14 +1,9 @@
 'use client';
 
+import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import Stack from '@mui/material/Stack';
-import {
-  MutableRefObject,
-  useCallback,
-  useEffect,
-  useRef,
-  useState
-} from 'react';
+import { MutableRefObject, useEffect, useRef, useState } from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
 import { Trans } from '@lingui/macro';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
@@ -35,24 +30,17 @@ import './lifescore-card.scss';
 type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
   parentId: string;
-  onComplete: () => void;
   card: DashboardCardItem;
 };
 
 function LifescoreCreateCard({
   lifescoreType,
   parentId,
-  onComplete,
   card
 }: LifescoreCreateCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const queryClient = useQueryClient();
-
-  const onStepsComplete = useCallback(
-    (nextStep: number) => lifescoresStore.set.assessmentStep(nextStep),
-    []
-  );
 
   const {
     scores,
@@ -61,11 +49,9 @@ function LifescoreCreateCard({
     scoresNames,
     habits,
     isPending,
-    isSuccess,
-    handleSubmit
+    isSuccess
   } = useLifescoreState(lifescoreType, {
-    parentId,
-    onStepsComplete
+    parentId
   });
 
   const isLoading = isPending || isSuccess;
@@ -95,18 +81,6 @@ function LifescoreCreateCard({
   };
 
   const sliderScore = scores[scoresNames[activeIndex]];
-
-  const onJournalCreate = () => {
-    onComplete?.();
-  };
-
-  const onBeforeJournalCreate = async () => {
-    const createdLifescore = await handleSubmit();
-    if (!createdLifescore) {
-      return false;
-    }
-    return { parentId: createdLifescore.id };
-  };
 
   return (
     <Carousel
@@ -152,45 +126,43 @@ function LifescoreCreateCard({
           </Box>
         );
       })}
-      {card.customPrompt && (
-        <Box
-          p={{ xs: 0, sm: 2, md: 4 }}
-          sx={{
-            '& > *:hover': {
-              cursor: 'text !important'
-            }
-          }}
-        >
-          <JournalInlineEditor
-            isLoading={isLoading}
-            parentId={parentId}
-            customPrompt={card.customPrompt}
-            customPromptImage={card.image}
-            onBeforeCreate={onBeforeJournalCreate}
-            onCreate={onJournalCreate}
-          />
-        </Box>
-      )}
     </Carousel>
   );
 }
 
-export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
+export function LifescoreCard({
+  card,
+  onComplete,
+  isComplete
+}: DashboardCardProps) {
   const parentId = `dashboard#${card.date}#${card.id}`;
   const onStableComplete = useStableCallback(onComplete);
   const lifescoreType: LifescoreType =
     card.assessmentType === 'MONTHLY' ? 'monthly' : 'daily';
 
-  const { data, isLoading } = useGetLifescoreByParentId(
+  const { data: lifescore, isLoading } = useGetLifescoreByParentId(
     lifescoreType,
     parentId
   );
+
+  const journalParentId = lifescore?.id ?? '';
+
+  const { data: journalList } = useListJournalsByParentId({
+    parentId: journalParentId
+  });
+  const journal = journalList?.[0];
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
       <Trans id="dashboard.lifescoreTitle">Evening Reflection</Trans>
     </Typography>
   );
+
+  useEffect(() => {
+    if (journal && lifescore && !isComplete) {
+      onStableComplete();
+    }
+  }, [journal, lifescore, isComplete, onStableComplete]);
 
   return (
     <DashboardCardWrapper
@@ -217,23 +189,27 @@ export function LifescoreCard({ card, onComplete }: DashboardCardProps) {
             <Box py={8} position="relative">
               <Loading />
             </Box>
-          ) : data ? (
+          ) : lifescore && journalParentId ? (
             <Stack direction="column" spacing={3}>
               <LifescoreHistoryCard lifescoreType={lifescoreType} />
               <JournalInlineEditor
-                parentId={data.id}
+                parentId={journalParentId}
                 customPrompt={card.customPrompt}
-                hideDate={false}
-                hideJournalPrompts={false}
-                hideJournalCustomPrompt
+                customPromptImage={card.image}
                 disableContentContainerStyles
+                {...(journal
+                  ? {
+                      hideDate: false,
+                      hideJournalPrompts: false,
+                      hideJournalCustomPrompt: true
+                    }
+                  : {})}
               />
             </Stack>
           ) : (
             <LifescoreCreateCard
               lifescoreType={lifescoreType}
               parentId={parentId}
-              onComplete={onStableComplete}
               card={card}
             />
           )}
