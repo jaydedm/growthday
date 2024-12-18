@@ -1,30 +1,29 @@
 'use client';
 
-import { Schema } from '@/schema';
 import { EntityType } from '@/__generated__/API';
+import { CloseButton } from '@/components/close-button';
+import { Schema } from '@/schema';
+import { authStore } from '@/stores/auth-store';
 import { getEntityPath } from '@/utils/get-entity-path';
-import { useBoolean } from 'usehooks-ts';
-import { useState, useMemo } from 'react';
+import { Trans } from '@lingui/macro';
 import {
   Box,
-  CardContent,
   Card,
+  CardContent,
+  Dialog,
+  DialogContent,
   Theme,
   useMediaQuery
 } from '@mui/material';
-import {
-  Dialog,
-  DialogContent,
-} from '@mui/material';
-import { authStore } from '@/stores/auth-store';
-
-import { CloseButton } from '@/components/close-button';
-import { CommunityFeedCardHeader } from './feed-card-header';
+import { useMemo, useState } from 'react';
+import { useBoolean } from 'usehooks-ts';
+import { DeleteDialog } from '../../../components/delete-dialog';
+import { useDeleteFeedPostMutation } from '../../api/community-feed';
 import { CommunityFeedCardFooter } from './feed-card-footer';
+import { CommunityFeedCardHeader } from './feed-card-header';
+import { ChallengeFeedPost } from './post/challenge';
 import { DailyFirePost } from './post/daily-fire';
 import { FeatureVideoPost } from './post/feature-video';
-import { ChallengeFeedPost } from './post/challenge';
-import { useDeleteFeedPostMutation } from '../../api/community-feed';
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -33,34 +32,45 @@ interface CommunityFeedCardProps {
   imagePriority?: boolean;
 }
 
-export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeedCardProps) {
+export function CommunityFeedCard({
+  item,
+  imagePriority = false
+}: CommunityFeedCardProps) {
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );
   const [actionMode, setActionMode] = useState<string>('');
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const userProfileId = authStore.useTracked.userId();
 
   const isOwner = useMemo(
-    () =>
-      !!userProfileId &&
-      userProfileId === item?.authorId,
+    () => !!userProfileId && userProfileId === item?.authorId,
     [userProfileId, item?.authorId]
   );
 
-  const { mutate: deleteCommentMutation } = useDeleteFeedPostMutation();
+  const { mutate: deletePostMutation } = useDeleteFeedPostMutation();
+
+  const handleDeletePost = () => {
+    deletePostMutation({ feed: item });
+    setDeleteDialogOpen(false);
+  };
 
   const validateUserAction = (mode: string) => {
     if (!isOwner) return;
     if (mode === 'delete') {
-      deleteCommentMutation({ feed: item });
+      setDeleteDialogOpen(true);
     } else {
       setActionMode('edit');
       open();
     }
-  }
-  // the entity model for does not include all the properties needeed to be an entity type
-  const entityInfo = { ...item.entityInfo, id: (item?.entityInfo?.entityId || '') } as any;
+  };
+
+  // the entity model for does not include all the properties needed to be an entity type
+  const entityInfo = {
+    ...item.entityInfo,
+    id: item?.entityInfo?.entityId || ''
+  } as any;
   const href = item.entityInfo ? getEntityPath(entityInfo) : '/';
   const { value: isExpanded, setTrue: open, setFalse: close } = useBoolean();
 
@@ -71,30 +81,32 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
 
     switch (item?.entityInfo?.entityType as EntityType) {
       case EntityType.DAILYFIRE:
-        entityComponent = (<DailyFirePost
-          item={item}
-          href={href}
-          isMobileView={isMobileView}
-        />)
+        entityComponent = (
+          <DailyFirePost item={item} href={href} isMobileView={isMobileView} />
+        );
         break;
       case EntityType.CHALLENGE:
-        entityComponent = (<ChallengeFeedPost
-          item={item}
-          href={href}
-          isMobileView={isMobileView}
-          imagePriority={imagePriority}
-        />)
+        entityComponent = (
+          <ChallengeFeedPost
+            item={item}
+            href={href}
+            isMobileView={isMobileView}
+            imagePriority={imagePriority}
+          />
+        );
         break;
       default:
-        entityComponent = (<FeatureVideoPost
-          item={item}
-          href={href}
-          imagePriority={imagePriority}
-          isMobileView={isMobileView}
-        />)
+        entityComponent = (
+          <FeatureVideoPost
+            item={item}
+            href={href}
+            imagePriority={imagePriority}
+            isMobileView={isMobileView}
+          />
+        );
         break;
     }
-    return entityComponent
+    return entityComponent;
   };
 
   const FeedItem = () => (
@@ -109,9 +121,7 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
         isOwner={isOwner}
       />
       {/** Entity Post Body Area */}
-      <Box sx={{ p: 1 }}>
-        {itemComponent()}
-      </Box>
+      <Box sx={{ p: 1 }}>{itemComponent()}</Box>
     </>
   );
 
@@ -123,11 +133,24 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
             <FeedItem />
           </Box>
           {/** Entity Footer Area */}
-          <CommunityFeedCardFooter mode={actionMode} item={item} open={open} isExpanded={isExpanded} href={href ?? ''} setMode={setActionMode} />
+          <CommunityFeedCardFooter
+            mode={actionMode}
+            item={item}
+            open={open}
+            isExpanded={isExpanded}
+            href={href ?? ''}
+            setMode={setActionMode}
+          />
         </CardContent>
       </Card>
 
-      <Dialog fullWidth open={isExpanded} onClose={close} maxWidth="lg" sx={{ padding: 0 }}>
+      <Dialog
+        fullWidth
+        open={isExpanded}
+        onClose={close}
+        maxWidth="lg"
+        sx={{ padding: 0 }}
+      >
         <CloseButton
           sx={{
             position: 'absolute',
@@ -144,9 +167,37 @@ export function CommunityFeedCard({ item, imagePriority = false }: CommunityFeed
         <DialogContent>
           <FeedItem />
           {/** Entity Footer Area */}
-          <CommunityFeedCardFooter mode={actionMode} item={item} open={open} isExpanded={isExpanded} href={href ?? ''} setMode={setActionMode} />
+          <CommunityFeedCardFooter
+            mode={actionMode}
+            item={item}
+            open={open}
+            isExpanded={isExpanded}
+            href={href ?? ''}
+            setMode={setActionMode}
+          />
         </DialogContent>
       </Dialog>
-    </Box >
+
+      <DeleteDialog
+        open={deleteDialogOpen}
+        onDelete={handleDeletePost}
+        onClose={() => setDeleteDialogOpen(false)}
+        dialogTitle={
+          <Trans id="community.feed.delete.dialog-title">Delete post?</Trans>
+        }
+        dialogContent={
+          <Trans id="community.feed.delete.dialog-content">
+            Are you sure you want to delete this post? This action can&apos;t be
+            undone.
+          </Trans>
+        }
+        confirmText={
+          <Trans id="community.feed.delete.dialog-confirm-text">
+            Yes, delete post
+          </Trans>
+        }
+        cancelText={<Trans id="common.cancel">Cancel</Trans>}
+      />
+    </Box>
   );
 }

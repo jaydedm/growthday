@@ -1,7 +1,6 @@
 'use client';
 
 import { CdnImage, CommentType } from '@/__generated__/API';
-import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { CdnImageUploadList } from '@/components/cdn-image-upload/cdn-image-upload-list';
 import ProfileAvatar from '@/components/profile/profile-avatar';
 import { ReadMore } from '@/components/read-more';
@@ -18,17 +17,23 @@ import { styled, Theme } from '@mui/material/styles';
 import dayjs from 'dayjs';
 import { compact } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
+import { DeleteDialog } from '../../../components/delete-dialog';
+import { useGetCurrentUserProfile } from '../../../profile/api/user-profile/read/client';
 import { useCreateCommentLike } from '../../api/comment-likes/create';
 import { useDeleteCommentLike } from '../../api/comment-likes/delete';
 import { useGetUserCommentLike } from '../../api/comment-likes/read';
 import { useDeleteCommentMutation } from '../../api/comments/delete';
 import { CommentSelectionSetResponse } from '../../api/comments/read';
+import { formatLongDisplayName } from '../event-chat/chat-feed-components/chat-message';
+import {
+  CHPCBadge,
+  GrowthDayBadge,
+  UltraBadge
+} from '../event-chat/chat-feed-components/virtuoso-message-list-components';
+import { Author } from '../event-chat/types';
 import { EntityCommentAddReply } from './entity-comment-add-reply';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
-import { CHPCBadge, GrowthDayBadge, UltraBadge } from '@/app/[lang]/(shell)/learn/components/event-chat/chat-feed-components/virtuoso-message-list-components';
-import { formatLongDisplayName } from '@/app/[lang]/(shell)/learn/components/event-chat/chat-feed-components/chat-message';
-import { Author } from '@/app/[lang]/(shell)/learn/components/event-chat/types';
 
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
@@ -52,10 +57,10 @@ const StyledAvatarContainer = styled(Box, {
 })<{ isSecondary: boolean }>(({ theme, isSecondary = false }) => ({
   ...(isSecondary
     ? {
-      [theme.breakpoints.down('sm')]: {
-        display: 'none'
+        [theme.breakpoints.down('sm')]: {
+          display: 'none'
+        }
       }
-    }
     : {})
 }));
 
@@ -75,6 +80,7 @@ export function EntityComment({
 
   const [editMode, setEditMode] = useState(false);
   const [replyMode, setReplyMode] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const closeEditMode = useCallback(() => setEditMode(false), []);
   const closeReplyMode = useCallback(() => setReplyMode(false), []);
@@ -114,6 +120,11 @@ export function EntityComment({
       });
     }
   }, [comment, commentLike, createLike, deleteLike]);
+
+  const handleDeleteComment = useCallback(() => {
+    deleteCommentMutation({ comment });
+    setDeleteDialogOpen(false);
+  }, [deleteCommentMutation, comment]);
 
   const messageDisplayName = formatLongDisplayName(comment?.author as Author);
 
@@ -158,7 +169,10 @@ export function EntityComment({
                 ]
                   .filter(Boolean)
                   .map((Badge, index) => (
-                    <span key={index} style={{ marginLeft: index === 0 ? 4 : 2 }}>
+                    <span
+                      key={index}
+                      style={{ marginLeft: index === 0 ? 4 : 2 }}
+                    >
                       {Badge}
                     </span>
                   ))}
@@ -284,7 +298,7 @@ export function EntityComment({
                         parent_id: comment.id,
                         type: 'BUTTON'
                       });
-                      deleteCommentMutation({ comment });
+                      setDeleteDialogOpen(true);
                     }}
                   >
                     <Trans id="entity-comment.delete">Delete</Trans>
@@ -320,6 +334,26 @@ export function EntityComment({
           enableImageUpload={enableImageUpload}
         />
       </Box>
+      <DeleteDialog
+        open={deleteDialogOpen}
+        onDelete={handleDeleteComment}
+        onClose={() => setDeleteDialogOpen(false)}
+        dialogTitle={
+          <Trans id="entity-comment.delete-dialog.title">Delete comment?</Trans>
+        }
+        dialogContent={
+          <Trans id="entity-comment.delete-dialog.content">
+            Are you sure you want to delete this comment? This action can&apos;t
+            be undone.
+          </Trans>
+        }
+        confirmText={
+          <Trans id="entity-comment.delete-dialog.confirm-text">
+            Yes, delete comment
+          </Trans>
+        }
+        cancelText={<Trans id="common.cancel">Cancel</Trans>}
+      />
     </Box>
   );
 }

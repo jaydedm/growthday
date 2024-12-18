@@ -257,7 +257,12 @@
       "open-daily-fire": "Abra fogo diariamente",
       "title": "Alimentação",
       "watch-course": "Assistir ao Curso",
-      "watch-video": "Assistir ao Vídeo"
+      "watch-video": "Assistir ao Vídeo",
+      "delete": {
+        "dialog-title": "Excluir postagem?",
+        "dialog-content": "Tem certeza de que deseja excluir esta postagem? Essa ação não pode ser desfeita.",
+        "dialog-confirm-text": "Sim, excluir postagem"
+      }
     },
     "meetups": {
       "card": {
@@ -416,7 +421,12 @@
       "list": "Erro ao recuperar comentários. Tente novamente mais tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
-    "reply": "Responder"
+    "reply": "Responder",
+    "delete-dialog": {
+      "title": "Excluir comentário?",
+      "content": "Tem certeza de que deseja excluir este comentário? Essa ação não pode ser desfeita.",
+      "confirm-text": "Sim, excluir comentário"
+    }
   },
   "entity": {
     "dailyFire": "Fogo diário"

@@ -1,10 +1,8 @@
 'use client';
 
-import { IconButtonProps } from '@mui/material';
-import { useDeleteJournal } from '../api/delete';
-import { DeleteJournalDialog } from './delete-journal-dialog';
 import { Trans } from '@lingui/macro';
 import { MoreHorizOutlined } from '@mui/icons-material';
+import { IconButtonProps } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -15,6 +13,8 @@ import {
   usePopupState
 } from 'material-ui-popup-state/hooks';
 import { MouseEvent } from 'react';
+import { DeleteDialog } from '../../components/delete-dialog';
+import { useDeleteJournal } from '../api/delete';
 
 export type JournalActionsProps = IconButtonProps & {
   journalId: string;
@@ -51,7 +51,23 @@ export function JournalActions({
 
   return (
     <>
-      <DeleteJournalDialog onDelete={onDelete} {...bindDialog(dialogState)} />
+      <DeleteDialog
+        onDelete={onDelete}
+        {...bindDialog(dialogState)}
+        dialogTitle={
+          <Trans id="journal.delete.dialogTitle">Delete journal entry?</Trans>
+        }
+        dialogContent={
+          <Trans id="journal.delete.dialogContent">
+            Are you sure you want to delete this journal entry? This action
+            can&apos;t be undone.
+          </Trans>
+        }
+        confirmText={
+          <Trans id="journal.delete.dialogConfirmText">Yes, delete entry</Trans>
+        }
+        cancelText={<Trans id="journal.delete.dialogCancelText">Cancel</Trans>}
+      />
       <IconButton size="small" {...bindTrigger(popupState)} {...props}>
         <MoreHorizOutlined fontSize="small" />
       </IconButton>

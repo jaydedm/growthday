@@ -257,7 +257,12 @@
       "open-daily-fire": "Visitar fuego diario",
       "title": "Alimentar",
       "watch-course": "Ver Curso",
-      "watch-video": "Ver Video"
+      "watch-video": "Ver Video",
+      "delete": {
+        "dialog-title": "¿Eliminar publicación?",
+        "dialog-content": "¿Estás seguro de que quieres eliminar esta publicación? Esta acción no se puede deshacer.",
+        "dialog-confirm-text": "Sí, eliminar publicación"
+      }
     },
     "meetups": {
       "card": {
@@ -416,7 +421,12 @@
       "list": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Ver 1 respuesta} other {Ver el número de respuestas}}",
-    "reply": "Responder"
+    "reply": "Responder",
+    "delete-dialog": {
+      "title": "¿Eliminar comentario?",
+      "content": "¿Estás seguro de que quieres eliminar este comentario? Esta acción no se puede deshacer.",
+      "confirm-text": "Sí, eliminar comentario"
+    }
   },
   "entity": {
     "dailyFire": "Fuego diario"

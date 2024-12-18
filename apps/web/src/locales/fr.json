@@ -257,7 +257,12 @@
       "open-daily-fire": "Ouvrir le feu quotidien",
       "title": "Nourrir",
       "watch-course": "Regarder Le Cours",
-      "watch-video": "Regarder La Vidéo"
+      "watch-video": "Regarder La Vidéo",
+      "delete": {
+        "dialog-title": "Supprimer le message?",
+        "dialog-content": "Êtes-vous sûr de vouloir supprimer ce message? Cette action ne peut pas être annulée.",
+        "dialog-confirm-text": "Oui, supprimer le message"
+      }
     },
     "meetups": {
       "card": {
@@ -416,7 +421,12 @@
       "list": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
-    "reply": "Réponse"
+    "reply": "Réponse",
+    "delete-dialog": {
+      "title": "Supprimer le commentaire?",
+      "content": "Êtes-vous sûr de vouloir supprimer ce commentaire? Cette action ne peut pas être annulée.",
+      "confirm-text": "Oui, supprimer le commentaire"
+    }
   },
   "entity": {
     "dailyFire": "Incendie quotidien"
