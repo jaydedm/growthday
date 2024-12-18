@@ -20,10 +20,8 @@ struct PlayerSettings: View {
                     }
                     .typography(.bodySmall)
                     .foregroundStyle(.textSecondary)
-                    .presentationDetents([.height(viewState.detailsViewHeight)])
-                    .presentationBackgroundInteraction(.enabled)
-                    .presentationDragIndicator(.visible)
                 }
+                .presentationDragIndicator(.visible)
             }
     }
 
