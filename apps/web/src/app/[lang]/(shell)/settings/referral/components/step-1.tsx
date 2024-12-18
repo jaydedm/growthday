@@ -65,7 +65,7 @@ export function ReferralStep1() {
         snackbarStore.set.create(
           'success',
           <Trans id="referral.step1.successMessage">
-            Paypal email updated successfully!
+            PayPal email updated successfully!
           </Trans>
         );
       } catch (error) {

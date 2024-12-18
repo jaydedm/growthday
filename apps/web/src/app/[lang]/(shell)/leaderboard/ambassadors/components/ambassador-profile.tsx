@@ -101,7 +101,7 @@ export function AmbassadorProfile() {
         snackbarStore.set.create(
           'success',
           <Trans id="referral.step1.successMessage">
-            Paypal email updated successfully!
+            PayPal email updated successfully!
           </Trans>
         );
       } catch (error) {
@@ -184,7 +184,7 @@ export function AmbassadorProfile() {
               })}
               label={
                 <Trans id="leaderboard.ambassador.paypalEmailLabel">
-                  Paypal Email
+                  PayPal Email
                 </Trans>
               }
               type="email"

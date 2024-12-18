@@ -12,7 +12,7 @@ export function AmbassadorGuidelines() {
           <Trans id="leaderboard.ambassador.guidelineDescription">
             Get 50% commission for referring anyone to GrowthDay via your link!
             <br />
-            You will need a Paypal account to receive commissions. Enter it
+            You will need a PayPal account to receive commissions. Enter it
             below.
           </Trans>
         </Typography>
