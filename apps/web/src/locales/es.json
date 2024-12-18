@@ -309,10 +309,7 @@
     "emptyStateTitle": "No se han encontrado clases"
   },
   "dashboard": {
-    "checklistTitle": "Lista de verificación de hoy",
     "commentCount": "{COMMENTS_COUNT, plural, one {# Comentario} other {# Comentarios}}",
-    "continueWatchingTab": "Seguir viendo",
-    "dashboard-streak-title": "Su racha de crecimiento diaria",
     "journalTitle": "Complete el mensaje de mentalidad de hoy",
     "lifescoreSubheader": "Puntúa tu día y captura la gratitud",
     "lifescoreTitle": "Reflexión nocturna",
@@ -329,7 +326,10 @@
       "highestStreak": "La racha más alta de este mes",
       "title": "Rachas y clasificación"
     },
-    "tabNotes": "Notas"
+    "tabNotes": "Notas",
+    "checklistTitle": "Lista de verificación de hoy",
+    "continueWatchingTab": "Continúe aprendiendo",
+    "dashboard-streak-title": "Su racha de crecimiento diaria"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{userTimezoneLabel}</0>",

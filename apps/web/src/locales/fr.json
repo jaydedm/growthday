@@ -308,29 +308,6 @@
   "courses": {
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
-  "dashboard": {
-    "checklistTitle": "Liste de contrôle du jour",
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
-    "continueWatchingTab": "Continuer à regarder",
-    "dashboard-streak-title": "Votre rythme de croissance quotidien",
-    "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
-    "lifescoreSubheader": "Marquez votre journée et capturez votre gratitude",
-    "lifescoreTitle": "Réflexion en soirée",
-    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "recommendedTab": "Recommandé pour vous",
-    "show-more-comments": "Afficher plus de commentaires",
-    "streak-celebration-continue": "Continuer",
-    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
-    "streak-celebration-subtitle": "Continuez sur cette lancée",
-    "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
-    "streak-celebration-visit-leaderboard": "Afficher le classement",
-    "streakCard": {
-      "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
-      "highestStreak": "Série la plus élevée du mois",
-      "title": "Séries et classement"
-    },
-    "tabNotes": "Remarques"
-  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{userTimezoneLabel}</0>",
     "cancel-button": "Non, ne modifiez pas mes paramètres",
@@ -1923,5 +1900,28 @@
       "rate-limit": "Trop de demandes. Veuillez patienter et réessayer ultérieurement.",
       "update-failed": "Impossible de mettre à jour le mode de paiement. Veuillez contacter le support."
     }
+  },
+  "dashboard": {
+    "checklistTitle": "Liste de contrôle du jour",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
+    "continueWatchingTab": "Poursuivre l'apprentissage",
+    "dashboard-streak-title": "Votre rythme de croissance quotidien",
+    "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
+    "lifescoreSubheader": "Marquez votre journée et capturez votre gratitude",
+    "lifescoreTitle": "Réflexion en soirée",
+    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
+    "recommendedTab": "Recommandé pour vous",
+    "show-more-comments": "Afficher plus de commentaires",
+    "streak-celebration-continue": "Continuer",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
+    "streak-celebration-subtitle": "Continuez sur cette lancée",
+    "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
+    "streak-celebration-visit-leaderboard": "Afficher le classement",
+    "streakCard": {
+      "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
+      "highestStreak": "Série la plus élevée du mois",
+      "title": "Séries et classement"
+    },
+    "tabNotes": "Remarques"
   }
 }

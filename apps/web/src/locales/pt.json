@@ -308,29 +308,6 @@
   "courses": {
     "emptyStateTitle": "Nenhuma classe encontrada"
   },
-  "dashboard": {
-    "checklistTitle": "Comentários da lista de verificação de hoje",
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
-    "continueWatchingTab": "Continue assistindo",
-    "dashboard-streak-title": "Sua sequência diária de crescimento",
-    "journalTitle": "Preencha o aviso de mentalidade de hoje",
-    "lifescoreSubheader": "Marque seu dia e capture gratidão",
-    "lifescoreTitle": "Reflexão noturna",
-    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
-    "recommendedTab": "Recomendado para você",
-    "show-more-comments": "Mostrar mais comentários",
-    "streak-celebration-continue": "Continuar",
-    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Moeda de crescimento} other {+# Moedas de crescimento}}",
-    "streak-celebration-subtitle": "Continue criando o ímpeto",
-    "streak-celebration-title": "Você atingiu uma sequência de dias de {currentStreakCount}!",
-    "streak-celebration-visit-leaderboard": "Exibir tabela de classificação",
-    "streakCard": {
-      "completeTasks": "Complete sua próxima sequência diária de crescimento!",
-      "highestStreak": "Maior sequência deste mês",
-      "title": "Sequências e tabela de classificação"
-    },
-    "tabNotes": "Notas"
-  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{userTimezoneLabel}</0>",
     "cancel-button": "Não, não altere minhas configurações",
@@ -1923,5 +1900,28 @@
       "rate-limit": "Muitos pedidos. Aguarde e tente novamente mais tarde.",
       "update-failed": "Falha ao atualizar a forma de pagamento. Entre em contato com o suporte."
     }
+  },
+  "dashboard": {
+    "checklistTitle": "Lista de verificação de hoje",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Comentário} other {# Comentários}}",
+    "continueWatchingTab": "Continue aprendendo",
+    "dashboard-streak-title": "Sua sequência diária de crescimento",
+    "journalTitle": "Preencha o aviso de mentalidade de hoje",
+    "lifescoreSubheader": "Marque seu dia e capture gratidão",
+    "lifescoreTitle": "Reflexão noturna",
+    "likeCount": "{LIKES_COUNT, plural, one {# Gostar} other {# Curtidas}}",
+    "recommendedTab": "Recomendado para você",
+    "show-more-comments": "Mostrar mais comentários",
+    "streak-celebration-continue": "Continuar",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Moeda de crescimento} other {+# Moedas de crescimento}}",
+    "streak-celebration-subtitle": "Continue criando o ímpeto",
+    "streak-celebration-title": "Você atingiu uma sequência de dias de {currentStreakCount}!",
+    "streak-celebration-visit-leaderboard": "Exibir tabela de classificação",
+    "streakCard": {
+      "completeTasks": "Complete sua próxima sequência diária de crescimento!",
+      "highestStreak": "Maior sequência deste mês",
+      "title": "Sequências e tabela de classificação"
+    },
+    "tabNotes": "Notas"
   }
 }
