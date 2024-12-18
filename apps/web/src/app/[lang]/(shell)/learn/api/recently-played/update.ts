@@ -37,17 +37,27 @@ function calculateParentPlaybackProgress(
     'entityId'
   );
 
+  const startOfTimeAt = new Date(0).toISOString();
+
   const updatedChildren = childrenEntityIds.map((id) => {
-    const child = inputChildrenMap[id]
-      ? { ...inputChildrenMap[id] }
-      : {
-          entityId: id,
-          lastPlayedAt,
-          playbackPercentage: 0
-        };
-    if (id === entityId) {
-      child.playbackPercentage = playbackPercentage;
+    let child = inputChildrenMap[id];
+
+    if (!child) {
+      child = {
+        entityId: id,
+        lastPlayedAt: startOfTimeAt,
+        playbackPercentage: 0
+      };
     }
+
+    if (id === entityId) {
+      return {
+        ...child,
+        playbackPercentage,
+        lastPlayedAt
+      };
+    }
+
     return child;
   });
 

@@ -15,7 +15,7 @@ import { alpha, styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { orderBy } from 'lodash-es';
-import { ReactElement, useMemo } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { listRecentlyPlayed } from '../../api/recently-played/list-recently-played';
 import { getRecentlyPlayedQueryKey } from '../../api/recently-played/query-options';
 import { RecentlyPlayedItem } from '../../api/recently-played/types';
@@ -67,7 +67,7 @@ export function RecentlyPlayedCarousel({
   );
 
   // Cache data into the queryClient for future requests
-  useMemo(() => {
+  useEffect(() => {
     if (!data) return;
 
     const queryClient = getQueryClient();
