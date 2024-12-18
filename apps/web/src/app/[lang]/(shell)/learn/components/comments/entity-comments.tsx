@@ -71,7 +71,7 @@ export function EntityComments({
 
   return (
     <Stack
-      direction={displayTopComments ? 'column-reverse' : 'column'}
+      direction="column"
       position="relative"
     >
       {children}
