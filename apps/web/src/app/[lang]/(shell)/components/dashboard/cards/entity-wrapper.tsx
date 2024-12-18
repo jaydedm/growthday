@@ -16,9 +16,11 @@ import {
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
+import { Theme } from '@mui/material';
 import Box from '@mui/material/Box';
 import { styled } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import dynamic from 'next/dynamic';
 import { ReactNode, SyntheticEvent, useCallback, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
@@ -118,6 +120,9 @@ export function DashboardEntityWrapper({
       createLike({ entityId: entity.id });
     }
   }, [entityLike, entity.id, deleteLike, createLike]);
+  const isSmallScreen = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
 
   return (
     <CardToModal isExpanded={isExpanded} onClose={close}>
@@ -144,12 +149,16 @@ export function DashboardEntityWrapper({
             }
             iconPosition="start"
             label={
-              <Plural
-                id="dashboard.likeCount"
-                value={LIKES_COUNT}
-                one="# Like"
-                other="# Likes"
-              />
+              isSmallScreen ? (
+                LIKES_COUNT
+              ) : (
+                <Plural
+                  id="dashboard.likeCount"
+                  value={LIKES_COUNT}
+                  one="# Like"
+                  other="# Likes"
+                />
+              )
             }
           />
           <StyledTab
@@ -157,12 +166,16 @@ export function DashboardEntityWrapper({
             icon={<ChatBubbleOutlineOutlined fontSize="small" />}
             iconPosition="start"
             label={
-              <Plural
-                id="dashboard.commentCount"
-                value={COMMENTS_COUNT}
-                one="# Comment"
-                other="# Comments"
-              />
+              isSmallScreen ? (
+                COMMENTS_COUNT
+              ) : (
+                <Plural
+                  id="dashboard.commentCount"
+                  value={COMMENTS_COUNT}
+                  one="# Comment"
+                  other="# Comments"
+                />
+              )
             }
             value={TabsEnum.Comments}
           />

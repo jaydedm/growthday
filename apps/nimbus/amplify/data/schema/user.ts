@@ -8,8 +8,7 @@ export const userSchema = {
     linkedin: a.string(),
     facebook: a.string(),
     instagram: a.string(),
-    // Keep complete url
-    website: a.url()
+    website: a.string()
   }),
   EntityLike: a
     .model({
