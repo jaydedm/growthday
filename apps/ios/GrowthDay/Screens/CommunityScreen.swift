@@ -31,15 +31,17 @@ struct CommunityScreen: View {
         dismissKeyboard()
       }
       .onChange(of: nestedTabRawValue){ _ in
-          if nestedTabRawValue == "Feed"{
-              selectedTab = TabBarItem(text: "Feed")
-              nestedTabRawValue = ""
-          }else if  nestedTabRawValue == "Chat"{
-              selectedTab = TabBarItem(text: "Chat")
-              nestedTabRawValue = ""
-          }else if  nestedTabRawValue == "Meetups"{
-              selectedTab = TabBarItem(text: "Meetups")
-              nestedTabRawValue = ""
+          DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+              if nestedTabRawValue == "Feed"{
+                  selectedTab = TabBarItem(text: "Feed")
+                  nestedTabRawValue = ""
+              }else if  nestedTabRawValue == "Chat"{
+                  selectedTab = TabBarItem(text: "Chat")
+                  nestedTabRawValue = ""
+              }else if  nestedTabRawValue == "Meetups"{
+                  selectedTab = TabBarItem(text: "Meetups")
+                  nestedTabRawValue = ""
+              }
           }
       }
       Spacer()
