@@ -11,11 +11,12 @@ struct CommentReplyScreen: View {
     var title: String = "Replies"
     var focusedField: FocusState<MediaActionsTextInputs?>.Binding?
     var parentComment: CommentItem? = nil
-
+    var topPadding = 16.0
 
     var body: some View {
         CommentListView(focusedField: focusedField, parentId: parentId,threadId:threadId, parentType:parentType, commentType: .reply, showImagePicker: showImagePicker, parentComment: parentComment)
-            .padding(.vertical, 16)
+            .padding(.top, topPadding)
+            .padding(.bottom, 16)
             .navigationTitle(title)
             .id(parentId)
 
