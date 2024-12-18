@@ -44,9 +44,17 @@ class UserProfileViewModel {
         }
     }
     
+    func updateAll(profile: UserProfile) async {
+        if let updatedProfile = await GrowthDayAPI.mutate(request: .update(profile, authMode: .amazonCognitoUserPools)){
+            DispatchQueue.main.async {
+                self.userProfile = updatedProfile
+            }
+        }
+    }
+    
     // Save the updated profile
     func save(_ profile: UserProfile) async {
-        await update(profile: profile)
+        await updateAll(profile: profile)
         isEditModalPresented = false
     }
     
