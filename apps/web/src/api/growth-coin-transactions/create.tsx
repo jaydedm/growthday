@@ -1,16 +1,16 @@
 'use client';
 
-import { useGraphqlClient } from '@/libs/amplify/client';
-import { useMutation } from '@tanstack/react-query';
-import { getMostRecentGrowthCoinTransactions } from './read';
 import {
   GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent
 } from '@/__generated__/API';
-import { snackbarStore } from '@/stores/snackbar-store';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
-import { Plural } from '@lingui/macro';
+import { useGraphqlClient } from '@/libs/amplify/client';
 import { authStore } from '@/stores/auth-store';
+import { snackbarStore } from '@/stores/snackbar-store';
+import { Plural } from '@lingui/macro';
+import { useMutation } from '@tanstack/react-query';
+import { getMostRecentGrowthCoinTransactions } from './read';
 
 export type ShouldNotAddCoinsCallback = (
   mostRecentGrowthCoinTransaction: Awaited<
@@ -82,8 +82,8 @@ export const useCreateGrowthCoinTransactionMutation = () => {
           <Plural
             id="growth-coin.create"
             value={variables.coinsAdded}
-            one="+# Growthcoin"
-            other="+# Growthcoins"
+            one="+# Growth Coin"
+            other="+# Growth Coins"
           />,
           {
             icon: <GrowthCoinIcon />

@@ -532,7 +532,7 @@
     "submit-code-button": "Submit"
   },
   "growth-coin": {
-    "create": "{0, plural, one {+# Growthcoin} other {+# Growthcoins}}"
+    "create": "{0, plural, one {+# Growth Coin} other {+# Growth Coins}}"
   },
   "header": {
     "avatar": {
