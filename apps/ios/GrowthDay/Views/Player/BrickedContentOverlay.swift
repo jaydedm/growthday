@@ -48,6 +48,7 @@ struct BrickedContentOverlay: View {
                 height: viewState.playerContainerDimensions.height
             )
             .background(.thinMaterial)
+            .zIndex(11)
             .sheet(item: $offering) { currentOffering in
                 PaywallView(offering: currentOffering)
             }
