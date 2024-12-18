@@ -104,9 +104,8 @@ struct EventCard: View {
                 .typography(.heading5)
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.leading)
-
-
-            Text("\(socialProofModel.socialProof?.rsvpCount ?? 0) attending • \(socialProofModel.socialProof?.sharesCount ?? 0) share\((socialProofModel.socialProof?.sharesCount ?? 0 ) > 1 ? "s": "")")
+          
+            Text("\(socialProofModel.socialProof?.rsvpCount ?? 0) attending")
                 .typography(.body)
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.leading)
