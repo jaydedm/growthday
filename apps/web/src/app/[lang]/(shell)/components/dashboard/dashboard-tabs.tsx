@@ -51,7 +51,7 @@ export function DashboardTabs() {
           color="secondary"
           value="recommended"
           label={
-            <Trans id="dashboard.recommendedTab">Recommended for you</Trans>
+            <Trans id="dashboard.recommendedTab">Recommended for You</Trans>
           }
         />
         {(recentlyPlayed?.length ?? 0) > 0 && (
@@ -60,7 +60,7 @@ export function DashboardTabs() {
             value="continue"
             label={
               <Trans id="dashboard.continueWatchingTab">
-                Continue Watching
+                Continue Learning
               </Trans>
             }
           />

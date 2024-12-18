@@ -46,7 +46,6 @@
     "upgrade-button-text": "Passez à la maîtrise"
   },
   "campaign-form": {
-    "account-exists": "Le compte existe déjà. Entrez votre mot de passe pour continuer.",
     "card-label": "Détails de la carte",
     "email-label": "Adresse e-mail",
     "email-placeholder": "Entrez votre adresse e-mail"
@@ -308,6 +307,29 @@
   "courses": {
     "emptyStateTitle": "Aucun cours n'a été trouvé"
   },
+  "dashboard": {
+    "checklistTitle": "Liste de contrôle du jour",
+    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
+    "continueWatchingTab": "Poursuivre l'apprentissage",
+    "dashboard-streak-title": "Votre rythme de croissance quotidien",
+    "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
+    "lifescoreSubheader": "Marquez votre journée et capturez votre gratitude",
+    "lifescoreTitle": "Réflexion en soirée",
+    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
+    "recommendedTab": "Recommandé pour vous",
+    "show-more-comments": "Afficher plus de commentaires",
+    "streak-celebration-continue": "Continuer",
+    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
+    "streak-celebration-subtitle": "Continuez sur cette lancée",
+    "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
+    "streak-celebration-visit-leaderboard": "Afficher le classement",
+    "streakCard": {
+      "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
+      "highestStreak": "Série la plus élevée du mois",
+      "title": "Séries et classement"
+    },
+    "tabNotes": "Remarques"
+  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{userTimezoneLabel}</0>",
     "cancel-button": "Non, ne modifiez pas mes paramètres",
@@ -500,7 +522,7 @@
     "submit-code-button": "Soumettre"
   },
   "growth-coin": {
-    "create": "{0, plural, one {+# Pièce de croissance} other {+# Pièces de croissance}}"
+    "create": "{0, plural, one {# Growthcoin} other {+# Growthcoins}}"
   },
   "header": {
     "avatar": {
@@ -988,6 +1010,7 @@
       "communityGuidelines": {
         "accept": "Accepter",
         "cancel": "Annuler",
+        "close": "Fermer",
         "conditions": "J'ai lu et j'accepte les Règles de la communauté"
       },
       "menu": {
@@ -1293,6 +1316,24 @@
       "password-visibility-toggle": "Activer la visibilité des mots de passe"
     }
   },
+  "payment-method": {
+    "errors": {
+      "attach-failed": "Impossible de joindre le mode de paiement. Veuillez réessayer ultérieurement.",
+      "card-declined": "Votre carte a été refusée. Veuillez utiliser un autre mode de paiement.",
+      "create-failed": "Impossible de créer le mode de paiement. Veuillez contacter le support.",
+      "detach-failed": "Impossible de détacher le mode de paiement. Veuillez réessayer ultérieurement.",
+      "expired-card": "La carte a expiré. Veuillez effectuer la mise à jour avec une carte valide.",
+      "incorrect-card-number": "Le numéro de carte fourni est incorrect. Veuillez vérifier et réessayer.",
+      "incorrect-cvc": "Le code CVC est incorrect. Veuillez vérifier et réessayer.",
+      "insufficient-funds": "Les fonds de votre carte sont insuffisants. Veuillez utiliser un autre mode de paiement.",
+      "invalid-tax-location": "Le lieu fiscal indiqué n'est pas valide. Veuillez saisir le code postal correct/",
+      "payment-method-invalid": "Le mode de paiement fourni n'est pas valide. Veuillez vérifier et réessayer.",
+      "payment-method-not-available": "Le mode de paiement sélectionné n'est pas disponible. Veuillez utiliser un autre mode de paiement.",
+      "processing-error": "Une erreur s'est produite lors du traitement du paiement. Veuillez réessayer ultérieurement.",
+      "rate-limit": "Trop de demandes. Veuillez patienter et réessayer ultérieurement.",
+      "update-failed": "Impossible de mettre à jour le mode de paiement. Veuillez contacter le support."
+    }
+  },
   "payment": {
     "interval": {
       "day": "jour",
@@ -1411,6 +1452,72 @@
       "sca-authentication-failed": "L'authentification du paiement a échoué. Veuillez réessayer",
       "stripe-not-initialized": "Le système de paiement est temporairement indisponible. Veuillez réessayer plus tard",
       "unauthorized": "Veuillez vous connecter pour effectuer un achat"
+    }
+  },
+  "referral": {
+    "customizeLink": {
+      "cancel": "Annuler",
+      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
+      "referralCodePlaceholder": "Code de référence",
+      "save": "Enregistrer",
+      "successMessage": "Code de parrainage mis à jour avec succès!",
+      "title": "Personnalisez votre lien de recommandation"
+    },
+    "guidelines": {
+      "contentDescription": "En participant au programme de recommandation GrowthDay, vous acceptez les conditions suivantes décrites dans notre <0>accord de partenariat de recommandation</0>. Pour plus d'informations, consultez la <1>FAQ du programme de parrainage GrowthDay</1>. <2/> <3/> Toutes les commissions, sauf les annulations, les annulations, les annulations d'essais gratuits et les remboursements; toutes les commissions sont soumises aux termes de notre contrat de programme de parrainage ; toutes les commissions d'abonnement annuelles ne sont applicables qu'au premier paiement. Les commissions concernent nos plans Pro ou Mastery. Aucune commission n'est facturée sur les essais gratuits qui annulent ou n'aboutissent pas au paiement du forfait annuel Pro ou Mastery, ou de toute autre offre, produit ou service proposé par GrowthDay. <4/> <5/> <6>Remarque :</6> vous êtes payé via PayPal le 15 de chaque mois ou aux alentours de cette date. Un compte PayPal est donc requis. Si vous n'avez pas de compte PayPal ou si vous ne saisissez pas votre adresse e-mail PayPal dans le tableau de bord de votre programme de parrainage, nous ne pouvons pas vous payer et vous perdez toutes les récompenses de parrainage.",
+      "title": "Directives"
+    },
+    "header": {
+      "heading": "Gagnez 50% de commission en promouvant GrowthDay",
+      "promotingSteps": {
+        "item1": "Envoyez aux gens votre lien d'affiliation sur cette page. Lorsqu'ils achètent via votre lien, vous êtes payé.",
+        "item2": "Entrez simplement votre adresse PayPal ci-dessous (requise pour que nous puissions vous payer), et notre système générera votre lien de parrainage ci-dessous!",
+        "item3": "Faites la promotion de votre lien et recevez 50% de commission récurrente sur notre offre mensuelle de maîtrise (49$ par mois) et 50 % une fois sur notre offre annuelle (499 $/an). [Remarque : les prix varient selon le lieu en raison de la taxe de vente, etc.)",
+        "item4": "Vous pouvez consulter tous vos résultats ci-dessous! Vous pouvez voir le nombre de clics que vous avez envoyés vers votre lien, le nombre de prospects que vous avez obtenus (il s'agit du nombre de personnes qui ont créé un compte GrowthDay par votre intermédiaire, quel que soit le niveau d'essai gratuit), puis le nombre d'abonnés payants (il s'agit du nombre de personnes qui ont acheté et sur lesquelles vous percevez des commissions). Remarque : cela peut prendre de 3 à 5 jours pour qu'un « abonné payant » apparaisse ci-dessous, selon le moment et l'endroit où il effectue ses achats."
+      },
+      "subHeading": "Soyez payé pour la promotion de GrowthDay!",
+      "title": "Programme Ambassador"
+    },
+    "step1": {
+      "contentTitle": "Entrez votre adresse e-mail PayPal afin que nous puissions vous payer.",
+      "emailPlaceholder": "email@address.com",
+      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
+      "save": "Enregistrer",
+      "successMessage": "Email Paypal mis à jour avec succès!",
+      "title": "Étape 1"
+    },
+    "step2": {
+      "contentDescription": "Ce lien nous permet de vous suivre et de vous créditer auprès des personnes que vous avez recommandées",
+      "contentTitle": "Copiez votre lien de recommandation personnalisé",
+      "copy": "Copier",
+      "customizeLink": "Personnaliser le lien",
+      "link-copied": "Lien copié dans votre presse-papiers!",
+      "title": "Étape 2"
+    },
+    "step3": {
+      "contentDescription": "Racontez votre histoire sur les raisons pour lesquelles vous ADOREZ GrowthDay et pourquoi d'autres devraient s'y joindre. Vous recevrez un crédit pour toute personne qui clique sur votre lien de recommandation, s'inscrit puis passe à un abonnement payant à GrowthDay, à condition que cette personne n'ait pas cliqué ou ne s'est pas inscrite en dernier via le lien d'un autre ambassadeur. Nous créditons la vente au «dernier clic ». Ainsi, plus vous pouvez faire de la promotion fréquemment, mieux c'est !",
+      "contentTitle": "Faites la promotion de GrowthDay avec votre lien de recommandation personnalisé par e-mail et sur les réseaux sociaux pour gagner 25% de commission",
+      "shareImageAlt": "Graphique de partage de recommandations",
+      "title": "Étape 3"
+    },
+    "step4": {
+      "clicks": "Clics",
+      "contentTitle": "Suivez le nombre de personnes qui se sont inscrites à GrowthDay grâce à votre lien et soyez payé!",
+      "nextPayout": "Prochain versement",
+      "paidRewards": "Récompenses payantes",
+      "paidSubscriber": "Abonnés payants",
+      "paidTo": "Payé à PayPal {PayPaleMail}",
+      "table": {
+        "amount": "Montant",
+        "buyers": "Acheteurs",
+        "clicks": "Clics",
+        "leads": "Profils",
+        "month": "Mois"
+      },
+      "thisMonthsRewards": "Les récompenses de ce mois-ci",
+      "title": "Étape 4",
+      "totalLeads": "Nombre total de prospects",
+      "totalPaidRewards": "Total des récompenses versées"
     }
   },
   "replays": {
@@ -1764,8 +1871,7 @@
       "edit-name": "Modifier le nom d'affichage",
       "edit-profile-photo": "Modifier la photo de profil",
       "upload-cover-photo": "Télécharger la photo de couverture",
-      "upload-profile-photo": "Télécharger une photo de profil",
-      "view-profile": "Afficher le profil public"
+      "upload-profile-photo": "Télécharger une photo de profil"
     },
     "edit-name": {
       "cancel": "Annuler",
@@ -1786,9 +1892,6 @@
         "upload": "Télécharger une image",
         "view": "Afficher l'image"
       }
-    },
-    "profile-preview": {
-      "view-link": "Afficher le profil public"
     },
     "social-links": {
       "add-facebook": "Ajouter Facebook",
@@ -1816,112 +1919,5 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "payment-method": {
-    "errors": {
-      "attach-failed": "Impossible de joindre le mode de paiement. Veuillez réessayer ultérieurement.",
-      "card-declined": "Votre carte a été refusée. Veuillez utiliser un autre mode de paiement.",
-      "create-failed": "Impossible de créer le mode de paiement. Veuillez contacter le support.",
-      "detach-failed": "Impossible de détacher le mode de paiement. Veuillez réessayer ultérieurement.",
-      "expired-card": "La carte a expiré. Veuillez effectuer la mise à jour avec une carte valide.",
-      "incorrect-card-number": "Le numéro de carte fourni est incorrect. Veuillez vérifier et réessayer.",
-      "incorrect-cvc": "Le code CVC est incorrect. Veuillez vérifier et réessayer.",
-      "insufficient-funds": "Les fonds de votre carte sont insuffisants. Veuillez utiliser un autre mode de paiement.",
-      "invalid-tax-location": "Le lieu fiscal indiqué n'est pas valide. Veuillez saisir le code postal correct/",
-      "payment-method-invalid": "Le mode de paiement fourni n'est pas valide. Veuillez vérifier et réessayer.",
-      "payment-method-not-available": "Le mode de paiement sélectionné n'est pas disponible. Veuillez utiliser un autre mode de paiement.",
-      "processing-error": "Une erreur s'est produite lors du traitement du paiement. Veuillez réessayer ultérieurement.",
-      "rate-limit": "Trop de demandes. Veuillez patienter et réessayer ultérieurement.",
-      "update-failed": "Impossible de mettre à jour le mode de paiement. Veuillez contacter le support."
-    }
-  },
-  "referral": {
-    "customizeLink": {
-      "cancel": "Annuler",
-      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
-      "referralCodePlaceholder": "Code de référence",
-      "save": "Enregistrer",
-      "successMessage": "Code de parrainage mis à jour avec succès!",
-      "title": "Personnalisez votre lien de recommandation"
-    },
-    "guidelines": {
-      "contentDescription": "En participant au programme GrowthDay Ambassador, vous acceptez les conditions suivantes décrites dans notre <0>accord de partenariat de recommandation</0>. Pour plus d'informations, consultez la <1>FAQ du programme GrowthDay Ambassador</1>. <2/> <3/> Toutes les commissions, sauf les annulations, les annulations, les annulations d'essai gratuit et les remboursements; toutes les commissions sont soumises aux termes de notre contrat de programme Ambassador ; toutes les commissions d'abonnement annuelles ne sont applicables qu'au premier paiement. Les commissions concernent nos plans de maîtrise. Aucune commission n'est facturée sur les essais gratuits qui annulent ou n'aboutissent pas au paiement du forfait annuel Pro ou Mastery, ou de toute autre offre, produit ou service proposé par GrowthDay. <4/> <5/> <6>Remarque :</6> vous êtes payé via PayPal le 15 de chaque mois ou aux alentours de cette date. Un compte PayPal est donc requis. Si vous n'avez pas de compte PayPal ou si vous ne saisissez pas votre adresse e-mail PayPal dans le tableau de bord de votre programme Ambassadeur, nous ne pouvons pas vous payer et vous perdez toutes les récompenses d'ambassadeur.",
-      "title": "Directives"
-    },
-    "header": {
-      "heading": "Gagnez 50% de commissions en faisant la promotion de GrowthDay !",
-      "promotingSteps": {
-        "item1": "Envoyez aux gens votre lien d'affiliation sur cette page. Lorsqu'ils achètent via votre lien, vous êtes payé.",
-        "item2": "Entrez simplement votre adresse PayPal ci-dessous (requise pour que nous puissions vous payer), et notre système générera votre lien de parrainage ci-dessous!",
-        "item3": "Faites la promotion de votre lien et recevez 50% de commission récurrente sur notre offre mensuelle de maîtrise (49$ par mois) et 50 % une fois sur notre offre annuelle (499 $/an). [Remarque : les prix varient selon le lieu en raison de la taxe de vente, etc.)",
-        "item4": "Vous pouvez consulter tous vos résultats ci-dessous! Vous pouvez voir le nombre de clics que vous avez envoyés vers votre lien, le nombre de prospects que vous avez obtenus (il s'agit du nombre de personnes qui ont créé un compte GrowthDay par votre intermédiaire, quel que soit le niveau d'essai gratuit), puis le nombre d'abonnés payants (il s'agit du nombre de personnes qui ont acheté et sur lesquelles vous percevez des commissions). Remarque : cela peut prendre de 3 à 5 jours pour qu'un « abonné payant » apparaisse ci-dessous, selon le moment et l'endroit où il effectue ses achats."
-      },
-      "subHeading": "Soyez payé pour la promotion de GrowthDay!",
-      "title": "Programme Ambassador"
-    },
-    "step1": {
-      "contentTitle": "Entrez votre adresse e-mail PayPal afin que nous puissions vous payer.",
-      "emailPlaceholder": "email@address.com",
-      "errorMessage": "Quelque chose s'est mal passé. Veuillez réessayer!",
-      "save": "Enregistrer",
-      "successMessage": "Email Paypal mis à jour avec succès!",
-      "title": "Étape 1"
-    },
-    "step2": {
-      "contentDescription": "Ce lien nous permet de vous suivre et de vous créditer auprès des personnes que vous avez recommandées",
-      "contentTitle": "Copiez votre lien de recommandation personnalisé",
-      "copy": "Copier",
-      "customizeLink": "Personnaliser le lien",
-      "link-copied": "Lien copié dans votre presse-papiers!",
-      "title": "Étape 2"
-    },
-    "step3": {
-      "contentDescription": "Racontez votre histoire sur les raisons pour lesquelles vous ADOREZ GrowthDay et pourquoi d'autres devraient s'y joindre. Vous recevrez un crédit pour toute personne qui clique sur votre lien de recommandation, s'inscrit puis passe à un abonnement payant à GrowthDay, à condition que cette personne n'ait pas cliqué ou ne s'est pas inscrite en dernier via le lien d'un autre parrain. Nous créditons la vente au «dernier clic ». Ainsi, plus vous pouvez faire de la promotion fréquemment, mieux c'est !",
-      "contentTitle": "Faites la promotion de GrowthDay avec votre lien de recommandation personnalisé par e-mail et sur les réseaux sociaux pour gagner 25% de commission",
-      "shareImageAlt": "Graphique de partage de recommandations",
-      "title": "Étape 3"
-    },
-    "step4": {
-      "clicks": "Clics",
-      "contentTitle": "Suivez le nombre de personnes qui se sont inscrites à GrowthDay grâce à votre lien et soyez payé!",
-      "nextPayout": "Prochain versement",
-      "paidRewards": "Récompenses payantes",
-      "paidSubscriber": "Abonnés payants",
-      "paidTo": "Payé à PayPal {PayPaleMail}",
-      "table": {
-        "amount": "Montant",
-        "buyers": "Acheteurs",
-        "clicks": "Clics",
-        "leads": "Profils",
-        "month": "Mois"
-      },
-      "thisMonthsRewards": "Les récompenses de ce mois-ci",
-      "title": "Étape 4",
-      "totalLeads": "Nombre total de prospects",
-      "totalPaidRewards": "Total des récompenses versées"
-    }
-  },
-  "dashboard": {
-    "checklistTitle": "Liste de contrôle du jour",
-    "commentCount": "{COMMENTS_COUNT, plural, one {# Commentaire} other {# Commentaires}}",
-    "continueWatchingTab": "Poursuivre l'apprentissage",
-    "dashboard-streak-title": "Votre rythme de croissance quotidien",
-    "journalTitle": "Répondez à l'invite sur l'état d'esprit d'aujourd'hui",
-    "lifescoreSubheader": "Marquez votre journée et capturez votre gratitude",
-    "lifescoreTitle": "Réflexion en soirée",
-    "likeCount": "{LIKES_COUNT, plural, one {# J'aime} other {# J'aime}}",
-    "recommendedTab": "Recommandé pour vous",
-    "show-more-comments": "Afficher plus de commentaires",
-    "streak-celebration-continue": "Continuer",
-    "streak-celebration-growth-coin": "{GROWTH_COINS_DASHBOARD_STREAK, plural, one {+# Growth Coin} other {+# Pièces de croissance}}",
-    "streak-celebration-subtitle": "Continuez sur cette lancée",
-    "streak-celebration-title": "Vous avez atteint une série de jours {currentStreakCount}!",
-    "streak-celebration-visit-leaderboard": "Afficher le classement",
-    "streakCard": {
-      "completeTasks": "Complétez votre prochaine série de croissance quotidienne!",
-      "highestStreak": "Série la plus élevée du mois",
-      "title": "Séries et classement"
-    },
-    "tabNotes": "Remarques"
   }
 }

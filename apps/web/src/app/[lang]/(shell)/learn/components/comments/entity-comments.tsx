@@ -92,7 +92,7 @@ export function EntityComments({
             <Stack justifyContent="center">
               <Button color="inherit" onClick={handleShowMore} variant="text">
                 <Trans id="dashboard.show-more-comments">
-                  Show More Comments
+                  Show more comments
                 </Trans>
               </Button>
             </Stack>

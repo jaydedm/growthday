@@ -17,7 +17,7 @@ import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
   const user = authStore.useTracked.user();
-  const onCancel = () => { };
+  const onCancel = () => {};
 
   const { mutate: createComment } = useCreateCommentMutation({
     onSuccess: onCancel
@@ -48,9 +48,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
 
   const title = (
     <Typography variant="h6" fontWeight={600}>
-      <Trans id="dashboard.checklistTitle">
-        Today&apos;s Checklist Comments
-      </Trans>
+      <Trans id="dashboard.checklistTitle">Today&apos;s Checklist</Trans>
     </Typography>
   );
 
@@ -67,7 +65,7 @@ export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
             onComplete={onComplete}
             onShare={onShareClicked}
             todayDate={card.date}
-          // showShareButton // disabled until after initial 3.0 launch
+            // showShareButton // disabled until after initial 3.0 launch
           />
         </CardContent>
       </DashboardCardWrapper>
