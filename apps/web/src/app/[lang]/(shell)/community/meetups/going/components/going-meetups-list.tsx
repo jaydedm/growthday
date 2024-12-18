@@ -22,7 +22,7 @@ export function GoingMeetupList() {
       <MeetupsSearchEmptyState
         title={
           <Trans id="community.meetups.searchEmpty.goingTitle">
-            You don&amp;t have any upcoming Meetups
+            You don&#39;t have any upcoming Meetups
           </Trans>
         }
         subtitle={
