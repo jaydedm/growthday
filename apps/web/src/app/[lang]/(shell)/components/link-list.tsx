@@ -172,6 +172,12 @@ export function LinkList(props: ListProps) {
                   }
                 }}
                 primary={title}
+                sx={{
+                  display: {
+                    xs: 'none',
+                    md: 'block'
+                  }
+                }}
               />
             </ListItemButton>
           </ListItem>
@@ -187,7 +193,10 @@ export function LinkList(props: ListProps) {
       disablePadding
       {...props}
       sx={{
-        width: 200,
+        width: {
+          xs: 70,
+          md: 200
+        },
         minHeight: '100%',
         display: 'flex',
         flexDirection: 'column',

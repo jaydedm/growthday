@@ -37,7 +37,7 @@ export default async function ShellLayout({ children }: LayoutProps) {
       <OnboardingProvider />
       <Box
         component={'main'}
-        sx={{ ml: { xs: '0px', sm: '200px' } }}
+        sx={{ ml: { xs: '0px', sm: '70px', md: '200px' } }}
         flexGrow={1}
         position={'relative'}
       >
