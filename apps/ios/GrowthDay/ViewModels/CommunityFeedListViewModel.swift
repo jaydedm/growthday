@@ -165,8 +165,18 @@ class CommunityFeedListViewModel {
             let course = Course(from: entity)
             await course.action(context: context)
         case .dailyfire:
-            if let url = URL(string: "\(ShareUrls.app_scheme_url)dailyfire"), await UIApplication.shared.canOpenURL(url) {
-                await UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            if let dashboardCard = await GrowthDayAPI.query(request: .getDashboardCard()),
+               let dailyFireCard = dashboardCard.children?.elements
+                   .compactMap(DashboardCardItemModel.init)
+                   .first(where: { $0.order == GrowthLoopStep.dailyFire.order }),
+               let id = dailyFireCard.entityId,
+               let dailyFire = await GrowthDayAPI.query(request: .getDailyFire(id: id)) {
+                
+                await dailyFire.action(context: context)
+            }else{
+                if let url = URL(string: "\(ShareUrls.app_scheme_url)dailyfire"), await UIApplication.shared.canOpenURL(url) {
+                    await UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                }
             }
             return
         case .featuredVideo:
