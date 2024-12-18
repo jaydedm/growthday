@@ -48,3 +48,17 @@
     }
   }
 }
+
+.entity-player {
+  --audio-border-radius: var(--mui-shape-borderRadius)
+    var(--mui-shape-borderRadius) 0 0;
+  --video-border-radius: var(--mui-shape-borderRadius)
+    var(--mui-shape-borderRadius) 0 0;
+}
+
+.mini-player-root {
+  .entity-player {
+    --audio-border-radius: var(--mui-shape-borderRadius);
+    --video-border-radius: var(--mui-shape-borderRadius);
+  }
+}

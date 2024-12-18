@@ -218,6 +218,7 @@ export function EntityPlayback({
       {...playerProps}
       className={clsx(
         playerProps.className,
+        'entity-player',
         entityType === EntityType.DAILYFIRE && 'daily-fire-player'
       )}
       images={parentEntity?.images || entity.images}
