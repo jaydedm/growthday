@@ -27,7 +27,11 @@ export type JournalEntryProps = {
   cardProps?: SxProps;
 };
 
-export function JournalEntry({ journal, entitled, cardProps }: JournalEntryProps) {
+export function JournalEntry({
+  journal,
+  entitled,
+  cardProps
+}: JournalEntryProps) {
   const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
 
@@ -42,7 +46,11 @@ export function JournalEntry({ journal, entitled, cardProps }: JournalEntryProps
     <Card sx={cardProps}>
       <CardContent>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Stack spacing={0} direction={{ xs: 'row', md: 'column' }}>
+          <Stack
+            spacing={0}
+            direction={{ xs: 'row', md: 'column' }}
+            width={{ xs: '100%', md: 90 }}
+          >
             <Typography color="text.secondary" variant="body2">
               {dayjs.tz(journal.datetime).format('dddd')} &nbsp;
             </Typography>

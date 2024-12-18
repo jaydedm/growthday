@@ -33,7 +33,11 @@ export function JournalSkeleton() {
     <Card>
       <CardContent>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Stack spacing={0} direction={{ xs: 'row', md: 'column' }} width={72}>
+          <Stack
+            spacing={0}
+            direction={{ xs: 'row', md: 'column' }}
+            width={{ xs: '100%', md: 90 }}
+          >
             <Skeleton sx={{ fontSize: '0.875rem' }} width="100%" />
             <Skeleton
               sx={{
