@@ -29,6 +29,9 @@ import {
   ReactElement,
   useCallback
 } from 'react';
+import { StyledTooltip } from './styled-tooltip';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 type MenuItem = {
   id: string;
@@ -43,6 +46,8 @@ type MenuItem = {
 export function LinkList(props: ListProps) {
   const pathname = usePathname();
   const { i18n } = useLingui();
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.only('sm'));
 
   const topMenuItems: MenuItem[] = [
     {
@@ -129,63 +134,120 @@ export function LinkList(props: ListProps) {
       return (
         <Fragment key={id}>
           <ListItem sx={{ px: 1.5, py: 0.25 }}>
-            <ListItemButton
-              id={id}
-              selected={selected}
-              {...(href ? { href } : {})}
-              sx={{
-                borderRadius: 1,
-                px: 1.5,
-                [`&.${listItemButtonClasses.selected}`]: {
-                  backgroundColor:
-                    'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
-                },
-                [`&, &.${listItemButtonClasses.selected}`]: {
-                  '&:hover': {
-                    backgroundColor:
-                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-hoverOpacity))'
-                  },
-                  '&:focus': {
-                    backgroundColor:
-                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-focusOpacity))'
-                  }
-                }
-              }}
-              onClick={(event) => {
-                analytics.track('Click', {
-                  element_id: id,
-                  parent_id: 'left-nav',
-                  type: 'BUTTON'
-                });
-                onClick?.(event);
-              }}
-              aria-label={ariaLabel}
-            >
-              <ListItemIcon>
-                <Icon color={color} aria-hidden="true" />
-              </ListItemIcon>
-              <ListItemText
-                primaryTypographyProps={{
-                  color,
-                  sx: {
-                    wordBreak: 'break-all'
-                  }
-                }}
-                primary={title}
+            {isSmallScreen ? (
+              <StyledTooltip title={ariaLabel} placement="right" arrow>
+                <ListItemButton
+                  id={id}
+                  selected={selected}
+                  {...(href ? { href } : {})}
+                  sx={{
+                    borderRadius: 1,
+                    px: 1.5,
+                    [`&.${listItemButtonClasses.selected}`]: {
+                      backgroundColor:
+                        'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                    },
+                    [`&, &.${listItemButtonClasses.selected}`]: {
+                      '&:hover': {
+                        backgroundColor:
+                          'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-hoverOpacity))'
+                      },
+                      '&:focus': {
+                        backgroundColor:
+                          'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-focusOpacity))'
+                      }
+                    }
+                  }}
+                  onClick={(event) => {
+                    analytics.track('Click', {
+                      element_id: id,
+                      parent_id: 'left-nav',
+                      type: 'BUTTON'
+                    });
+                    onClick?.(event);
+                  }}
+                  aria-label={ariaLabel}
+                >
+                  <ListItemIcon>
+                    <Icon color={color} aria-hidden="true" />
+                  </ListItemIcon>
+                  <ListItemText
+                    primaryTypographyProps={{
+                      color,
+                      sx: {
+                        wordBreak: 'break-all'
+                      }
+                    }}
+                    primary={title}
+                    sx={{
+                      display: {
+                        xs: 'none',
+                        md: 'block'
+                      }
+                    }}
+                  />
+                </ListItemButton>
+              </StyledTooltip>
+            ) : (
+              <ListItemButton
+                id={id}
+                selected={selected}
+                {...(href ? { href } : {})}
                 sx={{
-                  display: {
-                    xs: 'none',
-                    md: 'block'
+                  borderRadius: 1,
+                  px: 1.5,
+                  [`&.${listItemButtonClasses.selected}`]: {
+                    backgroundColor:
+                      'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-selectedOpacity))'
+                  },
+                  [`&, &.${listItemButtonClasses.selected}`]: {
+                    '&:hover': {
+                      backgroundColor:
+                        'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-hoverOpacity))'
+                    },
+                    '&:focus': {
+                      backgroundColor:
+                        'rgba(var(--mui-palette-secondary-mainChannel) / var(--mui-palette-action-focusOpacity))'
+                    }
                   }
                 }}
-              />
-            </ListItemButton>
+                onClick={(event) => {
+                  analytics.track('Click', {
+                    element_id: id,
+                    parent_id: 'left-nav',
+                    type: 'BUTTON'
+                  });
+                  onClick?.(event);
+                }}
+                aria-label={ariaLabel}
+              >
+                <ListItemIcon>
+                  <Icon color={color} aria-hidden="true" />
+                </ListItemIcon>
+                <ListItemText
+                  primaryTypographyProps={{
+                    color,
+                    sx: {
+                      wordBreak: 'break-all'
+                    }
+                  }}
+                  primary={title}
+                  sx={{
+                    display: {
+                      xs: 'none',
+                      md: 'block'
+                    }
+                  }}
+                />
+              </ListItemButton>
+            )}
           </ListItem>
+
           {divider && <Divider component="li" role="listitem" sx={{ my: 1 }} />}
         </Fragment>
       );
     },
-    [pathname]
+    [pathname, isSmallScreen]
   );
 
   return (
