@@ -1,37 +1,37 @@
 'use client';
 
 import { Journal, JournalType } from '@/__generated__/API';
-import { Theme } from '@mui/material/styles';
-import { SxProps } from '@mui/system';
-import { JournalEditor } from './journal-editor';
+import { CloseButton } from '@/components/close-button';
+import { ImageUploadList } from '@/components/image-upload-list';
 import { UploadedImage } from '@/components/image-upload-list/image-upload-item';
+import { StyledTab, StyledTabs } from '@/components/styled-tab';
+import { Entitlement } from '@/entitlements/enums';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
 import { authStore } from '@/stores/auth-store';
 import { journalStore } from '@/stores/journal-store';
-import { StyledTab, StyledTabs } from '@/components/styled-tab';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import ShuffleOutlinedIcon from '@mui/icons-material/ShuffleOutlined';
 import LoadingButton from '@mui/lab/LoadingButton';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Collapse from '@mui/material/Collapse';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+import { Theme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
+import { SxProps } from '@mui/system';
 import dayjs from 'dayjs';
-import { useCallback, useMemo, useRef, useState, MouseEvent } from 'react';
+import { MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { CreateJournalInput, useCreateJournal } from '../api/create';
 import {
   journalPromptQuestions,
   journalPrompts
 } from '../constants/journal-prompts';
-import { ImageUploadList } from '@/components/image-upload-list';
-import Box from '@mui/material/Box';
-import { CloseButton } from '@/components/close-button';
-import Collapse from '@mui/material/Collapse';
-import Button from '@mui/material/Button';
-import ShuffleOutlinedIcon from '@mui/icons-material/ShuffleOutlined';
-import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
-import { Entitlement } from '@/entitlements/enums';
+import { JournalEditor } from './journal-editor';
 
 type CreateJournalProps = {
   isLoading?: boolean;
@@ -67,7 +67,7 @@ export function CreateJournal({
   const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();
   const editorRefMap = useRef<Record<number, EditorRef | null>>({});
-  
+
   const {
     responses,
     customPrompts,
@@ -352,11 +352,30 @@ export function CreateJournal({
 
           {hideImageUpload ? (
             <Box
-              sx={
-                questions.length === 1
-                  ? { position: 'absolute', bottom: 8, right: 8 }
-                  : {}
-              }
+              sx={{
+                display: 'flex',
+                justifyContent: {
+                  xs: 'flex-end',
+                  sm: 'flex-end',
+                  md: 'unset'
+                },
+                position: {
+                  xs: 'static',
+                  sm: 'static',
+                  md: questions.length === 1 ? 'absolute' : 'unset'
+                },
+                bottom: {
+                  md: questions.length === 1 ? 8 : 'unset'
+                },
+                right: {
+                  md: questions.length === 1 ? 8 : 'unset'
+                },
+                mt: {
+                  xs: 2,
+                  sm: 2,
+                  md: 0
+                }
+              }}
             >
               {submitButton}
             </Box>
