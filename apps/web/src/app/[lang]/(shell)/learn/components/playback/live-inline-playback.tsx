@@ -19,6 +19,7 @@ import {
 import { QueryKey, useQuery } from '@tanstack/react-query';
 import { MediaPlayer, MediaProvider } from '@vidstack/react';
 import { useRouter } from '@/hooks/use-router';
+import { AspectRatio } from '@/components/aspect-ratio';
 
 interface LiveInlinePlaybackProps {
   videoHeight?: number;
@@ -132,7 +133,8 @@ export default function LiveInlinePlayback({
           '[data-media-player]': {
             height: '100%',
             width: 'auto'
-          }
+          },
+          overflowX: 'hidden'
         }}
       >
         {/* Overlay */}
@@ -203,9 +205,14 @@ export default function LiveInlinePlayback({
         </Container>
 
         {/* Muted auto Video Player */}
-        <MediaPlayer src={playbackUrl || ''} muted={true} autoPlay={true}>
-          <MediaProvider />
-        </MediaPlayer>
+        <AspectRatio
+          sx={{ maxWidth: 600, margin: 'auto', width: '100%' }}
+          ratio={[16, 9]}
+        >
+          <MediaPlayer src={playbackUrl || ''} muted={true} autoPlay={true}>
+            <MediaProvider />
+          </MediaPlayer>
+        </AspectRatio>
       </Box>
     </Collapse>
   );
