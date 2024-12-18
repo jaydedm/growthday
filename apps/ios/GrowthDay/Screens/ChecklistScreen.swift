@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import Lottie
 
 struct ChecklistScreen: View {
     @State var calendarModel = CalendarViewModel()
@@ -47,11 +48,11 @@ struct ChecklistScreen: View {
     @ViewBuilder
     private var CelebrationSheet: some View {
         VStack {
-            Image("ChecklistCelebration")
-                .resizable()
-                .frame(width: 205, height: 190)
-                .clipped()
-                .padding()
+            VStack {
+                LottieView(animation: .named("checkCelebration"))
+                    .playing(loopMode: .playOnce)
+            }
+            .frame(height: 190)
             
             Text("Great Job!")
                 .typography(.heading2)

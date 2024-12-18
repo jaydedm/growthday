@@ -1,4 +1,5 @@
 import SwiftUI
+import Lottie
 
 struct AttendingEventView: View {
     @Environment(AlertPopupModel.self) private var alertPopup
@@ -7,12 +8,12 @@ struct AttendingEventView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Image("ChecklistCelebration")
-                .resizable()
-                .frame(width: 205, height: 190)
-                .clipped()
-                .padding()
-
+            VStack {
+                LottieView(animation: .named("checkCelebration"))
+                    .playing(loopMode: .playOnce)
+            }
+            .frame(height: 190)
+            .padding()
 
             VStack(spacing: 8) {
                 Text("You are attending")

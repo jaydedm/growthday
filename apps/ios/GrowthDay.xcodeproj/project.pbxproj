@@ -592,6 +592,7 @@
 		7C6566CD2CB7CCBC00F55025 /* NonScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */; };
 		7C6566CE2CB7CCBC00F55025 /* ScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */; };
 		7C6566D02CB7CCC500F55025 /* CallOtherParticipantsChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */; };
+		7C666F062D12BD1F009DAF0B /* checkCelebration.json in Resources */ = {isa = PBXBuildFile; fileRef = 7C666F052D12BD1F009DAF0B /* checkCelebration.json */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -1395,6 +1396,7 @@
 		7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NonScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallOtherParticipantsChip.swift; sourceTree = "<group>"; };
+		7C666F052D12BD1F009DAF0B /* checkCelebration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = checkCelebration.json; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -2300,6 +2302,7 @@
 		529A4C3F2CE29F9000FDF926 /* Animations */ = {
 			isa = PBXGroup;
 			children = (
+				7C666F052D12BD1F009DAF0B /* checkCelebration.json */,
 				C06428812D0C0DAB00FF0F9C /* logoAnimation.json */,
 				529A4C402CE29FAB00FDF926 /* fireStreakLoop.json */,
 			);
@@ -3156,6 +3159,7 @@
 				C01147022CDED955001E892B /* daily-fire-onboarding.mp4 in Resources */,
 				5203D7292B98E50C009101A6 /* Inter-Regular.ttf in Resources */,
 				C01147042CDED9A0001E892B /* coaches-onboarding.mp4 in Resources */,
+				7C666F062D12BD1F009DAF0B /* checkCelebration.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
