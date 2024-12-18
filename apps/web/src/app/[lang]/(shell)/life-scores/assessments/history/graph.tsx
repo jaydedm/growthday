@@ -1,4 +1,5 @@
 'use client';
+
 import { lifescoresStore } from '@/stores/lifescore-store';
 import { useLingui } from '@lingui/react';
 import { Box, useTheme } from '@mui/material';
@@ -7,15 +8,13 @@ import { LineChart } from '@mui/x-charts/LineChart';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { useMemo, useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Lifescore, Lifescores, LifescoreXY } from '../constants/labels';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-type ThemeStyles = (
-  theme: Theme
-) => Record<string, string | number | Record<string, string | number>>;
+type ThemeStyles = (theme: Theme) => Record<string, any>;
 
 type HistoryGraphProps = {
   lifescores: Lifescores | undefined;
@@ -48,120 +47,92 @@ export default function LifescoreHistoryGraph({
     lifescoresStore.use.lifescoreMetricHistoryFilter();
 
   const getLifescoreMetric = useCallback(
-    (lifescore: Lifescore, lifescoreMetric: string) => {
-      if (lifescoreMetric === 'all') return lifescore.averageScorePercentage;
+    (lifescore: Lifescore, metric: string): number => {
+      if (metric === 'all') return lifescore.averageScorePercentage;
 
-      const metricKey = lifescoreMetric + 'Score';
-      const metricValue = lifescore[metricKey as keyof Lifescore] as number;
-      const normalisationQuotient = lifescoreType === 'daily' ? 5 : 10;
-      const normalizedMetric = Math.round(
-        (metricValue / normalisationQuotient) * 100
-      );
-
-      return normalizedMetric;
+      const metricValue = lifescore[
+        `${metric}Score` as keyof Lifescore
+      ] as number;
+      const normalizationFactor = lifescoreType === 'daily' ? 5 : 10;
+      return Math.round((metricValue / normalizationFactor) * 100);
     },
     [lifescoreType]
   );
 
-  const getLifescoreXYCoordinates = useCallback(
-    (lifescores: Lifescores, lifescoreMetric: string): LifescoreXY[] =>
-      lifescores.map((lifescore) => ({
-        x: dayjs.tz(lifescore.createdAt).startOf('day').toDate(),
-        y: getLifescoreMetric(lifescore, lifescoreMetric)
+  const computeXYCoordinates = useCallback(
+    (data: Lifescores, metric: string): LifescoreXY[] =>
+      data.map((entry) => ({
+        x: dayjs.tz(entry.createdAt).startOf('day').toDate(),
+        y: getLifescoreMetric(entry, metric)
       })),
     [getLifescoreMetric]
   );
 
-  function filterHighestScorePerDay(data: LifescoreXY[]) {
-    const highestYByX: { [key: string]: LifescoreXY } = {};
-    data.forEach((lifescore: LifescoreXY) => {
-      const { x, y } = lifescore;
-      const xKey = x.toISOString();
-
-      if (!highestYByX[xKey] || y > highestYByX[xKey].y) {
-        highestYByX[xKey] = lifescore;
+  const filterHighestPerDay = (data: LifescoreXY[]): LifescoreXY[] => {
+    const highestByDay: Record<string, LifescoreXY> = {};
+    data.forEach(({ x, y }) => {
+      const dateKey = x.toISOString();
+      if (!highestByDay[dateKey] || y > highestByDay[dateKey].y) {
+        highestByDay[dateKey] = { x, y };
       }
     });
+    return Object.values(highestByDay);
+  };
 
-    return Object.values(highestYByX);
-  }
-
-  const allLifescoreXYCoordinates: LifescoreXY[] = useMemo(
-    () => getLifescoreXYCoordinates(lifescores ?? [], lifescoreMetricFilter),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      getLifescoreXYCoordinates,
-      lifescores,
-      lifescoreMetricFilter,
-      lifescoreDataIsChanging
-    ]
+  const allCoordinates = useMemo(
+    () => computeXYCoordinates(lifescores ?? [], lifescoreMetricFilter),
+    [computeXYCoordinates, lifescores, lifescoreMetricFilter]
   );
 
-  const dailyHighLifescoreCoordinates = useMemo(() => {
-    return filterHighestScorePerDay(allLifescoreXYCoordinates)
+  const dailyHighCoordinates = useMemo(() => {
+    return filterHighestPerDay(allCoordinates)
       .filter((entry) => entry.x !== undefined && entry.y !== undefined)
       .map((entry) => ({
         x: entry.x,
         y: entry.y
       }));
-  }, [allLifescoreXYCoordinates]);
+  }, [allCoordinates]);
+
+  const dateToScoresMap = useMemo(() => {
+    const map: Record<string, number[]> = {};
+    allCoordinates.forEach(({ x, y }) => {
+      const dateKey = dayjs(x).startOf('day').toISOString();
+      map[dateKey] = map[dateKey] ? [...new Set([...map[dateKey], y])] : [y];
+    });
+    return map;
+  }, [allCoordinates]);
 
   const valueFormatter = (
-    v: number | null,
+    value: number | null,
     { dataIndex }: { dataIndex: number }
-  ) => {
-    if (v === null) return '';
-
-    const currentDate = dailyHighLifescoreCoordinates[dataIndex]?.x;
+  ): string => {
+    if (value === null) return '';
+    const currentDate = dailyHighCoordinates[dataIndex]?.x;
     if (!currentDate) return '';
-
     const dateKey = dayjs.tz(currentDate).startOf('day').toISOString();
+    const scores = dateToScoresMap[dateKey] || [];
 
-    const scoresForCurrentDay = dateToAllScoresMap[dateKey] || [];
-    
-    const dailyScoreLabel = i18n._({
-      id: 'life-scores.graph.daily-score-label',
-      message: '{count, plural, one {Daily Score} other {Daily Scores}}',
-      values: { count: scoresForCurrentDay.length }
-    });
-    
-    const scoreLabel = i18n._({
-      id: 'life-scores.graph.score-label',
-      message: '{count, plural, one {Score} other {Scores}}',
-      values: { count: scoresForCurrentDay.length }
-    });
+    const label =
+      lifescoreType === 'daily'
+        ? i18n.t('life-scores.graph.daily-score-label', {
+            count: scores.length,
+            message: '{count, plural, one {Daily Score} other {Daily Scores}}'
+          })
+        : i18n.t('life-scores.graph.score-label', {
+            count: scores.length,
+            message: '{count, plural, one {Score} other {Scores}}'
+          });
 
-    const label = lifescoreType === 'daily' ? dailyScoreLabel : scoreLabel;
-    return `${label}: ${scoresForCurrentDay.map((score) => `${score}%`).join(', ')}`;
+    return `${label}: ${scores.map((score) => `${score}%`).join(', ')}`;
   };
-
-  const dateToAllScoresMap = useMemo(() => {
-    const map: Record<string, number[]> = {};
-
-    allLifescoreXYCoordinates.forEach((lifescore) => {
-      const dateKey = dayjs(lifescore.x).startOf('day').toISOString();
-
-      if (!map[dateKey]) {
-        map[dateKey] = [];
-      }
-
-      map[dateKey].push(lifescore.y);
-    });
-
-    Object.keys(map).forEach((dateKey) => {
-      map[dateKey] = [...new Set(map[dateKey])];
-    });
-
-    return map;
-  }, [allLifescoreXYCoordinates]);
 
   return (
     <Box
-      sx={(theme) => ({
+      sx={{
         background: theme.palette.background.paper,
         padding: '2rem',
         ...containerStyles(theme)
-      })}
+      }}
     >
       <Box
         sx={{
@@ -171,26 +142,24 @@ export default function LifescoreHistoryGraph({
           ...chartContainerStyles(theme)
         }}
       >
-        {!!HistoryGraphHeader && <>{HistoryGraphHeader}</>}
+        {HistoryGraphHeader}
         <LineChart
           tooltip={{
-            trigger: dailyHighLifescoreCoordinates.length ? 'item' : 'none'
+            trigger: dailyHighCoordinates.length ? 'item' : 'none'
           }}
           slotProps={{
             loadingOverlay: {
-              message: i18n.t({
-                id: 'life-scores.history.loadingOverlayMessage',
+              message: i18n.t('life-scores.history.loadingOverlayMessage', {
                 message: 'Loading data...'
               })
             },
             noDataOverlay: {
-              message: i18n.t({
-                id: 'life-scores.history.noDataOverlayMessage',
+              message: i18n.t('life-scores.history.noDataOverlayMessage', {
                 message: 'No data to display'
               })
             }
           }}
-          dataset={lifescoresFailedToLoad ? [] : dailyHighLifescoreCoordinates}
+          dataset={lifescoresFailedToLoad ? [] : dailyHighCoordinates}
           loading={lifescoresIsLoading}
           yAxis={[{ min: 0, max: 100 }]}
           skipAnimation
@@ -198,11 +167,8 @@ export default function LifescoreHistoryGraph({
             {
               dataKey: 'x',
               scaleType: 'time',
-              tickMinStep: 24 * 60 * 60 * 1000, // minimum 1 day between ticks
-              tickInterval: allLifescoreXYCoordinates.map(
-                (lifescore) => lifescore.x
-              ),
-              valueFormatter: (date: Date) => dayjs.tz(date).format('MMM D')
+              tickMinStep: 4 * 24 * 60 * 60 * 1000,
+              valueFormatter: (date) => dayjs.tz(date).format('MMM D')
             }
           ]}
           series={[
@@ -210,11 +176,12 @@ export default function LifescoreHistoryGraph({
               dataKey: 'y',
               color: theme.palette.primary.main,
               area: true,
+              baseline: 'min',
               valueFormatter
             }
           ]}
           grid={{ horizontal: true }}
-          sx={(theme) => ({
+          sx={{
             position: 'absolute',
             top: '2rem',
             '.MuiChartsAxis-directionY line, .MuiChartsAxis-directionX .MuiChartsAxis-tick':
@@ -231,7 +198,7 @@ export default function LifescoreHistoryGraph({
               fill: 'url(#lifescore-history-graph-gradient)'
             },
             ...chartStyles(theme)
-          })}
+          }}
         >
           <defs>
             <linearGradient
@@ -243,21 +210,17 @@ export default function LifescoreHistoryGraph({
             >
               <stop
                 offset="0%"
-                style={{
-                  stopColor: alpha(theme.palette.primary.main, 0.3)
-                }}
+                style={{ stopColor: alpha(theme.palette.primary.main, 0.3) }}
               />
               <stop
                 offset="100%"
-                style={{
-                  stopColor: alpha(theme.palette.primary.main, 0)
-                }}
+                style={{ stopColor: alpha(theme.palette.primary.main, 0) }}
               />
             </linearGradient>
           </defs>
         </LineChart>
       </Box>
-      {!!HistoryGraphFooter && <>{HistoryGraphFooter}</>}
+      {HistoryGraphFooter}
     </Box>
   );
 }
