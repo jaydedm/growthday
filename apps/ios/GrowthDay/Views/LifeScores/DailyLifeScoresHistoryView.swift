@@ -270,7 +270,7 @@ struct ScoresListItem: View {
         .frame(width: 132)
         .background {
             RoundedRectangle(cornerRadius: 10)
-                .fill(.neutral100)
+                .fill(.neutral50)
         }
     }
 }

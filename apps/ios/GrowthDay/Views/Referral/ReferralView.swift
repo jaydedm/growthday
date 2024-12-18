@@ -28,7 +28,7 @@ struct ReferralTabs: View {
                     
                 }
                 .padding()
-                .background(.neutral100)
+                .background(.neutral50)
                 .tag(tabBarItems[0])
                 
                 ReferralStats()

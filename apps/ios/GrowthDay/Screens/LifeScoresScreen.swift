@@ -33,7 +33,7 @@ struct LifeScoresScreen: View {
         }
         .listStyle(PlainListStyle())
         .padding(.top)
-        .background(.neutral100)
+        .background(.neutral50)
     }
 }
 
