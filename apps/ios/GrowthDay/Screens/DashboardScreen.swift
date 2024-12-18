@@ -101,8 +101,7 @@ struct DashboardScreen: View {
             }
             .trackScrolling(for: "dashboardList")
             .background {
-                DashboardBackgroundImage()
-                    .opacity(backgroundOpacity)
+                DashboardBackgroundImage(backgroundOpacity: $backgroundOpacity)
             }
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)

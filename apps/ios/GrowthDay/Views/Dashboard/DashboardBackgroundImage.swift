@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct DashboardBackgroundImage: View {
+    @Binding var backgroundOpacity: Double
+    
     var body: some View {
         VStack {
             Image("gday_dashboard_bg_day")
@@ -37,5 +39,6 @@ struct DashboardBackgroundImage: View {
             Spacer()
         }
         .background(.appBackground)
+        .opacity(backgroundOpacity)
     }
 }
