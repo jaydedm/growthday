@@ -44,14 +44,6 @@ export function JournalHistory() {
       journalType
     });
 
-  const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [
-      Entitlement.MASTERY,
-      Entitlement.PRO,
-      Entitlement.STARTER
-    ]
-  });
-
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const value = (inputRef.current?.value ?? '').trim();
     if (e.key === 'Enter') {
@@ -112,7 +104,7 @@ export function JournalHistory() {
       {!!data?.length ? (
         <Stack direction="column">
           {data.map((journal) => (
-            <JournalEntry journal={journal} entitled={isEntitled} key={journal.id} />
+            <JournalEntry journal={journal} key={journal.id} />
           ))}
           <InfiniteLoader
             isLoading={isFetchingNextPage}

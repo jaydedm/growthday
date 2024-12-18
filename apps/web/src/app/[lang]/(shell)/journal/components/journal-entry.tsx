@@ -20,18 +20,15 @@ import { StyledTab } from '@/components/styled-tab';
 import { UpdateJournal } from './update-journal';
 import { SxProps } from '@mui/material/styles';
 import { JournalActions } from './journal-actions';
+import { Entitlement } from '@/entitlements/enums';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 export type JournalEntryProps = {
   journal: JournalItem;
-  entitled: boolean;
   cardProps?: SxProps;
 };
 
-export function JournalEntry({
-  journal,
-  entitled,
-  cardProps
-}: JournalEntryProps) {
+export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
   const draftResponses = journalStore.useTracked.update()[journal.id];
   const { i18n } = useLingui();
 
@@ -41,6 +38,14 @@ export function JournalEntry({
     () => journalPrompts.find((prompt) => prompt.id === journal.journalType),
     [journal.journalType]
   );
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
 
   return (
     <Card sx={cardProps}>
@@ -82,31 +87,42 @@ export function JournalEntry({
                   iconPosition="start"
                   label={i18n.t(prompt.title)}
                 />
-                {entitled && (
-                  <Stack alignItems="center" justifyContent="space-between">
-                    {!updateMode && draftResponses && (
-                      <Link
-                        color="text.secondary"
-                        fontSize="small"
-                        onClick={() => setUpdateMode(true)}
-                      >
-                        <EditOutlinedIcon
-                          color="inherit"
-                          sx={{
-                            verticalAlign: 'text-bottom',
-                            fontSize: 16,
-                            mr: 0.25
-                          }}
-                        />
-                        <Trans id="journal.action.draft">Draft</Trans>
-                      </Link>
-                    )}
-                    <JournalActions
-                      journalId={journal.id}
-                      onUpdate={() => setUpdateMode(true)}
-                    />
-                  </Stack>
-                )}
+                <Stack alignItems="center" justifyContent="space-between">
+                  {!updateMode && draftResponses && (
+                    <Link
+                      color="text.secondary"
+                      fontSize="small"
+                      onClick={() => {
+                        if (isEntitled) {
+                          setUpdateMode(true);
+                        } else {
+                          showUpsell();
+                        }
+                      }}
+                    >
+                      <EditOutlinedIcon
+                        color="inherit"
+                        sx={{
+                          verticalAlign: 'text-bottom',
+                          fontSize: 16,
+                          mr: 0.25
+                        }}
+                      />
+                      <Trans id="journal.action.draft">Draft</Trans>
+                    </Link>
+                  )}
+                  <JournalActions
+                    journalId={journal.id}
+                    onUpdate={() => setUpdateMode(true)}
+                    onClick={(e) => {
+                      if (!isEntitled) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        showUpsell();
+                      }
+                    }}
+                  />
+                </Stack>
               </Stack>
             )}
             {updateMode ? (
@@ -116,7 +132,13 @@ export function JournalEntry({
               />
             ) : (
               <RenderJournal
-                onClick={() => setUpdateMode(true)}
+                onClick={() => {
+                  if (isEntitled) {
+                    setUpdateMode(true);
+                  } else {
+                    showUpsell();
+                  }
+                }}
                 journal={journal}
               />
             )}

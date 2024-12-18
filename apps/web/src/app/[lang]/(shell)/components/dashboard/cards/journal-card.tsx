@@ -32,7 +32,7 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
 
   const { isEntitled, showUpsell } = useUpsellOffering({
     requiredEntitlements: [Entitlement.MASTERY]
-  })
+  });
 
   const onStableComplete = useStableCallback(onComplete);
 
@@ -60,7 +60,10 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
             if (!isEntitled) {
               showUpsell();
             } else {
-              const isComplete = dashboardCardItemCompleted(queryClient, 'JOURNAL');
+              const isComplete = dashboardCardItemCompleted(
+                queryClient,
+                'JOURNAL'
+              );
               if (!isComplete) {
                 sendBrazeDashboardTaskStartedEvent(queryClient, 'JOURNAL');
               }

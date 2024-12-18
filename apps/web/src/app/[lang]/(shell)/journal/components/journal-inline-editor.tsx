@@ -16,6 +16,8 @@ import { CreateJournal } from './create-journal';
 import { JournalActions } from './journal-actions';
 import { RenderJournal } from './render-journal';
 import { UpdateJournal } from './update-journal';
+import { Entitlement } from '@/entitlements/enums';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 export type JournalInlineEditorProps = {
   readOnly?: boolean;
@@ -51,6 +53,14 @@ export function JournalInlineEditor({
     { parentId }
   );
   const journal = list?.[0];
+
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
+  });
 
   return (
     <Stack direction="column" spacing={2}>
@@ -126,7 +136,13 @@ export function JournalInlineEditor({
               <RenderJournal
                 hideJournalPrompt={hideJournalPrompts}
                 journal={journal}
-                onClick={() => setUpdateMode(true)}
+                onClick={() => {
+                  if (isEntitled) {
+                    setUpdateMode(true);
+                  } else {
+                    showUpsell();
+                  }
+                }}
                 contentContainerStyles={
                   disableContentContainerStyles
                     ? {}
@@ -151,6 +167,13 @@ export function JournalInlineEditor({
                 ]}
                 journalId={journal.id}
                 onUpdate={() => setUpdateMode(true)}
+                onClick={(e) => {
+                  if (!isEntitled) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showUpsell();
+                  }
+                }}
               />
             </>
           )}
