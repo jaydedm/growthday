@@ -75,7 +75,6 @@ export function UserProfile({ profile, isOwner }: UserProfileProps) {
             }}
           >
             <Typography
-              noWrap
               variant="h5"
               component="div"
               sx={{ textAlign: { xs: 'center', md: 'start' } }}
