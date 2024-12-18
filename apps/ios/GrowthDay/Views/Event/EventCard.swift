@@ -38,9 +38,9 @@ struct EventCard: View {
                     }
                     .simultaneousGesture(TapGesture().onEnded(trackClick))
                 }
-                
+
                 Spacer()
-                
+
                 rsvpAndShareSection
                     .frame(width: cardWidth)
                     .onFirstAppear {
@@ -104,8 +104,8 @@ struct EventCard: View {
                 .typography(.heading5)
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.leading)
-            
-            
+
+
             Text("\(socialProofModel.socialProof?.rsvpCount ?? 0) attending • \(socialProofModel.socialProof?.sharesCount ?? 0) share\((socialProofModel.socialProof?.sharesCount ?? 0 ) > 1 ? "s": "")")
                 .typography(.body)
                 .foregroundColor(.textPrimary)
@@ -130,8 +130,9 @@ struct EventCard: View {
                     shareButton
                 }
             }
+            .padding(.horizontal)
         }
-        .padding(.all)
+        .padding(.vertical)
     }
 
     @ViewBuilder
@@ -222,10 +223,10 @@ struct EventCard: View {
                 socialProofId: item.id
             )
         )
-                
+
         isRSVPLoading = false
     }
-    
+
     private func trackClick() {
         Analytics.track(event: Click(
             id: item.id,
@@ -236,7 +237,7 @@ struct EventCard: View {
             name: item.title
         ))
     }
-    
+
     private func initializeLiveState() {
         liveState = item.liveState
         // get latest live state
@@ -245,6 +246,6 @@ struct EventCard: View {
                 liveState = response.liveState
             }
         }
-        
+
     }
 }
