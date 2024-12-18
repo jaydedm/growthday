@@ -33,6 +33,7 @@ extension GraphQLRequest {
           challenges: \(browseEntities(for: .challenge, userEntitlements: userEntitlements))
           chpc: \(browseEntities(for: .course, tags: ["chpc"]))
           ultra: \(browseEntities(for: .course, tags: ["ultra"]))
+          ultraReplays: \(browseEntities(for: .replay, tags: ["ultra"], sortField: "startTime"))
         }
         """
 
@@ -162,4 +163,5 @@ struct LearnScreenDeferredResponse: Codable {
     var challenges: searchResults
     var chpc: searchResults?
     var ultra: searchResults?
+    var ultraReplays: searchResults?
 }

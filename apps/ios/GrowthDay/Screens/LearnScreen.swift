@@ -28,6 +28,7 @@ struct LearnScreen: View {
                     LearnShelf(items: learnData.masterclass, title: "Masterclass Series", tag: .masterclass)
                     LearnShelf(items: learnData.challenges, title: "Challenges", height: 381)
                     LearnShelf(items: learnData.ultra, title: "ULTRA", tag: .ultra)
+                    LearnShelf(items: learnData.ultraReplays, title: "ULTRA Replays", tag: .ultra)
                     LearnShelf(items: learnData.chpc, title: "CHPC", tag: .chpc)
                 }
             }

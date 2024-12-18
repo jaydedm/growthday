@@ -13,6 +13,7 @@ import Amplify
     var events: [any Searchable] = []
     var chpc: [any Searchable] = []
     var ultra: [any Searchable] = []
+    var ultraReplays: [any Searchable] = []
     var recommendationId: String?
     
     func onAppear() {
@@ -74,6 +75,9 @@ import Amplify
         
         if let ultraResults = response?.ultra {
             ultra = getConcreteModels(for: ultraResults)
+        }
+        if let ultraReplaysResults = response?.ultraReplays {
+            ultraReplays = getConcreteModels(for: ultraReplaysResults)
         }
     }
     
