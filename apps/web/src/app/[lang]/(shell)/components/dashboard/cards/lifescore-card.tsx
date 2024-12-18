@@ -153,7 +153,14 @@ function LifescoreCreateCard({
         );
       })}
       {card.customPrompt && (
-        <Box p={{ xs: 0, sm: 2, md: 4 }}>
+        <Box
+          p={{ xs: 0, sm: 2, md: 4 }}
+          sx={{
+            '& > *:hover': {
+              cursor: 'text !important'
+            }
+          }}
+        >
           <JournalInlineEditor
             isLoading={isLoading}
             parentId={parentId}
