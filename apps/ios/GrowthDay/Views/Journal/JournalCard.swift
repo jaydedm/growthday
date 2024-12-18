@@ -114,7 +114,7 @@ struct JournalResponseListView: View {
     var responses: [String]
     var lineLimit: Int? = nil
     var hideEmpty: Bool = false
-
+    var onResponseTap: () -> Void = {}
     var body: some View {
         ForEach(questions.indices, id: \.self) { index in
             if !(hideEmpty && (responses[safe: index] ?? "").isEmpty) {
@@ -133,6 +133,9 @@ struct JournalResponseListView: View {
                         .typography(.body)
                         .lineLimit(lineLimit)
                         .multilineTextAlignment(.leading)
+                        .onTapGesture {
+                            onResponseTap()
+                        }
                 }
                 .padding(.vertical, 2)
             }

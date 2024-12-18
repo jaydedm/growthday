@@ -38,7 +38,9 @@ struct JournalDetail: View {
                         }
                     }
                 }
-                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true)
+                JournalResponseListView(questions: journal.questions, responses: journal.responses?.compactMap { $0 } ?? [], hideEmpty: true, onResponseTap: {
+                    isActive = true
+                })
                 Spacer(minLength: 20)
                 JournalImageGalleryView(journal: $journal, enableFullScreen: true, showAddImage: true, viewModel: viewModel)
                 Spacer()
