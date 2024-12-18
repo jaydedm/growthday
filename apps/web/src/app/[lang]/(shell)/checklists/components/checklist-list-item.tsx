@@ -81,6 +81,8 @@ export function ChecklistListItem({
     if (title.trim().length > 0) {
       const updatedChecklistItem = { ...item, title };
       onChange([], [updatedChecklistItem]);
+    } else {
+      setTitle(item.title);
     }
   };
 
@@ -273,9 +275,7 @@ export function ChecklistListItem({
    */
   const handleBlur = async () => {
     setIsFocused(false);
-    if (item.frequency !== ItemFrequency.DAILY && title.length > 0) {
-      await saveTitle();
-    }
+    await saveTitle();
   };
 
   if (item.deleted) return null;
