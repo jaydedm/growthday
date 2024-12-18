@@ -1,14 +1,14 @@
 import { getI18nServer } from '@/i18n/server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { GiftSubscriptionForm } from './components/gift-subscription-form';
-import { streamGiftSubscriptionOfferings } from './api/read-server';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/libs/react-query/server';
-import { GiftSubscriptionHeader } from './components/gift-subscription-header';
 import { Suspense } from 'react';
+import { streamGiftSubscriptionOfferings } from './api/read-server';
+import { GiftSubscriptionForm } from './components/gift-subscription-form';
+import { GiftSubscriptionHeader } from './components/gift-subscription-header';
 import { GiftSubscriptionHeaderLoading } from './components/gift-subscription-header-loading';
 
 export default async function GiftSubscriptionPage({ params }: PageProps) {
@@ -21,7 +21,7 @@ export default async function GiftSubscriptionPage({ params }: PageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Box mx={{ xs: -2, md: -4 }} mt={-4} mb={4}>
+      <Box mx={{ xs: -2, md: -4 }} mt={{ xs: -2, md: -4 }} mb={4}>
         <Suspense fallback={<GiftSubscriptionHeaderLoading />}>
           <GiftSubscriptionHeader />
         </Suspense>
