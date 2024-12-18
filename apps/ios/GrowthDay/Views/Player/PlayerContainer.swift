@@ -62,6 +62,7 @@ struct PlayerContainer<Content: View>: View {
 
     var body: some View {
         content
+            .contentShape(Rectangle())
             .onTapGesture(perform: handlePlayerTap)
             .foregroundStyle(.white)
     }
