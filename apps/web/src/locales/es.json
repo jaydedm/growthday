@@ -1436,72 +1436,6 @@
       "unauthorized": "Inicie sesión para realizar una compra"
     }
   },
-  "referral": {
-    "customizeLink": {
-      "cancel": "Cancelar",
-      "errorMessage": "Algo salió mal. ¡Vuelva a intentarlo!",
-      "referralCodePlaceholder": "Código de referencia",
-      "save": "Guardar",
-      "successMessage": "¡El código de referencia se actualizó correctamente!",
-      "title": "Personaliza tu enlace de recomendación"
-    },
-    "guidelines": {
-      "contentDescription": "Al participar en el Programa de recomendación de GrowthDay, usted acepta los siguientes términos descritos en nuestro <0>Acuerdo de socio de recomendación</0>. Para obtener más información, consulta las <1>preguntas frecuentes sobre el programa de recomendaciones de GrowthDay</1>: <2/> <3/> todas las comisiones menos las cancelaciones, las cancelaciones de las pruebas gratuitas y los reembolsos; todas las comisiones están sujetas a las condiciones de nuestro acuerdo del programa de recomendaciones; todas las comisiones de suscripción anual se realizan únicamente con el primer pago. Las comisiones corresponden a nuestros planes Pro o Mastery. No hay comisiones en las pruebas gratuitas que cancelan o no dan lugar al pago de los planes anuales Pro o Mastery o a cualquier otra oferta, producto o servicio ofrecido por GrowthDay. <4/> <5/> <6>Ten</6> en cuenta que recibes el pago a través de PayPal el 15 de cada mes o alrededor de esa fecha, por lo que es necesaria una cuenta PayPal. Si no tienes una cuenta PayPal o no escribes tu dirección de correo electrónico de PayPal en el panel de control del programa de recomendaciones, no podremos pagarte y perderás todas las recompensas por recomendación.",
-      "title": "Pautas"
-    },
-    "header": {
-      "heading": "¡¡Gane 50% de comisiones promocionando GrowthDay!!",
-      "promotingSteps": {
-        "item1": "Envíe a las personas su enlace de afiliado en esta página. Cuando compren a través de su enlace, usted recibirá un pago.",
-        "item2": "¡Simplemente ingrese su dirección de PayPal a continuación (obligatoria para que le paguemos) y nuestro sistema generará su enlace de referencia a continuación!",
-        "item3": "Promocione su enlace y obtenga una comisión recurrente del 50 % en nuestra oferta mensual de dominio ($49/mes) y una comisión única del 50 % en nuestra oferta anual ($499/año). [Nota: los precios varían según la ubicación debido a las ventas impuestos, etc.).",
-        "item4": "¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics enviaste a tu enlace, cuántos clientes potenciales tienes (esta es la cantidad de personas que han creado una cuenta GrowthDay a través de ti en cualquier nivel). , incluidas las pruebas gratuitas) y luego Suscriptores pagos (esta es la cantidad de personas que compraron y por las que obtienes comisiones). Ten en cuenta que un suscriptor pago puede tardar entre 3 y 5 días en aparecer a continuación, dependiendo de cuándo/donde compran."
-      },
-      "subHeading": "¡Gana dinero por promocionar GrowthDay!",
-      "title": "Programa Embajador"
-    },
-    "step1": {
-      "contentTitle": "Introduce tu dirección de correo electrónico de PayPal para que podamos pagarte.",
-      "emailPlaceholder": "email@address.com",
-      "errorMessage": "Algo salió mal. ¡Vuelva a intentarlo!",
-      "save": "Guardar",
-      "successMessage": "¡El correo electrónico de PayPal se actualizó correctamente!",
-      "title": "Paso 1"
-    },
-    "step2": {
-      "contentDescription": "Este enlace nos permite rastrear y acreditarlo con las personas que nos ha recomendado",
-      "contentTitle": "Copia tu enlace de recomendación personalizado",
-      "copy": "Copiar",
-      "customizeLink": "Personalizar enlace",
-      "link-copied": "¡Enlace copiado a tu portapapeles!",
-      "title": "Paso 2"
-    },
-    "step3": {
-      "contentDescription": "Comparta su historia sobre por qué le ENCANTA el Día del Crecimiento y por qué otros deberían unirse. Recibirás puntos por cada persona que haga clic en tu enlace de recomendación, se registre y pase a una suscripción de pago de GrowthDay, siempre y cuando esa persona no haya hecho clic o se haya registrado a través del enlace de otro remitente por última vez. Acreditamos la venta en función del «último clic», por lo que cuanto más frecuente sea tu promoción, ¡mejor!",
-      "contentTitle": "Promocione GrowthDay con su enlace de referencia personalizado por correo electrónico y redes sociales para ganar una comisión del 25%",
-      "shareImageAlt": "Gráfico de intercambio de referencias",
-      "title": "Paso 3"
-    },
-    "step4": {
-      "clicks": "Clics",
-      "contentTitle": "¡Haz un seguimiento del número de personas que se inscribieron en GrowthDay con tu enlace y recibirás un pago!",
-      "nextPayout": "Próximo pago",
-      "paidRewards": "Recompensas pagadas",
-      "paidSubscriber": "Suscriptores de pago",
-      "paidTo": "Pagado a PayPal {paypalEmail}",
-      "table": {
-        "amount": "Monto",
-        "buyers": "Compradores",
-        "clicks": "Clics",
-        "leads": "Produce",
-        "month": "Mes"
-      },
-      "thisMonthsRewards": "Las recompensas de este mes",
-      "title": "Paso 4",
-      "totalLeads": "Total de clientes potenciales",
-      "totalPaidRewards": "Total de recompensas pagadas"
-    }
-  },
   "replays": {
     "emptyStateTitle": "No se han encontrado repeticiones"
   },
@@ -1922,6 +1856,72 @@
       "processing-error": "Se ha producido un error al procesar el pago. Vuelve a intentarlo más tarde.",
       "rate-limit": "Demasiadas solicitudes. Espere e inténtelo de nuevo más tarde.",
       "update-failed": "No se pudo actualizar el método de pago. Ponte en contacto con el servicio de asistencia."
+    }
+  },
+  "referral": {
+    "customizeLink": {
+      "cancel": "Cancelar",
+      "errorMessage": "Algo salió mal. ¡Vuelva a intentarlo!",
+      "referralCodePlaceholder": "Código de referencia",
+      "save": "Guardar",
+      "successMessage": "¡El código de referencia se actualizó correctamente!",
+      "title": "Personaliza tu enlace de recomendación"
+    },
+    "guidelines": {
+      "contentDescription": "Al participar en el Programa de embajadores de GrowthDay, aceptas los siguientes términos descritos en nuestro <0>Acuerdo de socio de recomendación</0>. Para obtener más información, consulta las <1>preguntas frecuentes sobre el programa GrowthDay Ambassador</1>: <2/> <3/> todas las comisiones menos las cancelaciones, las cancelaciones de las pruebas gratuitas y los reembolsos; todas las comisiones están sujetas a las condiciones de nuestro acuerdo del programa Ambassador; todas las comisiones de suscripción anual se realizan únicamente con el primer pago. Las comisiones corresponden a nuestros planes Mastery. Las versiones de prueba gratuitas que se cancelan o no dan lugar al pago de los planes anuales Pro o Mastery o a cualquier otra oferta, producto o servicio ofrecido por GrowthDay. <4/> <5/> <6>Ten</6> en cuenta que recibes el pago a través de PayPal el 15 de cada mes o alrededor de esa fecha, por lo que es necesaria una cuenta PayPal. Si no tiene una cuenta PayPal o no introduce su dirección de correo electrónico de PayPal en el panel de control del Programa de embajadores, no podemos pagarle y perderá todas las recompensas para embajadores.",
+      "title": "Pautas"
+    },
+    "header": {
+      "heading": "¡Gane comisiones del 50% promocionando GrowthDay!",
+      "promotingSteps": {
+        "item1": "Envía a las personas tu enlace de afiliado en esta página a las personas. Cuando compran a través de tu enlace, te pagan.",
+        "item2": "Simplemente introduzca su dirección de PayPal a continuación (necesaria para que podamos pagarle), ¡y nuestro sistema generará su enlace de referencia a continuación!",
+        "item3": "Promociona tu enlace y obtén una comisión recurrente del 50% en nuestra oferta mensual de maestría (49$ al mes) y un 50% por única vez en nuestra oferta anual (499$ al año). [Nota: los precios varían según la ubicación debido al impuesto sobre las ventas, etc.).",
+        "item4": "¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics has enviado a tu enlace, cuántos clientes potenciales tienes (es el número de personas que han creado una cuenta de GrowthDay a través de ti en cualquier nivel, incluidas las pruebas gratuitas) y, por último, los suscriptores de pago (es el número de personas que han comprado y por las que recibes comisiones). Ten en cuenta que un «suscriptor de pago» puede tardar entre 3 y 5 días en aparecer en la lista de abajo, dependiendo de cuándo y dónde haga la compra."
+      },
+      "subHeading": "¡Gana dinero por promocionar GrowthDay!",
+      "title": "Programa de embajadores"
+    },
+    "step1": {
+      "contentTitle": "Introduce tu dirección de correo electrónico de PayPal para que podamos pagarte.",
+      "emailPlaceholder": "email@address.com",
+      "errorMessage": "Algo salió mal. ¡Vuelva a intentarlo!",
+      "save": "Guardar",
+      "successMessage": "¡El correo electrónico de PayPal se actualizó correctamente!",
+      "title": "Paso 1"
+    },
+    "step2": {
+      "contentDescription": "Este enlace nos permite rastrear y acreditarlo con las personas que nos ha recomendado",
+      "contentTitle": "Copia tu enlace de recomendación personalizado",
+      "copy": "Copiar",
+      "customizeLink": "Personalizar enlace",
+      "link-copied": "¡Enlace copiado a tu portapapeles!",
+      "title": "Paso 2"
+    },
+    "step3": {
+      "contentDescription": "Comparta su historia sobre por qué le ENCANTA el Día del Crecimiento y por qué otros deberían unirse. Recibirás puntos por cada persona que haga clic en tu enlace de recomendación, se registre y pase a una suscripción de pago de GrowthDay, siempre y cuando esa persona no haya hecho clic o se haya registrado a través del enlace de otro remitente por última vez. Acreditamos la venta en función del «último clic», por lo que cuanto más frecuentemente puedas promocionarte, ¡mejor!",
+      "contentTitle": "Promocione GrowthDay con su enlace de referencia personalizado por correo electrónico y redes sociales para ganar una comisión del 25%",
+      "shareImageAlt": "Gráfico de intercambio de referencias",
+      "title": "Paso 3"
+    },
+    "step4": {
+      "clicks": "Clics",
+      "contentTitle": "¡Haz un seguimiento del número de personas que se inscribieron en GrowthDay con tu enlace y recibirás un pago!",
+      "nextPayout": "Próximo pago",
+      "paidRewards": "Recompensas pagadas",
+      "paidSubscriber": "Suscriptores de pago",
+      "paidTo": "Pagado a PayPal {paypalEmail}",
+      "table": {
+        "amount": "Monto",
+        "buyers": "Compradores",
+        "clicks": "Clics",
+        "leads": "Produce",
+        "month": "Mes"
+      },
+      "thisMonthsRewards": "Las recompensas de este mes",
+      "title": "Paso 4",
+      "totalLeads": "Total de clientes potenciales",
+      "totalPaidRewards": "Total de recompensas pagadas"
     }
   }
 }

@@ -1,18 +1,18 @@
 'use client';
 
+import promoteGrowthdayShareImage from '@/assets/images/promote-growthday.webp';
+import { SocialShareBar } from '@/components/social-share/social-share-bar';
+import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { darken, lighten, useTheme } from '@mui/material';
 import Box from '@mui/material/Box';
-import Image from 'next/image';
-import { useGetReferralProfile } from '../api/get';
-import { GROWTHDAY_REFERRAL_URL } from '../constants';
-import { SocialShareBar } from '@/components/social-share/social-share-bar';
-import { Trans } from '@lingui/macro';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import promoteGrowthdayShareImage from '@/assets/images/promote-growthday.webp';
+import Image from 'next/image';
+import { useGetReferralProfile } from '../api/get';
+import { GROWTHDAY_REFERRAL_URL } from '../constants';
 
 export function ReferralStep3() {
   const { palette } = useTheme();
@@ -39,9 +39,9 @@ export function ReferralStep3() {
                 should join. You&apos;ll receive credit for anyone who clicks
                 your referral link, signs up and then goes on to a paid
                 subscription of GrowthDay, as long as that person did not click
-                or sign up through another referrer&apos;s link last. We credit
-                the sale on &quote;last click&quote; so the more frequent you
-                can promote, the better!
+                or sign up through another Ambassador&apos;s link last. We
+                credit the sale on &lsquo;last click&lsquo; so the more frequent
+                you can promote, the better!
               </Trans>
             </Typography>
             <Box
