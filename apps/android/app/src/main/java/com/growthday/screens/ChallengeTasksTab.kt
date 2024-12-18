@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -79,7 +81,7 @@ fun ChallengeTasksTab(
     onNextClick: () -> Unit,
     onMarkCompleteClick: (String, String) -> Unit,
     coinSnackState: Boolean,
-    onClearCoinSnackbar: () -> Unit
+    onClearCoinSnackbar: () -> Unit,
 ) {
     val context = LocalContext.current
     val dayStatusList = uiState.dayStatus
@@ -168,12 +170,25 @@ fun ChallengeTasksTab(
                     .zIndex(1f),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = restrictionMessage.orEmpty(),
-                    style = typography(textVariant = TextVariant.Heading4),
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(16.dp)
-                )
+                Row(
+                    modifier = Modifier
+                        .background(Color.Black, RoundedCornerShape(10.dp))
+                        .padding(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Lock,
+                        contentDescription = "lock icon",
+                        modifier = Modifier.size(20.dp),
+                        tint = Color.White,
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = restrictionMessage.orEmpty(),
+                        style = typography(textVariant = TextVariant.Heading4),
+                        textAlign = TextAlign.Center,
+                        color = Color.White,
+                    )
+                }
             }
         }
     }

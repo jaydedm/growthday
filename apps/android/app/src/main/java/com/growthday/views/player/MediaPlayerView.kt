@@ -72,6 +72,7 @@ import com.growthday.navigation.Screen
 import com.growthday.services.MediaPlayerService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.KeepScreenIdle
 import com.growthday.utils.KeepScreenOn
 import com.growthday.views.ShimmerLoadingIndicator
 import kotlinx.coroutines.delay
@@ -215,6 +216,8 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
 
     if (isPlaying) {
         KeepScreenOn()
+    } else {
+        KeepScreenIdle()
     }
 
     BackHandler(enabled = !isPlayerMinimized(currentMode)) {
