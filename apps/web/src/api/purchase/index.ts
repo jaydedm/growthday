@@ -10,6 +10,7 @@ import useStableCallback from '@/hooks/use-stable-callback';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { AnalyticsProps } from '@/types';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
@@ -39,15 +40,15 @@ async function executePurchase({
   updateSubscription,
   state,
   paymentMethodId,
-  parent_id
+  analyticsParentId,
+  analyticsContext
 }: {
   stripe: Stripe | null | undefined;
   purchaseOffers: ReturnType<typeof usePurchaseOffers>['mutateAsync'];
   updateSubscription: ReturnType<typeof useUpdateSubscription>['mutateAsync'];
   state: PurchaseFlowState;
   paymentMethodId?: string;
-  parent_id: string;
-}) {
+} & AnalyticsProps) {
   const responses: PurchaseResponse[] = [];
 
   if (state.subscription) {
@@ -74,12 +75,10 @@ async function executePurchase({
   );
 
   if (requiresSCA) {
-    const scaResult = await handleSCAFlow(
-      stripe,
-      responses,
-      paymentMethodId,
-      parent_id
-    );
+    const scaResult = await handleSCAFlow(stripe, responses, paymentMethodId, {
+      analyticsParentId,
+      analyticsContext
+    });
     // If SCA generated new purchase requirements, rerun the purchase flow
     if (scaResult.offers || scaResult.subscription) {
       return executePurchase({
@@ -88,7 +87,8 @@ async function executePurchase({
         updateSubscription,
         state: scaResult,
         paymentMethodId,
-        parent_id
+        analyticsParentId,
+        analyticsContext
       });
     }
   }
@@ -103,13 +103,11 @@ async function executePurchase({
  * 5. Invalidates relevant queries after success
  */
 export function usePurchaseProducts({
-  parent_id,
-  eventData,
+  analyticsParentId,
+  analyticsContext,
   marketingData
-}: {
-  parent_id: string;
+}: AnalyticsProps & {
   marketingData?: string | null;
-  eventData?: Record<string, any>;
 }) {
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
@@ -154,9 +152,9 @@ export function usePurchaseProducts({
         analytics.track('Purchase Start', {
           element_id: 'purchase-flow',
           type: 'FORM',
-          parent_id,
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
@@ -225,7 +223,8 @@ export function usePurchaseProducts({
 
         // Execute the purchase flow
         await executePurchase({
-          parent_id,
+          analyticsParentId,
+          analyticsContext,
           stripe,
           purchaseOffers: purchaseOffers.mutateAsync,
           updateSubscription: updateSubscription.mutateAsync,
@@ -237,9 +236,9 @@ export function usePurchaseProducts({
         analytics.track('Purchase Success', {
           element_id: 'purchase-flow',
           type: 'FORM',
-          parent_id,
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
               productId: item.product?.id ?? '',
@@ -258,9 +257,9 @@ export function usePurchaseProducts({
         analytics.track('Purchase Error', {
           element_id: 'purchase-flow',
           type: 'FORM',
-          parent_id,
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             error: error instanceof Error ? error.message : 'Unknown error',
             products: offeringProducts.map((item) => ({
               offeringId: item.offeringId,
@@ -287,8 +286,8 @@ export function usePurchaseProducts({
     },
     [
       postPurchaseInvalidations,
-      parent_id,
-      eventData,
+      analyticsParentId,
+      analyticsContext,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,

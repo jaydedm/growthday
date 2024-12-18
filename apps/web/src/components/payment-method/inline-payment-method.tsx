@@ -7,9 +7,9 @@ import {
 } from './payment-method-update';
 import { authStore } from '@/stores/auth-store';
 
-export type InlinePaymentMethodProps = Pick<
+export type InlinePaymentMethodProps = Omit<
   PaymentMethodUpdateProps,
-  'paymentMethodRef' | 'showOnlyCard'
+  'existingPaymentMethod'
 >;
 
 export function InlinePaymentMethod(props: InlinePaymentMethodProps) {
@@ -23,7 +23,13 @@ export function InlinePaymentMethod(props: InlinePaymentMethodProps) {
   }
 
   if (paymentMethod && !isLoading) {
-    return <PaymentMethodInfo paymentMethod={paymentMethod} />;
+    return (
+      <PaymentMethodInfo
+        paymentMethod={paymentMethod}
+        analyticsParentId={props.analyticsParentId}
+        analyticsContext={props.analyticsContext}
+      />
+    );
   }
 
   return <PaymentMethodSkeleton />;

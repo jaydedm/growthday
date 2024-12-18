@@ -168,7 +168,10 @@ export function BuyTeamsForm() {
           <Typography variant="caption" color="text.secondary">
             <Trans id="settings.teams.buy.card-label">Card Details</Trans>
           </Typography>
-          <InlinePaymentMethod paymentMethodRef={paymentMethodRef} />
+          <InlinePaymentMethod
+            paymentMethodRef={paymentMethodRef}
+            analyticsParentId="Teams Page"
+          />
         </Box>
         <Box mt={2}>
           <Suspense fallback={<Skeleton variant="rounded" height={37} />}>

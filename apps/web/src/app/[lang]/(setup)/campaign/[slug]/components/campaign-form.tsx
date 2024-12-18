@@ -4,6 +4,7 @@ import { SocialSignup } from '@/app/[lang]/(auth)/components/social-signup';
 import { SignInDialog } from '@/app/[lang]/(auth)/sign-in/components/sign-in-dialog';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PaymentMethodSkeleton } from '@/components/payment-method/payment-method-skeleton';
+import { AnalyticsProps } from '@/types';
 import { Collapse, InputLabel } from '@mui/material';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import dynamic from 'next/dynamic';
@@ -40,7 +41,7 @@ export type CampaignFormInput = {
   email: string;
 };
 
-export type CampaignFormProps = {
+export type CampaignFormProps = AnalyticsProps & {
   formId: string;
   onSubmit?: (data: CampaignFormInput) => void;
   afterSubmit?: (stripePaymentMethodId?: string) => void | Promise<void>;
@@ -63,13 +64,15 @@ export function CampaignForm({
   afterSubmit,
   skipPaymentMethod,
   onSubmit,
-  email
+  email,
+  analyticsParentId,
+  analyticsContext
 }: CampaignFormProps) {
   const popupState = usePopupState({
     variant: 'dialog'
   });
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
-    useRecaptcha({ parent_id: 'Campaign Page' });
+    useRecaptcha({ analyticsParentId });
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const user = authStore.useTracked.user();
@@ -107,8 +110,9 @@ export function CampaignForm({
     analytics.track('Click', {
       element_id: 'campaign-submit-button',
       type: 'BUTTON',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
+        ...analyticsContext,
         email: data.email,
         skipPaymentMethod,
         isUserLoggedIn: !!user,
@@ -128,8 +132,9 @@ export function CampaignForm({
             isRecaptchaEnabled,
             captcha,
 
-            parent_id: 'Campaign Page',
-            element_id: 'campaign-submit-button'
+            analyticsParentId,
+            analyticsContext,
+            analyticsElementId: 'campaign-submit-button'
           },
           true
         );
@@ -195,8 +200,9 @@ export function CampaignForm({
     analytics.track('Sign In Success', {
       element_id: 'campaign-form',
       type: 'FORM',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
+        ...analyticsContext,
         email: form.getValues().email
       }
     });
@@ -218,7 +224,8 @@ export function CampaignForm({
       )}
       {!user && (
         <SocialSignup
-          analyticsParentId="campaign-page"
+          analyticsContext={analyticsContext}
+          analyticsParentId={analyticsParentId}
           direction="column-reverse"
         />
       )}
@@ -255,7 +262,8 @@ export function CampaignForm({
               analytics.track('Click', {
                 element_id: 'email-input',
                 type: 'TEXT',
-                parent_id: 'Campaign Page'
+                parent_id: analyticsParentId,
+                context: analyticsContext
               });
             }}
             InputProps={{ readOnly: !!user?.email }}
@@ -273,6 +281,8 @@ export function CampaignForm({
               <InlinePaymentMethod
                 showOnlyCard
                 paymentMethodRef={paymentMethodRef}
+                analyticsParentId={analyticsParentId}
+                analyticsContext={analyticsContext}
               />
             </Box>
           </Collapse>

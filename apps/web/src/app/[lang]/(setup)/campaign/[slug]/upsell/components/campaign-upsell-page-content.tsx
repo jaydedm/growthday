@@ -8,7 +8,7 @@ import {
 import { authStore } from '@/stores/auth-store';
 import dynamic from 'next/dynamic';
 import urlJoin from 'proper-url-join';
-import { usePurchaseProducts } from '../../../../../../../api/purchase';
+import { usePurchaseProducts } from '@/api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
 import { AlertDialog } from '@/components/alert-dialog';
@@ -37,6 +37,8 @@ export type CampaignPageContentProps = {
   slug: string;
 };
 
+const analyticsParentId = 'Upsell Page';
+
 export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const router = useRouter();
   const popupState = usePopupState({ variant: 'dialog' });
@@ -57,7 +59,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   );
   const [orderProcessed, setOrderProcessed] = useState(false);
 
-  const eventData: Record<string, any> = useMemo(() => {
+  const analyticsContext: Record<string, any> = useMemo(() => {
     const offering = offeringStackUpsell?.offering;
     return {
       campaignId: slug,
@@ -80,9 +82,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   }, [marketingData, offeringStack?.id, offeringStackUpsell?.offering, slug]);
 
   const purchaseProducts = usePurchaseProducts({
-    parent_id: 'Upsell Page',
-    marketingData,
-    eventData
+    analyticsParentId,
+    analyticsContext,
+    marketingData
   });
 
   useEffect(() => {
@@ -98,11 +100,11 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       analytics.track('Element Visible', {
         element_id: 'upsell-flow',
         type: 'CAROUSEL',
-        parent_id: 'Upsell Page',
-        context: eventData
+        parent_id: analyticsParentId,
+        context: analyticsContext
       });
     }
-  }, [eventData, offeringStackUpsell, upsellsList]);
+  }, [analyticsContext, offeringStackUpsell, upsellsList]);
 
   const nextSlide = () => {
     window.scrollTo(0, 0);
@@ -120,8 +122,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           analytics.track('Click', {
             element_id: 'add-payment-method-button',
             type: 'BUTTON',
-            parent_id: 'Upsell Page',
-            context: eventData
+            parent_id: analyticsParentId,
+            context: analyticsContext
           });
           paymentDialogState.open();
           return;
@@ -132,9 +134,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         analytics.track('Click', {
           element_id: 'upsell-purchase-button',
           type: 'BUTTON',
-          parent_id: 'Upsell Page',
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             selectedProducts:
               selectedOfferingProductsRef.current
                 ?.filter((item) => item.product)
@@ -160,9 +162,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         analytics.track('Upsell Flow Complete', {
           element_id: 'upsell-flow',
           type: 'FLOW',
-          parent_id: 'Upsell Page',
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             selectedProducts:
               selectedOfferingProductsRef.current
                 ?.filter((item) => item.product)
@@ -205,9 +207,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     analytics.track('Click', {
       element_id: `upsell-response-${selectedProduct ? 'accept' : 'decline'}`,
       type: 'BUTTON',
-      parent_id: 'Upsell Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: upsell.offering.id,
         offeringName: upsell.offering.readableTitle,
         offeringType: isFreeOffering(upsell.offering) ? 'FREE' : 'PAID',
@@ -247,6 +249,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             handleSubmit(stripePaymentMethod.id)
           }
           skipAddUpdateInBackend
+          analyticsParentId={analyticsParentId}
+          analyticsContext={analyticsContext}
           {...bindDialog(paymentDialogState)}
         />
       )}
@@ -292,9 +296,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             analytics.track('Element Visible', {
               element_id: 'upsell-slide',
               type: 'CAROUSEL',
-              parent_id: 'Upsell Page',
+              parent_id: analyticsParentId,
               context: {
-                ...eventData,
+                ...analyticsContext,
                 slideIndex: swiper.activeIndex,
                 offeringId: offering.id,
                 offeringName: offering.readableTitle,
@@ -310,9 +314,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             analytics.track('Element Visible', {
               element_id: 'upsell-slide',
               type: 'CAROUSEL',
-              parent_id: 'Upsell Page',
+              parent_id: analyticsParentId,
               context: {
-                ...eventData,
+                ...analyticsContext,
                 slideIndex: swiper.activeIndex,
                 offeringId: offering.id,
                 offeringName: offering.readableTitle,
@@ -325,7 +329,8 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         {upsellsList.map((upsell, index) => (
           <OfferingUpsell
             key={index}
-            eventData={eventData}
+            analyticsParentId={analyticsParentId}
+            analyticsContext={analyticsContext}
             offering={upsell.offering}
             onNext={(offeringId, selectedProduct) =>
               handleNext(upsell, offeringId, selectedProduct)

@@ -1,19 +1,19 @@
 import { isFreeOffering } from '../../utils';
-import { Nullable } from '@/types';
+import { AnalyticsProps, Nullable } from '@/types';
 import { StyledCheckbox } from '../../../../../../../components/styled-checkbox';
 import { RenderHTML } from '@/libs/editor/html';
 import Box from '@mui/material/Box';
 import { Offering } from '../../api/types';
 import { ChangeEvent, useEffect } from 'react';
 
-export type OfferingOrderBumpProps = {
+export type OfferingOrderBumpProps = AnalyticsProps & {
   offering: Offering;
   onSelect?: (selected: boolean) => void;
-  eventData?: Record<string, any>;
 };
 
 export function OfferingOrderBump({
-  eventData,
+  analyticsParentId,
+  analyticsContext,
   offering,
   onSelect
 }: OfferingOrderBumpProps) {
@@ -21,15 +21,15 @@ export function OfferingOrderBump({
     analytics.track('Element Visible', {
       element_id: 'order-bump',
       type: 'CARD',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
       }
     });
-  }, [eventData, offering]);
+  }, [analyticsContext, analyticsParentId, offering]);
 
   const handleCheckboxChange = (
     _event: ChangeEvent<HTMLInputElement>,
@@ -38,9 +38,9 @@ export function OfferingOrderBump({
     analytics.track('Click', {
       element_id: 'order-bump-checkbox',
       type: 'CHECKBOX',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',

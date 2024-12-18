@@ -23,6 +23,8 @@ type SignUpFormInput = {
   email: string;
 };
 
+const analyticsParentId = 'Sign Up Page';
+
 function validationSchemaResolver(i18n: I18n) {
   const schema: yup.ObjectSchema<SignUpFormInput> = yup.object().shape({
     email: yup
@@ -35,7 +37,7 @@ function validationSchemaResolver(i18n: I18n) {
 
 export function SignUpForm() {
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
-    useRecaptcha({ parent_id: 'Sign Up Page' });
+    useRecaptcha({ analyticsParentId });
   const locale = useCurrentLocale();
   const { i18n } = useLingui();
   const {
@@ -57,7 +59,7 @@ export function SignUpForm() {
       analytics.track('Click', {
         element_id: 'sign-up-button',
         type: 'BUTTON',
-        parent_id: 'Sign Up Page'
+        parent_id: analyticsParentId
       });
       snackbarStore.set.close();
 
@@ -69,8 +71,8 @@ export function SignUpForm() {
         isRecaptchaEnabled,
         captcha,
 
-        parent_id: 'Sign Up Page',
-        element_id: 'sign-up-button'
+        analyticsParentId,
+        analyticsElementId: 'sign-up-button'
       });
     } catch (error: any) {
       const message = getAuthErrorMessage({
@@ -87,7 +89,7 @@ export function SignUpForm() {
     analytics.track('Click', {
       element_id: `${linkType}-link`,
       type: 'BUTTON',
-      parent_id: 'Sign Up Page'
+      parent_id: analyticsParentId
     });
   };
 
@@ -127,7 +129,7 @@ export function SignUpForm() {
               analytics.track('Click', {
                 element_id: 'email-input',
                 type: 'TEXT',
-                parent_id: 'Sign Up Page'
+                parent_id: analyticsParentId
               });
             }}
           />
@@ -170,7 +172,7 @@ export function SignUpForm() {
           >
             <Trans id="sign-up.sign-up-button">Sign Up</Trans>
           </LoadingButton>
-          <SocialSignup analyticsParentId="sign-up-page" />
+          <SocialSignup analyticsParentId={analyticsParentId} />
         </Stack>
         {recaptchaElement}
       </FormContainer>

@@ -5,7 +5,7 @@ import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { StripeProvider } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
-import { UserInfoAddress } from '@/types';
+import { AnalyticsProps, UserInfoAddress } from '@/types';
 import { safeJsonParse } from '@/utils/safe-json';
 import { I18n } from '@lingui/core';
 import { useLingui } from '@lingui/react';
@@ -39,7 +39,7 @@ export type CardFormValues = {
   phoneNumber: string;
 };
 
-export type PaymentMethodUpdateProps = {
+export type PaymentMethodUpdateProps = AnalyticsProps & {
   existingPaymentMethod?: PaymentMethod | null;
   showOnlyCard?: boolean;
   paymentMethodRef: Ref<PaymentMethodRef>;
@@ -58,7 +58,9 @@ export function paymentMethodValidationSchema(i18n: I18n) {
 function PaymentMethodForm({
   paymentMethodRef,
   showOnlyCard,
-  existingPaymentMethod
+  existingPaymentMethod,
+  analyticsContext,
+  analyticsParentId = 'Payment Method'
 }: PaymentMethodUpdateProps) {
   const { i18n } = useLingui();
   const { mutateAsync: createPaymentMethod } = useCreatePaymentMethod();
@@ -113,8 +115,9 @@ function PaymentMethodForm({
         analytics.track('Click', {
           element_id: 'payment-method-submit',
           type: 'BUTTON',
-          parent_id: 'Payment Method',
+          parent_id: analyticsParentId,
           context: {
+            ...analyticsContext,
             isUpdate: !!existingPaymentMethod
           }
         });
@@ -146,8 +149,9 @@ function PaymentMethodForm({
             analytics.track('Payment Method Updated', {
               element_id: 'payment-method-form',
               type: 'FORM',
-              parent_id: 'Payment Method',
+              parent_id: analyticsParentId,
               context: {
+                ...analyticsContext,
                 last4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
@@ -159,8 +163,9 @@ function PaymentMethodForm({
             analytics.track('Payment Method Created', {
               element_id: 'payment-method-form',
               type: 'FORM',
-              parent_id: 'Payment Method',
+              parent_id: analyticsParentId,
               context: {
+                ...analyticsContext,
                 last4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
@@ -173,13 +178,15 @@ function PaymentMethodForm({
     },
     [
       handleValidate,
-      stripe,
       elements,
+      stripe,
       isLoading,
-      formContext,
+      analyticsParentId,
+      analyticsContext,
       existingPaymentMethod,
-      createPaymentMethod,
-      updatePaymentMethod
+      formContext,
+      updatePaymentMethod,
+      createPaymentMethod
     ]
   );
 
@@ -204,7 +211,8 @@ function PaymentMethodForm({
             analytics.track('Click', {
               element_id: 'payment-name-input',
               type: 'INPUT',
-              parent_id: 'Payment Method'
+              parent_id: analyticsParentId,
+              context: analyticsContext
             });
           }}
         />
@@ -220,7 +228,8 @@ function PaymentMethodForm({
           analytics.track('Click', {
             element_id: 'card-element-input',
             type: 'TEXT',
-            parent_id: 'Payment Method'
+            parent_id: analyticsParentId,
+            context: analyticsContext
           });
         }}
       />
@@ -235,7 +244,8 @@ function PaymentMethodForm({
             analytics.track('Click', {
               element_id: 'payment-phone-input',
               type: 'TEXT',
-              parent_id: 'Payment Method'
+              parent_id: analyticsParentId,
+              context: analyticsContext
             });
           }}
         />

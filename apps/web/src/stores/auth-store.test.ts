@@ -83,8 +83,9 @@ describe('authStore', () => {
         locale: 'en-US',
         isRecaptchaEnabled: false,
         captcha: '',
-        element_id: 'signup-button',
-        parent_id: 'Sign Up Page'
+        analyticsElementId: 'signup-button',
+        analyticsParentId: 'Sign Up Page',
+        analyticsContext: {}
       });
 
       const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -98,8 +99,9 @@ describe('authStore', () => {
         zoneinfo
       });
       expect(trackSignup).toHaveBeenCalledWith('testuser@email.com', {
-        element_id: 'signup-button',
-        parent_id: 'Sign Up Page'
+        analyticsElementId: 'signup-button',
+        analyticsParentId: 'Sign Up Page',
+        analyticsContext: {}
       });
       expect(window.location.pathname).toBe('/dashboard');
     });

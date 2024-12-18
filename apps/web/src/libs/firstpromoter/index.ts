@@ -4,6 +4,8 @@
 // due to the way Next.js handles environment variable exposure. Client-side
 // environment variables must be explicitly accessed through `process.env`
 // with the appropriate `NEXT_PUBLIC_` prefix.
+import { AnalyticsProps } from '@/types';
+
 const FIRSTPROMOTER_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_FIRSTPROMOTER_PUBLIC_KEY;
 
@@ -46,15 +48,22 @@ declare global {
 
 export function trackSignup(
   email: string,
-  { parent_id, element_id }: { parent_id: string; element_id: string }
+  {
+    analyticsElementId,
+    analyticsParentId,
+    analyticsContext
+  }: AnalyticsProps & {
+    analyticsElementId: string;
+  }
 ) {
   setTimeout(() => {
     try {
       if (typeof window !== 'undefined' && window.$FPROM?.trackSignup) {
         analytics.track('FirstPromoter Signup', {
-          parent_id,
-          element_id,
+          parent_id: analyticsParentId,
+          element_id: analyticsElementId,
           context: {
+            ...analyticsContext,
             email,
             ref_id: window.$FPROM.data.ref_id,
             url_ref_id: window.$FPROM.data.url_ref_id,

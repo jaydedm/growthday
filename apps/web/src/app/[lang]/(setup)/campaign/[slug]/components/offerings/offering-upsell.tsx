@@ -1,9 +1,9 @@
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
-import { Nullable } from '@/types';
+import { AnalyticsProps, Nullable } from '@/types';
 import { useEffect, useMemo } from 'react';
 import { Product } from '@/api/payments/types';
-import { StyledRadio } from '../../../../../../../components/styled-radio';
+import { StyledRadio } from '@/components/styled-radio';
 import { RenderHTML } from '@/libs/editor/html';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
@@ -13,16 +13,16 @@ import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
 import { OfferingGql } from '../../api/types';
 
-export type OfferingUpsellProps = {
+export type OfferingUpsellProps = AnalyticsProps & {
   offering: OfferingGql;
   onNext?: (offeringId?: string, selectedProduct?: Product) => void;
-  eventData?: Record<string, any>;
 };
 
 export function OfferingUpsell({
   offering,
   onNext,
-  eventData
+  analyticsParentId,
+  analyticsContext
 }: OfferingUpsellProps) {
   const filteredProducts = useMemo(
     () =>
@@ -40,9 +40,9 @@ export function OfferingUpsell({
     analytics.track('Element Visible', {
       element_id: 'upsell-offering',
       type: 'CARD',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
@@ -56,15 +56,15 @@ export function OfferingUpsell({
           })) ?? []
       }
     });
-  }, [eventData, filteredProducts, offering]);
+  }, [analyticsContext, analyticsParentId, filteredProducts, offering]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
       element_id: 'upsell-product-option',
       type: 'RADIO_BUTTONS',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
@@ -82,9 +82,9 @@ export function OfferingUpsell({
     analytics.track('Click', {
       element_id: accept ? 'upsell-accept-button' : 'upsell-decline-button',
       type: 'BUTTON',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         offeringId: offering.id,
         offeringName: offering.readableTitle,
         offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',

@@ -5,6 +5,7 @@
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
+import { AnalyticsProps } from '@/types';
 import { getRedirectUrl } from '@/utils/redirect';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
 import { Session } from 'next-auth';
@@ -34,15 +35,14 @@ export type SignInTokensInput = {
 
 export type SignInInput = SignInCredentialsInput | SignInTokensInput;
 
-export type SignUpInput = {
+export type SignUpInput = AnalyticsProps & {
   email: string;
   locale: string;
   captcha: string;
   isRecaptchaEnabled: boolean;
 
   // Marketing input
-  parent_id: string;
-  element_id: string;
+  analyticsElementId: string;
 };
 
 function isTokensInput(input: SignInInput): input is SignInTokensInput {
@@ -159,8 +159,9 @@ export const authStore = createStore('auth')<AuthStore>({
       }
 
       trackSignup(input.email, {
-        parent_id: input.parent_id,
-        element_id: input.element_id
+        analyticsParentId: input.analyticsParentId,
+        analyticsContext: input.analyticsContext,
+        analyticsElementId: input.analyticsElementId
       });
 
       const session = await getSession();

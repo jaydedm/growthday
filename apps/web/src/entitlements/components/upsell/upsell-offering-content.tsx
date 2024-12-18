@@ -38,6 +38,8 @@ const PaymentMethodUpdateDialog = dynamic(
   { ssr: false }
 );
 
+const analyticsParentId = 'Upsell Modal';
+
 export function UpsellOfferingContent({
   offeringId
 }: UpsellOfferingContentProps) {
@@ -75,7 +77,7 @@ export function UpsellOfferingContent({
     filteredProducts?.[0]?.product
   );
 
-  const eventData: Record<string, any> = useMemo(
+  const analyticsContext: Record<string, any> = useMemo(
     () => ({
       offeringId: offering?.id,
       offeringName: offering?.readableTitle,
@@ -92,8 +94,8 @@ export function UpsellOfferingContent({
   );
 
   const purchaseProducts = usePurchaseProducts({
-    parent_id: 'Upsell Modal',
-    eventData
+    analyticsParentId,
+    analyticsContext
   });
 
   useEffect(() => {
@@ -101,22 +103,22 @@ export function UpsellOfferingContent({
       analytics.track('Element Visible', {
         element_id: 'upsell-offering-modal',
         type: 'MODAL',
-        parent_id: 'Upsell Modal',
+        parent_id: analyticsParentId,
         context: {
-          ...eventData,
+          ...analyticsContext,
           hasPaymentMethod: !!paymentMethodId
         }
       });
     }
-  }, [offering, paymentMethodId, eventData]);
+  }, [offering, paymentMethodId, analyticsContext]);
 
   const handleClose = () => {
     if (offering) {
       analytics.track('Click', {
         element_id: 'upsell-modal-close',
         type: 'BUTTON',
-        parent_id: 'Upsell Modal',
-        context: eventData
+        parent_id: analyticsParentId,
+        context: analyticsContext
       });
     }
     entitlementsStore.set.upsellOfferingModalId('');
@@ -127,9 +129,9 @@ export function UpsellOfferingContent({
       analytics.track('Click', {
         element_id: 'upsell-product-option',
         type: 'RADIO_BUTTONS',
-        parent_id: 'Upsell Modal',
+        parent_id: analyticsParentId,
         context: {
-          ...eventData,
+          ...analyticsContext,
           productId: product.id,
           productName: product.name,
           productDescription: product.description,
@@ -150,9 +152,9 @@ export function UpsellOfferingContent({
           analytics.track('Click', {
             element_id: 'add-payment-method-button',
             type: 'BUTTON',
-            parent_id: 'Upsell Modal',
+            parent_id: analyticsParentId,
             context: {
-              ...eventData,
+              ...analyticsContext,
               selectedProductName: selectedProduct?.name ?? '',
               selectedProductDescription: selectedProduct?.description ?? '',
               selectedProductNamespace: selectedProduct?.productNamespace ?? '',
@@ -171,9 +173,9 @@ export function UpsellOfferingContent({
         analytics.track('Click', {
           element_id: 'upsell-purchase-button',
           type: 'BUTTON',
-          parent_id: 'Upsell Modal',
+          parent_id: analyticsParentId,
           context: {
-            ...eventData,
+            ...analyticsContext,
             selectedProductName: selectedProduct?.name ?? '',
             selectedProductDescription: selectedProduct?.description ?? '',
             selectedProductNamespace: selectedProduct?.productNamespace ?? '',
@@ -232,6 +234,8 @@ export function UpsellOfferingContent({
           onComplete={(stripePaymentMethod) =>
             handleSubmit(stripePaymentMethod.id)
           }
+          analyticsParentId={analyticsParentId}
+          analyticsContext={analyticsContext}
           {...bindDialog(paymentDialogState)}
         />
       )}

@@ -178,7 +178,10 @@ export function GiftSubscriptionCheckoutDialog({
             Complete Payment, and send your gift!
           </Trans>
         </Typography>
-        <InlinePaymentMethod paymentMethodRef={paymentMethodRef} />
+        <InlinePaymentMethod
+          paymentMethodRef={paymentMethodRef}
+          analyticsParentId="Gift Subscriptions Page"
+        />
         <Suspense fallback={<OrderSummarySkeleton />}>
           <OrderSummary control={control} />
         </Suspense>

@@ -25,6 +25,11 @@ export type OverridePathToArray<
     : T
   : { [P in keyof T]: P extends Extract<K, keyof T> ? T[P][] : T[P] };
 
+export type AnalyticsProps = {
+  analyticsParentId: string;
+  analyticsContext?: Record<string, any>;
+};
+
 export type User = {
   // identification attributes
   'cognito:username': string;

@@ -4,6 +4,7 @@ import outputs from '@/__generated__/amplify_outputs.json';
 import facebookLogo from '@/assets/logos/facebook.webp';
 import googleLogo from '@/assets/logos/google.webp';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { AnalyticsProps } from '@/types';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
@@ -15,9 +16,7 @@ import Typography from '@mui/material/Typography';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 
-export type SocialSignupButtonsProps = StackProps & {
-  analyticsParentId: string;
-};
+export type SocialSignupButtonsProps = StackProps & AnalyticsProps;
 
 const identityProviders = outputs.auth.oauth.identity_providers;
 
@@ -50,6 +49,7 @@ export function SocialSignupSkeleton() {
 
 export function SocialSignup({
   analyticsParentId,
+  analyticsContext,
   ...stackProps
 }: SocialSignupButtonsProps) {
   const { i18n } = useLingui();
@@ -59,7 +59,8 @@ export function SocialSignup({
       analytics.track('Click', {
         element_id: 'google-sign-up-button',
         type: 'BUTTON',
-        parent_id: analyticsParentId
+        parent_id: analyticsParentId,
+        context: analyticsContext
       });
       await signIn('google');
     } catch (e) {
@@ -74,7 +75,8 @@ export function SocialSignup({
       analytics.track('Click', {
         element_id: 'facebook-sign-up-button',
         type: 'BUTTON',
-        parent_id: analyticsParentId
+        parent_id: analyticsParentId,
+        context: analyticsContext
       });
       await signIn('facebook');
     } catch (e) {

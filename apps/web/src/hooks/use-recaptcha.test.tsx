@@ -42,7 +42,7 @@ describe('useRecaptcha', () => {
 
   it('should execute Recaptcha when enabled and resolve with a token', async () => {
     const { result } = renderHook(() =>
-      useRecaptcha({ parent_id: 'Recaptcha Parent' })
+      useRecaptcha({ analyticsParentId: 'Recaptcha Parent' })
     );
 
     render(result.current.recaptchaElement);
@@ -59,7 +59,7 @@ describe('useRecaptcha', () => {
     delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
     const { result } = renderHook(() =>
-      useRecaptcha({ parent_id: 'Recaptcha Parent' })
+      useRecaptcha({ analyticsParentId: 'Recaptcha Parent' })
     );
     expect(result.current.recaptchaElement).toBeNull();
   });
@@ -68,7 +68,7 @@ describe('useRecaptcha', () => {
     delete process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
     const { result } = renderHook(() =>
-      useRecaptcha({ parent_id: 'Recaptcha Parent' })
+      useRecaptcha({ analyticsParentId: 'Recaptcha Parent' })
     );
     await expect(result.current.executeRecaptcha()).resolves.toEqual('');
   });

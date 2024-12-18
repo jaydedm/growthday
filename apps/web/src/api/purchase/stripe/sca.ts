@@ -1,4 +1,5 @@
 import type { Schema } from '@/schema';
+import { AnalyticsProps } from '@/types';
 import { Stripe } from '@stripe/stripe-js';
 import { compact } from 'lodash-es';
 import { PurchaseFlowState, PurchaseResponse } from '../types';
@@ -14,13 +15,14 @@ export async function handleSCAFlow(
   stripe: Stripe | null | undefined,
   responses: PurchaseResponse[],
   paymentMethodId: string | null | undefined,
-  parent_id: string
+  analyticsProps: AnalyticsProps
 ): Promise<PurchaseFlowState> {
   analytics.track('SCA Flow Start', {
     element_id: 'sca-flow',
     type: 'FORM',
-    parent_id,
+    parent_id: analyticsProps.analyticsParentId,
     context: {
+      ...analyticsProps.analyticsContext,
       hasPaymentMethod: !!paymentMethodId,
       responseTypes: responses.map((r) => r.type),
       totalPaymentIntents: responses.reduce(
@@ -41,8 +43,9 @@ export async function handleSCAFlow(
     analytics.track('SCA Intent Processing', {
       element_id: 'sca-flow',
       type: 'FORM',
-      parent_id,
+      parent_id: analyticsProps.analyticsParentId,
       context: {
+        ...analyticsProps.analyticsContext,
         responseType: response.type,
         intentCount: paymentIntents.length
       }
@@ -68,8 +71,9 @@ export async function handleSCAFlow(
           analytics.track('SCA Intent Confirmed', {
             element_id: 'sca-flow',
             type: 'FORM',
-            parent_id,
+            parent_id: analyticsProps.analyticsParentId,
             context: {
+              ...analyticsProps.analyticsContext,
               responseType: 'membership',
               intentId: intent.id,
               intentType: intent.type
@@ -88,8 +92,9 @@ export async function handleSCAFlow(
           analytics.track('SCA Intent Confirmed', {
             element_id: 'sca-flow',
             type: 'FORM',
-            parent_id,
+            parent_id: analyticsProps.analyticsParentId,
             context: {
+              ...analyticsProps.analyticsContext,
               responseType: 'offer',
               confirmedIntents: confirmedIntents.map((intent) => ({
                 id: intent.id,
@@ -103,8 +108,9 @@ export async function handleSCAFlow(
       analytics.track('SCA Intent Error', {
         element_id: 'sca-flow',
         type: 'FORM',
-        parent_id,
+        parent_id: analyticsProps.analyticsParentId,
         context: {
+          ...analyticsProps.analyticsContext,
           error: error instanceof Error ? error.message : 'Unknown error',
           responseType: response.type
         }
@@ -116,8 +122,9 @@ export async function handleSCAFlow(
   analytics.track('SCA Flow Complete', {
     element_id: 'sca-flow',
     type: 'FORM',
-    parent_id,
+    parent_id: analyticsProps.analyticsParentId,
     context: {
+      ...analyticsProps.analyticsContext,
       hasOffers: !!result.offers,
       hasMembership: !!result.subscription,
       totalConfirmedIntents:

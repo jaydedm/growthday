@@ -30,6 +30,7 @@ export type CampaignPageContentProps = {
 };
 
 const formId = 'campaign-form';
+const analyticsParentId = 'Campaign Page';
 
 export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const { data: campaign } = useStreamingGetCampaign(slug);
@@ -44,7 +45,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const isFree = isFreeOffering(mainOffering);
   const marketingData = getMarketingReferralCookie();
 
-  const eventData: Record<string, any> = useMemo(
+  const analyticsContext: Record<string, any> = useMemo(
     () => ({
       campaignId: campaign?.id,
       offeringStackId: campaign?.offeringStackId,
@@ -77,9 +78,9 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   );
 
   const purchaseProducts = usePurchaseProducts({
-    parent_id: 'Campaign Page',
-    marketingData,
-    eventData
+    analyticsParentId,
+    analyticsContext,
+    marketingData
   });
   const [isOrderBumpSelected, setIsOrderBumpSelected] = useState(false);
 
@@ -100,9 +101,9 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     analytics.track('Campaign Flow Complete', {
       element_id: 'campaign-flow',
       type: 'FLOW',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         hasUpsell: !!campaign?.offeringStack.upsell,
         hasOrderBump: !!orderBump,
         orderBumpSelected: isOrderBumpSelected,
@@ -172,7 +173,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     analytics.track('Click', {
       element_id: `${linkType}-link`,
       type: 'BUTTON',
-      parent_id: 'Campaign Page'
+      parent_id: analyticsParentId,
+      context: analyticsContext
     });
   };
 
@@ -202,7 +204,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         {title}
       </Typography>
       <OfferingMain
-        eventData={eventData}
+        analyticsParentId={analyticsParentId}
+        analyticsContext={analyticsContext}
         isOptedIn={isOptedIn}
         offering={mainOffering}
         isFree={isFree}
@@ -212,7 +215,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       >
         {orderBump && (
           <OfferingOrderBump
-            eventData={eventData}
+            analyticsParentId={analyticsParentId}
+            analyticsContext={analyticsContext}
             offering={orderBump}
             onSelect={setIsOrderBumpSelected}
           />

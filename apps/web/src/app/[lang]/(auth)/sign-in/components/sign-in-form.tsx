@@ -38,6 +38,8 @@ function validationSchemaResolver(i18n: I18n) {
   return yupResolver(schema);
 }
 
+const analyticsParentId = 'Sign In Page';
+
 export function SignInForm({
   ForgotPasswordProps,
   hideSocialSignup,
@@ -66,7 +68,7 @@ export function SignInForm({
       analytics.track('Click', {
         element_id: 'sign-in-button',
         type: 'BUTTON',
-        parent_id: 'sign-in-page'
+        parent_id: analyticsParentId
       });
       snackbarStore.set.close();
 
@@ -100,7 +102,7 @@ export function SignInForm({
             analytics.track('Click', {
               element_id: 'email-input',
               type: 'TEXT',
-              parent_id: 'sign-in-page'
+              parent_id: analyticsParentId
             });
           }}
         />
@@ -115,7 +117,7 @@ export function SignInForm({
             analytics.track('Click', {
               element_id: 'password-input',
               type: 'TEXT',
-              parent_id: 'sign-in-page'
+              parent_id: analyticsParentId
             });
           }}
         />
@@ -129,7 +131,7 @@ export function SignInForm({
             analytics.track('Click', {
               element_id: 'forgot-password-button',
               type: 'BUTTON',
-              parent_id: 'sign-in-page'
+              parent_id: analyticsParentId
             });
             ForgotPasswordProps?.onClick?.(event);
           }}
@@ -154,7 +156,9 @@ export function SignInForm({
           <Trans id="sign-in.sign-in-button">Log In</Trans>
         </LoadingButton>
 
-        {!hideSocialSignup && <SocialSignup analyticsParentId="sign-in-page" />}
+        {!hideSocialSignup && (
+          <SocialSignup analyticsParentId={analyticsParentId} />
+        )}
       </Stack>
     </FormContainer>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { authStore } from '@/stores/auth-store';
+import { AnalyticsProps } from '@/types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
 import { PaymentMethod as StripePaymentMethod } from '@stripe/stripe-js';
@@ -22,11 +23,12 @@ import DialogContent from '@mui/material/DialogContent';
 import { PaymentMethod } from '@/api/payments/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-type PaymentMethodUpdateDialogProps = DialogProps & {
-  paymentMethod?: PaymentMethod | null;
-  skipAddUpdateInBackend?: boolean;
-  onComplete?: (stripePaymentMethod: StripePaymentMethod) => void;
-};
+type PaymentMethodUpdateDialogProps = DialogProps &
+  AnalyticsProps & {
+    paymentMethod?: PaymentMethod | null;
+    skipAddUpdateInBackend?: boolean;
+    onComplete?: (stripePaymentMethod: StripePaymentMethod) => void;
+  };
 
 const formId = 'payment-method-form-update';
 
@@ -34,6 +36,8 @@ export function PaymentMethodUpdateDialog({
   paymentMethod,
   onComplete,
   skipAddUpdateInBackend,
+  analyticsParentId,
+  analyticsContext,
   ...props
 }: PaymentMethodUpdateDialogProps) {
   const { i18n } = useLingui();
@@ -86,6 +90,8 @@ export function PaymentMethodUpdateDialog({
           }}
         >
           <PaymentMethodUpdate
+            analyticsParentId={analyticsParentId}
+            analyticsContext={analyticsContext}
             paymentMethodRef={paymentMethodRef}
             existingPaymentMethod={paymentMethod}
           />

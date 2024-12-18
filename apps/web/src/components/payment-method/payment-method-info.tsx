@@ -1,4 +1,5 @@
 import { PaymentMethod } from '@/api/payments/types';
+import { AnalyticsProps } from '@/types';
 import Box from '@mui/material/Box';
 import { PaymentMethodUpdateDialog } from './payment-method-update-dialog';
 import { Trans } from '@lingui/macro';
@@ -12,11 +13,15 @@ import {
 } from 'material-ui-popup-state/hooks';
 import { PaymentIcon, PaymentType } from 'react-svg-credit-card-payment-icons';
 
-export type PaymentMethodInfoProps = {
+export type PaymentMethodInfoProps = AnalyticsProps & {
   paymentMethod: PaymentMethod;
 };
 
-export function PaymentMethodInfo({ paymentMethod }: PaymentMethodInfoProps) {
+export function PaymentMethodInfo({
+  paymentMethod,
+  analyticsParentId,
+  analyticsContext
+}: PaymentMethodInfoProps) {
   const popupState = usePopupState({
     variant: 'dialog'
   });
@@ -28,6 +33,8 @@ export function PaymentMethodInfo({ paymentMethod }: PaymentMethodInfoProps) {
       {popupState.isOpen && (
         <PaymentMethodUpdateDialog
           {...bindDialog(popupState)}
+          analyticsParentId={analyticsParentId}
+          analyticsContext={analyticsContext}
           paymentMethod={paymentMethod}
         />
       )}

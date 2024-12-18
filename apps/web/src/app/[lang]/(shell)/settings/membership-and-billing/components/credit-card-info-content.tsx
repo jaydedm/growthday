@@ -24,6 +24,8 @@ const PaymentMethodUpdateDialog = dynamic(
   }
 );
 
+const analyticsParentId = 'Membership & Billing';
+
 export function CreditCardInfoContent() {
   const popupState = usePopupState({
     variant: 'dialog'
@@ -34,7 +36,10 @@ export function CreditCardInfoContent() {
     return (
       <>
         {popupState.isOpen && (
-          <PaymentMethodUpdateDialog {...bindDialog(popupState)} />
+          <PaymentMethodUpdateDialog
+            {...bindDialog(popupState)}
+            analyticsParentId={analyticsParentId}
+          />
         )}
         <Box
           display="flex"
@@ -64,5 +69,10 @@ export function CreditCardInfoContent() {
     );
   }
 
-  return <PaymentMethodInfo paymentMethod={data} />;
+  return (
+    <PaymentMethodInfo
+      paymentMethod={data}
+      analyticsParentId={analyticsParentId}
+    />
+  );
 }

@@ -2,7 +2,7 @@ import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { OfferingMedia } from '@/entitlements/components/offerings/offering-media';
 import { RenderHTML } from '@/libs/editor/html';
-import { Nullable } from '@/types';
+import { AnalyticsProps, Nullable } from '@/types';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Collapse } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -13,9 +13,8 @@ import { campaignStore } from '../../store/campaign-store';
 import { CampaignForm, CampaignFormInput } from '../campaign-form';
 import { StyledRadio } from '../../../../../../../components/styled-radio';
 
-export type OfferingMainProps = {
+export type OfferingMainProps = AnalyticsProps & {
   email?: string;
-  eventData?: Record<string, any>;
   offering: Offering;
   isOptedIn?: boolean;
   isFree: boolean;
@@ -31,14 +30,15 @@ export type OfferingMainProps = {
 
 export function OfferingMain({
   email,
-  eventData,
   offering,
   isOptedIn,
   isFree,
   children,
   formId,
   afterSubmit,
-  setIsOptedIn
+  setIsOptedIn,
+  analyticsParentId,
+  analyticsContext
 }: OfferingMainProps) {
   const loading = campaignStore.useTracked.loading();
   const filteredProducts = useMemo(
@@ -55,9 +55,9 @@ export function OfferingMain({
     analytics.track('Element Visible', {
       element_id: 'main-offering',
       type: 'CARD',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         products:
           filteredProducts?.map((item) => ({
             priceId: item.product.priceId,
@@ -68,15 +68,15 @@ export function OfferingMain({
           })) ?? []
       }
     });
-  }, [offering, isFree, eventData, filteredProducts]);
+  }, [offering, isFree, analyticsContext, filteredProducts, analyticsParentId]);
 
   const handleProductSelect = (product: Product) => {
     analytics.track('Click', {
       element_id: 'main-product-option',
       type: 'RADIO_BUTTONS',
-      parent_id: 'Campaign Page',
+      parent_id: analyticsParentId,
       context: {
-        ...eventData,
+        ...analyticsContext,
         selectedProductName: product.name,
         selectedProductDescription: product.description,
         selectedProductNamespace: product.productNamespace,
@@ -92,9 +92,9 @@ export function OfferingMain({
       analytics.track('Click', {
         element_id: 'main-offering-submit',
         type: 'BUTTON',
-        parent_id: 'Campaign Page',
+        parent_id: analyticsParentId,
         context: {
-          ...eventData,
+          ...analyticsContext,
           selectedProductName: selectedProduct?.name,
           selectedProductDescription: selectedProduct?.description,
           selectedProductNamespace: selectedProduct?.productNamespace,
@@ -110,9 +110,9 @@ export function OfferingMain({
       analytics.track('Email Opt-In', {
         element_id: 'email-open-in-button',
         type: 'FORM',
-        parent_id: 'Campaign Page',
+        parent_id: analyticsParentId,
         context: {
-          ...eventData,
+          ...analyticsContext,
           email: data.email
         }
       });
@@ -142,6 +142,8 @@ export function OfferingMain({
         media={offering.media}
       />
       <CampaignForm
+        analyticsParentId={analyticsParentId}
+        analyticsContext={analyticsContext}
         email={email}
         skipPaymentMethod={!isOptedIn || isFree}
         onSubmit={!isOptedIn ? handleOptIn : undefined}
