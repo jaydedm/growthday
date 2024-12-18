@@ -22,6 +22,7 @@ import { useRef, useState } from 'react';
 import { useCreateCommentMutation } from '../../api/comments/create';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
+import { LockOutlined } from '@mui/icons-material';
 
 export function EntityCommentsEditor({
   threadId,
@@ -69,7 +70,9 @@ export function EntityCommentsEditor({
   const isEmpty = !value?.length;
   const submitComment = async () => {
     const isReply = mode === CommentType.REPLY;
-    const trackingElId = isReply ? 'reply-submit' :  'create-comment-submit-button'
+    const trackingElId = isReply
+      ? 'reply-submit'
+      : 'create-comment-submit-button';
 
     analytics.track('Click', {
       element_id: trackingElId,
@@ -81,7 +84,7 @@ export function EntityCommentsEditor({
       return;
     }
 
-   const creationType = isReply ? CommentType.REPLY : CommentType.COMMENT
+    const creationType = isReply ? CommentType.REPLY : CommentType.COMMENT;
 
     await createCommentMutation({
       threadId: threadId,
@@ -113,8 +116,8 @@ export function EntityCommentsEditor({
     justifyContent: 'flex-end'
   }));
 
-  const StyledActionButton = styled(LoadingButton)(({ theme }) => ({
-    maxWidth: '5rem',
+  const StyledActionButton = styled(LoadingButton)(({ startIcon, theme }) => ({
+    maxWidth: startIcon ? '7rem' : '5rem',
     fontWeight: '600'
   }));
 
@@ -124,16 +127,24 @@ export function EntityCommentsEditor({
 
   return (
     <Box
-      sx={{
-        position: 'relative',
-        color: muiTheme.palette.text.primary,
-        width: '100%',
-        pointerEvents: !isEntitled ? 'none' : undefined,
-        ...(isSecondary
-          ? {
-              marginLeft: '-0.25rem'
-            }
-          : {})
+      sx={[
+        {
+          position: 'relative',
+          color: muiTheme.palette.text.primary,
+          width: '100%',
+          ...(isSecondary
+            ? {
+                marginLeft: '-0.25rem'
+              }
+            : {})
+        },
+        !isEntitled && { cursor: 'pointer' }
+      ]}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!isEntitled) {
+          showUpsell();
+        }
       }}
     >
       <Editor
@@ -142,11 +153,10 @@ export function EntityCommentsEditor({
         noBorder
         ref={editorRef}
         content={value}
+        editable={isEntitled}
         onChange={(val) => {
           if (isEntitled) {
             setValue(val);
-          } else {
-            showUpsell();
           }
         }}
         placeholder={
@@ -182,7 +192,8 @@ export function EntityCommentsEditor({
           <StyledActionButton
             loading={commentIsCreating}
             onClick={submitComment}
-            disabled={!userProfileId || isEmpty}
+            disabled={!userProfileId || isEmpty || !isEntitled}
+            startIcon={!isEntitled && <LockOutlined />}
           >
             <Trans id="entity-comment.comment">Comment</Trans>
           </StyledActionButton>
@@ -194,7 +205,11 @@ export function EntityCommentsEditor({
           {!!onCancelHandler && (
             <Button
               variant="text"
-              onClick={() => onCancelHandler()}
+              onClick={(e) => {
+                // Do not open upsell if present
+                e.stopPropagation();
+                onCancelHandler();
+              }}
               color="inherit"
               size="small"
             >
@@ -203,7 +218,8 @@ export function EntityCommentsEditor({
           )}
           <StyledActionButton
             loading={commentIsCreating}
-            disabled={!userProfileId || isEmpty}
+            disabled={!userProfileId || isEmpty || !isEntitled}
+            startIcon={!isEntitled && <LockOutlined />}
             onClick={() => {
               submitComment();
             }}
@@ -217,15 +233,19 @@ export function EntityCommentsEditor({
         <StyledActionsContainer isSecondary>
           <Button
             variant="text"
-            onClick={() => onCancelHandler?.()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onCancelHandler?.();
+            }}
             color="inherit"
             size="small"
           >
             <Trans id="entity-comment.cancel">Cancel</Trans>
           </Button>
           <StyledActionButton
-            disabled={!userProfileId || isEmpty}
+            disabled={!userProfileId || isEmpty || !isEntitled}
             loading={onSubmitLoading}
+            startIcon={!isEntitled && <LockOutlined />}
             onClick={() => onSubmitHandler?.(value, images)}
           >
             <Trans id="common.save">Save</Trans>
