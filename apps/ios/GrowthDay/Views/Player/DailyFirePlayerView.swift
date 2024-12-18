@@ -6,6 +6,7 @@ struct DailyFirePlayer: View {
     @Environment(MediaPlayerModel.self) private var player
     @Environment(GrowthLoop.self) private var growthLoop
     @Environment(Streaks.self) private var streaks
+    @Environment(\.openURL) private var openUrl
     @Environment(\.modelContext) private var modelContext
     @Binding var dailyFire: DailyFire?
     @State private var hasLikedDailyFire = false
@@ -210,6 +211,7 @@ struct DailyFirePlayer: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .allowsHitTesting(true)
+                .environment(\.openURL, OpenURLAction(handler: handleDescriptionLink))
                 
                 Spacer()
             }
@@ -224,6 +226,17 @@ struct DailyFirePlayer: View {
         } else {
             playbackIcon = "play.fill"
         }
+    }
+    
+    private func handleDescriptionLink(_ url: URL) -> OpenURLAction.Result {
+        var path = url.relativePath.dropFirst()
+                            
+        if url.host() == "app.growthday.com",
+           let newUrl = URL(string: "growthday://\(path)") {
+            openUrl(newUrl)
+        }
+        
+        return .handled
     }
     
     
