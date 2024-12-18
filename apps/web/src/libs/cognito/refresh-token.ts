@@ -4,7 +4,7 @@ import {
   CognitoUserSession,
   CognitoUser
 } from 'amazon-cognito-identity-js';
-import { getCognitoUser } from './get-cognito-user';
+import { getCognitoUser } from './cognito-utils';
 
 type RefreshTokenInput = {
   /**

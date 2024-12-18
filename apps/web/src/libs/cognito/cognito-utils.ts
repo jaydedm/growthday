@@ -7,18 +7,22 @@ import {
   ICognitoUserPoolData
 } from 'amazon-cognito-identity-js';
 
-export function getCognitoUser(
-  username: string,
-  authFlowType: AuthFlowType = AuthFlowType.USER_PASSWORD_AUTH
-) {
+export function getCognitoPool() {
   const poolData: ICognitoUserPoolData = {
     UserPoolId: outputs.auth.user_pool_id,
     ClientId: outputs.auth.user_pool_client_id
   };
-  const userPool = new CognitoUserPool(poolData);
+  return new CognitoUserPool(poolData);
+}
+
+export function getCognitoUser(
+  email: string,
+  authFlowType: AuthFlowType = AuthFlowType.USER_PASSWORD_AUTH
+) {
+  const userPool = getCognitoPool();
 
   const userData: ICognitoUserData = {
-    Username: username,
+    Username: email,
     Pool: userPool
   };
   const cognitoUser = new CognitoUser(userData);

@@ -1,4 +1,4 @@
-import { getCognitoUser } from './get-cognito-user';
+import { getCognitoUser } from './cognito-utils';
 import {
   AuthenticationDetails,
   CognitoUser,
@@ -31,23 +31,25 @@ async function cognitoLogin(
   });
 }
 
-export async function authenticateUser(input: {
-  username: string;
+export type AuthenticateUserInput = {
+  email: string;
   password: string;
-}) {
+};
+
+export async function authenticateUser(input: AuthenticateUserInput) {
   const authenticationDetails = new AuthenticationDetails({
-    Username: input.username,
+    Username: input.email,
     Password: input.password
   });
 
-  const cognitoUser = getCognitoUser(input.username);
+  const cognitoUser = getCognitoUser(input.email);
 
   try {
     return await cognitoLogin(cognitoUser, authenticationDetails);
   } catch (error: any) {
     if (error.message?.includes('PASSWORD_MIGRATION_REQUIRED')) {
       const authenticationDetailsWithMetadata = new AuthenticationDetails({
-        Username: input.username,
+        Username: input.email,
         Password: input.password,
         ClientMetadata: {
           password: input.password
@@ -55,5 +57,6 @@ export async function authenticateUser(input: {
       });
       return await cognitoLogin(cognitoUser, authenticationDetailsWithMetadata);
     }
+    throw error;
   }
 }

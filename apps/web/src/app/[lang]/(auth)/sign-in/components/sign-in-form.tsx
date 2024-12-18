@@ -14,23 +14,18 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
-import { authStore } from '@/stores/auth-store';
-
-type SignInFormInput = {
-  email: string;
-  password: string;
-};
+import { authStore, SignInCredentialsInput } from '@/stores/auth-store';
 
 export type SignInFormProps = {
   ForgotPasswordProps?: LinkProps;
   hideSocialSignup?: boolean;
   skipRedirect?: boolean;
   afterSubmit?: () => void | Promise<void>;
-  defaultValues?: Partial<SignInFormInput>;
+  defaultValues?: Partial<SignInCredentialsInput>;
 };
 
 function validationSchemaResolver(i18n: I18n) {
-  const schema: yup.ObjectSchema<SignInFormInput> = yup.object().shape({
+  const schema: yup.ObjectSchema<SignInCredentialsInput> = yup.object().shape({
     email: yup
       .string()
       .required(i18n.t('validations.required'))
@@ -57,7 +52,7 @@ export function SignInForm({
     setFalse: endLoading
   } = useBoolean();
 
-  const formContext = useForm<SignInFormInput>({
+  const formContext = useForm<SignInCredentialsInput>({
     defaultValues: {
       email: defaultValues?.email || '',
       password: defaultValues?.password || ''
@@ -65,7 +60,7 @@ export function SignInForm({
     resolver: validationSchemaResolver(i18n)
   });
 
-  const handleSignIn = async (data: SignInFormInput) => {
+  const handleSignIn = async (data: SignInCredentialsInput) => {
     startLoading();
     try {
       analytics.track('Click', {
@@ -75,13 +70,7 @@ export function SignInForm({
       });
       snackbarStore.set.close();
 
-      await authStore.set.signIn(
-        {
-          username: data.email,
-          password: data.password
-        },
-        skipRedirect
-      );
+      await authStore.set.signIn(data, skipRedirect);
 
       await afterSubmit?.();
     } catch (e) {

@@ -6,18 +6,23 @@ import {
 } from '@/api/payments/query-options';
 import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
 import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
-import { compact, maxBy, partition } from 'lodash-es';
+import { maxBy, partition } from 'lodash-es';
 import { useSession } from 'next-auth/react';
 import { useRouter } from '@/hooks/use-router';
 import { useCallback } from 'react';
 import { usePurchaseOffers, useUpdateSubscription } from './mutations';
-import { PurchaseFlowState, PurchaseOfferingProduct } from './types';
+import {
+  PurchaseFlowState,
+  PurchaseOfferingProduct,
+  PurchaseResponse
+} from './types';
 import { handleSCAFlow } from './stripe/sca';
 import { getOfferType, isMembershipProduct } from './utils';
 
@@ -43,23 +48,25 @@ async function executePurchase({
   paymentMethodId?: string;
   parent_id: string;
 }) {
-  // Create and execute purchase promises for both offers and subscriptions
-  const promises = compact([
-    state.offers &&
-      purchaseOffers(state.offers).then((result) => ({
-        input: state.offers!,
-        result,
-        type: 'offer' as const
-      })),
-    state.subscription &&
-      updateSubscription(state.subscription).then((result) => ({
-        input: state.subscription!,
-        result,
-        type: 'membership' as const
-      }))
-  ]);
+  const responses: PurchaseResponse[] = [];
 
-  const responses = await Promise.all(promises);
+  if (state.subscription) {
+    const subscriptionResult = await updateSubscription(state.subscription);
+    responses.push({
+      input: state.subscription,
+      result: subscriptionResult,
+      type: 'membership' as const
+    });
+  }
+
+  if (state.offers) {
+    const offerResult = await purchaseOffers(state.offers);
+    responses.push({
+      input: state.offers,
+      result: offerResult,
+      type: 'offer' as const
+    });
+  }
 
   // Check if any response requires SCA
   const requiresSCA = responses.some(
@@ -112,10 +119,36 @@ export function usePurchaseProducts({
   const { update: updateSession } = useSession();
   const router = useRouter();
 
+  const postPurchaseInvalidations = useStableCallback(() => {
+    setTimeout(async () => {
+      const user = authStore.get.user();
+      if (user) {
+        if (
+          !user['custom:stripe_customer_id'] ||
+          !user['custom:stripe_payment_id']
+        ) {
+          await updateSession({});
+          router.refresh();
+        }
+
+        // Invalidate relevant queries after successful purchase
+        const queries = [
+          getEntitlementsQueryKey(user.id),
+          listStripeSubscriptionsQueryKey(user.id),
+          listStripeTransactionsQueryKey(user.id)
+        ];
+        queries.forEach((queryKey) =>
+          queryClient.invalidateQueries({ queryKey })
+        );
+      }
+    }, 300);
+  });
+
   return useCallback(
     async (
       offeringProducts: PurchaseOfferingProduct[],
-      ids?: { campaignId: string; offeringStackId?: string | null }
+      ids?: { campaignId: string; offeringStackId?: string | null },
+      stripePaymentMethodId?: string
     ) => {
       try {
         analytics.track('Purchase Start', {
@@ -141,6 +174,9 @@ export function usePurchaseProducts({
         if (!user) throw new Error('UNAUTHORIZED');
         if (!offeringProducts.length) throw new Error('NO_PRODUCTS');
 
+        const paymentMethodId =
+          stripePaymentMethodId || user['custom:stripe_payment_id'];
+
         const offeringWithProducts = offeringProducts.filter(
           ({ product }) => product
         );
@@ -164,7 +200,8 @@ export function usePurchaseProducts({
               offeringIds: [...(acc.offeringIds ?? []), offeringId],
               marketingData,
               offeringStackId: ids?.offeringStackId,
-              campaignId: ids?.campaignId
+              campaignId: ids?.campaignId,
+              paymentMethodId
             }),
             { offerIds: [], offerTypes: [] }
           );
@@ -181,22 +218,10 @@ export function usePurchaseProducts({
             priceId: membershipProduct.product.priceId!,
             marketingData,
             offeringStackId: ids?.offeringStackId,
-            campaignId: ids?.campaignId
+            campaignId: ids?.campaignId,
+            paymentMethodId
           };
         }
-
-        analytics.track('Purchase Processing', {
-          element_id: 'purchase-flow',
-          type: 'FORM',
-          parent_id,
-          context: {
-            ...eventData,
-            hasOffers: !!state.offers,
-            hasMembership: !!state.subscription,
-            offerTypes: state.offers?.offerTypes,
-            membershipOffering: membershipProduct?.offeringId
-          }
-        });
 
         // Execute the purchase flow
         await executePurchase({
@@ -205,7 +230,7 @@ export function usePurchaseProducts({
           purchaseOffers: purchaseOffers.mutateAsync,
           updateSubscription: updateSubscription.mutateAsync,
           state,
-          paymentMethodId: user['custom:stripe_payment_id']
+          paymentMethodId
         });
 
         // Track successful purchase
@@ -228,20 +253,7 @@ export function usePurchaseProducts({
           }
         });
 
-        if (!user['custom:stripe_customer_id']) {
-          await updateSession();
-          router.refresh();
-        }
-
-        // Invalidate relevant queries after successful purchase
-        const queries = [
-          getEntitlementsQueryKey(user.id),
-          listStripeSubscriptionsQueryKey(user.id),
-          listStripeTransactionsQueryKey(user.id)
-        ];
-        queries.forEach((queryKey) =>
-          queryClient.invalidateQueries({ queryKey })
-        );
+        postPurchaseInvalidations();
       } catch (error) {
         analytics.track('Purchase Error', {
           element_id: 'purchase-flow',
@@ -274,15 +286,13 @@ export function usePurchaseProducts({
       }
     },
     [
+      postPurchaseInvalidations,
       parent_id,
       eventData,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,
       marketingData,
-      updateSession,
-      router,
-      queryClient,
       linguiCtx.i18n
     ]
   );

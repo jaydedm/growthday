@@ -111,9 +111,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     });
   };
 
-  const handleSubmit = async (skipPaymentMethodCheck?: boolean) => {
+  const handleSubmit = async (stripePaymentMethodId?: string | undefined) => {
     if (selectedOfferingProductsRef.current.length && offeringStack) {
-      if (!skipPaymentMethodCheck) {
+      if (!stripePaymentMethodId) {
         const latestUser = authStore.get.user();
         const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
         if (!paymentMethodId) {
@@ -127,6 +127,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           return;
         }
       }
+
       try {
         analytics.track('Click', {
           element_id: 'upsell-purchase-button',
@@ -148,10 +149,14 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           }
         });
         popupState.open();
-        await purchaseProducts(selectedOfferingProductsRef.current, {
-          campaignId: slug,
-          offeringStackId: offeringStack.id
-        });
+        await purchaseProducts(
+          selectedOfferingProductsRef.current,
+          {
+            campaignId: slug,
+            offeringStackId: offeringStack.id
+          },
+          stripePaymentMethodId
+        );
         analytics.track('Upsell Flow Complete', {
           element_id: 'upsell-flow',
           type: 'FLOW',
@@ -238,7 +243,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     <>
       {paymentDialogState.isOpen && (
         <PaymentMethodUpdateDialog
-          onComplete={() => handleSubmit(true)}
+          onComplete={(stripePaymentMethod) =>
+            handleSubmit(stripePaymentMethod.id)
+          }
+          skipAddUpdateInBackend
           {...bindDialog(paymentDialogState)}
         />
       )}

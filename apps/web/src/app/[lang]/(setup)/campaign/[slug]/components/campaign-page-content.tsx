@@ -126,7 +126,11 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     }
   };
 
-  const handleAfterSubmit = async (offeringId: string, product: Product) => {
+  const handleAfterSubmit = async (
+    stripePaymentMethodId: string | undefined,
+    offeringId: string,
+    product: Product
+  ) => {
     if (campaign) {
       try {
         campaignStore.set.loading(true);
@@ -146,7 +150,11 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
                 ]
               : [])
           ],
-          { campaignId: campaign.id, offeringStackId: campaign.offeringStackId }
+          {
+            campaignId: campaign.id,
+            offeringStackId: campaign.offeringStackId
+          },
+          stripePaymentMethodId
         );
 
         if (!isMembershipProduct(product)) {

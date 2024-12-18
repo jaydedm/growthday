@@ -3,7 +3,6 @@ import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { StripePrice } from '@/entitlements/components/stripe-price';
-import jsCookie from 'js-cookie';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
@@ -142,8 +141,8 @@ export function UpsellOfferingContent({
     setSelectedProduct(product);
   };
 
-  const handleSubmit = async (skipPaymentMethodCheck?: boolean) => {
-    if (!skipPaymentMethodCheck) {
+  const handleSubmit = async (stripePaymentMethodId?: string | undefined) => {
+    if (!stripePaymentMethodId) {
       const latestUser = authStore.get.user();
       const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
       if (!paymentMethodId) {
@@ -182,7 +181,11 @@ export function UpsellOfferingContent({
             selectedProductIsMembership: isMembershipProduct(selectedProduct)
           }
         });
-        await purchaseProducts([{ offeringId, product: selectedProduct }]);
+        await purchaseProducts(
+          [{ offeringId, product: selectedProduct }],
+          undefined,
+          stripePaymentMethodId
+        );
         entitlementsStore.set.upsellOfferingModalId('');
         const redirectUrl = offering.redirectUrl;
         if (redirectUrl) {
@@ -226,7 +229,9 @@ export function UpsellOfferingContent({
     <>
       {paymentDialogState.isOpen && (
         <PaymentMethodUpdateDialog
-          onComplete={() => handleSubmit(true)}
+          onComplete={(stripePaymentMethod) =>
+            handleSubmit(stripePaymentMethod.id)
+          }
           {...bindDialog(paymentDialogState)}
         />
       )}

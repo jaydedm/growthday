@@ -1,6 +1,10 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import {
+  authStore,
+  SignInCredentialsInput,
+  SignInTokensInput
+} from '@/stores/auth-store';
 import { getRedirectUrl } from '@/utils/redirect';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
@@ -98,10 +102,11 @@ export function ConfirmResetPasswordForm({
         newPassword: data.newPassword,
         confirmationCode: data.confirmationCode
       });
-      await authStore.set.signIn({
-        username: email,
+      const credentialsInput: SignInCredentialsInput = {
+        email: email,
         password: data.newPassword
-      });
+      };
+      await authStore.set.signIn(credentialsInput, true);
 
       const redirectUrl = getRedirectUrl();
       router.replace(redirectUrl);

@@ -3,7 +3,6 @@
 import { SocialSignup } from '@/app/[lang]/(auth)/components/social-signup';
 import { SignInDialog } from '@/app/[lang]/(auth)/sign-in/components/sign-in-dialog';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
-import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { PaymentMethodSkeleton } from '@/components/payment-method/payment-method-skeleton';
 import { Collapse, InputLabel } from '@mui/material';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
@@ -44,7 +43,7 @@ export type CampaignFormInput = {
 export type CampaignFormProps = {
   formId: string;
   onSubmit?: (data: CampaignFormInput) => void;
-  afterSubmit?: () => void | Promise<void>;
+  afterSubmit?: (stripePaymentMethodId?: string) => void | Promise<void>;
   skipPaymentMethod?: boolean;
   email?: string;
 };
@@ -124,8 +123,7 @@ export function CampaignForm({
 
         await authStore.set.signUp(
           {
-            username: data.email,
-            password: generatePassword(),
+            email: data.email,
             locale,
             isRecaptchaEnabled,
             captcha,
@@ -140,26 +138,20 @@ export function CampaignForm({
       } catch (error: AuthError) {
         // Step 4: If account exists, open up sign in form
         const accountExists =
+          error.message.includes('UsernameExistsException') ||
           error.message.includes('ACCOUNT_EXISTS_ERROR') ||
           error.message.includes('User already exists');
+
         if (accountExists) {
-          snackbarStore.set.create(
-            'error',
-            i18n.t({
-              id: 'campaign-form.account-exists',
-              message:
-                'Account already exists. Please enter your password to continue.'
-            })
-          );
           popupState.open();
-        } else {
-          const message = getAuthErrorMessage({
-            error,
-            i18n,
-            defaultMessage: i18n.t('auth-errors.signup-error')
-          });
-          snackbarStore.set.create('error', message);
         }
+
+        const message = getAuthErrorMessage({
+          error,
+          i18n,
+          defaultMessage: i18n.t('auth-errors.signup-error')
+        });
+        snackbarStore.set.create('error', message);
 
         campaignStore.set.loading(false);
         return;
@@ -168,10 +160,12 @@ export function CampaignForm({
 
     const latestUser = authStore.get.user();
 
+    let stripePaymentMethodId = latestUser?.['custom:stripe_payment_id'];
+
     // Step 5: If card doesn't exist, create new payment method
     if (
       !skipPaymentMethod &&
-      !latestUser?.['custom:stripe_payment_id'] &&
+      !stripePaymentMethodId &&
       paymentMethodRef.current
     ) {
       const isValid = paymentMethodRef.current.validate();
@@ -180,7 +174,13 @@ export function CampaignForm({
         return;
       }
       try {
-        await paymentMethodRef.current.submit();
+        const paymentMethod = await paymentMethodRef.current.submit(true);
+
+        if (paymentMethod) {
+          stripePaymentMethodId = paymentMethod.id;
+        } else {
+          throw new Error('PAYMENT_METHOD_ERROR');
+        }
       } catch (error) {
         campaignStore.set.loading(false);
         throw error;
@@ -188,7 +188,7 @@ export function CampaignForm({
     }
 
     // Step 6: Proceed with campaign purchase flow
-    await afterSubmit?.();
+    await afterSubmit?.(stripePaymentMethodId);
   };
 
   const handleAfterSignIn = async () => {

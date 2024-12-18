@@ -5,9 +5,8 @@
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
-import { getRedirectUrl, setRedirectUrl } from '@/utils/redirect';
+import { getRedirectUrl } from '@/utils/redirect';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
-import { signUp } from 'aws-amplify/auth';
 import { Session } from 'next-auth';
 import { signIn, signOut, getSession } from 'next-auth/react';
 import { createStore } from 'zustand-x';
@@ -23,7 +22,7 @@ export type AuthStore = {
 };
 
 export type SignInCredentialsInput = {
-  username: string;
+  email: string;
   password: string;
 };
 
@@ -36,8 +35,7 @@ export type SignInTokensInput = {
 export type SignInInput = SignInCredentialsInput | SignInTokensInput;
 
 export type SignUpInput = {
-  username: string;
-  password: string;
+  email: string;
   locale: string;
   captcha: string;
   isRecaptchaEnabled: boolean;
@@ -46,6 +44,12 @@ export type SignUpInput = {
   parent_id: string;
   element_id: string;
 };
+
+function isTokensInput(input: SignInInput): input is SignInTokensInput {
+  return (
+    'accessToken' in input && 'refreshToken' in input && 'idToken' in input
+  );
+}
 
 /**
  * Defines `authStore` for managing authentication state across the application.
@@ -118,6 +122,55 @@ export const authStore = createStore('auth')<AuthStore>({
     reset() {
       set.session(null);
       set.credentials(null);
+    }
+  }))
+  .extendActions((set) => ({
+    /**
+     * Registers a new user with the provided sign-up input.
+     *
+     * Steps:
+     * 1. Retrieves the redirect URL from the `redirect-url` cookie.
+     * 2. Calls the `signUp` function from `aws-amplify/auth` with the provided input.
+     * 3. Tracks the signup event using `trackSignup`.
+     * 4. Checks if the next step in the signup process is `COMPLETE_AUTO_SIGN_IN`.
+     * 5. If auto sign-in is complete, attempts to sign in the user with the provided input (omitting options).
+     * 6. If sign-in is successful, sets the redirect URL to '/'.
+     * 7. If sign-in fails, sets the redirect URL to '/sign-in'.
+     * 8. Redirects the user to the determined redirect URL.
+     * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
+     *
+     * @param input - The sign-up input data.
+     * @param skipRedirect - Skip redirection after signing up
+     * @throws Will throw an error if signup fails.
+     */
+    async signUp(input: SignUpInput, skipRedirect?: boolean) {
+      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const response = await signIn('credentials-sign-up', {
+        email: input.email,
+        locale: input.locale,
+        captcha: input.captcha,
+        isRecaptchaEnabled: input.isRecaptchaEnabled,
+        zoneinfo,
+        redirect: false
+      });
+
+      if (response?.error) {
+        throw new Error(response?.code || 'signup failed');
+      }
+
+      trackSignup(input.email, {
+        parent_id: input.parent_id,
+        element_id: input.element_id
+      });
+
+      const session = await getSession();
+      set.session(session);
+      if (!skipRedirect) {
+        const redirectUrl = getRedirectUrl();
+        window.location.search = '';
+        window.location.pathname = redirectUrl;
+      }
+      return session;
     },
 
     /**
@@ -127,12 +180,16 @@ export const authStore = createStore('auth')<AuthStore>({
      * @throws Will throw an error if login fails.
      */
     async signIn(input: SignInInput, skipRedirect?: boolean) {
-      const response = await signIn('credentials', {
+      const provider = isTokensInput(input)
+        ? 'credentials-token'
+        : 'credentials-sign-in';
+
+      const response = await signIn(provider, {
         ...input,
         redirect: false
       });
       if (response?.error) {
-        throw new Error('login failed');
+        throw new Error(response?.code || 'login failed');
       }
       const session = await getSession();
       set.session(session);
@@ -142,9 +199,8 @@ export const authStore = createStore('auth')<AuthStore>({
         window.location.pathname = redirectUrl;
       }
       return session;
-    }
-  }))
-  .extendActions((set) => ({
+    },
+
     /**
      * Signs out the current user.
      *
@@ -171,72 +227,6 @@ export const authStore = createStore('auth')<AuthStore>({
       if (!skipRedirect) {
         window.location.search = '';
         window.location.pathname = '/sign-in';
-      }
-    },
-
-    /**
-     * Registers a new user with the provided sign-up input.
-     *
-     * Steps:
-     * 1. Retrieves the redirect URL from the `redirect-url` cookie.
-     * 2. Calls the `signUp` function from `aws-amplify/auth` with the provided input.
-     * 3. Tracks the signup event using `trackSignup`.
-     * 4. Checks if the next step in the signup process is `COMPLETE_AUTO_SIGN_IN`.
-     * 5. If auto sign-in is complete, attempts to sign in the user with the provided input (omitting options).
-     * 6. If sign-in is successful, sets the redirect URL to '/'.
-     * 7. If sign-in fails, sets the redirect URL to '/sign-in'.
-     * 8. Redirects the user to the determined redirect URL.
-     * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
-     *
-     * @param input - The sign-up input data.
-     * @param skipRedirect - Skip redirection after signing up
-     * @throws Will throw an error if signup fails.
-     */
-    async signUp(input: SignUpInput, skipRedirect?: boolean) {
-      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-      const signUpOutput = await signUp({
-        username: input.username,
-        password: input.password,
-        options: {
-          autoSignIn: true,
-          userAttributes: {
-            email: input.username,
-            zoneinfo,
-            locale: input.locale
-          },
-          validationData: {
-            captcha: input.captcha
-          },
-          clientMetadata: {
-            ...(!input.isRecaptchaEnabled ? { bypassCaptcha: 'true' } : {})
-          }
-        }
-      });
-
-      trackSignup(input.username, {
-        parent_id: input.parent_id,
-        element_id: input.element_id
-      });
-
-      let redirectUrl = getRedirectUrl();
-
-      if (signUpOutput.nextStep.signUpStep === 'COMPLETE_AUTO_SIGN_IN') {
-        try {
-          await set.signIn(
-            { username: input.username, password: input.password },
-            true
-          );
-        } catch {
-          setRedirectUrl(redirectUrl);
-          redirectUrl = '/sign-in';
-        }
-        if (!skipRedirect) {
-          window.location.search = '';
-          window.location.pathname = redirectUrl;
-        }
-      } else {
-        throw new Error('signup failed');
       }
     }
   }));

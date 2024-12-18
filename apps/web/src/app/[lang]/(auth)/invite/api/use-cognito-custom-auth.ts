@@ -1,5 +1,5 @@
-import { getCognitoUser } from '@/libs/cognito/get-cognito-user';
-import { authStore } from '@/stores/auth-store';
+import { getCognitoUser } from '@/libs/cognito/cognito-utils';
+import { authStore, SignInTokensInput } from '@/stores/auth-store';
 import { AuthFlowType } from '@aws-sdk/client-cognito-identity-provider';
 import {
   AuthenticationDetails,
@@ -39,11 +39,12 @@ export function useCognitoCustomAuth(email: string) {
           });
         }
       );
-      await authStore.set.signIn({
+      const tokensInput: SignInTokensInput = {
         accessToken: response.getAccessToken().getJwtToken(),
         refreshToken: response.getRefreshToken().getToken(),
         idToken: response.getIdToken().getJwtToken()
-      });
+      };
+      await authStore.set.signIn(tokensInput);
     },
     [cognitoUser]
   );

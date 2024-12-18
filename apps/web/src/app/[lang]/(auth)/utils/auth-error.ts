@@ -9,7 +9,7 @@ export function getAuthErrorMessage({
   error: any;
   defaultMessage?: string;
 }) {
-  switch (error?.name) {
+  switch (error?.message) {
     case 'AutoSignInException':
       return i18n.t('auth-errors.auto-sign-in-exception');
     case 'InternalErrorException':

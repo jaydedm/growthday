@@ -1,5 +1,6 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation } from '@tanstack/react-query';
 
 export function usePurchaseOffers() {
@@ -8,7 +9,9 @@ export function usePurchaseOffers() {
     mutationFn: async (input: Schema['purchaseOffer']['args']) => {
       const { errors, data } =
         await graphqlClient.mutations.purchaseOffer(input);
-      if (errors?.length) throw errors;
+
+      throwGraphqlError(errors);
+
       return data;
     }
   });
@@ -20,7 +23,9 @@ export function useUpdateSubscription() {
     mutationFn: async (input: Schema['updateSubscription']['args']) => {
       const { errors, data } =
         await graphqlClient.mutations.updateSubscription(input);
-      if (errors?.length) throw errors;
+
+      throwGraphqlError(errors);
+
       return data;
     }
   });

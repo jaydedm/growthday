@@ -1,3 +1,4 @@
+import { getPaymentMethodError } from '@/api/payments/payment-method-error';
 import { I18n } from '@lingui/core';
 
 export function getPurchaseErrorMessage({
@@ -22,6 +23,16 @@ export function getPurchaseErrorMessage({
 
     case 'PAYMENT_VERIFICATION_FAILED':
       return i18n.t('purchase.errors.payment-verification-failed');
+  }
+
+  const paymentError = getPaymentMethodError({
+    i18n,
+    error,
+    defaultMessage
+  });
+
+  if (paymentError) {
+    return paymentError;
   }
 
   // Handle Stripe error types

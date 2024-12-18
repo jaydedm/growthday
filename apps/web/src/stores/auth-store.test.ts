@@ -1,8 +1,7 @@
 import type { RudderAnalytics } from '@rudderstack/analytics-js';
 import { authStore } from './auth-store';
-import { getSession, signIn, signOut } from 'next-auth/react';
+import { signIn, signOut } from 'next-auth/react';
 import jsCookie from 'js-cookie';
-import { signUp } from 'aws-amplify/auth';
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
@@ -22,10 +21,6 @@ jest.mock('next-auth/react', () => ({
   signIn: jest.fn(),
   signOut: jest.fn(),
   getSession: jest.fn()
-}));
-
-jest.mock('aws-amplify/auth', () => ({
-  signUp: jest.fn()
 }));
 
 jest.mock('@/libs/firstpromoter', () => ({
@@ -78,16 +73,13 @@ describe('authStore', () => {
   });
 
   describe('Actions', () => {
-    it('should handle signUp action with COMPLETE_AUTO_SIGN_IN', async () => {
-      (signUp as jest.Mock).mockResolvedValue({
-        nextStep: { signUpStep: 'COMPLETE_AUTO_SIGN_IN' }
-      });
+    it('should handle signUp action', async () => {
+      (signIn as jest.Mock).mockResolvedValue({ error: null });
 
       (jsCookie.get as jest.Mock).mockReturnValue('/dashboard');
 
       await authStore.set.signUp({
-        username: 'testuser',
-        password: 'password123',
+        email: 'testuser@email.com',
         locale: 'en-US',
         isRecaptchaEnabled: false,
         captcha: '',
@@ -97,25 +89,15 @@ describe('authStore', () => {
 
       const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-      expect(signUp).toHaveBeenCalledWith({
-        username: 'testuser',
-        password: 'password123',
-        options: {
-          autoSignIn: true,
-          clientMetadata: {
-            bypassCaptcha: 'true'
-          },
-          userAttributes: {
-            email: 'testuser',
-            locale: 'en-US',
-            zoneinfo
-          },
-          validationData: {
-            captcha: ''
-          }
-        }
+      expect(signIn).toHaveBeenCalledWith('credentials-sign-up', {
+        captcha: '',
+        email: 'testuser@email.com',
+        isRecaptchaEnabled: false,
+        locale: 'en-US',
+        redirect: false,
+        zoneinfo
       });
-      expect(trackSignup).toHaveBeenCalledWith('testuser', {
+      expect(trackSignup).toHaveBeenCalledWith('testuser@email.com', {
         element_id: 'signup-button',
         parent_id: 'Sign Up Page'
       });
@@ -136,12 +118,12 @@ describe('authStore', () => {
       (jsCookie.get as jest.Mock).mockReturnValue('/dashboard');
 
       await authStore.set.signIn(
-        { username: 'test', password: 'password' },
+        { email: 'test', password: 'password' },
         false
       );
 
-      expect(signIn).toHaveBeenCalledWith('credentials', {
-        username: 'test',
+      expect(signIn).toHaveBeenCalledWith('credentials-sign-in', {
+        email: 'test',
         password: 'password',
         redirect: false
       });
@@ -152,7 +134,7 @@ describe('authStore', () => {
       (signIn as jest.Mock).mockResolvedValue({ error: 'Error' });
 
       await expect(
-        authStore.set.signIn({ username: 'test', password: 'password' })
+        authStore.set.signIn({ email: 'test', password: 'password' })
       ).rejects.toThrow('login failed');
     });
 
@@ -169,24 +151,6 @@ describe('authStore', () => {
       expect(journalStore.set.reset).toHaveBeenCalled();
       expect(playerStore.set.reset).toHaveBeenCalled();
       expect(window.location.pathname).toBe('/sign-in');
-    });
-
-    it('should handle signUp action failure', async () => {
-      (signUp as jest.Mock).mockResolvedValue({
-        nextStep: { signUpStep: 'NOT_COMPLETE' }
-      });
-
-      await expect(
-        authStore.set.signUp({
-          username: 'testuser',
-          password: 'password123',
-          locale: 'en-US',
-          isRecaptchaEnabled: false,
-          captcha: '',
-          element_id: 'signup-button',
-          parent_id: 'Sign Up Page'
-        })
-      ).rejects.toThrow('signup failed');
     });
   });
 });

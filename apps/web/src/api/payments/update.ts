@@ -3,6 +3,7 @@
 import { getPaymentMethodError } from '@/api/payments/payment-method-error';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
+import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useLingui } from '@lingui/react';
 import { useSession } from 'next-auth/react';
 import { getPaymentMethodQueryKey } from './query-options';
@@ -21,9 +22,8 @@ export function useUpdatePaymentMethod() {
       const { errors, data } =
         await graphqlClient.mutations.updatePaymentMethod(input);
 
-      if (errors?.length) {
-        throw errors;
-      }
+      throwGraphqlError(errors);
+
       return data;
     },
     onError: (error) => {

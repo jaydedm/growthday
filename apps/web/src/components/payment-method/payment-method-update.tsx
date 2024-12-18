@@ -11,7 +11,11 @@ import { I18n } from '@lingui/core';
 import { useLingui } from '@lingui/react';
 import Stack from '@mui/material/Stack';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { StripeElementChangeEvent, StripeError } from '@stripe/stripe-js';
+import {
+  PaymentMethod as StripePaymentMethod,
+  StripeElementChangeEvent,
+  StripeError
+} from '@stripe/stripe-js';
 import {
   Ref,
   useCallback,
@@ -24,7 +28,9 @@ import * as yup from 'yup';
 import { MuiCardElement } from './mui-card-element';
 
 export type PaymentMethodRef = {
-  submit(): Promise<PaymentMethod | undefined | null>;
+  submit(
+    skipAddUpdateInBackend?: boolean
+  ): Promise<StripePaymentMethod | undefined | null>;
   validate(skipUserCheck?: boolean): boolean;
 };
 
@@ -91,84 +97,91 @@ function PaymentMethodForm({
     [cardComplete, elements, error, stripe]
   );
 
-  const handleSubmit = useCallback(async () => {
-    if (!handleValidate()) {
-      return;
-    }
-
-    const card = elements?.getElement(CardElement);
-
-    const latestUser = authStore.get.user();
-
-    if (card && stripe && !isLoading && latestUser) {
-      setIsLoading(true);
-
-      analytics.track('Click', {
-        element_id: 'payment-method-submit',
-        type: 'BUTTON',
-        parent_id: 'Payment Method',
-        context: {
-          isUpdate: !!existingPaymentMethod
-        }
-      });
-
-      const payload = await stripe.createPaymentMethod({
-        type: 'card',
-        card,
-        billing_details: {
-          email: latestUser.email,
-          name: formContext.getValues('name') ?? '',
-          phone: formContext.getValues('phoneNumber') ?? ''
-        }
-      });
-
-      setIsLoading(false);
-
-      if (payload.error) {
-        setError(payload.error);
-      } else {
-        const stripeCard = payload.paymentMethod;
-        let paymentMethod: PaymentMethod | undefined | null;
-        if (existingPaymentMethod) {
-          paymentMethod = await updatePaymentMethod({
-            paymentMethodId: stripeCard.id
-          });
-          analytics.track('Payment Method Updated', {
-            element_id: 'payment-method-form',
-            type: 'FORM',
-            parent_id: 'Payment Method',
-            context: {
-              last4: stripeCard.card?.last4,
-              brand: stripeCard.card?.brand
-            }
-          });
-        } else {
-          paymentMethod = await createPaymentMethod({
-            paymentMethodId: stripeCard.id
-          });
-          analytics.track('Payment Method Created', {
-            element_id: 'payment-method-form',
-            type: 'FORM',
-            parent_id: 'Payment Method',
-            context: {
-              last4: stripeCard.card?.last4,
-              brand: stripeCard.card?.brand
-            }
-          });
-        }
-        return paymentMethod;
+  const handleSubmit = useCallback(
+    async (skipAddUpdateInBackend?: boolean) => {
+      if (!handleValidate()) {
+        return;
       }
-    }
-  }, [
-    handleValidate,
-    stripe,
-    elements,
-    isLoading,
-    formContext,
-    existingPaymentMethod,
-    createPaymentMethod,
-    updatePaymentMethod
-  ]);
+
+      const card = elements?.getElement(CardElement);
+
+      const latestUser = authStore.get.user();
+
+      if (card && stripe && !isLoading && latestUser) {
+        setIsLoading(true);
+
+        analytics.track('Click', {
+          element_id: 'payment-method-submit',
+          type: 'BUTTON',
+          parent_id: 'Payment Method',
+          context: {
+            isUpdate: !!existingPaymentMethod
+          }
+        });
+
+        const payload = await stripe.createPaymentMethod({
+          type: 'card',
+          card,
+          billing_details: {
+            email: latestUser.email,
+            name: formContext.getValues('name') ?? '',
+            phone: formContext.getValues('phoneNumber') ?? ''
+          }
+        });
+
+        setIsLoading(false);
+
+        if (payload.error) {
+          setError(payload.error);
+          return;
+        }
+
+        const stripeCard = payload.paymentMethod;
+
+        if (stripeCard && !skipAddUpdateInBackend) {
+          if (existingPaymentMethod) {
+            await updatePaymentMethod({
+              paymentMethodId: stripeCard.id
+            });
+            analytics.track('Payment Method Updated', {
+              element_id: 'payment-method-form',
+              type: 'FORM',
+              parent_id: 'Payment Method',
+              context: {
+                last4: stripeCard.card?.last4,
+                brand: stripeCard.card?.brand
+              }
+            });
+          } else {
+            await createPaymentMethod({
+              paymentMethodId: stripeCard.id
+            });
+            analytics.track('Payment Method Created', {
+              element_id: 'payment-method-form',
+              type: 'FORM',
+              parent_id: 'Payment Method',
+              context: {
+                last4: stripeCard.card?.last4,
+                brand: stripeCard.card?.brand
+              }
+            });
+          }
+        }
+
+        return stripeCard;
+      }
+    },
+    [
+      handleValidate,
+      stripe,
+      elements,
+      isLoading,
+      formContext,
+      existingPaymentMethod,
+      createPaymentMethod,
+      updatePaymentMethod
+    ]
+  );
 
   const stableHandleSubmit = useStableCallback(handleSubmit);
   const stableValidate = useStableCallback(handleValidate);

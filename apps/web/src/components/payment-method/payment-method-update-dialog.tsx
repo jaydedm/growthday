@@ -3,6 +3,7 @@
 import { authStore } from '@/stores/auth-store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
+import { PaymentMethod as StripePaymentMethod } from '@stripe/stripe-js';
 import { useForm, FormContainer } from 'react-hook-form-mui';
 import {
   PaymentMethodUpdate,
@@ -10,7 +11,7 @@ import {
   CardFormValues,
   paymentMethodValidationSchema
 } from './payment-method-update';
-import { MouseEvent, useEffect, useRef } from 'react';
+import { MouseEvent, useRef } from 'react';
 import { Trans } from '@lingui/macro';
 import Dialog, { DialogProps } from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -23,7 +24,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 
 type PaymentMethodUpdateDialogProps = DialogProps & {
   paymentMethod?: PaymentMethod | null;
-  onComplete?: () => void;
+  skipAddUpdateInBackend?: boolean;
+  onComplete?: (stripePaymentMethod: StripePaymentMethod) => void;
 };
 
 const formId = 'payment-method-form-update';
@@ -31,6 +33,7 @@ const formId = 'payment-method-form-update';
 export function PaymentMethodUpdateDialog({
   paymentMethod,
   onComplete,
+  skipAddUpdateInBackend,
   ...props
 }: PaymentMethodUpdateDialogProps) {
   const { i18n } = useLingui();
@@ -49,9 +52,11 @@ export function PaymentMethodUpdateDialog({
   };
 
   const handleSuccess = async () => {
-    const paymentMethod = await paymentMethodRef.current?.submit();
+    const paymentMethod = await paymentMethodRef.current?.submit(
+      skipAddUpdateInBackend
+    );
     if (paymentMethod) {
-      onComplete?.();
+      onComplete?.(paymentMethod);
       handleClose({});
     }
   };

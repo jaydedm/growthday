@@ -1,5 +1,9 @@
 import outputs from '@/__generated__/amplify_outputs.json';
-import { authenticateUser } from '@/libs/cognito/authenticate-user';
+import {
+  authenticateUser,
+  AuthenticateUserInput
+} from '@/libs/cognito/authenticate-user';
+import { CreateUserInput } from '@/libs/cognito/create-user';
 import { refreshToken } from '@/libs/cognito/refresh-token';
 import {
   getIdTokenExpiry,
@@ -7,13 +11,22 @@ import {
   sessionToToken
 } from '@/libs/cognito/session-to-token';
 import { User } from '@/types';
+import { CredentialsSignin } from '@auth/core/errors';
 import { JWT } from '@auth/core/jwt';
 import { OIDCConfig } from '@auth/core/providers';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
-import upperFirst from 'lodash-es/upperFirst';
-import NextAuth, { AuthError, Session } from 'next-auth';
+import startCase from 'lodash-es/startCase';
+import NextAuth, { Session } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
+import { createUser } from './libs/cognito/create-user';
+
+class InvalidEmailOrPasswordError extends CredentialsSignin {
+  static type = 'InvalidEmailOrPassword';
+  code: string = 'InvalidEmailOrPassword';
+}
+
+class CustomAuthError extends CredentialsSignin {}
 
 // Note that environment variables cannot be destructured for client-side usage
 // due to the way Next.js handles environment variable exposure. Client-side
@@ -43,7 +56,7 @@ export const { handlers, auth } = NextAuth({
   providers: [
     ...identityProviders.map((provider): OIDCConfig<User> => {
       const id = provider.toLowerCase();
-      const name = upperFirst(id);
+      const name = startCase(id);
 
       return {
         id,
@@ -75,45 +88,60 @@ export const { handlers, auth } = NextAuth({
       };
     }),
     Credentials({
-      name: 'Credentials',
+      id: 'credentials-sign-in',
+      name: 'credentials Sign In',
       credentials: {
-        username: { label: 'username', type: 'text' },
-        password: { label: 'password', type: 'password' },
+        email: { label: 'email', type: 'text' },
+        password: { label: 'password', type: 'password' }
+      },
+      async authorize(credentials) {
+        try {
+          const session = await authenticateUser(
+            credentials as AuthenticateUserInput
+          );
+          return sessionToToken(session);
+        } catch (error) {
+          throw new InvalidEmailOrPasswordError();
+        }
+      }
+    }),
+    Credentials({
+      id: 'credentials-sign-up',
+      name: 'credentials Sign Up',
+      credentials: {
+        email: { label: 'email', type: 'text' },
+        locale: { label: 'locale', type: 'text' },
+        captcha: { label: 'captcha', type: 'text' },
+        zoneinfo: { label: 'zoneinfo', type: 'text' },
+        isRecaptchaEnabled: { label: 'isRecaptchaEnabled', type: 'text' }
+      },
+      async authorize(credentials) {
+        try {
+          const session = await createUser(credentials as CreateUserInput);
+          return sessionToToken(session);
+        } catch (error: any) {
+          const customAuthError = new CustomAuthError();
+          customAuthError.type = error.code;
+          customAuthError.code = error.code;
+          customAuthError.message = error.message;
+          throw customAuthError;
+        }
+      }
+    }),
+    Credentials({
+      id: 'credentials-token',
+      name: 'Credentials Token',
+      credentials: {
         accessToken: { label: 'accessToken', type: 'text' },
         refreshToken: { label: 'refreshToken', type: 'text' },
         idToken: { label: 'idToken', type: 'text' }
       },
       async authorize(credentials) {
-        if (
-          credentials.idToken &&
-          credentials.accessToken &&
-          credentials.refreshToken
-        ) {
-          return {
-            idToken: credentials.idToken,
-            accessToken: credentials.accessToken,
-            refreshToken: credentials.refreshToken
-          } as JWT;
-        }
-
-        if (credentials.username && credentials.password) {
-          try {
-            const session = await authenticateUser({
-              username: credentials.username as string,
-              password: credentials.password as string
-            });
-            if (!session) {
-              throw new AuthError('InvalidEmailOrPassword');
-            }
-
-            return sessionToToken(session);
-          } catch (error) {
-            throw new AuthError('InvalidEmailOrPassword');
-          }
-        }
-
-        // If nothing is returned, throw error
-        throw new Error('InvalidCredentials');
+        return {
+          idToken: credentials.idToken,
+          accessToken: credentials.accessToken,
+          refreshToken: credentials.refreshToken
+        } as JWT;
       }
     })
   ],

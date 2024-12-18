@@ -21,7 +21,11 @@ export type OfferingMainProps = {
   isFree: boolean;
   children?: ReactNode;
   formId: string;
-  afterSubmit?: (offeringId: string, product: Product) => void;
+  afterSubmit?: (
+    stripePaymentMethodId: string | undefined,
+    offeringId: string,
+    product: Product
+  ) => void;
   setIsOptedIn?: () => void;
 };
 
@@ -141,7 +145,9 @@ export function OfferingMain({
         email={email}
         skipPaymentMethod={!isOptedIn || isFree}
         onSubmit={!isOptedIn ? handleOptIn : undefined}
-        afterSubmit={() => afterSubmit?.(offering.id, selectedProduct)}
+        afterSubmit={(stripePaymentMethodId) =>
+          afterSubmit?.(stripePaymentMethodId, offering.id, selectedProduct)
+        }
         formId={formId}
       />
       {filteredProducts.length > 1 && (

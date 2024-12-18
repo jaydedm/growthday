@@ -1,6 +1,5 @@
 'use client';
 
-import { generatePassword } from '@/app/[lang]/(auth)/utils/generate-password';
 import { useBoolean } from 'usehooks-ts';
 import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
@@ -65,8 +64,7 @@ export function SignUpForm() {
       const captcha = await executeRecaptcha();
 
       await authStore.set.signUp({
-        username: data.email,
-        password: generatePassword(),
+        email: data.email,
         locale,
         isRecaptchaEnabled,
         captcha,
@@ -75,7 +73,6 @@ export function SignUpForm() {
         element_id: 'sign-up-button'
       });
     } catch (error: any) {
-      console.log('error: ', error);
       const message = getAuthErrorMessage({
         error,
         i18n,
