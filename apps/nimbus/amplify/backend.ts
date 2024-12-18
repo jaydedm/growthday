@@ -73,6 +73,7 @@ import {
   stripeWebhookHandler
 } from './events/functions/stripe-webhook-events/resource';
 import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
+import { PartnerEventsConstruct } from './events/resources/partner-events-construct';
 
 // Load .env file
 readEnv();
@@ -181,6 +182,7 @@ addTablesToParameterStore(backend);
 // Events
 const eventsStack = backend.createStack('events');
 const brazeEventsConstruct = new BrazeEventsConstruct(eventsStack);
+const partnerEventsConstruct = new PartnerEventsConstruct(eventsStack);
 const stripeWebhookConstruct = new StripeWebhookConstruct(eventsStack);
 
 configureRevenueCatBrazeEvents(
@@ -192,6 +194,7 @@ configureStripeWebhookHandler(backend, stripeWebhookConstruct);
 // Create a shared RudderStack role
 createRudderstackRole(eventsStack, [
   brazeEventsConstruct.revenueCatToBrazeBus,
+  partnerEventsConstruct.eventsBus,
   stripeWebhookConstruct.eventBus
 ]);
 

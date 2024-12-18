@@ -5,7 +5,6 @@ import { applePaymentApiHandler } from './functions/apple-payment-api-events/res
 import { applePaymentRevenueCatHandler } from './functions/apple-payment-revenue-cat-events/resource';
 import { overrideParameterStorePermissions } from './resources/overrideParameterStorePermissions';
 import { createRudderstackRole } from './resources/rudderstack-role';
-import { PartnerIntegrationConstruct } from './resources/partner-integration-construct';
 
 /**
  * Creates the root stack for `stratus` app
@@ -31,17 +30,9 @@ overrideParameterStorePermissions(
 
 export type Backend = typeof backend;
 
-const partnerStack = backend.createStack('partner');
 const paymentStack = backend.createStack('payment');
 
 const paymentWebhook = new PaymentConstruct(paymentStack, 'PaymentWebhooks');
 
-const partnerIntegrationConstruct = new PartnerIntegrationConstruct(
-  partnerStack
-);
-
 // Create a shared RudderStack role
-createRudderstackRole(backend.stack, [
-  partnerIntegrationConstruct.partnerEventsBus,
-  paymentWebhook.eventBus
-]);
+createRudderstackRole(backend.stack, [paymentWebhook.eventBus]);

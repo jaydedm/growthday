@@ -14,29 +14,29 @@ import { Queue } from 'aws-cdk-lib/aws-sqs';
  * RudderStack with RevenueCat, Braze and legacy API service in 2.0
  * by using AWS EventBridge and SQS.
  */
-export class PartnerIntegrationConstruct extends Construct {
-  readonly partnerEventsBus: EventBus;
-  readonly partnerEventsQueue: Queue;
-  readonly partnerEventsRule: Rule;
+export class PartnerEventsConstruct extends Construct {
+  readonly eventsBus: EventBus;
+  readonly eventsQueue: Queue;
+  readonly eventsRule: Rule;
 
   constructor(scope: Construct) {
-    super(scope, 'PartnerIntegration');
+    super(scope, 'PartnerEvents');
 
-    this.partnerEventsBus = createEventBus(this, 'PartnerEvents');
-    this.partnerEventsQueue = createQueueWithDlq(this, 'PartnerEvents');
-    this.partnerEventsRule = this.createEventBridgeRule();
+    this.eventsBus = createEventBus(this, 'PartnerEvents');
+    this.eventsQueue = createQueueWithDlq(this, 'PartnerEvents');
+    this.eventsRule = this.createEventBridgeRule();
 
-    attachRulePolicyToQueue(this.partnerEventsQueue);
+    attachRulePolicyToQueue(this.eventsQueue);
   }
 
   createEventBridgeRule(): Rule {
     // Define EventBridge Rule
     return new events.Rule(this, 'PartnerEventsRule', {
-      eventBus: this.partnerEventsBus,
+      eventBus: this.eventsBus,
       eventPattern: {
         source: ['rudderstack']
       },
-      targets: [new targets.SqsQueue(this.partnerEventsQueue)]
+      targets: [new targets.SqsQueue(this.eventsQueue)]
     });
   }
 }
