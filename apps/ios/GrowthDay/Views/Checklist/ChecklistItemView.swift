@@ -180,34 +180,32 @@ struct ChecklistItemView: View {
     
     @ViewBuilder
     private var Checkbox: some View {
-        Button {
-            complete.toggle()
-            checklistModel.setItemCompleted(
-                itemId: item.checklistItem.id,
-                isComplete: complete
-            )
-            if complete {
-                growthLoop.complete(.checklist)
-                if !checklistModel.isCelebrationPresented {
-                    snackbarModel.title = "Awesome effort! Task completed!"
+        RoundedRectangle(cornerRadius: 6)
+            .fill(complete ? .blue : Color.clear)
+            .stroke(complete ? .clear : .textPrimary, lineWidth: 1)
+            .frame(width: 24, height: 24)
+            .foregroundColor(.textPrimary)
+            .overlay {
+                if complete {
+                    Image(systemName: "checkmark")
+                        .resizable()
+                        .frame(width: 15, height: 15)
+                        .foregroundColor(.white)
                 }
             }
-        } label: {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(complete ? .blue : Color.clear)
-                .stroke(complete ? .clear : .textPrimary, lineWidth: 1)
-                .frame(width: 24, height: 24)
-                .foregroundColor(.textPrimary)
-                .overlay {            
-                    if complete {
-                        Image(systemName: "checkmark")
-                            .resizable()
-                            .frame(width: 15, height: 15)
-                            .foregroundColor(.white)
+            .onTapGesture {
+                complete.toggle()
+                checklistModel.setItemCompleted(
+                    itemId: item.checklistItem.id,
+                    isComplete: complete
+                )
+                if complete {
+                    growthLoop.complete(.checklist)
+                    if !checklistModel.isCelebrationPresented {
+                        snackbarModel.title = "Awesome effort! Task completed!"
                     }
                 }
-
-        }
+            }
     }
     
     private var canEditRecurringTask: Bool {
