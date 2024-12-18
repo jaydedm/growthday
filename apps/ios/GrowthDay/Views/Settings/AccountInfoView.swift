@@ -23,10 +23,6 @@ struct AccountInfoView: View {
                     NavigationLink(destination: item.handleNavigation) {
                         accountInfoItem(label: item.label, content: "Change Password")
                     }
-                case .zipcode:
-                    NavigationLink(destination: item.handleNavigation) {
-                        accountInfoItem(label: item.label, content: authSession.user?.zipcode ?? "Add Zipcode")
-                    }
                 case .phone:
                     NavigationLink(destination: item.handleNavigation) {
                         phoneNumberItem(label: item.label, phoneNumber: authSession.user?.phoneNumber ?? "")
@@ -99,7 +95,6 @@ enum AccountInfoItems: CaseIterable {
     case email
     case billing
     case timezone
-    case zipcode
     case password
     case phone
     
@@ -113,8 +108,6 @@ enum AccountInfoItems: CaseIterable {
             "Membership & Billing"
         case .timezone:
             "Timezone"
-        case .zipcode:
-            "Zip/Postal Code"
         case .password:
             "Security"
         }
@@ -127,8 +120,6 @@ enum AccountInfoItems: CaseIterable {
             ChangePasswordScreen()
         case .email:
             ChangeEmailScreen()
-        case .zipcode:
-            ChangeZipcodeScreen()
         case .phone:
             ChangePhoneScreen()
         case .timezone:
