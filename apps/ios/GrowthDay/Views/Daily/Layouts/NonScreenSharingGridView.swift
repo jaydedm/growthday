@@ -6,6 +6,7 @@ struct NonScreenSharingGridView: View {
     @Binding var isParticipantListPresented: Bool
 
     private let animation: Animation = .default
+    var showPortraitTile: Bool  { model.participantsCount == 2 }
     
     var body: some View {
         Group {
@@ -45,9 +46,9 @@ struct NonScreenSharingGridView: View {
                         } else if index < model.visibleParticipants.count {
                             // Visible Participants
                             if let participant = model.visibleParticipants[index] {
-                                ParticipantView(participant: participant)
+                                ParticipantView(participant: participant, showPortraitTile: showPortraitTile)
                                     .transition(.opacity.animation(animation))
-                                    .aspectRatio(1, contentMode: .fit)
+                                    .aspectRatio(showPortraitTile ? 9 / 16 : 1 , contentMode: .fit)
                                     .matchedGeometryEffect(id: participant.id, in: namespace, properties: .size)
                             }
                         } else if row == grid.rowCount - 1 && column == grid.columnCount - 1 && !grid.shouldOverlayLocalParticipant {

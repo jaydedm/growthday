@@ -5,11 +5,13 @@ struct ParticipantView: View {
     let participant: DailyCallParticipant
     let shouldShowName: Bool
     let isScreen: Bool
+    let showPortraitTile: Bool
 
-    init(participant: DailyCallParticipant, shouldShowName: Bool = true, isScreen: Bool = false) {
+    init(participant: DailyCallParticipant, shouldShowName: Bool = true, isScreen: Bool = false, showPortraitTile: Bool = false) {
         self.participant = participant
         self.shouldShowName = shouldShowName
         self.isScreen = isScreen
+        self.showPortraitTile = showPortraitTile
     }
 
 
@@ -38,6 +40,12 @@ struct ParticipantView: View {
                     // The local participant is shown without cropping.
                     DailyCameraPreviewView()
                         .aspectRatio(9 / 16, contentMode: .fit)
+                } else if showPortraitTile {
+                    DailyVideoView(
+                        track: participant.videoTrack,
+                        videoScaleMode: .fit
+                    )
+                    .aspectRatio(9 / 16, contentMode: .fit)
                 } else {
                     // Remote participants are shown in square tiles and can be cropped.
                     DailyVideoView(
