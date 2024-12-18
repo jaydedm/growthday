@@ -13,7 +13,7 @@ struct JournalCreatePlaceholder: View {
                     .padding([.top, .trailing], 16)
                 
                 ZStack(alignment: .topLeading) {
-                    Text("Write your thoughts...")
+                    Text("What's on your mind?")
                         .foregroundStyle(.textPrimary)
                 }
                 .opacity(0.3)
