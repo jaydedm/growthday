@@ -141,7 +141,6 @@
     "sanitize-html": "^2.13.1",
     "server-only": "^0.0.1",
     "sharp": "^0.33.5",
-    "sst": "3.3.34",
     "swiper": "^11.1.15",
     "usehooks-ts": "^3.1.0",
     "uuid": "^11.0.3",
