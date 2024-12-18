@@ -39,9 +39,9 @@ const UpsellProvider = dynamic(
 
 const UpsellRedirectProvider = dynamic(
   () =>
-    import('@/entitlements/components/upsell-redirect/upsell-redirect-provider').then(
-      (mod) => mod.UpsellRedirectProvider
-    ),
+    import(
+      '@/entitlements/components/upsell-redirect/upsell-redirect-provider'
+    ).then((mod) => mod.UpsellRedirectProvider),
   { ssr: false }
 );
 
@@ -92,7 +92,7 @@ export function Providers({
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
 
-  if (!appStore.get.colorMode() && colorMode) {
+  if (colorMode) {
     appStore.set.colorModeState(colorMode);
   }
 
