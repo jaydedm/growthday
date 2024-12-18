@@ -58,13 +58,13 @@ struct DailyLifeScoresHistoryView: View {
 
 struct DailyActivityScores: View {
     @Binding var dailyLifeScores: [DailyLifescore]
-    @State private var expandedSections: [Int:Bool] = [:]
-    
+    @State private var expandedSections: [Int: Bool] = [:]
+
     var body: some View {
         ForEach(0..<dailyLifeScores.count, id: \.self) { index in
-            let mostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - index)
-            let secondMostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - (index + 1))
-            
+            let mostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - index - 1)
+            let secondMostRecentScore = getDailyLifeScore(at: dailyLifeScores.count - index - 2)
+
             if let mostRecentScore {
                 Section(
                     isExpanded: isSectionExpanded(id: index),
@@ -73,7 +73,7 @@ struct DailyActivityScores: View {
                             mostRecentScore: mostRecentScore,
                             secondMostRecentScore: secondMostRecentScore
                         )
-                        
+
                         NavigationLink {
                             JournalScreen()
                         } label: {

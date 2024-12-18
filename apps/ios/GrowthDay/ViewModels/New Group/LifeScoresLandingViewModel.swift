@@ -22,17 +22,22 @@ class LifeScoresLandingViewModel {
         if let dailyJSON = response?.value(at: "daily"),
            let dailyData = try? JSONEncoder().encode(dailyJSON),
            let _dailyScores = try? JSONDecoder().decode(Items<DailyLifescore>.self, from: dailyData) {
-            dailyScores = _dailyScores.items
+            await MainActor.run {
+                dailyScores = _dailyScores.items
+            }
         }
         
         /// Parse Monthly LifeScores
         if let monthlyJSON = response?.value(at: "monthly"),
            let monthlyData = try? JSONEncoder().encode(monthlyJSON),
            let _monthlyScores = try? JSONDecoder().decode(Items<MonthlyLifescore>.self, from: monthlyData) {
-            monthlyScores = _monthlyScores.items
+            await MainActor.run {
+                monthlyScores = _monthlyScores.items
+            }
         }
     }
     
+    @MainActor
     func getAverage(scores: [Int], maxScore: Int) -> Int {
         guard !scores.isEmpty else { return 0 }
         

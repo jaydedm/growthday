@@ -38,7 +38,7 @@ struct WholeLifeScoresHistoryView: View {
                 }
                 .typography(.heading3)
                 
-                MonthlyActivityScores(monthlyLifeScores: $viewModelBinding.monthlyScores)
+                MonthlyActivityScores(monthlyLifeScores: viewModelBinding.monthlyScores)
                     .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
@@ -57,13 +57,13 @@ struct WholeLifeScoresHistoryView: View {
 }
 
 struct MonthlyActivityScores: View {
-    @Binding var monthlyLifeScores: [MonthlyLifescore]
-    @State private var expandedSections: [Int:Bool] = [:]
-    
+    var monthlyLifeScores: [MonthlyLifescore]
+    @State private var expandedSections: [Int: Bool] = [:]
+
     var body: some View {
         ForEach(0..<monthlyLifeScores.count, id: \.self) { index in
-            let mostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index)
-            let secondMostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - (index + 1))
+            let mostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index - 1)
+            let secondMostRecentScore = getMonthlyLifeScore(at: monthlyLifeScores.count - index - 2)
             
             if let mostRecentScore {
                 Section(
@@ -164,7 +164,7 @@ struct MonthlyActivityScores: View {
                             }
                         }
                         .padding(.bottom, 32)
-                        
+
                         NavigationLink {
                             JournalScreen()
                         } label: {
