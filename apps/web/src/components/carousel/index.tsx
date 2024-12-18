@@ -114,26 +114,40 @@ export function Carousel({
     }
   };
 
-  const updateState = useCallback((swiper: SwiperClass) => {
-    setNavigationState({
-      prev:
-        !swiper.allowSlidePrev || (swiper.isBeginning && !swiper.loopedSlides)
-          ? 'disabled'
-          : 'active',
-      next:
-        !swiper.allowSlideNext || (swiper.isEnd && !swiper.loopedSlides)
-          ? 'disabled'
-          : 'active'
+  const updateState = useCallback(() => {
+    setTimeout(() => {
+      const swiper = ref.current?.swiper;
+      if (swiper) {
+        setNavigationState({
+          prev:
+            !swiper.allowSlidePrev ||
+            (swiper.isBeginning && !swiper.loopedSlides)
+              ? 'disabled'
+              : 'active',
+          next:
+            !swiper.allowSlideNext || (swiper.isEnd && !swiper.loopedSlides)
+              ? 'disabled'
+              : 'active'
+        });
+      }
     });
   }, []);
 
-  const change = (swiper: SwiperClass) => {
-    updateState(swiper);
+  const onSlideChange = (swiper: SwiperClass) => {
+    updateState();
     props.onSlideChange?.(swiper);
   };
 
-  const init = (swiper: SwiperClass) => {
-    updateState(swiper);
+  const onBreakpoint = (
+    swiper: SwiperClass,
+    breakpointParams: SwiperOptions
+  ) => {
+    updateState();
+    props.onBreakpoint?.(swiper, breakpointParams);
+  };
+
+  const onInit = (swiper: SwiperClass) => {
+    updateState();
     props.onInit?.(swiper);
     if (swiperRef && ref.current) {
       swiperRef.current = ref.current;
@@ -144,16 +158,19 @@ export function Carousel({
     // Swiper does not clean up any pagination elements that it creates, so
     // we manually destroy any elements in case the anchor is outside the carousel
     if (swiper.pagination?.el) {
-      swiper.pagination.el.innerHTML = ''
+      swiper.pagination.el.innerHTML = '';
     }
   };
 
   useEffect(() => {
-    const swiper = ref.current?.swiper;
-    if (swiper) {
-      updateState(swiper);
-    }
-  }, [updateState, props.allowSlideNext, props.allowSlidePrev]);
+    updateState();
+  }, [
+    updateState,
+    props.allowSlideNext,
+    props.allowSlidePrev,
+    isLoading,
+    children
+  ]);
 
   const swiperProps: SwiperProps = {
     dir: direction,
@@ -241,7 +258,14 @@ export function Carousel({
           </IconButton>
         </Stack>
       )}
-      <Swiper {...swiperProps} onInit={init} ref={ref} onSlideChange={change} onDestroy={onDestroy}>
+      <Swiper
+        {...swiperProps}
+        onInit={onInit}
+        ref={ref}
+        onSlideChange={onSlideChange}
+        onDestroy={onDestroy}
+        onBreakpoint={onBreakpoint}
+      >
         {Children.toArray(children).map((child, index) => (
           <SwiperSlide key={index}>{child}</SwiperSlide>
         ))}
