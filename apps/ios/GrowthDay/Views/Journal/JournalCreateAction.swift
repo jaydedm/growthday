@@ -8,7 +8,7 @@ struct JournalCreateAction: View {
     var onCreate: (() -> Void)? = nil
 
     private var isDisabled: Bool {
-      return  model.isImageProcessing || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled)
+        return  model.isImageProcessing || model.isSubmitting || (model.currentQuestionIndex < model.questions.count - 1 ? false : model.isSaveDisabled)
     }
 
     var body: some View {
@@ -41,7 +41,13 @@ struct JournalCreateAction: View {
                         }
                     }
                 }) {
-                    Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
+                    if model.isSubmitting {
+                        ProgressView()
+                            .padding(.horizontal, 16)
+
+                    }else{
+                        Text(model.currentQuestionIndex < model.questions.count - 1 ? "Next" : "Submit")
+                    }
                 }
                 .buttonStyle(.primarySmall, isDisabled: isDisabled)
                 .locked(for: .journal)

@@ -17,6 +17,7 @@ class CreateJournalModel {
     var isLoading: Bool = false
     var isImageProcessing: Bool = false
     var imageInputs: [ImageInput] = []
+    var isSubmitting = false
 
     var currentResponseBinding: Binding<String> {
         Binding(
@@ -65,6 +66,7 @@ class CreateJournalModel {
 
 
     func saveJournal(viewModel: ListJournalModel) async {
+        isSubmitting = true
         let owner = await AuthSessionModel.getCurrentUser()?.userId
         var customPrompts: [String] = []
 
@@ -88,6 +90,7 @@ class CreateJournalModel {
            ))
         await dismissKeyboard()
         selectedJournalType = .custom
+        isSubmitting = false
         initializeQuestionsAndResponses()
     }
 
