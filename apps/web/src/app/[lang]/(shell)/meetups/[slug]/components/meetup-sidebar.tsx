@@ -95,7 +95,7 @@ function MeetupSidebarBase({ meetup }: MeetupSidebarBaseProps) {
         </TabList>
       </Box>
       {isLive && (
-        <TabPanel sx={{ px: 0 }} value={MeetupsTabEnum.Agenda}>
+        <TabPanel sx={{ px: 0, padding: "12px" }} value={MeetupsTabEnum.Agenda}>
           <RenderHTML>{meetup.agenda}</RenderHTML>
         </TabPanel>
       )}
