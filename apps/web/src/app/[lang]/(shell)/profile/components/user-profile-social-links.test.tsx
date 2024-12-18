@@ -103,7 +103,7 @@ describe('UserProfileSocialLinks', () => {
     );
 
     const websiteLink = screen.getByText('https://example.com');
-    expect(websiteLink).toHaveAttribute('href', 'https://example.com/');
+    expect(websiteLink).toHaveAttribute('href', 'https://example.com');
   });
 
   it('renders edit options for owners', () => {

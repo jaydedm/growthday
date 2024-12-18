@@ -78,7 +78,7 @@ export function decomposeUrl(
       isLocal,
       target: inputTarget || (isLocal ? '_self' : '_blank'),
       path: url.pathname + url.search + url.hash,
-      href: url.href
+      href: normalizedUrl
     };
   } catch {
     // Fallback for invalid URLs

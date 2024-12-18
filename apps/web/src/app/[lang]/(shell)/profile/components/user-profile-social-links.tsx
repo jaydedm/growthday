@@ -1,3 +1,4 @@
+import { decomposeUrl } from '@/utils/decompose-url';
 import { Grid, Stack } from '@mui/material';
 import Button from '@mui/material/Button';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
@@ -90,6 +91,10 @@ export function UserProfileEditSocialLink({
     useStableCallback(async ({ value }) => {
       try {
         snackbarStore.set.close();
+
+        if (type === 'website' && value) {
+          value = decomposeUrl(value).href;
+        }
 
         await updateProfile({
           socialMediaLinks: {

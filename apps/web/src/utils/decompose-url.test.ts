@@ -57,14 +57,14 @@ describe('decomposeUrl', () => {
 
   describe('External URLs', () => {
     test.each([
-      ['https://example.com', '/', 'https://example.com/'],
+      ['https://example.com', '/', 'https://example.com'],
       ['https://example.com/path', '/path', 'https://example.com/path'],
-      ['http://example.com', '/', 'http://example.com/'],
-      ['//example.com', '/', 'https://example.com/'],
-      ['example.com', '/', 'https://example.com/'],
-      ['sub.example.com', '/', 'https://sub.example.com/'],
+      ['http://example.com', '/', 'http://example.com'],
+      ['//example.com', '/', 'https://example.com'],
+      ['example.com', '/', 'https://example.com'],
+      ['sub.example.com', '/', 'https://sub.example.com'],
       ['example.com/path', '/path', 'https://example.com/path'],
-      ['www.example.com', '/', 'https://www.example.com/']
+      ['www.example.com', '/', 'https://www.example.com']
     ])('handles %s', (input, expectedPath, expectedHref) => {
       expect(decomposeUrl(input)).toEqual({
         isLocal: false,
