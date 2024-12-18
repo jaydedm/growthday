@@ -146,7 +146,7 @@ sealed class Screen(
     )
 
     data object Journal : Screen(
-        "Journal",
+        "/journal",
         R.string.journal_label,
         readableName = "Journal",
         deepLinks = listOf(

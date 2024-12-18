@@ -53,6 +53,7 @@ import com.growthday.extensions.getShareUrl
 import com.growthday.extensions.toHourMinSecString
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.RevenueCatService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -277,7 +278,7 @@ private fun PlayPauseButton(
     currentMediaItemType: EntityType?,
     isPlaying: Boolean,
     autoplay: Boolean = false,
-    dailyFire: Entity
+    dailyFire: Entity,
 ) {
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -421,6 +422,7 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commen
 
 @Composable
 fun Description(description: String) {
+    val navController = LocalAuthNavController.current
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -441,6 +443,9 @@ fun Description(description: String) {
             markdown = description,
             linkColor = MaterialTheme.colorScheme.onSecondary,
             style = typography(TextVariant.Caption).copy(textAlign = TextAlign.Center),
+            onLinkClicked = {
+                navController.navigate(it)
+            },
             modifier = Modifier
                 .background(Color.White.copy(alpha = 0.2f))
                 .fillMaxWidth()
