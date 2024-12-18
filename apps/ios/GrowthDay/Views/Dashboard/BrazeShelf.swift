@@ -8,9 +8,7 @@ struct BrazeShelf: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             if let cards {
-                HStack {
-                    Spacer(minLength: 16)
-                    
+                HStack(spacing: 16) {                    
                     ForEach(cards, id: \.id) { card in
                         if let url = card.imageURL {
                             KFImage(url)
@@ -29,6 +27,7 @@ struct BrazeShelf: View {
                 }
             }
         }
+        .contentMargins(.horizontal, 16)
         .frame(width: UIScreen.main.bounds.width)
         .task(getCards)
     }
