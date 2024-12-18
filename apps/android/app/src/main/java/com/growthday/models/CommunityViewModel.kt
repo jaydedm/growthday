@@ -12,6 +12,7 @@ import com.growthday.models.state.RSVPActionState
 import com.growthday.models.state.Tab
 import com.growthday.models.state.TabState
 import com.growthday.services.api.requests.createEventRsvp
+import com.growthday.services.api.requests.getEventRsvp
 import com.growthday.services.api.requests.listUserProfile
 import com.growthday.services.api.requests.searchMeetups
 import com.growthday.services.api.response.Response
@@ -67,11 +68,10 @@ class CommunityViewModel @Inject constructor(
     fun initialize() {
         viewModelScope.launch {
             getUserProfileUseCase.invoke().collect { userResponse ->
-                val profile = (userResponse as? Response.Success)?.data
                 val meetups = searchMeetups().map { meetup ->
                     MeetupDetails(
                         meetup = meetup,
-                        hasRsvp = meetup.rsvps?.any { it.owner == profile?.owner } == true
+                        hasRsvp = getEventRsvp(meetup.slugId) != null
                     )
                 }
                 meetupsState.update {

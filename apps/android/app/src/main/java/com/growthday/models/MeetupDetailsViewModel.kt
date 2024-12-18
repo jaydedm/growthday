@@ -19,6 +19,7 @@ import com.growthday.models.state.MeetupRSVPState
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.createEventRsvp
 import com.growthday.services.api.requests.deleteEventRsvp
+import com.growthday.services.api.requests.getEventRsvp
 import com.growthday.services.api.requests.getMeetup
 import com.growthday.services.api.requests.joinMeetup
 import com.growthday.services.api.requests.meetupSubscription
@@ -131,7 +132,7 @@ class MeetupDetailsViewModel @Inject constructor(
             )
             getUserProfileUseCase.invoke().collect { userResponse ->
                 meetupRsvpState.update {
-                    loadRsvp(response.rsvps, response.rsvpCount, AuthSessionModel.getUser().userId)
+                    loadRsvp(response.rsvpCount, id)
                 }
                 currentUserState.update {
                     userResponse
@@ -140,11 +141,12 @@ class MeetupDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun loadRsvp(rsvps: List<Rsvp>?, rsvpCount: Int?, owner: String): MeetupRSVPState =
-        MeetupRSVPState(
+    private suspend fun loadRsvp(rsvpCount: Int?, id: String): MeetupRSVPState {
+        return MeetupRSVPState(
             count = rsvpCount ?: 0,
-            hasRSVP = rsvps?.any { it.owner == owner }
+            hasRSVP = getEventRsvp(id) != null
         )
+    }
 
     fun onMeetupAction(meetupAction: MeetupAction, id: String) {
         when (meetupAction) {
@@ -171,7 +173,7 @@ class MeetupDetailsViewModel @Inject constructor(
             )?.let {
                 meetupActionState.value = MeetupActionState.Idle
                 meetupRsvpState.update {
-                    loadRsvp(meetup?.rsvps, meetup?.rsvpCount, AuthSessionModel.getUser().userId)
+                    loadRsvp(meetup?.rsvpCount, id)
                 }
             } ?: kotlin.run {
                 meetupActionState.value = MeetupActionState.Error
@@ -187,7 +189,7 @@ class MeetupDetailsViewModel @Inject constructor(
             deleteEventRsvp(id)?.let {
                 meetupActionState.value = MeetupActionState.Idle
                 meetupRsvpState.update {
-                    loadRsvp(meetup?.rsvps, meetup?.rsvpCount, AuthSessionModel.getUser().userId)
+                    loadRsvp(meetup?.rsvpCount, id)
                 }
             } ?: run {
                 meetupActionState.value = MeetupActionState.Error
