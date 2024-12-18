@@ -78,11 +78,12 @@ fun MeetupDetailsScreen(
         }
     }
 
-    HideMiniPlayer()
-
     when (state) {
         is MeetupDetailsState.Data -> {
             val data = state as MeetupDetailsState.Data
+
+            HideMiniPlayer()
+
             Scaffold(
                 modifier = Modifier.navigationBarsPadding(),
                 containerColor = MaterialTheme.colorScheme.onPrimary,

@@ -109,8 +109,6 @@ fun DailyCallScreen(
 
     LockInPortraitMode()
 
-    HideMiniPlayer()
-
     fun checkNavigateUp() {
         if (!hasNavigatedUp) {
             hasNavigatedUp = true
@@ -218,6 +216,8 @@ fun DailyCallScreen(
                 }
 
                 is DailyCallState.Data -> {
+                    HideMiniPlayer()
+
                     val data = state as DailyCallState.Data
                     val callState = data.participantsState
 
