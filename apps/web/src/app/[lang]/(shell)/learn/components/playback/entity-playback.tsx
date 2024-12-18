@@ -127,7 +127,7 @@ function EntityPlaybackChild({
         entityLiveState={entityLiveState}
         entityType={entityType}
         shareUrl={getShareUrl()}
-        autoPlay={isLive}
+        autoPlay={true}
       />
     </AspectRatio>
   );
