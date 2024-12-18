@@ -53,8 +53,9 @@ export function AuthCarousel() {
         sx: {
           color: '#fff',
           border: '1px solid #fff',
+          padding: '2px',
           svg: {
-            fontSize: '2rem'
+            fontSize: '1.5rem'
           }
         }
       }}

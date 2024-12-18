@@ -4,6 +4,7 @@ import { LogoutButton } from './components/logout-button';
 import Box from '@mui/material/Box';
 import { GrowthDayLogo } from '@/assets/logos/growthday';
 import Card from '@mui/material/Card';
+import './setup-layout.scss';
 
 export default async function SetupLayout({ children }: LayoutProps) {
   return (

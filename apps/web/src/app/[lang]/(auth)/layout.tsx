@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import { GrowthDayLogo } from '@/assets/logos/growthday';
 import { AuthFooter } from './components/auth-footer';
 import { AuthCarousel } from './components/auth-carousel';
+import './auth-layout.scss';
 
 export default async function AuthLayout({ children }: LayoutProps) {
   return (
