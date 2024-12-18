@@ -35,7 +35,7 @@ export function NoteEditor({
             ? {
                 minHeight: {
                   xs: 'calc(100vh - 49px)',
-                  lg: 'calc(100vh - 112px)'
+                  lg: 'calc(100vh - 115px)'
                 },
                 maxHeight: undefined
               }
