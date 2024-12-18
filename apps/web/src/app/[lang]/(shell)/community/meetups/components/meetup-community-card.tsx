@@ -166,7 +166,7 @@ export function MeetupCommunityCard({
                     >
                       <MeetupCtaWithEntity
                         meetup={meetup}
-                        buttonVariant="outlined"
+                        buttonVariant="contained"
                         buttonSize="small"
                       />
                     </Suspense>
