@@ -64,7 +64,7 @@ struct MediaActionsTabView: View {
             if let currentItem = player.currentItem,
                let entityId = currentItem.entityId,
                let entityType = currentItem.entityType {
-                MediaNoteView(parentId: entityId, parentType: .entity, entityType: entityType, interactiveDismissDisabled: true) { isFocused in
+                MediaNoteView(parentId: entityId, parentType: .entity, entityType: entityType, interactiveDismissDisabled: true, keyboardAware: true) { isFocused in
                     if isFocused {
                         focusedField = .notes
                         handleFocusChange(.notes)
