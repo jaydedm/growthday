@@ -21,6 +21,7 @@ jobs:
       environment: dev
       amplify-app-id: ${{vars.DEV_NIMBUS_APP_ID}}
       webhook-url: ${{vars.NIMBUS_DEV_WEBHOOK_URL}}
+    secrets: inherit
   nimbus-deploy-prod:
     name: Prod Nimbus Deploy
     needs: [nimbus-deploy-dev]
@@ -33,3 +34,4 @@ jobs:
       environment: prod
       amplify-app-id: ${{vars.PROD_NIMBUS_APP_ID}}
       webhook-url: ${{vars.NIMBUS_PROD_WEBHOOK_URL}}
+    secrets: inherit
