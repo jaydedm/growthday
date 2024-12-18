@@ -44,7 +44,7 @@ export const chatSchema = {
       moderators: a.id().array(),
       createdAt: a.datetime()
     })
-    .disableOperations(['delete', 'list'])
+    .disableOperations(['delete'])
     .secondaryIndexes((index) => [
       index('entityId')
         .sortKeys(['createdAt'])
