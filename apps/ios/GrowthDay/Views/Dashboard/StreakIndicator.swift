@@ -31,6 +31,8 @@ struct StreakIndicator: View {
                 }
             }
             .frame(width: 1)
+            
+            Spacer()
         }
         .padding(.top, 8)
     }
