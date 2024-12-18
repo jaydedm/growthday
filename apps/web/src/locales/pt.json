@@ -301,6 +301,9 @@
   "confirm-navigation": {
     "message": "Tem certeza de que deseja sair desta página?"
   },
+  "continueLearning": {
+    "emptyStateTitle": "Nada aqui!"
+  },
   "country-select-element": {
     "no-selection": "Selecione um país"
   },

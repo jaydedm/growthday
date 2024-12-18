@@ -8,7 +8,7 @@ import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
@@ -40,7 +40,7 @@ export function DashboardTabs() {
   const userId = authStore.useTracked.userId() ?? '';
 
   const graphqlClient = useGraphqlClient();
-  const { data: recentlyPlayed } = useQuery(
+  const { data: recentlyPlayed } = useInfiniteQuery(
     listRecentlyPlayed(graphqlClient, userId, 12)
   );
 

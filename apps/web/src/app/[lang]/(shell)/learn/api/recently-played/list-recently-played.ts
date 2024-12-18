@@ -1,31 +1,46 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import {
-  DefaultError,
   QueryKey,
-  UseSuspenseQueryOptions
+  UseSuspenseInfiniteQueryOptions
 } from '@tanstack/react-query';
+import { compact } from 'lodash-es';
 import { listRecentlyPlayedQueryKey } from './query-options';
 import { RecentlyPlayedItem, recentlyPlayedSelectionSet } from './types';
+
+export type ListRecentlyPlayedPage = {
+  data: RecentlyPlayedItem[];
+  nextToken: string | null | undefined;
+};
 
 export function listRecentlyPlayed(
   graphqlClient: GraphqlClient,
   owner: string,
   numResults: number
-): UseSuspenseQueryOptions<
-  RecentlyPlayedItem[] | null,
-  DefaultError,
-  RecentlyPlayedItem[] | null,
-  QueryKey
+): UseSuspenseInfiniteQueryOptions<
+  ListRecentlyPlayedPage,
+  unknown,
+  RecentlyPlayedItem[],
+  ListRecentlyPlayedPage,
+  QueryKey,
+  string | null
 > {
   return {
+    initialPageParam: null,
     queryKey: listRecentlyPlayedQueryKey(),
-    queryFn: async () => {
-      const { data, errors } =
+    queryFn: async ({ pageParam }) => {
+      if (!owner) {
+        return {
+          data: [],
+          nextToken: null
+        };
+      }
+      const { data, errors, nextToken } =
         await graphqlClient.models.RecentlyPlayed.listRecentlyPlayedByOwnerAndLastPlayedAt(
           {
-            owner: owner
+            owner
           },
           {
+            nextToken: pageParam,
             limit: numResults,
             filter: {
               or: [
@@ -49,7 +64,14 @@ export function listRecentlyPlayed(
         throw errors;
       }
 
-      return data as unknown as RecentlyPlayedItem[];
-    }
+      return {
+        data: compact(data) as unknown as RecentlyPlayedItem[],
+        nextToken
+      };
+    },
+    getNextPageParam(lastResult) {
+      return lastResult.nextToken;
+    },
+    select: (infiniteData) => infiniteData.pages.flatMap((page) => page.data)
   };
 }

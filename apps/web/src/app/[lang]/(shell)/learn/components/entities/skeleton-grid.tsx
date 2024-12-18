@@ -10,8 +10,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import range from 'lodash-es/range';
 import { SwiperOptions } from 'swiper/types';
 
-const NUM_OF_CARDS = 24;
-
 export type GridSkeletonProps = {
   xs?: SwiperOptions;
   sm?: SwiperOptions;
@@ -21,6 +19,7 @@ export type GridSkeletonProps = {
   slidesPerViewPerBreakpoint?: number;
   spaceBetween?: number;
   skeletonAspectRatio?: [number, number];
+  numberOfCards?: number;
 };
 
 function getGridSpacing(spaceBetween: GridSkeletonProps['spaceBetween']) {
@@ -50,11 +49,12 @@ export function GridSkeleton({
   xl,
   slidesPerViewPerBreakpoint,
   spaceBetween,
-  skeletonAspectRatio
+  skeletonAspectRatio,
+  numberOfCards = 24
 }: GridSkeletonProps) {
   return (
     <Grid container spacing={getGridSpacing(spaceBetween)}>
-      {range(NUM_OF_CARDS).map((index) => (
+      {range(numberOfCards).map((index) => (
         <Grid
           key={index}
           xs={getGridSize('xs', slidesPerViewPerBreakpoint, xs)}

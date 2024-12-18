@@ -38,7 +38,9 @@ export default async function LearnPage(
 
   if (user) {
     // Only prefetch recently played for users
-    queryClient.prefetchQuery(listRecentlyPlayed(graphqlClient, user.id, 12));
+    queryClient.prefetchInfiniteQuery(
+      listRecentlyPlayed(graphqlClient, user.id, 12)
+    );
   }
   // Upcoming Workshops
   queryClient.prefetchQuery(
