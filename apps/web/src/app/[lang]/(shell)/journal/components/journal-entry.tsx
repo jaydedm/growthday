@@ -74,7 +74,7 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
             flexItem
           />
           <Stack flex={1} spacing={2} direction="column">
-            {prompt && (
+            {prompt && !prompt.isHidden && (
               <Stack alignItems="center" justifyContent="space-between">
                 <StyledTab
                   sx={{
