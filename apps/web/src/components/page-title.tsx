@@ -12,7 +12,7 @@ export function PageTitle({ title, subtitle, ...stackProps }: PageTitleProps) {
     <Stack spacing={0} direction="column" {...stackProps}>
       <Typography
         data-testid="page-title"
-        fontWeight={500}
+        fontWeight={600}
         variant="h5"
         component="h1"
       >

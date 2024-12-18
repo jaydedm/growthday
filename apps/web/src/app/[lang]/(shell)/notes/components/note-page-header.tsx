@@ -59,7 +59,12 @@ export function NotePageHeader() {
           justifyContent: 'space-between'
         }}
       >
-        <Typography data-testid="notes-title" variant="h5" component="h1">
+        <Typography
+          data-testid="notes-title"
+          variant="h5"
+          component="h1"
+          fontWeight={600}
+        >
           <Trans id="notes.title">Notes</Trans>
         </Typography>
 
@@ -176,9 +181,7 @@ export function NotePageHeader() {
             disableElevation
             variant="filter"
             className={
-              [
-                isEntityType(filter, EntityType.EVENT)
-              ].some(Boolean)
+              [isEntityType(filter, EntityType.EVENT)].some(Boolean)
                 ? 'Mui-selected'
                 : ''
             }
@@ -238,7 +241,12 @@ export function NotePageHeader() {
                     });
                     noteStore.set.pinned(event.target.checked);
                   }}
-                  inputProps={{ 'aria-label': i18n.t({ id: 'notes.pinned', message: 'Pinned' }) }}
+                  inputProps={{
+                    'aria-label': i18n.t({
+                      id: 'notes.pinned',
+                      message: 'Pinned'
+                    })
+                  }}
                 />
               }
             />

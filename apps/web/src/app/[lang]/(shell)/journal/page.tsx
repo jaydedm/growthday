@@ -1,17 +1,17 @@
+import { PageLayout } from '@/components/layouts/page-layout';
 import { getI18nServer } from '@/i18n/server/i18n-server';
+import { getServerQueryClient } from '@/libs/react-query/server';
 import { PageProps } from '@/types';
 import { staticImages } from '@/utils/static-images';
+import { Trans } from '@lingui/macro';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { listJournals } from './api/list-server';
-import { JournalPrivacy } from './components/journal-privacy';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { getServerQueryClient } from '@/libs/react-query/server';
-import { JournalHistory } from './components/journal-history';
 import { CreateJournal } from './components/create-journal';
-import { PageLayout } from '@/components/layouts/page-layout';
-import Stack from '@mui/material/Stack';
-import { Trans } from '@lingui/macro';
-import Typography from '@mui/material/Typography';
+import { JournalHistory } from './components/journal-history';
+import { JournalPrivacy } from './components/journal-privacy';
 
 // Note that environment variables cannot be destructured for client-side usage
 // due to the way Next.js handles environment variable exposure. Client-side
@@ -52,12 +52,15 @@ export default async function JournalPage({ params }: PageProps) {
       <PageLayout>
         <Stack spacing={3} direction="column">
           <Stack alignItems="center" justifyContent="space-between">
-            <Typography data-testid="journal-title" variant="h5" component="h1">
+            <Typography
+              data-testid="journal-title"
+              variant="h5"
+              component="h1"
+              fontWeight={600}
+            >
               <Trans id="journal.title">Journal</Trans>
             </Typography>
-            <Stack alignItems="center">
-              <JournalPrivacy />
-            </Stack>
+            <JournalPrivacy />
           </Stack>
           <CreateJournal compact />
           <JournalHistory />
