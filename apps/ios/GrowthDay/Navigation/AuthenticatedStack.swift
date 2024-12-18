@@ -71,6 +71,9 @@ struct AuthenticatedStack: View {
             .accentColor(.accent)
             .toolbarBackground(colorScheme == .dark ? Color.black : Color.white, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
+            .onAppear {
+                UITabBar.appearance().backgroundColor = colorScheme == .dark ? UIColor.black : UIColor.white
+            }
         }
         .environment(growthCoinSnackbar)
         .environment(subscriptionPlan)
