@@ -10,6 +10,7 @@ import {
 import { appsyncClient } from '../../utils/appsync-client';
 import { createUser } from '../../utils/cognito';
 import { v4 } from 'uuid';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
 export interface CreateUserInput {
   firstName?: string;
@@ -23,7 +24,7 @@ export interface CreateUserOutput {
   email: string;
 }
 
-const USER_POOL_ID = process.env.USER_POOL_ID;
+const USER_POOL_ID = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 
 const logger = new Logger({
@@ -101,6 +102,7 @@ export const handler: Handler<CreateUserInput, CreateUserOutput> = async (
   ]);
   return {
     customUuid: uuid,
-    email
+    email,
+    sub: newUser.Username
   };
 };

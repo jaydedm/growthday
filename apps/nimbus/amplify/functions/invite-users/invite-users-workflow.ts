@@ -59,7 +59,7 @@ Notes:
  * Main Components:
  * 1. checkUserExistsStep: Checks if a user already exists in the system.
  * 2. createUserStep: Creates a new user account if the user doesn't exist.
- * 3. getInvitationSteps: Creates a chain of steps with optional emails steps. Also connects to the next steps 
+ * 3. getInvitationSteps: Creates a chain of steps with optional emails steps. Also connects to the next steps
  *
  * Usage:
  * The getInvitationSteps method returns a chainable Step Functions workflow that can be
@@ -139,7 +139,7 @@ export class InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.checkUserExistsError'
+          resultPath: '$.error'
         }
       );
   }
@@ -198,7 +198,7 @@ export class InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.createUserError'
+          resultPath: '$.error'
         }
       );
   }

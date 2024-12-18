@@ -53,6 +53,12 @@ export type GiftSubscriptionWorkflowInput = {
  * [Add Gift Recipient]
  *    |
  *    v
+ * End Map Recipients
+ *    |
+ *    v
+ * [Send Summary Email to buyer]
+ *    |
+ *    v
  * [End]
  *
  * Notes:
@@ -69,6 +75,56 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
   constructor(backend: Backend) {
     const stack = backend.createStack('GiftSubscription');
     super(backend, stack);
+  }
+
+  private createPurchaseFailureEmailStep() {
+    const sendPurchaseFailureEmailHandler = new nodeJsLambda.NodejsFunction(
+      this.stack,
+      'SendPurchaseFailureEmailHandler',
+      {
+        runtime: lambda.Runtime.NODEJS_20_X,
+        entry: url.fileURLToPath(
+          new URL('handlers/send-purchase-failure-email.ts', import.meta.url)
+        ),
+        environment: {
+          LOG_LEVEL: 'INFO',
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
+          POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
+        },
+        timeout: cdk.Duration.seconds(20)
+      }
+    );
+
+    overrideParameterStorePermissions(sendPurchaseFailureEmailHandler);
+
+    return new stepfunctions_tasks.LambdaInvoke(
+      this.stack,
+      'SendPurchaseFailureEmailTask',
+      {
+        lambdaFunction: sendPurchaseFailureEmailHandler,
+        inputPath: '$',
+        resultPath: '$.sendPurchaseFailureEmailResult',
+        resultSelector: { 'payload.$': '$.Payload' }
+      }
+    )
+      .addRetry({
+        maxAttempts: 3,
+        interval: cdk.Duration.seconds(5),
+        backoffRate: 2.0
+      })
+      .addCatch(
+        new stepfunctions.Pass(this.stack, 'SendPurchaseFailureEmailError', {
+          result: stepfunctions.Result.fromObject({
+            success: false,
+            error: 'Purchase failure email sending failed'
+          })
+        }),
+        {
+          resultPath: '$.sendPurchaseFailureEmailError'
+        }
+      );
   }
 
   private createPaymentStep() {
@@ -90,6 +146,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
     );
 
     overrideParameterStorePermissions(purchaseGiftHandler);
+    const purchaseFailureEmailStep = this.createPurchaseFailureEmailStep();
 
     return new stepfunctions_tasks.LambdaInvoke(
       this.stack,
@@ -106,17 +163,10 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
         interval: cdk.Duration.seconds(5),
         backoffRate: 2.0
       })
-      .addCatch(
-        new stepfunctions.Pass(this.stack, 'PurchaseGiftError', {
-          result: stepfunctions.Result.fromObject({
-            success: false,
-            error: 'Gift purchase failed'
-          })
-        }),
-        {
-          resultPath: '$.purchaseGiftError'
-        }
-      );
+      .addCatch(purchaseFailureEmailStep, {
+        resultPath: '$.error',
+        errors: ['States.ALL']
+      });
   }
 
   // For existing user - Send email explaining they have access to entitlements
@@ -131,10 +181,9 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: 'info-email-template-id', // Replace with actual template ID
-          EMAIL_FROM: 'strivers@strivers.growthday.com',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
         timeout: cdk.Duration.seconds(20)
@@ -148,7 +197,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'SendInfoEmailTask',
       {
         lambdaFunction: sendInfoEmailHandler,
-        inputPath: '$.checkUserResult.payload',
+        inputPath: '$',
         resultPath: '$.sendInfoEmailResult',
         resultSelector: { 'payload.$': '$.Payload' }
       }
@@ -166,7 +215,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.sendInfoEmailError'
+          resultPath: '$.error'
         }
       );
   }
@@ -183,10 +232,9 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: '8259948d-a29d-47ca-a55d-ca96ff3e2fff',
-          EMAIL_FROM: 'strivers@strivers.growthday.com',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
         timeout: cdk.Duration.seconds(20)
@@ -195,12 +243,16 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
 
     overrideParameterStorePermissions(sendEmailHandler);
 
-    return new stepfunctions_tasks.LambdaInvoke(this.stack, 'SendEmailTask', {
-      lambdaFunction: sendEmailHandler,
-      inputPath: '$.userResult.payload',
-      resultPath: '$.sendEmailResult',
-      resultSelector: { 'payload.$': '$.Payload' }
-    })
+    return new stepfunctions_tasks.LambdaInvoke(
+      this.stack,
+      'SendInviteEmailTask',
+      {
+        lambdaFunction: sendEmailHandler,
+        inputPath: '$.userResult.payload',
+        resultPath: '$.sendEmailResult',
+        resultSelector: { 'payload.$': '$.Payload' }
+      }
+    )
       .addRetry({
         maxAttempts: 3,
         interval: cdk.Duration.seconds(5),
@@ -214,7 +266,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.sendEmailError'
+          resultPath: '$.error'
         }
       );
   }
@@ -246,7 +298,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
       'AddGiftRecipientTask',
       {
         lambdaFunction: addGiftRecipientHandler,
-        inputPath: '$.user',
+        inputPath: '$',
         resultPath: '$.addGiftRecipientResult',
         resultSelector: { 'payload.$': '$.Payload' }
       }
@@ -264,7 +316,55 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.addGiftRecipientError'
+          resultPath: '$.error'
+        }
+      );
+  }
+
+  private createSendSummaryEmailStep() {
+    const sendSummaryEmailHandler = new nodeJsLambda.NodejsFunction(
+      this.stack,
+      'SendSummaryEmailHandler',
+      {
+        runtime: lambda.Runtime.NODEJS_20_X,
+        entry: url.fileURLToPath(
+          new URL('handlers/send-purchase-summary-email.ts', import.meta.url)
+        ),
+        environment: {
+          LOG_LEVEL: 'INFO',
+          POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+          STATSIG_SERVER_SECRET_KEY: process.env.STATSIG_SERVER_SECRET_KEY ?? ''
+        },
+        timeout: cdk.Duration.seconds(30)
+      }
+    );
+
+    overrideParameterStorePermissions(sendSummaryEmailHandler);
+
+    return new stepfunctions_tasks.LambdaInvoke(
+      this.stack,
+      'SendSummaryEmailTask',
+      {
+        lambdaFunction: sendSummaryEmailHandler,
+        inputPath: '$',
+        resultPath: '$.summaryEmailResult'
+      }
+    )
+      .addRetry({
+        maxAttempts: 3,
+        interval: cdk.Duration.seconds(5),
+        backoffRate: 2.0
+      })
+      .addCatch(
+        new stepfunctions.Pass(this.stack, 'SendSummaryEmailError', {
+          result: stepfunctions.Result.fromObject({
+            success: false,
+            error: 'Failed to send summary email'
+          })
+        }),
+        {
+          resultPath: '$.sendSummaryEmailError'
         }
       );
   }
@@ -291,50 +391,43 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
             'lastName.$': '$.recipient.lastName',
             'uuid.$': '$.purchaseResult.payload.uuid',
             'subscriptionId.$': '$.purchaseResult.payload.subscriptionId',
-            'stripePriceId.$': '$.recipient.stripePriceId',
-            'owner.$': '$.buyerUsername'
-          }
+            'stripePriceId.$': '$.recipient.stripePriceId'
+          },
+          'buyerUsername.$': '$.buyerUsername',
+          'buyerFirstName.$': '$.buyerFirstName',
+          'buyerLastName.$': '$.buyerLastName',
+          'buyerUuid.$': '$.buyerUuid'
         }
       }
     );
 
-    const processGiftSubscription = new stepfunctions.Pass(
-      this.stack,
-      'ProcessGiftSubscription',
-      {
-        parameters: {
-          'recipient.$': '$.recipient',
-          'paymentMethodId.$': '$.paymentMethodId',
-          'stripeCustomerId.$': '$.stripeCustomerId',
-          'buyerFirstName.$': '$.buyerFirstName',
-          'buyerLastName.$': '$.buyerLastName',
-          'buyerUsername.$': '$.buyerUsername'
-        }
-      }
-    )
-      .next(purchaseGiftTask)
+    const processGiftSubscription = purchaseGiftTask
       .next(mapInputForInvitation)
       .next(invitationSteps);
 
     const mapState = new stepfunctions.Map(this.stack, 'MapRecipients', {
       inputPath: '$',
       itemsPath: '$.recipients',
-      parameters: {
+      itemSelector: {
         'recipient.$': '$$.Map.Item.Value',
         'paymentMethodId.$': '$.paymentMethodId',
         'stripeCustomerId.$': '$.stripeCustomerId',
         'buyerFirstName.$': '$.buyerFirstName',
         'buyerLastName.$': '$.buyerLastName',
-        'buyerUsername.$': '$.buyerUsername'
+        'buyerUsername.$': '$.buyerUsername',
+        'buyerUuid.$': '$.buyerUuid'
       },
       resultPath: '$.mapResults'
     }).itemProcessor(processGiftSubscription);
+
+    const sendSummaryEmailStep = this.createSendSummaryEmailStep();
+    const workflow = mapState.next(sendSummaryEmailStep);
 
     return new stepfunctions.StateMachine(
       this.stack,
       'GiftSubscriptionStateMachine',
       {
-        definitionBody: DefinitionBody.fromChainable(mapState),
+        definitionBody: DefinitionBody.fromChainable(workflow),
         timeout: cdk.Duration.minutes(5)
       }
     );
@@ -353,6 +446,13 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
     environment variables. It is set to deploy after the data and invitation stack
   */
 
+  const environment = {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds
+    STATE_MACHINE_ARN: workflow.stateMachineArn,
+    USER_POOL_ID: backend.auth.resources.userPool.userPoolId
+  };
+
   // Create a custom resource to update the Lambda function's environment
   const updateLambdaEnv = new cr.AwsCustomResource(
     giftSubscriptionWorkflow.stack,
@@ -364,9 +464,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
         parameters: {
           FunctionName: lambdaFunction.functionName,
           Environment: {
-            Variables: {
-              STATE_MACHINE_ARN: workflow.stateMachineArn
-            }
+            Variables: environment
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
@@ -379,9 +477,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
         parameters: {
           FunctionName: lambdaFunction.functionName,
           Environment: {
-            Variables: {
-              STATE_MACHINE_ARN: workflow.stateMachineArn
-            }
+            Variables: environment
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(

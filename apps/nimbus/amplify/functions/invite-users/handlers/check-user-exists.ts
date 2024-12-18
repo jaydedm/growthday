@@ -2,7 +2,7 @@ import { Context, Handler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { findUserByEmail } from '../../utils/cognito';
-import { UserType } from '@aws-sdk/client-cognito-identity-provider';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
 export interface CheckUserExistsInput {
   email: string;
@@ -12,7 +12,7 @@ export interface CheckUserExistsOutput {
   userExists: boolean;
 }
 
-const USER_POOL_ID = process.env.USER_POOL_ID;
+const USER_POOL_ID = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 
 const logger = new Logger({

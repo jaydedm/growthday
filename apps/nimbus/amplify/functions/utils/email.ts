@@ -30,7 +30,7 @@ export async function sendBrazeEmail({
 }: {
   templateName: EmailTemplatesEnum;
   customUuid: string;
-  properties: Record<string, string>;
+  properties: Record<string, string | number | string[] | number[]>;
   logger: Logger;
 }) {
   const emailTemplates = await getEmailTemplatesMapping(customUuid);

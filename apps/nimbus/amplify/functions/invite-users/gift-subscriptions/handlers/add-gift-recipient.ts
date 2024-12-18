@@ -29,12 +29,14 @@ const createGiftRecipientMutation = /* GraphQL */ `
 `;
 
 export type AddGiftRecipientInput = {
-  email: string;
-  firstName?: string;
-  lastName?: string;
-  stripePriceId?: string;
-  subscriptionId?: string;
-  owner: string;
+  user: {
+    email: string;
+    firstName?: string;
+    lastName?: string;
+    stripePriceId?: string;
+    subscriptionId?: string;
+  };
+  buyerUsername: string;
 };
 
 export const handler: Handler<AddGiftRecipientInput> = async (
@@ -42,8 +44,10 @@ export const handler: Handler<AddGiftRecipientInput> = async (
   context
 ) => {
   logger.addContext(context);
-  const { email, firstName, lastName, stripePriceId, subscriptionId, owner } =
-    event;
+  const {
+    user: { email, firstName, lastName, stripePriceId, subscriptionId },
+    buyerUsername: owner
+  } = event;
 
   const input = {
     email,

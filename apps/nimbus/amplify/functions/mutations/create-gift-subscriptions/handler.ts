@@ -1,8 +1,10 @@
-import { AppSyncIdentityCognito, Handler } from 'aws-lambda';
+import { AppSyncIdentityCognito } from 'aws-lambda';
 import { SFNClient, StartExecutionCommand } from '@aws-sdk/client-sfn';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { assertAuthValidation } from '../../utils/validations';
 import { Schema } from '../../../data/resource';
+import { getUserAttributes } from '../../utils/cognito';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
 const sfnClient = new SFNClient();
 const logger = new Logger({ serviceName: 'create-gift-subscriptions' });
@@ -18,10 +20,19 @@ export type CreateGiftRecipientInput = {
   buyerLastName: string;
 };
 
+const userPoolId = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
+
 export const handler: Schema['createGiftSubscriptions']['functionHandler'] =
   async (event) => {
     assertAuthValidation(event);
     const identity = event.identity as AppSyncIdentityCognito;
+
+    const userAttributes = await getUserAttributes({
+      userPoolId,
+      username: identity.username
+    });
+
+    const buyerUuid = userAttributes['custom:uuid'];
 
     const {
       firstNames,
@@ -31,7 +42,7 @@ export const handler: Schema['createGiftSubscriptions']['functionHandler'] =
       paymentMethodId,
       stripeCustomerId,
       buyerFirstName,
-      buyerLastName
+      buyerLastName,
     } = event.arguments;
     const stateMachineArn = process.env.STATE_MACHINE_ARN;
 
@@ -53,7 +64,8 @@ export const handler: Schema['createGiftSubscriptions']['functionHandler'] =
         buyerFirstName,
         buyerLastName,
         paymentMethodId,
-        stripeCustomerId
+        stripeCustomerId,
+        buyerUuid
       };
 
       logger.info('Transformed workflow input', { workflowInput });

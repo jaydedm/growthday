@@ -1,3 +1,4 @@
+import { config as readEnv } from 'dotenv';
 import { defineBackend } from '@aws-amplify/backend';
 import { Stack } from 'aws-cdk-lib';
 import { addBaselineTagsToFunctions } from './addBaselineTagsToLambdas';
@@ -72,6 +73,9 @@ import {
   stripeWebhookHandler
 } from './events/functions/stripe-webhook-events/resource';
 import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
+
+// Load .env file
+readEnv();
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
