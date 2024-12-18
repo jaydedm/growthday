@@ -43,8 +43,8 @@ export function DifferentTimezoneDetectDialog() {
 
   // Is the user in  a different timezone
   const isDifferentTimezone = useMemo(() => {
-    return !!userTimezone && userTimezone?.value !== guessedTimezone?.value;
-  }, [guessedTimezone?.value, userTimezone]);
+    return !!userTimezone && userTimezone?.abbrev !== guessedTimezone?.abbrev;
+  }, [guessedTimezone?.abbrev, userTimezone]);
 
   // Should we show warning - let user control when they want to see the warning
   const [shouldShowWarning, setShouldShowWarning] = useLocalStorage(
