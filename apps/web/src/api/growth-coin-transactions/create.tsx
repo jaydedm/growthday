@@ -101,6 +101,9 @@ export const useCreateGrowthCoinTransactionMutation = () => {
           description: 'Added Growth Coins'
         });
       }
+    },
+    scope: {
+      id: 'growth-coins'
     }
   });
 };

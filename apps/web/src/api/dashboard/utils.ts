@@ -36,8 +36,7 @@ export function grantCoinsOnCompletion(
       coinsAdded: GROWTH_COINS_DASHBOARD_STREAK,
       source: GrowthCoinTransactionSource.DASHBOARD,
       sourceEvent: GrowthCoinTransactionSourceEvent.GROWTH_LOOP_COMPLETED,
-      analyticsElementId: `dashboard-card-${cardId}`,
-      noSuccessMessage: true
+      analyticsElementId: `dashboard-card-${cardId}`
     });
   }
 }
