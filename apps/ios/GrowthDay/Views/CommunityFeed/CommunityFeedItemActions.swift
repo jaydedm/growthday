@@ -25,6 +25,8 @@ struct CommunityFeedItemActions: View {
     
     var body: some View {
         HStack(alignment: .center) {
+            Spacer()
+            
             CommunityFeedLike(item: item)
             
             Spacer()
@@ -49,35 +51,38 @@ struct CommunityFeedItemActions: View {
             
             Spacer()
             
-            Button(action: {
-                navigateToEntity()
-            }) {
-                HStack(alignment: .center){
-                    if let entity = item.entityInfo {
-                        switch( entity.entityType){
-                        case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE" :
-                            Image(systemName: "trophy")
-                                .imageScale(.medium)
-                            Text("Join Challenge")
-                                .typography(.caption)
-                        case "DAILYFIRE":
-                            Image(systemName: "square.and.arrow.up")
-                                .imageScale(.medium)
-                            Text("Open Daily Fire")
-                                .typography(.caption)
-                        default:
-                            Image(systemName: "play.circle")
-                                .imageScale(.medium)
-                            Text("Play")
-                                .typography(.caption)
+            if item.entityInfo?.entityType != "FEATURED_VIDEO" {
+                Button(action: {
+                    navigateToEntity()
+                }) {
+                    HStack(alignment: .center){
+                        if let entity = item.entityInfo {
+                            switch( entity.entityType){
+                            case "CHALLENGE", "CHALLENGE_TASK_ITEM", "CHALLENGE_TASK_JOURNAL", "CHALLENGE_TASK_SHARE" :
+                                Image(systemName: "trophy")
+                                    .imageScale(.medium)
+                                Text("Join Challenge")
+                                    .typography(.caption)
+                            case "DAILYFIRE":
+                                Image(systemName: "square.and.arrow.up")
+                                    .imageScale(.medium)
+                                Text("Open Daily Fire")
+                                    .typography(.caption)
+                            default:
+                                Image(systemName: "play.circle")
+                                    .imageScale(.medium)
+                                Text("Play")
+                                    .typography(.caption)
+                            }
                         }
                     }
+                    .foregroundStyle(.textSecondary)
+                    .buttonStyle(.borderless)
                 }
-                .foregroundStyle(.textSecondary)
-                .buttonStyle(.borderless)
+                    
+                Spacer()
             }
         }
-        .padding(.horizontal, 8)
     }
 }
 

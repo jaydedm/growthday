@@ -9,28 +9,38 @@ struct CommunityFeedCard: View {
     @State var selectedCommentForReply: CommunityItem?
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16){
+        VStack(alignment: .leading, spacing: 20) {
             CommunityFeedCardHeader(item: $item)
+                .padding(.horizontal)
+            
             CommunityFeedEntityDetails(item: item, navigateToEntity: {
-                Task { await viewModel.navigateToEntity(entityId: item.entityInfo?.entityId, player: player)
+                Task {
+                    await viewModel.navigateToEntity(entityId: item.entityInfo?.entityId, player: player)
                 }
             })
+            .padding(.horizontal)
+            
             CommunityFeedComment(item: item, lineLimit: 4)
-            VStack{
+                .padding(.horizontal)
+            
+            VStack {
                 Divider()
-                CommunityFeedItemActions(item: $item, navigateToEntity:  {
-                    Task { await viewModel.navigateToEntity(entityId: item.entityInfo?.entityId, player: player)
-                    }
-                }, selectedCommentForReply: $selectedCommentForReply)
+                    .padding(.bottom, 4)
+                
+                CommunityFeedItemActions(
+                    item: $item,
+                    navigateToEntity: {
+                        Task {
+                            await viewModel.navigateToEntity(entityId: item.entityInfo?.entityId, player: player)
+                        }
+                    },
+                    selectedCommentForReply: $selectedCommentForReply
+                )
             }
-        
         }
-        .padding(12)
-        .background(Color(UIColor.systemBackground))
-
+        .padding(.vertical)
+        .background(.elevation1)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
-    
-    
-    
 }
 

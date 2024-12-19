@@ -476,7 +476,11 @@
         }
       }
     },
+    "%lld attending" : {
+
+    },
     "%lld attending • %lld share%@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
