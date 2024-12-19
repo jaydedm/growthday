@@ -1,15 +1,14 @@
 import { RenderHTML } from '@/libs/editor/html';
-import { authStore } from '@/stores/auth-store';
 import { Trans } from '@lingui/macro';
 import {
-  Dialog,
-  DialogContent,
-  DialogProps,
-  DialogActions,
+  Box,
   Button,
   Checkbox,
-  FormControlLabel,
-  Box
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogProps,
+  FormControlLabel
 } from '@mui/material';
 import { useState } from 'react';
 const guidelines = `

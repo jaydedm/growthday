@@ -190,6 +190,7 @@ export function EntityCommentsEditor({
       {mode === 'CREATE' && (
         <StyledActionsContainer isSecondary={!!enableImageUpload}>
           <StyledActionButton
+            sx={{maxWidth: '5.5rem'}}
             loading={commentIsCreating}
             onClick={submitComment}
             disabled={!userProfileId || isEmpty || !isEntitled}
