@@ -17,7 +17,7 @@ const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 
 const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
-  serviceName: 'send-email'
+  serviceName: 'send-invite-email'
 });
 
 export const handler: Handler<

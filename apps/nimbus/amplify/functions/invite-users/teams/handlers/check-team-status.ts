@@ -1,6 +1,6 @@
 import { Handler } from 'aws-lambda';
 import { getTeam } from './graphql-queries';
-import { TeamMember, updateTeam } from './graphql-mutation';
+import { TeamMember, updateTeam } from './graphql-mutations';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 

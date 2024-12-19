@@ -30,6 +30,7 @@ import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
 import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
+import { inviteTeamMembersHandler } from '../functions/mutations/teams/invite-team-members/resource';
 
 const { APP_URL = 'http://localhost:3000' } = process.env;
 
@@ -189,6 +190,7 @@ export const auth = defineAuth({
     allow.resource(purchaseTeamHandler).to(['getUser']),
     allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
     allow.resource(stripeWebhookHandler).to(['listUsers']),
-    allow.resource(createGiftSubscriptionsHandler).to(['getUser'])
+    allow.resource(createGiftSubscriptionsHandler).to(['getUser']),
+    allow.resource(inviteTeamMembersHandler).to(['getUser']),
   ]
 });

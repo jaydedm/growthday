@@ -3,6 +3,8 @@ import { SFNClient, StartExecutionCommand } from '@aws-sdk/client-sfn';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { Schema } from '../../../../data/resource';
 import { assertAuthValidation } from '../../../utils/validations';
+import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
+import { getUserAttributes } from '../../../utils/cognito';
 
 const sfnClient = new SFNClient();
 const logger = new Logger({ serviceName: 'invite-team-members' });
@@ -14,12 +16,25 @@ export type CreateGiftRecipientInput = {
   teamId: string;
 };
 
+const userPoolId = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
+
 export const handler: Schema['inviteTeamMembers']['functionHandler'] = async (
-  event
+  event,
+  context
 ) => {
+  logger.addContext(context);
+
   assertAuthValidation(event);
   const identity = event.identity as AppSyncIdentityCognito;
 
+  logger.debug('Getting user attributes');
+
+  const userAttributes = await getUserAttributes({
+    userPoolId,
+    username: identity.username
+  });
+
+  const adminUuid = userAttributes['custom:uuid'];
   const { firstNames, lastNames, emails, teamId } = event.arguments;
   const stateMachineArn = process.env.STATE_MACHINE_ARN;
 
@@ -36,7 +51,8 @@ export const handler: Schema['inviteTeamMembers']['functionHandler'] = async (
 
     const workflowInput = {
       members,
-      owner: identity.username,
+      adminUsername: identity.username,
+      adminUuid,
       teamId
     };
 

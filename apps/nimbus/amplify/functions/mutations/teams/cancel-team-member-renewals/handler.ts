@@ -6,7 +6,7 @@ import type { Schema } from '../../../../data/resource';
 import {
   updateTeam,
   updateTeamMember
-} from '../../../invite-users/teams/handlers/graphql-mutation';
+} from '../../../invite-users/teams/handlers/graphql-mutations';
 import { getTeam } from '../../../invite-users/teams/handlers/graphql-queries';
 import { compact } from '../../../../utils/compact';
 

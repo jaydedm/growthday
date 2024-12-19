@@ -11,7 +11,7 @@ import {
   getTeam,
   type Team
 } from '../../../invite-users/teams/handlers/graphql-queries';
-import { updateTeam } from '../../../invite-users/teams/handlers/graphql-mutation';
+import { updateTeam } from '../../../invite-users/teams/handlers/graphql-mutations';
 
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 

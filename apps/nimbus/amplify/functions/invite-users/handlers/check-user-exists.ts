@@ -8,9 +8,14 @@ export interface CheckUserExistsInput {
   email: string;
 }
 
-export interface CheckUserExistsOutput {
-  userExists: boolean;
-}
+export type CheckUserExistsOutput =
+  | {
+      userExists: false;
+    }
+  | {
+      userExists: true;
+      username: string;
+    };
 
 const USER_POOL_ID = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
@@ -49,7 +54,8 @@ export const handler: Handler<
   if (user?.Username) {
     logger.info('User found', { email });
     return {
-      userExists: true
+      userExists: true,
+      username: user.Username
     };
   } else {
     logger.info('User not found', { email });

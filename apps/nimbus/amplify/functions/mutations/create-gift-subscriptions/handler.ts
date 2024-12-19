@@ -23,9 +23,13 @@ export type CreateGiftRecipientInput = {
 const userPoolId = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
 
 export const handler: Schema['createGiftSubscriptions']['functionHandler'] =
-  async (event) => {
+  async (event, context) => {
+    logger.addContext(context);
+
     assertAuthValidation(event);
     const identity = event.identity as AppSyncIdentityCognito;
+
+    logger.debug("Getting user attributes");
 
     const userAttributes = await getUserAttributes({
       userPoolId,

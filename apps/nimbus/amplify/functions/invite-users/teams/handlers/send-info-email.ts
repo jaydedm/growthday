@@ -1,33 +1,32 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Handler } from 'aws-lambda';
-import { brazeAxios } from '../../../utils/braze';
-
-const {
-  APP_URL = 'http://localhost:3000',
-  APP_ID,
-  INFO_EMAIL_TEMPLATE_ID,
-  EMAIL_FROM
-} = process.env;
+import { EmailTemplatesEnum, sendBrazeEmail } from '../../../utils/email';
+import { getUserAttributes } from '../../../utils/cognito';
+import type { CheckUserExistsOutput } from '../../handlers/check-user-exists';
+import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 
 export interface SendInfoEmailInput {
-  Username: string;
-  UserAttributes: {
-    Name: string;
-    Value: string;
-  }[];
+  checkUserResult: {
+    payload: CheckUserExistsOutput;
+  };
 }
 
 export interface SendInfoEmailOutput {
   success: boolean;
 }
-
+const USER_POOL_ID = getEnvVarBySuffix(process.env, 'USER_POOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 
 const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
   serviceName: 'send-info-email'
 });
+
+if (!USER_POOL_ID) {
+  logger.error('USER_POOL_ID environment variable is not set');
+  throw new Error('USER_POOL_ID environment variable is not set');
+}
 
 export const handler: Handler<SendInfoEmailInput, SendInfoEmailOutput> = async (
   event,
@@ -36,50 +35,35 @@ export const handler: Handler<SendInfoEmailInput, SendInfoEmailOutput> = async (
   logger.addContext(context);
   logger.info('Received event', { event });
 
-  const { Username, UserAttributes } = event;
-  const email = UserAttributes.find((attr) => attr.Name === 'email')?.Value;
-  const customUuid = UserAttributes.find(
-    (attr) => attr.Name === 'custom:uuid'
-  )?.Value;
+  const {
+    checkUserResult: { payload: user }
+  } = event;
 
-  if (!email || !customUuid) {
-    logger.error('Missing email or customUuid', { Username, UserAttributes });
-    throw new Error('Missing email or customUuid');
+  if (!user.userExists) {
+    logger.error('User does not exist');
+    throw new Error('User does not exist');
+  }
+
+  const userAttributes = await getUserAttributes({
+    username: user.username,
+    userPoolId: USER_POOL_ID
+  });
+
+  const customUuid = userAttributes['custom:uuid'];
+  if (!customUuid) {
+    logger.error('Missing customUuid', { customUuid });
+    throw new Error('Missing customUuid');
   }
 
   logger.info(`Send Braze information email for userId: ${customUuid}`);
 
-  const loginLink = `${APP_URL}/sign-in`;
+  await sendBrazeEmail({
+    templateName: EmailTemplatesEnum['05_TEAMS_INVITE_EXISTING_USER'],
+    customUuid,
+    properties: {},
+    logger
+  });
 
-  const body = {
-    external_user_ids: [customUuid],
-    messages: {
-      email: {
-        app_id: APP_ID,
-        email_template_id: INFO_EMAIL_TEMPLATE_ID,
-        from: EMAIL_FROM,
-        email_type: 'transactional',
-        trigger_properties: {
-          loginLink
-        }
-      }
-    }
-  };
-
-  try {
-    const response = await brazeAxios.post('/messages/send', body);
-
-    logger.info(`Successfully sent information email to userId: ${customUuid}`);
-    logger.debug('Braze response', { response: response.data });
-
-    return { success: true };
-  } catch (error: any) {
-    logger.error('Error sending Braze information email', {
-      errorMessage: error.message,
-      errorStack: error.stack,
-      customUuid,
-      body
-    });
-    throw error;
-  }
+  logger.info(`Successfully sent information email to userId: ${customUuid}`);
+  return { success: true };
 };

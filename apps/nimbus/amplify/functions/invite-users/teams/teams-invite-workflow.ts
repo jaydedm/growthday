@@ -134,7 +134,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.checkTeamStatusError'
+          resultPath: '$.error'
         }
       );
   }
@@ -151,11 +151,11 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: 'info-email-template-id', // Replace with actual template ID
-          EMAIL_FROM: 'strivers@strivers.growthday.com',
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
-          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+          USER_POOL_ID: this.backend.auth.resources.userPool.userPoolId
         },
         timeout: cdk.Duration.seconds(20)
       }
@@ -163,12 +163,17 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
 
     overrideParameterStorePermissions(sendInfoEmailHandler);
 
+    this.backend.auth.resources.userPool.grant(
+      sendInfoEmailHandler,
+      'cognito-idp:AdminGetUser'
+    );
+
     return new stepfunctions_tasks.LambdaInvoke(
       this.stack,
       'SendInfoEmailTask',
       {
         lambdaFunction: sendInfoEmailHandler,
-        inputPath: '$.checkUserResult.payload',
+        inputPath: '$',
         resultPath: '$.sendInfoEmailResult',
         resultSelector: { 'payload.$': '$.Payload' }
       }
@@ -186,7 +191,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.sendInfoEmailError'
+          resultPath: '$.error'
         }
       );
   }
@@ -195,7 +200,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
   private createInviteEmailStep() {
     const sendEmailHandler = new nodeJsLambda.NodejsFunction(
       this.stack,
-      'SendEmailHandler',
+      'SendInviteEmailHandler',
       {
         runtime: lambda.Runtime.NODEJS_20_X,
         entry: url.fileURLToPath(
@@ -203,9 +208,8 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
         ),
         environment: {
           LOG_LEVEL: 'INFO',
-          APP_ID: '120c65a0-9a91-4caf-904b-3bd1a896bd00',
-          EMAIL_TEMPLATE_ID: '8259948d-a29d-47ca-a55d-ca96ff3e2fff',
-          EMAIL_FROM: 'strivers@strivers.growthday.com',
+          STATSIG_SERVER_SECRET_KEY:
+            process.env.STATSIG_SERVER_SECRET_KEY ?? '',
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
         },
@@ -215,12 +219,16 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
 
     overrideParameterStorePermissions(sendEmailHandler);
 
-    return new stepfunctions_tasks.LambdaInvoke(this.stack, 'SendEmailTask', {
-      lambdaFunction: sendEmailHandler,
-      inputPath: '$.userResult.payload',
-      resultPath: '$.sendEmailResult',
-      resultSelector: { 'payload.$': '$.Payload' }
-    })
+    return new stepfunctions_tasks.LambdaInvoke(
+      this.stack,
+      'SendInviteEmailTask',
+      {
+        lambdaFunction: sendEmailHandler,
+        inputPath: '$.userResult.payload',
+        resultPath: '$.sendEmailResult',
+        resultSelector: { 'payload.$': '$.Payload' }
+      }
+    )
       .addRetry({
         maxAttempts: 3,
         interval: cdk.Duration.seconds(5),
@@ -234,7 +242,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.sendEmailError'
+          resultPath: '$.error'
         }
       );
   }
@@ -282,7 +290,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.addTeamMemberError'
+          resultPath: '$.error'
         }
       );
   }
@@ -337,7 +345,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
           })
         }),
         {
-          resultPath: '$.updateTeamSeatsError'
+          resultPath: '$.error'
         }
       );
   }
@@ -363,7 +371,9 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
             'firstName.$': '$.member.firstName',
             'lastName.$': '$.member.lastName'
           },
-          'teamId.$': '$.teamId'
+          'teamId.$': '$.teamId',
+          'adminUsername.$': '$.adminUsername',
+          'adminUuid.$': '$.adminUuid'
         }
       }
     );
@@ -382,7 +392,8 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
       itemsPath: '$.members',
       itemSelector: {
         'member.$': '$$.Map.Item.Value',
-        'owner.$': '$.owner',
+        'adminUsername.$': '$.adminUsername',
+        'adminUuid.$': '$.adminUuid',
         'teamId.$': '$.teamId'
       },
       resultPath: '$.mapResults'
@@ -409,6 +420,13 @@ export function createTeamInviteWorkflow(backend: Backend) {
 
   const lambdaFunction = backend.inviteTeamMembersHandler.resources.lambda;
 
+  const environment = {
+    LOG_LEVEL: 'INFO',
+    POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds
+    STATE_MACHINE_ARN: workflow.stateMachineArn,
+    USER_POOL_ID: backend.auth.resources.userPool.userPoolId
+  };
+
   /*
     To avoid circular dependency loop, a custom resource will update the lambda's permissions and 
     environment variables. It is set to deploy after the data and invitation stack
@@ -425,9 +443,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
         parameters: {
           FunctionName: lambdaFunction.functionName,
           Environment: {
-            Variables: {
-              STATE_MACHINE_ARN: workflow.stateMachineArn
-            }
+            Variables: environment
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
@@ -440,9 +456,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
         parameters: {
           FunctionName: lambdaFunction.functionName,
           Environment: {
-            Variables: {
-              STATE_MACHINE_ARN: workflow.stateMachineArn
-            }
+            Variables: environment
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(

@@ -2,7 +2,7 @@ import { Handler } from 'aws-lambda';
 import { getTeam } from './graphql-queries';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { updateTeam } from './graphql-mutation';
+import { updateTeam } from './graphql-mutations';
 import type { AddTeamMemberOutput } from './add-team-member';
 
 // Default log level if not set in environment variables

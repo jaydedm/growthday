@@ -1,7 +1,7 @@
 import type { Handler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { createTeamMember } from './graphql-mutation';
+import { createTeamMember } from './graphql-mutations';
 
 // Default log level if not set in environment variables
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
@@ -17,6 +17,11 @@ export type AddTeamMemberInput = {
     email: string;
     firstName?: string;
     lastName?: string;
+  };
+  userResult: {
+    payload: {
+      sub: string;
+    }
   };
   owner: string;
   teamId: string;
@@ -34,7 +39,7 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
   logger.addContext(context);
   const {
     user: { firstName, lastName, email },
-    owner,
+    userResult: {payload: {sub: owner}},
     teamId
   } = event;
 
