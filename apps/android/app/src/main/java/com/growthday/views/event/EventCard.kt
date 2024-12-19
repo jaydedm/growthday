@@ -222,6 +222,6 @@ private fun RsvpButton(onRsvp: () -> Unit) {
         text = stringResource(R.string.rsvp),
         isOutlined = true,
         onClick = onRsvp,
-        modifier = Modifier.size(84.dp, 40.dp)
+        modifier = Modifier.size(100.dp, 40.dp)
     )
 }
