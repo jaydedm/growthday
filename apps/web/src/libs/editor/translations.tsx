@@ -31,10 +31,7 @@ export const linkBubbleMenuLabels: LinkBubbleMenuProps['labels'] = {
 export const menuSelectHeadingLabels: MenuSelectHeadingProps['labels'] = {
   empty: <Trans id="editor.menuSelectHeading.empty">Change</Trans>,
   paragraph: <Trans id="editor.menuSelectHeading.paragraph">Paragraph</Trans>,
-  heading1: <Trans id="editor.menuSelectHeading.heading1">H1</Trans>,
-  heading2: <Trans id="editor.menuSelectHeading.heading2">H2</Trans>,
-  heading3: <Trans id="editor.menuSelectHeading.heading3">H3</Trans>,
-  heading4: <Trans id="editor.menuSelectHeading.heading4">H4</Trans>,
-  heading5: <Trans id="editor.menuSelectHeading.heading5">H5</Trans>,
-  heading6: <Trans id="editor.menuSelectHeading.heading6">H6</Trans>
+  heading1: <Trans id="editor.menuSelectHeading.heading1">Heading 1</Trans>,
+  heading2: <Trans id="editor.menuSelectHeading.heading2">Heading 2</Trans>,
+  heading3: <Trans id="editor.menuSelectHeading.heading3">Heading 3</Trans>
 };

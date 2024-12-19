@@ -392,12 +392,9 @@
     "menuSelectHeading": {
       "ariaLabel": "Text headings",
       "empty": "Change",
-      "heading1": "H1",
-      "heading2": "H2",
-      "heading3": "H3",
-      "heading4": "H4",
-      "heading5": "H5",
-      "heading6": "H6",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
       "paragraph": "Paragraph"
     }
   },

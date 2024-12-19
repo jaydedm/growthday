@@ -70,7 +70,9 @@ export const extensions = [
   Dropcursor,
   Gapcursor,
   HardBreak,
-  Heading,
+  Heading.configure({
+    levels: [1, 2, 3]
+  }),
   History,
   HorizontalRule,
   Image,
