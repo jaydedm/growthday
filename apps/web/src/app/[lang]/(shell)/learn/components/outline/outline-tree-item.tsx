@@ -74,7 +74,7 @@ export function OutlineTreeItem({
         }
       }
     } else {
-      router.push(newPathname);
+      router.push(newPathname + '?autoplay=true');
     }
   };
 

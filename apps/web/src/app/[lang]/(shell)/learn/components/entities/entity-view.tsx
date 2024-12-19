@@ -7,9 +7,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { EntityPlayback } from '../playback/entity-playback';
 import Box from '@mui/material/Box';
 import { EntityCompleteCheck } from './entity-complete-check';
+import { EntityViewPlayback } from './entity-view-playback';
 import { EntityResources } from './entity-resources';
 
 export type EntityViewProps = {
@@ -23,12 +23,7 @@ export async function EntityView({ parentEntity, entity }: EntityViewProps) {
   return (
     <Card sx={{ overflow: 'visible' }}>
       <EntityCompleteCheck entity={entity} parentEntity={parentEntity} />
-      <EntityPlayback
-        title={entity.title}
-        subtitle={parentEntity?.title}
-        entity={entity}
-        parentEntity={parentEntity}
-      />
+      <EntityViewPlayback entity={entity} parentEntity={parentEntity} />
       <CardContent>
         <Stack direction={{ xs: 'column', lg: 'row' }}>
           <Box flex="1">

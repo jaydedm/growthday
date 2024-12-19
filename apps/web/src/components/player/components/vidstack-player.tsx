@@ -72,6 +72,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   entityType?: EntityType;
   canShowEndedOverlay?: boolean;
   bricked?: boolean;
+  autoplay?: boolean;
   maxRetries?: number;
   retryInterval?: number;
 };
@@ -380,12 +381,12 @@ export function VidstackPlayer({
     )
   };
 
-  useEffect(handleUnmount, []);
-
   const shouldShowEndedOverlay =
     entityId &&
     entityLiveState === EntityLiveState.ON_DEMAND &&
     entityType === EntityType.EVENT;
+
+  useEffect(handleUnmount, []);
 
   return (
     <Box

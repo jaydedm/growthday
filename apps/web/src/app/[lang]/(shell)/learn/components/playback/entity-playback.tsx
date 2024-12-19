@@ -38,6 +38,7 @@ type EntityPlaybackChildProps = Pick<
   | 'enforceEntitlementsAt'
   | 'showPoster'
   | 'canShowEndedOverlay'
+  | 'autoPlay'
 > & {
   childrenEntityIds: string[];
   parentEntityId?: string;
@@ -124,6 +125,7 @@ function EntityPlaybackChild({
         entityLiveState={entityLiveState}
         entityType={entityType}
         shareUrl={getShareUrl()}
+        autoPlay={playerProps.autoPlay === true}
       />
     </AspectRatio>
   );
@@ -141,6 +143,7 @@ export type EntityPlaybackProps = Pick<
   | 'enforceEntitlementsAt'
   | 'showPoster'
   | 'canShowEndedOverlay'
+  | 'autoPlay'
 > & {
   parentEntity?: ParentEntityItem | EntityItem | null;
   entity: EntityItem | ParentEntityItem;
