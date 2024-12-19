@@ -27,7 +27,7 @@ function getSearchParams(ctx) {
         {
           query_string: {
             // reference: https://opensearch.org/docs/latest/query-dsl/full-text/query-string/#field-names
-            query,
+            query: `${query}*`,
             fields: ['content']
           }
         }
@@ -53,7 +53,7 @@ function getSearchParams(ctx) {
       filter.push({ terms: { parentType } });
     }
     if (pinnedState) {
-      filter.push({ term: { pinnedState }})
+      filter.push({ term: { pinnedState } });
     }
 
     return filter;
