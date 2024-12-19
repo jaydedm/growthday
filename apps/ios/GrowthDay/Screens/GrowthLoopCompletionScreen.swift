@@ -8,7 +8,7 @@ struct GrowthLoopCompletionScreen: View {
     @Environment(Streaks.self) private var streaks
     
     var body: some View {
-        VStack {
+        VStack(alignment: .center) {
             Spacer()
             
             VStack {
@@ -18,9 +18,14 @@ struct GrowthLoopCompletionScreen: View {
             .frame(height: 100)
             .padding(.bottom, 24)
             
-            DashboardStreakCard()
-                .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 2)
-                .padding(.bottom, 32)
+            HStack{
+                Spacer()
+                DashboardStreakCard()
+                    .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 2)
+                    .padding(.bottom, 32)
+                Spacer()
+            }
+           
             
             Text("You are on a \(streaks.activeCount) day streak!")
                 .typography(.heading3)

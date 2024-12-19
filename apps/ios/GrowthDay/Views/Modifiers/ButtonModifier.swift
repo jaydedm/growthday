@@ -45,7 +45,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .label
             .typography(.buttonSmall)
             .foregroundStyle(Color.white)
-            .frame(maxWidth: /*@START_MENU_TOKEN@*/.infinity/*@END_MENU_TOKEN@*/)
+            .frame(maxWidth: 600)
             .padding([.leading, .trailing], 24)
             .padding([.top, .bottom], 12)
             .background(isDisabled ? Color.gray.opacity(0.5) : Color.blue)

@@ -19,7 +19,7 @@ extension Toolbars {
                 HStack {
                     Image("gday_logo_outlined")
                         .resizable()
-                        .frame(width: 24, height: 24)
+                        .frame(width: UIDevice.isIPad ? 40 : 24, height: UIDevice.isIPad ? 40 : 24)
                         .padding(.leading, 4)
                         .padding(.trailing, 2)
                     
@@ -34,7 +34,7 @@ extension Toolbars {
                     SwiftUI.Image("BrendonAI")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(height: 24)
+                        .frame( height: UIDevice.isIPad ? 40 : 24)
                 }
                 .locked([.mastery], for: .brendonAI)
                 .foregroundColor(.textPrimary)

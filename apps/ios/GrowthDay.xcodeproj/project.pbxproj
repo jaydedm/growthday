@@ -593,6 +593,7 @@
 		7C6566CE2CB7CCBC00F55025 /* ScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */; };
 		7C6566D02CB7CCC500F55025 /* CallOtherParticipantsChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */; };
 		7C666F062D12BD1F009DAF0B /* checkCelebration.json in Resources */ = {isa = PBXBuildFile; fileRef = 7C666F052D12BD1F009DAF0B /* checkCelebration.json */; };
+		7C666F082D13186E009DAF0B /* UIDeviceExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C666F072D13186E009DAF0B /* UIDeviceExtensions.swift */; };
 		7C694DBB2C21690500D5C6D5 /* SocialSignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */; };
 		7C71CBF92C41119100C1A8D9 /* JournalPromptQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */; };
 		7C71CBFC2C4111FF00C1A8D9 /* JournalTypeChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */; };
@@ -1397,6 +1398,7 @@
 		7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CF2CB7CCC500F55025 /* CallOtherParticipantsChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallOtherParticipantsChip.swift; sourceTree = "<group>"; };
 		7C666F052D12BD1F009DAF0B /* checkCelebration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = checkCelebration.json; sourceTree = "<group>"; };
+		7C666F072D13186E009DAF0B /* UIDeviceExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDeviceExtensions.swift; sourceTree = "<group>"; };
 		7C694DBA2C21690500D5C6D5 /* SocialSignInButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInButtons.swift; sourceTree = "<group>"; };
 		7C71CBF82C41119100C1A8D9 /* JournalPromptQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalPromptQuestions.swift; sourceTree = "<group>"; };
 		7C71CBFB2C4111FF00C1A8D9 /* JournalTypeChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTypeChip.swift; sourceTree = "<group>"; };
@@ -2607,6 +2609,7 @@
 				7C2B308D2C934C54006A2134 /* ViewFirstAppearModifier.swift */,
 				7C4F3D1D2CBE975C0063397A /* Calendar.swift */,
 				7CD9DDDD2CDA2CB300B875F3 /* KeyboardAware.swift */,
+				7C666F072D13186E009DAF0B /* UIDeviceExtensions.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -3246,6 +3249,7 @@
 				C02DC9DD2CD72DB1002E255E /* ForgotPasswordScreen.swift in Sources */,
 				C06428842D0C0F6200FF0F9C /* ProgressScreen.swift in Sources */,
 				C02DC9DE2CD72DB1002E255E /* SignupScreen.swift in Sources */,
+				7C666F082D13186E009DAF0B /* UIDeviceExtensions.swift in Sources */,
 				52B5F4002BB5B02B0028FE5D /* DatadogService.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				7C1C20F32C89D72000F55C44 /* ChallengeTask.swift in Sources */,

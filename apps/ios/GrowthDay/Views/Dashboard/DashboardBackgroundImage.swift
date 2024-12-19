@@ -7,8 +7,8 @@ struct DashboardBackgroundImage: View {
         VStack {
             Image("gday_dashboard_bg_day")
                 .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: UIScreen.main.bounds.width)
+                .frame(width: UIScreen.main.bounds.width, height: UIDevice.isIPad ? 280 : nil)
+                .aspectRatio(contentMode: UIDevice.isIPad ? .fill : .fit)
                 .opacity(0.8)
                 .overlay(
                     LinearGradient(
@@ -21,8 +21,8 @@ struct DashboardBackgroundImage: View {
                         endPoint: .bottom
                     )
                     .frame(height: 32)
-                    .offset(y: 32)
-                    ,alignment: .bottom
+                    .offset(y: 32),
+                    alignment: .bottom
                 )
                 .mask(
                     LinearGradient(

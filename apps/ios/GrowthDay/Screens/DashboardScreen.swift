@@ -34,7 +34,7 @@ struct DashboardScreen: View {
                     HeroCarousel()
                     Spacer(minLength: 24)
                     
-                    VStack {
+                    VStack(alignment: .leading) {
                         HStack {
                             Text("Your Daily Growth Streak")
                                 .typography(.heading4)

@@ -18,15 +18,18 @@ struct DashboardStreakCard: View {
                             .foregroundColor(.orange)
                     }
                     
-                    Spacer()
-                    
+                    if UIDevice.isIPhone {
+                        Spacer()
+                    }
                     VStack {
                         Rectangle()
                             .frame(width: 1, height: 36)
                             .foregroundColor(.neutral200)
                     }
                     
-                    Spacer()
+                    if UIDevice.isIPhone {
+                        Spacer()
+                    }
                     
                     ForEach(DaysOfWeekEnum.allCases, id: \.self) { day in
                         if let status = streaks.weeklyStreakStatus[safe: DaysOfWeekEnum.allCases.firstIndex(of: day)!] {
@@ -46,7 +49,9 @@ struct DashboardStreakCard: View {
                         }
                     }
                     
-                    Spacer()
+                    if UIDevice.isIPhone {
+                        Spacer()
+                    }
                 }
             }
             .frame(height: 60)
@@ -61,23 +66,23 @@ struct DashboardStreakCard: View {
     
     private func textColor(for status: DailyStreakStatus) -> Color {
         switch status {
-        case .incomplete:
-            return .textSecondary
-        case .current:
-            return .accent
-        case .complete:
-            return .white
+            case .incomplete:
+                return .textSecondary
+            case .current:
+                return .accent
+            case .complete:
+                return .white
         }
     }
     
     private func circleColor(for status: DailyStreakStatus) -> Color {
         switch status {
-        case .incomplete:
-            return .neutral300
-        case .current:
-            return .clear
-        case .complete:
-            return .accent
+            case .incomplete:
+                return .neutral300
+            case .current:
+                return .clear
+            case .complete:
+                return .accent
         }
     }
 }
