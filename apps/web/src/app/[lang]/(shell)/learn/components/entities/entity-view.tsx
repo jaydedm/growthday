@@ -24,14 +24,12 @@ export async function EntityView({ parentEntity, entity }: EntityViewProps) {
   return (
     <Card sx={{ overflow: 'visible' }}>
       <EntityCompleteCheck entity={entity} parentEntity={parentEntity} />
-      <ProtectedMedia entity={entity} parentEntity={parentEntity}>
-        <EntityPlayback
-          title={entity.title}
-          subtitle={parentEntity?.title}
-          entity={entity}
-          parentEntity={parentEntity}
-        />
-      </ProtectedMedia>
+      <EntityPlayback
+        title={entity.title}
+        subtitle={parentEntity?.title}
+        entity={entity}
+        parentEntity={parentEntity}
+      />
       <CardContent>
         <Stack direction={{ xs: 'column', lg: 'row' }}>
           <Box flex="1">
