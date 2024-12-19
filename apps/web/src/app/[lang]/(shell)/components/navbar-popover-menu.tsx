@@ -41,6 +41,7 @@ import {
   PopupState,
   usePopupState
 } from 'material-ui-popup-state/hooks';
+import { usePathname } from 'next/navigation';
 
 type SubMenuProps = {
   popupState: PopupState;
@@ -232,6 +233,7 @@ export function NavbarPopoverMenu() {
   const { i18n } = useLingui();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { data: profile } = useGetCurrentUserProfile();
+  const pathname = usePathname();
 
   const src = profile?.profileImage?.url;
 
@@ -367,13 +369,13 @@ export function NavbarPopoverMenu() {
           aria-label={
             isDarkMode
               ? i18n.t({
-                  id: 'user-profile-menu.appearanceDark',
-                  message: 'Appearance: Dark'
-                })
+                id: 'user-profile-menu.appearanceDark',
+                message: 'Appearance: Dark'
+              })
               : i18n.t({
-                  id: 'user-profile-menu.appearanceLight',
-                  message: 'Appearance: Light'
-                })
+                id: 'user-profile-menu.appearanceLight',
+                message: 'Appearance: Light'
+              })
           }
         >
           <ListItemIcon>
@@ -395,27 +397,29 @@ export function NavbarPopoverMenu() {
           </Typography>
         </MenuItem>
         <AppearanceMenu popupState={appearancePopupState} />
-        <MenuItem
-          data-testid="nav-user-profile-menu-language"
-          {...bindTrigger(languagePopupState)}
-          aria-label={i18n.t({
-            id: 'user-profile-menu.languageSelected',
-            message: 'Language: {selectedLocaleName}',
-            values: { selectedLocaleName }
-          })}
-        >
-          <ListItemIcon>
-            <TranslateOutlined />
-          </ListItemIcon>
-          <ListItemText>
-            <Trans id="user-profile-menu.languageSelected">
-              Language: {selectedLocaleName}
-            </Trans>
-          </ListItemText>
-          <Typography ml={2} variant="body2" color="text.secondary">
-            <KeyboardArrowRightOutlined fontSize="small" />
-          </Typography>
-        </MenuItem>
+        {!pathname.endsWith('/meeting') && (
+          <MenuItem
+            data-testid="nav-user-profile-menu-language"
+            {...bindTrigger(languagePopupState)}
+            aria-label={i18n.t({
+              id: 'user-profile-menu.languageSelected',
+              message: 'Language: {selectedLocaleName}',
+              values: { selectedLocaleName }
+            })}
+          >
+            <ListItemIcon>
+              <TranslateOutlined />
+            </ListItemIcon>
+            <ListItemText>
+              <Trans id="user-profile-menu.languageSelected">
+                Language: {selectedLocaleName}
+              </Trans>
+            </ListItemText>
+            <Typography ml={2} variant="body2" color="text.secondary">
+              <KeyboardArrowRightOutlined fontSize="small" />
+            </Typography>
+          </MenuItem>
+        )}
         <LanguageMenu popupState={languagePopupState} />
         {isSignedIn ? (
           [
