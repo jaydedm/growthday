@@ -252,17 +252,17 @@
       "title": "Chat"
     },
     "feed": {
+      "delete": {
+        "dialog-confirm-text": "Yes, delete post",
+        "dialog-content": "Are you sure you want to delete this post? This action can't be undone.",
+        "dialog-title": "Delete post?"
+      },
       "error": "Error loading Community feed",
       "join-challenge": "Join Challenge",
       "open-daily-fire": "Open Daily Fire",
       "title": "Feed",
       "watch-course": "Watch Course",
-      "watch-video": "Watch Video",
-      "delete": {
-        "dialog-title": "Delete post?",
-        "dialog-content": "Are you sure you want to delete this post? This action can't be undone.",
-        "dialog-confirm-text": "Yes, delete post"
-      }
+      "watch-video": "Watch Video"
     },
     "meetups": {
       "card": {
@@ -338,6 +338,12 @@
     },
     "tabNotes": "Notes"
   },
+  "delete": {
+    "dialogCancelText": "Cancel",
+    "dialogConfirmText": "Yes, delete",
+    "dialogContent": "Are you sure you want to delete this? This action can't be undone.",
+    "dialogTitle": "Delete item?"
+  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{userTimezoneLabel}</0>",
     "cancel-button": "No, do not change my settings",
@@ -412,6 +418,11 @@
     "cancel": "Cancel",
     "comment": "Comment",
     "delete": "Delete",
+    "delete-dialog": {
+      "confirm-text": "Yes, delete comment",
+      "content": "Are you sure you want to delete this comment? This action can't be undone.",
+      "title": "Delete comment?"
+    },
     "edit": "Edit",
     "editor-placeholder": "Add a public comment",
     "errors": {
@@ -419,11 +430,6 @@
       "delete": "Error deleting comment. Please try again later!",
       "edit": "Error editing comment. Please try again later!",
       "list": "Error retrieving comments. Please try again later!"
-    },
-    "delete-dialog": {
-      "title": "Delete comment?",
-      "content": "Are you sure you want to delete this comment? This action can't be undone.",
-      "confirm-text": "Yes, delete comment"
     },
     "loadMore": "{repliesNotLoaded, plural, one {View 1 reply} other {View # replies}}",
     "reply": "Reply"
@@ -585,7 +591,7 @@
     "delete": {
       "dialogCancelText": "Cancel",
       "dialogConfirmText": "Yes, delete entry",
-      "dialogContent": "Are you sure you want to delete this? This action can't be undone.",
+      "dialogContent": "Are you sure you want to delete this journal entry? This action can't be undone.",
       "dialogTitle": "Delete journal entry?"
     },
     "editorPlaceholder": "Write your thoughts...",
@@ -759,7 +765,7 @@
       "paidSubscribers": "Paid Subscribers",
       "payoutDate": "Payout Date",
       "paypalEmailLabel": "PayPal Email",
-      "paypalEmailPlaceholder": "Enter paypal email address",
+      "paypalEmailPlaceholder": "Enter PayPal email address",
       "save": "Save",
       "table": {
         "emptyStateSubtitleCurrent": "Rise and shine! It's the first of the month—time to share GrowthDay and spark your path to success! Fresh month, fresh momentum! Lead with GrowthDay, inspire others, and watch your impact (and earnings) grow!",

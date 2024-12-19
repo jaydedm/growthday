@@ -252,17 +252,17 @@
       "title": "Mensagens"
     },
     "feed": {
+      "delete": {
+        "dialog-confirm-text": "Sim, excluir postagem",
+        "dialog-content": "Tem certeza de que deseja excluir esta postagem? Essa ação não pode ser desfeita.",
+        "dialog-title": "Excluir postagem?"
+      },
       "error": "Erro ao carregar o feed da comunidade",
       "join-challenge": "Unte-se ao Desafio",
       "open-daily-fire": "Abra fogo diariamente",
       "title": "Alimentação",
       "watch-course": "Assistir ao Curso",
-      "watch-video": "Assistir ao Vídeo",
-      "delete": {
-        "dialog-title": "Excluir postagem?",
-        "dialog-content": "Tem certeza de que deseja excluir esta postagem? Essa ação não pode ser desfeita.",
-        "dialog-confirm-text": "Sim, excluir postagem"
-      }
+      "watch-video": "Assistir ao Vídeo"
     },
     "meetups": {
       "card": {
@@ -338,6 +338,12 @@
     },
     "tabNotes": "Notas"
   },
+  "delete": {
+    "dialogCancelText": "Cancelar",
+    "dialogConfirmText": "Sim, excluir",
+    "dialogContent": "Tem certeza de que deseja excluir isso? Essa ação não pode ser desfeita.",
+    "dialogTitle": "Excluir item?"
+  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{userTimezoneLabel}</0>",
     "cancel-button": "Não, não altere minhas configurações",
@@ -412,6 +418,11 @@
     "cancel": "Cancelar",
     "comment": "Comentário",
     "delete": "Excluir",
+    "delete-dialog": {
+      "confirm-text": "Sim, excluir comentário",
+      "content": "Tem certeza de que deseja excluir este comentário? Essa ação não pode ser desfeita.",
+      "title": "Excluir comentário?"
+    },
     "edit": "Editar",
     "editor-placeholder": "Adicionar um comentário público.",
     "errors": {
@@ -421,12 +432,7 @@
       "list": "Erro ao recuperar comentários. Tente novamente mais tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Exibir 1 resposta} other {Exibir # respostas}}",
-    "reply": "Responder",
-    "delete-dialog": {
-      "title": "Excluir comentário?",
-      "content": "Tem certeza de que deseja excluir este comentário? Essa ação não pode ser desfeita.",
-      "confirm-text": "Sim, excluir comentário"
-    }
+    "reply": "Responder"
   },
   "entity": {
     "dailyFire": "Fogo diário"
@@ -585,7 +591,7 @@
     "delete": {
       "dialogCancelText": "Cancelar",
       "dialogConfirmText": "Sim, suprimir entrada",
-      "dialogContent": "Tem certeza de que deseja excluir isso? Essa ação não pode ser desfeita.",
+      "dialogContent": "Tem certeza de que deseja excluir essa entrada do diário? Essa ação não pode ser desfeita.",
       "dialogTitle": "Eliminar entrada no diário?"
     },
     "editorPlaceholder": "Escreva seus pensamentos...",
@@ -1493,7 +1499,7 @@
       "emailPlaceholder": "email@address.com",
       "errorMessage": "Algo deu errado. Por favor, tente novamente!",
       "save": "Salvar",
-      "successMessage": "E-mail do Paypal atualizado com sucesso!",
+      "successMessage": "E-mail do PayPal atualizado com sucesso!",
       "title": "Etapa 1"
     },
     "step2": {

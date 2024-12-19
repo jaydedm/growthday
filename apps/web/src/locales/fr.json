@@ -252,17 +252,17 @@
       "title": "Messages"
     },
     "feed": {
+      "delete": {
+        "dialog-confirm-text": "Oui, supprimer le message",
+        "dialog-content": "Êtes-vous sûr de vouloir supprimer ce message? Cette action ne peut pas être annulée.",
+        "dialog-title": "Supprimer le message?"
+      },
       "error": "Erreur lors du chargement du fil communautaire",
       "join-challenge": "Rejoignez le défi",
       "open-daily-fire": "Ouvrir le feu quotidien",
       "title": "Nourrir",
       "watch-course": "Regarder Le Cours",
-      "watch-video": "Regarder La Vidéo",
-      "delete": {
-        "dialog-title": "Supprimer le message?",
-        "dialog-content": "Êtes-vous sûr de vouloir supprimer ce message? Cette action ne peut pas être annulée.",
-        "dialog-confirm-text": "Oui, supprimer le message"
-      }
+      "watch-video": "Regarder La Vidéo"
     },
     "meetups": {
       "card": {
@@ -301,6 +301,9 @@
   "confirm-navigation": {
     "message": "Êtes-vous sûr de vouloir quitter cette page?"
   },
+  "continueLearning": {
+    "emptyStateTitle": "Rien ici!"
+  },
   "country-select-element": {
     "no-selection": "Sélectionnez un pays"
   },
@@ -334,6 +337,12 @@
       "title": "Séries et classement"
     },
     "tabNotes": "Remarques"
+  },
+  "delete": {
+    "dialogCancelText": "Annuler",
+    "dialogConfirmText": "Oui, supprimer",
+    "dialogContent": "Êtes-vous sûr de vouloir le supprimer? Cette action ne peut pas être annulée.",
+    "dialogTitle": "Supprimer un article?"
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{userTimezoneLabel}</0>",
@@ -409,6 +418,11 @@
     "cancel": "Annuler",
     "comment": "Commenter",
     "delete": "Supprimer",
+    "delete-dialog": {
+      "confirm-text": "Oui, supprimer le commentaire",
+      "content": "Êtes-vous sûr de vouloir supprimer ce commentaire? Cette action ne peut pas être annulée.",
+      "title": "Supprimer le commentaire?"
+    },
     "edit": "Modifier",
     "editor-placeholder": "Ajoutez un commentaire public.",
     "errors": {
@@ -418,12 +432,7 @@
       "list": "Erreur lors de la récupération des commentaires. Veuillez réessayer plus tard!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Afficher 1 réponse} other {Afficher le nombre de réponses}}",
-    "reply": "Réponse",
-    "delete-dialog": {
-      "title": "Supprimer le commentaire?",
-      "content": "Êtes-vous sûr de vouloir supprimer ce commentaire? Cette action ne peut pas être annulée.",
-      "confirm-text": "Oui, supprimer le commentaire"
-    }
+    "reply": "Réponse"
   },
   "entity": {
     "dailyFire": "Incendie quotidien"
@@ -582,7 +591,7 @@
     "delete": {
       "dialogCancelText": "Annuler",
       "dialogConfirmText": "Oui, supprimer l'entrée",
-      "dialogContent": "Êtes-vous sûr de vouloir le supprimer? Cette action ne peut pas être annulée.",
+      "dialogContent": "Êtes-vous sûr de vouloir supprimer cette entrée de journal? Cette action ne peut pas être annulée.",
       "dialogTitle": "Supprimer une entrée de journal?"
     },
     "editorPlaceholder": "Écrivez vos pensées...",
@@ -1926,8 +1935,5 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
-  },
-  "continueLearning": {
-    "emptyStateTitle": "Rien ici!"
   }
 }

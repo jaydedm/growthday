@@ -180,7 +180,7 @@ export function AmbassadorProfile() {
               InputProps={{ disableUnderline: true }}
               placeholder={i18n.t({
                 id: 'leaderboard.ambassador.paypalEmailPlaceholder',
-                message: 'Enter paypal email address'
+                message: 'Enter PayPal email address'
               })}
               label={
                 <Trans id="leaderboard.ambassador.paypalEmailLabel">

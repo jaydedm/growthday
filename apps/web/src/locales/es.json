@@ -252,17 +252,17 @@
       "title": "Mensajes"
     },
     "feed": {
+      "delete": {
+        "dialog-confirm-text": "Sí, eliminar publicación",
+        "dialog-content": "¿Estás seguro de que quieres eliminar esta publicación? Esta acción no se puede deshacer.",
+        "dialog-title": "¿Eliminar publicación?"
+      },
       "error": "Error al cargar el feed comunitario",
       "join-challenge": "Únete al desafío",
       "open-daily-fire": "Visitar fuego diario",
       "title": "Alimentar",
       "watch-course": "Ver Curso",
-      "watch-video": "Ver Video",
-      "delete": {
-        "dialog-title": "¿Eliminar publicación?",
-        "dialog-content": "¿Estás seguro de que quieres eliminar esta publicación? Esta acción no se puede deshacer.",
-        "dialog-confirm-text": "Sí, eliminar publicación"
-      }
+      "watch-video": "Ver Video"
     },
     "meetups": {
       "card": {
@@ -338,6 +338,12 @@
     },
     "tabNotes": "Notas"
   },
+  "delete": {
+    "dialogCancelText": "Cancelar",
+    "dialogConfirmText": "Sí, borrar",
+    "dialogContent": "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer.",
+    "dialogTitle": "¿Eliminar artículo?"
+  },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{userTimezoneLabel}</0>",
     "cancel-button": "No, no cambies mi configuración",
@@ -412,6 +418,11 @@
     "cancel": "Cancelar",
     "comment": "Comentar",
     "delete": "Borrar",
+    "delete-dialog": {
+      "confirm-text": "Sí, eliminar comentario",
+      "content": "¿Estás seguro de que quieres eliminar este comentario? Esta acción no se puede deshacer.",
+      "title": "¿Eliminar comentario?"
+    },
     "edit": "Editar",
     "editor-placeholder": "Añade un comentario público.",
     "errors": {
@@ -421,12 +432,7 @@
       "list": "Error al recuperar los comentarios. ¡Vuelve a intentarlo más tarde!"
     },
     "loadMore": "{repliesNotLoaded, plural, one {Ver 1 respuesta} other {Ver el número de respuestas}}",
-    "reply": "Responder",
-    "delete-dialog": {
-      "title": "¿Eliminar comentario?",
-      "content": "¿Estás seguro de que quieres eliminar este comentario? Esta acción no se puede deshacer.",
-      "confirm-text": "Sí, eliminar comentario"
-    }
+    "reply": "Responder"
   },
   "entity": {
     "dailyFire": "Fuego diario"
@@ -585,7 +591,7 @@
     "delete": {
       "dialogCancelText": "Cancelar",
       "dialogConfirmText": "Sí, eliminar entrada",
-      "dialogContent": "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer.",
+      "dialogContent": "¿Está seguro de que desea eliminar esta entrada del diario? Esta acción no se puede deshacer.",
       "dialogTitle": "¿Eliminar entrada del diario?"
     },
     "editorPlaceholder": "Escribe tus pensamientos...",
