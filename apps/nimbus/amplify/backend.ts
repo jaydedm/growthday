@@ -27,6 +27,8 @@ import { createRudderstackRole } from './events/resources/rudderstack-role';
 import { StripeWebhookConstruct } from './events/resources/stripe-webhook-construct';
 import { createAuthChallengeHandler } from './functions/auth/create-auth-challenge/resource';
 import { postSignupConfirmation } from './functions/auth/post-signup-confirmation/resource';
+import { overridePostSignUpWorker } from './functions/auth/post-signup-worker/overrides';
+import { postSignUpWorker } from './functions/auth/post-signup-worker/resource';
 import { preAuthentication } from './functions/auth/pre-authentication/resource';
 import { overridePreSignUpResource } from './functions/auth/pre-signup/overrides';
 import { preSignUp } from './functions/auth/pre-signup/resource';
@@ -97,6 +99,7 @@ const backend = defineBackend({
 
   // auth triggers
   preSignUp,
+  postSignUpWorker,
   preAuthentication,
   userMigration,
   postSignupConfirmation,
@@ -160,6 +163,7 @@ createCdnApiDataSource(backend);
 overrideAuthResources(backend);
 overrideStorageResources(backend.storage.resources.cfnResources.cfnBucket);
 overridePreSignUpResource(backend.preSignUp.resources.lambda);
+overridePostSignUpWorker(backend);
 overrideGetRecommendationsHandler(backend);
 overrideGetDelphiJWTHander(backend);
 grantGenerateCertificateLambdaInvoke(
@@ -217,6 +221,7 @@ createRudderstackRole(eventsStack, [
 overrideParameterStorePermissions(
   backend.postSignupConfirmation.resources.lambda,
   backend.preSignUp.resources.lambda,
+  backend.postSignUpWorker.resources.lambda,
   backend.preAuthentication.resources.lambda,
   backend.createAuthChallengeHandler.resources.lambda,
   backend.userMigration.resources.lambda,
@@ -256,6 +261,7 @@ Stack.of(strapiDataSync).tags.setTag('billing', 'GrowthDay 3.0');
 // so the tags have to be added similar to the auth and storage resources
 addBaselineTagsToFunctions(
   backend.preSignUp.resources.lambda,
+  backend.postSignUpWorker.resources.lambda,
   backend.preAuthentication.resources.lambda,
   backend.userMigration.resources.lambda,
   backend.dataSyncSqsHandler.resources.lambda,

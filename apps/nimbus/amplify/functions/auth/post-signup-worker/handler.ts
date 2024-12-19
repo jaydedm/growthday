@@ -1,0 +1,163 @@
+import { env } from '$amplify/env/post-signup-worker';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { SQSEvent, SQSBatchResponse, SQSHandler, SQSRecord } from 'aws-lambda';
+import { Logger } from '@aws-lambda-powertools/logger';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+import { checkKeycloakUserExists } from '../../utils/keycloak';
+import {
+  upsertUserProfile,
+  formatUserName,
+  setBrazeUserAttributes,
+  setPassword,
+  setupFirstpromoterAccount
+} from '../utils';
+import { updateUserAttributes } from '../../utils/cognito';
+import { appsyncClient } from '../../utils/appsync-client';
+
+const logger = new Logger({
+  serviceName: 'PostSignupWorker',
+  logLevel: env.LOG_LEVEL as LogLevel
+});
+
+const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
+
+type SqsRecordData = {
+  setupPassword?: boolean;
+  email: string;
+  userName?: string;
+  uuid?: string;
+  userAttributes?: Record<string, string>;
+};
+
+const parseSQSMessage = (record: SQSRecord): SqsRecordData => {
+  try {
+    return JSON.parse(record.body);
+  } catch (error) {
+    logger.error('Failed to parse SQS message', { body: record.body });
+    throw new Error('Invalid SQS message format');
+  }
+};
+
+export const handler: SQSHandler = async (
+  event: SQSEvent
+): Promise<SQSBatchResponse> => {
+  logger.info('Processing SQS batch', { recordCount: event.Records.length });
+
+  const batchItemFailures: SQSBatchResponse['batchItemFailures'] = [];
+
+  await Promise.all(
+    event.Records.map(async (record) => {
+      const messageId = record.messageId;
+      logger.info('Processing SQS record', { messageId });
+
+      try {
+        const message = parseSQSMessage(record);
+        const { userName, uuid, email, userAttributes, setupPassword } =
+          message;
+
+        const userAttributesToUpdate: Record<string, string> = {};
+
+        const keycloakUser = await checkKeycloakUserExists(email);
+        const customUuid = keycloakUser?.userId || userName || uuid;
+
+        if (customUuid) {
+          userAttributesToUpdate['custom:uuid'] = customUuid;
+        }
+
+        if (userAttributes || keycloakUser) {
+          const formattedName = formatUserName(
+            {
+              given_name:
+                keycloakUser?.firstName || userAttributes?.given_name || '',
+              family_name:
+                keycloakUser?.lastName || userAttributes?.family_name || '',
+              name: keycloakUser?.name || userAttributes?.name || ''
+            },
+            logger
+          );
+
+          if (formattedName.given_name) {
+            userAttributesToUpdate['given_name'] = formattedName.given_name;
+          }
+
+          if (formattedName.family_name) {
+            userAttributesToUpdate['family_name'] = formattedName.family_name;
+          }
+
+          if (formattedName.name) {
+            userAttributesToUpdate['name'] = formattedName.name;
+          }
+        }
+
+        const promises: Promise<any>[] = [];
+
+        if (customUuid) {
+          const firstpromoterId = await setupFirstpromoterAccount(
+            {
+              email,
+              firstName: userAttributesToUpdate['given_name'] ?? '',
+              lastName: userAttributesToUpdate['family_name'] ?? '',
+              customUuid
+            },
+            logger
+          );
+
+          userAttributesToUpdate['custom:first_promoter_id'] = firstpromoterId;
+
+          promises.push(
+            setBrazeUserAttributes(
+              {
+                customUuid,
+                firstName: userAttributesToUpdate['given_name'] ?? '',
+                lastName: userAttributesToUpdate['family_name'] ?? '',
+                email
+              },
+              logger
+            )
+          );
+        }
+
+        if (userName && userAttributesToUpdate['name']) {
+          promises.push(
+            upsertUserProfile(
+              userName,
+              { displayName: userAttributesToUpdate['name'] },
+              appsyncClient,
+              logger
+            )
+          );
+        }
+
+        if (Object.keys(userAttributesToUpdate).length) {
+          promises.push(
+            updateUserAttributes(
+              { userPoolId, username: userName },
+              userAttributesToUpdate
+            )
+          );
+        }
+
+        if (userName && setupPassword) {
+          promises.push(setPassword(userPoolId, userName, logger));
+        }
+
+        await Promise.all(promises);
+
+        logger.info('Successfully processed user signup tasks', {
+          userName,
+          email
+        });
+      } catch (error) {
+        logger.error('Error processing SQS record', {
+          messageId,
+          error: (error as Error).message
+        });
+
+        // Add failed record to the batch item failures
+        batchItemFailures.push({ itemIdentifier: messageId });
+      }
+    })
+  );
+
+  return { batchItemFailures };
+};

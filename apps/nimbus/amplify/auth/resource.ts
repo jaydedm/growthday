@@ -3,6 +3,7 @@ import { completeProfileHandler } from '../functions/auth/complete-profile/resou
 import { createAuthChallengeHandler } from '../functions/auth/create-auth-challenge/resource';
 import { defineAuthChallengeHandler } from '../functions/auth/define-auth-challenge/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
+import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource';
 import { preAuthentication } from '../functions/auth/pre-authentication/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
@@ -155,6 +156,9 @@ export const auth = defineAuth({
       .to(['updateUserAttributes', 'managePasswordRecovery']),
     allow
       .resource(preSignUp)
+      .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
+    allow
+      .resource(postSignUpWorker)
       .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
     allow
       .resource(preAuthentication)

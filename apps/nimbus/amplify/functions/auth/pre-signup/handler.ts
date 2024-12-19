@@ -1,29 +1,22 @@
 import { env } from '$amplify/env/pre-sign-up';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
 import { PreSignUpTriggerHandler } from 'aws-lambda';
 import { PreSignUpTriggerEvent } from 'aws-lambda/trigger/cognito-user-pool-trigger/pre-signup';
-import { appsyncClient } from '../../utils/appsync-client';
-import {
-  createUser,
-  findUserByEmail,
-  updateUserAttributes
-} from '../../utils/cognito';
+import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+import { createUser, findUserByEmail } from '../../utils/cognito';
 import { checkKeycloakUserExists } from '../../utils/keycloak';
-import {
-  upsertUserProfile,
-  formatUserName,
-  linkUserSocialAccount,
-  parseProviderInfo,
-  setBrazeUserAttributes,
-  setPassword,
-  setupFirstpromoterAccount
-} from '../utils';
+import { linkUserSocialAccount, parseProviderInfo } from '../utils';
 
 const logger = new Logger({
   serviceName: 'PreSignUpTrigger',
   logLevel: env.LOG_LEVEL as LogLevel
 });
+
+const sqsQueueUrl = getEnvVarBySuffix(env, 'SQS_QUEUE_URL');
+
+const sqsClient = new SQSClient();
 
 /**
  * Handles sign-up for users from external providers (e.g., Google, Facebook).
@@ -74,90 +67,46 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       logger
     );
   } else {
-    logger.info('User not found in Cognito, checking Keycloak', { email });
-
-    const keycloakUser = await checkKeycloakUserExists(email);
-
-    logger.info('User status in Keycloak', {
-      userExists: keycloakUser.userExists,
-      userId: keycloakUser.userId
+    logger.info('User not found in Cognito, Creating new user in Cognito', {
+      email
     });
 
-    logger.info('Creating new user in Cognito');
     try {
-      const formattedName = formatUserName(
-        {
-          given_name: keycloakUser?.firstName || given_name,
-          family_name: keycloakUser?.lastName || family_name,
-          name: keycloakUser?.name || name
-        },
-        logger
-      );
-
       const newUser = await createUser(
         { userPoolId, email },
         {
-          ...formattedName,
           email,
           email_verified: 'true',
-          'custom:profile_completed': 'true',
-          ...(keycloakUser?.userId
-            ? { 'custom:uuid': keycloakUser.userId }
-            : {})
+          'custom:profile_completed': 'true'
         }
       );
 
       if (!newUser?.Username) {
         throw new Error('Failed to create user');
       }
+
       logger.info('New user account created', { newUser });
 
-      const username = newUser.Username;
-      const customUuid = keycloakUser?.userId || username;
-
-      const firstpromoterId = await setupFirstpromoterAccount(
-        {
+      const command = new SendMessageCommand({
+        QueueUrl: sqsQueueUrl,
+        MessageBody: JSON.stringify({
+          setupPassword: true,
           email,
-          firstName: formattedName.given_name,
-          lastName: formattedName.family_name,
-          customUuid
-        },
+          userName: newUser.Username,
+          userAttributes: { given_name, family_name, name }
+        })
+      });
+      await sqsClient.send(command);
+
+      logger.debug('Async tasks queued');
+
+      await linkUserSocialAccount(
+        userPoolId,
+        newUser,
+        providerName,
+        providerUserId,
         logger
       );
-
-      await Promise.all([
-        linkUserSocialAccount(
-          userPoolId,
-          newUser,
-          providerName,
-          providerUserId,
-          logger
-        ),
-        setPassword(userPoolId, username, logger),
-
-        updateUserAttributes(
-          { userPoolId, username },
-          {
-            'custom:uuid': customUuid,
-            'custom:first_promoter_id': firstpromoterId
-          }
-        ),
-        setBrazeUserAttributes(
-          {
-            customUuid,
-            firstName: formattedName.given_name,
-            lastName: formattedName.family_name,
-            email
-          },
-          logger
-        ),
-        upsertUserProfile(
-          username,
-          { displayName: formattedName.name },
-          appsyncClient,
-          logger
-        )
-      ]);
     } catch (error: any) {
       logger.error('Error processing new user', { error: error.message });
       throw error;
