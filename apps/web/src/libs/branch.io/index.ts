@@ -4,16 +4,27 @@
 // due to the way Next.js handles environment variable exposure. Client-side
 // environment variables must be explicitly accessed through `process.env`
 // with the appropriate `NEXT_PUBLIC_` prefix.
+import { useEffect } from 'react';
+
 const BRANCH_KEY = process.env.NEXT_PUBLIC_BRANCH_KEY;
+let initialized = false;
 
 export async function initializeBranchIO() {
-  if (BRANCH_KEY && typeof window !== 'undefined') {
+  if (
+    BRANCH_KEY &&
+    typeof window !== 'undefined' &&
+    window.branch &&
+    !initialized
+  ) {
+    initialized = true;
     window.branch.init(BRANCH_KEY);
   }
 }
 
 export function InitializeBranchIO() {
-  void initializeBranchIO();
+  useEffect(() => {
+    void initializeBranchIO();
+  }, []);
 
   // Render nothing - this component is only included so that the init code
   // above will run client-side
