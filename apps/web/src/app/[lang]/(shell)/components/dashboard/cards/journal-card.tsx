@@ -31,7 +31,11 @@ export function JournalCard({ card, onComplete }: DashboardCardProps) {
   const { data: list } = useListJournalsByParentId({ parentId });
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [Entitlement.MASTERY]
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
   });
 
   const onStableComplete = useStableCallback(onComplete);
