@@ -14,7 +14,6 @@ import {
   MediaErrorEvent,
   MediaPauseEvent,
   MediaPlayer,
-  MediaPlayerInstance,
   MediaPlayerProps,
   MediaPlayerQuery,
   MediaPlayEvent,
@@ -27,8 +26,10 @@ import {
   MediaWaitingEvent,
   Poster,
   Track,
-  TrackProps
+  TrackProps,
+  HLSErrorEvent
 } from '@vidstack/react';
+import type { ErrorData } from 'hls.js';
 import {
   DefaultAudioLayout,
   DefaultAudioLayoutProps,
@@ -52,7 +53,6 @@ import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
 import { UserCount } from './controls/user-count';
 import './vidstack-player.scss';
-import { playerStore } from '@/stores/player-store';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -72,6 +72,8 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   entityType?: EntityType;
   canShowEndedOverlay?: boolean;
   bricked?: boolean;
+  maxRetries?: number;
+  retryInterval?: number;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -79,6 +81,7 @@ function onProviderChange(provider: MediaProviderAdapter | null) {
   // hls.js reference: https://github.com/video-dev/hls.js/blob/master/docs/API.md#fine-tuning
   if (isHLSProvider(provider)) {
     provider.config = {
+      manifestLoadingMaxRetry: 0, // We'll handle retries ourselves
       maxBufferLength: 5, // Buffer only a few seconds in advance
       maxMaxBufferLength: 10 // Maximum buffer limit which player will never cross
     };
@@ -122,14 +125,19 @@ export function VidstackPlayer({
   entityType,
   canShowEndedOverlay,
   bricked,
+  maxRetries = 60, // 60 retries by default or 10 minutes
+  retryInterval = 10_000, // 10 seconds between retries
   ...props
 }: VidstackPlayerProps) {
   const { palette } = useTheme();
   const translations = usePlayerTranslations();
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const graphqlClient = useGraphqlClient();
   const sessionIdRef = useRef<string>();
   const containerRef = useRef<HTMLDivElement>();
+  const isLive = entityLiveState === EntityLiveState.LIVE;
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const retryCountRef = useRef(0);
+  const retryTimeoutRef = useRef<NodeJS.Timeout>();
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -168,11 +176,7 @@ export function VidstackPlayer({
     if (props.onPlay) {
       props.onPlay(event);
     }
-    if (
-      !intervalRef.current
-      && entityType === EntityType.EVENT
-      && entityLiveState === EntityLiveState.LIVE
-    ) {
+    if (!intervalRef.current && entityType === EntityType.EVENT && isLive) {
       onHeartbeat();
       intervalRef.current = setInterval(onHeartbeat, 15000);
     }
@@ -301,6 +305,56 @@ export function VidstackPlayer({
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
+    if (retryTimeoutRef.current) {
+      clearTimeout(retryTimeoutRef.current);
+    }
+  };
+
+  const handleHlsError = (error: ErrorData, event: HLSErrorEvent) => {
+    if (
+      error.fatal &&
+      error.type === 'networkError' &&
+      error.details === 'manifestLoadError'
+    ) {
+      console.debug(
+        `HLS error encountered (Retry ${retryCountRef.current + 1}/${maxRetries})`
+      );
+
+      if (retryCountRef.current < maxRetries) {
+        retryCountRef.current++;
+
+        // Clear existing timeout
+        if (retryTimeoutRef.current) {
+          clearTimeout(retryTimeoutRef.current);
+        }
+
+        // Schedule next retry
+        retryTimeoutRef.current = setTimeout(() => {
+          console.debug('Retrying stream load...');
+          // Force a reload of the source
+          const player = event.target?.provider;
+          if (player) {
+            const currentSrcType =
+              player.currentSrc?.type || 'application/x-mpegurl';
+
+            void player.loadSource({
+              src: props.src,
+              type: currentSrcType
+            });
+          }
+        }, retryInterval);
+      } else {
+        console.debug('Max retries reached, stream unavailable');
+      }
+    }
+  };
+
+  // Reset retry count on successful load
+  const handleManifestLoaded = () => {
+    retryCountRef.current = 0;
+    if (retryTimeoutRef.current) {
+      clearTimeout(retryTimeoutRef.current);
+    }
   };
 
   const layoutProps: DefaultVideoLayoutProps | DefaultAudioLayoutProps = {
@@ -405,6 +459,8 @@ export function VidstackPlayer({
           // @ts-ignore
           onProviderChange={onProviderChange}
           playsInline
+          streamType={isLive ? 'live' : 'on-demand'}
+          autoPlay={isLive}
           {...props}
           ref={playerRef}
           onPlay={handlePlay}
@@ -417,6 +473,10 @@ export function VidstackPlayer({
           onEnded={handleEnded}
           onAbort={handleAbort}
           onError={handleError}
+          // @ts-ignore
+          onHlsError={handleHlsError}
+          // @ts-ignore
+          onHlsManifestLoaded={handleManifestLoaded}
         >
           <MediaProvider />
           {tracks?.map((track) => <Track key={track.lang} {...track} />)}
@@ -453,9 +513,24 @@ export function VidstackPlayer({
             smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
             slots={{
               afterSettingsMenu: (
-                <div className="mini-buttons" style={entityType === EntityType.DAILYFIRE ? { zIndex: 0 } : {}}>
+                <div
+                  className="mini-buttons"
+                  style={
+                    entityType === EntityType.DAILYFIRE ? { zIndex: 0 } : {}
+                  }
+                >
                   <OpenLink href={pathname} />
-                  {shareUrl && <SocialShareButton isTextButton title='Share' appendedPathname={shareUrl} sx={{ color: entityType === EntityType.DAILYFIRE ? 'white': ''}} />}
+                  {shareUrl && (
+                    <SocialShareButton
+                      isTextButton
+                      title="Share"
+                      appendedPathname={shareUrl}
+                      sx={{
+                        color:
+                          entityType === EntityType.DAILYFIRE ? 'white' : ''
+                      }}
+                    />
+                  )}
                   <DragHandle />
                   <CloseButton />
                 </div>
@@ -480,7 +555,9 @@ export function VidstackPlayer({
             entityId={entityId}
             entityType={entityType}
           />
-          {canShowEndedOverlay && shouldShowEndedOverlay && <EndedOverlay entityId={entityId} />}
+          {canShowEndedOverlay && shouldShowEndedOverlay && (
+            <EndedOverlay entityId={entityId} />
+          )}
         </MediaPlayer>
       )}
     </Box>

@@ -99,8 +99,6 @@ function EntityPlaybackChild({
 
   const isAudioPlayback = playerProps.assetType === AssetType.AUDIO_URL;
 
-  const isLive = entityLiveState && entityLiveState === EntityLiveState.LIVE;
-
   function getShareUrl() {
     switch (entityType) {
       case EntityType.DAILYFIRE:
@@ -121,13 +119,11 @@ function EntityPlaybackChild({
         initialProgress={progressPercentage}
         onPlay={handlePlay}
         onPause={handlePause}
-        streamType={isLive ? 'live' : 'on-demand'}
         requiredEntitlements={requiredEntitlements}
         enforceEntitlementsAt={enforceEntitlementsAt}
         entityLiveState={entityLiveState}
         entityType={entityType}
         shareUrl={getShareUrl()}
-        autoPlay={isLive}
       />
     </AspectRatio>
   );
