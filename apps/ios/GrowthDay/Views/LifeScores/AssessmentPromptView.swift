@@ -12,8 +12,10 @@ struct AssessmentPromptView: View {
             Spacer()
             
             if let iconName = prompt.iconName {
-                Image(systemName: iconName)
-                    .frame(width: 32, height: 32)
+                Image(iconName)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 40, height: 40)
                     .padding(.bottom, 20)
             }
             

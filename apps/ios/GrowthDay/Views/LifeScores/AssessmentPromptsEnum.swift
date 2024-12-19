@@ -89,9 +89,53 @@ enum AssessmentPrompt: CaseIterable, Filterable {
         }
     }
     
-    // Leaving these icons as TBD until they are chosen by design... pattern is here though.
     var iconName: String? {
-        return "list.clipboard"
+        switch self {
+        case .clarity:
+            "clarity"
+        case .energy:
+            "energy"
+        case .necessity:
+            "necessity"
+        case .productivity:
+            "productivity"
+        case .influence:
+            "influence"
+        case .courage:
+            "courage"
+        case .movement:
+            "movement"
+        case .mood:
+            "mood"
+        case .sleep:
+            "sleep"
+        case .nutrition:
+            "nutrition"
+        case .health:
+            "health"
+        case .mentalAndEmotional:
+            "mentalAndEmotional"
+        case .partnerAndLove:
+            "partnerAndLove"
+        case .family:
+            "family"
+        case .friends:
+            "friends"
+        case .mission:
+            "mission"
+        case .experience:
+            "experience"
+        case .spirit:
+            "spirit"
+        case .finance:
+            "finance"
+        case .learning:
+            "learning"
+        case .all:
+            ""
+        case .reflection:
+            ""
+        }
     }
     
     var description: String {
