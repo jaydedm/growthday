@@ -1,8 +1,6 @@
 import { AssetType } from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
-import { getFileNameFromUrl } from '@/utils/get-file-name-from-url';
 import { Trans } from '@lingui/macro';
-import Link from '@mui/material/Link';
 import { findEntityAssets } from '@/utils/find-entity';
 import { RenderHTML } from '@/libs/editor/html';
 import Card from '@mui/material/Card';
@@ -12,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import { EntityPlayback } from '../playback/entity-playback';
 import Box from '@mui/material/Box';
 import { EntityCompleteCheck } from './entity-complete-check';
-import { ProtectedMedia } from '@/components/player/components/protected-media';
+import { EntityResources } from './entity-resources';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -21,6 +19,7 @@ export type EntityViewProps = {
 
 export async function EntityView({ parentEntity, entity }: EntityViewProps) {
   const resources = findEntityAssets(entity, AssetType.PDF_URL);
+
   return (
     <Card sx={{ overflow: 'visible' }}>
       <EntityCompleteCheck entity={entity} parentEntity={parentEntity} />
@@ -58,20 +57,7 @@ export async function EntityView({ parentEntity, entity }: EntityViewProps) {
               <Typography fontWeight={600}>
                 <Trans id="learn.resourcesTitle">Resources</Trans>
               </Typography>
-              {resources.map((resource) => {
-                const filename = getFileNameFromUrl(resource.locator);
-                return (
-                  <Link
-                    key={resource.id}
-                    fontWeight={500}
-                    variant="subtitle2"
-                    href={resource.locator}
-                    target="_blank"
-                  >
-                    {resource.title || filename}
-                  </Link>
-                );
-              })}
+              <EntityResources entity={entity} parentEntity={parentEntity} />
             </Stack>
           )}
         </Stack>
