@@ -79,6 +79,10 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
+import {
+  bodiEventHandler,
+  configureBodiEventHandler
+} from './events/functions/bodi-events/resource';
 
 // Load .env file
 readEnv();
@@ -144,6 +148,7 @@ const backend = defineBackend({
   generateCourseCertificateHandler,
 
   // Event handlers
+  bodiEventHandler,
   revenueCatToBrazeHandler,
   stripeWebhookHandler,
   brazeEmailEventHandler
@@ -194,6 +199,7 @@ const brazeEmailEventsConstruct = new BrazeEmailEventIntegrationConstruct(
   eventsStack
 );
 
+configureBodiEventHandler(backend, partnerEventsConstruct);
 configureRevenueCatBrazeEvents(
   backend,
   brazeEventsConstruct.revenueCatToBrazeQueue
@@ -238,6 +244,7 @@ overrideParameterStorePermissions(
   backend.updateSubscriptionHandler.resources.lambda,
   backend.purchaseTeamHandler.resources.lambda,
   backend.purchaseTeamSeatsHandler.resources.lambda,
+  backend.bodiEventHandler.resources.lambda,
   backend.revenueCatToBrazeHandler.resources.lambda,
   backend.stripeWebhookHandler.resources.lambda
 );

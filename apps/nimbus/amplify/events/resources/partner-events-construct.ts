@@ -16,17 +16,17 @@ import { Queue } from 'aws-cdk-lib/aws-sqs';
  */
 export class PartnerEventsConstruct extends Construct {
   readonly eventsBus: EventBus;
-  readonly eventsQueue: Queue;
+  readonly queue: Queue;
   readonly eventsRule: Rule;
 
   constructor(scope: Construct) {
     super(scope, 'PartnerEvents');
 
     this.eventsBus = createEventBus(this, 'PartnerEvents');
-    this.eventsQueue = createQueueWithDlq(this, 'PartnerEvents');
+    this.queue = createQueueWithDlq(this, 'PartnerEvents');
     this.eventsRule = this.createEventBridgeRule();
 
-    attachRulePolicyToQueue(this.eventsQueue);
+    attachRulePolicyToQueue(this.queue);
   }
 
   createEventBridgeRule(): Rule {
@@ -36,7 +36,7 @@ export class PartnerEventsConstruct extends Construct {
       eventPattern: {
         source: ['rudderstack']
       },
-      targets: [new targets.SqsQueue(this.eventsQueue)]
+      targets: [new targets.SqsQueue(this.queue)]
     });
   }
 }
