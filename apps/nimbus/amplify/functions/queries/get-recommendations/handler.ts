@@ -208,7 +208,17 @@ async function fetchEntities(itemList: PredictedItem[]): Promise<Entity[]> {
 
       try {
         logger.debug(`Fetching entity for itemId: ${item.itemId}`);
-        return await getEntity(item.itemId);
+        const entity = await getEntity(item.itemId);
+
+        // Check if the entity contains unwanted tags
+        if (entity.tags?.includes('ultra') || entity.tags?.includes('chpc')) {
+          logger.debug(
+            `Excluding entity with itemId "${item.itemId}" due to restricted tags: ${entity.tags}`
+          );
+          return null;
+        }
+
+        return entity;
       } catch (error) {
         logger.error(
           `Failed to fetch entity for itemId "${item.itemId}":`,

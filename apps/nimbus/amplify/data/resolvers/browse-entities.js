@@ -45,6 +45,17 @@ function getSearchParams(ctx) {
   filters.push({
     term: { visibility: 'PUBLIC' }
   });
+  if (!tags || !tags.includes('ultra')) {
+    filters.push({
+      bool: {
+        must_not: {
+          terms: {
+            tags: ['ultra']
+          }
+        }
+      }
+    });
+  }
 
   if (isValidString(entityType)) {
     filters.push({
