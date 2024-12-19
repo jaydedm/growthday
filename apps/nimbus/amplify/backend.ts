@@ -282,12 +282,6 @@ addBaselineTagsToFunctions(
   backend.generateCourseCertificateHandler.resources.lambda
 );
 
-// Integrate a SQS queue with event bridge to listen to incoming events
-// Events sent from daily webhook to RudderStack
-// which are routed to the event bridge on an event bus for daily
-// Then published onto the SQS queue and processed by the lambda handler
-createDailyWebhookResources(backend);
-
 enabledXrayInLambdas(
   backend.getPaymentMethodHandler.resources.cfnResources.cfnFunction,
   backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction,
