@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent, KeyboardEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, useState, useMemo } from 'react';
 import { v4 } from 'uuid';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/macro';
@@ -42,6 +42,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const { i18n } = useLingui();
   const isEditing = checklistStore.use.isEditing();
+  const isSignedIn = authStore.useTracked.isSignedIn();
 
   const { isEntitled, showUpsell } = useUpsellOffering({
     requiredEntitlements: [
@@ -70,7 +71,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
   const handleCreate = async () => {
     if (!isEntitled) {
       showUpsell();
-    } else if (title.length > 0) {
+    } else if (title.trim().length > 0) {
       analytics.track('Click', {
         element_id: 'checklist-new-item-save-button',
         parent_id: 'Checklists',
@@ -147,6 +148,10 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
     checklistStore.set.isEditing(false);
   };
 
+  const shouldDisableInput = useMemo(() => {
+    return !isSignedIn || !isEntitled;
+  }, [isSignedIn, isEntitled]);
+
   return (
     <Stack
       sx={[!isEntitled && { cursor: 'pointer' }]}
@@ -181,11 +186,7 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
         onBlur={handleBlur}
         variant="standard"
         InputProps={inputProps}
-        disabled={
-          !authStore.useTracked.isSignedIn() ||
-          (!isFocused && isEditing) ||
-          !isEntitled
-        }
+        disabled={shouldDisableInput}
         sx={[!isEntitled && { pointerEvents: 'none' }]}
       />
 

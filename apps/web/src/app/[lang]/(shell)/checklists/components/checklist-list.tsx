@@ -258,6 +258,7 @@ export function ChecklistList({
         newRecurringChecklistItemData.length +
         newChecklistItemCount;
       checklistStore.set.minPlaceholderCount(totalItemCount + 1);
+      
       setTimeout(() => {
         const inputElement = document.getElementById(
           `new-checklist-item-input-${newChecklistItemCount + 1}`
@@ -265,7 +266,7 @@ export function ChecklistList({
         if (inputElement) {
           inputElement.focus();
         }
-      }, 200);
+      }, 500);
     }
   };
 
