@@ -23,6 +23,10 @@ struct OrientationLockModifier: ViewModifier {
         } else {
             AppDelegate.orientationLock = .portrait
         }
+        
+        DispatchQueue.main.async {
+            UINavigationController.attemptRotationToDeviceOrientation()
+        }
     }
 }
 

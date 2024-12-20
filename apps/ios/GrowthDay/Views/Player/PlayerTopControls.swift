@@ -9,14 +9,16 @@ struct PlayerTopControls: View {
         if (player.mode == .minimized) { EmptyView() } else {
             VStack {
                 HStack {
-                    Button(action: {
-                        dismissKeyboard()
-                        withAnimation {
-                            player.mode = .minimized
-                        }
-                    }) {
-                        SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
-                    }.zIndex(10)
+                    if player.mode != .landscapeFocused {
+                        Button(action: {
+                            dismissKeyboard()
+                            withAnimation {
+                                player.mode = .minimized
+                            }
+                        }) {
+                            SwiftUI.Image(systemName: "chevron.down").tint(.iconPrimary)
+                        }.zIndex(10)
+                    }
 
                     Spacer()
 
