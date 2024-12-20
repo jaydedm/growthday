@@ -6,12 +6,13 @@ import { Carousel, CarouselProps } from '@/components/carousel';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { Trans } from '@lingui/macro';
+import { Box } from '@mui/material';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ComponentType, ReactElement } from 'react';
 import { EntityCard, EntityCardProps } from './entity-card';
+import { TypographyEllipsis } from '@/components/typography-ellipsis';
 
 export type SearchHitEntity = Schema['searchHitEntity']['type'];
 
@@ -45,6 +46,7 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
   carouselProps
 }: EntityCarouselProps<T, P>) {
   const graphqlClient = useGraphqlClient();
+
   const { data, error } = useSuspenseQuery(
     browseEntities(graphqlClient, entityType, {
       liveState,
@@ -64,12 +66,16 @@ export function EntityCarousel<T = SearchHitEntity, P = EntityCardProps>({
 
   return (
     <Stack position="relative" spacing={2} direction="column">
-      <Typography variant="h5">{title}</Typography>
+      
+      <Box maxWidth="calc(100% - 170px)}">
+        <TypographyEllipsis variant="h5">{title}</TypographyEllipsis>
+      </Box>
+      
       {path && (
         <Link
           sx={{
             position: 'absolute',
-            top: -9,
+            top: -11,
             right: 92
           }}
           href={path}
