@@ -11,7 +11,6 @@ extension RichTextEditorController {
         static let lists: [TextList.Style] = [.unordered, .ordered]
         static let moreAttachmentText = "more"
         static var mediaMessageAttributes: [NSAttributedString.Key: Any] = [:]
-        static var characterLimit = 350000
     }
 }
 

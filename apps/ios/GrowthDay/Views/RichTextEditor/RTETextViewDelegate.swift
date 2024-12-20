@@ -22,12 +22,7 @@ extension RichTextEditorController: UITextViewDelegate {
     }
 
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
-        let currentText = textView.text ?? ""
-                let updatedText = (currentText as NSString).replacingCharacters(in: range, with: text)
-                
-        // Check if the updated text length is within the limit
-        return updatedText.count <= Constants.characterLimit
-        
+        return true
     }
 }
 
