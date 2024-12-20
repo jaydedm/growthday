@@ -100,6 +100,15 @@ fun Calendar.isSameDayAs(other: Calendar): Boolean {
         this.get(Calendar.DAY_OF_YEAR) == other.get(Calendar.DAY_OF_YEAR)
 }
 
+fun Calendar.isAfterDayOf(other: Calendar): Boolean {
+    return when {
+        this.get(Calendar.YEAR) != other.get(Calendar.YEAR) ->
+            this.get(Calendar.YEAR) > other.get(Calendar.YEAR)
+
+        else -> this.get(Calendar.DAY_OF_YEAR) > other.get(Calendar.DAY_OF_YEAR)
+    }
+}
+
 fun Date.toTemporalDateTime(): Temporal.DateTime {
     val iso8601Format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
     val formattedDate = iso8601Format.format(this)

@@ -15,6 +15,7 @@ import com.growthday.models.state.LeaderboardState
 import com.growthday.screens.LocalLeaderboardViewModelProvider
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.isAfterDayOf
 import com.growthday.views.CustomDropdownMenu
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -89,16 +90,24 @@ private val calendar = Calendar.getInstance()
 private val availableMonths: List<Date>
     get() {
         val currentDate = Date()
-        return (0..0).map { monthsAgo ->
+        var monthsAgo = 0..0
+
+        if (calendar.isAfterDayOf(
+                Calendar.getInstance().apply {
+                    set(2024, Calendar.DECEMBER, 31)
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }
+            )
+        ) {
+            monthsAgo = 0..1
+        }
+        return (monthsAgo).map { monthsAgo ->
             calendar.apply {
                 time = currentDate
                 add(Calendar.MONTH, -monthsAgo)
             }.time
         }
-//        return (0..1).map { monthsAgo ->
-//            calendar.apply {
-//                time = currentDate
-//                add(Calendar.MONTH, -monthsAgo)
-//            }.time
-//        }
     }
