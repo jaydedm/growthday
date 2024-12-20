@@ -75,17 +75,20 @@ struct SearchNotesView: View {
         }
         .toolbar { Toolbars.basic("Notes", dismiss: dismiss) }
         .environmentObject(viewModel)
-        .onAppear{
-            guard let refetchNote = UserDefaults.standard.bool(forKey: "refetch-note") as? Bool else {
-                return
-            }
+        .onAppear {
+            let refetchNote = UserDefaults.standard.bool(forKey: "refetch-note")
+            
             if refetchNote {
-                viewModel.searchNotes()
-                UserDefaults.standard.removeObject(forKey: "refetch-note")
+                Task {
+                    await viewModel.searchNotes()
+                    UserDefaults.standard.removeObject(forKey: "refetch-note")
+                }
             }
         }
         .onFirstAppear {
-            viewModel.searchNotes()
+            Task {
+                await viewModel.searchNotes()
+            }
         }
     }
 }
@@ -100,7 +103,9 @@ struct SearchBar: View {
                 .foregroundStyle(.neutral800)
             
             TextField("Search", text: $viewModel.query, onCommit: {
-                viewModel.searchNotes()
+                Task {
+                    await viewModel.searchNotes()
+                }
             }).focused($fieldIsFocused)
                 .keyboardType(.default)
                 .submitLabel(.search)
@@ -108,8 +113,10 @@ struct SearchBar: View {
             
             if !viewModel.query.isEmpty {
                 Button(action: {
-                    viewModel.query = ""
-                    viewModel.searchNotes()
+                    Task {
+                        viewModel.query = ""
+                        await viewModel.searchNotes()
+                    }
                 }) {
                     SwiftUI.Image(systemName: "xmark.circle.fill").tint(.accent)
                 }
@@ -144,8 +151,10 @@ struct EntityTypeSelector: View {
                     Spacer().frame(width: 50)
                     
                     Button(action: {
-                        viewModel.selectedEntityType = nil
-                        viewModel.searchNotes()
+                        Task {
+                            viewModel.selectedEntityType = nil
+                            await viewModel.searchNotes()
+                        }
                     }) {
                         Text("All")
                             .padding(10)
@@ -157,8 +166,10 @@ struct EntityTypeSelector: View {
                     
                     ForEach(allEntityTypes, id: \.self) { entityType in
                         Button(action: {
-                            viewModel.selectedEntityType = entityType
-                            viewModel.searchNotes()
+                            Task {
+                                viewModel.selectedEntityType = entityType
+                                await viewModel.searchNotes()
+                            }
                         }) {
                             Text(entityTypeMap[entityType] ?? entityType.rawValue)
                                 .padding(10)
@@ -192,7 +203,9 @@ struct NotesList: View {
         }
         .listStyle(PlainListStyle())
         .refreshable {
-            viewModel.searchNotes()
+            Task {
+                await viewModel.searchNotes()
+            }
         }
     }
 }
@@ -253,7 +266,9 @@ struct FilterSheetView: View {
             Toggle("Show only pinned", isOn: $viewModel.showPinned)
                 .padding()
                 .onChange(of:  viewModel.showPinned) {
-                    viewModel.searchNotes()
+                    Task {
+                        await viewModel.searchNotes()                        
+                    }
                 }
             
             Spacer()

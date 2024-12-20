@@ -15,10 +15,8 @@ class SearchNoteModel: ObservableObject {
     private var nextToken: String? = nil
     private var isFetching: Bool = false
     
-    init() {
-    }
-    
-    func searchNotes() {
+    @MainActor
+    func searchNotes() async {
         self.notes = []
         self.currentFrom = 0
         self.nextToken = nil
@@ -27,49 +25,31 @@ class SearchNoteModel: ObservableObject {
         loadMoreNotes()
     }
     
+    @MainActor
     func loadMoreNotes() {
         guard !isFetching && hasMoreData else { return }
         isFetching = true
 
-        if query.trimmingCharacters(in: .whitespaces).isEmpty && selectedEntityType == nil && !showPinned {
-            // Use listNotesByOwner if no query, no selectedEntityType, and showPinned is false
-            Task {
-                let response = await GrowthDayAPI.query(request: .listNotesByOwner(sortDirection: "DESC", limit: pageSize, nextToken: nextToken))
+        Task {
+            let response = await GrowthDayAPI.query(request: .searchNotes(query: query, entityType: selectedEntityType, from: currentFrom, size: pageSize, pinned: showPinned))
 
-                DispatchQueue.main.async {
-                    if let items = response?.items {
-                        self.notes.append(contentsOf: items.filter { !self.showPinned || $0.pinnedState == .pinned })
-                        self.nextToken = response?.nextToken
-                        self.hasMoreData = self.nextToken != nil
-                    } else {
-                        self.hasMoreData = false
+            DispatchQueue.main.async {
+                if let notes = response {
+                    self.notes.append(contentsOf: notes.filter { !self.showPinned || $0.pinnedState == .pinned })
+                    self.hasMoreData = notes.count == self.pageSize
+                    if self.hasMoreData {
+                        self.currentFrom += self.pageSize
                     }
-                    self.isLoading = false
-                    self.isFetching = false
+                } else {
+                    self.hasMoreData = false
                 }
-            }
-        } else {
-            // Use searchNotes with query, selectedEntityType, or showPinned
-            Task {
-                let response = await GrowthDayAPI.query(request: .searchNotes(query: query, entityType: selectedEntityType, from: currentFrom, size: pageSize, pinned: showPinned))
-
-                DispatchQueue.main.async {
-                    if let notes = response {
-                        self.notes.append(contentsOf: notes.filter { !self.showPinned || $0.pinnedState == .pinned })
-                        self.hasMoreData = notes.count == self.pageSize
-                        if self.hasMoreData {
-                            self.currentFrom += self.pageSize
-                        }
-                    } else {
-                        self.hasMoreData = false
-                    }
-                    self.isLoading = false
-                    self.isFetching = false
-                }
+                self.isLoading = false
+                self.isFetching = false
             }
         }
     }
     
+    @MainActor
     func deleteNote(note: Note) {
         if let index = notes.firstIndex(where: { $0.id == note.id }) {
             // Optimistically remove the note from the list
@@ -93,6 +73,7 @@ class SearchNoteModel: ObservableObject {
         }
     }
     
+    @MainActor
     func updateNote(note: Note) {
         if let index = notes.firstIndex(where: { $0.id == note.id }) {
             // Optimistically update the note in the list

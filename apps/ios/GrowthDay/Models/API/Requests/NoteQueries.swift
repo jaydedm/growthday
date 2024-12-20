@@ -6,16 +6,8 @@ extension GraphQLRequest {
     static func searchNotes(query: String, entityType: EntityType? = nil, from: Int? = 0, size: Int? = 10, sortDirections: [String]? = ["DESC"], sortFields:[String]? = ["createdAt"], pinned: Bool? = false) -> GraphQLRequest<[Note]> {
         let operationName = "searchNotes"
         let document = """
-        query ($query: String, $entityType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int, $pinned: Boolean) {
-          \(operationName)(
-            query: $query
-            entityType: $entityType
-            sortFields: $sortFields
-            sortDirections: $sortDirections
-            from: $from
-            size: $size
-            pinned: $pinned
-          ) {
+        query SearchNotes($query: String, $entityType: [String], $sortFields: [String], $sortDirections: [String], $from: Int, $size: Int, $pinnedState: SearchNotesPinnedState) {
+          \(operationName)(query: $query, entityType: $entityType, sortFields: $sortFields, sortDirections: $sortDirections, from: $from, size: $size, pinnedState: $pinnedState) {
             parentId
             parentType
             content
@@ -42,61 +34,13 @@ extension GraphQLRequest {
         }
 
         if pinned == true {
-            variables["pinned"] = true
+            variables["pinnedState"] = true
         }
 
         return GraphQLRequest<[Note]>(
             document: document,
             variables: variables,
             responseType: [Note].self,
-            decodePath: operationName,
-            authMode: AWSAuthorizationType.amazonCognitoUserPools
-        )
-    }
-
-    static func listNotesByOwner(
-        sortDirection: String? = "DESC",
-        limit: Int? = 10,
-        nextToken: String?
-    ) async -> GraphQLRequest<Items<Note>> {
-        let user = await AuthSessionModel.getCurrentUser()
-
-        let operationName = "listNotesByOwner"
-        let document = """
-        query ($owner: String!, $sortDirection: ModelSortDirection, $limit: Int, $nextToken: String = null) {
-          \(operationName)(
-            owner: $owner
-            sortDirection: $sortDirection
-            limit: $limit
-            nextToken: $nextToken
-          ) {
-            items {
-              parentId
-              parentType
-              content
-              createdAt
-              entityId
-              entityType
-              owner
-              pinnedState
-              updatedAt
-            }
-            nextToken
-          }
-        }
-        """
-
-        let variables: [String: Any] = [
-            "owner":  "\(user?.userId ?? "")" as Any,
-            "sortDirection": sortDirection as Any,
-            "limit": limit as Any,
-            "nextToken": nextToken as Any
-        ]
-
-        return GraphQLRequest<Items<Note>>(
-            document: document,
-            variables: variables,
-            responseType: Items<Note>.self,
             decodePath: operationName,
             authMode: AWSAuthorizationType.amazonCognitoUserPools
         )
