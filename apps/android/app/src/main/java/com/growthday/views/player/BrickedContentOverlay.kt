@@ -82,12 +82,14 @@ fun BrickedContentOverlay() {
             ) {
                 Text(
                     text = stringResource(R.string.feeling_inspired),
-                    style = typography(TextVariant.Heading3)
+                    style = typography(TextVariant.Heading3),
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = stringResource(R.string.get_the_full_experience),
-                    style = typography(TextVariant.Heading5)
+                    style = typography(TextVariant.Heading5),
+                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 UpgradeButton()
@@ -108,7 +110,8 @@ private fun CloseButton(modifier: Modifier = Modifier) {
     ) {
         Icon(
             imageVector = Icons.Default.Close,
-            contentDescription = "Close"
+            contentDescription = "Close",
+            tint = Color.Black
         )
     }
 }
@@ -146,7 +149,10 @@ private fun UpgradeButton() {
             }
         }
     ) {
-        Text(text = stringResource(labelResId))
+        Text(
+            text = stringResource(labelResId),
+            color = Color.White
+        )
     }
 }
 
