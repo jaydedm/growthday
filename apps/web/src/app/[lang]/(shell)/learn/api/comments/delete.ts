@@ -22,6 +22,7 @@ import {
   listCommentsSelectionSet
 } from './read';
 import { useLingui } from '@lingui/react';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 function useRemoveCommentFromStore() {
   const queryClient = useQueryClient();
@@ -139,6 +140,7 @@ export function useDeleteCommentMutation() {
   const { i18n } = useLingui();
   const graphqlClient = useGraphqlClient();
   const removeCommentFromStore = useRemoveCommentFromStore();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
   return useMutation({
     async mutationFn({ comment }: DeleteCommentMutationInput) {
@@ -163,6 +165,11 @@ export function useDeleteCommentMutation() {
       return response.data;
     },
     onMutate: async ({ comment }) => {
+
+      updateSocialProof(comment.parentId, (old) => ({
+        commentsCount: (old?.commentsCount ?? 1) - 1
+      }));
+
       const onError = await removeCommentFromStore({ comment });
       return { onError };
     },

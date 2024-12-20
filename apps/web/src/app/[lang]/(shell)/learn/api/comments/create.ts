@@ -30,6 +30,7 @@ import {
   listCommentsQueryKey,
   listCommentsSelectionSet
 } from './read';
+import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 
 export type CreateCommentMutationInput = Pick<
   CreateCommentInput,
@@ -163,6 +164,7 @@ export function useCreateCommentMutation(
   const { i18n } = useLingui();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();
+  const updateSocialProof = useUpdateSocialProofInStore();
 
   return useMutation({
     async mutationFn(variables: CreateCommentMutationInput) {
@@ -202,6 +204,11 @@ export function useCreateCommentMutation(
       if (!data) {
         return;
       }
+
+      updateSocialProof(data.parentId, (old) => ({
+        commentsCount: (old?.commentsCount ?? 0) + 1
+      }));
+      
       // Update the store with the new comment data if the mutation succeeds
       await addCommentToStore(data);
       options.onSuccess?.();
