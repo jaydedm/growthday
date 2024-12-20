@@ -29,7 +29,7 @@ struct LearnShelf: View {
                     }.padding([.leading, .trailing], 16)
                     
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 16) {
+                        LazyHStack(spacing: 16) {
                             ForEach(items.indices, id: \.self) { index in
                                 VStack {
                                     if items[index].entityType == .challenge, let challengeItem = items[index] as? Challenge {

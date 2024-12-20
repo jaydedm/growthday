@@ -10,7 +10,7 @@ struct LearnScreen: View {
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 32) {
+            LazyVStack(spacing: 32) {
                 SearchForm(formModel: searchModel)
                     .padding([.leading, .trailing], 16)
                 

@@ -28,75 +28,78 @@ struct DashboardScreen: View {
         
         GeometryReader { proxy in
             ScrollView {
-                Spacer(minLength: proxy.safeAreaInsets.top + 24)
-                
-                ScrollViewReader { _scrollViewProxy in
-                    HeroCarousel()
-                    Spacer(minLength: 24)
+                LazyVStack {
+                    Spacer(minLength: proxy.safeAreaInsets.top + 24)
                     
-                    VStack(alignment: .leading) {
-                        HStack {
-                            Text("Your Daily Growth Streak")
-                                .typography(.heading4)
-                            Spacer()
+                    ScrollViewReader { _scrollViewProxy in
+                        HeroCarousel()
+                        Spacer(minLength: 24)
+                        
+                        VStack(alignment: .leading) {
+                            HStack {
+                                Text("Your Daily Growth Streak")
+                                    .typography(.heading4)
+                                Spacer()
+                            }
+                            .padding(.horizontal, 16)
+                            DashboardStreakCard()
                         }
-                        .padding(.horizontal, 16)
-                        DashboardStreakCard()
-                    }
-                    .onAppear {
-                        scrollViewProxy = _scrollViewProxy
-                    }
-                    
-                    Spacer(minLength: 24)
-                    
-                    LazyVGrid(columns: columns) {
+                        .onAppear {
+                            scrollViewProxy = _scrollViewProxy
+                        }
                         
-                        /// Daily Fire
-                        StreakIndicator(
-                            dots: 21,
-                            status: $growthLoopBinding.completionStatus[.dailyFire]
-                        )
-                        DailyFirePlayer(dailyFire: $dashboardScreenModel.dailyFire)
-                            .padding(.bottom, 20)
+                        Spacer(minLength: 24)
                         
-                        /// Journal Prompt
-                        StreakIndicator(dots: 16, status: $growthLoopBinding.completionStatus[.morningMindset])
-                        MindsetJournalCard(status: growthLoop.completionStatus[.morningMindset])
-                        
-                        /// Checklist
-                        StreakIndicator(dots: 24, status: $growthLoopBinding.completionStatus[.checklist])
-                        ChecklistCard()
-                            .padding(.bottom, 20)
-                        
-                        /// Featured Vid
-                        if let featuredVideo = dashboardScreenModel.featuredVideo {
+                        LazyVGrid(columns: columns) {
+                            
+                            /// Daily Fire
                             StreakIndicator(
-                                dots: 13,
-                                status: $growthLoopBinding.completionStatus[.featuredVideo]
+                                dots: 21,
+                                status: $growthLoopBinding.completionStatus[.dailyFire]
                             )
-                            FeaturedVideoCard(featuredVideo: featuredVideo)
+                            DailyFirePlayer(dailyFire: $dashboardScreenModel.dailyFire)
+                                .padding(.bottom, 20)
+                            
+                            /// Journal Prompt
+                            StreakIndicator(dots: 16, status: $growthLoopBinding.completionStatus[.morningMindset])
+                            MindsetJournalCard(status: growthLoop.completionStatus[.morningMindset])
+                            
+                            /// Checklist
+                            StreakIndicator(dots: 24, status: $growthLoopBinding.completionStatus[.checklist])
+                            ChecklistCard()
+                                .padding(.bottom, 20)
+                            
+                            /// Featured Vid
+                            if let featuredVideo = dashboardScreenModel.featuredVideo {
+                                StreakIndicator(
+                                    dots: 13,
+                                    status: $growthLoopBinding.completionStatus[.featuredVideo]
+                                )
+                                FeaturedVideoCard(featuredVideo: featuredVideo)
+                            }
+                            
+                            /// Evening Reflection
+                            StreakIndicator(dots: 10, status: $growthLoopBinding.completionStatus[.evening])
+                            EveningReflectionCard(status: growthLoop.completionStatus[.evening])
+                            
                         }
-                        
-                        /// Evening Reflection
-                        StreakIndicator(dots: 10, status: $growthLoopBinding.completionStatus[.evening])
-                        EveningReflectionCard(status: growthLoop.completionStatus[.evening])
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 20)
-                    .frame(width: UIScreen.main.bounds.width)
-                    
-                    LeaderboardCard()
                         .padding(.horizontal, 16)
-                    
-                    Spacer(minLength: 32)
-                }
-                .onScrolled(coordinateSpace: "dashboardList") {
-                    backgroundOpacity = AnimationUtils
-                        .linearInterpolation(
-                            input: $0,
-                            inputRange: (0, 150),
-                            outputRange: (1, 0)
-                        )
+                        .padding(.bottom, 20)
+                        .frame(width: UIScreen.main.bounds.width)
+                        
+                        LeaderboardCard()
+                            .padding(.horizontal, 16)
+                        
+                        Spacer(minLength: 32)
+                    }
+                    .onScrolled(coordinateSpace: "dashboardList") {
+                        backgroundOpacity = AnimationUtils
+                            .linearInterpolation(
+                                input: $0,
+                                inputRange: (0, 150),
+                                outputRange: (1, 0)
+                            )
+                    }
                 }
             }
             .trackScrolling(for: "dashboardList")
