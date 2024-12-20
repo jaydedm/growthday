@@ -94,7 +94,7 @@ export function EntityCommentsEditor({
       parentType: commentParentType,
       images
     });
-
+    onSubmitHandler?.(value, images);
     setEditorContent(editorRef.current?.editor);
   };
 
@@ -151,6 +151,7 @@ export function EntityCommentsEditor({
         autoHideToolbar
         autoExpandToolbar
         noBorder
+        autofocus="start"
         ref={editorRef}
         content={value}
         editable={isEntitled}

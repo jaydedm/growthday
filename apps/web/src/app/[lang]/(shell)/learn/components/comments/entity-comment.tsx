@@ -319,6 +319,7 @@ export function EntityComment({
             comment={comment}
             onCancel={closeReplyMode}
             enableImageUpload={enableImageUpload}
+            onSubmitHandler={() => closeReplyMode()}
           />
         )}
         {editMode && (

@@ -8,6 +8,7 @@ export type EntityCommentAddReplyProps = {
   comment: Pick<CommentSelectionSetResponse, 'id' | 'threadId'>;
   onCancel?(): void;
   enableImageUpload?: boolean;
+  onSubmitHandler?: () => void;
 };
 
 /**
@@ -19,7 +20,8 @@ export type EntityCommentAddReplyProps = {
 export function EntityCommentAddReply({
   comment,
   onCancel,
-  enableImageUpload
+  enableImageUpload,
+  onSubmitHandler,
 }: EntityCommentAddReplyProps) {
 
   return (
@@ -40,6 +42,7 @@ export function EntityCommentAddReply({
             }
           : undefined
       }
+      onSubmitHandler={onSubmitHandler}
       enableImageUpload={enableImageUpload}
     />
   );
