@@ -22,6 +22,7 @@ import { SxProps } from '@mui/material/styles';
 import { JournalActions } from './journal-actions';
 import { Entitlement } from '@/entitlements/enums';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Box } from '@mui/material';
 
 export type JournalEntryProps = {
   journal: JournalItem;
@@ -74,19 +75,24 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
             flexItem
           />
           <Stack flex={1} spacing={2} direction="column">
-            {prompt && !prompt.isHidden && (
+            {prompt && (
               <Stack alignItems="center" justifyContent="space-between">
-                <StyledTab
-                  sx={{
-                    opacity: 1,
-                    boxShadow: 'none',
-                    padding: 0,
-                    pointerEvents: 'none'
-                  }}
-                  icon={<prompt.icon />}
-                  iconPosition="start"
-                  label={i18n.t(prompt.title)}
-                />
+                {!prompt.isHidden ? (
+                  <StyledTab
+                    sx={{
+                      opacity: 1,
+                      boxShadow: 'none',
+                      padding: 0,
+                      pointerEvents: 'none'
+                    }}
+                    icon={<prompt.icon />}
+                    iconPosition="start"
+                    label={i18n.t(prompt.title)}
+                  />
+                ) : (
+                  // Empty spacer
+                  <Box />
+                )}
                 <Stack alignItems="center" justifyContent="space-between">
                   {!updateMode && draftResponses && (
                     <Link
@@ -111,9 +117,8 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
                       <Trans id="journal.action.draft">Draft</Trans>
                     </Link>
                   )}
-                  <JournalActions
-                    journalId={journal.id}
-                    onUpdate={() => setUpdateMode(true)}
+                  <Box
+                    sx={[!isEntitled && { cursor: 'pointer' }]}
                     onClick={(e) => {
                       if (!isEntitled) {
                         e.stopPropagation();
@@ -121,7 +126,13 @@ export function JournalEntry({ journal, cardProps }: JournalEntryProps) {
                         showUpsell();
                       }
                     }}
-                  />
+                  >
+                    <JournalActions
+                      journalId={journal.id}
+                      onUpdate={() => setUpdateMode(true)}
+                      disabled={!isEntitled}
+                    />
+                  </Box>
                 </Stack>
               </Stack>
             )}
