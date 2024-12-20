@@ -588,4 +588,5 @@
     <item quantity="other">Event starts in %d minutes</item>
   </plurals>
   <string name="write_journal_entry">Write Journal Entry</string>
+  <string name="you_hit_a_day_streak">You hit a %1$s day Streak!</string>
 </resources>

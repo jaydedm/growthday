@@ -89,7 +89,7 @@ private fun Content(
             }
             Row {
                 Text(
-                    text = "You are on a ${streakState.activeCount} streak!",
+                    text = stringResource(R.string.you_hit_a_day_streak, streakState.activeCount),
                     style = typography(TextVariant.Heading3)
                 )
             }
@@ -125,7 +125,7 @@ private fun GrowthCoinChip() {
     ) {
         GrowthCoinIcon()
         Text(
-            text = "+5 Growthcoins",
+            text = "+5 Growth Coins",
             style = typography(TextVariant.Body).copy(fontWeight = FontWeight.Bold)
         )
     }

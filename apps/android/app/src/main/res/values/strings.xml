@@ -603,5 +603,6 @@
   <string name="ultra_courses">ULTRA Courses</string>
   <string name="chcp_courses">CHCP Courses</string>
   <string name="striver">Striver</string>
-    <string name="write_journal_entry">Write Journal Entry</string>
+  <string name="write_journal_entry">Write Journal Entry</string>
+  <string name="you_hit_a_day_streak">You hit a %1$s day Streak!</string>
 </resources>

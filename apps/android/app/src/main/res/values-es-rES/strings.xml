@@ -587,4 +587,5 @@
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
   <string name="write_journal_entry">Escribir una entrada de diario</string>
+  <string name="you_hit_a_day_streak">¡Has alcanzado una racha de %1$s días!</string>
 </resources>
