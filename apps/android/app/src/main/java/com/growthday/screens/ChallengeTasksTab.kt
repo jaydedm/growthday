@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,6 +62,8 @@ import com.growthday.models.state.ChallengeUiState
 import com.growthday.services.api.requests.getPlaybackMedia
 import com.growthday.styles.DayBreak
 import com.growthday.styles.DeepBlue
+import com.growthday.styles.Neutral100
+import com.growthday.styles.Neutral100_Dark
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.CustomHtmlTextComponent
@@ -84,6 +87,8 @@ fun ChallengeTasksTab(
     onClearCoinSnackbar: () -> Unit,
 ) {
     val context = LocalContext.current
+    val isDarkMode = isSystemInDarkTheme()
+    val columnColor = if (isDarkMode) Color.Black else Neutral100
     val dayStatusList = uiState.dayStatus
     val selectedDayIndex by selectedDayState.collectAsState()
     val selectedDayStatus = dayStatusList?.getOrNull(selectedDayIndex)
@@ -123,7 +128,7 @@ fun ChallengeTasksTab(
 
             LazyColumn(
                 modifier = Modifier
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .background(columnColor)
                     .fillMaxWidth()
                     .then(if (!isEnabled) Modifier.blur(16.dp) else Modifier)
             ) {
@@ -214,6 +219,9 @@ fun TaskItem(
     var isMediaLoading by remember { mutableStateOf(false) }
     var isCompleteLoading by remember { mutableStateOf(false) }
     val paywallProvider = LocalPaywallProviderModel.current
+    val isDarkMode = isSystemInDarkTheme()
+    val backgroundColor = if (isDarkMode) Neutral100_Dark else Color.White
+    val textColor = if (isDarkMode) Color.White else Color.Black
 
     val handleCompleteClick = {
         isCompleteLoading = true
@@ -240,13 +248,27 @@ fun TaskItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "Task $taskIndex",
-                style = typography(textVariant = TextVariant.Heading4),
-            )
+            Row {
+                Icon(
+                    imageVector = Icons.Default.CheckCircle,
+                    contentDescription = "Check icon",
+                    tint = if (task.completeTime != null) Color(0xFF4DBD51) else MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.size(20.dp)
+                )
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                Text(
+                    text = "Task $taskIndex",
+                    style = typography(textVariant = TextVariant.Heading4),
+                    color = textColor,
+                )
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -274,30 +296,12 @@ fun TaskItem(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.Default.CheckCircle,
-                contentDescription = "Check icon",
-                tint = if (task.completeTime != null) Color(0xFF4DBD51) else MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.size(20.dp)
-            )
-
-            Text(
-                text = task.title.orEmpty(),
-                style = typography(textVariant = TextVariant.Heading6),
-                modifier = Modifier.padding(start = 8.dp)
-            )
-        }
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp)
                 .background(
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = backgroundColor,
                     shape = RoundedCornerShape(8.dp)
                 )
                 .border(
@@ -306,7 +310,13 @@ fun TaskItem(
                 )
                 .padding(16.dp)
         ) {
-            CustomHtmlTextComponent(html = task.description.orEmpty())
+            Text(
+                text = task.title.orEmpty(),
+                style = typography(textVariant = TextVariant.Heading6),
+                color = textColor
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             when (task.entityType) {
                 EntityType.CHALLENGE_TASK_ITEM -> {
@@ -386,6 +396,13 @@ fun TaskItem(
 
                 else -> {}
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            CustomHtmlTextComponent(
+                html = task.description.orEmpty(),
+                textColor = textColor
+            )
         }
     }
 }
