@@ -54,7 +54,6 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
-import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.extensions.handleNavigation
@@ -127,7 +126,7 @@ val LocalLifescoreViewModelProvider =
 
 @Composable
 fun AuthenticatedStack(
-    authenticatedViewModel: AuthenticatedViewModel = hiltViewModel()
+    authenticatedViewModel: AuthenticatedViewModel = hiltViewModel(),
 ) {
     val navController = rememberNavController()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -467,23 +466,16 @@ fun AuthenticatedStack(
                 }
                 dialog(
                     route = Screen.ViewAll.routeTemplate,
-                    dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
                     deepLinks = Screen.ViewAll.deepLinks,
-                    arguments = Screen.ViewAll.navArgs
+                    dialogProperties = DialogProperties(
+                        usePlatformDefaultWidth = false,
+                        decorFitsSystemWindows = false
+                    ),
+                    arguments = Screen.ViewAll.navArgs,
                 ) { backStackEntry ->
-                    fun determineEntityType(typeString: String): EntityType? {
-                        return when (typeString) {
-                            "courses" -> EntityType.COURSE
-                            "replays" -> EntityType.REPLAY
-                            "events" -> EntityType.EVENT
-                            else -> null
-                        }
-                    }
                     backStackEntry.arguments?.let {
-                        it.getString("entities")?.let { typeString ->
-                            determineEntityType(typeString)?.let { entityType ->
-                                ViewAllScreen(entityType)
-                            }
+                        it.getString("entityType")?.let { typeString ->
+                            ViewAllScreen(typeString)
                         }
                     }
                 }

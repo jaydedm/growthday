@@ -369,12 +369,12 @@ sealed class Screen(
     )
 
     data object ViewAll : Screen(
-        "/learn/{entityType}",
+        "/view/all/{entityType}",
         R.string.view_all,
         readableName = "View All Entities",
         deepLinks = listOf(
             navDeepLink {
-                uriPattern = "$ROOT_URI/learn/{entityType}"
+                uriPattern = "$ROOT_URI/view/all/{entityType}"
             }
         ),
         navArgs = listOf(navArgument("entityType") { type = NavType.StringType })

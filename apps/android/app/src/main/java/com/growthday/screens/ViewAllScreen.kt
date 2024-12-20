@@ -40,14 +40,20 @@ val LocalViewAllModel = compositionLocalOf<ViewAllEntitiesModel> {
 }
 
 @Composable
-fun ViewAllScreen(entityType: EntityType) {
+fun ViewAllScreen(typeString: String) {
     val viewAllModel = ViewAllEntitiesModel()
     val entities = viewAllModel.allEntities.observeAsState()
     val status = viewAllModel.status.observeAsState()
     val scope = rememberCoroutineScope()
 
+    val type = when (typeString.lowercase()) {
+        "courses" -> EntityType.COURSE
+        "events" -> EntityType.EVENT
+        else -> EntityType.REPLAY
+    }
+
     LaunchedEffect(Unit) {
-        viewAllModel.initialize(entityType)
+        viewAllModel.initialize(type)
     }
 
     CompositionLocalProvider(

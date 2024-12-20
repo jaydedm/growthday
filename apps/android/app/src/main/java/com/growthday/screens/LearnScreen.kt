@@ -583,9 +583,7 @@ private fun EntityShelfHeader(entities: List<Entity>, title: String, status: Fet
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/$entityType"
-                        )
+                        navigateToViewAll(navController, entityType)
                     }
                 }
             ) {
@@ -618,9 +616,7 @@ private fun ReplaysShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/$entityType"
-                        )
+                        navigateToViewAll(navController, entityType)
                     }
                 }
             ) {
@@ -628,6 +624,17 @@ private fun ReplaysShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
             }
         }
     }
+}
+
+private fun navigateToViewAll(
+    navController: NavHostController,
+    entityType: String?,
+) {
+    navController.navigate(
+        Screen.ViewAll.createRoute(
+            mapOf("entityType" to entityType)
+        )
+    )
 }
 
 @Composable
@@ -653,9 +660,7 @@ private fun MasterclassShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/$entityType"
-                        )
+                        navigateToViewAll(navController, entityType)
                     }
                 }
             ) {
@@ -688,9 +693,7 @@ private fun UltraShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/$entityType"
-                        )
+                        navigateToViewAll(navController, entityType)
                     }
                 }
             ) {
@@ -723,9 +726,7 @@ private fun ChcpShelfHeader(hits: List<SearchHit>, status: FetchStatus) {
                 type = ButtonType.Ghost,
                 onClick = {
                     scope.launch {
-                        navController.navigate(
-                            "${Screen.ViewAll.route}/$entityType"
-                        )
+                        navigateToViewAll(navController, entityType)
                     }
                 }
             ) {
