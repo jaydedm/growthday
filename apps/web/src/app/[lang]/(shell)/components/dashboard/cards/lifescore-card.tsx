@@ -145,11 +145,10 @@ export function LifescoreCard({
     parentId
   );
 
-  const journalParentId = lifescore?.id ?? '';
-
   const { data: journalList } = useListJournalsByParentId({
-    parentId: journalParentId
+    parentId
   });
+
   const journal = journalList?.[0];
 
   const title = (
@@ -189,11 +188,11 @@ export function LifescoreCard({
             <Box py={8} position="relative">
               <Loading />
             </Box>
-          ) : lifescore && journalParentId ? (
+          ) : lifescore && parentId ? (
             <Stack direction="column" spacing={3}>
               <LifescoreHistoryCard lifescoreType={lifescoreType} />
               <JournalInlineEditor
-                parentId={journalParentId}
+                parentId={parentId}
                 customPrompt={card.customPrompt}
                 customPromptImage={card.image}
                 disableContentContainerStyles
