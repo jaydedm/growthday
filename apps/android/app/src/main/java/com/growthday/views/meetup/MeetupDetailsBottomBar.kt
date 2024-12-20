@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -139,18 +140,26 @@ fun MeetupDetailsBottomBar(
                     MeetupAction.ENDED -> null
                 }
 
-                val isPreview = action == MeetupAction.PREVIEW
                 buttonText?.let {
+                    val isPreview = action == MeetupAction.PREVIEW
+                    val isRsvp = action == MeetupAction.RSVP
+                    val contentColor = if (isRsvp) {
+                        Color.White
+                    } else {
+                        MaterialTheme.colorScheme.onPrimary
+                    }
+
                     DynamicButton(
                         text = it,
                         isOutlined = isPreview,
+                        contentColor = contentColor,
                         onClick = {
                             when {
                                 isPreview -> {
                                     navigateToCameraPreview()
                                 }
 
-                                action == MeetupAction.RSVP -> {
+                                isRsvp -> {
                                     scope.launch {
                                         if (!sharedPreferences.getBoolean(
                                                 "hasShownGuidelines",

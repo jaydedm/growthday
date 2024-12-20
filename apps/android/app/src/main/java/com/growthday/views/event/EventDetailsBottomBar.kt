@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -141,20 +142,26 @@ fun EventDetailsBottomBar(
 
                 buttonText?.let {
                     val isJoinDisabled = action == EventAction.JOIN_DISABLE
+                    val isRsvp = action == EventAction.RSVP
+                    val contentColor = if (isRsvp) {
+                        Color.White
+                    } else {
+                        MaterialTheme.colorScheme.onPrimary
+                    }
+
                     DynamicButton(
                         text = it,
                         isEnabled = !isJoinDisabled,
                         isOutlined = isJoinDisabled,
+                        contentColor = contentColor,
                         onClick = {
                             val entitlements = data.event?.requiredEntitlements?.mapNotNull {
-                                Entitlement.fromValue(
-                                    it
-                                )
+                                Entitlement.fromValue(it)
                             } ?: emptyList()
 
                             fun handleClick() {
                                 when {
-                                    action == EventAction.RSVP -> {
+                                    isRsvp -> {
                                         scope.launch {
                                             onShowAttending()
                                             attendingState.show()

@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -19,6 +20,7 @@ fun DynamicButton(
     isOutlined: Boolean,
     onClick: () -> Unit,
     isEnabled: Boolean = true,
+    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
     modifier: Modifier = Modifier,
 ) {
     if (isOutlined) {
@@ -44,7 +46,7 @@ fun DynamicButton(
                 .clip(RoundedCornerShape(10.dp)),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
+                contentColor = contentColor
             )
         ) {
             Text(text = text)
