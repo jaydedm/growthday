@@ -3,10 +3,6 @@ package com.growthday.services.repository
 import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.edit
-import com.amplifyframework.api.ApiException
-import com.amplifyframework.api.aws.AppSyncGraphQLRequest
-import com.amplifyframework.api.aws.AuthorizationType
-import com.amplifyframework.api.graphql.model.ModelSubscription
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DashboardProgress
 import com.amplifyframework.kotlin.core.Amplify
@@ -29,16 +25,9 @@ import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.utils.toISOString
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Date
 import javax.inject.Inject
@@ -51,23 +40,10 @@ class GrowthLoopRepositoryImpl @Inject constructor(
     private val dashboardCardItemDao: DashboardCardItemDao
 ) : GrowthLoopRepository {
     private val _isShowingCompletionModal = MutableStateFlow(false)
-    private var onProgressCreate: Job? = null
-    private var onProgressUpdate: Job? = null
-    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     override val isShowingCompletionModal: StateFlow<Boolean> = _isShowingCompletionModal
 
     override fun hideCompletionModal() {
         _isShowingCompletionModal.value = false
-    }
-
-    override fun subscribeToProgress() {
-        startCreateSubscription()
-        startUpdateSubscription()
-    }
-
-    override fun cancelProgressSubscriptions() {
-        onProgressCreate?.cancel()
-        onProgressUpdate?.cancel()
     }
 
     override suspend fun getStepBy(id: String): GrowthLoopStepModel? {
@@ -161,7 +137,9 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                 children = dashboardSteps,
                 completeTime = null
             )
-        )
+        )?.let {
+            storeProgress(it)
+        }
     }
 
     private suspend fun updateProgress(
@@ -208,68 +186,8 @@ class GrowthLoopRepositoryImpl @Inject constructor(
                 children = updatedDashboardSteps,
                 completeTime = loopCompleteTime
             )
-        )
-    }
-
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private fun startCreateSubscription() {
-        onProgressCreate?.cancel()
-        onProgressCreate = coroutineScope.launch {
-            try {
-                val req =
-                    (ModelSubscription.onCreate(DashboardProgress::class.java) as AppSyncGraphQLRequest).newBuilder()
-                        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-                        .build<DashboardProgress>()
-                Amplify.API.subscribe(req)
-                    .catch {
-                        val err = it
-                        Log.e("GrowthLoopRepository", "onCreate Subscription Error:", err)
-                    }
-                    .collect {
-                        storeProgress(it.data)
-                    }
-            } catch (notEstablished: ApiException) {
-                Log.e(
-                    "GrowthLoopRepository",
-                    "onProgressCreate Subscription not established",
-                    notEstablished
-                )
-            } catch (e: NullPointerException) {
-                Log.e("GrowthLoopRepository", "NullPointerException", e)
-            } catch (e: Exception) {
-                Log.e("GrowthLoopRepository", "Unknown Exception", e)
-            }
-        }
-    }
-
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private fun startUpdateSubscription() {
-        onProgressUpdate?.cancel()
-        onProgressUpdate = coroutineScope.launch {
-            try {
-                val req =
-                    (ModelSubscription.onUpdate(DashboardProgress::class.java) as AppSyncGraphQLRequest).newBuilder()
-                        .authorizationType(AuthorizationType.AMAZON_COGNITO_USER_POOLS)
-                        .build<DashboardProgress>()
-                Amplify.API.subscribe(req)
-                    .catch {
-                        val err = it
-                        Log.e("GrowthLoopRepository", "onCreate Subscription Error:", err)
-                    }
-                    .collect {
-                        storeProgress(it.data)
-                    }
-            } catch (notEstablished: ApiException) {
-                Log.e(
-                    "GrowthLoopRepository",
-                    "onProgressUpdate Subscription not established",
-                    notEstablished
-                )
-            } catch (e: NullPointerException) {
-                Log.e("GrowthLoopRepository", "NullPointerException", e)
-            } catch (e: Exception) {
-                Log.e("GrowthLoopRepository", "Unknown Exception", e)
-            }
+        )?.let {
+            storeProgress(it)
         }
     }
 

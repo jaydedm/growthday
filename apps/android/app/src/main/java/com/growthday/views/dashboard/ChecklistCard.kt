@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,20 +19,20 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.ItemFrequency
 import com.growthday.R
 import com.growthday.models.CalendarViewModel
-import com.growthday.models.CompletableChecklistItem
+import com.growthday.models.ChecklistItemType
 import com.growthday.models.LocalCalendarViewModelProvider
+import com.growthday.models.state.ChecklistDataState
+import com.growthday.models.state.ChecklistState
 import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.getIndicatorStatusBy
@@ -42,8 +41,9 @@ import com.growthday.screens.CheckListItem
 import com.growthday.screens.ChecklistItemStyles
 import com.growthday.screens.LocalCheckListViewModelProvider
 import com.growthday.screens.PlaceholderCheckListItem
+import com.growthday.utils.KeyboardListener
+import com.growthday.utils.getCurrentLocalDate
 import com.growthday.views.SkeletonView
-import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -54,8 +54,19 @@ fun ChecklistCard(
     onSetGrowthLoopStep: (GrowthLoopStep) -> Unit,
     isScrollTarget: Boolean
 ) {
+    val checklistModel = LocalCheckListViewModelProvider.current
+    val currentChecklistDate by checklistModel.selectedDate.collectAsState()
     val calendarViewModel: CalendarViewModel = viewModel()
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    LaunchedEffect(Unit) {
+        val currentDate = getCurrentLocalDate()
+        if (currentChecklistDate != currentDate)
+            checklistModel.setDate(
+                currentDate
+            )
+    }
+
     Row(
         modifier = Modifier
             .padding(horizontal = 16.dp)
@@ -123,80 +134,72 @@ private fun ChecklistCardContent(
     val calendarViewModel: CalendarViewModel = viewModel()
     val selectedDate by calendarViewModel.selectedDate.collectAsState()
     val checkListViewModel = LocalCheckListViewModelProvider.current
-    val checklistItems by checkListViewModel.completableChecklistItems.collectAsState()
-    val placeholderItemCount by checkListViewModel.placeholderItemCount.collectAsState()
-    var shouldScrollToBottom by remember { mutableStateOf(false) }
-    var focusedItemIndex by remember { mutableStateOf<Int?>(null) }
-    var previousTotalItemCount by remember { mutableIntStateOf(0) }
-    var filteredItems by remember { mutableStateOf(emptyList<CompletableChecklistItem>()) }
-    val listState = rememberLazyListState()
+    val focusManager = LocalFocusManager.current
 
-    val currentTotalItemCount by remember(
-        placeholderItemCount,
-        checklistItems
-    ) { mutableIntStateOf(checklistItems.filter { it.value.itemCompletion.deleted.not() }.size + placeholderItemCount) }
-
-    LaunchedEffect(placeholderItemCount) {
-        // Don't scroll to bottom when an item is deleted
-        if (currentTotalItemCount > previousTotalItemCount && shouldScrollToBottom) {
-            focusedItemIndex = placeholderItemCount - 1
-            delay(500)
-            listState.animateScrollToItem(currentTotalItemCount + 1)
+    KeyboardListener(
+        onClosed = {
+            checkListViewModel.unfocusChecklistItem()
+            focusManager.clearFocus()
         }
-        previousTotalItemCount = currentTotalItemCount
-        shouldScrollToBottom = false
-    }
+    )
 
-    LaunchedEffect(checklistItems) {
-        filteredItems =
-            checklistItems.values.toList().filter { it.itemCompletion.deleted.not() }
-    }
+    val checklistState by checkListViewModel.state.collectAsState()
+    when (checklistState) {
+        is ChecklistState.Data -> {
+            val dataState = (checklistState as ChecklistState.Data).dataState
+            val uiState = (checklistState as ChecklistState.Data).uiState
+            when (dataState) {
+                is ChecklistDataState.Data -> {
+                    val filteredItems = dataState.items.filter {
+                        it.itemCompletion.deleted.not()
+                    }
+                    Column(
+                        verticalArrangement = Arrangement.SpaceEvenly,
+                        modifier = Modifier
+                            .fillMaxSize()
+                    ) {
 
-    Column(
-        verticalArrangement = Arrangement.SpaceEvenly,
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
+                        val itemStyles = ChecklistItemStyles(
+                            containerColor = Color.Transparent,
+                            containerHeight = 50.dp
+                        )
+                        filteredItems.forEach { item ->
+                            key(item.id) {
+                                when (item.itemType) {
+                                    ChecklistItemType.PLACEHOLDER -> PlaceholderCheckListItem(
+                                        styles = itemStyles,
+                                        growthLoopStepId = cardData.id,
+                                        shouldRequestFocus = (uiState.focusedItemId == item.id),
+                                        item = item
+                                    )
 
-        val itemStyles = ChecklistItemStyles(
-            containerColor = Color.Transparent,
-            containerHeight = 50.dp
-        )
-
-        Column {
-            filteredItems
-                .forEach { item ->
-                    key(item.checklistItem.id) {
-                        val isTodayOrFuture =
-                            LocalDate.parse(item.checklistItem.date) <= selectedDate
-                        if (isTodayOrFuture || item.checklistItem.frequency == ItemFrequency.NONE) {
-                            CheckListItem(
-                                item = item,
-                                styles = itemStyles,
-                                growthLoopStepId = cardData.id,
-                                swipeActionsEnabled = false
-                            )
+                                    ChecklistItemType.REAL -> {
+                                        val isTodayOrFuture =
+                                            LocalDate.parse(item.item.date) <= selectedDate
+                                        if (isTodayOrFuture || item.item.frequency == ItemFrequency.NONE) {
+                                            CheckListItem(
+                                                checklistItem = item,
+                                                styles = itemStyles,
+                                                growthLoopStepId = cardData.id
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        AddChecklistItemButton(
+                            modifier = Modifier.height(45.dp),
+                            backgroundColor = Color.Transparent
+                        ) {
+                            checkListViewModel.addPlaceholderItem()
                         }
                     }
                 }
-            repeat(placeholderItemCount) { index ->
-                key(index) {
-                    PlaceholderCheckListItem(
-                        styles = itemStyles,
-                        growthLoopStepId = cardData.id,
-                        shouldRequestFocus = index == focusedItemIndex,
-                    )
-                }
+
+                else -> {}
             }
         }
 
-        AddChecklistItemButton(
-            modifier = Modifier.height(45.dp),
-            backgroundColor = Color.Transparent,
-            onAddClicked = {
-                shouldScrollToBottom = true
-                checkListViewModel.incrementNewItemCount()
-            }
-        )
+        else -> {}
     }
 }

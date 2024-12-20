@@ -58,7 +58,7 @@ object CheckListRequests {
 
     suspend fun listRecurringItemsBy(
         frequency: ItemFrequency
-    ): List<ChecklistItem>? {
+    ): List<ChecklistItem> {
         val owner = AuthSessionModel.getUser().userId
 
         val frequencyWeekdayBeginsWith = mapOf(
@@ -77,10 +77,10 @@ object CheckListRequests {
                 frequencyWeekdayBeginsWith
             )
             .build<PaginatedResult<ChecklistItem>>()
-        return GrowthDayAPI.query(req)?.items?.toList()
+        return GrowthDayAPI.query(req)?.items?.toList() ?: emptyList()
     }
 
-    suspend fun listNonRecurringItemsBy(date: LocalDate): List<ChecklistItem>? {
+    suspend fun listNonRecurringItemsBy(date: LocalDate): List<ChecklistItem> {
         val owner = AuthSessionModel.getUser().userId
         val req = GrowthDayAPI.buildBaseCustomListRequest<ChecklistItem>().newBuilder()
             .operation(CustomQueryOperation.LIST_CHECKLIST_ITEM_BY_OWNER_AND_DATE)
@@ -100,7 +100,7 @@ object CheckListRequests {
             )
             .build<PaginatedResult<ChecklistItem>>()
 
-        return GrowthDayAPI.query(req)?.items?.toList()
+        return GrowthDayAPI.query(req)?.items?.toList() ?: emptyList()
     }
 
     suspend fun create(checkListItem: ChecklistItem): ChecklistItem? {

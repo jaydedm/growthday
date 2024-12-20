@@ -1,9 +1,9 @@
 package com.growthday.screens
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +11,18 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +44,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -98,6 +105,9 @@ fun DashboardScreen(
     var isShowingCompletionModal by remember { mutableStateOf(false) }
     var currentShelf by remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
     val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
+    val lazyListState = rememberLazyListState()
+
+    LockInPortraitMode()
 
     LaunchedEffect(
         growthLoopState?.isShowingCompletionModal
@@ -113,13 +123,18 @@ fun DashboardScreen(
         }
     }
 
-    LockInPortraitMode()
+    val scrolledPercentage by remember {
+        derivedStateOf {
+            if (lazyListState.layoutInfo.totalItemsCount == 0) 0f
+            else lazyListState.firstVisibleItemIndex.toFloat() /
+                lazyListState.layoutInfo.totalItemsCount.toFloat()
+        }
+    }
 
-    val uiState = remember(scrollState.value, scrollState.maxValue, currentShelf) {
+    val uiState = remember(scrolledPercentage, currentShelf) {
         DashboardUIState(
             // As user scrolls down, increase top bar opacity; decrease when scolling up
-            topBarAlpha = if (scrollState.maxValue == 0) 0f
-            else scrollState.value.toFloat() / scrollState.maxValue.toFloat(),
+            topBarAlpha = scrolledPercentage * 2,
 
             // As user scrolls down, decrease background image opacity; increase when scolling up
             backgroundImageAlpha = if (scrollState.maxValue == 0) 1f
@@ -161,7 +176,7 @@ fun DashboardScreen(
                 Content(
                     state = state,
                     uiState = uiState,
-                    scrollState = scrollState,
+                    lazyListState = lazyListState,
                     onShelfSelected = { currentShelf = it },
                     navigateToLeaderboard = navigateToLeaderboard,
                     cardScrollTarget = cardScrollTarget,
@@ -184,48 +199,97 @@ fun DashboardScreen(
 private fun Content(
     state: DashboardState,
     uiState: DashboardUIState,
-    scrollState: ScrollState,
+    lazyListState: LazyListState,
     onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
     onShelfSelected: (DashboardShelf) -> Unit,
     modifier: Modifier,
     navigateToLeaderboard: () -> Unit = {},
     cardScrollTarget: String? = null
 ) {
-    Column(
+    LazyColumn(
+        state = lazyListState,
         verticalArrangement = Arrangement.spacedBy(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.verticalScroll(scrollState)
+        modifier = modifier
+            .consumeWindowInsets(PaddingValues(bottom = (100).dp))
+            .imePadding()
     ) {
-        Spacer(modifier = Modifier.padding(top = 2.dp))
-
+        item {
+            Spacer(modifier = Modifier.padding(top = 2.dp))
+        }
         when (state) {
             is DashboardState.Data -> {
 
-                ShelfTabButtons(
-                    currentShelf = uiState.currentShelf,
-                    onShelfSelected = onShelfSelected,
-                    recentlyPlayed = state.recentlyPlayed
-                )
+                item {
+                    ShelfTabButtons(
+                        currentShelf = uiState.currentShelf,
+                        onShelfSelected = onShelfSelected,
+                        recentlyPlayed = state.recentlyPlayed
+                    )
+                }
 
-                uiState.currentShelf.View(state.recentlyPlayed)
+                item {
+                    uiState.currentShelf.View(state.recentlyPlayed)
+                }
 
-                ActiveStreakIndicator(state.streakState)
+                item {
+                    ActiveStreakIndicator(state.streakState)
+                }
+                when (state.dashboardCardState) {
+                    is DashboardCardState.Data -> {
+                        item {
+                            DailyFireCard(
+                                cardState = state.dashboardCardState.dailyFireState,
+                                growthLoopState = state.growthLoopState,
+                                isScrollTarget = cardScrollTarget == "daily-fire",
+                            )
+                        }
+                        item {
+                            MindsetCard(
+                                cardState = state.dashboardCardState.mindsetCardState,
+                                growthLoopState = state.growthLoopState,
+                                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                                isScrollTarget = cardScrollTarget == "morning-mindset"
+                            )
+                        }
+                        item {
+                            ChecklistCard(
+                                cardState = state.dashboardCardState.checklistCardState,
+                                growthLoopState = state.growthLoopState,
+                                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                                isScrollTarget = cardScrollTarget == "checklist"
+                            )
+                        }
+                        item {
+                            FeaturedVideoCard(
+                                cardState = state.dashboardCardState.featuredVideo,
+                                growthLoopState = state.growthLoopState,
+                                isScrollTarget = cardScrollTarget == "featured-video"
+                            )
+                        }
+                        item {
+                            EveningReviewCard(
+                                cardState = state.dashboardCardState.eveningReviewCardState,
+                                growthLoopState = state.growthLoopState,
+                                onSetGrowthLoopStep = onGrowthLoopStepSelected,
+                                isScrollTarget = cardScrollTarget == "evening-reflection"
+                            )
+                        }
+                    }
 
-                Cards(
-                    cardState = state.dashboardCardState,
-                    growthLoopState = state.growthLoopState,
-                    onGrowthLoopStepSelected = onGrowthLoopStepSelected,
-                    cardScrollTarget = cardScrollTarget
-                )
+                    else -> {}
+                }
 
                 when (state.streakState) {
                     is StreakState.Data -> {
-                        LeaderboardCard(
-                            streakState = state.streakState,
-                            onClick = {
-                                navigateToLeaderboard()
-                            }
-                        )
+                        item {
+                            LeaderboardCard(
+                                streakState = state.streakState,
+                                onClick = {
+                                    navigateToLeaderboard()
+                                }
+                            )
+                        }
                     }
 
                     else -> {}
@@ -237,67 +301,26 @@ private fun Content(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun Cards(
-    cardState: DashboardCardState?,
-    growthLoopState: GrowthLoopState?,
-    onGrowthLoopStepSelected: (GrowthLoopStep) -> Unit,
-    cardScrollTarget: String? = null
-) {
-
-    when (cardState) {
-        is DashboardCardState.Data -> {
-
-            DailyFireCard(
-                cardState = cardState.dailyFireState,
-                growthLoopState = growthLoopState,
-                isScrollTarget = cardScrollTarget == "daily-fire",
-            )
-
-            MindsetCard(
-                cardState = cardState.mindsetCardState,
-                growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                isScrollTarget = cardScrollTarget == "morning-mindset"
-            )
-
-            ChecklistCard(
-                cardState = cardState.checklistCardState,
-                growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                isScrollTarget = cardScrollTarget == "checklist"
-            )
-
-            FeaturedVideoCard(
-                cardState = cardState.featuredVideo,
-                growthLoopState = growthLoopState,
-                isScrollTarget = cardScrollTarget == "featured-video"
-            )
-
-            EveningReviewCard(
-                cardState = cardState.eveningReviewCardState,
-                growthLoopState = growthLoopState,
-                onSetGrowthLoopStep = onGrowthLoopStepSelected,
-                isScrollTarget = cardScrollTarget == "evening-reflection"
-            )
-        }
-
-        else -> {}
-    }
-}
-
 @Composable
 private fun DashboardScaffold(
     mediaPlayerHeight: Dp,
     topBar: @Composable () -> Unit,
     content: @Composable (PaddingValues) -> Unit
 ) {
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     Scaffold(
         containerColor = Color.Transparent,
         topBar = topBar,
         modifier = Modifier
             .fillMaxSize()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) {
+                focusManager.clearFocus()
+                keyboardController?.hide()
+            }
             .padding(bottom = mediaPlayerHeight)
     ) { padding ->
         content(padding)

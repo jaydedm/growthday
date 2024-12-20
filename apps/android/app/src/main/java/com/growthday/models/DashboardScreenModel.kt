@@ -14,8 +14,6 @@ import com.growthday.domain.usecase.GetFeaturedVideoUseCase
 import com.growthday.domain.usecase.GetGrowthLoopProgressUseCase
 import com.growthday.domain.usecase.GetStreakStateUseCase
 import com.growthday.domain.usecase.GetUserProfileUseCase
-import com.growthday.domain.usecase.IdentifyBrazeUserUseCase
-import com.growthday.domain.usecase.StartGrowthLoopSubscriptionsUseCase
 import com.growthday.domain.usecase.TrackGrowthLoopStepEventUseCase
 import com.growthday.models.room.dao.GrowthLoopDao
 import com.growthday.models.state.DashboardCardItemState
@@ -55,8 +53,6 @@ class DashboardScreenModel @Inject constructor(
     private val getGrowthLoopProgressUseCase: GetGrowthLoopProgressUseCase,
     private val getDashboardCardsByDateUseCase: GetDashboardCardsByDateUseCase,
     private val getStreakStateUseCase: GetStreakStateUseCase,
-    private val startDashboardProgressSubscriptionUseCase: StartGrowthLoopSubscriptionsUseCase,
-    private val identifyBrazeUserUseCase: IdentifyBrazeUserUseCase, // TODO: Should be done in AuthSession
     private val trackGrowthLoopStepEvent: TrackGrowthLoopStepEventUseCase
 ) : ViewModel() {
     private var growthCoinTransactionModel = GrowthCoinTransactionModel()
@@ -167,7 +163,6 @@ class DashboardScreenModel @Inject constructor(
             if (recentlyPlayed.value == null) {
                 recentlyPlayedRepository.prepare()
             }
-            startDashboardProgressSubscriptionUseCase.invoke()
             observeGrowthLoopState()
         }
     }

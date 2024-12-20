@@ -20,7 +20,6 @@ import com.amplifyframework.auth.result.AuthSignUpResult
 import com.amplifyframework.auth.result.AuthUpdateAttributeResult
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
-import com.growthday.domain.usecase.StopGrowthLoopSubscriptionsUseCase
 import com.growthday.enums.ParameterStoreKey
 import com.growthday.services.BrazeService
 import com.growthday.services.RevenueCatService
@@ -39,7 +38,6 @@ import com.growthday.services.api.requests.completeProfile as requestCompletePro
 class AuthSessionModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
-    private val stopGrowthLoopSubscriptionsUseCase: StopGrowthLoopSubscriptionsUseCase,
 ) : ViewModel() {
 
     companion object {
@@ -381,7 +379,6 @@ class AuthSessionModel @Inject constructor(
     fun signOut() {
         viewModelScope.launch {
             recentlyPlayedRepository.reset() // HACK: will be handled automatically after nav refactor
-            stopGrowthLoopSubscriptionsUseCase.invoke()
             userId.value = null
             userUuid.value = null
             Amplify.Auth.signOut()
