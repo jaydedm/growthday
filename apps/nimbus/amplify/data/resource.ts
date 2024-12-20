@@ -56,6 +56,7 @@ import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-
 import { cancelTeamMemberRenewals } from '../functions/mutations/teams/cancel-team-member-renewals/resource';
 import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
 import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
+import { userSubscriptionSchema } from './schema/user-subscription';
 
 const schema = a
   .schema({
@@ -85,7 +86,8 @@ const schema = a
     ...delphiSchema,
     ...giftSubscriptionSchema,
     ...teamSchema,
-    ...courseCertificateSchema
+    ...courseCertificateSchema,
+    ...userSubscriptionSchema
   })
   .authorization((allow) => [
     allow.resource(dataSyncSqsHandler),

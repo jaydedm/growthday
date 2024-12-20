@@ -8,6 +8,7 @@ export const offeringSchema = {
   }),
   Product: a
     .model({
+      id: a.id(),
       name: a.string().required(),
       description: a.string(),
       productNamespace: a.string().required(),
@@ -28,7 +29,9 @@ export const offeringSchema = {
       productId: a.string().required(),
       subscriptionGroup: a.enum(['MEMBERSHIP_PLANS', 'NONE']),
       entitlements: a.ref('EntitlementCustomType').array(),
-      offerings: a.hasMany('OfferingProduct', 'productId')
+      offerings: a.hasMany('OfferingProduct', 'productId'),
+      userSubscriptions: a.hasMany('UserSubscription', 'productId'),
+      userTransactions: a.hasMany('UserTransaction', 'productId')
     })
     .disableOperations(['subscriptions'])
     .secondaryIndexes((index) => [
