@@ -36,10 +36,10 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.services.RevenueCatService
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.comments.ChpcCommentListView
 import com.growthday.views.comments.CommentListView
 import com.growthday.views.comments.UltraCommentListView
-import com.growthday.views.player.HideMiniPlayer
 
 private const val ULTRA_CHAT_ID = "ultra-community-chat"
 private const val GENERAL_CHAT_ID = "general-community-chat"

@@ -8,12 +8,12 @@ import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.domain.usecase.IsMediaBrickedUseCase
 import com.growthday.enums.Entitlement
 import com.growthday.enums.ParameterStoreKey
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.isLiveEvent
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
 import com.growthday.services.api.queries.getEntity
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -35,7 +35,7 @@ class PlayNBrickListener @Inject constructor(
     private var observeEntitlementsJob: Job? = null
     private var enforceEntitlementsAt = 0
     private var requiredEntitlements: List<Entitlement> = emptyList()
-    private val playerMode: LiveData<PlayerMode> get() = MediaPlayerUIState.mode
+    private val isBricked: LiveData<Boolean> get() = MediaPlayerUIState.isBricked
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         super.onIsPlayingChanged(isPlaying)
@@ -52,7 +52,7 @@ class PlayNBrickListener @Inject constructor(
     override fun startJob(): Job {
         return CoroutineScope(Dispatchers.Main).launch {
             while (isActive) {
-                if (playerMode.value != PlayerMode.Bricked) {
+                if (isBricked.value == false) {
                     updateEntitlementInfo()
                     val enforceEntitlementsAtMillis =
                         TimeUnit.SECONDS.toMillis(enforceEntitlementsAt.toLong())
@@ -106,7 +106,10 @@ class PlayNBrickListener @Inject constructor(
                 if (currentMediaItem?.isLiveEvent() == true && !isMediaBricked.invoke(mediaItem.mediaId)) {
                     val audioTrialDuration = 300000L
                     withContext(Dispatchers.Main) {
-                        MediaPlayerUIState.mode.value = PlayerMode.Bricked
+                        MediaPlayerUIState.apply {
+                            isBricked.value = true
+                            mode.value = PlayerMode.FULL
+                        }
                         launch {
                             delay(audioTrialDuration)
                             mediaController?.pause()
@@ -114,7 +117,10 @@ class PlayNBrickListener @Inject constructor(
                         }
                     }
                 } else {
-                    MediaPlayerUIState.mode.value = PlayerMode.Bricked
+                    MediaPlayerUIState.apply {
+                        isBricked.value = true
+                        mode.value = PlayerMode.FULL
+                    }
                     mediaController?.pause()
                     brickMedia.invoke(mediaItem.mediaId)
                 }
@@ -138,7 +144,7 @@ class PlayNBrickListener @Inject constructor(
                 RevenueCatService.observeEntitlementStatus(requiredEntitlements).collect {
                     if (it) {
                         val mediaController = getMediaControllerUseCase.invoke().value
-                        MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+                        MediaPlayerUIState.isBricked.value = false
                         mediaController?.play()
                     }
                 }

@@ -37,13 +37,13 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.EventAction
 import com.growthday.models.state.EventDetailsState
 import com.growthday.navigation.LocalAuthNavController
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.MediaNote
 import com.growthday.views.event.EventDetailsBottomBar
 import com.growthday.views.event.EventDetailsTopBar
 import com.growthday.views.event.EventOptionsSheet
 import com.growthday.views.meetup.AttendingSheet
-import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

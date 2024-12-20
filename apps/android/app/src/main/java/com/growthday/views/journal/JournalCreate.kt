@@ -20,8 +20,8 @@ import com.growthday.models.CreateJournalViewModel
 import com.growthday.models.SearchJournalModel
 import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.screens.dashboardParentId
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.dashboard.GrowthLoopStep
-import com.growthday.views.player.HideMiniPlayer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

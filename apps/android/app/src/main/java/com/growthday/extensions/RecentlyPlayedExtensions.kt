@@ -5,10 +5,10 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
+import com.growthday.enums.PlayerMode
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 
 private val TAG = "RecentlyPlayedExtensions"
 
@@ -69,7 +69,7 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
         else -> null
     }?.let { mediaItems ->
         context.playerModel?.stop()
-        MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+        MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
         MediaPlayerUIState.isVisible.postValue(true)
         if (mediaItems.isNotEmpty()) {
             context.playerModel?.initialize()

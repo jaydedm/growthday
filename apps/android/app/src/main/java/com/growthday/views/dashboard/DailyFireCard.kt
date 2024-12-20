@@ -20,7 +20,7 @@ import com.growthday.models.state.DashboardCardItemState
 import com.growthday.models.state.GrowthLoopState
 import com.growthday.models.state.getIndicatorStatusBy
 import com.growthday.views.SkeletonView
-import com.growthday.views.player.DailyFirePlayer
+import com.growthday.views.player.DailyFirePlayerCard
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -55,7 +55,7 @@ fun DailyFireCard(
                         status = status
                     )
                     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                    DailyFirePlayer(
+                    DailyFirePlayerCard(
                         dailyFire = it,
                         autoplay = isScrollTarget
                     )

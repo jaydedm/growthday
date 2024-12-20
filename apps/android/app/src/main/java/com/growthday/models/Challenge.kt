@@ -11,10 +11,10 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
 import com.amplifyframework.datastore.generated.model.SocialProof
 import com.growthday.R
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.asMediaItem
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
+import com.growthday.models.state.MediaPlayerUIState
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -139,7 +139,7 @@ data class ChallengeTaskModel(
 
     fun act(context: ActionContext) {
         context.playerModel?.stop()
-        MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+        MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
         MediaPlayerUIState.isVisible.postValue(true)
         getMediaItem()?.let {
             context.playerModel?.initialize()

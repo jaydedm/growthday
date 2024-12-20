@@ -3,12 +3,9 @@ package com.growthday.views.player
 import SocialProofViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -46,6 +43,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getImageUrl
 import com.growthday.extensions.getMediaItems
@@ -53,6 +51,7 @@ import com.growthday.extensions.getShareUrl
 import com.growthday.extensions.toHourMinSecString
 import com.growthday.models.EntityLikesViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.RevenueCatService
 import com.growthday.services.analytics.AnalyticsService
@@ -73,7 +72,7 @@ import kotlinx.coroutines.launch
 val LocalDailyFire = compositionLocalOf<Entity?> { error("No Daily Fire provided") }
 
 @Composable
-fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
+fun DailyFirePlayerCard(dailyFire: Entity, autoplay: Boolean = false) {
     val playerModel = rememberPlayerViewModel()
     val isPlaying by playerModel.isPlaying.observeAsState(false)
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
@@ -152,7 +151,6 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                     )
                     CommentButton(
                         mediaItemType = mediaItemType,
-                        isPlaying = isPlaying,
                         commentCount = socialProof?.commentsCount ?: 0
                     )
                     Row(
@@ -188,86 +186,7 @@ fun DailyFirePlayer(dailyFire: Entity, autoplay: Boolean = false) {
                     color = MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
                 )
 
-                Description(dailyFire.description)
-            }
-        }
-    }
-}
-
-@Composable
-fun FullScreenDailyFirePlayer() {
-    val playerModel = rememberPlayerViewModel()
-    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val description = currentMediaItem?.mediaMetadata?.description.toString()
-    val title = currentMediaItem?.mediaMetadata?.title.toString()
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-    val isMinimized =
-        (currentMode == PlayerMode.LandscapeMini || currentMode == PlayerMode.PortraitMini)
-    val mode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
-
-
-    if (!isMinimized) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(dailyFireDarkOrange, dailyFirelightOrange),
-                        start = Offset(0f, 0f),
-                        end = Offset.Infinite
-                    )
-                )
-                .let {
-                    var mod = it
-                    if (mode == PlayerMode.PortraitFull) {
-                        mod = mod.then(
-                            Modifier.aspectRatio(16f / 9f)
-                        )
-                    }
-                    mod
-                }
-        ) {
-            Column(
-                Modifier
-                    .fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                TopControls()
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = title,
-                            style = typography(TextVariant.Heading5),
-                            color = MaterialTheme.colorScheme.background
-                        )
-                        MarkdownText(
-                            markdown = description,
-                            style =
-                            typography(TextVariant.BodySmall)
-                                .copy(color = MaterialTheme.colorScheme.background),
-                        )
-                    }
-                }
-                CenterControls()
-                Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp)
-                ) {
-                    PlaybackTimeIndicator()
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SettingsButton(modifier = Modifier.size(24.dp))
-                        ToggleFullScreenButton(modifier = Modifier.size(24.dp))
-                    }
-                }
-                ProgressSlider()
-                Spacer(modifier = Modifier.padding(bottom = 6.dp))
+                CallToAction(dailyFire.description)
             }
         }
     }
@@ -278,7 +197,7 @@ private fun PlayPauseButton(
     currentMediaItemType: EntityType?,
     isPlaying: Boolean,
     autoplay: Boolean = false,
-    dailyFire: Entity,
+    dailyFire: Entity
 ) {
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -296,7 +215,7 @@ private fun PlayPauseButton(
                     playerModel.add(it)
                 }
             }
-            MediaPlayerUIState.playerContainerHeight.postValue(70.dp)
+            MediaPlayerUIState.mode.postValue(PlayerMode.MINI)
             MediaPlayerUIState.isVisible.postValue(true)
             return
         } else {
@@ -364,21 +283,16 @@ private fun DurationIndicator(mediaItemType: EntityType?, mediaItemDuration: Lon
 }
 
 @Composable
-private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commentCount: Int) {
+private fun CommentButton(mediaItemType: EntityType?, commentCount: Int) {
     val scope = rememberCoroutineScope()
     val paywallProvider = LocalPaywallProviderModel.current
     val playerModel = rememberPlayerViewModel()
     val dailyFire = LocalDailyFire.current
 
     suspend fun expand() {
-        if (mediaItemType == EntityType.DAILYFIRE && isPlaying) {
-            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
-            MediaPlayerUIState.isVisible.value = true
-            return
-        }
+        MediaPlayerUIState.mode.value = PlayerMode.FULL
+        MediaPlayerUIState.isVisible.value = true
         if (mediaItemType != EntityType.DAILYFIRE) {
-            MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
-            MediaPlayerUIState.isVisible.value = true
             dailyFire?.apply {
                 getMediaItems().let {
                     playerModel.initialize()
@@ -421,7 +335,7 @@ private fun CommentButton(mediaItemType: EntityType?, isPlaying: Boolean, commen
 }
 
 @Composable
-fun Description(description: String) {
+private fun CallToAction(description: String) {
     val navController = LocalAuthNavController.current
     Row(
         horizontalArrangement = Arrangement.Center,

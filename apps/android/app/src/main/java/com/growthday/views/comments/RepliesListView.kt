@@ -16,7 +16,7 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.amplifyframework.datastore.generated.model.CommentType
 import com.growthday.enums.Entitlement
 import com.growthday.models.RepliesViewModel
-import com.growthday.views.player.HideMiniPlayer
+import com.growthday.utils.HideMiniPlayer
 
 @Composable
 fun RepliesListView(

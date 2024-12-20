@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -62,15 +63,18 @@ fun CourseOutlineView(
 
     if (state.isLoading) {
         Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxSize()
         ) {
             CircularProgressIndicator()
         }
     } else {
         state.courseOutline?.let { courseOutline ->
             if (courseOutline.lessons.isNotEmpty()) {
-                LazyColumn {
+                LazyColumn(
+                    modifier = Modifier.navigationBarsPadding()
+                ) {
                     items(courseOutline.lessons) { lesson ->
                         OutlineLessonView(
                             lesson = lesson,

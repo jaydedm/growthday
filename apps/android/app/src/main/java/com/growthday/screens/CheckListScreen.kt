@@ -93,6 +93,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.ClearFocusOnTap
 import com.growthday.utils.KeyboardListener
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.utils.getCurrentLocalDate
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
@@ -100,8 +101,8 @@ import com.growthday.views.WeeklyCalendarView
 import com.growthday.views.checklist.ChecklistCelebrationModal
 import com.growthday.views.checklist.ChecklistDialog
 import com.growthday.views.checklist.ChecklistDialogVariant
-import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
@@ -300,7 +301,6 @@ fun CheckListItem(
     growthLoopStepId: String? = null,
     swipeActionsEnabled: Boolean = true
 ) {
-//    if (checklistItem.itemCompletion.deleted) return
     var isEditing by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()

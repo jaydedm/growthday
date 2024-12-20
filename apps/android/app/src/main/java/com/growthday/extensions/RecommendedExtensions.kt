@@ -1,13 +1,13 @@
 package com.growthday.extensions
 
 import com.amplifyframework.datastore.generated.model.RecommendedItem
+import com.growthday.enums.PlayerMode
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.api.queries.getEntity
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 
 suspend fun RecommendedItem.act(context: ActionContext) {
     context.playerModel?.stop()
-    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
     MediaPlayerUIState.isVisible.postValue(true)
     try {
         getEntity(slugId = id, withChildren = true)?.let { item ->

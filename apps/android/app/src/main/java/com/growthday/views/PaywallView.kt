@@ -1,7 +1,7 @@
 package com.growthday.views
 
 import androidx.compose.runtime.Composable
-import com.growthday.views.player.HideMiniPlayer
+import com.growthday.utils.HideMiniPlayer
 import com.revenuecat.purchases.ui.revenuecatui.Paywall
 import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
 

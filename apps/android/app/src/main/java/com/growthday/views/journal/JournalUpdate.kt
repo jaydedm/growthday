@@ -51,8 +51,8 @@ import com.growthday.services.datastore.journalDataStore
 import com.growthday.services.datastore.readFromJournalDataStore
 import com.growthday.services.datastore.saveToJournalDataStore
 import com.growthday.styles.Error400
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.dashboard.GrowthLoopStep
-import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.launch
 
 

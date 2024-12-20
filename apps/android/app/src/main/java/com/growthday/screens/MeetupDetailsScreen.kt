@@ -39,13 +39,13 @@ import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.MediaNote
 import com.growthday.views.meetup.AttendingSheet
 import com.growthday.views.meetup.CommunityGuidelinesSheet
 import com.growthday.views.meetup.MeetupDetailsBottomBar
 import com.growthday.views.meetup.MeetupDetailsTopBar
 import com.growthday.views.meetup.MeetupOptionsSheet
-import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -66,10 +66,11 @@ import com.growthday.styles.Error400
 import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.remainingFormatTime
+import com.growthday.utils.LockInPortraitMode
+import com.growthday.utils.HideMiniPlayer
 import com.growthday.utils.KeepScreenIdle
 import com.growthday.utils.KeepScreenOn
-import com.growthday.utils.LockInPortraitMode
-import com.growthday.utils.remainingFormatTime
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.MediaNote
@@ -80,7 +81,6 @@ import com.growthday.views.daily.DailyParticipantsIcon
 import com.growthday.views.daily.DailyParticipantsSheet
 import com.growthday.views.daily.DailyPermissionDialog
 import com.growthday.views.meetup.MeetupOptionsSheet
-import com.growthday.views.player.HideMiniPlayer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

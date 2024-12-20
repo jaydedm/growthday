@@ -24,13 +24,13 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.Entitlement
+import com.growthday.enums.PlayerMode
 import com.growthday.models.Challenge
 import com.growthday.models.PaywallProviderViewModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.RevenueCatService
 import com.growthday.services.api.queries.getEntity
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 import kotlinx.datetime.LocalDate
 
 private const val TAG = "EntityExtensions"
@@ -51,7 +51,7 @@ suspend fun Entity.act(context: ActionContext) {
     }
 
     context.playerModel?.stop()
-    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
     MediaPlayerUIState.isVisible.postValue(true)
 
     when (entityType) {
@@ -158,7 +158,7 @@ suspend fun Entity.act(context: ActionContext) {
 
 suspend fun Entity.actDailyFire(context: ActionContext) {
     context.playerModel?.stop()
-    MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+    MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
     MediaPlayerUIState.isVisible.postValue(true)
     this.getMediaItems().let { items ->
         context.playerModel?.initialize()

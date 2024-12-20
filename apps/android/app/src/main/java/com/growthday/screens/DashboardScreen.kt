@@ -20,13 +20,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +33,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -48,7 +46,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.R
@@ -68,7 +65,7 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.LockInPortraitMode
+import com.growthday.utils.PlayerAwareScaffold
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.views.CastButton
 import com.growthday.views.LocalPaywallProviderModel
@@ -84,7 +81,6 @@ import com.growthday.views.dashboard.GrowthLoopCompletionModal
 import com.growthday.views.dashboard.GrowthLoopStep
 import com.growthday.views.dashboard.LeaderboardCard
 import com.growthday.views.dashboard.MindsetCard
-import com.growthday.views.player.MediaPlayerUIState
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.util.Date
@@ -104,10 +100,7 @@ fun DashboardScreen(
     var activeGrowthLoopStep by remember { mutableStateOf<GrowthLoopStep?>(null) }
     var isShowingCompletionModal by remember { mutableStateOf(false) }
     var currentShelf by remember { mutableStateOf(DashboardShelf.RECOMMENDED_VIDEOS) }
-    val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
     val lazyListState = rememberLazyListState()
-
-    LockInPortraitMode()
 
     LaunchedEffect(
         growthLoopState?.isShowingCompletionModal
@@ -149,7 +142,6 @@ fun DashboardScreen(
         Column {
             StatusBarBackground(alpha = uiState.topBarAlpha)
             DashboardScaffold(
-                mediaPlayerHeight = mediaPlayerContainerHeight,
                 topBar = { TopBar(viewModel, uiState.topBarAlpha) }
             ) { padding ->
                 GrowthLoopBottomSheet(
@@ -303,13 +295,12 @@ private fun Content(
 
 @Composable
 private fun DashboardScaffold(
-    mediaPlayerHeight: Dp,
     topBar: @Composable () -> Unit,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    Scaffold(
+    PlayerAwareScaffold(
         containerColor = Color.Transparent,
         topBar = topBar,
         modifier = Modifier
@@ -321,7 +312,6 @@ private fun DashboardScaffold(
                 focusManager.clearFocus()
                 keyboardController?.hide()
             }
-            .padding(bottom = mediaPlayerHeight)
     ) { padding ->
         content(padding)
     }

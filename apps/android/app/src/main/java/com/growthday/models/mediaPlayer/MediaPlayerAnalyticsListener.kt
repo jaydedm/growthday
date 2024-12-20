@@ -6,16 +6,16 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.analytics.AnalyticsListener
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCurrentMediaItems
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.getPlaybackQuality
 import com.growthday.extensions.getPlaybackTime
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.MediaPlayerService
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.PlaybackEvent
 import com.growthday.services.analytics.PlaybackEventType
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 
 @UnstableApi
 /**
@@ -364,7 +364,7 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
                 frameRate = averageFrameRate, // TODO: Framerate needs to be tracked properly
                 videoPlayer = videoPlayer,
                 sound = player.volume.toInt(),
-                fullScreen = (MediaPlayerUIState.mode.value == PlayerMode.LandscapeFull),
+                fullScreen = (MediaPlayerUIState.mode.value == PlayerMode.FULL),
                 quality = playbackQuality.resolution,
                 method = method,
                 liveStream = player.isCurrentMediaItemLive,

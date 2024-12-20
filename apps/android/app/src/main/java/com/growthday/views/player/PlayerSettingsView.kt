@@ -39,6 +39,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.growthday.R
 import com.growthday.models.mediaPlayer.PlaybackSpeedOptions
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 
 @Composable
 fun SettingsDialog() {

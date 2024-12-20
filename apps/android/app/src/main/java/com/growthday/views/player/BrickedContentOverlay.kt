@@ -33,6 +33,7 @@ import com.growthday.enums.OfferPlacement
 import com.growthday.extensions.asStateFlow
 import com.growthday.extensions.isLiveEvent
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.views.LocalPaywallProviderModel
@@ -42,11 +43,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun BrickedContentOverlay() {
     val scope = rememberCoroutineScope()
-    val playerModeState: StateFlow<PlayerMode> = MediaPlayerUIState.mode.asStateFlow(
+    val brickedState: StateFlow<Boolean> = MediaPlayerUIState.isBricked.asStateFlow(
         scope,
-        PlayerMode.PortraitFull
+        false
     )
-    val playerMode by playerModeState.collectAsState()
+    val bricked by brickedState.collectAsState()
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem = playerModel.currentMediaItem.value
     val overlayAlpha = remember { mutableFloatStateOf(0f) }
@@ -62,7 +63,7 @@ fun BrickedContentOverlay() {
     }
 
     AnimatedVisibility(
-        visible = playerMode == PlayerMode.Bricked,
+        visible = bricked,
     ) {
 
         Box(
@@ -144,7 +145,11 @@ private fun UpgradeButton() {
                     entitlements = requiredEntitlements.value,
                     placement = placement,
                     validEntitlementsClickHandler = {},
-                    onComplete = {}
+                    onComplete = { hasPurchased ->
+                        if (hasPurchased) {
+                            MediaPlayerUIState.isBricked.value = false
+                        }
+                    }
                 )
             }
         }

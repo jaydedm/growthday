@@ -10,13 +10,13 @@ import com.amplifyframework.datastore.generated.model.EntityImage
 import com.amplifyframework.datastore.generated.model.EntityLiveState
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.EntityVisibility
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.ActionContext
 import com.growthday.extensions.asMediaItem
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.utils.formattedAsDateAndTime
 import com.growthday.utils.formattedAsHMM
 import com.growthday.utils.toFoundationDate
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 import java.util.Calendar
 
 data class Event(
@@ -58,7 +58,7 @@ data class Event(
 
     fun act(context: ActionContext) {
         context.playerModel?.stop()
-        MediaPlayerUIState.mode.postValue(PlayerMode.PortraitFull)
+        MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
         MediaPlayerUIState.isVisible.postValue(true)
         getMediaItem()?.let {
             context.playerModel?.initialize()

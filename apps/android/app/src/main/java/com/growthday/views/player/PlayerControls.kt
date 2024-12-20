@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,9 +34,9 @@ import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -52,14 +52,14 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
-import com.growthday.LocalCastPlayerViewModel
-import com.growthday.LocalExoPlayerViewModel
 import com.growthday.R
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.toHourMinSecString
 import com.growthday.getActivity
-import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -72,17 +72,25 @@ import com.growthday.views.ShareButton
 import kotlinx.coroutines.launch
 
 @Composable
-fun PlayerControlsOverlay(isLiveEvent: Boolean) {
-    // TODO: Re-implement controls fade out after xMillis
+fun PlayerControlsOverlay() {
+    val configuration = LocalConfiguration.current
+    val currentOrientation by remember { mutableIntStateOf(configuration.orientation) }
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .background(color = Color.Black.copy(alpha = 0.5f))
-            .aspectRatio(16F / 9F)
+            .then(
+                if (currentOrientation == Configuration.ORIENTATION_LANDSCAPE) {
+                    Modifier.statusBarsPadding()
+                } else {
+                    Modifier
+                }
+            )
     ) {
         Box(
             Modifier
-                .fillMaxHeight()
+                .fillMaxSize()
         ) {
             Row(Modifier.align(Alignment.TopCenter)) {
                 TopControls()
@@ -95,30 +103,8 @@ fun PlayerControlsOverlay(isLiveEvent: Boolean) {
                     .align(Alignment.BottomEnd),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                BottomControls(isLiveEvent = isLiveEvent)
+                BottomControls()
             }
-        }
-    }
-}
-
-@Composable
-fun MiniPlayerControls() {
-    val playerModel = rememberPlayerViewModel()
-    val isPlaying by playerModel.isPlaying.observeAsState(false)
-    val playerState by playerModel.playerState.collectAsState()
-    Box {
-        Row(
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (playerState != PlayerState.BANNER) {
-                if (isPlaying) {
-                    PauseButton()
-                } else {
-                    PlayButton()
-                }
-            }
-            CloseButton()
         }
     }
 }
@@ -127,25 +113,14 @@ fun MiniPlayerControls() {
 fun TopControls() {
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState()
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
     val socialProofViewModel: SocialProofViewModel = viewModel()
+
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxWidth()
-            .let { baseModifier ->
-                var mod = baseModifier
-                if (currentMode == PlayerMode.LandscapeFull) {
-                    mod = mod.then(
-                        Modifier.padding(
-                            top = WindowInsetsCompat.Type.ime().dp + 20.dp
-                        )
-                    )
-                }
-                mod
-            },
     ) {
         MinimizeButton()
         Row {
@@ -229,11 +204,14 @@ fun CenterControls() {
 }
 
 @Composable
-fun BottomControls(isLiveEvent: Boolean) {
+fun BottomControls() {
     val playerModel = rememberPlayerViewModel()
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState()
+    val isLiveEvent = currentMediaItem?.isLiveEvent() == true
+    val configuration = LocalConfiguration.current
     val currentTime by playerModel.currentPosition.observeAsState(0L)
-    val duration by playerModel.mediaItemDuration.observeAsState(0L)
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val playerMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.FULL)
+    val currentOrientation by remember { mutableIntStateOf(configuration.orientation) }
     val bottomPaddingDp = WindowInsetsCompat.Type.systemGestures().dp + 20.dp
 
     Row(
@@ -241,7 +219,7 @@ fun BottomControls(isLiveEvent: Boolean) {
             .padding(bottom = 8.dp)
             .let { baseModifier ->
                 var mod = baseModifier
-                if (currentMode == PlayerMode.LandscapeFull) {
+                if (playerMode == PlayerMode.FULL && currentOrientation == Configuration.ORIENTATION_LANDSCAPE) {
                     mod = mod.then(
                         Modifier.padding(
                             bottom = bottomPaddingDp
@@ -264,11 +242,7 @@ fun BottomControls(isLiveEvent: Boolean) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (!isLiveEvent) {
-                        Text(
-                            text = "${currentTime.toHourMinSecString()} / ${duration.toHourMinSecString()}",
-                            color = rememberButtonTint(),
-                            style = typography(TextVariant.Caption),
-                        )
+                        PlaybackTimeIndicator()
                     } else {
                         LiveEventCounters(currentTime)
                     }
@@ -284,7 +258,7 @@ fun BottomControls(isLiveEvent: Boolean) {
                 }
             }
 
-            if (currentMode == PlayerMode.LandscapeFull) {
+            if (playerMode == PlayerMode.FULL) {
                 Row {
                     ProgressSlider()
                 }
@@ -373,11 +347,12 @@ fun ToggleFullScreenButton(modifier: Modifier? = Modifier) {
 
 @Composable
 fun MinimizeButton() {
-    val orientation = LocalConfiguration.current.orientation
-    val currentMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.PortraitFull)
+    val scope = rememberCoroutineScope()
     IconButton(
         onClick = {
-            updatePlayerMode(orientation, currentMode)
+            scope.launch {
+                MediaPlayerUIState.mode.postValue(PlayerMode.MINI)
+            }
         }) {
         Icon(
             imageVector = Icons.Filled.KeyboardArrowDown,
@@ -390,10 +365,13 @@ fun MinimizeButton() {
 
 @Composable
 fun SettingsButton(modifier: Modifier? = Modifier) {
-    IconButton(onClick = { MediaPlayerUIState.settingsDialogueVisible.postValue(true) }) {
+    IconButton(onClick = {
+        MediaPlayerUIState.settingsDialogueVisible.postValue(true)
+        MediaPlayerUIState.resetLastControlInteractionTime()
+    }) {
         Icon(
             imageVector = Icons.Outlined.Settings,
-            contentDescription = "Close Player",
+            contentDescription = "Player Settings",
             tint = rememberButtonTint(),
             modifier = modifier ?: Modifier
         )
@@ -401,39 +379,38 @@ fun SettingsButton(modifier: Modifier? = Modifier) {
 }
 
 @Composable
-private fun PauseButton() {
+fun PauseButton() {
     val playerModel = rememberPlayerViewModel()
-    val mode by MediaPlayerUIState.mode.observeAsState()
-    val scope = rememberCoroutineScope()
+    val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
+    var color = MaterialTheme.colorScheme.background
     var size = 120.dp
-    val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
-    if (isMinimized) {
+    if (dragProgress < 0.3f) {
+        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(
         onClick = {
+            playerModel.pause()
             MediaPlayerUIState.resetLastControlInteractionTime()
-            scope.launch {
-                playerModel.pause()
-            }
         }
     ) {
         Icon(
             painterResource(R.drawable.pause_mini),
             modifier = Modifier.size(size),
             contentDescription = "Pause Media",
-            tint = rememberButtonTint()
+            tint = color
         )
     }
 }
 
 @Composable
-private fun PlayButton() {
-    val mode by MediaPlayerUIState.mode.observeAsState()
+fun PlayButton() {
     val playerModel = rememberPlayerViewModel()
-    val isMinimized = (mode == PlayerMode.LandscapeMini) || (mode == PlayerMode.PortraitMini)
+    val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
+    var color = MaterialTheme.colorScheme.background
     var size = 120.dp
-    if (isMinimized) {
+    if (dragProgress < 0.3f) {
+        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(onClick = {
@@ -444,26 +421,25 @@ private fun PlayButton() {
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
             contentDescription = "Play Media",
-            tint = rememberButtonTint()
+            tint = color
         )
     }
 }
 
 @Composable
 fun CloseButton() {
-    val exoPlayerModel = LocalExoPlayerViewModel.current
+    val playerModel = rememberPlayerViewModel()
     val keyboardController = LocalSoftwareKeyboardController.current
-    val castPlayerModel = LocalCastPlayerViewModel.current
+
     Box(
         Modifier
             .layoutId("closeButton"),
         contentAlignment = Alignment.Center
     ) {
         IconButton(onClick = {
-            keyboardController?.hide()
             MediaPlayerUIState.reset()
-            exoPlayerModel.stop()
-            castPlayerModel.stop()
+            keyboardController?.hide()
+            playerModel.stop()
         }) {
             Icon(
                 painterResource(id = R.drawable.close),
@@ -478,14 +454,16 @@ fun CloseButton() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressSlider() {
-    val isShowingControlOverlay = MediaPlayerUIState.controlsOverlayVisible
-    if (!isShowingControlOverlay) return
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
-    val videoTime by playerModel.currentPosition.observeAsState(0f)
-    val duration by playerModel.mediaItemDuration.observeAsState(0f)
+    val isShowingControlOverlay by MediaPlayerUIState.controlsOverlayVisible.observeAsState(true)
     val isDailyFireSlider =
         currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE
+    if (!isShowingControlOverlay && !isDailyFireSlider) return
+
+    val videoTime by playerModel.currentPosition.observeAsState(0f)
+    val duration by playerModel.mediaItemDuration.observeAsState(0f)
+
 
     var colors: SliderColors = SliderDefaults.colors().copy(
         thumbColor = MaterialTheme.colorScheme.secondary,
@@ -539,7 +517,6 @@ fun PlaybackProgressIndicator(
             modifier = modifier
                 .fillMaxWidth(),
             color = color,
-            trackColor = Neutral300
         )
     }
 }
@@ -555,7 +532,7 @@ fun rememberButtonTint(): Color {
     }
 
     return remember(mode) {
-        if (mode == PlayerMode.LandscapeMini || mode == PlayerMode.PortraitMini) {
+        if (mode == PlayerMode.MINI) {
             onSurface
         } else {
             surfaceContainerLow

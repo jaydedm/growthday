@@ -30,6 +30,7 @@ import com.growthday.extensions.toHourMinSecString
 import com.growthday.models.ChallengeTaskModel
 import com.growthday.models.mediaPlayer.MediaPlayerViewModel
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
@@ -46,7 +47,8 @@ fun TaskDailyFirePlayer(
     val item by playerModel.currentMediaItem.observeAsState(null)
     val mediaItemDuration by playerModel.mediaItemDuration.observeAsState(0)
 
-    val currentMediaDuration = if (item?.mediaMetadata?.title == task.title) mediaItemDuration else 0
+    val currentMediaDuration =
+        if (item?.mediaMetadata?.title == task.title) mediaItemDuration else 0
     val currentMediaPosition = if (item?.mediaMetadata?.title == task.title) currentPosition else 0
     val isCurrentTaskPlaying = item?.mediaMetadata?.title == task.title && isPlaying
 

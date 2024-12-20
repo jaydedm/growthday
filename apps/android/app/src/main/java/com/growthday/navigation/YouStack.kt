@@ -20,6 +20,7 @@ import androidx.navigation.NavDeepLink
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
 import com.growthday.screens.BillingScreen
@@ -44,7 +45,6 @@ import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
-import com.growthday.views.player.MediaPlayerUIState
 
 @Composable
 fun ToolBar(

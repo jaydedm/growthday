@@ -7,12 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
@@ -24,10 +21,10 @@ import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSubscriptionPlan
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.utils.PlayerAwareScaffold
 import com.growthday.views.TopBar
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonType
-import com.growthday.views.player.MediaPlayerUIState
 
 @Composable
 fun BillingScreen() {
@@ -35,12 +32,11 @@ fun BillingScreen() {
     val navController = LocalAuthNavController.current
     val subscriptionPlan = LocalSubscriptionPlan.current
     val uriHandler = LocalUriHandler.current
-    val mediaPlayerContainerHeight by MediaPlayerUIState.playerContainerHeight.observeAsState(0.dp)
 
     var name = subscriptionPlan.name.collectAsState()
     var subscriptionStatus = subscriptionPlan.status.collectAsState()
 
-    Scaffold(
+    PlayerAwareScaffold(
         topBar = {
             TopBar(
                 titleResId = R.string.billing_membership,
@@ -49,7 +45,6 @@ fun BillingScreen() {
                 }
             )
         },
-        modifier = Modifier.padding(bottom = mediaPlayerContainerHeight)
     ) { innerPadding ->
         Column(
             modifier = Modifier

@@ -5,7 +5,6 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -38,7 +37,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -56,6 +54,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import com.growthday.R
 import com.growthday.enums.Entitlement
+import com.growthday.enums.PlayerMode
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.AuthenticatedViewModel
 import com.growthday.models.ChecklistViewModel
@@ -68,6 +67,7 @@ import com.growthday.models.SearchJournalModel
 import com.growthday.models.SearchNoteModel
 import com.growthday.models.SnackbarManager
 import com.growthday.models.SubscriptionPlan
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.models.state.Tab
 import com.growthday.screens.BrendonAIWebView
 import com.growthday.screens.ChallengeScreen
@@ -106,7 +106,6 @@ import com.growthday.views.PaywallView
 import com.growthday.views.journal.CreateJournal
 import com.growthday.views.journal.JournalDetail
 import com.growthday.views.journal.JournalUpdate
-import com.growthday.views.player.MediaPlayerUIState
 import com.growthday.views.player.MediaPlayerView
 import kotlinx.coroutines.launch
 
@@ -137,7 +136,8 @@ fun AuthenticatedStack(
     val dialogViewModel: DialogViewModel = viewModel()
     val lifescoresViewModel: LifescoresViewModel = viewModel()
     val subscriptionPlan = SubscriptionPlan()
-    val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
+    val mediaPlayerVisible by MediaPlayerUIState.isVisible.observeAsState(false)
+    val mediaPlayerMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.FULL)
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val showBottomBar = remember { mutableStateOf(true) }
 
@@ -207,6 +207,14 @@ fun AuthenticatedStack(
         }
     }
 
+    LaunchedEffect(currentRoute.value, mediaPlayerMode, mediaPlayerVisible) {
+        if (currentRoute.value !in routesWithoutBottomBar && !(mediaPlayerVisible && mediaPlayerMode == PlayerMode.FULL)) {
+            showBottomBar.value = true
+        } else {
+            showBottomBar.value = false
+        }
+    }
+
     CompositionLocalProvider(
         LocalAuthNavController provides navController,
         LocalUnauthNavController provides navController,
@@ -224,16 +232,9 @@ fun AuthenticatedStack(
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
-                if (currentRoute.value !in routesWithoutBottomBar) {
-                    BottomBar(navController, showBottomBar)
-                }
+                BottomBar(navController, showBottomBar)
             }
         ) { paddingValues ->
-            if (isVisible) {
-                Box(Modifier.zIndex(1f)) {
-                    MediaPlayerView(paddingValues)
-                }
-            }
             NavHost(
                 modifier = Modifier.padding(paddingValues),
                 navController = navController,
@@ -611,6 +612,7 @@ fun AuthenticatedStack(
                     authenticatedViewModel.clearBranchEvent()
                 }
             )
+            MediaPlayerView(paddingValues)
             DialogContainer()
         }
     }

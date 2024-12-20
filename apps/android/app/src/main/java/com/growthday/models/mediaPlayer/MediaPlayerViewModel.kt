@@ -15,10 +15,9 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.extensions.getMediaItems
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.MediaPlayerService
 import com.growthday.services.api.queries.getEntity
-import com.growthday.views.player.MediaPlayerUIState
-import com.growthday.views.player.PlayerMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,10 +54,6 @@ abstract class MediaPlayerViewModel(
     fun initialize() {
         if (_playbackExceptionObserver == null) {
             _playbackExceptionObserver = playbackExceptionObserver()
-        }
-
-        if (_textLessonObserver == null) {
-            _textLessonObserver = textLessonObserver()
         }
     }
 
@@ -173,8 +168,8 @@ abstract class MediaPlayerViewModel(
      * */
     suspend fun changeTrack(newMediaId: String) {
         mediaController?.apply {
-            if (MediaPlayerUIState.mode.value == PlayerMode.Bricked) {
-                MediaPlayerUIState.mode.value = PlayerMode.PortraitFull
+            if (MediaPlayerUIState.isBricked.value == true) {
+                MediaPlayerUIState.isBricked.value = false
             }
             currentMediaItem?.let { currentMediaItem ->
                 progressListener.updatePlaybackProgress()
@@ -205,18 +200,6 @@ abstract class MediaPlayerViewModel(
             statusListener.playbackException.asFlow().collectLatest { playbackException ->
                 if (playbackException != null) {
                     _playerState.value = PlayerState.ERROR
-                }
-            }
-        }
-    }
-
-    private fun textLessonObserver(): Job {
-        return viewModelScope.launch {
-            statusListener.isTextLesson.asFlow().collectLatest { isTextLesson ->
-                when (isTextLesson) {
-                    true -> _playerState.value = PlayerState.BANNER
-                    false -> _playerState.value = PlayerState.READY
-                    null -> {}
                 }
             }
         }
