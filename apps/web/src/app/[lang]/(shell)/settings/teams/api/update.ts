@@ -52,7 +52,7 @@ export function useCancelTeamMemberRenewals() {
               if (!draft) return;
               draft.pages.forEach((page) => {
                 page.data.forEach((member) => {
-                  if (id === member.owner) {
+                  if (id === member.id) {
                     member.subscriptionState = TeamSubscriptionState.CANCELED;
                   }
                 });
