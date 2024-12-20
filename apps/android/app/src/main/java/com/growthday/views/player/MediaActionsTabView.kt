@@ -41,16 +41,16 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
     val entityLikesViewModel: EntityLikesViewModel = viewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val (selectedTab, setSelectedTab) = remember { mutableStateOf<EntityActions?>(null) }
+    val type = currentMediaItem?.getCustomMetadata()?.entityType
 
     LaunchedEffect(currentMediaItem) {
-        currentMediaItem?.getCustomMetadata()?.entityType?.let { entityType ->
-            setSelectedTab(
-                when (entityType) {
-                    EntityType.COURSE_LESSON -> EntityActions.Outline
-                    EntityType.EVENT -> EntityActions.Chat
-                    else -> EntityActions.Comments
-                }
-            )
+        type?.let { entityType ->
+            val initialTab = when (entityType) {
+                EntityType.EVENT -> EntityActions.EventEntityActions.Chat
+                EntityType.COURSE_LESSON -> EntityActions.RegularEntityActions.Outline
+                else -> EntityActions.RegularEntityActions.Comments
+            }
+            setSelectedTab(initialTab)
         }
     }
 
@@ -135,25 +135,22 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
     if (selectedTab != null) {
         Column {
             PrimaryTabRow(
-                selectedTab.value,
+                selectedTabIndex = getActionsForEntityType(type ?: EntityType.COURSE_LESSON).indexOf(selectedTab),
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow
             ) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
-                    val entries = when (meta.entityType) {
-                        EntityType.EVENT -> EntityActions.entries.filter { it != EntityActions.Comments }
-                        else -> EntityActions.entries.filter { it != EntityActions.Chat }
-                    }
+                    val entries = getActionsForEntityType(meta.entityType)
                     entries.forEach { tab ->
-                        val shouldShowLikeButton =
-                            (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
-                        if (shouldShowLikeButton) {
+                        val shouldShowLikeButton = (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
+
+                        if (shouldShowLikeButton && meta.entityType != EntityType.EVENT) {
                             EntityLikesView(
                                 socialProofModel = socialProofViewModel,
                                 entityLikesViewModel = entityLikesViewModel
                             )
                         } else {
                             Tab(
-                                text = { Text(tab.name) },
+                                text = { Text(tab::class.simpleName.orEmpty()) },
                                 selected = selectedTab == tab,
                                 unselectedContentColor = MaterialTheme.colorScheme.onSurface,
                                 onClick = { setSelectedTab(tab) }
@@ -169,19 +166,39 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 when (selectedTab) {
-                    EntityActions.Outline -> CourseOutlineView()
-                    EntityActions.Comments -> CommentsDetailsPanel()
-                    EntityActions.Chat -> ChatDetailsPanel()
-                    EntityActions.Notes -> NotesDetailsPanel()
+                    is EntityActions.RegularEntityActions.Outline -> CourseOutlineView()
+                    is EntityActions.RegularEntityActions.Comments -> CommentsDetailsPanel()
+                    is EntityActions.EventEntityActions.Chat -> ChatDetailsPanel()
+                    is EntityActions.RegularEntityActions.Notes,
+                    is EntityActions.EventEntityActions.Notes -> NotesDetailsPanel()
                 }
             }
         }
     }
 }
 
-private enum class EntityActions(val value: Int) {
-    Outline(0),
-    Comments(1),
-    Chat(1),
-    Notes(2),
+fun getActionsForEntityType(entityType: EntityType): List<EntityActions> {
+    return when (entityType) {
+        EntityType.EVENT -> listOf(EntityActions.EventEntityActions.Chat, EntityActions.EventEntityActions.Notes)
+        else -> listOf(
+            EntityActions.RegularEntityActions.Outline,
+            EntityActions.RegularEntityActions.Comments,
+            EntityActions.RegularEntityActions.Notes
+        )
+    }
+}
+
+sealed interface EntityActions {
+    val value: Int
+
+    sealed class RegularEntityActions(override val value: Int) : EntityActions {
+        object Outline : RegularEntityActions(0)
+        object Comments : RegularEntityActions(1)
+        object Notes : RegularEntityActions(2)
+    }
+
+    sealed class EventEntityActions(override val value: Int) : EntityActions {
+        object Chat : EventEntityActions(0)
+        object Notes : EventEntityActions(2)
+    }
 }
