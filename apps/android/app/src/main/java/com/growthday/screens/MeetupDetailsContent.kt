@@ -3,9 +3,11 @@ package com.growthday.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -17,13 +19,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.MeetupLiveState
 import com.growthday.R
 import com.growthday.models.state.MeetupDetailsState
+import com.growthday.styles.DayBreak
+import com.growthday.styles.Error400
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Formatters.formatEventTime
 import com.growthday.utils.CustomHtmlTextComponent
+import com.growthday.utils.Formatters.formatEventTime
+import com.growthday.utils.isToday
 import com.growthday.views.ProfileImageComponent
+import com.growthday.views.meetup.MeetupLiveComponent
 
 @Composable
 fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
@@ -33,7 +41,9 @@ fun MeetupDetailsContent(data: MeetupDetailsState.Data) {
         MeetupTitleSection(data.meetupTitle)
 
         MeetupTimeSection(
-            formatEventTime(data.meetupStartTime, data.meetupDuration)
+            meetupTime = formatEventTime(data.meetupStartTime, data.meetupDuration),
+            meetupLiveState = data.meetupLiveState,
+            meetupStartTime = data.meetupStartTime
         )
 
         HorizontalDivider(
@@ -106,7 +116,7 @@ private fun HostSection(
                     Text(
                         text = stringResource(R.string.hosted_by),
                         style = typography(textVariant = TextVariant.Caption),
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.onBackground,
                     )
 
                     Text(
@@ -132,17 +142,32 @@ private fun HostSection(
 }
 
 @Composable
-private fun MeetupTimeSection(meetupTime: String) {
+private fun MeetupTimeSection(
+    meetupTime: String,
+    meetupLiveState: MeetupLiveState?,
+    meetupStartTime: Temporal.DateTime?,
+) {
+    val dateColor = when {
+        meetupLiveState == MeetupLiveState.LIVE -> Error400
+        isToday(meetupStartTime) -> DayBreak
+        else -> MaterialTheme.colorScheme.onBackground
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = meetupTime,
-            style = typography(TextVariant.BodySmall),
-            color = MaterialTheme.colorScheme.tertiary,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (meetupLiveState == MeetupLiveState.LIVE) {
+                MeetupLiveComponent()
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+            Text(
+                text = meetupTime,
+                style = typography(TextVariant.BodySmall),
+                color = dateColor
+            )
+        }
         Icon(
             painter = painterResource(id = R.drawable.ic_calendar),
             contentDescription = "calendar icon",

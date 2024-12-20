@@ -88,33 +88,36 @@ fun MeetupDetailsBottomBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 16.dp, horizontal = 24.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                ActionButton(
-                    icon = Icons.Outlined.Share,
-                    text = stringResource(R.string.share),
-                ) {
-                    data.let {
-                        shareMeetup(
-                            context = context,
-                            shareUrl = it.meetupShareUrl,
-                            title = it.meetupTitle
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+
+                    ActionButton(
+                        icon = Icons.Outlined.Share,
+                        text = stringResource(R.string.share),
+                    ) {
+                        data.let {
+                            shareMeetup(
+                                context = context,
+                                shareUrl = it.meetupShareUrl,
+                                title = it.meetupTitle
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(24.dp))
+
+                    ActionButton(
+                        icon = Icons.Outlined.Edit,
+                        text = stringResource(R.string.take_notes_label),
+                    ) {
+                        scope.launch {
+                            onShowNotes()
+                            notesSheetState.show()
+                        }
                     }
                 }
-
-                Spacer(modifier = Modifier.width(24.dp))
-
-                ActionButton(
-                    icon = Icons.Outlined.Edit,
-                    text = stringResource(R.string.take_notes_label),
-                ) {
-                    scope.launch {
-                        onShowNotes()
-                        notesSheetState.show()
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(24.dp))
 
                 val action = when (data.meetupLiveState) {
                     MeetupLiveState.LIVE -> MeetupAction.JOIN

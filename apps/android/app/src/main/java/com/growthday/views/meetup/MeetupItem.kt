@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FractionalThreshold
 import androidx.compose.material.rememberSwipeableState
@@ -118,20 +117,7 @@ private fun MeetupItemContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (item.meetup.liveState == MeetupLiveState.LIVE) {
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                color = Error400,
-                                shape = RoundedCornerShape(2.dp)
-                            )
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.live),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            style = typography(textVariant = TextVariant.Caption)
-                        )
-                    }
+                    MeetupLiveComponent()
                     Spacer(modifier = Modifier.width(8.dp))
                 }
 
