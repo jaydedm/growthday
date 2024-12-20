@@ -205,8 +205,23 @@ struct ProfileCompletionScreen: View {
                 Spacer()
             }
         }
-        .onAppear{
+        .onAppear {
             Analytics.screen(Identifiers.Screens.Onboarding.profileCompletePage)
+            setDefaultFormValues()
+        }
+    }
+    
+    private func setDefaultFormValues() {
+        if let firstName = authSession.user?.firstName {
+            self.firstName = firstName
+        }
+        
+        if let lastName = authSession.user?.lastName {
+            self.lastName = lastName
+        }
+        
+        if let phoneNumber = authSession.user?.phoneNumber {
+            self.phoneNumber = phoneNumber
         }
     }
     
