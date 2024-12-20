@@ -2,6 +2,7 @@ package com.growthday.views.dashboard
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,8 @@ import com.growthday.R
 import com.growthday.enums.DailyStreakStatus
 import com.growthday.extensions.abbreviation
 import com.growthday.models.state.StreakState
+import com.growthday.navigation.LocalAuthNavController
+import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import kotlinx.datetime.DayOfWeek
@@ -55,9 +58,13 @@ fun ActiveStreakIndicator(
 private fun Content(
     state: StreakState.Data
 ) {
+    val navController = LocalAuthNavController.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable {
+                navController.navigate(Screen.Leaderboards.route)
+            }
             .shadow(20.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
