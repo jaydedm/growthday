@@ -76,8 +76,7 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
         { userPoolId, email },
         {
           email,
-          email_verified: 'true',
-          'custom:profile_completed': 'true'
+          email_verified: 'true'
         }
       );
 

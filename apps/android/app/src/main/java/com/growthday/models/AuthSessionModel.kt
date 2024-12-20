@@ -63,6 +63,8 @@ class AuthSessionModel @Inject constructor(
     val groups = MutableLiveData<List<String?>>(emptyList())
     val profileCompleted = MutableLiveData(false)
     val userUuid = MutableLiveData<String?>(null)
+    val firstName = MutableLiveData<String?>(null)
+    val lastName = MutableLiveData<String?>(null)
 
     /**
      * Fetches auth session via the auth service - If user is authenticated,
@@ -116,10 +118,38 @@ class AuthSessionModel @Inject constructor(
         fetchUserZipCode()
         fetchUserTimeZone()
         fetchUserPhone()
+        fetchUserFirstName()
+        fetchUserLastName()
         fetchProfileCompleted()
         fetchHasOnboarded()
         fetchUserUuid()
         return user
+    }
+
+    private suspend fun fetchUserFirstName() {
+        try {
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
+
+            val firstNameAttr =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.givenName() }
+
+            firstName.postValue(firstNameAttr?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
+    }
+
+    private suspend fun fetchUserLastName() {
+        try {
+            val attributesResult = Amplify.Auth.fetchUserAttributes()
+
+            val lastNameAttr =
+                attributesResult.firstOrNull { it.key == AuthUserAttributeKey.familyName() }
+
+            lastName.postValue(lastNameAttr?.value)
+        } catch (e: Exception) {
+            println("Error fetching attributes: ${e.message}")
+        }
     }
 
     private suspend fun fetchHasOnboarded() {

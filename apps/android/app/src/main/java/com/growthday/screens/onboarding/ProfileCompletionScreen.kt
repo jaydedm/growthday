@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
@@ -53,9 +54,13 @@ import com.hbb20.CountryCodePicker
 
 @Composable
 fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) {
-    var firstName by remember { mutableStateOf("") }
-    var lastName by remember { mutableStateOf("") }
-    var phoneNumber by remember { mutableStateOf("") }
+    val authSession = LocalAuthSession.current
+    val authUserFirstName = authSession.firstName.value
+    val authUserLastName = authSession.lastName.value
+    val authUserPhone = authSession.phone.value
+    var firstName by remember { mutableStateOf(authUserFirstName?: "") }
+    var lastName by remember { mutableStateOf(authUserLastName ?: "") }
+    var phoneNumber by remember { mutableStateOf(authUserPhone ?: "") }
     var countryCode by remember { mutableStateOf("+1") }
     var regionCode by remember { mutableStateOf("US") }
     var firstNameError by remember { mutableStateOf(false) }
