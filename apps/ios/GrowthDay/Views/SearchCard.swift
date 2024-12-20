@@ -10,6 +10,7 @@ struct SearchCard: View {
     @State var isShowingPaywall: Bool = false
 
     func handlePress(item: Searchable) async {
+        dismissKeyboard()
         let context = SearchContext(player: player)
         
         let requiredEntitlements = item.requiredEntitlements?
