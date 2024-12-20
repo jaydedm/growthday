@@ -33,7 +33,7 @@ struct DailyCallPreviewView: View {
             ZStack {
                 if let userProfile = userProfileViewModel.userProfile {
                     AvatarView(
-                        name: userProfile.displayName ?? "",
+                        name: userProfile.displayName ?? "Guest",
                         imageInput: userProfile.profileImage.map {
                             ImageInput(height: $0.height, width: $0.width, URL: $0.url ?? "")
                         },

@@ -61,7 +61,11 @@ extension DailyCallParticipant {
         self.id = participant.id
         self.participantId = participant.id
 
-        self.username = participant.info.username ?? Constants.defaultUsername
+        if let username = participant.info.username, !username.isEmpty {
+            self.username = username
+        } else {
+            self.username = Constants.defaultUsername
+        }
         self.isLocal = participant.info.isLocal
         self.isOwner = participant.info.isOwner
         self.userID = participant.info.userID
