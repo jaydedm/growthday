@@ -3,6 +3,11 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import * as axios from 'axios';
 import * as b64 from 'base64-js';
 
+type BrazeConnectionInfo = {
+  baseUrl: string;
+  apiKey: string;
+}
+
 const ENCRYPTION_CLIENT = encryptionSdk.buildClient(encryptionSdk.CommitmentPolicy.REQUIRE_ENCRYPT_ALLOW_DECRYPT);
 const GENERATOR_KEY_ID = process.env.KMS_KEY_ALIAS;
 const KEY_IDS = [process.env.KMS_KEY_ARN as any];
@@ -62,14 +67,18 @@ async function handlePasswordReset(event: any) {
   const response = await brazeRequest('campaigns/trigger/send', 'POST', body);
 }
 
-async function getParameter(parameterName: any): Promise<string> {
+async function getBrazeConnectionInformation(): Promise<BrazeConnectionInfo> {
   const params = {
-    name: parameterName,
-    withDecryption: true
-  };
+    secretID: process.env.BRAZE_NOTIFICATIONS_SECRET,
+  }
 
-  const response = await axios.default.get(`http://localhost:2773/systemsmanager/parameters/get`, { params });
-  return response.data.Parameter.Value
+  const headers = {
+    'X-Aws-Parameters-Secrets-Token': process.env.AWS_SESSION_TOKEN
+  }
+
+  const response = await axios.default.get(`http://localhost:2773/secretsmanager/get`, { headers, params });
+  // return response.data.Parameter.Value
+  return JSON.parse(response.data.SecretString) as BrazeConnectionInfo;
 }
 
 async function decryptCode(event: any): Promise<string> {
@@ -78,11 +87,11 @@ async function decryptCode(event: any): Promise<string> {
 }
 
 async function brazeRequest(endpoint: string, method: string, body: any) {
-  const brazeUrl = await getParameter('/shared/braze/url');
-  const url = `${brazeUrl}/${endpoint}`;
+  const brazeConnectionInfo = await getBrazeConnectionInformation();
+  const url = `${brazeConnectionInfo.baseUrl}/${endpoint}`;
   const headers = {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${await getParameter('/shared/braze/api-key')}`
+    'Authorization': `Bearer ${brazeConnectionInfo.apiKey}`
   };
   LOGGER.info(`Sending request to Braze: ${url}`);
   LOGGER.info(body);

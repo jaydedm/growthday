@@ -141,6 +141,8 @@ class CustomEmailSenderConstruct extends Construct {
 
   constructor(scope: Construct, id: string, props: CustomEmailSenderProps) {
     super(scope, id);
+    const brazeNotificationsSecretArn = 'arn:aws:secretsmanager:us-east-1:678616264401:secret:/shared/braze-notifications-kRGxnR'
+    const brazeNotificationsPolicyArn = 'arn:aws:iam::851725370094:policy/StackSet-CustomControlTower-baseline-utility-resources-f16bbd55-9229-4bbb-88e-BrazeNotificationsSecretManagedPolicy-wh13Zwtsbzp1'
     this.lambdaFunction = new NodejsFunction(this, 'CustomEmailSender', {
       entry: fileURLToPath(new URL('../functions/auth/custom-email-sender/handler.ts', import.meta.url)),
       memorySize: 1024,
@@ -159,6 +161,7 @@ class CustomEmailSenderConstruct extends Construct {
         KMS_KEY_ALIAS: props.kmsAlias.aliasArn,
         POWERTOOLS_SERVICE_NAME: 'custom-email-sender',
         POWERTOOLS_LOG_LEVEL: process.env.LOG_LEVEL || 'INFO',
+        BRAZE_NOTIFICATIONS_SECRET: brazeNotificationsSecretArn
       }
     });
     props.kmsKey.grantDecrypt(this.lambdaFunction);
@@ -167,9 +170,9 @@ class CustomEmailSenderConstruct extends Construct {
       action: 'lambda:InvokeFunction',
       sourceArn: props.userPool.attrArn
     });
-    // this.lambdaFunction.role?.addManagedPolicy({
-    //   managedPolicyArn: 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
-    // });
+    this.lambdaFunction.role?.addManagedPolicy({
+      managedPolicyArn: brazeNotificationsPolicyArn,
+    });
     Tags.of(this.lambdaFunction).add('billing', 'GrowthDay 3.0');
   }
 }
