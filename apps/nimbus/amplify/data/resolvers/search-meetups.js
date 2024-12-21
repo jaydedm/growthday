@@ -32,24 +32,21 @@ function getSearchParams(ctx) {
 
   // Apply liveState filter
   const defaultLiveStates = ['LIVE', 'UPCOMING'];
-  const liveStates = liveState && liveState.length > 0 ? liveState : defaultLiveStates;
+  const liveStates =
+    liveState && liveState.length > 0 ? liveState : defaultLiveStates;
   const currentTime = util.time.nowISO8601();
 
   filter.push({
     bool: {
-      should: liveStates.map(state => {
-        if (state === 'LIVE') {
-          return { term: { liveState: 'LIVE' } };
-        } else {
-          return {
-            bool: {
-              must: [
-                { term: { liveState: state } },
-                { range: { startTime: { gte: currentTime } } }
-              ]
-            }
-          };
-        }
+      should: liveStates.map((state) => {
+        return {
+          bool: {
+            must: [
+              { term: { liveState: state } },
+              { range: { endTime: { gte: currentTime } } }
+            ]
+          }
+        };
       })
     }
   });

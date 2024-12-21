@@ -77,7 +77,8 @@ export function CreateMeetupForm() {
             startTime: startTime.toISOString(),
             duration,
             visibility,
-            thumbnail: thumbnailInput
+            thumbnail: thumbnailInput,
+            endTime: startTime.add(duration, 'minutes').toISOString()
           },
           {
             onSuccess: (data) => {

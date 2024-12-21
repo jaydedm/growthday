@@ -195,6 +195,6 @@ export const auth = defineAuth({
     allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
     allow.resource(stripeWebhookHandler).to(['listUsers']),
     allow.resource(createGiftSubscriptionsHandler).to(['getUser']),
-    allow.resource(inviteTeamMembersHandler).to(['getUser']),
+    allow.resource(inviteTeamMembersHandler).to(['getUser'])
   ]
 });

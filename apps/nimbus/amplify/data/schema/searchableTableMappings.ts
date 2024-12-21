@@ -43,6 +43,7 @@ export const searchableTableMappings: Record<
     agenda: { type: 'text' },
     liveState: { type: 'keyword' },
     startTime: { type: 'date' },
+    endTime: { type: 'date' },
     visibility: { type: 'keyword' },
     slugId: { type: 'keyword' },
     owner: { type: 'keyword' }

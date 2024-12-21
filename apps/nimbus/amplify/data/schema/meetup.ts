@@ -26,6 +26,7 @@ export const meetupSchema = {
       }),
       roomUrl: a.url(),
       startTime: a.datetime().required(),
+      endTime: a.datetime().required(),
       duration: a.float().required(),
       chatRoomId: a.string(),
       author: a.belongsTo('UserProfile', 'owner'),
