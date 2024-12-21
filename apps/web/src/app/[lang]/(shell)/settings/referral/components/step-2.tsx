@@ -93,7 +93,7 @@ export function ReferralStep2() {
             <Typography mb={2} variant="body2">
               <Trans id="referral.step2.contentDescription">
                 This link allows us to track and credit you with people you have
-                referred
+                referred.
               </Trans>
             </Typography>
             <Link {...bindTrigger(dialogState)} variant="body2">

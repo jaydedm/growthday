@@ -1480,16 +1480,16 @@
       "title": "Personalize seu link de indicação"
     },
     "guidelines": {
-      "contentDescription": "Ao participar do Programa de Indicação do GrowthDay, você concorda com os seguintes termos descritos em nosso Contrato de Parceiro de <0>Indicação</0>. Para obter informações adicionais, visite as <1>Perguntas frequentes do Programa de Indicação do GrowthDay</1>. <2/> <3/> Todas as comissões menos cancelamentos, cancelamentos de testes gratuitos e reembolsos; todas as comissões estão sujeitas aos termos do nosso Contrato do Programa de Indicações; todas as comissões anuais de assinatura somente no primeiro pagamento. As comissões são para nossos planos Pro ou Mastery. Não há comissões em testes gratuitos que cancelem ou não levem ao pagamento do plano anual Pro ou Mastery, ou de qualquer outra oferta, produto ou serviço oferecido pela GrowthDay. <4/> <5/> <6>Observação:</6> você é pago via PayPal no dia 15 de cada mês ou por volta do dia 15 de cada mês, portanto, é necessária uma conta do PayPal. Se você não tiver uma conta do PayPal ou não conseguir inserir seu endereço de e-mail do PayPal no painel do programa de indicações, não poderemos pagar e você perderá todas as recompensas por indicação.",
+      "contentDescription": "Ao participar do Programa de Embaixadores do GrowthDay, você concorda com os seguintes termos descritos em nosso Contrato do Programa de <0>Embaixadores</0>. Para obter informações adicionais, visite as <1>Perguntas frequentes do Programa Embaixador do GrowthDay</1>. <2/> <3/> Todas as comissões menos cancelamentos, cancelamentos de testes gratuitos e reembolsos; todas as comissões estão sujeitas aos termos do nosso Contrato do Programa Ambassador; todas as comissões anuais de assinatura somente no primeiro pagamento. As comissões são para nossos planos de Mastery. Não há comissões em testes gratuitos que cancelem ou não levem ao pagamento do plano anual Mastery ou de qualquer outra oferta, produto ou serviço oferecido pela GrowthDay. <4/> <5/> <6>Observação:</6> você é pago via PayPal no dia 15 de cada mês ou por volta do dia 15 de cada mês, portanto, é necessária uma conta do PayPal. Se você não tiver uma conta do PayPal ou não conseguir inserir seu endereço de e-mail do PayPal, não poderemos pagar e você perderá todas as recompensas.",
       "title": "Diretrizes"
     },
     "header": {
       "heading": "Ganhe 50% de comissão promovendo o GrowthDay",
       "promotingSteps": {
-        "item1": "Envie às pessoas seu link de afiliado nesta página para as pessoas. Quando eles compram por meio do seu link, você recebe o pagamento.",
-        "item2": "Basta inserir seu endereço paypal abaixo (necessário para pagarmos você) e nosso sistema gerará seu link de referência abaixo!",
-        "item3": "Promova seu link e receba 50% de comissão recorrente em nossa oferta mensal de maestria ($49/mês) e 50% de comissão única em nossa oferta anual ($499/ano). [Nota: os preços variam de acordo com o local devido ao imposto sobre vendas, etc.).",
-        "item4": "Você pode ver todos os seus resultados abaixo! Você pode ver quantos cliques você enviou para o seu link, quantos leads você obteve (esse é o número de pessoas que criaram uma conta GrowthDay por meio de você em qualquer nível, incluindo testes gratuitos) e, em seguida, assinantes pagos (esse é o número de pessoas que compraram e sobre as quais você recebe comissões). Observação: pode levar de 3 a 5 dias para que um “assinante pago” apareça abaixo, dependendo de quando/onde ele compra."
+        "item1": "Envie às pessoas seu link de afiliado nesta página. Quando eles compram por meio do seu link, você recebe o pagamento.",
+        "item2": "Basta inserir seu endereço do PayPal abaixo (necessário para pagarmos você) e nosso sistema gerará seu link de referência abaixo!",
+        "item3": "Promova seu link e receba 50% de comissão recorrente em nossa oferta mensal Mastery ($49/mês) e 50% de comissão única em nossa oferta anual ($499/ano). [Nota: os preços variam de acordo com o local devido ao imposto sobre vendas, etc.).",
+        "item4": "Você pode ver todos os seus resultados abaixo! Você pode ver quantos cliques você enviou para o seu link, quantos leads você tem (esse é o número de pessoas que criaram uma conta GrowthDay por meio de você em qualquer nível, incluindo testes gratuitos) e, em seguida, assinantes pagos (esse é o número de pessoas que compraram e sobre as quais você recebe comissões). Observação: pode levar de 3 a 5 dias para que um “assinante pago” apareça abaixo, dependendo de quando/onde ele compra."
       },
       "subHeading": "Seja pago por promover o GrowthDay!",
       "title": "Programa de embaixadores"
@@ -1503,7 +1503,7 @@
       "title": "Etapa 1"
     },
     "step2": {
-      "contentDescription": "Este link nos permite rastrear e creditar você com as pessoas que você indicou.",
+      "contentDescription": "Esse link nos permite rastrear e creditar você com as pessoas que você indicou.",
       "contentTitle": "Copie seu link de referência personalizado",
       "copy": "Copiar",
       "customizeLink": "Personalizar link",
@@ -1512,7 +1512,7 @@
     },
     "step3": {
       "contentDescription": "Compartilhe sua história sobre por que você AMA o GrowthDay e por que outras pessoas deveriam participar. Você receberá crédito por qualquer pessoa que clicar em seu link de indicação, se inscrever e depois passar para uma assinatura paga do GrowthDay, desde que essa pessoa não tenha clicado ou se inscrito por meio do link de outro embaixador pela última vez. Creditamos a venda no “último clique”, então quanto mais você puder promover, melhor!",
-      "contentTitle": "Promova o GrowthDay com seu link de referência personalizado por e-mail e mídia social para ganhar 25% de comissão",
+      "contentTitle": "Promova o GrowthDay com seu link de referência personalizado por e-mail e mídia social para ganhar 50% de comissão",
       "shareImageAlt": "Gráfico de compartilhamento de referência",
       "title": "Etapa 3"
     },

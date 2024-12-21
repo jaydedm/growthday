@@ -1480,22 +1480,22 @@
       "title": "Customize your referral link"
     },
     "guidelines": {
-      "contentDescription": "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our <0>Referral Partner Agreement</0> . For additional information, please visit the <1>GrowthDay Referral Program FAQs</1>.<2/><3/>All commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.<4/><5/><6>Please note:</6> You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards.",
+      "contentDescription": "By participating in the GrowthDay Ambassador Program, you agree to the following terms outlined in our <0>Ambassador Program Agreement</0> . For additional information, please visit the <1>GrowthDay Ambassador Program FAQs</1>.<2/><3/>All commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Ambassador Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay.<4/><5/><6>Please note:</6> You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address, we cannot pay you and you forfeit all rewards.",
       "title": "Guidelines"
     },
     "header": {
       "heading": "Earn 50% Commission Promoting GrowthDay",
       "promotingSteps": {
-        "item1": "Send people your affiliate link on this page to people. When they buy via your link you get paid.",
-        "item2": "Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!",
-        "item3": "Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).",
-        "item4": "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a 'paid subscriber' to show up below depending on when/where they purchase."
+        "item1": "Send people your affiliate link on this page. When they buy via your link you get paid.",
+        "item2": "Just enter your PayPal address below (required for us to pay you), and our system will generate your referral link below!",
+        "item3": "Promote your link and get 50% recurring commission on our Mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc).",
+        "item4": "You can see all your results below! You can see how many Clicks you sent to your link, how many Leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a 'Paid Subscriber' to show up below depending on when/where they purchase."
       },
       "subHeading": "Get paid for promoting GrowthDay!",
       "title": "Ambassador Program"
     },
     "step1": {
-      "contentTitle": "Enter your paypal email address so we can pay you.",
+      "contentTitle": "Enter your PayPal email address so we can pay you.",
       "emailPlaceholder": "email@address.com",
       "errorMessage": "Something went wrong. Please try again!",
       "save": "Save",
@@ -1503,7 +1503,7 @@
       "title": "Step 1"
     },
     "step2": {
-      "contentDescription": "This link allows us to track and credit you with people you have referred",
+      "contentDescription": "This link allows us to track and credit you with people you have referred.",
       "contentTitle": "Copy your custom referral link",
       "copy": "Copy",
       "customizeLink": "Customize Link",
@@ -1512,13 +1512,13 @@
     },
     "step3": {
       "contentDescription": "Share your story about why you LOVE GrowthDay and why others should join. You'll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another Ambassador's link last. We credit the sale on ‘last click‘ so the more frequent you can promote, the better!",
-      "contentTitle": "Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 25% Commission",
+      "contentTitle": "Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 50% Commission",
       "shareImageAlt": "Referral share graphic",
       "title": "Step 3"
     },
     "step4": {
       "clicks": "Clicks",
-      "contentTitle": "Track the number of people who signed up for GrowthDay with your link and get Paid!",
+      "contentTitle": "Track the number of people who signed up for GrowthDay with your link and get paid!",
       "nextPayout": "Next payout",
       "paidRewards": "Paid rewards",
       "paidSubscriber": "Paid Subscribers",

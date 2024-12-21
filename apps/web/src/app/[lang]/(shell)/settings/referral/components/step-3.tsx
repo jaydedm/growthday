@@ -30,7 +30,7 @@ export function ReferralStep3() {
             <Typography textAlign="center" variant="h6" fontWeight="normal">
               <Trans id="referral.step3.contentTitle">
                 Promote GrowthDay with Your Custom Referral Link via Email and
-                Social Media to Earn 25% Commission
+                Social Media to Earn 50% Commission
               </Trans>
             </Typography>
             <Typography variant="body2">

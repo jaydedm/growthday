@@ -29,7 +29,7 @@ export function ReferralStep4() {
             <Typography textAlign="center" variant="h6" fontWeight="normal">
               <Trans id="referral.step4.contentTitle">
                 Track the number of people who signed up for GrowthDay with your
-                link and get Paid!
+                link and get paid!
               </Trans>
             </Typography>
           </Stack>

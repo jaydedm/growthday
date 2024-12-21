@@ -26,15 +26,15 @@ export function ReferralHeader() {
               <li>
                 <Typography>
                   <Trans id="referral.header.promotingSteps.item1">
-                    Send people your affiliate link on this page to people. When
-                    they buy via your link you get paid.
+                    Send people your affiliate link on this page. When they buy
+                    via your link you get paid.
                   </Trans>
                 </Typography>
               </li>
               <li>
                 <Typography>
                   <Trans id="referral.header.promotingSteps.item2">
-                    Just enter your paypal address below (required for us to pay
+                    Just enter your PayPal address below (required for us to pay
                     you), and our system will generate your referral link below!
                   </Trans>
                 </Typography>
@@ -43,7 +43,7 @@ export function ReferralHeader() {
                 <Typography>
                   <Trans id="referral.header.promotingSteps.item3">
                     Promote your link and get 50% recurring commission on our
-                    mastery monthly offer ($49/mo) and 50% one-time on our
+                    Mastery monthly offer ($49/mo) and 50% one-time on our
                     annual offer ($499/yr). [Note: prices vary by location due
                     to sales tax, etc).
                   </Trans>
@@ -53,12 +53,12 @@ export function ReferralHeader() {
                 <Typography>
                   <Trans id="referral.header.promotingSteps.item4">
                     You can see all your results below! You can see how many
-                    Clicks you sent to your link, how many leads you&apos;ve got
+                    Clicks you sent to your link, how many Leads you&apos;ve got
                     (these are the number of people who have created a GrowthDay
                     account via you at any level, including free trials), and
                     then Paid Subscribers (these are the number of people who
                     purchased and whom you get commissions on). Please note: It
-                    can take 3-5 days for a &apos;paid subscriber&apos; to show
+                    can take 3-5 days for a &apos;Paid Subscriber&apos; to show
                     up below depending on when/where they purchase.
                   </Trans>
                 </Typography>

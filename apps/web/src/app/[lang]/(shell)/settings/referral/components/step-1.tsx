@@ -88,7 +88,7 @@ export function ReferralStep1() {
         <CardContent sx={{ textAlign: 'center' }}>
           <Typography mb={3} variant="h6" fontWeight="light">
             <Trans id="referral.step1.contentTitle">
-              Enter your paypal email address so we can pay you.
+              Enter your PayPal email address so we can pay you.
             </Trans>
           </Typography>
           <FormContainer formContext={formContext} onSuccess={handleSuccess}>
