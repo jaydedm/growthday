@@ -9,6 +9,10 @@ import { createOpenSearchResources } from './createOpenSearchResources';
 import { addTablesToParameterStore, data } from './data/resource';
 import { enabledXrayInLambdas } from './enabledXrayInLambdas';
 import {
+  bodiEventHandler,
+  configureBodiEventHandler
+} from './events/functions/bodi-events/resource';
+import {
   brazeEmailEventHandler,
   configureBrazeEmailEventWebhookHandler
 } from './events/functions/braze-email-events/resource';
@@ -39,7 +43,6 @@ import { addMessageHandler } from './functions/mutations/add-message/resource';
 import { createGiftSubscriptionsHandler } from './functions/mutations/create-gift-subscriptions/resource';
 import { generateCourseCertificateHandler } from './functions/mutations/generate-course-certificate/resource';
 import { joinReferralProgramHandler } from './functions/mutations/join-referral-program/resource';
-import { createDailyWebhookResources } from './functions/mutations/meetups/daily-webhooks/create-daily-webhook-resources';
 import {
   joinMeetupHandler,
   onMeetupEndHandler,
@@ -81,10 +84,6 @@ import { dataSyncSqsHandler } from './strapi-data-sync/functions/sqs/resource';
 import { StrapiDataSync } from './strapi-data-sync/resource';
 import { grantGenerateCertificateLambdaInvoke } from './utils/certificate-generation';
 import { overrideParameterStorePermissions } from './utils/override-parameter-store-permissions';
-import {
-  bodiEventHandler,
-  configureBodiEventHandler
-} from './events/functions/bodi-events/resource';
 
 // Load .env file
 readEnv();
@@ -215,7 +214,8 @@ configureBrazeEmailEventWebhookHandler(backend, brazeEmailEventsConstruct);
 createRudderstackRole(eventsStack, [
   brazeEventsConstruct.revenueCatToBrazeBus,
   partnerEventsConstruct.eventsBus,
-  stripeWebhookConstruct.eventBus
+  stripeWebhookConstruct.eventBus,
+  brazeEmailEventsConstruct.eventBus
 ]);
 
 overrideParameterStorePermissions(
