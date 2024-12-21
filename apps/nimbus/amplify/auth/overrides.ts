@@ -9,6 +9,8 @@ import { Construct } from 'constructs';
 import { fileURLToPath } from 'url';
 import { Backend } from '../backend';
 
+const DEV_BRAZE_NOTIFICATIONS_POLICY_ARN = 'arn:aws:iam::851725370094:policy/StackSet-CustomControlTower-baseline-utility-resources-f16bbd55-9229-4bbb-88e-BrazeNotificationsSecretManagedPolicy-wh13Zwtsbzp1'
+const PROD_BRAZE_NOTIFICATIONS_POLICY_ARN = 'arn:aws:iam::533267129983:policy/StackSet-CustomControlTower-baseline-utility-resources-27217d6a-f85e-4ae9-92c-BrazeNotificationsSecretManagedPolicy-vVmuZyumNHix'
 const { COGNITO_CUSTOM_DOMAIN, COGNITO_CUSTOM_DOMAIN_CERTIFICATE_ARN } =
   process.env;
 
@@ -107,11 +109,18 @@ export function overrideAuthResources(backend: Backend) {
   );
   const keyAlias = kmsKey.addAlias(`alias/${backend.stack.stackName}-cognito-key`);
   Tags.of(kmsKey).add('billing', 'GrowthDay 3.0');
+  let brazeManagedPolicyArn;
+  if (backend.stack.account === '851725370094') {
+    brazeManagedPolicyArn = DEV_BRAZE_NOTIFICATIONS_POLICY_ARN;
+  } else {
+    brazeManagedPolicyArn = PROD_BRAZE_NOTIFICATIONS_POLICY_ARN;
+  }
   const customEmailSenderLambda = new CustomEmailSenderConstruct(
     backend.auth.stack,
     'CustomEmailSender',
     {
       kmsKey,
+      brazeManagedPolicyArn,
       kmsAlias: keyAlias,
       userPool: cfnUserPool
     }
@@ -133,6 +142,7 @@ export function overrideAuthResources(backend: Backend) {
 interface CustomEmailSenderProps {
   kmsKey: Key,
   kmsAlias: Alias,
+  brazeManagedPolicyArn: string
   userPool: CfnUserPool
 }
 
@@ -142,7 +152,6 @@ class CustomEmailSenderConstruct extends Construct {
   constructor(scope: Construct, id: string, props: CustomEmailSenderProps) {
     super(scope, id);
     const brazeNotificationsSecretArn = 'arn:aws:secretsmanager:us-east-1:678616264401:secret:/shared/braze-notifications-kRGxnR'
-    const brazeNotificationsPolicyArn = 'arn:aws:iam::851725370094:policy/StackSet-CustomControlTower-baseline-utility-resources-f16bbd55-9229-4bbb-88e-BrazeNotificationsSecretManagedPolicy-wh13Zwtsbzp1'
     this.lambdaFunction = new NodejsFunction(this, 'CustomEmailSender', {
       entry: fileURLToPath(new URL('../functions/auth/custom-email-sender/handler.ts', import.meta.url)),
       memorySize: 1024,
@@ -171,7 +180,7 @@ class CustomEmailSenderConstruct extends Construct {
       sourceArn: props.userPool.attrArn
     });
     this.lambdaFunction.role?.addManagedPolicy({
-      managedPolicyArn: brazeNotificationsPolicyArn,
+      managedPolicyArn: props.brazeManagedPolicyArn,
     });
     Tags.of(this.lambdaFunction).add('billing', 'GrowthDay 3.0');
   }
