@@ -110,7 +110,7 @@ export function overrideAuthResources(backend: Backend) {
   const keyAlias = kmsKey.addAlias(`alias/${backend.stack.stackName}-cognito-key`);
   Tags.of(kmsKey).add('billing', 'GrowthDay 3.0');
   let brazeManagedPolicyArn;
-  if (process.env.ENVIRONEMNT === 'prod') {
+  if (process.env.ENVIRONMENT === 'prod') {
     brazeManagedPolicyArn = PROD_BRAZE_NOTIFICATIONS_POLICY_ARN;
   } else {
     brazeManagedPolicyArn = DEV_BRAZE_NOTIFICATIONS_POLICY_ARN;
