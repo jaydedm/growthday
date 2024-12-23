@@ -173,6 +173,10 @@ class CommunityFeedListViewModel {
                let dailyFire = await GrowthDayAPI.query(request: .getDailyFire(id: id)) {
                 
                 await dailyFire.action(context: context)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                   player.mode = .portrait
+                }
+              
             }else{
                 if let url = URL(string: "\(ShareUrls.app_scheme_url)dailyfire"), await UIApplication.shared.canOpenURL(url) {
                     await UIApplication.shared.open(url, options: [:], completionHandler: nil)
