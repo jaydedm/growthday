@@ -64,7 +64,11 @@ export function EntityCommentsEditor({
     });
 
   const { isEntitled, showUpsell } = useUpsellOffering({
-    requiredEntitlements: [Entitlement.MASTERY]
+    requiredEntitlements: [
+      Entitlement.MASTERY,
+      Entitlement.PRO,
+      Entitlement.STARTER
+    ]
   });
 
   const isEmpty = !value?.length;
