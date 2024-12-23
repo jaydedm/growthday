@@ -44,7 +44,7 @@ struct ChatListView: View {
                             pinnedMessages: viewModel.pinnedMessageList
                         )
                     }
-            }
+                }
             }
             
         }

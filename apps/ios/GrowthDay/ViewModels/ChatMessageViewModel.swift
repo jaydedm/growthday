@@ -68,6 +68,7 @@ class ChatMessageViewModel {
         await loadPinnedMessages()
     }
     
+    @MainActor
     func loadPinnedMessages() async {
         guard let roomId = chatRoom?.id else { return }
         
@@ -122,6 +123,7 @@ class ChatMessageViewModel {
         }
     }
     
+    @MainActor
     func delete(message: ChatMessage) async {
         
         if let response = await GrowthDayAPI.mutate(request: .deleteChatMessage(id: message.id)) {
@@ -132,6 +134,7 @@ class ChatMessageViewModel {
         }
     }
     
+    @MainActor
     func edit(message: ChatMessage) async {
         if let response = await GrowthDayAPI.mutate(request: .updateChatMessage(id: message.id, content: message.content, pinnedState: message.pinnedState)) {
             if let index = list.firstIndex(where: { $0.id == message.id }) {
@@ -170,12 +173,13 @@ class ChatMessageViewModel {
             
             if let onMessageCreateSubscription {
                 for try await subscriptionEvent in onMessageCreateSubscription {
-                    handleMessageCreationEvent(subscriptionEvent)
+                    await handleMessageCreationEvent(subscriptionEvent)
                 }
             }
         }
     }
     
+    @MainActor
     private func handleMessageCreationEvent(_ event: GraphQLSubscriptionEvent<ChatMessage>) {
         switch event {
         case .data(let result):
@@ -209,12 +213,13 @@ class ChatMessageViewModel {
             
             if let onMessageUpdateSubscription {
                 for try await subscriptionEvent in onMessageUpdateSubscription {
-                    handleMessageUpdationEvent(subscriptionEvent)
+                    await handleMessageUpdationEvent(subscriptionEvent)
                 }
             }
         }
     }
     
+    @MainActor
     private func handleMessageUpdationEvent(_ event: GraphQLSubscriptionEvent<ChatMessage>) {
         switch event {
         case .data(let result):
@@ -277,12 +282,13 @@ class ChatMessageViewModel {
             
             if let onMessageDeleteSubscription {
                 for try await subscriptionEvent in onMessageDeleteSubscription {
-                    handleMessageDeletionEvent(subscriptionEvent)
+                    await handleMessageDeletionEvent(subscriptionEvent)
                 }
             }
         }
     }
     
+    @MainActor
     private func handleMessageDeletionEvent(_ event: GraphQLSubscriptionEvent<DeleteChatMessageResponse>) {
         switch event {
         case .data(let result):
