@@ -7,12 +7,13 @@ import {
   BrazeUserAttributes
 } from '../../events/common/types/types-braze';
 
+const BRAZE_URL = 'https://rest.iad-07.braze.com';
 /**
  * Axios instance configured for making requests to the Braze API.
  * The base URL is set to the Braze SDK endpoint.
  */
 export const brazeAxios = axios.create({
-  baseURL: 'https://rest.iad-07.braze.com'
+  baseURL: BRAZE_URL
 });
 
 /**
@@ -40,15 +41,15 @@ let brazeApiKey: string | undefined;
  */
 brazeAxios.interceptors.request.use(async (config) => {
   if (!brazeApiKey) {
-    console.debug('Fetching Braze API key', { parameterStoreKey });
     brazeApiKey = await getParameter(parameterStoreKey);
     if (!brazeApiKey) {
       console.error('Braze API key not found');
       throw new Error('API_KEY_NOT_FOUND');
     }
   }
-  console.log(`BRAZE_API_KEY: ${brazeApiKey}`);
+
   config.headers.set('Authorization', `Bearer ${brazeApiKey}`);
+  config.headers.set('Content-Type', 'application/json');
   return config;
 });
 
@@ -117,7 +118,7 @@ export async function brazeTrackUsers(
     logger.info('Braze user tracking successful', { data: response.data });
     return response;
   } catch (error: any) {
-    logger.error('Failed to track Braze user', { error: error.message });
+    logger.error('Failed to track Braze user', { error: error.toJSON() });
     throw new Error(`BRAZE_ERROR: Track failed - ${error.message}`);
   }
 }
@@ -127,6 +128,7 @@ function toSnakeCase(str: string) {
   return str
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2') // Add _ between camelCase or PascalCase transitions
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2') // Add _ between acronyms and normal words
+    .replace(/\s+/g, '_') // Replace spaces with _
     .toLowerCase();
 }
 

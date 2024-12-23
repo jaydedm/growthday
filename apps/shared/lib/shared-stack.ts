@@ -33,6 +33,11 @@ export class SharedResourcesStack extends cdk.Stack {
         eventBusName: 'rudderstack-first-promoter',
         parameterName: '/shared/event-bus/rudderstack-first-promoter',
         busIdentifier: 'FirstPromoter'
+      }),
+      new SsmExportedEventBus(this, 'BrazeEmailEvent', {
+        eventBusName: 'rudderstack-braze-email-events',
+        parameterName: '/shared/event-bus/braze-email-events',
+        busIdentifier: 'BrazeEmailEvent'
       })
     ];
     const rudderStackIntegration = new RudderStackIntegration(

@@ -27,10 +27,11 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
       logger.info('processing record', { record });
       const parsedBody = parseSQSMessage(record);
       logger.info('parsedBody', { parsedBody });
-      const { properties, time } = parsedBody;
-      const { eventName, payload } = properties;
+      const { detail, time } = parsedBody;
+      const { properties } = detail;
+      const { event, payload } = properties;
 
-      logger.info('body attributes', { properties, time, eventName, payload });
+      logger.info('body attributes', { properties, time, event, payload });
 
       // Extract email address and form_title
       const emailAddress = payload?.['Email Address']?.trim() ?? null;
@@ -79,16 +80,12 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
         ],
         events: [
           brazeTransformEvent({
-            name: eventNameMapping[eventName] || eventName,
+            name: eventNameMapping[event] || event,
             external_id,
             braze_id,
             email: emailAddress,
             time: time,
-            properties: payload,
-            user_alias: {
-              alias_name: emailAddress,
-              alias_label: 'email'
-            }
+            properties: payload
           })
         ]
       };
@@ -104,6 +101,7 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
         record,
         error: error.message
       });
+      throw new Error(error);
     }
   }
 };
