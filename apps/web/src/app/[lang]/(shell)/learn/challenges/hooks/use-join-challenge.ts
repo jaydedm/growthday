@@ -47,6 +47,7 @@ export function useJoinChallenge({ entity }: UseJoinChallengeOptions) {
 
     if (!isEntitled) {
       showUpsell();
+      return;
     }
 
     // When the challenge is evergreen, progress should start at beginning of the current day
