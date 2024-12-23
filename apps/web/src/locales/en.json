@@ -436,6 +436,11 @@
   "entity": {
     "dailyFire": "Daily Fire"
   },
+  "error-template": {
+    "cta": "Retry",
+    "description": "Sorry, an unexpected error occurred.  Please try again later.",
+    "title": "Error"
+  },
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },

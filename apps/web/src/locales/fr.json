@@ -432,6 +432,11 @@
   "entity": {
     "dailyFire": "Incendie quotidien"
   },
+  "error-template": {
+    "cta": "Réessayez",
+    "description": "Désolé, une erreur inattendue s'est produite. Veuillez réessayer ultérieurement.",
+    "title": "Erreur"
+  },
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
   },

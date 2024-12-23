@@ -432,6 +432,11 @@
   "entity": {
     "dailyFire": "Fogo diário"
   },
+  "error-template": {
+    "cta": "Tente novamente",
+    "description": "Desculpe, ocorreu um erro inesperado. Por favor, tente novamente mais tarde.",
+    "title": "Erro"
+  },
   "error": {
     "something-went-wrong": "Algo correu mal! Por favor, tente novamente."
   },
