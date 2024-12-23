@@ -3,6 +3,7 @@ package com.growthday.models.mediaPlayer
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.media3.common.Player
+import androidx.media3.common.Tracks
 import com.growthday.domain.usecase.BrickMediaUseCase
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.domain.usecase.IsMediaBrickedUseCase
@@ -46,6 +47,18 @@ class PlayNBrickListener @Inject constructor(
         }
         if (!isPlaying) {
             stopJob()
+        }
+    }
+
+    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        if (MediaPlayerUIState.isBricked.value == true) {
+            player.playWhenReady = false
+        }
+    }
+
+    override fun onTracksChanged(tracks: Tracks) {
+        if (MediaPlayerUIState.isBricked.value == true) {
+            MediaPlayerUIState.isBricked.value = false
         }
     }
 

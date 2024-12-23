@@ -15,7 +15,6 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.extensions.getMediaItems
-import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.services.MediaPlayerService
 import com.growthday.services.api.queries.getEntity
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -168,9 +167,6 @@ abstract class MediaPlayerViewModel(
      * */
     suspend fun changeTrack(newMediaId: String) {
         mediaController?.apply {
-            if (MediaPlayerUIState.isBricked.value == true) {
-                MediaPlayerUIState.isBricked.value = false
-            }
             currentMediaItem?.let { currentMediaItem ->
                 progressListener.updatePlaybackProgress()
             }
