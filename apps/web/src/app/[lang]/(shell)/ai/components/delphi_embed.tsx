@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Box, Button } from '@mui/material';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { Entitlement } from '@/entitlements/enums';
+import { Trans } from '@lingui/macro';
 
 interface DelphiEmbedProps {
   embed_id: string;
@@ -8,10 +12,15 @@ interface DelphiEmbedProps {
 
 export default function DelphiEmbed({ embed_id }: DelphiEmbedProps) {
 
+  const { isEntitled, showUpsell } = useUpsellOffering({
+    requiredEntitlements: [
+      Entitlement.MASTERY
+    ]
+  });
+
   useEffect(() => {
     const style = document.createElement('style');
     style.innerHTML = `#delphi-container { height: calc(100dvh - 64px) !important; }`;
-    document.head.appendChild(style);
 
     // add the config script
     const configScript = document.createElement('script');
@@ -25,7 +34,6 @@ export default function DelphiEmbed({ embed_id }: DelphiEmbedProps) {
         },
       };
     `;
-    document.body.appendChild(configScript);
 
     // add the bootstrap script
     const bootstrapScript = document.createElement('script');
@@ -83,14 +91,39 @@ export default function DelphiEmbed({ embed_id }: DelphiEmbedProps) {
         }
       })();
     `;
-    document.body.appendChild(bootstrapScript);
-    
-    return () => {
-      document.head.removeChild(style);
-      document.body.removeChild(configScript);
-      document.body.removeChild(bootstrapScript);
-    };
-  }, [embed_id]);
 
-  return <section id="delphi-container" />;
+    if (isEntitled) {
+      document.head.appendChild(style);
+      document.body.appendChild(configScript);
+      document.body.appendChild(bootstrapScript);
+    }
+
+    return () => {
+      if (isEntitled) {
+        document.head.removeChild(style);
+        document.body.removeChild(configScript);
+        document.body.removeChild(bootstrapScript);
+      }
+    };
+  }, [embed_id, isEntitled]);
+
+  return (
+    <Box
+      height="100vh"
+    >
+      {isEntitled ? (
+        <section id="delphi-container" />
+      ) : (
+        <Box display="flex" flexDirection="column" height="100%" justifyContent="center" alignItems="center">
+          <Button
+            onClick={() => showUpsell()}
+          >
+            <Trans id="common.upgrade-your-plan">
+              Upgrade Your Plan
+            </Trans>
+          </Button>
+        </Box>
+      )}
+    </Box>
+  );
 }
