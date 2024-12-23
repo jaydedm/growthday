@@ -161,6 +161,9 @@ fun AuthenticatedStack(
         "${Screen.DailyCameraPreview.route}/{displayName}",
         "${Screen.EventDetails.route}/{id}",
         Screen.FeedDetails.route,
+        Screen.ChallengeJournalDetails.routeTemplate,
+        Screen.ChallengeJournalUpdate.routeTemplate,
+        Screen.ChallengeJournalCreate.route
     )
     val routesWithoutStatusBar = listOf(
         Screen.MyProfile.route,
@@ -502,14 +505,10 @@ fun AuthenticatedStack(
                 ) { _ ->
                     BrendonAIWebView()
                 }
-                dialog(
+                composable(
                     route = Screen.ChallengeJournalDetails.routeTemplate,
                     deepLinks = Screen.ChallengeJournalDetails.deepLinks,
                     arguments = Screen.ChallengeJournalDetails.navArgs,
-                    dialogProperties = DialogProperties(
-                        usePlatformDefaultWidth = false,
-                        decorFitsSystemWindows = false
-                    )
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("journalId")?.let { id ->
@@ -521,14 +520,10 @@ fun AuthenticatedStack(
                         }
                     }
                 }
-                dialog(
+                composable(
                     route = Screen.ChallengeJournalUpdate.routeTemplate,
                     deepLinks = Screen.ChallengeJournalUpdate.deepLinks,
                     arguments = Screen.ChallengeJournalUpdate.navArgs,
-                    dialogProperties = DialogProperties(
-                        usePlatformDefaultWidth = false,
-                        decorFitsSystemWindows = false
-                    )
                 ) { backStackEntry ->
                     backStackEntry.arguments?.let {
                         it.getString("journalId")?.let { id ->
@@ -546,13 +541,9 @@ fun AuthenticatedStack(
                         }
                     }
                 }
-                dialog(
+                composable(
                     route = Screen.ChallengeJournalCreate.route,
                     deepLinks = Screen.ChallengeJournalCreate.deepLinks,
-                    dialogProperties = DialogProperties(
-                        usePlatformDefaultWidth = false,
-                        decorFitsSystemWindows = false
-                    )
                 ) { _ ->
                     CreateJournal(
                         onBackNav = {

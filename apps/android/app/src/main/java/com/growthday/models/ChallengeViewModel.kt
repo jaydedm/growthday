@@ -34,20 +34,22 @@ class ChallengeViewModel : ViewModel() {
 
     fun loadChallenge(challengeId: String) {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(status = FetchStatus.LOADING_DATA)
+            if (_uiState.value.challenge == null) {
+                _uiState.value = _uiState.value.copy(status = FetchStatus.LOADING_DATA)
 
-            val challenge = getChallenge(challengeId)
-            val challengeProgress = loadChallengeProgress(challengeId)
+                val challenge = getChallenge(challengeId)
+                val challengeProgress = loadChallengeProgress(challengeId)
 
-            if (challenge != null) {
-                _uiState.value = _uiState.value.copy(
-                    challenge = challenge,
-                    challengeProgress = challengeProgress,
-                    status = FetchStatus.SUCCESS,
-                    dayStatus = calculateDayStatus(challenge, challengeProgress)
-                )
-            } else {
-                _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
+                if (challenge != null) {
+                    _uiState.value = _uiState.value.copy(
+                        challenge = challenge,
+                        challengeProgress = challengeProgress,
+                        status = FetchStatus.SUCCESS,
+                        dayStatus = calculateDayStatus(challenge, challengeProgress)
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(status = FetchStatus.ERROR)
+                }
             }
         }
     }
