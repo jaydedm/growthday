@@ -3,7 +3,7 @@
 import { useListJournalsByParentId } from '@/app/[lang]/(shell)/journal/api/list';
 import { JournalInlineEditor } from '@/app/[lang]/(shell)/journal/components/journal-inline-editor';
 import Stack from '@mui/material/Stack';
-import { MutableRefObject, useEffect, useRef, useState } from 'react';
+import { MutableRefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { SwiperClass, SwiperRef } from 'swiper/react';
 import { Trans } from '@lingui/macro';
 import { Box, CardContent, CardHeader, Typography } from '@mui/material';
@@ -11,7 +11,7 @@ import { DashboardCardItem } from '@/api/dashboard/types';
 import { useGetLifescoreByParentId } from '@/app/[lang]/(shell)/life-scores/api/read';
 import { LifescoreType } from '@/app/[lang]/(shell)/life-scores/assessments/constants/labels';
 import { Loading } from '@/components/loading';
-import { Carousel } from '@/components/carousel';
+import { Carousel, CarouselNavigation, NavigationState } from '@/components/carousel';
 import { CommentParentType } from '@/__generated__/API';
 import { lifescoresStore } from '@/stores/lifescore-store';
 import useStableCallback from '@/hooks/use-stable-callback';
@@ -31,12 +31,14 @@ type LifescoreCreateCardProps = {
   lifescoreType: LifescoreType;
   parentId: string;
   card: DashboardCardItem;
+  onNavStateChanged: (navState: NavigationState) => void;
 };
 
 function LifescoreCreateCard({
   lifescoreType,
   parentId,
-  card
+  card,
+  onNavStateChanged
 }: LifescoreCreateCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
@@ -88,27 +90,12 @@ function LifescoreCreateCard({
       allowSlideNext={!!sliderScore}
       swiperRef={swiperRef}
       onSlideChange={onSlideChange}
+      onNavStateChanged={onNavStateChanged}
       navigationSpeed={0}
       slidesPerViewPerBreakpoint={1}
+      id={card.id}
+      hideNavigation
       pagination={{ el: `.swiper-pagination-${card.id}`, type: 'bullets' }}
-      ButtonContainerProps={{
-        justifyContent: 'space-between',
-        sx: {
-          px: {
-            xs: 0,
-            md: 1
-          },
-          pointerEvents: 'none',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          width: '100%',
-          left: 0,
-          right: 0,
-          '> *': {
-            pointerEvents: 'all'
-          }
-        }
-      }}
     >
       {scoresNames.map((scoreName) => {
         const habit = habits[scoreName];
@@ -157,6 +144,15 @@ export function LifescoreCard({
     </Typography>
   );
 
+  const [navigationState, setNavigationState] = useState<NavigationState>({
+    prev: 'disabled',
+    next: 'disabled'
+  });
+
+  const onNavStateChanged = useCallback((navState: NavigationState) => {
+    setNavigationState(navState);
+  }, []);
+
   useEffect(() => {
     if (journal && lifescore && !isComplete) {
       onStableComplete();
@@ -179,7 +175,15 @@ export function LifescoreCard({
             </Trans>
           }
           action={
-            <div className={`swiper-pagination swiper-pagination-${card.id}`} />
+            <Stack
+              direction='row'
+              position="relative">
+              <div className={`swiper-pagination swiper-pagination-${card.id}`} />
+              <CarouselNavigation
+                navState={navigationState}
+                enabled={!(isLoading || lifescore || journalParentId)}
+                carouselId={card.id} />
+            </Stack>
           }
           sx={{ borderBottom: '1px solid', borderBottomColor: 'divider' }}
         />
@@ -210,6 +214,7 @@ export function LifescoreCard({
               lifescoreType={lifescoreType}
               parentId={parentId}
               card={card}
+              onNavStateChanged={onNavStateChanged}
             />
           )}
         </CardContent>

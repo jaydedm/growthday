@@ -4,7 +4,7 @@ import {
   Children,
   MutableRefObject,
   useCallback,
-  useEffect,
+  useId,
   useMemo,
   useRef,
   useState
@@ -37,6 +37,11 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import './caoursel.scss';
 
+export type NavigationState = {
+  prev: 'active' | 'disabled';
+  next: 'active' | 'disabled';
+};
+
 export type CarouselProps = SwiperProps &
   Partial<Record<Breakpoint, SwiperOptions>> & {
     ContainerProps?: BoxProps;
@@ -47,13 +52,68 @@ export type CarouselProps = SwiperProps &
     isLoading?: boolean;
     hideNavigation?: boolean;
     navigationSpeed?: number;
+    onNavStateChanged?: (navState: NavigationState) => void;
     skeletonAspectRatio?: [number, number];
+    id?: string
   };
 
-type NavigationState = {
-  prev: 'active' | 'disabled';
-  next: 'active' | 'disabled';
-};
+export type CarouselNavigationProps = {
+  navState: NavigationState,
+  ButtonProps?: IconButtonProps,
+  ButtonContainerProps?: StackProps,
+  enabled: boolean,
+  carouselId?: string
+}
+
+export function CarouselNavigation({navState, ButtonProps, ButtonContainerProps, enabled, carouselId}: CarouselNavigationProps) {
+  const { i18n } = useLingui();
+  return (
+    <Stack
+      direction="row"
+      spacing={1}
+      {...ButtonContainerProps}
+      hidden={!enabled}
+    >   
+      <IconButton
+        size="small"
+        color="primary"
+        disabled={navState.prev === 'disabled'}
+        aria-label={i18n.t('common.previous')}
+        className={`swiper-prev-button-${carouselId}`}
+        {...ButtonProps}
+        sx={[
+          {
+            color: 'primary.dark'
+          },
+          ...(Array.isArray(ButtonProps?.sx)
+            ? ButtonProps.sx
+            : [ButtonProps?.sx])
+        ]}
+      >
+        <ChevronLeftOutlined />
+      </IconButton>
+      <IconButton
+        size="small"
+        color="primary"
+        disabled={navState.next === 'disabled'}
+        aria-label={i18n.t('common.next')}
+        className={`swiper-next-button-${carouselId}`}
+        {...ButtonProps}
+        sx={[
+          {
+            color: 'primary.dark'
+          },
+          ...(Array.isArray(ButtonProps?.sx)
+            ? ButtonProps.sx
+            : [ButtonProps?.sx])
+        ]}
+      >
+        <ChevronRightOutlined />
+      </IconButton>
+
+    </Stack>
+  );
+}
 
 /**
  * A responsive carousel component built with the Swiper library, which supports
@@ -81,10 +141,11 @@ export function Carousel({
   isLoading,
   hideNavigation,
   navigationSpeed,
+  onNavStateChanged,
   skeletonAspectRatio,
+  id,
   ...props
 }: CarouselProps) {
-  const { i18n } = useLingui();
 
   const [navigationState, setNavigationState] = useState<NavigationState>({
     prev: props.loop ? 'active' : 'disabled',
@@ -102,23 +163,11 @@ export function Carousel({
     [xs, sm, md, lg, xl, slidesPerViewPerBreakpoint]
   );
 
-  const prev = () => {
-    if (navigationState.prev === 'active') {
-      ref.current?.swiper.slidePrev(navigationSpeed);
-    }
-  };
-
-  const next = () => {
-    if (navigationState.next === 'active') {
-      ref.current?.swiper.slideNext(navigationSpeed);
-    }
-  };
-
   const updateState = useCallback(() => {
     setTimeout(() => {
       const swiper = ref.current?.swiper;
       if (swiper) {
-        setNavigationState({
+        const navState: NavigationState = {
           prev:
             !swiper.allowSlidePrev ||
             (swiper.isBeginning && !swiper.loopedSlides)
@@ -128,10 +177,13 @@ export function Carousel({
             !swiper.allowSlideNext || (swiper.isEnd && !swiper.loopedSlides)
               ? 'disabled'
               : 'active'
-        });
+        };
+
+        setNavigationState(navState);
+        onNavStateChanged?.(navState);
       }
     });
-  }, []);
+  }, [onNavStateChanged]);
 
   const onSlideChange = (swiper: SwiperClass) => {
     updateState();
@@ -162,22 +214,21 @@ export function Carousel({
     }
   };
 
-  useEffect(() => {
-    updateState();
-  }, [
-    updateState,
-    props.allowSlideNext,
-    props.allowSlidePrev,
-    isLoading,
-    children
-  ]);
-
   const swiperProps: SwiperProps = {
     dir: direction,
     breakpoints,
     ...defaultSwiperProps,
     ...props
   };
+
+  const navButtonContainerProps: StackProps = {
+    sx: [{position: 'absolute', zIndex: 2, top: -48, right: 0 },
+      ...Array.isArray(ButtonContainerProps?.sx) ? ButtonContainerProps.sx : [ButtonContainerProps?.sx]],
+    ...ButtonContainerProps,
+  };
+
+  const guid = useId().replaceAll(':', '-');
+  const carouselId = id || guid;
 
   if (isLoading) {
     return (
@@ -204,59 +255,12 @@ export function Carousel({
       style={createCarouselStyles(swiperProps)}
     >
       {!hideNavigation && (
-        <Stack
-          direction="row"
-          spacing={1}
-          {...ButtonContainerProps}
-          sx={[
-            {
-              position: 'absolute',
-              zIndex: 2,
-              top: -48,
-              right: 0
-            },
-            ...(Array.isArray(ButtonContainerProps?.sx)
-              ? ButtonContainerProps.sx
-              : [ButtonContainerProps?.sx])
-          ]}
-        >
-          <IconButton
-            size="small"
-            color="primary"
-            onClick={prev}
-            disabled={navigationState.prev === 'disabled'}
-            aria-label={i18n.t('common.previous')}
-            {...ButtonProps}
-            sx={[
-              {
-                color: 'primary.dark'
-              },
-              ...(Array.isArray(ButtonProps?.sx)
-                ? ButtonProps.sx
-                : [ButtonProps?.sx])
-            ]}
-          >
-            <ChevronLeftOutlined />
-          </IconButton>
-          <IconButton
-            size="small"
-            color="primary"
-            onClick={next}
-            disabled={navigationState.next === 'disabled'}
-            aria-label={i18n.t('common.next')}
-            {...ButtonProps}
-            sx={[
-              {
-                color: 'primary.dark'
-              },
-              ...(Array.isArray(ButtonProps?.sx)
-                ? ButtonProps.sx
-                : [ButtonProps?.sx])
-            ]}
-          >
-            <ChevronRightOutlined />
-          </IconButton>
-        </Stack>
+        <CarouselNavigation 
+          navState={navigationState} 
+          ButtonProps={ButtonProps}
+          ButtonContainerProps={navButtonContainerProps}
+          enabled={!hideNavigation}
+          carouselId={carouselId} />
       )}
       <Swiper
         {...swiperProps}
@@ -265,6 +269,7 @@ export function Carousel({
         onSlideChange={onSlideChange}
         onDestroy={onDestroy}
         onBreakpoint={onBreakpoint}
+        navigation={{prevEl: `.swiper-prev-button-${carouselId}`, nextEl: `.swiper-next-button-${carouselId}`}}
       >
         {Children.toArray(children).map((child, index) => (
           <SwiperSlide key={index}>{child}</SwiperSlide>
