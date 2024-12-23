@@ -1,7 +1,7 @@
 'use client';
 
 import { CdnImage } from '@/__generated__/API';
-import { calculateEditorHeight } from '@/libs/editor';
+import { calculateEditorHeight } from '@/libs/editor/editor';
 import { absoluteFill } from '@/utils/styles';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';

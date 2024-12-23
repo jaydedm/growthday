@@ -30,6 +30,8 @@ export type EditorProps = Partial<RichTextEditorProps> &
     autoHidePlaceholder?: boolean;
     autoExpandToolbar?: boolean;
     noBorder?: boolean;
+    maxRows?: number;
+    minRows?: number;
   };
 
 export type EditorRef = RichTextEditorRef;

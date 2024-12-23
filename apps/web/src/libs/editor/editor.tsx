@@ -7,7 +7,7 @@ import { decomposeUrl } from '@/utils/decompose-url';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { TitleOutlined } from '@mui/icons-material';
-import { FormHelperText } from '@mui/material';
+import { Box, FormHelperText } from '@mui/material';
 import { Editor, EditorEvents } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import { clsx } from 'clsx';
@@ -29,6 +29,13 @@ import { EscapeShortcut, extensions, SubmitShortcut } from './config';
 import { RichTextEditorStyled } from './styled';
 import { linkBubbleMenuLabels, menuSelectHeadingLabels } from './translations';
 import { EditorProps } from './types';
+import { TOOLBAR_HEIGHT, EXTRA_PADDING, LINE_HEIGHT } from './styled';
+
+export function calculateEditorHeight(rows?: number, expand?: boolean) {
+  return rows
+    ? (expand ? 0 : TOOLBAR_HEIGHT) + EXTRA_PADDING * 2 + rows * LINE_HEIGHT
+    : undefined;
+}
 
 export function InitializeEditor({
   editorRef,
@@ -42,6 +49,8 @@ export function InitializeEditor({
   maxLength,
   error,
   onImageAdd,
+  maxRows = 2,
+  minRows = 0,
   ...props
 }: EditorProps & { onImageAdd?(): void }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -205,21 +214,41 @@ export function InitializeEditor({
 
   return (
     <>
-      <RichTextEditorStyled
-        ref={editorRef}
-        extensions={extensionsWithProps}
-        renderControls={renderControls}
-        editorProps={{
-          attributes: { 'data-testid': 'rich-text-editor-input' }
-        }}
-        {...props}
-        immediatelyRender={false}
-        className={clsx(props.className, { 'Mui-popupOpen': isPopupOpen })}
-        error={!!error || isValidState === false}
-        onUpdate={handleUpdate}
-      >
-        {renderBubbleMenu}
-      </RichTextEditorStyled>
+      <Box 
+        component="div"
+        position="relative"
+        minHeight={calculateEditorHeight(minRows, props.autoExpandToolbar)}
+        maxHeight={calculateEditorHeight(maxRows)}
+        sx={[(theme) => ({
+          transition: theme.transitions.create(['min-height', 'max-height'], {
+            duration: theme.transitions.duration.shortest
+          })
+        }),
+        minRows
+          ? {
+              '& .tiptap.ProseMirror': {
+                minHeight: minRows * LINE_HEIGHT
+              }
+            }
+          : {}]}
+          >
+
+        <RichTextEditorStyled
+          ref={editorRef}
+          extensions={extensionsWithProps}
+          renderControls={renderControls}
+          editorProps={{
+            attributes: { 'data-testid': 'rich-text-editor-input' }
+          }}
+          {...props}
+          immediatelyRender={false}
+          className={clsx(props.className, { 'Mui-popupOpen': isPopupOpen })}
+          error={!!error || isValidState === false}
+          onUpdate={handleUpdate}
+        >
+          {renderBubbleMenu}
+        </RichTextEditorStyled>
+      </Box>
       {((maxLength && isValidState === false) || error) && (
         <FormHelperText sx={{ ml: 2, mt: 0.5 }} error>
           {error || (
