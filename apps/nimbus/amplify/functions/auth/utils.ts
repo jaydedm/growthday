@@ -83,7 +83,20 @@ export function parseProviderInfo(
   logger: Logger
 ): [string, string] {
   let [providerName, providerUserId] = userName.split('_');
-  providerName = providerName.charAt(0).toUpperCase() + providerName.slice(1);
+  switch (providerName) {
+    case 'google':
+      providerName = 'Google';
+      break;
+    case 'facebook':
+      providerName = 'Facebook';
+      break;
+    case 'signinwithapple': {
+      providerName = 'SignInWithApple';
+      break;
+    }
+    default:
+      break;
+  }
   logger.debug('Parsed provider info', {
     providerName,
     providerUserId
@@ -482,7 +495,7 @@ export async function setupFirstpromoterAccount(
     logger.debug(`Firstpromoter account found with user email: ${email}`, {
       firstPromoterUser
     });
-  } catch {}
+  } catch { }
 
   if (firstPromoterUser) {
     const needsUpdate =
@@ -498,16 +511,16 @@ export async function setupFirstpromoterAccount(
           id: firstPromoterUser.id,
           ...(!firstPromoterUser.profile?.first_name &&
             firstName && {
-              first_name: firstName
-            }),
+            first_name: firstName
+          }),
           ...(!firstPromoterUser.profile?.last_name &&
             lastName && {
-              last_name: lastName
-            }),
+            last_name: lastName
+          }),
           ...(!firstPromoterUser.cust_id &&
             customUuid && {
-              new_cust_id: customUuid
-            })
+            new_cust_id: customUuid
+          })
         }
       );
 
@@ -534,7 +547,7 @@ export async function setupFirstpromoterAccount(
       logger.debug(`Firstpromoter account created with user email: ${email}`, {
         firstPromoterUser
       });
-    } catch {}
+    } catch { }
   }
 
   if (!firstPromoterUser?.id) {
