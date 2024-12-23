@@ -41,9 +41,8 @@
     }
   },
   "bricked": {
-    "description": "Upgrade to Mastery to continue.",
-    "title": "Feeling inspired?<0/>Get the full experience!",
-    "upgrade-button-text": "Upgrade to Mastery"
+    "description": "Upgrade plan to continue.",
+    "title": "Feeling inspired?<0/>Get the full experience!"
   },
   "campaign-form": {
     "card-label": "Card details",

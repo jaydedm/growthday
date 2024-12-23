@@ -40,11 +40,6 @@
       "item": "Image du carrousel d'authentification {number}"
     }
   },
-  "bricked": {
-    "description": "Passez à la maîtrise pour continuer.",
-    "title": "Vous vous sentez inspiré? <0/>Profitez pleinement de l'expérience !",
-    "upgrade-button-text": "Passez à la maîtrise"
-  },
   "campaign-form": {
     "card-label": "Détails de la carte",
     "email-label": "Adresse e-mail",
@@ -1945,5 +1940,9 @@
     "max-length": "Doit contenir moins de {maxLength} caractères",
     "password-match": "Les mots de passe que vous avez saisis ne correspondent pas",
     "required": "Nécessaire"
+  },
+  "bricked": {
+    "description": "Plan de mise à niveau pour continuer.",
+    "title": "Vous vous sentez inspiré? <0/>Profitez pleinement de l'expérience !"
   }
 }

@@ -21,7 +21,6 @@ import { DashboardLoading } from './card-loading';
 import { DashboardEntityWrapper } from './entity-wrapper';
 import { DashboardCardProps } from './types';
 import { dashboardCardItemCompleted, sendBrazeDashboardTaskStartedEvent } from '../utils/send-braze-dashboard-events';
-import { ProtectedMedia } from '@/components/player/components/protected-media';
 
 // Media play time needed to be played by the user to mark the
 // task as completed
@@ -112,13 +111,11 @@ export function EntityCard({
         entity && (
           <DashboardEntityWrapper entity={entity}>
             <Box id={deepLinkId()}>
-              <ProtectedMedia entity={entity}>
-                <EntityPlayback
-                  entity={entity}
-                  parentEntity={parentEntity}
-                  onTimeUpdate={onTimeUpdate as any}
-                />
-              </ProtectedMedia>
+              <EntityPlayback
+                entity={entity}
+                parentEntity={parentEntity}
+                onTimeUpdate={onTimeUpdate as any}
+              />
               {entity.entityType !== EntityType.DAILYFIRE && (
                 <CardHeader
                   title={

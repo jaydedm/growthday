@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { EntityPlayback } from '../playback/entity-playback';
-import { ProtectedMedia } from '@/components/player/components/protected-media';
 
 export type EntityViewPlaybackProps = {
   parentEntity?: ParentEntityItem;
@@ -19,14 +18,12 @@ export function EntityViewPlayback({ entity, parentEntity }: EntityViewPlaybackP
   }, [searchParams])
 
   return (
-    <ProtectedMedia entity={entity} parentEntity={parentEntity}>
-      <EntityPlayback
-        title={entity.title}
-        subtitle={parentEntity?.title}
-        entity={entity}
-        parentEntity={parentEntity}
-        autoPlay={autoPlay}
-      />
-    </ProtectedMedia>
+    <EntityPlayback
+      title={entity.title}
+      subtitle={parentEntity?.title}
+      entity={entity}
+      parentEntity={parentEntity}
+      autoPlay={autoPlay}
+    />
   )
 }

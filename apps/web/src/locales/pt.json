@@ -40,11 +40,6 @@
       "item": "Imagem do carrossel de autenticação {number}"
     }
   },
-  "bricked": {
-    "description": "Atualize para Mastery para continuar.",
-    "title": "Está se sentindo inspirado? <0/>Obtenha a experiência completa!",
-    "upgrade-button-text": "Atualize para Mastery"
-  },
   "campaign-form": {
     "card-label": "Detalhes do cartão",
     "email-label": "Endereço de e-mail",
@@ -1945,5 +1940,9 @@
     "max-length": "Deve ter menos de {maxLength} caracteres",
     "password-match": "As palavras-passe introduzidas não correspondem",
     "required": "Obrigatório"
+  },
+  "bricked": {
+    "description": "Plano de atualização para continuar.",
+    "title": "Está se sentindo inspirado? <0/>Obtenha a experiência completa!"
   }
 }

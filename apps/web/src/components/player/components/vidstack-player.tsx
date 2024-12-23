@@ -38,11 +38,10 @@ import {
   DefaultVideoLayoutProps
 } from '@vidstack/react/player/layouts/default';
 import Image from 'next/image';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendPlaybackMetrics } from '../utils/send-playback-metrics';
 import { usePlayerTranslations } from '../utils/use-player-translations';
 import { BigPlayButton } from './controls/big-play-button';
-import { Bricked } from './controls/bricked';
 import { CloseButton } from './controls/close-button';
 import { DragHandle } from './controls/drag-handle';
 import { EndedOverlay } from './controls/ended-overlay';
@@ -52,6 +51,10 @@ import { SettingsMenu } from './controls/settings-menu';
 import { SpeedMenu } from './controls/speed-menu';
 import { TimeControl } from './controls/time-control';
 import { UserCount } from './controls/user-count';
+import { playerStore } from '@/stores/player-store';
+import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
+import { AudioBricked } from './controls/audio-bricked';
+import { VideoBricked } from './controls/video-bricked';
 import './vidstack-player.scss';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
@@ -136,9 +139,14 @@ export function VidstackPlayer({
   const sessionIdRef = useRef<string>();
   const containerRef = useRef<HTMLDivElement>();
   const isLive = entityLiveState === EntityLiveState.LIVE;
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const heartbeatIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const entitlementCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const retryCountRef = useRef(0);
   const retryTimeoutRef = useRef<NodeJS.Timeout>();
+  const [isBricked, setIsBricked] = useState<boolean>(bricked || false);
+  const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
+
+  const { isEntitled, showUpsell } = useUpsellOffering({ requiredEntitlements });
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
@@ -151,7 +159,7 @@ export function VidstackPlayer({
     []
   );
 
-  /* This event fires on every count of the interval. */
+  /* This function fires on every count of the heartbeat interval. */
   const onHeartbeat = async () => {
     if (entityId) {
       const response = await graphqlClient.mutations.sendViewHeartbeat({
@@ -167,6 +175,23 @@ export function VidstackPlayer({
     }
   };
 
+  const onEntitlementCheck = useCallback(() => {
+    if (enforceEntitlementsAt) {
+      if ((player?.currentTime || 0) >= enforceEntitlementsAt && !isEntitled) {
+        player?.pause();
+        setIsBricked(true);
+        if (entitlementCheckIntervalRef.current) {
+          clearInterval(entitlementCheckIntervalRef.current);
+          entitlementCheckIntervalRef.current = null;
+        }
+      }
+    }
+  }, [
+    isEntitled,
+    player,
+    enforceEntitlementsAt
+  ]);
+
   /**
    * This event is fired when a play button is clicked.
    */
@@ -177,9 +202,13 @@ export function VidstackPlayer({
     if (props.onPlay) {
       props.onPlay(event);
     }
-    if (!intervalRef.current && entityType === EntityType.EVENT && isLive) {
+    if (!entitlementCheckIntervalRef.current) {
+      onEntitlementCheck();
+      entitlementCheckIntervalRef.current = setInterval(onEntitlementCheck, 1000);
+    }
+    if (!heartbeatIntervalRef.current && entityType === EntityType.EVENT && isLive) {
       onHeartbeat();
-      intervalRef.current = setInterval(onHeartbeat, 15000);
+      heartbeatIntervalRef.current = setInterval(onHeartbeat, 15000);
     }
   };
 
@@ -187,7 +216,7 @@ export function VidstackPlayer({
    * This event is fired when buffering ends and playback starts/resumes.
    */
   const handlePlaying = (event: MediaPlayingEvent) => {
-    if (bricked) {
+    if (isBricked) {
       event.target.currentTime = 0;
       event.target.pause();
     } else {
@@ -211,8 +240,13 @@ export function VidstackPlayer({
     if (props.onPause) {
       props.onPause(event);
     }
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+    if (heartbeatIntervalRef.current) {
+      clearInterval(heartbeatIntervalRef.current);
+      heartbeatIntervalRef.current = null;
+    }
+    if (entitlementCheckIntervalRef.current) {
+      clearInterval(entitlementCheckIntervalRef.current);
+      entitlementCheckIntervalRef.current = null;
     }
   };
 
@@ -303,8 +337,13 @@ export function VidstackPlayer({
    * This event is fired when the component unmounts, and clears interval if one exists.
    */
   const handleUnmount = () => () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+    if (heartbeatIntervalRef.current) {
+      clearInterval(heartbeatIntervalRef.current);
+      heartbeatIntervalRef.current = null;
+    }
+    if (entitlementCheckIntervalRef.current) {
+      clearInterval(entitlementCheckIntervalRef.current);
+      entitlementCheckIntervalRef.current = null;
     }
     if (retryTimeoutRef.current) {
       clearTimeout(retryTimeoutRef.current);
@@ -367,19 +406,20 @@ export function VidstackPlayer({
     colorScheme: palette.mode,
     showTooltipDelay: 300,
     seekStep: 15,
-    noAudioGain: true,
-    children: (
-      <>
-        {props.poster && (
-          <Poster className="vds-poster" src={props.poster} alt={title || ''} />
-        )}
-        <span className="vds-heading">
-          {title && <span className="vds-heading-title">{title}</span>}
-          {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}
-        </span>
-      </>
-    )
+    noAudioGain: true
   };
+
+  const SharedLayoutChildren = () => (
+    <>
+      {props.poster && (
+        <Poster className="vds-poster" src={props.poster} alt={title || ''} />
+      )}
+      <span className="vds-heading">
+        {title && <span className="vds-heading-title">{title}</span>}
+        {subtitle && <span className="vds-heading-subtitle">{subtitle}</span>}
+      </span>
+    </>
+  );
 
   const shouldShowEndedOverlay =
     entityId &&
@@ -398,7 +438,7 @@ export function VidstackPlayer({
         width: '100%',
         containerType: 'inline-size',
         '& .vds-controls': {
-          display: bricked ? 'none !important' : undefined
+          display: isBricked ? 'none !important' : undefined
         },
         '@container (max-width: 439px)': {
           '.bricked-overlay': {
@@ -455,7 +495,7 @@ export function VidstackPlayer({
         </>
       ) : (
         <MediaPlayer
-          tabIndex={bricked ? -1 : undefined}
+          tabIndex={isBricked ? -1 : undefined}
           src=""
           // @ts-ignore
           onProviderChange={onProviderChange}
@@ -508,7 +548,12 @@ export function VidstackPlayer({
                 topControlsGroupEnd: <UserCount viewerCount={viewerCount} />
               }
             }}
-          />
+          >
+            <>
+              <SharedLayoutChildren />
+              {isBricked && <VideoBricked showUpsell={showUpsell} />}
+            </>
+          </DefaultVideoLayout>
           <DefaultAudioLayout
             {...layoutProps}
             smallLayoutWhen={smallLayoutWhen || smallAudioLayoutQuery}
@@ -548,14 +593,13 @@ export function VidstackPlayer({
               seekBackwardButton: null,
               seekForwardButton: null
             }}
-          />
+          >
+            <>
+              <SharedLayoutChildren />
+              {isBricked && <AudioBricked showUpsell={showUpsell} />}
+            </>
+          </DefaultAudioLayout>
           {footer && <RenderHTML className="vds-footer">{footer}</RenderHTML>}
-          <Bricked
-            requiredEntitlements={requiredEntitlements}
-            enforceEntitlementsAt={enforceEntitlementsAt}
-            entityId={entityId}
-            entityType={entityType}
-          />
           {canShowEndedOverlay && shouldShowEndedOverlay && (
             <EndedOverlay entityId={entityId} />
           )}
