@@ -181,7 +181,7 @@ export function LifescoreCard({
               <div className={`swiper-pagination swiper-pagination-${card.id}`} />
               <CarouselNavigation
                 navState={navigationState}
-                enabled={!(isLoading || lifescore || journalParentId)}
+                enabled={!(isLoading || lifescore || parentId)}
                 carouselId={card.id} />
             </Stack>
           }
