@@ -43,9 +43,9 @@ struct ParticipantView: View {
                 } else if showPortraitTile {
                     DailyVideoView(
                         track: participant.videoTrack,
-                        videoScaleMode: .fit
+                        videoScaleMode: .fill
                     )
-                    .aspectRatio(9 / 16, contentMode: .fit)
+                    .aspectRatio(9 / 16, contentMode: .fill)
                 } else {
                     // Remote participants are shown in square tiles and can be cropped.
                     DailyVideoView(
