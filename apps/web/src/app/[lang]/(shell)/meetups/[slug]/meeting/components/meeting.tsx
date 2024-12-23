@@ -34,6 +34,8 @@ export type MeetingBaseProps = {
   onEndMeetup?(): void;
 };
 
+const prebuiltHostname = 'main.d1y61824qzn3v0.amplifyapp.com';
+
 export function MeetingBase({
   meetup,
   userProfile,
@@ -104,7 +106,7 @@ export function MeetingBase({
   );
 
   const joinMeeting = useStableCallback(() => {
-    if (!isMeetupLive(meetup)) {
+    if (!isMeetupLive(meetup) || !meetup.roomUrl) {
       return;
     }
     const currentCall = Daily.getCallInstance();
@@ -132,8 +134,11 @@ export function MeetingBase({
       customTrayButtons: getCustomTrayButtons(currentTheme)
     });
 
+    const url = new URL(meetup.roomUrl);
+    url.hostname = prebuiltHostname;
+
     const callOptions: DailyCallOptions = {
-      url: meetup.roomUrl ?? '',
+      url: url.toString(),
       lang: (lang || 'user') as DailyLanguageSetting,
       userName: userProfile?.displayName ?? '',
       theme: getTheme(currentTheme)

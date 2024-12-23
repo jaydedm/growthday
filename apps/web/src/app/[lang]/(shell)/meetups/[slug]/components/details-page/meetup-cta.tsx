@@ -218,7 +218,7 @@ function JoinButton({
     <>
       <CommunityGuidelinesDialog
         {...bindDialog(communityGuidelinesDialogState)}
-        onAccept={() => {
+        onAccept={() =>
           handleUpdateAttributes({
             userAttributes: {
               'custom:community_terms_ack': dayjs
@@ -226,12 +226,13 @@ function JoinButton({
                 .format('YYYY-MM-DD HH:mm:ss Z')
                 .replace(/([+-]\d{2}):(\d{2})$/, '$1$2')
             }
-          });
-        }}
+          })
+        }
       />
       <LoadingButton
         disabled={disabled}
         onClick={handleClick}
+        loading={isPending}
         variant={buttonVariant}
         size={buttonSize}
       >

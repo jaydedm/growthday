@@ -1,5 +1,6 @@
 import { RenderHTML } from '@/libs/editor/html';
 import { Trans } from '@lingui/macro';
+import LoadingButton from '@mui/lab/LoadingButton';
 import {
   Box,
   Button,
@@ -62,7 +63,7 @@ guidelines and you also agree to not encourage others to violate these guideline
 `;
 
 export type CommunityGuidelinesDialogProps = DialogProps & {
-  onAccept?: any;
+  onAccept?(): void | Promise<void>;
   reviewing?: boolean;
 };
 
@@ -77,9 +78,16 @@ export function CommunityGuidelinesDialog({
     setIsChecked(event.target.checked);
   };
 
+  const [loading, setLoading] = useState(false);
   const handleAccept = () => {
     if (isChecked && onAccept) {
-      onAccept();
+      try{
+        
+        setLoading(true);
+        onAccept();
+      }finally{
+        setLoading(false);
+      }
     }
   };
 
@@ -110,16 +118,17 @@ export function CommunityGuidelinesDialog({
                 Cancel
               </Trans>
             </Button>
-            <Button
+            <LoadingButton
               onClick={handleAccept}
               disabled={!isChecked}
               color="primary"
               variant="contained"
+              loading={loading}
             >
               <Trans id="meetup.details.communityGuidelines.accept">
                 Accept
               </Trans>
-            </Button>
+            </LoadingButton>
           </>
         ) : (
           <Button onClick={props.onClose as () => void}>
