@@ -23,7 +23,7 @@
     "tsx": "^4.19.2"
   },
   "devDependencies": {
-    "@aws-sdk/client-translate": "^3.712.0",
+    "@aws-sdk/client-translate": "^3.716.0",
     "xml2js": "^0.6.2"
   }
 }
