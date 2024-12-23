@@ -13,6 +13,7 @@ class Progress {
     
     /// Check if the item exists as recently played. If not, create the recently played.
     /// For replay, the item will be recentlyPlayed. For courses, item will be recentlyPlayed.children
+    @MainActor
     func create(_ item: AVPlayerItem, playbackPercentage: Double = 0) async {
         let existingRecentlyPlayed = await getRecentlyPlayed(for: item)
         
@@ -54,6 +55,7 @@ class Progress {
         }
     }
     
+    @MainActor
     func update(_ playbackPercentage: Double) async {
         guard var recentlyPlayed else { return }
         
@@ -94,6 +96,7 @@ class Progress {
         return !progress.isEmpty
     }
     
+    @MainActor
     private func updateCoursePlaybackProgress() async {
         guard let currentEntity, let courseId = currentEntity.rootEntityId else { return }
         guard currentEntity.entityType == .courseLesson else { return }
@@ -104,6 +107,7 @@ class Progress {
         recentlyPlayed?.playbackPercentage = playbackPercentage
     }
     
+    @MainActor
     private func getRecentlyPlayed(for item: AVPlayerItem) async -> RecentlyPlayed? {
         guard let id = await getId(for: item) else { return nil }
         guard let entity = await GrowthDayAPI.query(request: .getEntity(id: id)) else { return nil }
