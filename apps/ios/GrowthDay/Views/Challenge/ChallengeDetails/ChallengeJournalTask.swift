@@ -18,6 +18,8 @@ struct ChallengeJournalTask: View {
     }
     
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         VStack(alignment: .leading, spacing: 8) {
             if viewModel.isLoading {
                 ProgressView()

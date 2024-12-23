@@ -135,6 +135,7 @@ extension GraphQLRequest {
                    customPrompts
                    responses
                    createdAt
+                   parentId
                }
                nextToken
              }
