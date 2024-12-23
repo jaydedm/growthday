@@ -1238,6 +1238,11 @@
     "tabComments": "Chat",
     "tabNotes": "Notes"
   },
+  "not-found-template": {
+    "cta": "Back to Home",
+    "description": "Let's get you back on the right path.",
+    "title": "Page not found"
+  },
   "note-editor": {
     "delete": "Delete"
   },

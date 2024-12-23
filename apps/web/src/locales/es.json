@@ -40,6 +40,10 @@
       "item": "Imagen del carrusel de autenticación {número}"
     }
   },
+  "bricked": {
+    "description": "Plan de actualización para continuar.",
+    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!"
+  },
   "campaign-form": {
     "card-label": "Detalles de la tarjeta",
     "email-label": "Dirección de correo electrónico",
@@ -1234,6 +1238,11 @@
     "tabComments": "Charla",
     "tabNotes": "Notas"
   },
+  "not-found-template": {
+    "cta": "Volver a Inicio",
+    "description": "Vamos a volver al camino correcto.",
+    "title": "No se encontró la página"
+  },
   "note-editor": {
     "delete": "Borrar"
   },
@@ -1945,9 +1954,5 @@
     "max-length": "Debe tener menos de {maxLength} caracteres",
     "password-match": "Las contraseñas que has introducido no coinciden",
     "required": "Necesario"
-  },
-  "bricked": {
-    "description": "Plan de actualización para continuar.",
-    "title": "¿Te sientes inspirado? <0/>¡Disfruta de la experiencia completa!"
   }
 }

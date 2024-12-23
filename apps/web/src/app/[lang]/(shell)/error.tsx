@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { Box, Button, Paper, Typography } from '@mui/material';
 import { Trans } from '@lingui/macro';
 import Image from 'next/image';
@@ -12,6 +13,11 @@ interface ErrorProps {
 }
 
 export default function Error({ error, reset }: ErrorProps) {
+  
+  useEffect(() => {
+    console.error(error.name, error.message);
+  }, [error]);
+
   return (
     <PageLayout maxWidth="md" sx={{ minHeight: 'calc(100vh - 80px)'}}>
       <Paper sx={{ p: 5 }}>
