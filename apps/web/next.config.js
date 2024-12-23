@@ -108,6 +108,11 @@ const nextConfig = {
         permanent: false
       },
       {
+        source: '/live/:slug*',
+        destination: '/signup/events/:slug*',
+        permanent: false
+      },
+      {
         source: '/login',
         destination: '/sign-in',
         permanent: false

@@ -440,6 +440,11 @@
   "error": {
     "something-went-wrong": "Quelque chose s'est mal passé! Veuillez réessayer."
   },
+  "event-sign-up": {
+    "button": "Créer un compte",
+    "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>.",
+    "title": "Créez votre compte gratuit pour regarder"
+  },
   "events": {
     "emptyStateTitle": "Aucun événement n'a été trouvé",
     "emptyStateTitleAlt": "Aucun événement n'a été trouvé"
@@ -1020,6 +1025,11 @@
   },
   "lifescore": {
     "recommedations": "Recommandé pour vous"
+  },
+  "meetup-sign-up": {
+    "button": "Créer un compte",
+    "spam-warning": "Vous êtes à un pas d'une croissance extraordinaire dans votre vie. Désabonnez-vous à tout moment. En vous inscrivant, vous acceptez nos <0>conditions d'utilisation</0> et notre <1>politique de confidentialité</1>.",
+    "title": "Créez votre compte gratuit pour regarder"
   },
   "meetup": {
     "details": {

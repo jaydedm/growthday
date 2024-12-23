@@ -7,6 +7,8 @@ import { Chip } from '@mui/material';
 import { useGetMeetup } from '../../../api/get/get-client';
 import { isAttending, isHost } from '../../../utils/attendee-status';
 import { MeetupSelectedSet } from '../../../api/get/query-options';
+import { EventAutoRsvp } from '@/app/[lang]/(shell)/learn/components/live-events/live-event-auto-join';
+import { EventRsvpParentType, MeetupLiveState } from '@/__generated__/API';
 
 export type RsvpStatusWithMeetupProps = {
   meetup: MeetupSelectedSet;
@@ -53,5 +55,15 @@ export function RsvpStatus({ meetupSlug }: RsvpStatusProps) {
     return null;
   }
 
-  return <RsvpStatusWithMeetup meetup={meetup} />;
+  return (
+    <>
+      <RsvpStatusWithMeetup meetup={meetup} />;
+      <EventAutoRsvp
+        parentId={meetup.slugId}
+        parentType={EventRsvpParentType.MEETUP}
+        startTime={meetup?.startTime ?? ''}
+        liveState={meetup?.liveState as MeetupLiveState}
+      />
+    </>
+  );
 }

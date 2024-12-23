@@ -1,4 +1,9 @@
-export const PUBLIC_ROUTES = ['/campaign', '/campaign/[slug]'];
+export const PUBLIC_ROUTES = [
+  '/campaign',
+  '/campaign/[slug]',
+  '/signup/events/[slug]',
+  '/signup/meetups/[slug]'
+];
 
 export const AUTH_ROUTES = [
   '/sign-in',

@@ -53,3 +53,47 @@ export function getMeetupQuery(
     }
   };
 }
+
+export const meetupPreviewSelectionSet = [
+  'slugId',
+  'title',
+  'agenda',
+  'thumbnail.*'
+] as const;
+
+export type MeetupPreview = SelectionSet<
+  Schema['Meetup']['type'],
+  typeof meetupPreviewSelectionSet
+>;
+
+export const getMeetupPreviewQueryKey = (slugId: MeetupPreview['slugId']) => [
+  'GetMeetupPreview',
+  { slugId }
+];
+
+export function getMeetupPreviewQuery(
+  slugId: MeetupPreview['slugId'],
+  graphql: GraphqlClient
+) {
+  return {
+    queryKey: getMeetupPreviewQueryKey(slugId),
+    enabled: Boolean(slugId),
+    queryFn: async () => {
+      if (!slugId) {
+        return null;
+      }
+      const response = await graphql.models.Meetup.get(
+        { slugId },
+        {
+          selectionSet: meetupPreviewSelectionSet
+        }
+      );
+
+      if (response.errors?.length) {
+        throw response.errors;
+      }
+
+      return response.data;
+    }
+  };
+}

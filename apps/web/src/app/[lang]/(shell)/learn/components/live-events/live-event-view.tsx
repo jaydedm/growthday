@@ -1,7 +1,11 @@
 'use client';
 
 import { useMemo } from 'react';
-import { AssetType, EntityLiveState } from '@/__generated__/API';
+import {
+  AssetType,
+  EntityLiveState,
+  EventRsvpParentType
+} from '@/__generated__/API';
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
 import { RenderHTML } from '@/libs/editor/html';
 import { findEntityAssets } from '@/utils/find-entity';
@@ -18,6 +22,7 @@ import { LiveEventHeader } from './live-event-header';
 import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useParams } from 'next/navigation';
 import { useOnUpdateSocialProof } from '@/api/social-proof/use-on-update-social-proof';
+import { EventAutoRsvp } from './live-event-auto-join';
 
 export type EntityViewProps = {
   parentEntity?: ParentEntityItem;
@@ -40,6 +45,14 @@ export function LiveEventView({ parentEntity, entity }: EntityViewProps) {
 
   return (
     <>
+      {entityData && (
+        <EventAutoRsvp
+          parentId={entityData.id}
+          parentType={EventRsvpParentType.EVENT}
+          startTime={entityData?.startTime ?? ''}
+          liveState={entityData.liveState as EntityLiveState}
+        />
+      )}
       {entityData && <LiveEventHeader entity={entityData} />}
 
       <Card sx={{ overflow: 'visible' }}>

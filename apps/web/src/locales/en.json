@@ -440,6 +440,11 @@
   "error": {
     "something-went-wrong": "Something went wrong! Please try again."
   },
+  "event-sign-up": {
+    "button": "Create Account",
+    "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>.",
+    "title": "Create your free account to watch"
+  },
   "events": {
     "emptyStateTitle": "No courses found",
     "emptyStateTitleAlt": "No events found"
@@ -1020,6 +1025,11 @@
   },
   "lifescore": {
     "recommedations": "Recommended For You"
+  },
+  "meetup-sign-up": {
+    "button": "Create Account",
+    "spam-warning": "You're one step away from extraordinary growth in your life. Unsubscribe anytime. By registering, you agree to our <0>terms of use</0> and <1>privacy policy</1>.",
+    "title": "Create your free account to watch"
   },
   "meetup": {
     "details": {
