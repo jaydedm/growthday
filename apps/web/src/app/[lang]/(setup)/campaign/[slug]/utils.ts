@@ -1,4 +1,7 @@
+import { authStore } from '@/stores/auth-store';
+import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 import jsCookie from 'js-cookie';
+import urlJoin from 'proper-url-join';
 import { Offering, OfferingGql } from './api/types';
 
 export function isFreeOffering(offering?: Offering | OfferingGql | null) {
@@ -8,6 +11,29 @@ export function isFreeOffering(offering?: Offering | OfferingGql | null) {
 
 export function skipOnboarding() {
   jsCookie.set('skip-onboarding', 'true');
+}
+
+export function campaignRedirectUrl(
+  offeringRedirectUrl?: string | null | undefined
+) {
+  const user = authStore.get.user();
+  const isProfileComplete = user?.['custom:profile_completed'] === 'true';
+
+  const redirectUrl = offeringRedirectUrl
+    ? urlJoin(offeringRedirectUrl, {
+        query: { join: 'true' }
+      })
+    : '';
+
+  if (!isProfileComplete) {
+    if (redirectUrl) {
+      setRedirectCookie(redirectUrl);
+    }
+
+    return '/profile/complete';
+  }
+
+  return redirectUrl || getRedirectCookie();
 }
 
 export function getMarketingReferralCookie(): string | null {

@@ -1,5 +1,6 @@
+import { RedirectProvider } from '@/providers/redirect-provider';
 import { authStore } from '@/stores/auth-store';
-import { setRedirectUrl } from '@/utils/redirect';
+import { setRedirectCookie } from '@/utils/redirect';
 import dayjs from 'dayjs';
 import { Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
@@ -14,7 +15,7 @@ function AuthProviderListener() {
 
   useEffect(() => {
     if (error === 'RefreshAccessTokenError') {
-      setRedirectUrl();
+      setRedirectCookie();
       void authStore.set.signOut();
     }
   }, [error]);
@@ -67,6 +68,7 @@ export function AuthProvider({ session, children }: AuthProviderProps) {
       refetchWhenOffline={false}
     >
       <AuthProviderListener />
+      <RedirectProvider />
       {children}
     </SessionProvider>
   );

@@ -5,7 +5,7 @@ import {
   SignInCredentialsInput,
   SignInTokensInput
 } from '@/stores/auth-store';
-import { getRedirectUrl } from '@/utils/redirect';
+import { getRedirectCookie } from '@/utils/redirect';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -108,7 +108,7 @@ export function ConfirmResetPasswordForm({
       };
       await authStore.set.signIn(credentialsInput, true);
 
-      const redirectUrl = getRedirectUrl();
+      const redirectUrl = getRedirectCookie();
       router.replace(redirectUrl);
       snackbarStore.set.create(
         'success',

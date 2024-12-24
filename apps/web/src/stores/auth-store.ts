@@ -6,7 +6,7 @@ import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
 import { playerStore } from '@/stores/player-store';
 import { AnalyticsProps } from '@/types';
-import { getRedirectUrl } from '@/utils/redirect';
+import { getRedirectCookie } from '@/utils/redirect';
 import { CredentialsAndIdentityId } from '@aws-amplify/core';
 import { Session } from 'next-auth';
 import { signIn, signOut, getSession } from 'next-auth/react';
@@ -167,7 +167,7 @@ export const authStore = createStore('auth')<AuthStore>({
       const session = await getSession();
       set.session(session);
       if (!skipRedirect) {
-        const redirectUrl = getRedirectUrl();
+        const redirectUrl = getRedirectCookie();
         window.location.search = '';
         window.location.pathname = redirectUrl;
       }
@@ -195,7 +195,7 @@ export const authStore = createStore('auth')<AuthStore>({
       const session = await getSession();
       set.session(session);
       if (!skipRedirect) {
-        const redirectUrl = getRedirectUrl();
+        const redirectUrl = getRedirectCookie();
         window.location.search = '';
         window.location.pathname = redirectUrl;
       }

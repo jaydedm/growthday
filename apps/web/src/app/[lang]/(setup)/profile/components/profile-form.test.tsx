@@ -49,13 +49,6 @@ describe('ProfileForm', () => {
       update: mockUpdateSession
     });
 
-    const mockRefresh = jest.fn();
-    const mockReplace = jest.fn();
-    (useRouter as jest.Mock).mockReturnValue({
-      replace: mockReplace,
-      refresh: mockRefresh
-    });
-
     render(<ProfileForm />, { catalog: english });
 
     await user.type(
@@ -93,9 +86,5 @@ describe('ProfileForm', () => {
         'custom:profile_completed': 'true'
       });
     });
-
-    expect(mockRefresh).toHaveBeenCalled();
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(mockReplace).toHaveBeenCalledWith('/');
   });
 });

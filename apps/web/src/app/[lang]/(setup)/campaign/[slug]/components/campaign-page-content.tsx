@@ -1,5 +1,6 @@
 'use client';
 
+import { getRedirectCookie } from '@/utils/redirect';
 import urlJoin from 'proper-url-join';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
@@ -17,7 +18,8 @@ import { campaignStore } from '../store/campaign-store';
 import {
   skipOnboarding,
   isFreeOffering,
-  getMarketingReferralCookie
+  getMarketingReferralCookie,
+  campaignRedirectUrl
 } from '../utils';
 import { useRouter } from '@/hooks/use-router';
 import { usePathname } from 'next/navigation';
@@ -113,16 +115,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
-      const user = authStore.get.user();
-      const isProfileComplete = user?.['custom:profile_completed'] === 'true';
-
-      const offeringRedirectUrl = mainOffering?.redirectUrl
-        ? urlJoin(mainOffering?.redirectUrl, { query: { join: 'true' } })
-        : '';
-
-      const redirectUrl =
-        offeringRedirectUrl || (isProfileComplete ? '/' : '/profile/complete');
-
+      const redirectUrl = campaignRedirectUrl(mainOffering?.redirectUrl);
       router.replace(redirectUrl);
     }
   };

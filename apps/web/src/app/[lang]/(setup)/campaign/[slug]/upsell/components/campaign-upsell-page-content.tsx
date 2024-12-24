@@ -2,12 +2,12 @@
 
 import { isMembershipProduct } from '@/api/purchase/utils';
 import {
+  campaignRedirectUrl,
   getMarketingReferralCookie,
   isFreeOffering
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { authStore } from '@/stores/auth-store';
 import dynamic from 'next/dynamic';
-import urlJoin from 'proper-url-join';
 import { usePurchaseProducts } from '@/api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
 import { Product } from '@/api/payments/types';
@@ -184,18 +184,9 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         return;
       }
     }
-    const user = authStore.get.user();
-    const isProfileComplete = user?.['custom:profile_completed'] === 'true';
-
-    const offeringRedirectUrl = offeringStack?.offering?.redirectUrl
-      ? urlJoin(offeringStack?.offering?.redirectUrl, {
-          query: { join: 'true' }
-        })
-      : '';
-
-    const redirectUrl =
-      offeringRedirectUrl || (isProfileComplete ? '/' : '/profile/complete');
-
+    const redirectUrl = campaignRedirectUrl(
+      offeringStack?.offering?.redirectUrl
+    );
     router.replace(redirectUrl);
   };
 

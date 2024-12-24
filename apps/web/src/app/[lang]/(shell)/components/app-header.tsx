@@ -1,7 +1,7 @@
 'use client';
 
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
-import { setRedirectUrl } from '@/utils/redirect';
+import { setRedirectCookie } from '@/utils/redirect';
 import dynamic from 'next/dynamic';
 import { useLingui } from '@lingui/react';
 import { SearchBar } from '../search/components/search-bar';
@@ -170,7 +170,7 @@ export function AppHeader() {
                 color="inherit"
                 href="/sign-up"
                 onClick={() => {
-                  setRedirectUrl();
+                  setRedirectCookie();
                   handleClick('nav-sign-up');
                 }}
                 aria-label={i18n.t('app-header.sign-up')}

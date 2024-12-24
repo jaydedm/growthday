@@ -3,9 +3,10 @@
 import { useGetChallengeProgress } from '@/api/challenges/get';
 import { ParentEntityItem } from '@/api/entities/types';
 import { useGetSocialProof } from '@/api/social-proof/read';
+import { useSearchParams } from 'next/navigation';
 import { useChallengeProgressId } from '../../challenges/hooks/use-challenge-progress-id';
 import { challengesStore } from '@/stores/challenges-store';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ChallengeAutoJoin } from './challenge-auto-join';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { PageTitle } from '@/components/page-title';
@@ -48,6 +49,10 @@ export function ChallengeView({
 
   const { data: socialProof } = useGetSocialProof(entity.id);
 
+  const searchParams = useSearchParams();
+
+  const shouldAutoJoin = searchParams.get('join') === 'true';
+
   const {
     totalDaysCount,
     totalTasksCount,
@@ -63,7 +68,11 @@ export function ChallengeView({
 
   return (
     <>
-      <ChallengeAutoJoin entity={entity} canJoin={canJoin} />
+      <ChallengeAutoJoin
+        entity={entity}
+        canJoin={canJoin}
+        shouldAutoJoin={shouldAutoJoin}
+      />
       <Stack
         flexWrap="wrap"
         justifyContent={{ xs: 'flex-start', md: 'space-between' }}
@@ -71,7 +80,7 @@ export function ChallengeView({
         direction={{ xs: 'column', md: 'row' }}
       >
         <PageTitle title={entity.title} />
-        {canJoin && (
+        {!shouldAutoJoin && canJoin && (
           <LoadingButton
             variant={isComplete ? 'outlined' : 'contained'}
             loading={isJoining}

@@ -13,7 +13,6 @@ import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { useRouter } from '@/hooks/use-router';
 import {
   FormContainer,
   PasswordElement,
@@ -43,7 +42,6 @@ function validationSchemaResolver(i18n: I18n) {
 export function ProfileForm() {
   const user = authStore.get.user();
   const { i18n } = useLingui();
-  const router = useRouter();
   const {
     value: isLoading,
     setTrue: startLoading,
@@ -90,8 +88,6 @@ export function ProfileForm() {
         type: 'FORM',
         parent_id: 'Complete Profile Page'
       });
-      router.refresh();
-      router.replace('/');
     } catch (error: any) {
       const message = getAuthErrorMessage({
         error,
@@ -111,7 +107,7 @@ export function ProfileForm() {
             id="first-name-input"
             data-testid="first-name-input"
             name="given_name"
-            autoComplete='given-name'
+            autoComplete="given-name"
             label={
               <Trans id="profile-complete-form.first-name-label">
                 First Name
@@ -143,7 +139,7 @@ export function ProfileForm() {
             id="last-name-input"
             data-testid="last-name-input"
             name="family_name"
-            autoComplete='family-name'
+            autoComplete="family-name"
             label={
               <Trans id="profile-complete-form.last-name-label">
                 Last Name
@@ -177,7 +173,7 @@ export function ProfileForm() {
           data-testid="password-input"
           name="password"
           type="password"
-          autoComplete='new-password'
+          autoComplete="new-password"
           label={
             <Trans id="profile-complete-form.password-label">Password</Trans>
           }

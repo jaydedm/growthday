@@ -5,7 +5,7 @@ import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
 import { appStore } from '@/stores/app-store';
 import { authStore } from '@/stores/auth-store';
-import { setRedirectUrl } from '@/utils/redirect';
+import { setRedirectCookie } from '@/utils/redirect';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -349,7 +349,7 @@ export function NavbarPopoverMenu() {
               message: 'Sign in'
             })}
             onClick={() => {
-              setRedirectUrl();
+              setRedirectCookie();
               handleClick('nav-sign-in');
               popupState.close();
             }}
@@ -369,13 +369,13 @@ export function NavbarPopoverMenu() {
           aria-label={
             isDarkMode
               ? i18n.t({
-                id: 'user-profile-menu.appearanceDark',
-                message: 'Appearance: Dark'
-              })
+                  id: 'user-profile-menu.appearanceDark',
+                  message: 'Appearance: Dark'
+                })
               : i18n.t({
-                id: 'user-profile-menu.appearanceLight',
-                message: 'Appearance: Light'
-              })
+                  id: 'user-profile-menu.appearanceLight',
+                  message: 'Appearance: Light'
+                })
           }
         >
           <ListItemIcon>
@@ -434,7 +434,7 @@ export function NavbarPopoverMenu() {
                 message: 'Log out'
               })}
               onClick={() => {
-                setRedirectUrl();
+                setRedirectCookie();
                 handleClick('nav-logout');
                 popupState.close();
               }}
@@ -461,7 +461,7 @@ export function NavbarPopoverMenu() {
             href="/sign-up"
             aria-label={i18n.t('user-profile-menu.sign-up')}
             onClick={() => {
-              setRedirectUrl();
+              setRedirectCookie();
               handleClick('nav-sign-up');
             }}
           >
