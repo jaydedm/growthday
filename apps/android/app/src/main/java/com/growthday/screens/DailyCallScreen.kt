@@ -55,8 +55,10 @@ import com.growthday.models.DailyCallViewModel
 import com.growthday.models.ParticipantDetails
 import com.growthday.models.ParticipantDetails.Id
 import com.growthday.models.SnackbarManager
+import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.DailyCallState
 import com.growthday.models.state.EndCallState
+import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.models.state.ParticipantsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.InitializeCallClient
@@ -66,11 +68,10 @@ import com.growthday.styles.Error400
 import com.growthday.styles.Neutral50
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.remainingFormatTime
-import com.growthday.utils.LockInPortraitMode
-import com.growthday.utils.HideMiniPlayer
 import com.growthday.utils.KeepScreenIdle
 import com.growthday.utils.KeepScreenOn
+import com.growthday.utils.LockInPortraitMode
+import com.growthday.utils.remainingFormatTime
 import com.growthday.views.DialogButton
 import com.growthday.views.DialogComponent
 import com.growthday.views.MediaNote
@@ -106,12 +107,16 @@ fun DailyCallScreen(
     val scope = rememberCoroutineScope()
     var hasNavigatedUp by remember { mutableStateOf(false) }
     var setToIdle by remember { mutableStateOf(false) }
+    val playerModel = rememberPlayerViewModel()
 
     if (setToIdle) {
         KeepScreenIdle()
     }
 
     DisposableEffect(Unit) {
+        playerModel.stop()
+        MediaPlayerUIState.reset()
+
         onDispose {
             setToIdle = true
         }
@@ -228,8 +233,6 @@ fun DailyCallScreen(
                 }
 
                 is DailyCallState.Data -> {
-                    HideMiniPlayer()
-
                     val data = state as DailyCallState.Data
                     val callState = data.participantsState
 
