@@ -2,6 +2,7 @@ import AWSCognitoAuthPlugin
 import Amplify
 import Foundation
 import JWTDecode
+import SwiftUI
 
 @Observable
 class AuthSessionModel {
@@ -16,31 +17,24 @@ class AuthSessionModel {
         self.user = User()
 
         Task {
-            let session = try await authService.fetchAuthSession(options: nil)
-            if session.isSignedIn {
-                self.authUser = try await authService.getCurrentUser()
-                authStatus = .signedIn
-                await populateUserAttributes()
-            } else {
-                authStatus = .signedOut
-            }
             do {
-                let session = try await authService.fetchAuthSession(
-                    options: nil)
-                if session.isSignedIn {
-                    let _ = try await authService.getCurrentUser()
-                    authStatus = .signedIn
-                    await populateUserAttributes()
-                } else {
-                    authStatus = .signedOut
-                }
+                let session = try await authService.fetchAuthSession(options: nil)
+                
+                    if session.isSignedIn {
+                        let _ = try await authService.getCurrentUser()
+                        await populateUserAttributes()
+                        withAnimation { authStatus = .signedIn }
+                    } else {
+                        withAnimation { authStatus = .signedOut }
+                    }
             } catch {
                 print("Failed to fetch session: \(error)")
-                authStatus = .signedOut
+                withAnimation { authStatus = .signedOut }
             }
         }
     }
 
+    @MainActor
     func signIn(email: String, password: String) async throws {
         let options = AWSAuthSignInOptions(
             authFlowType: .userPassword
@@ -60,8 +54,8 @@ class AuthSessionModel {
             )
             
             if signInResult.isSignedIn {
-                authStatus = .signedIn
                 await populateUserAttributes()
+                withAnimation { authStatus = .signedIn }
             }
         } catch let error as AuthError {
             if error.errorDescription.contains("PASSWORD_MIGRATION_REQUIRED") {
@@ -72,8 +66,8 @@ class AuthSessionModel {
                 )
                 
                 if signInResult.isSignedIn {
-                    authStatus = .signedIn
                     await populateUserAttributes()
+                    withAnimation { authStatus = .signedIn }
                 }
             } else {
                 throw AuthError(errorDescription: "Incorrect Username or Password", error: error)
@@ -82,7 +76,7 @@ class AuthSessionModel {
     }
 
     @MainActor
-    private func populateUserAttributes() async {
+    func populateUserAttributes() async {
         do {
             let attributes = try await fetchAttributes()
             user?.populate(with: attributes)
@@ -117,6 +111,7 @@ class AuthSessionModel {
     }
 
     /// Updates the specified user attribute.
+    @MainActor
     func updateAttribute(attributeName: AuthUserAttributeKey, value: String)
         async
     {
@@ -140,6 +135,7 @@ class AuthSessionModel {
         }
     }
 
+    @MainActor
     func completeProfile(
         firstName: String,
         lastName: String,
@@ -154,11 +150,9 @@ class AuthSessionModel {
                     phoneNumber: phoneNumber
                 )
         )
-
-        // Refresh our local attributes
-        await populateUserAttributes()
     }
 
+    @MainActor
     func socialSignIn(
         authProvider: AuthProvider,
         presentationAnchor: AuthUIPresentationAnchor? = nil
@@ -167,11 +161,12 @@ class AuthSessionModel {
             for: authProvider, presentationAnchor: presentationAnchor,
             options: .preferPrivateSession())
         if signInResult.isSignedIn {
-            authStatus = .signedIn
             await populateUserAttributes()
+            withAnimation { authStatus = .signedIn }
         }
     }
 
+    @MainActor
     func signUp(email: String, password: String) async throws {
         let options = AuthSignUpRequest.Options(
             userAttributes: [
@@ -200,10 +195,12 @@ class AuthSessionModel {
         }
     }
 
+    @MainActor
     func resetPassword(email: String) async throws {
         _ = try await Amplify.Auth.resetPassword(for: email)
     }
 
+    @MainActor
     func confirmResetPassword(
         username: String,
         newPassword: String,
@@ -216,13 +213,15 @@ class AuthSessionModel {
         )
     }
 
+    @MainActor
     func signOut() async {
         _ = await authService.signOut(options: nil)
-        authStatus = .signedOut
+        withAnimation { authStatus = .signedOut }
         self.user?.email = nil
         self.user?.userId = nil
     }
 
+    @MainActor
     static func getCurrentUser() async -> AuthUser? {
         do {
             return try await Amplify.Auth.getCurrentUser()
@@ -278,6 +277,10 @@ class User {
             phoneNumber = value
         case .zoneInfo:
             timezone = value
+        case .custom(let key):
+            if key == "profile_completed" {
+                profileCompleted = Bool(value) ?? false
+            }
         default:
             print("Unhandled attribute key: \(attributeName)")
         }

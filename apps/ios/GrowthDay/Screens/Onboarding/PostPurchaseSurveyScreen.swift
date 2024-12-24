@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PostPurchaseSurveyScreen: View {
-    var onComplete: () -> Void
+    var onComplete: () async -> Void
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @State private var currentStep: Int = 1 // Step 1 or Step 2
     @State private var selectedRole: UserAttributesSurveyCustCategory? = nil
@@ -118,8 +118,7 @@ struct PostPurchaseSurveyScreen: View {
             }
             userProfile?.attributes?.surveyInterests = selectedInterests
             await userProfileViewModel.update(profile: userProfile!)
-            
-            onComplete()
+            await onComplete()
         }
     }
     

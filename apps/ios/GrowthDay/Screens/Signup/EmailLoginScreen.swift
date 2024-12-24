@@ -110,6 +110,8 @@ struct EmailLoginScreen: View {
             return
         }
         
+        dismissKeyboard()
+        
         // Attempt sign in
         do {
             try await authSession.signIn(email: email, password: password)

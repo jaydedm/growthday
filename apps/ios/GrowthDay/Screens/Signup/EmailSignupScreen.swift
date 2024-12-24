@@ -95,6 +95,8 @@ struct EmailSignupScreen: View {
                 "Password must have at least 8 characters. Choose a mixture of upper and lower case letters, numbers, and symbols."
             return
         }
+        
+        dismissKeyboard()
 
         Analytics.track(
             event: Click(

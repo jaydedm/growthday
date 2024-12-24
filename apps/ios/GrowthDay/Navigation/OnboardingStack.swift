@@ -1,14 +1,13 @@
 import SwiftUI
 
 struct OnboardingStack: View {
-    var onComplete: () -> Void
-    
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(UserProfileViewModel.self) var userProfileViewModel
-    @State private var currentScreen: OnboardingScreen = .intentCollection
+    @State private var currentScreen: OnboardingScreen? = nil
     @State var didPurchase: Bool = false
+    @AppStorage("onboardingScreen") var onboardingScreen: OnboardingScreen?
     
-    enum OnboardingScreen {
+    enum OnboardingScreen: String {
         case intentCollection
         case upsellValue
         case paywall
@@ -28,6 +27,7 @@ struct OnboardingStack: View {
     }
     
     private func transitionScreen(to screen: OnboardingScreen) {
+        onboardingScreen = screen
         withAnimation {
             currentScreen = screen
         }
@@ -76,21 +76,29 @@ struct OnboardingStack: View {
                         transitionScreen(to: .postPurchaseSurvey)
                         
                     } else {
-                        onComplete()
+                        await authSession.updateAttribute(attributeName: .custom("profile_completed"), value: "true")
+                        await authSession.populateUserAttributes()
                     }
                     
                 })
             case .postPurchaseSurvey:
                 PostPurchaseSurveyScreen(
                     onComplete: {
-                        onComplete()
+                        await authSession.updateAttribute(attributeName: .custom("profile_completed"), value: "true")
+                        await authSession.populateUserAttributes()
                     }
                 )
+            case .none:
+                VStack {}
+                .frame(maxHeight: .infinity)
+                .background(.neutral50)
             }
         }
-        .onAppear{
-            if userProfileViewModel.hasOnboarded && !(authSession.user?.profileCompleted ?? false){
-                currentScreen = .profileCompletion
+        .onFirstAppear {
+            if let onboardingScreen {
+                transitionScreen(to: onboardingScreen)
+            } else {
+                transitionScreen(to: .intentCollection)
             }
         }
         .environment(userProfileViewModel)

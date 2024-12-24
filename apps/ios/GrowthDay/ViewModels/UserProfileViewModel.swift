@@ -5,7 +5,6 @@ import Amplify
 class UserProfileViewModel {
     var userProfile: UserProfile?
     var isEditModalPresented: Bool = false
-    var hasOnboarded: Bool = false
     
     // Fetch the current user's profile from the server
     @MainActor
@@ -21,7 +20,6 @@ class UserProfileViewModel {
         
         if let result = await GrowthDayAPI.query(request: .getUserProfile(owner: userId)) {
             self.userProfile = result
-            self.hasOnboarded = !(result.attributes?.intents?.isEmpty ?? true)
         }
     }
 
@@ -67,7 +65,6 @@ class UserProfileViewModel {
     func create(profile: UserProfile) async {
         if let createdProfile = await GrowthDayAPI.mutate(request: .create(profile, authMode: .amazonCognitoUserPools)) {
             self.userProfile = createdProfile
-            self.hasOnboarded = !(createdProfile.attributes?.intents?.isEmpty ?? true)
         }
     }
     

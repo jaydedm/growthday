@@ -7,7 +7,6 @@ struct AppNavigator: View {
     @Environment(\.modelContext) private var modelContext
     @State private var alertPopup = AlertPopupModel()
     @State private var userProfileViewModel = UserProfileViewModel()
-    @State private var currentScreen: MainViewStacks = .initializing
 
     private func handleUserChange() {
         Task {
@@ -16,14 +15,6 @@ struct AppNavigator: View {
             {
                 await signInUser(userId, user)
                 await userProfileViewModel.refetch()
-
-                transitionScreen(
-                    to: userProfileViewModel.hasOnboarded && (authSession.user?.profileCompleted ?? false)
-                        ? .authenticated : .onboarding)
-            } else if authSession.authStatus == .signedOut {
-                transitionScreen(to: .unauthenticated)
-            } else if authSession.authStatus == .initializing {
-                transitionScreen(to: .initializing)
             }
         }
     }
@@ -43,35 +34,22 @@ struct AppNavigator: View {
         Analytics.reset()
     }
 
-    private func transitionScreen(to screen: MainViewStacks) {
-        withAnimation {
-            currentScreen = screen
-        }
-    }
-
-    enum MainViewStacks {
-        case initializing
-        case unauthenticated
-        case onboarding
-        case authenticated
-    }
-
     var body: some View {
-        Group {
-            switch currentScreen {
+        VStack {
+            switch authSession.authStatus {
             case .initializing:
                 ProgressScreen()
-            case .unauthenticated:
+            case .signedOut:
                 UnauthenticatedStack()
-            case .onboarding:
-                OnboardingStack(
-                    onComplete: {
-                        transitionScreen(to: .authenticated)
-                    }
-                )
-                .environment(authSession)
-            case .authenticated:
-                AuthenticatedStack()
+                    .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedOut)
+            case .signedIn:
+                if authSession.user?.profileCompleted == true {
+                    AuthenticatedStack()
+                        .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
+                } else {
+                    OnboardingStack()
+                        .animation(Animation.easeOut.delay(0.1), value: authSession.authStatus == .signedIn)
+                }
             }
         }
         .task { await authSession.onAppear() }
@@ -84,6 +62,7 @@ struct AppNavigator: View {
         }
         .environment(alertPopup)
         .environment(userProfileViewModel)
+        .environment(authSession)
         .modelContainer(for: [
             DashboardCardItemModel.self,
             UnsavedJournal.self,
