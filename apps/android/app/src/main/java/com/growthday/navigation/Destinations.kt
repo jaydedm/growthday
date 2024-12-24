@@ -324,6 +324,18 @@ sealed class Screen(
         navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
     )
 
+    data object ChallengeJournalCreate : Screen(
+        "/challenge/journal/{parentId}",
+        R.string.journal_label,
+        readableName = "Challenge Journal Create",
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = "$ROOT_URI/challenge/journal/{parentId}"
+            }
+        ),
+        navArgs = listOf(navArgument("parentId") { type = NavType.StringType })
+    )
+
     data object NoteDetail : Screen(
         "/notes/detail/{noteId}",
         R.string.notes_label,
@@ -355,17 +367,6 @@ sealed class Screen(
         "menu",
         R.string.you_label,
         readableName = "You",
-    )
-
-    data object ChallengeJournalCreate : Screen(
-        "/challenge/journal",
-        R.string.journal_label,
-        readableName = "Challenge Journal Create",
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = "$ROOT_URI/challenge/journal"
-            }
-        ),
     )
 
     data object ViewAll : Screen(

@@ -542,18 +542,24 @@ fun AuthenticatedStack(
                     }
                 }
                 composable(
-                    route = Screen.ChallengeJournalCreate.route,
+                    route = Screen.ChallengeJournalCreate.routeTemplate,
                     deepLinks = Screen.ChallengeJournalCreate.deepLinks,
-                ) { _ ->
-                    CreateJournal(
-                        onBackNav = {
-                            navController.popBackStack()
-                        },
-                        onJournalCreated = {
-                            navController.popBackStack()
-                        },
-                        isPromptSelected = false
-                    )
+                    arguments = Screen.ChallengeJournalCreate.navArgs,
+                ) { backStackEntry ->
+                    backStackEntry.arguments?.let {
+                        it.getString("parentId")?.let { url -> Uri.decode(url) }?.let { parentId ->
+                            CreateJournal(
+                                parentId = parentId,
+                                onBackNav = {
+                                    navController.popBackStack()
+                                },
+                                onJournalCreated = {
+                                    navController.popBackStack()
+                                },
+                                isPromptSelected = false
+                            )
+                        }
+                    }
                 }
                 composable(
                     route = "${Screen.DailyCall.route}/{url}/{token}/{id}",

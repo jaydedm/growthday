@@ -30,6 +30,7 @@ fun CreateJournal(
     onJournalCreated: () -> Unit,
     isPromptSelected: Boolean = true,
     growthLoopStep: GrowthLoopStep? = null,
+    parentId: String? = null,
     topBar: (@Composable () -> Unit)? = null,
     modifier: Modifier? = Modifier,
 ) {
@@ -41,6 +42,9 @@ fun CreateJournal(
     val createJournalViewModel: CreateJournalViewModel = hiltViewModel()
 
     LaunchedEffect(Unit) {
+        parentId?.let {
+            viewModel.setParentId(it)
+        }
         if (growthLoopStep != null) {
             val growthLoopJournalId = dashboardParentId(growthLoopStep.data.id)
             viewModel.setParentId(growthLoopJournalId)
@@ -117,7 +121,6 @@ fun CreateJournal(
                 },
                 onSubmit = {
                     createJournalViewModel.saveJournal(
-                        context,
                         localSelectedJournalType,
                         viewModel
                     )

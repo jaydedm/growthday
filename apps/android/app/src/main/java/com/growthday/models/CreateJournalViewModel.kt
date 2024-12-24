@@ -145,7 +145,6 @@ class CreateJournalViewModel @Inject constructor(
      * Save the journal entry to the server.
      */
     fun saveJournal(
-        context: Context,
         localSelectedJournalType: JournalType,
         viewModel: SearchJournalModel,
     ) {

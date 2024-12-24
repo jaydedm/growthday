@@ -1,5 +1,6 @@
 package com.growthday.screens
 
+import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyRow
@@ -91,7 +92,11 @@ fun JournalTask(
             Button(
                 onClick = {
                     if (isEnabled) {
-                        navController.navigate(Screen.ChallengeJournalCreate.route)
+                        navController.navigate(
+                            Screen.ChallengeJournalCreate.createRoute(
+                                mapOf("parentId" to Uri.encode(parentId))
+                            )
+                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
