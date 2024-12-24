@@ -165,25 +165,26 @@ fun BillingScreen() {
             }
 
             Spacer(Modifier.weight(1f))
-
-            Row(
-                Modifier.padding(bottom = 12.dp)
-            ) {
-                Spacer(Modifier.weight(1f))
-                Button(
-                    modifier = Modifier,
-                    type = ButtonType.Ghost,
-                    onClick = {
-                        uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
-                    }
+            if (subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
+                Row(
+                    Modifier.padding(bottom = 12.dp)
                 ) {
-                    Text(
-                        "Cancel Subscription",
-                        color = Color.Red,
-                        style = typography(textVariant = TextVariant.Button)
-                    )
+                    Spacer(Modifier.weight(1f))
+                    Button(
+                        modifier = Modifier,
+                        type = ButtonType.Ghost,
+                        onClick = {
+                            uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+                        }
+                    ) {
+                        Text(
+                            "Cancel Subscription",
+                            color = Color.Red,
+                            style = typography(textVariant = TextVariant.Button)
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
                 }
-                Spacer(Modifier.weight(1f))
             }
         }
     }
