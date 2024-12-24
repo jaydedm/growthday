@@ -431,7 +431,7 @@ fun AuthenticatedStack(
                         onBottomBarVisibilityChange = { isVisible ->
                             showBottomBar.value = isVisible
                         },
-                        tab = tab?.let { Tab.fromValue(it) } ?: Tab.Feed
+                        tab = tab?.let { Tab.fromValue(it) }
                     )
                 }
                 composable(Screen.Notifications.route) { NotificationsScreen() }

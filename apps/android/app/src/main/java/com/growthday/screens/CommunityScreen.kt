@@ -60,7 +60,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun CommunityScreen(
     onBottomBarVisibilityChange: (Boolean) -> Unit,
-    tab: Tab = Tab.Feed,
+    tab: Tab?,
     viewModel: CommunityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -75,7 +75,7 @@ fun CommunityScreen(
     }
 
     LaunchedEffect(tab) {
-        viewModel.onTabSelected(tab)
+        tab?.let { viewModel.onTabSelected(it) }
     }
 
     Scaffold(
