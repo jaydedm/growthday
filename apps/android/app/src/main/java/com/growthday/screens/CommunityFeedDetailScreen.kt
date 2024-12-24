@@ -3,7 +3,9 @@ package com.growthday.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -17,9 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -42,8 +41,6 @@ import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.onCommentUpdateSubscriptionById
-import com.growthday.styles.TextVariant
-import com.growthday.styles.typography
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.comments.RepliesListView
 import com.growthday.views.community.CommunityFeedCardHeader
@@ -101,28 +98,19 @@ fun CommunityFeedDetailScreen() {
     updatedItem?.let {
         Scaffold(
             topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.back),
-                            color = MaterialTheme.colorScheme.onBackground,
-                            style = typography(textVariant = TextVariant.Body),
+                Row(
+                    modifier = Modifier
+                        .height(44.dp)
+                        .fillMaxWidth()
+                ) {
+                    IconButton(onClick = { authNavController.popBackStack() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                            tint = MaterialTheme.colorScheme.onBackground,
                         )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = { authNavController.popBackStack() }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back),
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        titleContentColor = MaterialTheme.colorScheme.background,
-                    ),
-                    modifier = Modifier.height(44.dp)
-                )
+                    }
+                }
             }
         ) { paddingValues ->
             Column(
