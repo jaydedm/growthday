@@ -6,7 +6,10 @@ import {
   getMarketingReferralCookie,
   isFreeOffering
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
+import { useStreamGetEntitlements } from '@/entitlements/api/get';
+import useStableCallback from '@/hooks/use-stable-callback';
 import { authStore } from '@/stores/auth-store';
+import { coerceArray } from '@/utils/coerce-array';
 import dynamic from 'next/dynamic';
 import { usePurchaseProducts } from '@/api/purchase';
 import { PurchaseOfferingProduct } from '@/api/purchase/types';
@@ -18,7 +21,14 @@ import Box from '@mui/material/Box';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { Carousel } from '@/components/carousel';
 import { useRouter } from '@/hooks/use-router';
-import { MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  MutableRefObject,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react';
 import { SwiperRef } from 'swiper/react';
 import { OfferingUpsell } from '../../components/offerings/offering-upsell';
 import { OfferingStackUpsell } from '../../api/types';
@@ -42,8 +52,8 @@ const analyticsParentId = 'Upsell Page';
 export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const router = useRouter();
   const popupState = usePopupState({ variant: 'dialog' });
-
   const { data: offeringStack } = useStreamingGetOfferingStack(slug);
+  const { data: entitlements } = useStreamGetEntitlements();
   const paymentDialogState = usePopupState({
     variant: 'dialog'
   });
@@ -87,13 +97,29 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     marketingData
   });
 
-  useEffect(() => {
-    if (offeringStackUpsell) {
-      selectedOfferingProductsRef.current = [];
-      setUpsellsList([offeringStackUpsell]);
-      setInitialSlide(1);
-    }
-  }, [offeringStackUpsell]);
+  const findNextUpsell = useCallback(
+    (upsell: OfferingStackUpsell | null | undefined) => {
+      if (!upsell) return null;
+
+      const isEntitled = upsell.offering.products.items.some(
+        (offeringProduct) => {
+          const productEntitlements = coerceArray(
+            offeringProduct.product.entitlements ?? []
+          );
+          return productEntitlements.some((ent) =>
+            entitlements.includes(ent.identifier)
+          );
+        }
+      );
+
+      if (isEntitled) {
+        return findNextUpsell(upsell.upsellYes);
+      }
+
+      return upsell;
+    },
+    [entitlements]
+  );
 
   useEffect(() => {
     if (offeringStackUpsell) {
@@ -113,88 +139,95 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     });
   };
 
-  const handleSubmit = async (stripePaymentMethodId?: string | undefined) => {
-    if (selectedOfferingProductsRef.current.length && offeringStack) {
-      if (!stripePaymentMethodId) {
-        const latestUser = authStore.get.user();
-        const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
-        if (!paymentMethodId) {
+  const handleSubmit = useStableCallback(
+    async (stripePaymentMethodId?: string | undefined) => {
+      if (selectedOfferingProductsRef.current.length && offeringStack) {
+        if (!stripePaymentMethodId) {
+          const latestUser = authStore.get.user();
+          const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
+          if (!paymentMethodId) {
+            analytics.track('Click', {
+              element_id: 'add-payment-method-button',
+              type: 'BUTTON',
+              parent_id: analyticsParentId,
+              context: analyticsContext
+            });
+            paymentDialogState.open();
+            return;
+          }
+        }
+
+        try {
           analytics.track('Click', {
-            element_id: 'add-payment-method-button',
+            element_id: 'upsell-purchase-button',
             type: 'BUTTON',
             parent_id: analyticsParentId,
-            context: analyticsContext
+            context: {
+              ...analyticsContext,
+              selectedProducts:
+                selectedOfferingProductsRef.current
+                  ?.filter((item) => item.product)
+                  ?.map((item) => ({
+                    offeringId: item.offeringId,
+                    priceId: item.product.priceId,
+                    name: item.product.name,
+                    description: item.product.description,
+                    productNamespace: item.product.productNamespace,
+                    isMembership: isMembershipProduct(item.product)
+                  })) ?? []
+            }
           });
-          paymentDialogState.open();
+          popupState.open();
+          await purchaseProducts(
+            selectedOfferingProductsRef.current,
+            {
+              campaignId: slug,
+              offeringStackId: offeringStack.id
+            },
+            stripePaymentMethodId
+          );
+          analytics.track('Upsell Flow Complete', {
+            element_id: 'upsell-flow',
+            type: 'FLOW',
+            parent_id: analyticsParentId,
+            context: {
+              ...analyticsContext,
+              selectedProducts:
+                selectedOfferingProductsRef.current
+                  ?.filter((item) => item.product)
+                  ?.map((item) => ({
+                    offeringId: item.offeringId,
+                    priceId: item.product.priceId,
+                    name: item.product.name,
+                    description: item.product.description,
+                    productNamespace: item.product.productNamespace,
+                    isMembership: isMembershipProduct(item.product)
+                  })) ?? []
+            }
+          });
+          setOrderProcessed(true);
+        } catch (e) {
+          popupState.close();
           return;
         }
       }
 
-      try {
-        analytics.track('Click', {
-          element_id: 'upsell-purchase-button',
-          type: 'BUTTON',
-          parent_id: analyticsParentId,
-          context: {
-            ...analyticsContext,
-            selectedProducts:
-              selectedOfferingProductsRef.current
-                ?.filter((item) => item.product)
-                ?.map((item) => ({
-                  offeringId: item.offeringId,
-                  priceId: item.product.priceId,
-                  name: item.product.name,
-                  description: item.product.description,
-                  productNamespace: item.product.productNamespace,
-                  isMembership: isMembershipProduct(item.product)
-                })) ?? []
-          }
-        });
-        popupState.open();
-        await purchaseProducts(
-          selectedOfferingProductsRef.current,
-          {
-            campaignId: slug,
-            offeringStackId: offeringStack.id
-          },
-          stripePaymentMethodId
-        );
-        analytics.track('Upsell Flow Complete', {
-          element_id: 'upsell-flow',
-          type: 'FLOW',
-          parent_id: analyticsParentId,
-          context: {
-            ...analyticsContext,
-            selectedProducts:
-              selectedOfferingProductsRef.current
-                ?.filter((item) => item.product)
-                ?.map((item) => ({
-                  offeringId: item.offeringId,
-                  priceId: item.product.priceId,
-                  name: item.product.name,
-                  description: item.product.description,
-                  productNamespace: item.product.productNamespace,
-                  isMembership: isMembershipProduct(item.product)
-                })) ?? []
-          }
-        });
-        setOrderProcessed(true);
-      } catch (e) {
-        popupState.close();
-        return;
-      }
+      const redirectUrl = campaignRedirectUrl(
+        offeringStack?.offering?.redirectUrl
+      );
+      router.replace(redirectUrl);
     }
-    const redirectUrl = campaignRedirectUrl(
-      offeringStack?.offering?.redirectUrl
-    );
-    router.replace(redirectUrl);
-  };
+  );
 
   const handleNext = (
     upsell: OfferingStackUpsell,
     offeringId?: string,
     selectedProduct?: Product
   ) => {
+    const nextUpsell = findNextUpsell(
+      selectedProduct ? upsell.upsellYes : upsell.upsellNo
+    );
+
     analytics.track('Click', {
       element_id: `upsell-response-${selectedProduct ? 'accept' : 'decline'}`,
       type: 'BUTTON',
@@ -211,7 +244,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
         selectedProductPriceId: selectedProduct?.priceId ?? '',
         selectedProductIsMembership: isMembershipProduct(selectedProduct),
         upsellIndex: upsellsList.length,
-        hasNextUpsell: !!(selectedProduct ? upsell.upsellYes : upsell.upsellNo)
+        hasNextUpsell: !!nextUpsell
       }
     });
 
@@ -222,8 +255,6 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       ];
     }
 
-    const nextUpsell = selectedProduct ? upsell.upsellYes : upsell.upsellNo;
-
     if (nextUpsell) {
       setUpsellsList((list) => [...list, nextUpsell]);
       nextSlide();
@@ -231,6 +262,19 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       void handleSubmit();
     }
   };
+
+  useEffect(() => {
+    if (offeringStackUpsell) {
+      selectedOfferingProductsRef.current = [];
+      const nextUpsell = findNextUpsell(offeringStackUpsell);
+      if (nextUpsell) {
+        setUpsellsList([nextUpsell]);
+        setInitialSlide(1);
+      } else {
+        void handleSubmit();
+      }
+    }
+  }, [findNextUpsell, handleSubmit, offeringStackUpsell]);
 
   return (
     <>

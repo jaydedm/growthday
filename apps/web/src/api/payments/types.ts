@@ -17,6 +17,7 @@ export const productSelectionSet = [
   'name',
   'description',
   'productNamespace',
+  'entitlements.identifier',
   'billingInterval',
   'priceId',
   'subscriptionGroup'

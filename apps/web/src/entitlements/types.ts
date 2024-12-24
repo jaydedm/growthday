@@ -44,6 +44,7 @@ export const getOfferingSelectionSet = [
   'products.product.name',
   'products.product.description',
   'products.product.productNamespace',
+  'products.product.entitlements.identifier',
   'products.product.billingInterval',
   'products.product.priceId',
   'products.product.subscriptionGroup',
