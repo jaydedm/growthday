@@ -8,6 +8,7 @@ import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import Stripe from 'stripe';
+import { getSubscriptionSchedule } from '../../../utils/stripe-api';
 
 // Initialize logger with service name and log level from environment variables
 const logger = new Logger({
@@ -125,26 +126,89 @@ async function cancelSubscription(
       };
     }
 
-    // If the subscription is in trial, cancel immediately
-    if (subscription.status === 'trialing') {
-      await stripe.subscriptions.cancel(subscriptionId);
-      logger.info('Trial subscription cancelled immediately', {
-        subscriptionId: subscriptionId
-      });
-    } else {
-      // For active subscriptions, cancel at period end
-      await stripe.subscriptions.update(subscriptionId, {
-        cancel_at_period_end: true
-      });
-      logger.info('Active subscription updated to cancel at period end', {
-        subscriptionId: subscriptionId
-      });
-    }
-
-    return {
+    const successResult: CancelResult = {
       success: true,
       message: 'SUBSCRIPTION_CANCELLED_SUCCESSFULLY'
     };
+
+    // If the subscription is in trial, cancel immediately
+    if (subscription.status === 'trialing') {
+      logger.debug('Cancelling trial subscription', {
+        subscriptionId: subscription.id
+      });
+
+      const updatedSubscription =
+        await stripe.subscriptions.cancel(subscriptionId);
+
+      logger.info('Trial subscription cancelled successfully', {
+        subscriptionId: updatedSubscription.id,
+        status: updatedSubscription.status
+      });
+
+      return successResult;
+    }
+
+    // Check and handle existing subscription schedule
+    if (subscription.schedule) {
+      logger.debug('Subscription has an active schedule, retrieving details', {
+        subscriptionId: subscription.id,
+        scheduleId: subscription.schedule
+      });
+
+      const { schedule, phase } = await getSubscriptionSchedule({
+        id: subscription.schedule as string
+      });
+
+      if (!schedule || !phase) {
+        logger.error('Failed to retrieve subscription schedule', {
+          subscriptionId: subscription.id
+        });
+        throw Error('STRIPE_SUBSCRIPTION_SCHEDULE_NOT_FOUND');
+      }
+
+      // End schedule at period end instead of immediate cancellation
+      logger.debug('Updating subscription schedule to end at period end', {
+        subscriptionId: subscription.id,
+        scheduleId: schedule.id
+      });
+
+      // Update schedule to end at current phase
+      await stripe.subscriptionSchedules.update(schedule.id, {
+        end_behavior: 'cancel',
+        phases: [
+          {
+            ...phase,
+            iterations: 1
+          }
+        ]
+      });
+
+      logger.info('Subscription schedule cancelled successfully', {
+        subscriptionId: subscription.id,
+        scheduleId: schedule.id
+      });
+
+      return successResult;
+    }
+
+    logger.debug('Scheduling end-of-period cancellation', {
+      subscriptionId: subscription.id
+    });
+
+    const updatedSubscription = await stripe.subscriptions.update(
+      subscription.id,
+      {
+        cancel_at_period_end: true
+      }
+    );
+
+    logger.info('Subscription scheduled for end-of-period cancellation', {
+      subscriptionId: updatedSubscription.id,
+      status: updatedSubscription.status,
+      cancelAt: updatedSubscription.cancel_at
+    });
+
+    return successResult;
   } catch (error) {
     // Log and throw an error if subscription cancellation fails
     logger.error('Error cancelling subscription in Stripe', {

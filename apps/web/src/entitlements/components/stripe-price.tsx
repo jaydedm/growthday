@@ -7,7 +7,10 @@ import { SystemStyleObject } from '@mui/system';
 
 export type StripePriceProps = {
   quantity?: number;
-  stripePrice?: StripePriceType | null;
+  stripePrice?: Pick<
+    StripePriceType,
+    'amount' | 'currency' | 'interval'
+  > | null;
   isLoading?: boolean;
   skeletonStyles?: SystemStyleObject<Theme>;
 };

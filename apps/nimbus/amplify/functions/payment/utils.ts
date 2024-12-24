@@ -66,6 +66,10 @@ export async function mapStripeSubscriptions(
 
         return {
           id: subscription.id,
+          scheduleId:
+            typeof subscription.schedule === 'string'
+              ? subscription.schedule
+              : null,
           status: subscription.status,
           periodStart: toDateString(subscription.current_period_start),
           periodEnd: toDateString(subscription.current_period_end),

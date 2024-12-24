@@ -2,6 +2,7 @@ import { env } from '$amplify/env/update-subscription';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
+import { Stripe } from 'stripe';
 import { Schema } from '../../../../data/resource';
 import {
   EnumProductStore,
@@ -13,12 +14,13 @@ import { grantEntitlement } from '../../../utils/revenue-cat';
 import { stripeClient } from '../../../utils/stripe';
 import {
   createStripeSubscription,
+  intervalDaysMap,
   getUserInfo,
   IntentResponse,
   PurchaseMetadata,
   updateStripeSubscription,
   verifyPaymentIntent
-} from '../../../utils/stripe-purchase';
+} from '../../../utils/stripe-api';
 import { assertAuthValidation } from '../../../utils/validations';
 import { listProductByStore } from '../../graphql/product';
 import { GetOffering, getOffering } from './graphql';
@@ -76,15 +78,6 @@ function findMatchingProduct(offering: GetOffering, priceId: string) {
   return product;
 }
 
-const daysMultiplier: Record<
-  NonNullable<NonNullable<GetOffering['overrides']>['trialFrequency']>,
-  number
-> = {
-  DAY: 1,
-  MONTH: 30,
-  YEAR: 365
-};
-
 function calculateTrialDays(overrides?: GetOffering['overrides']): number {
   logger.debug('Calculating trial days', { overrides });
 
@@ -92,7 +85,10 @@ function calculateTrialDays(overrides?: GetOffering['overrides']): number {
     return 0;
   }
 
-  const multiplier = daysMultiplier[overrides.trialFrequency];
+  const interval =
+    overrides.trialFrequency.toLowerCase() as Stripe.Price.Recurring.Interval;
+
+  const multiplier = intervalDaysMap[interval];
   const days = multiplier ? overrides.trialDuration * multiplier : 0;
 
   logger.debug('Calculated trial days', { days, multiplier, overrides });
@@ -144,7 +140,8 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       campaignId,
       offeringStackId,
       marketingData,
-      paymentMethodId
+      paymentMethodId,
+      canDowngrade
     } = event.arguments;
 
     logger.debug('Processing update subscription request', {
@@ -208,14 +205,16 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       logger.debug('Updating existing subscription', {
         subscription: currentMembershipSubscription,
         metadata: purchaseMetadata,
-        priceId
+        priceId,
+        canDowngrade
       });
 
       intentResponse = await updateStripeSubscription({
         subscription: currentMembershipSubscription,
         userInfo,
         metadata: purchaseMetadata,
-        priceId
+        priceId,
+        canDowngrade
       });
     } else {
       logger.debug('Creating new subscription', {

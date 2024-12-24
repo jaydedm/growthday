@@ -22,12 +22,14 @@ import {
 } from './list';
 import {
   GetPaymentMethodQueryKey,
+  getStripeScheduledSubscriptionQueryKey,
   ListStripeTransactionsQueryKey
 } from './query-options';
 import {
   PaymentMethod,
   StripePrice,
   StripeSubscription,
+  StripeSubscriptionSchedule,
   StripeTransaction
 } from './types';
 
@@ -181,5 +183,33 @@ export function useListStripePrices(stripePriceIds: string[] = []) {
       });
       return stripeIdsMap;
     }
+  });
+}
+
+export function useGetStripeScheduledSubscription(scheduleId: string) {
+  const graphqlClient = useGraphqlClient();
+  const user = authStore.useTracked.user();
+  const userId = user?.id ?? '';
+  const stripeCustomerId = user?.['custom:stripe_customer_id'];
+
+  const queryKey = getStripeScheduledSubscriptionQueryKey(
+    userId,
+    stripeCustomerId,
+    scheduleId
+  );
+
+  return useQuery({
+    queryKey,
+    queryFn: async () => {
+      const { data, errors } =
+        await graphqlClient.queries.getStripeScheduledSubscription({
+          scheduleId
+        });
+      if (errors?.length) {
+        console.error(errors);
+      }
+      return data as StripeSubscriptionSchedule;
+    },
+    enabled: Boolean(userId && stripeCustomerId && scheduleId)
   });
 }

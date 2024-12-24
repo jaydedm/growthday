@@ -14,7 +14,7 @@ import {
   PurchaseResult,
   UserInfo,
   verifyPaymentIntent
-} from '../../../utils/stripe-purchase';
+} from '../../../utils/stripe-api';
 import { assertAuthValidation } from '../../../utils/validations';
 
 const logger = new Logger({

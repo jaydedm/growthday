@@ -40,6 +40,7 @@ export type UpdateStripeSubscriptionOptions = Omit<
   'trialDays'
 > & {
   subscription: Stripe.Subscription;
+  canDowngrade?: boolean | null;
 };
 
 export type CreateAndPayInvoiceOptions = Omit<
@@ -250,49 +251,398 @@ export async function createStripeSubscription({
   return scaResult;
 }
 
+export const intervalDaysMap: Record<Stripe.Price.Recurring.Interval, number> =
+  {
+    day: 1,
+    week: 7,
+    month: 30,
+    year: 365
+  };
+
+export async function getSubscriptionSchedule({
+  id,
+  createIfNotFound,
+  subscriptionId
+}: {
+  id?: string | null;
+  createIfNotFound?: boolean | null;
+  subscriptionId?: string | null;
+}) {
+  const stripe = await stripeClient();
+  let schedule: Stripe.SubscriptionSchedule | undefined;
+  let phase: Stripe.SubscriptionScheduleUpdateParams.Phase | undefined;
+
+  if (id) {
+    schedule = await stripe.subscriptionSchedules.retrieve(id);
+  } else if (createIfNotFound && subscriptionId) {
+    schedule = await stripe.subscriptionSchedules.create({
+      from_subscription: subscriptionId
+    });
+  }
+
+  if (schedule) {
+    const foundPhase = schedule.phases.find(
+      (phase) =>
+        phase.start_date === schedule?.current_phase?.start_date &&
+        phase.end_date === schedule.current_phase.end_date
+    );
+
+    if (foundPhase) {
+      phase = {
+        start_date: foundPhase.start_date,
+        items: foundPhase.items.map((item) => ({
+          price: item.price as string
+        }))
+      };
+    }
+  }
+
+  return {
+    schedule,
+    phase
+  };
+}
+
+function isSubscriptionDowngrade(
+  existingPrice: Stripe.Price,
+  newPrice: Stripe.Price
+) {
+  if (existingPrice.recurring && newPrice.recurring) {
+    if (existingPrice.product === newPrice.product) {
+      return (
+        intervalDaysMap[existingPrice.recurring.interval] >
+        intervalDaysMap[newPrice.recurring.interval]
+      );
+    } else {
+      return (existingPrice.unit_amount ?? 0) > (newPrice.unit_amount ?? 0);
+    }
+  }
+
+  return false;
+}
+
 export async function updateStripeSubscription({
   subscription,
   priceId,
   userInfo,
-  metadata
+  metadata,
+  canDowngrade
 }: UpdateStripeSubscriptionOptions) {
-  logger.debug('Updating existing Stripe subscription', {
+  logger.info('Starting Stripe subscription update process', {
     subscriptionId: subscription.id,
-    currentStatus: subscription.status,
     newPriceId: priceId,
-    userInfo,
+    currentStatus: subscription.status,
     metadata
   });
 
+  // Validate if the subscription belongs to the user
+  if (subscription.customer !== userInfo.stripeCustomerId) {
+    logger.error('Error subscription belongs to another user', {
+      subscriptionId: subscription.id,
+      customerId: userInfo.stripeCustomerId
+    });
+    throw new Error('SUBSCRIPTION_DOES_NOT_EXISTS');
+  }
+
+  // Check if the subscription is already cancelled
+  if (subscription.status === 'canceled') {
+    logger.info('Subscription already cancelled', {
+      subscriptionId: subscription.id
+    });
+    throw new Error('SUBSCRIPTION_ALREADY_CANCELLED');
+  }
+
   const stripe = await stripeClient();
-
   const existingItem = subscription.items.data[0];
-
-  const updateData: Stripe.SubscriptionUpdateParams = {
-    payment_behavior: 'allow_incomplete',
-    expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
-    automatic_tax: { enabled: true },
-    items: [{ id: existingItem.id, price: priceId }],
-    default_payment_method: userInfo.paymentMethodId,
-    metadata: mapMetadata(userInfo, metadata),
-    cancel_at: ''
+  const updatedMetadata: PurchaseMetadata = {
+    ...subscription.metadata,
+    ...mapMetadata(userInfo, metadata)
   };
 
-  logger.debug('Subscription update parameters', { updateData });
+  // Special handling for trial subscriptions
+  if (subscription.status === 'trialing') {
+    logger.debug('Processing trial subscription update', {
+      subscriptionId: subscription.id
+    });
 
-  let updatedSubscription = await stripe.subscriptions.update(
+    const updateData: Stripe.SubscriptionUpdateParams = {
+      cancel_at: '',
+      payment_behavior: 'allow_incomplete',
+      expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
+      items: [{ id: existingItem.id, price: priceId }],
+      default_payment_method: userInfo.paymentMethodId,
+      metadata: updatedMetadata,
+      trial_end: 'now'
+    };
+
+    logger.debug('Trial subscription update parameters', {
+      subscriptionId: subscription.id,
+      updateParams: updateData
+    });
+
+    try {
+      const updatedSubscription = await stripe.subscriptions.update(
+        subscription.id,
+        updateData
+      );
+
+      logger.info('Trial subscription updated successfully', {
+        subscriptionId: updatedSubscription.id,
+        newStatus: updatedSubscription.status
+      });
+
+      const scaResult = handleStripeSubscriptionSCA(updatedSubscription);
+
+      logger.debug('SCA check completed', {
+        subscriptionId: subscription.id,
+        scaRequired: !!scaResult
+      });
+
+      return scaResult;
+    } catch (error) {
+      logger.error('Failed to update trial subscription', {
+        subscriptionId: subscription.id,
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+      throw error;
+    }
+  }
+
+  // Regular subscription update process
+  logger.debug('Starting regular subscription update process', {
+    subscriptionId: subscription.id
+  });
+
+  try {
+    // Fetch necessary price and schedule information
+    const [newStripePrice, { schedule, phase }] = await Promise.all([
+      stripe.prices.retrieve(priceId),
+      getSubscriptionSchedule({ id: subscription.schedule as string })
+    ]);
+
+    const isDowngrade = isSubscriptionDowngrade(
+      existingItem.price,
+      newStripePrice
+    );
+
+    logger.info('Price comparison', {
+      subscriptionId: subscription.id,
+      isDowngrade,
+      existingPrice: existingItem.price,
+      newPrice: newStripePrice
+    });
+
+    if (isDowngrade) {
+      return await handleSubscriptionDowngrade({
+        subscription,
+        priceId,
+        userInfo,
+        metadata: updatedMetadata,
+        canDowngrade,
+        schedule,
+        phase
+      });
+    } else {
+      return await handleSubscriptionUpgrade({
+        subscription,
+        priceId,
+        userInfo,
+        metadata: updatedMetadata,
+        existingItem,
+        schedule,
+        phase
+      });
+    }
+  } catch (error) {
+    logger.error('Subscription update failed', {
+      subscriptionId: subscription.id,
+      error: error instanceof Error ? error.message : 'Unknown error',
+      stack: error instanceof Error ? error.stack : undefined
+    });
+    throw error;
+  }
+}
+
+/**
+ * Handles subscription downgrade logic
+ */
+async function handleSubscriptionDowngrade({
+  subscription,
+  priceId,
+  userInfo,
+  metadata,
+  canDowngrade,
+  schedule,
+  phase
+}: {
+  subscription: Stripe.Subscription;
+  priceId: string;
+  userInfo: UserInfo;
+  metadata?: PurchaseMetadata;
+  canDowngrade?: boolean | null;
+  schedule?: Stripe.SubscriptionSchedule | null;
+  phase?: Stripe.SubscriptionScheduleUpdateParams.Phase | null;
+}): Promise<null> {
+  const stripe = await stripeClient();
+  logger.debug('Processing subscription downgrade', {
+    subscriptionId: subscription.id
+  });
+
+  if (!canDowngrade) {
+    logger.warn('Downgrade forbidden for subscription', {
+      subscriptionId: subscription.id
+    });
+    throw new Error('SUBSCRIPTION_DOWNGRADE_FORBIDDEN');
+  }
+
+  // Create schedule if it doesn't exist
+  if (!schedule) {
+    logger.debug('Creating new subscription schedule', {
+      subscriptionId: subscription.id
+    });
+
+    const subSchedule = await getSubscriptionSchedule({
+      createIfNotFound: true,
+      subscriptionId: subscription.id
+    });
+    schedule = subSchedule.schedule;
+    phase = subSchedule.phase;
+
+    logger.info('New subscription schedule created', {
+      subscriptionId: subscription.id,
+      scheduleId: schedule?.id
+    });
+  }
+
+  if (!schedule || !phase) {
+    logger.error('Failed to retrieve subscription schedule', {
+      subscriptionId: subscription.id
+    });
+    throw Error('STRIPE_SUBSCRIPTION_SCHEDULE_NOT_FOUND');
+  }
+
+  // Update schedule for future downgrade
+  const updatedSchedule = await stripe.subscriptionSchedules.update(
+    schedule.id,
+    {
+      metadata,
+      default_settings: {
+        default_payment_method: userInfo.paymentMethodId
+      },
+      end_behavior: 'release',
+      phases: [
+        {
+          ...phase,
+          iterations: 1
+        },
+        {
+          metadata,
+          default_payment_method: userInfo.paymentMethodId,
+          items: [{ price: priceId }]
+        }
+      ]
+    }
+  );
+
+  logger.info('Subscription downgrade scheduled successfully', {
+    subscriptionId: subscription.id,
+    scheduleId: updatedSchedule.id
+  });
+
+  return null;
+}
+
+/**
+ * Handles subscription upgrade logic
+ */
+async function handleSubscriptionUpgrade({
+  subscription,
+  priceId,
+  userInfo,
+  metadata,
+  existingItem,
+  schedule,
+  phase
+}: {
+  subscription: Stripe.Subscription;
+  priceId: string;
+  userInfo: UserInfo;
+  metadata?: PurchaseMetadata;
+  existingItem: Stripe.SubscriptionItem;
+  schedule?: Stripe.SubscriptionSchedule | null;
+  phase?: Stripe.SubscriptionScheduleUpdateParams.Phase | null;
+}) {
+  const stripe = await stripeClient();
+  logger.debug('Processing subscription upgrade', {
+    subscriptionId: subscription.id
+  });
+
+  if (schedule && phase) {
+    logger.debug('Updating existing subscription schedule for upgrade', {
+      subscriptionId: subscription.id,
+      scheduleId: schedule.id
+    });
+
+    const updatedSchedule = await stripe.subscriptionSchedules.update(
+      schedule.id,
+      {
+        metadata,
+        default_settings: {
+          default_payment_method: userInfo.paymentMethodId
+        },
+        end_behavior: 'release',
+        phases: [
+          {
+            ...phase,
+            end_date: 'now'
+          },
+          {
+            start_date: 'now',
+            metadata,
+            default_payment_method: userInfo.paymentMethodId,
+            items: [{ price: priceId }]
+          }
+        ]
+      }
+    );
+
+    logger.info('Subscription schedule updated for upgrade', {
+      subscriptionId: subscription.id,
+      scheduleId: updatedSchedule.id
+    });
+
+    return null;
+  }
+
+  logger.debug('Performing immediate subscription upgrade', {
+    subscriptionId: subscription.id
+  });
+
+  const updateData: Stripe.SubscriptionUpdateParams = {
+    cancel_at: '',
+    payment_behavior: 'allow_incomplete',
+    expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
+    items: [{ id: existingItem.id, price: priceId }],
+    default_payment_method: userInfo.paymentMethodId,
+    metadata
+  };
+
+  const updatedSubscription = await stripe.subscriptions.update(
     subscription.id,
     updateData
   );
 
-  logger.info('Stripe subscription updated successfully', {
+  logger.info('Subscription upgraded successfully', {
     subscriptionId: updatedSubscription.id,
-    status: updatedSubscription.status,
-    items: updatedSubscription.items.data
+    status: updatedSubscription.status
   });
 
   const scaResult = handleStripeSubscriptionSCA(updatedSubscription);
-  logger.debug('SCA check result for updated subscription', { scaResult });
+
+  logger.debug('SCA check completed for upgrade', {
+    subscriptionId: subscription.id,
+    scaRequired: !!scaResult
+  });
 
   return scaResult;
 }

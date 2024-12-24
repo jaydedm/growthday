@@ -12,7 +12,11 @@ import {
 } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { produce } from 'immer';
-import { listStripeSubscriptionsQueryKey } from './query-options';
+import {
+  getStripeScheduledSubscriptionQueryKey,
+  listStripeSubscriptionsQueryKey,
+  listStripeTransactionsQueryKey
+} from './query-options';
 
 function updateSubscriptionStatus(
   queryClient: QueryClient,
@@ -57,12 +61,15 @@ export function useCancelSubscription() {
     },
     onSuccess: (_data, variables) => {
       updateSubscriptionStatus(queryClient, userId, variables?.subscriptionId);
-      queryClient.invalidateQueries({
-        queryKey: getEntitlementsQueryKey(userId)
-      });
-      queryClient.invalidateQueries({
-        queryKey: listStripeSubscriptionsQueryKey(userId)
-      });
+      // Invalidate relevant queries after successful cancel
+      const queries = [
+        getEntitlementsQueryKey(userId),
+        listStripeSubscriptionsQueryKey(userId),
+        getStripeScheduledSubscriptionQueryKey(userId)
+      ];
+      queries.forEach((queryKey) =>
+        queryClient.invalidateQueries({ queryKey })
+      );
     }
   });
 }

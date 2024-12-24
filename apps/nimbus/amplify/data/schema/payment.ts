@@ -5,6 +5,7 @@ import { updatePaymentMethodHandler } from '../../functions/payment/mutations/up
 import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
+import { getStripeScheduledSubscriptionHandler } from '../../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionProratedAmountHandler } from '../../functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripePriceHandler } from '../../functions/payment/queries/get-stripe-price/resource';
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
@@ -167,6 +168,7 @@ export const paymentSchema = {
    */
   StripeSubscription: a.customType({
     id: a.string().required(),
+    scheduleId: a.string(),
     status: a.enum([
       'active',
       'canceled',
@@ -188,6 +190,27 @@ export const paymentSchema = {
     item: a.ref('StripePurchaseLineItem').required(),
     product: a.ref('ProductCustomType').required(),
     type: a.enum(['MEMBERSHIP', 'TEAMS', 'GIFT_SUBSCRIPTION', 'NONE'])
+  }),
+
+  /**
+   * Represents the Stripe subscription schedule object
+   */
+  StripeSubscriptionSchedule: a.customType({
+    id: a.string().required(),
+    status: a.enum([
+      'active',
+      'canceled',
+      'completed',
+      'not_started',
+      'released'
+    ]),
+    periodStart: a.datetime(),
+    periodEnd: a.datetime(),
+    canceledAt: a.datetime(),
+    releasedAt: a.datetime(),
+    createdAt: a.datetime(),
+    item: a.ref('StripePurchaseLineItem').required(),
+    product: a.ref('ProductCustomType').required()
   }),
 
   /**
@@ -240,6 +263,18 @@ export const paymentSchema = {
     .query()
     .returns(a.ref('StripeSubscription').array().required())
     .handler(a.handler.function(getStripeSubscriptionsHandler))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * Query to retrieve a scheduled subscription by its id.
+   */
+  getStripeScheduledSubscription: a
+    .query()
+    .arguments({
+      scheduleId: a.string().required()
+    })
+    .returns(a.ref('StripeSubscriptionSchedule'))
+    .handler(a.handler.function(getStripeScheduledSubscriptionHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**
@@ -382,7 +417,8 @@ export const paymentSchema = {
       paymentIntentId: a.string(),
       subscriptionId: a.string(),
       intentType: a.string(),
-      paymentMethodId: a.string()
+      paymentMethodId: a.string(),
+      canDowngrade: a.boolean()
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(updateSubscriptionHandler))

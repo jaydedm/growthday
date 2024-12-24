@@ -19,6 +19,7 @@ import { updateSubscriptionHandler } from '../functions/payment/mutations/update
 import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
+import { getStripeScheduledSubscriptionHandler } from '../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
 import { getCommunityFeedHandler } from '../functions/queries/community/resource';
@@ -186,6 +187,7 @@ export const auth = defineAuth({
     allow.resource(getEntitlementsHandler).to(['getUser']),
     allow.resource(getStripeTransactionsHandler).to(['getUser']),
     allow.resource(getStripeSubscriptionsHandler).to(['getUser']),
+    allow.resource(getStripeScheduledSubscriptionHandler).to(['getUser']),
     allow.resource(getStripeExternalSubscriptionsHandler).to(['getUser']),
     allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),

@@ -5,6 +5,7 @@ import {
   useStreamingUserSubscriptions
 } from '@/api/payments/client';
 import { StripeSubscription } from '@/api/payments/types';
+import { ScheduledSubscriptionInfo } from './scheduled-subscription-info';
 import { getSubscriptionStatus } from '../utils/subscription';
 import { IntervalPayment } from './interval-payment';
 import { useFormatCurrency } from '@/hooks/use-format-currency';
@@ -115,7 +116,16 @@ export function CurrentSubscriptionInfoContent() {
   const membershipSubscription = useStreamingMembershipSubscription();
 
   if (membershipSubscription) {
-    return <RenderSubscriptionInfo subscription={membershipSubscription} />;
+    return (
+      <>
+        <RenderSubscriptionInfo subscription={membershipSubscription} />
+        {membershipSubscription.scheduleId && (
+          <ScheduledSubscriptionInfo
+            scheduleId={membershipSubscription.scheduleId}
+          />
+        )}
+      </>
+    );
   }
 
   const expiredSubscription = expiredSubscriptions[0];

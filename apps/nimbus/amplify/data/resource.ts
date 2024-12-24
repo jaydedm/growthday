@@ -13,6 +13,7 @@ import {
 } from '../functions/mutations/meetups/resource';
 import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heartbeat.ts/resource';
 import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
+import { getStripeScheduledSubscriptionHandler } from '../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
 import {
   getCommunityFeedHandler,
@@ -97,6 +98,7 @@ const schema = a
     allow.resource(postSignupConfirmation),
     allow.resource(getRecommendationsHandler),
     allow.resource(getStripeSubscriptionsHandler),
+    allow.resource(getStripeScheduledSubscriptionHandler),
     allow.resource(getStripeExternalSubscriptionsHandler),
     allow.resource(addMessageHandler),
     // Meetup mutations which need appsync access

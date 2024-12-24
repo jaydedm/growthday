@@ -95,7 +95,8 @@ export function UpsellOfferingContent({
 
   const purchaseProducts = usePurchaseProducts({
     analyticsParentId,
-    analyticsContext
+    analyticsContext,
+    canDowngrade: true
   });
 
   useEffect(() => {

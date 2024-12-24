@@ -62,6 +62,7 @@ import { getEntitlementsHandler } from './functions/payment/queries/get-entitlem
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from './functions/payment/queries/get-stripe-external-subscriptions/resource';
 import { getStripePriceHandler } from './functions/payment/queries/get-stripe-price/resource';
+import { getStripeScheduledSubscriptionHandler } from './functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionProratedAmountHandler } from './functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
 import { getStripeSubscriptionsHandler } from './functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeTransactionsHandler } from './functions/payment/queries/get-stripe-transactions/resource';
@@ -122,6 +123,7 @@ const backend = defineBackend({
   getEntitlementsHandler,
   getStripeTransactionsHandler,
   getStripeSubscriptionsHandler,
+  getStripeScheduledSubscriptionHandler,
   getStripeExternalSubscriptionsHandler,
   getStripeSubscriptionProratedAmountHandler,
   getStripePriceHandler,
@@ -238,6 +240,7 @@ overrideParameterStorePermissions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripeScheduledSubscriptionHandler.resources.lambda,
   backend.getStripeExternalSubscriptionsHandler.resources.lambda,
   backend.getStripeSubscriptionProratedAmountHandler.resources.lambda,
   backend.getStripePriceHandler.resources.lambda,
@@ -277,6 +280,7 @@ addBaselineTagsToFunctions(
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
   backend.getStripeSubscriptionsHandler.resources.lambda,
+  backend.getStripeScheduledSubscriptionHandler.resources.lambda,
   backend.getStripeExternalSubscriptionsHandler.resources.lambda,
   backend.getStripeSubscriptionProratedAmountHandler.resources.lambda,
   backend.getStripePriceHandler.resources.lambda,

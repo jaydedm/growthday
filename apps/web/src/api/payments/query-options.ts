@@ -5,12 +5,29 @@ export function getPaymentMethodQueryKey(
   return [
     'GetPaymentMethod',
     owner,
-    paymentMethodId ? { paymentMethodId } : {}
+    ...(paymentMethodId ? [paymentMethodId] : [])
   ] as const;
 }
 
 export type GetPaymentMethodQueryKey = ReturnType<
   typeof getPaymentMethodQueryKey
+>;
+
+export function getStripeScheduledSubscriptionQueryKey(
+  owner: string,
+  stripeCustomerId?: string,
+  scheduleId?: string
+) {
+  return [
+    'GetStripeScheduledSubscription',
+    owner,
+    ...(stripeCustomerId ? [stripeCustomerId] : []),
+    ...(scheduleId ? [scheduleId] : [])
+  ] as const;
+}
+
+export type GetStripeScheduledSubscriptionQueryKey = ReturnType<
+  typeof getStripeScheduledSubscriptionQueryKey
 >;
 
 export function listStripeTransactionsQueryKey(
@@ -20,7 +37,7 @@ export function listStripeTransactionsQueryKey(
   return [
     'ListStripeTransactions',
     owner,
-    stripeCustomerId ? { stripeCustomerId } : {}
+    ...(stripeCustomerId ? [stripeCustomerId] : [])
   ] as const;
 }
 
@@ -35,7 +52,7 @@ export function listStripeSubscriptionsQueryKey(
   return [
     'ListStripeSubscriptions',
     owner,
-    stripeCustomerId ? { stripeCustomerId } : {}
+    ...(stripeCustomerId ? [stripeCustomerId] : [])
   ] as const;
 }
 

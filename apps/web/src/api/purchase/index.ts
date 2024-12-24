@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  getStripeScheduledSubscriptionQueryKey,
   listStripeSubscriptionsQueryKey,
   listStripeTransactionsQueryKey
 } from '@/api/payments/query-options';
@@ -105,9 +106,11 @@ async function executePurchase({
 export function usePurchaseProducts({
   analyticsParentId,
   analyticsContext,
-  marketingData
+  marketingData,
+  canDowngrade
 }: AnalyticsProps & {
   marketingData?: string | null;
+  canDowngrade?: boolean;
 }) {
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
@@ -133,7 +136,8 @@ export function usePurchaseProducts({
         const queries = [
           getEntitlementsQueryKey(user.id),
           listStripeSubscriptionsQueryKey(user.id),
-          listStripeTransactionsQueryKey(user.id)
+          listStripeTransactionsQueryKey(user.id),
+          getStripeScheduledSubscriptionQueryKey(user.id)
         ];
         queries.forEach((queryKey) =>
           queryClient.invalidateQueries({ queryKey })
@@ -217,7 +221,8 @@ export function usePurchaseProducts({
             marketingData,
             offeringStackId: ids?.offeringStackId,
             campaignId: ids?.campaignId,
-            paymentMethodId
+            paymentMethodId,
+            canDowngrade
           };
         }
 
@@ -285,13 +290,14 @@ export function usePurchaseProducts({
       }
     },
     [
-      postPurchaseInvalidations,
       analyticsParentId,
       analyticsContext,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,
+      postPurchaseInvalidations,
       marketingData,
+      canDowngrade,
       linguiCtx.i18n
     ]
   );
