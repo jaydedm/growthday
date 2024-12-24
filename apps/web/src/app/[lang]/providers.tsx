@@ -109,15 +109,15 @@ export function Providers({
   const localizedTheme = createLocalizedTheme(lang);
 
   return (
-    <AuthProvider session={session}>
-      <StatsigProvider>
-        <InitColorSchemeScript defaultMode={colorMode} />
-        <InitializeDataDog />
-        <InitializeRudderstack />
-        <InitializeBranchIO />
-        <InitializeDayjs lang={lang} />
-        <DayjsUpdater />
-        <I18nProvider {...i18nSetupData}>
+    <I18nProvider {...i18nSetupData}>
+      <AuthProvider session={session}>
+        <StatsigProvider>
+          <InitColorSchemeScript defaultMode={colorMode} />
+          <InitializeDataDog />
+          <InitializeRudderstack />
+          <InitializeBranchIO />
+          <InitializeDayjs lang={lang} />
+          <DayjsUpdater />
           <ConfirmNavigationProvider>
             <AppRouterCacheProvider>
               <QueryClientProvider client={queryClient}>
@@ -142,8 +142,8 @@ export function Providers({
               </QueryClientProvider>
             </AppRouterCacheProvider>
           </ConfirmNavigationProvider>
-        </I18nProvider>
-      </StatsigProvider>
-    </AuthProvider>
+        </StatsigProvider>
+      </AuthProvider>
+    </I18nProvider>
   );
 }
