@@ -68,8 +68,7 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
       const trackRequest: BrazeTrackRequest = {
         attributes: [
           {
-            email: emailAddress,
-            external_id,
+            email: braze_id ? undefined : emailAddress,
             braze_id,
             _update_existing_only: false,
             user_alias: {
@@ -81,7 +80,6 @@ export const handler: SQSHandler = async (event: SQSEvent): Promise<void> => {
         events: [
           brazeTransformEvent({
             name: eventNameMapping[event] || event,
-            external_id,
             braze_id,
             email: emailAddress,
             time: time,
