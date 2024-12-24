@@ -382,10 +382,8 @@ fun SettingsButton(modifier: Modifier? = Modifier) {
 fun PauseButton() {
     val playerModel = rememberPlayerViewModel()
     val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
-    var color = MaterialTheme.colorScheme.background
     var size = 120.dp
     if (dragProgress < 0.3f) {
-        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(
@@ -398,7 +396,7 @@ fun PauseButton() {
             painterResource(R.drawable.pause_mini),
             modifier = Modifier.size(size),
             contentDescription = "Pause Media",
-            tint = color
+            tint = rememberButtonTint()
         )
     }
 }
@@ -407,10 +405,8 @@ fun PauseButton() {
 fun PlayButton() {
     val playerModel = rememberPlayerViewModel()
     val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
-    var color = MaterialTheme.colorScheme.background
     var size = 120.dp
     if (dragProgress < 0.3f) {
-        color = MaterialTheme.colorScheme.onSurface
         size = 35.dp
     }
     IconButton(onClick = {
@@ -421,7 +417,7 @@ fun PlayButton() {
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
             contentDescription = "Play Media",
-            tint = color
+            tint = rememberButtonTint()
         )
     }
 }
