@@ -648,7 +648,6 @@
 		7C9BC30A2C786D3C00B7670B /* ChangeTimezoneScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC3082C786D3C00B7670B /* ChangeTimezoneScreen.swift */; };
 		7C9BC30B2C786D3C00B7670B /* ChangeZipcodeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC3092C786D3C00B7670B /* ChangeZipcodeScreen.swift */; };
 		7C9BC30D2C787A3E00B7670B /* ChangePhoneScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9BC30C2C787A3E00B7670B /* ChangePhoneScreen.swift */; };
-		7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */ = {isa = PBXBuildFile; productRef = 7C9BC30F2C787C4600B7670B /* iPhoneNumberField */; };
 		7C9E66702C6372A30064541C /* GrowthCoinRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E666F2C6372A30064541C /* GrowthCoinRequests.swift */; };
 		7C9E66722C6373340064541C /* GrowthCoinModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66712C6373340064541C /* GrowthCoinModel.swift */; };
 		7C9E66742C6377D00064541C /* GrowthCoinSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9E66732C6377D00064541C /* GrowthCoinSnackbar.swift */; };
@@ -682,6 +681,9 @@
 		7CB485EA2CDCAF1100B9E4F1 /* CommentLikeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */; };
 		7CB485EE2CDDFB0100B9E4F1 /* CommentReplyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */; };
 		7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */; };
+		7CC99B272D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */; };
+		7CC99B292D1ABB660067B592 /* iPhoneNumberField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */; };
+		7CC99B2C2D1ABD130067B592 /* PhoneNumberKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */; };
 		7CCC82222CF7782E00BFB792 /* MeetupStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */; };
 		7CCC82242CF7784B00BFB792 /* MeetupStateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCC82232CF7784B00BFB792 /* MeetupStateViewModel.swift */; };
 		7CCDCBF32C8F316000B93AA0 /* RestrictChallengeTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */; };
@@ -1484,6 +1486,8 @@
 		7CB485E92CDCAF1100B9E4F1 /* CommentLikeRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentLikeRequests.swift; sourceTree = "<group>"; };
 		7CB485ED2CDDFB0100B9E4F1 /* CommentReplyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentReplyScreen.swift; sourceTree = "<group>"; };
 		7CC2AF922C21AE5F00A36F26 /* TextDivider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDivider.swift; sourceTree = "<group>"; };
+		7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "iPhoneNumberField+ViewModifiers.swift"; sourceTree = "<group>"; };
+		7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneNumberField.swift; sourceTree = "<group>"; };
 		7CCC82212CF7782E00BFB792 /* MeetupStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupStateView.swift; sourceTree = "<group>"; };
 		7CCC82232CF7784B00BFB792 /* MeetupStateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupStateViewModel.swift; sourceTree = "<group>"; };
 		7CCDCBEE2C8F316000B93AA0 /* RestrictChallengeTask.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RestrictChallengeTask.swift; sourceTree = "<group>"; };
@@ -1629,6 +1633,7 @@
 				C04519E32CC8962100E12C48 /* AdSupport.framework in Frameworks */,
 				C04519E12CC8960F00E12C48 /* LinkPresentation.framework in Frameworks */,
 				C0782B222C5C668B00930C26 /* StoreKit.framework in Frameworks */,
+				7CC99B2C2D1ABD130067B592 /* PhoneNumberKit in Frameworks */,
 				52BBA5F22CCFD3E80097FE02 /* BrazeKit in Frameworks */,
 				52BBA5F42CCFD3E80097FE02 /* BrazeNotificationService in Frameworks */,
 				52F37BBF2CB994B000BA0064 /* BrazeKit in Frameworks */,
@@ -1649,7 +1654,6 @@
 				529A4C3E2CE29F1C00FDF926 /* Lottie in Frameworks */,
 				7CF0F93C2C4E4E6C0054AFB1 /* Aztec in Frameworks */,
 				52FBD4CF2BB49EE3002EECCB /* Statsig in Frameworks */,
-				7C9BC3102C787C4600B7670B /* iPhoneNumberField in Frameworks */,
 				52B1D2922B46F7590021E93F /* AWSCloudWatchLoggingPlugin in Frameworks */,
 				7CA846AF2C35B8EB0071FA9E /* Kingfisher in Frameworks */,
 				7C9E667D2C63AA4A0064541C /* PopupView in Frameworks */,
@@ -2337,6 +2341,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7CC99B252D1ABAF80067B592 /* iPhoneNumberField */,
 				52ACD2F42D0802310047B8FF /* UltraUpsellView.swift */,
 				C09E69C22CF2732000689521 /* HTMLTextView.swift */,
 				7C72B3D32CE60E6E00D9315E /* VideoPlayerInlineView.swift */,
@@ -2862,6 +2867,15 @@
 			path = Comments;
 			sourceTree = "<group>";
 		};
+		7CC99B252D1ABAF80067B592 /* iPhoneNumberField */ = {
+			isa = PBXGroup;
+			children = (
+				7CC99B262D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift */,
+				7CC99B282D1ABB650067B592 /* iPhoneNumberField.swift */,
+			);
+			path = iPhoneNumberField;
+			sourceTree = "<group>";
+		};
 		7CDE985F2CB3BD7000221F6A /* Layouts */ = {
 			isa = PBXGroup;
 			children = (
@@ -3004,7 +3018,6 @@
 				C0782B1D2C5C65E800930C26 /* RevenueCat */,
 				C0782B1F2C5C65E800930C26 /* RevenueCatUI */,
 				7C9E667C2C63AA4A0064541C /* PopupView */,
-				7C9BC30F2C787C4600B7670B /* iPhoneNumberField */,
 				5219E8CE2CA2F8D700FF579B /* JWTDecode */,
 				7C4CBF212CB008EC008D0F00 /* Daily */,
 				7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */,
@@ -3014,6 +3027,7 @@
 				52BBA5F12CCFD3E80097FE02 /* BrazeKit */,
 				52BBA5F32CCFD3E80097FE02 /* BrazeNotificationService */,
 				529A4C3D2CE29F1C00FDF926 /* Lottie */,
+				7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */,
 			);
 			productName = GrowthDay;
 			productReference = 5229A6892B3B35DE005FE8B4 /* GrowthDay.app */;
@@ -3119,12 +3133,12 @@
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
-				7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */,
 				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
 				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
 				529A4C3C2CE29F1C00FDF926 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				7CC99B2A2D1ABD130067B592 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
 			);
 			productRefGroup = 5229A68A2B3B35DE005FE8B4 /* Products */;
 			projectDirPath = "";
@@ -3546,6 +3560,7 @@
 				525CCA402D106FD20084E556 /* CancelSubscriptionResult.swift in Sources */,
 				525CCA412D106FD20084E556 /* CommentLike.swift in Sources */,
 				525CCA422D106FD20084E556 /* StripePurchaseLineItem+Schema.swift in Sources */,
+				7CC99B292D1ABB660067B592 /* iPhoneNumberField.swift in Sources */,
 				525CCA432D106FD20084E556 /* CdnImage+Schema.swift in Sources */,
 				525CCA442D106FD20084E556 /* DashboardStreak.swift in Sources */,
 				525CCA452D106FD20084E556 /* SendViewHeartbeatReturnType+Schema.swift in Sources */,
@@ -3967,6 +3982,7 @@
 				7C7653AB2CCF704100106DA3 /* CdnImagePicker.swift in Sources */,
 				52BBA5EF2CCC3DD40097FE02 /* HeroCarouselViewModel.swift in Sources */,
 				529A4C1C2CDE6B8000FDF926 /* DailyStreakStatus.swift in Sources */,
+				7CC99B272D1ABB1E0067B592 /* iPhoneNumberField+ViewModifiers.swift in Sources */,
 				C017DEBF2CE483FE00661952 /* ActionButton.swift in Sources */,
 				529A4C1D2CDE6B8000FDF926 /* DaysOfWeekEnum.swift in Sources */,
 				7C7653C22CCF8D7000106DA3 /* EventBottomBar.swift in Sources */,
@@ -4605,14 +4621,6 @@
 				minimumVersion = 0.24.0;
 			};
 		};
-		7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/MojtabaHs/iPhoneNumberField";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.10.4;
-			};
-		};
 		7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/exyte/PopupView";
@@ -4627,6 +4635,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 7.12.0;
+			};
+		};
+		7CC99B2A2D1ABD130067B592 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/marmelroy/PhoneNumberKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.8.0;
 			};
 		};
 		7CF0F93A2C4E4E6C0054AFB1 /* XCRemoteSwiftPackageReference "AztecEditor-iOS" */ = {
@@ -4764,11 +4780,6 @@
 			package = 7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */;
 			productName = DailySystemBroadcast;
 		};
-		7C9BC30F2C787C4600B7670B /* iPhoneNumberField */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 7C9BC30E2C787C4600B7670B /* XCRemoteSwiftPackageReference "iPhoneNumberField" */;
-			productName = iPhoneNumberField;
-		};
 		7C9E667C2C63AA4A0064541C /* PopupView */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */;
@@ -4778,6 +4789,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7CA846AD2C35B8EB0071FA9E /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		7CC99B2B2D1ABD130067B592 /* PhoneNumberKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CC99B2A2D1ABD130067B592 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */;
+			productName = PhoneNumberKit;
 		};
 		7CF0F93B2C4E4E6C0054AFB1 /* Aztec */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -1,17 +1,17 @@
 import SwiftUI
+import PhoneNumberKit
 import Amplify
-import iPhoneNumberField
 
 struct ChangePhoneScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AuthSessionModel.self) private var authSession
     @Environment(AlertPopupModel.self) private var alertPopup
     
-    @State private var phoneNumber = ""
+    @State private var phoneNumberText = ""
     @State private var originalPhoneNumber = ""
     @State private var errorMessage: String? = nil
-    @State private var formattedPhoneNumber = ""
-    
+    @State private var phoneNumber: PhoneNumber? = nil
+
     @FocusState private var isPhoneNumberFocused: Bool
     
     var body: some View {
@@ -21,17 +21,17 @@ struct ChangePhoneScreen: View {
                     errorText(errorMessage)
                 }
                 
-                iPhoneNumberField("Phone Number", text: $phoneNumber)
+                iPhoneNumberField(
+                    "Phone Number",
+                    text: $phoneNumberText,
+                    phoneNumber: $phoneNumber
+                )
+                    .autofillPrefix(true)
                     .flagHidden(false)
+                    .flagSelectable(true)
                     .prefixHidden(false)
                     .maximumDigits(15)
                     .clearButtonMode(.never)
-                    .onNumberChange {  phoneNumber in
-                        if let phoneNumber = phoneNumber {
-                            let country = String(phoneNumber.countryCode)
-                            let nationalNumber = String(phoneNumber.nationalNumber)
-                            formattedPhoneNumber = "+" + country + nationalNumber}
-                    }
                     .focused($isPhoneNumberFocused)
                     .frame(minHeight: 26)
                     .foregroundStyle(.textSecondary)
@@ -59,7 +59,7 @@ struct ChangePhoneScreen: View {
                 dismiss: dismiss,
                 buttonTitle: "Save",
                 onPress: handleSave,
-                isDisabled: phoneNumber == originalPhoneNumber
+                isDisabled: phoneNumberText == originalPhoneNumber
             )
         }
         .onAppear(perform: loadOriginalPhoneNumber)
@@ -75,27 +75,37 @@ struct ChangePhoneScreen: View {
     
     private func loadOriginalPhoneNumber() {
         originalPhoneNumber = authSession.user?.phoneNumber ?? ""
-        phoneNumber = originalPhoneNumber
-        formattedPhoneNumber = originalPhoneNumber
+        phoneNumberText = originalPhoneNumber
     }
     
     @MainActor
     private func handleSave() {
         errorMessage = nil
         
-        guard validatePhoneNumber() else {
+        guard let phoneNumber else {
             withAnimation { errorMessage = "Please enter a valid phone number." }
             return
         }
         
+        let country = String(phoneNumber.countryCode)
+        let nationalNumber = String(phoneNumber.nationalNumber)
+        let fullNumber = "+" + country + nationalNumber
+        
+        guard validatePhoneNumber(fullNumber) else {
+            withAnimation { errorMessage = "Please enter a valid phone number." }
+            return
+        }
+        
+        print("Saving phone number:", phoneNumberText)
+        
         Task {
-            await authSession.updateAttribute(attributeName: .phoneNumber, value: formattedPhoneNumber)
-            authSession.user?.phoneNumber = formattedPhoneNumber
+            await authSession.updateAttribute(attributeName: .phoneNumber, value: fullNumber)
+            authSession.user?.phoneNumber = fullNumber
             dismiss()
         }
     }
     
-    private func validatePhoneNumber() -> Bool {
-        return !formattedPhoneNumber.isEmpty && Validators.validatePhoneNumber(formattedPhoneNumber)
+    private func validatePhoneNumber(_ val: String) -> Bool {
+        return !val.isEmpty && Validators.validatePhoneNumber(val)
     }
 }

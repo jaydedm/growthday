@@ -1,5 +1,4 @@
 import SwiftUI
-import iPhoneNumberField
 
 struct AccountInfoView: View {
     @Environment(AuthSessionModel.self) private var authSession

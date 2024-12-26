@@ -1,5 +1,5 @@
 import SwiftUI
-import iPhoneNumberField
+import PhoneNumberKit
 
 struct ProfileCompletionScreen: View {
     var onComplete: () -> Void
@@ -7,8 +7,9 @@ struct ProfileCompletionScreen: View {
     @Environment(UserProfileViewModel.self) var userProfileViewModel
     @State var firstName: String = ""
     @State var lastName: String = ""
-    @State var phoneNumber: String = ""
-    @State private var formattedPhoneNumber = ""
+    @State var phoneNumberText: String = ""
+    @State var phoneNumber: PhoneNumber? = nil
+
     @State private var hasError = false
     @State private var errorMessage = ""
     @FocusState private var focusedField: ProfileField?
@@ -116,18 +117,13 @@ struct ProfileCompletionScreen: View {
                         }
                         .submitLabel(.next)
                     
-                    iPhoneNumberField("", text: $phoneNumber)
+                    iPhoneNumberField("", text: $phoneNumberText, phoneNumber: $phoneNumber)
+                        .autofillPrefix(true)
                         .flagHidden(false)
+                        .flagSelectable(true)
                         .prefixHidden(false)
                         .maximumDigits(15)
                         .clearButtonMode(.never)
-                        .onNumberChange { phoneNumber in
-                            if let phoneNumber = phoneNumber {
-                                let country = String(phoneNumber.countryCode)
-                                let nationalNumber = String(phoneNumber.nationalNumber)
-                                formattedPhoneNumber = "+" + country + nationalNumber
-                            }
-                        }
                         .onReturn { _ in
                             dismissKeyboard()
                         }
@@ -142,7 +138,7 @@ struct ProfileCompletionScreen: View {
                                     lineWidth: 1
                                 )
                             
-                            if phoneNumber.isEmpty {
+                            if phoneNumberText.isEmpty {
                                 HStack {
                                     Text(ProfileField.phoneNumber.rawValue)
                                         .foregroundStyle(Color.black.opacity(0.6))
@@ -221,7 +217,7 @@ struct ProfileCompletionScreen: View {
         }
         
         if let phoneNumber = authSession.user?.phoneNumber {
-            self.phoneNumber = phoneNumber
+            self.phoneNumberText = phoneNumber
         }
     }
     
@@ -250,7 +246,19 @@ struct ProfileCompletionScreen: View {
             return
         }
         
-        if !validatePhoneNumber(phone: formattedPhoneNumber) {
+        guard let phoneNumber else {
+            withAnimation {
+                hasError = true
+                errorMessage = "Please enter a valid phone number."
+            }
+            return
+        }
+        
+        let country = String(phoneNumber.countryCode)
+        let nationalNumber = String(phoneNumber.nationalNumber)
+        let fullNumber = "+" + country + nationalNumber
+        
+        if !validatePhoneNumber(phone: fullNumber) {
             withAnimation {
                 hasError = true
                 errorMessage = "Please enter a valid phone number."
@@ -262,7 +270,7 @@ struct ProfileCompletionScreen: View {
         errorMessage = ""
         
         // Save the profile information in the user profile
-        await authSession.completeProfile(firstName: firstName, lastName: lastName, phoneNumber: formattedPhoneNumber)
+        await authSession.completeProfile(firstName: firstName, lastName: lastName, phoneNumber: fullNumber)
         
         var _userProfile = userProfileViewModel.userProfile
         _userProfile?.displayName = "\(firstName) \(lastName)"
