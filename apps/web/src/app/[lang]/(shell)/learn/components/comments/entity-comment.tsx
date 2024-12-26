@@ -186,7 +186,7 @@ export function EntityComment({
                   />
                 </Box>
               )}
-              <ReadMore lines={4}>
+              <ReadMore lines={3}>
                 <RenderHTML>{comment.content}</RenderHTML>
               </ReadMore>
             </CommentContainer>

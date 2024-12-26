@@ -88,7 +88,6 @@ export function NoteListItem({ note }: NoteListItemProps) {
         <ReadMore
           sx={{ mt: 1, px: 2 }}
           data-testid="note-preview-container"
-          maxHeight={300}
           onClick={() => noteStore.set.selected(note)}
         >
           <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
