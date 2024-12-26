@@ -213,5 +213,28 @@ export const userSchema = {
       allow.group('content'),
       allow.owner()
     ])
-    .secondaryIndexes((index) => [index('publicProfileId')])
+    .secondaryIndexes((index) => [index('publicProfileId')]),
+  UserExternalIdentifier: a
+    .model({
+      owner: a
+        .string()
+        .required()
+        .authorization((allow) => [
+          allow.group('content'),
+          allow.owner().to(['read', 'create'])
+        ]),
+      type: a.enum([
+        'UUID',
+        'EMAIL',
+        'STRIPE_GROWTHDAYINC',
+        'STRIPE_GROWTHDAY',
+        'KAJABI',
+        'FIRST_PROMOTER'
+      ]),
+      externalIdentifier: a.string().required()
+    })
+    .disableOperations(['subscriptions', 'list'])
+    .identifier(['owner', 'externalIdentifier'])
+    .secondaryIndexes((index) => [index('owner').sortKeys(['type'])])
+    .authorization((allow) => [allow.group('content'), allow.owner()])
 };
