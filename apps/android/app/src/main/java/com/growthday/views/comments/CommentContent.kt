@@ -1,5 +1,6 @@
 package com.growthday.views.comments
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -63,6 +64,7 @@ fun CommentContent(
     onUnLikeComment: (String) -> Unit,
     loadMore: () -> Unit,
     showReplies: Boolean,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Bottom,
     modifier: Modifier = Modifier,
 ) {
     var selectedCommentForEditState by remember { mutableStateOf<CommentItem?>(null) }
@@ -107,6 +109,7 @@ fun CommentContent(
                     LazyColumn(
                         state = listState,
                         reverseLayout = true,
+                        verticalArrangement = verticalArrangement,
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = 16.dp)

@@ -1,5 +1,6 @@
 package com.growthday.views.comments
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -72,6 +73,7 @@ fun RepliesListView(
         isAtBottom = isAtBottom,
         profileAvatar = avatar,
         profileId = profileId,
+        verticalArrangement = Arrangement.Top,
         onCreateComment = { comment, images ->
             viewModel.createComment(
                 content = comment,
