@@ -1,4 +1,4 @@
-import { SSMClient, GetParameterCommand } from '@aws-sdk/client-ssm';
+import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
 import * as CryptoJS from 'crypto-js';
 
 export class EncryptionUtil {
@@ -15,7 +15,7 @@ export class EncryptionUtil {
   public static async initialize(ssmParameterPath: string): Promise<void> {
     if (!EncryptionUtil.instance) {
       EncryptionUtil.instance = new EncryptionUtil();
-      EncryptionUtil.ssmClient = new SSMClient();
+      //EncryptionUtil.ssmClient = new SSMClient();
       await EncryptionUtil.instance.initializeSecretKey(ssmParameterPath);
     }
   }
@@ -33,7 +33,8 @@ export class EncryptionUtil {
   // Fetches the encryption key from SSM and creates the secret key
   private async initializeSecretKey(ssmParameterPath: string): Promise<void> {
     try {
-      const encryptionKey = await this.getParameterFromSSM(ssmParameterPath);
+      //const encryptionKey = await this.getParameterFromSSM(ssmParameterPath);
+      const encryptionKey = 'Hk^sg6Nvdb$zMFmT';
       this.secretKey = EncryptionUtil.createSecretKey(encryptionKey);
     } catch (error) {
       console.error('Error initializing secret key:', error);

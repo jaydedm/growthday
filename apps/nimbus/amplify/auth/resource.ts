@@ -27,6 +27,10 @@ import { getDelphiJWTHandler } from '../functions/queries/get-delphi-jwt/resourc
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
 import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
+import {
+  createElrondUserHandler,
+  thirdPartyMigrationHandler
+} from '../mongo-data-sync/functions/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
@@ -197,6 +201,12 @@ export const auth = defineAuth({
     allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
     allow.resource(stripeWebhookHandler).to(['listUsers']),
     allow.resource(createGiftSubscriptionsHandler).to(['getUser']),
-    allow.resource(inviteTeamMembersHandler).to(['getUser'])
+    allow.resource(inviteTeamMembersHandler).to(['getUser']),
+    allow
+      .resource(createElrondUserHandler)
+      .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
+    allow
+      .resource(thirdPartyMigrationHandler)
+      .to(['updateUserAttributes', 'getUser'])
   ]
 });

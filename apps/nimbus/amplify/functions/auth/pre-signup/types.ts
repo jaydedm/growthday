@@ -2,7 +2,7 @@ export type GetUserProfileResponse = {
   displayName: string;
   owner: string;
   profileImage?: {
-    cdnId: string;
+    cdnId?: string;
     url: string;
     height?: number | null;
     width?: number | null;
@@ -30,6 +30,7 @@ export type SetupBrazeAttributesInput = {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber?: string;
 };
 
 export type SetupFirstpromoterAccountInput = {

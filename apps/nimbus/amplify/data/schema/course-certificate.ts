@@ -6,9 +6,11 @@ export const courseCertificateSchema = {
     .model({
       entityId: a.string().required(),
       owner: a.string().required(),
-      image: a.ref('CdnImage').required()
+      image: a.ref('CdnImage').required(),
+      userProfile: a.belongsTo('UserProfile', 'owner'),
+      createdAt: a.datetime()
     })
-    .disableOperations(['subscriptions', 'update', 'delete', 'list'])
+    .disableOperations(['subscriptions', 'delete'])
     .identifier(['owner', 'entityId'])
     .secondaryIndexes((index) => [index('owner')])
     .authorization((allow) => [

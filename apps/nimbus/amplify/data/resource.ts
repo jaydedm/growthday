@@ -20,6 +20,18 @@ import {
   hasNewFeedItems
 } from '../functions/queries/community/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
+import {
+  certificateMigrationHandler,
+  challengeNotesMigrationHandler,
+  createElrondUserHandler,
+  dailyLifeScoreMigrationHandler,
+  eventNoteMigrationHandler,
+  growthCoinTransacionMigrationHandler,
+  journalMigrationHandler,
+  lessonNotesMigrationHandler,
+  monthlyLifeScoreMigrationHandler,
+  noteMigrationHandler
+} from '../mongo-data-sync/functions/resource';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
 import { getParamStoreName } from '../utils/parameter-store';
@@ -115,7 +127,19 @@ const schema = a
     allow.resource(generateCourseCertificateHandler),
     // Event handlers
     allow.resource(revenueCatToBrazeHandler),
-    allow.resource(stripeWebhookHandler)
+    allow.resource(stripeWebhookHandler),
+
+    // Migration
+    allow.resource(createElrondUserHandler),
+    allow.resource(dailyLifeScoreMigrationHandler),
+    allow.resource(monthlyLifeScoreMigrationHandler),
+    allow.resource(noteMigrationHandler),
+    allow.resource(lessonNotesMigrationHandler),
+    allow.resource(challengeNotesMigrationHandler),
+    allow.resource(eventNoteMigrationHandler),
+    allow.resource(journalMigrationHandler),
+    allow.resource(growthCoinTransacionMigrationHandler),
+    allow.resource(certificateMigrationHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

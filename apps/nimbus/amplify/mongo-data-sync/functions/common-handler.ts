@@ -1,11 +1,14 @@
+import { Logger } from '@aws-lambda-powertools/logger';
 import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
 import { APIGatewayProxyResult, SNSMessage, SQSEvent } from 'aws-lambda';
 import { findUserByEmail } from '../../functions/utils/cognito';
-import { Logger } from '@aws-lambda-powertools/logger';
-import { getMongoClient, MongoDocument } from '../utils/mongo-util';
 import { runGraphqlQuery } from '../../strapi-data-sync/functions/sqs/utils/run-graphql-query';
 import { getQueryForCreate } from '../utils/appsync-util';
-import { getDocuments } from '../utils/mongo-util';
+import {
+  getDocuments,
+  getMongoClient,
+  MongoDocument
+} from '../utils/mongo-util';
 
 // Initialize the SQS client for sending messages to the Dead Letter Queue
 const sqsClient = new SQSClient();
@@ -114,7 +117,7 @@ export async function migrationHandler(
     );
 
     // connect mongo db
-    await getMongoClient();
+    await getMongoClient('');
 
     // Lookup the Cognito user by email
     let user;
@@ -140,6 +143,7 @@ export async function migrationHandler(
     // Process documents in batches until all are migrated
     while (hasMoreDocuments) {
       const documents = await getDocuments(
+        '',
         config.databaseName,
         config.collectionName,
         { uuid },

@@ -1,105 +1,394 @@
 import * as cdk from 'aws-cdk-lib';
-import * as sns from 'aws-cdk-lib/aws-sns';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
-import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
+import { Stack, StackProps } from 'aws-cdk-lib';
+import { IGraphqlApi } from 'aws-cdk-lib/aws-appsync';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as nodeJsLambda from 'aws-cdk-lib/aws-lambda-nodejs';
+import * as s3 from 'aws-cdk-lib/aws-s3';
+import * as stepfunctions from 'aws-cdk-lib/aws-stepfunctions';
+import {
+  DistributedMap,
+  Map,
+  ProcessorMode,
+  ProcessorType,
+  StateMachine
+} from 'aws-cdk-lib/aws-stepfunctions';
+import { LambdaInvoke } from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import { Construct } from 'constructs';
-import { getCdkContext } from '../utils/get-cdk-context';
+import * as url from 'node:url';
+import type { Backend } from '../backend';
+import { getResourceName } from '../utils/get-resource-name';
+import { STEP_RETRY_CONFIG } from './types';
 
-export class MongoDataSync extends Construct {
-  readonly id: string;
-  public readonly mongoSyncTopic: sns.Topic;
-  public readonly dailyLifeScoreQueue: sqs.Queue;
-  public readonly monthlyLifeScoreQueue: sqs.Queue;
-  public readonly journalQueue: sqs.Queue;
-  public readonly noteQueue: sqs.Queue;
-  public readonly growthCoinTransactionsQueue: sqs.Queue;
-  public readonly dailyLifeScoreDeadLetterQueue: sqs.Queue;
-  public readonly monthlyLifeScoreDeadLetterQueue: sqs.Queue;
-  public readonly journalDeadLetterQueue: sqs.Queue;
-  public readonly noteDeadLetterQueue: sqs.Queue;
-  public readonly growthCoinTransactionsDeadLetterQueue: sqs.Queue;
-  readonly stack: cdk.Stack;
+// import { LambdaInvoke } from 'aws-cdk-lib/aws-stepfunctions-tasks';
+/**
+ * Creates the Mongo Data Sync stack and Step Functions workflow.
+ * @param backend - The backend configuration object.
+ */
+export function createMongoDataSync(backend: Backend) {
+  const { graphqlApi } = backend.data.resources;
+  const { graphqlUrl } = backend.data;
 
-  constructor(scope: Construct, id: string) {
-    super(scope, id);
-    this.id = id;
-    this.stack = cdk.Stack.of(this);
+  const mongoDataSyncStack = new MongoDataSyncStack(
+    backend.createStack('mongoDataSyncStack'),
+    'MongoDataSync',
+    {
+      tags: { billing: 'GrowthDay 3.0' },
+      graphqlApi,
+      graphqlUrl,
+      createElrondUserHandler: backend.createElrondUserHandler.resources.lambda,
+      dailyLifeScoreMigrationHandler:
+        backend.dailyLifeScoreMigrationHandler.resources.lambda,
+      monthlyLifeScoreMigrationHandler:
+        backend.monthlyLifeScoreMigrationHandler.resources.lambda,
+      growthCoinTransacionMigrationHandler:
+        backend.growthCoinTransacionMigrationHandler.resources.lambda,
+      noteMigrationHandler: backend.noteMigrationHandler.resources.lambda,
+      eventNoteMigrationHandler:
+        backend.eventNoteMigrationHandler.resources.lambda,
+      lessonNotesMigrationHandler:
+        backend.lessonNotesMigrationHandler.resources.lambda,
+      journalMigrationHandler: backend.journalMigrationHandler.resources.lambda,
+      challengeNotesMigrationHandler:
+        backend.challengeNotesMigrationHandler.resources.lambda,
+      certificateMigrationHandler:
+        backend.certificateMigrationHandler.resources.lambda,
+      thirdPartyMigrationHandler:
+        backend.thirdPartyMigrationHandler.resources.lambda
+    }
+  );
+}
 
-    this.mongoSyncTopic = this.createSnsTopic();
+/**
+ * Stack properties for MongoDataSyncStack.
+ */
+export interface MongoDataSyncStackProps extends StackProps {
+  graphqlUrl: string;
+  graphqlApi: IGraphqlApi;
+  createElrondUserHandler: lambda.IFunction;
+  dailyLifeScoreMigrationHandler: lambda.IFunction;
+  monthlyLifeScoreMigrationHandler: lambda.IFunction;
+  growthCoinTransacionMigrationHandler: lambda.IFunction;
+  noteMigrationHandler: lambda.IFunction;
+  eventNoteMigrationHandler: lambda.IFunction;
+  lessonNotesMigrationHandler: lambda.IFunction;
+  journalMigrationHandler: lambda.IFunction;
+  challengeNotesMigrationHandler: lambda.IFunction;
+  certificateMigrationHandler: lambda.IFunction;
+  thirdPartyMigrationHandler: lambda.IFunction;
+}
 
-    this.dailyLifeScoreDeadLetterQueue =
-      this.createDeadLetterQueue('DailyLifeScore');
-    this.monthlyLifeScoreDeadLetterQueue =
-      this.createDeadLetterQueue('MonthlyLifeScore');
-    this.journalDeadLetterQueue = this.createDeadLetterQueue('Journal');
-    this.noteDeadLetterQueue = this.createDeadLetterQueue('Note');
-    this.growthCoinTransactionsDeadLetterQueue = this.createDeadLetterQueue(
-      'GrowthCoinTransactions'
-    );
+/**
+ * The stack definition for MongoDataSync.
+ */
+export class MongoDataSyncStack extends Stack {
+  private readonly graphqlApi: IGraphqlApi;
+  private readonly graphqlUrl: string;
+  private readonly s3Bucket: s3.Bucket;
+  private readonly createElrondUserHandler: lambda.IFunction;
+  private readonly dailyLifeScoreMigrationHandler: lambda.IFunction;
+  private readonly monthlyLifeScoreMigrationHandler: lambda.IFunction;
+  private readonly growthCoinTransacionMigrationHandler: lambda.IFunction;
+  private readonly noteMigrationHandler: lambda.IFunction;
+  private readonly eventNoteMigrationHandler: lambda.IFunction;
+  private readonly lessonNotesMigrationHandler: lambda.IFunction;
+  private readonly journalMigrationHandler: lambda.IFunction;
+  private readonly challengeNotesMigrationHandler: lambda.IFunction;
+  private readonly certificateMigrationHandler: lambda.IFunction;
+  private readonly thirdPartyMigrationHandler: lambda.IFunction;
 
-    this.dailyLifeScoreQueue = this.createQueue(
-      'DailyLifeScore',
-      this.dailyLifeScoreDeadLetterQueue
-    );
-    this.monthlyLifeScoreQueue = this.createQueue(
-      'MonthlyLifeScore',
-      this.monthlyLifeScoreDeadLetterQueue
-    );
-    this.journalQueue = this.createQueue(
-      'Journal',
-      this.journalDeadLetterQueue
-    );
-    this.noteQueue = this.createQueue('Note', this.noteDeadLetterQueue);
-    this.growthCoinTransactionsQueue = this.createQueue(
-      'GrowthCoinTransactions',
-      this.growthCoinTransactionsDeadLetterQueue
-    );
+  constructor(scope: Construct, id: string, props: MongoDataSyncStackProps) {
+    super(scope, id, props);
 
-    this.setupSubscriptions();
+    this.graphqlApi = props.graphqlApi;
+    this.graphqlUrl = props.graphqlUrl;
+    this.createElrondUserHandler = props.createElrondUserHandler;
+    this.dailyLifeScoreMigrationHandler = props.dailyLifeScoreMigrationHandler;
+    this.monthlyLifeScoreMigrationHandler =
+      props.monthlyLifeScoreMigrationHandler;
+    this.growthCoinTransacionMigrationHandler =
+      props.growthCoinTransacionMigrationHandler;
+    this.noteMigrationHandler = props.noteMigrationHandler;
+    this.eventNoteMigrationHandler = props.eventNoteMigrationHandler;
+    this.lessonNotesMigrationHandler = props.lessonNotesMigrationHandler;
+    this.journalMigrationHandler = props.journalMigrationHandler;
+    this.challengeNotesMigrationHandler = props.challengeNotesMigrationHandler;
+    this.certificateMigrationHandler = props.certificateMigrationHandler;
+    this.thirdPartyMigrationHandler = props.thirdPartyMigrationHandler;
+
+    // Create a new S3 bucket
+
+    this.s3Bucket = new s3.Bucket(this, 'MongoDataSyncBucket', {
+      bucketName: getResourceName(`mongo-sync-bucket`),
+      versioned: true,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+      autoDeleteObjects: true,
+      lifecycleRules: [
+        {
+          id: 'DeleteObjectsAfterOneWeek',
+          enabled: true,
+          expiration: cdk.Duration.days(3)
+        }
+      ]
+    });
+
+    // Create Glue Job for data extraction
+    this.createWorkflow();
   }
 
-  private createSnsTopic(): sns.Topic {
-    return new sns.Topic(this, `${this.id}MongoDataSyncTopic`, {
-      topicName: this.createName('MongoDataSyncTopic')
+  /**
+   * Creates the Step Functions workflow.
+   */
+  public createWorkflow() {
+    // IAM Role for Step Functions
+    const stepFunctionRole = new iam.Role(this, 'StepFunctionRole', {
+      assumedBy: new iam.ServicePrincipal('states.amazonaws.com')
+    });
+
+    stepFunctionRole.addToPolicy(
+      new iam.PolicyStatement({
+        actions: ['states:StartExecution'],
+        resources: ['*']
+      })
+    );
+    stepFunctionRole.addToPolicy(
+      new iam.PolicyStatement({
+        actions: [
+          'lambda:InvokeFunction',
+          's3:GetObject',
+          's3:PutObject',
+          's3:ListBucket'
+        ],
+        resources: [this.s3Bucket.bucketArn, `${this.s3Bucket.bucketArn}/*`]
+      })
+    );
+
+    const ssmPolicyStatement = new iam.PolicyStatement({
+      actions: [
+        'ssm:GetParameterHistory',
+        'ssm:GetParametersByPath',
+        'ssm:GetParameters',
+        'ssm:GetParameter',
+        'ssm:DescribeParameters'
+      ],
+      resources: [
+        `arn:aws:ssm:${cdk.Aws.REGION}:${cdk.Aws.ACCOUNT_ID}:parameter/amplify/*`
+      ]
+    });
+
+    const s3PolicyStatement = new iam.PolicyStatement({
+      actions: ['s3:PutObject'],
+      resources: [`${this.s3Bucket.bucketArn}/*`] // Wildcard for all objects
+    });
+
+    // Lambda Invoke Task for the Generating of batches
+    // This function may be un-necessary in the long term but keeping it just incase we need to parallelize
+    // more when reading users from Mongo.
+    const createBatchesFunction = this.createLambdaFunction(
+      'CreateBatches',
+      './functions/create-batches.ts',
+      {
+        BATCH_SIZE: '1000000',
+        DATABASE_NAME: 'GrowthDay'
+      }
+    );
+    createBatchesFunction.addToRolePolicy(ssmPolicyStatement);
+    const createBatchesTask = new LambdaInvoke(this, 'CreateBatchesTask', {
+      lambdaFunction: createBatchesFunction,
+      outputPath: '$.Payload',
+      payload: stepfunctions.TaskInput.fromObject({})
+    }).addRetry(STEP_RETRY_CONFIG);
+
+    // Lambda Invoke Task: GenerateCSVFromMongo
+    const generateCSVFromMongoFunction = this.createLambdaFunction(
+      'GenerateCSVFromMongo',
+      './functions/generate-csv-from-mongo-handler.ts',
+      {
+        INPUT_BUCKET_NAME: this.s3Bucket.bucketName,
+        DATABASE_NAME: 'GrowthDay'
+      }
+    );
+    this.s3Bucket.grantPut(generateCSVFromMongoFunction);
+    generateCSVFromMongoFunction.addToRolePolicy(ssmPolicyStatement);
+    generateCSVFromMongoFunction.addToRolePolicy(s3PolicyStatement);
+
+    // Add Lambda task to process each batch in the Map state
+    const generateCSVFromMongoTask = new LambdaInvoke(
+      this,
+      'GenerateCSVFromMongoTask',
+      {
+        lambdaFunction: generateCSVFromMongoFunction,
+        outputPath: '$.Payload',
+        payload: stepfunctions.TaskInput.fromObject({
+          batch_start: stepfunctions.JsonPath.stringAt('$.batch_start'),
+          batch_end: stepfunctions.JsonPath.stringAt('$.batch_end'),
+          file_name: stepfunctions.JsonPath.stringAt('$.file_name')
+        })
+      }
+    ).addRetry(STEP_RETRY_CONFIG);
+
+    const dailyLifeScoreMigrationTask = new LambdaInvoke(
+      this,
+      'DailyLifeScoreMigrationTask',
+      {
+        lambdaFunction: this.dailyLifeScoreMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const monthlyLifeScoreMigrationTask = new LambdaInvoke(
+      this,
+      'MonthlyLifeScoreMigrationTask',
+      {
+        lambdaFunction: this.monthlyLifeScoreMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const growthCoinTransacionMigrationTask = new LambdaInvoke(
+      this,
+      'GrowthCoinTransacionMigrationTask',
+      {
+        lambdaFunction: this.growthCoinTransacionMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const noteMigrationTask = new LambdaInvoke(this, 'NoteMigrationTask', {
+      lambdaFunction: this.noteMigrationHandler,
+      outputPath: '$.Payload'
+    });
+    const eventNotesMigrationTask = new LambdaInvoke(
+      this,
+      'EventNotesMigrationTask',
+      {
+        lambdaFunction: this.eventNoteMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const lessonNotesMigrationTask = new LambdaInvoke(
+      this,
+      'LessonNotesMigrationTask',
+      {
+        lambdaFunction: this.lessonNotesMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const challengeNotesMigrationTask = new LambdaInvoke(
+      this,
+      'ChallengeNotesMigrationTask',
+      {
+        lambdaFunction: this.challengeNotesMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const journalMigrationTask = new LambdaInvoke(
+      this,
+      'JournalMigrationTask',
+      {
+        lambdaFunction: this.journalMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+    const certificateMigrationTask = new LambdaInvoke(
+      this,
+      'certificateMigrationTask',
+      {
+        lambdaFunction: this.certificateMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+
+    const thirdPartyUserMigrationTask = new LambdaInvoke(
+      this,
+      'thirdParyUserMigrationTask',
+      {
+        lambdaFunction: this.thirdPartyMigrationHandler,
+        outputPath: '$.Payload'
+      }
+    );
+
+    const migrateDataTasks = new stepfunctions.Parallel(
+      this,
+      'MigrateDataParallel'
+    )
+      .branch(
+        dailyLifeScoreMigrationTask,
+        monthlyLifeScoreMigrationTask,
+        growthCoinTransacionMigrationTask,
+        noteMigrationTask,
+        eventNotesMigrationTask,
+        lessonNotesMigrationTask,
+        challengeNotesMigrationTask,
+        journalMigrationTask,
+        certificateMigrationTask,
+        thirdPartyUserMigrationTask
+      )
+      .addRetry(STEP_RETRY_CONFIG);
+    // Add Lambda task to process each batch in the Map state
+    const createElrondUserTask = new LambdaInvoke(
+      this,
+      'CreateElrondUserTask',
+      {
+        lambdaFunction: this.createElrondUserHandler,
+        outputPath: '$.Payload'
+      }
+    )
+      .addRetry(STEP_RETRY_CONFIG)
+      .next(migrateDataTasks);
+
+    // Define Map for per user migration - s3 reading version..
+    const migrateUserMap = new DistributedMap(this, 'MigrateUserMap', {
+      maxConcurrency: 90,
+      resultWriter: new stepfunctions.ResultWriter({
+        bucket: this.s3Bucket,
+        prefix: 'results'
+      }),
+      itemReader: new stepfunctions.S3CsvItemReader({
+        bucket: this.s3Bucket,
+        //key: stepfunctions.JsonPath.stringAt('$.fileName'),
+        key: 'user-data-batch-0.csv' // TODO: Might need to find a way to load multiple files in parallel in PROD?
+        //maxItems: 5 // TODO: change this for better paralliziation later.
+      })
+    }).itemProcessor(createElrondUserTask, {
+      mode: ProcessorMode.DISTRIBUTED,
+      executionType: ProcessorType.EXPRESS
+    });
+
+    // Define Map State for parallel processing of batches Retrieves all of the user data from Mongo and writes batches into CSV format
+    const processUsersMap = new Map(this, 'ProcessUsersMap', {
+      maxConcurrency: 10, // Concurrency limit for parallel execution
+      itemsPath: stepfunctions.JsonPath.stringAt('$.batches'),
+      parameters: {
+        'batch_start.$': '$$.Map.Item.Value.batch_start',
+        'batch_end.$': '$$.Map.Item.Value.batch_end',
+        'file_name.$':
+          "States.Format('user-data-batch-{}.csv', $$.Map.Item.Value.batch_start)"
+      }
+    }).itemProcessor(generateCSVFromMongoTask.next(migrateUserMap));
+
+    // State Machine Definition
+    new StateMachine(this, getResourceName('MongoDataSyncStateMachine'), {
+      definition: createBatchesTask.next(processUsersMap),
+      timeout: cdk.Duration.minutes(180),
+      role: stepFunctionRole
     });
   }
 
-  private createDeadLetterQueue(name: string): sqs.Queue {
-    return new sqs.Queue(this, `${this.id}${name}DeadLetterQueue`, {
-      queueName: this.createName(`${name}DeadLetterQueue`),
-      retentionPeriod: cdk.Duration.days(7)
-    });
-  }
-
-  private createQueue(name: string, deadLetterQueue: sqs.Queue): sqs.Queue {
-    return new sqs.Queue(this, `${this.id}${name}Queue`, {
-      queueName: this.createName(`${name}Queue`),
-      visibilityTimeout: cdk.Duration.seconds(300),
-      // It is needed as there is delay when user migration lambda triggers the event and actual user creation
-      deliveryDelay: cdk.Duration.seconds(45),
-      deadLetterQueue: {
-        maxReceiveCount: 1,
-        queue: deadLetterQueue
+  private createLambdaFunction(
+    functionName: string,
+    entry: string,
+    additionalEnvironment?: { [key: string]: string }
+  ): lambda.IFunction {
+    return new nodeJsLambda.NodejsFunction(this, functionName, {
+      entry: url.fileURLToPath(new URL(entry, import.meta.url)),
+      runtime: lambda.Runtime.NODEJS_20_X,
+      timeout: cdk.Duration.seconds(600),
+      memorySize: 1024,
+      environment: {
+        DATA_GRAPHQL_ENDPOINT: this.graphqlUrl,
+        POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+        POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
+        LOG_LEVEL: 'INFO',
+        ...additionalEnvironment
       }
     });
-  }
-
-  private setupSubscriptions(): void {
-    [
-      this.dailyLifeScoreQueue,
-      this.monthlyLifeScoreQueue,
-      this.journalQueue,
-      this.noteQueue,
-      this.growthCoinTransactionsQueue
-    ].forEach((queue) => {
-      this.mongoSyncTopic.addSubscription(
-        new subscriptions.SqsSubscription(queue)
-      );
-    });
-  }
-
-  private createName(serviceName: string) {
-    const context = getCdkContext();
-    return `${context.name}${serviceName}MongoSync`;
   }
 }
