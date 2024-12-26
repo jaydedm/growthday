@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.CommentLike
 import com.amplifyframework.datastore.generated.model.CommunityItem
 import com.growthday.R
@@ -32,7 +31,7 @@ import com.growthday.styles.typography
 import kotlinx.coroutines.launch
 
 @Composable
-fun CommunityFeedLike(
+fun CommunityFeedLikeButton(
     item: CommunityItem,
     unLikeComment: (String) -> Unit,
     likeComment: (CommunityItem) -> Unit,
