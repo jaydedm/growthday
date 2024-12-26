@@ -222,9 +222,9 @@ export function Carousel({
   };
 
   const navButtonContainerProps: StackProps = {
+    ...ButtonContainerProps,
     sx: [{position: 'absolute', zIndex: 2, top: -48, right: 0 },
       ...Array.isArray(ButtonContainerProps?.sx) ? ButtonContainerProps.sx : [ButtonContainerProps?.sx]],
-    ...ButtonContainerProps,
   };
 
   const guid = useId().replaceAll(':', '-');
