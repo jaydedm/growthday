@@ -43,6 +43,7 @@ struct ChallengeScreen: View {
                     if let coinsAdded {
                         growthCoinSnackBar.title = "Tasks Completed!"
                         growthCoinSnackBar.transaction = viewModel.growthCoin
+                        viewModel.growthCoin?.coinsAdded = 0
                     }
                 }
             }
