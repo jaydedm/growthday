@@ -95,6 +95,7 @@ export function EntityCard({
       ...trackingProps
     });
     entitlementsStore.set.entity(entity as EntityItem);
+
     if (!isEntitled) {
       if (entityRequiresCHPC) {
         upsellRedirectDialogStore.set.entitlement(Entitlement.CHPC_NEW);
@@ -104,10 +105,9 @@ export function EntityCard({
         upsellRedirectDialogStore.set.entitlement(Entitlement.ULTRA);
         upsellRedirectDialogStore.set.isOpen(true);
         return;
-      } else {
-        showUpsell();
       }
-    } else if (href) {
+    }
+    if (href) {
       router.push(href);
     }
   };

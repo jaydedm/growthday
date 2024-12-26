@@ -56,6 +56,7 @@ import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { AudioBricked } from './controls/audio-bricked';
 import { VideoBricked } from './controls/video-bricked';
 import './vidstack-player.scss';
+import { Entitlement } from '@/entitlements/enums';
 
 export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   subtitle?: string;
@@ -425,6 +426,15 @@ export function VidstackPlayer({
     entityId &&
     entityLiveState === EntityLiveState.ON_DEMAND &&
     entityType === EntityType.EVENT;
+
+  useEffect(() => {
+    if (
+      requiredEntitlements?.includes(Entitlement.ULTRA)
+      || requiredEntitlements?.some(entitlement => entitlement.includes('CHPC'))
+    ) {
+      setIsBricked(true);
+    }
+  }, [requiredEntitlements]);
 
   useEffect(handleUnmount, []);
 

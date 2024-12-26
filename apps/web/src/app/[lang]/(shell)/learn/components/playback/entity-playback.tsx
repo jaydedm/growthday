@@ -209,6 +209,9 @@ export function EntityPlayback({
   const defaultFooter =
     entityType === EntityType.DAILYFIRE ? entity.description : '';
 
+  const requiredEntitlements = parentEntity?.requiredEntitlements || entity.requiredEntitlements;
+  const enforceEntitlementsAt = parentEntity?.enforceEntitlementsAt || entity.enforceEntitlementsAt;
+
   return (
     <EntityPlaybackChild
       title={defaultTitle}
@@ -233,8 +236,8 @@ export function EntityPlayback({
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
       poster={thumbnailImage}
-      requiredEntitlements={compact(entity.requiredEntitlements)}
-      enforceEntitlementsAt={entity.enforceEntitlementsAt as number | undefined}
+      requiredEntitlements={compact(requiredEntitlements)}
+      enforceEntitlementsAt={enforceEntitlementsAt as number | undefined}
     />
   );
 }
