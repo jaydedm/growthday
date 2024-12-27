@@ -203,6 +203,8 @@ class ChallengeViewModel {
                 ) {
                     self.growthCoin = coinTransaction
                 }
+            } else {
+                self.growthCoin?.coinsAdded = 0
             }
         }
     }
