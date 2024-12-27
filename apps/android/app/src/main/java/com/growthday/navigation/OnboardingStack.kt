@@ -2,7 +2,6 @@ package com.growthday.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,6 +24,7 @@ import com.growthday.screens.onboarding.ProfileCompletionScreen
 import com.growthday.screens.onboarding.TrialStartedScreen
 import com.growthday.screens.onboarding.UpsellValueScreen
 import com.growthday.utils.HideStatusBar
+import com.growthday.views.LogoLoadingAnimation
 import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
@@ -47,7 +47,7 @@ fun OnboardingStack(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator()
+            LogoLoadingAnimation()
         }
     } else {
         NavHost(

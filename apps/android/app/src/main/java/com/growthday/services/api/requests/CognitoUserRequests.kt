@@ -37,7 +37,8 @@ suspend fun completeProfile(
         GsonVariablesSerializer()
     )
 
-    return GrowthDayAPI.mutate(request)?.completeProfile
+    val res = GrowthDayAPI.mutate(request)
+    return res?.completeProfile
 }
 
 data class CognitoUserResponse(

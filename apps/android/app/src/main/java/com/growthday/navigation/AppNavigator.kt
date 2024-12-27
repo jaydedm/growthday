@@ -1,20 +1,13 @@
 package com.growthday.navigation
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import com.growthday.LocalAuthSession
 import com.growthday.models.AuthStatus
 import com.growthday.services.DataDogService
-import com.growthday.utils.Identifiers
+import com.growthday.views.LogoLoadingAnimation
 import com.growthday.views.PaywallProvider
 
 @Composable
@@ -33,14 +26,7 @@ fun AppNavigator() {
     }
 
     when (authStatus.value) {
-        AuthStatus.INITIALIZING -> Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .background(Color.White)
-                .testTag(Identifiers.LOADING_INDICATOR)
-        ) {
-            CircularProgressIndicator()
-        }
+        AuthStatus.INITIALIZING -> LogoLoadingAnimation()
 
         AuthStatus.SIGNED_IN -> {
             if (hasUserOnboarded.value) {

@@ -111,6 +111,7 @@ class AuthSessionModel @Inject constructor(
     private suspend fun AuthSessionModel.populateUserAttributes(): AuthUser {
         val user = Amplify.Auth.getCurrentUser()
         userId.value = user.userId
+        fetchHasOnboarded()
         fetchUserGroups()
         fetchUserEmail()
         fetchUserZipCode()
@@ -119,7 +120,6 @@ class AuthSessionModel @Inject constructor(
         fetchUserFirstName()
         fetchUserLastName()
         fetchProfileCompleted()
-        fetchHasOnboarded()
         fetchUserUuid()
         return user
     }
@@ -215,15 +215,19 @@ class AuthSessionModel @Inject constructor(
         callingActivity: Activity,
     ): AuthException? {
         var error: AuthException? = null
+        authStatus.value = AuthStatus.INITIALIZING
         try {
             val signInResult = Amplify.Auth.signInWithSocialWebUI(authProvider, callingActivity)
             if (signInResult.isSignedIn) {
-                populateUserAttributes()
-                identify()
-                authStatus.value = AuthStatus.SIGNED_IN
+                viewModelScope.launch {
+                    populateUserAttributes()
+                    identify()
+                    authStatus.value = AuthStatus.SIGNED_IN
+                }.join() // Wait for all to complete
             }
         } catch (e: AuthException) {
             Log.e(tag, "Failed to sign in: $e") // NON-NLS
+            authStatus.value = AuthStatus.SIGNED_OUT
             error = e
         }
         return error
