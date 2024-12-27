@@ -589,4 +589,5 @@
     <item quantity="one">L\'événement commence dans %d minute</item>
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
+  <string name="suggested_for_you">Suggéré pour vous</string>
 </resources>

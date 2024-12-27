@@ -801,7 +801,7 @@ private fun ChcpShelf(hits: List<SearchHit>) {
 }
 
 @Composable
-private fun RecommendedShelfHeader(title: String) {
+fun RecommendedShelfHeader(title: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -981,7 +981,7 @@ fun LoadingIndicator() {
 }
 
 @Composable
-private fun NoContentView() {
+fun NoContentView() {
     Box(
         modifier =
         Modifier

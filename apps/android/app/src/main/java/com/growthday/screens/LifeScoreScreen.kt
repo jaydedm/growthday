@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -29,25 +31,35 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.enums.OfferPlacement
+import com.growthday.extensions.ActionContext
+import com.growthday.extensions.act
+import com.growthday.extensions.getImageUrl
 import com.growthday.models.LifescoreType
 import com.growthday.models.LifescoresViewModel
+import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalLifescoreViewModelProvider
 import com.growthday.navigation.Screen
+import com.growthday.services.api.FetchStatus
 import com.growthday.views.GrowthCoinSnackbar
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.TopBar
+import com.growthday.views.learn.EntityCard
 import com.growthday.views.lifescores.FirstLifescoreTipSheet
 import com.growthday.views.lifescores.LifescoreChart
 import com.growthday.views.modifiers.Button
@@ -66,12 +78,19 @@ fun LifeScoreScreen() {
     val lifescoreLoading by viewModel.lifescoreLoading.collectAsState()
     val dailyLifescores by viewModel.dailyLifescores.collectAsState()
     val wholeLifeLifescores by viewModel.wholeLifeLifescores.collectAsState()
+    val growthCoin by viewModel.growthCoin.collectAsState()
+    val topPicks by viewModel.topPicks.observeAsState()
+    val topPicksFetchStatus by viewModel.topPicksFetchStatus.observeAsState(FetchStatus.LOADING_DATA)
+
     val lifescores = if (lifescoreType == LifescoreType.DAILY) {
         dailyLifescores
     } else {
         wholeLifeLifescores
     }
-    val growthCoin by viewModel.growthCoin.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.fetchRecommendations()
+    }
 
     val currentDate = LocalDate.now()
     val formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
@@ -118,26 +137,54 @@ fun LifeScoreScreen() {
                 )
             }
 
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .verticalScroll(rememberScrollState())
-            ) {
-                if (lifescores.isEmpty() && !lifescoreLoading) {
-                    FirstLifescoreTipSheet()
+            Box(modifier = Modifier.fillMaxSize()) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState())
+                        .padding(bottom = 60.dp)
+                ) {
+                    if (lifescores.isEmpty() && !lifescoreLoading) {
+                        FirstLifescoreTipSheet()
+                    }
+
+                    LifescoreCard()
+
+                    LifescoreChart(
+                        lifescoreLoading = lifescoreLoading,
+                        modifierCallback = { _ ->
+                            Modifier.padding(horizontal = 16.dp)
+                        }
+                    )
+
+                    topPicks?.let { recommendations ->
+                        Column(
+                            modifier = Modifier
+                                .padding(vertical = 16.dp)
+                                .padding(start = 16.dp)
+                                .fillMaxWidth()
+                        ) {
+                            if (recommendations.isNotEmpty()) {
+                                RecommendedShelfHeader(title = stringResource(R.string.suggested_for_you))
+                                Spacer(modifier = Modifier.height(12.dp))
+                                when (topPicksFetchStatus) {
+                                    FetchStatus.LOADING_DATA -> LoadingIndicator()
+                                    FetchStatus.SUCCESS -> TopPicksShelf(items = recommendations)
+                                    else -> NoContentView()
+                                }
+                            }
+                        }
+                    }
                 }
-                LifescoreCard()
-                LifescoreChart(
-                    lifescoreLoading = lifescoreLoading,
-                    modifierCallback = { lifescoreData ->
-                        Modifier.padding(horizontal = 16.dp)
-                    })
-                Button(modifier = Modifier
-                    .padding(vertical = 0.dp)
-                    .buttonDefault()
-                    .fillMaxWidth(),
+
+                Button(
+                    modifier = Modifier
+                        .padding(vertical = 0.dp)
+                        .buttonDefault()
+                        .fillMaxWidth()
+                        .align(Alignment.BottomCenter),
                     type = ButtonType.Primary,
                     onClick = {
                         paywallProvider.showPaywallForLockedContent(
@@ -169,15 +216,55 @@ fun LifeScoreScreen() {
                                 }
                             }
                         )
-                    }) {
+                    }
+                ) {
                     Text(stringResource(R.string.lifescores_take_assessment_button_text))
                 }
             }
+
             GrowthCoinSnackbar(title = stringResource(R.string.lifescore_saved),
                 coinCount = 1,
                 visible = growthCoin != null,
-                onDismiss = { viewModel.resetGrowthCoin() })
+                onDismiss = { viewModel.resetGrowthCoin() }
+            )
+        }
+    }
+}
 
+@Composable
+fun TopPicksShelf(items: List<RecommendedItem>) {
+    val context = LocalContext.current
+    val playerModel = rememberPlayerViewModel()
+    val paywallProvider = LocalPaywallProviderModel.current
+
+    LazyRow {
+        items(count = items.size) {
+            val recommendedItem = items[it]
+            recommendedItem.getImageUrl()?.let { imageUrl ->
+                Column(modifier = Modifier.padding(end = 14.dp)) {
+                    Row(modifier = Modifier.height(180.dp)) {
+                        EntityCard(
+                            handleClick = {
+                                recommendedItem.act(
+                                    ActionContext(
+                                        appContext = context,
+                                        playerModel = playerModel,
+                                        paywallProvider = paywallProvider
+                                    )
+                                )
+                            },
+                            imageUrl = imageUrl,
+                            contentDescription = recommendedItem.description
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = recommendedItem.title,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
         }
     }
 }
@@ -187,7 +274,7 @@ fun LifeScoreScreen() {
 fun LifescoreTabs(
     selectedTab: LifescoreType,
     onClick: (lifescoreType: LifescoreType) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     PrimaryTabRow(
         selectedTab.value,
@@ -261,7 +348,7 @@ fun LifescoreCard() {
 }
 
 data class LifescoreCardData(
-    val averagePercent: Int, val pastDaysStringId: Int, val scores: Int
+    val averagePercent: Int, val pastDaysStringId: Int, val scores: Int,
 )
 
 @Composable

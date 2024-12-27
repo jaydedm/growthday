@@ -1,6 +1,7 @@
 package com.growthday.models
 
 import android.util.Log
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.amplifyframework.api.ApiException
@@ -9,16 +10,21 @@ import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DailyLifescore
+import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.MonthlyLifescore
+import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.R
 import com.growthday.extensions.getScorePercentages
+import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.getLastNDaysDailyLifescores
 import com.growthday.services.api.queries.getLastNMonthsWholeLifeLifescores
+import com.growthday.services.api.queries.getLifeScoreRecommendations
+import com.growthday.services.api.queries.getRecommendations
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -33,10 +39,31 @@ import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
 class LifescoresViewModel : ViewModel() {
+
     private var _growthCoinTransactionModel = GrowthCoinTransactionModel()
     val growthCoin = MutableStateFlow<GrowthCoinTransaction?>(null)
     fun resetGrowthCoin() {
         growthCoin.value = null
+    }
+
+    val topPicks = MutableLiveData(emptyList<RecommendedItem>())
+    val topPicksFetchStatus = MutableLiveData(FetchStatus.LOADING_DATA)
+
+    fun fetchRecommendations() {
+        viewModelScope.launch {
+            getLifeScoreRecommendations()?.let {
+                when {
+                    it.isEmpty() -> {
+                        topPicksFetchStatus.postValue(FetchStatus.NO_RESULTS)
+                    }
+
+                    else -> {
+                        topPicks.postValue(it)
+                        topPicksFetchStatus.postValue(FetchStatus.SUCCESS)
+                    }
+                }
+            } ?: topPicksFetchStatus.postValue(FetchStatus.ERROR)
+        }
     }
 
     private val _assessmentScores = MutableStateFlow<Map<AssessmentPrompt, Int>>(emptyMap())
