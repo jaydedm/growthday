@@ -92,8 +92,8 @@ import com.growthday.models.state.CombinedChecklistItem
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.ClearFocusOnTap
+import com.growthday.utils.HideMiniPlayerByKeyboard
 import com.growthday.utils.KeyboardListener
-import com.growthday.utils.HideMiniPlayer
 import com.growthday.utils.getCurrentLocalDate
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
@@ -127,6 +127,9 @@ fun CheckListScreen(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val selectedWeek by calendarViewModel.selectedWeek.collectAsState()
     val monthFormatter = remember { DateTimeFormatter.ofPattern("MMM, yyyy", Locale.getDefault()) }
+    var isKeyboardOpen by remember { mutableStateOf(false) }
+
+    HideMiniPlayerByKeyboard(isKeyboardOpen)
 
     LaunchedEffect(selectedDate) {
         if (selectedDate != currentChecklistDate) {
@@ -134,12 +137,14 @@ fun CheckListScreen(
         }
     }
 
-    HideMiniPlayer()
-
     KeyboardListener(
         onClosed = {
             checkListViewModel.unfocusChecklistItem()
             focusManager.clearFocus()
+            isKeyboardOpen = false
+        },
+        onOpened = {
+            isKeyboardOpen = true
         }
     )
 
@@ -253,8 +258,9 @@ private fun CheckListContent(
                                 .fillMaxWidth()
                         ) {
                             items(
-                                filteredItems,
-                                key = { it.item.id }) { item ->
+                                items = filteredItems,
+                                key = { it.item.id }
+                            ) { item ->
                                 when (item.itemType) {
                                     ChecklistItemType.PLACEHOLDER -> PlaceholderCheckListItem(
                                         growthLoopStepId = growthLoopStepId,
@@ -274,18 +280,23 @@ private fun CheckListContent(
                                     }
                                 }
                             }
-                        }
-                        AddChecklistItemButton(
-                            modifier = Modifier.heightIn(45.dp),
-                            onAddClicked = {
-                                scope.launch {
-                                    async {
-                                        checklistViewModel.addPlaceholderItem()
-                                    }.await()
-                                    listState.animateScrollToItem(filteredItems.lastIndex)
-                                }
+
+                            item {
+                                AddChecklistItemButton(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 12.dp),
+                                    onAddClicked = {
+                                        scope.launch {
+                                            async {
+                                                checklistViewModel.addPlaceholderItem()
+                                            }.await()
+                                            listState.animateScrollToItem(filteredItems.size)
+                                        }
+                                    }
+                                )
                             }
-                        )
+                        }
                     }
                 }
             }

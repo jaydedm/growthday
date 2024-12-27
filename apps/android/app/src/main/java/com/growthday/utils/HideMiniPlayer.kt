@@ -20,3 +20,20 @@ fun HideMiniPlayer() {
         }
     }
 }
+
+@Composable
+fun HideMiniPlayerByKeyboard(isKeyboardOpen: Boolean) {
+    val wasInitiallyVisible = MediaPlayerUIState.isVisible.value == true
+
+    DisposableEffect(isKeyboardOpen) {
+        if (wasInitiallyVisible) {
+            MediaPlayerUIState.isVisible.value = !isKeyboardOpen
+        }
+
+        onDispose {
+            if (wasInitiallyVisible) {
+                MediaPlayerUIState.isVisible.value = true
+            }
+        }
+    }
+}
