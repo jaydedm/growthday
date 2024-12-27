@@ -1,5 +1,5 @@
-import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import axios, { AxiosError } from 'axios';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 
 let revenueCatApiKey: string | undefined;
 const revenueCatApiBaseUrl = 'https://api.revenuecat.com/v1/';
@@ -153,54 +153,5 @@ export async function grantEntitlement(
     }
 
     throw new Error('Failed to grant entitlement');
-  }
-}
-
-// Enum for RevenueCat standard attributes with documentation links
-// https://www.revenuecat.com/docs/customers/customer-attributes
-export enum RevenueCatAttributes {
-  EMAIL = '$email',
-  DISPLAY_NAME = '$displayName',
-  PHONE_NUMBER = '$phoneNumber',
-  CAMPAIGN = '$campaign'
-}
-export type RevenueCatAttribute = {
-  value: string | null;
-  updated_at_ms?: number;
-};
-
-/**
- * Updates subscriber attributes in RevenueCat.
- * @param customerUuid - The UUID of the customer to update.
- * @param attributes - A record of attributes to update (key-value pairs).
- * @returns A Promise that resolves when the update is successful.
- * @throws Error if the API request fails.
- */
-export async function updateSubscriberAttributes(
-  customerUuid: string,
-  attributes: Record<RevenueCatAttributes | string, RevenueCatAttribute | null>
-): Promise<void> {
-  const apiKey = await getRevenueCatApiKey();
-  try {
-    console.log(`updating attributes for ${customerUuid}`);
-    console.log(`attributes: ${attributes}`);
-
-    const response = await axios.post(
-      `${revenueCatApiBaseUrl}subscribers/${customerUuid}/attributes`,
-      { attributes },
-      {
-        headers: { Authorization: `Bearer ${apiKey}` }
-      }
-    );
-    console.log('Subscriber attributes updated successfully:', response.data);
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      const axiosError = error as AxiosError;
-      throw new Error(
-        `Failed to update subscriber attributes: ${axiosError.message}`
-      );
-    } else {
-      throw new Error('Failed to update subscriber attributes: Unknown error');
-    }
   }
 }

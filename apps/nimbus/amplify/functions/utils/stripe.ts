@@ -1,5 +1,5 @@
-import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import Stripe from 'stripe';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import type { Schema } from '../../data/resource';
 
 let stripeInstance: Stripe | null = null;

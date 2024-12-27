@@ -34,12 +34,10 @@ export async function setUserPassword({
 export async function createUser(
   {
     userPoolId,
-    email,
-    createdAt
+    email
   }: {
     userPoolId: string;
     email: string;
-    createdAt?: string;
   },
   attributes: Record<string, string> = {}
 ) {

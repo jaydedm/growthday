@@ -78,20 +78,6 @@ import { getReferralEarningsSummaryHandler } from './functions/queries/get-refer
 import { getReferralProfileHandler } from './functions/queries/get-referral-profile/resource';
 import { createSocialProofStreamingResources } from './functions/social-proof/create-social-proof-streaming-resources';
 import { createStreaksResources } from './functions/streaks/create-streaks-resources';
-import {
-  certificateMigrationHandler,
-  challengeNotesMigrationHandler,
-  createElrondUserHandler,
-  dailyLifeScoreMigrationHandler,
-  eventNoteMigrationHandler,
-  growthCoinTransacionMigrationHandler,
-  journalMigrationHandler,
-  lessonNotesMigrationHandler,
-  monthlyLifeScoreMigrationHandler,
-  noteMigrationHandler,
-  thirdPartyMigrationHandler
-} from './mongo-data-sync/functions/resource';
-import { createMongoDataSync } from './mongo-data-sync/resource';
 import { overrideStorageResources } from './storage/overrides';
 import { storage } from './storage/resource';
 import { overrideSqsHandlerResource } from './strapi-data-sync/functions/sqs/overrides';
@@ -169,19 +155,7 @@ const backend = defineBackend({
   bodiEventHandler,
   revenueCatToBrazeHandler,
   stripeWebhookHandler,
-  brazeEmailEventHandler,
-
-  createElrondUserHandler,
-  dailyLifeScoreMigrationHandler,
-  monthlyLifeScoreMigrationHandler,
-  growthCoinTransacionMigrationHandler,
-  noteMigrationHandler,
-  lessonNotesMigrationHandler,
-  challengeNotesMigrationHandler,
-  eventNoteMigrationHandler,
-  journalMigrationHandler,
-  certificateMigrationHandler,
-  thirdPartyMigrationHandler
+  brazeEmailEventHandler
 });
 
 export type Backend = typeof backend;
@@ -201,8 +175,6 @@ const strapiDataSync = new StrapiDataSync(
   backend.createStack('StrapiDataSyncStack'),
   'StrapiDataSync'
 );
-
-createMongoDataSync(backend);
 
 overrideSqsHandlerResource(
   backend.dataSyncSqsHandler.resources.lambda,
@@ -282,9 +254,7 @@ overrideParameterStorePermissions(
   backend.purchaseTeamSeatsHandler.resources.lambda,
   backend.bodiEventHandler.resources.lambda,
   backend.revenueCatToBrazeHandler.resources.lambda,
-  backend.stripeWebhookHandler.resources.lambda,
-  backend.createElrondUserHandler.resources.lambda,
-  backend.thirdPartyMigrationHandler.resources.lambda
+  backend.stripeWebhookHandler.resources.lambda
 );
 
 Stack.of(backend.data).tags.setTag('billing', 'GrowthDay 3.0');

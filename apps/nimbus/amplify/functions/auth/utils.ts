@@ -12,6 +12,7 @@ import {
 } from '../utils/cognito';
 import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
+import { checkKeycloakUserExists } from '../utils/keycloak';
 import {
   CreateUserProfileInput,
   CreateUserProfileResponse,
@@ -305,10 +306,7 @@ export async function upsertUserProfile(
   appsyncClient: Client<Schema>,
   logger: Logger
 ): Promise<UpsertUserProfileResponse> {
-  logger.info('upsert Input', { userId, input });
-  logger.info(`Starting to upsert user profile for userId: ${userId}`, {
-    input
-  });
+  logger.info(`Starting to upsert user profile for userId: ${userId}`);
 
   try {
     // First, check if profile exists
@@ -318,10 +316,9 @@ export async function upsertUserProfile(
     })) as GraphQLResult<{ getUserProfile: GetUserProfileResponse | null }>;
 
     const profileExists = !!getUserResult.data?.getUserProfile;
-    logger.info('Profile existence check', {
+    logger.debug('Profile existence check', {
       userId,
-      profileExists,
-      getUserResult
+      profileExists
     });
 
     if (profileExists) {
@@ -338,7 +335,7 @@ export async function upsertUserProfile(
         }
       };
 
-      logger.info('GraphQL update mutation details', updateMutation);
+      logger.debug('GraphQL update mutation details', updateMutation);
 
       const updateResponse = (await appsyncClient.graphql(
         updateMutation
@@ -404,7 +401,6 @@ export async function upsertUserProfile(
     }
   } catch (error: any) {
     logger.error('Error occurred while upserting user profile', {
-      error: error as Error,
       errorMessage: error.message,
       errorStack: error.stack,
       userId
@@ -430,7 +426,7 @@ export async function setBrazeUserAttributes(
   input: SetupBrazeAttributesInput,
   logger: Logger
 ) {
-  const { customUuid, firstName, lastName, email, phoneNumber } = input;
+  const { customUuid, firstName, lastName, email } = input;
 
   logger.info(`Setting Braze user attributes for userId: ${customUuid}`);
   logger.debug('Braze attributes to be set', { customUuid, input });
@@ -438,8 +434,7 @@ export async function setBrazeUserAttributes(
   const attributes = {
     ...(firstName ? { first_name: firstName } : {}),
     ...(lastName ? { last_name: lastName } : {}),
-    email,
-    phone: phoneNumber
+    email
   };
 
   try {
@@ -500,7 +495,7 @@ export async function setupFirstpromoterAccount(
     logger.debug(`Firstpromoter account found with user email: ${email}`, {
       firstPromoterUser
     });
-  } catch {}
+  } catch { }
 
   if (firstPromoterUser) {
     const needsUpdate =
@@ -516,16 +511,16 @@ export async function setupFirstpromoterAccount(
           id: firstPromoterUser.id,
           ...(!firstPromoterUser.profile?.first_name &&
             firstName && {
-              first_name: firstName
-            }),
+            first_name: firstName
+          }),
           ...(!firstPromoterUser.profile?.last_name &&
             lastName && {
-              last_name: lastName
-            }),
+            last_name: lastName
+          }),
           ...(!firstPromoterUser.cust_id &&
             customUuid && {
-              new_cust_id: customUuid
-            })
+            new_cust_id: customUuid
+          })
         }
       );
 
@@ -552,7 +547,7 @@ export async function setupFirstpromoterAccount(
       logger.debug(`Firstpromoter account created with user email: ${email}`, {
         firstPromoterUser
       });
-    } catch {}
+    } catch { }
   }
 
   if (!firstPromoterUser?.id) {
@@ -567,7 +562,16 @@ export async function setupFirstpromoterAccount(
   return firstPromoterUser?.id?.toString?.() || '';
 }
 
-// Formats user name information into standardized formats
+/**
+ * Formats user name information into standardized formats
+ *
+ * @param params Object containing name components
+ * @param params.given_name - The user's given (first) name
+ * @param params.family_name - The user's family (last) name
+ * @param params.name - Optional full name string that takes precedence if provided
+ * @param logger - An instance of Logger used to log debug information during processing
+ * @returns An object containing formatted name fields
+ */
 export function formatUserName(
   params: {
     given_name?: string | null;
@@ -579,15 +583,9 @@ export function formatUserName(
   const { given_name, family_name, name } = params;
 
   try {
-    // Cognito does not allow some characters in names, so we need to remove them.
-    const cleanName = (input: string) =>
-      input.replace(/[^\p{L}\p{M}\p{S}\p{N}\p{P}\t\n\r  　]+/gu, '').trim();
-
-    const firstName = cleanName(given_name || '');
-    const lastName = cleanName(family_name || '');
-    const fullName = cleanName(
-      name?.trim() || [firstName, lastName].join(' ').trim()
-    );
+    const firstName = (given_name || '').trim();
+    const lastName = (family_name || '').trim();
+    const fullName = name?.trim() || [firstName, lastName].join(' ').trim();
 
     return {
       family_name: lastName,
@@ -600,39 +598,4 @@ export function formatUserName(
     });
     throw error;
   }
-}
-
-// Function to parse a full name into first and last names
-export function parseFullName(
-  fullName: string | null | undefined,
-  logger: Logger
-): {
-  given_name: string;
-  family_name: string;
-  name: string;
-} {
-  if (!fullName || typeof fullName !== 'string') {
-    logger.warn('Invalid fullName input', { fullName });
-    return { given_name: '', family_name: '', name: '' };
-  }
-
-  const trimmedName = fullName.trim();
-  logger.debug('Parsing fullName', { trimmedName });
-
-  if (!trimmedName) {
-    logger.debug('Input is empty after trimming spaces', { trimmedName });
-    return { given_name: '', family_name: '', name: '' };
-  }
-
-  const nameParts = trimmedName.split(/\s+/);
-  logger.debug('Split fullName into parts', { nameParts });
-
-  const given_name = nameParts[0];
-  const family_name =
-    nameParts.length > 1 ? nameParts.slice(1).join(' ') : null;
-
-  const result = formatUserName({ given_name, family_name }, logger);
-  logger.debug('Formatted name object', { result });
-
-  return result;
 }

@@ -204,8 +204,7 @@ export const userSchema = {
       activeViewSessions: a.hasMany('ActiveViewSession', 'userProfileId'),
       rsvps: a.hasMany('EventRsvp', 'userProfileId'),
       leaderboards: a.hasMany('Leaderboard', 'userProfileId'),
-      meetups: a.hasMany('Meetup', 'owner'),
-      certificates: a.hasMany('CourseCertificate', 'owner')
+      meetups: a.hasMany('Meetup', 'owner')
     })
     .disableOperations(['subscriptions', 'list'])
     .identifier(['owner'])

@@ -26,7 +26,6 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
   const { userName } = event;
 
   let shouldMigrateFirstpromoter = false;
-  let shouldMigrateUser = false;
   let fullName = '';
 
   event.response.userAttributes = event.response.userAttributes || {};
@@ -43,7 +42,6 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
         );
         fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
-        shouldMigrateUser = userExists;
         logger.debug('authenticateKeycloakUser result:', {
           userExists,
           userId
@@ -86,7 +84,6 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           await checkKeycloakUserExists(userName);
         fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
-        shouldMigrateUser = userExists;
         logger.debug('checkKeycloakUserExists result:', {
           userExists,
           userId
@@ -134,30 +131,6 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
 
     event.response.userAttributes['custom:first_promoter_id'] = firstpromoterId;
   }
-
-  // // Trigger SNS event for migrating data from 2.0
-  // if (shouldMigrateFirstpromoter) {
-  //   try {
-  //     const message = {
-  //       email: userName,
-  //       uuid: event.response.userAttributes['custom:uuid']
-  //     };
-
-  //     const params = {
-  //       Message: JSON.stringify(message),
-  //       TopicArn: process.env.MONGO_SYNC_TOPIC_URL
-  //     };
-
-  //     const command = new PublishCommand(params);
-  //     await sns.send(command);
-  //   } catch (error: any) {
-  //     logger.error('Error triggering Mongo SNS event', {
-  //       errorMessage: error.message,
-  //       errorStack: error.stack,
-  //       userName
-  //     });
-  //   }
-  // }
 
   logger.info('User migration event processed', { userName });
   return event;
