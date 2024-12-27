@@ -121,8 +121,11 @@ export const { handlers, auth } = NextAuth({
           return sessionToToken(session);
         } catch (error: any) {
           const customAuthError = new CustomAuthError();
-          customAuthError.type = error.code;
-          customAuthError.code = error.code;
+          const code = error.message?.includes('ACCOUNT_EXISTS_ERROR')
+            ? 'ACCOUNT_EXISTS_ERROR'
+            : error.code;
+          customAuthError.type = code;
+          customAuthError.code = code;
           customAuthError.message = error.message;
           throw customAuthError;
         }
