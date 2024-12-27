@@ -193,7 +193,7 @@ sealed class YouStackScreens() {
                 ),
                 MenuItemData(
                     title = stringResource(R.string.privacy),
-                    icon = R.drawable.feedback,
+                    icon = R.drawable.lock,
                     route = "detail_screen/Privacy",
                     screen = { PrivacyScreen() },
                     testTag = Identifiers.Screens.You.privacyButton
