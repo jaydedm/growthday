@@ -114,7 +114,6 @@ export const useGetInitialChatRoomMessages = (roomId: string) => {
   });
 };
 
-
 export const useGetInitialChatRoomPinnedMessages = (
   roomId: string | undefined
 ) => {
@@ -164,21 +163,26 @@ export const useGetInitialChatRoomPinnedMessages = (
   });
 };
 
-export function useAddChatMessageMutation(
-  graphQl: any,
-) {
+export function useAddChatMessageMutation() {
   const queryClient = useQueryClient();
+  const graphQl = useGraphqlClient();
   const { i18n } = useLingui();
   const pinnedChatQueryKey = useGetPinnedChatQueryKey();
   return useMutation({
     mutationFn: async (chatMessage: EventChatMessage) => {
       const { placeholderId, ...messageToSend } = chatMessage;
-      const response = await graphQl.mutations.addMessage(messageToSend);
+      const response = await graphQl.mutations.addMessage(messageToSend as any);
       return response;
     },
-    onSettled: ({ data: incomingProcessedNewMessage }) => {
-      if (incomingProcessedNewMessage.pinnedState === 'PINNED') {
-        queryClient.invalidateQueries({ queryKey: pinnedChatQueryKey });
+    onMutate: (newMessage: EventChatMessage) => {
+      if (newMessage.pinnedState === 'PINNED') {
+        queryClient.setQueryData(pinnedChatQueryKey, (oldData: any) => {
+          if (!oldData) return;
+          return {
+            ...oldData,
+            items: [newMessage, ...oldData.items]
+          };
+        });
       }
     },
     onError: (error) => {
@@ -199,6 +203,7 @@ export function useEditMessageMutation(
   roomId: string
 ) {
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
   const { i18n } = useLingui();
 
   const updateMessageState = useUpdateMessageStateWithVirtuoso(messageListRef);
@@ -233,6 +238,60 @@ export function useEditMessageMutation(
       const originalMessage = messageListRef?.current?.data.find(
         (item: EventChatMessage) => item.id === messageToUpdate.id
       );
+      queryClient.setQueryData(
+        ['chatRoomPinnedMessages', roomId],
+        (oldPinnedData: any) => {
+          if (!oldPinnedData) return { items: [] };
+
+          const { items } = oldPinnedData;
+
+          const itemsWithoutUnpinnedMessages = items.filter(
+            (message: EventChatMessage) =>
+              !(
+                message.id === messageToUpdate.id &&
+                messageToUpdate.pinnedState === 'UNPINNED'
+              )
+          );
+
+          if (messageToUpdate.pinnedState === 'UNPINNED') {
+            return {
+              ...oldPinnedData,
+              items: itemsWithoutUnpinnedMessages
+            };
+          }
+
+          let updateOptimisticItems = itemsWithoutUnpinnedMessages.map(
+            (message: EventChatMessage) =>
+              message.placeholderId &&
+              message.owner === messageToUpdate.owner &&
+              message.content === messageToUpdate.content
+                ? messageToUpdate
+                : message
+          );
+
+          let updatedItems = updateOptimisticItems.map(
+            (message: EventChatMessage) =>
+              message.id === messageToUpdate.id 
+                ? messageToUpdate
+                : message
+          );
+
+          if (
+            messageToUpdate.pinnedState === 'PINNED' &&
+            !updatedItems.some(
+              (message: EventChatMessage) => message.id === messageToUpdate.id
+            )
+          ) {
+            updatedItems.unshift(messageToUpdate);
+          }
+
+          return {
+            ...oldPinnedData,
+            items: updatedItems
+          };
+        }
+      );
+
       updateMessageState(messageToUpdate);
       return { originalMessage };
     },

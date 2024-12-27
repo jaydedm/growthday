@@ -51,7 +51,6 @@ function ChatMessageEditMenu({
   setHover
 }: ChatMessageEditMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [currentMessage, setCurrentMessage] = useState(message);
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const user = authStore.get.user();
@@ -87,7 +86,7 @@ function ChatMessageEditMenu({
 
   const handleEdit = () => {
     chatStore.set.messageToEdit(message);
-    chatStore.set.isEditing(message.id as string)
+    chatStore.set.isEditing(message.id as string);
     if (message.pinnedState === 'PINNED') {
       chatStore.set.pin(true);
     }
@@ -107,13 +106,10 @@ function ChatMessageEditMenu({
     const currentPinnedChatsLength = queryClient.getQueryData<{
       items: EventChatMessage[];
     }>(pinnedChatQueryKey)?.items?.length;
-    if (
-      currentPinnedChatsLength === 5 &&
-      currentMessage.pinnedState !== 'PINNED'
-    ) {
+    if (currentPinnedChatsLength === 5 && message.pinnedState !== 'PINNED') {
       snackbarStore.set.create(
         'warning',
-        <Trans id='chat.pinned.max-pinned-chats-memo'>
+        <Trans id="chat.pinned.max-pinned-chats-memo">
           You have reached the maximum amount of Pinned Chats.
         </Trans>
       );
@@ -122,38 +118,13 @@ function ChatMessageEditMenu({
     const pinnedMessage: EventChatMessage = {
       ...message,
       pinnedState:
-        currentMessage.pinnedState === PinnedState.PINNED
+        message.pinnedState === PinnedState.PINNED
           ? PinnedState.UNPINNED
           : PinnedState.PINNED
     };
     editMutate({ messageToUpdate: pinnedMessage, isOnlyPinning: true });
     handleClose();
   };
-
-  useEffect(() => {
-    const unsubscribe = queryClient.getQueryCache().subscribe((event) => {
-      if (
-        event?.type === 'updated' &&
-        event?.query.queryKey[0] === 'chatRoomMessages'
-      ) {
-        const updatedMessage = queryClient
-          .getQueryData<{ pages: { items: EventChatMessage[] }[] }>([
-            'chatRoomMessages',
-            roomId
-          ])
-          ?.pages.flatMap((page: any) => page.items)
-          .find((msg: EventChatMessage) => msg.id === message.id);
-        if (updatedMessage) {
-          setCurrentMessage(updatedMessage);
-        }
-      }
-    });
-
-    return () => {
-      unsubscribe();
-    };
-  }, [message.id, queryClient, roomId]);
-
   return (
     <>
       <Modal
@@ -179,7 +150,7 @@ function ChatMessageEditMenu({
             <Trans id="chat.modal.ban-title">Ban participant from chat</Trans>
           </Typography>
           <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            <Trans id='chat.modal.ban-description'>
+            <Trans id="chat.modal.ban-description">
               Are you sure you want to ban this participant from chat? This
               action cannot be undone.
             </Trans>
@@ -227,7 +198,7 @@ function ChatMessageEditMenu({
                   <PushPinOutlined fontSize="small" />
                 </ListItemIcon>
                 <ListItemText>
-                  {currentMessage.pinnedState === PinnedState.PINNED ? (
+                  {message.pinnedState === PinnedState.PINNED ? (
                     <Trans id="chat.menu-labels.unpin">Unpin</Trans>
                   ) : (
                     <Trans id="chat.menu-labels.pin">Pin</Trans>

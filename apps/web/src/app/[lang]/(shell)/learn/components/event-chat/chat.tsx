@@ -1,17 +1,9 @@
 'use client';
-import { chatStore } from '@/stores/chat-store';
 import Box from '@mui/material/Box';
-import { useEffect } from 'react';
 import ChatFeed from './chat-feed-components/chat-feed';
 import { PinnedChatMessages } from './pinned-chat/pinned-chat-feed';
 
 export function LiveChat() {
-  const hasPendingNewMessage = chatStore.use.hasPendingNewMessage();
-  useEffect(() => {
-    if (hasPendingNewMessage) {
-      chatStore.set.hasPendingNewMessage(true);
-    }
-  }, [hasPendingNewMessage]);
 
   return (
     <Box

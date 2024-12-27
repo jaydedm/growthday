@@ -55,10 +55,24 @@ export const listMessageByRoomIdAndPinnedState = /* GraphQL */ `
       items {
         owner
         id
+        mediaPosition
+        createdAt
+        updatedAt
         pinnedState
         content
         author {
+          badges {
+            chpc
+            ultra
+            growthday
+          }
           displayName
+          profileImage {
+            url
+            height
+            width
+            cdnId
+          }
         }
       }
     }

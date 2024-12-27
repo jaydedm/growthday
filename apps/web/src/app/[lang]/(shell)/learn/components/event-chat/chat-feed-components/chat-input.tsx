@@ -32,7 +32,8 @@ import { useGetCurrentUserProfile } from '../../../../profile/api/user-profile/r
 import {
   isUserAdminOrContentModerator,
   truncateVirtuoso,
-  useGetChatRoomBannedUsers
+  useGetChatRoomBannedUsers,
+  useGetPinnedChatQueryKey
 } from '../event-chat-helpers';
 import {
   useAddChatMessageMutation,
@@ -44,6 +45,7 @@ import { EventChatMessage, PinnedState } from '../types';
 import { isUserDev } from '@/utils/acl';
 import { ChatDevTools } from './chat-dev-tools';
 import { useGetEntity } from '@/api/entities/use-get-entity';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface ChatInputProps {
   slugId: string;
@@ -52,8 +54,9 @@ interface ChatInputProps {
 
 export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
   const theme = useTheme();
+  const queryClient = useQueryClient();
+  const pinnedChatQueryKey = useGetPinnedChatQueryKey();
   const { i18n } = useLingui();
-  const graphQl = useGraphqlClient();
   const { data: event } = useGetEntity({ id: slugId });
   const { data: chatRoomDetails } = useChatRoomDetails(slugId);
   const playerInstancesMap = playerStore.use.playerInstancesMap();
@@ -72,7 +75,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
 
   const { data: currentUserProfile } = useGetCurrentUserProfile();
 
-  const addChatMessageMutation = useAddChatMessageMutation(graphQl);
+  const addChatMessageMutation = useAddChatMessageMutation();
 
   const { mutate, isPending } = addChatMessageMutation;
   const { mutate: editMutate } = useEditMessageMutation(messageListRef, roomId);
@@ -94,9 +97,14 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       roomId,
       type: 'TEXT',
       createdAt: new Date().toISOString(),
-      mediaPosition: event?.liveState === "LIVE" ?  Math.round(
-        playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
-      ) : event?.liveState === 'UPCOMING' ? 0 : Math.pow(2, 31) - 1,
+      mediaPosition:
+        event?.liveState === 'LIVE'
+          ? Math.round(
+              playerInstancesMap[slugId]?.ref?.current?.currentTime ?? 0
+            )
+          : event?.liveState === 'UPCOMING'
+            ? 0
+            : Math.pow(2, 31) - 1,
       content: adminTextInput || userTextInputValue,
       id: id || undefined,
       placeholderId,
@@ -124,6 +132,20 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
     if (!(isChatMod ? adminTextInput : userTextInputValue.trim())) {
       return;
     }
+
+    const currentPinnedChatsLength = queryClient.getQueryData<{
+      items: EventChatMessage[];
+    }>(pinnedChatQueryKey)?.items?.length;
+    if (currentPinnedChatsLength === 5 && newMessage.pinnedState === 'PINNED') {
+      snackbarStore.set.create(
+        'warning',
+        <Trans id="chat.pinned.max-pinned-chats-memo">
+          You have reached the maximum amount of Pinned Chats.
+        </Trans>
+      );
+      return;
+    }
+    
     if (isEditing) {
       editMutate({ messageToUpdate: newMessage, isOnlyPinning: false });
       chatStore.set.isEditing('');
@@ -232,7 +254,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
             />
             {isChatMod ? (
               <Editor
-                ContainerProps={{sx: {width: '100%'}}}
+                ContainerProps={{ sx: { width: '100%' } }}
                 ref={editorRef}
                 content={adminTextInput}
                 onChange={(e) => {

@@ -31,6 +31,7 @@ export const useMessageSubscription = (
   liveState: string
 ) => {
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
   const { i18n } = useLingui();
 
   const addMessageToState = useAddMessageToStateWithVirtuoso(
@@ -54,6 +55,36 @@ export const useMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const newMessage = data.onCreateMessage;
+        if (newMessage.pinnedState === 'PINNED') {
+          queryClient.setQueryData(
+            ['chatRoomPinnedMessages', roomId],
+            (oldPinned: any) => {
+              if (!oldPinned) return { items: [] };
+
+              const updatedItems = oldPinned.items.map(
+                (message: EventChatMessage) =>
+                  message.placeholderId &&
+                  message.owner === newMessage.owner &&
+                  message.content === newMessage.content
+                    ? newMessage
+                    : message
+              );
+
+              const isMessageReplaced = updatedItems.some(
+                (message: EventChatMessage) => message.id === newMessage.id
+              );
+
+              if (!isMessageReplaced) {
+                updatedItems.unshift(newMessage);
+              }
+
+              return {
+                ...oldPinned,
+                items: updatedItems
+              };
+            }
+          );
+        }
         addMessageToState(newMessage);
       },
       error: (error) => {
@@ -72,7 +103,7 @@ export const useMessageSubscription = (
     return () => {
       sub.unsubscribe();
     };
-  }, [roomId, i18n, graphqlClient, addMessageToState]);
+  }, [roomId, i18n, graphqlClient, addMessageToState, queryClient]);
 };
 
 export const useOnUpdateMessageSubscription = (
@@ -104,7 +135,62 @@ export const useOnUpdateMessageSubscription = (
     const sub = subscription.subscribe({
       next: ({ data }) => {
         const updatedMessage = data.onUpdateMessage;
-        queryClient.invalidateQueries({ queryKey: pinnedMessageQueryKey });
+        queryClient.setQueryData(
+          ['chatRoomPinnedMessages', roomId],
+          (oldPinnedData: any) => {
+            if (!oldPinnedData) return { items: [] };
+            const { items } = oldPinnedData;
+
+            const itemsWithoutUnpinnedMessages = items.filter(
+              (message: EventChatMessage) =>
+                !(
+                  message.id === updatedMessage.id &&
+                  updatedMessage.pinnedState === 'UNPINNED'
+                )
+            );
+  
+            if (updatedMessage.pinnedState === 'UNPINNED') {
+              return {
+                ...oldPinnedData,
+                items: itemsWithoutUnpinnedMessages
+              };
+            }
+  
+            let updateOptimisticItems = itemsWithoutUnpinnedMessages.map(
+              (message: EventChatMessage) =>
+                message.placeholderId &&
+                message.owner === updatedMessage.owner &&
+                message.content === updatedMessage.content
+                  ? updatedMessage
+                  : message
+            );
+  
+            let updatedItems = updateOptimisticItems.map(
+              (message: EventChatMessage) =>
+                message.id === updatedMessage.id 
+                  ? updatedMessage
+                  : message
+            );
+  
+            if (
+              updatedMessage.pinnedState === 'PINNED' &&
+              !updatedItems.some(
+                (message: EventChatMessage) => message.id === updatedMessage.id
+              )
+            ) {
+              updatedItems.unshift(updatedMessage);
+              updatedItems.sort(
+                (a: EventChatMessage, b: EventChatMessage) =>
+                  b.mediaPosition! - a.mediaPosition!
+              );
+            }
+  
+            return {
+              ...oldPinnedData,
+              items: updatedItems
+            };
+          }
+        );
         updateMessageState(updatedMessage);
       },
       error: (error) => {
@@ -155,7 +241,18 @@ export const useOnDeleteMessageSubscription = (
       next: ({ data }) => {
         const deletedMessage = data.onDeleteMessage;
         updateDeleteState(deletedMessage.id, roomId);
-        queryClient.invalidateQueries({ queryKey: pinnedMessageQueryKey });
+        queryClient.setQueryData(
+          ['chatRoomPinnedMessages', roomId],
+          (oldPinned: any) => {
+            if (!oldPinned) return { items: [] };
+            return {
+              ...oldPinned,
+              items: oldPinned.items.filter(
+                (message: EventChatMessage) => message.id !== deletedMessage.id
+              )
+            };
+          }
+        );
       },
       error: (error) => {
         console.error('Error with message subscription:', error);
@@ -217,5 +314,5 @@ export const useOnUpdateChatRoomSubscription = (roomId: string) => {
     return () => {
       sub.unsubscribe();
     };
-  }, [roomId, graphqlClient, i18n, queryClient],);
+  }, [roomId, graphqlClient, i18n, queryClient]);
 };
