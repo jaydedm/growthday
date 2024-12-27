@@ -26,6 +26,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
   const { userName } = event;
 
   let shouldMigrateFirstpromoter = false;
+  let shouldMigrateUser = false;
   let fullName = '';
 
   event.response.userAttributes = event.response.userAttributes || {};
@@ -42,6 +43,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
         );
         fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
+        shouldMigrateUser = userExists;
         logger.debug('authenticateKeycloakUser result:', {
           userExists,
           userId
@@ -84,6 +86,7 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           await checkKeycloakUserExists(userName);
         fullName = name ?? '';
         shouldMigrateFirstpromoter = userExists;
+        shouldMigrateUser = userExists;
         logger.debug('checkKeycloakUserExists result:', {
           userExists,
           userId

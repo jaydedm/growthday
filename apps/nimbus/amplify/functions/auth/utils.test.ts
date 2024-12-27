@@ -1,6 +1,6 @@
 import { Logger } from '@aws-lambda-powertools/logger';
-import { v4 as uuidv4 } from 'uuid';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
+import { v4 as uuidv4 } from 'uuid';
 import { brazeAxios } from '../utils/braze';
 import {
   linkSocialAccount,
@@ -10,15 +10,16 @@ import {
 import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
 import {
+  formatUserName,
   getProfilePictureUrl,
-  parseProviderInfo,
   linkUserSocialAccount,
+  parseFullName,
+  parseProviderInfo,
+  setBrazeUserAttributes,
   setCustomUUID,
   setPassword,
-  upsertUserProfile,
-  setBrazeUserAttributes,
   setupFirstpromoterAccount,
-  formatUserName
+  upsertUserProfile
 } from './utils';
 
 jest.mock('../utils/braze');
@@ -597,6 +598,92 @@ describe('Auth Utility Functions', () => {
         mockLogger
       );
 
+      expect(result).toEqual({
+        given_name: '',
+        family_name: '',
+        name: ''
+      });
+    });
+  });
+
+  /*** parseFullName Tests */
+  describe('parseFullName', () => {
+    it('should parse a common two-word name into given and family names', () => {
+      const result = parseFullName('Jane Doe', mockLogger);
+      expect(result).toEqual({
+        given_name: 'Jane',
+        family_name: 'Doe',
+        name: 'Jane Doe'
+      });
+    });
+
+    it('should parse a full name with a middle name correctly', () => {
+      const result = parseFullName('John Michael Doe', mockLogger);
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: 'Michael Doe',
+        name: 'John Michael Doe'
+      });
+    });
+
+    it('should return only the given name when no family name is provided', () => {
+      const result = parseFullName('Madonna', mockLogger);
+      expect(result).toEqual({
+        given_name: 'Madonna',
+        family_name: '',
+        name: 'Madonna'
+      });
+    });
+
+    it('should handle an empty input string by returning empty fields', () => {
+      const result = parseFullName('', mockLogger);
+      expect(result).toEqual({
+        given_name: '',
+        family_name: '',
+        name: ''
+      });
+    });
+
+    it('should trim and parse names with extra spaces correctly', () => {
+      const result = parseFullName('  John   Doe  ', mockLogger);
+      expect(result).toEqual({
+        given_name: 'John',
+        family_name: 'Doe',
+        name: 'John Doe'
+      });
+    });
+
+    it('should parse names with special characters and diacritics correctly', () => {
+      const result = parseFullName("Renée O'Connor", mockLogger);
+      expect(result).toEqual({
+        given_name: 'Renée',
+        family_name: "O'Connor",
+        name: "Renée O'Connor"
+      });
+    });
+
+    it('should handle inputs with only whitespace', () => {
+      const result = parseFullName('   ', mockLogger);
+      expect(result).toEqual({
+        given_name: '',
+        family_name: '',
+        name: ''
+      });
+    });
+
+    it('should handle extremely long names', () => {
+      const longName =
+        'Jonathan Edward Christopher Michael Alexander Augustus IV';
+      const result = parseFullName(longName, mockLogger);
+      expect(result).toEqual({
+        given_name: 'Jonathan',
+        family_name: 'Edward Christopher Michael Alexander Augustus IV',
+        name: longName
+      });
+    });
+
+    it('should log errors for invalid input', () => {
+      const result = parseFullName(null, mockLogger); // Assuming null input is invalid
       expect(result).toEqual({
         given_name: '',
         family_name: '',
