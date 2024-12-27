@@ -349,6 +349,7 @@
   <string name="pin">Fijar</string>
   <string name="plans_label">Planes</string>
   <string name="play">Reproducir</string>
+  <string name="playback_error_message">Fallo en la reproducción. Vuelva a intentarlo más tarde.</string>
   <string name="please_enter_a_valid_zip_code">Por favor, introduzca un código postal válido</string>
   <string name="please_enter_valid_error">Introduce un número de teléfono válido.</string>
   <string name="please_select_a_timezone">Por favor, seleccione una zona horaria</string>
@@ -533,8 +534,10 @@
   <string name="welcome_card_3_title">Clases EN VIVO todas las semanas</string>
   <string name="welcome_message">El sistema #1 del mundo para la superación personal</string>
   <string name="welcome_title">Crea una cuenta gratuita de GrowthDay</string>
+  <string name="write_journal_entry">Escribir una entrada de diario</string>
   <string name="you">(Tú)</string>
   <string name="you_are_attending">Estás asistiendo</string>
+  <string name="you_hit_a_day_streak">¡Has alcanzado una racha de %1$s días!</string>
   <string name="you_label">J\'ai bien géré mon énergie mentale et physique.</string>
   <string name="zip_code_changed_successfully">Código postal actualizado con éxito</string>
   <string name="zip_code_label">Código Postal</string>
@@ -586,6 +589,4 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
-  <string name="write_journal_entry">Escribir una entrada de diario</string>
-  <string name="you_hit_a_day_streak">¡Has alcanzado una racha de %1$s días!</string>
 </resources>

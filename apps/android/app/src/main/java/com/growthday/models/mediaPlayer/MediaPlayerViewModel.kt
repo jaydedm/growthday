@@ -15,14 +15,19 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.extensions.getMediaItems
+import com.growthday.extensions.isLiveEvent
+import com.growthday.services.DataDogService
 import com.growthday.services.MediaPlayerService
 import com.growthday.services.api.queries.getEntity
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -39,7 +44,8 @@ abstract class MediaPlayerViewModel(
     private val _currentMediaItems: LiveData<List<MediaItem>> get() = statusListener.currentMediaItems
     private val _playerState = MutableStateFlow(PlayerState.LOADING)
     private var _playbackExceptionObserver: Job? = null
-    private var _textLessonObserver: Job? = null
+    private var retryCount = 0
+    private val maxRetryCount = 3
     val playerState: StateFlow<PlayerState> = _playerState
     val mediaController: MediaController? get() = getMediaController.invoke().value
     val isPlaying: LiveData<Boolean> get() = statusListener.isPlaying
@@ -166,6 +172,7 @@ abstract class MediaPlayerViewModel(
      * inserts it into the playlist in the appropriate position, and seeks to it.
      * */
     suspend fun changeTrack(newMediaId: String) {
+        _playerState.value = PlayerState.LOADING
         mediaController?.apply {
             currentMediaItem?.let { currentMediaItem ->
                 progressListener.updatePlaybackProgress()
@@ -185,6 +192,7 @@ abstract class MediaPlayerViewModel(
                         }
                         addMediaItem(insertIndex, newMediaItem)
                         seekTo(insertIndex, 0)
+                        _playerState.value = PlayerState.READY
                     }
                 }
             }
@@ -195,9 +203,59 @@ abstract class MediaPlayerViewModel(
         return viewModelScope.launch {
             statusListener.playbackException.asFlow().collectLatest { playbackException ->
                 if (playbackException != null) {
-                    _playerState.value = PlayerState.ERROR
+                    mediaController?.currentMediaItem?.mediaId?.let {
+                        DataDogService.logException(
+                            message = "Failed to start playback for Entity with id of: $it",
+                            throwable = playbackException
+                        )
+                    }
+                    handlePlaybackException()
+                } else if (_playerState.value == PlayerState.ERROR) {
+                    _playerState.value = PlayerState.READY
                 }
             }
+        }
+    }
+
+    private suspend fun handlePlaybackException() {
+        mediaController?.apply {
+            if (currentMediaItem?.isLiveEvent() == true) {
+                handleLiveEventException()
+            } else {
+                mediaController?.apply {
+                    _playerState.value = PlayerState.ERROR
+                    val itemIndex = currentMediaItemIndex
+                    removeMediaItem(itemIndex)
+                    play()
+                }
+            }
+        }
+    }
+
+    private suspend fun handleLiveEventException() {
+        if (retryCount < maxRetryCount) {
+            retryCount++
+            val retryDelay = (5000L * retryCount) // Exponential backoff delay
+            delay(retryDelay)
+            recoverPlayback()
+        } else {
+            retryCount = 0
+            withContext(Dispatchers.Main) {
+                _playerState.value = PlayerState.ERROR
+            }
+        }
+    }
+
+    private fun recoverPlayback() {
+        val currentMediaItem = mediaController?.currentMediaItem
+        val playbackPosition = mediaController?.currentPosition
+
+        if (currentMediaItem != null && playbackPosition != null) {
+            mediaController?.setMediaItem(currentMediaItem)
+            mediaController?.seekTo(playbackPosition)
+            mediaController?.prepare()
+            mediaController?.play()
+            retryCount = 0
         }
     }
 }

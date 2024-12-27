@@ -2,6 +2,7 @@ package com.growthday.extensions
 
 import android.net.Uri
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import com.amplifyframework.datastore.generated.model.Asset
 import com.amplifyframework.datastore.generated.model.AssetType
@@ -35,5 +36,12 @@ fun Asset.mimeType(): String {
         AssetType.WISTIA_ID -> MimeTypes.APPLICATION_M3U8
         AssetType.YOUTUBE_ID -> MimeTypes.APPLICATION_M3U8
         else -> MimeTypes.APPLICATION_M3U8
+    }
+}
+
+fun Asset.mediaType(): Int {
+    return when (this.assetType) {
+        AssetType.AUDIO_URL -> MediaMetadata.MEDIA_TYPE_AUDIO_BOOK
+        else -> MediaMetadata.MEDIA_TYPE_VIDEO
     }
 }

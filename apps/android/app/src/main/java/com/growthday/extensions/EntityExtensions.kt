@@ -36,7 +36,10 @@ import kotlinx.datetime.LocalDate
 private const val TAG = "EntityExtensions"
 private const val TEXT_LESSON_URL = "https://fast.wistia.com/embed/medias/ujef37gur7.m3u8"
 
-suspend fun Entity.act(context: ActionContext) {
+suspend fun Entity.act(
+    context: ActionContext,
+    fetchAdditionalFields: Boolean = true,
+) {
     if (
         requiredEntitlements != null &&
         requiredEntitlements.contains("06_ULTRA") &&
@@ -79,10 +82,15 @@ suspend fun Entity.act(context: ActionContext) {
 
         EntityType.COURSE_LESSON -> {
             try {
-                getEntity(
-                    slugId = rootEntityId,
-                    withChildren = true
-                )?.let { course ->
+                var course: Entity? = null
+
+                if (fetchAdditionalFields) {
+                    getEntity(id, withChildren = true)?.let {
+                        course = it
+                    }
+                }
+
+                course?.let { course ->
                     val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(
                         this,
                         course
@@ -112,10 +120,15 @@ suspend fun Entity.act(context: ActionContext) {
 
         EntityType.COURSE -> {
             try {
-                getEntity(
-                    slugId = id,
-                    withChildren = true
-                )?.let { course ->
+                var fullCourse: Entity? = this
+
+                if (fetchAdditionalFields) {
+                    getEntity(id, withChildren = true)?.let {
+                        fullCourse = it
+                    }
+                }
+
+                fullCourse?.let { course ->
                     course.getChildList().sortedBy { it.order }.let { childList ->
 
                         val recentlyPlayed = context.playerModel?.recordRecentlyPlayed(course)
@@ -229,15 +242,24 @@ suspend fun Entity.getMediaItems(): List<MediaItem> {
                 emptyList()
             }
 
-            val videoAssetTypes = setOf(
-                AssetType.VIDEO_URL,
-                AssetType.VIMEO_ID,
-                AssetType.WISTIA_ID,
-                AssetType.YOUTUBE_ID
-            )
+            val videoAssets = assets.filter {
+                it.assetType in setOf(
+                    AssetType.VIDEO_URL,
+                    AssetType.VIMEO_ID,
+                    AssetType.WISTIA_ID,
+                    AssetType.YOUTUBE_ID
+                )
+            }
 
-            return assets.filter { it.assetType in videoAssetTypes }
-                .takeIf { it.isNotEmpty() }
+            val audioAssets = assets.filter { it.assetType == AssetType.AUDIO_URL }
+
+            val preferredAssets = if (videoAssets.isNotEmpty()) {
+                videoAssets
+            } else {
+                audioAssets
+            }
+
+            return preferredAssets.takeIf { it.isNotEmpty() }
                 ?.mapNotNull { prepareMediaItem(it) }
                 ?: assets.mapNotNull { prepareMediaItem(it) }.toMutableList().plus(textLessons)
                     .sortedBy { it.mediaMetadata.trackNumber }
@@ -288,6 +310,7 @@ fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
 
     val metadata = MediaMetadata.Builder()
         .setTitle(title)
+        .setMediaType(asset.mediaType())
         .setArtist(" ") // TODO: Implement custom lockscreen media player notification, for now just hiding this so it doesn't show 'Unknown'
         .setTrackNumber(order ?: 0)
         .setExtras(customMetadata)

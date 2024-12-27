@@ -1,8 +1,12 @@
 package com.growthday.services
 
 import android.app.Application
+import android.util.Log
 import com.datadog.android.Datadog
 import com.datadog.android.core.configuration.Configuration
+import com.datadog.android.log.Logger
+import com.datadog.android.log.Logs
+import com.datadog.android.log.LogsConfiguration
 import com.datadog.android.ndk.NdkCrashReports
 import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
@@ -13,10 +17,14 @@ import org.jetbrains.annotations.NonNls
 
 @NonNls
 object DataDogService {
+    private var logger: Logger? = null
+
     fun configure(application: Application) {
         val clientToken = StatsigService.getString(ParameterStoreKey.DATADOG_CLIENT_TOKEN)
         val appId = StatsigService.getString(ParameterStoreKey.DATADOG_APPLICATION_ID)
         val environment = AppEnvironment.load(application.applicationContext)
+        val logsConfiguration = LogsConfiguration.Builder().build()
+
 
         val dataDogConfiguration = Configuration.Builder(
             clientToken = clientToken,
@@ -28,11 +36,39 @@ object DataDogService {
             .build()
 
         Datadog.initialize(application, dataDogConfiguration, TrackingConsent.GRANTED)
+        Datadog.setVerbosity(Log.ERROR)
+
         NdkCrashReports.enable()
         Rum.enable(rumConfiguration)
+        Logs.enable(logsConfiguration)
+
+        prepareLogger()
+    }
+
+    fun logException(
+        message: String,
+        throwable: Throwable? = null,
+        attributes: Map<String, Any?> = emptyMap()
+    ) {
+        logger?.e(
+            message = message,
+            throwable = throwable,
+            attributes = attributes
+        )
     }
 
     fun identify(userId: String, email: String?) {
         Datadog.setUserInfo(id = userId, email = email)
     }
+
+    private fun prepareLogger() {
+        logger = Logger.Builder()
+            .setNetworkInfoEnabled(true)
+            .setService("com.growthday")
+            .setLogcatLogsEnabled(true)
+            .setBundleWithRumEnabled(true)
+            .setRemoteSampleRate(100f)
+            .build()
+    }
+
 }

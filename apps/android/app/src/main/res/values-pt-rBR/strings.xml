@@ -348,6 +348,7 @@
   <string name="pin">Fixar</string>
   <string name="plans_label">Planos</string>
   <string name="play">Reproduzir</string>
+  <string name="playback_error_message">A reprodução falhou. Tente novamente mais tarde.</string>
   <string name="please_enter_a_valid_zip_code">Por favor, insira um CEP válido</string>
   <string name="please_enter_valid_error">Insira um número de telefone válido.</string>
   <string name="please_select_a_timezone">Por favor, selecione um fuso horário</string>
@@ -532,8 +533,10 @@
   <string name="welcome_card_3_title">Aulas AO VIVO Toda Semana</string>
   <string name="welcome_message">Sistema #1 do mundo para autoaperfeiçoamento</string>
   <string name="welcome_title">Crie uma conta GROWTHDAY GRATUITA</string>
+  <string name="write_journal_entry">Escrever uma entrada no diário</string>
   <string name="you">(Você)</string>
   <string name="you_are_attending">Você está participando</string>
+  <string name="you_hit_a_day_streak">Você alcançou uma sequência de %1$s dias!</string>
   <string name="you_label">Você</string>
   <string name="zip_code_changed_successfully">CEP atualizado com sucesso</string>
   <string name="zip_code_label">CEP</string>
@@ -585,6 +588,4 @@
     <item quantity="one">O evento começa em %d minuto</item>
     <item quantity="other">O evento começa em %d minutos</item>
   </plurals>
-  <string name="write_journal_entry">Escrever uma entrada no diário</string>
-  <string name="you_hit_a_day_streak">Você alcançou uma sequência de %1$s dias!</string>
 </resources>

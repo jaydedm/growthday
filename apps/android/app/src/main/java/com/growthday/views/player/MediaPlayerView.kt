@@ -45,6 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -70,7 +72,10 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.isAudioOnly
 import com.growthday.extensions.isTextLesson
+import com.growthday.models.SnackbarManager
+import com.growthday.models.mediaPlayer.PlayerState
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.models.state.MediaPlayerUIState
 import com.growthday.navigation.LocalAuthNavController
@@ -91,7 +96,9 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MediaPlayerView(paddingValues: PaddingValues) {
+    val context = LocalContext.current
     val playerModel = rememberPlayerViewModel()
+    val playerState by playerModel.playerState.collectAsState()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val isVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     if (!isVisible) return
@@ -117,6 +124,12 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
             if (System.currentTimeMillis() - MediaPlayerUIState.lastControlInteractionTime >= MediaPlayerUIState.CONTROLS_HIDE_DELAY) {
                 MediaPlayerUIState.controlsOverlayVisible.postValue(false)
             }
+        }
+    }
+
+    LaunchedEffect(playerState) {
+        if (playerState == PlayerState.ERROR) {
+            SnackbarManager.show(context.getString(R.string.playback_error_message))
         }
     }
 
@@ -536,7 +549,8 @@ private fun VideoPlayer() {
     val currentOrientation by MediaPlayerUIState.currentOrientation.observeAsState(Configuration.ORIENTATION_PORTRAIT)
 
     val isTextLesson = currentMediaItem?.isTextLesson()
-    if (isTextLesson == true || isCasting) {
+    val isAudioOnly = currentMediaItem?.isAudioOnly()
+    if (isTextLesson == true || isCasting || isAudioOnly == true) {
         SubcomposeAsyncImage(
             model = currentMediaItem?.mediaMetadata?.artworkUri,
             error = { /* TODO */ },

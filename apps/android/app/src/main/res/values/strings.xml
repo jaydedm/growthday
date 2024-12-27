@@ -605,4 +605,5 @@
   <string name="striver">Striver</string>
   <string name="write_journal_entry">Write Journal Entry</string>
   <string name="you_hit_a_day_streak">You hit a %1$s day Streak!</string>
+  <string name="playback_error_message">Playback failed.. Please try again later.</string>
 </resources>

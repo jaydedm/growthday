@@ -11,3 +11,7 @@ fun MediaItem.isTextLesson(): Boolean {
 fun MediaItem.isLiveEvent(): Boolean {
     return this.getCustomMetadata()?.liveState == EntityLiveState.LIVE.name
 }
+
+fun MediaItem.isAudioOnly(): Boolean {
+    return this.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_AUDIO_BOOK
+}
