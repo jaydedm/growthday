@@ -35,8 +35,14 @@ object AnalyticsService {
         analytics?.screen(screenName)
     }
 
-    fun identify(userId: String) {
-        analytics?.identify(userId)
+    fun identify(userUuid: String, email: String?, firstName: String?, lastName: String?, phone: String?) {
+        val rudderTraits = RudderTraits().apply {
+            putEmail(email)
+            putFirstName(firstName)
+            putLastName(lastName)
+            putPhone(phone)
+        }
+        analytics?.identify(userUuid, rudderTraits, null)
     }
 
     fun reset(clearAnonymousId: Boolean = false) {

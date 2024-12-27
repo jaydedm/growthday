@@ -77,9 +77,9 @@ class AuthSessionModel @Inject constructor(
                 if (session.isSignedIn) {
                     fetchHasOnboarded()
                     fetchUserUuid()
+                    populateUserAttributes()
                     identify()
                     authStatus.value = AuthStatus.SIGNED_IN
-                    populateUserAttributes()
                 } else {
                     authStatus.value = AuthStatus.SIGNED_OUT
                 }
@@ -159,7 +159,7 @@ class AuthSessionModel @Inject constructor(
             StatsigService.identify(it, email.value)
             RevenueCatService.signIn(it)
             BrazeService.identifyUser(context, it)
-            AnalyticsService.identify(it)
+            AnalyticsService.identify(it, email.value, firstName.value, lastName.value, phone.value)
         }
     }
 
