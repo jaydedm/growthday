@@ -157,7 +157,13 @@ class AuthSessionModel @Inject constructor(
     suspend fun identify() {
         userUuid.value?.let {
             StatsigService.identify(it, email.value)
-            RevenueCatService.signIn(it)
+            RevenueCatService.signIn(
+                userId = it,
+                email = email.value,
+                phoneNumber = phone.value,
+                firstName = firstName.value,
+                lastName = lastName.value
+            )
             BrazeService.identifyUser(context, it)
             AnalyticsService.identify(it, email.value, firstName.value, lastName.value, phone.value)
         }

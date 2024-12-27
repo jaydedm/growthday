@@ -93,9 +93,24 @@ class RevenueCatService {
             }
         }
 
-        suspend fun signIn(userId: String) {
+        suspend fun signIn(
+            userId: String,
+            email: String? = null,
+            phoneNumber: String? = null,
+            firstName: String? = null,
+            lastName: String? = null,
+        ) {
             try {
                 Purchases.sharedInstance.awaitLogIn(userId)
+                if (firstName != null && lastName != null) {
+                    Purchases.sharedInstance.setDisplayName("$firstName $lastName")
+                }
+                if (email != null) {
+                    Purchases.sharedInstance.setEmail(email)
+                }
+                if (phoneNumber != null) {
+                    Purchases.sharedInstance.setPhoneNumber(phoneNumber)
+                }
             } catch (e: UninitializedPropertyAccessException) {
                 Log.e(
                     "RevenueCatService",
