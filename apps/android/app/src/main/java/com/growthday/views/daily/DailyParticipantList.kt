@@ -281,6 +281,20 @@ fun ParticipantVideoItem(
                 },
                 modifier = modifier.fillMaxSize()
             )
+
+            Box(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .background(Color.Black, RoundedCornerShape(16.dp))
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .align(Alignment.BottomStart)
+            ) {
+                Text(
+                    text = username,
+                    color = Color.White,
+                    textAlign = TextAlign.Center
+                )
+            }
         } else {
             Box(
                 modifier = modifier
