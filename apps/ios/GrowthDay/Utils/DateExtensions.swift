@@ -77,6 +77,12 @@ extension Temporal.DateTime {
         formatter.dateFormat = "yyyy"
         return formatter.string(from: self.foundationDate)
     }
+    
+    var formattedAsMMMDDYYYY: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM dd, yyyy"
+        return formatter.string(from: self.foundationDate)
+    }
 }
 
 extension DateFormatter {

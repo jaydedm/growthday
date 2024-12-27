@@ -571,6 +571,13 @@
 		7C3AEB9C2CAD98D900B1AF5C /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */; };
 		7C4068802C51F8A900391D3B /* JournalUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C40687F2C51F8A900391D3B /* JournalUpdate.swift */; };
 		7C475C1D2C41593C0011F2FF /* JournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C475C1C2C41593C0011F2FF /* JournalScreen.swift */; };
+		7C4B5EFC2D1ED6AB00820681 /* CertificateCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5EF82D1ED6AB00820681 /* CertificateCard.swift */; };
+		7C4B5EFD2D1ED6AB00820681 /* CertificateSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5EFA2D1ED6AB00820681 /* CertificateSheetView.swift */; };
+		7C4B5EFE2D1ED6AB00820681 /* CourseCertificateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5EFB2D1ED6AB00820681 /* CourseCertificateView.swift */; };
+		7C4B5EFF2D1ED6AB00820681 /* CertificateList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5EF92D1ED6AB00820681 /* CertificateList.swift */; };
+		7C4B5F012D1ED6B900820681 /* CertificateListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5F002D1ED6B900820681 /* CertificateListViewModel.swift */; };
+		7C4B5F032D1ED6C800820681 /* CertificateRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5F022D1ED6C800820681 /* CertificateRequest.swift */; };
+		7C4B5F052D1ED70500820681 /* ImageSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4B5F042D1ED70500820681 /* ImageSaver.swift */; };
 		7C4CBF1D2CB00308008D0F00 /* MeetupGuidelinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */; };
 		7C4CBF222CB008EC008D0F00 /* Daily in Frameworks */ = {isa = PBXBuildFile; productRef = 7C4CBF212CB008EC008D0F00 /* Daily */; };
 		7C4CBF242CB008EC008D0F00 /* DailySystemBroadcast in Frameworks */ = {isa = PBXBuildFile; productRef = 7C4CBF232CB008EC008D0F00 /* DailySystemBroadcast */; };
@@ -1380,6 +1387,13 @@
 		7C3AEB9B2CAD98D900B1AF5C /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		7C40687F2C51F8A900391D3B /* JournalUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalUpdate.swift; sourceTree = "<group>"; };
 		7C475C1C2C41593C0011F2FF /* JournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalScreen.swift; sourceTree = "<group>"; };
+		7C4B5EF82D1ED6AB00820681 /* CertificateCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateCard.swift; sourceTree = "<group>"; };
+		7C4B5EF92D1ED6AB00820681 /* CertificateList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateList.swift; sourceTree = "<group>"; };
+		7C4B5EFA2D1ED6AB00820681 /* CertificateSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateSheetView.swift; sourceTree = "<group>"; };
+		7C4B5EFB2D1ED6AB00820681 /* CourseCertificateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseCertificateView.swift; sourceTree = "<group>"; };
+		7C4B5F002D1ED6B900820681 /* CertificateListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateListViewModel.swift; sourceTree = "<group>"; };
+		7C4B5F022D1ED6C800820681 /* CertificateRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateRequest.swift; sourceTree = "<group>"; };
+		7C4B5F042D1ED70500820681 /* ImageSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageSaver.swift; sourceTree = "<group>"; };
 		7C4CBF1C2CB00308008D0F00 /* MeetupGuidelinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetupGuidelinesView.swift; sourceTree = "<group>"; };
 		7C4CBF282CB0097A008D0F00 /* DailyCallPreviewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallPreviewScreen.swift; sourceTree = "<group>"; };
 		7C4CBF2A2CB00AF4008D0F00 /* DailyCallPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallPreviewView.swift; sourceTree = "<group>"; };
@@ -2113,6 +2127,7 @@
 		5236E0F12C53BC9500041A2D /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				7C4B5F002D1ED6B900820681 /* CertificateListViewModel.swift */,
 				52B9A8D32CEB726A00D335AB /* MediaPlayerViewState.swift */,
 				7C72B3BC2CE5F06500D9315E /* CommunityFeedListViewModel.swift */,
 				521536852C32F19600B4FE0C /* CommentListViewModel.swift */,
@@ -2253,6 +2268,7 @@
 		529745982BE95731005E7730 /* Requests */ = {
 			isa = PBXGroup;
 			children = (
+				7C4B5F022D1ED6C800820681 /* CertificateRequest.swift */,
 				521654362CF67C0100BA77B7 /* RecentlyPlayedRequests.swift */,
 				7CF85A662CE89E27006A0A91 /* GetDailyFire.swift */,
 				52B9A8C72CE7DF9F00D335AB /* DelphiRequests.swift */,
@@ -2341,6 +2357,7 @@
 		52B1D28A2B46F41C0021E93F /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				7C4B5EF72D1ED67E00820681 /* Certificate */,
 				7CC99B252D1ABAF80067B592 /* iPhoneNumberField */,
 				52ACD2F42D0802310047B8FF /* UltraUpsellView.swift */,
 				C09E69C22CF2732000689521 /* HTMLTextView.swift */,
@@ -2600,6 +2617,7 @@
 		7C218B712C256FF600869501 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				7C4B5F042D1ED70500820681 /* ImageSaver.swift */,
 				52E080272CB4AEFB0056B4B8 /* AnimationUtils.swift */,
 				7C12B7BE2C4F98AD005316EC /* DismissKeyboard.swift */,
 				7C218B722C25700D00869501 /* DebounceText.swift */,
@@ -2686,6 +2704,17 @@
 				7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */,
 			);
 			path = MeetupDetails;
+			sourceTree = "<group>";
+		};
+		7C4B5EF72D1ED67E00820681 /* Certificate */ = {
+			isa = PBXGroup;
+			children = (
+				7C4B5EF82D1ED6AB00820681 /* CertificateCard.swift */,
+				7C4B5EF92D1ED6AB00820681 /* CertificateList.swift */,
+				7C4B5EFA2D1ED6AB00820681 /* CertificateSheetView.swift */,
+				7C4B5EFB2D1ED6AB00820681 /* CourseCertificateView.swift */,
+			);
+			path = Certificate;
 			sourceTree = "<group>";
 		};
 		7C4CBF252CB00905008D0F00 /* Daily */ = {
@@ -3222,6 +3251,7 @@
 				7C96E3822C6A311A002241F1 /* FeedbackTabView.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
+				7C4B5F012D1ED6B900820681 /* CertificateListViewModel.swift in Sources */,
 				52CC8B9B2B62F9E200530B76 /* DeviceRotationModifier.swift in Sources */,
 				7CD326B02CC25FD5002053FC /* ChatMessageRequests.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
@@ -3270,6 +3300,7 @@
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
 				52F899A92BD6FB2C00A96BD3 /* CourseLesson.swift in Sources */,
 				52B9A8D02CEB720300D335AB /* PlayerSettings.swift in Sources */,
+				7C4B5F032D1ED6C800820681 /* CertificateRequest.swift in Sources */,
 				529694672BD9424700228F3B /* DailyFirePlayerView.swift in Sources */,
 				5269439D2B4F081600F83856 /* UnauthenticatedStack.swift in Sources */,
 				52CC8B9D2B63129900530B76 /* AVPlayerView.swift in Sources */,
@@ -3621,6 +3652,7 @@
 				525CCA7C2D106FD20084E556 /* OfferingProduct.swift in Sources */,
 				525CCA7D2D106FD20084E556 /* StartMeetupResponse.swift in Sources */,
 				525CCA7E2D106FD20084E556 /* StripeTransactionsResponse.swift in Sources */,
+				7C4B5F052D1ED70500820681 /* ImageSaver.swift in Sources */,
 				525CCA7F2D106FD20084E556 /* OfferingType.swift in Sources */,
 				525CCA802D106FD20084E556 /* ProductBusinessUnit.swift in Sources */,
 				525CCA812D106FD20084E556 /* PurchaseTeamResponse.swift in Sources */,
@@ -3939,6 +3971,10 @@
 				52855F8A2C739F8400492EF3 /* SettingsToolbar.swift in Sources */,
 				52FC58CD2BC032650000BC4D /* SearchCard.swift in Sources */,
 				523431582C359650007672AE /* Formatters.swift in Sources */,
+				7C4B5EFC2D1ED6AB00820681 /* CertificateCard.swift in Sources */,
+				7C4B5EFD2D1ED6AB00820681 /* CertificateSheetView.swift in Sources */,
+				7C4B5EFE2D1ED6AB00820681 /* CourseCertificateView.swift in Sources */,
+				7C4B5EFF2D1ED6AB00820681 /* CertificateList.swift in Sources */,
 				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
 				1B0EC679A497196CB74BC220 /* (null) in Sources */,
 				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,

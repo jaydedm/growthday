@@ -11,6 +11,7 @@ struct UserProfileView: View {
                 UserProfileHeaderView(disabled: false)
                 UserProfileBioSection(disabled: false)
                 SocialMediaLinksView(disabled: false)
+                CertificateList()
             } else {
                 ProgressView()
             }

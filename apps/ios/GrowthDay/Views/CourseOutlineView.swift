@@ -204,6 +204,7 @@ struct CourseOutlineView: View {
     
     var body: some View {
         ScrollViewReader { proxy in
+            CourseCertificateView()
             ScrollView {
                 if let sortedChaptersAndLessons = courseEntity?.children?.entities.items.sorted(by: { $0.order < $1.order }) {
                     ForEach(sortedChaptersAndLessons, id: \.id) { entity in

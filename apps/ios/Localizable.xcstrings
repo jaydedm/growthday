@@ -3172,6 +3172,15 @@
         }
       }
     },
+    "Certificate" : {
+
+    },
+    "Certificate of Completion" : {
+
+    },
+    "Certificates of Completion" : {
+
+    },
     "Challenege Tasks" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5358,6 +5367,9 @@
         }
       }
     },
+    "Download" : {
+
+    },
     "Draft" : {
       "localizations" : {
         "de" : {
@@ -5506,6 +5518,9 @@
           }
         }
       }
+    },
+    "Earned Certificate of Completion • %@" : {
+
     },
     "Easy-to-use digital tools for journaling, goal setting and habit tracking" : {
       "extractionState" : "stale",
@@ -10406,6 +10421,9 @@
           }
         }
       }
+    },
+    "Or" : {
+
     },
     "Or email us at:" : {
       "localizations" : {
@@ -15387,6 +15405,9 @@
           }
         }
       }
+    },
+    "You've completed this course on %@" : {
+
     },
     "Your Daily" : {
       "localizations" : {

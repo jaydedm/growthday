@@ -11,6 +11,13 @@ class Progress {
     /// Used by courses to update the `children` when a course lesson is playing.
     var currentEntity: EntityWithoutChildren? = nil
     
+    
+    var isCourseComplete: Bool {
+        guard let recentlyPlayed else { return false }
+        
+        return recentlyPlayed.playbackPercentage == 100
+    }
+    
     /// Check if the item exists as recently played. If not, create the recently played.
     /// For replay, the item will be recentlyPlayed. For courses, item will be recentlyPlayed.children
     @MainActor
