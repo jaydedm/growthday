@@ -118,19 +118,23 @@ export class MongoDataSyncStack extends Stack {
 
     // Create a new S3 bucket
 
-    this.s3Bucket = new s3.Bucket(this, 'MongoDataSyncBucket', {
-      bucketName: getResourceName(`mongo-sync-bucket`),
-      versioned: true,
-      removalPolicy: cdk.RemovalPolicy.DESTROY,
-      autoDeleteObjects: true,
-      lifecycleRules: [
-        {
-          id: 'DeleteObjectsAfterOneWeek',
-          enabled: true,
-          expiration: cdk.Duration.days(3)
-        }
-      ]
-    });
+    this.s3Bucket = new s3.Bucket(
+      this,
+      getResourceName('MongoDataSyncBucket'),
+      {
+        bucketName: getResourceName(`mongo-sync-bucket`),
+        versioned: true,
+        removalPolicy: cdk.RemovalPolicy.DESTROY,
+        autoDeleteObjects: true,
+        lifecycleRules: [
+          {
+            id: 'DeleteObjectsAfterOneWeek',
+            enabled: true,
+            expiration: cdk.Duration.days(3)
+          }
+        ]
+      }
+    );
 
     // Create Glue Job for data extraction
     this.createWorkflow();
