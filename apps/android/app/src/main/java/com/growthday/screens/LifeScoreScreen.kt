@@ -173,7 +173,7 @@ fun LifeScoreScreen() {
                     Text(stringResource(R.string.lifescores_take_assessment_button_text))
                 }
             }
-            GrowthCoinSnackbar(title = stringResource(R.string.lifescore_daily_whole_life_score_submitted),
+            GrowthCoinSnackbar(title = stringResource(R.string.lifescore_saved),
                 coinCount = 1,
                 visible = growthCoin != null,
                 onDismiss = { viewModel.resetGrowthCoin() })

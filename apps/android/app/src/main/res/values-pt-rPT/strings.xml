@@ -241,7 +241,7 @@
   <string name="lifescore_daily_nutrition">Hoje mantive uma alimentação saudável.</string>
   <string name="lifescore_daily_productivity">Trabalhei nas coisas que mais importavam hoje.</string>
   <string name="lifescore_daily_sleep">Dormi bem ontem à noite e durante umas sólidas 7 a 8 horas.</string>
-  <string name="lifescore_daily_whole_life_score_submitted">Pontuação de vida diária/de toda a vida enviada</string>
+  <string name="lifescore_saved">Pontuação de Vida Salva</string>
   <string name="lifescore_first_daily_assessment_title">Vamos fazer sua primeira avaliação diária de hábitos</string>
   <string name="lifescore_first_daily_lifescore_info">Sobre a avaliação diária de hábitos</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Informações sobre o Daily Life Score</string>

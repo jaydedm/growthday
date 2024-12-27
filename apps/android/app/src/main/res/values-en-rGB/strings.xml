@@ -241,7 +241,7 @@
   <string name="lifescore_daily_nutrition">I maintained a healthy diet today.</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
   <string name="lifescore_daily_sleep">I slept well last night and for a solid 7 to 8 hours.</string>
-  <string name="lifescore_daily_whole_life_score_submitted">Daily/Whole Life Score Submitted</string>
+  <string name="lifescore_saved">Life Score Saved</string>
   <string name="lifescore_first_daily_assessment_title">Let\'s do your first Daily Habits Assessment</string>
   <string name="lifescore_first_daily_lifescore_info">About Daily Habit Assessment</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Daily Life Score Info</string>
