@@ -21,7 +21,7 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
       // as yesterday or today. We do this by checking the difference between
       // given date and each streaks lastActiveDate, if that is 0 or 1.
       dashboardStreaks?.find((streak) => {
-        const diff = dayjs.tz(date).diff(streak.lastActiveDate, 'day');
+        const diff = dayjs(date).diff(streak.lastActiveDate, 'day');
         return diff === 0 || diff === 1;
       })?.count ?? 0,
     [dashboardStreaks, date]
@@ -34,7 +34,7 @@ export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
       // marked as completed
       weekDates.filter((weekDate) => {
         return dashboardStreaks?.some((streak) =>
-          dayjs.tz(weekDate).isBetween(
+          dayjs(weekDate).isBetween(
             streak.startDate,
             streak.lastActiveDate,
             'day',

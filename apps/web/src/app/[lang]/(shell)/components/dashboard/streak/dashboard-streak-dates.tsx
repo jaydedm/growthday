@@ -18,13 +18,8 @@ export function DashboardStreakDates({
   weekDates
 }: DashboardStreakDatesProps) {
   return (
-    <Link href='/leaderboard/streaks' style={{textDecoration: 'none'}}>
-      <Stack
-        alignItems="center"
-        spacing={1}
-        pr={1}
-        pl={2}
-      >
+    <Link href="/leaderboard/streaks" underline="none" color="inherit">
+      <Stack alignItems="center" spacing={1} pr={1} pl={2}>
         <Stack alignItems="center" spacing={0.5} py={1}>
           <Typography variant="h6" fontWeight="medium">
             <Suspense fallback={<Skeleton width={20} />}>
