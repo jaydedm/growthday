@@ -7,7 +7,7 @@ import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { PASSWORD_REGEX } from '@/utils/regex';
+import { OTP_REGEX, PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -22,15 +22,19 @@ import {
 import Stack from '@mui/material/Stack';
 import * as yup from 'yup';
 
-function validationSchemaResolver(i18n: I18n) {
+function validationSchemaResolver(i18n: I18n, hasSocialIdentity: boolean) {
   // @ts-ignore
   const schema: yup.ObjectSchema<CompleteProfileInput> = yup.object().shape({
     given_name: yup.string().required(i18n.t('validations.required')),
     family_name: yup.string().required(i18n.t('validations.required')),
-    password: yup
-      .string()
-      .required(i18n.t('validations.required'))
-      .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password')),
+    password: yup.string().when('given_name', {
+      is: () => hasSocialIdentity,
+      then: (schema) => schema.notRequired().nullable(),
+      otherwise: (schema) =>
+        schema
+          .required(i18n.t('validations.required'))
+          .matches(PASSWORD_REGEX, i18n.t('validations.invalid-password'))
+    }),
     phone_number: yup
       .string()
       .required(i18n.t('validations.required'))
@@ -42,6 +46,8 @@ function validationSchemaResolver(i18n: I18n) {
 export function ProfileForm() {
   const user = authStore.get.user();
   const { i18n } = useLingui();
+  const hasSocialIdentity = !!user?.identities?.length;
+
   const {
     value: isLoading,
     setTrue: startLoading,
@@ -54,7 +60,7 @@ export function ProfileForm() {
       phone_number: user?.phone_number ?? '',
       password: ''
     },
-    resolver: validationSchemaResolver(i18n)
+    resolver: validationSchemaResolver(i18n, hasSocialIdentity)
   });
   const { mutateAsync: completeProfile } = useCompleteProfile();
 
@@ -82,6 +88,9 @@ export function ProfileForm() {
         parent_id: 'Complete Profile Page'
       });
       snackbarStore.set.close();
+      if (hasSocialIdentity) {
+        delete data['password'];
+      }
       await completeProfile(data);
       analytics.track('Profile Completed', {
         element_id: 'complete-profile',
@@ -168,33 +177,35 @@ export function ProfileForm() {
           />
         </Stack>
 
-        <PasswordElement
-          id="password-input"
-          data-testid="password-input"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          label={
-            <Trans id="profile-complete-form.password-label">Password</Trans>
-          }
-          placeholder={i18n.t({
-            id: 'profile-complete-form.password-placeholder',
-            message: 'Enter Password'
-          })}
-          margin="none"
-          aria-label={i18n.t({
-            id: 'profile-complete-form.password-placeholder',
-            message: 'Enter Password'
-          })}
-          required
-          onClick={() => {
-            analytics.track('Click', {
-              element_id: 'password-input',
-              type: 'TEXT',
-              parent_id: 'Complete Profile Page'
-            });
-          }}
-        />
+        {!hasSocialIdentity && (
+          <PasswordElement
+            id="password-input"
+            data-testid="password-input"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            label={
+              <Trans id="profile-complete-form.password-label">Password</Trans>
+            }
+            placeholder={i18n.t({
+              id: 'profile-complete-form.password-placeholder',
+              message: 'Enter Password'
+            })}
+            margin="none"
+            aria-label={i18n.t({
+              id: 'profile-complete-form.password-placeholder',
+              message: 'Enter Password'
+            })}
+            required
+            onClick={() => {
+              analytics.track('Click', {
+                element_id: 'password-input',
+                type: 'TEXT',
+                parent_id: 'Complete Profile Page'
+              });
+            }}
+          />
+        )}
 
         <PhoneNumberElement
           id="phone-number-input"
