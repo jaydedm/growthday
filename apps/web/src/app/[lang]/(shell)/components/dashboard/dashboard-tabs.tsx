@@ -4,7 +4,7 @@ import { listRecentlyPlayed } from '@/app/[lang]/(shell)/learn/api/recently-play
 import { CarouselSkeleton } from '@/components/carousel/carousel-skeleton';
 import { StyledTab, StyledTabList } from '@/components/styled-tab';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import TabContext from '@mui/lab/TabContext';
 import TabPanel from '@mui/lab/TabPanel';
@@ -36,6 +36,7 @@ const RecentlyPlayedCarousel = dynamic(
 );
 
 export function DashboardTabs() {
+  const authStore = useAuthStore();
   const [tab, setTab] = useState('recommended');
   const userId = authStore.useTracked.userId() ?? '';
 

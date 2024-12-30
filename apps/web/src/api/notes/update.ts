@@ -1,6 +1,6 @@
 import { Note, UpdateNoteInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { noteStore } from '@/stores/note-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
@@ -35,6 +35,7 @@ function showErrorSnackbar(error: Error, message: string) {
  * @returns {UseMutationResult<NoteItem, Error, UpdateNoteInputWithoutOwner>}
  */
 export function useUpdateNote() {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
@@ -44,110 +45,115 @@ export function useUpdateNote() {
   const isPinned = noteStore.use.pinned();
   const listQueryKey = useSearchNotesQueryKey(query, entityType, isPinned);
 
-  return useMutation<NoteItem, Error, UpdateNoteInputWithoutOwner, MutationContext>(
-    {
-      mutationFn: async (input: UpdateNoteInputWithoutOwner): Promise<NoteItem> => {
-        if (!userId) {
-          throw new Error('User ID is required to update the note');
-        }
-
-        const response = await graphqlClient.models.Note.update({
-          ...input,
-          content: input.content as string,
-          owner: userId
-        });
-
-        if (response.errors?.length) {
-          const errorMessage = response.errors.map((e) => e.message).join(', ');
-          throw new Error(errorMessage);
-        }
-
-        return response.data as NoteItem;
-      },
-      onMutate: async (variables: UpdateNoteInputWithoutOwner) => {
-        const getQueryKey = getNoteQueryKey({
-          entityId: variables.entityId,
-          parentId: variables.parentId
-        });
-
-        const updatedNote: NoteItem = {
-          ...variables,
-          content: variables.content as string,
-          owner: userId ?? '',
-          updatedAt: new Date().toISOString()
-        };
-
-        const previousNote = queryClient.getQueriesData<Note>({ queryKey: getQueryKey });
-
-        // Optimistically update the cache with the updated note
-        queryClient.setQueryData<NoteItem>(getQueryKey, updatedNote);
-
-        const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({ queryKey: listQueryKey });
-        previousNotes.forEach(([queryKey, previousNotesData]) => {
-          if (previousNotesData) {
-            queryClient.setQueryData<NotesInfiniteData>(queryKey, () => {
-              return produce(
-                (previousNotesData ?? {}) as NotesInfiniteData,
-                (draft) => {
-                  draft?.pages?.forEach((page) => {
-                    page.notes?.forEach((note) => {
-                      if (
-                        note &&
-                        updatedNote &&
-                        note.entityId === updatedNote.entityId
-                      ) {
-                        assign(note, updatedNote);
-                      }
-                    });
-                  });
-                }
-              );
-            });
-          }
-        });
-        
-        return { previousNote, previousNotes };
-      },
-      onError: (
-        error,
-        variables,
-        context
-      ) => {
-        showErrorSnackbar(
-          error,
-          i18n.t({
-            id: 'note.errors.update',
-            message: 'Error updating note. Please try again later!'
-          })
-        );
-
-        // Rollback cache update if mutation fails
-        context?.previousNote.forEach(([queryKey, notesData]) => {
-          if (notesData) {
-            queryClient.setQueryData(queryKey, notesData);
-          }
-        });
-
-        context?.previousNotes.forEach(([queryKey, notesData]) => {
-          if (notesData) {
-            queryClient.setQueryData(queryKey, notesData);
-          }
-        });
-      },
-      onSettled: (
-        data,
-        error,
-        variables: UpdateNoteInputWithoutOwner,
-        context: MutationContext | undefined
-      ) => {
-        // Ensure query cache is up-to-date after mutation
-        const getQueryKey = getNoteQueryKey({
-          entityId: variables.entityId,
-          parentId: variables.parentId
-        });
-
-        queryClient.invalidateQueries({ queryKey: getQueryKey });
+  return useMutation<
+    NoteItem,
+    Error,
+    UpdateNoteInputWithoutOwner,
+    MutationContext
+  >({
+    mutationFn: async (
+      input: UpdateNoteInputWithoutOwner
+    ): Promise<NoteItem> => {
+      if (!userId) {
+        throw new Error('User ID is required to update the note');
       }
+
+      const response = await graphqlClient.models.Note.update({
+        ...input,
+        content: input.content as string,
+        owner: userId
+      });
+
+      if (response.errors?.length) {
+        const errorMessage = response.errors.map((e) => e.message).join(', ');
+        throw new Error(errorMessage);
+      }
+
+      return response.data as NoteItem;
+    },
+    onMutate: async (variables: UpdateNoteInputWithoutOwner) => {
+      const getQueryKey = getNoteQueryKey({
+        entityId: variables.entityId,
+        parentId: variables.parentId
+      });
+
+      const updatedNote: NoteItem = {
+        ...variables,
+        content: variables.content as string,
+        owner: userId ?? '',
+        updatedAt: new Date().toISOString()
+      };
+
+      const previousNote = queryClient.getQueriesData<Note>({
+        queryKey: getQueryKey
+      });
+
+      // Optimistically update the cache with the updated note
+      queryClient.setQueryData<NoteItem>(getQueryKey, updatedNote);
+
+      const previousNotes = queryClient.getQueriesData<NotesInfiniteData>({
+        queryKey: listQueryKey
+      });
+      previousNotes.forEach(([queryKey, previousNotesData]) => {
+        if (previousNotesData) {
+          queryClient.setQueryData<NotesInfiniteData>(queryKey, () => {
+            return produce(
+              (previousNotesData ?? {}) as NotesInfiniteData,
+              (draft) => {
+                draft?.pages?.forEach((page) => {
+                  page.notes?.forEach((note) => {
+                    if (
+                      note &&
+                      updatedNote &&
+                      note.entityId === updatedNote.entityId
+                    ) {
+                      assign(note, updatedNote);
+                    }
+                  });
+                });
+              }
+            );
+          });
+        }
+      });
+
+      return { previousNote, previousNotes };
+    },
+    onError: (error, variables, context) => {
+      showErrorSnackbar(
+        error,
+        i18n.t({
+          id: 'note.errors.update',
+          message: 'Error updating note. Please try again later!'
+        })
+      );
+
+      // Rollback cache update if mutation fails
+      context?.previousNote.forEach(([queryKey, notesData]) => {
+        if (notesData) {
+          queryClient.setQueryData(queryKey, notesData);
+        }
+      });
+
+      context?.previousNotes.forEach(([queryKey, notesData]) => {
+        if (notesData) {
+          queryClient.setQueryData(queryKey, notesData);
+        }
+      });
+    },
+    onSettled: (
+      data,
+      error,
+      variables: UpdateNoteInputWithoutOwner,
+      context: MutationContext | undefined
+    ) => {
+      // Ensure query cache is up-to-date after mutation
+      const getQueryKey = getNoteQueryKey({
+        entityId: variables.entityId,
+        parentId: variables.parentId
+      });
+
+      queryClient.invalidateQueries({ queryKey: getQueryKey });
     }
-  );
+  });
 }

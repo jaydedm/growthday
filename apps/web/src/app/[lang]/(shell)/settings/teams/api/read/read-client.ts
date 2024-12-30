@@ -11,9 +11,10 @@ import {
   TeamProratedAmountInput
 } from './query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 export function useGetTeam() {
+  const authStore = useAuthStore();
   const graphql = useGraphqlClient();
   const owner = authStore.useTracked.userId();
   return useQuery(getTeamQuery(graphql, owner));

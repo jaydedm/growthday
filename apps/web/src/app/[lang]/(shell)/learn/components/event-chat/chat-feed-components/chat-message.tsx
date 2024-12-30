@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { chatStore } from '@/stores/chat-store';
 import { Trans } from '@lingui/react';
 import { useTheme } from '@mui/material';
@@ -31,12 +31,13 @@ export const formatLongDisplayName = (author: Author) => {
   return displayName.length > maxLength
     ? displayName.slice(0, maxLength - 3) + '...'
     : displayName;
-}
+};
 
 export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   data: message,
   context: { messageListRef }
 }) => {
+  const authStore = useAuthStore();
   const profileImageUrl = message?.author?.profileImage?.url;
   const user = authStore.get.user();
   const theme = useTheme();
@@ -47,7 +48,6 @@ export const ChatMessage: VirtuosoProps['ItemContent'] = ({
   const userIsBanned = chatStore.useTracked.userIsBanned();
 
   const [expanded, setExpanded] = useState<boolean>(false);
-
 
   const messageDisplayName = formatLongDisplayName(message?.author);
 

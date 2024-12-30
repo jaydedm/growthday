@@ -14,7 +14,7 @@ import type { AuthError } from '@aws-amplify/auth/src/errors/AuthError';
 import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
 import { useCurrentLocale } from '@/i18n';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { EMAIL_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -68,6 +68,7 @@ export function CampaignForm({
   analyticsParentId,
   analyticsContext
 }: CampaignFormProps) {
+  const authStore = useAuthStore();
   const popupState = usePopupState({
     variant: 'dialog'
   });

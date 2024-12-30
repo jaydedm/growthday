@@ -1,6 +1,6 @@
 import { CreateNoteInput, Note } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -19,6 +19,7 @@ interface MutationContext {
  * @returns {UseMutationResult<Note, Error, CreateNoteInput>}
  */
 export function useCreateNote() {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();

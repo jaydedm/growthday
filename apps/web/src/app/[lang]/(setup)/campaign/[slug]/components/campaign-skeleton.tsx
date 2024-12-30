@@ -2,13 +2,14 @@
 
 import { SocialSignupSkeleton } from '@/app/[lang]/(auth)/components/social-signup';
 import { AspectRatio } from '@/components/aspect-ratio';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import Box from '@mui/material/Box';
 import FormLabel from '@mui/material/FormLabel';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 
 export function CampaignSkeleton() {
+  const authStore = useAuthStore();
   const isSignedIn = authStore.useTracked.isSignedIn();
   return (
     <Box

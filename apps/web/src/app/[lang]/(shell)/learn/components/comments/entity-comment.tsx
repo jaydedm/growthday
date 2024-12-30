@@ -6,7 +6,7 @@ import ProfileAvatar from '@/components/profile/profile-avatar';
 import { ReadMore } from '@/components/read-more';
 import { TimeAgo } from '@/components/time-ago';
 import { RenderHTML } from '@/libs/editor/html';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Plural, Trans } from '@lingui/macro';
 import { FavoriteBorderOutlined, FavoriteOutlined } from '@mui/icons-material';
 import Box from '@mui/material/Box';
@@ -68,6 +68,7 @@ export function EntityComment({
   comment,
   enableImageUpload
 }: EntityCommentProps) {
+  const authStore = useAuthStore();
   const userProfileId = authStore.useTracked.userId();
   const { data: currentUserProfile } = useGetCurrentUserProfile();
   const isOwner = useMemo(

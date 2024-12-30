@@ -5,7 +5,7 @@ import { useJoinReferralProgram } from '@/app/[lang]/(shell)/settings/referral/a
 import { useUpdateReferralProfile } from '@/app/[lang]/(shell)/settings/referral/api/update';
 import { GROWTHDAY_REFERRAL_URL } from '@/app/[lang]/(shell)/settings/referral/constants';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { EMAIL_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -48,6 +48,7 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 export function AmbassadorProfile() {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const [, copyToClipboard] = useCopyToClipboard();
   const user = authStore.useTracked.user();

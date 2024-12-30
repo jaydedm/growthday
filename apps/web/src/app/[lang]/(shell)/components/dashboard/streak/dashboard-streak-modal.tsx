@@ -4,7 +4,7 @@ import { useOnUpdateDashboardStreak } from '@/api/dashboard/use-on-update-dashbo
 import { GROWTH_COINS_DASHBOARD_STREAK } from '@/api/dashboard/utils';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { CurrentStreakCount } from './current-streak-count';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import Skeleton from '@mui/material/Skeleton';
 import { usePopupState, bindDialog } from 'material-ui-popup-state/hooks';
 import { Suspense } from 'react';
@@ -28,6 +28,7 @@ export function DashboardStreakModal({
   date,
   weekDates
 }: DashboardStreakDatesProps) {
+  const authStore = useAuthStore();
   const dialogState = usePopupState({ variant: 'dialog' });
   const userId = authStore.useTracked.userId() ?? '';
   const startOfWeek = weekDates[0];

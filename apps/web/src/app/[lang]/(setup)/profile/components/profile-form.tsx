@@ -5,9 +5,9 @@ import { useBoolean } from 'usehooks-ts';
 import { CompleteProfileInput, useCompleteProfile } from '../api/complete';
 import { getAuthErrorMessage } from '@/app/[lang]/(auth)/utils/auth-error';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { OTP_REGEX, PASSWORD_REGEX } from '@/utils/regex';
+import { PASSWORD_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { I18n } from '@lingui/core';
 import { Trans } from '@lingui/macro';
@@ -44,6 +44,7 @@ function validationSchemaResolver(i18n: I18n, hasSocialIdentity: boolean) {
 }
 
 export function ProfileForm() {
+  const authStore = useAuthStore();
   const user = authStore.get.user();
   const { i18n } = useLingui();
   const hasSocialIdentity = !!user?.identities?.length;

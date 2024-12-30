@@ -14,7 +14,7 @@ import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Stack from '@mui/material/Stack';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { checklistStore } from '@/stores/checklist-store';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
@@ -37,6 +37,7 @@ type ChecklistNewItemProps = {
 };
 
 export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
+  const authStore = useAuthStore();
   const selectedDate = dayjs.tz(checklistStore.use.selectedDate());
   const [title, setTitle] = useState<string>('');
   const [isFocused, setIsFocused] = useState<boolean>(false);

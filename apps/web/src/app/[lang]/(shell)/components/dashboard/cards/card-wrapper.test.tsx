@@ -3,7 +3,6 @@ import { CommentSelectionSetResponse } from '@/app/[lang]/(shell)/learn/api/comm
 import { render } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
 import { getQueryClient } from '@/libs/react-query/client';
-import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import { QueryClient } from '@tanstack/react-query';
 import { Editor } from '@tiptap/core';
@@ -122,13 +121,14 @@ const user = {
 
 type RenderUIProps = {
   children?: ReactNode;
+  session?: Session;
 };
 
 function createSessionFromUser(inputUser: User): Session {
   return { user: inputUser, idToken: '', accessToken: '', expires: '' };
 }
 
-async function renderUI({ children }: RenderUIProps = {}) {
+async function renderUI({ children, session }: RenderUIProps = {}) {
   const result = render(
     <DashboardCardWrapper
       disableComments={false}
@@ -136,7 +136,8 @@ async function renderUI({ children }: RenderUIProps = {}) {
       parentType={parentType as CommentSelectionSetResponse['parentType']}
     >
       {children}
-    </DashboardCardWrapper>
+    </DashboardCardWrapper>,
+    { session }
   );
 
   return result;
@@ -145,7 +146,6 @@ async function renderUI({ children }: RenderUIProps = {}) {
 describe('Card Media Wrapper', () => {
   let queryClient: QueryClient;
   beforeEach(() => {
-    authStore.set.session(createSessionFromUser(user));
     queryClient = getQueryClient();
   });
 
@@ -157,7 +157,10 @@ describe('Card Media Wrapper', () => {
   describe('Comment', () => {
     it('should render children correctly', async () => {
       const children = <div data-testid="child">Child Content</div>;
-      const { getByTestId } = await renderUI({ children });
+      const { getByTestId } = await renderUI({
+        children,
+        session: createSessionFromUser(user)
+      });
       expect(getByTestId('child')).toBeInTheDocument();
     });
 

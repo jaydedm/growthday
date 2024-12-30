@@ -20,7 +20,7 @@ import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { checklistStore } from '@/stores/checklist-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useDeleteChecklist } from '@/api/checklists/use-delete-checklist';
@@ -35,6 +35,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 export function ChecklistDevTools() {
+  const authStore = useAuthStore();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const selectedDate = checklistStore.use.selectedDate();
@@ -44,18 +45,11 @@ export function ChecklistDevTools() {
   const userId = authStore.useTracked.userId();
 
   const { data: checklist } = useSuspenseQuery(
-    getChecklistQuery(
-      graphqlClient,
-      userId || '',
-      selectedDate
-    )
+    getChecklistQuery(graphqlClient, userId || '', selectedDate)
   );
 
   const { data: dailyRecurringChecklistItems } = useSuspenseQuery(
-    listDailyRecurringChecklistItemsQuery(
-      graphqlClient,
-      userId || ''
-    )
+    listDailyRecurringChecklistItemsQuery(graphqlClient, userId || '')
   );
 
   const { mutateAsync: deleteChecklist } = useDeleteChecklist();
@@ -101,9 +95,17 @@ export function ChecklistDevTools() {
         onClose={toggleDrawer}
         PaperProps={{ style: { height: '60%' } }}
       >
-        <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ borderBottom: 1, borderColor: 'divider' }}>
-
-          <Tabs value={activeTab} onChange={handleTabChange} sx={{ overflowX: 'scroll' }}>
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          sx={{ borderBottom: 1, borderColor: 'divider' }}
+        >
+          <Tabs
+            value={activeTab}
+            onChange={handleTabChange}
+            sx={{ overflowX: 'scroll' }}
+          >
             <Tab label="State Store" />
             <Tab label="Checklist" />
             <Tab label="Daily Recurring Checklist Items" />
@@ -130,11 +132,15 @@ export function ChecklistDevTools() {
                   <TableBody>
                     <TableRow>
                       <TableCell>selectedDate</TableCell>
-                      <TableCell>{dayjs.tz(selectedDate).format('YYYY-MM-DD ')}</TableCell>
+                      <TableCell>
+                        {dayjs.tz(selectedDate).format('YYYY-MM-DD ')}
+                      </TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>startDate</TableCell>
-                      <TableCell>{dayjs.tz(startDate).format('YYYY-MM-DD ')}</TableCell>
+                      <TableCell>
+                        {dayjs.tz(startDate).format('YYYY-MM-DD ')}
+                      </TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>taskTitles</TableCell>
@@ -159,9 +165,7 @@ export function ChecklistDevTools() {
           )}
           {activeTab === 3 && (
             <Box sx={{ p: 2 }}>
-              <Stack direction="column" spacing={3}>
-
-              </Stack>
+              <Stack direction="column" spacing={3}></Stack>
             </Box>
           )}
           {activeTab === 4 && (
@@ -181,7 +185,7 @@ export function ChecklistDevTools() {
             </Box>
           )}
         </Box>
-      </Drawer >
-    </div >
+      </Drawer>
+    </div>
   );
-};
+}

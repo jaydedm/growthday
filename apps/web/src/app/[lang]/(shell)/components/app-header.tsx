@@ -17,7 +17,7 @@ import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { GrowthDayLogo } from '@/assets/logos/growthday';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { LinkList } from './link-list';
 import { APP_HEADER_HEIGHT } from './constants';
@@ -31,6 +31,7 @@ const NavbarPopoverMenu = dynamic(
 );
 
 export function AppHeader() {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isSignedIn = authStore.useTracked.isSignedIn();

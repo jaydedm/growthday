@@ -1,5 +1,5 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { getEventRsvpQuery } from './query-options';
 import type { Schema } from '@/schema';
@@ -7,6 +7,7 @@ import type { Schema } from '@/schema';
 type EventRSVP = Schema['EventRsvp']['type'];
 
 export function useGetEventRsvp(parentId: EventRSVP['parentId']) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
 
@@ -14,6 +15,7 @@ export function useGetEventRsvp(parentId: EventRSVP['parentId']) {
 }
 
 export function useStreamEventRsvp(parentId: EventRSVP['parentId']) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
 

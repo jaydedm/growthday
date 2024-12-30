@@ -2,12 +2,13 @@
 
 import { getDashboardStreakQuery } from '@/api/dashboard/get-streak';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useMemo } from 'react';
 
 export function useSuspenseStreakInfo(date: string, weekDates: string[]) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
   const startOfWeek = weekDates[0];

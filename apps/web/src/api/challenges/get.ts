@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery } from '@tanstack/react-query';
@@ -8,6 +8,7 @@ import { getChallengeProgressQueryKey } from './query-options';
 import { ChallengeProgress } from './types';
 
 export function useGetChallengeProgress(id?: string) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const queryKey = getChallengeProgressQueryKey(id ?? '');
   const graphqlClient = useGraphqlClient();

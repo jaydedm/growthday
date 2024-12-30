@@ -1,9 +1,10 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation } from '@tanstack/react-query';
 
 export function useCreateGiftSubscriptions() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
 

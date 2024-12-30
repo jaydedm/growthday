@@ -1,6 +1,6 @@
 import { CommentLike } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   useQuery,
   useQueryClient,
@@ -31,6 +31,7 @@ export type CommentLikeSelectionSetResponse = SelectionSet<
  * @returns The comment like object for current comment Id and user Id
  */
 export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
+  const authStore = useAuthStore();
   const graphql = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 
@@ -68,6 +69,7 @@ export function useGetUserCommentLike(commentId: CommentLike['commentId']) {
  * @returns An array of comment like objects.
  */
 export function useGetUserThreadCommentLike(threadId: CommentLike['threadId']) {
+  const authStore = useAuthStore();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
   const userId = authStore.useTracked.userId();

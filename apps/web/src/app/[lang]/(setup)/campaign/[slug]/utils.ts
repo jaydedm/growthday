@@ -1,4 +1,4 @@
-import { authStore } from '@/stores/auth-store';
+import { User } from '@/types';
 import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 import jsCookie from 'js-cookie';
 import urlJoin from 'proper-url-join';
@@ -14,9 +14,9 @@ export function skipOnboarding() {
 }
 
 export function campaignRedirectUrl(
+  user?: User | null,
   offeringRedirectUrl?: string | null | undefined
 ) {
-  const user = authStore.get.user();
   const isProfileComplete = user?.['custom:profile_completed'] === 'true';
 
   const redirectUrl = offeringRedirectUrl

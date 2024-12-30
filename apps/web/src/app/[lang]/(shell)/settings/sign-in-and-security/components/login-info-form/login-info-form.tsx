@@ -2,7 +2,6 @@
 import { Stack } from '@mui/material';
 import { FormContainer } from 'react-hook-form-mui';
 import TextField from '@mui/material/TextField';
-import { FetchUserAttributesOutput } from '@aws-amplify/auth';
 import { useLingui } from '@lingui/react';
 import Button from '@mui/material/Button';
 import { EmailChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/email-change-dialog';
@@ -13,13 +12,14 @@ import {
 } from 'material-ui-popup-state/hooks';
 import { PasswordChangeDialog } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/login-info-form/password-change-dialog';
 import { noop } from 'lodash-es';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 
 /**
  * Component for displaying and managing user login information.
  */
 export function LoginInfoForm() {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const lingui = useLingui();
   const emailDialogState = usePopupState({

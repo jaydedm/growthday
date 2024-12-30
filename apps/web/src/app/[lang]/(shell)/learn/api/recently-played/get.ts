@@ -3,7 +3,7 @@
 import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { listRecentlyPlayedQuery } from './graphql';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useQuery } from '@tanstack/react-query';
 import {
   getRecentlyPlayedQueryKey,
@@ -13,6 +13,7 @@ import {
 import { RecentlyPlayedItem } from './types';
 
 export function useGetRecentlyPlayed(filterInput: RecentlyPlayedFilterInput) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();
   const variables = getRecentlyPlayedVariables(filterInput);

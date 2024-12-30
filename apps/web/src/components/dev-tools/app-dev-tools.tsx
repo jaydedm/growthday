@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { isUserDev } from '@/utils/acl';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
@@ -15,6 +15,7 @@ const SelectUserEntitlements = dynamic(
 );
 
 export function AppDevTools() {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
 
   if (!isUserDev(user)) return null;

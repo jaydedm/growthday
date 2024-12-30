@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Box, Divider, Stack, Typography, useTheme } from '@mui/material';
 import { useState } from 'react';
 import { EventChatMessage } from '../types';
@@ -17,6 +17,7 @@ export function PinnedChatMessage({
   length: number;
   idx: number;
 }) {
+  const authStore = useAuthStore();
   const theme = useTheme();
   const [hover, setHover] = useState(false);
   const user = authStore.get.user();
@@ -38,7 +39,7 @@ export function PinnedChatMessage({
               theme.palette.mode === 'light'
                 ? theme.palette.grey[200]
                 : theme.palette.grey[700]
-          },
+          }
         }}
         onMouseEnter={() => isChatMod && setHover(true)}
         onMouseLeave={() => isChatMod && setHover(false)}

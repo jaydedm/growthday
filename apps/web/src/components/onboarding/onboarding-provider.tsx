@@ -1,7 +1,7 @@
 'use client';
 
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
-import { appStore } from '@/stores/app-store';
+import { useAppStore } from '@/stores/app-store-provider';
 import { isOnboardingComplete } from './utils';
 import jsCookie from 'js-cookie';
 import dynamic from 'next/dynamic';
@@ -13,6 +13,7 @@ const OnboardingModal = dynamic(
 );
 
 export function OnboardingProvider() {
+  const appStore = useAppStore();
   const { data: userProfile, isLoading } = useGetCurrentUserProfile();
 
   const open = appStore.useTracked.onboardingOpen();
@@ -28,7 +29,7 @@ export function OnboardingProvider() {
         appStore.set.onboardingOpen(true);
       }
     }
-  }, [userProfile, isLoading]);
+  }, [userProfile, isLoading, appStore.set]);
 
   return open && <OnboardingModal />;
 }

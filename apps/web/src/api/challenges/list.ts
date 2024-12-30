@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useEffect } from 'react';
 import {
   ChallengeProgress,
@@ -23,6 +23,7 @@ import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { EntityType } from '@/__generated__/API';
 
 export function useListChallenges(filterInput: ListChallengesFilterInput = {}) {
+  const authStore = useAuthStore();
   const queryKey = listChallengesQueryKey(filterInput);
   const variables = listChallengesVariables(filterInput);
   const graphqlClient = useGraphqlClient();
@@ -66,6 +67,7 @@ export function useListChallenges(filterInput: ListChallengesFilterInput = {}) {
 export function useListChallengeProgress(
   filterInput: ListChallengeProgressFilterInput = {}
 ) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const queryKey = listChallengeProgressQueryKey(filterInput);
   const variables = listChallengeProgressVariables(filterInput);

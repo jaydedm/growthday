@@ -1,5 +1,5 @@
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { renderHook } from '@testing-library/react';
-import { useSession } from 'next-auth/react';
 import { useBrazeSdk } from './use-braze-sdk';
 import { InitializeBraze } from './index';
 import { useCurrentLocale } from '@/i18n';
@@ -7,6 +7,10 @@ import { useCurrentLocale } from '@/i18n';
 jest.mock('next-auth/react');
 jest.mock('./use-braze-sdk');
 jest.mock('@/i18n');
+jest.mock('@/stores/app-store');
+jest.mock('@/stores/app-store-provider');
+jest.mock('@/stores/auth-store');
+jest.mock('@/stores/auth-store-provider');
 
 describe('InitializeBraze', () => {
   const mockChangeUser = jest.fn();
@@ -23,17 +27,26 @@ describe('InitializeBraze', () => {
     })
   };
 
+  const mockAuthStore = {
+    get: {
+      session: jest.fn().mockReturnValue(null)
+    },
+    useTracked: {
+      session: jest
+        .fn()
+        .mockReturnValue({ user: { 'custom:uuid': 'test-uuid' } }),
+      user: jest.fn().mockReturnValue({ 'custom:uuid': 'test-uuid' })
+    }
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
     (useBrazeSdk as jest.Mock).mockReturnValue({ data: mockBraze });
     (useCurrentLocale as jest.Mock).mockReturnValue('en');
+    (useAuthStore as jest.Mock).mockReturnValue(mockAuthStore);
   });
 
   it('should change user when Braze SDK and session are available', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(true);
 
     renderHook(() => InitializeBraze());
@@ -42,10 +55,6 @@ describe('InitializeBraze', () => {
   });
 
   it('should open session if Braze is not initialized', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(false);
 
     renderHook(() => InitializeBraze());
@@ -54,10 +63,12 @@ describe('InitializeBraze', () => {
   });
 
   it('should not call changeUser if user ID is not present in session', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: {} }
+    (useAuthStore as jest.Mock).mockReturnValue({
+      useTracked: {
+        session: jest.fn().mockReturnValue(null),
+        user: jest.fn().mockReturnValue(null)
+      }
     });
-
     mockIsInitialized.mockReturnValue(true);
 
     renderHook(() => InitializeBraze());
@@ -66,10 +77,6 @@ describe('InitializeBraze', () => {
   });
 
   it('should not call openSession if Braze is already initialized', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(true);
 
     renderHook(() => InitializeBraze());
@@ -79,9 +86,6 @@ describe('InitializeBraze', () => {
 
   it('should do nothing if Braze SDK is not available', () => {
     (useBrazeSdk as jest.Mock).mockReturnValue({ data: null });
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
 
     renderHook(() => InitializeBraze());
 
@@ -90,10 +94,6 @@ describe('InitializeBraze', () => {
   });
 
   it('should set the language on the Braze user if SDK is initialized and locale is available', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(true);
     (useCurrentLocale as jest.Mock).mockReturnValue('en');
 
@@ -103,10 +103,6 @@ describe('InitializeBraze', () => {
   });
 
   it('should not set the language if Braze SDK is not initialized', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(false);
     (useCurrentLocale as jest.Mock).mockReturnValue('en');
 
@@ -116,10 +112,6 @@ describe('InitializeBraze', () => {
   });
 
   it('should not set the language if currentLocale is not available', () => {
-    (useSession as jest.Mock).mockReturnValue({
-      data: { user: { 'custom:uuid': 'test-uuid' } }
-    });
-
     mockIsInitialized.mockReturnValue(true);
     (useCurrentLocale as jest.Mock).mockReturnValue(null);
 

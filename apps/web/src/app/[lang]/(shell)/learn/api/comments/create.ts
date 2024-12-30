@@ -8,7 +8,7 @@ import {
 } from '@/__generated__/API';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import {
@@ -160,6 +160,7 @@ type CreateCommentMutationOptions = {
 export function useCreateCommentMutation(
   options: CreateCommentMutationOptions = {}
 ) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
   const addCommentToStore = useAddCommentToStore();
@@ -208,7 +209,7 @@ export function useCreateCommentMutation(
       updateSocialProof(data.parentId, (old) => ({
         commentsCount: (old?.commentsCount ?? 0) + 1
       }));
-      
+
       // Update the store with the new comment data if the mutation succeeds
       await addCommentToStore(data);
       options.onSuccess?.();
@@ -230,6 +231,7 @@ export function useOnCreateCommentSubscription(
     filter?: (comment: CommentSelectionSetResponse) => boolean;
   }
 ) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const addCommentToStore = useAddCommentToStore();
   const userId = authStore.useTracked.userId();

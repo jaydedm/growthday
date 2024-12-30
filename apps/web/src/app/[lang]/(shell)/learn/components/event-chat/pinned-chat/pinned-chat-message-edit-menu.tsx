@@ -1,4 +1,4 @@
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { chatStore } from '@/stores/chat-store';
 import { MoreHoriz, PushPinOutlined } from '@mui/icons-material';
 import {
@@ -29,13 +29,17 @@ function PinnedChatMessageEditMenu({
   hover,
   setHover
 }: ChatMessageEditMenuProps) {
+  const authStore = useAuthStore();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const user = authStore.get.user();
   const roomId = useGetRoomId();
   const isChatMod = isUserAdminOrContentModerator(user);
   const messageListRef = chatStore.useTracked.messageListRef();
 
-  const { mutate: editMutate } = useEditMessageMutation(messageListRef!, roomId);
+  const { mutate: editMutate } = useEditMessageMutation(
+    messageListRef!,
+    roomId
+  );
 
   const handleMenuClick = (event: React.MouseEvent<SVGSVGElement>) => {
     event.preventDefault();

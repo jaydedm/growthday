@@ -1,4 +1,4 @@
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { chatStore } from '@/stores/chat-store';
 import {
   DeleteOutline,
@@ -50,6 +50,7 @@ function ChatMessageEditMenu({
   hover,
   setHover
 }: ChatMessageEditMenuProps) {
+  const authStore = useAuthStore();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();

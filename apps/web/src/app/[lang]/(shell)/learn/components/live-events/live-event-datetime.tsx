@@ -2,7 +2,7 @@
 
 import { EntityItem } from '@/api/entities/types';
 import { getTimezoneInfo } from '@/components/forms/timezone-select/utils/get-timezone-info';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import CalendarIcon from '@mui/icons-material/CalendarTodayOutlined';
 import ClockIcon from '@mui/icons-material/ScheduleOutlined';
 import Box from '@mui/material/Box';
@@ -22,6 +22,7 @@ type LiveEventDatetimeProps = {
 };
 
 export function LiveEventDatetime({ entity }: LiveEventDatetimeProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const { options: timezones } = useTimezoneSelect({ labelStyle: 'abbrev' });
 

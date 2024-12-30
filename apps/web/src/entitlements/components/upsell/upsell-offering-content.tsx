@@ -6,7 +6,7 @@ import { StripePrice } from '@/entitlements/components/stripe-price';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import DialogActions from '@mui/material/DialogActions';
@@ -43,6 +43,7 @@ const analyticsParentId = 'Upsell Modal';
 export function UpsellOfferingContent({
   offeringId
 }: UpsellOfferingContentProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const {
     value: loading,

@@ -3,16 +3,18 @@ import {
   getOfferingQuery
 } from '@/entitlements/api/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useSuspenseQuery, useQuery } from '@tanstack/react-query';
 
 export function useGetEntitlements() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId() ?? '';
   return useQuery(getEntitlementsQuery(graphqlClient, userId));
 }
 
 export function useStreamGetEntitlements() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId() ?? '';
   return useSuspenseQuery(getEntitlementsQuery(graphqlClient, userId));

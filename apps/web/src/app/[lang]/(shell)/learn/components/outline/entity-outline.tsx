@@ -1,7 +1,7 @@
 'use client';
 
 import { EntityItem, ParentEntityItem } from '@/api/entities/types';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { coerceArray } from '@/utils/coerce-array';
 import { isParentEntityItem } from '@/utils/filter-entity-relationship';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
@@ -18,6 +18,7 @@ export type EntityOutlineProps = {
 };
 
 export function EntityOutline({ parentEntity }: EntityOutlineProps) {
+  const authStore = useAuthStore();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { slug = [] } = useParams<{ slug: string[] | string }>();
   const activeSlugId = last(coerceArray(slug));

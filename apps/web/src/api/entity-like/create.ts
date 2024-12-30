@@ -1,7 +1,7 @@
 import { CreateEntityLikeInput } from '@/__generated__/API';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   EntityLikeSelectionSetResponse,
   getUserEntityLikeQueryKey
@@ -18,6 +18,7 @@ import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
  * @returns Mutation for creating entity like
  */
 export function useCreateEntityLike() {
+  const authStore = useAuthStore();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
   const userProfileId = authStore.useTracked.userId();

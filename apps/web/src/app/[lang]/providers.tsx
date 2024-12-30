@@ -13,8 +13,7 @@ import { HashDeepLinks } from '@/libs/deeplinks/hash-deep-links';
 import { getQueryClient } from '@/libs/react-query/client';
 import { AppSnackbarProvider } from '@/providers/app-snackbar-provider';
 import { AuthProvider } from '@/providers/auth-provider';
-import { appStore } from '@/stores/app-store';
-import { authStore } from '@/stores/auth-store';
+import { AppStoreProvider } from '@/stores/app-store-provider';
 import { createLocalizedTheme } from '@/utils/theme';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -92,14 +91,6 @@ export function Providers({
   const renderCount = useRenderCount();
   const queryClient = getQueryClient();
 
-  if (colorMode) {
-    appStore.set.colorModeState(colorMode);
-  }
-
-  if (!authStore.get.session() && session) {
-    authStore.set.session(session);
-  }
-
   if (renderCount() > 1 && process.env.NODE_ENV !== 'production') {
     console.warn(
       `Rendered Count: ${renderCount()}. This component is designed to ensure optimal performance by rendering only once.`
@@ -111,38 +102,40 @@ export function Providers({
   return (
     <I18nProvider {...i18nSetupData}>
       <AuthProvider session={session}>
-        <StatsigProvider>
-          <InitColorSchemeScript defaultMode={colorMode} />
-          <InitializeDataDog />
-          <InitializeRudderstack />
-          <InitializeBranchIO />
-          <InitializeDayjs lang={lang} />
-          <DayjsUpdater />
-          <ConfirmNavigationProvider>
-            <AppRouterCacheProvider>
-              <QueryClientProvider client={queryClient}>
-                <ReactQueryStreamedHydration>
-                  <InitializeBraze />
-                  <CssVarsProvider
-                    defaultMode={colorMode}
-                    theme={localizedTheme}
-                  >
-                    <CssBaseline />
-                    <WebVitals />
-                    {children}
-                    <HashDeepLinks />
-                    <PlayerProvider />
-                    <AppSnackbarProvider />
-                    <FeedbackProvider />
-                    <UpsellProvider />
-                    <UpsellRedirectProvider />
-                  </CssVarsProvider>
-                  <ReactQueryDevtools initialIsOpen={false} />
-                </ReactQueryStreamedHydration>
-              </QueryClientProvider>
-            </AppRouterCacheProvider>
-          </ConfirmNavigationProvider>
-        </StatsigProvider>
+        <AppStoreProvider colorMode={colorMode}>
+          <StatsigProvider>
+            <InitColorSchemeScript defaultMode={colorMode} />
+            <InitializeDataDog />
+            <InitializeRudderstack />
+            <InitializeBranchIO />
+            <InitializeDayjs lang={lang} />
+            <DayjsUpdater />
+            <ConfirmNavigationProvider>
+              <AppRouterCacheProvider>
+                <QueryClientProvider client={queryClient}>
+                  <ReactQueryStreamedHydration>
+                    <InitializeBraze />
+                    <CssVarsProvider
+                      defaultMode={colorMode}
+                      theme={localizedTheme}
+                    >
+                      <CssBaseline />
+                      <WebVitals />
+                      {children}
+                      <HashDeepLinks />
+                      <PlayerProvider />
+                      <AppSnackbarProvider />
+                      <FeedbackProvider />
+                      <UpsellProvider />
+                      <UpsellRedirectProvider />
+                    </CssVarsProvider>
+                    <ReactQueryDevtools initialIsOpen={false} />
+                  </ReactQueryStreamedHydration>
+                </QueryClientProvider>
+              </AppRouterCacheProvider>
+            </ConfirmNavigationProvider>
+          </StatsigProvider>
+        </AppStoreProvider>
       </AuthProvider>
     </I18nProvider>
   );

@@ -10,7 +10,7 @@ import MenuItem from '@mui/material/MenuItem';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { isUserDev } from '@/utils/acl';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
 const entitlementsList = [
@@ -43,6 +43,7 @@ const entitlementsList = [
 ];
 
 export function SelectUserEntitlements() {
+  const authStore = useAuthStore();
   const theme = useTheme();
   const devEntitlements = entitlementsStore.useTracked.devEntitlements();
   const devOverride = entitlementsStore.useTracked.devOverride();
@@ -50,9 +51,10 @@ export function SelectUserEntitlements() {
   const user = authStore.useTracked.user();
   const isDev = isUserDev(user);
 
-  const { isEntitled, missingEntitlements, existingEntitlements } = useUpsellOffering({
-    requiredEntitlements: entity?.requiredEntitlements as string[] || []
-  })
+  const { isEntitled, missingEntitlements, existingEntitlements } =
+    useUpsellOffering({
+      requiredEntitlements: (entity?.requiredEntitlements as string[]) || []
+    });
 
   const getStyles = (name: string, personName: string[], theme: Theme) => {
     return {
@@ -108,10 +110,19 @@ export function SelectUserEntitlements() {
       <Box>
         <Typography>Last Entitlement Check</Typography>
         <Typography>entity.id: {entity?.id}</Typography>
-        <Typography>entity.requiredEntitlements: {(entity?.requiredEntitlements || []).join(', ') }</Typography>
-        <Typography>user.isEntitled: {isEntitled ? 'true' : 'false'}</Typography>
-        <Typography>user.existingEntitlements: {(existingEntitlements || []).join(', ')}</Typography>
-        <Typography>user.missingEntitlements: {(missingEntitlements || []).join(', ')}</Typography>
+        <Typography>
+          entity.requiredEntitlements:{' '}
+          {(entity?.requiredEntitlements || []).join(', ')}
+        </Typography>
+        <Typography>
+          user.isEntitled: {isEntitled ? 'true' : 'false'}
+        </Typography>
+        <Typography>
+          user.existingEntitlements: {(existingEntitlements || []).join(', ')}
+        </Typography>
+        <Typography>
+          user.missingEntitlements: {(missingEntitlements || []).join(', ')}
+        </Typography>
       </Box>
     </Stack>
   );

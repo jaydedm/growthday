@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import { Trans } from '@lingui/macro';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { checklistStore } from '@/stores/checklist-store';
 import { useCreateCommentMutation } from '@/app/[lang]/(shell)/learn/api/comments/create';
 import { ChecklistList } from '@/app/[lang]/(shell)/checklists/components/checklist-list';
@@ -16,6 +16,7 @@ import { DashboardCardWrapper } from './card-wrapper';
 import { DashboardCardProps } from './types';
 
 export function ChecklistCard({ card, onComplete }: DashboardCardProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const onCancel = () => {};
 

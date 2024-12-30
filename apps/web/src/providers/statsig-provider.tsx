@@ -7,7 +7,7 @@ import {
   useClientAsyncInit
 } from '@statsig/react-bindings';
 import { runStatsigAutoCapture } from '@statsig/web-analytics';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 const env = process.env.NEXT_PUBLIC_APP_ENV || 'dev';
 const statsigClientKey = process.env.NEXT_PUBLIC_STATSIG_CLIENT_KEY ?? '';
@@ -16,6 +16,7 @@ const statsigProxyUrl =
   'https://gajqfvtr7j5ovdlpn4lkl7ed4q0zxltp.lambda-url.ap-south-1.on.aws';
 
 export function StatsigProvider({ children }: { children: ReactNode }) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
 
   const getTier = () => {

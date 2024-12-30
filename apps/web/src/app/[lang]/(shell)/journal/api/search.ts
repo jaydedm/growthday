@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
@@ -12,6 +12,7 @@ import {
 } from './query-options';
 
 export function useSearchJournals(filterInput: ListJournalsFilterInput = {}) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const queryKey = listJournalsQueryKey(filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);

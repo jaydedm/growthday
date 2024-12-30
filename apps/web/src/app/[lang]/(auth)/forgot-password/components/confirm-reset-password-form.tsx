@@ -1,10 +1,7 @@
 'use client';
 
-import {
-  authStore,
-  SignInCredentialsInput,
-  SignInTokensInput
-} from '@/stores/auth-store';
+import { SignInCredentialsInput } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { getRedirectCookie } from '@/utils/redirect';
 import { PASSWORD_REGEX } from '@/utils/regex';
 import { useLingui } from '@lingui/react';
@@ -61,6 +58,7 @@ export function ConfirmResetPasswordForm({
   email,
   onReset
 }: ConfirmResetPasswordFormProps) {
+  const authStore = useAuthStore();
   const router = useRouter();
   const { i18n } = useLingui();
   const formContext = useForm<ConfirmResetPasswordFormInput>({

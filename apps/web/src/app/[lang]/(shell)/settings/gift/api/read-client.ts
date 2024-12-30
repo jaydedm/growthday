@@ -9,7 +9,7 @@ import {
   getGiftSubscriptionOfferingsQuery,
   listGiftRecipientsQuery
 } from './query-options';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 export function useStreamGiftSubscriptionOfferings() {
   const graphqlClient = useGraphqlClient();
@@ -18,6 +18,7 @@ export function useStreamGiftSubscriptionOfferings() {
 }
 
 export function useStreamListGiftRecipients() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId();
 

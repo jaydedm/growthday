@@ -5,7 +5,7 @@ import {
   PaymentMethodUpdate,
   PaymentMethodUpdateProps
 } from './payment-method-update';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 export type InlinePaymentMethodProps = Omit<
   PaymentMethodUpdateProps,
@@ -13,6 +13,7 @@ export type InlinePaymentMethodProps = Omit<
 >;
 
 export function InlinePaymentMethod(props: InlinePaymentMethodProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const paymentMethodId = user?.['custom:stripe_payment_id'];
 

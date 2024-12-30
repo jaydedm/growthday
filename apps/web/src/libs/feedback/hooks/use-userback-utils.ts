@@ -3,7 +3,7 @@
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useUserbackWidget } from './use-userback-widget';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useForcedRerendering } from '@mui/base/utils/useForcedRerendering';
 import { useEffect, useRef, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -163,6 +163,7 @@ export type UseUserbackUtilsProps = {
  * } = useUserbackUtils();
  */
 export function useUserbackUtils(props?: UseUserbackUtilsProps) {
+  const authStore = useAuthStore();
   const isAfterSendingRef = useRef(false);
   const afterSend = useStableCallback(props?.afterSend);
   const onClose = useStableCallback(props?.onClose);

@@ -2,7 +2,6 @@
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { UserProfileSelectionSetResponse } from '@/app/[lang]/(shell)/profile/api/user-profile/read/query-options';
 import { useUpdateUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/update';
-import { ZIPCODE_REGEX } from '@/utils/regex';
 import {
   FormContainer,
   FormContainerProps,
@@ -23,7 +22,7 @@ import { safeJsonParse, safeJsonStringify } from '@/utils/safe-json';
 import { CountrySelectElement } from '@/components/forms/country-select-element';
 import { StateSelectFromCountry } from '@/app/[lang]/(shell)/settings/sign-in-and-security/components/state-select-from-country';
 import { snackbarStore } from '@/stores/snackbar-store';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useEffect } from 'react';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { User, UserInfoAddress } from '@/types';
@@ -69,6 +68,7 @@ function getDefaultValues(
  * Component for displaying and managing user information - name, address, phone number etc.
  */
 export function UserInfoForm() {
+  const authStore = useAuthStore();
   const onMount = useStableCallback(() => {
     analytics.track('Element Visible', {
       element_id: `user-info-form`,

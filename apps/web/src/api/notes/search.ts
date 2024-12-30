@@ -1,7 +1,7 @@
 'use client';
 
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { NoteFilterType, noteStore } from '@/stores/note-store';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
@@ -23,6 +23,7 @@ export function useSearchNotesQueryKey(
  * A hook that returns a react query useInfiniteQuery hook for searching notes using opensearch.
  */
 export function useSearchNotes() {
+  const authStore = useAuthStore();
   const query = noteStore.use.query();
   const noteFilterType = noteStore.use.filter();
   const isPinned = noteStore.use.pinned();

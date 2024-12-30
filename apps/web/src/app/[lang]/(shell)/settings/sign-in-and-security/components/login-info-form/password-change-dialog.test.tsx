@@ -1,6 +1,9 @@
+import { authStoreRef } from '@/stores/auth-store-provider';
+import { User } from '@/types';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
+import { Session } from 'next-auth';
 import { PasswordChangeDialog } from './password-change-dialog';
 import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
@@ -28,10 +31,14 @@ const user = {
 
 const closeDialog = jest.fn();
 
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
+
 async function renderUI() {
   return render(
     <PasswordChangeDialog open={true} closeDialog={closeDialog} />,
-    { catalog: english }
+    { catalog: english, session: createSessionFromUser(user) }
   );
 }
 
@@ -51,7 +58,11 @@ describe('PasswordChangeDialog', () => {
         accessToken: 'mock-user-access-token',
         user
       },
-      update: jest.fn()
+      update: jest.fn((attributes: Partial<User>) => {
+        authStoreRef.current?.set.session(
+          createSessionFromUser({ ...user, ...attributes })
+        );
+      })
     });
     (updatePassword as jest.Mock).mockResolvedValue({});
   });

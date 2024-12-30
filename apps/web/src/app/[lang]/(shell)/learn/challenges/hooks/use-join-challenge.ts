@@ -3,7 +3,7 @@
 import { useJoinChallengeMutation } from '@/api/challenges/join';
 import { ParentEntityItem } from '@/api/entities/types';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { challengesStore } from '@/stores/challenges-store';
 import dayjs from 'dayjs';
 import { useRouter } from '@/hooks/use-router';
@@ -21,6 +21,7 @@ export type UseJoinChallengeOptions = {
 };
 
 export function useJoinChallenge({ entity }: UseJoinChallengeOptions) {
+  const authStore = useAuthStore();
   const { startTime: challengeStartTime } = calculateChallengeStartTime(entity);
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();

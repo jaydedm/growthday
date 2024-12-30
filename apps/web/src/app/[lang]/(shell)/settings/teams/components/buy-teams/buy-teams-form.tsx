@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -35,6 +35,7 @@ export type BuyTeamsFormValues = {
 
 const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
+  const authStore = useAuthStore();
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const { data: offering } = useStreamTeamOffering();
   const priceId = getTeamStripePriceId(offering);

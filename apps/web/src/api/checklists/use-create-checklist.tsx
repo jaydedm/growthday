@@ -1,17 +1,24 @@
-'use client'
+'use client';
 
 import { useLingui } from '@lingui/react';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { checklistStore } from '@/stores/checklist-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { createChecklist } from './create-checklist';
-import { CombinedChecklistItem, PopulatedChecklist, ChecklistItem } from './types';
-import { ItemFrequency } from '@/__generated__/API';
-import { getChecklistQueryKey, listDailyRecurringChecklistItemsQueryKey } from './query-keys';
+import {
+  CombinedChecklistItem,
+  PopulatedChecklist,
+  ChecklistItem
+} from './types';
+import {
+  getChecklistQueryKey,
+  listDailyRecurringChecklistItemsQueryKey
+} from './query-keys';
 
 export function useCreateChecklist() {
+  const authStore = useAuthStore();
   const selectedDate = checklistStore.use.selectedDate();
   const queryKey = getChecklistQueryKey(selectedDate);
   const graphqlClient = useGraphqlClient();
@@ -24,52 +31,65 @@ export function useCreateChecklist() {
       input,
       updates
     }: {
-      input: PopulatedChecklist,
-      updates: CombinedChecklistItem[]
+      input: PopulatedChecklist;
+      updates: CombinedChecklistItem[];
     }) => {
       if (!user) return null;
       const newChecklist = await createChecklist(graphqlClient, input, updates);
       return newChecklist;
     },
     onMutate: (variables) => {
-      const previousChecklistData = queryClient.getQueriesData<PopulatedChecklist>({ queryKey });
+      const previousChecklistData =
+        queryClient.getQueriesData<PopulatedChecklist>({ queryKey });
       for (const [queryKey, _] of previousChecklistData) {
         queryClient.setQueryData(queryKey, variables.input);
       }
-      const previousDailyChecklistItemData =
-      queryClient.getQueriesData<ChecklistItem[]>({ queryKey: listDailyRecurringChecklistItemsQueryKey() });
+      const previousDailyChecklistItemData = queryClient.getQueriesData<
+        ChecklistItem[]
+      >({ queryKey: listDailyRecurringChecklistItemsQueryKey() });
 
-    // update the cache
-    // if a recurring checklist item from a previous date is marked as having an end date,
-    // all references to that checklist item require an update in the cache, else they appear on future dates pending refresh
-    for (const [queryKey, previousData] of previousDailyChecklistItemData) {
-      if (previousData) {
-        let updatedCache: ChecklistItem[] = [];
-        // update the existing recurring items in the cache
-        for (const cachedChecklistItem of previousData) {
-          const matchingChecklistItemUpdate = variables.updates.find(item => item.id === cachedChecklistItem.id);
-          if (matchingChecklistItemUpdate) {
-            const transformedInput = { ...matchingChecklistItemUpdate, completed: undefined, deleted: undefined, order: undefined };
-            updatedCache.push(transformedInput);
-          } else {
-            updatedCache.push(cachedChecklistItem);
+      // update the cache
+      // if a recurring checklist item from a previous date is marked as having an end date,
+      // all references to that checklist item require an update in the cache, else they appear on future dates pending refresh
+      for (const [queryKey, previousData] of previousDailyChecklistItemData) {
+        if (previousData) {
+          let updatedCache: ChecklistItem[] = [];
+          // update the existing recurring items in the cache
+          for (const cachedChecklistItem of previousData) {
+            const matchingChecklistItemUpdate = variables.updates.find(
+              (item) => item.id === cachedChecklistItem.id
+            );
+            if (matchingChecklistItemUpdate) {
+              const transformedInput = {
+                ...matchingChecklistItemUpdate,
+                completed: undefined,
+                deleted: undefined,
+                order: undefined
+              };
+              updatedCache.push(transformedInput);
+            } else {
+              updatedCache.push(cachedChecklistItem);
+            }
           }
+          queryClient.setQueryData(queryKey, updatedCache);
         }
-        queryClient.setQueryData(queryKey, updatedCache);
       }
-    }
       return {
         previousChecklistData,
         previousDailyChecklistItemData
-      }
+      };
     },
-    onError: (error, {input}, context) => {
-      for (const [queryKey, previousData] of context?.previousChecklistData || []) {
+    onError: (error, { input }, context) => {
+      for (const [queryKey, previousData] of context?.previousChecklistData ||
+        []) {
         if (previousData) {
           queryClient.setQueryData(queryKey, previousData);
         }
       }
-      for (const [queryKey, previousData] of context?.previousDailyChecklistItemData || []) {
+      for (const [
+        queryKey,
+        previousData
+      ] of context?.previousDailyChecklistItemData || []) {
         if (previousData) {
           queryClient.setQueryData(queryKey, previousData);
         }
@@ -83,5 +103,5 @@ export function useCreateChecklist() {
         })
       );
     }
-  })
+  });
 }

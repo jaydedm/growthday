@@ -9,7 +9,7 @@ import { Entitlement } from '@/entitlements/enums';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { EditorRef } from '@/libs/editor/types';
 import { setEditorContent } from '@/libs/editor/utils';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { journalStore } from '@/stores/journal-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -64,6 +64,7 @@ export function CreateJournal({
   customPrompt,
   onBeforeCreate
 }: CreateJournalProps) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const [isValid, setIsValid] = useState(false);
   const { i18n } = useLingui();

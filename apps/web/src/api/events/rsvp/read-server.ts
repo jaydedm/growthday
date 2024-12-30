@@ -1,8 +1,8 @@
 'use server';
+import { getCurrentUserServer } from '@/actions/get-current-user-server';
 import { getServerGraphqlClient } from '@/libs/amplify/server';
 import { getServerQueryClient } from '@/libs/react-query/server';
 import { getEventRsvpQuery } from './query-options';
-import { authStore } from '@/stores/auth-store';
 import type { Schema } from '@/schema';
 
 type EventRSVP = Schema['EventRsvp']['type'];
@@ -25,6 +25,6 @@ type EventRSVP = Schema['EventRsvp']['type'];
 export async function streamEventRsvp(parentId: EventRSVP['parentId']) {
   const queryClient = getServerQueryClient();
   const graphql = await getServerGraphqlClient();
-  const owner = authStore.get.userId();
-  queryClient.prefetchQuery(getEventRsvpQuery(parentId, owner, graphql));
+  const user = await getCurrentUserServer();
+  queryClient.prefetchQuery(getEventRsvpQuery(parentId, user?.id, graphql));
 }

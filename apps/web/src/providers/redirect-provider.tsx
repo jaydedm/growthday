@@ -8,7 +8,7 @@ import {
   PUBLIC_ROUTES,
   SIGNED_IN_ROUTES
 } from '@/routes';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { isRouteMatch, matchPath } from '@/utils/match-path';
 import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 import { useSession } from 'next-auth/react';
@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 export function RedirectProvider() {
+  const authStore = useAuthStore();
   const pathname = usePathname();
   const router = useRouter();
   const { status } = useSession();

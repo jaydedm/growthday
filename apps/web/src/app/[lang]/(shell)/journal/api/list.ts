@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
@@ -14,6 +14,7 @@ import {
 export function useListJournals(
   filterInput: Omit<ListJournalsFilterInput, 'parentId'> = {}
 ) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const queryKey = listJournalsQueryKey(filterInput);
   const { journalType, query, size } = listJournalsVariables(filterInput);
@@ -56,6 +57,7 @@ export function useListJournalsByParentId(
   filterInput: Omit<ListJournalsFilterInput, 'parentId'> &
     Required<Pick<ListJournalsFilterInput, 'parentId'>>
 ) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const queryKey = listJournalsQueryKey(filterInput);
   const { size } = listJournalsVariables(filterInput);

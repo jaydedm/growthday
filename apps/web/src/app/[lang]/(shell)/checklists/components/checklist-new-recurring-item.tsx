@@ -1,6 +1,12 @@
 'use client';
 
-import { ChangeEvent, KeyboardEvent, MouseEvent, useState, useRef } from 'react';
+import {
+  ChangeEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useState,
+  useRef
+} from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -20,24 +26,32 @@ import DeleteIcon from '@mui/icons-material/DeleteOutline';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import { ItemFrequency } from '@/__generated__/API';
-import {
-  CombinedChecklistItem
-} from '@/api/checklists/types';
+import { CombinedChecklistItem } from '@/api/checklists/types';
 import { checklistStore } from '@/stores/checklist-store';
 import { ChecklistEditDialog } from './dialogs/checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './dialogs/checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 type ChecklistListItemProps = {
   item: CombinedChecklistItem;
-  onChange: (creates: CombinedChecklistItem[], updates: CombinedChecklistItem[]) => void;
+  onChange: (
+    creates: CombinedChecklistItem[],
+    updates: CombinedChecklistItem[]
+  ) => void;
   onAdd: (item: CombinedChecklistItem) => void;
-  onEditNew: (item: CombinedChecklistItem, title: string, option: ChecklistDialogOption) => void;
-  onDelete: (item: CombinedChecklistItem, option: ChecklistDialogOption) => void;
-}
+  onEditNew: (
+    item: CombinedChecklistItem,
+    title: string,
+    option: ChecklistDialogOption
+  ) => void;
+  onDelete: (
+    item: CombinedChecklistItem,
+    option: ChecklistDialogOption
+  ) => void;
+};
 
 export function ChecklistNewRecurringItem({
   item,
@@ -46,6 +60,7 @@ export function ChecklistNewRecurringItem({
   onEditNew,
   onDelete
 }: ChecklistListItemProps) {
+  const authStore = useAuthStore();
   const inputRef = useRef<HTMLInputElement>();
   const today = checklistStore.use.today();
   const selectedDate = checklistStore.use.selectedDate();
@@ -54,8 +69,7 @@ export function ChecklistNewRecurringItem({
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
-  const [menuAnchorEl, setMenuAnchorEl] =
-    useState<null | HTMLElement>(null);
+  const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
 
   /**
@@ -83,7 +97,10 @@ export function ChecklistNewRecurringItem({
     });
     setMenuAnchorEl(null);
     if (!isCurrentDay) {
-      await onDelete({...item, owner: authStore.get.userId() || '' }, ChecklistDialogOption.SINGLE_INSTANCE);
+      await onDelete(
+        { ...item, owner: authStore.get.userId() || '' },
+        ChecklistDialogOption.SINGLE_INSTANCE
+      );
     } else {
       setDeleteDialogOpen(true);
       analytics.track('Element Visible', {
@@ -105,7 +122,7 @@ export function ChecklistNewRecurringItem({
         type: 'MODAL'
       });
     }
-  }
+  };
 
   /**
    * Handle the text input keydown event.
@@ -116,7 +133,7 @@ export function ChecklistNewRecurringItem({
       if (event.shiftKey) return;
       event.preventDefault();
       if (inputRef.current) {
-        inputRef.current.blur()
+        inputRef.current.blur();
       }
       await updateChecklistItem();
     }
@@ -128,7 +145,7 @@ export function ChecklistNewRecurringItem({
   const handleDeleteDialogSave = async (option: ChecklistDialogOption) => {
     await onDelete(item, option);
     setDeleteDialogOpen(false);
-  }
+  };
 
   /**
    * Handle the edit dialog save event. Work In Progress
@@ -136,7 +153,7 @@ export function ChecklistNewRecurringItem({
   const handleEditDialogSave = async (option: ChecklistDialogOption) => {
     await onEditNew(item, title, option);
     setEditDialogOpen(false);
-  }
+  };
 
   /**
    * Handle the text input focus event.
@@ -152,7 +169,7 @@ export function ChecklistNewRecurringItem({
     setIsFocused(false);
     if (item.frequency !== ItemFrequency.DAILY && title.length > 0) {
       if (inputRef.current) {
-        inputRef.current.blur()
+        inputRef.current.blur();
       }
       await updateChecklistItem();
     }
@@ -165,7 +182,7 @@ export function ChecklistNewRecurringItem({
           flexGrow={1}
           sx={{
             '&:hover': {
-              backgroundColor: theme => theme.palette.action.hover
+              backgroundColor: (theme) => theme.palette.action.hover
             }
           }}
         >
@@ -210,7 +227,7 @@ export function ChecklistNewRecurringItem({
                   borderColor: 'rgba(255, 119, 14, 0.5)',
                   borderRadius: '4px'
                 })
-              },
+              }
             }}
             inputRef={inputRef}
           />
@@ -236,12 +253,10 @@ export function ChecklistNewRecurringItem({
             </Box>
           )}
           <Tooltip
-            title={
-              i18n.t({
-                id: 'checklist-item.checklist-options',
-                message: 'Checklist Options'
-              })
-            }
+            title={i18n.t({
+              id: 'checklist-item.checklist-options',
+              message: 'Checklist Options'
+            })}
           >
             <IconButton
               id="checklist-item-menu-button"

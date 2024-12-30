@@ -1,7 +1,7 @@
 'use client';
 
 import { useCurrentLocale } from '@/i18n';
-import { useSession } from 'next-auth/react';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useEffect } from 'react';
 import { useBrazeSdk } from './use-braze-sdk';
 
@@ -18,7 +18,8 @@ import { useBrazeSdk } from './use-braze-sdk';
 export function InitializeBraze() {
   const currentLocale = useCurrentLocale();
   const { data: braze } = useBrazeSdk();
-  const { data: session } = useSession();
+  const authStore = useAuthStore();
+  const session = authStore.useTracked.session();
 
   const userId = session?.user?.['custom:uuid'];
 

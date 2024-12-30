@@ -1,5 +1,5 @@
 'use client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useRef } from 'react';
 import dayjs from 'dayjs';
 
@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
  * Component to update dayjs globally whenever user's timezone is changed
  */
 export function DayjsUpdater() {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const zoneInfo = useRef<null | string>(null);
 

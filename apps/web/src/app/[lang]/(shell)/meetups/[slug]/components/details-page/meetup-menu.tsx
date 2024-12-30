@@ -4,7 +4,7 @@ import { useDeleteRsvp } from '@/api/events/rsvp/delete';
 import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
 import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { appStore } from '@/stores/app-store';
+import { useAppStore } from '@/stores/app-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -40,6 +40,7 @@ type MeetupMenuProps = {
 };
 
 function MeetupMenu({ meetup, host, attending }: MeetupMenuProps) {
+  const appStore = useAppStore();
   const lingui = useLingui();
   const popupState = usePopupState({
     variant: 'popover'
@@ -90,7 +91,6 @@ function MeetupMenu({ meetup, host, attending }: MeetupMenuProps) {
     communityGuidelinesDialogState.open();
     popupState.close();
   });
-
 
   return (
     <>

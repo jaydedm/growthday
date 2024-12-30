@@ -1,6 +1,5 @@
 import { render, screen, act } from '@/jest/test-utils';
 import { AppHeader } from './app-header';
-import * as hooks from '@/stores/auth-store';
 
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn().mockReturnValue({
@@ -44,11 +43,8 @@ describe('App Header', () => {
   });
 
   it('renders sign out button when signed in', async () => {
-    jest
-      .spyOn(hooks.authStore.useTracked, 'isSignedIn')
-      .mockImplementation(() => true);
     await act(async () => {
-      render(<AppHeader />);
+      render(<AppHeader />, { session: { user: {} } as any });
     });
     const signOut = await screen.findByTestId('nav-user-profile-menu');
     expect(signOut).toBeVisible();

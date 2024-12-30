@@ -1,6 +1,7 @@
 import { getCognitoUser } from '@/libs/cognito/cognito-utils';
-import { authStore, SignInTokensInput } from '@/stores/auth-store';
-import { AuthFlowType } from '@aws-sdk/client-cognito-identity-provider';
+import { useAuthStore } from '@/stores/auth-store-provider';
+import { SignInTokensInput } from '@/stores/auth-store';
+import { AuthFlowType } from '@/types';
 import {
   AuthenticationDetails,
   CognitoUserSession
@@ -9,6 +10,7 @@ import { useCallback, useMemo } from 'react';
 import { useBoolean } from 'usehooks-ts';
 
 export function useCognitoCustomAuth(email: string) {
+  const authStore = useAuthStore();
   const cognitoUser = useMemo(
     () => getCognitoUser(email, AuthFlowType.CUSTOM_AUTH),
     [email]
@@ -46,7 +48,7 @@ export function useCognitoCustomAuth(email: string) {
       };
       await authStore.set.signIn(tokensInput);
     },
-    [cognitoUser]
+    [authStore.set, cognitoUser]
   );
 
   return {

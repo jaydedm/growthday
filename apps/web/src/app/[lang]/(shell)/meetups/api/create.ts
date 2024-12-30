@@ -1,7 +1,7 @@
 import { MeetupLiveState } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { createSlug } from '@/utils/create-slug';
 import { useMutation } from '@tanstack/react-query';
 
@@ -10,6 +10,7 @@ import { useMutation } from '@tanstack/react-query';
  * @returns A mutation function for creating a room
  */
 export function useCreateMeetup() {
+  const authStore = useAuthStore();
   // Get the GraphQL client instance
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId();

@@ -13,7 +13,6 @@ import {
   Typography,
   Skeleton
 } from '@mui/material';
-import { CreditCardInfo } from '../../membership-and-billing/components/credit-card-info';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useStreamGiftSubscriptionOfferings } from '../api/read-client';
 import { GiftSubscriptionFormValues } from './gift-subscription-form';
@@ -21,7 +20,7 @@ import { Control, useWatch } from 'react-hook-form-mui';
 import { Suspense, useMemo, useRef } from 'react';
 import { InlinePaymentMethod } from '@/components/payment-method/inline-payment-method';
 import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { useBoolean } from 'usehooks-ts';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -133,6 +132,7 @@ export function GiftSubscriptionCheckoutDialog({
   onConfirm,
   ...props
 }: GiftSubscriptionCheckoutDialog) {
+  const authStore = useAuthStore();
   const close = useStableCallback(() => props.onClose?.({}, 'backdropClick'));
 
   const user = authStore.useTracked.user();

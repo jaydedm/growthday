@@ -4,7 +4,7 @@ import { StripeSubscription } from '@/api/payments/types';
 import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   QueryClient,
   useMutation,
@@ -46,6 +46,7 @@ function updateSubscriptionStatus(
 }
 
 export function useCancelSubscription() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const userId = authStore.useTracked.userId() ?? '';

@@ -9,7 +9,7 @@ import { NoteItem } from '@/api/notes/types';
 import { useUpdateNote } from '@/api/notes/update';
 import { useUpdatedValue } from '@/hooks/use-updated-value';
 import { EditorRef } from '@/libs/editor/types';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Skeleton } from '@mui/material';
 import { useRef, useCallback } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
@@ -26,6 +26,7 @@ export function NotesEditorWithApi({
   entityId,
   entityType
 }: NotesEditorWithApiProps) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId();
   const { mutateAsync: createNote } = useCreateNote();
   const { mutateAsync: updateNote } = useUpdateNote();

@@ -1,6 +1,6 @@
 'use client';
 import ProfileAvatar from '@/components/profile/profile-avatar';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { Link, Stack, Typography } from '@mui/material';
 import urlJoin from 'proper-url-join';
@@ -13,6 +13,7 @@ export type HostInformationProps = {
 export function HostInformationLoggedIn({
   serverMeetup
 }: HostInformationProps) {
+  const authStore = useAuthStore();
   const author = serverMeetup.author;
   const displayName = author?.displayName || '';
 
@@ -34,6 +35,7 @@ export function HostInformationLoggedIn({
 }
 
 export function HostInformation(props: HostInformationProps) {
+  const authStore = useAuthStore();
   const loggedIn = authStore.useTracked.isSignedIn();
 
   if (!loggedIn) {

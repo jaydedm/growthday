@@ -4,7 +4,7 @@ import { useCancelSubscription } from '@/api/payments/cancel';
 import { StripeSubscription } from '@/api/payments/types';
 import { StyledCheckbox } from '@/components/styled-checkbox';
 import { AlertDialog } from '@/components/alert-dialog';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -303,6 +303,7 @@ export function SubscriptionCancellation({
   subscription,
   userName: userNameProp
 }: SubscriptionCancellationProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
   const { i18n } = useLingui();
   const { mutateAsync, isPending } = useCancelSubscription();

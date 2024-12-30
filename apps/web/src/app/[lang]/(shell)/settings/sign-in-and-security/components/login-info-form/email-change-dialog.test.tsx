@@ -1,3 +1,4 @@
+import { authStoreRef } from '@/stores/auth-store-provider';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
@@ -5,7 +6,6 @@ import { Session } from 'next-auth';
 import { EmailChangeDialog } from './email-change-dialog';
 import { useSession } from 'next-auth/react';
 import { render, testQueryClient } from '@/jest/test-utils';
-import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import english from '@/locales/en.json';
 import { confirmUserAttribute, updateUserAttributes } from '@aws-amplify/auth';
@@ -24,13 +24,17 @@ const currentEmail = 'test@example.com';
 
 const user = {
   id: 'mock-user-id',
-  sub: 'mock-user-userid',
+  sub: 'mock-user-id',
   'cognito:username': 'mock-user-cognito-id',
   email: currentEmail,
   identities: [],
   name: 'Test User',
   zoneinfo: 'Asia/Kolkata'
 };
+
+function createSessionFromUser(inputUser: User): Session {
+  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
+}
 
 const closeDialog = jest.fn();
 async function renderUI() {
@@ -41,15 +45,11 @@ async function renderUI() {
       closeDialog={closeDialog}
     />,
     {
-      catalog: english
+      catalog: english,
+      session: createSessionFromUser(user)
     }
   );
 }
-
-function createSessionFromUser(inputUser: User): Session {
-  return { user: inputUser, idToken: '', accessToken: '', expires: '' };
-}
-
 describe('EmailChangeDialog', () => {
   const mockReplace = jest.fn();
   const mockRefresh = jest.fn();
@@ -60,7 +60,6 @@ describe('EmailChangeDialog', () => {
       replace: mockReplace,
       refresh: mockRefresh
     }));
-    authStore.set.session(createSessionFromUser(user));
     (updateUserAttributes as jest.Mock).mockResolvedValue({});
     (confirmUserAttribute as jest.Mock).mockResolvedValue({});
     (useSession as jest.Mock).mockReturnValue({
@@ -69,7 +68,7 @@ describe('EmailChangeDialog', () => {
         accessToken: 'mock-user-access-token'
       },
       update: jest.fn((attributes: Partial<User>) => {
-        authStore.set.session(
+        authStoreRef.current?.set.session(
           createSessionFromUser({ ...user, ...attributes })
         );
       })

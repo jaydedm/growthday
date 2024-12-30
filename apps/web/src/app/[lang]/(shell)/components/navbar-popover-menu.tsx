@@ -3,8 +3,8 @@
 import { useGetCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/user-profile/read/client';
 import { useChangeLocale, useCurrentLocale } from '@/i18n';
 import { i18nConfig, localeNameMap } from '@/i18n/config';
-import { appStore } from '@/stores/app-store';
-import { authStore } from '@/stores/auth-store';
+import { useAppStore } from '@/stores/app-store-provider';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { setRedirectCookie } from '@/utils/redirect';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -141,6 +141,7 @@ function LanguageMenu({ popupState }: SubMenuProps) {
 }
 
 function AppearanceMenu({ popupState }: SubMenuProps) {
+  const appStore = useAppStore();
   const { setMode } = useColorScheme();
   const { i18n } = useLingui();
 
@@ -219,6 +220,8 @@ function AppearanceMenu({ popupState }: SubMenuProps) {
 }
 
 export function NavbarPopoverMenu() {
+  const appStore = useAppStore();
+  const authStore = useAuthStore();
   const theme = useTheme();
   const locale = useCurrentLocale();
   const popupState = usePopupState({ variant: 'popover' });

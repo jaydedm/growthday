@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import {
   getCurrentUserProfileQuery,
@@ -10,6 +10,7 @@ import {
  * Hook to get current user's public profile
  */
 export function useGetCurrentUserProfile() {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
   return useQuery(getCurrentUserProfileQuery(owner, graphql));
@@ -29,6 +30,7 @@ export function useGetUserProfileById(
  * Hook to stream current user's public profile
  */
 export function useStreamCurrentUserProfile() {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const graphql = useGraphqlClient();
   return useSuspenseQuery(getCurrentUserProfileQuery(owner, graphql));

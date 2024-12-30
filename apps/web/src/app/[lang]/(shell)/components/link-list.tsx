@@ -10,7 +10,7 @@ import { NoteIcon } from '@/assets/icons/menu/note-icon';
 import { PlanIcon } from '@/assets/icons/menu/plan-icon';
 import { SettingsIcon } from '@/assets/icons/menu/settings-icon';
 import { getPathLocale } from '@/i18n/utils/get-path-locale';
-import { appStore } from '@/stores/app-store';
+import { useAppStore } from '@/stores/app-store-provider';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { listItemButtonClasses, SvgIconProps } from '@mui/material';
@@ -44,6 +44,7 @@ type MenuItem = {
 };
 
 export function LinkList(props: ListProps) {
+  const appStore = useAppStore();
   const pathname = usePathname();
   const { i18n } = useLingui();
   const theme = useTheme();

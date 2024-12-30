@@ -4,7 +4,6 @@ import { UserProfileSocialLinks } from './user-profile-social-links';
 import english from '@/locales/en.json';
 import { UserProfileSelectionSetResponse } from '../api/user-profile/read/query-options';
 import userEvent from '@testing-library/user-event';
-import { authStore } from '@/stores/auth-store';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { User } from '@/types';
 
@@ -16,19 +15,21 @@ jest.mock('@/hooks/use-router', () => ({
   useRouter: jest.fn()
 }));
 
+const user: User = {
+  id: 'mock-user-id',
+  sub: 'mock-user-userid',
+  'cognito:username': 'mock-user-cognito-id',
+  email: 'mock-user-email@mail.com',
+  identities: [],
+  name: 'Test User',
+  zoneinfo: 'Asia/Kolkata'
+};
+
+const session = { user, idToken: '', accessToken: '', expires: '' };
+
 describe('UserProfileSocialLinks', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    const user: User = {
-      id: 'mock-user-id',
-      sub: 'mock-user-userid',
-      'cognito:username': 'mock-user-cognito-id',
-      email: 'mock-user-email@mail.com',
-      identities: [],
-      name: 'Test User',
-      zoneinfo: 'Asia/Kolkata'
-    };
-    authStore.set.session({ user, idToken: '', accessToken: '', expires: '' });
   });
 
   afterEach(() => {
@@ -47,7 +48,8 @@ describe('UserProfileSocialLinks', () => {
     } as UserProfileSelectionSetResponse;
 
     render(<UserProfileSocialLinks profile={mockProfile} isOwner={false} />, {
-      catalog: english
+      catalog: english,
+      session
     });
 
     // Check for existing links
@@ -78,7 +80,8 @@ describe('UserProfileSocialLinks', () => {
     } as UserProfileSelectionSetResponse;
 
     render(<UserProfileSocialLinks profile={mockProfile} isOwner={false} />, {
-      catalog: english
+      catalog: english,
+      session
     });
 
     const linkedinLink = screen.getByText('linkedinuser');
@@ -118,7 +121,8 @@ describe('UserProfileSocialLinks', () => {
     } as UserProfileSelectionSetResponse;
 
     render(<UserProfileSocialLinks profile={mockProfile} isOwner={true} />, {
-      catalog: english
+      catalog: english,
+      session
     });
 
     // Check existing links are displayed
@@ -150,7 +154,8 @@ describe('UserProfileSocialLinks', () => {
     } as UserProfileSelectionSetResponse;
 
     render(<UserProfileSocialLinks profile={mockProfile} isOwner={true} />, {
-      catalog: english
+      catalog: english,
+      session
     });
 
     // Click on existing LinkedIn link
@@ -191,7 +196,8 @@ describe('UserProfileSocialLinks', () => {
     } as UserProfileSelectionSetResponse;
 
     render(<UserProfileSocialLinks profile={mockProfile} isOwner={true} />, {
-      catalog: english
+      catalog: english,
+      session
     });
 
     // Click on existing LinkedIn link to open edit dialog

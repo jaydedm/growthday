@@ -1,6 +1,12 @@
 'use client';
 
-import { ChangeEvent, KeyboardEvent, MouseEvent, useState, useRef } from 'react';
+import {
+  ChangeEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useState,
+  useRef
+} from 'react';
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -20,15 +26,13 @@ import DeleteIcon from '@mui/icons-material/DeleteOutline';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import { ItemFrequency } from '@/__generated__/API';
-import {
-  CombinedChecklistItem
-} from '@/api/checklists/types';
+import { CombinedChecklistItem } from '@/api/checklists/types';
 import { checklistStore } from '@/stores/checklist-store';
 import { ChecklistEditDialog } from './dialogs/checklist-edit-dialog';
 import { ChecklistDeleteDialog } from './dialogs/checklist-delete-dialog';
 import { ChecklistDialogOption } from '../types';
 import { isUserDev } from '@/utils/acl';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 
 dayjs.extend(utc);
@@ -36,13 +40,14 @@ dayjs.extend(timezone);
 
 type ChecklistListItemProps = {
   item: CombinedChecklistItem;
-  onChange: (creates: CombinedChecklistItem[], updates: CombinedChecklistItem[]) => void
-}
+  onChange: (
+    creates: CombinedChecklistItem[],
+    updates: CombinedChecklistItem[]
+  ) => void;
+};
 
-export function ChecklistListItem({
-  item,
-  onChange
-}: ChecklistListItemProps) {
+export function ChecklistListItem({ item, onChange }: ChecklistListItemProps) {
+  const authStore = useAuthStore();
   const inputRef = useRef<HTMLInputElement>();
   const today = checklistStore.use.today();
   const selectedDate = checklistStore.use.selectedDate();
@@ -51,8 +56,7 @@ export function ChecklistListItem({
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
-  const [menuAnchorEl, setMenuAnchorEl] =
-    useState<null | HTMLElement>(null);
+  const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const { i18n } = useLingui();
   const user = authStore.useTracked.user();
   const userIsDev = isUserDev(user);
@@ -204,7 +208,7 @@ export function ChecklistListItem({
     if (option === ChecklistDialogOption.SINGLE_INSTANCE) {
       const updatedChecklistItem = {
         ...item,
-        deleted: true,
+        deleted: true
       };
       await onChange([], [updatedChecklistItem]);
     }
@@ -217,7 +221,7 @@ export function ChecklistListItem({
       await onChange([], [updatedChecklistItem]);
     }
     setDeleteDialogOpen(false);
-  }
+  };
 
   /**
    * Handle the edit dialog save event. Work In Progress
@@ -235,7 +239,10 @@ export function ChecklistListItem({
       order: item.order
     };
     if (option === ChecklistDialogOption.CURRENT_AND_FUTURE_INSTANCES) {
-      updatedChecklistItem.endDate = dayjs.tz(selectedDate).subtract(1, 'day').format('YYYY-MM-DD');
+      updatedChecklistItem.endDate = dayjs
+        .tz(selectedDate)
+        .subtract(1, 'day')
+        .format('YYYY-MM-DD');
     }
 
     const newChecklistItem = {
@@ -243,7 +250,10 @@ export function ChecklistListItem({
       title,
       owner: user?.id || '',
       date: selectedDate,
-      frequency: option === ChecklistDialogOption.SINGLE_INSTANCE ? ItemFrequency.NONE : ItemFrequency.DAILY,
+      frequency:
+        option === ChecklistDialogOption.SINGLE_INSTANCE
+          ? ItemFrequency.NONE
+          : ItemFrequency.DAILY,
       weekday: item.weekday,
       completed: item.completed,
       deleted: item.deleted,
@@ -261,7 +271,7 @@ export function ChecklistListItem({
         message: 'Recurring task saved'
       })
     );
-  }
+  };
 
   /**
    * Handle the text input focus event.
@@ -287,7 +297,7 @@ export function ChecklistListItem({
           flexGrow={1}
           sx={{
             '&:hover': {
-              backgroundColor: theme => theme.palette.action.hover
+              backgroundColor: (theme) => theme.palette.action.hover
             }
           }}
         >
@@ -332,7 +342,7 @@ export function ChecklistListItem({
                   borderColor: 'rgba(255, 119, 14, 0.5)',
                   borderRadius: '4px'
                 })
-              },
+              }
             }}
             inputRef={inputRef}
           />
@@ -358,12 +368,10 @@ export function ChecklistListItem({
             </Box>
           )}
           <Tooltip
-            title={
-              i18n.t({
-                id: 'checklist-item.checklist-options',
-                message: 'Checklist Options'
-              })
-            }
+            title={i18n.t({
+              id: 'checklist-item.checklist-options',
+              message: 'Checklist Options'
+            })}
           >
             <IconButton
               id="checklist-item-menu-button"
@@ -398,7 +406,6 @@ export function ChecklistListItem({
         }}
         elevation={2}
       >
-
         {(isCurrentDay || userIsDev) && (
           <MenuItem
             id="checklist-item-recurrence-button"
@@ -408,7 +415,10 @@ export function ChecklistListItem({
                 parent_id: 'Checklists',
                 type: 'BUTTON',
                 context: {
-                  frequency: item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY,
+                  frequency:
+                    item.frequency === ItemFrequency.DAILY
+                      ? ItemFrequency.NONE
+                      : ItemFrequency.DAILY,
                   title,
                   selectedYear: dayjs.tz(selectedDate).format('YYYY'),
                   selectedMonth: dayjs.tz(selectedDate).format('MM'),
@@ -416,7 +426,9 @@ export function ChecklistListItem({
                 }
               });
               await handleChangeRecurrence(
-                item.frequency === ItemFrequency.DAILY ? ItemFrequency.NONE : ItemFrequency.DAILY
+                item.frequency === ItemFrequency.DAILY
+                  ? ItemFrequency.NONE
+                  : ItemFrequency.DAILY
               );
             }}
             selected={item?.frequency === ItemFrequency.DAILY}

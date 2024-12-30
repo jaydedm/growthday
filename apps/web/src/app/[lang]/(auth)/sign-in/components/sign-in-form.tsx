@@ -14,7 +14,8 @@ import { snackbarStore } from '@/stores/snackbar-store';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { FormContainer, TextFieldElement, useForm } from 'react-hook-form-mui';
 import PasswordElement from '../../components/password-element';
-import { authStore, SignInCredentialsInput } from '@/stores/auth-store';
+import { SignInCredentialsInput } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 export type SignInFormProps = {
   ForgotPasswordProps?: LinkProps;
@@ -47,6 +48,7 @@ export function SignInForm({
   afterSubmit,
   defaultValues
 }: SignInFormProps) {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const {
     value: isLoading,

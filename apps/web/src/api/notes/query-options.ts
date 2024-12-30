@@ -1,10 +1,8 @@
 import {
-  ListNotesByOwnerQueryVariables,
   SearchNotesPinnedState,
   SearchNotesQueryVariables
 } from '@/__generated__/API';
-import { authStore } from '@/stores/auth-store';
-import { NoteFilterType, noteStore } from '@/stores/note-store';
+import { NoteFilterType } from '@/stores/note-store';
 
 /**
  * Returns the search notes query variables.
@@ -38,58 +36,3 @@ export function searchNotesQueryKey(
   const queryVariables = searchNotesQueryVariables(query, filter, pinned);
   return ['SearchNotes', queryVariables] as const;
 }
-
-/**
- * Returns the query key for the list notes by owner query.
- */
-export function listNotesByOwnerQueryKey(
-  variables: ListNotesByOwnerQueryVariables = listNotesByOwnerQueryVariables()
-) {
-  return ['ListAllNotesByOwner', variables] as const;
-}
-
-/**
- * Returns the list notes by owner query variables.
- */
-export function listNotesByOwnerQueryVariables(
-  filter: NoteFilterType | undefined = noteStore.get.filter() || undefined,
-  pinned: boolean = noteStore.get.pinned()
-) {
-  let variables: ListNotesByOwnerQueryVariables = {
-    owner: authStore.get.userId()!,
-    filter: {}
-  };
-
-  if (filter?.entityType) {
-    variables.filter!.entityType = { eq: filter.entityType[0] };
-  }
-
-  if (filter?.parentType) {
-    variables.filter!.parentType = { eq: filter.parentType };
-  }
-
-  // if (pinned === true) {
-  //   variables.filter!.pinned = { eq: pinned };
-  // }
-
-  return variables;
-}
-
-/**
- * Returns the query key for the list notes by entity id query.
- */
-export function listNotesByEntityIdQueryKey(entityId: string) {
-  return ['ListAllNotesByEntityId', { entityId }] as const;
-}
-
-/**
- * Selection set for notes.
- */
-export const notesSelectionSet = [
-  'id',
-  'entityId',
-  'entityType',
-  'pinned',
-  'createdAt',
-  'owner'
-] as const;

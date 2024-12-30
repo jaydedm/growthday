@@ -8,7 +8,7 @@ import {
   RecentlyPlayedFilterInput
 } from './query-options';
 import { RecentlyPlayedItem } from './types';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { keyBy } from 'lodash-es';
@@ -83,6 +83,7 @@ export function useUpdateRecentlyPlayed({
   entityType,
   images
 }: UpdateRecentlyPlayedInput) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();

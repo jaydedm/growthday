@@ -4,7 +4,7 @@ import { useUpdatePaymentMethod } from '@/api/payments/update';
 import { PhoneNumberElement } from '@/components/forms/phone-number-element';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { StripeProvider } from '@/libs/stripe/stripe-provider';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { AnalyticsProps, UserInfoAddress } from '@/types';
 import { safeJsonParse } from '@/utils/safe-json';
 import { I18n } from '@lingui/core';
@@ -62,6 +62,7 @@ function PaymentMethodForm({
   analyticsContext,
   analyticsParentId = 'Payment Method'
 }: PaymentMethodUpdateProps) {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const { mutateAsync: createPaymentMethod } = useCreatePaymentMethod();
   const { mutateAsync: updatePaymentMethod } = useUpdatePaymentMethod();
@@ -96,7 +97,7 @@ function PaymentMethodForm({
 
       return true;
     },
-    [cardComplete, elements, error, stripe]
+    [authStore.get, cardComplete, elements, error, stripe]
   );
 
   const handleSubmit = useCallback(
@@ -179,6 +180,7 @@ function PaymentMethodForm({
     [
       handleValidate,
       elements,
+      authStore.get,
       stripe,
       isLoading,
       analyticsParentId,

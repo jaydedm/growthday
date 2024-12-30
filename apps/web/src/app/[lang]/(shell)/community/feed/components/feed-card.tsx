@@ -3,7 +3,7 @@
 import { EntityType } from '@/__generated__/API';
 import { CloseButton } from '@/components/close-button';
 import { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { getEntityPath } from '@/utils/get-entity-path';
 import { Trans } from '@lingui/macro';
 import {
@@ -36,6 +36,7 @@ export function CommunityFeedCard({
   item,
   imagePriority = false
 }: CommunityFeedCardProps) {
+  const authStore = useAuthStore();
   const isMobileView = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('md')
   );

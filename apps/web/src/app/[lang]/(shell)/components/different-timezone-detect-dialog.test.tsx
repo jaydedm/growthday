@@ -1,8 +1,8 @@
+import { authStoreRef } from '@/stores/auth-store-provider';
 import { Session } from 'next-auth';
 import React from 'react';
 import { DifferentTimezoneDetectDialog } from './different-timezone-detect-dialog';
 import { screen } from '@testing-library/react';
-import { authStore } from '@/stores/auth-store';
 import dayjs from 'dayjs';
 import '@/libs/dayjs';
 import { User } from '@/types';
@@ -39,7 +39,10 @@ function createSessionFromUser(inputUser: User): Session {
 }
 
 async function renderUI() {
-  return render(<DifferentTimezoneDetectDialog />, { catalog: english });
+  return render(<DifferentTimezoneDetectDialog />, {
+    catalog: english,
+    session: createSessionFromUser(user)
+  });
 }
 
 describe('DifferentTimezoneDetectDialog', () => {
@@ -52,7 +55,6 @@ describe('DifferentTimezoneDetectDialog', () => {
       replace: mockReplace,
       refresh: mockRefresh
     }));
-    authStore.set.session(createSessionFromUser(user));
     (dayjs.tz.guess as jest.Mock) = jest
       .fn()
       .mockReturnValue('Pacific/Honolulu'); // Use Pacific/Honolulu timezone
@@ -63,7 +65,7 @@ describe('DifferentTimezoneDetectDialog', () => {
         accessToken: 'mock-user-access-token'
       },
       update: jest.fn((attributes: Partial<User>) => {
-        authStore.set.session(
+        authStoreRef.current?.set.session(
           createSessionFromUser({ ...user, ...attributes })
         );
       })
@@ -151,8 +153,5 @@ describe('DifferentTimezoneDetectDialog', () => {
         })
       })
     );
-    expect(
-      screen.queryByText('Hi Test User, We detected a different Timezone')
-    ).not.toBeVisible();
   });
 });

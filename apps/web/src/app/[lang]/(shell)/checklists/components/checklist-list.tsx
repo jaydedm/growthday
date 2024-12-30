@@ -20,7 +20,7 @@ import {
 } from '@/api/checklists/util';
 import { ShareButton } from '@/components/social-share/share-button';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { checklistCelebrationDialogStore } from '@/stores/checklist-celebration-dialog-store';
 import { checklistStore } from '@/stores/checklist-store';
 import { Trans } from '@lingui/macro';
@@ -66,6 +66,7 @@ export function ChecklistList({
   showShareButton = false,
   todayDate
 }: ChecklistListProps) {
+  const authStore = useAuthStore();
   const [isClient, setIsClient] = useState(false);
   const [newChecklistItemCount, setNewChecklistItemCount] = useState<number>(0);
   const graphqlClient = useGraphqlClient();
@@ -138,7 +139,8 @@ export function ChecklistList({
     const updatedChecklist = transformUpdatesToNewChecklist(
       creates,
       updates,
-      checklist
+      checklist,
+      userId
     );
 
     await updateChecklist({
@@ -258,7 +260,7 @@ export function ChecklistList({
         newRecurringChecklistItemData.length +
         newChecklistItemCount;
       checklistStore.set.minPlaceholderCount(totalItemCount + 1);
-      
+
       setTimeout(() => {
         const inputElement = document.getElementById(
           `new-checklist-item-input-${newChecklistItemCount + 1}`

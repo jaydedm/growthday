@@ -1,4 +1,4 @@
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useQuery } from '@tanstack/react-query';
 
@@ -9,6 +9,7 @@ export const GetReferralEarningsSummaryQueryKey = [
 ];
 
 export function useGetReferralProfile() {
+  const authStore = useAuthStore();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const graphqlClient = useGraphqlClient();
   return useQuery({
@@ -22,6 +23,7 @@ export function useGetReferralProfile() {
 }
 
 export function useGetReferralEarningsSummary() {
+  const authStore = useAuthStore();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const graphqlClient = useGraphqlClient();
   return useQuery({

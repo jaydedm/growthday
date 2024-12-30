@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "amplify-pull": "npx tsx tools/amplify-pull.ts",
@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-cognito-identity": "^3.699.0",
+    "@aws-sdk/core": "^3.716.0",
     "@braze/web-sdk": "^5.6.1",
     "@daily-co/daily-js": "^0.73.0",
     "@datadog/browser-rum": "^5.32.0",
@@ -155,7 +156,7 @@
     "@aws-amplify/backend": "^1.8.0",
     "@aws-amplify/backend-cli": "^1.4.2",
     "@aws-amplify/cli-extensibility-helper": "^3.0.34",
-    "@aws-sdk/client-cognito-identity-provider": "^3.699.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.716.0",
     "@aws-sdk/client-translate": "^3.699.0",
     "@aws-sdk/credential-providers": "^3.699.0",
     "@axe-core/playwright": "^4.10.1",
@@ -202,6 +203,7 @@
     "jest-environment-jsdom": "^29.7.0",
     "jest-localstorage-mock": "^2.4.26",
     "jest-location-mock": "^2.0.0",
+    "json-schema-to-ts": "^3.1.1",
     "minipass": "^7.1.2",
     "patch-package": "^8.0.0",
     "prettier": "^3.4.1",

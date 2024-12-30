@@ -2,7 +2,6 @@
 
 import type { Client } from 'aws-amplify/data';
 import type { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
 import {
   GrowthCoinTransactionSource,
   GrowthCoinTransactionSourceEvent,
@@ -18,14 +17,14 @@ import {
 export const getMostRecentGrowthCoinTransactions = async ({
   graphqlClient,
   source,
-  sourceEvent
+  sourceEvent,
+  owner
 }: {
   graphqlClient: Client<Schema>;
   source: GrowthCoinTransactionSource;
   sourceEvent: GrowthCoinTransactionSourceEvent;
+  owner: string;
 }) => {
-  const owner = authStore.get.userId();
-
   if (!owner) {
     return {
       mostRecentTransaction: undefined,

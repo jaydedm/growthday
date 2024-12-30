@@ -2,7 +2,7 @@
 
 import { CommentType } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import {
   InfiniteData,
@@ -165,7 +165,6 @@ export function useDeleteCommentMutation() {
       return response.data;
     },
     onMutate: async ({ comment }) => {
-
       updateSocialProof(comment.parentId, (old) => ({
         commentsCount: (old?.commentsCount ?? 1) - 1
       }));
@@ -192,6 +191,7 @@ export function useOnDeleteCommentSubscription(
     disabled?: boolean;
   }
 ) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const removeCommentFromStore = useRemoveCommentFromStore();
   const userId = authStore.useTracked.userId();

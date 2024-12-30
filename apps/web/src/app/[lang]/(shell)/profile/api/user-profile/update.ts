@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { UpdateUserProfileInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   UserProfileQueryKey,
   UserProfileSelectionSetResponse
@@ -12,6 +12,7 @@ import {
  * @returns Mutation for updating user profile data.
  */
 export function useUpdateUserProfile() {
+  const authStore = useAuthStore();
   const graphql = useGraphqlClient();
   const userId = authStore.useTracked.userId();
   const queryClient = useQueryClient();

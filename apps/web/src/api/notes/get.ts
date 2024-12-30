@@ -1,7 +1,7 @@
 import { GetNoteQueryVariables } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { QueryKey, useQuery } from '@tanstack/react-query';
 
 export type Note = Schema['Note']['type'];
@@ -27,6 +27,7 @@ export function getNoteQueryKey(variables: UseGetNoteVariables): QueryKey {
  * @returns The result of the note query.
  */
 export function useGetNote(variables: UseGetNoteVariables) {
+  const authStore = useAuthStore();
   const queryKey = getNoteQueryKey(variables);
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();

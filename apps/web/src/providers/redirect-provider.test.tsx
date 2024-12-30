@@ -1,8 +1,9 @@
 import { render, waitFor } from '@testing-library/react';
+import { boolean } from 'yup';
 import { RedirectProvider } from './redirect-provider';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useRouter } from '@/hooks/use-router';
 import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 
@@ -10,13 +11,15 @@ import { getRedirectCookie, setRedirectCookie } from '@/utils/redirect';
 jest.mock('next-auth/react');
 jest.mock('next/navigation');
 jest.mock('@/hooks/use-router');
-jest.mock('@/stores/auth-store');
+jest.mock('@/stores/auth-store-provider');
 jest.mock('@/utils/redirect');
 
 const mockUseSession = useSession as jest.MockedFunction<typeof useSession>;
 const mockUsePathname = usePathname as jest.MockedFunction<typeof usePathname>;
 const mockUseRouter = useRouter as jest.MockedFunction<typeof useRouter>;
-const mockAuthStore = authStore as jest.Mocked<typeof authStore>;
+const mockUseAuthStore = useAuthStore as jest.MockedFunction<
+  typeof useAuthStore
+>;
 const mockGetRedirectCookie = getRedirectCookie as jest.MockedFunction<
   typeof getRedirectCookie
 >;
@@ -41,7 +44,11 @@ describe('RedirectProvider', () => {
         status: 'authenticated',
         data: null
       } as any);
-      (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue(null);
+      mockUseAuthStore.mockReturnValue({
+        useTracked: {
+          user: () => null
+        }
+      } as any);
 
       render(<RedirectProvider />);
 
@@ -57,7 +64,11 @@ describe('RedirectProvider', () => {
         status: 'unauthenticated',
         data: null
       } as any);
-      (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue(null);
+      mockUseAuthStore.mockReturnValue({
+        useTracked: {
+          user: () => null
+        }
+      } as any);
     });
 
     it('should redirect to sign-in when accessing a protected route', async () => {
@@ -92,9 +103,11 @@ describe('RedirectProvider', () => {
 
     it('should redirect from auth routes to home', async () => {
       mockUsePathname.mockReturnValue('/sign-in');
-      (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue({
-        'custom:profile_completed': 'true'
-      });
+      mockUseAuthStore.mockReturnValue({
+        useTracked: {
+          user: () => ({ 'custom:profile_completed': 'true' })
+        }
+      } as any);
 
       render(<RedirectProvider />);
 
@@ -107,9 +120,11 @@ describe('RedirectProvider', () => {
     describe('Profile Completion', () => {
       it('should redirect to profile complete when profile is incomplete', async () => {
         mockUsePathname.mockReturnValue('/dashboard');
-        (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue({
-          'custom:profile_completed': 'false'
-        });
+        mockUseAuthStore.mockReturnValue({
+          useTracked: {
+            user: () => ({ 'custom:profile_completed': 'false' })
+          }
+        } as any);
 
         render(<RedirectProvider />);
 
@@ -121,9 +136,11 @@ describe('RedirectProvider', () => {
 
       it('should redirect from profile complete to redirect URL when profile is complete', async () => {
         mockUsePathname.mockReturnValue('/profile/complete');
-        (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue({
-          'custom:profile_completed': 'true'
-        });
+        mockUseAuthStore.mockReturnValue({
+          useTracked: {
+            user: () => ({ 'custom:profile_completed': 'true' })
+          }
+        } as any);
         mockGetRedirectCookie.mockReturnValue('/dashboard');
 
         render(<RedirectProvider />);
@@ -139,7 +156,11 @@ describe('RedirectProvider', () => {
     it('should not redirect while loading', async () => {
       mockUsePathname.mockReturnValue('/dashboard');
       mockUseSession.mockReturnValue({ status: 'loading', data: null } as any);
-      (mockAuthStore.useTracked.user as jest.Mock).mockReturnValue(null);
+      mockUseAuthStore.mockReturnValue({
+        useTracked: {
+          user: () => null
+        }
+      } as any);
 
       render(<RedirectProvider />);
 

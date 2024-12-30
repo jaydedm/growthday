@@ -2,7 +2,7 @@
 
 import { DailyLifescore, MonthlyLifescore } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -17,6 +17,7 @@ export const useLifescoreHistory = (
   lifescoreType: LifescoreType,
   dayRangeFilter: number
 ) => {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
   const { i18n } = useLingui();
@@ -94,6 +95,7 @@ export const getLifescoreByParentIdQueryKey = <
 export function useGetLifescoreByParentId<
   T extends LifescoreType = LifescoreType
 >(lifescoreType: T, parentId: string) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.get.user()?.sub;
 

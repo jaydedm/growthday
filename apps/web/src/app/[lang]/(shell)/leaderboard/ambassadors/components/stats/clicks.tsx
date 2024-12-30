@@ -2,10 +2,11 @@
 
 import { getReferralEarningsSummaryQuery } from '@/api/referrals/get-referrals';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 export function Clicks({ startDate }: { startDate: string }) {
+  const authStore = useAuthStore();
   const owner = authStore.useTracked.userId() ?? '';
   const graphqlClient = useGraphqlClient();
   const { data } = useSuspenseQuery(

@@ -1,11 +1,12 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import { useRouter } from '@/hooks/use-router';
 
 export function LogoutButton() {
+  const authStore = useAuthStore();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const router = useRouter();
 

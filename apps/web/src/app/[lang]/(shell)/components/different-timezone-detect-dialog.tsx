@@ -12,7 +12,7 @@ import {
   Box,
   Typography
 } from '@mui/material';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { GrowthDayIconOnlyLogo } from '@/assets/logos/growthday-icon-only';
 import { useUpdateUserAttributes } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/update';
@@ -28,6 +28,7 @@ export const differentTimezoneDetectStorageKey =
  * Component to display a dialog prompting the user to update their timezone if a different timezone is detected.
  */
 export function DifferentTimezoneDetectDialog() {
+  const authStore = useAuthStore();
   const { options: timezones } = useTimezoneSelect({ labelStyle: 'abbrev' });
 
   const user = authStore.useTracked.user();

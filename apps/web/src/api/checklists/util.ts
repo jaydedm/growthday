@@ -4,7 +4,6 @@ import {
   CombinedChecklistItem,
   PopulatedChecklist
 } from './types';
-import { authStore } from '@/stores/auth-store';
 import { checklistStore } from '@/stores/checklist-store';
 import {
   CHECKLIST_ACTIVE_MIN,
@@ -21,7 +20,6 @@ export function mergeAndFilterChecklistItems(
   checklistItems: ChecklistItem[],
   dailyRecurringChecklistItems: ChecklistItem[]
 ) {
-  
   let newChecklistItems: CombinedChecklistItem[] = [];
   for (const childItem of items) {
     for (const checklistItem of checklistItems) {
@@ -43,7 +41,9 @@ export function mergeAndFilterChecklistItems(
           deleted: childItem.deleted,
           order: childItem.order
         } as CombinedChecklistItem;
-        const isDuplicate = newChecklistItems.find(item => item.id === checklistItem.id);
+        const isDuplicate = newChecklistItems.find(
+          (item) => item.id === checklistItem.id
+        );
         if (!isDuplicate) {
           newChecklistItems.push(newCombinedChecklistItem);
         }
@@ -73,10 +73,11 @@ export function checklistIsCompleted(checklist: PopulatedChecklist) {
   return completedCount >= CHECKLIST_COMPLETE_MIN;
 }
 
-
 /* transform functions */
 
-export function transformCombinedChecklistItemToChildItem(checklistItem: CombinedChecklistItem) {
+export function transformCombinedChecklistItemToChildItem(
+  checklistItem: CombinedChecklistItem
+) {
   return {
     itemId: checklistItem.id,
     completed: checklistItem.completed,
@@ -85,7 +86,9 @@ export function transformCombinedChecklistItemToChildItem(checklistItem: Combine
   } as ChecklistChildItem;
 }
 
-export function transformCombinedChecklistItemsToChildItems(checklistItems: CombinedChecklistItem[]) {
+export function transformCombinedChecklistItemsToChildItems(
+  checklistItems: CombinedChecklistItem[]
+) {
   const childItems: ChecklistChildItem[] = [];
   for (const checklistItem of checklistItems) {
     const childItem = transformCombinedChecklistItemToChildItem(checklistItem);
@@ -94,7 +97,9 @@ export function transformCombinedChecklistItemsToChildItems(checklistItems: Comb
   return childItems;
 }
 
-export function transformCombinedChecklistItemToChecklistItem(checklistItem: CombinedChecklistItem) {
+export function transformCombinedChecklistItemToChecklistItem(
+  checklistItem: CombinedChecklistItem
+) {
   return {
     id: checklistItem.id,
     date: checklistItem.date,
@@ -106,16 +111,21 @@ export function transformCombinedChecklistItemToChecklistItem(checklistItem: Com
   };
 }
 
-export function transformCombinedChecklistItemsToChecklistItems(checklistItems: CombinedChecklistItem[]) {
+export function transformCombinedChecklistItemsToChecklistItems(
+  checklistItems: CombinedChecklistItem[]
+) {
   const transformedChecklistItems: ChecklistItem[] = [];
   for (const checklistItem of checklistItems) {
-    const transformedChecklistItem = transformCombinedChecklistItemToChecklistItem(checklistItem);
+    const transformedChecklistItem =
+      transformCombinedChecklistItemToChecklistItem(checklistItem);
     transformedChecklistItems.push(transformedChecklistItem);
   }
   return transformedChecklistItems;
 }
 
-export function transformChecklistItemsToChecklistChildItems(checklistItems: ChecklistItem[]) {
+export function transformChecklistItemsToChecklistChildItems(
+  checklistItems: ChecklistItem[]
+) {
   const childItems: ChecklistChildItem[] = [];
   for (const checklistItem of checklistItems) {
     const childItem: ChecklistChildItem = {
@@ -133,6 +143,7 @@ export function transformUpdatesToNewChecklist(
   creates: CombinedChecklistItem[],
   updates: CombinedChecklistItem[],
   checklist: PopulatedChecklist | null,
+  userId?: string
 ) {
   // update the checklist.items array
   let updatedChecklistItems: CombinedChecklistItem[] = [];
@@ -167,14 +178,16 @@ export function transformUpdatesToNewChecklist(
       items: updatedChecklistItems
     } as PopulatedChecklist;
     updatedChecklist.started = checklistIsActive(updatedChecklist);
-    updatedChecklist.completed = checklist.completed ? true : checklistIsCompleted(updatedChecklist);
-    const firstTimeCompleted = !checklist.completed && checklistIsCompleted(updatedChecklist);
+    updatedChecklist.completed = checklist.completed
+      ? true
+      : checklistIsCompleted(updatedChecklist);
+    const firstTimeCompleted =
+      !checklist.completed && checklistIsCompleted(updatedChecklist);
     if (firstTimeCompleted) {
       checklistCelebrationDialogStore.set.isOpen(true);
     }
     return updatedChecklist;
   } else {
-    const userId = authStore.get.userId();
     const selectedDate = checklistStore.get.selectedDate();
     let newChecklist = {
       date: selectedDate,

@@ -3,7 +3,7 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Editor } from '@/libs/editor';
 import { setEditorContent } from '@/libs/editor/utils';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { chatStore } from '@/stores/chat-store';
 import { playerStore } from '@/stores/player-store';
 import { snackbarStore } from '@/stores/snackbar-store';
@@ -53,6 +53,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
+  const authStore = useAuthStore();
   const theme = useTheme();
   const queryClient = useQueryClient();
   const pinnedChatQueryKey = useGetPinnedChatQueryKey();
@@ -145,7 +146,7 @@ export function ChatInput({ slugId, messageListRef }: ChatInputProps) {
       );
       return;
     }
-    
+
     if (isEditing) {
       editMutate({ messageToUpdate: newMessage, isOnlyPinning: false });
       chatStore.set.isEditing('');

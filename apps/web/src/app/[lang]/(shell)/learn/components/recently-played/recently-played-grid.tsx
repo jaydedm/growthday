@@ -6,13 +6,14 @@ import { EmptyState } from '@/components/empty-state';
 import { InfiniteLoader } from '@/components/infinite-loader';
 import { Loading } from '@/components/loading';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 export function RecentlyPlayedGrid() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId() ?? '';
 

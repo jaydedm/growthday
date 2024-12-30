@@ -1,6 +1,6 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { AnalyticsProps } from '@/types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
@@ -40,6 +40,7 @@ export function PaymentMethodUpdateDialog({
   analyticsContext,
   ...props
 }: PaymentMethodUpdateDialogProps) {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const user = authStore.useTracked.user();

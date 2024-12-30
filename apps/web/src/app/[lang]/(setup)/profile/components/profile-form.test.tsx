@@ -2,9 +2,8 @@ import { render, screen, waitFor, within } from '@/jest/test-utils';
 import userEvent from '@testing-library/user-event';
 import { ProfileForm } from './profile-form';
 import { useSession } from 'next-auth/react';
-import { useRouter } from '@/hooks/use-router';
 import english from '@/locales/en.json';
-import { authStore } from '@/stores/auth-store';
+import { authStoreRef } from '@/stores/auth-store-provider';
 import { User } from '@/types';
 
 const mockCompleteProfile = jest.fn().mockResolvedValue({
@@ -38,7 +37,12 @@ describe('ProfileForm', () => {
       name: 'Test User',
       zoneinfo: 'Asia/Kolkata'
     };
-    authStore.set.session({ user, idToken: '', accessToken: '', expires: '' });
+    authStoreRef.current?.set.session({
+      user,
+      idToken: '',
+      accessToken: '',
+      expires: ''
+    });
   });
 
   it('updates user display name after form submission', async () => {

@@ -1,9 +1,9 @@
 'use client';
 
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useBoolean } from 'usehooks-ts';
 import { SocialSignup } from '../../components/social-signup';
 import { useRecaptcha } from '@/hooks/use-recaptcha';
-import { authStore } from '@/stores/auth-store';
 import { EMAIL_REGEX } from '@/utils/regex';
 import { getAuthErrorMessage } from '../../utils/auth-error';
 import { useCurrentLocale } from '@/i18n';
@@ -36,6 +36,7 @@ function validationSchemaResolver(i18n: I18n) {
 }
 
 export function SignUpForm() {
+  const authStore = useAuthStore();
   const { recaptchaElement, isRecaptchaEnabled, executeRecaptcha } =
     useRecaptcha({ analyticsParentId });
   const locale = useCurrentLocale();

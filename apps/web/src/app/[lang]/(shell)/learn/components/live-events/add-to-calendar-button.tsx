@@ -5,22 +5,25 @@ import utc from 'dayjs/plugin/utc';
 import { AddToCalendarButton as AddToCalendar } from 'add-to-calendar-button-react';
 import { EntityItem } from '@/api/entities/types';
 import { MeetupSelectedSet } from '../../../meetups/api/get/query-options';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import Box from '@mui/material/Box';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 export type AddToCalendarButtonProps = {
   entity?: EntityItem;
-  meetup?: MeetupSelectedSet
-}
+  meetup?: MeetupSelectedSet;
+};
 
 /**
  * Adds an event to the users preferred calendar application.
  * Note that a start and end time should either both be present, or neither present, in order for the button to render.
  */
-export function AddToCalendarButton({ entity, meetup }: AddToCalendarButtonProps) {
-
+export function AddToCalendarButton({
+  entity,
+  meetup
+}: AddToCalendarButtonProps) {
+  const authStore = useAuthStore();
   const user = authStore.useTracked.user();
 
   const localStartDatetime = dayjs.utc((entity || meetup)?.startTime).tz();
@@ -47,7 +50,7 @@ export function AddToCalendarButton({ entity, meetup }: AddToCalendarButtonProps
   return (
     <Box sx={{ mt: '-3px' }}>
       <AddToCalendar
-        identifier='rsvp'
+        identifier="rsvp"
         name={(entity || meetup)?.title}
         location={location}
         timeZone={user?.zoneinfo}
@@ -68,5 +71,5 @@ export function AddToCalendarButton({ entity, meetup }: AddToCalendarButtonProps
         size="5"
       />
     </Box>
-  )
+  );
 }

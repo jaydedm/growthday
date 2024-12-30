@@ -1,7 +1,7 @@
 import { CommentType, ModelSortDirection } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { OverridePathToArray } from '@/types';
 import { useLingui } from '@lingui/react';
@@ -76,6 +76,7 @@ export const listCommentsQueryKey = (
  * @returns An infinite query with paginated comments.
  */
 export function useListComments(input: ListCommentsInput, limit?: number) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const { i18n } = useLingui();
   const userId = authStore.useTracked.userId();

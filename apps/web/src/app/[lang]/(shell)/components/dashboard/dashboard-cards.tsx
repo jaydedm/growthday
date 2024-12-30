@@ -14,7 +14,7 @@ import { LifescoreCard } from './cards/lifescore-card';
 import { DashboardCardProps } from './cards/types';
 import { useCreateDashboardProgress } from '@/api/dashboard/create-progress';
 import { useUpdateDashboardProgress } from '@/api/dashboard/update-progress';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { keyBy } from 'lodash-es';
 import { useQuery } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
@@ -39,6 +39,7 @@ export type DashboardCardsProps = {
 };
 
 export function DashboardCards({ date, cards }: DashboardCardsProps) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const queryClient = useQueryClient();
   const user = authStore.useTracked.user();
@@ -65,17 +66,16 @@ export function DashboardCards({ date, cards }: DashboardCardsProps) {
   const onComplete = useCallback(
     async (itemId: string) => {
       if (isPending) return;
-      
+
       if (progress) {
         await updateProgress(itemId);
       } else {
         await createProgress(itemId);
-      }      
+      }
 
       if (cards) {
         sendBrazeDashboardCompleteEvents(queryClient, itemId, date);
       }
-
     },
     [
       isPending,

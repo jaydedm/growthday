@@ -3,7 +3,7 @@
 import { RecentlyPlayedCard } from './recently-played-card';
 import { Carousel, CarouselProps } from '@/components/carousel';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -23,6 +23,7 @@ export function RecentlyPlayedCarousel({
   path = '/learn/continue',
   CarouselProps
 }: RecentlyPlayedCarouselProps) {
+  const authStore = useAuthStore();
   const userId = authStore.useTracked.userId() ?? '';
 
   const graphqlClient = useGraphqlClient();

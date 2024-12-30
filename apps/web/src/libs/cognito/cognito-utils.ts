@@ -1,5 +1,5 @@
 import outputs from '@/__generated__/amplify_outputs.json';
-import { AuthFlowType } from '@aws-sdk/client-cognito-identity-provider';
+import { AuthFlowType } from '@/types';
 import {
   CognitoUser,
   CognitoUserPool,

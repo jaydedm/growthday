@@ -38,25 +38,27 @@ export type AppStore = {
  * Avoid:
  * - Directly accessing `colorModeState` through `appStore.useTracked.colorModeState()` or `appStore.get.colorModeState()` can result in inconsistencies between the server-rendered and client-rendered UIs, especially if not using extended selectors properly.
  */
-export const appStore = createStore('app')<AppStore>({
-  colorModeState: 'light',
-  feedbackOpen: false,
-  onboardingOpen: false
-})
-  .extendSelectors((store, get) => ({
-    colorMode() {
-      return get.colorModeState();
-    },
-    isDarkMode() {
-      return get.colorModeState() === 'dark';
-    }
-  }))
-  .extendActions((set) => ({
-    async setServerColorMode(colorMode: ColorMode) {
-      jsCookie.set('mui-color-mode', colorMode, {
-        path: '/',
-        expires: 365
-      });
-      set.colorModeState(colorMode);
-    }
-  }));
+export function createAppStore(colorMode: ColorMode = 'light') {
+  return createStore('app')<AppStore>({
+    colorModeState: colorMode,
+    feedbackOpen: false,
+    onboardingOpen: false
+  })
+    .extendSelectors((store, get) => ({
+      colorMode() {
+        return get.colorModeState();
+      },
+      isDarkMode() {
+        return get.colorModeState() === 'dark';
+      }
+    }))
+    .extendActions((set) => ({
+      async setServerColorMode(colorMode: ColorMode) {
+        jsCookie.set('mui-color-mode', colorMode, {
+          path: '/',
+          expires: 365
+        });
+        set.colorModeState(colorMode);
+      }
+    }));
+}

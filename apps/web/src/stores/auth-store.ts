@@ -1,6 +1,4 @@
-/**
- * @file Defines the authentication store and related functionality for the application.
- */
+'use client';
 
 import { trackSignup } from '@/libs/firstpromoter';
 import { journalStore } from '@/stores/journal-store';
@@ -85,149 +83,151 @@ function isTokensInput(input: SignInInput): input is SignInTokensInput {
  * - Using `authStore.use.user()` might lead to excessive re-renders due to state changes that are irrelevant to the consuming component.
  *
  */
-export const authStore = createStore('auth')<AuthStore>({
-  session: null,
-  credentials: null
-})
-  .extendSelectors((_state, get) => ({
-    /**
-     * Retrieves the current user from the session.
-     * @returns The current user or undefined if not signed in.
-     */
-    user() {
-      return get.session()?.user;
-    },
+export function createAuthStore(session: Session | null) {
+  return createStore('auth')<AuthStore>({
+    session,
+    credentials: null
+  })
+    .extendSelectors((_state, get) => ({
+      /**
+       * Retrieves the current user from the session.
+       * @returns The current user or undefined if not signed in.
+       */
+      user() {
+        return get.session()?.user;
+      },
 
-    /**
-     * Determines if a user is currently signed in.
-     * @returns `true` if a user is signed in, otherwise `false`.
-     */
-    isSignedIn() {
-      return !!get.session();
-    }
-  }))
-  .extendSelectors((_state, get) => ({
-    /**
-     * Retrieves the current user ID.
-     * @returns The user ID or undefined if not signed in.
-     */
-    userId() {
-      return get.user()?.sub;
-    }
-  }))
-  .extendActions((set) => ({
-    /**
-     * Resets the authentication state.
-     */
-    reset() {
-      set.session(null);
-      set.credentials(null);
-    }
-  }))
-  .extendActions((set) => ({
-    /**
-     * Registers a new user with the provided sign-up input.
-     *
-     * Steps:
-     * 1. Retrieves the redirect URL from the `redirect-url` cookie.
-     * 2. Calls the `signUp` function from `aws-amplify/auth` with the provided input.
-     * 3. Tracks the signup event using `trackSignup`.
-     * 4. Checks if the next step in the signup process is `COMPLETE_AUTO_SIGN_IN`.
-     * 5. If auto sign-in is complete, attempts to sign in the user with the provided input (omitting options).
-     * 6. If sign-in is successful, sets the redirect URL to '/'.
-     * 7. If sign-in fails, sets the redirect URL to '/sign-in'.
-     * 8. Redirects the user to the determined redirect URL.
-     * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
-     *
-     * @param input - The sign-up input data.
-     * @param skipRedirect - Skip redirection after signing up
-     * @throws Will throw an error if signup fails.
-     */
-    async signUp(input: SignUpInput, skipRedirect?: boolean) {
-      const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const response = await signIn('credentials-sign-up', {
-        email: input.email,
-        locale: input.locale,
-        captcha: input.captcha,
-        isRecaptchaEnabled: input.isRecaptchaEnabled,
-        zoneinfo,
-        redirect: false
-      });
-
-      if (response?.error) {
-        throw new Error(response?.code || 'signup failed');
+      /**
+       * Determines if a user is currently signed in.
+       * @returns `true` if a user is signed in, otherwise `false`.
+       */
+      isSignedIn() {
+        return !!get.session();
       }
-
-      trackSignup(input.email, {
-        analyticsParentId: input.analyticsParentId,
-        analyticsContext: input.analyticsContext,
-        analyticsElementId: input.analyticsElementId
-      });
-
-      const session = await getSession();
-      set.session(session);
-      if (!skipRedirect) {
-        const redirectUrl = getRedirectCookie();
-        window.location.search = '';
-        window.location.pathname = redirectUrl;
+    }))
+    .extendSelectors((_state, get) => ({
+      /**
+       * Retrieves the current user ID.
+       * @returns The user ID or undefined if not signed in.
+       */
+      userId() {
+        return get.user()?.sub;
       }
-      return session;
-    },
-
-    /**
-     * Authenticates a user with the provided sign-in options.
-     * @param input - The sign-in options.
-     * @param skipRedirect - Skip redirection props.
-     * @throws Will throw an error if login fails.
-     */
-    async signIn(input: SignInInput, skipRedirect?: boolean) {
-      const provider = isTokensInput(input)
-        ? 'credentials-token'
-        : 'credentials-sign-in';
-
-      const response = await signIn(provider, {
-        ...input,
-        redirect: false
-      });
-      if (response?.error) {
-        throw new Error(response?.code || 'login failed');
+    }))
+    .extendActions((set) => ({
+      /**
+       * Resets the authentication state.
+       */
+      reset() {
+        set.session(null);
+        set.credentials(null);
       }
-      const session = await getSession();
-      set.session(session);
-      if (!skipRedirect) {
-        const redirectUrl = getRedirectCookie();
-        window.location.search = '';
-        window.location.pathname = redirectUrl;
-      }
-      return session;
-    },
+    }))
+    .extendActions((set) => ({
+      /**
+       * Registers a new user with the provided sign-up input.
+       *
+       * Steps:
+       * 1. Retrieves the redirect URL from the `redirect-url` cookie.
+       * 2. Calls the `signUp` function from `aws-amplify/auth` with the provided input.
+       * 3. Tracks the signup event using `trackSignup`.
+       * 4. Checks if the next step in the signup process is `COMPLETE_AUTO_SIGN_IN`.
+       * 5. If auto sign-in is complete, attempts to sign in the user with the provided input (omitting options).
+       * 6. If sign-in is successful, sets the redirect URL to '/'.
+       * 7. If sign-in fails, sets the redirect URL to '/sign-in'.
+       * 8. Redirects the user to the determined redirect URL.
+       * 9. If the signup step is not `COMPLETE_AUTO_SIGN_IN`, throws an error indicating signup failed.
+       *
+       * @param input - The sign-up input data.
+       * @param skipRedirect - Skip redirection after signing up
+       * @throws Will throw an error if signup fails.
+       */
+      async signUp(input: SignUpInput, skipRedirect?: boolean) {
+        const zoneinfo = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const response = await signIn('credentials-sign-up', {
+          email: input.email,
+          locale: input.locale,
+          captcha: input.captcha,
+          isRecaptchaEnabled: input.isRecaptchaEnabled,
+          zoneinfo,
+          redirect: false
+        });
 
-    /**
-     * Signs out the current user.
-     *
-     * Steps:
-     * 1. Calls the `signOut` function from `next-auth/react` and prevents redirect.
-     * 2. Tracks the sign-out event using an analytics tool.
-     * 3. Resets the analytics data.
-     * 4. Resets the authentication state.
-     * 5. Resets the state of `journalStore` and `playerStore`.
-     * 6. Redirects the user to the sign-in page.
-     */
-    async signOut(skipRedirect?: boolean) {
-      try {
-        await signOut({ redirect: false });
-        analytics.track('Sign Out');
-        analytics.reset(true);
-      } catch (e) {
-        // Handle sign out error if necessary
-      }
+        if (response?.error) {
+          throw new Error(response?.code || 'signup failed');
+        }
 
-      set.reset();
-      journalStore.set.reset();
-      playerStore.set.reset();
-      if (!skipRedirect) {
-        window.location.search = '';
-        window.location.pathname = '/sign-in';
+        trackSignup(input.email, {
+          analyticsParentId: input.analyticsParentId,
+          analyticsContext: input.analyticsContext,
+          analyticsElementId: input.analyticsElementId
+        });
+
+        const session = await getSession();
+        set.session(session);
+        if (!skipRedirect) {
+          const redirectUrl = getRedirectCookie();
+          window.location.search = '';
+          window.location.pathname = redirectUrl;
+        }
+        return session;
+      },
+
+      /**
+       * Authenticates a user with the provided sign-in options.
+       * @param input - The sign-in options.
+       * @param skipRedirect - Skip redirection props.
+       * @throws Will throw an error if login fails.
+       */
+      async signIn(input: SignInInput, skipRedirect?: boolean) {
+        const provider = isTokensInput(input)
+          ? 'credentials-token'
+          : 'credentials-sign-in';
+
+        const response = await signIn(provider, {
+          ...input,
+          redirect: false
+        });
+        if (response?.error) {
+          throw new Error(response?.code || 'login failed');
+        }
+        const session = await getSession();
+        set.session(session);
+        if (!skipRedirect) {
+          const redirectUrl = getRedirectCookie();
+          window.location.search = '';
+          window.location.pathname = redirectUrl;
+        }
+        return session;
+      },
+
+      /**
+       * Signs out the current user.
+       *
+       * Steps:
+       * 1. Calls the `signOut` function from `next-auth/react` and prevents redirect.
+       * 2. Tracks the sign-out event using an analytics tool.
+       * 3. Resets the analytics data.
+       * 4. Resets the authentication state.
+       * 5. Resets the state of `journalStore` and `playerStore`.
+       * 6. Redirects the user to the sign-in page.
+       */
+      async signOut(skipRedirect?: boolean) {
+        try {
+          await signOut({ redirect: false });
+          analytics.track('Sign Out');
+          analytics.reset(true);
+        } catch (e) {
+          // Handle sign out error if necessary
+        }
+
+        set.reset();
+        journalStore.set.reset();
+        playerStore.set.reset();
+        if (!skipRedirect) {
+          window.location.search = '';
+          window.location.pathname = '/sign-in';
+        }
       }
-    }
-  }));
+    }));
+}

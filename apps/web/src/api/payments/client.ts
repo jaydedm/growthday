@@ -1,5 +1,5 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import type { DefaultError } from '@tanstack/query-core';
 import {
   useInfiniteQuery,
@@ -69,6 +69,7 @@ export function mapSubscriptions(
 }
 
 export function useStreamingUserSubscriptions() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const stripeCustomerId = user?.['custom:stripe_customer_id'];
@@ -84,6 +85,7 @@ export function useStreamingUserSubscriptions() {
 }
 
 export function useStreamingExternalSubscriptions() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const { data: externalSubscriptions } = useSuspenseQuery(
@@ -105,6 +107,7 @@ export function useStreamingMembershipSubscription() {
 }
 
 export function useStreamingPaymentMethod() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
@@ -125,6 +128,7 @@ export function useGetPaymentMethod(
     'queryFn' | 'queryKey'
   > = {}
 ) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
@@ -148,6 +152,7 @@ export function useListStripeTransactions(
     'queryFn' | 'queryKey' | 'getNextPageParam' | 'initialPageParam'
   > = {}
 ) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
@@ -160,12 +165,14 @@ export function useListStripeTransactions(
 }
 
 export function useGetStripePrice(stripePriceId?: string | null) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
 
   return useQuery(getStripePriceQuery(graphqlClient, stripePriceId ?? ''));
 }
 
 export function useListStripePrices(stripePriceIds: string[] = []) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const compactStripePriceIds = compact(stripePriceIds);
 
@@ -187,6 +194,7 @@ export function useListStripePrices(stripePriceIds: string[] = []) {
 }
 
 export function useGetStripeScheduledSubscription(scheduleId: string) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';

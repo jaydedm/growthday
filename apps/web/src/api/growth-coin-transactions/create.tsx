@@ -6,7 +6,7 @@ import {
 } from '@/__generated__/API';
 import { GrowthCoinIcon } from '@/assets/icons/growth-coins/growth-coin';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Plural } from '@lingui/macro';
 import { useMutation } from '@tanstack/react-query';
@@ -28,7 +28,9 @@ type MutationData = {
 };
 
 export const useCreateGrowthCoinTransactionMutation = () => {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId() ?? '';
 
   return useMutation({
     mutationFn: async (data: MutationData) => {
@@ -42,7 +44,8 @@ export const useCreateGrowthCoinTransactionMutation = () => {
       } = await getMostRecentGrowthCoinTransactions({
         graphqlClient,
         source,
-        sourceEvent
+        sourceEvent,
+        owner: userId
       });
 
       const shouldNotAddCoins = shouldNotAddCoinsCallback?.({

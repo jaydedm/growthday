@@ -1,5 +1,5 @@
 import { RedirectProvider } from '@/providers/redirect-provider';
-import { authStore } from '@/stores/auth-store';
+import { AuthStoreProvider, useAuthStore } from '@/stores/auth-store-provider';
 import { setRedirectCookie } from '@/utils/redirect';
 import dayjs from 'dayjs';
 import { Session } from 'next-auth';
@@ -9,6 +9,7 @@ import { ReactNode, useEffect, useRef } from 'react';
 function AuthProviderListener() {
   const requestInFlight = useRef(false);
   const { status, data: session, update } = useSession();
+  const authStore = useAuthStore();
 
   const expiry = session?.expires;
   const error = session?.error;
@@ -18,7 +19,7 @@ function AuthProviderListener() {
       setRedirectCookie();
       void authStore.set.signOut();
     }
-  }, [error]);
+  }, [authStore.set, error]);
 
   useEffect(() => {
     if (expiry && !requestInFlight.current) {
@@ -67,9 +68,11 @@ export function AuthProvider({ session, children }: AuthProviderProps) {
       refetchOnWindowFocus={false}
       refetchWhenOffline={false}
     >
-      <AuthProviderListener />
-      <RedirectProvider />
-      {children}
+      <AuthStoreProvider session={session}>
+        <AuthProviderListener />
+        <RedirectProvider />
+        {children}
+      </AuthStoreProvider>
     </SessionProvider>
   );
 }

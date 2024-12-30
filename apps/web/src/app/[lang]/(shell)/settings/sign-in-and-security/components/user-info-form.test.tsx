@@ -1,10 +1,10 @@
+import { authStoreRef } from '@/stores/auth-store-provider';
 import { Session } from 'next-auth';
 import React from 'react';
 import { screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { UserInfoForm } from './user-info-form';
 import { render, testQueryClient } from '@/jest/test-utils';
-import { authStore } from '@/stores/auth-store';
 import { useSession } from 'next-auth/react';
 import english from '@/locales/en.json';
 import '@/libs/dayjs';
@@ -80,8 +80,11 @@ function createSessionFromUser(inputUser: User): Session {
   return { user: inputUser, idToken: '', accessToken: '', expires: '' };
 }
 
-async function renderUI() {
-  return render(<UserInfoForm />, { catalog: english });
+async function renderUI(session?: Session) {
+  return render(<UserInfoForm />, {
+    catalog: english,
+    session
+  });
 }
 
 describe('UserInfoForm', () => {
@@ -104,14 +107,13 @@ describe('UserInfoForm', () => {
 
   describe('User with existing attributes', () => {
     beforeEach(() => {
-      authStore.set.session(createSessionFromUser(user));
       (useSession as jest.Mock).mockReturnValue({
         data: {
           idToken: 'mock-user-id-token',
           accessToken: 'mock-user-access-token'
         },
-        update: jest.fn((attributes: Partial<typeof user>) => {
-          authStore.set.session(
+        update: jest.fn((attributes: Partial<User>) => {
+          authStoreRef.current?.set.session(
             createSessionFromUser({ ...user, ...attributes })
           );
         })
@@ -119,7 +121,7 @@ describe('UserInfoForm', () => {
     });
 
     it('renders the form with correct initial values', async () => {
-      await renderUI();
+      await renderUI(createSessionFromUser(user));
       expect(screen.getByLabelText('First Name *')).toHaveValue('Test');
       expect(screen.getByLabelText('Last Name *')).toHaveValue('User');
       expect(screen.getByLabelText('Display Name *')).toHaveValue('Test User');
@@ -139,15 +141,14 @@ describe('UserInfoForm', () => {
 
   describe('User with empty attributes', () => {
     beforeEach(() => {
-      authStore.set.session(createSessionFromUser(emptyUser));
       (useSession as jest.Mock).mockReturnValue({
         data: {
           idToken: 'mock-user-id-token',
           accessToken: 'mock-user-access-token'
         },
-        update: jest.fn((attributes: Partial<typeof user>) => {
-          authStore.set.session(
-            createSessionFromUser({ ...emptyUser, ...attributes })
+        update: jest.fn((attributes: Partial<User>) => {
+          authStoreRef.current?.set.session(
+            createSessionFromUser({ ...user, ...attributes })
           );
         })
       });

@@ -9,7 +9,7 @@ import { useGetEntity } from '@/api/entities/use-get-entity';
 import { useDeleteNote } from '@/api/notes/delete';
 import { NoteItem } from '@/api/notes/types';
 import { useUpdateNote } from '@/api/notes/update';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { getEntityPath } from '@/utils/get-entity-path';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -82,6 +82,7 @@ const Badge = ({ type }: { type: string }) => {
 };
 
 export function NoteHeader({ note }: NoteHeaderProps) {
+  const authStore = useAuthStore();
   const { i18n } = useLingui();
   const { mutateAsync: updateNote } = useUpdateNote();
   const { mutateAsync: deleteNote } = useDeleteNote();

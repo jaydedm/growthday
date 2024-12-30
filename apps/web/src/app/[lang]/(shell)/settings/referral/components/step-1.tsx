@@ -1,6 +1,5 @@
 'use client';
 
-import { authStore } from '@/stores/auth-store';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { EMAIL_REGEX } from '@/utils/regex';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -34,7 +33,6 @@ function validationSchemaResolver(i18n: I18n) {
 
 export function ReferralStep1() {
   const { i18n } = useLingui();
-  const user = authStore.useTracked.user();
   const { data: referralProfile } = useGetReferralProfile();
 
   const formContext = useForm<FormValues>({
@@ -57,7 +55,7 @@ export function ReferralStep1() {
   const handleSuccess = async (values: FormValues) => {
     if (!isPending) {
       try {
-        if (user?.['custom:first_promoter_id']) {
+        if (referralProfile) {
           await updateReferralProfile(values);
         } else {
           await joinReferralProgram(values.paypalEmail);

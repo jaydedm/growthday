@@ -3,7 +3,7 @@
 import androidImage from '@/assets/images/android-app-download.webp';
 import iosImage from '@/assets/images/ios-app-download.webp';
 import { AspectRatio } from '@/components/aspect-ratio';
-import { appStore } from '@/stores/app-store';
+import { useAppStore } from '@/stores/app-store-provider';
 import { Trans } from '@lingui/macro';
 import { Button } from '@mui/material';
 import Link from '@mui/material/Link';
@@ -18,6 +18,7 @@ const ANDROID_DOWNLOAD_URL =
   'https://play.google.com/store/apps/details?id=com.growthday';
 
 export function MobileAppDownload() {
+  const appStore = useAppStore();
   const downloadUrl =
     isIOS || isMacOs ? IOS_DOWNLOAD_URL : ANDROID_DOWNLOAD_URL;
 

@@ -3,11 +3,12 @@ import { getTeamQueryKey } from './read/query-options';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { PurchaseTeamMutationVariables } from '@/__generated__/API';
 import type { Schema } from '@/schema';
 
 export function usePurchaseTeam() {
+  const authStore = useAuthStore();
   const { data: stripe } = useStripeSdk();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();

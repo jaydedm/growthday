@@ -5,7 +5,7 @@ import {
   searchGoingMeetupsQuery,
   searchHostingMeetupsQuery
 } from './query-options';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 
 export function useStreamExploreMeetups() {
   const graphqlClient = useGraphqlClient();
@@ -20,6 +20,7 @@ export function useStreamHostingMeetups() {
 }
 
 export function useStreamGoingMeetups() {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const userId = authStore.useTracked.userId();
 

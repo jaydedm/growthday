@@ -1,7 +1,7 @@
 'use client';
 
 import { useStreamEventRsvp } from '@/api/events/rsvp/read-client';
-import { appStore } from '@/stores/app-store';
+import { useAppStore } from '@/stores/app-store-provider';
 import { Trans } from '@lingui/macro';
 import {
   Button,
@@ -20,6 +20,7 @@ export type MeetupHeaderBannerProps = {
 };
 
 export function MeetupHeaderBanner({ meetupSlug }: MeetupHeaderBannerProps) {
+  const appStore = useAppStore();
   const { data: meetup } = useGetMeetup(meetupSlug);
 
   const { data: eventRsvp } = useStreamEventRsvp(meetupSlug);

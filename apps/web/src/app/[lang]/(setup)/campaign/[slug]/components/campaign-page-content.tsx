@@ -1,10 +1,8 @@
 'use client';
 
-import { getRedirectCookie } from '@/utils/redirect';
-import urlJoin from 'proper-url-join';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import Box from '@mui/material/Box';
@@ -35,6 +33,7 @@ const formId = 'campaign-form';
 const analyticsParentId = 'Campaign Page';
 
 export function CampaignPageContent({ slug }: CampaignPageContentProps) {
+  const authStore = useAuthStore();
   const { data: campaign } = useStreamingGetCampaign(slug);
   const router = useRouter();
   const pathname = usePathname();
@@ -115,7 +114,10 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
     if (campaign?.offeringStack.upsell) {
       router.replace(pathname + '/upsell');
     } else {
-      const redirectUrl = campaignRedirectUrl(mainOffering?.redirectUrl);
+      const redirectUrl = campaignRedirectUrl(
+        authStore.get.user(),
+        mainOffering?.redirectUrl
+      );
       router.replace(redirectUrl);
     }
   };

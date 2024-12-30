@@ -8,7 +8,7 @@ import {
 import { Editor } from '@/libs/editor';
 import { EditorRef } from '@/libs/editor/types';
 import { EDITOR_MAX_LENGTH, setEditorContent } from '@/libs/editor/utils';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -49,6 +49,7 @@ export function EntityCommentsEditor({
   initialCommentImages?: CdnImage[] | null;
   enableImageUpload?: boolean;
 }) {
+  const authStore = useAuthStore();
   const editorRef = useRef<EditorRef>(null);
   const userProfileId = authStore.useTracked.userId();
   const { i18n } = useLingui();
@@ -195,7 +196,7 @@ export function EntityCommentsEditor({
       {mode === 'CREATE' && (
         <StyledActionsContainer isSecondary={!!enableImageUpload}>
           <StyledActionButton
-            sx={{maxWidth: '5.5rem'}}
+            sx={{ maxWidth: '5.5rem' }}
             loading={commentIsCreating}
             onClick={submitComment}
             disabled={!userProfileId || isEmpty || !isEntitled}

@@ -2,7 +2,7 @@
 
 import { CommentType, UpdateCommentInput } from '@/__generated__/API';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { useLingui } from '@lingui/react';
 import {
@@ -216,6 +216,7 @@ export function useOnUpdateCommentSubscription(
     disabled?: boolean;
   }
 ) {
+  const authStore = useAuthStore();
   const updateCommentContentInStore = useUpdateCommentInStore();
   const userId = authStore.useTracked.userId();
   const graphqlClient = useGraphqlClient();

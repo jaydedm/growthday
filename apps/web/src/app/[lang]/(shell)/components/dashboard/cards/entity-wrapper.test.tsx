@@ -8,7 +8,6 @@ import { listCommentsSelectionSet } from '@/app/[lang]/(shell)/learn/api/comment
 import { act, render, screen, waitFor } from '@/jest/test-utils';
 import { EditorProps } from '@/libs/editor/types';
 import { getQueryClient } from '@/libs/react-query/client';
-import { authStore } from '@/stores/auth-store';
 import { User } from '@/types';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
@@ -123,8 +122,11 @@ const entity = {
   // other entity properties
 } as unknown as EntityItem;
 
+const userId = uuidV4();
+
 const user = {
-  sub: uuidV4()
+  id: userId,
+  sub: userId
 } as User;
 
 type RenderUIProps = {
@@ -137,7 +139,10 @@ function createSessionFromUser(inputUser: User): Session {
 
 async function renderUI({ children }: RenderUIProps = {}) {
   const result = render(
-    <DashboardEntityWrapper entity={entity}>{children}</DashboardEntityWrapper>
+    <DashboardEntityWrapper entity={entity}>{children}</DashboardEntityWrapper>,
+    {
+      session: createSessionFromUser(user)
+    }
   );
 
   // await screen.findByTestId('rich-text-editor-input');
@@ -147,7 +152,6 @@ async function renderUI({ children }: RenderUIProps = {}) {
 describe('Entity Wrapper Card', () => {
   let queryClient: QueryClient;
   beforeEach(() => {
-    authStore.set.session(createSessionFromUser(user));
     queryClient = getQueryClient();
     (useCurrentLocale as jest.Mock).mockReturnValue('en');
   });
@@ -340,7 +344,7 @@ describe('Entity Wrapper Card', () => {
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const mockImageUrl = 'https://example.com/test-image.jpg';
@@ -402,7 +406,7 @@ describe('Entity Wrapper Card', () => {
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId()
+        owner: userId
       };
       const mockCommentCreate = useGraphqlClient().models.Comment
         .create as jest.Mock;
@@ -509,7 +513,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const mockSocialProof = useGraphqlClient().models.SocialProof
@@ -659,7 +663,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const updatedContent = 'This is an updated test comment';
@@ -783,7 +787,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const updatedContent = 'This is an updated test comment';
@@ -851,7 +855,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: userId,
         parentId: entityId
       };
 
@@ -865,7 +869,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: userId,
         parentId: mockComment.id
       };
 
@@ -1006,7 +1010,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: userId,
         parentId: mockParentCommentId
       };
 
@@ -1021,7 +1025,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const mockListComments = useGraphqlClient().models.Comment
@@ -1166,7 +1170,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const mockParentComment = {
@@ -1179,7 +1183,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: userId,
         parentId: entityId
       };
 
@@ -1245,7 +1249,7 @@ describe('Entity Wrapper Card', () => {
           displayName: 'Test User'
         },
         createdAt: new Date().toISOString(),
-        owner: authStore.get.userId(),
+        owner: userId,
         type: CommentType.REPLY,
         parentId: mockParentCommentId
       };
@@ -1260,7 +1264,7 @@ describe('Entity Wrapper Card', () => {
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const updatedContent = 'This is an updated test reply comment';
@@ -1409,7 +1413,7 @@ describe('Entity Wrapper Card', () => {
         },
         createdAt: new Date().toISOString(),
         type: CommentType.REPLY,
-        owner: authStore.get.userId(),
+        owner: userId,
         parentId: mockParentCommentId
       };
       const mockParentComment = {
@@ -1423,7 +1427,7 @@ describe('Entity Wrapper Card', () => {
         },
         createdAt: new Date().toISOString(),
         type: CommentType.COMMENT,
-        owner: authStore.get.userId()
+        owner: userId
       };
 
       const updatedContent = 'This is an updated test reply comment';

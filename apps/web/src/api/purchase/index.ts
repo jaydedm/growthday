@@ -9,7 +9,7 @@ import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
 import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { AnalyticsProps } from '@/types';
 import { useLingui } from '@lingui/react';
@@ -112,6 +112,7 @@ export function usePurchaseProducts({
   marketingData?: string | null;
   canDowngrade?: boolean;
 }) {
+  const authStore = useAuthStore();
   const purchaseOffers = usePurchaseOffers();
   const updateSubscription = useUpdateSubscription();
   const { data: stripe } = useStripeSdk();
@@ -292,6 +293,7 @@ export function usePurchaseProducts({
     [
       analyticsParentId,
       analyticsContext,
+      authStore.get,
       stripe,
       purchaseOffers.mutateAsync,
       updateSubscription.mutateAsync,

@@ -6,7 +6,7 @@ import { useStreamCurrentUserProfile } from '@/app/[lang]/(shell)/profile/api/us
 import { useUpdateUserAttributes } from '@/app/[lang]/(shell)/settings/sign-in-and-security/api/user-attributes/update';
 import { useRouter } from '@/hooks/use-router';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -41,6 +41,7 @@ function RsvpButton({
   buttonSize,
   onRsvp
 }: RsvpButtonProps) {
+  const authStore = useAuthStore();
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: rsvp, isPending } = useCreateRsvp({
     onError() {
@@ -98,6 +99,7 @@ function StartButton({
   buttonVariant,
   buttonSize
 }: StartButtonProps) {
+  const authStore = useAuthStore();
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const { mutate: start, isPending } = useStartMeetup();
   const lingui = useLingui();
@@ -152,6 +154,7 @@ function JoinButton({
   buttonSize,
   onJoin: onSuccess
 }: JoinButtonProps) {
+  const authStore = useAuthStore();
   const isLoggedIn = authStore.useTracked.isSignedIn();
   const lingui = useLingui();
   const communityGuidelinesDialogState = usePopupState({ variant: 'dialog' });
@@ -259,6 +262,7 @@ export function MeetupCtaWithEntity({
   buttonVariant,
   buttonSize
 }: MeetupsCtaWithEntityProps) {
+  const authStore = useAuthStore();
   const { data: eventRsvp } = useStreamEventRsvp(meetup.slugId);
   const { data: currentUserProfile } = useStreamCurrentUserProfile();
   const host = isHost(meetup, currentUserProfile?.publicProfileId);

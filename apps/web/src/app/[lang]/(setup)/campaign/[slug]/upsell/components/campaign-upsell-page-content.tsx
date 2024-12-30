@@ -8,7 +8,7 @@ import {
 } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { useStreamGetEntitlements } from '@/entitlements/api/get';
 import useStableCallback from '@/hooks/use-stable-callback';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { coerceArray } from '@/utils/coerce-array';
 import dynamic from 'next/dynamic';
 import { usePurchaseProducts } from '@/api/purchase';
@@ -50,6 +50,7 @@ export type CampaignPageContentProps = {
 const analyticsParentId = 'Upsell Page';
 
 export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
+  const authStore = useAuthStore();
   const router = useRouter();
   const popupState = usePopupState({ variant: 'dialog' });
   const { data: offeringStack } = useStreamingGetOfferingStack(slug);
@@ -57,6 +58,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const paymentDialogState = usePopupState({
     variant: 'dialog'
   });
+  const user = authStore.useTracked.user();
 
   const offeringStackUpsell = offeringStack?.upsell;
 
@@ -213,6 +215,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       }
 
       const redirectUrl = campaignRedirectUrl(
+        authStore.get.user(),
         offeringStack?.offering?.redirectUrl
       );
       router.replace(redirectUrl);

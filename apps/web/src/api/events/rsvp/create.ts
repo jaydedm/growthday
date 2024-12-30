@@ -6,7 +6,7 @@ import {
 import { useUpdateSocialProofInStore } from '@/api/social-proof/utils';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
-import { authStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/stores/auth-store-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { v4 } from 'uuid';
@@ -28,6 +28,7 @@ export type CreateRsvpOptions = {
 };
 
 export function useCreateRsvp({ onSuccess, onError }: CreateRsvpOptions = {}) {
+  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId();
   const queryClient = useQueryClient();
