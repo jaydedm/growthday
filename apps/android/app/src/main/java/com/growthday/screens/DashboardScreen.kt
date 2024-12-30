@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
@@ -63,6 +63,7 @@ import com.growthday.models.state.ProfileState
 import com.growthday.models.state.StreakState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
+import com.growthday.styles.Neutral800
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.PlayerAwareScaffold
@@ -473,7 +474,7 @@ private fun Greeting(viewModel: DashboardScreenModel) {
                 profileState is ProfileState.Data &&
                 profileState.profile != null &&
                 profileState.profile.displayName.isNullOrBlank().not()
-            ) profileState.profile.displayName else stringResource(R.string.striver)
+            ) profileState.profile.displayName.split(" ")[0] else stringResource(R.string.striver)
 
             val greeting = when (timeOfDay) {
                 TimeOfDay.MORNING -> "${stringResource(R.string.good_morning)}, $displayName!"
@@ -481,7 +482,11 @@ private fun Greeting(viewModel: DashboardScreenModel) {
                 else -> "${stringResource(R.string.good_evening)}, $displayName!"
             }
 
-            Text(text = greeting, color = Color.Gray, style = typography(TextVariant.BodySmall))
+            Text(
+                text = greeting,
+                color = Neutral800,
+                style = typography(TextVariant.BodySmall)
+            )
         }
     }
 }
