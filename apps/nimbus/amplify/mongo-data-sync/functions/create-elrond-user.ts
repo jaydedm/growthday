@@ -6,6 +6,7 @@ import { Context, Handler } from 'aws-lambda';
 import { parseFullName, upsertUserProfile } from '../../functions/auth/utils';
 import { appsyncClient } from '../../functions/utils/appsync-client';
 import { createUser, findUserByEmail } from '../../functions/utils/cognito';
+import { createExternalIdentifierQuery } from '../../functions/utils/external-identifiers';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 import { formatPhoneNumber } from '../utils/formatPhoneNumber';
 import { retryWithBackoff } from '../utils/retryWithBackoff';
@@ -127,11 +128,6 @@ export const handler: Handler<any, any> = async (
   // Collect various custom properties for Cognito
   let customUserProps: Record<string, string> = {};
 
-  const normalizedStripeId = stripeCustomerId.trim();
-  if (normalizedStripeId) {
-    customUserProps['custom:stripe_customer_id'] = normalizedStripeId;
-  }
-
   // Normalize and set phone number with country code
   const normalizedPhoneNumber = phoneNumber.trim();
   const normalizedCountryCode = countryCode.trim();
@@ -161,7 +157,6 @@ export const handler: Handler<any, any> = async (
     'custom:uuid': uuid,
     'custom:migrated_user': 'true',
     'custom:profile_completed': 'true',
-    //'custom:first_promoter_id': firstPromoterId,
     ...customUserProps
   };
 
@@ -236,6 +231,27 @@ export const handler: Handler<any, any> = async (
   );
 
   logger.info('User Profile upsert complete', { response });
+
+  // Create stripe external identifier for user in 3.0
+
+  const normalizedStripeId = stripeCustomerId.trim();
+  if (normalizedStripeId) {
+    logger.info('Stripe Id exists for user, creating external identifier', {
+      normalizedStripeId
+    });
+    await retryWithBackoff(
+      () =>
+        createExternalIdentifierQuery(
+          {
+            owner: cognitoUserId,
+            externalIdentifier: normalizedStripeId,
+            type: 'FIRST_PROMOTER'
+          },
+          logger
+        ),
+      logger
+    );
+  }
 
   return {
     cognitoUserId,

@@ -8,9 +8,9 @@ import {
   syncBrazeUserAttributes
 } from '../../functions/utils/braze';
 import {
-  getUserAttributes,
-  updateUserAttributes
-} from '../../functions/utils/cognito';
+  createExternalIdentifierQuery,
+  getExternalIdentifierQuery
+} from '../../functions/utils/external-identifiers';
 import {
   getCustomerInfo,
   RevenueCatAttribute,
@@ -101,47 +101,52 @@ async function migrateFirstPromoterId(
   family_name: any,
   uuid: any
 ) {
-  const userAttributes = await retryWithBackoff(
+  const externalIdentifiers = await retryWithBackoff(
     () =>
-      getUserAttributes({ userPoolId: USER_POOL_ID, username: cognitoUserId }),
+      getExternalIdentifierQuery(
+        { owner: cognitoUserId, type: { eq: 'FIRST_PROMOTER' } },
+        logger
+      ),
     logger
   );
 
-  // Check if 'custom:first_promoter_id' exists in user attributes
-  if (!userAttributes['custom:first_promoter_id']) {
-    logger.info('first_promoter_id not found in existing user attributes', {
-      userAttributes
-    });
+  let firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
+
+  // Check if 'firstPromoterId' exists in external identifiers
+  if (!firstPromoterId) {
+    logger.info('firstPromoterId not found in external identifiers');
 
     // Set First Promoter
-    const firstPromoterId = await setupFirstpromoterAccount(
+    const firstPromoterUser = await setupFirstpromoterAccount(
       {
         email,
         firstName: given_name,
         lastName: family_name,
-        customUuid: uuid
+        customUuid: uuid,
+        userName: cognitoUserId
       },
       logger
     );
+
+    firstPromoterId = firstPromoterUser?.id?.toString?.();
 
     if (firstPromoterId) {
       logger.info('FP: Setting First Promoter ID', { firstPromoterId });
       await retryWithBackoff(
         () =>
-          updateUserAttributes(
+          createExternalIdentifierQuery(
             {
-              userPoolId: USER_POOL_ID,
-              username: cognitoUserId
+              externalIdentifier: firstPromoterId!,
+              owner: cognitoUserId,
+              type: 'FIRST_PROMOTER'
             },
-            {
-              'custom:first_promoter_id': firstPromoterId
-            }
+            logger
           ),
         logger
       );
     }
   }
-  return userAttributes;
+  return firstPromoterId;
 }
 
 async function updateRevenueCat(
