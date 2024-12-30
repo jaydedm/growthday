@@ -34,7 +34,7 @@ export type MeetingBaseProps = {
   onEndMeetup?(): void;
 };
 
-const prebuiltHostname = 'main.d1y61824qzn3v0.amplifyapp.com';
+const prebuiltHostname = process.env.NEXT_PUBLIC_DAILY_PREBUILT_DOMAIN;
 
 export function MeetingBase({
   meetup,
@@ -135,7 +135,9 @@ export function MeetingBase({
     });
 
     const url = new URL(meetup.roomUrl);
-    url.hostname = prebuiltHostname;
+    if (prebuiltHostname) {
+      url.hostname = prebuiltHostname;
+    }
 
     const callOptions: DailyCallOptions = {
       url: url.toString(),
