@@ -16,6 +16,7 @@ export const revenueCatToBrazeHandler = defineFunction({
  * we limit the batch size to 1.
  */
 const BATCH_SIZE = 1;
+const REPORT_BATCH_FAILURE_ITEMS = false;
 
 export const configureRevenueCatBrazeEvents = (
   backend: Backend,
@@ -31,5 +32,10 @@ export const configureRevenueCatBrazeEvents = (
     })
   );
 
-  subscribeLambda(lambda.resources.lambda, queue, BATCH_SIZE);
+  subscribeLambda(
+    lambda.resources.lambda,
+    queue,
+    REPORT_BATCH_FAILURE_ITEMS,
+    BATCH_SIZE
+  );
 };

@@ -9,6 +9,9 @@ export const stripeWebhookHandler = defineFunction({
   entry: './handler.ts'
 });
 
+// for enabling the partial failure in the batch processing
+const REPORT_BATCH_FAILURE_ITEMS: boolean = true;
+
 export const configureStripeWebhookHandler = (
   backend: Backend,
   construct: StripeWebhookConstruct
@@ -23,5 +26,5 @@ export const configureStripeWebhookHandler = (
     })
   );
 
-  subscribeLambda(lambda, construct.queue);
+  subscribeLambda(lambda, construct.queue, REPORT_BATCH_FAILURE_ITEMS);
 };

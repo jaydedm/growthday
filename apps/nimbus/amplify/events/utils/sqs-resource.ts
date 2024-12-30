@@ -18,11 +18,13 @@ const VISIBILITY_TIMEOUT_30_MINS = cdk.Duration.minutes(30);
 export function subscribeLambda(
   lambda: IFunction,
   queue: Queue,
+  reportBatchItemFailures: boolean = false,
   batchSize: number = DEFAULT_LAMBDA_BATCH_SIZE
 ) {
   lambda.addEventSource(
     new SqsEventSource(queue, {
-      batchSize
+      batchSize,
+      reportBatchItemFailures
     })
   );
 }
