@@ -1663,6 +1663,8 @@
       "purchaseHistoryDescription": "Descriptif",
       "purchaseHistoryInvoices": "Factures",
       "purchaseHistoryTitle": "Historique des achats",
+      "quantity": "Quantité",
+      "scheduledSubscription": "Votre abonnement deviendra <0>{productName} ({price})</0> à la fin du cycle de facturation en cours <1>{StartDate}</1>",
       "subscription": "Abonnement",
       "teamsCancelButtonText": "Annuler les abonnements",
       "teamsCancelConfirmButtonText": "Annuler les abonnements",

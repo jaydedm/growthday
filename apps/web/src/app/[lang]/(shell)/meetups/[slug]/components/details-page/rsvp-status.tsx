@@ -57,7 +57,7 @@ export function RsvpStatus({ meetupSlug }: RsvpStatusProps) {
 
   return (
     <>
-      <RsvpStatusWithMeetup meetup={meetup} />;
+      <RsvpStatusWithMeetup meetup={meetup} />
       <EventAutoRsvp
         parentId={meetup.slugId}
         parentType={EventRsvpParentType.MEETUP}

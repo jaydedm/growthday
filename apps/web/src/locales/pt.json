@@ -1663,6 +1663,8 @@
       "purchaseHistoryDescription": "Descrição",
       "purchaseHistoryInvoices": "Faturas",
       "purchaseHistoryTitle": "Histórico de compras",
+      "quantity": "Quantidade",
+      "scheduledSubscription": "Sua associação mudará para <0>{productName} ({price})</0> no final do ciclo de cobrança atual <1>{</1>startDate}",
       "subscription": "Assinatura",
       "teamsCancelButtonText": "Cancelar assinaturas",
       "teamsCancelConfirmButtonText": "Cancelar assinaturas",

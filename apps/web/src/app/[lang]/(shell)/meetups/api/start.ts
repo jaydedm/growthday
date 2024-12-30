@@ -1,14 +1,9 @@
 import {
-  AssetType,
-  EntityLiveState,
+  MeetupLiveState,
   StartMeetupMutationVariables
 } from '@/__generated__/API';
-import { EntityItem } from '@/api/entities/types';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { produce } from 'immer';
-import { v4 } from 'uuid';
-import { getMeetupQueryKey } from './get/query-options';
 import { useUpdateMeetupInStore } from './use-update-meetup-in-store';
 
 /**
@@ -41,6 +36,7 @@ export function useStartMeetup() {
     onSuccess: async (data, input) => {
       updateMeetup(input.slugId, (old) => {
         old.roomUrl = data?.url ?? null;
+        old.liveState = MeetupLiveState.LIVE;
       });
     }
   });

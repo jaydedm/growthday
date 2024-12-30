@@ -7,6 +7,7 @@ import { useFormatCurrency } from '@/hooks/use-format-currency';
 import { Card, CardContent, CardHeader, Stack } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
+import { Trans } from '@lingui/macro';
 
 export function MyPurchases() {
   const formatCurrency = useFormatCurrency();
@@ -78,6 +79,26 @@ export function MyPurchases() {
                     )}
                   </Typography>
                 </div>
+                {subscription.item.quantity > 1 && (
+                  <div>
+                    <Typography
+                      display="block"
+                      variant="caption"
+                      fontWeight={600}
+                    >
+                      <Trans id="settings.membership-and-billing.quantity">
+                        Quantity
+                      </Trans>
+                    </Typography>
+                    <Typography
+                      display="block"
+                      variant="caption"
+                      fontStyle="italic"
+                    >
+                      {subscription.item.quantity}
+                    </Typography>
+                  </div>
+                )}
                 {!isCurrentMembership && (
                   <>
                     <Box flex={1} />
