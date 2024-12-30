@@ -46,7 +46,8 @@ function calculateParentPlaybackProgress(
       child = {
         entityId: id,
         lastPlayedAt: startOfTimeAt,
-        playbackPercentage: 0
+        playbackPercentage: 0,
+        completeTime: null
       };
     }
 

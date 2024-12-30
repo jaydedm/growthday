@@ -69,6 +69,7 @@ export function AddToCalendarButton({
         forceOverlay
         {...(entity ? { description: entity.description as string } : {})}
         size="5"
+        hideBranding
       />
     </Box>
   );
