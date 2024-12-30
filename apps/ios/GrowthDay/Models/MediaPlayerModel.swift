@@ -44,28 +44,28 @@ class MediaPlayerModel {
                                                name: .AVPlayerItemFailedToPlayToEndTime,
                                                object: AVPlayerInstance.currentItem)
     }
-    
+
     @MainActor
     @objc private func handlePlaybackError(notification: Notification) {
         guard retryCount < maxRetries else {
                errorMessage = "Playback failed."
                return
            }
-           
+
        retryCount += 1
        errorMessage = "Error occurred. Retrying playback..."
-       
+
        let delay: TimeInterval = TimeInterval(5 * retryCount)
-       
+
        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
            self?.recoverPlayback()
        }
     }
-    
+
     private func recoverPlayback() {
         guard let currentItem = AVPlayerInstance.currentItem else { return }
         let currentTime = currentItem.currentTime()
-        
+
         // Try to reload and resume from the current time
         AVPlayerInstance.replaceCurrentItem(with: currentItem)
         AVPlayerInstance.seek(to: currentTime) { [weak self] _ in
@@ -94,9 +94,9 @@ class MediaPlayerModel {
             self?.AVPlayerInstance.replaceCurrentItem(with: currentItem)
         }
     }
-    
 
-    
+
+
     var playbackSpeed: Binding<Float> {
         Binding(
             get: {
@@ -107,10 +107,10 @@ class MediaPlayerModel {
                 self.speed = newRate
             })
     }
-    
+
     var localSliderPosition: Double = 0
     var isEditing: Bool = false
-    
+
     var sliderPosition: Binding<Double> {
         Binding(
             get: {
@@ -184,7 +184,7 @@ class MediaPlayerModel {
             playerItems.forEach { AVPlayerInstance.insert($0!, after: nil )}
             self.mode = playerMode
             speed = 1.0
-            
+
           if autoPlay {
               self.play()
           } else {
@@ -218,7 +218,7 @@ class MediaPlayerModel {
                let currentItem = player.currentItem,
                let duration = player.currentItem?.duration {
                 guard duration.isValid && duration.isNumeric && duration.seconds.isFinite else { return }
-                
+
                 self.createNowPlayingInfo()
                 self.setUpRemoteTransportControls()
 
@@ -317,6 +317,7 @@ class CurrentItem {
     var entityType: EntityType? = nil
     var mediaType: AVMediaType = .video
     var liveState: String? = nil
+    var image: String? = nil
 
     /// Empty initializer
     @MainActor
@@ -335,11 +336,18 @@ class CurrentItem {
             let sharingItems = metadata.filter { $0.key as? String == "shareUrl" }
             let idItems = AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierAssetIdentifier)
             let entityTypeItems =  AVMetadataItem.metadataItems(from: metadata, filteredByIdentifier: .commonIdentifierType)
+            let artworkMetadataItem =  AVMetadataItem.metadataItems(
+              from: metadata,
+              filteredByIdentifier: .commonIdentifierArtwork
+            )
             let mediaTypeItems = metadata.filter { $0.key as? String == "mediaType" }
             let liveStateItems = metadata.filter { $0.key as? String == "liveState" }
 
             if let title = try await titleItems.first?.load(.value) as? String { currentItem.title = title }
             if let description = try await descriptionItems.first?.load(.value) as? String { currentItem.description = description }
+            if let image = try await artworkMetadataItem.first?.load(.value) as? String {
+              currentItem.image = image
+            }
             if let shareUrl = try await sharingItems.first?.load(.stringValue) { currentItem.shareUrl = shareUrl }
             if let id = try await idItems.first?.load(.value) as? String { currentItem.entityId = id }
             if let entityType = try await entityTypeItems.first?.load(.value) { currentItem.entityType =  EntityType(rawValue: entityType as! String) }

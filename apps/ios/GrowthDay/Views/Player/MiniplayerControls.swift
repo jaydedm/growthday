@@ -6,7 +6,7 @@ struct MiniplayerControls: View {
     var body: some View {
         HStack {
             /// Adjust for whether the DF icon or video player is showing in miniplayer
-            if player.currentItem?.mediaType == .text || player.currentItem?.entityType == .dailyfire {
+            if player.currentItem?.mediaType == .text || player.currentItem?.mediaType == .audio || player.currentItem?.entityType == .dailyfire {
                 Spacer(minLength: 16)
             } else {
                 Spacer(minLength: 128)

@@ -1,4 +1,5 @@
 import SwiftUI
+import Kingfisher
 
 struct MediaPlayerView: View {
     @Environment(MediaPlayerModel.self) private var player
@@ -49,23 +50,21 @@ struct MediaPlayerView: View {
                                 .zIndex(3)
                         }
 
-                        if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire {
+                        if player.currentItem?.mediaType != .text && player.currentItem?.entityType != .dailyfire &&  player.currentItem?.mediaType != .audio {
                             VideoPlayerView()
                                 .zIndex(2)
                         }
 
-                        if player.currentItem?.mediaType == .text && player.mode != .minimized {
-                            ScrollView {
-                                RichTextReaderView(Binding(
-                                    get: { player.currentItem?.description ?? "" },
-                                    set: { _ in }
-                                ), foregroundColor: .white)
-                                .background(.black)
-                                .padding(.horizontal, 4)
-                                .truncationMode(.tail)
-                                .typography(.caption)
-                            }
-                            .zIndex(3)
+                        if (player.currentItem?.mediaType == .text || player.currentItem?.mediaType == .audio) && player.mode != .minimized {
+                          if let image = player.currentItem?.image, let url = URL(string: image) {
+                            KFImage(url)
+                              .resizable()
+                              .placeholder {
+                                ProgressView()
+                              }
+                              .aspectRatio(contentMode: .fill)
+                              .zIndex(3)
+                          }
                         }
 
                         BrickedContentOverlay()
@@ -146,6 +145,11 @@ struct MediaPlayerView: View {
             .onChange(of: player.currentItem?.mediaType) {
                 if player.currentItem?.mediaType == .text {
                     viewState.activeTab = .outline
+                }
+            }
+            .onChange(of: player.currentItem?.mediaType) {
+                if player.currentItem?.mediaType == .text ||  player.currentItem?.mediaType == .audio {
+                    player.mode = .portrait
                 }
             }
             .onChange(of: player.currentItem?.entityType) {

@@ -22,25 +22,7 @@ struct PlayerBottomControls: View {
 
     var body: some View {
         if player.mode == .minimized { EmptyView() }
-        else if player.currentItem?.mediaType == .text {
-            VStack {
-                Spacer()
-                HStack {
-                    Spacer()
-                    Button(action: toggleFullscreen) {
-                        SwiftUI.Image(systemName: "viewfinder")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .fontWeight(.thin)
-                            .tint(.iconPrimary)
-                    }
-                }
-                .padding(.horizontal, 16)
-            }
-            .padding(.vertical, 8)
-            .zIndex(10)
-        } else {
+        else if player.currentItem?.mediaType != .text  {
             VStack {
                 Spacer()
                 HStack {
@@ -95,7 +77,7 @@ struct PlayerBottomControls: View {
                         }
                     }
                     
-                    if player.mode != .landscapeFocused{
+                    if player.mode != .landscapeFocused && player.currentItem?.mediaType != .audio {
                         Button(action: toggleFullscreen) {
                             SwiftUI.Image(systemName: "viewfinder")
                                 .resizable()

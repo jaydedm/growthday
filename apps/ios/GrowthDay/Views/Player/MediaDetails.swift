@@ -19,7 +19,6 @@ struct MediaDetails: View {
                                 .typography(.heading4)
                         }
 
-                        if player.currentItem?.mediaType != .text {
                             RichTextReaderView($richTextDescription, foregroundColor: .textSecondary)
                                 .frame(height: 20)
                                 .truncationMode(.tail)
@@ -30,7 +29,7 @@ struct MediaDetails: View {
                             }
                             .typography(.caption)
                             .foregroundStyle(.textPrimary)
-                        }
+                        
                     }
 
                     Spacer()

@@ -25,7 +25,7 @@ extension GraphQLRequest {
                               url
                               imageType
                             }
-                            assets(filter: {assetType: {eq: WISTIA_ID}}) {
+                            assets {
                               items {
                                 id
                                 locator
@@ -46,7 +46,7 @@ extension GraphQLRequest {
                         url
                         imageType
                       }
-                      assets(filter: {assetType: {eq: WISTIA_ID}}) {
+                      assets {
                         items {
                           id
                           locator

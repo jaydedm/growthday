@@ -33,7 +33,7 @@ class CourseLesson: Searchable, Playable {
         self.visibility = entity.visibility
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
+
     init(from recommendedItem: RecommendedItem, recommendationId: String?) {
         self.visibility = recommendedItem.visibility ?? EntityVisibility.public
         self.id = recommendedItem.id
@@ -46,7 +46,7 @@ class CourseLesson: Searchable, Playable {
         self.order = recommendedItem.order ?? 0
         self.recommendationId = recommendationId
     }
-    
+
     init(from searchEntity: SearchHitEntity_source, playbackPercentage: Double? = 0) {
         self.visibility = searchEntity.visibility ?? EntityVisibility.public
         self.id = searchEntity.id
@@ -73,46 +73,66 @@ class CourseLesson: Searchable, Playable {
         self.playbackPercentage = playbackPercentage
         self.requiredEntitlements = entity.requiredEntitlements
     }
-    
-    func getPlaybackUrl() -> URL? {
-        if let locator = assets?.items.first?.locator {
-            let urlString = "https://fast.wistia.com/embed/medias/\(locator).m3u8"
-            return URL(string: urlString)
-        } else {
-            let placeholderUrlString = "https://growthday-static-assets.s3.amazonaws.com/placeholder.mp3"
-            return URL(string: placeholderUrlString)
-        }
-    }
 
-    func getMetadata(isTextMedia: Bool) -> [AVMetadataItem] {
+    func getMetadata(mediaType: AVMediaType) -> [AVMetadataItem] {
         var metadata = defaultMetadata()
-        
-        if isTextMedia {
-            let mediaTypeMetadataItem = AVMutableMetadataItem()
-            mediaTypeMetadataItem.key = "mediaType" as (NSCopying & NSObjectProtocol)?
-            mediaTypeMetadataItem.keySpace = .common
-            mediaTypeMetadataItem.value = "text" as (NSCopying & NSObjectProtocol)?
-            mediaTypeMetadataItem.locale = Locale.current
-           
-            metadata.append(mediaTypeMetadataItem)
-          
-        }
-        
+
+        let mediaTypeMetadataItem = AVMutableMetadataItem()
+        mediaTypeMetadataItem.key = "mediaType" as (NSCopying & NSObjectProtocol)?
+        mediaTypeMetadataItem.keySpace = .common
+        mediaTypeMetadataItem.value = mediaType.rawValue as (NSCopying & NSObjectProtocol)?
+        mediaTypeMetadataItem.locale = Locale.current
+
+        metadata.append(mediaTypeMetadataItem)
         return metadata
     }
 
-    /// Get AVPlayerItems for the current model.
     func asAVPlayerItem() -> AVPlayerItem? {
-        guard let itemUrl = getPlaybackUrl() else { return nil }
-        
-        let playerItem = AVPlayerItem(url: itemUrl)
-        let isTextMedia = itemUrl.absoluteString.contains("placeholder.mp3")
-        
-        let metadata = getMetadata(isTextMedia: isTextMedia)
-        playerItem.externalMetadata = metadata
+        guard let assets = assets?.items else { return nil }
+
+        let videoAssetTypes: Set<AssetType> = [
+            .videoUrl,
+            .vimeoId,
+            .wistiaId,
+            .youtubeId
+        ]
+
+        let videoAssets = assets.filter { videoAssetTypes.contains($0.assetType) }
+        let audioAssets = assets.filter { $0.assetType == .audioUrl }
+
+        var mediaType: AVMediaType = .video
+        let itemUrl: URL?
+
+        if let videoAsset = videoAssets.first {
+            itemUrl = createVideoAssetURL(from: videoAsset)
+        } else if let audioAsset = audioAssets.first {
+            itemUrl = URL(string: audioAsset.locator)
+            mediaType = .audio
+        } else {
+            // Fallback to placeholder URL in-case of text lesson
+            itemUrl = URL(string: "https://growthday-static-assets.s3.amazonaws.com/placeholder.mp3")
+            mediaType = .text
+        }
+
+        guard let validItemUrl = itemUrl else {
+            print("Failed to create URL for media asset.")
+            return nil
+        }
+
+        let playerItem = AVPlayerItem(url: validItemUrl)
+        playerItem.externalMetadata = getMetadata(mediaType: mediaType)
         return playerItem
     }
-    
+
+    private func createVideoAssetURL(from asset: Asset) -> URL? {
+        switch asset.assetType {
+        case .wistiaId:
+            return URL(string: "https://fast.wistia.com/embed/medias/\(asset.locator).m3u8")
+        default:
+            return URL(string: asset.locator)
+        }
+    }
+
     @MainActor
     func action(context: SearchContext) async {
         if let player = context.player, let id = rootEntityId {
@@ -123,6 +143,10 @@ class CourseLesson: Searchable, Playable {
             guard let entity = await GrowthDayAPI.query(request: .getCourse(id: id)) else { return }
             let instance = Course(from: entity)
             let lessons = instance.lessons
+
+            if images == nil {
+                self.images = instance.images
+            }
 
 
             /// Make the tapped course lesson the first in the playlist

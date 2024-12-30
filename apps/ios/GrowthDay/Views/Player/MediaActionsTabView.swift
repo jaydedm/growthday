@@ -39,6 +39,7 @@ struct MediaActionsTabView: View {
             TabView(selection: viewState.activeTabBinding) {
                 if (player.currentItem?.entityType == .courseLesson) {
                     CourseOutlineView()
+                        .id(player.currentItem?.entityId)
                         .tag(MediaActions.outline)
                 }
                 if isChatVisible{
