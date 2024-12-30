@@ -14,12 +14,10 @@ import { ReactNode, useEffect } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { useDebounceCallback } from 'usehooks-ts';
 import noSearchResults from './no-search-results.svg';
-import { NoteListItem } from './note-list-item';
-import { NoteListItemMobile } from './note-list-item-mobile';
 import { NoteListLoading } from './note-list-loading';
 import noteLogo from './note-logo.svg';
 import { NotePageHeader } from './note-page-header';
-import { NotePageHeaderMobile } from './note-page-header-mobile';
+import { NoteListItem } from './note-list-item';
 
 export function NoteList() {
   const query = noteStore.use.query();
@@ -81,13 +79,7 @@ export function NoteList() {
 
   return (
     <Box>
-      {/* TODO: Move this into the PageLayout */}
-      <Box sx={{ display: { xs: 'block', md: 'none' } }}>
-        <NotePageHeaderMobile />
-      </Box>
-      <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-        <NotePageHeader />
-      </Box>
+      <NotePageHeader />
 
       {isLoading && <NoteListLoading />}
 
@@ -123,13 +115,8 @@ export function NoteList() {
             // increaseViewportBy={2500}
             itemContent={(index, note) => {
               return (
-                // <Box key={`note-${note?.id || 'undefined'}-${index}`}>
                 <Box>
-                  {isMediumOrLargerScreen ? (
-                    <NoteListItem note={note} />
-                  ) : (
-                    <NoteListItemMobile note={note} />
-                  )}
+                  <NoteListItem note={note} />
                   {index < (notes || []).length - 1 && <Divider />}
                 </Box>
               );

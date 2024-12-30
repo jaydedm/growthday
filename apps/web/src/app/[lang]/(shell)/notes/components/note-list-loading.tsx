@@ -4,6 +4,48 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
 
+export function CardSkeleton() {
+  return (
+    <>
+      <Box display="flex">
+        <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
+          <Skeleton
+            variant="rectangular"
+            width={'108px'}
+            height={'60px'}
+            sx={{ borderRadius: '8px' }}
+          />
+        </Box>
+
+        <Box flexGrow={1} overflow="hidden">
+          <Box
+            display="flex"
+            flexGrow={1}
+            overflow="hidden"
+            sx={{ justifyContent: 'space-between' }}
+          >
+            <Skeleton
+              variant="rectangular"
+              width={'90px'}
+              height={'30px'}
+              sx={{
+                borderRadius: '12px'
+              }}
+            />
+          </Box>
+
+          <Skeleton variant="text" sx={{ mt: '4px', lineHeight: '32px' }} width={'200px'} />
+        </Box>
+      </Box>
+      {/* Body */}
+      <Box sx={{ mt: 2 }}>
+        <Skeleton variant="text" />
+        <Skeleton variant="text" />
+      </Box>
+    </>
+  )
+}
+
 export function NoteListLoading() {
   return (
     <>
@@ -18,35 +60,7 @@ export function NoteListLoading() {
           borderBottomColor: 'divider'
         }}
       >
-        <Box display="flex">
-          <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Skeleton variant="rectangular" width={'108px'} height={'60px'} />
-          </Box>
-
-          <Box flexGrow={1} overflow="hidden">
-            <Box
-              display="flex"
-              flexGrow={1}
-              overflow="hidden"
-              sx={{ justifyContent: 'space-between' }}
-            >
-              <Skeleton
-                variant="rounded"
-                width={'100px'}
-                height={'22px'}
-                sx={{
-                  borderRadius: '10px'
-                }}
-              />
-            </Box>
-
-            <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
-          </Box>
-        </Box>
-        <Box sx={{ mt: 2 }}>
-          <Skeleton variant="text" />
-          <Skeleton variant="text" />
-        </Box>
+        <CardSkeleton />
       </Paper>
       <Paper
         sx={{
@@ -56,35 +70,7 @@ export function NoteListLoading() {
           borderTopRightRadius: '0'
         }}
       >
-        <Box display="flex">
-          <Box width="120px" flexShrink={0} sx={{ mr: 1 }}>
-            <Skeleton variant="rectangular" width={'108px'} height={'60px'} />
-          </Box>
-
-          <Box flexGrow={1} overflow="hidden">
-            <Box
-              display="flex"
-              flexGrow={1}
-              overflow="hidden"
-              sx={{ justifyContent: 'space-between' }}
-            >
-              <Skeleton
-                variant="rounded"
-                width={'100px'}
-                height={'22px'}
-                sx={{
-                  borderRadius: '10px'
-                }}
-              />
-            </Box>
-
-            <Skeleton variant="text" sx={{ mt: 1 }} width={'200px'} />
-          </Box>
-        </Box>
-        <Box sx={{ mt: 2 }}>
-          <Skeleton variant="text" />
-          <Skeleton variant="text" />
-        </Box>
+        <CardSkeleton />
       </Paper>
     </>
   );

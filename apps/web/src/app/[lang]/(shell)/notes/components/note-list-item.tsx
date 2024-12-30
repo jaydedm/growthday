@@ -1,29 +1,40 @@
-'use client';
-
-import { useUpdateNote } from '@/api/notes/update';
-import { ReadMore } from '@/components/read-more';
-import { RenderHTML } from '@/libs/editor/html';
-import { EditorRef } from '@/libs/editor/types';
-import { noteStore } from '@/stores/note-store';
-import { Trans } from '@lingui/macro';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+'use client'
 import { useEffect, useRef } from 'react';
+import { Trans } from '@lingui/macro';
 import { useDebounceCallback } from 'usehooks-ts';
-import { NoteEditor } from './note-editor';
-import { NoteHeader } from './note-header';
 import {
   NotePinnedState,
   EntityType,
   NoteParentType,
 } from '@/__generated__/API';
 import { NoteItem } from '@/api/notes/types';
+import { EditorRef } from '@/libs/editor/types';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  Box,
+  Button,
+  Typography
+} from '@mui/material';
+import { NoteEditor } from './note-editor';
+import { NoteHeader } from './note-header';
+import { ReadMore } from '@/components/read-more';
+import { RenderHTML } from '@/libs/editor/html';
+import { useUpdateNote } from '@/api/notes/update';
+import { noteStore } from '@/stores/note-store';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export type NoteListItemProps = {
   note: NoteItem;
-};
+}
 
 export function NoteListItem({ note }: NoteListItemProps) {
+  const theme = useTheme();
+  const isSmall = useMediaQuery(theme.breakpoints.down('md'));
   const editorRef = useRef<EditorRef>(null);
   const { mutateAsync: updateNote } = useUpdateNote();
   const selected = noteStore.use.selected();
@@ -61,7 +72,6 @@ export function NoteListItem({ note }: NoteListItemProps) {
   return (
     <Box sx={{ p: 2 }}>
       <NoteHeader note={note} />
-
       {isSelected ? (
         <Box sx={{ mt: 1 }}>
           <NoteEditor
@@ -93,6 +103,16 @@ export function NoteListItem({ note }: NoteListItemProps) {
           <RenderHTML sx={{ minHeight: '50px' }}>{note.content}</RenderHTML>
         </ReadMore>
       )}
+      {isSmall && (
+        <Box sx={{ mt: 1 }}>
+          <Typography
+            component="span"
+            sx={{ fontSize: '12px', lineHeight: '16px' }}
+          >
+            {dayjs.tz(note.createdAt as any).format('MMMM D, YYYY')}
+          </Typography>
+        </Box>
+      )}
     </Box>
-  );
+  )
 }
