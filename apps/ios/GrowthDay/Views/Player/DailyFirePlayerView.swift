@@ -211,7 +211,6 @@ struct DailyFirePlayer: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .allowsHitTesting(true)
-                .environment(\.openURL, OpenURLAction(handler: handleDescriptionLink))
                 
                 Spacer()
             }
@@ -227,18 +226,6 @@ struct DailyFirePlayer: View {
             playbackIcon = "play.fill"
         }
     }
-    
-    private func handleDescriptionLink(_ url: URL) -> OpenURLAction.Result {
-        var path = url.relativePath.dropFirst()
-                            
-        if url.host() == "app.growthday.com",
-           let newUrl = URL(string: "growthday://\(path)") {
-            openUrl(newUrl)
-        }
-        
-        return .handled
-    }
-    
     
     func handlePlayPause() {
         if player.currentItem?.entityType == .dailyfire {
