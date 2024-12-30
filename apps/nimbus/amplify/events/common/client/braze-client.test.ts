@@ -22,6 +22,8 @@ jest.mock('@aws-lambda-powertools/parameters/ssm', () => {
           .fn()
           .mockReturnValueOnce('https://braze')
           .mockResolvedValueOnce('api-key')
+          .mockReturnValueOnce('https://rudderstack')
+          .mockResolvedValueOnce('rudderstack-write-key')
       };
     })
   };

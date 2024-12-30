@@ -1,6 +1,7 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import axios, { AxiosResponse } from 'axios';
+import { sendBrazeEventsToRudderStack } from '../../events/common/client/rudderstack-client';
 import {
   BrazeCustomEvent,
   BrazePurchase,
@@ -116,6 +117,9 @@ export async function brazeTrackUsers(
     );
 
     logger.info('Braze user tracking successful', { data: response.data });
+
+    await sendBrazeEventsToRudderStack(brazeTrackRequest);
+
     return response;
   } catch (error: any) {
     logger.error('Failed to track Braze user', { error: error.toJSON() });

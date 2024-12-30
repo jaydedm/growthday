@@ -1,8 +1,9 @@
-import { BrazeTrackRequest } from '../types/types-braze';
-import axios from 'axios';
-import { getSSMParameter } from '../utils/ssm-utils';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import axios from 'axios';
+import { BrazeTrackRequest } from '../types/types-braze';
+import { getSSMParameter } from '../utils/ssm-utils';
+import { sendBrazeEventsToRudderStack } from './rudderstack-client';
 
 const logger = new Logger({
   serviceName: 'BrazeClient',
@@ -28,6 +29,8 @@ export async function postBrazeUserTrack(request: BrazeTrackRequest) {
 
   logger.info(`Braze response status: ${response?.status}`);
   logger.debug('Braze response', response?.data);
+
+  await sendBrazeEventsToRudderStack(request);
 
   return response;
 }
