@@ -149,9 +149,6 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       identity: event.identity
     });
 
-    const userInfo = await getUserInfo(logger, username, paymentMethodId);
-    logger.debug('Retrieved user info', { userInfo });
-
     const { skipCreditCard, trialDays, entitlementId } =
       await getOfferingDetails(offeringId, priceId);
     logger.debug('Retrieved offering details', {
@@ -159,6 +156,14 @@ export const handler: Schema['updateSubscription']['functionHandler'] = async (
       trialDays,
       entitlementId
     });
+
+    const userInfo = await getUserInfo(
+      logger,
+      username,
+      paymentMethodId,
+      skipCreditCard
+    );
+    logger.debug('Retrieved user info', { userInfo });
 
     if (skipCreditCard) {
       logger.info('Skipping credit card and granting entitlement', {

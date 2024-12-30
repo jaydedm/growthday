@@ -76,12 +76,14 @@ function mapMetadata(
 export async function getUserInfo(
   logger: Logger,
   username: string,
-  inputPaymentMethodId?: string | null
+  inputPaymentMethodId?: string | null,
+  skipStripeCheck?: boolean
 ): Promise<UserInfo> {
   logger.debug('Fetching user info from Cognito', {
     username,
     userPoolId,
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    skipStripeCheck
   });
 
   const userAttributes = await getUserAttributes({ userPoolId, username });
@@ -107,35 +109,37 @@ export async function getUserInfo(
     throw new Error('UUID_NOT_FOUND');
   }
 
-  if (inputPaymentMethodId && paymentMethodId !== inputPaymentMethodId) {
-    const updateStripePaymentMethodResult = await updateStripePaymentMethod({
-      logger,
-      paymentMethodId: inputPaymentMethodId,
-      existingStripeCustomerId: stripeCustomerId,
-      existingPaymentMethodId: paymentMethodId,
-      username,
-      email
-    });
+  if (!skipStripeCheck) {
+    if (inputPaymentMethodId && paymentMethodId !== inputPaymentMethodId) {
+      const updateStripePaymentMethodResult = await updateStripePaymentMethod({
+        logger,
+        paymentMethodId: inputPaymentMethodId,
+        existingStripeCustomerId: stripeCustomerId,
+        existingPaymentMethodId: paymentMethodId,
+        username,
+        email
+      });
 
-    stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
-    paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
-  }
+      stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
+      paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
+    }
 
-  if (!stripeCustomerId) {
-    logger.error('Stripe customer ID not found in user attributes', {
-      username,
-      userAttributes
-    });
-    throw new Error('STRIPE_CUSTOMER_NOT_FOUND');
-  }
+    if (!stripeCustomerId) {
+      logger.error('Stripe customer ID not found in user attributes', {
+        username,
+        userAttributes
+      });
+      throw new Error('STRIPE_CUSTOMER_NOT_FOUND');
+    }
 
-  if (!paymentMethodId) {
-    logger.error('Payment method not found in user attributes', {
-      username,
-      stripeCustomerId,
-      userAttributes
-    });
-    throw new Error('PAYMENT_METHOD_NOT_FOUND');
+    if (!paymentMethodId) {
+      logger.error('Payment method not found in user attributes', {
+        username,
+        stripeCustomerId,
+        userAttributes
+      });
+      throw new Error('PAYMENT_METHOD_NOT_FOUND');
+    }
   }
 
   const userInfo = {
