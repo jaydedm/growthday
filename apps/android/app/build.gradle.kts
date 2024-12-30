@@ -9,7 +9,7 @@ plugins {
   id("org.jetbrains.kotlin.plugin.compose")
   id("org.jetbrains.kotlin.plugin.serialization")
   id("com.datadoghq.dd-sdk-android-gradle-plugin") version "1.14.0"
-  id("com.google.dagger.hilt.android") version "2.53"
+  id("com.google.dagger.hilt.android") version "2.54"
   id("com.google.devtools.ksp") version "2.1.0-1.0.29"
 }
 
@@ -92,14 +92,14 @@ datadog {
 }
 
 dependencies {
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.3")
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.5")
   implementation("androidx.recyclerview:recyclerview:1.3.2")
-  val composeBom = platform("androidx.compose:compose-bom:2024.11.00")
-  val navVersion = "2.8.4"
-  val hiltVersion = "2.53"
+  val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
+  val navVersion = "2.8.5"
+  val hiltVersion = "2.54"
   val androidxHiltVersion = "1.2.0"
   val roomVersion = "2.6.1"
-  val lottieVersion = "6.6.1"
+  val lottieVersion = "6.6.2"
 
   implementation("com.airbnb.android:lottie-compose:$lottieVersion")
   implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
@@ -114,8 +114,8 @@ dependencies {
   ksp("androidx.room:room-compiler:$roomVersion")
 
   // Branch IO
-  implementation("io.branch.sdk.android:library:5.14.0")
-  implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
+  implementation("io.branch.sdk.android:library:5.15.0")
+  implementation("com.google.android.gms:play-services-ads-identifier:18.2.0")
 
   // Hilt deps
   implementation("com.google.dagger:hilt-android:$hiltVersion")
@@ -132,54 +132,54 @@ dependencies {
   implementation("androidx.compose.runtime:runtime-livedata")
   implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
   implementation("androidx.constraintlayout:constraintlayout-compose:1.1.0")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
+  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1")
   implementation("io.coil-kt:coil-compose:2.7.0")
-  implementation("com.github.jeziellago:compose-markdown:0.5.4")
+  implementation("com.github.jeziellago:compose-markdown:0.5.6")
   implementation("com.google.accompanist:accompanist-swiperefresh:0.36.0")
   implementation("androidx.datastore:datastore-preferences:1.1.1")
-  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 
   // Amplify deps
-  implementation("com.amplifyframework:aws-api:2.25.0")
-  implementation("com.amplifyframework:aws-auth-cognito:2.25.0")
-  implementation("com.amplifyframework:aws-datastore:2.25.0")
-  implementation("com.amplifyframework:aws-storage-s3:2.25.0")
-  implementation("com.amplifyframework:core-kotlin:2.25.0")
+  implementation("com.amplifyframework:aws-api:2.25.1")
+  implementation("com.amplifyframework:aws-auth-cognito:2.25.1")
+  implementation("com.amplifyframework:aws-datastore:2.25.1")
+  implementation("com.amplifyframework:aws-storage-s3:2.25.1")
+  implementation("com.amplifyframework:core-kotlin:2.25.1")
 
   // Core deps
   implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
-  implementation("org.jetbrains.kotlin:kotlin-reflect:2.1.0")
+  implementation("org.jetbrains.kotlin:kotlin-reflect:2.1.20-rigel-310")
   implementation("com.google.code.gson:gson:2.11.0")
   implementation("androidx.core:core-ktx:1.15.0")
   implementation("androidx.appcompat:appcompat:1.7.0")
   implementation("androidx.navigation:navigation-compose:$navVersion")
-  implementation("androidx.media3:media3-exoplayer:1.5.0")
-  implementation("androidx.media3:media3-exoplayer-hls:1.5.0")
-  implementation("androidx.media3:media3-session:1.5.0")
-  implementation("androidx.media3:media3-ui:1.5.0")
-  implementation("androidx.media3:media3-cast:1.5.0")
+  implementation("androidx.media3:media3-exoplayer:1.5.1")
+  implementation("androidx.media3:media3-exoplayer-hls:1.5.1")
+  implementation("androidx.media3:media3-session:1.5.1")
+  implementation("androidx.media3:media3-ui:1.5.1")
+  implementation("androidx.media3:media3-cast:1.5.1")
   implementation("com.google.android.gms:play-services-cast-framework:22.0.0")
   implementation("androidx.activity:activity-compose:1.9.3")
   implementation("androidx.constraintlayout:constraintlayout:2.2.0")
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
-  implementation("androidx.navigation:navigation-ui-ktx:2.8.4")
+  implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
   implementation("com.rudderstack.android.sdk:core:1.26.0")
-  implementation("com.revenuecat.purchases:purchases:8.10.4")
-  implementation("com.revenuecat.purchases:purchases-ui:8.10.4")
+  implementation("com.revenuecat.purchases:purchases:8.10.6")
+  implementation("com.revenuecat.purchases:purchases-ui:8.10.6")
   implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
-  implementation("com.github.statsig-io:android-sdk:4.36.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.16.0")
-  implementation("com.datadoghq:dd-sdk-android-ndk:2.16.0")
-  implementation("com.datadoghq:dd-sdk-android-logs:2.16.0")
-  implementation("androidx.compose.material:material-icons-extended:1.7.5")
-  implementation("androidx.compose.material:material:1.7.5")
+  implementation("com.github.statsig-io:android-sdk:4.37.0")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.16.1")
+  implementation("com.datadoghq:dd-sdk-android-ndk:2.16.1")
+  implementation("com.datadoghq:dd-sdk-android-logs:2.16.1")
+  implementation("androidx.compose.material:material-icons-extended:1.7.6")
+  implementation("androidx.compose.material:material:1.7.6")
   implementation("androidx.work:work-runtime-ktx:2.10.0")
-  implementation("org.wordpress:aztec:1094-3c5f72f2af49d7ff40783d34c44ef04aca092cff")
+  implementation("org.wordpress:aztec:1095-71f2112f1f20c26268be9117d7f6776f41361872")
   implementation("com.hbb20:ccp:2.7.3")
-  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.51")
-  implementation("co.daily:client:0.27.0")
-  implementation("com.google.accompanist:accompanist-permissions:0.36.0")
+  implementation("com.googlecode.libphonenumber:libphonenumber:8.13.52")
+  implementation("co.daily:client:0.28.0")
+  implementation("com.google.accompanist:accompanist-permissions:0.37.0")
   implementation("com.google.accompanist:accompanist-pager:0.36.0")
 
   // Braze deps
@@ -191,8 +191,8 @@ dependencies {
   testImplementation("androidx.room:room-testing:$roomVersion")
   testImplementation("junit:junit:4.13.2")
   testImplementation("org.robolectric:robolectric:4.14.1")
-  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
-  testImplementation("io.mockk:mockk:1.13.13")
+  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
+  testImplementation("io.mockk:mockk:1.13.14")
   testImplementation("androidx.arch.core:core-testing:2.2.0")
 
   // Integration test deps
@@ -201,16 +201,16 @@ dependencies {
   androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
   androidTestImplementation("androidx.test:runner:1.6.2")
   androidTestImplementation("androidx.test.ext:junit-ktx:1.2.1")
-  androidTestImplementation("io.mockk:mockk-android:1.13.13")
+  androidTestImplementation("io.mockk:mockk-android:1.13.14")
   androidTestImplementation("androidx.test:core-ktx:1.6.1")
   debugImplementation("androidx.compose.ui:ui-test-manifest")
   debugImplementation("androidx.compose.ui:ui-tooling")
 
   // Camera preview deps
-  implementation("androidx.camera:camera-camera2:1.4.0")
-  implementation("androidx.camera:camera-lifecycle:1.4.0")
-  implementation("androidx.camera:camera-view:1.4.0")
-  implementation("androidx.camera:camera-core:1.4.0")
+  implementation("androidx.camera:camera-camera2:1.4.1")
+  implementation("androidx.camera:camera-lifecycle:1.4.1")
+  implementation("androidx.camera:camera-view:1.4.1")
+  implementation("androidx.camera:camera-core:1.4.1")
 
   modules {
     module("org.commonmark:commonmark") {
