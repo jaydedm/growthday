@@ -30,7 +30,9 @@ export function ConfirmNavigationProvider({ children }: PropsWithChildren) {
 }
 
 export function useConfirmNavigation(shouldConfirm = true) {
-  const [, setConfirmNavigation] = useContext(ConfirmNavigationContext);
+  const [confirmNavigation, setConfirmNavigation] = useContext(
+    ConfirmNavigationContext
+  );
   const { i18n } = useLingui();
 
   useEffect(() => {
@@ -52,4 +54,7 @@ export function useConfirmNavigation(shouldConfirm = true) {
       };
     }
   }, [setConfirmNavigation, shouldConfirm, i18n]);
+
+  // Return the current global state - whether direct navigation is blocked by confirmation
+  return { willConfirm: confirmNavigation };
 }

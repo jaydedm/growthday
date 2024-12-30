@@ -231,12 +231,33 @@ export function Meeting({ meetupSlug }: MeetingProps) {
 
   const isJoined = meetupsStore.useTracked.isJoined(meetupSlug);
 
+  // Check if meetup is in the correct state for a live meeting
+  const shouldShowMeeting = !!(meetup && isMeetupLive(meetup) && isJoined);
+
+  /**
+   * Block navigation from this page via confirmation
+   * Should ask for confirmation is the meetup corresponds to a live meeting
+   * willConfirmNavigation = The current global state which indicates if the navigation will need confirmation
+   * shouldShowMeeting = condition when the navigation should be blocked
+   *
+   * willConfirmNavigation and shouldShowMeeting can be out of sync since the global state is updated later in a side effect
+   * When shouldShowMeeting is updated
+   */
+  const { willConfirm: willConfirmNavigation } =
+    useConfirmNavigation(shouldShowMeeting);
+
   const router = useRouter();
+  const onMeetingNotLive = useStableCallback(() => {
+    router.replace(urlJoin('meetups', meetupSlug));
+  });
+
+  // when the meetup state is not live and navigation confirmation is not needed
+  // navigate to the details page
   useEffect(() => {
-    if (!isJoined) {
-      router.replace(urlJoin('meetups', meetupSlug));
+    if (!shouldShowMeeting && !willConfirmNavigation) {
+      onMeetingNotLive();
     }
-  }, [isJoined, meetupSlug, router]);
+  }, [onMeetingNotLive, shouldShowMeeting, willConfirmNavigation]);
 
   const endDialogState = usePopupState({
     variant: 'dialog'
@@ -245,9 +266,6 @@ export function Meeting({ meetupSlug }: MeetingProps) {
   const onEnd = useStableCallback(() => {
     endDialogState.open();
   });
-
-  const shouldShowMeeting = !!(meetup && isMeetupLive(meetup) && isJoined);
-  useConfirmNavigation(shouldShowMeeting && !endDialogState.isOpen);
 
   if (!shouldShowMeeting) {
     return null;
