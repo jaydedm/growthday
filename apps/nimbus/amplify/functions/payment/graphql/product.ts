@@ -14,11 +14,13 @@ export const listProductByStoreGraphqlQuery = /* GraphQL */ `
     $store: ProductStore = STRIPE_GROWTHDAYINC
     $limit: Int = 500
     $subscriptionGroup: ModelStringKeyConditionInput
+    $filter: ModelProductFilterInput
   ) {
     listProductByStore: listProductByStoreAndSubscriptionGroup(
       store: $store
       limit: $limit
       subscriptionGroup: $subscriptionGroup
+      filter: $filter
     ) {
       items {
         id
@@ -62,11 +64,13 @@ export async function listProductByStore(
   {
     store: store,
     limit,
-    subscriptionGroup
+    subscriptionGroup,
+    priceId
   }: {
     store?: EnumProductStore;
     limit?: number;
     subscriptionGroup?: EnumProductSubscriptionGroup;
+    priceId?: string;
   } = {}
 ) {
   try {
@@ -78,7 +82,8 @@ export async function listProductByStore(
         limit,
         ...(subscriptionGroup
           ? { subscriptionGroup: { eq: subscriptionGroup } }
-          : {})
+          : {}),
+        ...(priceId ? { filter: { priceId: { eq: priceId } } } : {})
       }
     })) as GraphQLResult<{
       listProductByStore?: { items?: ProductByStore[] };

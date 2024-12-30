@@ -18,6 +18,7 @@ export type CheckTeamStatusInput = {
 
 export type CheckTeamStatusOutput = {
   newUsedSeats: number;
+  teamPriceId: string | null | undefined;
 };
 
 export const handler: Handler<
@@ -73,6 +74,7 @@ export const handler: Handler<
   const newUsedSeats = (team.usedSeats ?? 0) + membersCount;
   logger.info('checkTeamStatus function completed', { newUsedSeats });
   return {
-    newUsedSeats
+    newUsedSeats,
+    teamPriceId: team.stripePriceId
   };
 };

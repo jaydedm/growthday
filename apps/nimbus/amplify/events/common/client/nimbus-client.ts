@@ -63,6 +63,37 @@ export async function fetchProduct(
   }
 }
 
+/**
+ * Fetches product mapping by price id.
+ * Only Stripe products do have `priceId`. For all other products,
+ * the `priceId` is `null` or empty.
+ */
+export async function fetchProductByPriceId(
+  priceId: string | null | undefined = null
+): Promise<NimbusProduct> {
+  const response = (await appsyncClient.graphql({
+    query: fetchProductByPriceIdQuery,
+    variables: { priceId }
+  })) as GraphQLResult<{
+    listProducts: {
+      items: NimbusProduct[];
+    };
+  }>;
+
+  logger.info('Appsync Response', {
+    data: JSON.stringify(response?.data, null, 2)
+  });
+
+  const result =
+    (response?.data?.listProducts?.items[0] as NimbusProduct) ?? null;
+
+  if (result) {
+    return result;
+  } else {
+    throw new Error(`Product for priceId: ${priceId} not found.`);
+  }
+}
+
 export const fetchProductByProductIdQuery = /* GraphQL */ `
   query fetchProduct($store: ProductStore!, $productId: String!) {
     listProductByProductIdAndStoreAndPriceId(
@@ -100,6 +131,32 @@ export const fetchProductByProductIdAndPriceIdQuery = /* GraphQL */ `
       filter: { store: { eq: $store }, priceId: { eq: $priceId } }
       limit: 1000
     ) {
+      items {
+        id
+        billingInterval
+        businessUnit
+        entitlements {
+          identifier
+          revenueCatEntitlementId
+        }
+        name
+        priceId
+        productCategory
+        productId
+        productNamespace
+        store
+      }
+    }
+  }
+`;
+
+export const fetchProductByPriceIdQuery = `
+  query fetchProduct(
+    $priceId: String
+  ) {
+    listProducts(
+      filter: {priceId: {eq: $priceId}}
+    ){
       items {
         id
         billingInterval

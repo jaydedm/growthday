@@ -120,6 +120,36 @@ export async function getEntitlement(
   return entitlement;
 }
 
+export async function createUserAndGrantEntitlement(
+  customerUuid: string,
+  email: string,
+  name: string,
+  entitlementId: string,
+  endTimeMs: number
+): Promise<any> {
+  // create or get customer
+  await getCustomerInfo(customerUuid);
+
+  let attributes: Record<
+    RevenueCatAttributes | string,
+    RevenueCatAttribute | null
+  > = {};
+
+  if (name) {
+    attributes[RevenueCatAttributes.DISPLAY_NAME] = { value: name };
+  }
+
+  if (email) {
+    attributes[RevenueCatAttributes.EMAIL] = { value: email };
+  }
+
+  // Update the RC user with new attributes
+  const res = await updateSubscriberAttributes(customerUuid, attributes);
+
+  // grant the entitlement
+  await grantEntitlement(customerUuid, entitlementId, endTimeMs);
+}
+
 /**
  * Grants an entitlement to a user in RevenueCat
  *
@@ -133,6 +163,8 @@ export async function grantEntitlement(
   endTimeMs: number
 ): Promise<void> {
   try {
+    await getCustomerInfo(userId);
+
     await axios.post(
       `${revenueCatApiBaseUrl}subscribers/${userId}/entitlements/${entitlementId}/promotional`,
       {

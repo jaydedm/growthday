@@ -50,7 +50,7 @@ Flow Diagram:
 [End]
 
 Notes:
-"Invitation Steps" includes sending either an information email (for existing users) 
+"Invitation Steps" includes sending either an information email (for existing users)
    or an invite email (for new users).
 */
 
@@ -295,6 +295,58 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
       );
   }
 
+  private createGrantEntitlementStep() {
+    const grantEntitlementHandler = new nodeJsLambda.NodejsFunction(
+      this.stack,
+      'GrantEntitlementHandler',
+      {
+        runtime: lambda.Runtime.NODEJS_20_X,
+        entry: url.fileURLToPath(
+          new URL('./handlers/grant-entitlement.ts', import.meta.url)
+        ),
+        environment: {
+          LOG_LEVEL: 'INFO',
+          DATA_GRAPHQL_ENDPOINT: this.backend.data.graphqlUrl,
+          POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
+          POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true'
+        },
+        timeout: cdk.Duration.seconds(30)
+      }
+    );
+
+    // Grant permissions to the Lambda to interact with AppSync
+    this.backend.data.resources.graphqlApi.grantQuery(grantEntitlementHandler);
+
+    overrideParameterStorePermissions(grantEntitlementHandler);
+
+    return new stepfunctions_tasks.LambdaInvoke(
+      this.stack,
+      'GrantEntitlementTask',
+      {
+        lambdaFunction: grantEntitlementHandler,
+        inputPath: '$',
+        resultPath: '$.grantEntitlementResult',
+        resultSelector: { 'payload.$': '$.Payload' }
+      }
+    )
+      .addRetry({
+        maxAttempts: 3,
+        interval: cdk.Duration.seconds(5),
+        backoffRate: 2.0
+      })
+      .addCatch(
+        new stepfunctions.Pass(this.stack, 'GrantEntitlementError', {
+          result: stepfunctions.Result.fromObject({
+            success: false,
+            error: 'Failed to grant entitlement to the user'
+          })
+        }),
+        {
+          resultPath: '$.grantEntitlementError'
+        }
+      );
+  }
+
   private createUpdateTeamSeatsStep() {
     const updateTeamSeatsHandler = new nodeJsLambda.NodejsFunction(
       this.stack,
@@ -353,12 +405,13 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
   public createWorkflow() {
     const checkTeamStatusTask = this.createCheckTeamStatusStep();
     const addTeamMemberTask = this.createAddTeamMemberStep();
+    const grantEntitlementTask = this.createGrantEntitlementStep();
 
     // Emails steps, and next steps provided
     const invitationSteps = this.getInvitationSteps({
       sendInfoEmail: this.createInformationEmailStep(),
       sendInviteEmail: this.createInviteEmailStep(),
-      nextStep: addTeamMemberTask
+      nextStep: addTeamMemberTask.next(grantEntitlementTask)
     });
 
     const mapInputForInvitation = new stepfunctions.Pass(
@@ -372,6 +425,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
             'lastName.$': '$.member.lastName'
           },
           'teamId.$': '$.teamId',
+          'teamPriceId.$': '$.teamPriceId',
           'adminUsername.$': '$.adminUsername',
           'adminUuid.$': '$.adminUuid'
         }
@@ -394,7 +448,8 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
         'member.$': '$$.Map.Item.Value',
         'adminUsername.$': '$.adminUsername',
         'adminUuid.$': '$.adminUuid',
-        'teamId.$': '$.teamId'
+        'teamId.$': '$.teamId',
+        'teamPriceId.$': '$.checkTeamStatusResult.payload.teamPriceId'
       },
       resultPath: '$.mapResults'
     }).itemProcessor(processTeamInvite);
@@ -428,7 +483,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
   };
 
   /*
-    To avoid circular dependency loop, a custom resource will update the lambda's permissions and 
+    To avoid circular dependency loop, a custom resource will update the lambda's permissions and
     environment variables. It is set to deploy after the data and invitation stack
   */
 

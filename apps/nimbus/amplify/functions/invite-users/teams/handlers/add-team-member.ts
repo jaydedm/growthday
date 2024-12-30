@@ -20,8 +20,9 @@ export type AddTeamMemberInput = {
   };
   userResult: {
     payload: {
+      customUuid: string;
       sub: string;
-    }
+    };
   };
   owner: string;
   teamId: string;
@@ -39,7 +40,9 @@ export const handler: Handler<AddTeamMemberInput, AddTeamMemberOutput> = async (
   logger.addContext(context);
   const {
     user: { firstName, lastName, email },
-    userResult: {payload: {sub: owner}},
+    userResult: {
+      payload: { sub: owner }
+    },
     teamId
   } = event;
 
