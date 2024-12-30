@@ -45,17 +45,6 @@ function getSearchParams(ctx) {
   filters.push({
     term: { visibility: 'PUBLIC' }
   });
-  if (!tags || !tags.includes('ultra')) {
-    filters.push({
-      bool: {
-        must_not: {
-          terms: {
-            tags: ['ultra']
-          }
-        }
-      }
-    });
-  }
 
   if (isValidString(entityType)) {
     filters.push({
@@ -105,7 +94,22 @@ function getSearchParams(ctx) {
       terms: { tags }
     });
   }
+  // If we are searching for ULTRA or CHPC content then include those tags
+  // Otherwise exclude them.
+  if (!tags || !(tags.includes('ultra') || tags.includes('chpc'))) {
+    // Exclude 'ultra' and 'chpc' tags if not specifically requested
+    filters.push({
+      bool: {
+        must_not: {
+          terms: {
+            tags: ['ultra', 'chpc']
+          }
+        }
+      }
+    });
+  }
 
+  // Even in the CHPC shelf, we only want to show content that the user has entitlements.
   if (restrictedEntitlements.length > 0) {
     filters.push({
       bool: {

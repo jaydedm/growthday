@@ -1,6 +1,7 @@
 import { util } from '@aws-appsync/utils';
 
 const restrictedEntitlements = [
+  '06_ULTRA',
   '03_CHPC_NEW',
   '03_CHPC_ACTIVE',
   '03_CHPC_CHARGE',
