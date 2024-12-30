@@ -26,26 +26,31 @@ export function NoteEditor({
 }: NoteEditorProps) {
   const { i18n } = useLingui();
   const maxLength = 350000;
-
+  const minHeight = {
+    xs: 'calc(100vh - 49px)',
+    lg: 'calc(100vh - 113px)'
+  };
   return (
     <>
       <Editor
-        ContainerProps={
-          fill
-            ? {
-                minHeight: {
-                  xs: 'calc(100vh - 49px)',
-                  lg: 'calc(100vh - 115px)'
-                },
-                maxHeight: undefined
+        ContainerProps={{
+          ...(fill ? {
+            sx: {
+              minHeight,
+              '> div': {
+                minHeight,
+                '> div': {
+                  borderRadius: '0'
+                }
               }
-            : {}
-        }
+            }
+          } : {}),
+        }}
         sx={
           fill
             ? {
-                backgroundColor: 'background.paper'
-              }
+              backgroundColor: 'background.paper'
+            }
             : {}
         }
         ref={editorRef}
