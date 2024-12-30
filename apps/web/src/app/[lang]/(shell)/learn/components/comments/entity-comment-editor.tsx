@@ -156,7 +156,6 @@ export function EntityCommentsEditor({
         autoHideToolbar
         autoExpandToolbar
         noBorder
-        autofocus="start"
         ref={editorRef}
         content={value}
         editable={isEntitled}
@@ -178,6 +177,7 @@ export function EntityCommentsEditor({
               }
             : undefined
         }
+        {...(isSecondary ? {autofocus: "start"} : {})}
       />
 
       {enableImageUpload && (
