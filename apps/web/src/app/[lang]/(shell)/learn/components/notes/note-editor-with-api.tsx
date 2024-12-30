@@ -100,9 +100,11 @@ export function NotesEditorWithApi({
     { maxWait: 5000 } // Save at most every 5 seconds while typing
   );
 
+  const skeletonHeight = fill ? 'calc(100vh - 113px)' : 110;
+
   return (
     <>
-      {isLoading && <Skeleton variant="rounded" width={'100%'} height={110} />}
+      {isLoading && <Skeleton variant="rectangular" width={'100%'} height={skeletonHeight} />}
       {!isLoading && (
         <>
           <NoteEditor
