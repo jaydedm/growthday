@@ -17,7 +17,7 @@ class Leaderboards {
     var referralsNextToken: String? = nil
     var selectedMonth: Date = Date()
     
-    let currentMonth: String = Date().formatted(as: "YYYY-MM")
+    let currentMonth: String = Date().formatted(as: "yyyy-MM")
     
     @MainActor
     func onAppear() async {
@@ -28,7 +28,7 @@ class Leaderboards {
     
     @MainActor
     func getOwnerLeaderboard() async {
-        if let response = await GrowthDayAPI.query(request: .listOwnerLeaderboard(for: selectedMonth.formatted(as: "YYYY-MM"))) {
+        if let response = await GrowthDayAPI.query(request: .listOwnerLeaderboard(for: selectedMonth.formatted(as: "yyyy-MM"))) {
             withAnimation {
                 ownerLeaderboard = response.items.first
             }
@@ -37,7 +37,7 @@ class Leaderboards {
     
     @MainActor
     func getStreaksLeaderboard() async {
-        if let response = await GrowthDayAPI.query(request: .listLeaderboardStreaks(for: selectedMonth.formatted(as: "YYYY-MM"))) {
+        if let response = await GrowthDayAPI.query(request: .listLeaderboardStreaks(for: selectedMonth.formatted(as: "yyyy-MM"))) {
             withAnimation {
                 streaksLeaderboard = response.items
                 streaksNextToken = response.nextToken
