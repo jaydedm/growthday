@@ -4,6 +4,9 @@ import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import type { Backend } from '../../../backend';
 import { getResourceName } from '../../../utils/get-resource-name';
 
+export const postSignupWorkerQueueId = 'PostSignupWorkerQueue'
+
+
 function createSqsResource(backend: Backend) {
   const stack = backend.stack;
 
@@ -16,8 +19,8 @@ function createSqsResource(backend: Backend) {
     }
   );
 
-  return new sqs.Queue(stack, 'PostSignupWorkerQueue', {
-    queueName: getResourceName('PostSignupWorkerQueue'),
+  return new sqs.Queue(stack, postSignupWorkerQueueId, {
+    queueName: getResourceName(postSignupWorkerQueueId),
     visibilityTimeout: cdk.Duration.seconds(10),
     deadLetterQueue: {
       maxReceiveCount: 1,

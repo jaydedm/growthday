@@ -6,6 +6,10 @@ import * as stepfunctions_tasks from 'aws-cdk-lib/aws-stepfunctions-tasks';
 import url from 'node:url';
 import { Backend } from '../../backend';
 import { overrideParameterStorePermissions } from '../../utils/override-parameter-store-permissions';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import { postSignupWorkerQueueId } from '../auth/post-signup-worker/overrides';
+import { getResourceName } from '../../utils/get-resource-name';
 
 /*
 InviteUserWorkflow Flow Diagram:
@@ -49,7 +53,7 @@ Notes:
  *
  * This class provides a modular and reusable set of steps for user invitation workflows.
  * It is designed to be flexible and can be integrated into various types of workflows
- * that involve exisitng or new user invitation
+ * that involve existing or new user invitation
  *
  * Key Features:
  * - Modular design: Each step (check user, create user) is implemented as a separate method.
@@ -147,6 +151,19 @@ export class InviteUserWorkflow {
   // Create new user - Step 1: Create user account
   private createUserStep() {
     const userPool = this.backend.auth.resources.userPool;
+    // Get the SQS queue reference
+    const postSignupWorkerQueue = sqs.Queue.fromQueueAttributes(
+      this.backend.stack,
+      `InviteUsersPostSignupWorkerQueue-${this.stack.stackName}`,
+      {
+        queueName: getResourceName(postSignupWorkerQueueId),
+        queueArn: this.backend.stack.formatArn({
+          service: 'sqs',
+          resource: getResourceName(postSignupWorkerQueueId)
+        })
+      }
+    );
+
     const createUser = new nodeJsLambda.NodejsFunction(
       this.stack,
       'CreateUserHandler',
@@ -160,11 +177,14 @@ export class InviteUserWorkflow {
           POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
           POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
           USER_POOL_ID: userPool.userPoolId,
-          DATA_GRAPHQL_ENDPOINT: this.backend.data.graphqlUrl
+          DATA_GRAPHQL_ENDPOINT: this.backend.data.graphqlUrl,
+          SQS_QUEUE_URL: postSignupWorkerQueue.queueUrl
         },
         timeout: cdk.Duration.seconds(20)
       }
     );
+
+    postSignupWorkerQueue.grantSendMessages(createUser);
 
     this.backend.data.resources.graphqlApi.grantQuery(createUser);
     this.backend.data.resources.graphqlApi.grantMutation(createUser);
