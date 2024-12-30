@@ -262,10 +262,19 @@ export function CreateJournal({
               <StyledTab
                 key={id}
                 value={id}
+                onMouseDown={(event: React.MouseEvent) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }}
                 onClick={(event) => handleTabChange(event, id)}
                 icon={<Icon />}
                 iconPosition="start"
                 data-testid={`journal-tab-${id}`}
+                sx={{
+                  '&.Mui-selected': {
+                    cursor: 'default',
+                  },
+                }}
                 label={
                   <>
                     {i18n.t(title)}
