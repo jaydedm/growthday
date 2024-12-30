@@ -3,6 +3,7 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { SQSEvent, SQSBatchResponse, SQSHandler, SQSRecord } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+import { createExternalIdentifierQuery } from '../../utils/external-identifiers';
 import { checkKeycloakUserExists } from '../../utils/keycloak';
 import {
   upsertUserProfile,
@@ -21,15 +22,15 @@ const logger = new Logger({
 
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
-type SqsRecordData = {
+export type PostSignupInput = {
   setupPassword?: boolean;
   email: string;
-  userName?: string;
+  userName: string;
   uuid?: string;
   userAttributes?: Record<string, string>;
 };
 
-const parseSQSMessage = (record: SQSRecord): SqsRecordData => {
+const parseSQSMessage = (record: SQSRecord): PostSignupInput => {
   try {
     return JSON.parse(record.body);
   } catch (error) {
@@ -58,53 +59,66 @@ export const handler: SQSHandler = async (
         const userAttributesToUpdate: Record<string, string> = {};
 
         const keycloakUser = await checkKeycloakUserExists(email);
-        const customUuid = keycloakUser?.userId || userName || uuid;
+        const customUuid = uuid || keycloakUser?.userId || userName;
 
-        if (customUuid) {
-          userAttributesToUpdate['custom:uuid'] = customUuid;
+        const formattedName = formatUserName(
+          {
+            given_name:
+              keycloakUser?.firstName || userAttributes?.given_name || '',
+            family_name:
+              keycloakUser?.lastName || userAttributes?.family_name || '',
+            name: keycloakUser?.name || userAttributes?.name || ''
+          },
+          logger
+        );
+
+        if (formattedName.given_name) {
+          userAttributesToUpdate['given_name'] = formattedName.given_name;
         }
 
-        if (userAttributes || keycloakUser) {
-          const formattedName = formatUserName(
-            {
-              given_name:
-                keycloakUser?.firstName || userAttributes?.given_name || '',
-              family_name:
-                keycloakUser?.lastName || userAttributes?.family_name || '',
-              name: keycloakUser?.name || userAttributes?.name || ''
-            },
-            logger
-          );
+        if (formattedName.family_name) {
+          userAttributesToUpdate['family_name'] = formattedName.family_name;
+        }
 
-          if (formattedName.given_name) {
-            userAttributesToUpdate['given_name'] = formattedName.given_name;
-          }
-
-          if (formattedName.family_name) {
-            userAttributesToUpdate['family_name'] = formattedName.family_name;
-          }
-
-          if (formattedName.name) {
-            userAttributesToUpdate['name'] = formattedName.name;
-          }
+        if (formattedName.name) {
+          userAttributesToUpdate['name'] = formattedName.name;
         }
 
         const promises: Promise<any>[] = [];
 
-        if (customUuid) {
-          const firstpromoterId = await setupFirstpromoterAccount(
+        promises.push(
+          createExternalIdentifierQuery(
             {
-              email,
-              firstName: userAttributesToUpdate['given_name'] ?? '',
-              lastName: userAttributesToUpdate['family_name'] ?? '',
-              customUuid
+              type: 'EMAIL',
+              owner: userName,
+              externalIdentifier: email
             },
             logger
-          );
+          )
+        );
 
-          userAttributesToUpdate['custom:first_promoter_id'] = firstpromoterId;
+        if (customUuid) {
+          userAttributesToUpdate['custom:uuid'] = customUuid;
 
           promises.push(
+            createExternalIdentifierQuery(
+              {
+                type: 'UUID',
+                owner: userName,
+                externalIdentifier: customUuid
+              },
+              logger
+            ),
+            setupFirstpromoterAccount(
+              {
+                email,
+                firstName: userAttributesToUpdate['given_name'] ?? '',
+                lastName: userAttributesToUpdate['family_name'] ?? '',
+                customUuid,
+                userName
+              },
+              logger
+            ),
             setBrazeUserAttributes(
               {
                 customUuid,
@@ -117,16 +131,14 @@ export const handler: SQSHandler = async (
           );
         }
 
-        if (userName && userAttributesToUpdate['name']) {
-          promises.push(
-            upsertUserProfile(
-              userName,
-              { displayName: userAttributesToUpdate['name'] },
-              appsyncClient,
-              logger
-            )
-          );
-        }
+        promises.push(
+          upsertUserProfile(
+            userName,
+            { displayName: userAttributesToUpdate['name'] || '' },
+            appsyncClient,
+            logger
+          )
+        );
 
         if (Object.keys(userAttributesToUpdate).length) {
           promises.push(

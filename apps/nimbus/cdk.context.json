@@ -1,5 +1,8 @@
 {
-  "acknowledged-issue-numbers": [30241],
+  "acknowledged-issue-numbers": [
+    30241,
+    32653
+  ],
   "@aws-cdk/customresources:installLatestAwsSdkDefault": false,
   "ssm:account=851725370094:parameterName=/shared/event-bus/custom-main:region=us-east-1": "arn:aws:events:us-east-1:851725370094:event-bus/custom-main"
 }

@@ -38,6 +38,7 @@ export type SetupFirstpromoterAccountInput = {
   firstName: string;
   lastName: string;
   customUuid: string;
+  userName: string;
 };
 
 export type FirstpromoterUser = {
@@ -49,7 +50,7 @@ export type FirstpromoterUser = {
   temp_password?: string;
   default_promotion_id?: number;
   pref?: string;
-  default_ref_id?: string;
+  default_ref_id: string;
   note?: string;
   w8_form_url?: string;
   w9_form_url?: string;
@@ -58,7 +59,7 @@ export type FirstpromoterUser = {
   current_balance?: number;
   paid_balance?: number;
   auth_token?: string;
-  profile?: {
+  profile: {
     id?: number;
     first_name?: string;
     last_name?: string;

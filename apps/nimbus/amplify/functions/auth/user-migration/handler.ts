@@ -25,9 +25,9 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
 
   const { userName } = event;
 
-  let shouldMigrateFirstpromoter = false;
-  let shouldMigrateUser = false;
-  let fullName = '';
+  // let shouldMigrateFirstpromoter = false;
+  // let shouldMigrateUser = false;
+  // let fullName = '';
 
   event.response.userAttributes = event.response.userAttributes || {};
 
@@ -41,9 +41,9 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
           userName,
           event.request.password
         );
-        fullName = name ?? '';
-        shouldMigrateFirstpromoter = userExists;
-        shouldMigrateUser = userExists;
+        // fullName = name ?? '';
+        // shouldMigrateFirstpromoter = userExists;
+        // shouldMigrateUser = userExists;
         logger.debug('authenticateKeycloakUser result:', {
           userExists,
           userId
@@ -84,9 +84,9 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
       try {
         const { userExists, name, userId } =
           await checkKeycloakUserExists(userName);
-        fullName = name ?? '';
-        shouldMigrateFirstpromoter = userExists;
-        shouldMigrateUser = userExists;
+        // fullName = name ?? '';
+        // shouldMigrateFirstpromoter = userExists;
+        // shouldMigrateUser = userExists;
         logger.debug('checkKeycloakUserExists result:', {
           userExists,
           userId
@@ -119,21 +119,21 @@ export const handler: UserMigrationTriggerHandler = async (event) => {
     }
   }
 
-  if (shouldMigrateFirstpromoter) {
-    const [firstName, ...parts] = fullName.split(' ');
-    const lastName = parts.join(' ');
-    const firstpromoterId = await setupFirstpromoterAccount(
-      {
-        firstName,
-        lastName,
-        email: userName,
-        customUuid: event.response.userAttributes['custom:uuid']
-      },
-      logger
-    );
-
-    event.response.userAttributes['custom:first_promoter_id'] = firstpromoterId;
-  }
+  // if (shouldMigrateFirstpromoter) {
+  //   const [firstName, ...parts] = fullName.split(' ');
+  //   const lastName = parts.join(' ');
+  //   const firstpromoterId = await setupFirstpromoterAccount(
+  //     {
+  //       firstName,
+  //       lastName,
+  //       email: userName,
+  //       customUuid: event.response.userAttributes['custom:uuid']
+  //     },
+  //     logger
+  //   );
+  //
+  //   event.response.userAttributes['custom:first_promoter_id'] = firstpromoterId;
+  // }
 
   logger.info('User migration event processed', { userName });
   return event;

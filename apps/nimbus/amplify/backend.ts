@@ -330,3 +330,4 @@ enabledXrayInLambdas(
 
 createGiftSubscriptionWorkflow(backend);
 createTeamInviteWorkflow(backend);
+// TODO: Give these lambda post signup worker SQS permission

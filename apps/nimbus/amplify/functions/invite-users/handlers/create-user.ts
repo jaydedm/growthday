@@ -1,16 +1,17 @@
+import { env } from '$amplify/env/pre-sign-up';
+import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
 import { Context, Handler } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import {
-  formatUserName,
-  setBrazeUserAttributes,
-  setupFirstpromoterAccount,
-  upsertUserProfile
-} from '../../auth/utils';
-import { appsyncClient } from '../../utils/appsync-client';
+import { invokePostSignupWorker } from '../../auth/post-signup-worker/invoke';
+import { formatUserName } from '../../auth/utils';
 import { createUser } from '../../utils/cognito';
 import { v4 } from 'uuid';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
+
+const sqsQueueUrl = getEnvVarBySuffix(env, 'SQS_QUEUE_URL');
+
+const sqsClient = new SQSClient();
 
 export interface CreateUserInput {
   firstName?: string;
@@ -54,16 +55,6 @@ export const handler: Handler<CreateUserInput, CreateUserOutput> = async (
     logger
   );
 
-  const firstpromoterId = await setupFirstpromoterAccount(
-    {
-      email,
-      firstName: formattedName.given_name,
-      lastName: formattedName.family_name,
-      customUuid: uuid
-    },
-    logger
-  );
-
   const newUser = await createUser(
     {
       email,
@@ -71,8 +62,7 @@ export const handler: Handler<CreateUserInput, CreateUserOutput> = async (
     },
     {
       ...formattedName,
-      'custom:uuid': uuid,
-      'custom:first_promoter_id': firstpromoterId
+      'custom:uuid': uuid
     }
   );
 
@@ -81,25 +71,15 @@ export const handler: Handler<CreateUserInput, CreateUserOutput> = async (
   }
   logger.info('New user account created', { newUser });
 
-  const username = newUser.Username;
+  await invokePostSignupWorker({
+    uuid,
+    email,
+    userName: newUser.Username,
+    userAttributes: formattedName
+  });
 
-  await Promise.all([
-    setBrazeUserAttributes(
-      {
-        customUuid: uuid,
-        firstName: formattedName.given_name,
-        lastName: formattedName.family_name,
-        email
-      },
-      logger
-    ),
-    upsertUserProfile(
-      username,
-      { displayName: formattedName.name },
-      appsyncClient,
-      logger
-    )
-  ]);
+  logger.debug('Post signup async tasks queued');
+
   return {
     customUuid: uuid,
     email,

@@ -94,7 +94,7 @@ export function AmbassadorProfile() {
   const handleSuccess = async (values: FormValues) => {
     if (!isPending) {
       try {
-        if (user?.['custom:first_promoter_id']) {
+        if (referralProfile) {
           await updateReferralProfile(values);
         } else {
           await joinReferralProgram(values.paypalEmail);

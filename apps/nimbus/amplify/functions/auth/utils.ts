@@ -10,6 +10,7 @@ import {
   setUserPassword,
   updateUserAttributes
 } from '../utils/cognito';
+import { createExternalIdentifierQuery } from '../utils/external-identifiers';
 import { firstPromoterAxios } from '../utils/first-promoter';
 import { generatePassword } from '../utils/generate-password';
 import {
@@ -481,7 +482,7 @@ export async function setupFirstpromoterAccount(
   input: SetupFirstpromoterAccountInput,
   logger: Logger
 ) {
-  const { firstName, lastName, customUuid, email } = input;
+  const { firstName, lastName, customUuid, email, userName } = input;
 
   logger.info(`Setting Firstpromoter account for email: ${email}`);
   logger.debug('Firstpromoter account to be setup', { email, input });
@@ -555,7 +556,18 @@ export async function setupFirstpromoterAccount(
     } catch {}
   }
 
-  if (!firstPromoterUser?.id) {
+  const firstPromoterId = firstPromoterUser?.id?.toString?.() || '';
+
+  if (firstPromoterId) {
+    await createExternalIdentifierQuery(
+      {
+        type: 'FIRST_PROMOTER',
+        externalIdentifier: firstPromoterId,
+        owner: userName
+      },
+      logger
+    );
+  } else {
     logger.error('Firstpromoter Signup Error', {
       firstName,
       lastName,
@@ -564,7 +576,7 @@ export async function setupFirstpromoterAccount(
     });
   }
 
-  return firstPromoterUser?.id?.toString?.() || '';
+  return firstPromoterUser;
 }
 
 // Formats user name information into standardized formats

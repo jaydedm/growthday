@@ -7,7 +7,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import utc from 'dayjs/plugin/utc';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { getUserAttributes } from '../../utils/cognito';
+import { getExternalIdentifierQuery } from '../../utils/external-identifiers';
 import { firstPromoterAxios } from '../../utils/first-promoter';
 import { assertAuthValidation } from '../../utils/validations';
 
@@ -112,12 +112,15 @@ export const handler: Schema['getReferralEarningsSummary']['functionHandler'] =
 
       logger.debug('Fetching user attributes', { username, userPoolId });
 
-      const userAttributes = await getUserAttributes({
-        userPoolId,
-        username
-      });
+      const externalIdentifiers = await getExternalIdentifierQuery(
+        {
+          owner: username,
+          type: { eq: 'FIRST_PROMOTER' }
+        },
+        logger
+      );
 
-      const { 'custom:first_promoter_id': firstPromoterId } = userAttributes;
+      const firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
 
       if (!firstPromoterId) {
         logger.error('First promoter ID not found in user attributes');

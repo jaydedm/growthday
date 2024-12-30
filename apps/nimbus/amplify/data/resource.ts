@@ -6,12 +6,14 @@ import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource'
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import {
   joinMeetupHandler,
   onMeetupEndHandler,
   startMeetupHandler
 } from '../functions/mutations/meetups/resource';
 import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heartbeat.ts/resource';
+import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
 import { getStripeScheduledSubscriptionHandler } from '../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
@@ -20,6 +22,8 @@ import {
   hasNewFeedItems
 } from '../functions/queries/community/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
+import { getReferralEarningsSummaryHandler } from '../functions/queries/get-referral-earnings-summary/resource';
+import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import {
   certificateMigrationHandler,
   challengeNotesMigrationHandler,
@@ -139,7 +143,13 @@ const schema = a
     allow.resource(eventNoteMigrationHandler),
     allow.resource(journalMigrationHandler),
     allow.resource(growthCoinTransacionMigrationHandler),
-    allow.resource(certificateMigrationHandler)
+    allow.resource(certificateMigrationHandler),
+
+    // Firstpromoter handlers
+    allow.resource(getReferralProfileHandler),
+    allow.resource(getReferralEarningsSummaryHandler),
+    allow.resource(updateReferralProfileHandler),
+    allow.resource(joinReferralProgramHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

@@ -416,7 +416,8 @@ describe('Auth Utility Functions', () => {
       firstName: 'John',
       lastName: 'Doe',
       email: 'john.doe@example.com',
-      customUuid: '12345'
+      customUuid: '12345',
+      userName: 'user-id-12345'
     };
 
     it('should create a new firstpromoter user if none exists', async () => {
@@ -442,7 +443,7 @@ describe('Auth Utility Functions', () => {
       expect(mockLogger.info).toHaveBeenCalledWith(
         'Firstpromoter account not found, creating new user in firstpromoter'
       );
-      expect(result).toBe('1');
+      expect(result).toEqual({ id: 1 });
     });
 
     it('should update an existing firstpromoter user with missing properties', async () => {
@@ -471,7 +472,7 @@ describe('Auth Utility Functions', () => {
       expect(mockLogger.info).toHaveBeenCalledWith(
         'Updating firstpromoter account with missing properties'
       );
-      expect(result).toBe('1');
+      expect(result).toEqual({ id: 1 });
     });
 
     it('should return the ID of an existing firstpromoter user if no update is needed', async () => {
@@ -489,7 +490,14 @@ describe('Auth Utility Functions', () => {
         params: { promoter_email: input.email }
       });
       expect(firstPromoterAxios.put).not.toHaveBeenCalled();
-      expect(result).toBe('1');
+      expect(result).toEqual({
+        cust_id: '12345',
+        id: 1,
+        profile: {
+          first_name: 'John',
+          last_name: 'Doe'
+        }
+      });
     });
 
     it('should not throw an error if the user creation fails', async () => {
@@ -498,7 +506,9 @@ describe('Auth Utility Functions', () => {
         new Error('Firstpromoter API failed')
       );
 
-      expect(await setupFirstpromoterAccount(input, mockLogger)).toBe('');
+      expect(
+        await setupFirstpromoterAccount(input, mockLogger)
+      ).toBeUndefined();
     });
   });
 

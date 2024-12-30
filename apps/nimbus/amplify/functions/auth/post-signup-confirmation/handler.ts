@@ -2,14 +2,7 @@ import { env } from '$amplify/env/post-signup-confirmation';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { PostConfirmationTriggerHandler } from 'aws-lambda';
-import { appsyncClient } from '../../utils/appsync-client';
-import { updateUserAttributes } from '../../utils/cognito';
-import {
-  upsertUserProfile,
-  formatUserName,
-  setBrazeUserAttributes,
-  setupFirstpromoterAccount
-} from '../utils';
+import { invokePostSignupWorker } from '../post-signup-worker/invoke';
 
 // Initialize the logger with a specific log level and service name
 const logger = new Logger({
@@ -29,7 +22,6 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
   logger.debug('Received event', { event });
 
   const {
-    userPoolId,
     request: {
       userAttributes: {
         sub,
@@ -42,47 +34,14 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
     }
   } = event;
 
-  const username = sub;
-  const customUuid = customUuidInput || username;
+  await invokePostSignupWorker({
+    uuid: customUuidInput,
+    email,
+    userName: sub,
+    userAttributes: { given_name, family_name, name }
+  });
 
-  const formattedName = formatUserName(
-    { given_name, family_name, name },
-    logger
-  );
+  logger.debug('Post signup async tasks queued');
 
-  const firstpromoterId = await setupFirstpromoterAccount(
-    {
-      email,
-      firstName: formattedName.given_name,
-      lastName: formattedName.family_name,
-      customUuid
-    },
-    logger
-  );
-
-  await Promise.all([
-    updateUserAttributes(
-      { userPoolId, username },
-      {
-        'custom:uuid': customUuid,
-        'custom:first_promoter_id': firstpromoterId
-      }
-    ),
-    setBrazeUserAttributes(
-      {
-        customUuid,
-        firstName: formattedName.given_name,
-        lastName: formattedName.family_name,
-        email
-      },
-      logger
-    ),
-    upsertUserProfile(
-      username,
-      { displayName: formattedName.name },
-      appsyncClient,
-      logger
-    )
-  ]);
   return event;
 };

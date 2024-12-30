@@ -33,7 +33,7 @@ export function overridePostSignUpWorker(backend: Backend) {
     new lambdaEventSources.SqsEventSource(sqsQueue)
   );
 
-  [backend.preSignUp].forEach((fn) => {
+  [backend.preSignUp, backend.postSignupConfirmation].forEach((fn) => {
     fn.addEnvironment('SQS_QUEUE_URL', sqsQueue.queueUrl);
     sqsQueue.grantSendMessages(fn.resources.lambda);
   });

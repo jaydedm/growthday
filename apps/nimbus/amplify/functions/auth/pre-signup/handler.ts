@@ -1,22 +1,17 @@
 import { env } from '$amplify/env/pre-sign-up';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
 import { PreSignUpTriggerHandler } from 'aws-lambda';
 import { PreSignUpTriggerEvent } from 'aws-lambda/trigger/cognito-user-pool-trigger/pre-signup';
-import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 import { createUser, findUserByEmail } from '../../utils/cognito';
 import { checkKeycloakUserExists } from '../../utils/keycloak';
+import { invokePostSignupWorker } from '../post-signup-worker/invoke';
 import { linkUserSocialAccount, parseProviderInfo } from '../utils';
 
 const logger = new Logger({
   serviceName: 'PreSignUpTrigger',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const sqsQueueUrl = getEnvVarBySuffix(env, 'SQS_QUEUE_URL');
-
-const sqsClient = new SQSClient();
 
 /**
  * Handles sign-up for users from external providers (e.g., Google, Facebook).
@@ -86,18 +81,14 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
 
       logger.info('New user account created', { newUser });
 
-      const command = new SendMessageCommand({
-        QueueUrl: sqsQueueUrl,
-        MessageBody: JSON.stringify({
-          setupPassword: true,
-          email,
-          userName: newUser.Username,
-          userAttributes: { given_name, family_name, name }
-        })
+      await invokePostSignupWorker({
+        setupPassword: true,
+        email,
+        userName: newUser.Username,
+        userAttributes: { given_name, family_name, name }
       });
-      await sqsClient.send(command);
 
-      logger.debug('Async tasks queued');
+      logger.debug('Post signup async tasks queued');
 
       await linkUserSocialAccount(
         userPoolId,

@@ -4,8 +4,9 @@ import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { getUserAttributes, updateUserAttributes } from '../../utils/cognito';
-import { firstPromoterAxios } from '../../utils/first-promoter';
+import { setupFirstpromoterAccount } from '../../auth/utils';
+import { getUserAttributes } from '../../utils/cognito';
+import { getExternalIdentifierQuery } from '../../utils/external-identifiers';
 import { assertAuthValidation } from '../../utils/validations';
 
 const logger = new Logger({
@@ -28,8 +29,6 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
   logger.info('JoinReferralProgram handler started');
 
   try {
-    // Step 1: Validate authentication & arguments
-
     assertAuthValidation(event);
 
     const { paypalEmail } = event.arguments;
@@ -43,90 +42,53 @@ export const handler: Schema['joinReferralProgram']['functionHandler'] = async (
 
     logger.debug('Fetching user attributes', { username, userPoolId });
 
-    // Step 2: Fetch user attributes from Cognito and check if user has already joined the referral program
+    const [userAttributes, externalIdentifiers] = await Promise.all([
+      getUserAttributes({
+        userPoolId,
+        username
+      }),
+      getExternalIdentifierQuery(
+        {
+          owner: username,
+          type: { eq: 'FIRST_PROMOTER' }
+        },
+        logger
+      )
+    ]);
 
-    const userAttributes = await getUserAttributes({
-      userPoolId,
-      username
-    });
-
-    let {
-      'custom:first_promoter_id': firstPromoterId,
-      'custom:uuid': customUuid,
-      email,
-      given_name = '',
-      family_name = ''
-    } = userAttributes;
+    const firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
 
     if (firstPromoterId) {
       logger.error('Referral program already joined', { firstPromoterId });
       throw new Error('REFERRAL_ID_EXISTS');
     }
 
-    let firstPromoterUser: any;
+    let {
+      'custom:uuid': customUuid,
+      email,
+      given_name = '',
+      family_name = ''
+    } = userAttributes;
 
-    try {
-      // Step 3: Attempt to find existing promoter with the user's email
-      logger.debug('Attempting to find existing promoter with email');
-      const { data: existingUser } = await firstPromoterAxios.get(
-        '/promoters/show',
-        {
-          params: { promoter_email: email }
-        }
-      );
-      firstPromoterUser = existingUser;
-    } catch {}
-
-    if (firstPromoterUser) {
-      // Step 4: If promoter exists, update their PayPal email
-      logger.debug(
-        'Email already exists in firstpromoter, updating with new paypal email'
-      );
-      const { data: updatedUser } = await firstPromoterAxios.put(
-        '/promoters/update',
-        {
-          id: firstPromoterUser.id,
-          paypal_email: paypalEmail,
-          first_name: given_name,
-          last_name: family_name,
-          ...(!firstPromoterUser.cust_id ? { new_cust_id: customUuid } : {})
-        }
-      );
-
-      firstPromoterUser = updatedUser;
-    } else {
-      // Step 5: If promoter doesn't exist, create a new promoter user
-      logger.debug('Creating new user in firstpromoter');
-      const { data: newUser } = await firstPromoterAxios.post(
-        '/promoters/create',
-        {
-          cust_id: customUuid,
-          email,
-          paypal_email: paypalEmail,
-          first_name: given_name,
-          last_name: family_name
-        }
-      );
-      firstPromoterUser = newUser;
-    }
+    const firstPromoterUser = await setupFirstpromoterAccount(
+      {
+        email,
+        userName: username,
+        customUuid,
+        firstName: given_name,
+        lastName: family_name
+      },
+      logger
+    );
 
     if (!firstPromoterUser) {
       logger.error('Referral program cannot be joined right now');
       throw new Error('REFERRAL_JOIN_ERROR');
     }
 
-    // Step 6: Update user attributes in Cognito with new promoter ID
-    logger.debug('Updating user attributes in Cognito');
-    await updateUserAttributes(
-      { userPoolId, username },
-      {
-        'custom:first_promoter_id': firstPromoterUser.id.toString()
-      }
-    );
-
     const result = {
       referralCode: firstPromoterUser.default_ref_id,
-      paypalEmail: firstPromoterUser.profile.paypal_email
+      paypalEmail: firstPromoterUser.profile?.paypal_email ?? ''
     };
 
     logger.info('Handler completed successfully', {
