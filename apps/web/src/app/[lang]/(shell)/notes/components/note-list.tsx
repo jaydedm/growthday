@@ -102,9 +102,7 @@ export function NoteList() {
           )}
         {(notes || []).length > 0 && (
           <Virtuoso
-            style={{
-              height: `calc(100vh - ${isMediumOrLargerScreen ? '270px' : '230px'})`
-            }}
+            useWindowScroll
             data={notes}
             endReached={() => {
               if (hasNextPage && !isFetchingNextPage) {
