@@ -81,7 +81,10 @@ fun SignUpScreen() {
     }
 
     LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.SignUp.signupPage)
+        AnalyticsService.apply {
+            reset(clearAnonymousId = true)
+            screen(Identifiers.Screens.SignUp.signupPage)
+        }
     }
 
     Box(

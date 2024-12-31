@@ -45,6 +45,7 @@ struct SignUpScreen: View {
                 Spacer()
             }
             .onAppear {
+                Analytics.reset()
                 Analytics.screen(Identifiers.Screens.SignUp.signupPage)
             }
             .padding(.horizontal, 16)

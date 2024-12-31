@@ -22,6 +22,7 @@ import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.enums.ParameterStoreKey
 import com.growthday.services.BrazeService
+import com.growthday.services.DataDogService
 import com.growthday.services.RevenueCatService
 import com.growthday.services.StatsigService
 import com.growthday.services.analytics.AnalyticsService
@@ -165,6 +166,7 @@ class AuthSessionModel @Inject constructor(
                 lastName = lastName.value
             )
             BrazeService.identifyUser(context, it)
+            DataDogService.identify(it, email.value)
             AnalyticsService.identify(it, email.value, firstName.value, lastName.value, phone.value)
         }
     }

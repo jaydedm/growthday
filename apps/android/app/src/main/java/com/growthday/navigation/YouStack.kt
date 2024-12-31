@@ -214,7 +214,6 @@ sealed class YouStackScreens() {
                                 name = "Sign Out"
                             )
                         )
-                        AnalyticsService.reset()
                         authSession.signOut()
                     }
                 )

@@ -31,7 +31,6 @@ struct AppNavigator: View {
 
     private func signOutUser() {
         RevenueCatService.signOut()
-        Analytics.reset()
     }
 
     var body: some View {

@@ -32,7 +32,8 @@ struct Analytics {
     }
     
     static func reset() {
-        RSClient.sharedInstance()?.reset()
+      // Clear the anonymousId in addition to other user properties stored locally
+      RSClient.sharedInstance()?.reset(true)
     }
 }
 
