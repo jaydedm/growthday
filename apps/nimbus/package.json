@@ -3,10 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
     "test": "jest",
     "sandbox": "npx tsx tools/sandbox.ts",
     "sandbox-delete": "npx tsx tools/sandbox-delete.ts",
@@ -18,7 +14,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@aws-amplify/ui-react": "^6.8.0",
     "@aws-appsync/utils": "^1.12.0",
     "@aws-cdk/aws-lambda-python-alpha": "^2.144.0-alpha.0",
     "@aws-crypto/client-node": "^4.0.2",

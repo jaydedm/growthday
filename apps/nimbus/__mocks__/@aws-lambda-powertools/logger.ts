@@ -10,4 +10,12 @@ export class Logger {
   error() {
     // Do nothing
   }
+
+  debug() {
+    // Do nothing
+  }
+
+  warn() {
+    // Do nothing
+  }
 }
