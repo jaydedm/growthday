@@ -68,7 +68,7 @@ export function trackSignup(
             ref_id: window.$FPROM.data.ref_id,
             url_ref_id: window.$FPROM.data.url_ref_id,
             tid: window.$FPROM.data.tid,
-            $FPROM: window.$FPROM.data
+            fprom_data: window.$FPROM.data
           }
         });
         window.$FPROM.trackSignup({ email });

@@ -118,9 +118,9 @@ export function ChecklistListItem({ item, onChange }: ChecklistListItemProps) {
       type: 'BUTTON',
       context: {
         title,
-        selectedYear: dayjs.tz(selectedDate).format('YYYY'),
-        selectedMonth: dayjs.tz(selectedDate).format('MM'),
-        selectedDate: dayjs.tz(selectedDate).format('DD')
+        selected_year: dayjs.tz(selectedDate).format('YYYY'),
+        selected_month: dayjs.tz(selectedDate).format('MM'),
+        selected_date: dayjs.tz(selectedDate).format('DD')
       }
     });
     setMenuAnchorEl(null);
@@ -420,9 +420,9 @@ export function ChecklistListItem({ item, onChange }: ChecklistListItemProps) {
                       ? ItemFrequency.NONE
                       : ItemFrequency.DAILY,
                   title,
-                  selectedYear: dayjs.tz(selectedDate).format('YYYY'),
-                  selectedMonth: dayjs.tz(selectedDate).format('MM'),
-                  selectedDate: dayjs.tz(selectedDate).format('DD')
+                  selected_year: dayjs.tz(selectedDate).format('YYYY'),
+                  selected_month: dayjs.tz(selectedDate).format('MM'),
+                  selected_date: dayjs.tz(selectedDate).format('DD')
                 }
               });
               await handleChangeRecurrence(

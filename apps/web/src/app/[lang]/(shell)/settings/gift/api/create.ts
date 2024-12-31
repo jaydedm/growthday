@@ -12,19 +12,14 @@ export function useCreateGiftSubscriptions() {
     async mutationFn(
       input: Omit<
         Schema['createGiftSubscriptions']['args'],
-        | 'paymentMethodId'
-        | 'stripeCustomerId'
-        | 'buyerFirstName'
-        | 'buyerLastName'
+        'stripeCustomerId' | 'buyerFirstName' | 'buyerLastName'
       >
     ) {
       const { data, errors } =
         await graphqlClient.mutations.createGiftSubscriptions({
           ...input,
           buyerFirstName: user?.given_name,
-          buyerLastName: user?.family_name,
-          paymentMethodId: user?.['custom:stripe_payment_id'],
-          stripeCustomerId: user?.['custom:stripe_customer_id']
+          buyerLastName: user?.family_name
         });
 
       if (errors?.length) {

@@ -30,7 +30,7 @@ export function OnboardingSurveyInterests({
       type: 'CHECKBOX',
       parent_id: 'Onboarding Modal',
       context: {
-        selectedInterests: interests
+        selected_interests: interests
       }
     });
   };

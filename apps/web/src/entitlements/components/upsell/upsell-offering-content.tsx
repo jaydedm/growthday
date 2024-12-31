@@ -1,4 +1,7 @@
-import { useListStripePrices } from '@/api/payments/client';
+import {
+  useGetPaymentMethod,
+  useListStripePrices
+} from '@/api/payments/client';
 import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
@@ -6,7 +9,6 @@ import { StripePrice } from '@/entitlements/components/stripe-price';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
-import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import Button from '@mui/material/Button';
 import DialogActions from '@mui/material/DialogActions';
@@ -43,8 +45,8 @@ const analyticsParentId = 'Upsell Modal';
 export function UpsellOfferingContent({
   offeringId
 }: UpsellOfferingContentProps) {
-  const authStore = useAuthStore();
-  const user = authStore.useTracked.user();
+  const { data: paymentMethod, isLoading: isPaymentMethodLoading } =
+    useGetPaymentMethod();
   const {
     value: loading,
     setTrue: startLoading,
@@ -56,7 +58,7 @@ export function UpsellOfferingContent({
   });
   const { data: offering } = useStreamGetOffering(offeringId);
 
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
+  const paymentMethodId = paymentMethod?.id;
 
   const stripePriceIds = compact(
     offering?.products?.map(
@@ -80,15 +82,15 @@ export function UpsellOfferingContent({
 
   const analyticsContext: Record<string, any> = useMemo(
     () => ({
-      offeringId: offering?.id,
-      offeringName: offering?.readableTitle,
-      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      offering_id: offering?.id,
+      offering_name: offering?.readableTitle,
+      offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
       products: filteredProducts?.map((item) => ({
-        priceId: item.product.priceId,
+        price_id: item.product.priceId,
         name: item.product.name,
         description: item.product.description,
-        productNamespace: item.product.productNamespace,
-        isMembership: isMembershipProduct(item.product)
+        product_namespace: item.product.productNamespace,
+        is_membership: isMembershipProduct(item.product)
       }))
     }),
     [offering, filteredProducts]
@@ -101,18 +103,18 @@ export function UpsellOfferingContent({
   });
 
   useEffect(() => {
-    if (offering) {
+    if (offering && !isPaymentMethodLoading) {
       analytics.track('Element Visible', {
         element_id: 'upsell-offering-modal',
         type: 'MODAL',
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          hasPaymentMethod: !!paymentMethodId
+          has_payment_method: !!paymentMethodId
         }
       });
     }
-  }, [offering, paymentMethodId, analyticsContext]);
+  }, [offering, isPaymentMethodLoading, paymentMethodId, analyticsContext]);
 
   const handleClose = () => {
     if (offering) {
@@ -134,40 +136,40 @@ export function UpsellOfferingContent({
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          productId: product.id,
-          productName: product.name,
-          productDescription: product.description,
-          productNamespace: product.productNamespace,
-          priceId: product.priceId
+          product_id: product.id,
+          product_name: product.name,
+          product_description: product.description,
+          product_namespace: product.productNamespace,
+          price_id: product.priceId
         }
       });
     }
     setSelectedProduct(product);
   };
 
-  const handleSubmit = async (stripePaymentMethodId?: string | undefined) => {
+  const handleSubmit = async (
+    newPaymentMethodId?: string | undefined | null
+  ) => {
+    const stripePaymentMethodId = newPaymentMethodId || paymentMethodId;
+
     if (!stripePaymentMethodId) {
-      const latestUser = authStore.get.user();
-      const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
-      if (!paymentMethodId) {
-        if (offering) {
-          analytics.track('Click', {
-            element_id: 'add-payment-method-button',
-            type: 'BUTTON',
-            parent_id: analyticsParentId,
-            context: {
-              ...analyticsContext,
-              selectedProductName: selectedProduct?.name ?? '',
-              selectedProductDescription: selectedProduct?.description ?? '',
-              selectedProductNamespace: selectedProduct?.productNamespace ?? '',
-              selectedPriceId: selectedProduct?.priceId ?? '',
-              selectedProductIsMembership: isMembershipProduct(selectedProduct)
-            }
-          });
-        }
-        paymentDialogState.open();
-        return;
+      if (offering) {
+        analytics.track('Click', {
+          element_id: 'add-payment-method-button',
+          type: 'BUTTON',
+          parent_id: analyticsParentId,
+          context: {
+            ...analyticsContext,
+            selected_product_name: selectedProduct?.name ?? '',
+            selected_product_description: selectedProduct?.description ?? '',
+            selected_product_namespace: selectedProduct?.productNamespace ?? '',
+            selected_price_id: selectedProduct?.priceId ?? '',
+            selected_product_is_membership: isMembershipProduct(selectedProduct)
+          }
+        });
       }
+      paymentDialogState.open();
+      return;
     }
     startLoading();
     if (offering && selectedProduct) {
@@ -178,18 +180,17 @@ export function UpsellOfferingContent({
           parent_id: analyticsParentId,
           context: {
             ...analyticsContext,
-            selectedProductName: selectedProduct?.name ?? '',
-            selectedProductDescription: selectedProduct?.description ?? '',
-            selectedProductNamespace: selectedProduct?.productNamespace ?? '',
-            selectedPriceId: selectedProduct?.priceId ?? '',
-            selectedProductIsMembership: isMembershipProduct(selectedProduct)
+            selected_product_name: selectedProduct?.name ?? '',
+            selected_product_description: selectedProduct?.description ?? '',
+            selected_product_namespace: selectedProduct?.productNamespace ?? '',
+            selected_price_id: selectedProduct?.priceId ?? '',
+            selected_product_is_membership: isMembershipProduct(selectedProduct)
           }
         });
-        await purchaseProducts(
-          [{ offeringId, product: selectedProduct }],
-          undefined,
-          stripePaymentMethodId
-        );
+        await purchaseProducts({
+          offeringProducts: [{ offeringId, product: selectedProduct }],
+          paymentMethodId: stripePaymentMethodId
+        });
         entitlementsStore.set.upsellOfferingModalId('');
         const redirectUrl = offering.redirectUrl;
         if (redirectUrl) {
@@ -233,9 +234,7 @@ export function UpsellOfferingContent({
     <>
       {paymentDialogState.isOpen && (
         <PaymentMethodUpdateDialog
-          onComplete={(stripePaymentMethod) =>
-            handleSubmit(stripePaymentMethod.id)
-          }
+          onComplete={handleSubmit}
           analyticsParentId={analyticsParentId}
           analyticsContext={analyticsContext}
           {...bindDialog(paymentDialogState)}
@@ -293,6 +292,7 @@ export function UpsellOfferingContent({
             onClick={() => handleSubmit()}
             size="large"
             loading={loading}
+            disabled={isPaymentMethodLoading}
           >
             {offering.cta}
           </LoadingButton>

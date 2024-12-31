@@ -71,7 +71,7 @@ export function ProfileForm() {
       type: 'FORM',
       parent_id: 'Complete Profile Page',
       context: {
-        hasPrefilledData: !!(
+        has_prefilled_data: !!(
           user?.given_name ||
           user?.family_name ||
           user?.phone_number

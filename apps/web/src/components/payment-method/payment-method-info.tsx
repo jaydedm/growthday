@@ -1,6 +1,8 @@
 import { PaymentMethod } from '@/api/payments/types';
+import { PaymentMethodRef } from '@/components/payment-method/payment-method-update';
 import { AnalyticsProps } from '@/types';
 import Box from '@mui/material/Box';
+import { Ref, useImperativeHandle, useRef } from 'react';
 import { PaymentMethodUpdateDialog } from './payment-method-update-dialog';
 import { Trans } from '@lingui/macro';
 import { Button, Stack } from '@mui/material';
@@ -15,19 +17,34 @@ import { PaymentIcon, PaymentType } from 'react-svg-credit-card-payment-icons';
 
 export type PaymentMethodInfoProps = AnalyticsProps & {
   paymentMethod: PaymentMethod;
+  paymentMethodRef?: Ref<PaymentMethodRef>;
 };
 
 export function PaymentMethodInfo({
   paymentMethod,
   analyticsParentId,
-  analyticsContext
+  analyticsContext,
+  paymentMethodRef
 }: PaymentMethodInfoProps) {
+  const internalRef = useRef<PaymentMethodRef>(null);
   const popupState = usePopupState({
     variant: 'dialog'
   });
   const cardType = upperFirst(paymentMethod.brand) as PaymentType;
   const cardLastFour = `${paymentMethod.last4}`;
   const cardExpiry = `${paymentMethod.expMonth}/${paymentMethod.expYear}`;
+
+  const ref = paymentMethodRef || internalRef;
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      submit: async () => paymentMethod?.id,
+      validate: () => !!paymentMethod
+    }),
+    [paymentMethod]
+  );
+
   return (
     <>
       {popupState.isOpen && (

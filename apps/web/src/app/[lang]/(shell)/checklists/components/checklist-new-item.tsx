@@ -79,9 +79,9 @@ export function ChecklistNewItem({ onCreate, order }: ChecklistNewItemProps) {
         type: 'BUTTON',
         context: {
           title,
-          selectedYear: selectedDate.format('YYYY'),
-          selectedMonth: selectedDate.format('MM'),
-          selectedDate: selectedDate.format('DD')
+          selected_year: selectedDate.format('YYYY'),
+          selected_month: selectedDate.format('MM'),
+          selected_date: selectedDate.format('DD')
         }
       });
       setTitle('');

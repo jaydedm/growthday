@@ -53,14 +53,14 @@ export function TrialTransparency({ subscription }: TrialTransparencyProps) {
       type: 'BUTTON',
       parent_id: 'Onboarding Modal',
       context: {
-        trialDays,
-        subscriptionId: subscription.id,
-        trialStart: subscription.trialStart,
-        trialEnd: subscription.trialEnd,
-        productName: subscription.product.name,
-        productPriceId: subscription.product.priceId,
-        productDescription: subscription.product.description,
-        productNamespace: subscription.product.productNamespace
+        trial_days: trialDays,
+        subscription_id: subscription.id,
+        trial_start: subscription.trialStart,
+        trial_end: subscription.trialEnd,
+        product_name: subscription.product.name,
+        product_price_id: subscription.product.priceId,
+        product_description: subscription.product.description,
+        product_namespace: subscription.product.productNamespace
       }
     });
     swiper.slideNext();

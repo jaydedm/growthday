@@ -1,6 +1,5 @@
 'use client';
 
-import { useAuthStore } from '@/stores/auth-store-provider';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
@@ -35,11 +34,9 @@ export type BuyTeamsFormValues = {
 
 const defaultValues: BuyTeamsFormValues = {};
 export function BuyTeamsForm() {
-  const authStore = useAuthStore();
   const paymentMethodRef = useRef<PaymentMethodRef>(null);
   const { data: offering } = useStreamTeamOffering();
   const priceId = getTeamStripePriceId(offering);
-  const user = authStore.useTracked.user();
   const lingui = useLingui();
   const resolver = useMemo(() => {
     const schema: yup.ObjectSchema<BuyTeamsFormValues> = yup.object().shape({
@@ -76,16 +73,22 @@ export function BuyTeamsForm() {
       return;
     }
     setLoading(true);
+    let paymentMethodId = '';
     try {
-      if (!user?.['custom:stripe_payment_id'] && paymentMethodRef.current) {
+      if (paymentMethodRef.current) {
         const isValid = paymentMethodRef.current.validate();
         if (!isValid) {
           setLoading(false);
           return;
         }
-        await paymentMethodRef.current.submit();
+        const stripePaymentMethodId = await paymentMethodRef.current.submit();
+        if (stripePaymentMethodId) {
+          paymentMethodId = stripePaymentMethodId;
+        } else {
+          throw new Error('PAYMENT_METHOD_ERROR');
+        }
       }
-      await buyTeams({ totalSeats, priceId });
+      await buyTeams({ totalSeats, priceId, paymentMethodId });
       router.refresh();
     } catch {
       snackbarStore.set.create(

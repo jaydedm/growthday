@@ -1,5 +1,6 @@
 'use client';
 
+import { useGetPaymentMethod } from '@/api/payments/client';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import {
   campaignRedirectUrl,
@@ -58,7 +59,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const paymentDialogState = usePopupState({
     variant: 'dialog'
   });
-  const user = authStore.useTracked.user();
+  const { data: paymentMethod, isLoading: isLoadingPaymentMethod } =
+    useGetPaymentMethod();
+
+  const paymentMethodId = paymentMethod?.id;
 
   const offeringStackUpsell = offeringStack?.upsell;
 
@@ -74,20 +78,20 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   const analyticsContext: Record<string, any> = useMemo(() => {
     const offering = offeringStackUpsell?.offering;
     return {
-      campaignId: slug,
-      offeringStackId: offeringStack?.id,
-      offeringId: offering?.id,
-      offeringName: offering?.readableTitle,
-      offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      campaign_id: slug,
+      offering_stack_id: offeringStack?.id,
+      offering_id: offering?.id,
+      offering_name: offering?.readableTitle,
+      offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
       products:
         offering?.products?.items
           ?.filter((item) => item.product)
           ?.map((item) => ({
-            priceId: item.product.priceId,
+            price_id: item.product.priceId,
             name: item.product.name,
             description: item.product.description,
-            productNamespace: item.product.productNamespace,
-            isMembership: isMembershipProduct(item.product)
+            product_namespace: item.product.productNamespace,
+            is_membership: isMembershipProduct(item.product)
           })) ?? [],
       campaign_data: marketingData
     };
@@ -142,21 +146,18 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   };
 
   const handleSubmit = useStableCallback(
-    async (stripePaymentMethodId?: string | undefined) => {
+    async (newPaymentMethodId?: string) => {
+      const stripePaymentMethodId = newPaymentMethodId || paymentMethodId;
       if (selectedOfferingProductsRef.current.length && offeringStack) {
         if (!stripePaymentMethodId) {
-          const latestUser = authStore.get.user();
-          const paymentMethodId = latestUser?.['custom:stripe_payment_id'];
-          if (!paymentMethodId) {
-            analytics.track('Click', {
-              element_id: 'add-payment-method-button',
-              type: 'BUTTON',
-              parent_id: analyticsParentId,
-              context: analyticsContext
-            });
-            paymentDialogState.open();
-            return;
-          }
+          analytics.track('Click', {
+            element_id: 'add-payment-method-button',
+            type: 'BUTTON',
+            parent_id: analyticsParentId,
+            context: analyticsContext
+          });
+          paymentDialogState.open();
+          return;
         }
 
         try {
@@ -166,44 +167,42 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             parent_id: analyticsParentId,
             context: {
               ...analyticsContext,
-              selectedProducts:
+              selected_products:
                 selectedOfferingProductsRef.current
                   ?.filter((item) => item.product)
                   ?.map((item) => ({
-                    offeringId: item.offeringId,
-                    priceId: item.product.priceId,
+                    offering_id: item.offeringId,
+                    price_id: item.product.priceId,
                     name: item.product.name,
                     description: item.product.description,
-                    productNamespace: item.product.productNamespace,
-                    isMembership: isMembershipProduct(item.product)
+                    product_namespace: item.product.productNamespace,
+                    is_membership: isMembershipProduct(item.product)
                   })) ?? []
             }
           });
           popupState.open();
-          await purchaseProducts(
-            selectedOfferingProductsRef.current,
-            {
-              campaignId: slug,
-              offeringStackId: offeringStack.id
-            },
-            stripePaymentMethodId
-          );
+          await purchaseProducts({
+            offeringProducts: selectedOfferingProductsRef.current,
+            campaignId: slug,
+            offeringStackId: offeringStack.id,
+            paymentMethodId: stripePaymentMethodId
+          });
           analytics.track('Upsell Flow Complete', {
             element_id: 'upsell-flow',
             type: 'FLOW',
             parent_id: analyticsParentId,
             context: {
               ...analyticsContext,
-              selectedProducts:
+              selected_products:
                 selectedOfferingProductsRef.current
                   ?.filter((item) => item.product)
                   ?.map((item) => ({
-                    offeringId: item.offeringId,
-                    priceId: item.product.priceId,
+                    offering_id: item.offeringId,
+                    price_id: item.product.priceId,
                     name: item.product.name,
                     description: item.product.description,
-                    productNamespace: item.product.productNamespace,
-                    isMembership: isMembershipProduct(item.product)
+                    product_namespace: item.product.productNamespace,
+                    is_membership: isMembershipProduct(item.product)
                   })) ?? []
             }
           });
@@ -237,17 +236,17 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: upsell.offering.id,
-        offeringName: upsell.offering.readableTitle,
-        offeringType: isFreeOffering(upsell.offering) ? 'FREE' : 'PAID',
+        offering_id: upsell.offering.id,
+        offering_name: upsell.offering.readableTitle,
+        offering_type: isFreeOffering(upsell.offering) ? 'FREE' : 'PAID',
         response: selectedProduct ? 'ACCEPTED' : 'DECLINED',
-        selectedProductName: selectedProduct?.name ?? '',
-        selectedProductDescription: selectedProduct?.description ?? '',
-        selectedProductNamespace: selectedProduct?.productNamespace ?? '',
-        selectedProductPriceId: selectedProduct?.priceId ?? '',
-        selectedProductIsMembership: isMembershipProduct(selectedProduct),
-        upsellIndex: upsellsList.length,
-        hasNextUpsell: !!nextUpsell
+        selected_product_name: selectedProduct?.name ?? '',
+        selected_product_description: selectedProduct?.description ?? '',
+        selected_product_namespace: selectedProduct?.productNamespace ?? '',
+        selected_product_price_id: selectedProduct?.priceId ?? '',
+        selected_product_is_membership: isMembershipProduct(selectedProduct),
+        upsell_index: upsellsList.length,
+        has_next_upsell: !!nextUpsell
       }
     });
 
@@ -283,9 +282,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     <>
       {paymentDialogState.isOpen && (
         <PaymentMethodUpdateDialog
-          onComplete={(stripePaymentMethod) =>
-            handleSubmit(stripePaymentMethod.id)
-          }
+          onComplete={handleSubmit}
           skipAddUpdateInBackend
           analyticsParentId={analyticsParentId}
           analyticsContext={analyticsContext}
@@ -337,10 +334,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                slideIndex: swiper.activeIndex,
-                offeringId: offering.id,
-                offeringName: offering.readableTitle,
-                offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
+                slide_index: swiper.activeIndex,
+                offering_id: offering.id,
+                offering_name: offering.readableTitle,
+                offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID'
               }
             });
           }
@@ -355,10 +352,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                slideIndex: swiper.activeIndex,
-                offeringId: offering.id,
-                offeringName: offering.readableTitle,
-                offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
+                slide_index: swiper.activeIndex,
+                offering_id: offering.id,
+                offering_name: offering.readableTitle,
+                offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID'
               }
             });
           }
@@ -366,6 +363,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       >
         {upsellsList.map((upsell, index) => (
           <OfferingUpsell
+            disabled={isLoadingPaymentMethod}
             key={index}
             analyticsParentId={analyticsParentId}
             analyticsContext={analyticsContext}

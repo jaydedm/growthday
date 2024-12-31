@@ -4,7 +4,6 @@ import { useAuthStore } from '@/stores/auth-store-provider';
 import { AnalyticsProps } from '@/types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useLingui } from '@lingui/react';
-import { PaymentMethod as StripePaymentMethod } from '@stripe/stripe-js';
 import { useForm, FormContainer } from 'react-hook-form-mui';
 import {
   PaymentMethodUpdate,
@@ -27,7 +26,7 @@ type PaymentMethodUpdateDialogProps = DialogProps &
   AnalyticsProps & {
     paymentMethod?: PaymentMethod | null;
     skipAddUpdateInBackend?: boolean;
-    onComplete?: (stripePaymentMethod: StripePaymentMethod) => void;
+    onComplete?: (paymentMethodId: string) => void;
   };
 
 const formId = 'payment-method-form-update';
@@ -57,11 +56,11 @@ export function PaymentMethodUpdateDialog({
   };
 
   const handleSuccess = async () => {
-    const paymentMethod = await paymentMethodRef.current?.submit(
+    const paymentMethodId = await paymentMethodRef.current?.submit(
       skipAddUpdateInBackend
     );
-    if (paymentMethod) {
-      onComplete?.(paymentMethod);
+    if (paymentMethodId) {
+      onComplete?.(paymentMethodId);
       handleClose({});
     }
   };

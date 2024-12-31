@@ -16,13 +16,15 @@ import { OfferingGql } from '../../api/types';
 export type OfferingUpsellProps = AnalyticsProps & {
   offering: OfferingGql;
   onNext?: (offeringId?: string, selectedProduct?: Product) => void;
+  disabled?: boolean;
 };
 
 export function OfferingUpsell({
   offering,
   onNext,
   analyticsParentId,
-  analyticsContext
+  analyticsContext,
+  disabled
 }: OfferingUpsellProps) {
   const filteredProducts = useMemo(
     () =>
@@ -43,16 +45,16 @@ export function OfferingUpsell({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+        offering_id: offering.id,
+        offering_name: offering.readableTitle,
+        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
         products:
           filteredProducts?.map((item) => ({
-            priceId: item.product.priceId,
+            price_id: item.product.priceId,
             name: item.product.name,
             description: item.product.description,
-            productNamespace: item.product.productNamespace,
-            isMembership: isMembershipProduct(item.product)
+            product_namespace: item.product.productNamespace,
+            is_membership: isMembershipProduct(item.product)
           })) ?? []
       }
     });
@@ -65,14 +67,14 @@ export function OfferingUpsell({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
-        selectedProductName: product.name,
-        selectedProductDescription: product.description,
-        selectedProductNamespace: product.productNamespace,
-        selectedProductPriceId: product.priceId,
-        selectedProductIsMembership: isMembershipProduct(product)
+        offering_id: offering.id,
+        offering_name: offering.readableTitle,
+        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
+        selected_product_name: product.name,
+        selected_product_description: product.description,
+        selected_product_namespace: product.productNamespace,
+        selected_product_price_id: product.priceId,
+        selected_product_is_membership: isMembershipProduct(product)
       }
     });
     setSelectedProduct(product);
@@ -85,15 +87,15 @@ export function OfferingUpsell({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+        offering_id: offering.id,
+        offering_name: offering.readableTitle,
+        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
         response: accept ? 'ACCEPTED' : 'DECLINED',
-        selectedProductName: selectedProduct?.name,
-        selectedProductDescription: selectedProduct?.description,
-        selectedProductNamespace: selectedProduct?.productNamespace,
-        selectedProductPriceId: selectedProduct?.priceId,
-        selectedProductIsMembership: isMembershipProduct(selectedProduct)
+        selected_product_name: selectedProduct?.name,
+        selected_product_description: selectedProduct?.description,
+        selected_product_namespace: selectedProduct?.productNamespace,
+        selected_product_price_id: selectedProduct?.priceId,
+        selected_product_is_membership: isMembershipProduct(selectedProduct)
       }
     });
 
@@ -137,10 +139,19 @@ export function OfferingUpsell({
         </Stack>
       )}
       {offering.description && <RenderHTML>{offering.description}</RenderHTML>}
-      <Button size="large" onClick={() => handleResponse(true)}>
+      <Button
+        disabled={disabled}
+        size="large"
+        onClick={() => handleResponse(true)}
+      >
         {offering.cta}
       </Button>
-      <Button size="large" variant="text" onClick={() => handleResponse(false)}>
+      <Button
+        disabled={disabled}
+        size="large"
+        variant="text"
+        onClick={() => handleResponse(false)}
+      >
         <Trans id="campaign.offering.noThanks">No, Thanks</Trans>
       </Button>
     </Box>

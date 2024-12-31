@@ -23,9 +23,9 @@ export function OnboardingIntent() {
       type: 'CHIPS',
       parent_id: 'Onboarding Modal',
       context: {
-        intentId,
+        intent_id: intentId,
         selected: !value?.includes(intentId),
-        currentSelections: value
+        current_selections: value
       }
     });
     onChange(xor(value, [intentId]));

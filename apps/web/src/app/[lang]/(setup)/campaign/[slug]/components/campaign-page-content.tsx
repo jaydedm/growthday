@@ -48,22 +48,22 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
 
   const analyticsContext: Record<string, any> = useMemo(
     () => ({
-      campaignId: campaign?.id,
-      offeringStackId: campaign?.offeringStackId,
-      offeringId: mainOffering?.id,
-      offeringName: mainOffering?.readableTitle,
-      offeringType: isFree ? 'FREE' : 'PAID',
+      campaign_id: campaign?.id,
+      offering_stack_id: campaign?.offeringStackId,
+      offering_id: mainOffering?.id,
+      offering_name: mainOffering?.readableTitle,
+      offering_type: isFree ? 'FREE' : 'PAID',
       products:
         mainOffering?.products
           ?.filter((item) => item.product)
           ?.map((item) => ({
-            priceId: item.product.priceId,
+            price_id: item.product.priceId,
             name: item.product.name,
             description: item.product.description,
-            productNamespace: item.product.productNamespace,
-            isMembership: isMembershipProduct(item.product)
+            product_namespace: item.product.productNamespace,
+            is_membership: isMembershipProduct(item.product)
           })) ?? [],
-      orderBumpId: orderBump?.id,
+      order_bump_id: orderBump?.id,
       campaign_data: marketingData
     }),
     [
@@ -105,10 +105,10 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        hasUpsell: !!campaign?.offeringStack.upsell,
-        hasOrderBump: !!orderBump,
-        orderBumpSelected: isOrderBumpSelected,
-        nextStep: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
+        has_upsell: !!campaign?.offeringStack.upsell,
+        has_order_bump: !!orderBump,
+        order_bump_selected: isOrderBumpSelected,
+        next_step: campaign?.offeringStack.upsell ? 'UPSELL' : 'HOME'
       }
     });
     if (campaign?.offeringStack.upsell) {
@@ -123,7 +123,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   };
 
   const handleAfterSubmit = async (
-    stripePaymentMethodId: string | undefined,
+    stripePaymentMethodId: string,
     offeringId: string,
     product: Product
   ) => {
@@ -134,8 +134,8 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
           (offeringProduct) => offeringProduct.product
         )?.product;
 
-        await purchaseProducts(
-          [
+        await purchaseProducts({
+          offeringProducts: [
             { offeringId, product },
             ...(isOrderBumpSelected && orderBumpProduct
               ? [
@@ -146,12 +146,10 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
                 ]
               : [])
           ],
-          {
-            campaignId: campaign.id,
-            offeringStackId: campaign.offeringStackId
-          },
-          stripePaymentMethodId
-        );
+          campaignId: campaign.id,
+          offeringStackId: campaign.offeringStackId,
+          paymentMethodId: stripePaymentMethodId
+        });
 
         if (!isMembershipProduct(product)) {
           skipOnboarding();

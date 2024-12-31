@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import dayjs, { Dayjs } from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
@@ -13,14 +13,17 @@ dayjs.extend(timezone);
 
 type ChecklistCalendarDateProps = {
   date: string;
-}
+};
 
 export function ChecklistCalendarDate({ date }: ChecklistCalendarDateProps) {
   const thisDay = dayjs.tz(date);
   const isCurrentDay = thisDay.isSame(dayjs.tz(), 'day');
   const isDisabled = thisDay.isAfter(dayjs.tz(), 'day');
 
-  const isSelectedDate = thisDay.isSame(dayjs.tz(checklistStore.use.selectedDate()), 'day');
+  const isSelectedDate = thisDay.isSame(
+    dayjs.tz(checklistStore.use.selectedDate()),
+    'day'
+  );
   const isStartOfMonth = thisDay.isSame(thisDay.startOf('month'), 'day');
   const isEndOfMonth = thisDay.isSame(thisDay.endOf('month'), 'day');
   const daysInWeek = Array.from({ length: 7 }, (_, i) =>
@@ -61,9 +64,9 @@ export function ChecklistCalendarDate({ date }: ChecklistCalendarDateProps) {
       parent_id: 'Checklists',
       type: 'BUTTON',
       context: {
-        selectedYear: dayjs.tz(date).format('YYYY'),
-        selectedMonth: dayjs.tz(date).format('MM'),
-        selectedDate: dayjs.tz(date).format('DD')
+        selected_year: dayjs.tz(date).format('YYYY'),
+        selected_month: dayjs.tz(date).format('MM'),
+        selected_date: dayjs.tz(date).format('DD')
       }
     });
     checklistStore.set.selectedDate(dayjs.tz(date).format('YYYY-MM-DD'));
@@ -81,11 +84,12 @@ export function ChecklistCalendarDate({ date }: ChecklistCalendarDateProps) {
       sx={{
         p: {
           xs: isCurrentDay ? 0.5 : 0,
-          md: isCurrentDay ? 2 : 0,
+          md: isCurrentDay ? 2 : 0
         },
-        background: (theme) => isCurrentDay ? theme.palette.background.paper : undefined,
+        background: (theme) =>
+          isCurrentDay ? theme.palette.background.paper : undefined,
         boxShadow: (theme) => {
-          return isCurrentDay ? theme.shadows[3] : undefined
+          return isCurrentDay ? theme.shadows[3] : undefined;
         },
         borderRadius: isCurrentDay ? '12px' : undefined,
         '&:hover': {
@@ -97,10 +101,15 @@ export function ChecklistCalendarDate({ date }: ChecklistCalendarDateProps) {
         {dayjs.tz(date).format('dd')}
       </DayOfWeek>
       <CircleContainer selected={isSelectedDate}>
-        <DayOfMonth align="center" component="span" selected={isSelectedDate} disabled={isDisabled}>
+        <DayOfMonth
+          align="center"
+          component="span"
+          selected={isSelectedDate}
+          disabled={isDisabled}
+        >
           {dayjs.tz(date).date()}
         </DayOfMonth>
       </CircleContainer>
     </Stack>
-  )
+  );
 }

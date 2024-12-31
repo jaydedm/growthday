@@ -72,13 +72,8 @@ export function useStreamingUserSubscriptions() {
   const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
-  const stripeCustomerId = user?.['custom:stripe_customer_id'];
   const { data: stripeSubscriptions } = useSuspenseQuery(
-    listStripeSubscriptionsQuery(
-      graphqlClient,
-      user?.id ?? '',
-      stripeCustomerId
-    )
+    listStripeSubscriptionsQuery(graphqlClient, user?.id ?? '')
   );
 
   return mapSubscriptions(stripeSubscriptions);
@@ -111,10 +106,7 @@ export function useStreamingPaymentMethod() {
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
-  return useSuspenseQuery(
-    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
-  );
+  return useSuspenseQuery(getPaymentMethodQuery(graphqlClient, userId));
 }
 
 export function useGetPaymentMethod(
@@ -132,9 +124,8 @@ export function useGetPaymentMethod(
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
   return useQuery({
-    ...getPaymentMethodQuery(graphqlClient, userId, paymentMethodId),
+    ...getPaymentMethodQuery(graphqlClient, userId),
     ...options
   });
 }
@@ -156,10 +147,9 @@ export function useListStripeTransactions(
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
-  const stripeCustomerId = user?.['custom:stripe_customer_id'];
 
   return useInfiniteQuery({
-    ...listStripeTransactionsQuery(graphqlClient, userId, stripeCustomerId),
+    ...listStripeTransactionsQuery(graphqlClient, userId),
     ...options
   });
 }
@@ -198,13 +188,8 @@ export function useGetStripeScheduledSubscription(scheduleId: string) {
   const graphqlClient = useGraphqlClient();
   const user = authStore.useTracked.user();
   const userId = user?.id ?? '';
-  const stripeCustomerId = user?.['custom:stripe_customer_id'];
 
-  const queryKey = getStripeScheduledSubscriptionQueryKey(
-    userId,
-    stripeCustomerId,
-    scheduleId
-  );
+  const queryKey = getStripeScheduledSubscriptionQueryKey(userId, scheduleId);
 
   return useQuery({
     queryKey,
@@ -218,6 +203,6 @@ export function useGetStripeScheduledSubscription(scheduleId: string) {
       }
       return data as StripeSubscriptionSchedule;
     },
-    enabled: Boolean(userId && stripeCustomerId && scheduleId)
+    enabled: Boolean(userId && scheduleId)
   });
 }

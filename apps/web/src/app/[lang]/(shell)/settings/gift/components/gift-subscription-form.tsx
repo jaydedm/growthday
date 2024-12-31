@@ -358,7 +358,7 @@ export function GiftSubscriptionForm() {
   const { mutateAsync: createGiftSubscriptions, isPending: isSubmitting } =
     useCreateGiftSubscriptions();
 
-  const onSubmit = useStableCallback(async () => {
+  const onSubmit = useStableCallback(async (paymentMethodId: string) => {
     const data = formContext.getValues();
     try {
       dialogState.close();
@@ -366,7 +366,8 @@ export function GiftSubscriptionForm() {
         firstNames: data.recipients.map((recipient) => recipient.firstName),
         lastNames: data.recipients.map((recipient) => recipient.lastName),
         emails: data.recipients.map((recipient) => recipient.email),
-        stripePriceIds: data.recipients.map(() => data.stripePriceId)
+        stripePriceIds: data.recipients.map(() => data.stripePriceId),
+        paymentMethodId
       });
       snackbarStore.set.create(
         'success',

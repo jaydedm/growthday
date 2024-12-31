@@ -13,7 +13,10 @@ export function usePurchaseTeam() {
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
   return useMutation({
-    async mutationFn(input: PurchaseTeamMutationVariables) {
+    async mutationFn({
+      paymentMethodId,
+      ...input
+    }: PurchaseTeamMutationVariables & { paymentMethodId: string }) {
       const { errors, data } = await graphql.mutations.purchaseTeam(input);
 
       if (errors?.length) {
@@ -26,7 +29,6 @@ export function usePurchaseTeam() {
         if (!user) throw new Error('UNAUTHORIZED');
         if (!stripe) throw new Error('STRIPE_NOT_INITIALIZED');
 
-        const paymentMethodId = user?.['custom:stripe_payment_id'];
         await processPaymentIntent(
           stripe,
           {

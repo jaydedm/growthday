@@ -13,10 +13,7 @@ export async function streamPaymentMethod() {
   const queryClient = getServerQueryClient();
   const user = session?.user;
   const userId = user?.id ?? '';
-  const paymentMethodId = user?.['custom:stripe_payment_id'];
-  queryClient.prefetchQuery(
-    getPaymentMethodQuery(graphqlClient, userId, paymentMethodId)
-  );
+  queryClient.prefetchQuery(getPaymentMethodQuery(graphqlClient, userId));
 }
 
 export async function streamStripeSubscriptions() {
@@ -25,9 +22,8 @@ export async function streamStripeSubscriptions() {
   const queryClient = getServerQueryClient();
   const user = session?.user;
   const userId = user?.id ?? '';
-  const stripeCustomerId = user?.['custom:stripe_customer_id'];
   queryClient.prefetchQuery(
-    listStripeSubscriptionsQuery(graphqlClient, userId, stripeCustomerId)
+    listStripeSubscriptionsQuery(graphqlClient, userId)
   );
 }
 

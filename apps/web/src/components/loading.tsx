@@ -27,7 +27,7 @@ export function Loading({ fill, message, ...props }: LoadingProps) {
         ...(fill ? absoluteFill : {})
       }}
     >
-      <Box sx={{ position: 'relative' }}>
+      <Box sx={{ position: 'relative', display: 'inline-flex' }}>
         <CircularProgress
           variant="determinate"
           size={32}

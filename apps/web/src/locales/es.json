@@ -1664,7 +1664,7 @@
       "purchaseHistoryInvoices": "Facturas",
       "purchaseHistoryTitle": "Historial de compras",
       "quantity": "Cantidad",
-      "scheduledSubscription": "Tu suscripción cambiará a <0>{productName} ({price})</0> al final del ciclo de facturación actual <1>{startDate</1>}",
+      "scheduledSubscription": "Tu suscripción cambiará a <0>{productName} ({price})</0> al final del ciclo de facturación actual <1>{startDate}</1>",
       "subscription": "Suscripción",
       "teamsCancelButtonText": "Cancelar suscripciones",
       "teamsCancelConfirmButtonText": "Cancelar suscripciones",

@@ -23,9 +23,9 @@ export async function handleSCAFlow(
     parent_id: analyticsProps.analyticsParentId,
     context: {
       ...analyticsProps.analyticsContext,
-      hasPaymentMethod: !!paymentMethodId,
-      responseTypes: responses.map((r) => r.type),
-      totalPaymentIntents: responses.reduce(
+      has_payment_method: !!paymentMethodId,
+      response_types: responses.map((r) => r.type),
+      total_payment_intents: responses.reduce(
         (acc, r) => acc + (r.result?.paymentIntents?.length || 0),
         0
       )
@@ -46,8 +46,8 @@ export async function handleSCAFlow(
       parent_id: analyticsProps.analyticsParentId,
       context: {
         ...analyticsProps.analyticsContext,
-        responseType: response.type,
-        intentCount: paymentIntents.length
+        response_type: response.type,
+        intent_count: paymentIntents.length
       }
     });
 
@@ -74,9 +74,9 @@ export async function handleSCAFlow(
             parent_id: analyticsProps.analyticsParentId,
             context: {
               ...analyticsProps.analyticsContext,
-              responseType: 'membership',
-              intentId: intent.id,
-              intentType: intent.type
+              response_type: 'membership',
+              intent_id: intent.id,
+              intent_type: intent.type
             }
           });
         } else {
@@ -95,8 +95,8 @@ export async function handleSCAFlow(
             parent_id: analyticsProps.analyticsParentId,
             context: {
               ...analyticsProps.analyticsContext,
-              responseType: 'offer',
-              confirmedIntents: confirmedIntents.map((intent) => ({
+              response_type: 'offer',
+              confirmed_intents: confirmedIntents.map((intent) => ({
                 id: intent.id,
                 type: intent.type
               }))
@@ -112,7 +112,7 @@ export async function handleSCAFlow(
         context: {
           ...analyticsProps.analyticsContext,
           error: error instanceof Error ? error.message : 'Unknown error',
-          responseType: response.type
+          response_type: response.type
         }
       });
       throw error;
@@ -125,9 +125,9 @@ export async function handleSCAFlow(
     parent_id: analyticsProps.analyticsParentId,
     context: {
       ...analyticsProps.analyticsContext,
-      hasOffers: !!result.offers,
-      hasMembership: !!result.subscription,
-      totalConfirmedIntents:
+      has_offers: !!result.offers,
+      has_membership: !!result.subscription,
+      total_confirmed_intents:
         (result.offers?.stripeIntentIds?.length || 0) +
         (result.subscription ? 1 : 0)
     }

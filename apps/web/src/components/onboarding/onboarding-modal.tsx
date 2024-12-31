@@ -110,8 +110,8 @@ function OnboardingModalContent() {
         parent_id: 'Onboarding Modal',
         context: {
           intents: values.intents,
-          surveyCustCategory: values.surveyCustCategory,
-          surveyInterests: values.surveyInterests
+          survey_cust_category: values.surveyCustCategory,
+          survey_interests: values.surveyInterests
         }
       });
       await updateUserProfile({ attributes: values });
@@ -121,8 +121,8 @@ function OnboardingModalContent() {
         parent_id: 'Onboarding Modal',
         context: {
           intents: values.intents,
-          surveyCustCategory: values.surveyCustCategory,
-          surveyInterests: values.surveyInterests
+          survey_cust_category: values.surveyCustCategory,
+          survey_interests: values.surveyInterests
         }
       });
     } catch (error) {
@@ -149,9 +149,9 @@ function OnboardingModalContent() {
             type: 'CAROUSEL',
             parent_id: 'Onboarding Modal',
             context: {
-              slideIndex: swiper.activeIndex,
-              slideName: slideNames[swiper.activeIndex],
-              formValues: form.getValues()
+              slide_index: swiper.activeIndex,
+              slide_name: slideNames[swiper.activeIndex],
+              form_values: form.getValues()
             }
           });
         }}
@@ -161,9 +161,9 @@ function OnboardingModalContent() {
             type: 'CAROUSEL',
             parent_id: 'Onboarding Modal',
             context: {
-              slideIndex: swiper.activeIndex,
-              slideName: slideNames[swiper.activeIndex],
-              formValues: form.getValues()
+              slide_index: swiper.activeIndex,
+              slide_name: slideNames[swiper.activeIndex],
+              form_values: form.getValues()
             }
           });
         }}

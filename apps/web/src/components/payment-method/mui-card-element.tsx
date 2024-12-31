@@ -1,3 +1,5 @@
+import { Loading } from '@/components/loading';
+import { Collapse } from '@mui/material';
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
@@ -12,9 +14,14 @@ import { useState } from 'react';
 
 export type MuiCardElementProps = CardElementProps & {
   error?: StripeElementChangeEvent['error'] | StripeError;
+  isLoading?: boolean;
 };
 
-export function MuiCardElement({ error, ...props }: MuiCardElementProps) {
+export function MuiCardElement({
+  error,
+  isLoading,
+  ...props
+}: MuiCardElementProps) {
   const [focused, setFocused] = useState(false);
   const { palette } = useTheme();
   const elements = useElements();
@@ -28,6 +35,9 @@ export function MuiCardElement({ error, ...props }: MuiCardElementProps) {
     >
       <Box
         sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
           padding: '18px 14px',
           borderRadius: 1,
           minHeight: 20,
@@ -52,33 +62,40 @@ export function MuiCardElement({ error, ...props }: MuiCardElementProps) {
             : {})
         }}
       >
-        <CardElement
-          {...props}
-          onFocus={(event) => {
-            setFocused(true);
-            props.onFocus?.(event);
-          }}
-          onBlur={(event) => {
-            setFocused(false);
-            props.onBlur?.(event);
-          }}
-          options={{
-            ...props.options,
-            style: {
-              base: {
-                fontFamily: 'Inter',
-                fontSize: '16px',
-                color: palette.text.primary,
-                '::placeholder': {
-                  color: palette.text.disabled
+        <Box flex={1}>
+          <CardElement
+            {...props}
+            onFocus={(event) => {
+              setFocused(true);
+              props.onFocus?.(event);
+            }}
+            onBlur={(event) => {
+              setFocused(false);
+              props.onBlur?.(event);
+            }}
+            options={{
+              ...props.options,
+              style: {
+                base: {
+                  fontFamily: 'Inter',
+                  fontSize: '16px',
+                  color: palette.text.primary,
+                  '::placeholder': {
+                    color: palette.text.disabled
+                  }
+                },
+                invalid: {
+                  color: palette.text.primary
                 }
-              },
-              invalid: {
-                color: palette.text.primary
               }
-            }
-          }}
-        />
+            }}
+          />
+        </Box>
+        {isLoading && (
+          <Collapse in={isLoading} orientation="horizontal">
+            <Loading size={19.2} />
+          </Collapse>
+        )}
       </Box>
       {error?.message && <FormHelperText>{error.message}</FormHelperText>}
     </FormControl>

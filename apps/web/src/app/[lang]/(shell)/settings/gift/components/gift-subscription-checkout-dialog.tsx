@@ -124,7 +124,7 @@ function OrderSummary({ control }: OrderSummaryProps) {
 
 export type GiftSubscriptionCheckoutDialog = DialogProps & {
   control: Control<GiftSubscriptionFormValues>;
-  onConfirm?(): void;
+  onConfirm?(paymentMethodId: string): void;
 };
 
 export function GiftSubscriptionCheckoutDialog({
@@ -145,11 +145,17 @@ export function GiftSubscriptionCheckoutDialog({
   } = useBoolean();
   const confirm = useStableCallback(async () => {
     startLoading();
+    let paymentMethodId = '';
     try {
-      if (!user?.['custom:stripe_payment_id'] && paymentMethodRef.current) {
+      if (paymentMethodRef.current) {
         const isValid = paymentMethodRef.current.validate();
         if (isValid) {
-          await paymentMethodRef.current.submit();
+          const stripePaymentMethodId = await paymentMethodRef.current.submit();
+          if (stripePaymentMethodId) {
+            paymentMethodId = stripePaymentMethodId;
+          } else {
+            throw new Error('PAYMENT_METHOD_ERROR');
+          }
         }
       }
     } catch {
@@ -159,7 +165,7 @@ export function GiftSubscriptionCheckoutDialog({
       );
     } finally {
       endLoading();
-      onConfirm?.();
+      onConfirm?.(paymentMethodId);
     }
   });
 

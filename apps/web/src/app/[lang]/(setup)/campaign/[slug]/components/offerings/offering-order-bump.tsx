@@ -24,9 +24,9 @@ export function OfferingOrderBump({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID'
+        offering_id: offering.id,
+        offering_name: offering.readableTitle,
+        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID'
       }
     });
   }, [analyticsContext, analyticsParentId, offering]);
@@ -41,9 +41,9 @@ export function OfferingOrderBump({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        offeringId: offering.id,
-        offeringName: offering.readableTitle,
-        offeringType: isFreeOffering(offering) ? 'FREE' : 'PAID',
+        offering_id: offering.id,
+        offering_name: offering.readableTitle,
+        offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
         selected: isChecked
       }
     });

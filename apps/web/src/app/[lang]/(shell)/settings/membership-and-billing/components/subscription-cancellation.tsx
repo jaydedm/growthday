@@ -313,20 +313,20 @@ export function SubscriptionCancellation({
   }
 
   const eventData: Record<string, any> = {
-    subscriptionId: subscription.id,
-    subscriptionType: subscription.type,
-    subscriptionStatus: subscription.status,
-    subscriptionPeriodStart: subscription.periodStart,
-    subscriptionPeriodEnd: subscription.periodEnd,
-    subscriptionProductName: subscription.product.name,
-    subscriptionProductDescription: subscription.product.description,
-    subscriptionPriceId: subscription.product.priceId,
-    subscriptionProductId: subscription.product.productId,
-    subscriptionBillingInterval: subscription.product.billingInterval,
-    subscriptionSubscriptionGroup: subscription.product.subscriptionGroup,
-    subscriptionAmount: subscription.item.amount,
-    subscriptionCurrency: subscription.item.currency,
-    subscriptionQuantity: subscription.item.quantity
+    subscription_id: subscription.id,
+    subscription_type: subscription.type,
+    subscription_status: subscription.status,
+    subscription_period_start: subscription.periodStart,
+    subscription_period_end: subscription.periodEnd,
+    subscription_product_name: subscription.product.name,
+    subscription_product_description: subscription.product.description,
+    subscription_price_id: subscription.product.priceId,
+    subscription_product_id: subscription.product.productId,
+    subscription_billing_interval: subscription.product.billingInterval,
+    subscription_subscription_group: subscription.product.subscriptionGroup,
+    subscription_amount: subscription.item.amount,
+    subscription_currency: subscription.item.currency,
+    subscription_quantity: subscription.item.quantity
   };
 
   const handleCancel = async () => {

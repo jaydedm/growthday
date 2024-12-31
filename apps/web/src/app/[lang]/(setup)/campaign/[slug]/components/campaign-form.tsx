@@ -44,7 +44,7 @@ export type CampaignFormInput = {
 export type CampaignFormProps = AnalyticsProps & {
   formId: string;
   onSubmit?: (data: CampaignFormInput) => void;
-  afterSubmit?: (stripePaymentMethodId?: string) => void | Promise<void>;
+  afterSubmit?: (stripePaymentMethodId: string) => void | Promise<void>;
   skipPaymentMethod?: boolean;
   email?: string;
 };
@@ -115,9 +115,8 @@ export function CampaignForm({
       context: {
         ...analyticsContext,
         email: data.email,
-        skipPaymentMethod,
-        isUserLoggedIn: !!user,
-        hasPaymentMethod: !!user?.['custom:stripe_payment_id']
+        skip_payment_method: skipPaymentMethod,
+        is_user_logged_in: !!user
       }
     });
 
@@ -125,7 +124,6 @@ export function CampaignForm({
     if (!user) {
       try {
         const captcha = await executeRecaptcha();
-
         await authStore.set.signUp(
           {
             email: data.email,
@@ -158,32 +156,26 @@ export function CampaignForm({
           defaultMessage: i18n.t('auth-errors.signup-error')
         });
         snackbarStore.set.create('error', message);
-
         campaignStore.set.loading(false);
         return;
       }
     }
 
-    const latestUser = authStore.get.user();
-
-    let stripePaymentMethodId = latestUser?.['custom:stripe_payment_id'];
+    let paymentMethodId: string = '';
 
     // Step 5: If card doesn't exist, create new payment method
-    if (
-      !skipPaymentMethod &&
-      !stripePaymentMethodId &&
-      paymentMethodRef.current
-    ) {
+    if (!skipPaymentMethod && paymentMethodRef.current) {
       const isValid = paymentMethodRef.current.validate();
       if (!isValid) {
         campaignStore.set.loading(false);
         return;
       }
       try {
-        const paymentMethod = await paymentMethodRef.current.submit(true);
+        const newStripePaymentMethodId =
+          await paymentMethodRef.current.submit(true);
 
-        if (paymentMethod) {
-          stripePaymentMethodId = paymentMethod.id;
+        if (newStripePaymentMethodId) {
+          paymentMethodId = newStripePaymentMethodId;
         } else {
           throw new Error('PAYMENT_METHOD_ERROR');
         }
@@ -194,7 +186,7 @@ export function CampaignForm({
     }
 
     // Step 6: Proceed with campaign purchase flow
-    await afterSubmit?.(stripePaymentMethodId);
+    await afterSubmit?.(paymentMethodId);
   };
 
   const handleAfterSignIn = async () => {

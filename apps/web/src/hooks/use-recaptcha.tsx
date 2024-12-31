@@ -44,7 +44,7 @@ export function useRecaptcha({
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          isEnabled: isRecaptchaEnabled
+          is_enabled: isRecaptchaEnabled
         }
       });
 

@@ -11,11 +11,7 @@ import { I18n } from '@lingui/core';
 import { useLingui } from '@lingui/react';
 import Stack from '@mui/material/Stack';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import {
-  PaymentMethod as StripePaymentMethod,
-  StripeElementChangeEvent,
-  StripeError
-} from '@stripe/stripe-js';
+import { StripeElementChangeEvent, StripeError } from '@stripe/stripe-js';
 import {
   Ref,
   useCallback,
@@ -28,9 +24,7 @@ import * as yup from 'yup';
 import { MuiCardElement } from './mui-card-element';
 
 export type PaymentMethodRef = {
-  submit(
-    skipAddUpdateInBackend?: boolean
-  ): Promise<StripePaymentMethod | undefined | null>;
+  submit(skipAddUpdateInBackend?: boolean): Promise<string | undefined | null>;
   validate(skipUserCheck?: boolean): boolean;
 };
 
@@ -42,6 +36,7 @@ export type CardFormValues = {
 export type PaymentMethodUpdateProps = AnalyticsProps & {
   existingPaymentMethod?: PaymentMethod | null;
   showOnlyCard?: boolean;
+  isLoading?: boolean;
   paymentMethodRef: Ref<PaymentMethodRef>;
 };
 
@@ -58,6 +53,7 @@ export function paymentMethodValidationSchema(i18n: I18n) {
 function PaymentMethodForm({
   paymentMethodRef,
   showOnlyCard,
+  isLoading: isLoadingProp,
   existingPaymentMethod,
   analyticsContext,
   analyticsParentId = 'Payment Method'
@@ -119,7 +115,7 @@ function PaymentMethodForm({
           parent_id: analyticsParentId,
           context: {
             ...analyticsContext,
-            isUpdate: !!existingPaymentMethod
+            is_update: !!existingPaymentMethod
           }
         });
 
@@ -145,7 +141,8 @@ function PaymentMethodForm({
         if (stripeCard && !skipAddUpdateInBackend) {
           if (existingPaymentMethod) {
             await updatePaymentMethod({
-              paymentMethodId: stripeCard.id
+              paymentMethodId: stripeCard.id,
+              email: latestUser.email
             });
             analytics.track('Payment Method Updated', {
               element_id: 'payment-method-form',
@@ -153,13 +150,14 @@ function PaymentMethodForm({
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                last4: stripeCard.card?.last4,
+                last_4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
             });
           } else {
             await createPaymentMethod({
-              paymentMethodId: stripeCard.id
+              paymentMethodId: stripeCard.id,
+              email: latestUser.email
             });
             analytics.track('Payment Method Created', {
               element_id: 'payment-method-form',
@@ -167,14 +165,14 @@ function PaymentMethodForm({
               parent_id: analyticsParentId,
               context: {
                 ...analyticsContext,
-                last4: stripeCard.card?.last4,
+                last_4: stripeCard.card?.last4,
                 brand: stripeCard.card?.brand
               }
             });
           }
         }
 
-        return stripeCard;
+        return stripeCard.id;
       }
     },
     [
@@ -226,6 +224,7 @@ function PaymentMethodForm({
           setError(event.error);
           setCardComplete(event.complete);
         }}
+        isLoading={isLoadingProp || isLoading}
         onFocus={() => {
           analytics.track('Click', {
             element_id: 'card-element-input',

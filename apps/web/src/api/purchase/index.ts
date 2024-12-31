@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  getPaymentMethodQueryKey,
   getStripeScheduledSubscriptionQueryKey,
   listStripeSubscriptionsQueryKey,
   listStripeTransactionsQueryKey
@@ -16,8 +17,6 @@ import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { maxBy, partition } from 'lodash-es';
-import { useSession } from 'next-auth/react';
-import { useRouter } from '@/hooks/use-router';
 import { useCallback } from 'react';
 import { usePurchaseOffers, useUpdateSubscription } from './mutations';
 import {
@@ -118,24 +117,15 @@ export function usePurchaseProducts({
   const { data: stripe } = useStripeSdk();
   const queryClient = useQueryClient();
   const linguiCtx = useLingui();
-  const { update: updateSession } = useSession();
-  const router = useRouter();
 
   const postPurchaseInvalidations = useStableCallback(() => {
     setTimeout(async () => {
       const user = authStore.get.user();
       if (user) {
-        if (
-          !user['custom:stripe_customer_id'] ||
-          !user['custom:stripe_payment_id']
-        ) {
-          await updateSession({});
-          router.refresh();
-        }
-
         // Invalidate relevant queries after successful purchase
         const queries = [
           getEntitlementsQueryKey(user.id),
+          getPaymentMethodQueryKey(user.id),
           listStripeSubscriptionsQueryKey(user.id),
           listStripeTransactionsQueryKey(user.id),
           getStripeScheduledSubscriptionQueryKey(user.id)
@@ -148,11 +138,17 @@ export function usePurchaseProducts({
   });
 
   return useCallback(
-    async (
-      offeringProducts: PurchaseOfferingProduct[],
-      ids?: { campaignId: string; offeringStackId?: string | null },
-      stripePaymentMethodId?: string
-    ) => {
+    async ({
+      offeringProducts,
+      offeringStackId,
+      campaignId,
+      paymentMethodId
+    }: {
+      offeringProducts: PurchaseOfferingProduct[];
+      campaignId?: string | null;
+      offeringStackId?: string | null;
+      paymentMethodId: string;
+    }) => {
       try {
         analytics.track('Purchase Start', {
           element_id: 'purchase-flow',
@@ -161,13 +157,13 @@ export function usePurchaseProducts({
           context: {
             ...analyticsContext,
             products: offeringProducts.map((item) => ({
-              offeringId: item.offeringId,
-              productId: item.product?.id ?? '',
-              productName: item.product?.name ?? '',
-              productDescription: item.product?.description ?? '',
-              productNamespace: item.product?.productNamespace ?? '',
-              priceId: item.product?.priceId ?? '',
-              isMembership: isMembershipProduct(item.product)
+              offering_id: item.offeringId,
+              product_id: item.product?.id ?? '',
+              product_name: item.product?.name ?? '',
+              product_description: item.product?.description ?? '',
+              product_namespace: item.product?.productNamespace ?? '',
+              price_id: item.product?.priceId ?? '',
+              is_membership: isMembershipProduct(item.product)
             }))
           }
         });
@@ -176,9 +172,6 @@ export function usePurchaseProducts({
         const user = authStore.get.user();
         if (!user) throw new Error('UNAUTHORIZED');
         if (!offeringProducts.length) throw new Error('NO_PRODUCTS');
-
-        const paymentMethodId =
-          stripePaymentMethodId || user['custom:stripe_payment_id'];
 
         const offeringWithProducts = offeringProducts.filter(
           ({ product }) => product
@@ -198,15 +191,20 @@ export function usePurchaseProducts({
             NonNullable<PurchaseFlowState['offers']>
           >(
             (acc, { product, offeringId }) => ({
+              ...acc,
               offerIds: [...acc.offerIds, product.priceId],
               offerTypes: [...acc.offerTypes, getOfferType(product)],
-              offeringIds: [...(acc.offeringIds ?? []), offeringId],
-              marketingData,
-              offeringStackId: ids?.offeringStackId,
-              campaignId: ids?.campaignId,
-              paymentMethodId
+              offeringIds: [...(acc.offeringIds ?? []), offeringId]
             }),
-            { offerIds: [], offerTypes: [] }
+            {
+              offerIds: [],
+              offerTypes: [],
+              offeringIds: [],
+              marketingData,
+              offeringStackId,
+              campaignId,
+              paymentMethodId
+            }
           );
         }
 
@@ -220,8 +218,8 @@ export function usePurchaseProducts({
             offeringId: membershipProduct.offeringId,
             priceId: membershipProduct.product.priceId!,
             marketingData,
-            offeringStackId: ids?.offeringStackId,
-            campaignId: ids?.campaignId,
+            offeringStackId,
+            campaignId,
             paymentMethodId,
             canDowngrade
           };
@@ -246,15 +244,15 @@ export function usePurchaseProducts({
           context: {
             ...analyticsContext,
             products: offeringProducts.map((item) => ({
-              offeringId: item.offeringId,
-              productId: item.product?.id ?? '',
-              productName: item.product?.name ?? '',
-              productDescription: item.product?.description ?? '',
-              priceId: item.product?.priceId ?? '',
-              isMembership: isMembershipProduct(item.product)
+              offering_id: item.offeringId,
+              product_id: item.product?.id ?? '',
+              product_name: item.product?.name ?? '',
+              product_description: item.product?.description ?? '',
+              price_id: item.product?.priceId ?? '',
+              is_membership: isMembershipProduct(item.product)
             })),
-            hasOffers: !!state.offers,
-            hasMembership: !!state.subscription
+            has_offers: !!state.offers,
+            has_membership: !!state.subscription
           }
         });
 
@@ -268,15 +266,15 @@ export function usePurchaseProducts({
             ...analyticsContext,
             error: error instanceof Error ? error.message : 'Unknown error',
             products: offeringProducts.map((item) => ({
-              offeringId: item.offeringId,
-              productId: item.product?.id ?? '',
-              productName: item.product?.name ?? '',
-              productDescription: item.product?.description ?? '',
-              priceId: item.product?.priceId ?? '',
-              isMembership: isMembershipProduct(item.product),
+              offering_id: item.offeringId,
+              product_id: item.product?.id ?? '',
+              product_name: item.product?.name ?? '',
+              product_description: item.product?.description ?? '',
+              price_id: item.product?.priceId ?? '',
+              is_membership: isMembershipProduct(item.product),
               campaign_data: marketingData,
-              campaignId: ids?.campaignId,
-              offeringStackId: ids?.offeringStackId
+              campaign_id: campaignId,
+              offering_stack_id: offeringStackId
             }))
           }
         });

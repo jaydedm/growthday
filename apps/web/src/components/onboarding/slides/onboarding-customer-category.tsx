@@ -28,7 +28,7 @@ export function OnboardingCustomerCategory() {
         type: 'RADIO_BUTTONS',
         parent_id: 'Onboarding Modal',
         context: {
-          selectedCategory: categoryId
+          selected_category: categoryId
         }
       });
   };

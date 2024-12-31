@@ -28,10 +28,10 @@ export function MobileAppDownload() {
       type: 'BUTTON',
       parent_id: 'Onboarding Modal',
       context: {
-        isMacOs,
-        isIOS,
-        isAndroid,
-        deviceType
+        is_mac_os: isMacOs,
+        is_ios: isIOS,
+        is_android: isAndroid,
+        device_type: deviceType
       }
     });
     appStore.set.onboardingOpen(false);
@@ -44,10 +44,10 @@ export function MobileAppDownload() {
       parent_id: 'Onboarding Modal',
       context: {
         platform,
-        deviceType,
-        isMacOs,
-        isIOS,
-        isAndroid
+        device_type: deviceType,
+        is_mac_os: isMacOs,
+        is_ios: isIOS,
+        is_android: isAndroid
       }
     });
   };
@@ -58,11 +58,11 @@ export function MobileAppDownload() {
       type: 'BUTTON',
       parent_id: 'Onboarding Modal',
       context: {
-        downloadUrl,
-        deviceType,
-        isMacOs,
-        isIOS,
-        isAndroid
+        download_url: downloadUrl,
+        device_type: deviceType,
+        is_mac_os: isMacOs,
+        is_ios: isIOS,
+        is_android: isAndroid
       }
     });
     handleClose();

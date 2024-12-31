@@ -1,20 +1,18 @@
 'use client';
 
 import { getPaymentMethodError } from '@/api/payments/payment-method-error';
+import { useGraphqlClient } from '@/libs/amplify/client';
+import type { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useLingui } from '@lingui/react';
-import { useSession } from 'next-auth/react';
-import { getPaymentMethodQueryKey } from './query-options';
-import { useGraphqlClient } from '@/libs/amplify/client';
-import type { Schema } from '@/schema';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { getPaymentMethodQueryKey } from './query-options';
 
 export function useCreatePaymentMethod() {
   const authStore = useAuthStore();
   const { i18n } = useLingui();
-  const { update: updateSession } = useSession();
   const queryClient = useQueryClient();
   const graphqlClient = useGraphqlClient();
   const owner = authStore.useTracked.userId() ?? '';
@@ -37,13 +35,7 @@ export function useCreatePaymentMethod() {
     },
     onSuccess: async (data) => {
       if (data) {
-        queryClient.setQueryData(
-          getPaymentMethodQueryKey(owner, data.id),
-          data
-        );
-        await updateSession({
-          'custom:stripe_payment_id': data.id
-        });
+        queryClient.setQueryData(getPaymentMethodQueryKey(owner), data);
       }
     }
   });

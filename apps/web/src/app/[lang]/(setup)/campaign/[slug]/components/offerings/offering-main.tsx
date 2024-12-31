@@ -21,7 +21,7 @@ export type OfferingMainProps = AnalyticsProps & {
   children?: ReactNode;
   formId: string;
   afterSubmit?: (
-    stripePaymentMethodId: string | undefined,
+    stripePaymentMethodId: string,
     offeringId: string,
     product: Product
   ) => void;
@@ -60,11 +60,11 @@ export function OfferingMain({
         ...analyticsContext,
         products:
           filteredProducts?.map((item) => ({
-            priceId: item.product.priceId,
+            price_id: item.product.priceId,
             name: item.product.name,
             description: item.product.description,
-            productNamespace: item.product.productNamespace,
-            isMembership: isMembershipProduct(item.product)
+            product_namespace: item.product.productNamespace,
+            is_membership: isMembershipProduct(item.product)
           })) ?? []
       }
     });
@@ -77,11 +77,11 @@ export function OfferingMain({
       parent_id: analyticsParentId,
       context: {
         ...analyticsContext,
-        selectedProductName: product.name,
-        selectedProductDescription: product.description,
-        selectedProductNamespace: product.productNamespace,
-        selectedProductPriceId: product.priceId,
-        selectedProductIsMembership: isMembershipProduct(product)
+        selected_product_name: product.name,
+        selected_product_description: product.description,
+        selected_product_namespace: product.productNamespace,
+        selected_product_price_id: product.priceId,
+        selected_product_is_membership: isMembershipProduct(product)
       }
     });
     setSelectedProduct(product);
@@ -95,11 +95,11 @@ export function OfferingMain({
         parent_id: analyticsParentId,
         context: {
           ...analyticsContext,
-          selectedProductName: selectedProduct?.name,
-          selectedProductDescription: selectedProduct?.description,
-          selectedProductNamespace: selectedProduct?.productNamespace,
-          selectedProductPriceId: selectedProduct?.priceId,
-          selectedProductIsMembership: isMembershipProduct(selectedProduct)
+          selected_product_name: selectedProduct?.name,
+          selected_product_description: selectedProduct?.description,
+          selected_product_namespace: selectedProduct?.productNamespace,
+          selected_product_price_id: selectedProduct?.priceId,
+          selected_product_is_membership: isMembershipProduct(selectedProduct)
         }
       });
     }

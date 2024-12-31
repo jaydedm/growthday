@@ -11,19 +11,18 @@ import { PaymentMethod, StripePrice } from './types';
 
 export function getPaymentMethodQuery(
   graphqlClient: GraphqlClient,
-  owner: string,
-  paymentMethodId: string | undefined
+  owner: string
 ): UseSuspenseQueryOptions<
   PaymentMethod | null,
   DefaultError,
   PaymentMethod | null,
   GetPaymentMethodQueryKey
 > {
-  const queryKey = getPaymentMethodQueryKey(owner, paymentMethodId);
+  const queryKey = getPaymentMethodQueryKey(owner);
   return {
     queryKey,
     queryFn: async () => {
-      if (!owner || !paymentMethodId) {
+      if (!owner) {
         return null;
       }
       const { data, errors } = await graphqlClient.queries.getPaymentMethod();
