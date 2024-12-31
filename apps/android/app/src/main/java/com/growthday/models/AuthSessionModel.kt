@@ -103,6 +103,12 @@ class AuthSessionModel @Inject constructor(
                 phoneNumber = phoneNumber
             )?.let {
                 populateUserAttributes()
+                RevenueCatService.setAttributes(
+                    mapOf(
+                        "${'$'}displayName" to "$firstName $lastName",
+                        "${'$'}phoneNumber" to phoneNumber
+                    )
+                )
             } ?: run {
                 authStatus.value = AuthStatus.SIGNED_OUT
             }

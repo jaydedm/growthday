@@ -102,15 +102,17 @@ class RevenueCatService {
         ) {
             try {
                 Purchases.sharedInstance.awaitLogIn(userId)
+                val attributes = mutableMapOf<String, String>()
                 if (firstName != null && lastName != null) {
-                    Purchases.sharedInstance.setDisplayName("$firstName $lastName")
+                    attributes["${'$'}displayName"] = "$firstName $lastName"
                 }
                 if (email != null) {
-                    Purchases.sharedInstance.setEmail(email)
+                    attributes["${'$'}email"] = email
                 }
                 if (phoneNumber != null) {
-                    Purchases.sharedInstance.setPhoneNumber(phoneNumber)
+                    attributes["${'$'}phoneNumber"] = phoneNumber
                 }
+                setAttributes(attributes)
             } catch (e: UninitializedPropertyAccessException) {
                 Log.e(
                     "RevenueCatService",
