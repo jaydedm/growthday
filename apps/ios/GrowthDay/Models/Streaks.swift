@@ -29,11 +29,12 @@ class Streaks {
         if let activeStreak = streaks.first {
             let calendar = Calendar.current
             let today = calendar.startOfDay(for: Date())
+            let yesterday = calendar.date(byAdding: .day, value: -1, to: today)!
             let lastActiveDateString = activeStreak.lastActiveDate.iso8601FormattedString(format: .short)
             dateFormatter.dateFormat = "yyyy-MM-dd"
             if let lastActiveDate = dateFormatter.date(from: lastActiveDateString) {
                 let isRecentlyActive = calendar.isDate(lastActiveDate, inSameDayAs: today) ||
-                calendar.isDate(lastActiveDate, inSameDayAs: today)
+                calendar.isDate(lastActiveDate, inSameDayAs: yesterday)
                 
                 if isRecentlyActive && activeStreak.count > activeCount {
                     activeCount = activeStreak.count
