@@ -23,8 +23,7 @@ export const giftSubscriptionSchema = {
       lastNames: a.string().array(),
       emails: a.string().array(),
       stripePriceIds: a.string().array(),
-      paymentMethodId: a.string(),
-      stripeCustomerId: a.string(),
+      paymentMethodId: a.string().required(),
       buyerFirstName: a.string(),
       buyerLastName: a.string()
     })
