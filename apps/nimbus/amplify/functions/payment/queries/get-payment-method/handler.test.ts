@@ -1,10 +1,13 @@
+import {
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
 import { handler } from './handler';
-import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient, mapStripePaymentMethod } from '../../../utils/stripe';
 import { Context } from 'aws-lambda';
 import { Schema } from '../../../../data/resource';
 
-jest.mock('../../../utils/cognito');
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/stripe');
 jest.mock(
   '$amplify/env/get-payment-method',
@@ -49,20 +52,8 @@ describe('Get Payment Method Handler', () => {
   const mockContext = {} as Context;
   const mockCallback = jest.fn();
 
-  const mockUserAttributes = {
-    email: 'test@example.com',
-    'custom:stripe_customer_id': 'cus_existing123',
-    'custom:stripe_payment_id': 'pm_123456'
-  };
-
   const mockPaymentMethod = {
-    id: 'pm_123456',
-    card: {
-      brand: 'visa',
-      last4: '4242',
-      exp_month: 12,
-      exp_year: 2025
-    }
+    id: 'pm_123456'
   };
 
   const mockMappedPaymentMethod = {
@@ -76,70 +67,57 @@ describe('Get Payment Method Handler', () => {
   const mockStripe = {
     paymentMethods: {
       retrieve: jest.fn().mockResolvedValue(mockPaymentMethod)
+    },
+    customers: {
+      retrieve: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: {
+            id: 'pm_123456'
+          }
+        }
+      })
     }
   };
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (getUserAttributes as jest.Mock).mockResolvedValue(mockUserAttributes);
     (stripeClient as jest.Mock).mockResolvedValue(mockStripe);
     (mapStripePaymentMethod as jest.Mock).mockReturnValue(
       mockMappedPaymentMethod
     );
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testuser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
   });
 
   it('should retrieve payment method successfully', async () => {
     const result = await handler(mockEvent, mockContext, mockCallback);
-
-    expect(getUserAttributes).toHaveBeenCalledWith({
-      username: 'testuser'
+    expect(mockStripe.customers.retrieve).toHaveBeenCalledWith('cus_123456', {
+      expand: ['invoice_settings.default_payment_method']
     });
-    expect(mockStripe.paymentMethods.retrieve).toHaveBeenCalledWith(
-      'pm_123456'
-    );
     expect(mapStripePaymentMethod).toHaveBeenCalledWith(mockPaymentMethod);
     expect(result).toEqual(mockMappedPaymentMethod);
   });
 
   it('should throw an error if Stripe customer ID is missing', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      email: 'test@example.com',
-      'custom:stripe_payment_id': 'pm_123456'
-    });
-
-    await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
-      'STRIPE_INFO_NOT_FOUND'
-    );
-  });
-
-  it('should throw an error if payment method ID is missing', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      email: 'test@example.com',
-      'custom:stripe_customer_id': 'cus_existing123'
-    });
-
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([]);
     await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
       'STRIPE_INFO_NOT_FOUND'
     );
   });
 
   it('should handle Stripe API errors', async () => {
-    mockStripe.paymentMethods.retrieve.mockRejectedValue(
+    mockStripe.customers.retrieve.mockRejectedValue(
       new Error('Stripe API Error')
     );
 
     await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
       'Stripe API Error'
-    );
-  });
-
-  it('should handle Cognito API errors', async () => {
-    (getUserAttributes as jest.Mock).mockRejectedValue(
-      new Error('Cognito API Error')
-    );
-
-    await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
-      'Cognito API Error'
     );
   });
 });

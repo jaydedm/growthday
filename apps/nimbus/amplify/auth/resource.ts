@@ -10,18 +10,10 @@ import { userMigration } from '../functions/auth/user-migration/resource';
 import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challenge/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
-import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
-import { renewOfferHandler } from '../functions/payment/mutations/renew-offer/resource';
-import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
 import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
 import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
-import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
-import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
-import { getStripeScheduledSubscriptionHandler } from '../functions/payment/queries/get-stripe-scheduled-subscription/resource';
-import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
-import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
 import { getCommunityFeedHandler } from '../functions/queries/community/resource';
 import { getDelphiJWTHandler } from '../functions/queries/get-delphi-jwt/resource';
 import { getRecommendationsHandler } from '../functions/queries/get-recommendations/resource';
@@ -173,14 +165,7 @@ export const auth = defineAuth({
     allow.resource(updateReferralProfileHandler).to(['manageUsers']),
     allow.resource(getReferralProfileHandler).to(['manageUsers']),
     allow.resource(getReferralEarningsSummaryHandler).to(['manageUsers']),
-    allow
-      .resource(addPaymentMethodHandler)
-      .to(['updateUserAttributes', 'getUser']),
-    allow
-      .resource(updatePaymentMethodHandler)
-      .to(['updateUserAttributes', 'getUser']),
     allow.resource(postSignupConfirmation).to(['updateUserAttributes']),
-    allow.resource(getPaymentMethodHandler).to(['getUser']),
     allow.resource(cancelSubscriptionHandler).to(['getUser']),
     allow
       .resource(updateSubscriptionHandler)
@@ -189,11 +174,6 @@ export const auth = defineAuth({
       .resource(purchaseOfferHandler)
       .to(['updateUserAttributes', 'getUser']),
     allow.resource(getEntitlementsHandler).to(['getUser']),
-    allow.resource(getStripeTransactionsHandler).to(['getUser']),
-    allow.resource(getStripeSubscriptionsHandler).to(['getUser']),
-    allow.resource(getStripeScheduledSubscriptionHandler).to(['getUser']),
-    allow.resource(getStripeExternalSubscriptionsHandler).to(['getUser']),
-    allow.resource(renewOfferHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),
     allow.resource(getDelphiJWTHandler).to(['getUser']),
     allow.resource(getCommunityFeedHandler).to(['getUser']),

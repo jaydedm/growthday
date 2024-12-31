@@ -1,8 +1,8 @@
-import { getUserAttributes } from '../../../utils/cognito';
 import { env } from '$amplify/env/purchase-team';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
 import { stripeClient } from '../../../utils/stripe';
 import { AppSyncIdentityCognito } from 'aws-lambda';
 import { assertAuthValidation } from '../../../utils/validations';
@@ -12,8 +12,6 @@ import {
   type Team
 } from '../../../invite-users/teams/handlers/graphql-queries';
 import { updateTeam } from '../../../invite-users/teams/handlers/graphql-mutations';
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 const logger = new Logger({
   serviceName: 'PurchaseTeamSeats',
@@ -25,8 +23,14 @@ async function updateTeamSubscription(
   team: Team,
   newSeatCount: number
 ) {
-  const userAttributes = await getUserAttributes({ userPoolId, username });
-  const { 'custom:stripe_customer_id': stripeCustomerId } = userAttributes;
+  logger.debug('Fetching user attributes', { username });
+
+  const externalIdentifiers = await getExternalIdentifierQuery(
+    { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+    logger
+  );
+
+  const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
   if (!stripeCustomerId) {
     logger.error('Stripe customer ID not found');

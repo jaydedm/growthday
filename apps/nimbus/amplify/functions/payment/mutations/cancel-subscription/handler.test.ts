@@ -1,8 +1,12 @@
 import { handler } from './handler';
-import { getUserAttributes } from '../../../utils/cognito';
+import {
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/cognito');
 jest.mock('../../../utils/stripe');
 jest.mock('../../../utils/validations');
@@ -42,9 +46,13 @@ describe('cancelSubscription handler', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      'custom:stripe_customer_id': 'cus_123456'
-    });
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testuser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
     (stripeClient as jest.Mock).mockResolvedValue(mockStripe);
   });
 
@@ -59,10 +67,6 @@ describe('cancelSubscription handler', () => {
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
     expect(assertAuthValidation).toHaveBeenCalledWith(mockEvent);
-    expect(getUserAttributes).toHaveBeenCalledWith({
-      userPoolId: 'mock-user-pool-id',
-      username: 'testuser'
-    });
     expect(mockStripe.subscriptions.retrieve).toHaveBeenCalledWith(
       'sub_123456'
     );
@@ -92,7 +96,7 @@ describe('cancelSubscription handler', () => {
   });
 
   it('should throw an error if Stripe customer ID is not found', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({});
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([]);
 
     await expect(
       handler(mockEvent as any, {} as any, jest.fn())

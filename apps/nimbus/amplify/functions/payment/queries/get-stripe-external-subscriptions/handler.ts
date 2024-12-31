@@ -4,7 +4,6 @@ import type { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { compact } from '../../../../utils/compact';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import { listGiftRecipients } from '../../graphql/gift-recipients';
@@ -16,8 +15,6 @@ const logger = new Logger({
   serviceName: 'GetStripeExternalSubscriptionsHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Handler for the GetStripeExternalSubscriptions query.

@@ -3,8 +3,7 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
-import { getUserAttributes } from '../../../utils/cognito';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import Stripe from 'stripe';
@@ -15,9 +14,6 @@ const logger = new Logger({
   serviceName: 'CancelSubscriptionHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-// Retrieve user pool ID from environment variables
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Interface representing user information required for subscription cancellation.
@@ -73,11 +69,14 @@ export const handler: Schema['cancelSubscription']['functionHandler'] = async (
  * @throws An error if the Stripe customer ID is not found.
  */
 async function getUserInfo(username: string): Promise<UserInfo> {
-  logger.debug('Fetching user attributes', { username, userPoolId });
+  logger.debug('Fetching user attributes', { username });
 
-  // Retrieve user attributes from Cognito
-  const userAttributes = await getUserAttributes({ userPoolId, username });
-  const { 'custom:stripe_customer_id': stripeCustomerId } = userAttributes;
+  const externalIdentifiers = await getExternalIdentifierQuery(
+    { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+    logger
+  );
+
+  const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
   // Check if Stripe customer ID is available
   if (!stripeCustomerId) {

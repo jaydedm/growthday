@@ -3,9 +3,8 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { toDateString } from '../../../../utils/to-date-string';
-import { getUserAttributes } from '../../../utils/cognito';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
 import { stripeClient } from '../../../utils/stripe';
 import { assertAuthValidation } from '../../../utils/validations';
 import Stripe from 'stripe';
@@ -14,8 +13,6 @@ const logger = new Logger({
   serviceName: 'GetStripeTransactionsHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Handler for the GetStripeTransactions query.
@@ -34,15 +31,14 @@ export const handler: Schema['getStripeTransactions']['functionHandler'] =
       assertAuthValidation(event);
       const { username } = event.identity as AppSyncIdentityCognito;
 
-      logger.debug('Fetching user attributes', { username, userPoolId });
+      logger.debug('Fetching user attributes', { username });
 
-      // Retrieve user attributes from Cognito
-      const userAttributes = await getUserAttributes({
-        userPoolId,
-        username
-      });
+      const externalIdentifiers = await getExternalIdentifierQuery(
+        { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+        logger
+      );
 
-      const { 'custom:stripe_customer_id': stripeCustomerId } = userAttributes;
+      const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
       if (!stripeCustomerId) {
         logger.error('Stripe customer ID not found');

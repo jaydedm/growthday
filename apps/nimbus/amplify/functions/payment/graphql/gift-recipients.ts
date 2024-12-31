@@ -2,8 +2,6 @@ import { GraphQLResult } from '@aws-amplify/api-graphql';
 import { SelectionSet } from '@aws-amplify/data-schema/runtime';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Schema } from '../../../data/resource';
-import { EnumProductStore } from '../../../strapi-data-sync/functions/sqs/strapi';
-import { OverridePathToArray } from '../../../types';
 import { appsyncClient } from '../../utils/appsync-client';
 
 export const listGiftRecipientsGraphqlQuery = /* GraphQL */ `

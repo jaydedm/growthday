@@ -1,13 +1,13 @@
-import { handler } from './handler';
 import {
-  getUserAttributes,
-  updateUserAttributes
-} from '../../../utils/cognito';
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
+import { handler } from './handler';
 import { stripeClient, mapStripePaymentMethod } from '../../../utils/stripe';
 import { Context } from 'aws-lambda';
 import { Schema } from '../../../../data/resource';
 
-jest.mock('../../../utils/cognito');
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/stripe');
 jest.mock(
   '$amplify/env/update-payment-method',
@@ -31,7 +31,7 @@ describe('Update Payment Method Handler', () => {
   const mockEvent: Parameters<
     Schema['updatePaymentMethod']['functionHandler']
   >[0] = {
-    arguments: { paymentMethodId: 'pm_new123456' },
+    arguments: { paymentMethodId: 'pm_new123456', email: 'test@email.com' },
     identity: { username: 'testuser', sub: 'testuser' } as any,
     source: null,
     request: {
@@ -52,10 +52,14 @@ describe('Update Payment Method Handler', () => {
   const mockContext = {} as Context;
   const mockCallback = jest.fn();
 
-  const mockUserAttributes = {
-    email: 'test@example.com',
-    'custom:stripe_customer_id': 'cus_existing123',
-    'custom:stripe_payment_id': 'pm_old123456'
+  const mockOldPaymentMethod = {
+    id: 'pm_123456',
+    card: {
+      brand: 'visa',
+      last4: '4242',
+      exp_month: 12,
+      exp_year: 2025
+    }
   };
 
   const mockNewPaymentMethod = {
@@ -78,12 +82,26 @@ describe('Update Payment Method Handler', () => {
 
   const mockStripe = {
     paymentMethods: {
-      attach: jest.fn().mockResolvedValue({}),
-      retrieve: jest.fn().mockResolvedValue(mockNewPaymentMethod)
+      attach: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: mockNewPaymentMethod
+        }
+      })
     },
     customers: {
-      update: jest.fn().mockResolvedValue({}),
-      create: jest.fn().mockResolvedValue({})
+      update: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: mockNewPaymentMethod
+        }
+      }),
+      retrieve: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: mockOldPaymentMethod
+        }
+      })
     },
     subscriptions: {
       list: jest
@@ -95,8 +113,13 @@ describe('Update Payment Method Handler', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (getUserAttributes as jest.Mock).mockResolvedValue(mockUserAttributes);
-    (updateUserAttributes as jest.Mock).mockResolvedValue({});
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testuser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
     (stripeClient as jest.Mock).mockResolvedValue(mockStripe);
     (mapStripePaymentMethod as jest.Mock).mockReturnValue(
       mockMappedPaymentMethod
@@ -109,16 +132,13 @@ describe('Update Payment Method Handler', () => {
     expect(mockStripe.paymentMethods.attach).toHaveBeenCalledWith(
       'pm_new123456',
       {
-        customer: 'cus_existing123'
+        customer: 'cus_123456'
       }
     );
-    expect(mockStripe.customers.update).toHaveBeenCalledWith(
-      'cus_existing123',
-      {
-        invoice_settings: { default_payment_method: 'pm_new123456' },
-        expand: ['tax']
-      }
-    );
+    expect(mockStripe.customers.update).toHaveBeenCalledWith('cus_123456', {
+      invoice_settings: { default_payment_method: 'pm_new123456' },
+      expand: ['tax', 'invoice_settings.default_payment_method']
+    });
     expect(mockStripe.subscriptions.update).toHaveBeenCalledTimes(2);
     expect(mockStripe.subscriptions.update).toHaveBeenCalledWith('sub_123', {
       default_payment_method: 'pm_new123456'
@@ -126,15 +146,12 @@ describe('Update Payment Method Handler', () => {
     expect(mockStripe.subscriptions.update).toHaveBeenCalledWith('sub_456', {
       default_payment_method: 'pm_new123456'
     });
-    expect(updateUserAttributes).toHaveBeenCalledWith(expect.anything(), {
-      'custom:stripe_payment_id': 'pm_new123456'
-    });
     expect(mapStripePaymentMethod).toHaveBeenCalledWith(mockNewPaymentMethod);
     expect(result).toEqual(mockMappedPaymentMethod);
   });
 
   it('should handle Stripe API errors', async () => {
-    mockStripe.paymentMethods.attach.mockRejectedValue(
+    mockStripe.customers.retrieve.mockRejectedValue(
       new Error('Stripe API Error')
     );
 

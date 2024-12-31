@@ -1,6 +1,5 @@
 import { a } from '@aws-amplify/backend';
 import { getPaymentMethodHandler } from '../../functions/payment/queries/get-payment-method/resource';
-import { addPaymentMethodHandler } from '../../functions/payment/mutations/add-payment-method/resource';
 import { updatePaymentMethodHandler } from '../../functions/payment/mutations/update-payment-method/resource';
 import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
 import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
@@ -11,8 +10,8 @@ import { getStripePriceHandler } from '../../functions/payment/queries/get-strip
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeExternalSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-external-subscriptions/resource';
-import { renewOfferHandler } from '../../functions/payment/mutations/renew-offer/resource';
 import { updateSubscriptionHandler } from '../../functions/payment/mutations/update-subscription/resource';
+import { addPaymentMethodHandler } from '../../functions/payment/mutations/add-payment-method/resource';
 
 export const paymentSchema = {
   /**
@@ -337,6 +336,7 @@ export const paymentSchema = {
   addPaymentMethod: a
     .mutation()
     .arguments({
+      email: a.string().required(),
       paymentMethodId: a.string().required()
     })
     .returns(a.ref('PaymentMethod'))
@@ -349,6 +349,7 @@ export const paymentSchema = {
   updatePaymentMethod: a
     .mutation()
     .arguments({
+      email: a.string().required(),
       paymentMethodId: a.string().required()
     })
     .returns(a.ref('PaymentMethod'))
@@ -382,25 +383,10 @@ export const paymentSchema = {
       stripeIntentIds: a.string().array(),
       stripeIntentTypes: a.string().array(),
       stripeIntentClientSecrets: a.string().array(),
-      paymentMethodId: a.string()
+      paymentMethodId: a.string().required()
     })
     .returns(a.ref('PurchaseResult'))
     .handler(a.handler.function(purchaseOfferHandler))
-    .authorization((allow) => [allow.authenticated()]),
-
-  /**
-   *  Mutation to renew cancelled offers
-   */
-  renewOffer: a
-    .mutation()
-    .arguments({
-      offerId: a.string().required(),
-      stripeIntentId: a.string(),
-      stripeIntentType: a.string(),
-      stripeSubscriptionId: a.string()
-    })
-    .returns(a.ref('RenewOfferResponse'))
-    .handler(a.handler.function(renewOfferHandler))
     .authorization((allow) => [allow.authenticated()]),
 
   /**
@@ -417,7 +403,7 @@ export const paymentSchema = {
       paymentIntentId: a.string(),
       subscriptionId: a.string(),
       intentType: a.string(),
-      paymentMethodId: a.string(),
+      paymentMethodId: a.string().required(),
       canDowngrade: a.boolean()
     })
     .returns(a.ref('PurchaseResult'))

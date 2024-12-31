@@ -14,9 +14,15 @@ import {
 } from '../functions/mutations/meetups/resource';
 import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heartbeat.ts/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
+import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
+import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
+import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
+import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
+import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
 import { getStripeScheduledSubscriptionHandler } from '../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionsHandler } from '../functions/payment/queries/get-stripe-subscriptions/resource';
+import { getStripeTransactionsHandler } from '../functions/payment/queries/get-stripe-transactions/resource';
 import {
   getCommunityFeedHandler,
   hasNewFeedItems
@@ -149,7 +155,14 @@ const schema = a
     allow.resource(getReferralProfileHandler),
     allow.resource(getReferralEarningsSummaryHandler),
     allow.resource(updateReferralProfileHandler),
-    allow.resource(joinReferralProgramHandler)
+    allow.resource(joinReferralProgramHandler),
+
+    allow.resource(updatePaymentMethodHandler),
+    allow.resource(addPaymentMethodHandler),
+    allow.resource(getStripeTransactionsHandler),
+    allow.resource(getPaymentMethodHandler),
+    allow.resource(cancelSubscriptionHandler),
+    allow.resource(purchaseOfferHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

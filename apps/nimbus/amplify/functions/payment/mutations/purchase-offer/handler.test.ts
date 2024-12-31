@@ -1,8 +1,12 @@
+import {
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
 import { handler } from './handler';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
-import { updateRevenueCatReceipt } from '../../../utils/revenue-cat';
 
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/cognito');
 jest.mock('../../../utils/stripe');
 jest.mock('../../../utils/validations');
@@ -32,7 +36,8 @@ describe('Purchase Offer Handler', () => {
       offerTypes: ['ONE_TIME', 'RECURRING'],
       stripeIntentIds: [],
       stripeIntentTypes: [],
-      stripeIntentClientSecrets: []
+      stripeIntentClientSecrets: [],
+      paymentMethodId: 'pm_123456'
     },
     identity: { username: 'testuser', sub: 'testuser' } as any,
     source: null,
@@ -52,12 +57,20 @@ describe('Purchase Offer Handler', () => {
   };
 
   const mockUserAttributes = {
-    'custom:stripe_customer_id': 'cus_test123',
-    'custom:stripe_payment_id': 'pm_test123',
     'custom:uuid': 'uuid_test123'
   };
 
   const mockStripeClient = {
+    customers: {
+      retrieve: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: {
+            id: 'pm_123456'
+          }
+        }
+      })
+    },
     invoices: {
       create: jest.fn(),
       retrieve: jest.fn(),
@@ -87,6 +100,13 @@ describe('Purchase Offer Handler', () => {
     jest.clearAllMocks();
     (getUserAttributes as jest.Mock).mockResolvedValue(mockUserAttributes);
     (stripeClient as jest.Mock).mockResolvedValue(mockStripeClient);
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testuser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
   });
 
   it('should process one-time and recurring offers', async () => {

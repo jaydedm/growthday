@@ -1,15 +1,18 @@
 import Stripe from 'stripe';
 import {
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
+import {
   listProductByStoreGraphqlQuery,
   ProductByStore
 } from '../../graphql/product';
 import { handler } from './handler';
-import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
 import { mapStripeSubscriptions } from '../../utils';
 
 // Mock the dependencies
-jest.mock('../../../utils/cognito');
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/stripe');
 jest.mock(
   '$amplify/env/get-stripe-subscriptions',
@@ -178,14 +181,16 @@ describe('ListStripeSubscriptions Handler', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testUser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
   });
 
   it('should return a list of stripe subscriptions', async () => {
-    // Mock user attributes
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      'custom:stripe_customer_id': 'cus_123456'
-    });
-
     // Mock Stripe subscriptions list response
 
     const result = await handler(mockEvent as any, {} as any, jest.fn());
@@ -215,11 +220,6 @@ describe('ListStripeSubscriptions Handler', () => {
   });
 
   it('should filter only active, canceled, trialing, paused and past_due subscriptions', async () => {
-    // Mock user attributes
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      'custom:stripe_customer_id': 'cus_123456'
-    });
-
     const result = await handler(mockEvent as any, {} as any, jest.fn());
 
     expect(mockStripeSubscriptionsList).toHaveBeenCalledWith({
@@ -247,22 +247,18 @@ describe('ListStripeSubscriptions Handler', () => {
   });
 
   it('should handle missing Stripe customer ID', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({});
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([]);
 
     await expect(
       handler(mockEvent as any, {} as any, jest.fn())
     ).rejects.toThrow('STRIPE_CUSTOMER_NOT_FOUND');
 
-    expect(getUserAttributes).toHaveBeenCalled();
+    expect(getExternalIdentifierQuery).toHaveBeenCalled();
     expect(mockStripeSubscriptionsList).not.toHaveBeenCalled();
     expect(mockGraphql).not.toHaveBeenCalled();
   });
 
   it('should handle Stripe API errors', async () => {
-    (getUserAttributes as jest.Mock).mockResolvedValue({
-      'custom:stripe_customer_id': 'cus_123456'
-    });
-
     mockStripeSubscriptionsList.mockRejectedValue(
       new Error('Stripe API error')
     );
@@ -271,7 +267,7 @@ describe('ListStripeSubscriptions Handler', () => {
       handler(mockEvent as any, {} as any, jest.fn())
     ).rejects.toThrow('Stripe API error');
 
-    expect(getUserAttributes).toHaveBeenCalled();
+    expect(getExternalIdentifierQuery).toHaveBeenCalled();
     expect(mockStripeSubscriptionsList).toHaveBeenCalled();
     expect(mockGraphql).toHaveBeenCalled();
   });

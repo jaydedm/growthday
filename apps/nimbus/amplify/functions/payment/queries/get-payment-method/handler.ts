@@ -3,17 +3,15 @@ import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
-import { getUserAttributes } from '../../../utils/cognito';
-import { mapStripePaymentMethod, stripeClient } from '../../../utils/stripe';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
+import { mapStripePaymentMethod } from '../../../utils/stripe';
+import { getStripeDefaultPaymentMethod } from '../../../utils/stripe-payment-method';
 import { assertAuthValidation } from '../../../utils/validations';
 
 const logger = new Logger({
   serviceName: 'GetPaymentMethodHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Handler for the getPaymentMethod query.
@@ -33,31 +31,29 @@ export const handler: Schema['getPaymentMethod']['functionHandler'] = async (
     assertAuthValidation(event);
     const { username } = event.identity as AppSyncIdentityCognito;
 
-    logger.debug('Fetching user attributes', { username, userPoolId });
+    logger.debug('Fetching user attributes', { username });
 
-    // Retrieve user attributes from Cognito
-    const userAttributes = await getUserAttributes({
-      userPoolId,
-      username
-    });
+    const externalIdentifiers = await getExternalIdentifierQuery(
+      { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+      logger
+    );
 
-    // Extract Stripe-related information from user attributes
-    const {
-      'custom:stripe_customer_id': stripeCustomerId,
-      'custom:stripe_payment_id': paymentMethodId
-    } = userAttributes;
+    const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
     // Check if all required Stripe information is present
-    if (!stripeCustomerId || !paymentMethodId) {
+    if (!stripeCustomerId) {
       logger.error('Missing Stripe information in user attributes');
       throw new Error('STRIPE_INFO_NOT_FOUND');
     }
 
-    // Initialize Stripe client
-    const stripe = await stripeClient();
+    const { paymentMethod } = await getStripeDefaultPaymentMethod({
+      logger,
+      stripeCustomerId
+    });
 
-    // Retrieve payment method details from Stripe
-    const paymentMethod = await stripe.paymentMethods.retrieve(paymentMethodId);
+    if (!paymentMethod) {
+      return null;
+    }
 
     // Map Stripe payment method to our PaymentMethod type
     return mapStripePaymentMethod(paymentMethod);

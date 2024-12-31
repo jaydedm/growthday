@@ -5,6 +5,7 @@ import { env } from '$amplify/env/purchase-team';
 import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
 import {
   stripeClient,
   StripeIntentType,
@@ -56,25 +57,35 @@ type CreateSubscriptionInput = {
   priceId: string;
   totalSeats: number;
   teamId: string;
+  owner: string;
 };
 
 async function createSubscription(
   stripe: Stripe,
-  { priceId, totalSeats, teamId, userAttributes }: CreateSubscriptionInput
+  {
+    priceId,
+    totalSeats,
+    teamId,
+    userAttributes,
+    owner
+  }: CreateSubscriptionInput
 ) {
   logger.debug('Starting createSubscription', {
     priceId,
     totalSeats,
     teamId,
-    userAttributes
+    userAttributes,
+    owner
   });
 
-  const {
-    email,
-    'custom:stripe_customer_id': stripeCustomerId,
-    'custom:stripe_payment_id': paymentMethodId,
-    'custom:uuid': buyerCustomUuid
-  } = userAttributes;
+  const externalIdentifiers = await getExternalIdentifierQuery(
+    { owner, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+    logger
+  );
+
+  const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
+
+  const { email, 'custom:uuid': buyerCustomUuid } = userAttributes;
 
   if (!stripeCustomerId) {
     logger.error('Stripe customer ID not found');
@@ -102,7 +113,6 @@ async function createSubscription(
         save_default_payment_method: 'on_subscription'
       },
       expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
-      default_payment_method: paymentMethodId,
       items: [
         {
           price: priceId,
@@ -216,7 +226,8 @@ export const handler: Schema['purchaseTeam']['functionHandler'] = async (
       priceId,
       totalSeats,
       teamId,
-      userAttributes
+      userAttributes,
+      owner
     });
 
     subscriptionId = subscription.id;

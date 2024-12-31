@@ -3,8 +3,7 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../../data/resource';
-import { getEnvVarBySuffix } from '../../../../utils/get-env-var-by-suffix';
-import { getUserAttributes } from '../../../utils/cognito';
+import { getExternalIdentifierQuery } from '../../../utils/external-identifiers';
 import { updateStripePaymentMethod } from '../../../utils/stripe-payment-method';
 import { assertAuthValidation } from '../../../utils/validations';
 
@@ -12,8 +11,6 @@ const logger = new Logger({
   serviceName: 'AddPaymentMethodHandler',
   logLevel: env.LOG_LEVEL as LogLevel
 });
-
-const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 /**
  * Handler for the addPaymentMethod mutation.
@@ -32,30 +29,23 @@ export const handler: Schema['addPaymentMethod']['functionHandler'] = async (
     // Validate that the request is authenticated
     assertAuthValidation(event);
     const { username } = event.identity as AppSyncIdentityCognito;
-    const { paymentMethodId } = event.arguments;
+    const { paymentMethodId: paymentMethodIdInput, email } = event.arguments;
 
-    logger.debug('Fetching user attributes', { username, userPoolId });
+    logger.debug('Fetching user attributes', { username, email });
 
-    // Retrieve user attributes from Cognito
-    const userAttributes = await getUserAttributes({
-      userPoolId,
-      username
-    });
+    const externalIdentifiers = await getExternalIdentifierQuery(
+      { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+      logger
+    );
 
-    logger.debug('User attributes retrieved', { username, userAttributes });
-
-    const {
-      'custom:stripe_customer_id': existingStripeCustomerId,
-      'custom:stripe_payment_id': existingPaymentMethodId,
-      email
-    } = userAttributes;
+    const existingStripeCustomerId =
+      externalIdentifiers?.[0]?.externalIdentifier;
 
     const { paymentMethod } = await updateStripePaymentMethod({
       logger,
       email,
       username,
-      existingPaymentMethodId,
-      paymentMethodId,
+      paymentMethodId: paymentMethodIdInput,
       existingStripeCustomerId
     });
 

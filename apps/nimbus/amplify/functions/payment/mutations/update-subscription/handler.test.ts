@@ -1,3 +1,7 @@
+import {
+  ExternalIdentifier,
+  getExternalIdentifierQuery
+} from '../../../utils/external-identifiers';
 import { handler } from './handler';
 import { getUserAttributes } from '../../../utils/cognito';
 import { stripeClient } from '../../../utils/stripe';
@@ -6,6 +10,7 @@ import { grantEntitlement } from '../../../utils/revenue-cat';
 import { Context } from 'aws-lambda';
 import { Schema } from '../../../../data/resource';
 
+jest.mock('../../../utils/external-identifiers');
 jest.mock('../../../utils/cognito');
 jest.mock('../../../utils/stripe');
 jest.mock('../../../utils/appsync-client');
@@ -36,7 +41,8 @@ describe('Update Subscription Handler', () => {
       priceId: 'price_123',
       offeringId: 'offering_123',
       paymentIntentId: undefined,
-      intentType: undefined
+      intentType: undefined,
+      paymentMethodId: 'pm_123456'
     },
     identity: { username: 'testuser', sub: 'testuser' } as any,
     source: null,
@@ -57,8 +63,6 @@ describe('Update Subscription Handler', () => {
 
   const mockUserAttributes = {
     'custom:uuid': 'user_123',
-    'custom:stripe_customer_id': 'cus_existing123',
-    'custom:stripe_payment_id': 'pm_existing123',
     email: 'test@example.com'
   };
 
@@ -91,6 +95,16 @@ describe('Update Subscription Handler', () => {
     setupIntents: {
       retrieve: jest.fn().mockResolvedValue({ status: 'succeeded' })
     },
+    customers: {
+      retrieve: jest.fn().mockResolvedValue({
+        id: 'cus_123456',
+        invoice_settings: {
+          default_payment_method: {
+            id: 'pm_123456'
+          }
+        }
+      })
+    },
     subscriptions: {
       create: jest.fn().mockResolvedValue({
         status: 'active',
@@ -109,6 +123,13 @@ describe('Update Subscription Handler', () => {
     jest.clearAllMocks();
     (getUserAttributes as jest.Mock).mockResolvedValue(mockUserAttributes);
     (stripeClient as jest.Mock).mockResolvedValue(mockStripe);
+    (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([
+      {
+        owner: 'testuser',
+        type: 'STRIPE_GROWTHDAYINC',
+        externalIdentifier: 'cus_123456'
+      }
+    ] as ExternalIdentifier[]);
     (appsyncClient.graphql as jest.Mock).mockResolvedValue({
       data: { getOffering: mockOffering }
     });
@@ -120,12 +141,12 @@ describe('Update Subscription Handler', () => {
     expect(result).toEqual({ success: true });
     expect(mockStripe.subscriptions.create).toHaveBeenCalledWith({
       automatic_tax: { enabled: true },
-      customer: 'cus_existing123',
+      customer: 'cus_123456',
       items: [{ price: 'price_123' }],
       payment_behavior: 'allow_incomplete',
       expand: ['latest_invoice.payment_intent', 'pending_setup_intent'],
       trial_period_days: 7,
-      default_payment_method: 'pm_existing123',
+      default_payment_method: 'pm_123456',
       metadata: {
         user_uuid: 'user_123',
         offering_id: 'offering_123'

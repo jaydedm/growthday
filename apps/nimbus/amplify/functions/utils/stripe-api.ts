@@ -4,6 +4,7 @@ import { Schema } from '../../data/resource';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 import { omitEmptyFields } from '../../utils/omit-empty-fields';
 import { getUserAttributes } from './cognito';
+import { getExternalIdentifierQuery } from './external-identifiers';
 import { stripeClient, StripeIntentType } from './stripe';
 import { updateStripePaymentMethod } from './stripe-payment-method';
 
@@ -76,7 +77,7 @@ function mapMetadata(
 export async function getUserInfo(
   logger: Logger,
   username: string,
-  inputPaymentMethodId?: string | null,
+  inputPaymentMethodId: string,
   skipStripeCheck?: boolean
 ): Promise<UserInfo> {
   logger.debug('Fetching user info from Cognito', {
@@ -86,20 +87,23 @@ export async function getUserInfo(
     skipStripeCheck
   });
 
-  const userAttributes = await getUserAttributes({ userPoolId, username });
+  const [userAttributes, externalIdentifiers] = await Promise.all([
+    getUserAttributes({ userPoolId, username }),
+    getExternalIdentifierQuery(
+      { owner: username, type: { eq: 'STRIPE_GROWTHDAYINC' } },
+      logger
+    )
+  ]);
+
+  let stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
+  let paymentMethodId: string | undefined;
 
   logger.debug('Retrieved user attributes', {
     userAttributes,
-    hasStripeCustomerId: !!userAttributes['custom:stripe_customer_id'],
-    hasPaymentMethodId: !!userAttributes['custom:stripe_payment_id']
+    hasStripeCustomerId: !!stripeCustomerId
   });
 
-  let {
-    'custom:stripe_customer_id': stripeCustomerId,
-    'custom:stripe_payment_id': paymentMethodId,
-    'custom:uuid': uuid,
-    email
-  } = userAttributes;
+  let { 'custom:uuid': uuid, email } = userAttributes;
 
   if (!uuid) {
     logger.error('User UUID not found in user attributes', {
@@ -110,19 +114,16 @@ export async function getUserInfo(
   }
 
   if (!skipStripeCheck) {
-    if (inputPaymentMethodId && paymentMethodId !== inputPaymentMethodId) {
-      const updateStripePaymentMethodResult = await updateStripePaymentMethod({
-        logger,
-        paymentMethodId: inputPaymentMethodId,
-        existingStripeCustomerId: stripeCustomerId,
-        existingPaymentMethodId: paymentMethodId,
-        username,
-        email
-      });
+    const updateStripePaymentMethodResult = await updateStripePaymentMethod({
+      logger,
+      paymentMethodId: inputPaymentMethodId,
+      existingStripeCustomerId: stripeCustomerId,
+      username,
+      email
+    });
 
-      stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
-      paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
-    }
+    stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
+    paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
 
     if (!stripeCustomerId) {
       logger.error('Stripe customer ID not found in user attributes', {
@@ -143,8 +144,8 @@ export async function getUserInfo(
   }
 
   const userInfo = {
-    stripeCustomerId,
-    paymentMethodId,
+    stripeCustomerId: stripeCustomerId ?? '',
+    paymentMethodId: paymentMethodId ?? '',
     uuid
   };
 
