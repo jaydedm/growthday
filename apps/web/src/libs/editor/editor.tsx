@@ -49,7 +49,7 @@ export function InitializeEditor({
   maxLength,
   error,
   onImageAdd,
-  maxRows = 2,
+  maxRows,
   minRows = 0,
   ...props
 }: EditorProps & { onImageAdd?(): void }) {

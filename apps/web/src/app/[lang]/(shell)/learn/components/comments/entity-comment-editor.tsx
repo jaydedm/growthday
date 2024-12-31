@@ -168,7 +168,6 @@ export function EntityCommentsEditor({
           editorPlaceHolder || i18n.t('entity-comment.editor-placeholder')
         }
         minRows={0}
-        maxRows={4}
         maxLength={Math.floor(EDITOR_MAX_LENGTH)}
         onImageAdd={
           enableImageUpload

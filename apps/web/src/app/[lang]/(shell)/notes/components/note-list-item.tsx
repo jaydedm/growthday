@@ -97,6 +97,7 @@ export function NoteListItem({ note }: NoteListItemProps) {
       ) : (
         <ReadMore
           sx={{ mt: 1, px: 2 }}
+          lines={4}
           data-testid="note-preview-container"
           onClick={() => noteStore.set.selected(note)}
         >
