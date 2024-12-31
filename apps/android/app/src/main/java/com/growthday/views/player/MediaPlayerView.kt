@@ -73,6 +73,7 @@ import com.growthday.R
 import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isAudioOnly
+import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
 import com.growthday.models.SnackbarManager
 import com.growthday.models.mediaPlayer.PlayerState
@@ -379,6 +380,7 @@ private fun MiniPlayer() {
 private fun DefaultPlayer() {
     val playerModel = rememberPlayerViewModel()
     val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val isLiveEvent = currentMediaItem?.isLiveEvent() == true
     val isTextLesson = currentMediaItem?.isTextLesson() == true
     val isMediaBricked by MediaPlayerUIState.isBricked.observeAsState(false)
     val currentOrientation by MediaPlayerUIState.currentOrientation.observeAsState(
@@ -459,7 +461,7 @@ private fun DefaultPlayer() {
 
     Player()
     if (currentOrientation == Configuration.ORIENTATION_PORTRAIT) {
-        if (!controlsOverlayVisible) {
+        if (!controlsOverlayVisible || isLiveEvent) {
             PlaybackProgressIndicator(modifier = Modifier.height(4.dp))
         }
         Spacer(modifier = Modifier.padding(8.dp))

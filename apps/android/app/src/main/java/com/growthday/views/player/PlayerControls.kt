@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
@@ -244,7 +245,7 @@ fun BottomControls() {
                     if (!isLiveEvent) {
                         PlaybackTimeIndicator()
                     } else {
-                        LiveEventCounters(currentTime)
+                        LiveEventCounters()
                     }
                 }
 
@@ -258,7 +259,7 @@ fun BottomControls() {
                 }
             }
 
-            if (playerMode == PlayerMode.FULL) {
+            if (playerMode == PlayerMode.FULL && !isLiveEvent) {
                 Row {
                     ProgressSlider()
                 }
@@ -281,7 +282,7 @@ fun PlaybackTimeIndicator() {
 }
 
 @Composable
-private fun LiveEventCounters(currentTime: Long) {
+private fun LiveEventCounters() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -303,7 +304,7 @@ private fun LiveEventCounters(currentTime: Long) {
         Spacer(modifier = Modifier.width(4.dp))
 
         Text(
-            text = currentTime.toHourMinSecString(),
+            text = stringResource(R.string.live).uppercase(),
             color = rememberButtonTint(),
             style = typography(TextVariant.Caption)
         )
@@ -504,12 +505,17 @@ fun PlaybackProgressIndicator(
     color: Color = MaterialTheme.colorScheme.secondary
 ) {
     val playerModel = rememberPlayerViewModel()
+    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
+    val isLiveEvent = currentMediaItem?.isLiveEvent() == true
     val currentPosition by playerModel.currentPosition.observeAsState(0L)
     val duration by playerModel.mediaItemDuration.observeAsState(0L)
     val progress = if (duration > 0L) (currentPosition.toFloat() / duration) else 0f
+
     Box {
         LinearProgressIndicator(
-            progress = { progress },
+            progress = {
+                if (isLiveEvent) 1f else progress
+            },
             modifier = modifier
                 .fillMaxWidth(),
             color = color,
