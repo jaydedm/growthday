@@ -31,6 +31,8 @@
   <string name="by_registering">By registering, you agree to our</string>
   <string name="cancel">Cancel</string>
   <string name="cancel_rsvp">Cancel RSVP</string>
+  <string name="cancel_subscription">Cancel Subscription</string>
+  <string name="cancelled">Cancelled</string>
   <string name="challenge_label">Challenge</string>
   <string name="challenge_message">Supercharge your growth with our challenges!</string>
   <string name="challenge_sub_message">Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!</string>
@@ -137,6 +139,7 @@
   <string name="evening_reflection">Evening Reflection</string>
   <string name="event_detail_label">Event Details</string>
   <string name="event_has_ended">Event has ended</string>
+  <string name="expired">Expired</string>
   <string name="explore">Explore</string>
   <string name="family">Family</string>
   <string name="feature_request_for">Feature Request for</string>
@@ -289,6 +292,7 @@
   <string name="location_of_issue">Location of issue</string>
   <string name="log_out">Log out</string>
   <string name="logo_content_description">Company Logo</string>
+  <string name="manage">Manage</string>
   <string name="mark_complete">Mark Complete</string>
   <string name="masterclass_series">Masterclass Series</string>
   <string name="maybe_later">Maybe later</string>
@@ -346,6 +350,7 @@
   <string name="phone_number_updated_successfully">Phone number updated successfully</string>
   <string name="pick_your_plan">Pick Your Plan</string>
   <string name="pin">Pin</string>
+  <string name="plan_name">Plan Name</string>
   <string name="plans_label">Plans</string>
   <string name="play">Play</string>
   <string name="playback_error_message">Playback failed.. Please try again later.</string>
@@ -394,6 +399,7 @@
   <string name="remove_image">Remove Image</string>
   <string name="remove_recurrence">Remove recurrence</string>
   <string name="remove_weekly">Remove Weekly</string>
+  <string name="renew">Renew</string>
   <string name="repeat_item">Repeat item</string>
   <string name="repeat_weekly">Repeat Weekly</string>
   <string name="replays">Replays</string>
@@ -466,6 +472,7 @@
   <string name="striver">Striver</string>
   <string name="subject">Subject</string>
   <string name="submit">Submit</string>
+  <string name="subscribe">Subscribe</string>
   <string name="summary">Summary</string>
   <string name="survey_question_1_title">Are you:</string>
   <string name="survey_question_2_title">Which of the following are you interested in:</string>
@@ -515,6 +522,7 @@
   <string name="upsell_title_one">World-Class Coaching, Anytime</string>
   <string name="upsell_title_three">Accountability at Your Fingertips</string>
   <string name="upsell_title_two">Exclusive Daily Coaching</string>
+  <string name="view_additional_plan_details">View additional plan details</string>
   <string name="view_all">View All</string>
   <string name="view_all_challenges">View All Challenges</string>
   <string name="view_all_events">View All Events</string>

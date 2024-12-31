@@ -1,5 +1,6 @@
 package com.growthday.models
 
+import androidx.lifecycle.ViewModel
 import com.growthday.enums.Entitlement
 import com.growthday.enums.SubscriptionProduct
 import com.growthday.services.RevenueCatService
@@ -13,7 +14,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class SubscriptionPlan : UpdatedCustomerInfoListener {
+class SubscriptionPlan : UpdatedCustomerInfoListener, ViewModel() {
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     private var _name = MutableStateFlow("No Subscription")
@@ -29,13 +30,18 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
     private val currentSubscription = _currentSubscription
 
     init {
-            Purchases.sharedInstance.updatedCustomerInfoListener = this
-            get()
+        Purchases.sharedInstance.updatedCustomerInfoListener = this
+        get()
     }
 
     override fun onReceived(newCustomerInfo: CustomerInfo) {
+        coroutineScope.launch {
             customerInfo.value = newCustomerInfo
-            get()
+            refreshSubscription()
+            refreshStatus()
+            refreshPlanDetails()
+            syncSubscriptionAttributes()
+        }
     }
 
     fun get() {
@@ -81,7 +87,8 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
 
     private fun refreshPlanDetails() {
         val productId = currentSubscription?.value?.value?.productIdentifier
-        val planId = currentSubscription?.value?.value?.productPlanIdentifier // needed for google subscriptions only
+        val planId =
+            currentSubscription?.value?.value?.productPlanIdentifier // needed for google subscriptions only
 
         var id: String? = null
 
@@ -92,7 +99,7 @@ class SubscriptionPlan : UpdatedCustomerInfoListener {
         }
 
         if (id != null) {
-           val product = SubscriptionProduct.values().firstOrNull { it.value == id }
+            val product = SubscriptionProduct.values().firstOrNull { it.value == id }
             if (product != null) {
                 name.value = product.displayName
             }

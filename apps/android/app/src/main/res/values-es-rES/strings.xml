@@ -31,6 +31,8 @@
   <string name="by_registering">Al registrarte, aceptas nuestros</string>
   <string name="cancel">Cancelar</string>
   <string name="cancel_rsvp">Cancelar RSVP</string>
+  <string name="cancel_subscription">Cancelar suscripción</string>
+  <string name="cancelled">Cancelado</string>
   <string name="challenge_label">Desafío</string>
   <string name="challenge_message">¡Impulsa tu crecimiento con nuestros desafíos!</string>
   <string name="challenge_sub_message">Los desafíos son una excelente manera de adquirir hábitos saludables. ¡Participa con la comunidad y gana recompensas al mantenerte en el camino!</string>
@@ -137,6 +139,7 @@
   <string name="evening_reflection">Reflexión nocturna</string>
   <string name="event_detail_label">Detalles del Evento</string>
   <string name="event_has_ended">El evento ha terminado</string>
+  <string name="expired">Expirado</string>
   <string name="explore">Explorar</string>
   <string name="family">Familia</string>
   <string name="feature_request_for">Solicitud de función para</string>
@@ -289,6 +292,7 @@
   <string name="location_of_issue">Ubicación de la emisión</string>
   <string name="log_out">Cerrar sesión</string>
   <string name="logo_content_description">Logotipo de la empresa</string>
+  <string name="manage">Administrar</string>
   <string name="mark_complete">Marcar como Completado</string>
   <string name="masterclass_series">Serie Masterclass</string>
   <string name="maybe_later">Quizá más tarde</string>
@@ -347,6 +351,7 @@
   <string name="phone_number_updated_successfully">Número de teléfono actualizado con éxito</string>
   <string name="pick_your_plan">Elige tu plan</string>
   <string name="pin">Fijar</string>
+  <string name="plan_name">Nombre del plan</string>
   <string name="plans_label">Planes</string>
   <string name="play">Reproducir</string>
   <string name="playback_error_message">Fallo en la reproducción. Vuelva a intentarlo más tarde.</string>
@@ -395,6 +400,7 @@
   <string name="remove_image">Eliminar imagen</string>
   <string name="remove_recurrence">Eliminar la recurrencia</string>
   <string name="remove_weekly">Eliminar semanalmente</string>
+  <string name="renew">Renovar</string>
   <string name="repeat_item">Repetir artículo</string>
   <string name="repeat_weekly">Repite semanalmente</string>
   <string name="replays">Grabaciones</string>
@@ -467,6 +473,7 @@
   <string name="striver">Luchador</string>
   <string name="subject">Sujeto</string>
   <string name="submit">Enviar</string>
+  <string name="subscribe">Suscríbase</string>
   <string name="summary">Resumen</string>
   <string name="survey_question_1_title">Eres:</string>
   <string name="survey_question_2_title">¿Cuál de las siguientes opciones le interesa?</string>
@@ -516,6 +523,7 @@
   <string name="upsell_title_one">Entrenamiento de primera clase, en cualquier momento</string>
   <string name="upsell_title_three">Responsabilidad al alcance de su mano</string>
   <string name="upsell_title_two">Coaching diario exclusivo</string>
+  <string name="view_additional_plan_details">Ver detalles adicionales del plan</string>
   <string name="view_all">Ver todos</string>
   <string name="view_all_challenges">Ver todos los desafíos</string>
   <string name="view_all_events">Ver Todos los Eventos</string>

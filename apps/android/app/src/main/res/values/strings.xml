@@ -606,5 +606,13 @@
   <string name="write_journal_entry">Write Journal Entry</string>
   <string name="you_hit_a_day_streak">You hit a %1$s day Streak!</string>
   <string name="playback_error_message">Playback failed.. Please try again later.</string>
+  <string name="plan_name">Plan Name</string>
+  <string name="cancelled">Cancelled</string>
+  <string name="expired">Expired</string>
+  <string name="view_additional_plan_details">View additional plan details</string>
+  <string name="manage">Manage</string>
+  <string name="renew">Renew</string>
+  <string name="subscribe">Subscribe</string>
+  <string name="cancel_subscription">Cancel Subscription</string>
   <string name="suggested_for_you">Suggested for you</string>
 </resources>

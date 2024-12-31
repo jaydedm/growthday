@@ -135,7 +135,7 @@ fun AuthenticatedStack(
     val checklistViewModel: ChecklistViewModel = hiltViewModel()
     val dialogViewModel: DialogViewModel = viewModel()
     val lifescoresViewModel: LifescoresViewModel = viewModel()
-    val subscriptionPlan = SubscriptionPlan()
+    val subscriptionPlan: SubscriptionPlan = viewModel()
     val mediaPlayerVisible by MediaPlayerUIState.isVisible.observeAsState(false)
     val mediaPlayerMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.FULL)
     val currentRoute = remember { mutableStateOf<String?>(null) }

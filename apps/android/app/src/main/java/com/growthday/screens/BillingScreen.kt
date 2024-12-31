@@ -1,5 +1,7 @@
 package com.growthday.screens
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -7,12 +9,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.growthday.LocalAuthSession
 import com.growthday.R
@@ -28,164 +35,190 @@ import com.growthday.views.modifiers.ButtonType
 
 @Composable
 fun BillingScreen() {
-    val authSessionModel = LocalAuthSession.current
-    val navController = LocalAuthNavController.current
     val subscriptionPlan = LocalSubscriptionPlan.current
-    val uriHandler = LocalUriHandler.current
+    val navController = LocalAuthNavController.current
+    val name by subscriptionPlan.name.collectAsState()
+    val subscriptionStatus by subscriptionPlan.status.collectAsState()
 
-    var name = subscriptionPlan.name.collectAsState()
-    var subscriptionStatus = subscriptionPlan.status.collectAsState()
+    LaunchedEffect(Unit) {
+        subscriptionPlan.get()
+    }
 
     PlayerAwareScaffold(
         topBar = {
             TopBar(
                 titleResId = R.string.billing_membership,
-                onBackTap = {
-                    navController.popBackStack()
-                }
+                onBackTap = { navController.popBackStack() }
             )
-        },
+        }
     ) { innerPadding ->
-        Column(
+        Content(
+            name = name,
+            status = subscriptionStatus,
             modifier = Modifier
                 .padding(top = innerPadding.calculateTopPadding() + 24.dp)
                 .padding(horizontal = 16.dp)
                 .fillMaxSize()
+        )
+    }
+}
+
+@Composable
+private fun Content(
+    name: String,
+    status: SubscriptionStatus,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
+        modifier = modifier
+    ) {
+        SubscriptionDetails(
+            name = name,
+            status = status
+        )
+
+        if (status == SubscriptionStatus.ACTIVE) {
+            CancelSubscriptionButton()
+        }
+    }
+}
+
+@Composable
+private fun SubscriptionDetails(
+    name: String,
+    status: SubscriptionStatus
+) {
+    Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .padding(bottom = 12.dp)
+            .fillMaxWidth()
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.plan_name),
+                style = typography(textVariant = TextVariant.Heading5)
+            )
+            StatusLabel(status = status, name = name)
+            Spacer(modifier = Modifier.padding(vertical = 10.dp))
+            if (status == SubscriptionStatus.ACTIVE) {
+                PlanDetailsButton()
+            }
+        }
+        ActionButton(status = status)
+    }
+}
+
+@Composable
+private fun StatusLabel(
+    status: SubscriptionStatus,
+    name: String,
+) {
+    when (status) {
+        SubscriptionStatus.ACTIVE -> {
+            Text(
+                name, modifier = Modifier
+                    .wrapContentHeight()
+            )
+        }
+
+        SubscriptionStatus.CANCELLED -> {
+            Text(
+                stringResource(R.string.cancelled), modifier = Modifier
+                    .wrapContentHeight()
+            )
+        }
+
+        SubscriptionStatus.EXPIRED -> {
+            Text(
+                stringResource(R.string.expired), modifier = Modifier
+                    .wrapContentHeight()
+            )
+        }
+
+        SubscriptionStatus.NONE -> {
+            Text(
+                name, modifier = Modifier
+                    .wrapContentHeight()
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanDetailsButton() {
+    val uriHandler = LocalUriHandler.current
+    val subscriptionPlan = LocalSubscriptionPlan.current
+
+    Text(
+        text = stringResource(R.string.view_additional_plan_details),
+        style = typography(textVariant = TextVariant.Button),
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.clickable {
+            uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+        }
+    )
+}
+
+@Composable
+private fun ActionButton(
+    status: SubscriptionStatus,
+    modifier: Modifier = Modifier
+) {
+    val subscriptionPlan = LocalSubscriptionPlan.current
+    val authSessionModel = LocalAuthSession.current
+    val uriHandler = LocalUriHandler.current
+    val navController = LocalAuthNavController.current
+
+    val buttonText = when (status) {
+        SubscriptionStatus.ACTIVE -> stringResource(R.string.manage)
+        SubscriptionStatus.CANCELLED,
+        SubscriptionStatus.EXPIRED -> stringResource(R.string.renew)
+
+        SubscriptionStatus.NONE -> stringResource(R.string.subscribe)
+    }
+
+    Button(
+        modifier = modifier,
+        type = ButtonType.Ghost,
+        onClick = when {
+            subscriptionPlan.isExternallyManaged() && status == SubscriptionStatus.ACTIVE -> {
+                { uriHandler.openUri(authSessionModel.setWebSubscriptionManagemetnUrl()) }
+            }
+
+            else -> {
+                { navController.navigate("paywall") }
+            }
+        }
+    ) {
+        Text(
+            text = buttonText,
+            style = typography(textVariant = TextVariant.Button)
+        )
+    }
+}
+
+@Composable
+private fun CancelSubscriptionButton() {
+    val uriHandler = LocalUriHandler.current
+    val subscriptionPlan = LocalSubscriptionPlan.current
+    Row(
+        Modifier.padding(bottom = 12.dp)
+    ) {
+        Button(
+            modifier = Modifier,
+            type = ButtonType.Ghost,
+            onClick = {
+                uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
+            }
         ) {
-            Row(
-                Modifier
-                    .padding(bottom = 12.dp)
-                    .fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .weight(0.7f)
-                        .fillMaxWidth()
-                ) {
-                    Text("Plan Name", style = typography(textVariant = TextVariant.Heading5))
-
-                    when (subscriptionStatus.value) {
-                        SubscriptionStatus.ACTIVE -> {
-                            Text(
-                                name.value, modifier = Modifier
-                                    .fillMaxWidth()
-                                    .wrapContentHeight()
-                            )
-                        }
-
-                        SubscriptionStatus.CANCELLED -> {
-                            Text(
-                                "Cancelled", modifier = Modifier
-                                    .fillMaxWidth()
-                                    .wrapContentHeight()
-                            )
-                        }
-
-                        SubscriptionStatus.EXPIRED -> {
-                            Text(
-                                "Expired", modifier = Modifier
-                                    .fillMaxWidth()
-                                    .wrapContentHeight()
-                            )
-                        }
-
-                        SubscriptionStatus.NONE -> {
-                            Text(
-                                name.value, modifier = Modifier
-                                    .fillMaxWidth()
-                                    .wrapContentHeight()
-                            )
-                        }
-                    }
-                }
-
-                Spacer(Modifier)
-
-                if (subscriptionPlan.isExternallyManaged() && subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
-                    Button(
-                        modifier = Modifier
-                            .weight(0.3f),
-                        type = ButtonType.Ghost,
-                        onClick = {
-                            // Navigate to the web link
-                            val url = authSessionModel.setWebSubscriptionManagemetnUrl()
-                            uriHandler.openUri(url)
-                        }
-                    ) {
-                        Text("Manage", style = typography(textVariant = TextVariant.Button))
-                    }
-                } else {
-                    Button(
-                        modifier = Modifier
-                            .weight(0.3f),
-                        type = ButtonType.Ghost,
-                        onClick = {
-                            navController.navigate("paywall")
-                        }
-                    ) {
-                        when (subscriptionStatus.value) {
-                            SubscriptionStatus.ACTIVE -> Text(
-                                "Manage",
-                                style = typography(textVariant = TextVariant.Button)
-                            )
-
-                            SubscriptionStatus.CANCELLED -> Text(
-                                "Renew",
-                                style = typography(textVariant = TextVariant.Button)
-                            )
-
-                            SubscriptionStatus.EXPIRED -> Text(
-                                "Renew",
-                                style = typography(textVariant = TextVariant.Button)
-                            )
-
-                            SubscriptionStatus.NONE -> Text(
-                                "Subscribe",
-                                style = typography(textVariant = TextVariant.Button)
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
-                Button(
-                    modifier = Modifier
-                        .weight(0.3f),
-                    type = ButtonType.Ghost,
-                    onClick = {
-                        uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
-                    }
-                ) {
-                    Text(
-                        "View additional plan details",
-                        style = typography(textVariant = TextVariant.Button)
-                    )
-                }
-            }
-
-            Spacer(Modifier.weight(1f))
-            if (subscriptionStatus.value == SubscriptionStatus.ACTIVE) {
-                Row(
-                    Modifier.padding(bottom = 12.dp)
-                ) {
-                    Spacer(Modifier.weight(1f))
-                    Button(
-                        modifier = Modifier,
-                        type = ButtonType.Ghost,
-                        onClick = {
-                            uriHandler.openUri(subscriptionPlan.customerInfo.value?.managementURL.toString())
-                        }
-                    ) {
-                        Text(
-                            "Cancel Subscription",
-                            color = Color.Red,
-                            style = typography(textVariant = TextVariant.Button)
-                        )
-                    }
-                    Spacer(Modifier.weight(1f))
-                }
-            }
+            Text(
+                stringResource(R.string.cancel_subscription),
+                color = Color.Red,
+                style = typography(textVariant = TextVariant.Button)
+            )
         }
     }
 }
