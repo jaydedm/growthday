@@ -1,4 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
+import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import pluralize from 'pluralize';
 import { coerceArray } from '../../../utils/coerce-array';
 import { keyBy } from '../../../utils/key-by';
@@ -7,7 +8,10 @@ import { generateGraphQLQuery } from './utils/generate-graphql-query';
 import { runGraphqlQuery } from './utils/run-graphql-query';
 
 export class SyncHandler {
-  logger: Logger = new Logger({ serviceName: 'SyncHandler' });
+  logger: Logger = new Logger({
+    serviceName: 'SyncHandler',
+    logLevel: (process.env.LOG_LEVEL as LogLevel) || 'INFO'
+  });
   modelName: string;
   appSyncModel: AppSyncModel;
   relationships: Relationships;
@@ -43,13 +47,33 @@ export class SyncHandler {
     return response;
   }
 
-  async list(filter: any) {
+  async list(filter: any, nextToken?: string | null): Promise<any[]> {
     this.logger.info(`[${this.modelName} list] Listing filters:`, filter);
+
     const response = (
-      await runGraphqlQuery(this.queryForList, this.logger, { filter })
-    )[`list${pluralize(this.modelName)}`]['items'];
-    this.logger.info(`[${this.modelName} list] Listed:`, response);
-    return response;
+      await runGraphqlQuery(this.queryForList, this.logger, {
+        filter,
+        ...(nextToken ? { nextToken } : {})
+      })
+    )[`list${pluralize(this.modelName)}`];
+
+    const newNextToken = response.nextToken;
+
+    const items = response.items;
+
+    this.logger.info(`[${this.modelName} list] Listed:`, response.items);
+
+    if (newNextToken) {
+      this.logger.info(
+        `[${this.modelName} list] Next Token, Fetching next page:`,
+        newNextToken
+      );
+      const newItems = await this.list(filter, newNextToken);
+
+      return [...items, ...newItems];
+    }
+
+    return items;
   }
 
   async delete(rawEntryInput: any, ignoreTransform?: boolean) {
@@ -418,6 +442,63 @@ export class SyncHandler {
     }
   }
 
+  async listRelations(
+    relationName: string,
+    modelKey: string,
+    targetKey: string,
+    entryId: string,
+    nextToken?: string | null
+  ): Promise<any[]> {
+    this.logger.info(
+      `[${this.modelName} relations list] Listing relationship entries:`,
+      {
+        relationName,
+        modelKey,
+        targetKey,
+        entryId
+      }
+    );
+
+    const response = (
+      await runGraphqlQuery(
+        this.queryForListRelation(relationName, [modelKey, targetKey]),
+        this.logger,
+        {
+          filter: {
+            [modelKey]: { eq: entryId }
+          },
+          nextToken
+        }
+      )
+    )[`list${pluralize(relationName)}`];
+
+    const newNextToken = response.nextToken;
+
+    const items = response.items;
+
+    this.logger.info(
+      `[${this.modelName} relations list] Listed:`,
+      response.items
+    );
+
+    if (newNextToken) {
+      this.logger.info(
+        `[${this.modelName} relations list] Next Token, Fetching next page:`,
+        newNextToken
+      );
+      const newItems = await this.listRelations(
+        relationName,
+        modelKey,
+        targetKey,
+        entryId,
+        newNextToken
+      );
+      return [...items, ...newItems];
+    }
+
+    return items;
+  }
+
   async processManyToManyRelations(
     method: 'create' | 'update' | 'delete',
     {
@@ -452,20 +533,12 @@ export class SyncHandler {
       }[]
     ) => {
       if (entries?.length) {
-        const relationshipEntries = (
-          await runGraphqlQuery(
-            this.queryForListRelation(entries[0].relationName, [
-              modelKey,
-              entries[0].targetKey
-            ]),
-            this.logger,
-            {
-              filter: {
-                [modelKey]: { eq: entryId }
-              }
-            }
-          )
-        )[`list${pluralize(entries[0].relationName)}`]['items'];
+        const relationshipEntries = await this.listRelations(
+          entries[0].relationName,
+          modelKey,
+          entries[0].targetKey,
+          entryId
+        );
 
         if (method === 'delete') {
           for (let relationshipEntry of relationshipEntries) {
@@ -638,11 +711,14 @@ export class SyncHandler {
   get queryForList() {
     return `query list${pluralize(this.modelName)}($filter: Model${
       this.modelName
-    }FilterInput) {
-      list${pluralize(this.modelName)}(filter: $filter, limit: 1000) {
+    }FilterInput, $nextToken: String) {
+      list${pluralize(
+        this.modelName
+      )}(filter: $filter, limit: 1000, nextToken: $nextToken) {
         items {
            ${this.queryReturnFields}
         }
+        nextToken
       }
     }`;
   }
@@ -674,11 +750,14 @@ export class SyncHandler {
   queryForListRelation(relationName: string, fields: string[]) {
     return `query list${pluralize(
       relationName
-    )}($filter: Model${relationName}FilterInput) {
-      list${pluralize(relationName)}(filter: $filter, limit: 1000) {
+    )}($filter: Model${relationName}FilterInput, $nextToken: String) {
+      list${pluralize(
+        relationName
+      )}(filter: $filter, limit: 1000, $nextToken: String) {
         items {
            ${['id', ...fields].join('\n')}
         }
+        nextToken
       }
     }`;
   }

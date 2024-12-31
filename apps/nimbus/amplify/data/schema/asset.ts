@@ -22,7 +22,7 @@ export const assetSchema = {
       entityId: a.id(),
       entity: a.belongsTo('Entity', 'entityId')
     })
-    .secondaryIndexes((index) => [index('entityId')])
+    .secondaryIndexes((index) => [index('entityId'), index('offeringId')])
     .disableOperations(['subscriptions'])
     .authorization((allow) => [
       allow.guest().to(['read']),
