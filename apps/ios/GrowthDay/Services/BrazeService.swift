@@ -1,4 +1,5 @@
 import BrazeKit
+import BrazeUI
 import Foundation
 import OSLog
 import UserNotifications
@@ -8,6 +9,7 @@ class BrazeService {
     static var shared: Braze? = nil
     static let logger = Logger(subsystem: "Braze Service", category: "Vendors")
 
+    @MainActor
     static func configure() {
         let environment = AppEnvironment.load()
         var apiKey: String = "c7ccd743-01f8-4fc5-9046-0a9c1656d9d4"
@@ -31,6 +33,7 @@ class BrazeService {
 
         let braze = Braze(configuration: configuration)
         shared = braze
+        shared?.inAppMessagePresenter = BrazeInAppMessageUI()
     }
 
     static func Identify(_ user: User) {
