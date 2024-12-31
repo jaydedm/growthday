@@ -46,6 +46,7 @@ import {
 import { Entitlement } from '@/entitlements/enums';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { LockOutlined } from '@mui/icons-material';
+import { ChecklistLoading } from './checklist-loading';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -76,11 +77,11 @@ export function ChecklistList({
   const onCompleteRef = useUpdatedValue(onComplete);
   const queryClient = useQueryClient();
 
-  const { data: checklist } = useSuspenseQuery(
+  const { data: checklist, isLoading: checklistLoading } = useSuspenseQuery(
     getChecklistQuery(graphqlClient, userId || '', selectedDate)
   );
 
-  const { data: dailyRecurringChecklistItems } = useSuspenseQuery(
+  const { data: dailyRecurringChecklistItems, isLoading: recurringItemsLoading } = useSuspenseQuery(
     listDailyRecurringChecklistItemsQuery(graphqlClient, userId || '')
   );
 
@@ -185,8 +186,8 @@ export function ChecklistList({
       const isFrequency = checklistItem.frequency === ItemFrequency.DAILY;
       const validEndRange = checklistItem.endDate
         ? dayjs
-            .tz(selectedDate)
-            .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+          .tz(selectedDate)
+          .isBefore(dayjs.tz(checklistItem.endDate), 'day')
         : true;
       return isFrequency && validEndRange;
     }) || [];
@@ -229,8 +230,8 @@ export function ChecklistList({
             .isSameOrAfter(dayjs.tz(checklistItem.date), 'day');
           const validEndRange = checklistItem.endDate
             ? dayjs
-                .tz(selectedDate)
-                .isBefore(dayjs.tz(checklistItem.endDate), 'day')
+              .tz(selectedDate)
+              .isBefore(dayjs.tz(checklistItem.endDate), 'day')
             : true;
           const isOnCreatedDate = checklistItem.date === selectedDate;
           return (
@@ -479,17 +480,17 @@ export function ChecklistList({
 
   const newRecurringChecklistItems = isClient
     ? newRecurringChecklistItemData.map((checklistItem, i) => {
-        return (
-          <ChecklistNewRecurringItem
-            key={`checklist-item-${checklistItem.id}`}
-            item={checklistItem}
-            onChange={handleChange}
-            onAdd={addChecklistItemReference}
-            onEditNew={handleEditNewRecurringItem}
-            onDelete={handleDeleteRecurringItem}
-          />
-        );
-      })
+      return (
+        <ChecklistNewRecurringItem
+          key={`checklist-item-${checklistItem.id}`}
+          item={checklistItem}
+          onChange={handleChange}
+          onAdd={addChecklistItemReference}
+          onEditNew={handleEditNewRecurringItem}
+          onDelete={handleDeleteRecurringItem}
+        />
+      );
+    })
     : [];
 
   const nonRecurringChecklistItems = nonRecurringChecklistItemData.map(
@@ -547,13 +548,19 @@ export function ChecklistList({
 
   useEffect(() => setIsClient(true), [isClient]);
 
-  const { isEntitled, showUpsell } = useUpsellOffering({
+  const { isEntitled, showUpsell, isLoading: entitlementsLoading } = useUpsellOffering({
     requiredEntitlements: [
       Entitlement.MASTERY,
       Entitlement.PRO,
       Entitlement.STARTER
     ]
   });
+
+  const isLoading = checklistLoading || recurringItemsLoading || entitlementsLoading;
+
+  if (isLoading) {
+    return <ChecklistLoading />
+  }
 
   return (
     <>
