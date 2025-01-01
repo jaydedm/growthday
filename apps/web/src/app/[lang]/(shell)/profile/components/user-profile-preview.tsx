@@ -42,7 +42,6 @@ function UserProfilePreviewSkeleton() {
               }}
             />
             <Skeleton variant="text" width={200} height={32} sx={{ mt: 1.5 }} />
-            <Skeleton variant="text" width={120} height={24} />
           </Box>
         </CardContent>
       </Box>
