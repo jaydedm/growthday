@@ -10,7 +10,7 @@ import dayjs from 'dayjs';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { streamCurrentUserProfile } from '../../profile/api/user-profile/read/server';
-import { getMeetup } from '../api/get/get-server';
+import { getMeetup, getMeetupPreview } from '../api/get/get-server';
 import { DetailsPage } from './components/details-page/details-page';
 import { PageLayout } from '@/components/layouts/page-layout';
 import { Trans } from '@lingui/macro';
@@ -20,10 +20,24 @@ export async function generateMetadata(
   props: PageProps<{ slug: string }>
 ): Promise<Metadata> {
   const slugId = props.params.slug;
-  const meetup = await getMeetup(slugId);
+  const meetup = await getMeetupPreview(slugId);
   if (meetup) {
-    // TODO: Generate Metadata for a meetup.
-    // return generateEntityMetadata(meetup);
+    const { title, agenda: description } = meetup;
+    const image = meetup.thumbnail?.url;
+    return {
+      title,
+      description,
+      openGraph: {
+        title,
+        description,
+        images: image
+      },
+      twitter: {
+        title,
+        description,
+        images: image
+      }
+    };
   }
   return {};
 }
@@ -35,6 +49,11 @@ export default async function MeetupDetails({
 }: MeetupDetailsPageProps) {
   // Set dayjs for server rendering of data & time
   const user = await getCurrentUserServer();
+
+  if (!user) {
+    return null;
+  }
+
   dayjs.tz.setDefault(user?.zoneinfo);
 
   // Get meetup

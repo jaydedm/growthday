@@ -12,6 +12,14 @@ export const AUTH_ROUTES = [
   '/invite'
 ];
 
+// Path with dedicated sign up pages
+export const MEETUPS_ROUTE = '/meetups/[slug]';
+export const EVENTS_ROUTE = '/learn/events/[slug]';
+export const UNAUTHENTICATED_SIGNUP_REDIRECT_ROUTES = [
+  MEETUPS_ROUTE,
+  EVENTS_ROUTE
+];
+
 export const SIGNED_IN_ROUTES = ['/sign-out', '/campaign/[slug]/upsell'];
 
 export const PROFILE_COMPLETE_ROUTE = '/profile/complete';
