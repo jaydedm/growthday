@@ -77,7 +77,11 @@ export default async function MeetupDetails({
         PageTitleProps={{ title: meetup.title }}
         SocialShareButtonProps={{
           title: meetup.title,
-          description: meetup.agenda
+          description: meetup.agenda,
+          // Typings for dependencies require non nullable key pair values
+          query: meetup.hostReferralId
+            ? { via: meetup.hostReferralId }
+            : undefined
         }}
         PageBreadcrumbsProps={{
           breadcrumbs: [

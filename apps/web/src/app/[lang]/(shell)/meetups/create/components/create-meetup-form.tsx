@@ -14,6 +14,7 @@ import { useLingui } from '@lingui/react';
 import { useRouter } from '@/hooks/use-router';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Entitlement } from '@/entitlements/enums';
+import { useGetReferralProfile } from '../../../settings/referral/api/get';
 
 export function CreateMeetupForm() {
   const lingui = useLingui();
@@ -30,6 +31,8 @@ export function CreateMeetupForm() {
       Entitlement.STARTER
     ]
   });
+
+  const { data: hostReferralProfile } = useGetReferralProfile();
 
   const handleSubmit = useStableCallback(
     async ({
@@ -78,7 +81,8 @@ export function CreateMeetupForm() {
             duration,
             visibility,
             thumbnail: thumbnailInput,
-            endTime: startTime.add(duration, 'minutes').toISOString()
+            endTime: startTime.add(duration, 'minutes').toISOString(),
+            hostReferralId: hostReferralProfile?.referralCode
           },
           {
             onSuccess: (data) => {

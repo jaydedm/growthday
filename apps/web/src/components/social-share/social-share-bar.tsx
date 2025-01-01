@@ -35,6 +35,7 @@ export type SocialShareBarProps = {
   title?: string;
   description?: string;
   appendedPathname?: string;
+  query?: Record<string, string>;
   url?: string;
   onShare?: (medium: string) => void;
   hideCopy?: boolean;
@@ -61,6 +62,7 @@ export function SocialShareBar({
   description,
   appendedPathname,
   url: inputUrl,
+  query,
   onShare,
   hideCopy
 }: SocialShareBarProps) {
@@ -68,7 +70,8 @@ export function SocialShareBar({
   const { i18n } = useLingui();
   const pathname = usePathname();
   const [, copyToClipboard] = useCopyToClipboard();
-  const url = inputUrl || urlJoin(APP_URL, appendedPathname || pathname);
+  const url =
+    inputUrl || urlJoin(APP_URL, appendedPathname || pathname, { query });
 
   let content =
     (title ? `${title}\n` : '') + (description ? `${description}\n\n` : '');

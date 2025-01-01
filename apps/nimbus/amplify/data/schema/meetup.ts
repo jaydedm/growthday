@@ -32,6 +32,7 @@ export const meetupSchema = {
       author: a.belongsTo('UserProfile', 'owner'),
       rsvpCount: a.integer().default(0),
       rsvps: a.hasMany('EventRsvp', 'meetupId'),
+      hostReferralId: a.string(),
       version: a.integer().default(1)
     })
     .identifier(['slugId'])

@@ -81,6 +81,13 @@ export function RsvpCelebrationDialog({
               <SocialShareDialogTrigger
                 title={meetup.title}
                 description={meetup.agenda}
+          // Typings for dependencies require non nullable key pair values
+
+                query={
+                  meetup.hostReferralId
+                    ? { via: meetup.hostReferralId }
+                    : undefined
+                }
               >
                 {(props) => (
                   <Button fullWidth {...props} size="large">

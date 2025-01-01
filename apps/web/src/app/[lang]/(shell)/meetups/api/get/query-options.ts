@@ -14,7 +14,8 @@ export const meetupsSelectionSet = [
   'author.displayName',
   'author.publicProfileId',
   'author.profileImage.*',
-  'thumbnail.*'
+  'thumbnail.*',
+  'hostReferralId',
 ] as const;
 
 export type MeetupSelectedSet = SelectionSet<
