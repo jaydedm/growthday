@@ -13,25 +13,43 @@ import type { Metadata } from 'next';
 import { notFound, redirect, RedirectType } from 'next/navigation';
 import { EntitySidebar } from '../../components/entities/entity-sidebar';
 import { EntityView } from '../../components/entities/entity-view';
+import { getRecentlyPlayed } from '@/api/recently-played/get-server';
+import { getLastRecentlyPlayedChild } from '../../utils/recently-played-utils';
 
 async function getCourseAndLesson(
   courseSlugId: string,
   courseLessonSlugId?: string
 ) {
-  const course = await getParentEntity({ id: courseSlugId });
+  const [course, recentEntities] = await Promise.all([
+    getParentEntity({ id: courseSlugId }),
+    // only fetch if course lesson id is not in the url
+    !courseLessonSlugId ? getRecentlyPlayed({ entityId: courseSlugId }) : Promise.resolve()
+  ]);
 
   let lesson: EntityItem | undefined;
 
   if (course) {
-    lesson = filterEntityRelationship(course, {
-      entityType: EntityType.COURSE_LESSON,
-      slugId: courseLessonSlugId
-    })?.[0];
+    if (!courseLessonSlugId) {
+      if (recentEntities) {
+        const mostRecentlyPlayedLesson = getLastRecentlyPlayedChild(recentEntities);
+        if (mostRecentlyPlayedLesson?.entityId) {
+          lesson = filterEntityRelationship(course, {
+            entityType: EntityType.COURSE_LESSON,
+            slugId: mostRecentlyPlayedLesson?.entityId
+          })?.[0]
+        }
+      }
+    } else {
+      lesson = filterEntityRelationship(course, {
+        entityType: EntityType.COURSE_LESSON,
+        slugId: courseLessonSlugId
+      })?.[0]
+    }
 
-    if (!courseLessonSlugId || !lesson) {
+    if (!lesson) {
       lesson = filterEntityRelationship(course, {
         entityType: EntityType.COURSE_LESSON
-      })?.[0];
+      })?.[0]
     }
   }
 
