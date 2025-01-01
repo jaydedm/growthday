@@ -705,7 +705,7 @@ private fun GetIcon(route: String) {
 
         Screen.Community.route -> {
             Icon(
-                painterResource(R.drawable.ic_bottom_nav_challenge),
+                painterResource(R.drawable.ic_community),
                 stringResource(R.string.community_label)
             )
         }
