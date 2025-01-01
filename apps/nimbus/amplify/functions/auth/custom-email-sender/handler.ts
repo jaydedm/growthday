@@ -1,6 +1,7 @@
 import * as encryptionSdk from '@aws-crypto/client-node';
 import { Logger } from '@aws-lambda-powertools/logger';
 import * as axios from 'axios';
+import * as querystring from 'querystring';
 import * as b64 from 'base64-js';
 
 type BrazeConnectionInfo = {
@@ -69,7 +70,8 @@ async function handlePasswordReset(event: any) {
 
 async function getBrazeConnectionInformation(): Promise<BrazeConnectionInfo> {
   const params = {
-    secretID: process.env.BRAZE_NOTIFICATIONS_SECRET,
+    // secretID: process.env.BRAZE_NOTIFICATIONS_SECRET,
+    secretId: querystring.escape(process.env.BRAZE_NOTIFICATIONS_SECRET as string)
   }
 
   const headers = {
@@ -77,7 +79,6 @@ async function getBrazeConnectionInformation(): Promise<BrazeConnectionInfo> {
   }
 
   const response = await axios.default.get(`http://localhost:2773/secretsmanager/get`, { headers, params });
-  // return response.data.Parameter.Value
   return JSON.parse(response.data.SecretString) as BrazeConnectionInfo;
 }
 
