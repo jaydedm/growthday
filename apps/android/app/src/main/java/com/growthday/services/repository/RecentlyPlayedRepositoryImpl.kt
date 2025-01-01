@@ -13,9 +13,8 @@ import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getChildList
 import com.growthday.models.AuthSessionModel
-import com.growthday.services.api.mutations.CreateRecentlyPlayedInput
-import com.growthday.services.api.mutations.createRecentlyPlayed
-import com.growthday.services.api.queries.listUserRecentlyPlayed
+import com.growthday.services.api.requests.CreateRecentlyPlayedInput
+import com.growthday.services.api.requests.RecentlyPlayedRequests
 import com.growthday.utils.isoTemporalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,7 +43,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
     override suspend fun prepare() {
         if (_items.value == null) {
             val owner = Amplify.Auth.getCurrentUser().userId
-            listUserRecentlyPlayed(owner = owner, limit = 20).let {
+            RecentlyPlayedRequests.listBy(owner = owner, limit = 20).let {
                 _items.value = it
             }
         }
@@ -94,7 +93,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     owner = owner,
                     lastPlayedAt = isoTemporalDateTime(),
                 )
-                result = createRecentlyPlayed(input)
+                result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
             Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Course", e)
@@ -133,7 +132,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     owner = owner,
                     lastPlayedAt = isoTemporalDateTime(),
                 )
-                result = createRecentlyPlayed(input)
+                result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
             Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Lesson", e)
@@ -154,7 +153,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     lastPlayedAt = isoTemporalDateTime(),
                     playbackPercentage = 0.0
                 )
-                result = createRecentlyPlayed(input)
+                result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
             Log.e("RecentlyPlayedRepository", "Failed to create RecentlyPlayed for Replay", e)
@@ -175,7 +174,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     lastPlayedAt = isoTemporalDateTime(),
                     playbackPercentage = 0.0
                 )
-                result = createRecentlyPlayed(input)
+                result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
             Log.e(
@@ -200,7 +199,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     lastPlayedAt = isoTemporalDateTime(),
                     playbackPercentage = 0.0
                 )
-                result = createRecentlyPlayed(input)
+                result = RecentlyPlayedRequests.create(input)
             }
         } catch (e: Exception) {
             Log.e(

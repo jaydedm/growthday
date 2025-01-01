@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.models.Chapter
 import com.growthday.models.CourseOutlineViewModel
 import com.growthday.models.Lesson
@@ -134,7 +133,7 @@ private fun OutlineLessonView(
                 )
             },
             trailingContent = {
-                LessonProgressIndicator(progress = lesson.progress)
+                LessonProgressIndicator(lesson)
             }
         )
     }
@@ -192,33 +191,27 @@ private fun OutlineChapterView(
 }
 
 @Composable
-private fun LessonProgressIndicator(progress: Double) {
+private fun LessonProgressIndicator(lesson: Lesson) {
     Box(
         modifier = Modifier
             .padding(8.dp)
             .size(30.dp)
     ) {
-        when (progress) {
-            in 0.0..RecentlyPlayedRepository.COMPLETION_THRESHOLD -> {
-                CircularProgressIndicator(
-                    progress = { progress.toFloat() / 100f },
-                    strokeWidth = 3.dp,
-                    trackColor = Color.LightGray,
-                )
-            }
-
-            in RecentlyPlayedRepository.COMPLETION_THRESHOLD..100.0 -> {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = "Lesson complete",
-                    tint = Color.White,
-                    modifier = Modifier
-                        .background(Color.Green, shape = CircleShape)
-                        .fillMaxSize()
-                )
-            }
-
-            else -> {}
+        if (lesson.completeTime != null) {
+            Icon(
+                imageVector = Icons.Filled.Check,
+                contentDescription = "Lesson complete",
+                tint = Color.White,
+                modifier = Modifier
+                    .background(Color.Green, shape = CircleShape)
+                    .fillMaxSize()
+            )
+        } else {
+            CircularProgressIndicator(
+                progress = { lesson.progress.toFloat() / 100f },
+                strokeWidth = 3.dp,
+                trackColor = Color.LightGray,
+            )
         }
     }
 }

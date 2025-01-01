@@ -12,8 +12,8 @@ import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isTextLesson
-import com.growthday.services.api.mutations.UpdateRecentlyPlayedInput
-import com.growthday.services.api.mutations.updateRecentlyPlayed
+import com.growthday.services.api.requests.RecentlyPlayedRequests
+import com.growthday.services.api.requests.UpdateRecentlyPlayedInput
 import com.growthday.utils.isoTemporalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -123,7 +123,7 @@ abstract class MediaPlayerProgressListener(
                     playbackPercentage = getCurrentPlaybackPercentage(),
                     id = it.id
                 )
-                updateRecentlyPlayed(it, input)
+                RecentlyPlayedRequests.update(it, input)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error while updating replay progress: ${e.message}")
@@ -146,7 +146,7 @@ abstract class MediaPlayerProgressListener(
                 playbackPercentage = getCurrentPlaybackPercentage(),
                 id = it.id
             )
-            updateRecentlyPlayed(it, input)
+            RecentlyPlayedRequests.update(it, input)
         }
     }
 
@@ -160,7 +160,7 @@ abstract class MediaPlayerProgressListener(
                 playbackPercentage = getCurrentPlaybackPercentage(),
                 id = it.id
             )
-            updateRecentlyPlayed(it, input)
+            RecentlyPlayedRequests.update(it, input)
         }
     }
 
@@ -185,6 +185,7 @@ abstract class MediaPlayerProgressListener(
                             updatedLessons.add(
                                 lesson.copyOfBuilder()
                                     .playbackPercentage(100.00)
+                                    .completeTime(lastPlayedAt)
                                     .lastPlayedAt(lastPlayedAt)
                                     .build()
                             )
@@ -193,6 +194,7 @@ abstract class MediaPlayerProgressListener(
                                 RecentlyPlayedChild.builder()
                                     .lastPlayedAt(lastPlayedAt)
                                     .playbackPercentage(100.00)
+                                    .completeTime(lastPlayedAt)
                                     .entityId(currentMediaItem?.mediaId)
                                     .build()
                             )
@@ -207,6 +209,11 @@ abstract class MediaPlayerProgressListener(
                         )
                     }
                     val courseProgress = computeCourseProgress(updatedLessons)
+                    val completeTime = if (updatedLessons.all { it.completeTime != null }) {
+                        lastPlayedAt
+                    } else {
+                        null
+                    }
                     val input = UpdateRecentlyPlayedInput(
                         children = updatedLessons,
                         images = recentlyPlayed.images ?: emptyList(),
@@ -214,9 +221,10 @@ abstract class MediaPlayerProgressListener(
                         entityId = recentlyPlayed.entityId,
                         lastPlayedAt = lastPlayedAt,
                         playbackPercentage = courseProgress,
+                        completeTime = completeTime,
                         id = recentlyPlayed.id
                     )
-                    updateRecentlyPlayed(recentlyPlayed, input)
+                    RecentlyPlayedRequests.update(recentlyPlayed, input)
                 }
             }
         } catch (e: Exception) {
@@ -238,9 +246,16 @@ abstract class MediaPlayerProgressListener(
             lessons.map { recentLesson ->
                 if (recentLesson.entityId == currentMediaItem?.mediaId) {
                     // Update the existing lesson
+                    val lastPlayedAt = isoTemporalDateTime()
+                    val playbackPercentage = getCurrentPlaybackPercentage()
+                    var updatedCompleteTime = recentLesson.completeTime
+                    if (updatedCompleteTime == null && playbackPercentage >= RecentlyPlayedRepository.COMPLETION_THRESHOLD) {
+                        updatedCompleteTime = lastPlayedAt
+                    }
                     recentLesson.copyOfBuilder()
-                        .lastPlayedAt(isoTemporalDateTime())
-                        .playbackPercentage(getCurrentPlaybackPercentage())
+                        .lastPlayedAt(lastPlayedAt)
+                        .completeTime(updatedCompleteTime)
+                        .playbackPercentage(playbackPercentage)
                         .build()
                 } else {
                     // Return the lesson unchanged

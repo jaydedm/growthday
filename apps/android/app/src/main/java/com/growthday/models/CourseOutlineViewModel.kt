@@ -99,16 +99,17 @@ class CourseOutlineViewModel @Inject constructor(
                     val chapterLessons = child.getChildList()
                         .sortedBy { it.order }
                         .map { lesson ->
-                            val progress = recentlyPlayed.value?.children
+                            val recentlyPlayedLesson = recentlyPlayed.value?.children
                                 ?.firstOrNull { it.entityId == lesson.id }
-                                ?.playbackPercentage ?: 0.0
 
+                            val progress = recentlyPlayedLesson?.playbackPercentage ?: 0.0
+                            val completeTime = recentlyPlayedLesson?.completeTime
                             newProgressUpdates[lesson.id] = progress
-
                             Lesson(
                                 lessonId = lesson.id,
                                 title = lesson.title,
-                                progress = progress
+                                progress = progress,
+                                completeTime = completeTime
                             )
                         }
                     chapters.add(
@@ -123,17 +124,19 @@ class CourseOutlineViewModel @Inject constructor(
                 }
 
                 EntityType.COURSE_LESSON -> {
-                    val progress = recentlyPlayed.value?.children
+                    val recentlyPlayedLesson = recentlyPlayed.value?.children
                         ?.firstOrNull { it.entityId == child.id }
-                        ?.playbackPercentage ?: 0.0
 
+                    val progress = recentlyPlayedLesson?.playbackPercentage ?: 0.0
+                    val completeTime = recentlyPlayedLesson?.completeTime
                     newProgressUpdates[child.id] = progress
 
                     courseLessons.add(
                         Lesson(
                             lessonId = child.id,
                             title = child.title,
-                            progress = progress
+                            progress = progress,
+                            completeTime = completeTime
                         )
                     )
                 }
@@ -153,7 +156,8 @@ class CourseOutlineViewModel @Inject constructor(
                 courseId = children.first().rootEntityId,
                 lessons = courseLessons,
                 chapters = chapters,
-                progress = recentlyPlayed.value?.playbackPercentage ?: 0.0
+                progress = recentlyPlayed.value?.playbackPercentage ?: 0.0,
+                completeTime = recentlyPlayed.value?.completeTime
             )
         }
     }
