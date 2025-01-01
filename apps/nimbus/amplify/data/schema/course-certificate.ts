@@ -6,8 +6,9 @@ export const courseCertificateSchema = {
     .model({
       entityId: a.string().required(),
       owner: a.string().required(),
+      userProfileId: a.id().required(),
       image: a.ref('CdnImage').required(),
-      userProfile: a.belongsTo('UserProfile', 'owner'),
+      userProfile: a.belongsTo('UserProfile', 'userProfileId'),
       createdAt: a.datetime()
     })
     .disableOperations(['subscriptions', 'delete'])

@@ -33,6 +33,7 @@ export function transformCertificate(
       url: certificate.url + '/high-res.png'
     },
     owner: owner,
+    userProfileId: owner,
     createdAt: new Date(certificate.createTimestamp).toISOString()
   };
 }

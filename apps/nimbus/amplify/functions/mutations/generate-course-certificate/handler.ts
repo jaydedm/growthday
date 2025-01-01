@@ -75,6 +75,7 @@ export const handler: Schema['generateCourseCertificate']['functionHandler'] =
         variables: {
           entityId,
           owner: sub,
+          userProfileId: sub,
           image: {
             url: certificateUrl,
             cdnId: certificateId
