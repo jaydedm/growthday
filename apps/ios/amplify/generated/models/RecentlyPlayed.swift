@@ -8,6 +8,7 @@ public struct RecentlyPlayed: Model {
   public var entityType: EntityType
   public var lastPlayedAt: Temporal.DateTime
   public var playbackPercentage: Double
+  public var completeTime: Temporal.DateTime?
   public var children: [RecentlyPlayedChild?]?
   public var images: [EntityImage?]?
   public var owner: String?
@@ -19,6 +20,7 @@ public struct RecentlyPlayed: Model {
       entityType: EntityType,
       lastPlayedAt: Temporal.DateTime,
       playbackPercentage: Double,
+      completeTime: Temporal.DateTime? = nil,
       children: [RecentlyPlayedChild?]? = nil,
       images: [EntityImage?]? = nil,
       owner: String? = nil) {
@@ -27,6 +29,7 @@ public struct RecentlyPlayed: Model {
       entityType: entityType,
       lastPlayedAt: lastPlayedAt,
       playbackPercentage: playbackPercentage,
+      completeTime: completeTime,
       children: children,
       images: images,
       owner: owner,
@@ -38,6 +41,7 @@ public struct RecentlyPlayed: Model {
       entityType: EntityType,
       lastPlayedAt: Temporal.DateTime,
       playbackPercentage: Double,
+      completeTime: Temporal.DateTime? = nil,
       children: [RecentlyPlayedChild?]? = nil,
       images: [EntityImage?]? = nil,
       owner: String? = nil,
@@ -48,6 +52,7 @@ public struct RecentlyPlayed: Model {
       self.entityType = entityType
       self.lastPlayedAt = lastPlayedAt
       self.playbackPercentage = playbackPercentage
+      self.completeTime = completeTime
       self.children = children
       self.images = images
       self.owner = owner

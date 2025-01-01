@@ -88,9 +88,7 @@ extension GraphQLRequest {
             owner
             image {
               cdnId
-              height
               url
-              width
             }
             createdAt
           }

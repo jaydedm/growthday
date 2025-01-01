@@ -8,6 +8,7 @@ extension RecentlyPlayedChild {
     case lastPlayedAt
     case playbackPercentage
     case entityId
+    case completeTime
   }
   
   public static let keys = CodingKeys.self
@@ -22,7 +23,8 @@ extension RecentlyPlayedChild {
     model.fields(
       .field(recentlyPlayedChild.lastPlayedAt, is: .required, ofType: .dateTime),
       .field(recentlyPlayedChild.playbackPercentage, is: .required, ofType: .double),
-      .field(recentlyPlayedChild.entityId, is: .optional, ofType: .string)
+      .field(recentlyPlayedChild.entityId, is: .optional, ofType: .string),
+      .field(recentlyPlayedChild.completeTime, is: .optional, ofType: .dateTime)
     )
     }
 }

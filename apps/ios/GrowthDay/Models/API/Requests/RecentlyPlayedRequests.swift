@@ -23,6 +23,7 @@ extension GraphQLRequest {
                   entityId
                   lastPlayedAt
                   playbackPercentage
+                  completeTime
                 }
                 createdAt
                 entityId
@@ -30,6 +31,7 @@ extension GraphQLRequest {
                 id
                 updatedAt
                 playbackPercentage
+                completeTime
                 owner
                 lastPlayedAt
                 images {
@@ -95,9 +97,11 @@ extension GraphQLRequest {
                     entityId
                     lastPlayedAt
                     playbackPercentage
+                    completeTime
                   }
                   owner
                   playbackPercentage
+                  completeTime
                   lastPlayedAt
                   images {
                     imageType
@@ -133,6 +137,7 @@ extension GraphQLRequest {
                   entityType
                   lastPlayedAt
                   playbackPercentage
+                  completeTime
                   images {
                     imageType
                     url
@@ -141,6 +146,7 @@ extension GraphQLRequest {
                     entityId
                     lastPlayedAt
                     playbackPercentage
+                    completeTime
                   }
                 }
                 nextToken
@@ -170,11 +176,13 @@ extension GraphQLRequest {
                 entityType
                 entityId
                 playbackPercentage
+                completeTime
                 owner
                 children {
                   entityId
                   lastPlayedAt
                   playbackPercentage
+                  completeTime
                 }
                 lastPlayedAt
                 images {
@@ -213,6 +221,8 @@ struct UpdateRecentlyPlayedInput: Encodable {
     let lastPlayedAt: Temporal.DateTime
     var images: [EntityImage?]?
     var children: [RecentlyPlayedChild?]?
+    var completeTime: Temporal.DateTime?
+
     
     init(from recentlyPlayed: RecentlyPlayed) {
         self.id = recentlyPlayed.id
@@ -222,5 +232,6 @@ struct UpdateRecentlyPlayedInput: Encodable {
         self.lastPlayedAt = Temporal.DateTime.now()
         self.images = recentlyPlayed.images
         self.children = recentlyPlayed.children
+        self.completeTime = recentlyPlayed.completeTime
     }
 }

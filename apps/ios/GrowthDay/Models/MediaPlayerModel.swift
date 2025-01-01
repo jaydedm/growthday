@@ -284,7 +284,7 @@ class MediaPlayerModel {
                         guard let duration = self.currentItem?.duration else { return }
 
                         let progressPercentage = (time.seconds / duration) * 100
-                        await self.progress.update(progressPercentage > 97 ? 100: progressPercentage)
+                        await self.progress.update(progressPercentage)
                     }
                 }
             }

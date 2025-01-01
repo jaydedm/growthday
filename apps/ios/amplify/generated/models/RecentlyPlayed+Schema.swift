@@ -10,6 +10,7 @@ extension RecentlyPlayed {
     case entityType
     case lastPlayedAt
     case playbackPercentage
+    case completeTime
     case children
     case images
     case owner
@@ -32,7 +33,6 @@ extension RecentlyPlayed {
     
     model.attributes(
       .index(fields: ["owner", "lastPlayedAt"], name: "recentlyPlayedsByOwnerAndLastPlayedAt"),
-      .index(fields: ["owner", "entityId"], name: "recentlyPlayedsByOwnerAndEntityId"),
       .primaryKey(fields: [recentlyPlayed.id])
     )
     
@@ -42,6 +42,7 @@ extension RecentlyPlayed {
       .field(recentlyPlayed.entityType, is: .required, ofType: .enum(type: EntityType.self)),
       .field(recentlyPlayed.lastPlayedAt, is: .required, ofType: .dateTime),
       .field(recentlyPlayed.playbackPercentage, is: .required, ofType: .double),
+      .field(recentlyPlayed.completeTime, is: .optional, ofType: .dateTime),
       .field(recentlyPlayed.children, is: .optional, ofType: .embeddedCollection(of: RecentlyPlayedChild.self)),
       .field(recentlyPlayed.images, is: .optional, ofType: .embeddedCollection(of: EntityImage.self)),
       .field(recentlyPlayed.owner, is: .optional, ofType: .string),
@@ -70,6 +71,9 @@ extension ModelPath where ModelType == RecentlyPlayed {
     }
   public var playbackPercentage: FieldPath<Double>   {
       double("playbackPercentage") 
+    }
+  public var completeTime: FieldPath<Temporal.DateTime>   {
+      datetime("completeTime") 
     }
   public var owner: FieldPath<String>   {
       string("owner") 
