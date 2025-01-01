@@ -167,7 +167,7 @@ export function JournalInlineEditor({
                 ]}
                 journalId={journal.id}
                 onUpdate={() => setUpdateMode(true)}
-                onClick={(e) => {
+                onClickCapture={(e) => {
                   if (!isEntitled) {
                     e.preventDefault();
                     e.stopPropagation();
