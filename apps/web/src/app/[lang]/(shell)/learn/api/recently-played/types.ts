@@ -6,6 +6,7 @@ export const recentlyPlayedSelectionSet = [
   'id',
   'lastPlayedAt',
   'playbackPercentage',
+  'completeTime',
   'children.*',
   'entityType',
   'entityId',

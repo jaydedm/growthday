@@ -12,6 +12,7 @@ export const listRecentlyPlayedQuery = /* GraphQL */ `
           entityId
           lastPlayedAt
           playbackPercentage
+          completeTime
         }
         entityType
         entityId

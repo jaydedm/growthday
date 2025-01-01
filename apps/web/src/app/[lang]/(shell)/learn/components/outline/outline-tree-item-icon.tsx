@@ -27,6 +27,7 @@ export const StyledCircularProgress = styled(CircularProgress)({
 
 export type OutlineTreeItemIconProps = {
   progress?: number;
+  isLessonCompleted?: boolean;
   playing?: boolean;
   authorized?: boolean;
   isTextCourse?: boolean;
@@ -78,11 +79,12 @@ const IconContainer = styled('div', {
 function EntityIcon({
   authorized,
   progress,
+  isLessonCompleted,
   playing,
   isTextCourse
 }: OutlineTreeItemIconProps) {
   const { i18n } = useLingui();
-  const completed = isMediaComplete(progress) && !playing;
+  const completed = isLessonCompleted || (isMediaComplete(progress) && !playing);
 
   const Icon = authorized
     ? isTextCourse

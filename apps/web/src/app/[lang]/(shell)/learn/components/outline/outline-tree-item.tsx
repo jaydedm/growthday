@@ -49,6 +49,7 @@ export function OutlineTreeItem({
     entityId: item.id
   });
   const progressPercentage = recentPlayed?.playbackPercentage ?? 0;
+  const isCompleted = !!recentPlayed?.completeTime;
 
   const router = useRouter();
   const pathname = usePathname();
@@ -85,9 +86,10 @@ export function OutlineTreeItem({
         playerRef={playerRef}
         progress={progressPercentage}
         authorized={authorized}
+        isLessonCompleted={isCompleted}
       />
     ),
-    [isTextCourse, playerRef, progressPercentage, authorized]
+    [isTextCourse, playerRef, progressPercentage, authorized, isCompleted]
   );
 
   return (

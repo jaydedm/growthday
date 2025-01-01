@@ -14,6 +14,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { keyBy } from 'lodash-es';
 import round from 'lodash-es/round';
 import { useGetRecentlyPlayed } from './get';
+import { isMediaComplete } from '../../utils/is-media-complete';
 
 type UpdateRecentlyPlayedInput = {
   entityId: string;
@@ -52,10 +53,12 @@ function calculateParentPlaybackProgress(
     }
 
     if (id === entityId) {
+      const completeTime = child.completeTime ?? (isMediaComplete(playbackPercentage) ? lastPlayedAt : null);
       return {
         ...child,
         playbackPercentage,
-        lastPlayedAt
+        lastPlayedAt,
+        completeTime
       };
     }
 
@@ -71,9 +74,14 @@ function calculateParentPlaybackProgress(
     2
   );
 
+  const isParentCompleted = updatedChildren.reduce((allChildrenCompleted, item) => {
+    return allChildrenCompleted && (!!item.completeTime || isMediaComplete(item?.playbackPercentage));
+  }, true);
+
   return {
     averagePlaybackPercentage,
-    updatedChildren
+    updatedChildren,
+    isParentCompleted
   };
 }
 
@@ -106,14 +114,16 @@ export function useUpdateRecentlyPlayed({
         lastPlayedAt,
         entityId: variables.entityId,
         entityType,
-        images
+        images,
+        completeTime: recentPlayed?.completeTime
       } as Parameters<
         | typeof graphqlClient.models.RecentlyPlayed.update
         | typeof graphqlClient.models.RecentlyPlayed.create
       >[0];
 
+      
       if (parentEntityId) {
-        const { updatedChildren, averagePlaybackPercentage } =
+        const { updatedChildren, averagePlaybackPercentage, isParentCompleted } =
           calculateParentPlaybackProgress(
             playbackPercentage,
             recentPlayed,
@@ -125,9 +135,17 @@ export function useUpdateRecentlyPlayed({
           );
         input.playbackPercentage = averagePlaybackPercentage;
         input.children = updatedChildren as any;
+
+        if (isParentCompleted) {
+          input.completeTime ??= lastPlayedAt;
+        }
       } else {
         input.playbackPercentage = playbackPercentage;
         input.children = [];
+
+        if (isMediaComplete(playbackPercentage)) {
+          input.completeTime ??= lastPlayedAt;
+        }
       }
 
       if (recentPlayed) {
