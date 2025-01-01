@@ -18,38 +18,39 @@ export const CommunitySkeletonFeedList: React.FC<
   CommunitySkeletonFeedListProps
 > = ({ itemCount = 6 }) => {
   return (
-    <Stack py={1} spacing={3} direction="column">
+    <Stack spacing={3} direction="column" sx={{ mt: '0 !important' }}>
       {[...Array(itemCount)].map((_, index) => (
         <Card key={index} elevation={1}>
-          <CardContent sx={{ p: 1 }}>
+          <CardContent sx={{ px: 2, py: 1 }}>
             {/** Header */}
-            <Stack
-              spacing={2}
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{ padding: 2 }}
-            >
-              <Stack direction="row" alignItems="center">
-                <Skeleton variant="circular" width={40} height={40} />
-                <Typography variant="h4">
-                  <Skeleton variant="text" width={250} />
-                </Typography>
+            <Box pt={1} pb={'14px'} px={0.5}>
+              <Stack
+                spacing={2}
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Stack direction="row" spacing={'14px'}>
+                  <Skeleton variant="circular" width={40} height={40} />
+                  <Typography variant="h4">
+                    <Skeleton variant="text" width={250} />
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ display: { xs: 'inline-block', md: 'none' } }}
+                  >
+                    <Skeleton variant="text" width={70} />
+                  </Typography>
+                </Stack>
+                {/** The time of the comment is right aligned in desktop mode */}
                 <Typography
-                  variant="body2"
-                  sx={{ display: { xs: 'inline-block', md: 'none' } }}
+                  sx={{ display: { xs: 'none', md: 'inline-block' } }}
+                  lineHeight="30px"
                 >
                   <Skeleton variant="text" width={70} />
                 </Typography>
               </Stack>
-              {/** The time of the comment is right aligned in desktop mode */}
-              <Typography
-                variant="body2"
-                sx={{ display: { xs: 'none', md: 'inline-block' } }}
-              >
-                <Skeleton variant="text" width={70} />
-              </Typography>
-            </Stack>
+            </Box>
             {/** Entity Info Area */}
             <Box p={2} border={1} borderRadius={2} borderColor="grey.300">
               <Stack spacing={0} direction="row">
