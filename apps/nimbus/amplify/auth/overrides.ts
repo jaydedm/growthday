@@ -47,6 +47,21 @@ export function overrideAuthResources(backend: Backend) {
       Mutable: true
     },
     {
+      Name: 'first_promoter_id',
+      AttributeDataType: 'Number',
+      Mutable: true
+    },
+    {
+      Name: 'stripe_payment_id',
+      AttributeDataType: 'String',
+      Mutable: true
+    },
+    {
+      Name: 'stripe_customer_id',
+      AttributeDataType: 'String',
+      Mutable: true
+    },
+    {
       Name: 'migrated_user',
       AttributeDataType: 'Boolean',
       Mutable: true
