@@ -32,6 +32,8 @@ import { useUpdateMeetup } from '../../../api/update';
 import { isAttending, isHost } from '../../../utils/attendee-status';
 import { hasMeetupEnded, isMeetupCanceled } from '../../../utils/meetup-state';
 import { CommunityGuidelinesDialog } from './community-guidelines-dialog';
+import urlJoin from 'proper-url-join';
+import { EditOutlined } from '@mui/icons-material';
 
 type MeetupMenuProps = {
   meetup: MeetupSelectedSet;
@@ -113,31 +115,55 @@ function MeetupMenu({ meetup, host, attending }: MeetupMenuProps) {
         }}
       >
         <List>
-          {ended || canceled ? null : host ? (
-            <ListItemButton onClick={handleCancelMeetup}>
-              <ListItemIcon>
-                <CloseIcon />
-              </ListItemIcon>
-              <ListItemText
-                primary={
-                  <Trans id="meetup.details.menu.cancelMeetup">
-                    Cancel Meetup
-                  </Trans>
-                }
-              />
-            </ListItemButton>
-          ) : attending ? (
-            <ListItemButton onClick={handleCancelRsvp}>
-              <ListItemIcon>
-                <CloseIcon />
-              </ListItemIcon>
-              <ListItemText
-                primary={
-                  <Trans id="meetup.details.menu.cancelRsvp">Cancel RSVP</Trans>
-                }
-              />
-            </ListItemButton>
-          ) : null}
+          {!ended && !canceled && (
+            <>
+              {host && (
+                <>
+                  <ListItemButton onClick={handleCancelMeetup}>
+                    <ListItemIcon>
+                      <CloseIcon />
+                    </ListItemIcon>
+                    <ListItemText
+                      primary={
+                        <Trans id="meetup.details.menu.cancelMeetup">
+                          Cancel Meetup
+                        </Trans>
+                      }
+                    />
+                  </ListItemButton>
+                  <ListItemButton
+                    href={urlJoin('meetups', meetup.slugId, 'edit')}
+                  >
+                    <ListItemIcon>
+                      <EditOutlined />
+                    </ListItemIcon>
+                    <ListItemText
+                      primary={
+                        <Trans id="meetup.details.menu.editMeetup">
+                          Edit Meetup
+                        </Trans>
+                      }
+                    />
+                  </ListItemButton>
+                </>
+              )}
+
+              {attending && (
+                <ListItemButton onClick={handleCancelRsvp}>
+                  <ListItemIcon>
+                    <CloseIcon />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={
+                      <Trans id="meetup.details.menu.cancelRsvp">
+                        Cancel RSVP
+                      </Trans>
+                    }
+                  />
+                </ListItemButton>
+              )}
+            </>
+          )}
           <ListItemButton onClick={handleCommunityGuidelinesClick}>
             <ListItemIcon>
               <MenuBookIcon />
