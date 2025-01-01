@@ -2,10 +2,11 @@ export const createCourseCertificate = /* GraphQL */ `
   mutation CreateCourseCertificate(
     $entityId: String!
     $owner: String!
+    $userProfileId: String!
     $image: CdnImageInput!
   ) {
     createCourseCertificate(
-      input: { entityId: $entityId, owner: $owner, image: $image }
+      input: { entityId: $entityId, owner: $owner, userProfileId: $userProfileId, image: $image }
     ) {
       entityId
       owner
@@ -26,6 +27,7 @@ export const getCourseCertificate = /* GraphQL */ `
     getCourseCertificate(entityId: $entityId, owner: $owner) {
       entityId
       owner
+      userProfileId
       image {
         url
         cdnId
