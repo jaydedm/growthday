@@ -52,7 +52,14 @@ export function OfferingMedia({
             sx={{ maxWidth: 480, margin: 'auto', width: '100%' }}
             ratio={[image.width || 16, image.height || 9]}
           >
-            <Image style={{ borderRadius: 6 }} src={image.url} alt="" fill />
+            <Image
+              style={{ borderRadius: 6 }}
+              src={image.url}
+              alt=""
+              fill
+              priority
+              sizes="480px"
+            />
           </AspectRatio>
         )
       )}
