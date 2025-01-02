@@ -9,6 +9,7 @@ import TabPanel from '@mui/lab/TabPanel';
 import { useMediaQuery } from '@mui/material';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
+import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import { styled, useTheme } from '@mui/material/styles';
 import Tab, { tabClasses } from '@mui/material/Tab';
@@ -26,19 +27,12 @@ const CreateComment = dynamic(
   { ssr: false }
 );
 
-const UnsubscribeView = dynamic(
-  () =>
-    import('./components/unsubscribe-view').then((mod) => mod.UnsubscribeView),
-  { ssr: false }
-);
-
-
 const StyledTab = styled(Tab)(({ theme }) => ({
   [`&.${tabClasses.root}`]: {
     minHeight: 24,
     padding: '0 12px',
     margin: '12px 0',
-    [theme.breakpoints.up('sm')]: {
+    [theme.breakpoints.up('md')]: {
       minWidth: 200
     }
   }
@@ -47,15 +41,16 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 const StyledChatContainer = styled(Card)(({ theme }) => ({
   maxWidth: '100%',
   justifyContent: 'center',
-  [theme.breakpoints.up('sm')]: {
+  [theme.breakpoints.up('md')]: {
     maxWidth: 'fit-content',
     maxHeight: 'fit-content'
   }
 }));
 
 export default function ChatPage({ }) {
-  const muiTheme = useTheme();
-  const belowLgBreakpoint = useMediaQuery(muiTheme.breakpoints.up('sm'));
+  const theme = useTheme();
+  const isMediumScreen = useMediaQuery(theme.breakpoints.up('md'));
+
 
   const [selectedTab, setSelectedTab] = useState<TabsEnum>(TabsEnum.General);
 
@@ -67,71 +62,79 @@ export default function ChatPage({ }) {
 
   return (
     <TabContext value={selectedTab}>
-      <Stack direction={belowLgBreakpoint ? 'row' : 'column'}>
-        <StyledChatContainer>
-          <TabList
-            textColor="inherit"
-            variant="standard"
-            onChange={handleChange}
-            indicatorColor="secondary"
-            orientation={belowLgBreakpoint ? 'vertical' : 'horizontal'}
-          >
-            <StyledTab
-              disableRipple
-              label={
-                <Typography
-                  data-testid="community-feed-title"
-                  variant="h6"
-                  component="h1"
-                >
-                  <Trans id="community.chat.tabs.general">General</Trans>
-                </Typography>
-              }
-              value={TabsEnum.General}
-            />
-            <StyledTab
-              disableRipple
-              label={
-                <Typography
-                  data-testid="community-chat-title"
-                  variant="h6"
-                  component="h1"
-                >
-                  <Trans id="community.chat.tabs.CHPC">CHPC</Trans>
-                </Typography>
-              }
-              value={TabsEnum.CHPC}
-            />
-            <StyledTab
-              disableRipple
-              label={
-                <Typography
-                  data-testid="community-meetup-title"
-                  variant="h6"
-                  component="h1"
-                >
-                  <Trans id="community.chat.tabs.ULTRA">ULTRA</Trans>
-                </Typography>
-              }
-              value={TabsEnum.ULTRA}
-            />
-          </TabList>
-        </StyledChatContainer>
-        <Stack
+      <Grid container gap={3}>
+        <Grid
+          item
           sx={{
-            flexDirection: 'column',
-            display: 'flex',
-            width: '100%',
-            gap: 1,
-
+            flex: {
+              xs: '0 0 100%',
+              md: '0 0 200px'
+            }
           }}
         >
-          <Box sx={{}}>
-            <TabPanel value={TabsEnum.General} sx={{ padding: "1rem" }}>
+          <StyledChatContainer>
+            <TabList
+              textColor="inherit"
+              variant="standard"
+              onChange={handleChange}
+              indicatorColor="secondary"
+              orientation={isMediumScreen ? 'vertical' : 'horizontal'}
+            >
+              <StyledTab
+                disableRipple
+                label={
+                  <Typography
+                    data-testid="community-feed-title"
+                    variant="h6"
+                    component="h1"
+                  >
+                    <Trans id="community.chat.tabs.general">General</Trans>
+                  </Typography>
+                }
+                value={TabsEnum.General}
+              />
+              <StyledTab
+                disableRipple
+                label={
+                  <Typography
+                    data-testid="community-chat-title"
+                    variant="h6"
+                    component="h1"
+                  >
+                    <Trans id="community.chat.tabs.CHPC">CHPC</Trans>
+                  </Typography>
+                }
+                value={TabsEnum.CHPC}
+              />
+              <StyledTab
+                disableRipple
+                label={
+                  <Typography
+                    data-testid="community-meetup-title"
+                    variant="h6"
+                    component="h1"
+                  >
+                    <Trans id="community.chat.tabs.ULTRA">ULTRA</Trans>
+                  </Typography>
+                }
+                value={TabsEnum.ULTRA}
+              />
+            </TabList>
+          </StyledChatContainer>
+        </Grid>
+        <Grid
+          item
+          xs
+          sx={{
+            flex: '1 1 auto'
+          }}
+        >
+          <Box>
+            <TabPanel value={TabsEnum.General} sx={{ p: 0 }}>
               <Card
                 sx={{
                   padding: '1rem',
-                  marginBottom: '2rem'
+                  marginBottom: 3
                 }}
               >
                 {/* TODO When ultra and CHPC entitlemens are setup just pass valye to parent id and chat will work*/}
@@ -162,8 +165,8 @@ export default function ChatPage({ }) {
               <ChatThread viewType={TabsEnum.ULTRA} />
             </TabPanel>
           </Box>
-        </Stack>
-      </Stack>
+        </Grid>
+      </Grid>
     </TabContext>
   );
 }
