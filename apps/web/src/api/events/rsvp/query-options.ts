@@ -1,7 +1,10 @@
 import { GraphqlClient } from '@/libs/amplify/types';
 import type { Schema } from '@/schema';
+import { SelectionSet } from 'aws-amplify/api';
 
-type EventRSVP = Schema['EventRsvp']['type'];
+const EventRsvpSelectionSet = ['parentId', 'parentType', 'eventStartTime'] as const
+
+export type EventRSVP = SelectionSet<Schema['EventRsvp']['type'], typeof EventRsvpSelectionSet>;
 
 export const getEventRsvpQueryKey = (
   parentId: EventRSVP['parentId'],
@@ -20,10 +23,15 @@ export function getEventRsvpQuery(
       if (!parentId || !owner) {
         return null;
       }
-      const response = await graphql.models.EventRsvp.get({
-        owner: owner || '',
-        parentId: parentId || ''
-      });
+      const response = await graphql.models.EventRsvp.get(
+        {
+          owner: owner || '',
+          parentId: parentId || ''
+        },
+        {
+          selectionSet: EventRsvpSelectionSet
+        }
+      );
 
       if (response.errors?.length) {
         throw response.errors;

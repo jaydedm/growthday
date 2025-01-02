@@ -262,7 +262,6 @@ export function MeetupCtaWithEntity({
   buttonVariant,
   buttonSize
 }: MeetupsCtaWithEntityProps) {
-  const authStore = useAuthStore();
   const { data: eventRsvp } = useStreamEventRsvp(meetup.slugId);
   const { data: currentUserProfile } = useStreamCurrentUserProfile();
   const host = isHost(meetup, currentUserProfile?.publicProfileId);
