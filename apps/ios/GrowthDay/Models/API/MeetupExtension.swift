@@ -9,10 +9,14 @@ extension Meetup: Identifiable{
     static func == (lhs: Meetup, rhs: Meetup) -> Bool {
         return lhs.id == rhs.id
     }
+   
     var shareUrl: String? {
-        "https://app.growthday.com/meetups/\(id)"
+        if let hostReferralId = self.hostReferralId, !hostReferralId.isEmpty {
+            return "\(ShareUrls.webAppUrl)/meetups/\(id)?via=\(hostReferralId)"
+        } else {
+            return "\(ShareUrls.webAppUrl)/meetups/\(id)"
+        }
     }
-
     var meetupFormattedTime: String {
         
         let startDate = self.startTime.foundationDate

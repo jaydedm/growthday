@@ -21,6 +21,8 @@ suspend fun searchMeetups(): List<Meetup> {
                 slugId
                 title
                 visibility
+                hostReferralId
+                endTime
                 thumbnail {
                     url
                 }
@@ -147,6 +149,8 @@ suspend fun getMeetup(slugId: String): Meetup? {
                 slugId
                 startTime
                 title
+                hostReferralId
+                endTime
                 author {
                     publicProfileId
                     owner

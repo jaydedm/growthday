@@ -24,8 +24,16 @@ data class Meetup(
     var rsvpCount: Int?,
     var rsvps: List<Rsvp>?,
     var version: Int?,
-) : Model {
-    fun getShareUrl(): String = "https://app.growthday.com/meetups/$slugId"
+    var hostReferralId: String?,
+    ) : Model {
+    fun getShareUrl(): String {
+        val url = "https://app.growthday.com/meetups/$slugId"
+        return if (!hostReferralId.isNullOrEmpty()) {
+            "$url?via=$hostReferralId"
+        } else {
+            url
+        }
+    }
 }
 
 data class Rsvp(val owner: String)
