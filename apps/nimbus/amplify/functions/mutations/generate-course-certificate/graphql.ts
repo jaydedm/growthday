@@ -10,6 +10,7 @@ export const createCourseCertificate = /* GraphQL */ `
     ) {
       entityId
       owner
+      userProfileId
       image {
         url
         cdnId
