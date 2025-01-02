@@ -20,7 +20,7 @@ struct JournalCard: View {
             headerView
             
             if showTypeChip {
-                JournalTypeChip(journalType: journal.journalType)
+                JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
             }
             
             if let imageUrl, let label {

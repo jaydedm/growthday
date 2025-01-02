@@ -23,7 +23,7 @@ struct JournalDetail: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack{
-                    JournalTypeChip(journalType: journal.journalType)
+                  JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
                     Spacer()
                     if isDraft {
                         HStack {

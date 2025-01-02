@@ -79,7 +79,7 @@ struct JournalInput: View {
                         HStack(spacing: 8) {
                             ForEach(0..<questions.count, id: \.self) { index in
                                 Circle()
-                                    .fill(responses[safe: index]?.isEmpty == false ? Color.orange : Color.gray)
+                                    .fill(responses[safe: index]?.isEmpty == false ? Color.orange : .neutral400)
                                     .frame(width: 6, height: 6)
                                     .scaleEffect(index == currentQuestionIndex ? 1.5 : 1.0)
                                     .animation(.easeInOut, value: currentQuestionIndex)

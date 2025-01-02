@@ -58,19 +58,7 @@ struct JournalList: View {
     @ViewBuilder
     private var journalCreationSection: some View {
         Section {
-            ZStack {
-                JournalCreatePlaceholder()
-                NavigationLink(
-                    destination:
-                        JournalCreate(viewModel: viewModel)
-                        .toolbar {
-                            Toolbars.journalCreateToolbar(title: "Create Entry", isPrivacyModalPresented: $isPrivacyModalPresented)
-                        }
-                ) {
-                    EmptyView()
-                }
-                .opacity(0)
-            }
+          JournalCreatePlaceholder()
         }
         .applyListRowStyling()
     }
@@ -85,7 +73,9 @@ struct JournalList: View {
                 journalTypeMenu
             }
             .padding([.leading, .trailing])
-            JournalSearchBar()
+            if !(viewModel.journals.isEmpty && viewModel.query.isEmpty) {
+                JournalSearchBar()
+            }
         }
         .applyListRowStyling()
     }
@@ -184,12 +174,13 @@ struct JournalEmptyState: View {
                 .scaledToFit()
                 .frame(height: 100)
             Text(isInitialEmptyState ? "Ready to reflect?" : "No Results")
-                .typography(.heading4)
+                .typography(.subHeading1)
+                .foregroundColor(.textPrimary)
                 .padding(.top)
             if isInitialEmptyState {
                 Text("Fill this space with your private observations.")
                     .typography(.subHeading1)
-                    .foregroundColor(.gray)
+                    .foregroundColor(.textSecondary)
                     .padding(.top, 2)
                     .multilineTextAlignment(.center)
             }

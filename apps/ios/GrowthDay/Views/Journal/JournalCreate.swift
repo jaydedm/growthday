@@ -10,31 +10,23 @@ struct JournalCreate: View {
     @Environment(\.modelContext) private var modelContext
     var viewModel: ListJournalModel
     let localStorageKey = "journal-create"
-    
+
     var isPromptSelectable = true
     var label: String? = nil
     var imageUrl: String? = nil
     var onCreate: (() -> Void)? = nil
-    
+    var defaultJournalType: JournalType? = nil
+
     var body: some View {
         VStack(alignment: .leading) {
             if isPromptSelectable {
-                FilterBar(selectedItem: Binding<any Filterable>(
-                    get: { model.selectedJournalType as any Filterable },
-                    set: { model.handleJournalTypeChange($0 as! JournalType) }
-                ), filterItems: $model.journalTypes)
+              JournalPromptBar(selectedPrompt: model.selectedJournalType
+                ,backgroundColor: .neutral50, action: {
+                 selectedType in
+                model.handleJournalTypeChange(selectedType)
+              })
             }
-            
-            if model.selectedJournalType != .custom {
-                HStack {
-                    Spacer()
-                    Button(action: { model.handleJournalTypeChange(.custom) }) {
-                        Text("Clear Prompt")
-                    }
-                    .buttonStyle(.inline)
-                }
-            }
-            
+
             if !model.questions.isEmpty {
                 ScrollView(.horizontal) {
                     HStack {
@@ -47,8 +39,9 @@ struct JournalCreate: View {
                         }
                         Spacer()
                     }
+                    .padding(.bottom, 4)
                 }
-                
+
                 ZStack {
                     if showJournalInput {
                         JournalInput(
@@ -60,11 +53,11 @@ struct JournalCreate: View {
                             imageUrl: imageUrl
                         )
                     }
-                    
+
                     JournalCreateAction(model: $model, viewModel: viewModel, saveToLocalStorage: saveToLocalStorage, onCreate: onCreate)
                 }
             }
-            
+
             Spacer()
         }
         .background(Color(UIColor.systemBackground))
@@ -81,13 +74,13 @@ struct JournalCreate: View {
         .alert(isPresented: $model.showTypeChangeAlert, content: typeChangeAlert)
         .environment(viewModel)
     }
-    
+
     func currentDateFormatted() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM d, yyyy"
         return formatter.string(from: Date())
     }
-    
+
     private func typeChangeAlert() -> Alert {
         Alert(
             title: Text("Change Journal Type"),
@@ -102,7 +95,7 @@ struct JournalCreate: View {
             secondaryButton: .cancel()
         )
     }
-    
+
     private func saveToLocalStorage() {
         if isPromptSelectable == false {
             return
@@ -129,14 +122,19 @@ struct JournalCreate: View {
 
         do {
             if let savedJournal = try modelContext.fetch(FetchDescriptor<UnsavedJournal>(predicate: #Predicate { $0.id == localStorageKey })).first {
+              if let defaultJournalType, savedJournal.responses.isEmpty || savedJournal.responses.allSatisfy({ $0.isEmpty }) {
+                model.handleJournalTypeChange(defaultJournalType)
+              }
+              else {
                 model.responses = savedJournal.responses
                 model.questions = savedJournal.questions ?? []
                 model.selectedJournalType = JournalType(rawValue: savedJournal.type ?? JournalType.custom.rawValue) ?? .custom
                 if let imagesData = savedJournal.images?.data(using: .utf8) {
-                    model.imageInputs = (try? JSONDecoder().decode([ImageInput].self, from: imagesData)) ?? []
+                  model.imageInputs = (try? JSONDecoder().decode([ImageInput].self, from: imagesData)) ?? []
                 } else {
-                    model.imageInputs = []
+                  model.imageInputs = []
                 }
+              }
             } else {
                 model.initializeQuestionsAndResponses()
             }

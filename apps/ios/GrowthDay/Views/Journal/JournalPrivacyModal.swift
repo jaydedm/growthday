@@ -6,7 +6,7 @@ struct JournalPrivacyModal: View {
             ScrollView(showsIndicators: false){
                 VStack(alignment: .center) {
                     Spacer()
-                    Image(systemName: "checkmark.shield.fill")
+                    Image("privacy-image")
                         .resizable()
                         .scaledToFit()
                         .foregroundColor(.accent)

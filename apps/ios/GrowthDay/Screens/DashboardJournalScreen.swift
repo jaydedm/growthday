@@ -44,6 +44,8 @@ struct DashboardJournalScreen: View {
                             onComplete?()
                         }
                     )
+                    .navigationBarTitle("Create Entry", displayMode: .inline)
+
                 } else {
                     if let imageUrl,
                        var journalBinding = journal.item
@@ -54,6 +56,8 @@ struct DashboardJournalScreen: View {
                             label: label,
                             imageUrl: imageUrl
                         )
+                        .navigationBarTitle("Update Entry", displayMode: .inline)
+
                     }
                 }
             }

@@ -24,7 +24,7 @@ class ListJournalModel {
     private var nextToken: String? = nil
     @ObservationIgnored
     private var source: JournalViewSource
-    
+
     init(source: JournalViewSource, parentId: String? = nil, pageSize: Int  = 10){
         self.source = source
         self.parentId = parentId
@@ -112,7 +112,7 @@ class ListJournalModel {
         // Optimistically remove the journal from the list
         let removedJournal = journals.remove(at: index)
         performDelete(journal, index: index, removedJournal: removedJournal)
-        
+
         UserDefaults.standard.set(source.rawValue, forKey: "refetch-journal")
     }
 
@@ -193,7 +193,7 @@ class ListJournalModel {
             }
         }
     }
-    
+
     @MainActor
     func refetchIfNeeded() async {
         if let refetchJournalRawValue = UserDefaults.standard.string(forKey: "refetch-journal"),
@@ -239,49 +239,49 @@ extension Journal {
 
 extension JournalType: CaseIterable, Filterable {
 
-    public static var allCases: [JournalType] {
-        return [
-            .morningMindset,
-            .eveningReview,
-            .growthPrompt,
-            .weeklyReview,
-            .monthlyReview,
-            .custom
-        ]
-    }
-    var text: String {
-        switch self {
-            case .morningMindset:
-                return "Morning Mindset"
-            case .eveningReview:
-                return "Evening Review"
-            case .growthPrompt:
-                return "Growth Prompt"
-            case .weeklyReview:
-                return "Weekly Review"
-            case .monthlyReview:
-                return "Monthly Review"
-            case .custom:
-                return "Custom"
-        }
-    }
+public static var allCases: [JournalType] {
+  return [
+    .morningMindset,
+    .eveningReview,
+    .growthPrompt,
+    .weeklyReview,
+    .monthlyReview,
+  ]
+}
+var text: String {
+  switch self {
+  case .morningMindset:
+    return "Morning Mindset"
+  case .eveningReview:
+    return "Evening Review"
+  case .growthPrompt:
+    return "Growth Prompt"
+  case .weeklyReview:
+    return "Weekly Review"
+  case .monthlyReview:
+    return "Monthly Review"
+  case .custom:
+    return "Custom"
+  }
+}
 
-    var iconName: String? {
-        switch self {
-            case .morningMindset:
-                return "sun.horizon.fill"
-            case .eveningReview:
-                return "moon.stars"
-            case .growthPrompt:
-                return "leaf"
-            case .weeklyReview:
-                return "calendar"
-            case .monthlyReview:
-                return "pencil"
-            case .custom:
-                return "slider.horizontal.3"
-        }
-    }
+
+var iconName: String? {
+  switch self {
+  case .morningMindset:
+    return "morning-prompt"
+  case .eveningReview:
+    return "evening-prompt"
+  case .growthPrompt:
+    return "growth-prompt"
+  case .weeklyReview:
+    return "weekly-prompt"
+  case .monthlyReview:
+    return "monthly-prompt"
+  case .custom:
+    return nil
+  }
+}
 }
 
 enum JournalViewSource: String {

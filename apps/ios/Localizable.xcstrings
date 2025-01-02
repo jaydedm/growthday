@@ -3609,6 +3609,7 @@
       }
     },
     "Clear Prompt" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4411,6 +4412,9 @@
           }
         }
       }
+    },
+    "Create Entry" : {
+
     },
     "Create your checklist for today" : {
       "localizations" : {
@@ -14492,6 +14496,9 @@
           }
         }
       }
+    },
+    "Update Entry" : {
+
     },
     "Update Link" : {
       "comment" : "Label action for updating a link on the editor",

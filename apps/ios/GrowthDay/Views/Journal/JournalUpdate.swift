@@ -53,8 +53,11 @@ struct JournalUpdate: View {
     var body: some View {
         VStack(alignment: .leading) {
             if !journal.questions.isEmpty {
+                JournalPromptButton(journalType: journal.journalType, backgroundColor: .neutral50, isSelected: false, action: { _ in })
+                
                 if let images = journal.images {
                     imageScrollView(images: images)
+                        .padding(.bottom, 4)
                 }
                 
                 ZStack(alignment: .leading) {
@@ -111,6 +114,8 @@ struct JournalUpdate: View {
 
             })
         }
+        .navigationBarTitle("", displayMode: .inline)
+
     }
 
     @ViewBuilder
