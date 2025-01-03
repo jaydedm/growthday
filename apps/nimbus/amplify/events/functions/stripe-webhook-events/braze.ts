@@ -14,6 +14,7 @@ import { UserProfile } from '../../common/types/types-cognito';
 // Example of creating events:
 export function createPurchaseEvent(
   uuid: string,
+  email: string | undefined,
   invoice: Stripe.Invoice,
   eventType: BrazeEventName,
   product: NimbusProduct,
@@ -21,6 +22,7 @@ export function createPurchaseEvent(
 ): BrazePurchase {
   return {
     external_id: uuid,
+    email,
     product_id: product.productNamespace,
     currency: invoice.currency.toUpperCase(),
     price: invoice.amount_paid / 100,
@@ -46,6 +48,7 @@ export function createPurchaseEvent(
 
 export function createCustomEvent(
   uuid: string,
+  email: string | undefined,
   eventType: BrazeEventName,
   product: NimbusProduct,
   campaign_id: string | undefined
@@ -53,6 +56,7 @@ export function createCustomEvent(
   return {
     external_id: uuid,
     name: eventType.toString().toLowerCase(),
+    email,
     time: new Date().toISOString(),
     properties: {
       billing_interval: product.billingInterval,

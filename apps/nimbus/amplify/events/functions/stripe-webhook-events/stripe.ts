@@ -126,6 +126,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
           purchaseEvents.push(
             createPurchaseEvent(
               userProfile.uuid,
+              userProfile.email,
               invoice,
               eventType,
               product,
@@ -134,7 +135,13 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
           );
         }
         customEvents.push(
-          createCustomEvent(userProfile.uuid, eventType, product, campaignId)
+          createCustomEvent(
+            userProfile.uuid,
+            userProfile.email,
+            eventType,
+            product,
+            campaignId
+          )
         );
       }
 
@@ -166,6 +173,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
         customEvents.push(
           createCustomEvent(
             userProfile.uuid,
+            userProfile.email,
             eventType,
             product,
             getMetadata(subscription, 'campaign_id')

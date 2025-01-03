@@ -58,6 +58,7 @@ export enum BrazeStore {
 export interface BrazeCustomEvent {
   name: BrazeEventName | string;
   external_id?: string;
+  email: string | undefined;
   app_id?: string;
   time: string;
   properties?: BrazeProperties;

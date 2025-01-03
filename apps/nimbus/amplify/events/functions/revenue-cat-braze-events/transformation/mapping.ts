@@ -100,10 +100,22 @@ export async function mapToBrazeTrackEvent(
     props.priceId
   );
 
+  const attributes = await mapToBrazeAttribute(event, brazeEventName);
+
   return {
-    attributes: await mapToBrazeAttribute(event, brazeEventName),
-    event: mapToBrazeCustomEvent(event, brazeEventName, product),
-    purchase: mapToBrazePurchase(event, brazeEventName, product)
+    attributes,
+    event: mapToBrazeCustomEvent(
+      event,
+      brazeEventName,
+      attributes.email,
+      product
+    ),
+    purchase: mapToBrazePurchase(
+      event,
+      brazeEventName,
+      attributes.email,
+      product
+    )
   };
 }
 
@@ -222,12 +234,14 @@ export async function mapToBrazeAttribute(
  *
  * @param {RevenueCatEvent} event - RevenueCat input event
  * @param {BrazeEventName | string} eventName - mapped Braze event type
+ * @param {string|undefined} email - from RevenueCat customer attributes
  * @param {NimbusProduct} product - The product fetched from nimbus
  * @return {BrazePurchase | null} Braze purchase object, or `null` if not a purchase event
  */
 export function mapToBrazePurchase(
   event: RevenueCatEvent,
   eventName: BrazeEventName | string,
+  email: string | undefined,
   product: NimbusProduct
 ): BrazePurchase | null {
   if (!PURCHASE_EVENTS.includes(eventName)) {
@@ -238,6 +252,7 @@ export function mapToBrazePurchase(
 
   return {
     external_id: props.appUserId,
+    email,
     product_id: product.productNamespace,
     currency: props.currency || 'USD',
     price: props.priceInPurchasedCurrency || 0,
@@ -270,13 +285,15 @@ export function mapToBrazePurchase(
  * Maps a RevenueCat event to a Braze custom event.
  *
  * @param {RevenueCatEvent} event - RevenueCat input event
- * @param {BrazeEventName|string} eventName - mapped Braze event type
- * @param {NimbusProduct} product - The product fetched from nimbus
- * @return {BrazeCustomEvent} - Braze custom derived from input event
+ * @param {BrazeEventName | string} eventName - mapped Braze event type
+ * @param {string|undefined} email - from RevenueCat customer attributes
+ * @param {NimbusProduct} product - product fetched from nimbus
+ * @return {BrazePurchase | null} Braze purchase object, or `null` if not a purchase event
  */
 export function mapToBrazeCustomEvent(
   event: RevenueCatEvent,
   eventName: BrazeEventName | string,
+  email: string | undefined,
   product: NimbusProduct
 ): BrazeCustomEvent {
   const props = event.properties;
@@ -294,6 +311,7 @@ export function mapToBrazeCustomEvent(
   return {
     external_id: props.appUserId,
     name: eventName,
+    email,
     // date in ISO 8601 format
     time: event.originalTimestamp,
     properties: {

@@ -226,10 +226,16 @@ describe('mapToBrazePurchase', () => {
     rcEvent.properties.subscriberAttributes = subscriberAttributes;
     const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
 
-    const purchaseEvent = mapToBrazePurchase(rcEvent, eventName, appleProduct);
+    const purchaseEvent = mapToBrazePurchase(
+      rcEvent,
+      eventName,
+      'johndoe@example.com',
+      appleProduct
+    );
 
     expect(purchaseEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
+      email: 'johndoe@example.com',
       product_id: '01_Mastery',
       currency: 'USD',
       price: 29,
@@ -261,11 +267,17 @@ describe('mapToBrazeCustomEvent', () => {
     const rcEvent: RevenueCatEvent = deepCopy(RC_EVENT);
     const eventName: BrazeEventName = BrazeEventName.INITIAL_PURCHASE;
 
-    const customEvent = mapToBrazeCustomEvent(rcEvent, eventName, appleProduct);
+    const customEvent = mapToBrazeCustomEvent(
+      rcEvent,
+      eventName,
+      'johndoe@example.com',
+      appleProduct
+    );
 
     expect(customEvent).toEqual({
       external_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
       name: 'initial_purchase',
+      email: 'johndoe@example.com',
       time: '2024-09-17T15:00:00.000Z',
       properties: {
         app_user_id: '4c6a8c7d-825f-4c19-b783-de13d1af28e8',
