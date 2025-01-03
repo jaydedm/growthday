@@ -19,9 +19,6 @@ export default async function MeetupsHostingPage() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Typography variant="h6" component={'h2'} gutterBottom>
-        <Trans id="community.meetups.hosting.title">Hosting</Trans>
-      </Typography>
       {/* Listen to all meetup updates */}
       <MeetupUpdater />
       <Suspense fallback={<MeetupCommunityCardListSkeleton />}>

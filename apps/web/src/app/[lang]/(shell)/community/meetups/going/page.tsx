@@ -1,6 +1,4 @@
 import { getServerQueryClient } from '@/libs/react-query/server';
-import { Trans } from '@lingui/react';
-import { Typography } from '@mui/material';
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import { Suspense } from 'react';
 import { MeetupUpdater } from '../../../meetups/[slug]/components/details-page/meetup-updater';
@@ -16,9 +14,6 @@ export default async function MeetupsGoingPage() {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Typography variant="h6" component={'h2'} gutterBottom>
-        <Trans id="community.meetups.going.title">Going</Trans>
-      </Typography>
       {/* Listen to all meetup updates */}
       <MeetupUpdater />
       <Suspense fallback={<MeetupCommunityCardListSkeleton />}>
