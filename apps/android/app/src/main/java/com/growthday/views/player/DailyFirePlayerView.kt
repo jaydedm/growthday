@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -62,6 +63,7 @@ import com.growthday.styles.TextVariant
 import com.growthday.styles.dailyFireDarkOrange
 import com.growthday.styles.dailyFirelightOrange
 import com.growthday.styles.typography
+import com.growthday.utils.handleLink
 import com.growthday.views.EntityLikesThemeVariant
 import com.growthday.views.EntityLikesView
 import com.growthday.views.LocalPaywallProviderModel
@@ -197,7 +199,7 @@ private fun PlayPauseButton(
     currentMediaItemType: EntityType?,
     isPlaying: Boolean,
     autoplay: Boolean = false,
-    dailyFire: Entity
+    dailyFire: Entity,
 ) {
     val playerModel = rememberPlayerViewModel()
     val paywallProvider = LocalPaywallProviderModel.current
@@ -337,6 +339,7 @@ private fun CommentButton(mediaItemType: EntityType?, commentCount: Int) {
 @Composable
 private fun CallToAction(description: String) {
     val navController = LocalAuthNavController.current
+    val context = LocalContext.current
     Row(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -357,8 +360,10 @@ private fun CallToAction(description: String) {
             markdown = description,
             linkColor = MaterialTheme.colorScheme.onSecondary,
             style = typography(TextVariant.Caption).copy(textAlign = TextAlign.Center),
-            onLinkClicked = {
-                navController.navigate(it)
+            onLinkClicked = { link ->
+                link.handleLink(context) {
+                    navController.navigate(it)
+                }
             },
             modifier = Modifier
                 .background(Color.White.copy(alpha = 0.2f))

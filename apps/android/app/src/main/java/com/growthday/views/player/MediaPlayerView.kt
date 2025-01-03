@@ -89,6 +89,7 @@ import com.growthday.styles.typography
 import com.growthday.utils.HideNavigationBar
 import com.growthday.utils.KeepScreenIdle
 import com.growthday.utils.KeepScreenOn
+import com.growthday.utils.handleLink
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -513,6 +514,8 @@ private fun DailyFirePlayer() {
     @Composable
     fun TitleAndDescription() {
         val playerModel = rememberPlayerViewModel()
+        val context = LocalContext.current
+        val navController = LocalAuthNavController.current
         val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
         val description = currentMediaItem?.mediaMetadata?.description.toString()
         val title = currentMediaItem?.mediaMetadata?.title.toString()
@@ -527,9 +530,11 @@ private fun DailyFirePlayer() {
                 )
                 MarkdownText(
                     markdown = description,
-                    style =
-                    typography(TextVariant.BodySmall)
+                    style = typography(TextVariant.BodySmall)
                         .copy(color = MaterialTheme.colorScheme.background),
+                    onLinkClicked = { link ->
+                        link.handleLink(context) { navController.navigate(it) }
+                    }
                 )
             }
         }

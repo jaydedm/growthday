@@ -1,5 +1,10 @@
 package com.growthday.utils
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.util.Patterns
+
 fun String.initials(): String {
     val parts = this.split(" ").filter { it.isNotEmpty() }
     return if (parts.size > 1) {
@@ -56,5 +61,14 @@ fun String.removeHtmlTagsAndEntities(): String {
         )
     ) { text, (entity, replacement) ->
         text.replace(entity, replacement)
+    }
+}
+
+fun String.handleLink(context: Context, onDeeplink: (String) -> Unit) {
+    if (Patterns.WEB_URL.matcher(this).matches()) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(this))
+        context.startActivity(intent)
+    } else {
+        onDeeplink(this)
     }
 }
