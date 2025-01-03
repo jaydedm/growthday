@@ -152,13 +152,13 @@ fun JournalResponseItem(
             }
             MarkdownText(
                 markdown = response,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
                 maxLines = 4,
                 modifier = Modifier.padding(bottom = 4.dp),
                 linkColor = DeepBlue,
                 onClick = onClick
-
             )
         }
     }

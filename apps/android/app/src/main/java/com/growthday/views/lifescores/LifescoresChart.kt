@@ -30,10 +30,7 @@ import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLa
 import com.patrykandpatrick.vico.compose.cartesian.marker.rememberDefaultCartesianMarker
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
-import com.patrykandpatrick.vico.compose.common.component.rememberShapeComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
-import com.patrykandpatrick.vico.compose.common.dimensions
-import com.patrykandpatrick.vico.compose.common.shape.markerCorneredShape
 import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
@@ -42,12 +39,11 @@ import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
 import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.core.cartesian.marker.DefaultCartesianMarker
-import com.patrykandpatrick.vico.core.common.Dimensions
 import com.patrykandpatrick.vico.core.common.Fill
+import com.patrykandpatrick.vico.core.common.Insets
 import com.patrykandpatrick.vico.core.common.component.LineComponent
 import com.patrykandpatrick.vico.core.common.component.ShapeComponent
 import com.patrykandpatrick.vico.core.common.data.ExtraStore
-import com.patrykandpatrick.vico.core.common.shape.Corner
 import com.patrykandpatrick.vico.core.common.shape.CorneredShape
 import com.patrykandpatrick.vico.core.common.shape.Shape
 import kotlinx.coroutines.Dispatchers
@@ -114,7 +110,6 @@ internal fun LifescoreChart(
                                     color = Color.Transparent.toArgb()
                                 )
                             ),
-                            thickness = 2.dp,
                             pointProvider = LineCartesianLayer.PointProvider.single(
                                 LineCartesianLayer.point(
                                     component = ShapeComponent(
@@ -136,7 +131,7 @@ internal fun LifescoreChart(
                     itemPlacer = VerticalAxis.ItemPlacer.step({ verticalAxisStep }),
                     label = rememberTextComponent(
                         color = MaterialTheme.colorScheme.onSurface,
-                        padding = dimensions(horizontal = 4.dp),
+                        padding = Insets(horizontalDp = 1f),
                     ),
                     guideline = LineComponent(
                         fill = Fill(Color.Gray.toArgb()), shape = Shape.Rectangle
@@ -313,10 +308,7 @@ fun getChartMarkerData(
         label = rememberTextComponent(
             lineCount = 2,
             color = Color.White,
-            padding = Dimensions(10f),
-            background = rememberShapeComponent(
-                shape = markerCorneredShape(Corner.FullyRounded),
-            )
+            padding = Insets(allDp = 10f),
         ),
         valueFormatter = { _, targets ->
             val target = targets.firstOrNull()
