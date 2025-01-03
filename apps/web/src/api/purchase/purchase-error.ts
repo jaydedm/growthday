@@ -23,6 +23,9 @@ export function getPurchaseErrorMessage({
 
     case 'PAYMENT_VERIFICATION_FAILED':
       return i18n.t('purchase.errors.payment-verification-failed');
+
+    case 'SCA_FAILED':
+      return i18n.t('purchase.errors.sca-failed');
   }
 
   const paymentError = getPaymentMethodError({
@@ -38,6 +41,30 @@ export function getPurchaseErrorMessage({
   // Handle Stripe error types
   // Reference: https://stripe.com/docs/error-codes
   if (error instanceof Error && error.message) {
+    if (error.message.includes('MEMBERSHIP_EXISTS')) {
+      return i18n.t('purchase.errors.membership-exists');
+    }
+    if (error.message.includes('SUBSCRIPTION_EXISTS')) {
+      return i18n.t('purchase.errors.subscription-exists');
+    }
+    if (error.message.includes('OFFER_EXISTS')) {
+      return i18n.t('purchase.errors.offer-exists');
+    }
+    if (error.message.includes('INVALID_PRICE_ID')) {
+      return i18n.t('purchase.errors.invalid-price-id');
+    }
+    if (error.message.includes('INVALID_STRIPE_INTENT_REQUEST')) {
+      return i18n.t('purchase.errors.invalid-stripe-intent-request');
+    }
+    if (error.message.includes('PAYMENT_VERIFICATION_FAILED')) {
+      return i18n.t('purchase.errors.payment-verification-failed');
+    }
+    if (error.message.includes('SETUP_VERIFICATION_FAILED')) {
+      return i18n.t('purchase.errors.setup-verification-failed');
+    }
+    if (error.message.includes('INVALID_INTENT_TYPE')) {
+      return i18n.t('purchase.errors.invalid-intent-type');
+    }
     if (error.message.includes('payment_method_not_available')) {
       return i18n.t('purchase.errors.payment-method-not-available');
     }

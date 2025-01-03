@@ -1,5 +1,5 @@
+import { PaymentIntent } from '@/api/payments/types';
 import { Stripe } from '@stripe/stripe-js';
-import { PaymentIntent } from '../types';
 
 /**
  * Process a single payment intent with Stripe

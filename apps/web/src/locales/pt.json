@@ -234,7 +234,6 @@
     "search": "Pesquisar",
     "share": "Compartilhar",
     "shareOn": "Compartilhar em:",
-    "shares": "divide",
     "timeAgo": "{formattedLapsedSeconds} atrás",
     "upgrade-your-plan": "Atualize seu plano"
   },
@@ -1476,7 +1475,12 @@
       "incorrect-card-number": "O número do cartão que você inseriu é inválido",
       "incorrect-cvc": "O código de segurança que você inseriu está incorreto",
       "insufficient-funds": "Seu cartão não tem fundos suficientes para esta compra",
+      "invalid-intent-type": "Tipo de solicitação de pagamento inválido. Por favor, tente novamente",
+      "invalid-price-id": "As informações de preço são inválidas. Atualize e tente novamente",
+      "invalid-stripe-intent-request": "Solicitação de pagamento inválida. Por favor, tente novamente",
+      "membership-exists": "Você já tem uma associação ativa",
       "no-products": "Selecione pelo menos um produto para comprar",
+      "offer-exists": "Você já comprou esta oferta",
       "payment-method-invalid": "O método de pagamento é inválido. Por favor, tente um diferente",
       "payment-method-missing": "Adicione uma forma de pagamento para continuar",
       "payment-method-not-available": "Esse método de pagamento não está disponível. Por favor, tente um diferente",
@@ -1486,7 +1490,10 @@
       "requires-action": "Etapas adicionais são necessárias para concluir seu pagamento",
       "requires-payment-method": "Selecione um método de pagamento para continuar",
       "sca-authentication-failed": "Falha na autenticação do pagamento. Por favor, tente novamente",
+      "sca-failed": "Falha na verificação de segurança. Por favor, tente novamente",
+      "setup-verification-failed": "Falha na verificação da configuração do pagamento. Por favor, tente novamente",
       "stripe-not-initialized": "O sistema de pagamento está temporariamente indisponível. Por favor, tente novamente mais tarde",
+      "subscription-exists": "Você já comprou esta assinatura",
       "unauthorized": "Faça login para fazer uma compra"
     }
   },

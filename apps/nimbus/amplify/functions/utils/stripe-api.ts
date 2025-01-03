@@ -1,8 +1,14 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import Stripe from 'stripe';
 import { Schema } from '../../data/resource';
+import {
+  EnumProductStore,
+  EnumProductSubscriptionGroup
+} from '../../strapi-data-sync/functions/sqs/strapi';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
+import { keyBy } from '../../utils/key-by';
 import { omitEmptyFields } from '../../utils/omit-empty-fields';
+import { listProductByStore } from '../payment/graphql/product';
 import { getUserAttributes } from './cognito';
 import { getExternalIdentifierQuery } from './external-identifiers';
 import { stripeClient, StripeIntentType } from './stripe';
@@ -41,7 +47,7 @@ export type UpdateStripeSubscriptionOptions = Omit<
   'trialDays'
 > & {
   subscription: Stripe.Subscription;
-  canDowngrade?: boolean | null;
+  stripePrice: Stripe.Price;
 };
 
 export type CreateAndPayInvoiceOptions = Omit<
@@ -114,16 +120,27 @@ export async function getUserInfo(
   }
 
   if (!skipStripeCheck) {
-    const updateStripePaymentMethodResult = await updateStripePaymentMethod({
-      logger,
-      paymentMethodId: inputPaymentMethodId,
-      existingStripeCustomerId: stripeCustomerId,
-      username,
-      email
-    });
+    try {
+      const updateStripePaymentMethodResult = await updateStripePaymentMethod({
+        logger,
+        paymentMethodId: inputPaymentMethodId,
+        existingStripeCustomerId: stripeCustomerId,
+        username,
+        email
+      });
 
-    stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
-    paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
+      stripeCustomerId = updateStripePaymentMethodResult.stripeCustomerId;
+      paymentMethodId = updateStripePaymentMethodResult.paymentMethodId;
+    } catch (e: any) {
+      logger.error('Error updating stripe payment method', {
+        username,
+        userAttributes,
+        inputPaymentMethodId,
+        stripeCustomerId,
+        email,
+        message: e.message
+      });
+    }
 
     if (!stripeCustomerId) {
       logger.error('Stripe customer ID not found in user attributes', {
@@ -308,7 +325,7 @@ export async function getSubscriptionSchedule({
   };
 }
 
-function isSubscriptionDowngrade(
+export function isSubscriptionDowngrade(
   existingPrice: Stripe.Price,
   newPrice: Stripe.Price
 ) {
@@ -329,9 +346,9 @@ function isSubscriptionDowngrade(
 export async function updateStripeSubscription({
   subscription,
   priceId,
+  stripePrice,
   userInfo,
-  metadata,
-  canDowngrade
+  metadata
 }: UpdateStripeSubscriptionOptions) {
   logger.info('Starting Stripe subscription update process', {
     subscriptionId: subscription.id,
@@ -339,23 +356,6 @@ export async function updateStripeSubscription({
     currentStatus: subscription.status,
     metadata
   });
-
-  // Validate if the subscription belongs to the user
-  if (subscription.customer !== userInfo.stripeCustomerId) {
-    logger.error('Error subscription belongs to another user', {
-      subscriptionId: subscription.id,
-      customerId: userInfo.stripeCustomerId
-    });
-    throw new Error('SUBSCRIPTION_DOES_NOT_EXISTS');
-  }
-
-  // Check if the subscription is already cancelled
-  if (subscription.status === 'canceled') {
-    logger.info('Subscription already cancelled', {
-      subscriptionId: subscription.id
-    });
-    throw new Error('SUBSCRIPTION_ALREADY_CANCELLED');
-  }
 
   const stripe = await stripeClient();
   const existingItem = subscription.items.data[0];
@@ -420,21 +420,20 @@ export async function updateStripeSubscription({
 
   try {
     // Fetch necessary price and schedule information
-    const [newStripePrice, { schedule, phase }] = await Promise.all([
-      stripe.prices.retrieve(priceId),
-      getSubscriptionSchedule({ id: subscription.schedule as string })
-    ]);
+    const { schedule, phase } = await getSubscriptionSchedule({
+      id: subscription.schedule as string
+    });
 
     const isDowngrade = isSubscriptionDowngrade(
       existingItem.price,
-      newStripePrice
+      stripePrice
     );
 
     logger.info('Price comparison', {
       subscriptionId: subscription.id,
       isDowngrade,
       existingPrice: existingItem.price,
-      newPrice: newStripePrice
+      newPrice: stripePrice
     });
 
     if (isDowngrade) {
@@ -443,7 +442,6 @@ export async function updateStripeSubscription({
         priceId,
         userInfo,
         metadata: updatedMetadata,
-        canDowngrade,
         schedule,
         phase
       });
@@ -476,7 +474,6 @@ async function handleSubscriptionDowngrade({
   priceId,
   userInfo,
   metadata,
-  canDowngrade,
   schedule,
   phase
 }: {
@@ -484,7 +481,6 @@ async function handleSubscriptionDowngrade({
   priceId: string;
   userInfo: UserInfo;
   metadata?: PurchaseMetadata;
-  canDowngrade?: boolean | null;
   schedule?: Stripe.SubscriptionSchedule | null;
   phase?: Stripe.SubscriptionScheduleUpdateParams.Phase | null;
 }): Promise<null> {
@@ -492,13 +488,6 @@ async function handleSubscriptionDowngrade({
   logger.debug('Processing subscription downgrade', {
     subscriptionId: subscription.id
   });
-
-  if (!canDowngrade) {
-    logger.warn('Downgrade forbidden for subscription', {
-      subscriptionId: subscription.id
-    });
-    throw new Error('SUBSCRIPTION_DOWNGRADE_FORBIDDEN');
-  }
 
   // Create schedule if it doesn't exist
   if (!schedule) {
@@ -808,4 +797,35 @@ export async function createAndPayInvoice({
   logger.debug('SCA check result for invoice', { scaResult });
 
   return scaResult;
+}
+
+export async function findCurrentMembershipSubscription(
+  stripeCustomerId: string
+) {
+  logger.debug('Finding current membership subscription', { stripeCustomerId });
+
+  const stripe = await stripeClient();
+  const [stripeSubscriptions, dbProducts] = await Promise.all([
+    stripe.subscriptions.list({
+      customer: stripeCustomerId,
+      limit: 100
+    }),
+    listProductByStore(logger, {
+      store: EnumProductStore.STRIPE_GROWTHDAYINC,
+      subscriptionGroup: EnumProductSubscriptionGroup.MEMBERSHIP_PLANS
+    })
+  ]);
+
+  logger.debug('Retrieved stripe and db data', {
+    subscriptionCount: stripeSubscriptions.data.length,
+    productCount: dbProducts.length
+  });
+
+  const productsByStripeId = keyBy(dbProducts, 'priceId');
+  const subscription = stripeSubscriptions.data.find((subscription) =>
+    subscription.items.data.some((item) => productsByStripeId[item.price.id])
+  );
+
+  logger.debug('Found membership subscription', { subscription });
+  return subscription;
 }

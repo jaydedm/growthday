@@ -3,26 +3,14 @@ import type { Schema } from '@/schema';
 import { throwGraphqlError } from '@/utils/throw-graphql-error';
 import { useMutation } from '@tanstack/react-query';
 
-export function usePurchaseOffers() {
+export type ProcessPurchaseInput = Schema['processPurchase']['args'];
+
+export function useProcessPurchase() {
   const graphqlClient = useGraphqlClient();
   return useMutation({
-    mutationFn: async (input: Schema['purchaseOffer']['args']) => {
+    mutationFn: async (input: ProcessPurchaseInput) => {
       const { errors, data } =
-        await graphqlClient.mutations.purchaseOffer(input);
-
-      throwGraphqlError(errors);
-
-      return data;
-    }
-  });
-}
-
-export function useUpdateSubscription() {
-  const graphqlClient = useGraphqlClient();
-  return useMutation({
-    mutationFn: async (input: Schema['updateSubscription']['args']) => {
-      const { errors, data } =
-        await graphqlClient.mutations.updateSubscription(input);
+        await graphqlClient.mutations.processPurchase(input);
 
       throwGraphqlError(errors);
 

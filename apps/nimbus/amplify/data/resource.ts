@@ -16,7 +16,7 @@ import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heart
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
+import { processPurchaseHandler } from '../functions/payment/mutations/process-purchase/resource';
 import { updatePaymentMethodHandler } from '../functions/payment/mutations/update-payment-method/resource';
 import { getPaymentMethodHandler } from '../functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from '../functions/payment/queries/get-stripe-external-subscriptions/resource';
@@ -70,7 +70,6 @@ import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
 import { userSchema } from './schema/user';
-import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
 import { teamSchema } from './schema/team';
 import { giftSubscriptionSchema } from './schema/gift-subscriptions';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
@@ -130,7 +129,6 @@ const schema = a
     allow.resource(getCommunityFeedHandler),
     allow.resource(hasNewFeedItems),
     allow.resource(sendViewHeartbeatHandler),
-    allow.resource(updateSubscriptionHandler),
     allow.resource(purchaseTeamHandler),
     allow.resource(cancelTeamMemberRenewals),
     allow.resource(purchaseTeamSeatsHandler),
@@ -162,7 +160,7 @@ const schema = a
     allow.resource(getStripeTransactionsHandler),
     allow.resource(getPaymentMethodHandler),
     allow.resource(cancelSubscriptionHandler),
-    allow.resource(purchaseOfferHandler)
+    allow.resource(processPurchaseHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;

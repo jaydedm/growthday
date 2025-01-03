@@ -54,9 +54,8 @@ import { purchaseTeamHandler } from './functions/mutations/teams/purchase-team/r
 import { updateReferralProfileHandler } from './functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from './functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from './functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from './functions/payment/mutations/purchase-offer/resource';
+import { processPurchaseHandler } from './functions/payment/mutations/process-purchase/resource';
 import { updatePaymentMethodHandler } from './functions/payment/mutations/update-payment-method/resource';
-import { updateSubscriptionHandler } from './functions/payment/mutations/update-subscription/resource';
 import { getEntitlementsHandler } from './functions/payment/queries/get-entitlements/resource';
 import { getPaymentMethodHandler } from './functions/payment/queries/get-payment-method/resource';
 import { getStripeExternalSubscriptionsHandler } from './functions/payment/queries/get-stripe-external-subscriptions/resource';
@@ -131,7 +130,6 @@ const backend = defineBackend({
   getPaymentMethodHandler,
   updatePaymentMethodHandler,
   addPaymentMethodHandler,
-  purchaseOfferHandler,
   cancelSubscriptionHandler,
   getEntitlementsHandler,
   getStripeTransactionsHandler,
@@ -140,7 +138,7 @@ const backend = defineBackend({
   getStripeExternalSubscriptionsHandler,
   getStripeSubscriptionProratedAmountHandler,
   getStripePriceHandler,
-  updateSubscriptionHandler,
+  processPurchaseHandler,
 
   // add message
   addMessageHandler,
@@ -261,7 +259,6 @@ overrideParameterStorePermissions(
   backend.getPaymentMethodHandler.resources.lambda,
   backend.updatePaymentMethodHandler.resources.lambda,
   backend.addPaymentMethodHandler.resources.lambda,
-  backend.purchaseOfferHandler.resources.lambda,
   backend.cancelSubscriptionHandler.resources.lambda,
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
@@ -274,7 +271,7 @@ overrideParameterStorePermissions(
   backend.joinMeetupHandler.resources.lambda,
   socialProofLambdas.viewSessionWatchdogHandler.handler,
   backend.getRecommendationsHandler.resources.lambda,
-  backend.updateSubscriptionHandler.resources.lambda,
+  backend.processPurchaseHandler.resources.lambda,
   backend.purchaseTeamHandler.resources.lambda,
   backend.purchaseTeamSeatsHandler.resources.lambda,
   backend.bodiEventHandler.resources.lambda,
@@ -302,7 +299,6 @@ addBaselineTagsToFunctions(
   backend.getPaymentMethodHandler.resources.lambda,
   backend.updatePaymentMethodHandler.resources.lambda,
   backend.addPaymentMethodHandler.resources.lambda,
-  backend.purchaseOfferHandler.resources.lambda,
   backend.cancelSubscriptionHandler.resources.lambda,
   backend.getEntitlementsHandler.resources.lambda,
   backend.getStripeTransactionsHandler.resources.lambda,
@@ -314,14 +310,15 @@ addBaselineTagsToFunctions(
   backend.postSignupConfirmation.resources.lambda,
   backend.addMessageHandler.resources.lambda,
   backend.getRecommendationsHandler.resources.lambda,
-  backend.updateSubscriptionHandler.resources.lambda,
+  backend.processPurchaseHandler.resources.lambda,
   backend.generateCourseCertificateHandler.resources.lambda
 );
 
 enabledXrayInLambdas(
   backend.getPaymentMethodHandler.resources.cfnResources.cfnFunction,
   backend.updatePaymentMethodHandler.resources.cfnResources.cfnFunction,
-  backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction
+  backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction,
+  backend.processPurchaseHandler.resources.cfnResources.cfnFunction
 );
 
 createGiftSubscriptionWorkflow(backend);

@@ -22,14 +22,14 @@ function formatter(): CatalogFormatter {
         let newTranslation =
           (sourceLocale === locale
             ? catalog[key].message
-            : catalog[key].translation) ?? '';
+            : catalog[key].translation) || '';
 
         if (newTranslation === key) {
           newTranslation = '';
         }
 
         if (!newTranslation) {
-          newTranslation = existingTranslation;
+          newTranslation = existingTranslation || '';
         }
 
         if (

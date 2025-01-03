@@ -234,7 +234,6 @@
     "search": "Rechercher",
     "share": "Partagez",
     "shareOn": "Partagez sur:",
-    "shares": "partage",
     "timeAgo": "{formattedElapsedSeconds} il y a",
     "upgrade-your-plan": "Améliorez votre plan"
   },
@@ -1476,7 +1475,12 @@
       "incorrect-card-number": "Le numéro de carte que vous avez saisi n'est pas valide",
       "incorrect-cvc": "Le code de sécurité que vous avez saisi est incorrect",
       "insufficient-funds": "Les fonds de votre carte sont insuffisants pour cet achat",
+      "invalid-intent-type": "Type de demande de paiement non valide. Veuillez réessayer",
+      "invalid-price-id": "Les informations sur les prix ne sont pas valides. Veuillez actualiser et réessayer",
+      "invalid-stripe-intent-request": "Demande de paiement non valide. Veuillez réessayer",
+      "membership-exists": "Vous avez déjà un abonnement actif",
       "no-products": "Veuillez sélectionner au moins un produit à acheter",
+      "offer-exists": "Vous avez déjà acheté cette offre",
       "payment-method-invalid": "Le mode de paiement n'est pas valide. Veuillez en essayer un autre",
       "payment-method-missing": "Veuillez ajouter un mode de paiement pour continuer",
       "payment-method-not-available": "Ce mode de paiement n'est pas disponible. Veuillez en essayer un autre",
@@ -1486,7 +1490,10 @@
       "requires-action": "Des étapes supplémentaires sont nécessaires pour finaliser votre paiement",
       "requires-payment-method": "Veuillez sélectionner un mode de paiement pour continuer",
       "sca-authentication-failed": "L'authentification du paiement a échoué. Veuillez réessayer",
+      "sca-failed": "La vérification de sécurité a échoué. Veuillez réessayer",
+      "setup-verification-failed": "La vérification de la configuration du paiement a échoué. Veuillez réessayer",
       "stripe-not-initialized": "Le système de paiement est temporairement indisponible. Veuillez réessayer plus tard",
+      "subscription-exists": "Vous avez déjà acheté cet abonnement",
       "unauthorized": "Veuillez vous connecter pour effectuer un achat"
     }
   },

@@ -13,7 +13,6 @@ import {
   useQueryClient
 } from '@tanstack/react-query';
 import { useGraphqlClient } from '@/libs/amplify/client';
-import { useAuthStore } from '@/stores/auth-store-provider';
 import {
   PurchaseTeamMutationVariables,
   TeamSubscriptionState
@@ -23,7 +22,6 @@ import { produce } from 'immer';
 import { v4 } from 'uuid';
 
 export function usePurchaseTeam() {
-  const authStore = useAuthStore();
   const { data: stripe } = useStripeSdk();
   const graphql = useGraphqlClient();
   const queryClient = useQueryClient();
@@ -39,9 +37,6 @@ export function usePurchaseTeam() {
       }
 
       if (data?.requiresAction) {
-        const user = authStore.get.user();
-
-        if (!user) throw new Error('UNAUTHORIZED');
         if (!stripe) throw new Error('STRIPE_NOT_INITIALIZED');
 
         await processPaymentIntent(

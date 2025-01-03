@@ -11,8 +11,7 @@ import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challe
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from '../functions/payment/mutations/purchase-offer/resource';
-import { updateSubscriptionHandler } from '../functions/payment/mutations/update-subscription/resource';
+import { processPurchaseHandler } from '../functions/payment/mutations/process-purchase/resource';
 import { getEntitlementsHandler } from '../functions/payment/queries/get-entitlements/resource';
 import { getCommunityFeedHandler } from '../functions/queries/community/resource';
 import { getDelphiJWTHandler } from '../functions/queries/get-delphi-jwt/resource';
@@ -167,12 +166,7 @@ export const auth = defineAuth({
     allow.resource(getReferralEarningsSummaryHandler).to(['manageUsers']),
     allow.resource(postSignupConfirmation).to(['updateUserAttributes']),
     allow.resource(cancelSubscriptionHandler).to(['getUser']),
-    allow
-      .resource(updateSubscriptionHandler)
-      .to(['updateUserAttributes', 'getUser']),
-    allow
-      .resource(purchaseOfferHandler)
-      .to(['updateUserAttributes', 'getUser']),
+    allow.resource(processPurchaseHandler).to(['getUser']),
     allow.resource(getEntitlementsHandler).to(['getUser']),
     allow.resource(getRecommendationsHandler).to(['getUser']),
     allow.resource(getDelphiJWTHandler).to(['getUser']),

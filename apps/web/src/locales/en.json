@@ -234,7 +234,6 @@
     "search": "Search",
     "share": "Share",
     "shareOn": "Share On:",
-    "shares": "shares",
     "timeAgo": "{formattedElapsedSeconds} ago",
     "upgrade-your-plan": "Upgrade Your Plan"
   },
@@ -1476,7 +1475,12 @@
       "incorrect-card-number": "The card number you entered is invalid",
       "incorrect-cvc": "The security code you entered is incorrect",
       "insufficient-funds": "Your card has insufficient funds for this purchase",
+      "invalid-intent-type": "Invalid payment request type. Please try again",
+      "invalid-price-id": "The price information is invalid. Please refresh and try again",
+      "invalid-stripe-intent-request": "Invalid payment request. Please try again",
+      "membership-exists": "You already have an active membership",
       "no-products": "Please select at least one product to purchase",
+      "offer-exists": "You've already purchased this offer",
       "payment-method-invalid": "The payment method is invalid. Please try a different one",
       "payment-method-missing": "Please add a payment method to continue",
       "payment-method-not-available": "This payment method is not available. Please try a different one",
@@ -1486,7 +1490,10 @@
       "requires-action": "Additional steps are required to complete your payment",
       "requires-payment-method": "Please select a payment method to continue",
       "sca-authentication-failed": "Payment authentication failed. Please try again",
+      "sca-failed": "Security verification failed. Please try again",
+      "setup-verification-failed": "Payment setup verification failed. Please try again",
       "stripe-not-initialized": "Payment system is temporarily unavailable. Please try again later",
+      "subscription-exists": "You've already purchased this subscription",
       "unauthorized": "Please sign in to make a purchase"
     }
   },

@@ -1,7 +1,7 @@
 import { defineFunction } from '@aws-amplify/backend';
 
-export const updateSubscriptionHandler = defineFunction({
-  name: 'update-subscription',
+export const processPurchaseHandler = defineFunction({
+  name: 'process-purchase',
   entry: './handler.ts',
   timeoutSeconds: 20,
   environment: {

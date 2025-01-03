@@ -1,23 +1,16 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { AttributeType } from '@aws-sdk/client-cognito-identity-provider';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import type { Schema } from '../../../data/resource';
 import { env } from '$amplify/env/complete-profile';
-
-import {
-  CognitoIdentityProviderClient,
-  AdminSetUserPasswordCommand,
-  AdminSetUserPasswordCommandInput,
-  AdminUpdateUserAttributesCommandInput,
-  AdminUpdateUserAttributesCommand
-} from '@aws-sdk/client-cognito-identity-provider';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 import { appsyncClient } from '../../utils/appsync-client';
+import {
+  setUserPassword,
+  updateUserAttributes as updateCognitoUserAttributes
+} from '../../utils/cognito';
 import { assertAuthValidation } from '../../utils/validations';
 import { formatUserName, upsertUserProfile } from '../utils';
-
-const client = new CognitoIdentityProviderClient();
 
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
@@ -42,45 +35,30 @@ async function updateUserAttributes(
     logger
   );
 
-  const userAttributes: AttributeType[] = [
-    {
-      Name: 'custom:profile_completed',
-      Value: 'true'
-    }
-  ];
+  const userAttributes: Record<string, string> = {
+    'custom:profile_completed': 'true'
+  };
 
   if (phone_number && claims?.phone_number !== phone_number) {
-    userAttributes.push({
-      Name: 'phone_number',
-      Value: phone_number
-    });
+    userAttributes['phone_number'] = phone_number;
   }
 
   if (
     formattedName.given_name &&
     claims?.given_name !== formattedName.given_name
   ) {
-    userAttributes.push({
-      Name: 'given_name',
-      Value: formattedName.given_name
-    });
+    userAttributes['given_name'] = formattedName.given_name;
   }
 
   if (
     formattedName.family_name &&
     claims?.family_name !== formattedName.family_name
   ) {
-    userAttributes.push({
-      Name: 'family_name',
-      Value: formattedName.family_name
-    });
+    userAttributes['family_name'] = formattedName.family_name;
   }
 
   if (formattedName.name && claims?.name !== formattedName.name) {
-    userAttributes.push({
-      Name: 'name',
-      Value: formattedName.name
-    });
+    userAttributes['name'] = formattedName.name;
   }
 
   try {
@@ -89,18 +67,17 @@ async function updateUserAttributes(
       attributes: userAttributes
     });
 
-    const params: AdminUpdateUserAttributesCommandInput = {
-      Username: username,
-      UserPoolId: userPoolId,
-      UserAttributes: userAttributes
-    };
-
-    const command = new AdminUpdateUserAttributesCommand(params);
-    await client.send(command);
+    await updateCognitoUserAttributes(
+      {
+        userPoolId,
+        username
+      },
+      userAttributes
+    );
 
     logger.info('Successfully updated user attributes', {
       username,
-      updatedAttributes: userAttributes.map((attr) => attr.Name)
+      userAttributes
     });
 
     return true;
@@ -124,15 +101,11 @@ async function updateUserPassword(
   try {
     logger.info('Updating user password', { username });
 
-    const params: AdminSetUserPasswordCommandInput = {
-      Username: username,
-      UserPoolId: userPoolId,
-      Password: password,
-      Permanent: true
-    };
-
-    const command = new AdminSetUserPasswordCommand(params);
-    await client.send(command);
+    await setUserPassword({
+      userPoolId,
+      username,
+      password
+    });
 
     logger.info('Successfully updated user password', { username });
 

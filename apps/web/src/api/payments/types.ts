@@ -30,3 +30,7 @@ export type Product = SelectionSet<
 
 export type PurchaseResult = Schema['PurchaseResult']['type'];
 export type StripePrice = Schema['StripePrice']['type'];
+export type PaymentIntent = Schema['StripeIntentResponse']['type'];
+
+export type BillingInterval = Schema['Product']['type']['billingInterval'];
+export type SubscriptionGroup = Schema['Product']['type']['subscriptionGroup'];

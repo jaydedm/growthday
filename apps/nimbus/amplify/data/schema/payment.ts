@@ -1,8 +1,8 @@
 import { a } from '@aws-amplify/backend';
+import { processPurchaseHandler } from '../../functions/payment/mutations/process-purchase/resource';
 import { getPaymentMethodHandler } from '../../functions/payment/queries/get-payment-method/resource';
 import { updatePaymentMethodHandler } from '../../functions/payment/mutations/update-payment-method/resource';
 import { cancelSubscriptionHandler } from '../../functions/payment/mutations/cancel-subscription/resource';
-import { purchaseOfferHandler } from '../../functions/payment/mutations/purchase-offer/resource';
 import { getEntitlementsHandler } from '../../functions/payment/queries/get-entitlements/resource';
 import { getStripeScheduledSubscriptionHandler } from '../../functions/payment/queries/get-stripe-scheduled-subscription/resource';
 import { getStripeSubscriptionProratedAmountHandler } from '../../functions/payment/queries/get-stripe-subscription-prorated-amount/resource';
@@ -10,7 +10,6 @@ import { getStripePriceHandler } from '../../functions/payment/queries/get-strip
 import { getStripeTransactionsHandler } from '../../functions/payment/queries/get-stripe-transactions/resource';
 import { getStripeSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-subscriptions/resource';
 import { getStripeExternalSubscriptionsHandler } from '../../functions/payment/queries/get-stripe-external-subscriptions/resource';
-import { updateSubscriptionHandler } from '../../functions/payment/mutations/update-subscription/resource';
 import { addPaymentMethodHandler } from '../../functions/payment/mutations/add-payment-method/resource';
 
 export const paymentSchema = {
@@ -369,44 +368,24 @@ export const paymentSchema = {
     .authorization((allow) => [allow.authenticated()]),
 
   /**
-   * Mutation to purchase new offers
+   * Mutation to process purchases
    */
-  purchaseOffer: a
+  processPurchase: a
     .mutation()
     .arguments({
-      offerIds: a.string().array().required(),
-      offerTypes: a.string().array().required(),
-      offeringIds: a.string().array(),
+      priceIds: a.string().array().required(),
+      billingIntervals: a.string().array().required(),
+      subscriptionGroups: a.string().array().required(),
+      offeringIds: a.string().array().required(),
       marketingData: a.json(),
       offeringStackId: a.string(),
       campaignId: a.string(),
+      paymentMethodId: a.string().required(),
       stripeIntentIds: a.string().array(),
       stripeIntentTypes: a.string().array(),
-      stripeIntentClientSecrets: a.string().array(),
-      paymentMethodId: a.string().required()
+      stripeIntentClientSecrets: a.string().array()
     })
     .returns(a.ref('PurchaseResult'))
-    .handler(a.handler.function(purchaseOfferHandler))
-    .authorization((allow) => [allow.authenticated()]),
-
-  /**
-   *  Mutation to create and update subscription plans
-   */
-  updateSubscription: a
-    .mutation()
-    .arguments({
-      priceId: a.string().required(),
-      offeringId: a.string().required(),
-      marketingData: a.json(),
-      offeringStackId: a.string(),
-      campaignId: a.string(),
-      paymentIntentId: a.string(),
-      subscriptionId: a.string(),
-      intentType: a.string(),
-      paymentMethodId: a.string().required(),
-      canDowngrade: a.boolean()
-    })
-    .returns(a.ref('PurchaseResult'))
-    .handler(a.handler.function(updateSubscriptionHandler))
+    .handler(a.handler.function(processPurchaseHandler))
     .authorization((allow) => [allow.authenticated()])
 };
