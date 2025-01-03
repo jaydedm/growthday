@@ -93,6 +93,7 @@
   <string name="daily_fire_share_title">Écoutez l\'audio de coaching de vie quotidienne de Brendon Burchard !</string>
   <string name="daily_permission_rationale_title">Les autorisations de caméra et/ou d’audio ont été refusées. Le Meetup ne peut pas fonctionner sans elles.</string>
   <string name="daily_permission_title">Les autorisations de caméra et d’audio sont importantes. Veuillez accorder toutes les autorisations pour que le Meetup fonctionne correctement.</string>
+  <string name="dashboard_see_results">%1$s | Voir les résultats</string>
   <string name="delete">Supprimer</string>
   <string name="delete_item">Supprimer l\'article</string>
   <string name="delete_note">Supprimer la note?</string>
@@ -217,6 +218,7 @@
   <string name="join_live">Rejoindre en direct</string>
   <string name="journal">Journal</string>
   <string name="journal_label">Journal</string>
+  <string name="journal_placeholder">À quoi penses-tu ?</string>
   <string name="journal_submitted">Journal soumis</string>
   <string name="journal_type_warning">En changeant votre demande, tout le contenu écrit sera supprimé. Voulez-vous continuer?</string>
   <string name="journals_write_placeholder">Écrivez vos pensées…</string>
@@ -244,7 +246,6 @@
   <string name="lifescore_daily_nutrition">J\'ai maintenu une alimentation saine aujourd\'hui.</string>
   <string name="lifescore_daily_productivity">J\'ai travaillé sur les choses qui comptaient le plus aujourd\'hui.</string>
   <string name="lifescore_daily_sleep">J\'ai bien dormi la nuit dernière et pendant 7 à 8 heures.</string>
-  <string name="lifescore_saved">Score de Vie Enregistré</string>
   <string name="lifescore_first_daily_assessment_title">Faisons votre première évaluation de vos habitudes quotidiennes</string>
   <string name="lifescore_first_daily_lifescore_info">À propos de l\'évaluation des habitudes quotidiennes</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Informations sur le score de vie quotidienne</string>
@@ -262,6 +263,7 @@
   <string name="lifescore_history_journal_button">Écrire une entrée de journal</string>
   <string name="lifescore_no_improvement_percent_change">Vos scores sont restés les mêmes depuis votre dernière fois.</string>
   <string name="lifescore_plural_score">SCORES</string>
+  <string name="lifescore_saved">Score de Vie Enregistré</string>
   <string name="lifescore_sheet_selection_close_icon">Retourner à la sélection du contenu de la feuille</string>
   <string name="lifescore_singular_score">SCORE</string>
   <string name="lifescore_view_history">Afficher l\'historique</string>
@@ -318,6 +320,7 @@
   <string name="no_completed_challenges_message">Terminez un défi pour voir vos accomplissements ici!</string>
   <string name="no_completed_challenges_title">Aucun défi terminé</string>
   <string name="no_items_available">Aucun élément disponible</string>
+  <string name="no_journals_written_message">C\'est votre espace pour vos pensées personnelles, réflexions et rêves. Plongez et faites-le vôtre.</string>
   <string name="no_journals_written_yet">Prêt à réfléchir?</string>
   <string name="no_notes_written_yet">Aucune note écrite pour le moment</string>
   <string name="no_results">Aucun résultat</string>
@@ -474,6 +477,7 @@
   <string name="subject">Sujet</string>
   <string name="submit">Soumettre</string>
   <string name="subscribe">Souscrire</string>
+  <string name="suggested_for_you">Suggéré pour vous</string>
   <string name="summary">Résumé</string>
   <string name="survey_question_1_title">Es-tu :</string>
   <string name="survey_question_2_title">Parmi les propositions suivantes, laquelle vous intéresse :</string>
@@ -597,5 +601,4 @@
     <item quantity="one">L\'événement commence dans %d minute</item>
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
-  <string name="suggested_for_you">Suggéré pour vous</string>
 </resources>

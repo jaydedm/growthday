@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.enums.OfferPlacement
@@ -159,7 +160,7 @@ private fun Footer(scoreAverage: Int) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "${scoreAverage}% | See Recommendations",
+            text = stringResource(R.string.dashboard_see_results, scoreAverage),
             style = typography(TextVariant.Caption)
         )
         Spacer(Modifier.padding(horizontal = 2.dp))

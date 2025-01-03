@@ -93,6 +93,7 @@
   <string name="daily_fire_share_title">Listen to Brendon Burchard\'s Daily Life Coaching Audio!</string>
   <string name="daily_permission_rationale_title">The Camera and/or Audio permissions are denied. The Meetup cannot function without them.</string>
   <string name="daily_permission_title">The Camera and Audio permissions are important. Please grant all of them for the Meetup to function properly</string>
+  <string name="dashboard_see_results">%1$s% | See Results</string>
   <string name="delete">Delete</string>
   <string name="delete_item">Delete item</string>
   <string name="delete_note">Delete note?</string>
@@ -217,6 +218,7 @@
   <string name="join_live">Join live</string>
   <string name="journal">Journal</string>
   <string name="journal_label">Journal</string>
+  <string name="journal_placeholder">What\'s on your mind?</string>
   <string name="journal_submitted">Journal Submitted</string>
   <string name="journal_type_warning">By switching your prompt, all written content will be removed. Would you like to proceed?</string>
   <string name="journals_write_placeholder">Write your thoughts…</string>
@@ -244,7 +246,6 @@
   <string name="lifescore_daily_nutrition">I maintained a healthy diet today.</string>
   <string name="lifescore_daily_productivity">I worked on things that mattered most today.</string>
   <string name="lifescore_daily_sleep">I slept well last night and for a solid 7 to 8 hours.</string>
-  <string name="lifescore_saved">Life Score Saved</string>
   <string name="lifescore_first_daily_assessment_title">Let\'s do your first Daily Habits Assessment</string>
   <string name="lifescore_first_daily_lifescore_info">About Daily Habit Assessment</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Daily Life Score Info</string>
@@ -262,6 +263,7 @@
   <string name="lifescore_history_journal_button">Write Journal Entry</string>
   <string name="lifescore_no_improvement_percent_change">Your scores remained the same since your last time.</string>
   <string name="lifescore_plural_score">SCORES</string>
+  <string name="lifescore_saved">Life Score Saved</string>
   <string name="lifescore_sheet_selection_close_icon">Return to sheet content selection</string>
   <string name="lifescore_singular_score">SCORE</string>
   <string name="lifescore_view_history">View History</string>
@@ -317,6 +319,7 @@
   <string name="no_completed_challenges_message">Finish a challenge to see your accomplishments here!</string>
   <string name="no_completed_challenges_title">No Completed Challenges</string>
   <string name="no_items_available">No items available</string>
+  <string name="no_journals_written_message">This is your space for personal thoughts, reflections, and dreams. Dive in and make it yours.</string>
   <string name="no_journals_written_yet">Ready to reflect?</string>
   <string name="no_notes_written_yet">No notes written yet</string>
   <string name="no_results">No results</string>
@@ -473,6 +476,7 @@
   <string name="subject">Subject</string>
   <string name="submit">Submit</string>
   <string name="subscribe">Subscribe</string>
+  <string name="suggested_for_you">Suggested for you</string>
   <string name="summary">Summary</string>
   <string name="survey_question_1_title">Are you:</string>
   <string name="survey_question_2_title">Which of the following are you interested in:</string>
@@ -580,5 +584,4 @@
     <item quantity="one">Event starts in %d minute</item>
     <item quantity="other">Event starts in %d minutes</item>
   </plurals>
-  <string name="suggested_for_you">Suggested for you</string>
 </resources>

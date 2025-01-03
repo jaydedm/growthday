@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,10 +31,14 @@ fun JournalTypeDropdownMenu(selectedJournalType: JournalType?, viewModel: Search
         modifier = Modifier.wrapContentSize(Alignment.TopEnd)
     ) {
         TextButton(onClick = { expanded = true }) {
-            Text(text = selectedJournalType?.displayName ?: stringResource(R.string.all))
+            Text(
+                text = selectedJournalType?.displayName ?: stringResource(R.string.all),
+                color = MaterialTheme.colorScheme.onSurface
+            )
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = null
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface
             )
         }
         DropdownMenu(
@@ -41,16 +46,26 @@ fun JournalTypeDropdownMenu(selectedJournalType: JournalType?, viewModel: Search
             onDismissRequest = { expanded = false }
         ) {
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.all)) },
+                text = {
+                    Text(
+                        text = stringResource(R.string.all),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                },
                 onClick = {
                     viewModel.updateSelectedJournalType(null)
                     viewModel.searchJournals()
                     expanded = false
                 }
             )
-            JournalType.values().forEach { type ->
+            JournalType.entries.forEach { type ->
                 DropdownMenuItem(
-                    text = { Text(type.displayName) },
+                    text = {
+                        Text(
+                            text = type.displayName,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    },
                     onClick = {
                         viewModel.updateSelectedJournalType(type)
                         viewModel.searchJournals()

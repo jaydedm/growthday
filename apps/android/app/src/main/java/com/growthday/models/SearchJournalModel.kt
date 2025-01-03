@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -19,6 +20,7 @@ import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourc
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalType
+import com.growthday.R
 import com.growthday.domain.usecase.GetDashboardCardItemByIdUseCase
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.requests.listJournalByOwner
@@ -319,14 +321,14 @@ val JournalType.displayName: String
     }
 
 // Extension property to get the icon of a JournalType
-val JournalType.icon: ImageVector
+val JournalType.icon: Int
     get() = when (this) {
-        JournalType.MORNING_MINDSET -> Icons.Filled.WbSunny
-        JournalType.EVENING_REVIEW -> Icons.Filled.NightsStay
-        JournalType.GROWTH_PROMPT -> Icons.Filled.Eco
-        JournalType.WEEKLY_REVIEW -> Icons.Filled.CalendarToday
-        JournalType.MONTHLY_REVIEW -> Icons.Filled.Edit
-        JournalType.CUSTOM -> Icons.Filled.Tune
+        JournalType.MORNING_MINDSET -> R.drawable.ic_journal_morning
+        JournalType.EVENING_REVIEW -> R.drawable.ic_journal_evening
+        JournalType.GROWTH_PROMPT -> R.drawable.ic_journal_growth
+        JournalType.WEEKLY_REVIEW -> R.drawable.ic_journal_weekly
+        JournalType.MONTHLY_REVIEW -> R.drawable.ic_journal_monthly
+        JournalType.CUSTOM -> R.drawable.ic_journal_custom
     }
 
 // Extension property to questions

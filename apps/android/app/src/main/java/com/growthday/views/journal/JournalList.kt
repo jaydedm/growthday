@@ -1,5 +1,6 @@
 package com.growthday.views.journal
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -30,17 +32,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.growthday.R
+import com.growthday.models.CreateJournalViewModel
 import com.growthday.models.SearchJournalModel
+import com.growthday.styles.TextVariant
+import com.growthday.styles.typography
 import com.growthday.views.SkeletonView
 
 @Composable
-fun JournalList(viewModel: SearchJournalModel) {
+fun JournalList(viewModel: SearchJournalModel, createVm: CreateJournalViewModel) {
     // State variables to hold journals, loading status, selected journal type, and refreshing status
     val journals by viewModel.journals.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -57,9 +64,11 @@ fun JournalList(viewModel: SearchJournalModel) {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
         ) {
-            item { JournalCreatePlaceholder() }
+            item { JournalCreatePlaceholder(createVm) }
             item { JournalHeader(selectedJournalType, viewModel) }
-            item { JournalSearchBar(viewModel) }
+            if (journals.isNotEmpty()) {
+                item { JournalSearchBar(viewModel) }
+            }
             when {
                 isLoading && journals.isEmpty() -> item { JournalLoadingState() }
                 journals.isEmpty() -> item { JournalEmptyState() }
@@ -88,12 +97,12 @@ fun JournalHeader(selectedJournalType: JournalType?, viewModel: SearchJournalMod
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = stringResource(R.string.activity),
-            style = MaterialTheme.typography.bodyLarge
+            style = typography(textVariant = TextVariant.Heading4)
         )
         Spacer(modifier = Modifier.weight(1f))
         JournalTypeDropdownMenu(selectedJournalType, viewModel)
@@ -102,7 +111,6 @@ fun JournalHeader(selectedJournalType: JournalType?, viewModel: SearchJournalMod
 
 @Composable
 fun JournalLoadingState() {
-
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -128,7 +136,7 @@ fun JournalSkeleton() {
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
-                .background(color =  MaterialTheme.colorScheme.background)
+                .background(color = MaterialTheme.colorScheme.background)
                 .padding(horizontal = 16.dp, vertical = 16.dp),
         ) {
             SkeletonView(
@@ -156,8 +164,6 @@ fun JournalSkeleton() {
                     .height(20.dp)
                     .clip(RoundedCornerShape(4.dp))
             )
-
-
         }
     }
 }
@@ -170,21 +176,32 @@ fun JournalLoadingIndicator() {
 @Composable
 fun JournalEmptyState() {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(top = 40.dp),
+        modifier = Modifier.fillMaxSize()
+            .padding(horizontal = 16.dp)
+            .background(
+                color = MaterialTheme.colorScheme.background,
+                shape = RoundedCornerShape(8.dp)
+            )
+            .padding(vertical = 24.dp, horizontal = 8.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = Icons.Default.SearchOff,
+        Image(
+            painter = painterResource(R.drawable.journal_empty),
+            modifier = Modifier.size(160.dp),
             contentDescription = null
         )
         Text(
             text = stringResource(R.string.no_journals_written_yet),
+            style = typography(TextVariant.Heading4),
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        Text(
+            text = stringResource(R.string.no_journals_written_message),
             color = Color.Gray,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 16.dp)
+            style = typography(TextVariant.BodySmall),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp)
         )
     }
 }

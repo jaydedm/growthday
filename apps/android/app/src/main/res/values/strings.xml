@@ -190,7 +190,8 @@
   <string name="my_profile">My Profile</string>
   <string name="new_to_growthday">New to GrowthDay?</string>
   <string name="next">Next</string>
-  <string name="no_journals_written_yet">Ready to reflect?</string>
+  <string name="no_journals_written_yet">Take a Moment to Reflect</string>
+  <string name="no_journals_written_message">This is your space for personal thoughts, reflections, and dreams. Dive in and make it yours.</string>
   <string name="no_notes_written_yet">No notes written yet</string>
   <string name="no_results">No results</string>
   <string name="no_results_found">We couldn\'t find results for: %1$s</string>
@@ -615,4 +616,6 @@
   <string name="subscribe">Subscribe</string>
   <string name="cancel_subscription">Cancel Subscription</string>
   <string name="suggested_for_you">Suggested for you</string>
+  <string name="journal_placeholder">What\'s on your mind?</string>
+  <string name="dashboard_see_results">%1$s | See Results</string>
 </resources>

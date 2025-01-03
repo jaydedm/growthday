@@ -129,7 +129,7 @@ fun JournalUpdate(
                 )
         ) {
             JournalTopAppBar(
-                formattedDate = journal.formattedDate,
+                title = journal.formattedDate,
                 onBackClick = {
                     focusManager.clearFocus()
                     keyboardController?.hide()
@@ -178,7 +178,8 @@ fun JournalUpdate(
                         TextButton(
                             onClick = {
                                 isUnsavedChangeModalPresented = false
-                            }) {
+                            }
+                        ) {
                             Text(
                                 stringResource(R.string.keep_editing),
                                 style = MaterialTheme.typography.bodySmall,

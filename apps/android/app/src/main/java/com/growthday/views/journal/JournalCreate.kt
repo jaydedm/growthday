@@ -82,7 +82,7 @@ fun CreateJournal(
     ) {
         if (topBar == null) {
             JournalTopAppBar(
-                formattedDate = TodaysFormattedDate(),
+                title = stringResource(R.string.create_entry),
                 onBackClick = {
                     keyboardController?.hide()
                     onBackNav()
@@ -99,10 +99,6 @@ fun CreateJournal(
                     createJournalViewModel.handleJournalTypeChange(context, it)
                 }
             )
-        }
-
-        if (localSelectedJournalType != JournalType.CUSTOM) {
-            ClearPromptText { createJournalViewModel.handleJournalTypeChange(context, it) }
         }
 
         if (questions.value.isNotEmpty()) {

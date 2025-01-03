@@ -2,12 +2,14 @@ package com.growthday.views.journal
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +21,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.Journal
+import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.models.formattedDate
 import com.growthday.models.questions
 import com.growthday.navigation.LocalAuthNavController
@@ -47,7 +50,7 @@ fun JournalCard(
     val padding = if (isFromChallenge) {
         Modifier.padding(end = 16.dp, bottom = 8.dp)
     } else {
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        Modifier.padding(horizontal = 16.dp).padding(top = 16.dp)
     }
 
     val widthModifier = if (isFromChallenge) {
@@ -56,10 +59,7 @@ fun JournalCard(
         Modifier.fillMaxWidth()
     }
 
-    ElevatedCard(
-        elevation = CardDefaults.elevatedCardElevation(
-            defaultElevation = if (isFromChallenge) 4.dp else 15.dp
-        ),
+    Box(
         modifier = Modifier
             .then(widthModifier)
             .then(padding)
@@ -72,7 +72,10 @@ fun JournalCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(8.dp)
+                )
                 .padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             // Display the formatted date
@@ -82,7 +85,7 @@ fun JournalCard(
             )
 
             // Display the journal type chip
-            if (!isFromChallenge && showTypeChip) {
+            if (!isFromChallenge && showTypeChip && journal.journalType != JournalType.CUSTOM) {
                 JournalTypeChip(journalType = journal.journalType)
             }
 

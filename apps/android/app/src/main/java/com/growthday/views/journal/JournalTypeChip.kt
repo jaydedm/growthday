@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.models.displayName
@@ -31,7 +32,7 @@ fun JournalTypeChip(journalType: JournalType) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = journalType.icon,
+                painter = painterResource(journalType.icon),
                 contentDescription = journalType.name,
                 modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onBackground,

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.amplifyframework.datastore.generated.model.Journal
 import com.amplifyframework.datastore.generated.model.JournalImage
+import com.amplifyframework.datastore.generated.model.JournalType
 import com.growthday.R
 import com.growthday.models.SearchJournalModel
 import com.growthday.models.allowedImageCount
@@ -108,7 +109,9 @@ fun JournalDetail(
                     .padding(bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                JournalTypeChip(journalType = journal.journalType)
+                if (journal.journalType != JournalType.CUSTOM) {
+                    JournalTypeChip(journalType = journal.journalType)
+                }
                 Spacer(modifier = Modifier.weight(1f))
                 if (isDraft && !isFromChallenge) {
                     Row(

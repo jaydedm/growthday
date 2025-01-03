@@ -4,7 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.growthday.ui.screens.JournalScreen
+import com.growthday.screens.JournalScreen
 import com.growthday.views.journal.CreateJournal
 import com.growthday.views.journal.JournalDetail
 import com.growthday.views.journal.JournalUpdate

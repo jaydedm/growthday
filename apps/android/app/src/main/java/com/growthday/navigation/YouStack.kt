@@ -49,6 +49,7 @@ import com.growthday.utils.Identifiers
 @Composable
 fun ToolBar(
     onBackClick: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
     title: String,
     isVisible: Boolean,
     actions: @Composable () -> Unit? = {},
@@ -62,7 +63,7 @@ fun ToolBar(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .padding(8.dp)
         ) {
@@ -165,7 +166,6 @@ sealed class YouStackScreens() {
     data object AccountSection : YouStackScreens() {
         @Composable
         override fun getItems(): List<MenuItemData> {
-            val scope = rememberCoroutineScope()
             val playerModel = rememberPlayerViewModel()
             val authSession = LocalAuthSession.current
 

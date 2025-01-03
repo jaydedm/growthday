@@ -53,15 +53,16 @@ fun JournalEditor(
     maxImageCount: Int,
     containerModifier: Modifier? = Modifier,
     imageUrl: String? = null,
-    isPromptSelected: Boolean = true
+    isPromptSelected: Boolean = true,
 ) {
     val focusedEditorIndex = remember { mutableIntStateOf(0) }
 
     val defaultContainerModifier = Modifier
         .fillMaxWidth()
-        .consumeWindowInsets(PaddingValues(bottom = 116.dp))
+        .consumeWindowInsets(PaddingValues(bottom = 56.dp))
         .imePadding()
-        .padding(vertical = 8.dp, horizontal = 16.dp)
+        .padding(horizontal = 16.dp)
+        .padding(bottom = 16.dp)
 
     val finalModifier = if (containerModifier != null) {
         defaultContainerModifier.then(containerModifier)
@@ -81,7 +82,7 @@ fun JournalEditor(
                             imageUrl = imageUrl,
                             modifier = Modifier.padding(vertical = 8.dp)
                         )
-                    } else {
+                    } else if (question.isNotEmpty()) {
                         Text(
                             question,
                             style = MaterialTheme.typography.bodyMedium,
@@ -153,9 +154,9 @@ fun JournalEditorFooter(
     isSaveEnabled: Boolean,
     buttonLabel: String,
     onImageAdd: (List<ImageInput>) -> Unit,
-    maxImageCount: Int
+    maxImageCount: Int,
 
-) {
+    ) {
     val paywallProvider = LocalPaywallProviderModel.current
 
     Row(
@@ -211,7 +212,7 @@ fun JournalEditorFooter(
 fun JournalNavigationDots(
     questions: List<String>,
     currentQuestionIndex: Int,
-    onNavigationDotTap: (Int) -> Unit
+    onNavigationDotTap: (Int) -> Unit,
 ) {
     Row {
         repeat(questions.size) { index ->

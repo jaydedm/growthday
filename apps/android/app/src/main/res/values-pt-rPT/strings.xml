@@ -93,6 +93,7 @@
   <string name="daily_fire_share_title">Ouça o áudio do Daily Life Coaching de Brendon Burchard!</string>
   <string name="daily_permission_rationale_title">As permissões de Câmara e/ou Áudio foram negadas. O Meetup não pode funcionar sem elas.</string>
   <string name="daily_permission_title">As permissões de Câmara e Áudio são importantes. Por favor, conceda todas para que o Meetup funcione corretamente.</string>
+  <string name="dashboard_see_results">%1$s | Ver Resultados</string>
   <string name="delete">Excluir</string>
   <string name="delete_item">Eliminar item</string>
   <string name="delete_note">Excluir nota?</string>
@@ -217,6 +218,7 @@
   <string name="join_live">Participar ao vivo</string>
   <string name="journal">Diário</string>
   <string name="journal_label">Diário</string>
+  <string name="journal_placeholder">No que você está pensando?</string>
   <string name="journal_submitted">Revista Submetida</string>
   <string name="journal_type_warning">Ao mudar seu prompt, todo o conteúdo escrito será removido. Você gostaria de prosseguir?</string>
   <string name="journals_write_placeholder">Escreva seus pensamentos…</string>
@@ -244,7 +246,6 @@
   <string name="lifescore_daily_nutrition">Hoje mantive uma alimentação saudável.</string>
   <string name="lifescore_daily_productivity">Trabalhei nas coisas que mais importavam hoje.</string>
   <string name="lifescore_daily_sleep">Dormi bem ontem à noite e durante umas sólidas 7 a 8 horas.</string>
-  <string name="lifescore_saved">Pontuação de Vida Salva</string>
   <string name="lifescore_first_daily_assessment_title">Vamos fazer sua primeira avaliação diária de hábitos</string>
   <string name="lifescore_first_daily_lifescore_info">Sobre a avaliação diária de hábitos</string>
   <string name="lifescore_first_daily_lifescore_info_icon">Informações sobre o Daily Life Score</string>
@@ -262,6 +263,7 @@
   <string name="lifescore_history_journal_button">Escrever entrada no diário</string>
   <string name="lifescore_no_improvement_percent_change">As tuas pontuações permaneceram as mesmas desde a tua última vez.</string>
   <string name="lifescore_plural_score">PONTUAÇÕES</string>
+  <string name="lifescore_saved">Pontuação de Vida Salva</string>
   <string name="lifescore_sheet_selection_close_icon">Retornar à seleção do conteúdo da pasta</string>
   <string name="lifescore_singular_score">PONTUAÇÃO</string>
   <string name="lifescore_view_history">Exibir histórico</string>
@@ -317,6 +319,7 @@
   <string name="no_completed_challenges_message">Conclua um desafio para ver as suas conquistas aqui!</string>
   <string name="no_completed_challenges_title">Sem desafios concluídos</string>
   <string name="no_items_available">Sem itens disponíveis</string>
+  <string name="no_journals_written_message">Este é o seu espaço para pensamentos pessoais, reflexões e sonhos. Mergulhe e faça dele o seu.</string>
   <string name="no_journals_written_yet">Pronto para refletir?</string>
   <string name="no_notes_written_yet">Nenhuma nota escrita ainda</string>
   <string name="no_results">Nenhum resultado</string>
@@ -473,6 +476,7 @@
   <string name="subject">Assunto</string>
   <string name="submit">Enviar</string>
   <string name="subscribe">Subscrever</string>
+  <string name="suggested_for_you">Sugerido para si</string>
   <string name="summary">Sumário</string>
   <string name="survey_question_1_title">Você é:</string>
   <string name="survey_question_2_title">Em qual das seguintes opções está interessado:</string>
@@ -596,5 +600,4 @@
     <item quantity="one">O evento começa em %d minuto</item>
     <item quantity="other">O evento começa em %d minutos</item>
   </plurals>
-  <string name="suggested_for_you">Sugerido para si</string>
 </resources>
