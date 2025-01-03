@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -132,8 +133,8 @@ fun ChallengeTasksTab(
                     .fillMaxWidth()
                     .then(if (!isEnabled) Modifier.blur(16.dp) else Modifier)
             ) {
-                selectedDayStatus?.day?.tasks?.forEachIndexed { index, task ->
-                    item {
+                selectedDayStatus?.day?.tasks?.let { items ->
+                    itemsIndexed(items) { index, task ->
                         TaskItem(
                             task = task,
                             playerModel = playerModel,
