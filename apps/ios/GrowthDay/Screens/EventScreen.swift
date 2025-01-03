@@ -44,6 +44,7 @@ struct EventScreen: View {
         .task {
             await loadEventData()
         }
+        .track("Event")
         .environment(viewModel)
     }
 

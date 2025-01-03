@@ -35,6 +35,7 @@ struct BrendonAIWebView: View {
                     }
                 }
             }
+            .track("Brendon AI")
         }
     }
 }

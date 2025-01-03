@@ -11,6 +11,7 @@ struct FeedbackScreen: View {
         .toolbar {
             Toolbars.basic("Feedback", dismiss: dismiss)
         }
+        .track("Feedback")
     }
 }
 

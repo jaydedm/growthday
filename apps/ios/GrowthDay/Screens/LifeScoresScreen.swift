@@ -34,6 +34,7 @@ struct LifeScoresScreen: View {
         .listStyle(PlainListStyle())
         .padding(.top)
         .background(.neutral50)
+        .track("LifeScores")
     }
 }
 

@@ -52,6 +52,7 @@ struct ChangePasswordCompleteScreen: View {
                 .scaledToFill()
                 .ignoresSafeArea()
         }
+        .track("Change Password Complete")
     }
 }
 

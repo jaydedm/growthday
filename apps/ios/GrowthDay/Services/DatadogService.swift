@@ -22,7 +22,6 @@ struct DatadogService {
         RUM.enable(
             with: RUM.Configuration(
                 applicationID: appId,
-                uiKitViewsPredicate: DefaultUIKitRUMViewsPredicate(),
                 uiKitActionsPredicate: DefaultUIKitRUMActionsPredicate(),
                 urlSessionTracking: RUM.Configuration.URLSessionTracking()
             )

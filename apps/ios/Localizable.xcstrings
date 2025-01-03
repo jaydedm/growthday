@@ -11222,6 +11222,7 @@
       }
     },
     "Profile Screen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

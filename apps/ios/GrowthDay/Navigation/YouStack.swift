@@ -89,6 +89,7 @@ struct YouStack: View {
             .listStyle(PlainListStyle())
             .background(Color(.systemGray6))
             .environment(userProfileViewModel)
+            .track("You")
             .navigationDestination(for: YouStackNavigationPath.self) { destination in
                 switch destination {
                 case .userProfile:

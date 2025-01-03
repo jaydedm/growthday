@@ -50,6 +50,7 @@ struct ForgotPasswordScreen: View {
                 .scaledToFill()
                 .ignoresSafeArea()
         }
+        .track("Forgot Password")
     }
     
     func handleResetPassword() async {

@@ -40,6 +40,7 @@ struct PrivacyScreen: View {
         .toolbar {
             Toolbars.basic("Privacy", dismiss: dismiss)
         }
+        .track("Privacy")
     }
 }
 

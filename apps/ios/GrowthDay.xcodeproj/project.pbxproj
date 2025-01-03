@@ -75,7 +75,6 @@
 		522B6C132BB5DE3D00AA87B4 /* CommunityStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */; };
 		522B6C172BB5F7B700AA87B4 /* BrendonAIWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */; };
 		522B6C192BB5F7D400AA87B4 /* SearchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */; };
-		522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */; };
 		522B6C1D2BB6309300AA87B4 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522B6C1C2BB6309300AA87B4 /* WebView.swift */; };
 		522C2E302B7BEE7200AC501F /* TypographyModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */; };
 		5231291C2C8B3FC600C95D57 /* BillingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5231291B2C8B3FC600C95D57 /* BillingScreen.swift */; };
@@ -344,6 +343,7 @@
 		527071A12CDC0A4700787177 /* DashboardJournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527071A02CDC0A4700787177 /* DashboardJournalScreen.swift */; };
 		527071A32CDD1E7700787177 /* EveningReflectionReviewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527071A22CDD1E6900787177 /* EveningReflectionReviewScreen.swift */; };
 		527071A52CDD4A4100787177 /* EveningReviewToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527071A42CDD4A3700787177 /* EveningReviewToolBar.swift */; };
+		5271E3572D26DF1600B6BF03 /* TrackingModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5271E3562D26DF0500B6BF03 /* TrackingModifier.swift */; };
 		527405962BB371EB00E1AEE9 /* Rudder in Frameworks */ = {isa = PBXBuildFile; productRef = 527405952BB371EB00E1AEE9 /* Rudder */; };
 		527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527574D62BE531900070A930 /* RecentlyPlayedExtension.swift */; };
 		527574D92BE5CA0A0070A930 /* ViewAllScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527574D82BE5CA0A0070A930 /* ViewAllScreen.swift */; };
@@ -909,7 +909,6 @@
 		522B6C122BB5DE3D00AA87B4 /* CommunityStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityStack.swift; sourceTree = "<group>"; };
 		522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrendonAIWebView.swift; sourceTree = "<group>"; };
 		522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchScreen.swift; sourceTree = "<group>"; };
-		522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
 		522B6C1C2BB6309300AA87B4 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyModifier.swift; sourceTree = "<group>"; };
 		5231291B2C8B3FC600C95D57 /* BillingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingScreen.swift; sourceTree = "<group>"; };
@@ -1179,6 +1178,7 @@
 		527071A02CDC0A4700787177 /* DashboardJournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardJournalScreen.swift; sourceTree = "<group>"; };
 		527071A22CDD1E6900787177 /* EveningReflectionReviewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EveningReflectionReviewScreen.swift; sourceTree = "<group>"; };
 		527071A42CDD4A3700787177 /* EveningReviewToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EveningReviewToolBar.swift; sourceTree = "<group>"; };
+		5271E3562D26DF0500B6BF03 /* TrackingModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingModifier.swift; sourceTree = "<group>"; };
 		527574D62BE531900070A930 /* RecentlyPlayedExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedExtension.swift; sourceTree = "<group>"; };
 		527574D82BE5CA0A0070A930 /* ViewAllScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewAllScreen.swift; sourceTree = "<group>"; };
 		52767D5A2BBF385300E04C96 /* LearnScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnScreen.swift; sourceTree = "<group>"; };
@@ -2485,7 +2485,6 @@
 				52B1D2992B4761630021E93F /* DashboardScreen.swift */,
 				522B6C162BB5F7B700AA87B4 /* BrendonAIWebView.swift */,
 				522B6C182BB5F7D400AA87B4 /* SearchScreen.swift */,
-				522B6C1A2BB5F80F00AA87B4 /* ProfileScreen.swift */,
 				52767D5A2BBF385300E04C96 /* LearnScreen.swift */,
 				527574D82BE5CA0A0070A930 /* ViewAllScreen.swift */,
 				7C475C1C2C41593C0011F2FF /* JournalScreen.swift */,
@@ -2504,6 +2503,7 @@
 		52CC8B992B62F9D100530B76 /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
+				5271E3562D26DF0500B6BF03 /* TrackingModifier.swift */,
 				52CC8B9A2B62F9E200530B76 /* DeviceRotationModifier.swift */,
 				522C2E2F2B7BEE7200AC501F /* TypographyModifier.swift */,
 				52CFE2002B7D4CFC00E9E81A /* ButtonModifier.swift */,
@@ -3248,6 +3248,7 @@
 				7C7653B32CCF87B300106DA3 /* Event.swift in Sources */,
 				C017DEBB2CE431A900661952 /* OnboardingPaywallScreen.swift in Sources */,
 				7CF0F9352C4E372B0054AFB1 /* JournalCreate.swift in Sources */,
+				5271E3572D26DF1600B6BF03 /* TrackingModifier.swift in Sources */,
 				7C96E3822C6A311A002241F1 /* FeedbackTabView.swift in Sources */,
 				52E1F5712BD9A0A00054493C /* DashboardScreenModel.swift in Sources */,
 				7C0C340F2C52519200AAD8B4 /* FullScreenImageViewer.swift in Sources */,
@@ -3825,7 +3826,6 @@
 				7CE054722C22CD1D007B7A1F /* NoteModel.swift in Sources */,
 				7CDE985C2CB3BCFB00221F6A /* DailyVideoView.swift in Sources */,
 				7CDE985D2CB3BCFB00221F6A /* ParticipantView.swift in Sources */,
-				522B6C1B2BB5F80F00AA87B4 /* ProfileScreen.swift in Sources */,
 				7C71CC042C41151D00C1A8D9 /* JournalSearchBar.swift in Sources */,
 				52F899B02BD8492900A96BD3 /* Searchable.swift in Sources */,
 				7C96E3842C6A312A002241F1 /* SupportTabView.swift in Sources */,

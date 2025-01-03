@@ -19,7 +19,7 @@ struct CommentReplyScreen: View {
             .padding(.bottom, 16)
             .navigationTitle(title)
             .id(parentId)
-
+            .track("Comment Reply")
     }
 }
 

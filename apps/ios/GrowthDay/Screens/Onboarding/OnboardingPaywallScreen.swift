@@ -28,6 +28,7 @@ struct OnboardingPaywallScreen: View {
                 onDismiss()
             }
         }
+        .track("Onboarding Paywall")
         .presentPaywallIfNeeded(
             requiredEntitlementIdentifier: "01_MASTERY",
             purchaseCompleted: { customerInfo in

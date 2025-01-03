@@ -61,5 +61,6 @@ struct ChallengeScreen: View {
             )
         }
         .environment(viewModel)
+        .track("Challenges")
     }
 }

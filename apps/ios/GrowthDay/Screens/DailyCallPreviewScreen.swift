@@ -12,5 +12,6 @@ struct DailyCallPreviewScreen: View {
     var body: some View {
         DailyCallPreviewView()
             .environment(dailyCallModel)
+            .track("Daily Call Preview")
     }
 }

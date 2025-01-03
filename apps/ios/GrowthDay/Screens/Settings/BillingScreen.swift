@@ -84,6 +84,7 @@ struct BillingScreen: View {
             .toolbar {
                 Toolbars.basic("Membership and Billing", dismiss: dismiss)
             }
+            .track("Billing")
         }
         
         if subscriptionPlan.status == .active {

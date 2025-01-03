@@ -14,6 +14,7 @@ struct PaywallModifier: ViewModifier {
             .onChange(of: isPresenting) { getOfferings(for: placement) }
             .sheet(item: $offering, onDismiss: { isPresenting = false }) { currentOffering in
                 PaywallView(offering: currentOffering, fonts: CustomPaywallFontProvider(fontName: "Inter"))
+                    .track("Paywall")
             }
     }
     

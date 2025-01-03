@@ -205,6 +205,7 @@ struct ProfileCompletionScreen: View {
             Analytics.screen(Identifiers.Screens.Onboarding.profileCompletePage)
             setDefaultFormValues()
         }
+        .track("Profile Completion")
     }
     
     private func setDefaultFormValues() {

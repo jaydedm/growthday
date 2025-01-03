@@ -116,6 +116,7 @@ struct NotificationScreen: View {
         .onAppear{
             Analytics.screen(Identifiers.Screens.Onboarding.notificationPage)
         }
+        .track("Enable Notifications")
     }
     
     private func skip() {

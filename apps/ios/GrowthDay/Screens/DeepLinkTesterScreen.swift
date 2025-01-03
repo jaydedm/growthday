@@ -38,5 +38,6 @@ struct DeepLinkTesterScreen: View {
         .toolbar {
             Toolbars.secondary("Deeplinks", dismiss: { dismiss() })
         }
+        .track("Deep Link Tester")
     }
 }

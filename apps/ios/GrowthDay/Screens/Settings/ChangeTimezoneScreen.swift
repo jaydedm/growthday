@@ -28,7 +28,7 @@ struct ChangeTimezoneScreen: View {
         .padding(.top, 24)
         .toolbar {
             Toolbars.settingsToolbar(
-                "Change Timezone",
+                "Change Time Zone",
                 dismiss: dismiss,
                 buttonTitle: "Save",
                 onPress: handleSave,
@@ -37,6 +37,7 @@ struct ChangeTimezoneScreen: View {
         }
         .onAppear(perform: loadOriginalTimezone)
         .onTapGesture { dismissKeyboard() }
+        .track("Change Time Zone")
     }
     
     private func loadOriginalTimezone() {

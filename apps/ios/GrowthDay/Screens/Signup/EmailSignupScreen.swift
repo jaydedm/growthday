@@ -75,6 +75,7 @@ struct EmailSignupScreen: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
+            .track("Email Signup")
         }
     }
 

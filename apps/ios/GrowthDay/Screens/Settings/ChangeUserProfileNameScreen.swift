@@ -44,6 +44,7 @@ struct ChangeUserProfileNameScreen: View {
         .toolbar {
             Toolbars.editProfileToolbar("Edit Name", onSave: saveDisplayName, isDisabled: !isSaveButtonEnabled, dismiss: dismiss)
         }
+        .track("Change User Profile Name")
     }
     
     private func saveDisplayName() {

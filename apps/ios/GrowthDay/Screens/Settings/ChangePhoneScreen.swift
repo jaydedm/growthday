@@ -64,6 +64,7 @@ struct ChangePhoneScreen: View {
         }
         .onAppear(perform: loadOriginalPhoneNumber)
         .onTapGesture { dismissKeyboard() }
+        .track("Change Phone")
     }
     
     private func errorText(_ message: String) -> some View {

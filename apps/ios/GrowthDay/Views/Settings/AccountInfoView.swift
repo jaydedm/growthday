@@ -106,7 +106,7 @@ enum AccountInfoItems: CaseIterable {
         case .billing:
             "Membership & Billing"
         case .timezone:
-            "Timezone"
+            "Time Zone"
         case .password:
             "Security"
         }

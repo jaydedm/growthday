@@ -96,6 +96,7 @@ struct EmailLoginScreen: View {
             .onAppear {
                 Analytics.screen(Identifiers.Screens.SignIn.emailSigninPage)
             }
+            .track("Email Signin")
         }
     }
 

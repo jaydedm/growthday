@@ -104,6 +104,7 @@ struct PostPurchaseSurveyScreen: View {
                     Spacer()
                 }
             }
+            .track("Post Purchase Survey")
         
     }
     

@@ -65,6 +65,7 @@ struct ConfirmPasswordScreen: View {
                 .scaledToFill()
                 .ignoresSafeArea()
         }
+        .track("Confirm Password")
     }
 
     private func resetPassword() {

@@ -153,6 +153,7 @@ struct DashboardScreen: View {
                 }
             }
             .onOpenURL(perform: handleDeepLink)
+            .track("Dashboard")
         }
     }
     

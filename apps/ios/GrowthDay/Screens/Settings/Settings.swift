@@ -49,6 +49,7 @@ struct Settings: View {
         .toolbar {
             Toolbars.basic("Settings", dismiss: dismiss)
         }
+        .track("Settings")
     }
 }
 

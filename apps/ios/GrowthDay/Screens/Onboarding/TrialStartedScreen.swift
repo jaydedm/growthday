@@ -92,6 +92,7 @@ struct TrialStartScreen: View {
             
         }
         .padding(.horizontal, 16)
+        .track("Trial Start")
     }
 }
 

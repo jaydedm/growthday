@@ -33,6 +33,7 @@ struct UserProfileView: View {
         .onTapGesture {
             dismissKeyboard()
         }
+        .track("User Profile")
     }
 }
 

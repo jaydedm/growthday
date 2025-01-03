@@ -21,6 +21,7 @@ struct PaywallScreen: View {
         .toolbar {
             Toolbars.basic("Manage Subscription", dismiss: dismiss)
         }
+        .track("Paywall")
     }
     
     private func getOfferings(for placement: OfferPlacement) {

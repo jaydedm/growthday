@@ -90,6 +90,7 @@ struct SearchNotesView: View {
                 await viewModel.searchNotes()
             }
         }
+        .track("Notes")
     }
 }
 

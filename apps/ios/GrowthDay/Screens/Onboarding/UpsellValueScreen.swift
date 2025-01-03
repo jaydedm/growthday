@@ -114,9 +114,7 @@ struct UpsellValueScreen: View {
         .onAppear {
             updatePlayer()
         }
-        .onAppear{
-            Analytics.screen(Identifiers.Screens.Onboarding.upsellValuePage)
-        }
+        .track("Upsell Value")
     }
 
     private func handleNext() {
@@ -129,7 +127,7 @@ struct UpsellValueScreen: View {
                     event: Click(
                         id: Identifiers.Screens.Onboarding.upsellValueNextButton,
                         type: .button,
-                        parentId: Identifiers.Screens.Onboarding.upsellValuePage,
+                        parentId: "Upsell Value",
                         name: "Next"
                     )
                 )

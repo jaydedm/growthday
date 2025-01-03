@@ -32,6 +32,7 @@ struct DeveloperOptionsScreen: View {
         }
         .listStyle(PlainListStyle())
         .background(Color(.systemGray6))
+        .track("Developer Options")
         .toolbar {
           Toolbars.basic("Developer Options", dismiss: dismiss)
         }

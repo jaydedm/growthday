@@ -11,7 +11,8 @@ struct SearchScreen: View {
             SearchResultsView(formModel: searchModel)
                 .padding([.leading, .trailing], 16)
             Spacer()
-        }       
+        }
+        .track("Search")
     }
 }
 

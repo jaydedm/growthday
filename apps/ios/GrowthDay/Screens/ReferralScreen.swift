@@ -14,6 +14,7 @@ struct ReferralScreen: View {
         .toolbar {
             Toolbars.basic("Ambassador Program", dismiss: dismiss)
         }
+        .track("Referral")
     }
 }
 

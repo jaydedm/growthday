@@ -27,6 +27,7 @@ struct CommunityChat: View {
             }
         }
         .padding(.bottom, 8)
+        .track("Community Chat")
         .task{
             if await RevenueCatService.hasValidEntitlement([.chpcNew, .chpcActive]) {
                 isChpcChatLocked = false

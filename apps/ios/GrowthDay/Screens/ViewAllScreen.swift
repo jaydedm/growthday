@@ -75,5 +75,6 @@ struct ViewAllScreen: View {
         }
         .onAppear(perform: { Task { await fetchEntities() }})
         .navigationTitle(title)
+        .track("Learn View All - \(entityType.rawValue)")
     }
 }

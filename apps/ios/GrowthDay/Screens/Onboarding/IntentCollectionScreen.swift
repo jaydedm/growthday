@@ -109,6 +109,7 @@ struct IntentCollectionScreen: View {
         .onAppear{
             Analytics.screen(Identifiers.Screens.Onboarding.intentCollectionPage)
         }
+        .track("Intent Collection")
     }
 
     @ViewBuilder

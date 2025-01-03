@@ -32,6 +32,7 @@ struct LeaderboardScreen: View {
             .environment(leaderboards)
         }
         .background(.backgroundSecondary)
+        .track("Leaderboard")
         .onFirstAppear {
             Task {
                 await leaderboards.onAppear()

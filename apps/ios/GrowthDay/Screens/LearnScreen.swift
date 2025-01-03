@@ -52,6 +52,7 @@ struct LearnScreen: View {
         .refreshable {
             learnData.onAppear()
         }
+        .track("Learn")
     }
 }
 

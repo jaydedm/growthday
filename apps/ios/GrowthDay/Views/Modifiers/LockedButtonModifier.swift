@@ -43,6 +43,7 @@ struct LockedButtonModifier: ViewModifier {
                         await authorize(.fetchCurrent)
                     }
                 }
+                .track("Paywall")
         }
     }
     

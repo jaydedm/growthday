@@ -49,6 +49,6 @@ struct DailyCallScreen: View {
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
         }
-        
+        .track("Daily Call")
     }
 }

@@ -63,5 +63,6 @@ struct GrowthLoopCompletionScreen: View {
             .padding(.bottom, 24)
         }
         .background(.elevation1)
+        .track("Growth Loop Completion")
     }
 }

@@ -90,6 +90,7 @@ struct EveningReflectionReviewScreen: View {
         }
         .frame(maxWidth: .infinity)
         .background(.backgroundSecondary)
+        .track("Evening Reflection")
     }
     
     private func getJournal() {

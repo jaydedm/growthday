@@ -40,6 +40,7 @@ struct MeetupScreen: View {
         }
         .onAppear(perform: { Task {await viewModel.refreshMeetup() }})
         .environment(viewModel)
+        .track("Meetup")
     }
 
     @ViewBuilder

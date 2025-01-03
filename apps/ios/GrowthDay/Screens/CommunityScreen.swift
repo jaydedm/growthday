@@ -27,7 +27,7 @@ struct CommunityScreen: View {
                     .tag(tabBarItems[2])
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .onChange(of: selectedTab){ _ in
+            .onChange(of: selectedTab) {
                 dismissKeyboard()
             }
             .onAppear {
@@ -35,10 +35,10 @@ struct CommunityScreen: View {
                     if nestedTabRawValue == "Feed"{
                         selectedTab = TabBarItem(text: "Feed")
                         nestedTabRawValue = ""
-                    }else if  nestedTabRawValue == "Chat"{
+                    } else if  nestedTabRawValue == "Chat" {
                         selectedTab = TabBarItem(text: "Chat")
                         nestedTabRawValue = ""
-                    }else if  nestedTabRawValue == "Meetups"{
+                    } else if  nestedTabRawValue == "Meetups" {
                         selectedTab = TabBarItem(text: "Meetups")
                         nestedTabRawValue = ""
                     }
@@ -47,6 +47,7 @@ struct CommunityScreen: View {
             Spacer()
         }
         .presentationDragIndicator(.visible)
+        .track("Community")
     }
 }
 

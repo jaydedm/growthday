@@ -48,6 +48,7 @@ struct ChangeEmailScreen: View {
         .toolbar {
             Toolbars.settingsToolbar("Change Email", dismiss: dismiss, buttonTitle: buttonTitle, onPress: handleSave)
         }
+        .track("Change Email")
     }
     
     @MainActor

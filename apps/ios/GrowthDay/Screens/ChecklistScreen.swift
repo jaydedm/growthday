@@ -43,6 +43,7 @@ struct ChecklistScreen: View {
         ) {
           CelebrationSheet
         }
+        .track("Checklist")
     }
     
     @ViewBuilder

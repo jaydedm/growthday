@@ -40,9 +40,7 @@ struct PreparingExperienceScreen: View {
                 Spacer()
             }
         }
-        .onAppear{
-            Analytics.screen(Identifiers.Screens.Onboarding.preparingExperiencePage)
-        }
+        .track("Preparing Experience")
     }
 }
 

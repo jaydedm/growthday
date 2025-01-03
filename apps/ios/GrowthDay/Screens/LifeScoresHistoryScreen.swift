@@ -37,6 +37,7 @@ struct LifeScoresHistoryScreen: View {
         .toolbar {
             Toolbars.lifeScoresHistoryToolbar("History", period: $viewModel.lifeScoresPeriod, dismiss: dismiss)
         }
+        .track("LifeScores History")
     }
     
     private func initializeSelectedTab() {

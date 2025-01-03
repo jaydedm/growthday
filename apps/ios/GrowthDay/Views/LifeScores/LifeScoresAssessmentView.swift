@@ -59,6 +59,7 @@ struct LifeScoresAssessmentView<Content: View>: View {
         .toolbar {
             Toolbars.lifeScoresAssessmentToolbar(dismiss: dismiss)
         }
+        .track("LifeScores Assessment")
     }
     
     private func onAppear() {

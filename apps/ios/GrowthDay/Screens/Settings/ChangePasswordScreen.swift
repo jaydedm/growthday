@@ -68,6 +68,7 @@ struct ChangePasswordScreen: View {
         .toolbar {
             Toolbars.settingsToolbar("Change Password", dismiss: dismiss, onPress: handleSave)
         }
+        .track("Change Password")
     }
     
     @MainActor

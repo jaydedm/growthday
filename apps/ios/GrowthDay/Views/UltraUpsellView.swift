@@ -41,5 +41,6 @@ struct UltraUpsellView: View {
         .padding(.horizontal, 24)
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .track("Ultra Upsell")
     }
 }

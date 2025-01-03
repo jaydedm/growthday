@@ -44,6 +44,7 @@ struct ChangeZipcodeScreen: View {
         }
         .onAppear(perform: loadOriginalZipcode)
         .onTapGesture { dismissKeyboard() }
+        .track("Change Zipcode")
     }
     
     private func loadOriginalZipcode() {

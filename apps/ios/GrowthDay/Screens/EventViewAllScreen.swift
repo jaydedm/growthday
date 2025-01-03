@@ -52,5 +52,6 @@ struct EventViewAllScreen: View {
             Task { await fetchEntities() }
         }
         .navigationTitle(title)
+        .track("Event View All")
     }
 }

@@ -27,6 +27,7 @@ struct ChallengeViewAllScreen: View {
             }
         }
         .navigationTitle("Challenges")
+        .track("Challenges View All")
     }
     
     @ViewBuilder
