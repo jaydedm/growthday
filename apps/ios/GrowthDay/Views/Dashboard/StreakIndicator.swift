@@ -1,40 +1,58 @@
 import SwiftUI
 
 struct StreakIndicator: View {
-    var dots: Int = 0
     @Binding var status: StreakIndicatorStatus?
+    @State var dots = 0
+    
+    private let dotSpacing = 6.0
+    private let dotHeight = 3.0
     
     var body: some View {
-        VStack {
-            Circle()
-                .stroke(status == .inComplete ? .neutral600 : .dailyFireDarkOrange, lineWidth: 2)
-                .fill(.dailyFireDarkOrange)
-                .frame(width: 18, height: 18)
-                .overlay {
-                    if status == .complete {
-                        Image(systemName: "checkmark")
-                            .resizable()
-                            .frame(width: 8, height: 8)
-                            .fontWeight(.bold)
-                            .foregroundColor(.white)
-                    } else {
-                        Circle()
-                            .fill(.neutral50)
+        GeometryReader { geometry in
+            VStack {
+                Circle()
+                    .stroke(status == .inComplete ? .neutral600 : .dailyFireDarkOrange, lineWidth: 2)
+                    .fill(.dailyFireDarkOrange)
+                    .frame(width: 18, height: 18)
+                    .overlay {
+                        if status == .complete {
+                            Image(systemName: "checkmark")
+                                .resizable()
+                                .frame(width: 8, height: 8)
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                        } else {
+                            Circle()
+                                .fill(.neutral50)
+                        }
+                    }
+                
+                VStack(spacing: dotSpacing) {
+                    ForEach(0..<dots, id: \.self) { _ in
+                        Rectangle()
+                            .frame(width: 1, height: dotHeight)
+                            .foregroundColor(Color.gray)
                     }
                 }
-
-            VStack(spacing: 6) {
-                ForEach(0..<dots, id: \.self) { _ in
-                    Rectangle()
-                        .frame(width: 1, height: 3)
-                        .foregroundColor(Color.gray)
+                .frame(width: 1)
+                .onAppear {
+                    refreshDots(height: geometry.size.height)
                 }
+                .onChange(of: geometry.size.height, {
+                    refreshDots(height: geometry.size.height)
+                })
+                
+                Spacer(minLength: 0)
             }
-            .frame(width: 1)
-            
-            Spacer()
+            .padding(.top, 8)
         }
-        .padding(.top, 8)
+    }
+    
+    private func refreshDots(height: Double) {
+        let heightMinusCheckmark = height - 26
+        withAnimation {
+            dots = Int(heightMinusCheckmark / (dotHeight + dotSpacing))            
+        }
     }
 }
 

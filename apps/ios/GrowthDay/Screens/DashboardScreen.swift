@@ -54,33 +54,34 @@ struct DashboardScreen: View {
                             
                             /// Daily Fire
                             StreakIndicator(
-                                dots: 21,
                                 status: $growthLoopBinding.completionStatus[.dailyFire]
                             )
                             DailyFirePlayer(dailyFire: $dashboardScreenModel.dailyFire)
                                 .padding(.bottom, 20)
+                                .frame(minHeight: 220)
                             
                             /// Journal Prompt
-                            StreakIndicator(dots: 16, status: $growthLoopBinding.completionStatus[.morningMindset])
+                            StreakIndicator(status: $growthLoopBinding.completionStatus[.morningMindset])
                             MindsetJournalCard(status: growthLoop.completionStatus[.morningMindset])
                             
                             /// Checklist
-                            StreakIndicator(dots: 24, status: $growthLoopBinding.completionStatus[.checklist])
+                            StreakIndicator(status: $growthLoopBinding.completionStatus[.checklist])
                             ChecklistCard()
                                 .padding(.bottom, 20)
                             
                             /// Featured Vid
                             if let featuredVideo = dashboardScreenModel.featuredVideo {
                                 StreakIndicator(
-                                    dots: 13,
                                     status: $growthLoopBinding.completionStatus[.featuredVideo]
                                 )
                                 FeaturedVideoCard(featuredVideo: featuredVideo)
+                                    .frame(minHeight: 140)
                             }
                             
                             /// Evening Reflection
-                            StreakIndicator(dots: 10, status: $growthLoopBinding.completionStatus[.evening])
+                            StreakIndicator(status: $growthLoopBinding.completionStatus[.evening])
                             EveningReflectionCard(status: growthLoop.completionStatus[.evening])
+                                .frame(minHeight: 140)
                             
                         }
                         .padding(.horizontal, 16)
