@@ -8,7 +8,8 @@ class CommunityFeedListViewModel {
     var isLoadingMore: Bool = false
     var query: String = ""
     var owner: String? = nil
-    
+    var isNavigating: Bool = false
+
     @ObservationIgnored
     private var limit: Int = 10
     @ObservationIgnored
@@ -151,7 +152,9 @@ class CommunityFeedListViewModel {
         guard let entityId else { return }
         
         guard let entity = await GrowthDayAPI.query(request: .getEntity(id: entityId)) else { return }
-        
+        await MainActor.run {
+            isNavigating = true
+        }
         let context = SearchContext(player: player)
         
         switch entity.entityType {
@@ -182,7 +185,6 @@ class CommunityFeedListViewModel {
                     await UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 }
             }
-            return
         case .featuredVideo:
             let featuredvideo = FeaturedVideo(from: entity)
             await featuredvideo.action(context: context)
@@ -195,6 +197,9 @@ class CommunityFeedListViewModel {
             await growthRecommendation.action(context: context)
         default:
             print("unable to play entity with type \(entity.entityType)")
+        }
+        await MainActor.run {
+            isNavigating = false
         }
     }
     

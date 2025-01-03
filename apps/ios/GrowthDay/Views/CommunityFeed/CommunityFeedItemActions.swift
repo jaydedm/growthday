@@ -76,9 +76,10 @@ struct CommunityFeedItemActions: View {
                             }
                         }
                     }
-                    .foregroundStyle(.textSecondary)
+                    .foregroundStyle(viewModel.isNavigating ? Color.gray.opacity(0.5) : .textSecondary)
                     .buttonStyle(.borderless)
                 }
+                .disabled(viewModel.isNavigating)
                     
                 Spacer()
             }
