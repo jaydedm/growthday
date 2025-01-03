@@ -21,10 +21,11 @@ import com.growthday.views.journal.JournalCard
 
 @Composable
 fun JournalTask(
+    taskId: String,
     parentId: String,
     isReadOnly: Boolean,
     isEnabled: Boolean,
-    onJournalCreated: () -> Unit,
+    onJournalCreated: (String) -> Unit,
 ) {
     val navController = LocalAuthNavController.current
     val viewModel = LocalSearchJournalViewModelProvider.current
@@ -53,7 +54,7 @@ fun JournalTask(
             viewModel.cleanIsCreated()
             viewModel.setParentId(parentId)
             viewModel.loadMoreJournals()
-            onJournalCreated()
+            onJournalCreated(taskId)
         }
     }
 

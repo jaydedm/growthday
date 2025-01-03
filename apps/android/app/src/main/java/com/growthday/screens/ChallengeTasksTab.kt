@@ -144,10 +144,10 @@ fun ChallengeTasksTab(
                             progressId = progressId,
                             dayId = selectedDayStatus.day.id,
                             onMarkCompleteClick = {
-                                onMarkCompleteClick(selectedDayStatus.day.id, task.id)
+                                onMarkCompleteClick(selectedDayStatus.day.id, it)
                             },
                             onShareClick = {
-                                onMarkCompleteClick(selectedDayStatus.day.id, task.id)
+                                onMarkCompleteClick(selectedDayStatus.day.id, it)
                             },
                             isEnabled = isEnabled,
                             isReadOnly = isReadOnly
@@ -209,8 +209,8 @@ fun TaskItem(
     dayId: String?,
     asset: Asset? = null,
     imageUrl: String? = null,
-    onMarkCompleteClick: () -> Unit,
-    onShareClick: () -> Unit,
+    onMarkCompleteClick: (String) -> Unit,
+    onShareClick: (String) -> Unit,
     isEnabled: Boolean,
     isReadOnly: Boolean,
 ) {
@@ -223,9 +223,9 @@ fun TaskItem(
     val backgroundColor = if (isDarkMode) Neutral100_Dark else Color.White
     val textColor = if (isDarkMode) Color.White else Color.Black
 
-    val handleCompleteClick = {
+    val handleCompleteClick: (String) -> Unit = {
         isCompleteLoading = true
-        onMarkCompleteClick()
+        onMarkCompleteClick(it)
         isCompleteLoading = false
     }
 
@@ -274,7 +274,7 @@ fun TaskItem(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.clickable(
                     enabled = task.completeTime == null && !isCompleteLoading && task.entityType == EntityType.CHALLENGE_TASK_ITEM,
-                    onClick = handleCompleteClick
+                    onClick = { handleCompleteClick(task.id) }
                 )
             ) {
                 Icon(
@@ -373,6 +373,7 @@ fun TaskItem(
                     val parentId = "$challengeId#$dayId#${task.id}#$progressId"
 
                     JournalTask(
+                        taskId = task.id,
                         parentId = parentId,
                         isEnabled = isEnabled,
                         isReadOnly = isReadOnly,
@@ -385,7 +386,7 @@ fun TaskItem(
                         onClick = {
                             if (isEnabled) {
                                 ShareContent(context, task.getShareUrl(), task.title, null)
-                                onShareClick()
+                                onShareClick(task.id)
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
