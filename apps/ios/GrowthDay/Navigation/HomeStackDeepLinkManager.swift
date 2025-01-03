@@ -3,7 +3,7 @@ import SwiftUI
 struct HomeStackDeepLinkManager: DeepLinkFeatureManager {
     func handle(deepLink: String, navigationPath: Binding<NavigationPath>, selectedTab: Binding<AuthenticatedStackTab>, nestedTabRawValue: Binding<String>, player: MediaPlayerModel?) async -> Bool {
         
-        if Router.match(url: deepLink, patterns: ["/featured-video"]) != nil {
+        if Router.match(url: deepLink, patterns: ["/featured" , "/featured-video"]) != nil {
             selectedTab.wrappedValue = .home
             
             let response = await GrowthDayAPI.query(request: .listEntitiesByEntityTypeAndPublishAt(entityType: EntityType.featuredVideo, nextToken: nil))

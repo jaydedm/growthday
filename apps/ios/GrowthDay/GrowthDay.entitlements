@@ -13,6 +13,8 @@
 		<string>applinks:growthday.app.link</string>
 		<string>applinks:growthday-alternate.app.link</string>
 		<string>applinks:growthday.test.app.link</string>
+		<string>applinks:app.growthday.com</string>
+		<string>applinks:share.growthday.com</string>
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
