@@ -134,7 +134,7 @@ export const handler = async (
     writeStream.write(`${CSV_HEADERS.join(',')}\n`);
 
     const cursor = collection
-      .find({})
+      .find({ uuid: '603259f0-5dbf-42fd-a304-8bcc4e14fbeb' })
       .skip(batch_start)
       .limit(batch_end - batch_start);
     for await (const doc of cursor) {
