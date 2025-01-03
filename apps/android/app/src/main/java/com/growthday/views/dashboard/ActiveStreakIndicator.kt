@@ -65,7 +65,7 @@ private fun Content(
             .clickable {
                 navController.navigate(Screen.Leaderboards.route)
             }
-            .shadow(20.dp)
+            .shadow(2.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Row(
