@@ -53,6 +53,13 @@ export const useCreateDailyLifescoreMutation = (parentId?: string | null) => {
           100
       );
 
+      const analyticsPayload = {
+        score_type: 'DAILY',
+        average_score_percentage: averageScorePercentage,
+        score_map: scores
+      };
+      analytics.track('lifescore_completed', analyticsPayload);
+
       const { data, errors } = await graphqlClient.models.DailyLifescore.create(
         {
           parentId,
@@ -115,6 +122,13 @@ export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
           MAX_SCORE) *
           100
       );
+
+      const analyticsPayload = {
+        score_type: 'MONTHLY',
+        average_score_percentage: averageScorePercentage,
+        score_map: scores
+      };
+      analytics.track('lifescore_completed', analyticsPayload);
 
       const { data, errors } =
         await graphqlClient.models.MonthlyLifescore.create({
