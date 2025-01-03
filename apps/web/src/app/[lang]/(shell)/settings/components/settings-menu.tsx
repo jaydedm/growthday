@@ -1,11 +1,12 @@
 'use client';
 import { Trans } from '@lingui/macro';
-import { Tabs } from '@mui/material';
+import TabContext from '@mui/lab/TabContext';
 import Tab from '@mui/material/Tab';
 import { usePathname } from 'next/navigation';
 import urlJoin from 'proper-url-join';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState, SyntheticEvent } from 'react';
 import { UserProfilePreview } from '../../profile/components/user-profile-preview';
+import { LeftSubNav } from '../../components/left-subnav';
 
 /**
  * Represents a list of menu items for the settings menu.
@@ -66,39 +67,50 @@ export function SettingsMenu({ isMobile = false }: SettingsMenuProps) {
       menuItems.at(0),
     [currentPath]
   );
+
+  const [selectedTab, setSelectedTab] = useState(activeTab?.id || 0);
+
+  const handleChange = useCallback((_: SyntheticEvent, newValue: string) => {
+    if (newValue) {
+      setSelectedTab(newValue);
+    }
+  }, []);
+
   return (
     <>
       {!isMobile && <UserProfilePreview />}
-      <Tabs
-        value={activeTab?.id}
-        variant="scrollable"
-        scrollButtons="auto"
-        orientation={isMobile ? 'horizontal' : 'vertical'}
-        sx={{ pb: isMobile ? 0 : 2 }}
-      >
-        {menuItems.map(({ label, id, link: baseLink }) => {
-          const href = urlJoin('settings', baseLink);
+      <TabContext value={selectedTab}>
+        <LeftSubNav
+          variant="scrollable"
+          scrollButtons="auto"
+          orientation={isMobile ? 'horizontal' : 'vertical'}
+          sx={{ pb: isMobile ? 0 : 2 }}
+          onChange={handleChange}
+        >
+          {menuItems.map(({ label, id, link: baseLink }) => {
+            const href = urlJoin('settings', baseLink);
 
-          return (
-            <Tab
-              sx={
-                !isMobile
-                  ? {
-                    padding: `8px 16px`,
-                    alignItems: 'flex-start',
-                    minHeight: 0,
-                    textAlign: 'left'
-                  }
-                  : {}
-              }
-              value={id}
-              key={id}
-              label={label}
-              href={href}
-            />
-          );
-        })}
-      </Tabs>
+            return (
+              <Tab
+                sx={
+                  !isMobile
+                    ? {
+                      padding: `8px 16px`,
+                      alignItems: 'flex-start',
+                      minHeight: 0,
+                      textAlign: 'left'
+                    }
+                    : {}
+                }
+                value={id}
+                key={id}
+                label={label}
+                href={href}
+              />
+            );
+          })}
+        </LeftSubNav>
+      </TabContext>
     </>
   );
 }
