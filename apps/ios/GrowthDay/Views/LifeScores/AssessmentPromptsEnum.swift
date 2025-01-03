@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum AssessmentPrompt: CaseIterable, Filterable {
+enum AssessmentPrompt: String, CaseIterable, Filterable {
     case clarity
     case energy
     case necessity

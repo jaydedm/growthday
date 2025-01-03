@@ -52,7 +52,7 @@ enum ElementType: String {
     case modal = "MODAL"
     case searchBar = "SEARCH BAR"
     case checkbox = "CHECKBOX"
-    case radioButtons = "RADIO BUTTOONS"
+    case radioButtons = "RADIO BUTTONS"
     case chips = "CHIPS"
     case tabs = "TABS"
     case toggle = "SWITCH" // 'switch' is used in Android, but is protected here - using toggle instead

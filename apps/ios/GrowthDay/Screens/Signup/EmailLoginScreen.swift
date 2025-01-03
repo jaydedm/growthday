@@ -93,9 +93,6 @@ struct EmailLoginScreen: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
-            .onAppear {
-                Analytics.screen(Identifiers.Screens.SignIn.emailSigninPage)
-            }
             .track("Email Signin")
         }
     }
