@@ -28,7 +28,8 @@ jest.mock('@aws-lambda-powertools/logger', () => ({
   Logger: jest.fn().mockImplementation(() => ({
     info: jest.fn(),
     error: jest.fn(),
-    debug: jest.fn()
+    debug: jest.fn(),
+    warn: jest.fn()
   }))
 }));
 
@@ -246,12 +247,11 @@ describe('ListStripeSubscriptions Handler', () => {
     );
   });
 
-  it('should handle missing Stripe customer ID', async () => {
+  it('should gracefully handle the case if Stripe customer ID is missing', async () => {
     (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([]);
 
-    await expect(
-      handler(mockEvent as any, {} as any, jest.fn())
-    ).rejects.toThrow('STRIPE_CUSTOMER_NOT_FOUND');
+    const results = await handler(mockEvent as any, {} as any, jest.fn());
+    expect(results).toEqual([]);
 
     expect(getExternalIdentifierQuery).toHaveBeenCalled();
     expect(mockStripeSubscriptionsList).not.toHaveBeenCalled();

@@ -104,11 +104,10 @@ describe('Get Payment Method Handler', () => {
     expect(result).toEqual(mockMappedPaymentMethod);
   });
 
-  it('should throw an error if Stripe customer ID is missing', async () => {
+  it('should gracefully handle the case if Stripe customer ID is missing', async () => {
     (getExternalIdentifierQuery as jest.Mock).mockResolvedValue([]);
-    await expect(handler(mockEvent, mockContext, mockCallback)).rejects.toThrow(
-      'STRIPE_INFO_NOT_FOUND'
-    );
+    const results = await handler(mockEvent, mockContext, mockCallback);
+    expect(results).toBeNull();
   });
 
   it('should handle Stripe API errors', async () => {

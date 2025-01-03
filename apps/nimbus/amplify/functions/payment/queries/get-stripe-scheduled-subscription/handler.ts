@@ -43,15 +43,15 @@ export const handler: Schema['getStripeScheduledSubscription']['functionHandler'
       const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
       if (!stripeCustomerId) {
-        logger.error('Stripe customer ID not found');
-        throw new Error('STRIPE_CUSTOMER_NOT_FOUND');
+        logger.warn('Stripe customer ID not found');
+        return null;
       }
 
       const { scheduleId } = event.arguments;
 
       if (!scheduleId) {
-        logger.error('Schedule ID not found');
-        throw new Error('SCHEDULE_ID_NOT_FOUND');
+        logger.warn('Schedule ID not found');
+        return null;
       }
 
       // Initialize Stripe client

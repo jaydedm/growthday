@@ -41,8 +41,8 @@ export const handler: Schema['getStripeSubscriptions']['functionHandler'] =
       const stripeCustomerId = externalIdentifiers?.[0]?.externalIdentifier;
 
       if (!stripeCustomerId) {
-        logger.error('Stripe customer ID not found');
-        throw new Error('STRIPE_CUSTOMER_NOT_FOUND');
+        logger.warn('Stripe customer ID not found');
+        return [];
       }
 
       // Initialize Stripe client

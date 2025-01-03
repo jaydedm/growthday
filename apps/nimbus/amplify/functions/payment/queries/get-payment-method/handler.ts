@@ -42,8 +42,7 @@ export const handler: Schema['getPaymentMethod']['functionHandler'] = async (
 
     // Check if all required Stripe information is present
     if (!stripeCustomerId) {
-      logger.error('Missing Stripe information in user attributes');
-      throw new Error('STRIPE_INFO_NOT_FOUND');
+      return null;
     }
 
     const { paymentMethod } = await getStripeDefaultPaymentMethod({
