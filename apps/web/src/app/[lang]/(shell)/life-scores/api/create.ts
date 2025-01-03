@@ -126,7 +126,18 @@ export const useCreateMonthlyLifescoreMutation = (parentId?: string | null) => {
       const analyticsPayload = {
         score_type: 'MONTHLY',
         average_score_percentage: averageScorePercentage,
-        score_map: scores
+        score_map: {
+          health: scores[MonthlyScoreName.health],
+          mental_and_emotional: scores[MonthlyScoreName.mentalAndEmotional],
+          partner_and_love: scores[MonthlyScoreName.partnerAndLove],
+          family: scores[MonthlyScoreName.family],
+          friend: scores[MonthlyScoreName.friends],
+          mission: scores[MonthlyScoreName.mission],
+          experience: scores[MonthlyScoreName.experiences],
+          spirit: scores[MonthlyScoreName.spirit],
+          finance: scores[MonthlyScoreName.finances],
+          learning: scores[MonthlyScoreName.learning]
+        }
       };
       analytics.track('lifescore_completed', analyticsPayload);
 
