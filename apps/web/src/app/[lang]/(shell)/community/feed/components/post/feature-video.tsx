@@ -53,6 +53,7 @@ export const FeatureVideoPost: React.FC<FeatureVideoPostProps> = ({
                       rows={isMobileView ? 2 : 4}
                       variant="body2"
                       color="text.secondary"
+                      component="div"
                     >
                       <RenderHTML color="text.secondary">
                         {item.entityInfo?.description}
