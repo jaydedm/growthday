@@ -251,12 +251,6 @@ struct YouStackDeepLinkManager: DeepLinkFeatureManager {
                    return true
         }
         
-        if Router.match(url: deepLink, patterns: ["/life-scores",  "/life-scores/*"]) != nil {
-            selectedTab.wrappedValue = .you
-            navigationPath.wrappedValue.append(YouStackNavigationPath.lifeScores)
-                   return true
-        }
-        
         if Router.match(url: deepLink, patterns: ["/checklists", "/checklists/*", "/plan", "/plan/*"]) != nil {
             selectedTab.wrappedValue = .you
             navigationPath.wrappedValue.append(YouStackNavigationPath.checklist)

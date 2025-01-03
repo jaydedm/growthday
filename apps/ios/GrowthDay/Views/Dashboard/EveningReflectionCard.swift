@@ -81,7 +81,7 @@ struct EveningReflectionCard: View {
                             Text("\(scoreAverage)% |")
                                 .typography(.bodySmall)
                             
-                            Text("See Recommendations")
+                            Text("See Results")
                                 .typography(.bodySmall)
                             
                             Image(systemName: "chevron.right")

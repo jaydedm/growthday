@@ -21,11 +21,7 @@ extension Toolbars {
 
         ToolbarItem(placement: .topBarTrailing) {
             Button("View All Entries") {
-                openUrl(URL(string: "growthday://journal")!)
-
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                    dismiss()
-                }
+                openUrl(URL(string: "growthday://life-scores")!)
             }
             .buttonStyle(.inline)
         }

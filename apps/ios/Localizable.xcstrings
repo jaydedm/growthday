@@ -10990,6 +10990,7 @@
       }
     },
     "Please try your search again" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12362,6 +12363,7 @@
       }
     },
     "See Recommendations" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -12388,6 +12390,9 @@
           }
         }
       }
+    },
+    "See Results" : {
+
     },
     "Send people your affiliate link on this page to people. When they buy via your link you get paid." : {
       "localizations" : {
@@ -14883,6 +14888,7 @@
       }
     },
     "We couldn't find results for %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
