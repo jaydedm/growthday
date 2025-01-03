@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
@@ -72,9 +71,6 @@ private val LocalFormState = compositionLocalOf { ResetPasswordScreenState() }
 
 @Composable
 fun ResetPasswordScreen() {
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.ResetPassword.resetPasswordPage)
-    }
     Box(
         Modifier
             .screenDefault()

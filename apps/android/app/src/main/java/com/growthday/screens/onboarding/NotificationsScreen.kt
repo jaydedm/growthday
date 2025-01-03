@@ -47,6 +47,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.growthday.R
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -57,11 +58,6 @@ import com.growthday.utils.Identifiers
 @Composable
 fun NotificationsScreen(navigate: () -> Unit) {
     val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.notificationPage)
-    }
-
     val requestPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { _ ->
@@ -234,7 +230,7 @@ fun NotificationsScreen(navigate: () -> Unit) {
                             name = "Next",
                             type = ElementType.BUTTON,
                             elementId = Identifiers.Screens.Onboarding.notificationNextButton,
-                            parentId = Identifiers.Screens.Onboarding.notificationPage
+                            parentId = Screen.OnboardingNotifications.eventName
                         )
                     )
                     if (ContextCompat.checkSelfPermission(
@@ -276,7 +272,7 @@ fun NotificationsScreen(navigate: () -> Unit) {
                             name = "Maybe Later",
                             type = ElementType.BUTTON,
                             elementId = Identifiers.Screens.Onboarding.notificationSkipButton,
-                            parentId = Identifiers.Screens.Onboarding.notificationPage
+                            parentId = Screen.OnboardingNotifications.eventName
                         )
                     )
                     navigate()

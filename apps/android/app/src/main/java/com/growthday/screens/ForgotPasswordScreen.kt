@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,10 +51,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun ForgotPasswordScreen() {
     val unauthNavController = LocalUnauthNavController.current
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.ForgotPassword.forgotPasswordPage)
-    }
 
     BackHandler {
         unauthNavController.popBackStack(route = Screen.SignIn.route, inclusive = false)

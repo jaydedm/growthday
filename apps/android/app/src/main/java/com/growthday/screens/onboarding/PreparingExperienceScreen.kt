@@ -42,8 +42,6 @@ fun PreparingExperienceScreen(navigate: () -> Unit) {
     var progress by remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.preparingExperiencePage)
-
         val totalDuration = 5000L
         val interval = 50L
         object : CountDownTimer(totalDuration, interval) {

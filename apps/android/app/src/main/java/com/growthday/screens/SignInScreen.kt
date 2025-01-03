@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -70,10 +71,6 @@ private val LocalFormState = compositionLocalOf { SignInState() }
 @Composable
 fun SignInScreen() {
     val authSessionModel: AuthSessionModel = LocalAuthSession.current
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.SignIn.signinPage)
-    }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -143,6 +140,17 @@ private fun EmailField() {
         val element = Identifiers.Screens.SignIn.emailField
         TextField(
             modifier = Modifier
+                .onFocusChanged {
+                    if (it.isFocused) {
+                        AnalyticsService.track(
+                            Click(
+                                elementId = element,
+                                type = ElementType.TEXT,
+                                name = "Email Address"
+                            )
+                        )
+                    }
+                }
                 .textFieldDefault()
                 .testTag(element),
             type = TextFieldType.Default,
@@ -156,13 +164,6 @@ private fun EmailField() {
                 )
             },
             onValueChange = {
-                AnalyticsService.track(
-                    Click(
-                        elementId = element,
-                        type = ElementType.TEXT,
-                        name = "Email Address"
-                    )
-                )
                 formState.email.value = (it)
                 when {
                     isValidEmail(it) || it.isEmpty() -> formState.emailError.value = null

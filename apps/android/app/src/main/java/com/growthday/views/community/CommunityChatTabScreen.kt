@@ -36,6 +36,7 @@ import com.amplifyframework.datastore.generated.model.CommentParentType
 import com.growthday.R
 import com.growthday.enums.Entitlement
 import com.growthday.services.RevenueCatService
+import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.comments.ChpcCommentListView
 import com.growthday.views.comments.CommentListView
@@ -56,6 +57,7 @@ fun CommunityChatTabScreen(onBottomBarVisibilityChange: (Boolean) -> Unit) {
     LaunchedEffect(Unit) {
         isChpcChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.CHPC_ACTIVE))
         isUltraChatLocked = !RevenueCatService.hasValidEntitlement(listOf(Entitlement.ULTRA))
+        AnalyticsService.screen("Community Chat")
     }
 
     DisposableEffect(Unit) {

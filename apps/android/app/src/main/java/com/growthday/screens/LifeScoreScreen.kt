@@ -197,7 +197,7 @@ fun LifeScoreScreen() {
                             placement = OfferPlacement.LIFESCORES,
                             validEntitlementsClickHandler = {
                                 navController.navigate(
-                                    Screen.LifescoreAssessment.createRoute(
+                                    Screen.LifeScoresAssessment.createRoute(
                                         mapOf(
                                             "frequency" to lifescoreType.shortName
                                         )
@@ -207,7 +207,7 @@ fun LifeScoreScreen() {
                             onComplete = { hasPurchased ->
                                 if (hasPurchased) {
                                     navController.navigate(
-                                        Screen.LifescoreAssessment.createRoute(
+                                        Screen.LifeScoresAssessment.createRoute(
                                             mapOf(
                                                 "frequency" to lifescoreType.shortName
                                             )
@@ -330,7 +330,7 @@ fun LifescoreCard() {
             )
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
                 .clickable {
-                    navController.navigate("lifescores_history/")
+                    navController.navigate(Screen.LifeScoresHistory.route)
                 }
                 .zIndex(1f)) {
                 Text(

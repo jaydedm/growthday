@@ -28,16 +28,21 @@ import com.amplifyframework.auth.AuthProvider
 import com.growthday.LocalAuthSession
 import com.growthday.R
 import com.growthday.models.AuthSessionModel
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Identifiers
 import kotlinx.coroutines.launch
 
 @Composable
-fun SocialSignInButton(authProvider: AuthProvider, iconId: Int, buttonTextId: Int, elementId: String) {
+fun SocialSignInButton(
+    authProvider: AuthProvider,
+    iconId: Int,
+    buttonTextId: Int,
+    elementId: String
+) {
     val scope = rememberCoroutineScope()
     val buttonText = stringResource(buttonTextId)
     val authSession: AuthSessionModel = LocalAuthSession.current
@@ -54,13 +59,17 @@ fun SocialSignInButton(authProvider: AuthProvider, iconId: Int, buttonTextId: In
                             elementId = elementId,
                             type = ElementType.BUTTON,
                             name = buttonText,
-                            parentId = Identifiers.Screens.Welcome.welcomePage
+                            parentId = Screen.Welcome.eventName
                         )
                     )
                 } else {
                     error.message?.let {
                         if (it.contains("ACCOUNT_EXISTS_ERROR")) {
-                            Toast.makeText(context, context.getString(R.string.account_already_exists), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.account_already_exists),
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
                     }
                 }

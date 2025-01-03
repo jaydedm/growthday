@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NonNls
 sealed class Screen(
     @NonNls val route: String,
     @StringRes val labelResId: Int,
-    val readableName: String? = null,
+    val eventName: String? = null,
     val navArgs: List<NamedNavArgument> = emptyList(),
     val deepLinks: List<NavDeepLink> = emptyList(),
 ) {
@@ -32,7 +32,7 @@ sealed class Screen(
                     val screenRouteBase = screen.route.split("?")[0]
                     routeBase == screenRouteBase
                 }
-                ?.readableName
+                ?.eventName
         }
     }
 
@@ -66,13 +66,13 @@ sealed class Screen(
     data object Welcome : Screen(
         route = "Welcome Screen",
         labelResId = R.string.welcome,
-        readableName = "Welcome Screen"
+        eventName = "Welcome"
     )
 
     data object SignIn : Screen(
         "/sign-in",
         R.string.sign_in,
-        readableName = "Sign In",
+        eventName = "Email Signin",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI${DeepLinks.Unauthenticated.SIGN_IN.value}"
@@ -83,31 +83,31 @@ sealed class Screen(
     data object SignUp : Screen(
         "Sign Up",
         R.string.sign_up,
-        readableName = "Sign Up",
+        eventName = "Email Signup",
     )
 
     data object ForgotPassword : Screen(
         "Forgot Password",
         R.string.forgot_password_screen,
-        readableName = "Forgot Password"
+        eventName = "Forgot Password"
     )
 
     data object PasswordChangeComplete : Screen(
-        "Password Change Complete",
+        "Change Password Complete",
         R.string.password_change_complete,
-        readableName = "Password Change Complete"
+        eventName = "Change Password Complete"
     )
 
     data object ResetPassword : Screen(
-        "Reset Password",
+        "Confirm Password",
         R.string.reset_password,
-        readableName = "Reset Password"
+        eventName = "Confirm Password"
     )
 
     data object Dashboard : Screen(
         "/{card}",
         R.string.home_label,
-        readableName = "Dashboard",
+        eventName = "Dashboard",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/{card}"
@@ -122,16 +122,28 @@ sealed class Screen(
         )
     )
 
-    data object LifescoreAssessment : Screen(
+    data object LifeScoresAssessment : Screen(
         "/you/life-scores/assessments/{frequency}",
         R.string.lifescores_label,
-        readableName = "Lifescore Assessment",
+        eventName = "LifeScores Assessment",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern =
                     "$ROOT_URI${DeepLinks.Authenticated.LIFE_SCORE_ASSESSMENT.value}"
             }
         ),
+        navArgs = listOf(
+            navArgument("frequency") {
+                type = NavType.StringType
+                defaultValue = "daily"
+            }
+        )
+    )
+
+    data object LifeScoresHistory : Screen(
+        "/you/life-scores/history/{frequency}",
+        R.string.lifescores_label,
+        eventName = "LifeScores History",
         navArgs = listOf(
             navArgument("frequency") {
                 type = NavType.StringType
@@ -148,7 +160,7 @@ sealed class Screen(
     data object Journal : Screen(
         "/journal",
         R.string.journal_label,
-        readableName = "Journal",
+        eventName = "Journal",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/journal"
@@ -162,13 +174,13 @@ sealed class Screen(
     data object JournalList : Screen(
         "journal_list",
         R.string.journal,
-        readableName = "Journal List"
+        eventName = "Journal List"
     )
 
     data object JournalCreate : Screen(
         "journal_create",
         R.string.journal,
-        readableName = "Journal Create",
+        eventName = "Journal Create",
         navArgs = listOf(
             navArgument("isPromptSelected") {
                 type = NavType.BoolType
@@ -184,7 +196,7 @@ sealed class Screen(
     data object JournalUpdate : Screen(
         "journal_update",
         R.string.journal,
-        readableName = "Journal Update",
+        eventName = "Journal Update",
         navArgs = listOf(
             navArgument("journalId") { type = NavType.StringType },
         )
@@ -193,26 +205,26 @@ sealed class Screen(
     data object JournalDetail : Screen(
         "journal_detail",
         R.string.journal,
-        readableName = "Journal Detail",
+        eventName = "Journal Detail",
         navArgs = listOf(navArgument("journalId") { type = NavType.StringType })
     )
 
     data object Leaderboards : Screen(
         "Leaderboards",
         R.string.leaderboards,
-        readableName = "Leaderboards",
+        eventName = "Leaderboards",
     )
 
     data object LifeScores : Screen(
         "/you/life-scores/summary",
         R.string.life_scores_label,
-        readableName = "Life Scores",
+        eventName = "LifeScores",
     )
 
     data object Learn : Screen(
         "/learn/{entityType}/{entityId}/{childEntityId}",
         R.string.learn_label,
-        readableName = "Learn",
+        eventName = "Learn",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/learn"
@@ -244,7 +256,7 @@ sealed class Screen(
     data object Checklist : Screen(
         "/you/checklist",
         R.string.checklist,
-        readableName = "Checklist",
+        eventName = "Checklist",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI${DeepLinks.Authenticated.CHECKLIST.value}"
@@ -260,7 +272,7 @@ sealed class Screen(
     data object Community : Screen(
         "/community/{tab}",
         R.string.community_label,
-        readableName = "Community",
+        eventName = "Community",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/community"
@@ -280,7 +292,7 @@ sealed class Screen(
     data object BrendonAIWebView : Screen(
         "/ai/{id}",
         R.string.brendonai_webview,
-        readableName = "BrendonAI WebView",
+        eventName = "Brendon AI",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/ai/{id}"
@@ -297,13 +309,13 @@ sealed class Screen(
     data object Notifications : Screen(
         "Notifications",
         R.string.notifications_label,
-        readableName = "Notifications",
+        eventName = "Notifications",
     )
 
     data object ChallengeJournalDetails : Screen(
         "/challenge/journal/details/{journalId}",
         R.string.journal_label,
-        readableName = "Challenge Journal Details",
+        eventName = "Challenge Journal Details",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/challenge/journal/details/{journalId}"
@@ -315,7 +327,7 @@ sealed class Screen(
     data object ChallengeJournalUpdate : Screen(
         "/challenge/journal/update/{journalId}",
         R.string.journal_label,
-        readableName = "Challenge Journal Update",
+        eventName = "Challenge Journal Update",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/challenge/journal/update/{journalId}"
@@ -327,7 +339,7 @@ sealed class Screen(
     data object ChallengeJournalCreate : Screen(
         "/challenge/journal/{parentId}",
         R.string.journal_label,
-        readableName = "Challenge Journal Create",
+        eventName = "Challenge Journal Create",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/challenge/journal/{parentId}"
@@ -339,7 +351,7 @@ sealed class Screen(
     data object NoteDetail : Screen(
         "/notes/detail/{noteId}",
         R.string.notes_label,
-        readableName = "Note Detail",
+        eventName = "Note Detail",
         navArgs = listOf(
             navArgument("noteId") {
                 type = NavType.StringType
@@ -350,7 +362,7 @@ sealed class Screen(
     data object NotesScreen : Screen(
         "/notes/view",
         R.string.notes_label,
-        readableName = "Notes",
+        eventName = "Notes",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/notes/view"
@@ -366,13 +378,13 @@ sealed class Screen(
     data object You : Screen(
         "menu",
         R.string.you_label,
-        readableName = "You",
+        eventName = "You",
     )
 
     data object ViewAll : Screen(
         "/view/all/{entityType}",
         R.string.view_all,
-        readableName = "View All Entities",
+        eventName = "View All Entities",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/view/all/{entityType}"
@@ -384,7 +396,7 @@ sealed class Screen(
     data object ViewAllChallenges : Screen(
         "/learn/challenges",
         R.string.view_all_challenges,
-        readableName = "View All Challenges",
+        eventName = "View All Challenges",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/learn/challenges"
@@ -395,7 +407,7 @@ sealed class Screen(
     data object ViewAllEvents : Screen(
         "/events",
         R.string.view_all_events,
-        readableName = "View All Events",
+        eventName = "View All Events",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/learn/events"
@@ -406,7 +418,7 @@ sealed class Screen(
     data object MyProfile : Screen(
         "My Profile",
         R.string.my_profile_label,
-        readableName = "My Profile",
+        eventName = "My Profile",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/profile"
@@ -417,7 +429,7 @@ sealed class Screen(
     data object ReferralProgram : Screen(
         "/you/referral-program",
         R.string.referral_program,
-        readableName = "Referral Program",
+        eventName = "Referral",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/settings/referral"
@@ -425,16 +437,70 @@ sealed class Screen(
         )
     )
 
+    data object Billing : Screen(
+        "/you/billing",
+        R.string.billing_membership,
+        eventName = "Billing",
+    )
+
+    data object Settings : Screen(
+        "/you/settings",
+        R.string.settings,
+        eventName = "Settings",
+    )
+
+    data object ChangeEmail : Screen(
+        "account_info/email",
+        R.string.settings_email_title,
+        eventName = "Change Email",
+    )
+
+    data object ChangeTimeZone : Screen(
+        "account_info/timezone",
+        R.string.settings_time_zone_title,
+        eventName = "Change Time Zone",
+    )
+
+    data object ChangePassword : Screen(
+        "account_info/change_password",
+        R.string.settings_password_content,
+        eventName = "Change Password",
+    )
+
+    data object ChangePhone : Screen(
+        "account_info/phone",
+        R.string.name_phone,
+        eventName = "Change Phone",
+    )
+
+    data object Feedback : Screen(
+        "Feedback",
+        R.string.feedback,
+        eventName = "Feedback",
+    )
+
+    data object ChangeZipCode : Screen(
+        "account_info/zip_code",
+        R.string.settings_zip_code_title,
+        eventName = "Change Zipcode",
+    )
+
     data object PublicProfile : Screen(
         "Public Profile",
         R.string.public_profile_label,
-        readableName = "Public Profile",
+        eventName = "Public Profile",
+    )
+
+    data object Privacy : Screen(
+        "Privacy",
+        R.string.privacy,
+        eventName = "Privacy",
     )
 
     data object Challenge : Screen(
         "Challenge",
         R.string.challenge_label,
-        readableName = "Challenge",
+        eventName = "Challenge",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/challenges/view/{challengeId}"
@@ -445,14 +511,14 @@ sealed class Screen(
 
     data object DeveloperOptions : Screen(
         route = "Developer Options",
-        readableName = "Developer Options",
+        eventName = "Developer Options",
         labelResId = R.string.developer_options
     )
 
     data object MeetupDetails : Screen(
         "/community/meetup/{meetupId}",
         R.string.meetup_detail_label,
-        readableName = "Meetup Details",
+        eventName = "Meetup Details",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/community/meetup/{meetupId}"
@@ -464,25 +530,25 @@ sealed class Screen(
     data object DeepLinkTester : Screen(
         "Deep Link Tester",
         R.string.deep_link_tester,
-        readableName = "Deep Link Tester",
+        eventName = "Deep Link Tester",
     )
 
     data object DailyCall : Screen(
         "Daily Call",
         R.string.meetup_call,
-        readableName = "Daily Call",
+        eventName = "Daily Call",
     )
 
     data object DailyCameraPreview : Screen(
         "Daily Camera Preview",
         R.string.daily_camera_preview,
-        readableName = "Daily Camera Preview",
+        eventName = "Daily Camera Preview",
     )
 
     data object EventDetails : Screen(
         "/event",
         R.string.event_detail_label,
-        readableName = "Event Details",
+        eventName = "Event Details",
         deepLinks = listOf(
             navDeepLink {
                 uriPattern = "$ROOT_URI/event/{id}"
@@ -494,6 +560,60 @@ sealed class Screen(
     data object FeedDetails : Screen(
         "Feed Details",
         R.string.feed_details,
-        readableName = "Feed Details",
+        eventName = "Feed Details",
+    )
+
+    data object IntentCollection : Screen(
+        "intent_collection",
+        0,
+        eventName = "Intent Collection"
+    ) // Intent Collection
+
+    data object UpsellValue : Screen(
+        "upsell_value",
+        0,
+        eventName = "Upsell Value"
+    )
+
+    data object TrialStarted : Screen(
+        "trial_started",
+        0,
+        eventName = "Trial Start"
+    )
+
+    data object OnboardingNotifications : Screen(
+        "onboarding_notifications",
+        0,
+        eventName = "Enable Notifications"
+    )
+
+    data object ProfileCompletion : Screen(
+        "profile_completion",
+        0,
+        eventName = "Profile Completion"
+    )
+
+    data object PreparingExperience : Screen(
+        "preparing_experience",
+        0,
+        eventName = "Preparing Experience"
+    )
+
+    data object PostPurchaseSurvey : Screen(
+        "post_purchase_survey",
+        0,
+        eventName = "Post Purchase Survey"
+    )
+
+    data object Paywall : Screen(
+        "paywall",
+        0,
+        eventName = "Paywall"
+    )
+
+    data object OnboardingPaywall : Screen(
+        "onboarding_paywall",
+        0,
+        eventName = "Onboarding Paywall"
     )
 }

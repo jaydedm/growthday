@@ -23,6 +23,7 @@ import com.growthday.screens.onboarding.PreparingExperienceScreen
 import com.growthday.screens.onboarding.ProfileCompletionScreen
 import com.growthday.screens.onboarding.TrialStartedScreen
 import com.growthday.screens.onboarding.UpsellValueScreen
+import com.growthday.services.analytics.TrackScreenEvents
 import com.growthday.utils.HideStatusBar
 import com.growthday.views.LogoLoadingAnimation
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,6 +41,8 @@ fun OnboardingStack(
     val lastNameState: MutableStateFlow<String> = MutableStateFlow("")
     val phoneState: MutableStateFlow<String> = MutableStateFlow("")
 
+    TrackScreenEvents(navController)
+
     HideStatusBar()
 
     if (isLoading) {
@@ -52,55 +55,55 @@ fun OnboardingStack(
     } else {
         NavHost(
             navController = navController,
-            startDestination = OnboardingScreens.IntentCollection.route
+            startDestination = Screen.IntentCollection.route
         ) {
-            composable(OnboardingScreens.IntentCollection.route) {
+            composable(Screen.IntentCollection.route) {
                 IntentCollectionScreen(viewModel) {
-                    navController.navigate(OnboardingScreens.UpsellValue.route)
+                    navController.navigate(Screen.UpsellValue.route)
                 }
             }
-            composable(OnboardingScreens.UpsellValue.route) {
+            composable(Screen.UpsellValue.route) {
                 UpsellValueScreen {
-                    navController.navigate(OnboardingScreens.Paywall.route)
+                    navController.navigate(Screen.OnboardingPaywall.route)
                 }
             }
-            composable(OnboardingScreens.Paywall.route) {
+            composable(Screen.OnboardingPaywall.route) {
                 PaywallScreen { purchase ->
                     didPurchase.value = purchase
                     if (purchase) {
-                        navController.navigate(OnboardingScreens.TrialStarted.route)
+                        navController.navigate(Screen.TrialStarted.route)
                     } else {
-                        navController.navigate(OnboardingScreens.Notifications.route)
+                        navController.navigate(Screen.OnboardingNotifications.route)
                     }
                 }
             }
-            composable(OnboardingScreens.TrialStarted.route) {
+            composable(Screen.TrialStarted.route) {
                 TrialStartedScreen {
-                    navController.navigate(OnboardingScreens.Notifications.route)
+                    navController.navigate(Screen.Notifications.route)
                 }
             }
-            composable(OnboardingScreens.Notifications.route) {
+            composable(Screen.OnboardingNotifications.route) {
                 NotificationsScreen {
                     if (authSession.profileCompleted.value == true) {
-                        navController.navigate(OnboardingScreens.PreparingExperience.route)
+                        navController.navigate(Screen.PreparingExperience.route)
                     } else {
-                        navController.navigate(OnboardingScreens.ProfileCompletion.route)
+                        navController.navigate(Screen.ProfileCompletion.route)
                     }
                 }
             }
-            composable(OnboardingScreens.ProfileCompletion.route) {
+            composable(Screen.ProfileCompletion.route) {
                 ProfileCompletionScreen { (firstName, lastName, phone) ->
                     firstNameState.value = firstName
                     lastNameState.value = lastName
                     phoneState.value = phone
 
-                    navController.navigate(OnboardingScreens.PreparingExperience.route)
+                    navController.navigate(Screen.PreparingExperience.route)
                 }
             }
-            composable(OnboardingScreens.PreparingExperience.route) {
+            composable(Screen.PreparingExperience.route) {
                 PreparingExperienceScreen {
                     if (didPurchase.value) {
-                        navController.navigate(OnboardingScreens.PostPurchaseSurvey.route)
+                        navController.navigate(Screen.PostPurchaseSurvey.route)
                     } else {
                         onComplete(
                             Triple(firstNameState.value, lastNameState.value, phoneState.value)
@@ -108,7 +111,7 @@ fun OnboardingStack(
                     }
                 }
             }
-            composable(OnboardingScreens.PostPurchaseSurvey.route) {
+            composable(Screen.PostPurchaseSurvey.route) {
                 PostPurchaseSurveyScreen(viewModel) {
                     viewModel.showLoading()
                     onComplete(
@@ -118,15 +121,4 @@ fun OnboardingStack(
             }
         }
     }
-}
-
-sealed class OnboardingScreens(val route: String) {
-    data object IntentCollection : OnboardingScreens("intent_collection")
-    data object UpsellValue : OnboardingScreens("upsell_value")
-    data object TrialStarted : OnboardingScreens("trial_started")
-    data object Notifications : OnboardingScreens("notifications")
-    data object ProfileCompletion : OnboardingScreens("profile_completion")
-    data object PreparingExperience : OnboardingScreens("preparing_experience")
-    data object PostPurchaseSurvey : OnboardingScreens("post_purchase_survey")
-    data object Paywall : OnboardingScreens("paywall")
 }

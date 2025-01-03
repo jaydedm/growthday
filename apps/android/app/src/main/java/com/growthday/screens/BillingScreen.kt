@@ -26,6 +26,7 @@ import com.growthday.R
 import com.growthday.models.SubscriptionStatus
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.LocalSubscriptionPlan
+import com.growthday.navigation.Screen
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.PlayerAwareScaffold
@@ -189,7 +190,7 @@ private fun ActionButton(
             }
 
             else -> {
-                { navController.navigate("paywall") }
+                { navController.navigate(Screen.Paywall.route) }
             }
         }
     ) {

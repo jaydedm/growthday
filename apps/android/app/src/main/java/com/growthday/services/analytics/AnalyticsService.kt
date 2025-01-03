@@ -31,11 +31,19 @@ object AnalyticsService {
     }
 
     fun screen(screenName: String) {
-        analytics?.identify(RudderTraits().put("Current Screen", screenName))
-        analytics?.screen(screenName)
+        analytics?.apply {
+            identify(RudderTraits().put("Current Screen", screenName))
+            screen(screenName)
+        }
     }
 
-    fun identify(userUuid: String, email: String?, firstName: String?, lastName: String?, phone: String?) {
+    fun identify(
+        userUuid: String,
+        email: String?,
+        firstName: String?,
+        lastName: String?,
+        phone: String?
+    ) {
         val rudderTraits = RudderTraits().apply {
             putEmail(email)
             putFirstName(firstName)

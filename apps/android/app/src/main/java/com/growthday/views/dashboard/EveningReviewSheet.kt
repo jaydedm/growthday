@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -27,10 +28,11 @@ import com.growthday.navigation.LocalSearchJournalViewModelProvider
 import com.growthday.navigation.Screen
 import com.growthday.screens.LifescoreMetricsPager
 import com.growthday.screens.dashboardParentId
+import com.growthday.services.analytics.AnalyticsService
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.views.journal.JournalCard
 import com.growthday.utils.LifescoreCalculator
+import com.growthday.views.journal.JournalCard
 import com.growthday.views.modifiers.Button
 import com.growthday.views.modifiers.ButtonModifiers.buttonDefault
 import com.growthday.views.modifiers.ButtonType
@@ -41,6 +43,9 @@ fun EveningReviewSheet(
     step: GrowthLoopStep,
     onClose: () -> Unit = {}
 ) {
+    LaunchedEffect(Unit) {
+        AnalyticsService.screen("Evening Reflection")
+    }
     val searchJournalModel = LocalSearchJournalViewModelProvider.current
     val journal = remember(searchJournalModel.journals) {
         searchJournalModel.journals.map { journals ->

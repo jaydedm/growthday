@@ -1,6 +1,5 @@
 package com.growthday.navigation
 
-import android.os.Bundle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -21,8 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -37,7 +34,7 @@ import com.growthday.screens.ResetPasswordScreen
 import com.growthday.screens.SignInScreen
 import com.growthday.screens.SignUpScreen
 import com.growthday.screens.WelcomeScreen
-import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.TrackScreenEvents
 import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
 
@@ -56,10 +53,7 @@ fun UnauthenticatedStack(
     viewModel: UnauthenticatedViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
-
-    navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, _: Bundle? ->
-        navDestination.route?.let { AnalyticsService.screen(it) }
-    }
+    TrackScreenEvents(navController)
 
     CompositionLocalProvider(
         LocalUnauthNavController provides navController,

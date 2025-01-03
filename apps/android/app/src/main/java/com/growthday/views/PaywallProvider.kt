@@ -20,6 +20,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -51,19 +52,26 @@ import com.revenuecat.purchases.ui.revenuecatui.Paywall
 fun PaywallProvider(content: @Composable () -> Unit) {
     val paywallProviderViewModel: PaywallProviderViewModel = hiltViewModel()
     val paywallOptions by paywallProviderViewModel.paywallOptions.collectAsState(null)
-    
+
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { padding ->
+
         CompositionLocalProvider(LocalPaywallProviderModel provides paywallProviderViewModel) {
             content()
         }
+
         UltraPaywall(
             paywallProviderViewModel,
             padding
         )
 
         paywallOptions?.let {
+
+            LaunchedEffect(Unit) {
+                AnalyticsService.screen("Paywall")
+            }
+
             Dialog(
                 onDismissRequest = it.dismissRequest,
                 properties = DialogProperties(
@@ -94,6 +102,11 @@ private fun UltraPaywall(
     val context = LocalContext.current
     val showUltraPaywall by paywallProvider.showUltraPaywall.collectAsState(false)
     if (showUltraPaywall) {
+
+        LaunchedEffect(Unit) {
+            AnalyticsService.screen("Ultra Upsell")
+        }
+
         ModalBottomSheet(
             sheetState = rememberModalBottomSheetState(),
             onDismissRequest = paywallProvider::hideUltraPaywall

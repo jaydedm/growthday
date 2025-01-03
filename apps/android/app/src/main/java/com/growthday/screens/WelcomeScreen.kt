@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -57,10 +56,6 @@ fun WelcomeScreen() {
     val navController = LocalUnauthNavController.current
 
     HideStatusBar()
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Welcome.welcomePage)
-    }
 
     Box(
         modifier = Modifier
@@ -139,7 +134,7 @@ fun WelcomeScreen() {
                                 name = "Sign Up",
                                 type = ElementType.BUTTON,
                                 elementId = Identifiers.Screens.Welcome.signUpButton,
-                                parentId = Identifiers.Screens.Welcome.welcomePage
+                                parentId = Screen.Welcome.eventName
                             )
                         )
                         navController.navigate(Screen.SignUp.route)
@@ -168,7 +163,7 @@ fun WelcomeScreen() {
                                         name = "Sign In",
                                         type = ElementType.BUTTON,
                                         elementId = Identifiers.Screens.Welcome.signInButton,
-                                        parentId = Identifiers.Screens.Welcome.welcomePage
+                                        parentId = Screen.Welcome.eventName
                                     )
                                 )
                                 navController.navigate(Screen.SignIn.route)

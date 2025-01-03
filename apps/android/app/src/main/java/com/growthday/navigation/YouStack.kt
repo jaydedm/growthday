@@ -11,7 +11,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -173,28 +172,28 @@ sealed class YouStackScreens() {
                 MenuItemData(
                     title = stringResource(R.string.billing_membership),
                     icon = R.drawable.billing_membership,
-                    route = "detail_screen/BillingAndMembership",
+                    route = Screen.Billing.route,
                     screen = { BillingScreen() },
                     testTag = Identifiers.Screens.You.billingButton
                 ),
                 MenuItemData(
                     title = stringResource(R.string.settings),
                     icon = R.drawable.settings,
-                    route = "detail_screen/Settings",
+                    route = Screen.Settings.route,
                     screen = { SettingsScreen() },
                     testTag = Identifiers.Screens.You.settingsButton
                 ),
                 MenuItemData(
                     title = stringResource(R.string.feedback),
                     icon = R.drawable.feedback,
-                    route = "detail_screen/Feedback",
+                    route = Screen.Feedback.route,
                     screen = { FeedbackScreen() },
                     testTag = Identifiers.Screens.You.feedbackButton
                 ),
                 MenuItemData(
                     title = stringResource(R.string.privacy),
                     icon = R.drawable.lock,
-                    route = "detail_screen/Privacy",
+                    route = Screen.Privacy.route,
                     screen = { PrivacyScreen() },
                     testTag = Identifiers.Screens.You.privacyButton
                 ),
@@ -258,7 +257,7 @@ sealed class YouStackScreens() {
             MenuItemData(
                 title = stringResource(R.string.name_phone),
                 icon = R.drawable.settings,
-                route = "account_info/phone",
+                route = Screen.ChangePhone.route,
                 screen = { ChangePhoneScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false
@@ -266,7 +265,7 @@ sealed class YouStackScreens() {
             MenuItemData(
                 title = stringResource(R.string.settings_email_title),
                 icon = R.drawable.settings,
-                route = "account_info/email",
+                route = Screen.ChangeEmail.route,
                 screen = { ChangeEmailScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false
@@ -274,7 +273,7 @@ sealed class YouStackScreens() {
             MenuItemData(
                 title = stringResource(R.string.settings_zip_code_title),
                 icon = R.drawable.settings,
-                route = "account_info/zip_code",
+                route = Screen.ChangeZipCode.route,
                 screen = { ChangeZipCodeScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false
@@ -282,7 +281,7 @@ sealed class YouStackScreens() {
             MenuItemData(
                 title = stringResource(R.string.settings_time_zone_title),
                 icon = R.drawable.settings,
-                route = "account_info/timezone",
+                route = Screen.ChangeTimeZone.route,
                 screen = { ChangeTimezoneScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false
@@ -290,7 +289,7 @@ sealed class YouStackScreens() {
             MenuItemData(
                 title = stringResource(R.string.settings_password_content),
                 icon = R.drawable.settings,
-                route = "account_info/change_password",
+                route = Screen.ChangePassword.route,
                 screen = { ChangePasswordScreen() },
                 testTag = Identifiers.Screens.You.feedbackButton,
                 showTopBar = false

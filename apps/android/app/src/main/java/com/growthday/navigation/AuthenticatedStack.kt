@@ -2,7 +2,6 @@ package com.growthday.navigation
 
 import YouStackScreens
 import android.net.Uri
-import android.os.Bundle
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.WindowInsets
@@ -39,8 +38,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -95,7 +92,7 @@ import com.growthday.screens.ViewAllEventsScreen
 import com.growthday.screens.ViewAllScreen
 import com.growthday.screens.YouScreen
 import com.growthday.services.RevenueCatService
-import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.TrackScreenEvents
 import com.growthday.ui.NoteDetailScreen
 import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
@@ -141,15 +138,9 @@ fun AuthenticatedStack(
     val currentRoute = remember { mutableStateOf<String?>(null) }
     val showBottomBar = remember { mutableStateOf(true) }
 
-    LaunchedEffect(Unit) {
-        if (!RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)) {
-            paywallProvider.showPaywall()
-        }
-    }
-
     val routesWithoutBottomBar = listOf(
         Screen.LifeScores.route,
-        Screen.LifescoreAssessment.routeTemplate,
+        Screen.LifeScoresAssessment.routeTemplate,
         Screen.MyProfile.route,
         Screen.ViewAllChallenges.route,
         Screen.JournalCreate.routeTemplate,
@@ -175,25 +166,24 @@ fun AuthenticatedStack(
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarState by SnackbarManager.snackbarState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
 
-    navController.addOnDestinationChangedListener {
-            _: NavController,
-            navDestination: NavDestination,
-            _: Bundle?,
-        ->
-        navDestination.route?.let {
-            currentRoute.value = it
-            Screen.getReadableName(it)?.let { readableName ->
-                AnalyticsService.screen(readableName)
-            }
+    TrackScreenEvents(navController)
+
+    LaunchedEffect(Unit) {
+        if (!RevenueCatService.hasValidEntitlement(Entitlement.baseSubscription)) {
+            paywallProvider.showPaywall()
+        }
+    }
+
+    LaunchedEffect(currentBackStackEntry?.destination?.route) {
+        currentBackStackEntry?.destination?.route?.let { route ->
+            currentRoute.value = route
         }
     }
 
     LaunchedEffect(snackbarState) {
         snackbarState?.let { state ->
-            // CHECK DATASTORE FOR DEEPLINK PARAMS
-            // DELETE FROM DATASTORE IF EXISTS
-            // NAVIGATE TO DEEPLINK
             coroutineScope.launch {
                 val result = snackbarHostState.showSnackbar(
                     message = state.message,
@@ -259,7 +249,7 @@ fun AuthenticatedStack(
                         YouScreen()
                     }
 
-                    composable(route = "paywall") {
+                    composable(route = Screen.Paywall.route) {
                         PaywallView(dismissRequest = { navController.popBackStack() })
                     }
 
@@ -292,9 +282,9 @@ fun AuthenticatedStack(
                                         LifeScoreScreen()
                                     }
                                     composable(
-                                        route = Screen.LifescoreAssessment.routeTemplate,
-                                        deepLinks = Screen.LifescoreAssessment.deepLinks,
-                                        arguments = Screen.LifescoreAssessment.navArgs
+                                        route = Screen.LifeScoresAssessment.routeTemplate,
+                                        deepLinks = Screen.LifeScoresAssessment.deepLinks,
+                                        arguments = Screen.LifeScoresAssessment.navArgs
                                     ) { backStackEntry ->
                                         val frequency =
                                             backStackEntry.arguments?.getString("frequency")
@@ -306,13 +296,8 @@ fun AuthenticatedStack(
                                         )
                                     }
                                     composable(
-                                        route = "lifescores_history/{frequency}",
-                                        arguments = listOf(
-                                            navArgument("frequency") {
-                                                type = NavType.StringType
-                                                nullable = true
-                                            }
-                                        )
+                                        route = Screen.LifeScoresHistory.routeTemplate,
+                                        arguments = Screen.LifeScoresHistory.navArgs
                                     ) { backStackEntry ->
                                         val frequency =
                                             backStackEntry.arguments?.getString("frequency")
@@ -614,6 +599,7 @@ fun AuthenticatedStack(
         }
     }
 }
+
 
 @Composable
 private fun getWindowInset(

@@ -43,6 +43,7 @@ import androidx.media3.ui.PlayerView
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
 import com.growthday.R
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -57,10 +58,6 @@ fun UpsellValueScreen(navigate: () -> Unit) {
     val pagerState = rememberPagerState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.upsellValuePage)
-    }
 
     val videoData = listOf(
         Triple(
@@ -204,7 +201,7 @@ fun UpsellValueScreen(navigate: () -> Unit) {
                                         name = "Next",
                                         type = ElementType.BUTTON,
                                         elementId = Identifiers.Screens.Onboarding.upsellValueNextButton,
-                                        parentId = Identifiers.Screens.Onboarding.upsellValuePage
+                                        parentId = Screen.UpsellValue.eventName
                                     )
                                 )
                                 navigate()

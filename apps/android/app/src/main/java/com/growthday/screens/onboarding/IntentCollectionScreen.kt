@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.growthday.R
 import com.growthday.models.OnboardingViewModel
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -58,10 +59,6 @@ fun IntentCollectionScreen(
         stringResource(R.string.confidence),
         stringResource(R.string.communication)
     )
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.intentCollectionPage)
-    }
 
     val selectedIntents = remember { mutableStateOf(setOf<String>()) }
     val isNextEnabled = selectedIntents.value.isNotEmpty()
@@ -119,7 +116,7 @@ fun IntentCollectionScreen(
                                     name = intent,
                                     type = ElementType.CHIPS,
                                     elementId = "intent-chip-$intent",
-                                    parentId = Identifiers.Screens.Onboarding.intentCollectionPage
+                                    parentId = Screen.IntentCollection.eventName
                                 )
                             )
                             selectedIntents.value += intent
@@ -137,7 +134,7 @@ fun IntentCollectionScreen(
                             name = "Next",
                             type = ElementType.BUTTON,
                             elementId = Identifiers.Screens.Onboarding.intentCollectionNextButton,
-                            parentId = Identifiers.Screens.Onboarding.intentCollectionPage
+                            parentId = Screen.IntentCollection.eventName
                         )
                     )
                     viewModel.updateIntents(

@@ -20,7 +20,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.growthday.LocalAuthSession
 import com.growthday.R
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -58,7 +58,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
     val authUserFirstName = authSession.firstName.value
     val authUserLastName = authSession.lastName.value
     val authUserPhone = authSession.phone.value
-    var firstName by remember { mutableStateOf(authUserFirstName?: "") }
+    var firstName by remember { mutableStateOf(authUserFirstName ?: "") }
     var lastName by remember { mutableStateOf(authUserLastName ?: "") }
     var phoneNumber by remember { mutableStateOf(authUserPhone ?: "") }
     var countryCode by remember { mutableStateOf("+1") }
@@ -68,10 +68,6 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
     var phoneError by remember { mutableStateOf(false) }
     val phoneWithCode = "$countryCode$phoneNumber"
     var showValidationErrors by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.profileCompletePage)
-    }
 
     fun validateInputs(): Boolean {
         var isValid = true
@@ -126,7 +122,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                                     name = "First Name",
                                     type = ElementType.TEXT,
                                     elementId = Identifiers.Screens.Onboarding.firstNameField,
-                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                    parentId = Screen.ProfileCompletion.eventName
                                 )
                             )
                             firstNameError = false
@@ -172,7 +168,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                                     name = "Last Name",
                                     type = ElementType.TEXT,
                                     elementId = Identifiers.Screens.Onboarding.lastNameField,
-                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                    parentId = Screen.ProfileCompletion.eventName
                                 )
                             )
                             lastNameError = false
@@ -220,7 +216,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                                     name = "Phone Number",
                                     type = ElementType.TEXT,
                                     elementId = Identifiers.Screens.Onboarding.phoneNumberField,
-                                    parentId = Identifiers.Screens.Onboarding.profileCompletePage
+                                    parentId = Screen.ProfileCompletion.eventName
                                 )
                             )
                             phoneError = false
@@ -286,7 +282,7 @@ fun ProfileCompletionScreen(navigate: (Triple<String, String, String>) -> Unit) 
                                         name = "Submit",
                                         type = ElementType.BUTTON,
                                         elementId = Identifiers.Screens.Onboarding.profileCompleteSubmitButton,
-                                        parentId = Identifiers.Screens.Onboarding.upsellValuePage
+                                        parentId = Screen.ProfileCompletion.eventName
                                     )
                                 )
                                 navigate(Triple(firstName, lastName, phoneWithCode))

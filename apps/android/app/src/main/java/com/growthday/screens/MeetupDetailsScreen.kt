@@ -39,6 +39,7 @@ import com.growthday.models.state.MeetupActionState
 import com.growthday.models.state.MeetupDetailsState
 import com.growthday.navigation.LocalAuthNavController
 import com.growthday.navigation.Screen
+import com.growthday.services.analytics.AnalyticsService
 import com.growthday.utils.HideMiniPlayer
 import com.growthday.views.MediaNote
 import com.growthday.views.meetup.AttendingSheet
@@ -70,6 +71,7 @@ fun MeetupDetailsScreen(
 
     LaunchedEffect(Unit) {
         viewModel.initialize(id)
+        AnalyticsService.screen("Meetup")
     }
 
     DisposableEffect(Unit) {

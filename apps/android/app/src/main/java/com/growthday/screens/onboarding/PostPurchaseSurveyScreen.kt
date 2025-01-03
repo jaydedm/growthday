@@ -22,7 +22,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +45,7 @@ import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.rememberPagerState
 import com.growthday.R
 import com.growthday.models.OnboardingViewModel
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -64,10 +64,6 @@ fun PostPurchaseSurveyScreen(
     val selectedRole = remember { mutableStateOf<UserAttributesSurveyCustCategory?>(null) }
     val selectedInterests = remember { SnapshotStateList<String>() }
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.postPurchaseSurvayPage)
-    }
 
     val roleOptions = listOf(
         Pair(stringResource(R.string.role_entrepreuner), ENTREPRENEUR),
@@ -205,7 +201,7 @@ private fun QuestionSet1(
                             name = role,
                             type = ElementType.RADIO_BUTTONS,
                             elementId = "role-radio-$role",
-                            parentId = Identifiers.Screens.Onboarding.postPurchaseSurvayPage
+                            parentId = Screen.PostPurchaseSurvey.eventName
                         )
                     )
                 }
@@ -251,7 +247,7 @@ private fun QuestionSet2(
                                 name = interest,
                                 type = ElementType.CHECKBOX,
                                 elementId = "interest-checkbox-$interest",
-                                parentId = Identifiers.Screens.Onboarding.postPurchaseSurvayPage
+                                parentId = Screen.PostPurchaseSurvey.eventName
                             )
                         )
                         selectedInterests.add(interest)

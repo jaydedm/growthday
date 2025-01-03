@@ -35,11 +35,6 @@ import com.growthday.utils.Identifiers
 
 @Composable
 fun TrialStartedScreen(navigate: () -> Unit) {
-    
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.trialStartedPage)
-    }
-
     val trialSteps = listOf(
         Triple(
             stringResource(R.string.today),

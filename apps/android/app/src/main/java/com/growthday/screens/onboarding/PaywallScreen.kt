@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import com.growthday.enums.OfferPlacement
+import com.growthday.navigation.Screen
 import com.growthday.services.analytics.AnalyticsService
 import com.growthday.services.analytics.Click
 import com.growthday.services.analytics.ElementType
@@ -12,10 +13,6 @@ import com.growthday.views.LocalPaywallProviderModel
 
 @Composable
 fun PaywallScreen(didPurchase: (Boolean) -> Unit) {
-    LaunchedEffect(Unit) {
-        AnalyticsService.screen(Identifiers.Screens.Onboarding.paywallPage)
-    }
-
     val paywallProvider = LocalPaywallProviderModel.current
     paywallProvider.showPaywallForLockedContent(
         placement = OfferPlacement.MASTERY,
@@ -26,7 +23,7 @@ fun PaywallScreen(didPurchase: (Boolean) -> Unit) {
                     name = "Purchase",
                     type = ElementType.BUTTON,
                     elementId = "paywall-purchase-$it",
-                    parentId = Identifiers.Screens.Onboarding.paywallPage
+                    parentId = Screen.OnboardingPaywall.eventName
                 )
             )
             didPurchase(it)
