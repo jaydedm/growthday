@@ -2,7 +2,6 @@ package com.growthday.services.repository
 
 import android.content.Context
 import android.util.Log
-import androidx.datastore.preferences.core.edit
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DashboardProgress
 import com.amplifyframework.kotlin.core.Amplify
@@ -21,7 +20,6 @@ import com.growthday.services.api.requests.DashboardProgressItem
 import com.growthday.services.api.requests.DashboardRequests
 import com.growthday.services.datastore.StreakPreferencesData
 import com.growthday.services.datastore.readFromStreakDataStore
-import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.formattedAsYYYYMMDD
 import com.growthday.utils.toISOString
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -164,16 +162,11 @@ class GrowthLoopRepositoryImpl @Inject constructor(
             var localActiveStreakCount = context.readFromStreakDataStore(
                 StreakPreferencesData.STREAK_COUNT, Int::class.java
             ) ?: 0
-            localActiveStreakCount += 1
-            context.streakDataStore.edit {
-                val key = StreakPreferencesData.STREAK_COUNT.createKey(owner)
-                it[key] = localActiveStreakCount.toString()
-            }
             _isShowingCompletionModal.value = true
             AnalyticsService.track(
                 GrowthLoopEvent(
                     stepsCompleted = updatedDashboardSteps.size,
-                    streakCount = localActiveStreakCount,
+                    streakCount = (localActiveStreakCount + 1),
                     type = GrowthLoopEventType.LOOP_COMPLETED
                 )
             )
