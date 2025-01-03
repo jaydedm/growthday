@@ -1,4 +1,4 @@
-import { env } from '$amplify/env/purchase-offer';
+import { env } from '$amplify/env/process-purchase';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { AppSyncIdentityCognito } from 'aws-lambda/trigger/appsync-resolver';
 import { Stripe } from 'stripe';
