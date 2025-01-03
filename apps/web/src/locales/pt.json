@@ -1796,6 +1796,7 @@
           "title": "Convide membros da equipe"
         },
         "lastName": "Último nome",
+        "processing": "processando",
         "seat-count": "{assentos} assentos disponíveis",
         "team-members-tab": "Membros da equipe ({membersCount})",
         "watch-course": "Exibir curso"

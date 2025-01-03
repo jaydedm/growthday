@@ -1796,6 +1796,7 @@
           "title": "Invita a los miembros del equipo"
         },
         "lastName": "Apellido",
+        "processing": "procesamiento",
         "seat-count": "{asientos} asientos disponibles",
         "team-members-tab": "Miembros del equipo ({membersCount})",
         "watch-course": "Ver curso"

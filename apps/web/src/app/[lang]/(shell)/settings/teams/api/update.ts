@@ -79,6 +79,7 @@ export type PurchaseTeamMutationInput = Schema['purchaseTeamSeats']['args'];
 
 export function usePurchaseTeamSeats() {
   const graphqlClient = useGraphqlClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     async mutationFn(input: PurchaseTeamMutationInput) {
@@ -90,6 +91,17 @@ export function usePurchaseTeamSeats() {
       }
 
       return data;
+    },
+    onSuccess(_, input) {
+      queryClient.setQueryData<Team | undefined>(getTeamQueryKey(), (old) => {
+        if (!old) {
+          return old;
+        }
+
+        return produce(old, (draft) => {
+          draft.totalSeats = input.totalSeats;
+        });
+      });
     }
   });
 }

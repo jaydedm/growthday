@@ -117,7 +117,8 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
           members
             .filter(
               (member) =>
-                member.subscriptionState === TeamSubscriptionState.ACTIVE
+                !member.isProcessing &&
+                member.subscriptionState !== TeamSubscriptionState.CANCELED
             )
             .map((member) => [
               member.id,
@@ -135,7 +136,9 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   const selectableMembers = useMemo(
     () =>
       members.filter(
-        (member) => member.subscriptionState !== TeamSubscriptionState.CANCELED
+        (member) =>
+          !member.isProcessing &&
+          member.subscriptionState !== TeamSubscriptionState.CANCELED
       ).length,
     [members]
   );
@@ -150,7 +153,10 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
               selectedMembers.size > 0 &&
               selectedMembers.size < selectableMembers
             }
-            checked={selectedMembers.size === selectableMembers}
+            checked={
+              selectedMembers.size > 0 &&
+              selectedMembers.size === selectableMembers
+            }
             onChange={(_, checked) => handleSelectAll(checked)}
           />
         </TableCell>
@@ -171,6 +177,8 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
   const rowContent = useStableCallback((index: number, member: TeamMember) => {
     const isCanceled =
       member.subscriptionState === TeamSubscriptionState.CANCELED;
+    const isProcessing = !!member.isProcessing;
+    const isDisabled = isCanceled || !!isProcessing;
     const labelId = `team-member-${index}`;
     const isSelected = selectedMembers.has(member.id);
 
@@ -178,7 +186,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
       <>
         <TableCell sx={{ borderBottom: 'none' }} padding="checkbox">
           <Checkbox
-            disabled={isCanceled}
+            disabled={isDisabled}
             color="primary"
             checked={isSelected}
             onChange={() => toggleMemberSelection(member)}
@@ -190,7 +198,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
         <TableCell
           sx={[
             { borderBottom: 'none' },
-            isCanceled && { color: 'text.secondary', fontStyle: 'italic' }
+            isDisabled && { color: 'text.secondary', fontStyle: 'italic' }
           ]}
         >
           {member.firstName}
@@ -198,7 +206,7 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
         <TableCell
           sx={[
             { borderBottom: 'none' },
-            isCanceled && { color: 'text.secondary', fontStyle: 'italic' }
+            isDisabled && { color: 'text.secondary', fontStyle: 'italic' }
           ]}
         >
           {member.lastName}
@@ -207,15 +215,19 @@ export function TeamMembersTable({ teamId }: TeamMembersTableProps) {
           id={labelId}
           sx={[
             { borderBottom: 'none' },
-            isCanceled && { color: 'text.secondary', fontStyle: 'italic' }
+            isDisabled && { color: 'text.secondary', fontStyle: 'italic' }
           ]}
         >
           {member.email}
-          {isCanceled && (
+          {isCanceled ? (
             <Box component="span" ml={1}>
               (<Trans id="settings.teams.manage.canceled">Canceled</Trans>)
             </Box>
-          )}
+          ) : isProcessing ? (
+            <Box component="span" ml={1}>
+              (<Trans id="settings.teams.manage.processing">processing</Trans>)
+            </Box>
+          ) : null}
         </TableCell>
       </>
     );

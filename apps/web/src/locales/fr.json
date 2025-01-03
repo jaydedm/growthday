@@ -1796,6 +1796,7 @@
           "title": "Inviter des membres de l'équipe"
         },
         "lastName": "Nom de famille",
+        "processing": "En traitement",
         "seat-count": "{places} places disponibles",
         "team-members-tab": "Membres de l'équipe ({membersCount})",
         "watch-course": "Afficher le cours"

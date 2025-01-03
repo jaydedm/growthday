@@ -1,4 +1,4 @@
-import { OfferingType } from '@/__generated__/API';
+import { OfferingType, TeamSubscriptionState } from '@/__generated__/API';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { Schema } from '@/schema';
 import { UseSuspenseInfiniteQueryOptions } from '@tanstack/react-query';
@@ -101,7 +101,10 @@ export const teamMemberSelectionSet = [
 export type TeamMember = SelectionSet<
   Schema['TeamMember']['type'],
   typeof teamMemberSelectionSet
->;
+> & {
+  // Add additional state for optimistic updates on the client
+  isProcessing?: boolean;
+};
 
 export function listTeamMembersQueryKey() {
   return ['teams', 'members'];

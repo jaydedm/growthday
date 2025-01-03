@@ -1796,6 +1796,7 @@
           "title": "Invite Team Members"
         },
         "lastName": "Last Name",
+        "processing": "processing",
         "seat-count": "{seats} seats available",
         "team-members-tab": "Team Members ({membersCount})",
         "watch-course": "View Course"
