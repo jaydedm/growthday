@@ -10,7 +10,6 @@ import com.amplifyframework.api.aws.AuthorizationType
 import com.amplifyframework.api.graphql.model.ModelMutation
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.DailyLifescore
-import com.amplifyframework.datastore.generated.model.GetRecommendationsRecommenderType
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransaction
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSource
 import com.amplifyframework.datastore.generated.model.GrowthCoinTransactionSourceEvent
@@ -19,12 +18,15 @@ import com.amplifyframework.datastore.generated.model.RecommendedItem
 import com.amplifyframework.kotlin.core.Amplify
 import com.growthday.R
 import com.growthday.extensions.getScorePercentages
+import com.growthday.extensions.scoreMap
+import com.growthday.services.analytics.AnalyticsService
+import com.growthday.services.analytics.LifeScoresEvent
+import com.growthday.services.analytics.LifeScoresEventType
 import com.growthday.services.api.FetchStatus
 import com.growthday.services.api.GrowthDayAPI
 import com.growthday.services.api.queries.getLastNDaysDailyLifescores
 import com.growthday.services.api.queries.getLastNMonthsWholeLifeLifescores
 import com.growthday.services.api.queries.getLifeScoreRecommendations
-import com.growthday.services.api.queries.getRecommendations
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -169,6 +171,14 @@ class LifescoresViewModel : ViewModel() {
                         growthCoin.value = coinTransaction
                     }
                 }
+                AnalyticsService.track(
+                    LifeScoresEvent(
+                        type = LifeScoresEventType.COMPLETED,
+                        scoreType = LifescoreType.DAILY,
+                        averagePercentage = averageScorePercentage.roundToInt(),
+                        scoreMap = dailyLifescore.scoreMap()
+                    )
+                )
             } catch (error: ApiException) {
                 Log.e("DailyLifescoreCreateError", "Create failed", error)
             }
@@ -247,6 +257,14 @@ class LifescoresViewModel : ViewModel() {
                 } else {
                     Log.e("WholeLifeLifescoreCreateError", response.errors.toString())
                 }
+                AnalyticsService.track(
+                    LifeScoresEvent(
+                        type = LifeScoresEventType.COMPLETED,
+                        scoreType = LifescoreType.WHOLE_LIFE,
+                        averagePercentage = averageScorePercentage.roundToInt(),
+                        scoreMap = wholeLifeLifescore.scoreMap()
+                    )
+                )
             } catch (error: ApiException) {
                 Log.e("WholeLifeLifescoreCreateError", "Create failed", error)
             }
@@ -333,74 +351,116 @@ sealed class Lifescore {
 
 enum class AssessmentPrompt(
     val displayName: String,
+    val analyticsLabel: String,
     val icon: Int = -1,
     val questionId: Int = -1
 ) {
-    CLARITY("Clarity", R.drawable.lifescore_daily_clarity, R.string.lifescore_daily_clarity),
-    ENERGY("Energy", R.drawable.lifescore_daily_energy, R.string.lifescore_daily_energy),
+    CLARITY(
+        "Clarity",
+        "clarity",
+        R.drawable.lifescore_daily_clarity,
+        R.string.lifescore_daily_clarity
+    ),
+    ENERGY("Energy", "energy", R.drawable.lifescore_daily_energy, R.string.lifescore_daily_energy),
     NECESSITY(
         "Necessity",
+        "necessity",
         R.drawable.lifescore_daily_necessity,
         R.string.lifescore_daily_necessity
     ),
     PRODUCTIVITY(
         "Productivity",
+        "productivity",
         R.drawable.lifescore_daily_productivity,
         R.string.lifescore_daily_productivity
     ),
     INFLUENCE(
         "Influence",
+        "influence",
         R.drawable.lifescore_daily_influence,
         R.string.lifescore_daily_influence
     ),
-    COURAGE("Courage", R.drawable.lifescore_daily_courage, R.string.lifescore_daily_courage),
-    MOVEMENT("Movement", R.drawable.lifescore_daily_movement, R.string.lifescore_daily_movement),
-    MOOD("Mood", R.drawable.lifescore_daily_mood, R.string.lifescore_daily_mood),
-    SLEEP("Sleep", R.drawable.lifescore_daily_sleep, R.string.lifescore_daily_sleep),
+    COURAGE(
+        "Courage",
+        "courage",
+        R.drawable.lifescore_daily_courage,
+        R.string.lifescore_daily_courage
+    ),
+    MOVEMENT(
+        "Movement",
+        "movement",
+        R.drawable.lifescore_daily_movement,
+        R.string.lifescore_daily_movement
+    ),
+    MOOD("Mood", "mood", R.drawable.lifescore_daily_mood, R.string.lifescore_daily_mood),
+    SLEEP("Sleep", "sleep", R.drawable.lifescore_daily_sleep, R.string.lifescore_daily_sleep),
     NUTRITION(
         "Nutrition",
+        "nutrition",
         R.drawable.lifescore_daily_nutrition,
         R.string.lifescore_daily_nutrition
     ),
-    HEALTH("Health", R.drawable.lifescore_whole_life_health, R.string.lifescore_whole_life_health),
+    HEALTH(
+        "Health",
+        "health",
+        R.drawable.lifescore_whole_life_health,
+        R.string.lifescore_whole_life_health
+    ),
     MENTAL_AND_EMOTIONAL(
         "Mental and Emotional",
+        "mental_and_emotional",
         R.drawable.lifescore_whole_life_mental,
         R.string.lifescore_whole_life_mental
     ),
     PARTNER_AND_LOVE(
         "Partner and Love",
+        "partner_and_love",
         R.drawable.lifescore_whole_life_love,
         R.string.lifescore_whole_life_love
     ),
-    FAMILY("Family", R.drawable.lifescore_whole_life_family, R.string.lifescore_whole_life_family),
+    FAMILY(
+        "Family",
+        "family",
+        R.drawable.lifescore_whole_life_family,
+        R.string.lifescore_whole_life_family
+    ),
     FRIENDS(
         "Friends",
+        "friends",
         R.drawable.lifescore_whole_life_friends,
         R.string.lifescore_whole_life_friends
     ),
     MISSION(
         "Mission",
+        "mission",
         R.drawable.lifescore_whole_life_mission,
         R.string.lifescore_whole_life_mission
     ),
     EXPERIENCE(
         "Experience",
+        "experience",
         R.drawable.lifescore_whole_life_experience,
         R.string.lifescore_whole_life_experience
     ),
-    SPIRIT("Spirit", R.drawable.lifescore_whole_life_spirit, R.string.lifescore_whole_life_spirit),
+    SPIRIT(
+        "Spirit",
+        "spirit",
+        R.drawable.lifescore_whole_life_spirit,
+        R.string.lifescore_whole_life_spirit
+    ),
     FINANCE(
         "Finance",
+        "finance",
         R.drawable.lifescore_whole_life_finance,
         R.string.lifescore_whole_life_finance
     ),
     LEARNING(
         "Learning",
+        "learning",
         R.drawable.lifescore_whole_life_learning,
         R.string.lifescore_whole_life_learning
     ),
-    ALL("All");
+    ALL("All", "all");
 
     companion object {
         val dailyPrompts = entries.take(10)

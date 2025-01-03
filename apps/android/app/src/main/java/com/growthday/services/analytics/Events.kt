@@ -2,9 +2,11 @@ package com.growthday.services.analytics
 
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
+import com.growthday.models.LifescoreType
 import com.growthday.models.mediaPlayer.PlaybackProperties
 import com.rudderstack.android.sdk.core.RudderProperty
 import kotlinx.serialization.json.Json
+import java.util.Locale
 
 interface Trackable {
     var eventName: String
@@ -54,6 +56,23 @@ data class GrowthLoopEvent(
         stepId?.let { propertyMap["task_id"] = it }
         propertyMap["tasks_completed"] = stepsCompleted
         propertyMap["streak_count"] = streakCount
+        return RudderProperty().putValue(propertyMap)
+    }
+}
+
+data class LifeScoresEvent(
+    val type: LifeScoresEventType,
+    val scoreType: LifescoreType,
+    val averagePercentage: Int,
+    val scoreMap: Map<String, Int>
+) : Trackable {
+    override var eventName: String = type.value
+    override var properties = buildRudderProperties()
+    override fun buildRudderProperties(): RudderProperty {
+        val propertyMap = mutableMapOf<String, Any>()
+        propertyMap["score_type"] = scoreType.shortName.uppercase(Locale.ENGLISH)
+        propertyMap["average_score_percentage"] = averagePercentage
+        propertyMap["score_map"] = scoreMap
         return RudderProperty().putValue(propertyMap)
     }
 }
@@ -180,4 +199,8 @@ enum class GrowthLoopEventType(val value: String) {
     TASK_STARTED("dashboard_task_start"),
     TASK_COMPLETED("dashboard_task_completed"),
     LOOP_COMPLETED("dashboard_streak_completed");
+}
+
+enum class LifeScoresEventType(val value: String) {
+    COMPLETED("lifescore_completed");
 }
