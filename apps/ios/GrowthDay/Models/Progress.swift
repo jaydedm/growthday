@@ -39,13 +39,11 @@ class Progress {
                 // add RecentlyPlayedChild entry for all lessons
                 recentlyPlayed?.children = course.children?.entities.items.map { lesson in
                     RecentlyPlayedChild(
-                        lastPlayedAt: Temporal.DateTime.now(),
+                        lastPlayedAt: Temporal.DateTime.init(Date(timeIntervalSince1970: 0)),
                         playbackPercentage: playbackPercentage,
                         entityId: lesson.id
                     )
                 }
-                await updateCoursePlaybackProgress()
-                return
             default:
                 recentlyPlayed = RecentlyPlayed(from: currentEntity)
                 recentlyPlayed?.images = currentEntity.images
@@ -69,7 +67,7 @@ class Progress {
             if !courseLessonHasProgress(lessonId: lesson.id) {
                 recentlyPlayed?.children?.append(
                     RecentlyPlayedChild(
-                        lastPlayedAt: Temporal.DateTime.now(),
+                        lastPlayedAt: Temporal.DateTime.init(Date(timeIntervalSince1970: 0)),
                         playbackPercentage: playbackPercentage,
                         entityId: lesson.id
                     )
@@ -89,9 +87,10 @@ class Progress {
             // Update progress for the current lesson
             if let index = recentlyPlayed!.children?.firstIndex(where: { $0?.entityId == currentEntity?.id }) {
                 recentlyPlayed!.children?[index]?.playbackPercentage = playbackPercentage.rounded()
+                recentlyPlayed!.children?[index]?.lastPlayedAt = Temporal.DateTime.now()
                 if playbackPercentage > 95 {
                     recentlyPlayed!.children?[index]?.playbackPercentage = 100
-                    if recentlyPlayed!.children?[index]?.completeTime != nil {
+                    if recentlyPlayed!.children?[index]?.completeTime == nil {
                         recentlyPlayed!.children?[index]?.completeTime = Temporal.DateTime.now()
                     }
                 }
@@ -110,7 +109,7 @@ class Progress {
     /// Checks the current instance of RecentlyPlayed to see if a lesson with this ID has been completed.
     func isCourseLessonComplete(id: String) -> Bool {
         if let lessonProgress = recentlyPlayed?.children?.first(where: { $0?.entityId == id }){
-            return lessonProgress?.completeTime != nil
+            return lessonProgress?.completeTime != nil || lessonProgress?.playbackPercentage == 100
         }
         return false
     }
@@ -156,7 +155,7 @@ class Progress {
                 // add RecentlyPlayedChild entry for missing lesson
                 recentlyPlayed?.children?.append(
                     RecentlyPlayedChild(
-                        lastPlayedAt: Temporal.DateTime.now(),
+                        lastPlayedAt: Temporal.DateTime.init(Date(timeIntervalSince1970: 0)),
                         playbackPercentage: 0,
                         entityId: lesson.id
                     )
@@ -168,7 +167,7 @@ class Progress {
         } ?? false
         
         // Update the completion time if all lessons are complete
-        if allLessonsComplete && recentlyPlayed?.completeTime != nil {
+        if allLessonsComplete && recentlyPlayed?.completeTime == nil {
             recentlyPlayed?.completeTime = Temporal.DateTime.now()
         }
         

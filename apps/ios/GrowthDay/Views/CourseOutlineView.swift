@@ -105,18 +105,20 @@ struct CourseOutlineView: View {
                 ZStack {
                     // Background circle
                     Circle()
-                        .fill(.blue.opacity(0.2))
+                        .fill(isComplete ? .green : .blue.opacity(0.2))
                     
-                    // Progress circle
-                    Circle()
-                        .trim(from: 0.0, to: currentProgress)
-                        .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
+                    if !isComplete{
+                        // Progress circle
+                        Circle()
+                            .trim(from: 0.0, to: currentProgress)
+                            .stroke(Color.blue, style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                    }
                     
                     // SF Symbol in the center
                     Image(systemName: "pause.fill")
                         .font(.system(size: 12))
-                        .foregroundColor(.blue)
+                        .foregroundColor(isComplete ? .white : .blue)
                 }
                 .frame(width: 30, height: 30)
             }

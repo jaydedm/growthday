@@ -64,6 +64,15 @@ struct MediaPlayerView: View {
                               }
                               .aspectRatio(contentMode: .fill)
                               .zIndex(3)
+                          }else if let image = player.progress.course?.images?.first, let url = URL(
+                            string: image?.url ?? "") {
+                              KFImage(url)
+                                  .resizable()
+                                  .placeholder {
+                                      ProgressView()
+                                  }
+                                  .aspectRatio(contentMode: .fill)
+                                  .zIndex(3)
                           }
                         }
 
