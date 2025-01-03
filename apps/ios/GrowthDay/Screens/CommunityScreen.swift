@@ -30,8 +30,8 @@ struct CommunityScreen: View {
             .onChange(of: selectedTab){ _ in
                 dismissKeyboard()
             }
-            .onChange(of: nestedTabRawValue){ _ in
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            .onAppear {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     if nestedTabRawValue == "Feed"{
                         selectedTab = TabBarItem(text: "Feed")
                         nestedTabRawValue = ""
