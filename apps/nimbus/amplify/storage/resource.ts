@@ -17,6 +17,11 @@ export const storage = defineStorage({
     'private/{entity_id}/*': [
       allow.groups(['admin', 'content', 'dev']).to(['read', 'write', 'delete']),
       allow.entity('identity').to(['read', 'write', 'delete'])
+    ],
+    // Special group for lambdas to migrate images from 2.0
+    'migrated/*': [
+      allow.groups(['admin', 'content', 'dev']).to(['read', 'write', 'delete']),
+      allow.authenticated.to(['read', 'delete'])
     ]
   })
 });

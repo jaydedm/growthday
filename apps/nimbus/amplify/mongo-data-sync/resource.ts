@@ -286,6 +286,17 @@ export class MongoDataSyncStack extends NestedStack {
         outputPath: '$.Payload'
       }
     );
+
+    const legacyS3PolicyStatement = new iam.PolicyStatement({
+      actions: ['s3:GetObject', 's3:PutObject', 's3:ListBucket'],
+      resources: [
+        '*',
+        'arn:aws:s3:::growth-day-journal-uat/*',
+        'arn:aws:s3:::growth-day-journal-prod/*'
+      ]
+    });
+    this.journalMigrationHandler.addToRolePolicy(legacyS3PolicyStatement);
+
     const certificateMigrationTask = new LambdaInvoke(
       this,
       'certificateMigrationTask',

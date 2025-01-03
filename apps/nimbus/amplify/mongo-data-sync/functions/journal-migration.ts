@@ -2,6 +2,8 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { GraphQLResult } from 'aws-amplify/api';
 import { Context, Handler } from 'aws-lambda';
+import { S3 } from 'aws-sdk';
+import axios from 'axios';
 import type { Schema } from '../../data/resource';
 import { appsyncClient } from '../../functions/utils/appsync-client';
 import { MongoJournal, transformJournal } from '../models/mongo/journal';
@@ -14,6 +16,10 @@ type CreateJournalInput = Schema['Journal']['createType'];
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 const DATABASE_NAME = process.env.DATABASE_NAME || 'GrowthDay';
 const DB_CONNECTION_URI = process.env.DB_CONNECTION_URI!;
+const GD_API_URL = process.env.GD_API_URL!;
+const S3_BUCKET_NAME = process.env.S3_BUCKET_NAME!;
+const JOURNAL_BUCKET_NAME = process.env.JOURNAL_BUCKET_NAME!;
+const s3 = new S3();
 
 const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
@@ -82,6 +88,7 @@ async function processDocuments(
   const cursor = collection.find({ uuid });
 
   for await (const doc of cursor) {
+    const mongoJournal = doc as MongoJournal;
     ++itemCount;
 
     if (doc.uuid !== uuid) {
@@ -89,12 +96,14 @@ async function processDocuments(
       throw new Error('Document belongs to a different user');
     }
 
-    const transformed = transformJournal(doc as MongoJournal, cognitoUserId);
+    let transformed = transformJournal(mongoJournal, cognitoUserId);
     if (!transformed.id) {
       logger.warn('Transformed Journal has no id', { transformed });
       ++skipCount;
       continue;
     }
+
+    logger.debug('Mongo journal', { mongoJournal });
     const existingJournal = await getJournal(cognitoUserId, transformed.id);
 
     if (existingJournal) {
@@ -103,6 +112,58 @@ async function processDocuments(
       });
       ++skipCount;
     } else {
+      // If the journal has images we have to request the presigned URL from the API
+      // to download the images and put into S3 keys for 3.0
+      if (mongoJournal?.photosIds) {
+        logger.info('Journal has images', { id: transformed.id });
+
+        // Call the API to get the presigned URL
+        const photoIds = Object.values(mongoJournal.photosIds);
+        for (const photoId of photoIds) {
+          try {
+            logger.info('Fetching photo object', { photoId });
+
+            // Get the object from S3
+            const s3Object = await s3
+              .getObject({
+                Bucket: JOURNAL_BUCKET_NAME,
+                Key: photoId
+              })
+              .promise();
+
+            const file = Buffer.from(s3Object.Body as Uint8Array);
+            const when = new Date(mongoJournal.createTimestamp);
+            const path = [
+              'migrated', // Special folder for migrated images
+              cognitoUserId,
+              'journal',
+              when.getFullYear(),
+              when.getMonth(),
+              `${when.getTime()}-${photoId.toLowerCase()}`
+            ].join('/');
+
+            await s3
+              .putObject({
+                Bucket: S3_BUCKET_NAME,
+                Key: path,
+                Body: file,
+                ContentType: s3Object.ContentType
+              })
+              .promise();
+            if (!transformed.images) {
+              transformed.images = [];
+            }
+            transformed.images.push({
+              s3Key: path
+            });
+            logger.info('Successfully uploaded image to S3', { path });
+          } catch (error) {
+            logger.error('Error uploading image to S3', { error });
+            throw error;
+          }
+        }
+      }
+
       const createResponse = await createJournal(transformed);
       logger.info('Successfully created journal', { createResponse });
       ++createCount;
@@ -176,3 +237,18 @@ const createJournalQuery = /* GraphQL */ `
     }
   }
 `;
+
+async function getImageUrls(
+  journalId: string
+): Promise<string[] | Record<string, string>> {
+  const axiosGrowthDay = axios.create({
+    withCredentials: true,
+    baseURL: GD_API_URL,
+    headers: {
+      'Content-Type': 'application/json;charset=UTF-8'
+    }
+  });
+  return axiosGrowthDay
+    .get<Record<string, string>>(`/journals/photo/DailyJournal/${journalId}`)
+    .then((res) => res.data);
+}
