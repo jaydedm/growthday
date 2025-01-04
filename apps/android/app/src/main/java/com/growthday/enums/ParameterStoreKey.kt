@@ -6,6 +6,7 @@ enum class ParameterStoreKey(val value: String) {
     BRAZE_SDK_ENDPOINT("brazeSdkEndpoint"),
     DATADOG_APPLICATION_ID("datadogApplicationId"),
     DATADOG_CLIENT_TOKEN("datadogClientToken"),
+    DATADOG_LOG_SAMPLE_RATE("datadogLogSampleRate"),
     RUDDERSTACK_URL("rudderstackUrl"),
     RUDDERSTACK_KEY("rudderstackKey"),
     REVENUECAT_API_KEY("revenueCatApiKey"),

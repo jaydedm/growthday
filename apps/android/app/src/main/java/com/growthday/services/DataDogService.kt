@@ -21,10 +21,12 @@ object DataDogService {
 
     fun configure(application: Application) {
         val clientToken = StatsigService.getString(ParameterStoreKey.DATADOG_CLIENT_TOKEN)
+        val test = StatsigService.getDouble(ParameterStoreKey.DATADOG_LOG_SAMPLE_RATE)
+        val sampleRate =
+            (StatsigService.getDouble(ParameterStoreKey.DATADOG_LOG_SAMPLE_RATE) / 100).toFloat()
         val appId = StatsigService.getString(ParameterStoreKey.DATADOG_APPLICATION_ID)
         val environment = AppEnvironment.load(application.applicationContext)
         val logsConfiguration = LogsConfiguration.Builder().build()
-
 
         val dataDogConfiguration = Configuration.Builder(
             clientToken = clientToken,
@@ -42,7 +44,7 @@ object DataDogService {
         Rum.enable(rumConfiguration)
         Logs.enable(logsConfiguration)
 
-        prepareLogger()
+        prepareLogger(sampleRate)
     }
 
     fun logException(
@@ -61,14 +63,13 @@ object DataDogService {
         Datadog.setUserInfo(id = userId, email = email)
     }
 
-    private fun prepareLogger() {
+    private fun prepareLogger(sampleRate: Float) {
         logger = Logger.Builder()
             .setNetworkInfoEnabled(true)
             .setService("com.growthday")
             .setLogcatLogsEnabled(true)
             .setBundleWithRumEnabled(true)
-            .setRemoteSampleRate(100f)
+            .setRemoteSampleRate(sampleRate)
             .build()
     }
-
 }

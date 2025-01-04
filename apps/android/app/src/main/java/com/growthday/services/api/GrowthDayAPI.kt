@@ -1,7 +1,6 @@
 package com.growthday.services.api
 
 import android.util.Log
-import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AppSyncGraphQLRequest
 import com.amplifyframework.api.graphql.GraphQLRequest
 import com.amplifyframework.api.graphql.GraphQLResponse
@@ -12,6 +11,7 @@ import com.amplifyframework.api.graphql.model.ModelQuery
 import com.amplifyframework.core.model.Model
 import com.amplifyframework.core.model.ModelSchema
 import com.amplifyframework.kotlin.core.Amplify
+import com.growthday.services.DataDogService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -36,14 +36,12 @@ object GrowthDayAPI {
                 emptyList<GraphQLResponse.Error>() -> response.data
                 else -> null
             }
-        } catch (e: ApiException) {
-            Log.e(TAG, "ApiException", e)
-            null
-        } catch (e: NullPointerException) {
-            Log.e(TAG, "NullPointerException", e)
-            null
         } catch (e: Exception) {
-            Log.e(TAG, "Unknown Exception", e)
+            logFailedRequest(
+                request,
+                e,
+                RequestType.QUERY
+            )
             null
         }
     }
@@ -55,14 +53,12 @@ object GrowthDayAPI {
                 emptyList<GraphQLResponse.Error>() -> response.data
                 else -> null
             }
-        } catch (e: ApiException) {
-            Log.e(TAG, "ApiException", e)
-            null
-        } catch (e: NullPointerException) {
-            Log.e(TAG, "NullPointerException", e)
-            null
         } catch (e: Exception) {
-            Log.e(TAG, "Unknown Exception", e)
+            logFailedRequest(
+                request,
+                e,
+                RequestType.MUTATION
+            )
             null
         }
     }
@@ -71,16 +67,36 @@ object GrowthDayAPI {
     suspend fun <M : Model> subscribe(request: GraphQLRequest<M>): Flow<GraphQLResponse<M>>? {
         return try {
             Amplify.API.subscribe(request)
-        } catch (e: ApiException) {
-            Log.e(TAG, "ApiException", e)
-            null
-        } catch (e: NullPointerException) {
-            Log.e(TAG, "NullPointerException", e)
-            null
         } catch (e: Exception) {
-            Log.e(TAG, "Unknown Exception", e)
+            logFailedRequest(
+                request,
+                e,
+                RequestType.SUBSCRIPTION
+            )
             null
         }
+    }
+
+    private fun logFailedRequest(
+        request: GraphQLRequest<*>,
+        e: Exception,
+        requestType: RequestType
+    ) {
+        Log.e(TAG, "Request failed", e)
+        DataDogService.logException(
+            message = "$TAG- Request failed",
+            throwable = e,
+            attributes = mapOf(
+                "request" to request.toString(),
+                "requestType" to requestType
+            ),
+        )
+    }
+
+    private enum class RequestType {
+        QUERY,
+        MUTATION,
+        SUBSCRIPTION
     }
 }
 
