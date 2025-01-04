@@ -334,10 +334,14 @@ val JournalType.icon: Int
 // Extension property to questions
 val Journal.questions: List<String>
     get() {
-        return if (!customPrompts.isNullOrEmpty()) {
-            customPrompts.map { it.trim() }
-        } else {
-            journalPromptQuestions[journalType] ?: emptyList()
+        return when {
+            !customPrompts.isNullOrEmpty() -> {
+                customPrompts.mapNotNull { it?.trim() }
+            }
+            journalType != null -> {
+                journalPromptQuestions[journalType] ?: emptyList()
+            }
+            else -> emptyList()
         }
     }
 
