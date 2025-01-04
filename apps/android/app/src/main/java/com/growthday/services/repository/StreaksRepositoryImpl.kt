@@ -15,6 +15,7 @@ import com.growthday.services.datastore.streakDataStore
 import com.growthday.utils.getCurrentWeek
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.util.Date
 import javax.inject.Inject
@@ -34,6 +35,11 @@ class StreaksRepositoryImpl @Inject constructor(
         val owner = Amplify.Auth.getCurrentUser().userId
         val streaks = streakState.streaks.toMutableList()
         var activeCount: Int = streaks.firstOrNull()?.let { getActiveStreakCount(it) } ?: 0
+        val timezoneOffsetSeconds = OffsetDateTime.now().offset.totalSeconds
+        val date = Temporal.Date(
+            Date(),
+            timezoneOffsetSeconds
+        )
         activeCount += 1
         context.streakDataStore.edit {
             val key = StreakPreferencesData.STREAK_COUNT.createKey(owner)
@@ -41,8 +47,8 @@ class StreaksRepositoryImpl @Inject constructor(
         }
         streaks.add(
             DashboardStreak.builder()
-                .startDate(Temporal.Date(Date()))
-                .lastActiveDate(Temporal.Date(Date()))
+                .startDate(date)
+                .lastActiveDate(date)
                 .count(0)
                 .owner(owner)
                 .build()
@@ -127,7 +133,7 @@ class StreaksRepositoryImpl @Inject constructor(
         return currentWeek.map { date ->
 
             val localDate = date.toInstant()
-                .atZone(ZoneId.of("UTC"))
+                .atZone(ZoneId.systemDefault())
                 .toLocalDate()
 
             when {
