@@ -23,9 +23,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
@@ -193,7 +195,9 @@ fun LifescoreAssessmentScreen(
                 style = typography(TextVariant.Heading4),
                 textAlign = TextAlign.Center,
                 color = Color.Gray,
-                modifier = Modifier.padding(horizontal = 40.dp)
+                modifier = Modifier
+                    .widthIn(150.dp, 300.dp)
+                    .heightIn(50.dp, 100.dp)
             )
         }
 
@@ -224,31 +228,25 @@ fun LifescoreAssessmentScreen(
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
         }
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Bottom,
-            modifier = Modifier
+        
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Low",
-                    style = typography(TextVariant.Body),
-                )
-                Image(
-                    painter = painterResource(id = R.drawable.double_arrow),
-                    contentDescription = "Low to high icon",
-                    modifier = Modifier
-                        .scale(1.5f)
-                        .padding(horizontal = 16.dp)
-                )
-                Text(
-                    text = "High",
-                    style = typography(TextVariant.Body),
-                )
-            }
+            Text(
+                text = stringResource(R.string.low),
+                style = typography(TextVariant.Body),
+            )
+            Image(
+                painter = painterResource(id = R.drawable.double_arrow),
+                contentDescription = stringResource(R.string.low_to_high_icon),
+                modifier = Modifier
+                    .scale(1.5f)
+                    .padding(horizontal = 16.dp)
+            )
+            Text(
+                text = stringResource(R.string.high),
+                style = typography(TextVariant.Body),
+            )
         }
     }
 }

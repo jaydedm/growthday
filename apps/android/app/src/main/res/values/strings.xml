@@ -616,6 +616,9 @@
   <string name="subscribe">Subscribe</string>
   <string name="cancel_subscription">Cancel Subscription</string>
   <string name="suggested_for_you">Suggested for you</string>
+  <string name="low">Low</string>
+  <string name="high">High</string>
+  <string name="low_to_high_icon">Low to high icon</string>
   <string name="journal_placeholder">What\'s on your mind?</string>
   <string name="dashboard_see_results">%1$s | See Results</string>
 </resources>

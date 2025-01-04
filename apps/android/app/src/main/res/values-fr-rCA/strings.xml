@@ -188,6 +188,7 @@
   <string name="health">Santé</string>
   <string name="hello_striver">Bonjour, Striver!</string>
   <string name="hide_password">Masquer le mot de passe</string>
+  <string name="high">Élevé</string>
   <string name="highest_streak_this_month">Plus forte série ce mois-ci</string>
   <string name="home_label">Accueil</string>
   <string name="host">Hôte</string>
@@ -294,6 +295,8 @@
   <string name="location_of_issue">Lieu de l\'émission</string>
   <string name="log_out">Déconnexion</string>
   <string name="logo_content_description">Logo de l\'entreprise</string>
+  <string name="low">Faible</string>
+  <string name="low_to_high_icon">Icône de bas en haut</string>
   <string name="manage">Gérer</string>
   <string name="mark_complete">Marquer comme Complété</string>
   <string name="masterclass_series">Série Masterclass</string>
