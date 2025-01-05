@@ -1,3 +1,5 @@
+import { Duration } from 'aws-cdk-lib';
+
 /**
  * A bucket that holds manually uploaded datasets.
  *
@@ -24,5 +26,18 @@ export const ENTITY_TABLE_SSM_KEY =
 
 /**
  * Retention period for failed events from Dynamo streams.
+ * Maximum for any SQS is 14 days.
  */
-export const DLQ_RETENTION_DAYS = 14;
+export const DLQ_RETENTION_DAYS = Duration.days(14);
+
+/**
+ * Defines how long a message remains hidden after it has been retrieved by
+ * a consumer lambda. We use 1min to make sure a lambda has enough time
+ * to process the event (default is 30s).
+ */
+export const SQS_VISIBILITY_TIMEOUT_1_MIN = Duration.minutes(1);
+
+/**
+ * Number of retries before moving to DLQ (default is 5).
+ */
+export const SQS_MAX_RECEIVE_COUNT = 5;

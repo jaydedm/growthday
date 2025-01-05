@@ -3,7 +3,7 @@ import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { Backend } from '../../../backend';
 import { EventTracker } from '../../../personalize/types';
-import { EventStack } from '../../../events/resource';
+import { EventsConstruct } from '../../../events/events-construct';
 
 export const eventTrackerEntityInteractions = defineFunction({
   name: 'event-tracker-entity-interactions',
@@ -13,7 +13,7 @@ export const eventTrackerEntityInteractions = defineFunction({
 export function configureEventTrackerEntityInteractions(
   backend: Backend,
   eventTracker: EventTracker,
-  eventStack: EventStack
+  eventStack: EventsConstruct
 ) {
   const lambda = backend.eventTrackerEntityInteractions.resources.lambda;
   const entityInteractionTable = eventStack.interactionEventTable;

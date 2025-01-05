@@ -21,14 +21,13 @@ const SSM_KEY_EVENT_BUS = '/shared/event-bus/custom-main';
  * - queues
  * - DLQs for `nimbus` dynamo streams
  *
- * @class EventStack
+ * @class EventsConstruct
  */
-export class EventStack extends constructs.Construct {
+export class EventsConstruct extends constructs.Construct {
   readonly id: string;
   readonly stack: cdk.Stack;
 
   readonly dynamoStreamEntityDlq;
-  readonly dynamoStreamUserLifescoreDlq;
 
   readonly eventBusRule: Rule;
 
@@ -50,10 +49,6 @@ export class EventStack extends constructs.Construct {
     this.dynamoStreamEntityDlq = createDeadLetterQueue(
       this,
       'CirrusDynamoStreamEntity'
-    );
-    this.dynamoStreamUserLifescoreDlq = createDeadLetterQueue(
-      this,
-      'CirrusDynamoStreamUserLifescore'
     );
 
     // Initialize Dynamo tables

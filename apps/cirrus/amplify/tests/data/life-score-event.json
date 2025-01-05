@@ -1,0 +1,72 @@
+{
+  "anonymousId": "b321c22d-221a-405b-9d70-027957687061",
+  "channel": "mobile",
+  "context": {
+    "app": {
+      "build": "28",
+      "name": "GrowthDay",
+      "namespace": "com.growthday.app",
+      "version": "3.0.0"
+    },
+    "device": {
+      "attTrackingStatus": 0,
+      "id": "4f701ba5-0c64-4864-ac43-6a36c4f349ca",
+      "manufacturer": "Apple",
+      "model": "arm64",
+      "name": "iPhone 16 Pro",
+      "type": "iOS"
+    },
+    "library": {
+      "name": "rudder-ios-library",
+      "version": "1.27.0"
+    },
+    "locale": "en-US",
+    "network": {
+      "cellular": false,
+      "wifi": true
+    },
+    "os": {
+      "name": "iOS",
+      "version": "18.0"
+    },
+    "screen": {
+      "density": 3,
+      "height": 874,
+      "width": 402
+    },
+    "sessionId": 1735940977,
+    "timezone": "America/New_York",
+    "traits": {
+      "anonymousId": "b321c22d-221a-405b-9d70-027957687061",
+      "userId": "0458c4c8-2091-70b3-12c7-03ce398517d8"
+    }
+  },
+  "event": "lifescore_completed",
+  "integrations": {
+    "All": true
+  },
+  "messageId": "bbe085af-71a6-42de-99bf-e4bd8561ef5e",
+  "originalTimestamp": "2025-01-03T21:56:57.910Z",
+  "properties": {
+    "average_score_percentage": 80,
+    "score_map": {
+      "clarity": 1,
+      "courage": 2,
+      "energy": 3,
+      "influence": 4,
+      "mood": 5,
+      "movement": 6,
+      "necessity": 7,
+      "nutrition": 8,
+      "productivity": 9,
+      "sleep": 10
+    },
+    "score_type": "DAILY"
+  },
+  "receivedAt": "2025-01-03T21:57:04.400Z",
+  "request_ip": "198.203.28.218",
+  "rudderId": "c8ca3918-4d8e-4bd4-b0a9-26a83d9bc95b",
+  "sentAt": "2025-01-03T21:57:04.329Z",
+  "type": "track",
+  "userId": "a4a85458-1071-70cc-3973-9ec837a7f4ac"
+}

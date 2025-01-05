@@ -57,19 +57,22 @@ export type User<T> = {
   properties: T;
 };
 
-/**
- * Represents properties from `DailyLifescore` table in `nimbus`.
- */
-export type DailyLifescoreProps = {
-  averageScore?: number | null;
-  clarityScore?: number | null;
-  courageScore?: number | null;
-  energyScore?: number | null;
-  influenceScore?: number | null;
-  moodScore?: number | null;
-  movementScore?: number | null;
-  necessityScore?: number | null;
-  nutritionScore?: number | null;
-  productivityScore?: number | null;
-  sleepScore?: number | null;
-};
+/** RudderStack generic event envelope */
+export interface RudderStackEvent<T> {
+  'detail-type': string;
+  detail: RudderStackDetail<T>;
+  source: string;
+  time: string;
+}
+
+export interface RudderStackDetail<T> {
+  event: string;
+  messageId: string;
+  originalTimestamp: string;
+  properties: T;
+  receivedAt: string;
+  sentAt: string;
+  timestamp: string;
+  type: string;
+  userId: string;
+}

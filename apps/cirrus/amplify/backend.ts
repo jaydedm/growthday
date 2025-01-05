@@ -15,16 +15,17 @@ import {
   dynamoStreamEntityPutItem
 } from './functions/dynamodb/entity-put-item/resource';
 import { SsmParameterResolver } from './utils/parameter-store';
-import { EventStack } from './events/resource';
-import {
-  configureDynamoStreamUserLifescoreSync,
-  dynamoStreamUserLifescoreSync
-} from './functions/dynamodb/user-life-score-sync/resource';
+import { EventsConstruct } from './events/events-construct';
 import {
   configureEventTrackerEntityInteractions,
   eventTrackerEntityInteractions
 } from './functions/event-tracker/entity-interaction/resource';
 import { addBaselineTags } from './utils/tags';
+import { LifeScoreEventsConstruct } from './events/life-score-events-construct';
+import {
+  configureLifeScoreHandler,
+  lifeScoreHandler
+} from './functions/life-score-events/resource';
 
 /**
  * Creates the root stack for `cirrus` app
@@ -41,8 +42,8 @@ const backend = defineBackend({
   // Lambdas
   copyDatasetsFromBucket,
   dynamoStreamEntityPutItem,
-  dynamoStreamUserLifescoreSync,
   eventTrackerEntityInteractions,
+  lifeScoreHandler,
   recommenderCreator
 });
 
@@ -59,12 +60,17 @@ addPersonalizePolicy(backend);
 // Configure dataset lambda
 configureCopyDatasetsFromBucket(backend);
 
-// Event bus rule and interactions SQS
-const eventStack = new EventStack(
-  backend.createStack('event'),
+const eventStack = backend.createStack('event');
+
+// Resources for dynamo stream and interaction events (event bus, sqs, rule)
+const eventsConstruct = new EventsConstruct(
+  eventStack,
   ssmParamResolver,
   'EventStack'
 );
+
+// Resources for user life scores (event bus, sqs, rule)
+const lifeScoreEventsConstruct = new LifeScoreEventsConstruct(eventStack);
 
 // Personalize API
 const personalizeStack = new PersonalizeStack(
@@ -74,7 +80,7 @@ const personalizeStack = new PersonalizeStack(
   ssmParamResolver
 );
 
-personalizeStack.node.addDependency(eventStack);
+personalizeStack.node.addDependency(eventsConstruct);
 
 // Configure recommender lambda
 configureRecommenderCreator(
@@ -87,24 +93,23 @@ configureDynamoStreamEntityPutItem(
   backend,
   ssmParamResolver,
   personalizeStack.datasetItems.attrDatasetArn,
-  eventStack.dynamoStreamEntityDlq
-);
-configureDynamoStreamUserLifescoreSync(
-  backend,
-  ssmParamResolver,
-  personalizeStack.datasetUserLifescores.attrDatasetArn,
-  eventStack.dynamoStreamUserLifescoreDlq
+  eventsConstruct.dynamoStreamEntityDlq
 );
 configureEventTrackerEntityInteractions(
   backend,
   personalizeStack.eventTracker,
-  eventStack
+  eventsConstruct
+);
+configureLifeScoreHandler(
+  backend,
+  lifeScoreEventsConstruct,
+  personalizeStack.datasetUserLifescores.attrDatasetArn
 );
 
 addBaselineTags(
   backend.copyDatasetsFromBucket.resources.lambda,
   backend.dynamoStreamEntityPutItem.resources.lambda,
-  backend.dynamoStreamUserLifescoreSync.resources.lambda,
   backend.eventTrackerEntityInteractions.resources.lambda,
+  backend.lifeScoreHandler.resources.lambda,
   backend.recommenderCreator.resources.lambda
 );
