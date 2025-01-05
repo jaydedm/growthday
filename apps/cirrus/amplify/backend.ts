@@ -26,6 +26,7 @@ import {
   configureLifeScoreHandler,
   lifeScoreHandler
 } from './functions/life-score-events/resource';
+import { SharedConstruct } from './events/shared-construct';
 
 /**
  * Creates the root stack for `cirrus` app
@@ -62,6 +63,8 @@ configureCopyDatasetsFromBucket(backend);
 
 const eventStack = backend.createStack('event');
 
+const sharedConstruct = new SharedConstruct(eventStack);
+
 // Resources for dynamo stream and interaction events (event bus, sqs, rule)
 const eventsConstruct = new EventsConstruct(
   eventStack,
@@ -69,8 +72,11 @@ const eventsConstruct = new EventsConstruct(
   'EventStack'
 );
 
-// Resources for user life scores (event bus, sqs, rule)
-const lifeScoreEventsConstruct = new LifeScoreEventsConstruct(eventStack);
+// Resources for user life scores (sqs, dlq, event bus rule)
+const lifeScoreEventsConstruct = new LifeScoreEventsConstruct(
+  eventStack,
+  sharedConstruct.rudderEventsBus
+);
 
 // Personalize API
 const personalizeStack = new PersonalizeStack(

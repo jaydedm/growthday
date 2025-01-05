@@ -3,7 +3,6 @@ import { Construct } from 'constructs';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import { EventBus, Rule } from 'aws-cdk-lib/aws-events';
 import { Queue } from 'aws-cdk-lib/aws-sqs';
-import { createEventBus } from '../utils/event-bus-resource';
 import {
   attachRulePolicyToQueue,
   createQueueWithDlq
@@ -19,10 +18,10 @@ export class LifeScoreEventsConstruct extends Construct {
   readonly queue: Queue;
   readonly eventsRule: Rule;
 
-  constructor(scope: Construct) {
+  constructor(scope: Construct, eventsBus: EventBus) {
     super(scope, 'LifeScoreEvents');
 
-    this.eventsBus = createEventBus(this, 'LifeScoreEvents');
+    this.eventsBus = eventsBus;
     this.queue = createQueueWithDlq(this, 'LifeScoreEvents');
     this.eventsRule = this.createEventBridgeRule();
 
