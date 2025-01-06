@@ -43,7 +43,7 @@ export function ReferralHeader() {
                 <Typography>
                   <Trans id="referral.header.promotingSteps.item3">
                     Promote your link and get 50% recurring commission on our
-                    Mastery monthly offer ($49/mo) and 50% one-time on our
+                    Mastery monthly offer ($49/mo) and 50% recurring on our
                     annual offer ($499/yr). [Note: prices vary by location due
                     to sales tax, etc).
                   </Trans>
