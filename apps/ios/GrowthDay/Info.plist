@@ -17,6 +17,10 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>CFBundleShortVersionString</key>
+	<string>3.1</string>
+	<key>CFBundleVersionString</key>
+	<string>1</string>
 	<key>Privacy — Calendars Write Only Usage Description</key>
 	<string></string>
 	<key>UIAppFonts</key>

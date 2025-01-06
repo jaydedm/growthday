@@ -14,6 +14,7 @@
 # update_fastlane
 
 default_platform(:ios)
+require 'date'
 
 platform :ios do
   desc "Push a new release build to the App Store"
@@ -31,5 +32,21 @@ platform :ios do
     match(type: "appstore")
     build_app(scheme: "GrowthDay", xcargs: "-allowProvisioningUpdates")
     upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Set version number"
+  lane :set_version_number do
+    starting_version = 3
+    launch_year = 2025
+    current_year = Date.today.year
+    year = current_year - launch_year + starting_version
+    current_week = Date.today.strftime('%W').to_i
+
+    new_version = "#{year}.#{current_week}"
+    
+    increment_version_number(
+      version_number: new_version,
+      xcodeproj: "GrowthDay.xcodeproj"
+    )
   end
 end
