@@ -117,7 +117,9 @@ struct ChecklistContent: View {
     
     private func addPlaceholderItem() {
         let newPlaceholder = checklistModel.addPlaceholderItem()
-        focusedChecklistItem = newPlaceholder.id
-        scrollTarget = newPlaceholder
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            focusedChecklistItem = newPlaceholder.id
+            scrollTarget = newPlaceholder
+        }
     }
 }
