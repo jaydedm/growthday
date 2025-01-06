@@ -156,16 +156,16 @@ export function EntityPlayback({
 }: EntityPlaybackProps) {
   const { i18n } = useLingui();
 
-  const thumbnailImage = useMemo(() => {
+  const bannerImage = useMemo(() => {
     const image =
       findEntityImages(
         entity,
-        EntityImageType.THUMBNAIL,
+        EntityImageType.BANNER,
         EntityImageType.BACKGROUND
       )[0] ||
       findEntityImages(
         parentEntity,
-        EntityImageType.THUMBNAIL,
+        EntityImageType.BANNER,
         EntityImageType.BACKGROUND
       )[0];
 
@@ -235,7 +235,7 @@ export function EntityPlayback({
       parentEntityId={parentEntity?.id}
       assetType={asset.assetType as unknown as AssetType}
       locator={asset.locator}
-      poster={thumbnailImage}
+      poster={bannerImage}
       requiredEntitlements={compact(requiredEntitlements)}
       enforceEntitlementsAt={enforceEntitlementsAt as number | undefined}
     />
