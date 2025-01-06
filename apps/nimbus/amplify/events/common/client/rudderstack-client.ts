@@ -43,7 +43,7 @@ export async function sendBrazeEventsToRudderStack(request: BrazeTrackRequest) {
       const payload: TrackParams = {
         event: event.name, // Map the event name
         userId: event.external_id || 'anonymous',
-        properties: event.properties || {},
+        properties: { ...event.properties, email: event.email },
         timestamp: event.time ? new Date(event.time) : new Date()
       };
 
