@@ -4,6 +4,7 @@ import { useStreamingUserSubscriptions } from '@/api/payments/client';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 import { Trans } from '@lingui/macro';
 import Button, { ButtonProps } from '@mui/material/Button';
+import { useEffect } from 'react';
 import { Entitlement } from '../enums';
 
 export type UpsellButtonProps = ButtonProps & {
@@ -25,6 +26,13 @@ export function SubscriptionUpgradeButton({
   });
 
   const hasPurchaseMembership = memberships.length > 0;
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash === 'change-subscription') {
+      showUpsell(true);
+    }
+  }, [showUpsell]);
 
   return (
     <Button
