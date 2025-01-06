@@ -20,7 +20,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.NoteParentType
@@ -135,13 +134,16 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
     if (selectedTab != null) {
         Column {
             PrimaryTabRow(
-                selectedTabIndex = getActionsForEntityType(type ?: EntityType.COURSE_LESSON).indexOf(selectedTab),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                selectedTabIndex = getActionsForEntityType(
+                    type ?: EntityType.COURSE_LESSON
+                ).indexOf(selectedTab),
+                containerColor = MaterialTheme.colorScheme.background
             ) {
                 currentMediaItem?.getCustomMetadata()?.let { meta ->
                     val entries = getActionsForEntityType(meta.entityType)
                     entries.forEach { tab ->
-                        val shouldShowLikeButton = (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
+                        val shouldShowLikeButton =
+                            (tab.value == 0 && meta.entityType != EntityType.COURSE_LESSON)
 
                         if (shouldShowLikeButton && meta.entityType != EntityType.EVENT) {
                             EntityLikesView(
@@ -163,7 +165,6 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 when (selectedTab) {
                     is EntityActions.RegularEntityActions.Outline -> CourseOutlineView()
@@ -179,7 +180,11 @@ fun MediaActionsTabView(navigateToPublicProfile: (String) -> Unit) {
 
 fun getActionsForEntityType(entityType: EntityType): List<EntityActions> {
     return when (entityType) {
-        EntityType.EVENT -> listOf(EntityActions.EventEntityActions.Chat, EntityActions.EventEntityActions.Notes)
+        EntityType.EVENT -> listOf(
+            EntityActions.EventEntityActions.Chat,
+            EntityActions.EventEntityActions.Notes
+        )
+
         else -> listOf(
             EntityActions.RegularEntityActions.Outline,
             EntityActions.RegularEntityActions.Comments,

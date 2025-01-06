@@ -33,6 +33,8 @@
   <string name="cancel_rsvp">Annuler RSVP</string>
   <string name="cancel_subscription">Annuler l\'abonnement</string>
   <string name="cancelled">Annulé</string>
+  <string name="certificate_downloaded">Certificat téléchargé !</string>
+  <string name="certificate_of_completion">Certificat d\'achèvement</string>
   <string name="challenge_label">Défi</string>
   <string name="challenge_message">Boostez votre croissance avec nos défis!</string>
   <string name="challenge_sub_message">Les défis sont un excellent moyen de prendre de bonnes habitudes. Participez avec la communauté et gagnez des récompenses en restant sur la bonne voie!</string>
@@ -104,6 +106,7 @@
   <string name="discard_changes">Démanteler les modifications</string>
   <string name="discard_changes_title">Êtes-vous sûr de vouloir rejeter vos modifications ?</string>
   <string name="discipline">Discipline</string>
+  <string name="download">Télécharger</string>
   <string name="draft">Ébauche</string>
   <string name="earn_25_percent_first_order_commission">Vous gagnerez des commissions de premier ordre de 25 %% pour les niveaux de membres référés suivants :</string>
   <string name="earn_25_percent_recurring_commission">Vous gagnerez une commission récurrente de 25 %% pour les niveaux de membres référés suivants :</string>
@@ -322,6 +325,7 @@
   <string name="next_payout">Prochain versement</string>
   <string name="no_completed_challenges_message">Terminez un défi pour voir vos réalisations ici!</string>
   <string name="no_completed_challenges_title">Aucun défi terminé</string>
+  <string name="no_image_viewer_app">Aucune application trouvée pour afficher les images</string>
   <string name="no_items_available">Aucun élément disponible</string>
   <string name="no_journals_written_message">C\'est votre espace pour vos pensées personnelles, réflexions et rêves. Plongez et faites-le vôtre.</string>
   <string name="no_journals_written_yet">Prêt à réfléchir ?</string>
@@ -454,6 +458,7 @@
   <string name="shake_to_feedback">Agiter pour obtenir des commentaires</string>
   <string name="shake_to_feedback_description">Agiter pour laisser des commentaires sur votre expérience GrowthDay</string>
   <string name="share">Partager</string>
+  <string name="share_certificate">Certificat de partage</string>
   <string name="share_growthday_with_friend">Protager GrowthDay à un ami</string>
   <string name="share_label">Partager</string>
   <string name="share_story">Racontez votre histoire sur les raisons pour lesquelles vous AIMEZ GrowthDay et pourquoi d\'autres personnes devraient s\'y joindre. Vous recevrez un crédit pour toute personne qui clique sur votre lien de recommandation, s\'inscrira, puis passera à un abonnement payant à GrowthDay, à condition que cette personne n\'ait pas cliqué ou ne s\'est pas inscrite sur le dernier lien d\'un autre référent. Nous créditons la vente sur le « dernier clic » afin que plus vous puissiez promouvoir fréquemment, mieux c\'est !</string>
@@ -530,6 +535,7 @@
   <string name="upsell_title_one">Entraînement de calibre mondial, à tout moment</string>
   <string name="upsell_title_three">La responsabilisation à portée de main</string>
   <string name="upsell_title_two">Entraînement quotidien exclusif</string>
+  <string name="view">Voir</string>
   <string name="view_additional_plan_details">Afficher des détails supplémentaires sur le plan</string>
   <string name="view_all">Voir tout</string>
   <string name="view_all_challenges">Voir tous les défis</string>
@@ -552,6 +558,7 @@
   <string name="write_journal_entry">Écrire une entrée de journal</string>
   <string name="you">(Vous)</string>
   <string name="you_are_attending">Vous participez</string>
+  <string name="you_completed_this_course_on">Vous avez terminé ce cours sur %%1$s.</string>
   <string name="you_hit_a_day_streak">Vous avez atteint une série de %1$s jours!</string>
   <string name="you_label">Vous</string>
   <string name="zip_code_changed_successfully">Code postal mis à jour avec succès</string>

@@ -16,6 +16,7 @@ import com.google.android.gms.cast.framework.CastContext
 import com.growthday.MainActivity
 import com.growthday.domain.repository.RecentlyPlayedRepository
 import com.growthday.domain.usecase.BrickMediaUseCase
+import com.growthday.domain.usecase.CreateCourseCertificateUseCase
 import com.growthday.domain.usecase.GetDashboardCardItemByEntityIdUseCase
 import com.growthday.domain.usecase.GetMediaControllerUseCase
 import com.growthday.domain.usecase.IsMediaBrickedUseCase
@@ -45,6 +46,9 @@ class MediaPlayerService : MediaSessionService() {
 
     @Inject
     lateinit var upsertGrowthLoopProgress: UpsertGrowthLoopProgressUseCase
+
+    @Inject
+    lateinit var createCourseCertificateUseCase: CreateCourseCertificateUseCase
 
     @Inject
     lateinit var trackGrowthLoopStepEventUseCase: TrackGrowthLoopStepEventUseCase
@@ -110,6 +114,7 @@ class MediaPlayerService : MediaSessionService() {
             val player = ExoPlayer.Builder(this).build()
             exoPlayerProgressListener = ExoPlayerProgressListener(
                 recentlyPlayedRepository = recentlyPlayedRepository,
+                createCourseCertificate = createCourseCertificateUseCase,
                 player = player
             )
             player.addListener(
@@ -150,6 +155,7 @@ class MediaPlayerService : MediaSessionService() {
             val player = CastPlayer(castContext).apply {
                 castPlayerProgressListener = CastPlayerProgressListener(
                     recentlyPlayedRepository = recentlyPlayedRepository,
+                    createCourseCertificate = createCourseCertificateUseCase,
                     player = this@apply
                 )
                 castPlayerStatusListener = CastPlayerStatusListener()

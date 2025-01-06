@@ -10,6 +10,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.amplifyframework.datastore.generated.model.RecentlyPlayed
 import com.amplifyframework.datastore.generated.model.RecentlyPlayedChild
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.CreateCourseCertificateUseCase
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.extensions.isTextLesson
 import com.growthday.services.api.requests.RecentlyPlayedRequests
@@ -28,6 +29,7 @@ import javax.inject.Inject
  * */
 abstract class MediaPlayerProgressListener(
     private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val createCourseCertificate: CreateCourseCertificateUseCase,
 ) : BasePlayerListener() {
     override val TAG = "MediaPlayerProgressListener"
     override var job: Job? = null
@@ -209,10 +211,12 @@ abstract class MediaPlayerProgressListener(
                         )
                     }
                     val courseProgress = computeCourseProgress(updatedLessons)
-                    val completeTime = if (updatedLessons.all { it.completeTime != null }) {
-                        lastPlayedAt
-                    } else {
-                        null
+                    var updatedCompleteTime = recentlyPlayed.completeTime
+                    if (updatedCompleteTime == null && updatedLessons.all { it.completeTime != null }) {
+                        updatedCompleteTime = lastPlayedAt
+                        createCourseCertificate.invoke(
+                            entityId = recentlyPlayed.entityId,
+                        )
                     }
                     val input = UpdateRecentlyPlayedInput(
                         children = updatedLessons,
@@ -221,7 +225,7 @@ abstract class MediaPlayerProgressListener(
                         entityId = recentlyPlayed.entityId,
                         lastPlayedAt = lastPlayedAt,
                         playbackPercentage = courseProgress,
-                        completeTime = completeTime,
+                        completeTime = updatedCompleteTime,
                         id = recentlyPlayed.id
                     )
                     RecentlyPlayedRequests.update(recentlyPlayed, input)
@@ -293,14 +297,18 @@ abstract class MediaPlayerProgressListener(
 @OptIn(UnstableApi::class)
 class CastPlayerProgressListener @Inject constructor(
     recentlyPlayedRepository: RecentlyPlayedRepository,
+    createCourseCertificate: CreateCourseCertificateUseCase,
     override val player: CastPlayer
 ) : MediaPlayerProgressListener(
     recentlyPlayedRepository,
+    createCourseCertificate
 )
 
 class ExoPlayerProgressListener @Inject constructor(
     recentlyPlayedRepository: RecentlyPlayedRepository,
+    createCourseCertificate: CreateCourseCertificateUseCase,
     override val player: ExoPlayer
 ) : MediaPlayerProgressListener(
     recentlyPlayedRepository,
+    createCourseCertificate
 )

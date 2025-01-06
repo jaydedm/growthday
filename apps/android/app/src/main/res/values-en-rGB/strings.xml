@@ -33,6 +33,8 @@
   <string name="cancel_rsvp">Cancel RSVP</string>
   <string name="cancel_subscription">Cancel Subscription</string>
   <string name="cancelled">Cancelled</string>
+  <string name="certificate_downloaded">Certificate downloaded!</string>
+  <string name="certificate_of_completion">Certificate of Completion</string>
   <string name="challenge_label">Challenge</string>
   <string name="challenge_message">Supercharge your growth with our challenges!</string>
   <string name="challenge_sub_message">Challenges are a great way to build healthy habits. Take part with the community and earn rewards when you stay on track!</string>
@@ -104,6 +106,7 @@
   <string name="discard_changes">Discard Changes</string>
   <string name="discard_changes_title">Are you sure you want to discard your changes?</string>
   <string name="discipline">Discipline</string>
+  <string name="download">Download</string>
   <string name="draft">Draft</string>
   <string name="earn_25_percent_first_order_commission">You’ll earn 25%% first order commissions on these referred member levels:</string>
   <string name="earn_25_percent_recurring_commission">You’ll earn 25%% recurring commission on these referred member levels:</string>
@@ -321,6 +324,7 @@
   <string name="next_payout">Next payout</string>
   <string name="no_completed_challenges_message">Finish a challenge to see your accomplishments here!</string>
   <string name="no_completed_challenges_title">No Completed Challenges</string>
+  <string name="no_image_viewer_app">No app found to view images</string>
   <string name="no_items_available">No items available</string>
   <string name="no_journals_written_message">This is your space for personal thoughts, reflections, and dreams. Dive in and make it yours.</string>
   <string name="no_journals_written_yet">Ready to reflect?</string>
@@ -453,6 +457,7 @@
   <string name="shake_to_feedback">Shake for Feedback</string>
   <string name="shake_to_feedback_description">Shake to leave feedback about your GrowthDay experience</string>
   <string name="share">Share</string>
+  <string name="share_certificate">Share Certificate</string>
   <string name="share_growthday_with_friend">Share GrowthDay with a friend</string>
   <string name="share_label">Share</string>
   <string name="share_story">Share your story about why you LOVE GrowthDay and why others should join. You’ll receive credit for anyone who clicks your referral link, signs up, and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer’s link last. We credit the sale on “last click” so the more frequent you can promote, the better!</string>
@@ -529,6 +534,7 @@
   <string name="upsell_title_one">World-Class Coaching, Anytime</string>
   <string name="upsell_title_three">Accountability at Your Fingertips</string>
   <string name="upsell_title_two">Exclusive Daily Coaching</string>
+  <string name="view">View</string>
   <string name="view_additional_plan_details">View additional plan details</string>
   <string name="view_all">View All</string>
   <string name="view_all_challenges">View All Challenges</string>
@@ -551,6 +557,7 @@
   <string name="write_journal_entry">Write Journal Entry</string>
   <string name="you">(You)</string>
   <string name="you_are_attending">You are attending</string>
+  <string name="you_completed_this_course_on">You completed this course on %%1$s.</string>
   <string name="you_hit_a_day_streak">You hit a %1$s day Streak!</string>
   <string name="you_label">You</string>
   <string name="zip_code_changed_successfully">Zip code changed successfully</string>

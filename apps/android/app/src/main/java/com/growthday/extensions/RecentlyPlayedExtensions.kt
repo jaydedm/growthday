@@ -37,18 +37,22 @@ suspend fun RecentlyPlayed.act(context: ActionContext) {
                         .filter { it.playbackPercentage > RecentlyPlayedRepository.COMPLETION_THRESHOLD }
                         .map { it.entityId }
 
-                    // Filter out completed media items, sort remaining lessons by lastPlayedAt
-                    childList.flatMap { childEntity ->
+                    val lessonMediaItems = childList.flatMap { childEntity ->
                         childEntity.getMediaItems()
                     }
-                        .filter { it.mediaId !in completedLessonIds }
-                        .sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
+
+                    if (childList.size == completedLessonIds.size) {
+                        lessonMediaItems.sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
+                    } else {
+                        lessonMediaItems
+                            .filter { it.mediaId !in completedLessonIds }
+                            .sortedByDescending { recentlyPlayedMap[it.mediaId]?.lastPlayedAt }
+                    }
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error preparing Course media items from RecentlyPlayed: ${e.message}")
                 emptyList()
             }
-
         }
 
         EntityType.REPLAY -> {

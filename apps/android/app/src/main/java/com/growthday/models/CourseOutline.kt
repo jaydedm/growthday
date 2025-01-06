@@ -1,12 +1,14 @@
 package com.growthday.models
 
 import com.amplifyframework.core.model.temporal.Temporal
+import com.amplifyframework.datastore.generated.model.CourseCertificate
 
 data class CourseOutline(
     val courseId: String,
     val lessons: List<Lesson>,
     val chapters: List<Chapter>,
     val progress: Double,
+    val certificate: CourseCertificate? = null,
     val completeTime: Temporal.DateTime? = null
 )
 

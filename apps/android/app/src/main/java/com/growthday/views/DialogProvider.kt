@@ -9,7 +9,7 @@ import com.growthday.models.DialogViewModel
 import com.growthday.models.state.DialogState
 
 @Composable
-fun DialogContainer() {
+fun DialogProvider() {
     val viewModel = LocalDialogModelProvider.current
     val dialogState by viewModel.dialogState.collectAsState()
 

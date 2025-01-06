@@ -107,8 +107,13 @@ suspend fun Entity.act(
 
                         val startIndex =
                             mediaItems.indexOfFirst { it.mediaId == id }.coerceAtLeast(0)
-                        mediaItems.subList(startIndex, mediaItems.size)
-                            .filter { it.mediaId !in completedLessonIds || it.mediaId == id }
+
+                        if (completedLessonIds.size == mediaItems.size) {
+                            mediaItems.subList(startIndex, mediaItems.size)
+                        } else {
+                            mediaItems.subList(startIndex, mediaItems.size)
+                                .filter { it.mediaId !in completedLessonIds || it.mediaId == id }
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -143,12 +148,19 @@ suspend fun Entity.act(
                             ?.map { it.entityId }
                             .orEmpty()
 
-                        // Filter out completed media items, sort remaining lessons by lastPlayedAt
-                        childList.flatMap { childEntity ->
+                        val lessonMediaItems = childList.flatMap { childEntity ->
                             childEntity.getMediaItems()
                         }
-                            .filter { it.mediaId !in completedLessonIds }
-                            .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
+
+                        if (childList.size == completedLessonIds.size) {
+                            // Don't filter out completed lessons, otherwise no mediaItems will be loaded into the player
+                            lessonMediaItems.sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
+                        } else {
+                            // Filter out completed media items, sort remaining lessons by lastPlayedAt
+                            lessonMediaItems
+                                .filter { it.mediaId !in completedLessonIds }
+                                .sortedByDescending { recentlyPlayedMap?.get(it.mediaId)?.lastPlayedAt }
+                        }
                     }
                 }
             } catch (e: Exception) {

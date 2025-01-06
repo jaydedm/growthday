@@ -64,7 +64,7 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
             coroutineScope.launch {
                 val owner = AuthSessionModel.getUser().userId
                 var children: List<RecentlyPlayedChild>? = null
-                val firstLesson = course.getChildList()
+                children = course.getChildList()
                     .flatMap {
                         when (it.entityType) {
                             EntityType.COURSE_LESSON -> listOf(it)
@@ -74,16 +74,14 @@ class RecentlyPlayedRepositoryImpl @Inject constructor(
                     }
                     .filter { it.entityType == EntityType.COURSE_LESSON }
                     .sortedBy { it.order }
-                    .firstOrNull()
-                firstLesson?.let {
-                    children = listOf(
+                    .map {
                         RecentlyPlayedChild.builder()
                             .lastPlayedAt(isoTemporalDateTime())
                             .playbackPercentage(0.0)
                             .entityId(it.id)
                             .build()
-                    )
-                }
+                    }
+
                 val input = CreateRecentlyPlayedInput(
                     images = course.images,
                     children = children,

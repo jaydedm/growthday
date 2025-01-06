@@ -22,10 +22,10 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -50,56 +50,49 @@ fun CourseOutlineView(
     viewModel: CourseOutlineViewModel = viewModel(),
 ) {
     val playerModel = rememberPlayerViewModel()
-    val currentMediaItem by playerModel.currentMediaItem.observeAsState(null)
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(currentMediaItem) {
-        viewModel.fetchCourseOutline(
-            currentMediaItem = currentMediaItem
-        )
-    }
-
-    if (state.isLoading) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top,
+        modifier = Modifier
+            .fillMaxSize()
+            .navigationBarsPadding()
+    ) {
+        if (state.isLoading) {
             CircularProgressIndicator()
-        }
-    } else {
-        state.courseOutline?.let { courseOutline ->
-            if (courseOutline.lessons.isNotEmpty()) {
-                LazyColumn(
-                    modifier = Modifier.navigationBarsPadding()
-                ) {
-                    items(courseOutline.lessons) { lesson ->
-                        OutlineLessonView(
-                            lesson = lesson,
-                            onLessonUpdate = { lessonId ->
-                                viewModel.updateLessonProgress(lessonId, 0.0)
-                                scope.launch {
-                                    playerModel.changeTrack(lessonId)
-                                }
-                            }
-                        )
-                    }
+        } else {
+            state.courseOutline?.let { courseOutline ->
+                if (courseOutline.certificate != null) {
+                    CourseCertificateBanner(certificate = courseOutline.certificate)
                 }
-            }
-
-            if (courseOutline.chapters.isNotEmpty()) {
                 LazyColumn {
-                    items(courseOutline.chapters) { chapter ->
-                        OutlineChapterView(
-                            chapter = chapter,
-                            onLessonUpdate = { lessonId ->
-                                viewModel.updateLessonProgress(lessonId, 0.0)
-                                scope.launch {
-                                    playerModel.changeTrack(lessonId)
+                    if (courseOutline.lessons.isNotEmpty()) {
+                        items(courseOutline.lessons) { lesson ->
+                            OutlineLessonView(
+                                lesson = lesson,
+                                onLessonUpdate = { lessonId ->
+                                    viewModel.updateLessonProgress(lessonId, 0.0)
+                                    scope.launch {
+                                        playerModel.changeTrack(lessonId)
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
+                    }
+                    if (courseOutline.chapters.isNotEmpty()) {
+                        items(courseOutline.chapters) { chapter ->
+                            OutlineChapterView(
+                                chapter = chapter,
+                                onLessonUpdate = { lessonId ->
+                                    viewModel.updateLessonProgress(lessonId, 0.0)
+                                    scope.launch {
+                                        playerModel.changeTrack(lessonId)
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
             }
@@ -118,12 +111,14 @@ private fun OutlineLessonView(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable { onLessonUpdate(lesson.lessonId) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         ListItem(
+            colors = ListItemDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.background,
+            ),
             headlineContent = {
                 Text(
                     text = lesson.title,
@@ -150,10 +145,13 @@ private fun OutlineChapterView(
     val expandedState = remember { mutableStateOf(initialExpanded) }
     val expanded by expandedState
 
-    Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)) {
+    Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
         Row {
             ListItem(
                 modifier = Modifier.clickable { expandedState.value = !expanded },
+                colors = ListItemDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
                 headlineContent = {
                     Text(
                         text = chapter.title,

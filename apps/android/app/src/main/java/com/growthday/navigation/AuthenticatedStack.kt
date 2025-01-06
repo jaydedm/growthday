@@ -13,6 +13,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -54,6 +55,7 @@ import com.growthday.enums.Entitlement
 import com.growthday.enums.PlayerMode
 import com.growthday.extensions.handleNavigation
 import com.growthday.models.AuthenticatedViewModel
+import com.growthday.models.BottomSheetViewModel
 import com.growthday.models.ChecklistViewModel
 import com.growthday.models.DashboardScreenModel
 import com.growthday.models.DeveloperOptionsModel
@@ -96,7 +98,9 @@ import com.growthday.services.analytics.TrackScreenEvents
 import com.growthday.ui.NoteDetailScreen
 import com.growthday.utils.DeepLinkHandler
 import com.growthday.utils.Identifiers
-import com.growthday.views.DialogContainer
+import com.growthday.views.BottomSheetProvider
+import com.growthday.views.DialogProvider
+import com.growthday.views.LocalBottomSheetModelProvider
 import com.growthday.views.LocalDialogModelProvider
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.PaywallView
@@ -131,6 +135,7 @@ fun AuthenticatedStack(
     val searchJournalModel: SearchJournalModel = hiltViewModel()
     val checklistViewModel: ChecklistViewModel = hiltViewModel()
     val dialogViewModel: DialogViewModel = viewModel()
+    val bottomSheetViewModel: BottomSheetViewModel = viewModel()
     val lifescoresViewModel: LifescoresViewModel = viewModel()
     val subscriptionPlan: SubscriptionPlan = viewModel()
     val mediaPlayerVisible by MediaPlayerUIState.isVisible.observeAsState(false)
@@ -216,14 +221,24 @@ fun AuthenticatedStack(
         LocalSearchJournalViewModelProvider provides searchJournalModel,
         LocalCheckListViewModelProvider provides checklistViewModel,
         LocalLifescoreViewModelProvider provides lifescoresViewModel,
-        LocalDialogModelProvider provides dialogViewModel
+        LocalDialogModelProvider provides dialogViewModel,
+        LocalBottomSheetModelProvider provides bottomSheetViewModel
     ) {
         val youStackScreens = YouStackScreens.All.getItems()
         Scaffold(
             // Needed to make some screens behind the status bar
             contentWindowInsets = getWindowInset(currentRoute, routesWithoutStatusBar),
             modifier = Modifier.testTag(Identifiers.Nav.AuthenticatedStack.title),
-            snackbarHost = { SnackbarHost(snackbarHostState) },
+            snackbarHost = {
+                SnackbarHost(snackbarHostState) { data ->
+                    Snackbar(
+                        snackbarData = data,
+                        actionColor = MaterialTheme.colorScheme.primary,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onBackground,
+                    )
+                }
+            },
             bottomBar = {
                 BottomBar(navController, showBottomBar)
             }
@@ -595,7 +610,8 @@ fun AuthenticatedStack(
                 }
             )
             MediaPlayerView(paddingValues)
-            DialogContainer()
+            DialogProvider()
+            BottomSheetProvider(paddingValues)
         }
     }
 }

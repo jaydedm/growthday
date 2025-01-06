@@ -2,10 +2,11 @@ package com.growthday.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.media3.common.MediaItem
 import com.amplifyframework.datastore.generated.model.Entity
 import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.domain.repository.RecentlyPlayedRepository
+import com.growthday.domain.usecase.GetCourseCertificateUseCase
+import com.growthday.domain.usecase.GetMediaItemFlowUseCase
 import com.growthday.extensions.getChildList
 import com.growthday.extensions.getCustomMetadata
 import com.growthday.models.state.CourseOutlineState
@@ -15,8 +16,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -24,9 +23,10 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CourseOutlineViewModel @Inject constructor(
-    private val recentlyPlayedRepository: RecentlyPlayedRepository
+    private val recentlyPlayedRepository: RecentlyPlayedRepository,
+    private val getCourseCertificate: GetCourseCertificateUseCase,
+    private val getMediaItemFlow: GetMediaItemFlowUseCase
 ) : ViewModel() {
-
     private val outline = MutableStateFlow<CourseOutline?>(null)
     private val progressUpdates = MutableStateFlow<Map<String, Double>>(emptyMap())
     private val isLoading = MutableStateFlow(false)
@@ -36,6 +36,9 @@ class CourseOutlineViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             updateOutlineWithProgress()
+        }
+        viewModelScope.launch {
+            observeMediaItem()
         }
     }
 
@@ -63,32 +66,19 @@ class CourseOutlineViewModel @Inject constructor(
             CourseOutlineState(null, null)
         )
 
-    fun fetchCourseOutline(currentMediaItem: MediaItem?) {
-        viewModelScope.launch {
-            val newParentId = currentMediaItem?.getCustomMetadata()?.parentId
-            if (newParentId != null && newParentId != state.value.parentId) {
-                flow {
-                    emit(getEntity(slugId = newParentId, withChildren = true))
-                }.onStart {
-                    isLoading.value = true
-                }.collect { course ->
-                    course?.let {
-                        courseEntity.value = course
-                        buildCourseOutline(it.getChildList())
-                    }
-                    isLoading.value = false
-                }
-            } else {
-                courseEntity.value?.getChildList()?.let {
-                    buildCourseOutline(it)
-                }
-            }
-        }
-    }
-
     private suspend fun buildCourseOutline(
-        children: List<Entity>
+        course: Entity
     ) {
+        var cert = outline.value?.certificate
+
+        if (
+            (cert == null && recentlyPlayed.value?.completeTime != null) ||
+            (cert != null && cert.entityId != course.id)
+        ) {
+            cert = getCourseCertificate.invoke(course.id)
+        }
+
+        val children = course.getChildList()
         val chapters = mutableListOf<Chapter>()
         val courseLessons = mutableListOf<Lesson>()
         val newProgressUpdates = mutableMapOf<String, Double>()
@@ -156,6 +146,7 @@ class CourseOutlineViewModel @Inject constructor(
                 courseId = children.first().rootEntityId,
                 lessons = courseLessons,
                 chapters = chapters,
+                certificate = cert,
                 progress = recentlyPlayed.value?.playbackPercentage ?: 0.0,
                 completeTime = recentlyPlayed.value?.completeTime
             )
@@ -170,6 +161,33 @@ class CourseOutlineViewModel @Inject constructor(
         }
     }
 
+    fun reset() {
+        outline.value = null
+        progressUpdates.value = emptyMap()
+    }
+
+    private suspend fun observeMediaItem() {
+        getMediaItemFlow.invoke().collect {
+            if (it != null) {
+                val newParentId = it.getCustomMetadata()?.parentId
+                if (newParentId != null && newParentId != courseEntity.value?.id) {
+                    isLoading.value = true
+                    getEntity(slugId = newParentId, withChildren = true)?.let {
+                        courseEntity.value = it
+                        buildCourseOutline(it)
+                    }
+                } else {
+                    courseEntity.value?.let {
+                        buildCourseOutline(it)
+                    }
+                }
+                isLoading.value = false
+            } else {
+                reset()
+            }
+        }
+    }
+
     // Whenever the last-updated RecentlyPlayed object receives an update,
     // update the course outline with the new progress
     private suspend fun updateOutlineWithProgress() {
@@ -177,7 +195,7 @@ class CourseOutlineViewModel @Inject constructor(
             it?.let { recentlyPlayed ->
                 courseEntity.value?.let { course ->
                     if (course.id == recentlyPlayed.entityId) {
-                        buildCourseOutline(course.getChildList())
+                        buildCourseOutline(course)
                     }
                 }
             }
