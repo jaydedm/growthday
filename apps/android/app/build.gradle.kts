@@ -31,8 +31,8 @@ android {
     applicationId = "com.growthday"
     minSdk = 29
     targetSdk = 35
-    versionCode = 5
-    versionName = "3.0.0"
+    versionCode = 6 // Gets overwritten by env value from CICD pipeline
+    versionName = "3.1.0"
     multiDexEnabled = true
     ndk {
       debugSymbolLevel = "FULL"
