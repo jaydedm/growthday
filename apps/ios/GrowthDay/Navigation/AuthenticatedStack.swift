@@ -82,7 +82,7 @@ struct AuthenticatedStack: View {
         .environment(mainTabNavigator)
         .task { await initializeData() }
         .onFirstAppear { streaks.onAppear() }
-        .paywall()
+        .paywall(fetchPolicy: .fetchCurrent)
         .onChange(of: player.errorMessage, perform: handlePlayerError)
         .sensoryFeedback(.success, trigger: isFeedbackModalPresented)
         .sheet(isPresented: isFeedbackModalPresentedBinding) {

@@ -5,6 +5,7 @@ import RevenueCatUI
 struct PaywallModifier: ViewModifier {
     let entitlements: [Entitlement]
     let placement: OfferPlacement
+    let fetchPolicy: CacheFetchPolicy
     @Binding var isPresenting: Bool
     @State var offering: RevenueCat.Offering? = nil
     
@@ -30,7 +31,19 @@ struct PaywallModifier: ViewModifier {
 }
 
 extension View {
-    func paywall(_ entitlements: [Entitlement] = Entitlement.baseSubscription, for placement: OfferPlacement = .none, isPresenting: Binding<Bool> = .constant(true)) -> some View {
-        self.modifier(PaywallModifier(entitlements: entitlements, placement: placement, isPresenting: isPresenting))
+    func paywall(
+        _ entitlements: [Entitlement] = Entitlement.baseSubscription,
+        for placement: OfferPlacement = .none,
+        fetchPolicy: CacheFetchPolicy = .notStaleCachedOrFetched,
+        isPresenting: Binding<Bool> = .constant(true)
+    ) -> some View {
+        self.modifier(
+            PaywallModifier(
+                entitlements: entitlements,
+                placement: placement,
+                fetchPolicy: fetchPolicy,
+                isPresenting: isPresenting
+            )
+        )
     }
 }

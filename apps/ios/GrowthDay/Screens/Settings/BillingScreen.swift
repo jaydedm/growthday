@@ -90,7 +90,7 @@ struct BillingScreen: View {
         if subscriptionPlan.status == .active {
             Button("Cancel Subscription") {
                 Task {
-                    if let customerInfo = await RevenueCatService.customerInfo(),
+                    if let customerInfo = await RevenueCatService.customerInfo(.fetchCurrent),
                        let url = URL(string: customerInfo.managementURL?.absoluteString ?? "")
                     {
                         openUrl(url)

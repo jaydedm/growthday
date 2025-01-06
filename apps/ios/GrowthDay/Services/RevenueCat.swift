@@ -73,9 +73,9 @@ class RevenueCatService {
         Purchases.shared.cachedCustomerInfo
     }
     
-    static func customerInfo() async -> CustomerInfo? {
+    static func customerInfo(_ fetchPolicy: CacheFetchPolicy = .notStaleCachedOrFetched) async -> CustomerInfo? {
         do {
-            return try await Purchases.shared.customerInfo()
+            return try await Purchases.shared.customerInfo(fetchPolicy: fetchPolicy)
         } catch let error {
             logger.error("Error fetching customer info: \(error.localizedDescription)")
         }
