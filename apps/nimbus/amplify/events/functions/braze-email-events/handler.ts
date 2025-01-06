@@ -123,7 +123,7 @@ function parseSQSMessage(record: SQSRecord): any {
  * @param responseData - Response data from Braze API
  * @returns Braze user information containing braze_id or external_id
  */
-function extractBrazeUser(
+export function extractBrazeUser(
   responseData: any
 ): { braze_id?: string; external_id?: string } | null {
   if (responseData && responseData.users && responseData.users.length > 0) {

@@ -73,9 +73,18 @@ export interface BrazeExportUserRequest {
  */
 export async function brazeExportUsers(
   brazeExportRequest: BrazeExportUserRequest,
-  logger: Logger
+  logger: Logger,
+  braze_api_key?: string
 ): Promise<AxiosResponse> {
   try {
+    logger.info('brazeExportRequest', { brazeExportRequest, braze_api_key });
+    if (braze_api_key) {
+      logger.info('Overriding cached Braze API key with the provided key.', {
+        braze_api_key
+      });
+      brazeApiKey = braze_api_key;
+    }
+
     logger.info('Starting Braze user export', { brazeExportRequest });
 
     const response = await brazeAxios.post<AxiosResponse>(
