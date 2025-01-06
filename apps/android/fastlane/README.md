@@ -39,6 +39,22 @@ Deploy a new version to the Google Play
 
 Build AAB
 
+### android build
+
+```sh
+[bundle exec] fastlane android build
+```
+
+Ensure app builds on presubmit
+
+### android set_version_name
+
+```sh
+[bundle exec] fastlane android set_version_name
+```
+
+Set version name
+
 ----
 
 This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.

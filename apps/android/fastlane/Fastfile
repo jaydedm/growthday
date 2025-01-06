@@ -14,6 +14,7 @@
 # update_fastlane
 
 default_platform(:android)
+require 'date'
 
 platform :android do
   desc "Runs all the tests"
@@ -63,9 +64,9 @@ platform :android do
       updated_version_code = version_codes[0] + 1
     end
   
-    increment_version_code(
-      version_code: updated_version_code,
-      gradle_file_path: "./app/build.gradle.kts"
+    android_set_version_code(
+      gradle_file: "./app/build.gradle.kts",
+      version_code: updated_version_code
     )
   end
 
@@ -73,6 +74,22 @@ platform :android do
     lane :build do
       gradle(task: "clean")
       gradle(task: "assembleDebug")
+  end
+
+  desc "Set version name"
+  lane :set_version_name do
+    starting_version = 3
+    launch_year = 2025
+    current_year = Date.today.year
+    year = current_year - launch_year + starting_version
+    current_week = Date.today.strftime('%W').to_i
+
+    version_name = "#{year}.#{current_week}"
+
+    android_set_version_name(
+      gradle_file: "./app/build.gradle.kts",
+      version_name: version_name
+    )
   end
 end
 # trigger build

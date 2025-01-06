@@ -141,6 +141,8 @@ jobs:
         with:
           fileName: "android_keystore.keystore"
           encodedString: ${{ secrets.KEYSTORE_FILE }}
+      - name: Set version name
+        run: bundle exec fastlane set_version_name
       - name: Build & Deploy Android release
         run: bundle exec fastlane deploy
         env:
