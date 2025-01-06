@@ -310,14 +310,20 @@ suspend fun Entity.fetchAssets(): List<Asset> {
  *
  * Builds and Attaches the [MediaMetadata] and [CustomMetadata] to a [MediaItem]
  */
-fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
+suspend fun Entity.prepareMediaItem(asset: Asset): MediaItem? {
     val parentId = if (entityType == EntityType.COURSE_LESSON) rootEntityId else null
+
+    val resourcesUrl = fetchAssets()
+        .filter { it.assetType == AssetType.PDF_URL && Uri.parse(it.locator).isAbsolute }
+        .mapNotNull { it.locator }
+        .joinToString(", ")
 
     val customMetadata = Bundle().apply {
         putString("parentId", parentId)
         putString("entityType", entityType.name)
         putString("assetType", asset.assetType.name)
         putString("shareUrl", getShareUrl())
+        putString("resourceUrls", resourcesUrl)
     }
 
     val metadata = MediaMetadata.Builder()
@@ -420,5 +426,6 @@ data class CustomMetadata(
     val entityType: EntityType,
     val assetType: AssetType,
     val shareUrl: String?,
-    val liveState: String?
+    val liveState: String?,
+    val resourceUrls: List<String>?
 )

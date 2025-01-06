@@ -1,5 +1,6 @@
 package com.growthday.extensions
 
+import android.net.Uri
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
@@ -93,13 +94,22 @@ fun MediaItem.getCustomMetadata(): CustomMetadata? {
             EntityType.valueOf(it)
         }
         entityType?.let {
+            val resourceUrlsString = mediaMetadata.extras?.getString("resourceUrls")
+
+            val resourceUrls = resourceUrlsString
+                ?.split(",")
+                ?.map { item -> item.trim() }
+                ?.filter { item -> Uri.parse(item).isAbsolute }
+                ?: emptyList()
+
             CustomMetadata(
                 parentId = mediaMetadata.extras?.getString("parentId"),
                 entityType = it,
                 assetType = mediaMetadata.extras?.getString("assetType")
                     ?.let { type -> AssetType.valueOf(type) } ?: AssetType.VIDEO_URL,
                 shareUrl = mediaMetadata.extras?.getString("shareUrl"),
-                liveState = mediaMetadata.extras?.getString("liveState")
+                liveState = mediaMetadata.extras?.getString("liveState"),
+                resourceUrls = resourceUrls
             )
         }
     } catch (e: Exception) {

@@ -36,19 +36,32 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowCircleDown
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,6 +84,7 @@ import com.amplifyframework.datastore.generated.model.EntityType
 import com.growthday.R
 import com.growthday.enums.PlayerMode
 import com.growthday.extensions.getCustomMetadata
+import com.growthday.extensions.hasResources
 import com.growthday.extensions.isAudioOnly
 import com.growthday.extensions.isLiveEvent
 import com.growthday.extensions.isTextLesson
@@ -91,6 +105,7 @@ import com.growthday.utils.KeepScreenOn
 import com.growthday.utils.handleLink
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @SuppressLint("UnusedBoxWithConstraintsScope")
@@ -375,6 +390,7 @@ private fun MiniPlayer() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DefaultPlayer() {
     val playerModel = rememberPlayerViewModel()
@@ -434,9 +450,49 @@ private fun DefaultPlayer() {
     }
 
     @Composable
+    fun ResourcesButton(isShowingResources: MutableState<Boolean>) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start
+        ) {
+            Row(
+                modifier = Modifier
+                    .padding(vertical = 8.dp, horizontal = 12.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        shape = RoundedCornerShape(50)
+                    )
+                    .padding(vertical = 8.dp, horizontal = 12.dp)
+                    .clickable {
+                        isShowingResources.value = !isShowingResources.value
+                    },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.resources),
+                    style = typography(TextVariant.ButtonSmall),
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Icon(
+                    imageVector = Icons.Outlined.ArrowCircleDown,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+
+    @Composable
     fun ContentDescription() {
         val scrollableState = rememberScrollState()
         var descriptionExpanded by remember { mutableStateOf(false) }
+        val resources = currentMediaItem?.getCustomMetadata()?.resourceUrls
+        val isShowingResources = rememberSaveable { mutableStateOf(false) }
+        val scope = rememberCoroutineScope()
+        val resourceState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -454,6 +510,30 @@ private fun DefaultPlayer() {
         ) {
             MediaItemDescriptionButton(descriptionExpanded) { isExpanded ->
                 descriptionExpanded = isExpanded
+            }
+        }
+
+        if (currentMediaItem?.hasResources() == true) {
+            ResourcesButton(isShowingResources)
+        }
+
+        if (isShowingResources.value) {
+            ModalBottomSheet(
+                containerColor = MaterialTheme.colorScheme.background,
+                onDismissRequest = {
+                    scope.launch {
+                        resourceState.hide()
+                        isShowingResources.value = false
+                    }
+                },
+                sheetState = resourceState
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ResourcesSheet(resources)
+                }
             }
         }
     }

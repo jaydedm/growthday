@@ -52,8 +52,7 @@ abstract class MediaPlayerViewModel(
     val currentPosition: LiveData<Long> get() = statusListener.currentPosition
     val currentMediaItem: LiveData<MediaItem?> get() = statusListener.currentMediaItem
     val mediaItemDuration: LiveData<Long> get() = statusListener.mediaItemDuration
-    val recentlyPlayed: StateFlow<RecentlyPlayed?> =
-        recentlyPlayedRepository.lastUpdatedRecentlyPlayed
+    val recentlyPlayed: StateFlow<RecentlyPlayed?> = recentlyPlayedRepository.lastUpdatedRecentlyPlayed
     val playbackSpeed = MutableLiveData(PlaybackSpeedOptions.x1)
 
     fun initialize() {
@@ -264,7 +263,6 @@ enum class PlayerState {
     LOADING,
     ERROR,
     READY,
-    BANNER,
 }
 
 @HiltViewModel

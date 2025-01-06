@@ -15,3 +15,7 @@ fun MediaItem.isLiveEvent(): Boolean {
 fun MediaItem.isAudioOnly(): Boolean {
     return this.mediaMetadata.mediaType == MediaMetadata.MEDIA_TYPE_AUDIO_BOOK
 }
+
+fun MediaItem.hasResources(): Boolean {
+    return this.getCustomMetadata()?.resourceUrls?.isNotEmpty() == true
+}

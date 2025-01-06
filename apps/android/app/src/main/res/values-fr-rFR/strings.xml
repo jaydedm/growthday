@@ -611,4 +611,7 @@
     <item quantity="one">L\'événement commence dans %d minute</item>
     <item quantity="other">L\'événement commence dans %d minutes</item>
   </plurals>
+  <string name="resources">Ressources</string>
+  <string name="downloading_file">Téléchargement du fichier…</string>
+  <string name="failed_to_download_file">Échec du téléchargement du fichier</string>
 </resources>
