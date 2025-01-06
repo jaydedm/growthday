@@ -122,7 +122,11 @@ export function BuyTeamsForm() {
                 purchase seats for:
               </Trans>
             </Typography>
-            <Typography display={'flex'} alignItems={'center'}>
+            <Typography
+              component="div"
+              display={'flex'}
+              alignItems={'center'}
+            >
               <Trans id="settings.teams.buy.price">
                 <StripePrice
                   stripePrice={priceIdsMap[priceId]?.data}
