@@ -280,7 +280,6 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MiniPlayer() {
     val playerModel = rememberPlayerViewModel()
@@ -320,13 +319,12 @@ private fun MiniPlayer() {
     fun DefaultContent() {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.heightIn(0.dp, 68.dp)
         ) {
             val configuration = LocalConfiguration.current
-            var maxMarqueeWidth =
+            val maxMarqueeWidth =
                 if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) {
-                    215.dp
+                    156.dp
                 } else {
                     Dp.Unspecified
                 }
@@ -351,29 +349,35 @@ private fun MiniPlayer() {
 
     @Composable
     fun Controls() {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             if (!isTextLesson) {
+                val buttonSize = 24.dp
                 if (isPlaying) {
-                    PauseButton()
+                    PauseButton(
+                        buttonSize = buttonSize,
+                        canModify = false
+                    )
                 } else {
-                    PlayButton()
+                    PlayButton(
+                        buttonSize = buttonSize,
+                        canModify = false
+                    )
                 }
             }
             CloseButton()
         }
     }
 
-    Column(modifier = Modifier.clickable {
-        MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
-    }) {
+    Column(
+        modifier = Modifier.clickable {
+            MediaPlayerUIState.mode.postValue(PlayerMode.FULL)
+        }
+    ) {
         Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(end = 8.dp)
                 .height(68.dp)
                 .graphicsLayer(alpha = 1f - dragProgress)
         ) {

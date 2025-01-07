@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsCompat
@@ -380,11 +381,15 @@ fun SettingsButton(modifier: Modifier? = Modifier) {
 }
 
 @Composable
-fun PauseButton() {
+fun PauseButton(
+    buttonSize: Dp = 120.dp,
+    canModify: Boolean = true
+) {
+    var size = buttonSize
     val playerModel = rememberPlayerViewModel()
     val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
-    var size = 120.dp
-    if (dragProgress < 0.3f) {
+
+    if (dragProgress < 0.3f && canModify) {
         size = 35.dp
     }
     IconButton(
@@ -403,17 +408,22 @@ fun PauseButton() {
 }
 
 @Composable
-fun PlayButton() {
+fun PlayButton(
+    buttonSize: Dp = 120.dp,
+    canModify: Boolean = true
+) {
+    var size = buttonSize
     val playerModel = rememberPlayerViewModel()
     val dragProgress by MediaPlayerUIState.dragProgress.observeAsState(0f)
-    var size = 120.dp
-    if (dragProgress < 0.3f) {
+    if (dragProgress < 0.3f && canModify) {
         size = 35.dp
     }
-    IconButton(onClick = {
-        playerModel.play()
-        MediaPlayerUIState.resetLastControlInteractionTime()
-    }) {
+    IconButton(
+        onClick = {
+            playerModel.play()
+            MediaPlayerUIState.resetLastControlInteractionTime()
+        }
+    ) {
         Icon(
             painterResource(R.drawable.play_mini),
             modifier = Modifier.size(size),
