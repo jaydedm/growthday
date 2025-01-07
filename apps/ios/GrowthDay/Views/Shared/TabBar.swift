@@ -21,16 +21,18 @@ struct TabBar: View {
 
                             Spacer()
                             
-                            Text(tabBarItem.text)
-                                .typography(.heading5)
-                                .foregroundStyle(textColor)
-                                .padding(.vertical, 12)
-                                .frame(maxWidth: .infinity)
-                                .onTapGesture {
-                                    withAnimation(.snappy) {
-                                        selectedTab = tabBarItem
-                                    }
+                            Button(action: {
+                                withAnimation(.snappy) {
+                                    selectedTab = tabBarItem
                                 }
+                            }) {
+                                Text(tabBarItem.text)
+                                    .typography(.heading5)
+                                    .foregroundStyle(textColor)
+                                    .padding(.vertical, 12)
+                            }
+                            .locked(tabBarItem.requiredEntitlements)
+                            .buttonStyle(.plain)
                             
                             Spacer()
                         }
@@ -63,6 +65,12 @@ struct TabBar: View {
 
 struct TabBarItem: Hashable {
     var text: String
+    var requiredEntitlements: [Entitlement]
+    
+    init(text: String, requiredEntitlements: [Entitlement] = []) {
+        self.text = text
+        self.requiredEntitlements = requiredEntitlements
+    }
     
     static func == (lhs: TabBarItem, rhs: TabBarItem) -> Bool {
         lhs.text == rhs.text

@@ -55,6 +55,7 @@ struct YouStack: View {
                     MenuItem(iconName: "logout", title: "Log out", action: {
                         Task {
                             await authSession.signOut()
+                            RevenueCatService.signOut()
                             // clear app storage
                             let defaults = UserDefaults.standard
                             if let bundleID = Bundle.main.bundleIdentifier {

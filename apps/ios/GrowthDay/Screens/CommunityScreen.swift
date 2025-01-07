@@ -8,7 +8,10 @@ struct CommunityScreen: View {
     
     let tabBarItems = [
         TabBarItem(text: "Feed"),
-        TabBarItem(text: "Chat"),
+        TabBarItem(
+            text: "Chat",
+            requiredEntitlements: Entitlement.baseSubscription
+        ),
         TabBarItem(text: "Meetups")
     ]
     
