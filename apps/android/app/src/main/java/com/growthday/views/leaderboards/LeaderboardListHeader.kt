@@ -30,8 +30,8 @@ fun LeaderboardListHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = LeaderboardItemStyles.horizontalPadding)
                 .background(color = MaterialTheme.colorScheme.surfaceVariant)
+                .padding(horizontal = LeaderboardItemStyles.horizontalPadding)
                 .height(LeaderboardItemStyles.itemHeight)
         ) {
             Row(
