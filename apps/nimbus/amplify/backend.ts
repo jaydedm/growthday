@@ -315,12 +315,11 @@ addBaselineTagsToFunctions(
 );
 
 enabledXrayInLambdas(
-  backend.getPaymentMethodHandler.resources.cfnResources.cfnFunction,
-  backend.updatePaymentMethodHandler.resources.cfnResources.cfnFunction,
-  backend.addPaymentMethodHandler.resources.cfnResources.cfnFunction,
-  backend.processPurchaseHandler.resources.cfnResources.cfnFunction
+  backend.getPaymentMethodHandler,
+  backend.updatePaymentMethodHandler,
+  backend.addPaymentMethodHandler,
+  backend.processPurchaseHandler
 );
 
 createGiftSubscriptionWorkflow(backend);
 createTeamInviteWorkflow(backend);
-// TODO: Give these lambda post signup worker SQS permission

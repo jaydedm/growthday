@@ -25,10 +25,18 @@ import {
   assertStripeExistingPurchasesValidation,
   assertStripeIntentValidation
 } from './validations';
+import { Tracer } from '@aws-lambda-powertools/tracer';
+import { captureLambdaHandler } from '@aws-lambda-powertools/tracer/middleware';
+import middy from '@middy/core';
 
 const logger = new Logger({
   serviceName: 'ProcessPurchaseHandler',
   logLevel: env.LOG_LEVEL as LogLevel
+});
+
+const tracer = new Tracer({
+  serviceName: 'ProcessPurchaseHandler',
+  captureHTTPsRequests: true
 });
 
 export type PurchaseType = {
@@ -38,7 +46,7 @@ export type PurchaseType = {
   offeringId: string;
 };
 
-export const handler: Schema['processPurchase']['functionHandler'] = async (
+const lambdaHandler: Schema['processPurchase']['functionHandler'] = async (
   event
 ) => {
   logger.info('ProcessPurchase handler started', { event });
@@ -47,11 +55,22 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
     assertAuthValidation(event);
     const { username } = event.identity as AppSyncIdentityCognito;
 
+    tracer.putAnnotation('username', username);
+
     logger.debug('Processing purchase offer input', {
       arguments: event.arguments,
       identity: event.identity
     });
 
+    // Create a type guard for segment
+    const segment = tracer.getSegment();
+    if (!segment) {
+      throw new Error('No segment available');
+    }
+
+    // Process Input subsegment
+    const processInputSubsegment = segment.addNewSubsegment('processInput');
+    tracer.setSegment(processInputSubsegment);
     const { stripeIntents, membership, subscriptions, offers } = processInput(
       event.arguments
     );
@@ -63,9 +82,31 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
       offers
     });
 
+    processInputSubsegment.close();
+    tracer.setSegment(processInputSubsegment.parent);
+
+    tracer.putMetadata('purchaseDetails', {
+      hasStripeIntents: !!stripeIntents?.length,
+      hasMembership: !!membership,
+      subscriptionCount: subscriptions?.length || 0,
+      offersCount: offers?.length || 0
+    });
+
     if (stripeIntents?.length) {
       logger.debug('Processing stripe intents', { stripeIntents });
-      return verifyPaymentIntents(stripeIntents);
+      const currentSegment = tracer.getSegment();
+      if (!currentSegment) {
+        throw new Error('No segment available');
+      }
+
+      const verifyIntentsSubsegment = currentSegment.addNewSubsegment(
+        'verifyPaymentIntents'
+      );
+      tracer.setSegment(verifyIntentsSubsegment);
+      const result = await verifyPaymentIntents(stripeIntents);
+      verifyIntentsSubsegment.close();
+      tracer.setSegment(verifyIntentsSubsegment.parent);
+      return result;
     }
 
     if (subscriptions?.length || offers?.length || membership) {
@@ -78,6 +119,16 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
         priceIds
       } = event.arguments;
 
+      const currentSegment = tracer.getSegment();
+      if (!currentSegment) {
+        throw new Error('No segment available');
+      }
+
+      // List offerings subsegment
+      const offeringsSubsegment = currentSegment.addNewSubsegment(
+        'listOfferingDetails'
+      );
+      tracer.setSegment(offeringsSubsegment);
       const offeringDetailsMap = await listOfferingDetails(
         {
           offeringIds,
@@ -85,13 +136,20 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
         },
         logger
       );
+      offeringsSubsegment.close();
+      tracer.setSegment(offeringsSubsegment.parent);
 
       const freePriceIds = priceIds.filter(
         (priceId) => priceId && offeringDetailsMap[priceId]?.skipCreditCard
       ) as string[];
 
       const allPriceIdsAreFree = priceIds.length === freePriceIds.length;
+      tracer.putAnnotation('hasFreeProducts', freePriceIds.length > 0);
+      tracer.putAnnotation('allProductsFree', allPriceIdsAreFree);
 
+      // Get user info subsegment
+      const userInfoSubsegment = currentSegment.addNewSubsegment('getUserInfo');
+      tracer.setSegment(userInfoSubsegment);
       const userInfo = await getUserInfo(
         logger,
         username,
@@ -99,19 +157,26 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
         allPriceIdsAreFree
       );
       logger.debug('User info retrieved', { userInfo });
+      userInfoSubsegment.close();
+      tracer.setSegment(userInfoSubsegment.parent);
 
       if (freePriceIds.length) {
+        const freeProcessingSubsegment = currentSegment.addNewSubsegment(
+          'processFreePurchases'
+        );
+        tracer.setSegment(freeProcessingSubsegment);
         logger.debug('Processing free purchases', {
           freePriceIds,
           userInfo,
           offeringDetailsMap
         });
-
         await processFreePurchases({
           priceIds: freePriceIds,
           userInfo,
           offeringDetailsMap
         });
+        freeProcessingSubsegment.close();
+        tracer.setSegment(freeProcessingSubsegment.parent);
       }
 
       const purchaseMetadata: PurchaseMetadata = {
@@ -144,6 +209,9 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
             !offeringDetailsMap[subscription.priceId]?.skipCreditCard
         ) ?? [];
 
+      const purchaseProcessingSubsegment =
+        currentSegment.addNewSubsegment('processPurchases');
+      tracer.setSegment(purchaseProcessingSubsegment);
       const result = await processPurchases({
         membership: paidMembership,
         subscriptions: paidSubscriptions,
@@ -154,10 +222,15 @@ export const handler: Schema['processPurchase']['functionHandler'] = async (
         offeringDetailsMap
       });
       logger.info('Processing purchases completed', { result });
+      purchaseProcessingSubsegment.close();
+      tracer.setSegment(purchaseProcessingSubsegment.parent);
+
+      tracer.putMetadata('purchaseResult', result);
       return result;
     }
   } catch (error) {
     logger.error('Error in ProcessPurchase handler', { error });
+    tracer.addErrorAsMetadata(error as Error);
     throw error;
   }
 
@@ -490,3 +563,8 @@ async function processPurchases({
     success: true
   };
 }
+
+// Wrap the handler with middy
+export const handler = middy(lambdaHandler)
+  // Use the middleware by passing the Tracer instance as a parameter
+  .use(captureLambdaHandler(tracer));
