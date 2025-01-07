@@ -23,6 +23,7 @@ import { DashboardTabs } from './components/dashboard/dashboard-tabs';
 import { DashboardStreak } from './components/dashboard/streak/dashboard-streak';
 import { DashboardStreakCard } from './components/dashboard/streak/dashboard-streak-card';
 import { createWeekDates } from './components/dashboard/utils/week-dates';
+import { getChecklistQuery, listDailyRecurringChecklistItemsQuery } from '@/api/checklists/queries';
 
 const DashboardDatepicker = dynamic(
   () =>
@@ -62,6 +63,12 @@ export default async function Dashboard({
     );
     queryClient.prefetchQuery(
       getDashboardStreakQuery(graphqlClient, user.id, startOfWeek)
+    );
+    queryClient.prefetchQuery(
+      getChecklistQuery(graphqlClient, user.id, date)
+    );
+    queryClient.prefetchQuery(
+      listDailyRecurringChecklistItemsQuery(graphqlClient, user.id)
     );
   }
 
