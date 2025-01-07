@@ -7,17 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		03512FB4FEF656602094F31A /* (null) in Sources */ = {isa = PBXBuildFile; };
-		0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		16828BD794F2A1191927ED71 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		1A175279C638A7CC885564DB /* (null) in Sources */ = {isa = PBXBuildFile; };
-		1B0EC679A497196CB74BC220 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		28D587D390C46D4775F88DE6 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		2E7822109E2BB66A8E9309AA /* (null) in Sources */ = {isa = PBXBuildFile; };
-		2E856B0435F0C7E07613EED0 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		42CB881B35BACFEFD60FBD6D /* (null) in Sources */ = {isa = PBXBuildFile; };
-		4A1576EBC3809B45AABF57D6 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		03512FB4FEF656602094F31A /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		0E02B5C8B0F3062243E7A7F5 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		16828BD794F2A1191927ED71 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		1A175279C638A7CC885564DB /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		1B0EC679A497196CB74BC220 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		28D587D390C46D4775F88DE6 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		2E7822109E2BB66A8E9309AA /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		2E856B0435F0C7E07613EED0 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		42CB881B35BACFEFD60FBD6D /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		4A1576EBC3809B45AABF57D6 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		4A44758DCA41ED22DD7AEFD2 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
 		4C0742742C864489000A792E /* ChecklistSnackbarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */; };
 		4C0742762C8644A9000A792E /* ChecklistSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */; };
 		4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */; };
@@ -3199,7 +3199,7 @@
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
-				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
+				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
 				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
@@ -3926,12 +3926,12 @@
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				C01147062CDEE6A3001E892B /* TrialStartedScreen.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
-				1A175279C638A7CC885564DB /* (null) in Sources */,
+				1A175279C638A7CC885564DB /* BuildFile in Sources */,
 				52E080322CB5B22C0056B4B8 /* AppEnvironment.swift in Sources */,
-				16828BD794F2A1191927ED71 /* (null) in Sources */,
-				03512FB4FEF656602094F31A /* (null) in Sources */,
+				16828BD794F2A1191927ED71 /* BuildFile in Sources */,
+				03512FB4FEF656602094F31A /* BuildFile in Sources */,
 				52E080282CB4AF140056B4B8 /* AnimationUtils.swift in Sources */,
-				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
+				4A1576EBC3809B45AABF57D6 /* BuildFile in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
 				52E0802D2CB597F10056B4B8 /* DashboardBackgroundImage.swift in Sources */,
 				52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */,
@@ -3991,9 +3991,9 @@
 				C01146FA2CDDC20F001E892B /* UpsellValueScreen.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
 				7C2A76872C730F4300A9786C /* ReferralStep3.swift in Sources */,
-				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
-				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
-				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
+				0E02B5C8B0F3062243E7A7F5 /* BuildFile in Sources */,
+				2E7822109E2BB66A8E9309AA /* BuildFile in Sources */,
+				4A44758DCA41ED22DD7AEFD2 /* BuildFile in Sources */,
 				528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */,
 				7C2FA0602C80580D009DE413 /* UserPublicProfileView.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
@@ -4019,8 +4019,8 @@
 				7C4B5EFE2D1ED6AB00820681 /* CourseCertificateView.swift in Sources */,
 				7C4B5EFF2D1ED6AB00820681 /* CertificateList.swift in Sources */,
 				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
-				1B0EC679A497196CB74BC220 /* (null) in Sources */,
-				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
+				1B0EC679A497196CB74BC220 /* BuildFile in Sources */,
+				42CB881B35BACFEFD60FBD6D /* BuildFile in Sources */,
 				7C96E3972C6B5239002241F1 /* FeedbackImage.swift in Sources */,
 				7C2FA0372C804DD1009DE413 /* UserProfileBioSection.swift in Sources */,
 				7C1C21002C89FEBC00F55C44 /* ChallengeBottomBar.swift in Sources */,
@@ -4116,11 +4116,11 @@
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				52BA6B8A2CDE5A2600298B07 /* DashboardStreakCard.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
-				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
+				2E856B0435F0C7E07613EED0 /* BuildFile in Sources */,
 				7C2A768D2C7319B600A9786C /* ReferralScreen.swift in Sources */,
 				C017DEBD2CE4817000661952 /* NotificationScreen.swift in Sources */,
-				28D587D390C46D4775F88DE6 /* (null) in Sources */,
-				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				28D587D390C46D4775F88DE6 /* BuildFile in Sources */,
+				28D587D390C46D4775F88DE6 /* BuildFile in Sources */,
 				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
 				7C4F3D1E2CBE975C0063397A /* Calendar.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
@@ -4367,7 +4367,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 3.0.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4423,7 +4423,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 3.0.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4452,7 +4452,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -4478,7 +4478,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4504,7 +4504,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -4527,7 +4527,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -4547,7 +4547,7 @@
 				DEVELOPMENT_TEAM = 2N8C7P4THJ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayE2ETests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -4566,7 +4566,7 @@
 				DEVELOPMENT_TEAM = 2N8C7P4THJ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.growthday.GrowthDayE2ETests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -4629,7 +4629,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */ = {
+		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/auth0/JWTDecode.swift";
 			requirement = {
@@ -4754,7 +4754,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		5219E8CE2CA2F8D700FF579B /* JWTDecode */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */;
+			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */;
 			productName = JWTDecode;
 		};
 		527405952BB371EB00E1AEE9 /* Rudder */ = {
