@@ -151,6 +151,7 @@ export const handler: PreSignUpTriggerHandler = async (event) => {
 
     // set the autoConfirmUser to true so that the user doesn't have to confirm the signup
     event.response.autoConfirmUser = true;
+    event.response.autoVerifyEmail = true;
     logger.debug('User auto-confirmed');
     return event;
   } catch (error: any) {
