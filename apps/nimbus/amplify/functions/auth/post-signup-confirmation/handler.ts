@@ -2,6 +2,7 @@ import { env } from '$amplify/env/post-signup-confirmation';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import type { PostConfirmationTriggerHandler } from 'aws-lambda';
+import { updateUserAttributes } from '../../utils/cognito';
 import { invokePostSignupWorker } from '../post-signup-worker/invoke';
 
 // Initialize the logger with a specific log level and service name
@@ -22,6 +23,8 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
   logger.debug('Received event', { event });
 
   const {
+    userPoolId,
+    userName,
     request: {
       userAttributes: {
         sub,
@@ -29,19 +32,37 @@ export const handler: PostConfirmationTriggerHandler = async (event) => {
         given_name,
         family_name,
         name,
-        'custom:uuid': customUuidInput
+        'custom:uuid': customUuidInput,
+        'custom:migrated_user': migratedUserFlag
       }
     }
   } = event;
 
-  await invokePostSignupWorker({
-    uuid: customUuidInput,
-    email,
-    userName: sub,
-    userAttributes: { given_name, family_name, name }
-  });
-
-  logger.debug('Post signup async tasks queued');
+  switch (event.triggerSource) {
+    case 'PostConfirmation_ConfirmForgotPassword':
+      if (migratedUserFlag) {
+        logger.debug('Cleaning up migrated_user flag');
+        await updateUserAttributes(
+          {
+            userPoolId,
+            username: userName
+          },
+          {
+            'custom:migrated_user': 'false'
+          }
+        );
+      }
+      break;
+    case 'PostConfirmation_ConfirmSignUp':
+      await invokePostSignupWorker({
+        uuid: customUuidInput,
+        email,
+        userName: sub,
+        userAttributes: { given_name, family_name, name }
+      });
+      logger.debug('Post signup async tasks queued');
+      break;
+  }
 
   return event;
 };
