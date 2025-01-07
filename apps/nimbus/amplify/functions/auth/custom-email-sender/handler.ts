@@ -1,6 +1,5 @@
 import * as encryptionSdk from '@aws-crypto/client-node';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import axios from 'axios';
 import * as b64 from 'base64-js';
 import * as querystring from 'querystring';
@@ -43,8 +42,9 @@ export async function handler(event: any): Promise<void> {
 
       case 'CustomEmailSender_ForgotPassword':
       case 'CustomEmailSender_ResendCode':
-        LOGGER.info('Handling ForgotPassword/ResendCode trigger');
-        await handlePasswordReset(event);
+      case 'CustomEmailSender_UpdateUserAttribute':
+        LOGGER.info('Handling OTP trigger');
+        await handleOtpEvent(event);
         break;
 
       default:
@@ -59,7 +59,7 @@ export async function handler(event: any): Promise<void> {
   }
 }
 
-async function handlePasswordReset(event: any): Promise<void> {
+async function handleOtpEvent(event: any): Promise<void> {
   const brazeConnectionInfo = await getBrazeConnectionInformation();
   LOGGER.debug('Braze connection info', { brazeConnectionInfo });
 
@@ -79,9 +79,10 @@ async function handlePasswordReset(event: any): Promise<void> {
 
   const brazeUser = extractBrazeUser(exportResponse.data);
   if (!brazeUser?.braze_id && !brazeUser?.external_id) {
-    LOGGER.error('User not found in Braze', { email });
     // TODO: In this case we cannot send an email so we need to create the user in Braze first?
-    return;
+    // Lambdas need to fail loud to tell the service the invocation failed and get cloudwatch
+    // updated correctly
+    throw new Error(`User '${email}' does not exist in Braze`)
   }
 
   const plainTextCode = event.request.code
