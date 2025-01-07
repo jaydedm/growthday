@@ -1,5 +1,6 @@
 package com.growthday.models.state
 
+import com.amplifyframework.datastore.generated.model.CourseCertificate
 import com.amplifyframework.datastore.generated.model.UserProfile
 
 sealed interface ProfileState {
@@ -10,6 +11,7 @@ sealed interface ProfileState {
 
     data class Data(
         val profile: UserProfile?,
+        val certificates: List<CourseCertificate> = emptyList(),
         val isSubmitting: Boolean = false,
         val editSocialBottomSheetState: EditSocialBottomSheetState = EditSocialBottomSheetState(),
         val editSettingsBottomSheetState: EditSettingsBottomSheetState = EditSettingsBottomSheetState(),

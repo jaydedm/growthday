@@ -51,6 +51,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.amplifyframework.core.model.temporal.Temporal
 import com.amplifyframework.datastore.generated.model.CdnImage
+import com.amplifyframework.datastore.generated.model.CourseCertificate
 import com.growthday.R
 import com.growthday.models.INSTAGRAM_BASE_URL
 import com.growthday.models.LINKEDIN_BASE_URL
@@ -66,6 +67,7 @@ import com.growthday.utils.Formatters.extractYear
 import com.growthday.utils.ProfileImageUpload
 import com.growthday.views.CoverComponent
 import com.growthday.views.ProfileImageComponent
+import com.growthday.views.certificates.certificatesList
 
 @Composable
 fun MyProfileScreen(
@@ -103,8 +105,12 @@ fun MyProfileScreen(
                             instagram = data.profile?.socialMediaLinks?.instagram,
                             linkedin = data.profile?.socialMediaLinks?.linkedin,
                             website = data.profile?.socialMediaLinks?.website,
+                            certificates = data.certificates,
                             onUpdateBio = viewModel::onUpdateBio,
-                            onOpenProfileBottomSheet = viewModel::onOpenEditProfileBottomSheet
+                            onOpenProfileBottomSheet = viewModel::onOpenEditProfileBottomSheet,
+                            onLoadMoreCertificates = {
+                                viewModel.loadMoreCertificates()
+                            }
                         )
                     }
                 }
@@ -208,8 +214,10 @@ private fun ProfileContent(
     instagram: String?,
     linkedin: String?,
     website: String?,
+    certificates: List<CourseCertificate>,
     onUpdateBio: (String) -> Unit,
     onOpenProfileBottomSheet: (EditSocialMediaBottomSheetType) -> Unit,
+    onLoadMoreCertificates: () -> Unit,
 ) {
     LazyColumn(modifier = Modifier.padding(vertical = 16.dp)) {
         item {
@@ -248,8 +256,12 @@ private fun ProfileContent(
             Spacer(modifier = Modifier.height(28.dp))
         }
 
-        item {
-            PostsComponent()
+        if (certificates.isEmpty().not()) {
+            certificatesList(
+                certificates = certificates,
+                onLoadCertificates = onLoadMoreCertificates,
+                actionsEnabled = true
+            )
         }
     }
 }

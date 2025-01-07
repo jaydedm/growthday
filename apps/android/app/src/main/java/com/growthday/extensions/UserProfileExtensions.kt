@@ -2,26 +2,20 @@ package com.growthday.extensions
 
 import com.amplifyframework.core.model.LazyModelList
 import com.amplifyframework.core.model.LoadedModelList
+import com.amplifyframework.core.model.PaginationToken
 import com.amplifyframework.datastore.generated.model.CourseCertificate
 import com.amplifyframework.datastore.generated.model.UserProfile
 
-suspend fun UserProfile.loadCertifications(): List<CourseCertificate> {
-    var loadedCertificates = mutableListOf<CourseCertificate>()
+suspend fun UserProfile.loadCertificates(nextToken: PaginationToken? = null): Pair<List<CourseCertificate>, PaginationToken?> {
     val userCerts = certificates
-    when (userCerts) {
+    return when (userCerts) {
         is LoadedModelList -> {
-            loadedCertificates.addAll(userCerts.items)
+            Pair(userCerts.items, null)
         }
 
         is LazyModelList -> {
-            var page = userCerts.fetchPage()
-            loadedCertificates.addAll(page.items)
-            while (page.hasNextPage) {
-                val nextToken = page.nextToken
-                page = userCerts.fetchPage(nextToken)
-                loadedCertificates.addAll(page.items)
-            }
+            val page = userCerts.fetchPage(nextToken)
+            Pair(page.items, page.nextToken)
         }
     }
-    return loadedCertificates
 }

@@ -43,6 +43,7 @@ import com.growthday.models.Lesson
 import com.growthday.models.mediaPlayer.rememberPlayerViewModel
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
+import com.growthday.views.certificates.CourseCertificateBanner
 import kotlinx.coroutines.launch
 
 @Composable

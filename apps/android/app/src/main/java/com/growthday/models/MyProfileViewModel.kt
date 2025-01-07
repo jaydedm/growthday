@@ -3,11 +3,14 @@ package com.growthday.models
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.amplifyframework.core.model.PaginationToken
 import com.amplifyframework.datastore.generated.model.CdnImage
+import com.amplifyframework.datastore.generated.model.CourseCertificate
 import com.amplifyframework.datastore.generated.model.SocialMediaLinks
 import com.amplifyframework.datastore.generated.model.UserProfile
 import com.growthday.domain.usecase.GetUserProfileUseCase
 import com.growthday.domain.usecase.UpdateUserProfileUseCase
+import com.growthday.extensions.loadCertificates
 import com.growthday.models.state.EditSettingsBottomSheetState
 import com.growthday.models.state.EditSettingsBottomSheetType
 import com.growthday.models.state.EditSocialBottomSheetState
@@ -33,7 +36,8 @@ class MyProfileViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
 ) : ViewModel() {
-
+    private val certificatesNextToken = MutableStateFlow<PaginationToken?>(null)
+    private val certificates = MutableStateFlow<List<CourseCertificate>>(emptyList())
     private val userResponse = MutableStateFlow<Response<UserProfile?>>(Response.Loading)
     private val userProfile = MutableStateFlow<UserProfile?>(null)
     private val editSocialBottomSheetState = MutableStateFlow(EditSocialBottomSheetState())
@@ -42,14 +46,15 @@ class MyProfileViewModel @Inject constructor(
     val loadingState = MutableStateFlow(false)
 
     init {
-        fetchUserProfile()
+        viewModelScope.launch {
+            fetchUserProfile()
+            fetchCertificates()
+        }
     }
 
-    private fun fetchUserProfile() {
-        viewModelScope.launch {
-            getUserProfileUseCase.invoke().collect { state ->
-                userResponse.value = state
-            }
+    private suspend fun fetchUserProfile() {
+        getUserProfileUseCase.invoke().collect { state ->
+            userResponse.value = state
         }
     }
 
@@ -57,8 +62,9 @@ class MyProfileViewModel @Inject constructor(
         userResponse,
         editSocialBottomSheetState,
         editSettingsBottomSheetState,
-        onUploadImageState
-    ) { response, editSocialSheetState, editSettingsSheetState, uploadImageState ->
+        onUploadImageState,
+        certificates
+    ) { response, editSocialSheetState, editSettingsSheetState, uploadImageState, certs ->
         when (response) {
             is Response.Success -> {
                 loadingState.value = false
@@ -67,7 +73,8 @@ class MyProfileViewModel @Inject constructor(
                     profile = response.data,
                     editSocialBottomSheetState = editSocialSheetState,
                     editSettingsBottomSheetState = editSettingsSheetState,
-                    uploadImageState = uploadImageState
+                    uploadImageState = uploadImageState,
+                    certificates = certs
                 )
             }
 
@@ -92,6 +99,25 @@ class MyProfileViewModel @Inject constructor(
                     userResponse.value = state
                 }
             }
+        }
+    }
+
+    private fun fetchCertificates(nextToken: PaginationToken? = null) {
+        val data = state.value
+        if (data is ProfileState.Data) {
+            data.profile?.let { profile ->
+                viewModelScope.launch {
+                    val (certs, nextToken) = profile.loadCertificates(nextToken)
+                    certificatesNextToken.update { nextToken }
+                    certificates.update { it + certs }
+                }
+            }
+        }
+    }
+
+    fun loadMoreCertificates() {
+        certificatesNextToken.value?.let {
+            fetchCertificates(it)
         }
     }
 

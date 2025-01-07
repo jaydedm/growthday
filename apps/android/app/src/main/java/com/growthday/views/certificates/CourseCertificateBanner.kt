@@ -1,4 +1,4 @@
-package com.growthday.views.player
+package com.growthday.views.certificates
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

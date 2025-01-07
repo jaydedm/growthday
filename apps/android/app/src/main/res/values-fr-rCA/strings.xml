@@ -35,6 +35,7 @@
   <string name="cancelled">Annulé</string>
   <string name="certificate_downloaded">Certificat téléchargé !</string>
   <string name="certificate_of_completion">Certificat d\'achèvement</string>
+  <string name="certificates_of_completion">Certificats d\'achèvement</string>
   <string name="challenge_label">Défi</string>
   <string name="challenge_message">Boostez votre croissance avec nos défis!</string>
   <string name="challenge_sub_message">Les défis sont un excellent moyen de prendre de bonnes habitudes. Participez avec la communauté et gagnez des récompenses en restant sur la bonne voie!</string>
@@ -113,6 +114,7 @@
   <string name="earn_50_comission_growthday">Gagnez 50 % de commissions pour promouvoir la Journée de la croissance ! !</string>
   <string name="earn_commissions_description">Gagnez des commissions pour avoir recommandé vos amis, votre équipe et votre famille à GrowthDay !</string>
   <string name="earn_rewards">Récompenses gagnées</string>
+  <string name="earned_certificate_of_completion">Certificat d\'achèvement obtenu - %1$s</string>
   <string name="edit">Éditer</string>
   <string name="edit_cover">Modifier la couverture</string>
   <string name="edit_name">Modifier le nom</string>
@@ -558,7 +560,7 @@
   <string name="write_journal_entry">Écrire une entrée de journal</string>
   <string name="you">(Vous)</string>
   <string name="you_are_attending">Vous participez</string>
-  <string name="you_completed_this_course_on">Vous avez terminé ce cours sur %%1$s.</string>
+  <string name="you_completed_this_course_on">Vous avez terminé ce cours sur %1$s.</string>
   <string name="you_hit_a_day_streak">Vous avez atteint une série de %1$s jours!</string>
   <string name="you_label">Vous</string>
   <string name="zip_code_changed_successfully">Code postal mis à jour avec succès</string>

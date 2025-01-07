@@ -628,6 +628,8 @@
   <string name="certificate_of_completion">Certificate of Completion</string>
   <string name="download">Download</string>
   <string name="you_completed_this_course_on">You completed this course on %1$s.</string>
+  <string name="earned_certificate_of_completion">Earned Certificate of Completion - %1$s</string>
+  <string name="certificates_of_completion">Certificates of Completion</string>
   <string name="resources">Resources</string>
   <string name="downloading_file">Downloading file…</string>
   <string name="failed_to_download_file">Failed to download file</string>

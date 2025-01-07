@@ -83,11 +83,11 @@ private object ButtonStyles {
     @Composable
     fun secondary(): ButtonStyle {
         return ButtonStyle(
-            colors = ButtonDefaults.buttonColors(
+            colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = MaterialTheme.colorScheme.background,
                 contentColor = MaterialTheme.colorScheme.onBackground
             ),
-            border = BorderStroke(1.dp, Color.LightGray),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant),
         )
     }
 
@@ -96,7 +96,7 @@ private object ButtonStyles {
         return ButtonStyle(
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
+                contentColor = Color.White
             ),
         )
     }

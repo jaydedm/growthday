@@ -35,6 +35,7 @@
   <string name="cancelled">Cancelado</string>
   <string name="certificate_downloaded">Certificado baixado!</string>
   <string name="certificate_of_completion">Certificado de conclusão</string>
+  <string name="certificates_of_completion">Certificados de conclusão</string>
   <string name="challenge_label">Desafio</string>
   <string name="challenge_message">Impulsione seu crescimento com nossos desafios!</string>
   <string name="challenge_sub_message">Os desafios são uma ótima maneira de criar hábitos saudáveis. Participe com a comunidade e ganhe recompensas ao se manter no caminho certo!</string>
@@ -113,6 +114,7 @@
   <string name="earn_50_comission_growthday">Ganhe 50% de comissões promovendo o GrowthDay!</string>
   <string name="earn_commissions_description">Ganhe comissões por indicar seus amigos, equipe e família para o GrowthDay!</string>
   <string name="earn_rewards">Recompensas conquistadas</string>
+  <string name="earned_certificate_of_completion">Certificado de conclusão obtido - %1$s</string>
   <string name="edit">Editar</string>
   <string name="edit_cover">Editar capa</string>
   <string name="edit_name">Editar nome</string>
@@ -557,7 +559,7 @@
   <string name="write_journal_entry">Escrever uma entrada no diário</string>
   <string name="you">(Você)</string>
   <string name="you_are_attending">Você está participando</string>
-  <string name="you_completed_this_course_on">Você concluiu este curso em %%1$s.</string>
+  <string name="you_completed_this_course_on">Você concluiu este curso em %1$s.</string>
   <string name="you_hit_a_day_streak">Você alcançou uma sequência de %1$s dias!</string>
   <string name="you_label">Você</string>
   <string name="zip_code_changed_successfully">CEP atualizado com sucesso</string>
