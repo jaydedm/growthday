@@ -1,6 +1,5 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
-import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { Context } from 'aws-lambda';
 import * as AWS from 'aws-sdk';
 import * as fs from 'fs';
@@ -104,10 +103,12 @@ export const handler = async (
   const { file_name } = event;
   const batch_start: number = parseInt(event.batch_start);
   const batch_end: number = parseInt(event.batch_end);
+  const connectionUri =
+    'mongodb+srv://growthday-prod:bcmzy80HtQfaVrJE@growthday-prod.vcpyf.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
   // Retrieve the connection URI from SSM Parameter Store
-  const connectionUri = await getParameter(
-    '/amplify/nimbus/function/prod/mongodb/connection-uri'
-  );
+  //const connectionUri = await getParameter(
+  //  '/amplify/nimbus/function/prod/mongodb/connection-uri'
+  //);
   if (!connectionUri) {
     logger.error('Connection URI not found');
     throw Error('ConnectionUri missing');
@@ -134,7 +135,7 @@ export const handler = async (
     writeStream.write(`${CSV_HEADERS.join(',')}\n`);
 
     const cursor = collection
-      .find({ uuid: '603259f0-5dbf-42fd-a304-8bcc4e14fbeb' })
+      .find({})
       .skip(batch_start)
       .limit(batch_end - batch_start);
     for await (const doc of cursor) {

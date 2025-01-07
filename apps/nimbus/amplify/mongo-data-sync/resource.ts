@@ -320,15 +320,15 @@ export class MongoDataSyncStack extends NestedStack {
       'MigrateDataParallel'
     )
       .branch(
-        dailyLifeScoreMigrationTask,
-        monthlyLifeScoreMigrationTask,
-        growthCoinTransacionMigrationTask,
-        noteMigrationTask,
-        eventNotesMigrationTask,
-        lessonNotesMigrationTask,
-        challengeNotesMigrationTask,
-        journalMigrationTask,
-        certificateMigrationTask,
+        // dailyLifeScoreMigrationTask,
+        // monthlyLifeScoreMigrationTask,
+        // growthCoinTransacionMigrationTask,
+        // noteMigrationTask,
+        // eventNotesMigrationTask,
+        // lessonNotesMigrationTask,
+        // challengeNotesMigrationTask,
+        // journalMigrationTask,
+        // certificateMigrationTask,
         thirdPartyUserMigrationTask
       )
       .addRetry(STEP_RETRY_CONFIG);

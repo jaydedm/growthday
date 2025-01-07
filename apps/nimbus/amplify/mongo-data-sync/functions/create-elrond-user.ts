@@ -111,7 +111,6 @@ export const handler: Handler<any, any> = async (
       message: `User does not have a valid email address  ${email}`
     };
   }
-  //pankajtechrnd+ap51133333toptal.com
   // Skip test accounts
   if (email.includes('@yopmail') || email.includes('@mailinator')) {
     logger.warn('Skipping test email account', { uuid, email });
@@ -148,6 +147,10 @@ export const handler: Handler<any, any> = async (
   }
   if (country.trim().length > 0) {
     address['country'] = country.trim();
+  }
+  let zoneinfo = ianaTimezone.trim();
+  if (zoneinfo.length > 0) {
+    customUserProps['zoneinfo'] = zoneinfo;
   }
 
   const userAttributes = {
@@ -217,12 +220,12 @@ export const handler: Handler<any, any> = async (
       displayName: name,
       ...(profileImageKey && {
         profileImage: {
-          url: `https://d8q7dn1wreqc4.cloudfront.net/${profileImageKey}`
-          // PROD: url: 'https://d2e4f6qtfbb8d8.cloudfront.net/' + profileImageKey
+          //UAT: url: `https://d8q7dn1wreqc4.cloudfront.net/${profileImageKey}`
+          url: `https://d2e4f6qtfbb8d8.cloudfront.net/${profileImageKey}` // PROD
         },
         cover: {
-          url: `https://d8q7dn1wreqc4.cloudfront.net/${backgroundImage}`
-          // PROD: url: 'https://d2e4f6qtfbb8d8.cloudfront.net/' + profileImageKey
+          // url: `https://d8q7dn1wreqc4.cloudfront.net/${backgroundImage}`
+          url: `https://d2e4f6qtfbb8d8.cloudfront.net/${backgroundImage}` // PROD
         }
       })
     },
@@ -233,7 +236,6 @@ export const handler: Handler<any, any> = async (
   logger.info('User Profile upsert complete', { response });
 
   // Create stripe external identifier for user in 3.0
-
   const normalizedStripeId = stripeCustomerId.trim();
   if (normalizedStripeId) {
     logger.info('Stripe Id exists for user, creating external identifier', {
@@ -245,7 +247,7 @@ export const handler: Handler<any, any> = async (
           {
             owner: cognitoUserId,
             externalIdentifier: normalizedStripeId,
-            type: 'FIRST_PROMOTER'
+            type: 'STRIPE_GROWTHDAYINC'
           },
           logger
         ),

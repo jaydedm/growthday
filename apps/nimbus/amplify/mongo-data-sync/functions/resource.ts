@@ -8,9 +8,12 @@
 //       '{{resolve:ssm:/amplify/nimbus/function/prod/mongodb/connection-uri}}'
 import { defineFunction } from '@aws-amplify/backend';
 const TIMEOUT_SECS = 900;
+//const DB_CONNECTION_URI =
+//  'mongodb+srv://growthday-uat:bcmzy80HtQfaVrJE@growthday-uat.d1rg2.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
 const DB_CONNECTION_URI =
-  'mongodb+srv://growthday-uat:bcmzy80HtQfaVrJE@growthday-uat.d1rg2.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
-const JOURNAL_BUCKET_NAME = 'growth-day-journal-uat';
+  'mongodb+srv://growthday-prod:bcmzy80HtQfaVrJE@growthday-prod.vcpyf.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
+//const JOURNAL_BUCKET_NAME = 'growth-day-journal-uat';
+const JOURNAL_BUCKET_NAME = 'growth-day-journal-prod';
 
 export const createElrondUserHandler = defineFunction({
   name: 'create-elrond-user',
@@ -143,6 +146,7 @@ export const thirdPartyMigrationHandler = defineFunction({
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`,
     POWERTOOLS_PARAMETERS_SSM_DECRYPT: 'true',
-    BRAZE_API_KEY: 'e98da186-d2e5-41eb-b972-7c23e5abf205'
+    BRAZE_API_KEY_UAT: 'e98da186-d2e5-41eb-b972-7c23e5abf205',
+    BRAZE_API_KEY: '80f0e167-3aa2-42a2-b195-93cdbce7e24a'
   }
 });

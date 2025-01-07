@@ -1,11 +1,14 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Backend } from '../backend';
+import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
+import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
+import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { postSignUpWorker } from '../functions/auth/post-signup-worker/resource';
 import { preSignUp } from '../functions/auth/pre-signup/resource';
-import { postSignupConfirmation } from '../functions/auth/post-signup-confirmation/resource';
 import { addMessageHandler } from '../functions/mutations/add-message/resource';
+import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
 import {
   joinMeetupHandler,
@@ -13,6 +16,9 @@ import {
   startMeetupHandler
 } from '../functions/mutations/meetups/resource';
 import { sendViewHeartbeatHandler } from '../functions/mutations/send-view-heartbeat.ts/resource';
+import { cancelTeamMemberRenewals } from '../functions/mutations/teams/cancel-team-member-renewals/resource';
+import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
+import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { addPaymentMethodHandler } from '../functions/payment/mutations/add-payment-method/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
@@ -40,7 +46,8 @@ import {
   journalMigrationHandler,
   lessonNotesMigrationHandler,
   monthlyLifeScoreMigrationHandler,
-  noteMigrationHandler
+  noteMigrationHandler,
+  thirdPartyMigrationHandler
 } from '../mongo-data-sync/functions/resource';
 import { dataSyncSqsHandler } from '../strapi-data-sync/functions/sqs/resource';
 import { getResourceName } from '../utils/get-resource-name';
@@ -57,27 +64,21 @@ import { courseCertificateSchema } from './schema/course-certificate';
 import { dashboardSchema } from './schema/dashboard';
 import { delphiSchema } from './schema/delphi';
 import { entitySchema } from './schema/entity';
+import { giftSubscriptionSchema } from './schema/gift-subscriptions';
 import { growthCoinTransactionSchema } from './schema/growth-coin-transaction';
 import { journalSchema } from './schema/journal';
 import { leaderboardSchema } from './schema/leaderboard';
 import { lifescoreSchema } from './schema/lifescore';
 import { meetupSchema } from './schema/meetup';
 import { noteSchema } from './schema/note';
+import { offeringSchema } from './schema/offering';
 import { paymentSchema } from './schema/payment';
 import { playbackMediaSchema } from './schema/playback-media';
-import { offeringSchema } from './schema/offering';
 import { recentlyPlayedSchema } from './schema/recently-played';
 import { referralSchema } from './schema/referral';
 import { socialProofSchema } from './schema/social-proof';
-import { userSchema } from './schema/user';
 import { teamSchema } from './schema/team';
-import { giftSubscriptionSchema } from './schema/gift-subscriptions';
-import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
-import { generateCourseCertificateHandler } from '../functions/mutations/generate-course-certificate/resource';
-import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
-import { cancelTeamMemberRenewals } from '../functions/mutations/teams/cancel-team-member-renewals/resource';
-import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
-import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
+import { userSchema } from './schema/user';
 import { userSubscriptionSchema } from './schema/user-subscription';
 
 const schema = a
@@ -148,6 +149,7 @@ const schema = a
     allow.resource(journalMigrationHandler),
     allow.resource(growthCoinTransacionMigrationHandler),
     allow.resource(certificateMigrationHandler),
+    allow.resource(thirdPartyMigrationHandler),
 
     // Firstpromoter handlers
     allow.resource(getReferralProfileHandler),
