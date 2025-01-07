@@ -124,10 +124,10 @@ jobs:
         run: |
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
           echo "APP_STORE_KEY_PATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
-      - name: Set latest build number
-        run: agvtool new-version ${{vars.TESTFLIGHT_BUILD_NUMBER}}
       - name: Set version number
         run: bundle exec fastlane set_version_number
+      - name: Set latest build number
+        run: agvtool new-version ${{vars.TESTFLIGHT_BUILD_NUMBER}}
       - name: Fastlane Release
         run: bundle exec fastlane release
         env:
