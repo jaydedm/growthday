@@ -28,6 +28,7 @@ platform :ios do
     xcode_select("/Applications/Xcode_#{ENV['XCODE_VERSION']}.app") if ENV["CI"]
     xcclean
     setup_ci if ENV["CI"]
+    set_version_number
     increment_build_number(xcodeproj: "GrowthDay.xcodeproj")
     match(type: "appstore")
     build_app(scheme: "GrowthDay", xcargs: "-allowProvisioningUpdates")

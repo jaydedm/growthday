@@ -41,12 +41,12 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2"
+          ruby-version: '3.2'
           bundler-cache: true
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: '20'
       - name: List Xcode installations
         run: sudo ls -1 /Applications | grep "Xcode"
       - name: Install Amplify CLI
@@ -124,9 +124,7 @@ jobs:
         run: |
           aws s3 cp --only-show-errors s3://${{steps.get-match-bucket.outputs.match-bucket}}/AuthKey_U249872W89.p8 .
           echo "APP_STORE_KEY_PATH=${PWD}/AuthKey_U249872W89.p8" >> $GITHUB_ENV
-      - name: Set version number
-        run: bundle exec fastlane set_version_number
-      - name: Set latest build number
+      - name: Correct build number from repo variables
         run: agvtool new-version ${{vars.TESTFLIGHT_BUILD_NUMBER}}
       - name: Fastlane Release
         run: bundle exec fastlane release
@@ -136,7 +134,7 @@ jobs:
           APP_STORE_KEY_ID: ${{secrets.APP_STORE_KEY_ID}}
           APPLE_APP_IDENTIFIER: ${{vars.APPLE_APP_IDENTIFIER}}
           APPLE_DEVELOPER_PORTAL_TEAM_ID: ${{vars.APPLE_DEVELOPER_PORTAL_TEAM_ID}}
-          CI: "1"
+          CI: '1'
           MATCH_PASSWORD: ${{secrets.MATCH_PASSWORD}}
           MATCH_S3_BUCKET: ${{steps.get-match-bucket.outputs.match-bucket}}
           XCODE_VERSION: ${{vars.XCODE_VERSION}}
