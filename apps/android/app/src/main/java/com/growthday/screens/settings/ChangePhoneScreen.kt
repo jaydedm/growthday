@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 fun ChangePhoneScreen() {
     val youNavController = LocalAuthNavController.current
     val authSession = LocalAuthSession.current
+    val phoneRegionCode = authSession.phoneRegionCode
     var phoneNumber by remember { mutableStateOf("") }
     var countryCode by remember { mutableStateOf("") }
     var regionCode by remember { mutableStateOf("") }
@@ -52,11 +53,13 @@ fun ChangePhoneScreen() {
     val invalidMessage = stringResource(id = R.string.invalid_phone_number)
     val countryPickerColor = MaterialTheme.colorScheme.onSurface.toArgb()
     val phoneWithCountryCode = "$countryCode$phoneNumber"
+    val initialRegionCode = phoneRegionCode.value ?: "US"
 
     suspend fun savePhoneNumber() {
         val response = authSession.updatePhoneNumber(phoneWithCountryCode)
         if (response.nextStep.updateAttributeStep == AuthUpdateAttributeStep.DONE) {
             authSession.phone.postValue(phoneWithCountryCode)
+            phoneRegionCode.postValue(regionCode)
             youNavController.popBackStack()
             SnackbarManager.show(successMessage)
         }
@@ -115,7 +118,7 @@ fun ChangePhoneScreen() {
                                 CountryCodePicker(context).apply {
                                     showFullName(false)
                                     showCloseIcon(true)
-                                    setCountryForNameCode("US")
+                                    setCountryForNameCode(initialRegionCode)
                                     setContentColor(countryPickerColor)
                                     setArrowColor(countryPickerColor)
                                     countryCode = selectedCountryCodeWithPlus

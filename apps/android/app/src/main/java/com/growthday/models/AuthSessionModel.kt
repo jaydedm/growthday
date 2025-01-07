@@ -59,6 +59,7 @@ class AuthSessionModel @Inject constructor(
     val zipCode = MutableLiveData<String?>(null)
     val timezone = MutableLiveData<String?>(null)
     val phone = MutableLiveData<String?>(null)
+    val phoneRegionCode = MutableLiveData<String?>(null)
     val groups = MutableLiveData<List<String?>>(emptyList())
     val profileCompleted = MutableLiveData(false)
     val userUuid = MutableLiveData<String?>(null)
