@@ -30,8 +30,7 @@ export function getPurchaseErrorMessage({
 
   const paymentError = getPaymentMethodError({
     i18n,
-    error,
-    defaultMessage
+    error
   });
 
   if (paymentError) {
