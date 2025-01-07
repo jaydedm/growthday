@@ -217,6 +217,9 @@ export function VidstackPlayer({
    * This event is fired when buffering ends and playback starts/resumes.
    */
   const handlePlaying = (event: MediaPlayingEvent) => {
+    if (isLive) {
+      player?.seekToLiveEdge();
+    }
     if (isBricked) {
       event.target.currentTime = 0;
       event.target.pause();
