@@ -92,7 +92,7 @@ datadog {
 }
 
 dependencies {
-  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.5")
+  implementation("com.patrykandpatrick.vico:compose-m3:2.0.0-beta.7")
   implementation("androidx.recyclerview:recyclerview:1.3.2")
   val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
   val navVersion = "2.8.5"
@@ -165,13 +165,13 @@ dependencies {
   implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
   implementation("androidx.navigation:navigation-ui-ktx:2.8.5")
   implementation("com.rudderstack.android.sdk:core:1.26.0")
-  implementation("com.revenuecat.purchases:purchases:8.10.6")
-  implementation("com.revenuecat.purchases:purchases-ui:8.10.6")
+  implementation("com.revenuecat.purchases:purchases:8.10.7")
+  implementation("com.revenuecat.purchases:purchases-ui:8.10.7")
   implementation("androidx.compose.material3:material3-window-size-class:1.3.1")
   implementation("com.github.statsig-io:android-sdk:4.37.0")
-  implementation("com.datadoghq:dd-sdk-android-rum:2.16.1")
-  implementation("com.datadoghq:dd-sdk-android-ndk:2.16.1")
-  implementation("com.datadoghq:dd-sdk-android-logs:2.16.1")
+  implementation("com.datadoghq:dd-sdk-android-rum:2.17.0")
+  implementation("com.datadoghq:dd-sdk-android-ndk:2.17.0")
+  implementation("com.datadoghq:dd-sdk-android-logs:2.17.0")
   implementation("androidx.compose.material:material-icons-extended:1.7.6")
   implementation("androidx.compose.material:material:1.7.6")
   implementation("androidx.work:work-runtime-ktx:2.10.0")
