@@ -70,6 +70,7 @@ import com.growthday.services.api.queries.getEntity
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 import com.growthday.utils.Identifiers
+import com.growthday.utils.PlayerAwareScaffold
 import com.growthday.views.LocalPaywallProviderModel
 import com.growthday.views.event.EventCard
 import com.growthday.views.learn.EntityCard
@@ -145,44 +146,51 @@ fun LearnScreen(
         }
     }
 
-    CompositionLocalProvider(LocalLearnModel provides learnModel) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .testTag(Identifiers.Screens.Learn.title)
-        ) {
-            LearnToolbar(authNavController)
-            LearnContent(
-                isSearching = isSearching,
-                searchStatus = searchStatus,
-                searchResults = searchResults,
-                searchModel = searchModel,
-                debouncedQuery = debouncedQuery,
-                events = events,
-                eventsFetchStatus = eventsFetchStatus,
-                authNavController = authNavController,
-                recentlyPlayed = recentlyPlayed,
-                replays = replays,
-                replayFetchStatus = replayFetchStatus,
-                courses = courses,
-                courseFetchStatus = courseFetchStatus,
-                challenges = challenges,
-                challengesFetchStatus = challengesFetchStatus,
-                topPicks = topPicks,
-                topPicksFetchStatus = topPicksFetchStatus,
-                trending = trending,
-                trendingFetchStatus = trendingFetchStatus,
-                popular = popular,
-                popularFetchStatus = popularFetchStatus,
-                masterclass = masterclass,
-                masterclassFetchStatus = masterclassFetchStatus,
-                ultra = ultra,
-                ultraFetchStatus = ultraFetchStatus,
-                chcp = chcp,
-                chcpFetchStatus = chcpFetchStatus
-            )
+    PlayerAwareScaffold(
+        topBar = { LearnToolbar(authNavController) }
+    ) { paddingValues ->
+        CompositionLocalProvider(LocalLearnModel provides learnModel) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = paddingValues.calculateTopPadding())
+                    .padding(start = 16.dp)
+                    .testTag(Identifiers.Screens.Learn.title)
+            ) {
+                LearnContent(
+                    isSearching = isSearching,
+                    searchStatus = searchStatus,
+                    searchResults = searchResults,
+                    searchModel = searchModel,
+                    debouncedQuery = debouncedQuery,
+                    events = events,
+                    eventsFetchStatus = eventsFetchStatus,
+                    authNavController = authNavController,
+                    recentlyPlayed = recentlyPlayed,
+                    replays = replays,
+                    replayFetchStatus = replayFetchStatus,
+                    courses = courses,
+                    courseFetchStatus = courseFetchStatus,
+                    challenges = challenges,
+                    challengesFetchStatus = challengesFetchStatus,
+                    topPicks = topPicks,
+                    topPicksFetchStatus = topPicksFetchStatus,
+                    trending = trending,
+                    trendingFetchStatus = trendingFetchStatus,
+                    popular = popular,
+                    popularFetchStatus = popularFetchStatus,
+                    masterclass = masterclass,
+                    masterclassFetchStatus = masterclassFetchStatus,
+                    ultra = ultra,
+                    ultraFetchStatus = ultraFetchStatus,
+                    chcp = chcp,
+                    chcpFetchStatus = chcpFetchStatus
+                )
+            }
         }
     }
+
 }
 
 @Composable
@@ -216,14 +224,13 @@ private fun LearnContent(
     chcpFetchStatus: FetchStatus,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, top = 16.dp)
     ) {
+        Spacer(modifier = Modifier.padding(vertical = 3.dp))
         LearnSearchView(searchModel = searchModel, debouncedQuery = debouncedQuery)
-
         if (isSearching) {
             SearchContent(
                 searchStatus = searchStatus,
@@ -386,6 +393,7 @@ private fun LearnContent(
                     }
                 }
             }
+            Spacer(modifier = Modifier.padding(vertical = 6.dp))
         }
     }
 }
