@@ -1,8 +1,8 @@
-import { Schema } from '../../../data/resource';
-import { EncryptionUtil } from '../../utils/encryption-util';
-import { v5 as uuidV5 } from 'uuid';
-import { UUID_NAMESPACE } from '../../../strapi-data-sync/functions/sqs/utils/uuid-namespace';
 import { ObjectId } from 'mongodb';
+import { v5 as uuidV5 } from 'uuid';
+import { Schema } from '../../../data/resource';
+import { UUID_NAMESPACE } from '../../../strapi-data-sync/functions/sqs/utils/uuid-namespace';
+import { EncryptionUtil } from '../../utils/encryption-util';
 
 /**
  * Represents a Mongo journal entry.
@@ -18,6 +18,7 @@ export interface MongoJournal {
   readonly linked: boolean;
   readonly masterLink: boolean;
   createTimestamp: number;
+  updateTimestamp?: number;
 }
 
 /**
@@ -61,20 +62,44 @@ export function transformJournal(
   mongoJournal: MongoJournal,
   owner: string
 ): Schema['Journal']['createType'] {
-  // If the mongo journal is encrypted then decryption is needed
+  // If the mongo journal is encrypted, decryption is needed
   const encryptionUtil = EncryptionUtil.getInstance();
 
   const journalType = getJournalType(mongoJournal.category);
 
-  //TODO image handling
+  // Extract responses from data
+  const data = mongoJournal.encrypted
+    ? encryptionUtil.decrypt(mongoJournal.data)
+    : mongoJournal.data;
+
+  let responses = [];
+
+  // If the type is one that needs to be parsed
+  if (
+    journalType === 'MORNING_MINDSET' ||
+    journalType === 'EVENING_REVIEW' ||
+    journalType === 'WEEKLY_REVIEW' ||
+    journalType === 'MONTHLY_REVIEW'
+  ) {
+    const parsedResponses = JSON.parse(data);
+
+    responses = parsedResponses.map(
+      (entry: { answer: string }) => entry.answer
+    );
+  } else {
+    responses = [data];
+  }
+
+  // Generate UUID for the journal
+  const id = uuidV5('journal' + mongoJournal._id.toString(), UUID_NAMESPACE);
+
+  // Return transformed journal
   return {
-    id: uuidV5('journal' + mongoJournal._id.toString(), UUID_NAMESPACE),
+    id,
     owner,
     datetime: new Date(mongoJournal.createTimestamp).toISOString(),
     journalType: journalType,
-    customPrompts: mongoJournal.prompt ? [mongoJournal.prompt.text] : [],
-    responses: mongoJournal.encrypted
-      ? [encryptionUtil.decrypt(mongoJournal.data)]
-      : [mongoJournal.data]
+    customPrompts: mongoJournal.prompt?.text ? [mongoJournal.prompt.text] : [],
+    responses: responses
   };
 }
