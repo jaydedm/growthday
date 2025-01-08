@@ -39,9 +39,9 @@ type EntityPlaybackChildProps = Pick<
   | 'showPoster'
   | 'canShowEndedOverlay'
   | 'autoPlay'
+  | 'parentEntityId'
 > & {
   childrenEntityIds: string[];
-  parentEntityId?: string;
   entityId: string;
   entityType: EntityType;
   entityLiveState?: EntityLiveState;
@@ -117,6 +117,7 @@ function EntityPlaybackChild({
       <Player
         {...playerProps}
         entityId={entityId}
+        parentEntityId={parentEntityId}
         initialProgress={progressPercentage}
         onPlay={handlePlay}
         onPause={handlePause}

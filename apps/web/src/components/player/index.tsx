@@ -24,6 +24,7 @@ export type PlayerProps = VidstackPlayerProps & {
   enforceEntitlementsAt?: number;
   entityLiveState?: EntityLiveState; 
   entityType?: EntityType;
+  parentEntityId?: string;
 };
 
 export function Player(props: PlayerProps) {

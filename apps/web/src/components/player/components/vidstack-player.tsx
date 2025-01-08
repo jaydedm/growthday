@@ -79,6 +79,7 @@ export type VidstackPlayerProps = Omit<Partial<MediaPlayerProps>, 'ref'> & {
   autoplay?: boolean;
   maxRetries?: number;
   retryInterval?: number;
+  parentEntityId?: string;
 };
 
 function onProviderChange(provider: MediaProviderAdapter | null) {
@@ -130,6 +131,7 @@ export function VidstackPlayer({
   entityType,
   canShowEndedOverlay,
   bricked,
+  parentEntityId,
   maxRetries = 60, // 60 retries by default or 10 minutes
   retryInterval = 10_000, // 10 seconds between retries
   ...props
@@ -147,7 +149,7 @@ export function VidstackPlayer({
   const [isBricked, setIsBricked] = useState<boolean>(bricked || false);
   const player = playerStore.use.playerInstance(entityId || '')?.ref.current;
 
-  const { isEntitled, showUpsell } = useUpsellOffering({ requiredEntitlements });
+  const { isEntitled, showUpsell } = useUpsellOffering({ requiredEntitlements, entityId: parentEntityId || entityId });
 
   const smallAudioLayoutQuery = useCallback<MediaPlayerQuery>(({ width }) => {
     return width < 600;
