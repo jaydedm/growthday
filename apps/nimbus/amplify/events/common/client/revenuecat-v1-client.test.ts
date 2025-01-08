@@ -44,6 +44,19 @@ describe('updateCustomerAttributes', () => {
       }
     });
   });
+
+  it('calls /v1/subscribers/{uuid}/attributes with non empty attributes', async () => {
+    await updateCustomerAttributes({
+      email: 'customer@growthday.com',
+      uuid: USER_UUID
+    });
+
+    expectPostCall(`${HOST}/v1/subscribers/${USER_UUID}/attributes`, {
+      attributes: {
+        $email: { value: 'customer@growthday.com' }
+      }
+    });
+  });
 });
 
 describe('grantEntitlement', () => {

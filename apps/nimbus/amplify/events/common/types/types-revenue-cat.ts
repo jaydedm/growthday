@@ -1,3 +1,5 @@
+import { RudderEvent } from './types-rudder';
+
 /**
  * An enum representing a set of RevenueCat webhook event types.
  *
@@ -72,18 +74,12 @@ export interface RudderStackEvent {
   time: string;
 }
 
-export interface RevenueCatEvent {
-  context?: RevenueCatContext;
-  event: RcWebhookEventType | string;
-  messageId: string;
-  originalTimestamp: string;
-  properties: RevenueCatProperties;
-  receivedAt: string;
-  sentAt: string;
-  timestamp: string;
-  type: string;
-  userId: string;
-}
+export interface RevenueCatEvent
+  extends RudderEvent<
+    RevenueCatContext,
+    RcWebhookEventType | string,
+    RevenueCatProperties
+  > {}
 
 export interface RevenueCatContext {
   externalId?: RevenueCatExternalId[];

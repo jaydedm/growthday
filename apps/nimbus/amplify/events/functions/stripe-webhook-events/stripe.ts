@@ -25,7 +25,7 @@ import { postBrazeUserTrack } from '../../common/client/braze-client';
 import { isVideoOrAudioProduct } from '../../common/entitlements';
 import { getUserProfileFromApiService } from '../../common/client/api-service-client';
 import { UserProfile } from '../../common/types/types-cognito';
-import { fetchUserProfileFromCognito } from '../../common/client/cognito-client';
+import { fetchUserProfileFromCognitoByEmail } from '../../common/client/cognito-client';
 
 const stripe = new Stripe(
   await getSSMParameter('/config/growthday_prod/revenuecat.stripe.key')
@@ -51,7 +51,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
     throw new Error('Stripe Customer Email not found');
   }
 
-  let userProfile: UserProfile | null = await fetchUserProfileFromCognito(
+  let userProfile: UserProfile | null = await fetchUserProfileFromCognitoByEmail(
     stripeCustomer.email
   );
   if (!userProfile) {
@@ -83,7 +83,7 @@ export async function processStripeWebhook(webhookEvent: any): Promise<void> {
       );
 
       if (giftReceiverEmail) {
-        userProfile = await fetchUserProfileFromCognito(giftReceiverEmail);
+        userProfile = await fetchUserProfileFromCognitoByEmail(giftReceiverEmail);
         if (!userProfile) {
           throw new Error(`User profile not found for customer: ${customerId}`);
         }

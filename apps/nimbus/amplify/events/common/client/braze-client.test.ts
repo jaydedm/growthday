@@ -4,14 +4,7 @@ import { postBrazeUserTrack } from './braze-client';
 jest.mock('axios');
 
 jest.mock('@aws-lambda-powertools/logger', () => {
-  return {
-    Logger: jest.fn().mockImplementation(() => ({
-      debug: jest.fn(),
-      info: jest.fn(),
-      warn: jest.fn(),
-      error: jest.fn()
-    }))
-  };
+  return jest.requireActual('../test/test-utils').mockLogger();
 });
 
 jest.mock('@aws-lambda-powertools/parameters/ssm', () => {

@@ -25,6 +25,7 @@ import {
 import { getResourceName } from '../utils/get-resource-name';
 import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
+import { bodiEventHandler } from '../events/functions/bodi-events/resource';
 import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 import { inviteTeamMembersHandler } from '../functions/mutations/teams/invite-team-members/resource';
@@ -173,6 +174,7 @@ export const auth = defineAuth({
     allow.resource(getCommunityFeedHandler).to(['getUser']),
     allow.resource(purchaseTeamHandler).to(['getUser']),
     allow.resource(purchaseTeamSeatsHandler).to(['getUser']),
+    allow.resource(bodiEventHandler).to(['listUsers']),
     allow.resource(stripeWebhookHandler).to(['listUsers']),
     allow.resource(createGiftSubscriptionsHandler).to(['getUser']),
     allow.resource(inviteTeamMembersHandler).to(['getUser']),

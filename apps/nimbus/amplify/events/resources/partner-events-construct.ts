@@ -34,7 +34,8 @@ export class PartnerEventsConstruct extends Construct {
     return new events.Rule(this, 'PartnerEventsRule', {
       eventBus: this.eventsBus,
       eventPattern: {
-        source: ['rudderstack']
+        source: ['rudderstack'],
+        detailType: ['partner-events']
       },
       targets: [new targets.SqsQueue(this.queue)]
     });

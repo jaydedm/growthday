@@ -6,7 +6,8 @@ import { PartnerEventsConstruct } from '../../resources/partner-events-construct
 
 export const bodiEventHandler = defineFunction({
   name: 'bodiEventHandler',
-  entry: './handler.ts'
+  entry: './handler.ts',
+  timeoutSeconds: 15
 });
 
 export const configureBodiEventHandler = (
@@ -19,7 +20,9 @@ export const configureBodiEventHandler = (
     new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
       actions: ['ssm:GetParameter', 'ssm:GetParameters'],
-      resources: ['*']
+      resources: [
+        `arn:aws:ssm:${lambda.stack.region}:${lambda.stack.account}:parameter/shared/*`
+      ]
     })
   );
 

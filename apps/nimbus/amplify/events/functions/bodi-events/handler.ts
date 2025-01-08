@@ -2,7 +2,18 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { SQSEvent } from 'aws-lambda';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
-import { PartnerEvent } from '../../common/types/types-partner';
+import {
+  PartnerEvent,
+  PartnerEventType,
+  PartnerSyncEvent,
+  RudderPartnerEvent
+} from '../../common/types/types-partner';
+import { postBusinessPartner } from '../../common/client/api-service-client';
+import {
+  processCancel,
+  processRenewal,
+  processSync
+} from './partner-subscription';
 
 const endpoint: string | undefined = getEnvVarBySuffix(
   process.env,
@@ -33,19 +44,36 @@ export const handler = async (sqsEvent: SQSEvent): Promise<any> => {
   }
 
   try {
-    const partnerEvents: PartnerEvent[] = sqsEvent.Records.map(
-      (it) => JSON.parse(it.body) as PartnerEvent
+    const rudderEvents: RudderPartnerEvent[] = sqsEvent.Records.map(
+      (it) => JSON.parse(it.body) as RudderPartnerEvent
     );
 
-    for (const event of partnerEvents) {
-      logger.info('Partner event', JSON.stringify(event, null, 2));
+    for (const rudderEvent of rudderEvents) {
+      const partnerEvent = rudderEvent.detail.properties;
+
+      switch (partnerEvent.event) {
+        case PartnerEventType.CANCEL:
+          await processCancel(partnerEvent);
+          await postBusinessPartner(partnerEvent);
+          break;
+        case PartnerEventType.RENEW:
+          await processRenewal(partnerEvent);
+          await postBusinessPartner(partnerEvent);
+          break;
+        case PartnerEventType.SYNC_PURCHASE:
+        case PartnerEventType.SYNC_RENEWAL:
+          await processSync(toPartnerSyncEvent(partnerEvent));
+          break;
+        default:
+          logger.error(`Unknown event: ${partnerEvent.event}`);
+      }
     }
 
     return {
       statusCode: 200,
       body: JSON.stringify({
         message: 'API call successful',
-        data: partnerEvents
+        data: rudderEvents
       })
     };
   } catch (error: any) {
@@ -53,3 +81,39 @@ export const handler = async (sqsEvent: SQSEvent): Promise<any> => {
     throw error;
   }
 };
+
+function toPartnerSyncEvent(event: PartnerEvent): PartnerSyncEvent {
+  if (
+    event.event !== PartnerEventType.SYNC_PURCHASE &&
+    event.event !== PartnerEventType.SYNC_RENEWAL
+  ) {
+    throw new Error(`Not a SYNC event: ${event.event}`);
+  }
+
+  if (!event.sku) {
+    throw new Error('Product SKU must be set for BACKFILL');
+  }
+
+  if (!event.subscriptionStart) {
+    throw new Error('Subscription start must be set for BACKFILL');
+  }
+
+  if (!event.subscriptionEnd) {
+    throw new Error('Subscription end must be set for BACKFILL');
+  }
+
+  if (!event.userProfile) {
+    throw new Error('User profile must be set for BACKFILL');
+  }
+
+  return {
+    sku: event.sku,
+    subscriptionId: event.subscriptionId,
+    subscriptionStart: event.subscriptionStart,
+    subscriptionRenewed: event.subscriptionRenewed,
+    subscriptionEnd: event.subscriptionEnd,
+    userUuid: event.userUuid,
+    userProfile: event.userProfile,
+    type: event.event
+  };
+}

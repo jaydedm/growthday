@@ -14,12 +14,27 @@ export function deepCopy(obj: any) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+export function mockLogger() {
+  return {
+    Logger: jest.fn().mockImplementation(() => ({
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn()
+    }))
+  };
+}
+
 export function mockSSMProvider() {
   return {
     SSMProvider: jest.fn(() => {
       return {
         get: jest.fn().mockImplementation((key: string) => {
           switch (key) {
+            case '/shared/api-service/host':
+              return 'https://api.dev.gday-stack.com';
+            case '/shared/api-service/api-key':
+              return 'api-service-key';
             case '/shared/revenuecat/host':
               return 'https://api.revenuecat.com';
             case '/shared/revenuecat/v1-api-key':

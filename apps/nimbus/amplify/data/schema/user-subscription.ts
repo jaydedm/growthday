@@ -4,26 +4,28 @@ export const userSubscriptionSchema = {
   UserSubscription: a
     .model({
       owner: a.string(),
+      // references internal `Product.id`, not column `productId`
       productId: a.id().required(),
       product: a.belongsTo('Product', 'productId'),
       // stripeSubscriptionId or appleSubscriptionId or partnerSubscriptionId
       subscriptionId: a.string().required(),
       purchaseDate: a.datetime(),
+      renewalDate: a.datetime(),
       expirationDate: a.datetime(),
       // A set of statuses used by RevenueCat in Braze integration
       // https://www.revenuecat.com/docs/integrations/third-party-integrations/braze#subscription-status-attribute
       status: a.enum([
         'ACTIVE',
-        'CANCELLED',
         'CANCELLED_TRIAL',
-        'GRACE_PERIOD',
-        'GRACE_PERIOD_TRIAL',
-        'INTRO',
-        'TRIAL',
-        'EXPIRED',
+        'CANCELLED',
         'EXPIRED_PROMOTIONAL',
+        'EXPIRED',
+        'GRACE_PERIOD_TRIAL',
+        'GRACE_PERIOD',
+        'INTRO',
         'PAUSED',
-        'PROMOTIONAL'
+        'PROMOTIONAL',
+        'TRIAL'
       ]),
       userTransactions: a.hasMany('UserTransaction', 'userSubscriptionId')
     })
@@ -37,6 +39,7 @@ export const userSubscriptionSchema = {
     .model({
       id: a.id(),
       owner: a.string(),
+      // references internal `Product.id`, not column `productId`
       productId: a.id().required(),
       product: a.belongsTo('Product', 'productId'),
       currency: a.string(),

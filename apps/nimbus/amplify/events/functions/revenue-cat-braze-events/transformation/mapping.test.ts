@@ -8,11 +8,16 @@ import {
   RcWebhookEventType,
   RevenueCatEvent
 } from '../../../common/types/types-revenue-cat';
-import { BrazeEventName } from '../../../common/types/types-braze';
+import { BrazeEventName, BrazeStore } from '../../../common/types/types-braze';
 import { deepCopy, RC_EVENT } from '../../../common/test/test-utils';
+import {
+  BillingInterval,
+  NimbusProduct
+} from '../../../common/client/nimbus-client';
 
-const appleProduct = {
-  billingInterval: 'MONTH',
+const appleProduct: NimbusProduct = {
+  id: 'product-dynamo-id',
+  billingInterval: BillingInterval.MONTH,
   businessUnit: 'GD',
   entitlements: [
     {
@@ -25,7 +30,7 @@ const appleProduct = {
   productCategory: 'CORE_APP_SUBSCRIPTION',
   productNamespace: '01_Mastery',
   productId: 'com.growthday.app.mastery.monthly',
-  store: 'APP_STORE'
+  store: BrazeStore.APP_STORE
 };
 
 jest.mock('../../../common/client/revenuecat-client', () => {

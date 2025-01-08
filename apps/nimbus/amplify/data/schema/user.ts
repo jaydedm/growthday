@@ -1,5 +1,6 @@
 import { a } from '@aws-amplify/backend';
 import { sendViewHeartbeatHandler } from '../../functions/mutations/send-view-heartbeat.ts/resource';
+
 export const userSchema = {
   SocialMediaLinks: a.customType({
     // Keep social media handles
@@ -236,6 +237,9 @@ export const userSchema = {
     })
     .disableOperations(['subscriptions', 'list'])
     .identifier(['owner', 'externalIdentifier'])
-    .secondaryIndexes((index) => [index('owner').sortKeys(['type'])])
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['type']),
+      index('externalIdentifier')
+    ])
     .authorization((allow) => [allow.group('content'), allow.owner()])
 };

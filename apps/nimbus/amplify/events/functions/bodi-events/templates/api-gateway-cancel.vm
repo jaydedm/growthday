@@ -3,7 +3,7 @@
 "event": "CANCEL",
 "partnerId" : "$util.escapeJavaScript($input.params('partnerId'))",
 "subscriptionId" : "$util.escapeJavaScript($input.params('subscriptionId'))",
-"userId" : "$util.escapeJavaScript($input.params('userId'))",
+"userUuid" : "$util.escapeJavaScript($input.params('userId'))",
 
 #foreach($key in $body.keySet())
 "$key": "$util.escapeJavaScript($body.get($key))"

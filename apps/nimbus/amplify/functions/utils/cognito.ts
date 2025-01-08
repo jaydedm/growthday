@@ -111,6 +111,25 @@ export async function findUserByEmail({
   return Users?.[0];
 }
 
+export async function findUserById({
+  userPoolId,
+  userId
+}: {
+  userId: string;
+  userPoolId: string;
+  attributes?: string[];
+}): Promise<UserType | undefined> {
+  const listUsersCommand = new ListUsersCommand({
+    UserPoolId: userPoolId,
+    Filter: `sub = "${userId}"`,
+    Limit: 1
+  });
+
+  const { Users } = await cognitoIdentityProviderClient.send(listUsersCommand);
+
+  return Users?.[0];
+}
+
 export async function updateUserAttributes(
   { userPoolId, username }: { userPoolId: string; username?: string },
   attributes: Record<string, string> = {}

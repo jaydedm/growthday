@@ -22,12 +22,25 @@ export async function updateCustomerAttributes(
   userProfile: UserProfile
 ): Promise<void> {
   const url = `/v1/subscribers/${userProfile.uuid}/attributes`;
+
+  const attributes = new Map<string, { value: string }>();
+
+  if (userProfile.fullName) {
+    attributes.set('$displayName', { value: userProfile.fullName });
+  }
+  if (userProfile.email) {
+    attributes.set('$email', { value: userProfile.email });
+  }
+  if (userProfile.phoneNumber) {
+    attributes.set('$phoneNumber', { value: userProfile.phoneNumber });
+  }
+
+  if (attributes.size === 0) {
+    logger.info('No attributes to update in RevenueCat');
+  }
+
   await callPost(url, {
-    attributes: {
-      $displayName: { value: userProfile.fullName },
-      $email: { value: userProfile.email },
-      $phoneNumber: { value: userProfile.phoneNumber }
-    }
+    attributes: Object.fromEntries(attributes)
   });
 }
 
@@ -61,6 +74,10 @@ export async function grantEntitlement(
 async function callPost<P, R>(url: string, payload: P): Promise<R> {
   const rcParams = await getRcParams();
   try {
+    logger.info(`POST ${url}`, {
+      payload: JSON.stringify(payload, null, 2)
+    });
+
     const response = await axios.post<R>(rcParams.host + url, payload, {
       headers: {
         Authorization: `Bearer ${rcParams.apiKey}`
@@ -69,7 +86,9 @@ async function callPost<P, R>(url: string, payload: P): Promise<R> {
 
     const data = response.data;
 
-    logger.info(`Fetched ${data} for path: ${url}`, { data });
+    logger.info(`Fetched POST ${url}`, {
+      payload: JSON.stringify(data, null, 2)
+    });
 
     return data;
   } catch (error: any) {
@@ -81,6 +100,8 @@ async function callPost<P, R>(url: string, payload: P): Promise<R> {
 async function callGet<R>(url: string): Promise<R> {
   const rcParams = await getRcParams();
   try {
+    logger.info(`GET ${url}`);
+
     const response = await axios.get<R>(rcParams.host + url, {
       headers: {
         Authorization: `Bearer ${rcParams.apiKey}`
@@ -89,7 +110,9 @@ async function callGet<R>(url: string): Promise<R> {
 
     const data = response.data;
 
-    logger.info(`Fetched ${data} for path: ${url}`, { data });
+    logger.info(`Fetched GET ${url}`, {
+      payload: JSON.stringify(data, null, 2)
+    });
 
     return data;
   } catch (error: any) {

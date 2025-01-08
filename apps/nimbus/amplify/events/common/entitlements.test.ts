@@ -1,5 +1,6 @@
 import { isVideoOrAudioProduct } from './entitlements';
-import { NimbusProduct } from './client/nimbus-client';
+import { BillingInterval, NimbusProduct } from './client/nimbus-client';
+import { BrazeStore } from './types/types-braze';
 
 describe('isVideoOrAudioProduct', () => {
   test.each([
@@ -11,7 +12,8 @@ describe('isVideoOrAudioProduct', () => {
     'should return $expected for $entitlement',
     ({ entitlements, expected }) => {
       const product: NimbusProduct = {
-        billingInterval: 'MONTH',
+        id: 'product-dynamo-id',
+        billingInterval: BillingInterval.MONTH,
         businessUnit: 'GD',
         entitlements: entitlements.map((it) => {
           return {
@@ -24,7 +26,7 @@ describe('isVideoOrAudioProduct', () => {
         productId: 'product-id',
         productCategory: 'APP_SUBSCRIPTION',
         productNamespace: 'product-namespace',
-        store: 'APP_STORE'
+        store: BrazeStore.APP_STORE
       };
 
       expect(isVideoOrAudioProduct(product)).toBe(expected);

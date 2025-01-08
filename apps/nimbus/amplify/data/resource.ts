@@ -1,6 +1,7 @@
 import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Backend } from '../backend';
+import { bodiEventHandler } from '../events/functions/bodi-events/resource';
 import { revenueCatToBrazeHandler } from '../events/functions/revenue-cat-braze-events/resource';
 import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
@@ -135,6 +136,7 @@ const schema = a
     allow.resource(purchaseTeamSeatsHandler),
     allow.resource(generateCourseCertificateHandler),
     // Event handlers
+    allow.resource(bodiEventHandler),
     allow.resource(revenueCatToBrazeHandler),
     allow.resource(stripeWebhookHandler),
 
