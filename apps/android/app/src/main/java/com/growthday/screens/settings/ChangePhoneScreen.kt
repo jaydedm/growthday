@@ -1,6 +1,7 @@
 package com.growthday.screens.settings
 
 import ToolBar
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -51,7 +53,9 @@ fun ChangePhoneScreen() {
     val scope = rememberCoroutineScope()
     val successMessage = stringResource(id = R.string.phone_number_updated_successfully)
     val invalidMessage = stringResource(id = R.string.invalid_phone_number)
+    val isDarkMode = isSystemInDarkTheme()
     val countryPickerColor = MaterialTheme.colorScheme.onSurface.toArgb()
+    val countryTextColor = if (isDarkMode) Color.White else Color.Black
     val phoneWithCountryCode = "$countryCode$phoneNumber"
     val initialRegionCode = phoneRegionCode.value ?: "US"
 
@@ -121,6 +125,8 @@ fun ChangePhoneScreen() {
                                     setCountryForNameCode(initialRegionCode)
                                     setContentColor(countryPickerColor)
                                     setArrowColor(countryPickerColor)
+                                    setDialogSearchEditTextTintColor(countryTextColor.toArgb())
+                                    setDialogTextColor(countryTextColor.toArgb())
                                     countryCode = selectedCountryCodeWithPlus
                                     regionCode = selectedCountryNameCode
                                     setOnCountryChangeListener {
