@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.amplifyframework.datastore.generated.model.UserAttributesSurveyCustCategory
 import com.amplifyframework.datastore.generated.model.UserAttributesSurveyCustCategory.EMPLOYEE
@@ -52,7 +53,6 @@ import com.growthday.services.analytics.ElementType
 import com.growthday.styles.DayBreak
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
-import com.growthday.utils.Identifiers
 import kotlinx.coroutines.launch
 
 @Composable
@@ -70,7 +70,7 @@ fun PostPurchaseSurveyScreen(
         Pair(stringResource(R.string.role_employee), EMPLOYEE),
         Pair(stringResource(R.string.role_student), STUDENT),
         Pair(stringResource(R.string.role_executive), EXECUTIVE),
-        Pair(stringResource(R.string.role_neither), OTHER)
+        Pair(stringResource(R.string.role_other), OTHER)
     )
 
     val interestOptions = listOf(
@@ -78,7 +78,8 @@ fun PostPurchaseSurveyScreen(
         stringResource(R.string.interest_community),
         stringResource(R.string.interest_events),
         stringResource(R.string.interest_certificate),
-        stringResource(R.string.interest_brendon)
+        stringResource(R.string.interest_brendon),
+        stringResource(R.string.interest_none),
     )
 
     Box(
@@ -184,7 +185,7 @@ private fun QuestionSet1(
     ) {
         Text(
             text = stringResource(R.string.survey_question_1_title),
-            style = typography(TextVariant.Heading1),
+            style = typography(TextVariant.Heading2).copy(fontWeight = FontWeight.ExtraBold),
             color = Color.Black,
             modifier = Modifier.padding(bottom = 16.dp)
         )
@@ -231,7 +232,7 @@ private fun QuestionSet2(
     ) {
         Text(
             text = stringResource(R.string.survey_question_2_title),
-            style = typography(TextVariant.Heading1),
+            style = typography(TextVariant.Heading2).copy(fontWeight = FontWeight.ExtraBold),
             color = Color.Black,
             modifier = Modifier.padding(bottom = 16.dp)
         )

@@ -209,6 +209,7 @@
   <string name="incentive_card_details">Ganhe sequências concluindo todas as tarefas em seu painel. As tabelas de classificação são redefinidas todos os meses. Os ganhos em moedas influenciam os empates consecutivos.</string>
   <string name="intent_collection_title">Vamos trabalhar. Selecione \n as áreas nas quais você deseja \n trabalhar mais!</string>
   <string name="interest_brendon">Juntando-se ao Private Mastermind de Brendon</string>
+  <string name="interest_none">Nenhuma das anteriores</string>
   <string name="interest_certificate">Tornando-se um coach certificado</string>
   <string name="interest_coaching">Recebendo treinamento individual personalizado</string>
   <string name="interest_community">Hospedando encontros comunitários</string>
@@ -426,7 +427,7 @@
   <string name="role_employee">Empregado ou indivíduo</string>
   <string name="role_entrepreuner">Empreendedor ou pequena empresa</string>
   <string name="role_executive">Executiva</string>
-  <string name="role_neither">Nem</string>
+  <string name="role_other">Outro</string>
   <string name="role_student">Estudante</string>
   <string name="rsvp_going">%1$d Indo</string>
   <string name="save">Salvar</string>

@@ -210,6 +210,7 @@
   <string name="incentive_card_details">Earn streaks by completing all of the tasks on your dashboard. Leaderboards reset every month. Coin earnings factor into streak ties.</string>
   <string name="intent_collection_title">Let\'s go to work. Select \n the areas you want to \n work on the MOST!</string>
   <string name="interest_brendon">Joining Brendon\'s Private Mastermind</string>
+  <string name="interest_none">None of the above</string>
   <string name="interest_certificate">Becoming a Certified Coach</string>
   <string name="interest_coaching">Receiving Personalized 1:1 Coaching</string>
   <string name="interest_community">Hosting Community Meetups</string>
@@ -428,7 +429,7 @@
   <string name="role_employee">Employee or individual</string>
   <string name="role_entrepreuner">Entrepreneur or small business</string>
   <string name="role_executive">Executive</string>
-  <string name="role_neither">Neither</string>
+  <string name="role_other">Other</string>
   <string name="role_student">Student</string>
   <string name="rsvp_going">%1$d Going</string>
   <string name="save">Save</string>

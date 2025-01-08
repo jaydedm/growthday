@@ -209,6 +209,7 @@
   <string name="incentive_card_details">Gana rachas completando todas las tareas de tu panel de control. Las tablas de clasificación se restablecen todos los meses. Las ganancias en monedas influyen en los empates de racha.</string>
   <string name="intent_collection_title">Vamos a trabajar. ¡Selecciona \n las áreas en las que deseas \n trabajar MÁS!</string>
   <string name="interest_brendon">Uniéndose a la mente maestra privada de Brendon</string>
+  <string name="interest_none">Ninguna de las anteriores</string>
   <string name="interest_certificate">Convertirse en un entrenador certificado</string>
   <string name="interest_coaching">Recibir un entrenamiento personalizado 1 a 1</string>
   <string name="interest_community">Organizar reuniones de la comunidad</string>
@@ -427,7 +428,7 @@
   <string name="role_employee">Empleado o individuo</string>
   <string name="role_entrepreuner">Empresario o pequeña empresa</string>
   <string name="role_executive">Ejecutiva</string>
-  <string name="role_neither">Tampoco</string>
+  <string name="role_other">Otro</string>
   <string name="role_student">Estudiante</string>
   <string name="rsvp_going">%1$d Yendo</string>
   <string name="save">Guardar</string>

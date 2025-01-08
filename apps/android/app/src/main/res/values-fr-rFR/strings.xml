@@ -209,6 +209,7 @@
   <string name="incentive_card_details">Gagnez des séries en accomplissant toutes les tâches de votre tableau de bord. Les classements sont réinitialisés tous les mois. Les gains en pièces sont pris en compte dans les matchs nuls.</string>
   <string name="intent_collection_title">Allons-y au travail. Sélectionnez \n les domaines dans lesquels vous voulez \n travailler sur le PLUS !</string>
   <string name="interest_brendon">Rejoindre le cerveau privé de Brendon</string>
+  <string name="interest_none">Aucune des réponses ci-dessus</string>
   <string name="interest_certificate">Devenir coach certifié</string>
   <string name="interest_coaching">Recevoir un coaching personnalisé en tête-à-tête</string>
   <string name="interest_community">Organisation de rencontres communautaires</string>
@@ -427,7 +428,7 @@
   <string name="role_employee">Employé ou individu</string>
   <string name="role_entrepreuner">Entrepreneur ou petite entreprise</string>
   <string name="role_executive">Exécutif</string>
-  <string name="role_neither">Ni</string>
+  <string name="role_other">Autre</string>
   <string name="role_student">Étudiant</string>
   <string name="rsvp_going">%1$d Participent</string>
   <string name="save">Enregistrer</string>

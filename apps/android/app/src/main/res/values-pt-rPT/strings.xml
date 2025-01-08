@@ -209,6 +209,7 @@
   <string name="incentive_card_details">Ganhe sequências completando todas as tarefas no seu painel. As Tabelas de Líderes são reiniciadas todos os meses. Os ganhos das moedas são fatores nos laços de sequência.</string>
   <string name="intent_collection_title">Vamos trabalhar. Selecione \n as áreas nas quais você deseja \n trabalhar mais!</string>
   <string name="interest_brendon">Juntando-se ao Mastermind Privado de Brendon</string>
+  <string name="interest_none">Nenhuma das anteriores</string>
   <string name="interest_certificate">Tornar-se um Coach Certificado</string>
   <string name="interest_coaching">Receber Coaching Personalizado 1:1</string>
   <string name="interest_community">Hospedagem Meetups da Comunidade</string>
@@ -426,7 +427,7 @@
   <string name="role_employee">Colaborador ou pessoa física</string>
   <string name="role_entrepreuner">Empreendedor ou pequena empresa</string>
   <string name="role_executive">Executivo</string>
-  <string name="role_neither">Nem</string>
+  <string name="role_other">Outro</string>
   <string name="role_student">Estudante</string>
   <string name="rsvp_going">%1$d Indo</string>
   <string name="save">Salvar</string>
