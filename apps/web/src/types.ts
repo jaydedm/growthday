@@ -30,6 +30,11 @@ export type AnalyticsProps = {
   analyticsContext?: Record<string, any>;
 };
 
+export type PaginatedApiData<T> = {
+  data: T[];
+  nextToken: string | null | undefined;
+};
+
 export type User = {
   // identification attributes
   'cognito:username': string;

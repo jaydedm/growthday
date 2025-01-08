@@ -50,3 +50,12 @@ export function getStripePriceQueryKey(stripePriceId: string) {
 }
 
 export type GetStripePriceQueryKey = ReturnType<typeof getStripePriceQueryKey>;
+
+export function getProductByIdQueryKey(
+  owner: string,
+  productId: string,
+  filter: Record<string, string>
+) {
+  return ['GetProductById', owner, productId, filter] as const;
+}
+export type GetProductByIdQueryKey = ReturnType<typeof getProductByIdQueryKey>;

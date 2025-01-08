@@ -1,33 +1,37 @@
-import { getOfferingSelectionSet, Offering } from '@/entitlements/types';
+import {
+  getOfferingSelectionSet,
+  Offering,
+  RevenueCatSubscriber
+} from '@/entitlements/types';
 import { GraphqlClient } from '@/libs/amplify/types';
 import { safeJsonParse } from '@/utils/safe-json';
 import type { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
-import keys from 'lodash-es/keys';
+import { produce } from 'immer';
 
-export function getEntitlementsQueryKey(owner: string) {
-  return ['GetEntitlements', owner] as const;
+export function getSubscriberInfoQueryKey(owner: string) {
+  return ['GetSubscriberInfo', owner] as const;
 }
 
-export type GetEntitlementsQueryKey = ReturnType<
-  typeof getEntitlementsQueryKey
+export type GetSubscriberInfoQueryKey = ReturnType<
+  typeof getSubscriberInfoQueryKey
 >;
 
-export function getEntitlementsQuery(
+export function getSubscriberInfoQuery(
   graphqlClient: GraphqlClient,
   owner: string
 ): UseSuspenseQueryOptions<
-  string[],
+  RevenueCatSubscriber | null,
   DefaultError,
-  string[],
-  GetEntitlementsQueryKey
+  RevenueCatSubscriber | null,
+  GetSubscriberInfoQueryKey
 > {
-  const queryKey = getEntitlementsQueryKey(owner);
+  const queryKey = getSubscriberInfoQueryKey(owner);
   return {
     queryKey,
     queryFn: async () => {
       if (!owner) {
-        return [];
+        return null;
       }
       const { data, errors } = await graphqlClient.queries.getEntitlements();
 
@@ -35,7 +39,16 @@ export function getEntitlementsQuery(
         console.error(errors);
       }
 
-      return keys(safeJsonParse(data?.subscriber?.entitlements as string));
+      if (!data?.subscriber) {
+        return null;
+      }
+
+      return produce(data.subscriber, (draft) => {
+        delete draft.otherPurchases;
+        draft.entitlements = safeJsonParse(draft.entitlements as any);
+        draft.nonSubscriptions = safeJsonParse(draft.nonSubscriptions as any);
+        draft.subscriptions = safeJsonParse(draft.subscriptions as any);
+      }) as RevenueCatSubscriber;
     }
   };
 }

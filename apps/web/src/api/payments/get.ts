@@ -1,13 +1,21 @@
 import { GraphqlClient } from '@/libs/amplify/types';
+import type { Schema } from '@/schema';
 import type { DefaultError } from '@tanstack/query-core';
 import { UseSuspenseQueryOptions } from '@tanstack/react-query';
 import {
   GetPaymentMethodQueryKey,
   getPaymentMethodQueryKey,
   getStripePriceQueryKey,
-  GetStripePriceQueryKey
+  GetStripePriceQueryKey,
+  getProductByIdQueryKey,
+  GetProductByIdQueryKey
 } from './query-options';
-import { PaymentMethod, StripePrice } from './types';
+import {
+  PaymentMethod,
+  Product,
+  productSelectionSet,
+  StripePrice
+} from './types';
 
 export function getPaymentMethodQuery(
   graphqlClient: GraphqlClient,
@@ -61,6 +69,54 @@ export function getStripePriceQuery(
         console.error(errors);
       }
       return data as StripePrice;
+    }
+  };
+}
+
+export function getProductByIdQuery(
+  graphqlClient: GraphqlClient,
+  owner: string,
+  productId: string,
+  store?: Schema['Product']['type']['store'],
+  priceId?: string
+): UseSuspenseQueryOptions<
+  Product | null,
+  DefaultError,
+  Product | null,
+  GetProductByIdQueryKey
+> {
+  const queryKey = getProductByIdQueryKey(owner, productId, {
+    store: store || '',
+    priceId: priceId || ''
+  });
+  return {
+    queryKey,
+    queryFn: async () => {
+      if (!owner) {
+        return null;
+      }
+      const { data, errors } =
+        await graphqlClient.models.Product.listProductByProductIdAndStoreAndPriceId(
+          {
+            productId,
+            ...(store
+              ? {
+                  storePriceId: {
+                    beginsWith: { store, priceId: priceId || '' }
+                  }
+                }
+              : {})
+          },
+          {
+            selectionSet: productSelectionSet
+          }
+        );
+
+      if (errors?.length) {
+        console.error(errors);
+      }
+
+      return (data?.[0] as Product) || null;
     }
   };
 }

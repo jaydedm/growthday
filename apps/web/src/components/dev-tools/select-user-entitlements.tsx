@@ -1,5 +1,6 @@
 'use client';
 
+import { Entitlement } from '@/entitlements/enums';
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import Box from '@mui/material/Box';
@@ -13,34 +14,7 @@ import { isUserDev } from '@/utils/acl';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { useUpsellOffering } from '@/entitlements/hooks/use-upsell-offering';
 
-const entitlementsList = [
-  '01_MASTERY',
-  '01_PRO',
-  '01_STARTER',
-  '02_ADVANCED_HUMAN_BEHAVIOR_CHANGE_MASTERCLASS',
-  '02_CONFIDENCE_MASTERCLASS',
-  '02_FOCUS_DISCIPLINE_MASTERCLASS',
-  '02_HIGH_PERFORMANCE_GPS',
-  '02_HIGH_PERFORMANCE_SYSTEM',
-  '02_MINDSET_RESILIENCE_MASTERCLASS',
-  '02_OVERCOME_STRESS_MASTERCLASS',
-  '02_PERSUASION_MASTERCLASS',
-  '02_PRODUCTIVITY_MASTERCLASS',
-  '02_RELATIONSHIP_EVENT',
-  '02_SECRETS_OF_THE_TOP_TWO',
-  '02_SELF_DISCIPLINE_MASTERY_COLLECTION',
-  '02_SUCCESS_ACCELERATOR',
-  '02_WEALTH_HABIT_MASTERCLASS',
-  '03_CHPC_ACTIVE',
-  '03_CHPC_CHARGE',
-  '03_CHPC_DECLARATION',
-  '03_CHPC_LEADERSHIP',
-  '03_CHPC_NEW',
-  '05_TEAMS',
-  '06_ULTRA',
-  '11_AUDIOBOOKS',
-  '11_VIDEO_COURSES'
-];
+const entitlementsList = Object.values(Entitlement);
 
 export function SelectUserEntitlements() {
   const authStore = useAuthStore();

@@ -1,5 +1,7 @@
 import { useGraphqlClient } from '@/libs/amplify/client';
+import type { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
+import { PaginatedApiData } from '@/types';
 import type { DefaultError } from '@tanstack/query-core';
 import {
   useInfiniteQuery,
@@ -13,11 +15,14 @@ import {
 import groupBy from 'lodash-es/groupBy';
 import compact from 'lodash-es/compact';
 import partition from 'lodash-es/partition';
-import { getPaymentMethodQuery, getStripePriceQuery } from './get';
+import {
+  getPaymentMethodQuery,
+  getProductByIdQuery,
+  getStripePriceQuery
+} from './get';
 import {
   listStripeExternalSubscriptionsQuery,
   listStripeSubscriptionsQuery,
-  ListStripeTransactionPage,
   listStripeTransactionsQuery
 } from './list';
 import {
@@ -133,12 +138,12 @@ export function useGetPaymentMethod(
 export function useListStripeTransactions(
   options: Omit<
     UseInfiniteQueryOptions<
-      ListStripeTransactionPage,
+      PaginatedApiData<StripeTransaction>,
       DefaultError,
       StripeTransaction[],
-      ListStripeTransactionPage,
+      PaginatedApiData<StripeTransaction>,
       ListStripeTransactionsQueryKey,
-      ListStripeTransactionPage['pageParam']
+      PaginatedApiData<StripeTransaction>['nextToken']
     >,
     'queryFn' | 'queryKey' | 'getNextPageParam' | 'initialPageParam'
   > = {}
@@ -154,15 +159,27 @@ export function useListStripeTransactions(
   });
 }
 
-export function useGetStripePrice(stripePriceId?: string | null) {
+export function useStreamProductById(
+  productId: string,
+  store?: Schema['Product']['type']['store'],
+  priceId?: string
+) {
   const authStore = useAuthStore();
+  const graphqlClient = useGraphqlClient();
+  const userId = authStore.useTracked.userId() ?? '';
+
+  return useQuery(
+    getProductByIdQuery(graphqlClient, userId, productId, store, priceId)
+  );
+}
+
+export function useGetStripePrice(stripePriceId?: string | null) {
   const graphqlClient = useGraphqlClient();
 
   return useQuery(getStripePriceQuery(graphqlClient, stripePriceId ?? ''));
 }
 
 export function useListStripePrices(stripePriceIds: string[] = []) {
-  const authStore = useAuthStore();
   const graphqlClient = useGraphqlClient();
   const compactStripePriceIds = compact(stripePriceIds);
 

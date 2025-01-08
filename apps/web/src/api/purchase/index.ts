@@ -8,7 +8,7 @@ import {
 } from '@/api/payments/query-options';
 import { PurchaseResult } from '@/api/payments/types';
 import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
-import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
+import { getSubscriberInfoQueryKey } from '@/entitlements/api/query-options';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -101,7 +101,7 @@ export function usePurchaseProducts({
       if (user) {
         // Invalidate relevant queries after successful purchase
         const queries = [
-          getEntitlementsQueryKey(user.id),
+          getSubscriberInfoQueryKey(user.id),
           getPaymentMethodQueryKey(user.id),
           listStripeSubscriptionsQueryKey(user.id),
           listStripeTransactionsQueryKey(user.id),

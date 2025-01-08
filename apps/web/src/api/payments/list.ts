@@ -1,4 +1,5 @@
 import { GraphqlClient } from '@/libs/amplify/types';
+import { PaginatedApiData } from '@/types';
 import type { DefaultError } from '@tanstack/query-core';
 import {
   InfiniteData,
@@ -16,21 +17,16 @@ import {
 } from './query-options';
 import { StripeTransaction, StripeSubscription } from './types';
 
-export type ListStripeTransactionPage = {
-  transactions: StripeTransaction[];
-  pageParam: string | null | undefined;
-};
-
 export function listStripeTransactionsQuery(
   graphqlClient: GraphqlClient,
   owner: string
 ): UseSuspenseInfiniteQueryOptions<
-  ListStripeTransactionPage,
+  PaginatedApiData<StripeTransaction>,
   DefaultError,
   StripeTransaction[],
-  ListStripeTransactionPage,
+  PaginatedApiData<StripeTransaction>,
   ListStripeTransactionsQueryKey,
-  ListStripeTransactionPage['pageParam']
+  PaginatedApiData<StripeTransaction>['nextToken']
 > {
   const queryKey = listStripeTransactionsQueryKey(owner);
   return {
@@ -38,7 +34,7 @@ export function listStripeTransactionsQuery(
     queryKey,
     queryFn: async ({ pageParam }) => {
       if (!owner) {
-        return { transactions: [], pageParam: undefined };
+        return { data: [], nextToken: undefined };
       }
       const { data, errors } =
         await graphqlClient.queries.getStripeTransactions({
@@ -48,15 +44,15 @@ export function listStripeTransactionsQuery(
         console.error(errors);
       }
       return {
-        transactions: compact(data?.items) as unknown as StripeTransaction[],
-        pageParam: data?.nextToken
+        data: compact(data?.items) as unknown as StripeTransaction[],
+        nextToken: data?.nextToken
       };
     },
-    select: (infiniteData: InfiniteData<ListStripeTransactionPage>) =>
-      compact(infiniteData.pages.flatMap((page) => page.transactions)),
+    select: (infiniteData: InfiniteData<PaginatedApiData<StripeTransaction>>) =>
+      compact(infiniteData.pages.flatMap((page) => page.data)),
 
-    getNextPageParam: (lastPage: ListStripeTransactionPage) =>
-      lastPage?.pageParam
+    getNextPageParam: (lastPage: PaginatedApiData<StripeTransaction>) =>
+      lastPage?.nextToken
   };
 }
 

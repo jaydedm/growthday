@@ -1,6 +1,6 @@
 import { getColorModeServer } from '@/actions/get-color-mode-server';
 import { getSessionServer } from '@/actions/get-session-server';
-import { streamUserEntitlements } from '@/entitlements/api/get-server';
+import { streamSubscriberInfo } from '@/entitlements/api/get-server';
 import { AppLoadingBar } from '@/components/app-loading-bar';
 import { i18nConfig } from '@/i18n/config';
 import { getI18nServer, getI18nServerData } from '@/i18n/server';
@@ -80,7 +80,7 @@ export default async function RootLayout({
 
   const i18nSetupData = getI18nServerData(i18n);
 
-  await streamUserEntitlements();
+  await streamSubscriberInfo();
 
   return (
     <html

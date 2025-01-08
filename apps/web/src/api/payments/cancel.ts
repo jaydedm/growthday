@@ -1,7 +1,7 @@
 'use client';
 
 import { StripeSubscription } from '@/api/payments/types';
-import { getEntitlementsQueryKey } from '@/entitlements/api/query-options';
+import { getSubscriberInfoQueryKey } from '@/entitlements/api/query-options';
 import { useGraphqlClient } from '@/libs/amplify/client';
 import type { Schema } from '@/schema';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -14,8 +14,7 @@ import dayjs from 'dayjs';
 import { produce } from 'immer';
 import {
   getStripeScheduledSubscriptionQueryKey,
-  listStripeSubscriptionsQueryKey,
-  listStripeTransactionsQueryKey
+  listStripeSubscriptionsQueryKey
 } from './query-options';
 
 function updateSubscriptionStatus(
@@ -64,7 +63,7 @@ export function useCancelSubscription() {
       updateSubscriptionStatus(queryClient, userId, variables?.subscriptionId);
       // Invalidate relevant queries after successful cancel
       const queries = [
-        getEntitlementsQueryKey(userId),
+        getSubscriberInfoQueryKey(userId),
         listStripeSubscriptionsQueryKey(userId),
         getStripeScheduledSubscriptionQueryKey(userId)
       ];
