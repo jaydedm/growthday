@@ -34,6 +34,7 @@ import { Author } from '../event-chat/types';
 import { EntityCommentAddReply } from './entity-comment-add-reply';
 import { EntityCommentReplies } from './entity-comment-replies';
 import { EntityCommentUpdate } from './entity-comment-update';
+import { isUserAdminOrContentModerator } from '../event-chat/event-chat-helpers';
 
 export type EntityCommentProps = {
   comment: CommentSelectionSetResponse;
@@ -77,6 +78,7 @@ export function EntityComment({
       currentUserProfile?.publicProfileId === comment?.author?.publicProfileId,
     [userProfileId, currentUserProfile, comment?.author?.publicProfileId]
   );
+  const isAdminOrModerator = isUserAdminOrContentModerator(authStore.useTracked.user())
   const isLoggedIn = !!userProfileId;
 
   const [editMode, setEditMode] = useState(false);
@@ -252,7 +254,7 @@ export function EntityComment({
                     e.preventDefault();
                     analytics.track('Click', {
                       element_id: 'reply',
-                      parent_id: comment.id,
+                      parent_id: 'Comments',
                       type: 'BUTTON'
                     });
                     toggleReplyMode();
@@ -274,7 +276,7 @@ export function EntityComment({
                       e.preventDefault();
                       analytics.track('Click', {
                         element_id: 'edit',
-                        parent_id: comment.id,
+                        parent_id: 'Comments',
                         type: 'BUTTON'
                       });
                       enableEditMode();
@@ -283,28 +285,30 @@ export function EntityComment({
                   >
                     <Trans id="entity-comment.edit">Edit</Trans>
                   </Link>
-                  <Link
-                    color="text.primary"
-                    sx={{
-                      fontSize: '0.75rem',
-                      cursor: 'pointer',
-                      margin: '0 4px',
-                      fontWeight: '400'
-                    }}
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      analytics.track('Click', {
-                        element_id: 'delete',
-                        parent_id: comment.id,
-                        type: 'BUTTON'
-                      });
-                      setDeleteDialogOpen(true);
-                    }}
-                  >
-                    <Trans id="entity-comment.delete">Delete</Trans>
-                  </Link>
                 </>
+              )}
+              {(isOwner || isAdminOrModerator) && (
+                <Link
+                  color="text.primary"
+                  sx={{
+                    fontSize: '0.75rem',
+                    cursor: 'pointer',
+                    margin: '0 4px',
+                    fontWeight: '400'
+                  }}
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    analytics.track('Click', {
+                      element_id: 'delete',
+                      parent_id: 'Comments',
+                      type: 'BUTTON'
+                    });
+                    setDeleteDialogOpen(true);
+                  }}
+                >
+                  <Trans id="entity-comment.delete">Delete</Trans>
+                </Link>
               )}
               &middot;
               <Box sx={{ paddingLeft: '4px' }}>

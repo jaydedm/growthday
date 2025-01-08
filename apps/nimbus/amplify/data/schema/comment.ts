@@ -30,6 +30,7 @@ export const commentSchema = {
         .string()
         .authorization((allow) => [
           allow.owner().to(['create', 'read', 'delete']),
+          allow.group('content'),
           allow.authenticated().to(['read'])
         ]),
       author: a.belongsTo('UserProfile', 'owner'),

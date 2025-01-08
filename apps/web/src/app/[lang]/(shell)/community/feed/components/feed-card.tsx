@@ -24,6 +24,7 @@ import { CommunityFeedCardHeader } from './feed-card-header';
 import { ChallengeFeedPost } from './post/challenge';
 import { DailyFirePost } from './post/daily-fire';
 import { FeatureVideoPost } from './post/feature-video';
+import { isUserAdminOrContentModerator } from '../../../learn/components/event-chat/event-chat-helpers';
 
 export type CommunityFeedItem = Schema['CommunityItem']['type'];
 
@@ -49,6 +50,7 @@ export function CommunityFeedCard({
     () => !!userProfileId && userProfileId === item?.authorId,
     [userProfileId, item?.authorId]
   );
+  const isAdminOrModerator = isUserAdminOrContentModerator(authStore.useTracked.user());
 
   const { mutate: deletePostMutation } = useDeleteFeedPostMutation();
 
@@ -58,7 +60,7 @@ export function CommunityFeedCard({
   };
 
   const validateUserAction = (mode: string) => {
-    if (!isOwner) return;
+    if (!isOwner && !isAdminOrModerator) return;
     if (mode === 'delete') {
       setDeleteDialogOpen(true);
     } else {
