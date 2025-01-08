@@ -3,7 +3,6 @@ import { Entitlement } from '@/entitlements/enums';
 import { RevenueCatStore, RevenueCatSubscriber } from '@/entitlements/types';
 import type { Schema } from '@/schema';
 import { Trans } from '@lingui/macro';
-import startCase from 'lodash-es/startCase';
 
 export function getSubscriptionStatus(
   subscription?: StripeSubscription | null
@@ -84,13 +83,4 @@ export function getExternalSubscriptionInfo(
       };
     }
   }
-}
-
-/**
- * Example:
- * Input: "02_HIGH_PERFORMANCE_SYSTEM"
- * Output: "High Performance System"
- */
-export function getProductNameByEntitlement(entitlement: Entitlement) {
-  return startCase(entitlement.toLowerCase().replace(/^\d+_/, ''));
 }

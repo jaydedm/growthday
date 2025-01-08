@@ -1870,7 +1870,8 @@
     "modal": {
       "close": "Cerrar",
       "description": "Parece que la actualización o la función que estás buscando no está disponible en este momento. Vuelve más tarde o ponte en contacto con el servicio de asistencia si tienes alguna duda.",
-      "title": "¡Lo siento! Esta oferta no está disponible"
+      "title": "¡Lo siento! Esta oferta no está disponible",
+      "updatingAccount": "Finalizando la actualización... ¡Espere un momento!"
     }
   },
   "user-profile-menu": {

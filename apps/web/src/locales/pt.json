@@ -1870,7 +1870,8 @@
     "modal": {
       "close": "Fechar",
       "description": "Parece que a atualização ou o recurso que você está procurando não está disponível no momento. Volte mais tarde ou entre em contato com o suporte se tiver alguma dúvida.",
-      "title": "Desculpe! Esta oferta não está disponível"
+      "title": "Desculpe! Esta oferta não está disponível",
+      "updatingAccount": "Finalizando sua atualização... Por favor, espere um momento!"
     }
   },
   "user-profile-menu": {

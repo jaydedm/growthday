@@ -1870,7 +1870,8 @@
     "modal": {
       "close": "Fermer",
       "description": "Il semble que la mise à niveau ou la fonctionnalité que vous recherchez ne soit pas disponible pour le moment. Revenez plus tard ou contactez le support si vous avez des questions.",
-      "title": "Désolée! Cette offre n'est pas disponible"
+      "title": "Désolée! Cette offre n'est pas disponible",
+      "updatingAccount": "Finalisation de votre mise à niveau... Veuillez patienter un moment!"
     }
   },
   "user-profile-menu": {

@@ -1870,7 +1870,8 @@
     "modal": {
       "close": "Close",
       "description": "It seems the upgrade or feature you're looking for is not available at the moment. Please check back later or contact support if you have any questions.",
-      "title": "Sorry! This Offering is Unavailable"
+      "title": "Sorry! This Offering is Unavailable",
+      "updatingAccount": "Finalizing your upgrade... Please wait a moment!"
     }
   },
   "user-profile-menu": {

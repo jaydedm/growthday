@@ -39,7 +39,7 @@
     "@lingui/core": "^4.14.1",
     "@lingui/macro": "^4.14.1",
     "@lingui/react": "^4.14.1",
-    "@lottiefiles/dotlottie-web": "^0.38.0",
+    "@lottiefiles/dotlottie-react": "^0.12.1",
     "@mui/icons-material": "^5.16.8",
     "@mui/lab": "^5.0.0-alpha.174",
     "@mui/material": "^5.16.8",

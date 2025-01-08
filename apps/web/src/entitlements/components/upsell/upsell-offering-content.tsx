@@ -2,10 +2,18 @@ import {
   useGetPaymentMethod,
   useListStripePrices
 } from '@/api/payments/client';
+import {
+  getStripeScheduledSubscriptionQueryKey,
+  listStripeSubscriptionsQueryKey
+} from '@/api/payments/query-options';
 import { Product } from '@/api/payments/types';
 import { isMembershipProduct } from '@/api/purchase/utils';
 import { isFreeOffering } from '@/app/[lang]/(setup)/campaign/[slug]/utils';
 import { StripePrice } from '@/entitlements/components/stripe-price';
+import { Offering } from '@/entitlements/types';
+import { useAuthStore } from '@/stores/auth-store-provider';
+import { Nullable } from '@/types';
+import { useIsFetching } from '@tanstack/react-query';
 import compact from 'lodash-es/compact';
 import { usePurchaseProducts } from '../../../api/purchase';
 import { entitlementsStore } from '@/entitlements/store/entitlement-store';
@@ -22,11 +30,13 @@ import { RenderHTML } from '@/libs/editor/html';
 import LoadingButton from '@mui/lab/LoadingButton';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBoolean } from 'usehooks-ts';
 import { StyledRadio } from './styled-radio';
 import { useStreamGetOffering } from '@/entitlements/api/get';
 import { useRouter } from '@/hooks/use-router';
+import growthdayLogoAnimation from '@/assets/animations/growthday-logo.json';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export type UpsellOfferingContentProps = {
   offeringId: string;
@@ -42,24 +52,29 @@ const PaymentMethodUpdateDialog = dynamic(
 
 const analyticsParentId = 'Upsell Modal';
 
-export function UpsellOfferingContent({
-  offeringId
-}: UpsellOfferingContentProps) {
+function UpsellOfferingPurchaseContent({
+  offering,
+  analyticsContext,
+  onSuccess
+}: {
+  offering: Offering;
+  analyticsContext: Record<string, any>;
+  onSuccess: () => void;
+}) {
   const { data: paymentMethod, isLoading: isPaymentMethodLoading } =
     useGetPaymentMethod();
+
+  const paymentDialogState = usePopupState({
+    variant: 'dialog'
+  });
+
   const {
     value: loading,
     setTrue: startLoading,
     setFalse: stopLoading
   } = useBoolean();
-  const router = useRouter();
-  const paymentDialogState = usePopupState({
-    variant: 'dialog'
-  });
-  const { data: offering } = useStreamGetOffering(offeringId);
 
   const paymentMethodId = paymentMethod?.id;
-
   const stripePriceIds = compact(
     offering?.products?.map(
       (offeringProduct) => offeringProduct.product?.priceId
@@ -80,22 +95,6 @@ export function UpsellOfferingContent({
     filteredProducts?.[0]?.product
   );
 
-  const analyticsContext: Record<string, any> = useMemo(
-    () => ({
-      offering_id: offering?.id,
-      offering_name: offering?.readableTitle,
-      offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
-      products: filteredProducts?.map((item) => ({
-        price_id: item.product.priceId,
-        name: item.product.name,
-        description: item.product.description,
-        product_namespace: item.product.productNamespace,
-        is_membership: isMembershipProduct(item.product)
-      }))
-    }),
-    [offering, filteredProducts]
-  );
-
   const purchaseProducts = usePurchaseProducts({
     analyticsParentId,
     analyticsContext
@@ -114,18 +113,6 @@ export function UpsellOfferingContent({
       });
     }
   }, [offering, isPaymentMethodLoading, paymentMethodId, analyticsContext]);
-
-  const handleClose = () => {
-    if (offering) {
-      analytics.track('Click', {
-        element_id: 'upsell-modal-close',
-        type: 'BUTTON',
-        parent_id: analyticsParentId,
-        context: analyticsContext
-      });
-    }
-    entitlementsStore.set.upsellOfferingModalId('');
-  };
 
   const handleProductSelect = (product: Product) => {
     if (offering) {
@@ -187,47 +174,17 @@ export function UpsellOfferingContent({
           }
         });
         await purchaseProducts({
-          offeringProducts: [{ offeringId, product: selectedProduct }],
+          offeringProducts: [
+            { offeringId: offering.id, product: selectedProduct }
+          ],
           paymentMethodId: stripePaymentMethodId
         });
-        entitlementsStore.set.upsellOfferingModalId('');
-        const redirectUrl = offering.redirectUrl;
-        if (redirectUrl) {
-          router.replace(redirectUrl);
-        }
+        onSuccess();
       } catch (e) {
         stopLoading();
       }
     }
   };
-
-  if (!offering) {
-    return (
-      <>
-        <DialogTitle>
-          <Typography variant="h6">
-            <Trans id="upsell.modal.title">
-              Sorry! This Offering is Unavailable
-            </Trans>
-          </Typography>
-        </DialogTitle>
-        <DialogContent>
-          <Typography>
-            <Trans id="upsell.modal.description">
-              It seems the upgrade or feature you&apos;re looking for is not
-              available at the moment. Please check back later or contact
-              support if you have any questions.
-            </Trans>
-          </Typography>
-        </DialogContent>
-        <DialogActions>
-          <Button variant="text" color="inherit" onClick={handleClose}>
-            <Trans id="upsell.modal.close">Close</Trans>
-          </Button>
-        </DialogActions>
-      </>
-    );
-  }
 
   return (
     <>
@@ -298,5 +255,146 @@ export function UpsellOfferingContent({
         </Box>
       </DialogContent>
     </>
+  );
+}
+
+function UpsellOfferingSuccessContent({
+  redirectUrl
+}: {
+  redirectUrl: Nullable<string>;
+}) {
+  const isRefreshingEntitlements =
+    entitlementsStore.useTracked.isRefreshingEntitlements();
+  const router = useRouter();
+  const authStore = useAuthStore();
+  const userId = authStore.useTracked.userId() ?? '';
+
+  const isFetchingSubscriptions = useIsFetching({
+    queryKey: listStripeSubscriptionsQueryKey(userId)
+  });
+
+  const isFetchingScheduledSubscriptions = useIsFetching({
+    queryKey: getStripeScheduledSubscriptionQueryKey(userId)
+  });
+
+  const handleClose = useCallback(() => {
+    entitlementsStore.set.upsellOfferingModalId('');
+    if (redirectUrl) {
+      router.replace(redirectUrl);
+    }
+  }, [redirectUrl, router]);
+
+  const shouldClose =
+    !isFetchingSubscriptions &&
+    !isFetchingScheduledSubscriptions &&
+    !isRefreshingEntitlements;
+
+  useEffect(() => {
+    if (shouldClose) {
+      handleClose();
+    }
+  }, [handleClose, shouldClose]);
+
+  return (
+    <DialogContent>
+      <Stack
+        direction="column"
+        spacing={3}
+        alignItems="center"
+        justifyContent="center"
+        py={8}
+      >
+        <Box width={200}>
+          <DotLottieReact data={growthdayLogoAnimation} loop autoplay />
+        </Box>
+        <Typography variant="h6">
+          <Trans id="upsell.modal.updatingAccount">
+            Finalizing your upgrade... Please wait a moment!
+          </Trans>
+        </Typography>
+      </Stack>
+    </DialogContent>
+  );
+}
+
+function UpsellOfferingEmptyContent({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <DialogTitle>
+        <Typography variant="h6">
+          <Trans id="upsell.modal.title">
+            Sorry! This Offering is Unavailable
+          </Trans>
+        </Typography>
+      </DialogTitle>
+      <DialogContent>
+        <Typography>
+          <Trans id="upsell.modal.description">
+            It seems the upgrade or feature you&apos;re looking for is not
+            available at the moment. Please check back later or contact support
+            if you have any questions.
+          </Trans>
+        </Typography>
+      </DialogContent>
+      <DialogActions>
+        <Button variant="text" color="inherit" onClick={onClose}>
+          <Trans id="upsell.modal.close">Close</Trans>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+
+export function UpsellOfferingContent({
+  offeringId
+}: UpsellOfferingContentProps) {
+  const { data: offering } = useStreamGetOffering(offeringId);
+  const { value: isSuccess, setTrue: setIsSuccess } = useBoolean(false);
+
+  const handleClose = () => {
+    if (offering) {
+      analytics.track('Click', {
+        element_id: 'upsell-modal-close',
+        type: 'BUTTON',
+        parent_id: analyticsParentId,
+        context: analyticsContext
+      });
+    }
+    entitlementsStore.set.upsellOfferingModalId('');
+  };
+
+  const analyticsContext: Record<string, any> = useMemo(() => {
+    const filteredProducts =
+      offering?.products?.filter(
+        (offeringProduct) => offeringProduct.product
+      ) ?? [];
+    return {
+      offering_id: offering?.id,
+      offering_name: offering?.readableTitle,
+      offering_type: isFreeOffering(offering) ? 'FREE' : 'PAID',
+      products: filteredProducts?.map((item) => ({
+        price_id: item.product.priceId,
+        name: item.product.name,
+        description: item.product.description,
+        product_namespace: item.product.productNamespace,
+        is_membership: isMembershipProduct(item.product)
+      }))
+    };
+  }, [offering]);
+
+  if (!offering) {
+    return <UpsellOfferingEmptyContent onClose={handleClose} />;
+  }
+
+  if (isSuccess) {
+    return <UpsellOfferingSuccessContent redirectUrl={offering.redirectUrl} />;
+  }
+
+  return (
+    <UpsellOfferingPurchaseContent
+      offering={offering}
+      onSuccess={setIsSuccess}
+      analyticsContext={analyticsContext}
+    />
   );
 }

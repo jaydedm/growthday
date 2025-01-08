@@ -9,13 +9,15 @@ type EntitlementStore = {
 
   // User store values
   upsellOfferingModalId: string;
+  isRefreshingEntitlements: boolean;
 };
 
 export const entitlementsStore = createStore('entitlements')<EntitlementStore>({
   devEntitlements: [],
   devOverride: false,
   entity: null,
-  upsellOfferingModalId: ''
+  upsellOfferingModalId: '',
+  isRefreshingEntitlements: false
 }).extendActions((set) => ({
   resetState: () => {
     set.devOverride(false);

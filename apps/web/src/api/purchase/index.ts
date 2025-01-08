@@ -9,11 +9,13 @@ import {
 import { PurchaseResult } from '@/api/payments/types';
 import { getPurchaseErrorMessage } from '@/api/purchase/purchase-error';
 import { getSubscriberInfoQueryKey } from '@/entitlements/api/query-options';
+import { useRefreshEntitlements } from '@/entitlements/hooks/use-refresh-entitlements';
 import useStableCallback from '@/hooks/use-stable-callback';
 import { useStripeSdk } from '@/libs/stripe/stripe-provider';
 import { useAuthStore } from '@/stores/auth-store-provider';
 import { snackbarStore } from '@/stores/snackbar-store';
 import { AnalyticsProps, Nullable } from '@/types';
+import { coerceArray } from '@/utils/coerce-array';
 import { useLingui } from '@lingui/react';
 import { Stripe } from '@stripe/stripe-js';
 import { useQueryClient } from '@tanstack/react-query';
@@ -94,9 +96,10 @@ export function usePurchaseProducts({
   const { data: stripe } = useStripeSdk();
   const queryClient = useQueryClient();
   const linguiCtx = useLingui();
+  const refreshEntitlements = useRefreshEntitlements();
 
-  const postPurchaseInvalidations = useStableCallback(() => {
-    setTimeout(async () => {
+  const postPurchaseInvalidations = useStableCallback(
+    (requiredEntitlements: string[]) => {
       const user = authStore.get.user();
       if (user) {
         // Invalidate relevant queries after successful purchase
@@ -111,8 +114,9 @@ export function usePurchaseProducts({
           queryClient.invalidateQueries({ queryKey })
         );
       }
-    }, 300);
-  });
+      refreshEntitlements(requiredEntitlements);
+    }
+  );
 
   return useCallback(
     async ({
@@ -210,7 +214,11 @@ export function usePurchaseProducts({
             }
           });
 
-          postPurchaseInvalidations();
+          const requiredEntitlements = offeringWithProducts.flatMap(
+            ({ product }) =>
+              coerceArray(product.entitlements).map((ent) => ent.identifier)
+          );
+          postPurchaseInvalidations(requiredEntitlements);
         }
       } catch (error) {
         analytics.track('Purchase Error', {
