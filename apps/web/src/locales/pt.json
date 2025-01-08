@@ -270,17 +270,8 @@
         "rsvpCount": "{rsvpCount, plural, one {# CONFIRMAR} other {# Confirmações de presença}}"
       },
       "explore-label": "Explorar",
-      "explore": {
-        "title": "Explorar"
-      },
       "going-label": "Indo",
-      "going": {
-        "title": "Indo"
-      },
       "hosting-label": "hospedagem",
-      "hosting": {
-        "title": "hospedagem"
-      },
       "schedule": "Cronograma",
       "searchEmpty": {
         "alt": "Nenhum encontro encontrado",
@@ -344,9 +335,10 @@
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Sua conta GrowthDay está configurada em <0>{userTimezoneLabel}</0>",
+    "app-timezone-info-not-set": "O fuso horário da sua conta GrowthDay não está definido.",
     "cancel-button": "Não, não altere minhas configurações",
     "confirm-button": "Sim, altere minhas configurações",
-    "description": "O GrowthDay usa fusos horários para suas notificações e eventos.",
+    "description": "O GrowthDay usa fusos horários para seu painel, notificações e eventos.",
     "local-timezone-info": "No momento, detectamos que você está em <0>{guessedTimezoneLabel}</0>",
     "settings-caption": "Nota: Você pode alterar essa configuração de fuso horário a qualquer momento acessando as configurações",
     "timezone-change-confirm-message": "Você gostaria de mudar seu fuso horário para <0>{guessedTimezoneLabel}</0>?",
@@ -1644,6 +1636,8 @@
       "giftSubscriptionName": "Nome",
       "giftSubscriptionStatus": "Status",
       "giftSubscriptionTab": "Compras de presentes",
+      "manageExternalSubscription": "Gerenciar",
+      "managedExternally": "Esta assinatura é gerenciada externamente",
       "memberSince": "Membro desde <0>{formattedMembershipStartDate}</0>",
       "membershipCancelButtonText": "Cancelar associação",
       "membershipCancelConfirmButtonText": "Prossiga com o cancelamento",
@@ -1672,6 +1666,7 @@
       "purchaseHistoryInvoices": "Faturas",
       "purchaseHistoryTitle": "Histórico de compras",
       "quantity": "Quantidade",
+      "renewsOrExpiresOn": "Renova/expira em",
       "scheduledSubscription": "Sua associação mudará para <0>{productName} ({price})</0> no final do ciclo de cobrança atual <1>{startDate}</1>",
       "subscription": "Assinatura",
       "teamsCancelButtonText": "Cancelar assinaturas",

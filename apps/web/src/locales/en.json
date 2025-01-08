@@ -270,17 +270,8 @@
         "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVPs}}"
       },
       "explore-label": "Explore",
-      "explore": {
-        "title": "Explore"
-      },
       "going-label": "Going",
-      "going": {
-        "title": "Going"
-      },
       "hosting-label": "Hosting",
-      "hosting": {
-        "title": "Hosting"
-      },
       "schedule": "Schedule",
       "searchEmpty": {
         "alt": "No meetups found",
@@ -344,9 +335,10 @@
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Your GrowthDay account is set in <0>{userTimezoneLabel}</0>",
+    "app-timezone-info-not-set": "Your GrowthDay account timezone is not set.",
     "cancel-button": "No, do not change my settings",
     "confirm-button": "Yes, Change my settings",
-    "description": "GrowthDay uses timezones for your notifications and events.",
+    "description": "GrowthDay uses timezones for your dashboard, notifications and events.",
     "local-timezone-info": "We currently detect that you're in <0>{guessedTimezoneLabel}</0>",
     "settings-caption": "Note: You can change this timezone setting at any time by visiting settings",
     "timezone-change-confirm-message": "Would you like to change your timezone to <0>{guessedTimezoneLabel}</0>?",
@@ -1644,6 +1636,8 @@
       "giftSubscriptionName": "Name",
       "giftSubscriptionStatus": "Status",
       "giftSubscriptionTab": "Gift Purchases",
+      "manageExternalSubscription": "Manage",
+      "managedExternally": "This subscription is managed externally",
       "memberSince": "Member since <0>{formattedMembershipStartDate}</0>",
       "membershipCancelButtonText": "Cancel Membership",
       "membershipCancelConfirmButtonText": "Proceed to Cancel",
@@ -1672,6 +1666,7 @@
       "purchaseHistoryInvoices": "Invoices",
       "purchaseHistoryTitle": "Purchase History",
       "quantity": "Quantity",
+      "renewsOrExpiresOn": "Renews/Expires On",
       "scheduledSubscription": "Your membership will change to <0>{productName} ({price})</0> at the end of current billing cycle <1>{startDate}</1>",
       "subscription": "Subscription",
       "teamsCancelButtonText": "Cancel Subscriptions",

@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
+import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
+import { useMemo, MouseEvent, useEffect } from 'react';
 import { useTimezoneSelect } from 'react-timezone-select';
 import { getTimezoneInfo } from '@/components/forms/timezone-select/utils/get-timezone-info';
 import dayjs from 'dayjs';
@@ -37,6 +38,7 @@ export function DifferentTimezoneDetectDialog() {
     () => getTimezoneInfo(user?.zoneinfo, timezones),
     [timezones, user?.zoneinfo]
   );
+
   const guessedTimezone = useMemo(
     () => getTimezoneInfo(dayjs.tz.guess(), timezones),
     [timezones]
@@ -44,8 +46,15 @@ export function DifferentTimezoneDetectDialog() {
 
   // Is the user in  a different timezone
   const isDifferentTimezone = useMemo(() => {
-    return !!userTimezone && userTimezone?.abbrev !== guessedTimezone?.abbrev;
-  }, [guessedTimezone?.abbrev, userTimezone]);
+    return !!(
+      guessedTimezone &&
+      (!userTimezone || userTimezone.abbrev !== guessedTimezone?.abbrev)
+    );
+  }, [guessedTimezone, userTimezone]);
+
+  const dialogState = usePopupState({
+    variant: 'dialog'
+  });
 
   // Should we show warning - let user control when they want to see the warning
   const [shouldShowWarning, setShouldShowWarning] = useLocalStorage(
@@ -53,16 +62,21 @@ export function DifferentTimezoneDetectDialog() {
     true
   );
 
-  const open = isDifferentTimezone && shouldShowWarning;
+  useEffect(() => {
+    if (isDifferentTimezone && shouldShowWarning) {
+      dialogState.open();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDifferentTimezone, shouldShowWarning]);
 
-  const { mutate: updateUserAttributes, isPending: timezoneUpdating } =
+  const { mutateAsync: updateUserAttributes, isPending: timezoneUpdating } =
     useUpdateUserAttributes();
 
   const lingui = useLingui();
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     snackbarStore.set.close();
-    updateUserAttributes(
+    await updateUserAttributes(
       {
         userAttributes: {
           zoneinfo: guessedTimezone?.value ?? ''
@@ -86,18 +100,22 @@ export function DifferentTimezoneDetectDialog() {
         }
       }
     );
+    dialogState.close();
   };
 
-  const handleClose = () => {
+  const handleClose = (event: MouseEvent<HTMLButtonElement>) => {
     setShouldShowWarning(false);
+    dialogState.close(event);
   };
 
   const userName = user?.name;
   const guessedTimezoneLabel = guessedTimezone?.label;
   const userTimezoneLabel = userTimezone?.label;
 
+  const isOpen = isDifferentTimezone && dialogState.isOpen;
+
   return (
-    <Dialog open={open} onClose={handleClose}>
+    <Dialog {...bindDialog(dialogState)} open={isOpen}>
       <DialogTitle>
         <Box display={'flex'} justifyContent={'center'} my={2}>
           <GrowthDayIconOnlyLogo />
@@ -111,7 +129,8 @@ export function DifferentTimezoneDetectDialog() {
       <DialogContent>
         <Typography variant="body2" textAlign={'center'}>
           <Trans id={'different-timezone-detect-modal.description'}>
-            GrowthDay uses timezones for your notifications and events.
+            GrowthDay uses timezones for your dashboard, notifications and
+            events.
           </Trans>
         </Typography>
         <Typography variant="body2" textAlign={'center'}>
@@ -121,10 +140,18 @@ export function DifferentTimezoneDetectDialog() {
           </Trans>
           <br />
           <br />
-          <Trans id={'different-timezone-detect-modal.app-timezone-info'}>
-            Your GrowthDay account is set in{' '}
-            <strong>{userTimezoneLabel}</strong>
-          </Trans>
+          {userTimezoneLabel ? (
+            <Trans id={'different-timezone-detect-modal.app-timezone-info'}>
+              Your GrowthDay account is set in{' '}
+              <strong>{userTimezoneLabel}</strong>
+            </Trans>
+          ) : (
+            <Trans
+              id={'different-timezone-detect-modal.app-timezone-info-not-set'}
+            >
+              Your GrowthDay account timezone is not set.
+            </Trans>
+          )}
           <br />
           <br />
           <Trans

@@ -270,17 +270,8 @@
         "rsvpCount": "{rsvpCount, plural, one {# CONFIRMAR SU ASISTENCIA} other {# Confirmaciones de asistencia}}"
       },
       "explore-label": "Explorar",
-      "explore": {
-        "title": "Explorar"
-      },
       "going-label": "Yendo",
-      "going": {
-        "title": "Yendo"
-      },
       "hosting-label": "Hospedaje",
-      "hosting": {
-        "title": "Hospedaje"
-      },
       "schedule": "Programar",
       "searchEmpty": {
         "alt": "No se han encontrado grupos",
@@ -344,6 +335,7 @@
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Tu cuenta de GrowthDay está configurada en <0>{userTimezoneLabel}</0>",
+    "app-timezone-info-not-set": "La zona horaria de tu cuenta de GrowthDay no está configurada.",
     "cancel-button": "No, no cambies mi configuración",
     "confirm-button": "Sí, cambiar mi configuración",
     "description": "GrowthDay usa zonas horarias para tus notificaciones y eventos.",
@@ -1644,6 +1636,8 @@
       "giftSubscriptionName": "Nombre",
       "giftSubscriptionStatus": "Estado",
       "giftSubscriptionTab": "Compras de regalos",
+      "manageExternalSubscription": "Administrar",
+      "managedExternally": "Esta suscripción se administra de forma externa",
       "memberSince": "Miembro desde <0>{formattedMembershipStartDate}</0>",
       "membershipCancelButtonText": "Cancelar membresía",
       "membershipCancelConfirmButtonText": "Proceder a cancelar",
@@ -1672,6 +1666,7 @@
       "purchaseHistoryInvoices": "Facturas",
       "purchaseHistoryTitle": "Historial de compras",
       "quantity": "Cantidad",
+      "renewsOrExpiresOn": "Se renueva o vence el",
       "scheduledSubscription": "Tu suscripción cambiará a <0>{productName} ({price})</0> al final del ciclo de facturación actual <1>{startDate}</1>",
       "subscription": "Suscripción",
       "teamsCancelButtonText": "Cancelar suscripciones",

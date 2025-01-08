@@ -56,7 +56,7 @@ function getDefaultValues(
     lastName: user?.['family_name'] || '',
     displayName: userProfile?.['displayName'] || '',
     phoneNumber: user?.['phone_number'] || '',
-    timezone: user?.['zoneinfo'] || dayjs.tz.guess(),
+    timezone: user?.['zoneinfo'] || '',
     address: {
       state: address?.state || null,
       country: address?.country || null,
@@ -145,7 +145,6 @@ export function UserInfoForm() {
     snackbarStore.set.close();
     try {
       const oldTimezone = user?.zoneinfo;
-      const oldDisplayName = userProfile?.displayName;
 
       await Promise.all([
         // Update attributes

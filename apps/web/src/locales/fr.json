@@ -270,17 +270,8 @@
         "rsvpCount": "{rsvpCount, plural, one {# RSVP} other {# RSVP}}"
       },
       "explore-label": "Explorez",
-      "explore": {
-        "title": "Explorez"
-      },
       "going-label": "En route",
-      "going": {
-        "title": "En route"
-      },
       "hosting-label": "Hébergement",
-      "hosting": {
-        "title": "Hébergement"
-      },
       "schedule": "Calendrier",
       "searchEmpty": {
         "alt": "Aucun meetup n'a été trouvé",
@@ -344,9 +335,10 @@
   },
   "different-timezone-detect-modal": {
     "app-timezone-info": "Votre compte GrowthDay est configuré dans <0>{userTimezoneLabel}</0>",
+    "app-timezone-info-not-set": "Le fuseau horaire de votre compte GrowthDay n'est pas défini.",
     "cancel-button": "Non, ne modifiez pas mes paramètres",
     "confirm-button": "Oui, modifier mes paramètres",
-    "description": "GrowthDay utilise des fuseaux horaires pour vos notifications et vos événements.",
+    "description": "GrowthDay utilise des fuseaux horaires pour votre tableau de bord, vos notifications et vos événements.",
     "local-timezone-info": "Nous détectons actuellement que vous êtes dans <0>{guessedTimezoneLabel}</0>",
     "settings-caption": "Remarque: Vous pouvez modifier ce paramètre de fuseau horaire à tout moment en accédant aux paramètres",
     "timezone-change-confirm-message": "Souhaitez-vous modifier votre fuseau horaire en <0>{guessedTimezoneLabel}</0>?",
@@ -1644,6 +1636,8 @@
       "giftSubscriptionName": "Nom",
       "giftSubscriptionStatus": "État",
       "giftSubscriptionTab": "Achats de cadeaux",
+      "manageExternalSubscription": "Gérez",
+      "managedExternally": "Cet abonnement est géré en externe",
       "memberSince": "Membre depuis <0>{formattedMembershipStartDate}</0>",
       "membershipCancelButtonText": "Annuler l'adhésion",
       "membershipCancelConfirmButtonText": "Procéder à l'annulation",
@@ -1672,6 +1666,7 @@
       "purchaseHistoryInvoices": "Factures",
       "purchaseHistoryTitle": "Historique des achats",
       "quantity": "Quantité",
+      "renewsOrExpiresOn": "Renouvelle/expire le",
       "scheduledSubscription": "Votre abonnement deviendra <0>{productName} ({price})</0> à la fin du cycle de facturation en cours <1>{startDate}</1>",
       "subscription": "Abonnement",
       "teamsCancelButtonText": "Annuler les abonnements",

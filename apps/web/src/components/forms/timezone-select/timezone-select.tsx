@@ -35,15 +35,12 @@ export function TimezoneSelect({
       options={timezones}
       transform={{
         input: (name: string | null | undefined) =>
-          name ? memoizedTimezoneInfo(name) : '',
+          name ? memoizedTimezoneInfo(name) : null,
         output: (_, timezone: ITimezoneOption | null | undefined) =>
-          timezone?.value
+          timezone?.value ?? null
       }}
       autocompleteProps={{
         getOptionLabel: (option) => option.label,
-        // MUI typings do not allow the field to be set to true
-        // @ts-ignore
-        disableClearable: true,
         ...autocompleteProps
       }}
       {...rest}
