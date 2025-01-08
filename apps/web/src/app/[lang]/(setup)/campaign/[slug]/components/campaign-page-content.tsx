@@ -137,10 +137,10 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         await purchaseProducts({
           offeringProducts: [
             { offeringId, product },
-            ...(isOrderBumpSelected && orderBumpProduct
+            ...(isOrderBumpSelected && orderBump && orderBumpProduct
               ? [
                   {
-                    offeringId,
+                    offeringId: orderBump.id,
                     product: orderBumpProduct
                   }
                 ]
