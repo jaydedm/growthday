@@ -73,6 +73,10 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
         super.onMediaItemTransition(eventTime, mediaItem, reason)
         if (mediaItem == null) {
             reset()
+        } else {
+            getPlaybackProperties(PlaybackEventType.PLAYBACK_STARTED).let { properties ->
+                AnalyticsService.track(PlaybackEvent(properties))
+            }
         }
     }
 
@@ -178,25 +182,18 @@ class MediaPlayerAnalyticsListener(private val player: Player) : AnalyticsListen
      */
     private fun handleIsPlayingChangedEvent(isPlaying: Boolean) {
         this.isPlaying = isPlaying
-
-        if (!isPlaying) {
-            return
-        }
+        if (!isPlaying) return
 
         if (isSeeking) {
             isSeeking = false
             elapsedBufferSec = 0
-            if (!isPaused) return
         }
 
-        val eventType = if (isPaused) {
+        if (isPaused) {
             isPaused = false
-            PlaybackEventType.PLAYBACK_RESUMED
-        } else {
-            PlaybackEventType.PLAYBACK_STARTED
         }
 
-        getPlaybackProperties(eventType).let { properties ->
+        getPlaybackProperties(PlaybackEventType.PLAYBACK_RESUMED).let { properties ->
             AnalyticsService.track(PlaybackEvent(properties))
         }
     }
