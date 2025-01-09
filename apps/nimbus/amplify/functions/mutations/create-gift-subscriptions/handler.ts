@@ -7,7 +7,7 @@ import { Schema } from '../../../data/resource';
 import { getUserAttributes } from '../../utils/cognito';
 import { getEnvVarBySuffix } from '../../../utils/get-env-var-by-suffix';
 
-const sfnClient = new SFNClient();
+const sfnClient = new SFNClient({ region: process.env.AWS_REGION });
 const logger = new Logger({ serviceName: 'create-gift-subscriptions' });
 
 const userPoolId = getEnvVarBySuffix(process.env, 'USER_POOL_ID');

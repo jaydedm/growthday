@@ -36,6 +36,12 @@ export type AddGiftRecipientInput = {
     stripePriceId?: string;
     subscriptionId?: string;
   };
+  userResult: {
+    payload: {
+      customUuid: string;
+      sub: string;
+    };
+  };
   buyerUsername: string;
 };
 
@@ -46,7 +52,10 @@ export const handler: Handler<AddGiftRecipientInput> = async (
   logger.addContext(context);
   const {
     user: { email, firstName, lastName, stripePriceId, subscriptionId },
-    buyerUsername: owner
+    buyerUsername: buyerId,
+    userResult: {
+      payload: { sub: owner }
+    }
   } = event;
 
   const input = {
@@ -56,6 +65,7 @@ export const handler: Handler<AddGiftRecipientInput> = async (
     stripePriceId,
     subscriptionId,
     owner,
+    buyerId,
     createdAt: new Date().toISOString()
   };
   logger.info('Adding entry', JSON.stringify(input));

@@ -10,11 +10,15 @@ export const giftSubscriptionSchema = {
       stripePriceId: a.string(),
       subscriptionId: a.string(),
       createdAt: a.datetime().required(),
-      owner: a.string().required()
+      owner: a.string().required(),
+      buyerId: a.string().required()
     })
     .disableOperations(['subscriptions', 'list'])
     .authorization((allow) => [allow.authenticated().to(['read'])])
-    .secondaryIndexes((index) => [index('owner').sortKeys(['createdAt'])]),
+    .secondaryIndexes((index) => [
+      index('owner').sortKeys(['createdAt']),
+      index('buyerId').sortKeys(['createdAt'])
+    ]),
 
   createGiftSubscriptions: a
     .mutation()

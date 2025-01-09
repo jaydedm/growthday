@@ -10,6 +10,7 @@ import { DefinitionBody } from 'aws-cdk-lib/aws-stepfunctions';
 import url from 'node:url';
 import { InviteUserWorkflow } from '../invite-users-workflow';
 import { overrideParameterStorePermissions } from '../../../utils/override-parameter-store-permissions';
+import { getResourceName } from '../../../utils/get-resource-name';
 
 export type GiftSubscriptionWorkflowInput = {
   recipients: Array<{
@@ -425,7 +426,7 @@ export class GiftSubscriptionWorkflow extends InviteUserWorkflow {
 
     return new stepfunctions.StateMachine(
       this.stack,
-      'GiftSubscriptionStateMachine',
+      getResourceName('GiftSubscriptionStateMachine'),
       {
         definitionBody: DefinitionBody.fromChainable(workflow),
         timeout: cdk.Duration.minutes(5)
@@ -450,8 +451,12 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds
     STATE_MACHINE_ARN: workflow.stateMachineArn,
-    USER_POOL_ID: backend.auth.resources.userPool.userPoolId
+    USER_POOL_ID: backend.auth.resources.userPool.userPoolId,
+    DATA_GRAPHQL_ENDPOINT: backend.data.graphqlUrl
   };
+
+  // Mark custom resources as unique on each deployment
+  const now = Date.now();
 
   // Create a custom resource to update the Lambda function's environment
   const updateLambdaEnv = new cr.AwsCustomResource(
@@ -468,7 +473,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          lambdaFunction.functionName
+          `${lambdaFunction.functionName}-${now}-Environment`
         )
       },
       onUpdate: {
@@ -481,7 +486,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          lambdaFunction.functionName
+          `${lambdaFunction.functionName}-${now}-Environment`
         )
       },
       policy: cr.AwsCustomResourcePolicy.fromStatements([
@@ -516,7 +521,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
           })
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          `${lambdaFunction.role?.roleName}-StateMachinePolicy`
+          `${lambdaFunction.role?.roleName}-${now}-StateMachinePolicy`
         )
       },
       onUpdate: {
@@ -537,7 +542,7 @@ export function createGiftSubscriptionWorkflow(backend: Backend) {
           })
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          `${lambdaFunction.role?.roleName}-StateMachinePolicy`
+          `${lambdaFunction.role?.roleName}-${now}-StateMachinePolicy`
         )
       },
       policy: cr.AwsCustomResourcePolicy.fromStatements([

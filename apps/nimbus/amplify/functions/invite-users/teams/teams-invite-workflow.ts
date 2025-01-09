@@ -10,6 +10,7 @@ import { DefinitionBody } from 'aws-cdk-lib/aws-stepfunctions';
 import url from 'node:url';
 import { InviteUserWorkflow } from '../invite-users-workflow';
 import { overrideParameterStorePermissions } from '../../../utils/override-parameter-store-permissions';
+import { getResourceName } from '../../../utils/get-resource-name';
 
 export type TeamInviteWorkflowInput = {
   members: Array<{
@@ -460,7 +461,7 @@ export class TeamsInviteWorkflow extends InviteUserWorkflow {
 
     return new stepfunctions.StateMachine(
       this.stack,
-      'TeamMemberInviteStateMachine',
+      getResourceName('TeamMemberInviteStateMachine'),
       {
         definitionBody: DefinitionBody.fromChainable(workflow),
         timeout: cdk.Duration.minutes(5)
@@ -479,13 +480,16 @@ export function createTeamInviteWorkflow(backend: Backend) {
     LOG_LEVEL: 'INFO',
     POWERTOOLS_PARAMETERS_MAX_AGE: `${24 * 60 * 60}`, // 24 hours in seconds
     STATE_MACHINE_ARN: workflow.stateMachineArn,
-    USER_POOL_ID: backend.auth.resources.userPool.userPoolId
+    USER_POOL_ID: backend.auth.resources.userPool.userPoolId,
+    DATA_GRAPHQL_ENDPOINT: backend.data.graphqlUrl
   };
 
   /*
     To avoid circular dependency loop, a custom resource will update the lambda's permissions and
     environment variables. It is set to deploy after the data and invitation stack
   */
+
+  const now = Date.now();
 
   // Create a custom resource to update the Lambda function's environment
   const updateLambdaEnv = new cr.AwsCustomResource(
@@ -502,7 +506,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          lambdaFunction.functionName
+          `${lambdaFunction.functionName}-${now}-Environment`
         )
       },
       onUpdate: {
@@ -515,7 +519,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
           }
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          lambdaFunction.functionName
+          `${lambdaFunction.functionName}-${now}-Environment`
         )
       },
       policy: cr.AwsCustomResourcePolicy.fromStatements([
@@ -550,7 +554,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
           })
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          `${lambdaFunction.role?.roleName}-StateMachinePolicy`
+          `${lambdaFunction.role?.roleName}-${now}-StateMachinePolicy`
         )
       },
       onUpdate: {
@@ -571,7 +575,7 @@ export function createTeamInviteWorkflow(backend: Backend) {
           })
         },
         physicalResourceId: cr.PhysicalResourceId.of(
-          `${lambdaFunction.role?.roleName}-StateMachinePolicy`
+          `${lambdaFunction.role?.roleName}-${now}-StateMachinePolicy`
         )
       },
       policy: cr.AwsCustomResourcePolicy.fromStatements([
