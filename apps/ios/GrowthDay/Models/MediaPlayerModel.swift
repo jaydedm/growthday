@@ -128,6 +128,9 @@ class MediaPlayerModel {
 
     @MainActor
     func play() {
+        if mode == .bricked {
+            return
+        }
         AVPlayerInstance.play()
         isPlaying = true
         addPlaybackIntervalObserver()
