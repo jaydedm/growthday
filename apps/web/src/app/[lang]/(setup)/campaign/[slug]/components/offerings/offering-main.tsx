@@ -25,7 +25,7 @@ export type OfferingMainProps = AnalyticsProps & {
     offeringId: string,
     product: Product
   ) => void;
-  setIsOptedIn?: () => void;
+  setIsOptedIn?: (email: string) => void;
 };
 
 export function OfferingMain({
@@ -116,7 +116,7 @@ export function OfferingMain({
           email: data.email
         }
       });
-      setIsOptedIn?.();
+      setIsOptedIn?.(data.email);
     }
   };
 

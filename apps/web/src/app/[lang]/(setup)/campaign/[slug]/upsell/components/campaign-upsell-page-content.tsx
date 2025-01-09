@@ -59,6 +59,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
 
   const offeringStackUpsell = offeringStack?.upsell;
 
+  const user = authStore.useTracked.user();
   const marketingData = getMarketingReferralCookie();
   const swiperRef = useRef<SwiperRef>(null) as MutableRefObject<SwiperRef>;
   const [initialSlide, setInitialSlide] = useState(1);
@@ -68,9 +69,12 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
   );
   const [orderProcessed, setOrderProcessed] = useState(false);
 
+  const userEmail = user?.email;
+
   const analyticsContext: Record<string, any> = useMemo(() => {
     const offering = offeringStackUpsell?.offering;
     return {
+      email: userEmail,
       campaign_id: slug,
       offering_stack_id: offeringStack?.id,
       offering_id: offering?.id,
@@ -88,7 +92,13 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
           })) ?? [],
       campaign_data: marketingData
     };
-  }, [marketingData, offeringStack?.id, offeringStackUpsell?.offering, slug]);
+  }, [
+    userEmail,
+    marketingData,
+    offeringStack?.id,
+    offeringStackUpsell?.offering,
+    slug
+  ]);
 
   const purchaseProducts = usePurchaseProducts({
     analyticsParentId,
@@ -181,31 +191,32 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
             offeringStackId: offeringStack.id,
             paymentMethodId: stripePaymentMethodId
           });
-          analytics.track('Upsell Flow Complete', {
-            element_id: 'upsell-flow',
-            type: 'FLOW',
-            parent_id: analyticsParentId,
-            context: {
-              ...analyticsContext,
-              selected_products:
-                selectedOfferingProductsRef.current
-                  ?.filter((item) => item.product)
-                  ?.map((item) => ({
-                    offering_id: item.offeringId,
-                    price_id: item.product.priceId,
-                    name: item.product.name,
-                    description: item.product.description,
-                    product_namespace: item.product.productNamespace,
-                    is_membership: isMembershipProduct(item.product)
-                  })) ?? []
-            }
-          });
           setOrderProcessed(true);
         } catch (e) {
           popupState.close();
           return;
         }
       }
+
+      analytics.track('Upsell Flow Complete', {
+        element_id: 'upsell-flow',
+        type: 'FLOW',
+        parent_id: analyticsParentId,
+        context: {
+          ...analyticsContext,
+          selected_products:
+            selectedOfferingProductsRef.current
+              ?.filter((item) => item.product)
+              ?.map((item) => ({
+                offering_id: item.offeringId,
+                price_id: item.product.priceId,
+                name: item.product.name,
+                description: item.product.description,
+                product_namespace: item.product.productNamespace,
+                is_membership: isMembershipProduct(item.product)
+              })) ?? []
+        }
+      });
 
       const redirectUrl = campaignRedirectUrl(
         authStore.get.user(),

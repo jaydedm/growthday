@@ -1,5 +1,6 @@
 'use client';
 
+import useStableCallback from '@/hooks/use-stable-callback';
 import { OfferingMain } from './offerings/offering-main';
 import { OfferingOrderBump } from './offerings/offering-order-bump';
 import { useAuthStore } from '@/stores/auth-store-provider';
@@ -37,6 +38,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const { data: campaign } = useStreamingGetCampaign(slug);
   const router = useRouter();
   const pathname = usePathname();
+  const user = authStore.useTracked.user();
   const isSignedIn = authStore.useTracked.isSignedIn();
   const { i18n } = useLingui();
 
@@ -46,8 +48,11 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
   const isFree = isFreeOffering(mainOffering);
   const marketingData = getMarketingReferralCookie();
 
+  const userEmail = user?.email;
+
   const analyticsContext: Record<string, any> = useMemo(
     () => ({
+      ...(userEmail ? { email: userEmail } : {}),
       campaign_id: campaign?.id,
       offering_stack_id: campaign?.offeringStackId,
       offering_id: mainOffering?.id,
@@ -67,6 +72,7 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
       campaign_data: marketingData
     }),
     [
+      userEmail,
       campaign?.id,
       campaign?.offeringStackId,
       isFree,
@@ -97,6 +103,24 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
 
   // Lazy load upsells for speeding up upsells on next page
   useGetOfferingStack(slug);
+
+  const trackFlowStartEvent = useStableCallback((email?: string) => {
+    if (userEmail) {
+      analytics.track('Campaign Flow Start', {
+        element_id: 'campaign-flow',
+        type: 'FLOW',
+        parent_id: analyticsParentId,
+        context: {
+          ...analyticsContext,
+          ...(email ? { email } : {})
+        }
+      });
+    }
+  });
+
+  useEffect(() => {
+    trackFlowStartEvent();
+  }, [trackFlowStartEvent, userEmail]);
 
   const handleFinish = () => {
     analytics.track('Campaign Flow Complete', {
@@ -204,7 +228,10 @@ export function CampaignPageContent({ slug }: CampaignPageContentProps) {
         isFree={isFree}
         formId={formId}
         afterSubmit={handleAfterSubmit}
-        setIsOptedIn={setIsOptedIn}
+        setIsOptedIn={(email) => {
+          trackFlowStartEvent(email);
+          setIsOptedIn();
+        }}
       >
         {orderBump && (
           <OfferingOrderBump
