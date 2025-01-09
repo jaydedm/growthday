@@ -108,6 +108,7 @@
   <string name="discard_changes_title">¿Está seguro de que desea descartar los cambios?</string>
   <string name="discipline">DISCIPLINA</string>
   <string name="download">Descargar</string>
+  <string name="downloading_file">Descargando archivo…</string>
   <string name="draft">Borrador</string>
   <string name="earn_25_percent_first_order_commission">Ganarás un 25%% de comisiones por el primer pedido en los siguientes niveles de miembros referidos:</string>
   <string name="earn_25_percent_recurring_commission">Ganarás una comisión recurrente del 25%% en estos niveles de miembros referidos:</string>
@@ -130,7 +131,7 @@
   <string name="end_meetup">Finalizar Meetup</string>
   <string name="enter_confirmation_code">Introduzca el código de 6 dígitos</string>
   <string name="enter_growthday">¡Entra en GrowthDay!</string>
-  <string name="enter_paypal_address">Simplemente ingresa tu dirección de PayPal a continuación (necesario para que podamos pagarte) y nuestro sistema generará tu enlace de referencia a continuación.</string>
+  <string name="enter_paypal_address"><b>Comparte tu Enlace de Referencia Personalizado</b> con otras personas. ¡Cuando compren a través de tu enlace, recibirás un pago!</string>
   <string name="enter_paypal_email_address">Introduzca la dirección de correo electrónico de PayPal</string>
   <string name="enter_paypal_email_description">Introduce tu dirección de correo electrónico de PayPal para que podamos pagarte.</string>
   <string name="enter_paypal_email_hint">Introduce tu correo electrónico de PayPal</string>
@@ -147,6 +148,7 @@
   <string name="event_has_ended">El evento ha terminado</string>
   <string name="expired">Expirado</string>
   <string name="explore">Explorar</string>
+  <string name="failed_to_download_file">Error al descargar el archivo</string>
   <string name="family">Familia</string>
   <string name="feature_request_for">Solicitud de función para</string>
   <string name="feature_suggestion">Sugerencia de funciones</string>
@@ -167,7 +169,7 @@
   <string name="forgot_password_subtitle">No te preocupes, sucede. Simplemente díganos su dirección de correo electrónico y le enviaremos un código de verificación.</string>
   <string name="full_name_label">Nombre Completo</string>
   <string name="general_question">Pregunta general</string>
-  <string name="get_paid_promoting_growthday">¡Recibe pagos por promocionar GrowthDay!</string>
+  <string name="get_paid_promoting_growthday">¡Recibe un Pago por Promocionar GrowthDay!</string>
   <string name="get_started">Comenzar</string>
   <string name="get_support">Obtenga soporte</string>
   <string name="get_the_full_experience">¡Disfruta de la experiencia completa!</string>
@@ -187,7 +189,7 @@
   <string name="guest">Invitado</string>
   <string name="guidelines_agree_text">He leído y estoy de acuerdo con las directrices de la comunidad</string>
   <string name="guidelines_and_stats">Pautas y estadísticas</string>
-  <string name="guidelines_content">Al participar en el Programa de recomendación de GrowthDay, aceptas los siguientes términos descritos en nuestro [Acuerdo de socio de recomendación] (https://www.growthday.com/partners). Para obtener más información, consulta las [Preguntas frecuentes sobre el programa de recomendaciones de GrowthDay] (https://www.growthday.com/referral-faqs). \n\nTodas las comisiones están sujetas a los términos de nuestro acuerdo del programa de recomendaciones. Todas las comisiones de suscripción anual se aplican únicamente al primer pago. Las comisiones son para nuestros planes Pro o Mastery. No hay comisiones por las pruebas gratuitas que se cancelan o no dan lugar al pago de un plan anual Pro o Mastery o a cualquier otra oferta, producto o servicio ofrecido por GrowthDay. \n\nTen en cuenta que se te paga a través de PayPal el 15 de cada mes o alrededor de esa fecha, por lo que es necesaria una cuenta PayPal. Si no tienes una cuenta PayPal o no escribes tu dirección de correo electrónico de PayPal en el panel de control del programa de recomendaciones, no podremos pagarte y perderás todas las recompensas por recomendación.</string>
+  <string name="guidelines_content">Al participar en el Programa de Referencias de GrowthDay, aceptas los términos descritos en nuestro [Acuerdo de Socio de Referencia](https://www.growthday.com/partners). Para obtener más información, visita las [Preguntas Frecuentes del Programa de Referencias de GrowthDay](https://www.growthday.com/referral-faqs).\n\nTodas las comisiones están sujetas a los términos de nuestro Acuerdo del Programa de Referencias. Todas las comisiones de suscripciones anuales se aplican solo al primer pago. Las comisiones son para nuestros planes Pro o Mastery. No hay comisiones para las pruebas gratuitas que se cancelen o no den lugar a un pago anual de un plan Pro o Mastery, ni para cualquier otra oferta, producto o servicio ofrecido por GrowthDay.\n\nNota: Los pagos se realizan a través de PayPal alrededor del día 15 de cada mes, por lo que se requiere una cuenta de PayPal. Si no tienes una cuenta de PayPal o no ingresas tu correo electrónico de PayPal en el panel de tu programa de referencias, no podremos pagarte y perderás todas las recompensas por referencias.</string>
   <string name="guidelines_title">Pautas</string>
   <string name="habits">Hábitos</string>
   <string name="health">Salud</string>
@@ -209,11 +211,11 @@
   <string name="incentive_card_details">Gana rachas completando todas las tareas de tu panel de control. Las tablas de clasificación se restablecen todos los meses. Las ganancias en monedas influyen en los empates de racha.</string>
   <string name="intent_collection_title">Vamos a trabajar. ¡Selecciona \n las áreas en las que deseas \n trabajar MÁS!</string>
   <string name="interest_brendon">Uniéndose a la mente maestra privada de Brendon</string>
-  <string name="interest_none">Ninguna de las anteriores</string>
   <string name="interest_certificate">Convertirse en un entrenador certificado</string>
   <string name="interest_coaching">Recibir un entrenamiento personalizado 1 a 1</string>
   <string name="interest_community">Organizar reuniones de la comunidad</string>
   <string name="interest_events">Asistir a eventos y talleres en vivo</string>
+  <string name="interest_none">Ninguna de las anteriores</string>
   <string name="introduction_label">Introducción</string>
   <string name="invalid_link">Enlace no válido</string>
   <string name="invalid_phone_number">Número de teléfono no válido</string>
@@ -397,8 +399,8 @@
   <string name="profile_screen_posts_title">Publicaciones</string>
   <string name="profile_screen_website_placeholder">Añadir Sitio Web</string>
   <string name="profile_title">Nombre completo</string>
-  <string name="promote_50_percent_commission">Promociona tu enlace y obtén el 50% de comisión recurrente en nuestra oferta mensual de maestría (49 $/mes) y el 50% único en nuestra oferta anual (499 $/año).</string>
-  <string name="promote_growthday">Promociona GrowthDay con tu enlace de recomendación personalizado por correo electrónico y redes sociales para ganar una comisión del 25%%</string>
+  <string name="promote_50_percent_commission"><b>Promociona tu Enlace de Referencia Personalizado y obtén un 50% de comisión recurrente</b> en nuestra oferta mensual de GrowthDay ($49/mes) y/o oferta anual ($499/año). [<b>Nota</b>: los precios varían según la ubicación debido a impuestos, etc.]</string>
+  <string name="promote_growthday">Earn 50%% Commissions!</string>
   <string name="public_profile_label">Perfil público</string>
   <string name="recommended_for_you">Recommended for You</string>
   <string name="referral_code_label">Código de referencia</string>
@@ -424,7 +426,8 @@
   <string name="resend_code">Enviar Código De nuevo</string>
   <string name="reset">Reiniciar</string>
   <string name="reset_password_footer_text">También es posible que el correo electrónico llegue a su carpeta de spam. Si aún tiene problemas para acceder a su cuenta, comuníquese con</string>
-  <string name="results_details">¡Puedes ver todos tus resultados a continuación! Puedes ver cuántos clics has enviado a tu enlace, cuántos leads has obtenido y los suscriptores de pago que compraron y por los cuales recibes comisiones.</string>
+  <string name="resources">Recursos</string>
+  <string name="results_details"><b>¡Consulta tus resultados a continuación!</b> Verás cuántos <b>Clicks</b> se enviaron a tu enlace, cuántos <b>Leads</b> obtuviste (estos son el número de personas que crearon una cuenta en GrowthDay a través de ti en cualquier nivel, incluidas las Pruebas Gratuitas) y luego los <b>Suscriptores Pagos</b> (estos son el número de personas que compraron y por las que recibes comisiones). [<b>Nota</b>: Puede tomar de 3 a 5 días para que un "suscriptor pago" aparezca a continuación, dependiendo de cuándo/dónde realicen la compra.]</string>
   <string name="role_employee">Empleado o individuo</string>
   <string name="role_entrepreuner">Empresario o pequeña empresa</string>
   <string name="role_executive">Ejecutiva</string>
@@ -464,7 +467,7 @@
   <string name="share_certificate">Certificado de acciones</string>
   <string name="share_growthday_with_friend">Comparte GrowthDay con un amigo</string>
   <string name="share_label">Compartir</string>
-  <string name="share_story">Comparta su historia sobre por qué le ENCANTA el Día del Crecimiento y por qué otros deberían unirse. Recibirás puntos por cada persona que haga clic en tu enlace de recomendación, se registre y pase a una suscripción de pago de GrowthDay, siempre y cuando esa persona no haya hecho clic o se haya registrado a través del enlace de otro remitente por última vez. Acreditamos la venta en función del «último clic», por lo que cuanto más frecuentemente puedas promocionarte, ¡mejor!</string>
+  <string name="share_story">¡Diles a las personas por qué AMAS GrowthDay y por qué deberían unirse! Recibirás crédito por cualquier persona que haga clic en tu enlace de referencia, se registre y luego adquiera una suscripción paga de GrowthDay, siempre que esa persona no haya hecho clic ni se haya registrado a través del enlace de otro referente en último lugar. Acreditamos la venta en el “último clic”, ¡así que cuanto más frecuentes sean tus promociones, mejor!</string>
   <string name="sharing">Compartiendo…</string>
   <string name="show_only_pinned">Mostrar solo fijadas</string>
   <string name="show_password">Mostrar contraseña</string>
@@ -504,7 +507,6 @@
   <string name="timezone_changed_successfully">Zona horaria actualizada con éxito</string>
   <string name="today">Hoy</string>
   <string name="today_date">Today • %%1$s - %%2$s</string>
-  <string name="today_pst">Hoy • %1$s - %2$s PST</string>
   <string name="todays_checklist">Checklist de hoy</string>
   <string name="todays_mindset">La mentalidad de hoy</string>
   <string name="top_picks_for_you">Las mejores opciones para ti</string>
@@ -614,7 +616,4 @@
     <item quantity="one">El evento comienza en %d minuto</item>
     <item quantity="other">El evento comienza en %d minutos</item>
   </plurals>
-  <string name="resources">Recursos</string>
-  <string name="downloading_file">Descargando archivo…</string>
-  <string name="failed_to_download_file">Error al descargar el archivo</string>
 </resources>
