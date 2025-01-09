@@ -1,5 +1,7 @@
 import {
   AdminCreateUserCommand,
+  AdminDeleteUserCommand,
+  AdminDeleteUserCommandOutput,
   AdminGetUserCommand,
   AdminLinkProviderForUserCommand,
   AdminSetUserPasswordCommand,
@@ -196,5 +198,20 @@ export function getUserAttributesObject(
           [currentValue.Name!]: currentValue.Value!
         };
       }, {}) ?? {}
+  );
+}
+
+export function deleteUser({
+  userPoolId,
+  username
+}: {
+  userPoolId: string;
+  username?: string;
+}): Promise<AdminDeleteUserCommandOutput> {
+  return cognitoIdentityProviderClient.send(
+    new AdminDeleteUserCommand({
+      UserPoolId: userPoolId,
+      Username: username
+    })
   );
 }

@@ -1,4 +1,6 @@
 import { defineAuth, secret } from '@aws-amplify/backend';
+import { bodiEventHandler } from '../events/functions/bodi-events/resource';
+import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
 import { completeProfileHandler } from '../functions/auth/complete-profile/resource';
 import { createAuthChallengeHandler } from '../functions/auth/create-auth-challenge/resource';
 import { defineAuthChallengeHandler } from '../functions/auth/define-auth-challenge/resource';
@@ -8,7 +10,11 @@ import { preAuthentication } from '../functions/auth/pre-authentication/resource
 import { preSignUp } from '../functions/auth/pre-signup/resource';
 import { userMigration } from '../functions/auth/user-migration/resource';
 import { verifyAuthChallengeHandler } from '../functions/auth/verify-auth-challenge/resource';
+import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 import { joinReferralProgramHandler } from '../functions/mutations/join-referral-program/resource';
+import { inviteTeamMembersHandler } from '../functions/mutations/teams/invite-team-members/resource';
+import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
+import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
 import { updateReferralProfileHandler } from '../functions/mutations/update-referral-profile/resource';
 import { cancelSubscriptionHandler } from '../functions/payment/mutations/cancel-subscription/resource';
 import { processPurchaseHandler } from '../functions/payment/mutations/process-purchase/resource';
@@ -20,15 +26,10 @@ import { getReferralEarningsSummaryHandler } from '../functions/queries/get-refe
 import { getReferralProfileHandler } from '../functions/queries/get-referral-profile/resource';
 import {
   createElrondUserHandler,
+  deleteUserHandler,
   thirdPartyMigrationHandler
 } from '../mongo-data-sync/functions/resource';
 import { getResourceName } from '../utils/get-resource-name';
-import { purchaseTeamHandler } from '../functions/mutations/teams/purchase-team/resource';
-import { purchaseTeamSeatsHandler } from '../functions/mutations/teams/purchase-team-seats/resource';
-import { bodiEventHandler } from '../events/functions/bodi-events/resource';
-import { stripeWebhookHandler } from '../events/functions/stripe-webhook-events/resource';
-import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
-import { inviteTeamMembersHandler } from '../functions/mutations/teams/invite-team-members/resource';
 
 const { APP_URL = 'http://localhost:3000' } = process.env;
 
@@ -183,6 +184,7 @@ export const auth = defineAuth({
       .to(['manageUsers', 'managePasswordRecovery', 'listUsers']),
     allow
       .resource(thirdPartyMigrationHandler)
-      .to(['updateUserAttributes', 'getUser'])
+      .to(['updateUserAttributes', 'getUser']),
+    allow.resource(deleteUserHandler).to(['deleteUser'])
   ]
 });

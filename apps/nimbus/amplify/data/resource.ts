@@ -42,6 +42,7 @@ import {
   challengeNotesMigrationHandler,
   createElrondUserHandler,
   dailyLifeScoreMigrationHandler,
+  deleteUserHandler,
   eventNoteMigrationHandler,
   growthCoinTransacionMigrationHandler,
   journalMigrationHandler,
@@ -153,6 +154,7 @@ const schema = a
     allow.resource(growthCoinTransacionMigrationHandler),
     allow.resource(certificateMigrationHandler),
     allow.resource(thirdPartyMigrationHandler),
+    allow.resource(deleteUserHandler),
 
     // Firstpromoter handlers
     allow.resource(getReferralProfileHandler),

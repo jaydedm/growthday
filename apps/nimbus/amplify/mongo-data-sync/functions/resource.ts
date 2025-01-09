@@ -155,3 +155,12 @@ export const thirdPartyMigrationHandler = defineFunction({
     BRAZE_API_KEY
   }
 });
+
+export const deleteUserHandler = defineFunction({
+  name: 'delete-user',
+  entry: './delete-user.ts',
+  timeoutSeconds: TIMEOUT_SECS,
+  environment: {
+    LOG_LEVEL: 'DEBUG'
+  }
+});
