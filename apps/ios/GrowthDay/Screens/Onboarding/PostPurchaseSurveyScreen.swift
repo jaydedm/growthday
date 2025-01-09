@@ -12,7 +12,7 @@ struct PostPurchaseSurveyScreen: View {
         .employee: "Employee or individual",
         .student: "Student",
         .executive: "Executive",
-        .other: "Neither"
+        .other: "Other"
     ]
     
     private let allCategories: [UserAttributesSurveyCustCategory] = [
@@ -62,7 +62,8 @@ struct PostPurchaseSurveyScreen: View {
                             "Hosting Community Meetups",
                             "Attending Live Events & Workshops",
                             "Becoming a Certified Coach",
-                            "Joining Brendon's Private Mastermind"
+                            "Joining Brendon's Private Mastermind",
+                            "None of the above"
                         ], id: \.self) { interest in
                             HStack {
                                 CheckBox(isChecked: selectedInterests.contains(interest))
