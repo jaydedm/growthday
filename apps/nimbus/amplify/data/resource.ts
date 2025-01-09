@@ -81,6 +81,7 @@ import { socialProofSchema } from './schema/social-proof';
 import { teamSchema } from './schema/team';
 import { userSchema } from './schema/user';
 import { userSubscriptionSchema } from './schema/user-subscription';
+import { createGiftSubscriptionsHandler } from '../functions/mutations/create-gift-subscriptions/resource';
 
 const schema = a
   .schema({
@@ -164,7 +165,10 @@ const schema = a
     allow.resource(getStripeTransactionsHandler),
     allow.resource(getPaymentMethodHandler),
     allow.resource(cancelSubscriptionHandler),
-    allow.resource(processPurchaseHandler)
+    allow.resource(processPurchaseHandler),
+
+    // Gifting
+    allow.resource(createGiftSubscriptionsHandler)
   ]);
 
 export type Schema = ClientSchema<typeof schema>;
