@@ -6,13 +6,11 @@ import android.content.res.Configuration
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -126,7 +124,6 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
     val configuration = LocalConfiguration.current
     val currentOrientation by MediaPlayerUIState.currentOrientation.observeAsState(Configuration.ORIENTATION_PORTRAIT)
     val playerMode by MediaPlayerUIState.mode.observeAsState(PlayerMode.FULL)
-    var previousPlayerMode by remember { mutableStateOf<PlayerMode?>(null) }
     var previousBottomPadding by remember { mutableStateOf(0f) }
 
     LaunchedEffect(configuration.orientation) {
@@ -175,10 +172,13 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     PlayerMode.FULL at 0f
                     PlayerMode.MINI at maxDragOffset
                 },
-                positionalThreshold = { distance: Float -> distance * 0.5f },
-                velocityThreshold = { with(density) { 1000.dp.toPx() } },
-                snapAnimationSpec = spring(),
-                decayAnimationSpec = exponentialDecay()
+                positionalThreshold = { distance: Float -> distance * 0.3f },
+                velocityThreshold = { with(density) { 500.dp.toPx() } },
+                snapAnimationSpec = spring(
+                    dampingRatio = 0.8f,
+                    stiffness = Spring.StiffnessLow
+                ),
+                decayAnimationSpec = exponentialDecay(frictionMultiplier = 0.8f)
             )
         }
 
@@ -201,8 +201,7 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
         }
 
         LaunchedEffect(playerMode, bottomPadding) {
-            if (
-                previousBottomPadding != bottomPadding &&
+            if (previousBottomPadding != bottomPadding &&
                 playerMode == PlayerMode.MINI &&
                 draggableState.currentValue == PlayerMode.MINI
             ) {
@@ -212,11 +211,10 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                     PlayerMode.MINI at maxDragOffset
                 }
                 draggableState.updateAnchors(newAnchors, newTarget = playerMode)
-                previousPlayerMode = draggableState.settledValue
                 return@LaunchedEffect
             }
 
-            if (playerMode != draggableState.settledValue) {
+            if (playerMode != draggableState.currentValue && !draggableState.isAnimationRunning) {
                 draggableState.animateTo(playerMode)
             }
         }
@@ -240,43 +238,41 @@ fun MediaPlayerView(paddingValues: PaddingValues) {
                 )
                 .padding(top = topPadding.coerceAtLeast(0.dp))
         ) {
-            AnimatedVisibility(
-                visible = dragProgress < .45f,
-                enter = fadeIn(tween(300)),
-            ) {
-                if (currentMediaItem != null) {
+            Crossfade(
+                targetState = dragProgress > 0.45f,
+                label = "Player Layout Crossfade",
+                modifier = Modifier.fillMaxSize(),
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioLowBouncy,
+                    stiffness = Spring.StiffnessLow
+                )
+            ) { isFullPlayer ->
+                if (!isFullPlayer && currentMediaItem != null) {
                     Box(modifier = Modifier.graphicsLayer {
                         alpha = (1f - dragProgress)
                     }) {
                         MiniPlayer()
                     }
-                }
-            }
-
-
-            AnimatedVisibility(
-                visible = dragProgress > 0.45f,
-                enter = fadeIn(tween(300)),
-                exit = ExitTransition.None
-            ) {
-                val navController = LocalAuthNavController.current
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .graphicsLayer {
-                            alpha = dragProgress
+                } else {
+                    val navController = LocalAuthNavController.current
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer {
+                                alpha = dragProgress
+                            }
+                    ) {
+                        if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE) {
+                            DailyFirePlayer()
+                        } else {
+                            DefaultPlayer()
                         }
-                ) {
-                    if (currentMediaItem?.getCustomMetadata()?.entityType == EntityType.DAILYFIRE) {
-                        DailyFirePlayer()
-                    } else {
-                        DefaultPlayer()
-                    }
-                    MediaActionsTabView { selectedPublicProfileId ->
-                        MediaPlayerUIState.mode.postValue(PlayerMode.MINI)
-                        navController.navigate("${Screen.PublicProfile.route}/$selectedPublicProfileId")
+                        MediaActionsTabView { selectedPublicProfileId ->
+                            MediaPlayerUIState.mode.postValue(PlayerMode.MINI)
+                            navController.navigate("${Screen.PublicProfile.route}/$selectedPublicProfileId")
+                        }
                     }
                 }
             }
