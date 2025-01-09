@@ -2,13 +2,8 @@ import { Logger } from '@aws-lambda-powertools/logger';
 import { UserType } from '@aws-sdk/client-cognito-identity-provider';
 import { v4 as uuidv4 } from 'uuid';
 import { brazeAxios } from '../utils/braze';
-import {
-  linkSocialAccount,
-  setUserPassword,
-  updateUserAttributes
-} from '../utils/cognito';
+import { linkSocialAccount, updateUserAttributes } from '../utils/cognito';
 import { firstPromoterAxios } from '../utils/first-promoter';
-import { generatePassword } from '../utils/generate-password';
 import {
   formatUserName,
   getProfilePictureUrl,
@@ -17,7 +12,6 @@ import {
   parseProviderInfo,
   setBrazeUserAttributes,
   setCustomUUID,
-  setPassword,
   setupFirstpromoterAccount,
   upsertUserProfile
 } from './utils';
@@ -157,31 +151,6 @@ describe('Auth Utility Functions', () => {
           mockLogger
         )
       ).rejects.toThrow('Update failed');
-    });
-  });
-
-  describe('setPassword', () => {
-    it('should set a password for a new user', async () => {
-      (generatePassword as jest.Mock).mockReturnValue('generated-password');
-      (setUserPassword as jest.Mock).mockResolvedValue('success');
-
-      await setPassword('test-pool-id', 'test-user', mockLogger);
-
-      expect(setUserPassword).toHaveBeenCalledWith({
-        userPoolId: 'test-pool-id',
-        username: 'test-user',
-        password: 'generated-password'
-      });
-    });
-
-    it('should log and throw an error if setting password fails', async () => {
-      (setUserPassword as jest.Mock).mockRejectedValue(
-        new Error('Set password failed')
-      );
-
-      await expect(
-        setPassword('test-pool-id', 'test-user', mockLogger)
-      ).rejects.toThrow('Set password failed');
     });
   });
 

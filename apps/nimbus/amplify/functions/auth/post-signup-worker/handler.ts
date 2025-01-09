@@ -9,7 +9,6 @@ import {
   upsertUserProfile,
   formatUserName,
   setBrazeUserAttributes,
-  setPassword,
   setupFirstpromoterAccount
 } from '../utils';
 import { updateUserAttributes } from '../../utils/cognito';
@@ -23,7 +22,6 @@ const logger = new Logger({
 const userPoolId = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 
 export type PostSignupInput = {
-  setupPassword?: boolean;
   email: string;
   userName: string;
   uuid?: string;
@@ -53,8 +51,7 @@ export const handler: SQSHandler = async (
 
       try {
         const message = parseSQSMessage(record);
-        const { userName, uuid, email, userAttributes, setupPassword } =
-          message;
+        const { userName, uuid, email, userAttributes } = message;
 
         const userAttributesToUpdate: Record<string, string> = {};
 
@@ -147,10 +144,6 @@ export const handler: SQSHandler = async (
               userAttributesToUpdate
             )
           );
-        }
-
-        if (userName && setupPassword) {
-          promises.push(setPassword(userPoolId, userName, logger));
         }
 
         await Promise.all(promises);

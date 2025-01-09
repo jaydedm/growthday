@@ -5,14 +5,9 @@ import { Client } from 'aws-amplify/api';
 import { v4 as uuidv4 } from 'uuid';
 import type { Schema } from '../../data/resource';
 import { brazeAxios } from '../utils/braze';
-import {
-  linkSocialAccount,
-  setUserPassword,
-  updateUserAttributes
-} from '../utils/cognito';
+import { linkSocialAccount, updateUserAttributes } from '../utils/cognito';
 import { createExternalIdentifierQuery } from '../utils/external-identifiers';
 import { firstPromoterAxios } from '../utils/first-promoter';
-import { generatePassword } from '../utils/generate-password';
 import {
   CreateUserProfileInput,
   CreateUserProfileResponse,
@@ -173,37 +168,6 @@ export async function setCustomUUID(
       errorStack: error.stack,
       username,
       customUuid
-    });
-    throw error;
-  }
-}
-
-/**
- * Sets a password for a new user in Cognito.
- *
- * @param userPoolId - The ID of the user pool where the user resides.
- * @param username - The Cognito username for which the password will be set.
- * @param logger - An instance of Logger used to log debug information during processing.
- * @throws Will throw an error if setting the password fails.
- */
-export async function setPassword(
-  userPoolId: string,
-  username: string,
-  logger: Logger
-) {
-  logger.debug('Setting password for new user', { userPoolId, username });
-  try {
-    await setUserPassword({
-      userPoolId,
-      username,
-      password: generatePassword()
-    });
-    logger.info('Password set for new user', { username });
-  } catch (error: any) {
-    logger.error('Error setting password for new user', {
-      errorMessage: error.message,
-      errorStack: error.stack,
-      username
     });
     throw error;
   }

@@ -66,7 +66,7 @@ export async function createUser(
 
   if (User) {
     // Force set the password so the user is confirmed, even if it's a fake password.
-    setUserPassword({
+    await setUserPassword({
       userPoolId,
       username: User.Username,
       password: generatePassword()

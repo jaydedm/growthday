@@ -82,7 +82,6 @@ async function handleExternalProvider(event: PreSignUpTriggerEvent) {
       logger.info('New user account created', { newUser });
 
       await invokePostSignupWorker({
-        setupPassword: true,
         email,
         userName: newUser.Username,
         userAttributes: { given_name, family_name, name }
