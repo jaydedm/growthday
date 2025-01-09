@@ -76,7 +76,7 @@ import kotlinx.coroutines.launch
 fun FeaturedVideoCard(
     cardState: DashboardCardItemState,
     growthLoopState: GrowthLoopState?,
-    isScrollTarget: Boolean
+    isScrollTarget: Boolean,
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     Row(
@@ -135,11 +135,11 @@ fun FeaturedVideoCardContent(featuredVideo: Entity, autoplay: Boolean = false) {
     val cornerRadius = with(density) { 12.dp.toPx() }
     val paywallProvider = LocalPaywallProviderModel.current
 
-    val gradientColors =
-        if (isSystemInDarkTheme())
-            listOf(Neutral100_Dark, Neutral50_Dark)
-        else
-            listOf(Neutral300, Neutral200)
+    val gradientColors = if (isSystemInDarkTheme()) {
+        listOf(Neutral100_Dark, Neutral50_Dark)
+    } else {
+        listOf(Neutral300, Neutral200)
+    }
 
     val gradient = Brush.horizontalGradient(
         colors = gradientColors,

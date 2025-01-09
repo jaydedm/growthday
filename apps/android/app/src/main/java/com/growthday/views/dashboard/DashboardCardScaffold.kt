@@ -15,14 +15,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.text.HtmlCompat
+import com.growthday.styles.Neutral100_Dark
+import com.growthday.styles.Neutral50_Dark
 import com.growthday.styles.TextVariant
 import com.growthday.styles.typography
 
@@ -53,19 +60,56 @@ fun DashboardCardScaffold(
     subtitleColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     subtitleResId: Int? = null,
     imageResId: Int? = null,
+    modifyToDarkMode: Boolean = false,
     modifier: Modifier = Modifier,
     footerContent: (@Composable () -> Unit)? = null,
     headerIcon: (@Composable () -> Unit)? = null,
     centerContent: (@Composable () -> Unit)? = null,
 ) {
+    val gradientColors = if (modifyToDarkMode) {
+        Brush.horizontalGradient(
+            colors = listOf(Neutral100_Dark, Neutral50_Dark),
+            startX = 0f,
+            endX = Float.POSITIVE_INFINITY,
+            tileMode = TileMode.Clamp
+        )
+    } else {
+        null
+    }
+
+    val shadowElevation = if (modifyToDarkMode) {
+        0.dp
+    } else {
+        2.dp
+    }
+
+    val bgColor = if (modifyToDarkMode) {
+        Color.Transparent
+    } else {
+        backgroundColor
+    }
+
+    val density = LocalDensity.current
+    val cornerRadius = with(density) { 12.dp.toPx() }
+
     val focusManager = LocalFocusManager.current
     Surface(
-        shadowElevation = 2.dp,
-        color = backgroundColor,
+        shadowElevation = shadowElevation,
+        color = bgColor,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(
-                min = 115.dp,
+            .heightIn(min = 115.dp)
+            .then(
+                gradientColors?.let {
+                    Modifier.drawWithCache {
+                        onDrawBehind {
+                            drawRoundRect(
+                                brush = it,
+                                cornerRadius = CornerRadius(cornerRadius, cornerRadius)
+                            )
+                        }
+                    }
+                } ?: Modifier
             ),
         shape = RoundedCornerShape(12.dp),
         onClick = {
@@ -92,8 +136,7 @@ fun DashboardCardScaffold(
                     .padding(16.dp)
             ) {
                 Column(
-                    modifier = Modifier
-                        .weight(1f)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

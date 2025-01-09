@@ -2,6 +2,7 @@ package com.growthday.views.dashboard
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,13 @@ fun MindsetCard(
 
     when (cardState) {
         is DashboardCardItemState.Data -> {
+            val systemInDarkTheme = isSystemInDarkTheme()
+
+            val imageResId = if (systemInDarkTheme) {
+                R.drawable.journal_dark
+            } else {
+                R.drawable.journal
+            }
 
             LaunchedEffect(isScrollTarget) {
                 if (isScrollTarget) {
@@ -93,10 +101,9 @@ fun MindsetCard(
 
                 DashboardCardScaffold(
                     titleResId = R.string.todays_mindset,
-                    imageResId = R.drawable.journal,
+                    imageResId = imageResId,
                     subtitleResId = subtitleResId,
-                    titleColor = Color.Black.copy(alpha = .87f),
-                    subtitleColor = Color.Black.copy(alpha = .6f),
+                    modifyToDarkMode = systemInDarkTheme,
                     onClick = {
                         onSetGrowthLoopStep(
                             GrowthLoopStep(

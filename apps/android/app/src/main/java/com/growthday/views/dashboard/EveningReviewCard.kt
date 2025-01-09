@@ -1,6 +1,7 @@
 package com.growthday.views.dashboard
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,6 +61,13 @@ fun EveningReviewCard(
     ) {
         when (cardState) {
             is DashboardCardItemState.Data -> {
+                val systemInDarkTheme = isSystemInDarkTheme()
+
+                val imageResId = if (systemInDarkTheme) {
+                    R.drawable.evening_journal_dark
+                } else {
+                    R.drawable.evening_journal
+                }
 
                 LaunchedEffect(isScrollTarget) {
                     if (isScrollTarget) {
@@ -97,11 +105,10 @@ fun EveningReviewCard(
                 )
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 DashboardCardScaffold(
-                    imageResId = R.drawable.evening_journal,
+                    imageResId = imageResId,
                     titleResId = R.string.evening_reflection,
-                    titleColor = Color.Black.copy(alpha = 0.87f),
-                    subtitleColor = Color.Black.copy(alpha = 0.6f),
                     subtitleResId = R.string.score_your_day_capture_gratitude,
+                    modifyToDarkMode = systemInDarkTheme,
                     onClick = {
                         paywallProvider.showPaywallForLockedContent(
                             placement = OfferPlacement.LIFESCORES,
