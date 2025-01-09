@@ -31,6 +31,16 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'd8q7dn1wreqc4.cloudfront.net',
+        port: ''
+      },
+      {
+        protocol: 'https',
+        hostname: 'd2e4f6qtfbb8d8.cloudfront.net',
+        port: ''
+      },
+      {
+        protocol: 'https',
         hostname: 'cdn.growthday.com',
         port: ''
       },

@@ -135,8 +135,11 @@ export const handler = async (
     const writeStream = fs.createWriteStream(file_path);
     writeStream.write(`${CSV_HEADERS.join(',')}\n`);
 
+    const query = UUID_FILTER ? { uuid: UUID_FILTER } : {};
+    logger.info('Processing collection', { query });
+
     const cursor = collection
-      .find({ UUID_FILTER })
+      .find(query)
       .skip(batch_start)
       .limit(batch_end - batch_start);
     for await (const doc of cursor) {
