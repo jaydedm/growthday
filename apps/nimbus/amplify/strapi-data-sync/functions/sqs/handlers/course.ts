@@ -47,10 +47,17 @@ export class CourseHandler extends SyncHandler {
       };
     });
 
-    course.course_lessons?.forEach((lesson: any) => {
+    course.course_lessons?.forEach((item: any) => {
       // filter out only published lessons
-      if (lesson.publishedAt) {
-        const chapter = lesson.course_chapter;
+      if (item.publishedAt) {
+        const chapter = item.course_chapter;
+        const lesson = {
+          rootEntityId,
+          rootKeywordGroups: course.keywordGroups,
+          requiredEntitlements: toRequiredEntitlements(course.entitlement),
+          enforceEntitlementsAt: course.entitlement?.enforceEntitlementsAt,
+          ...item
+        };
         if (chapter) {
           if (!chapters[chapter.id]) {
             chapters[chapter.id] = {
@@ -59,19 +66,9 @@ export class CourseHandler extends SyncHandler {
               lessons: {}
             };
           }
-          chapters[chapter.id].lessons[lesson.id] = {
-            rootEntityId,
-            rootKeywordGroups: course.keywordGroups,
-            ...lesson
-          };
+          chapters[chapter.id].lessons[lesson.id] = lesson;
         } else {
-          lessons[lesson.id] = {
-            rootEntityId,
-            rootKeywordGroups: course.keywordGroups,
-            requiredEntitlements: toRequiredEntitlements(course.entitlement),
-            enforceEntitlementsAt: course.entitlement?.enforceEntitlementsAt,
-            ...lesson
-          };
+          lessons[lesson.id] = lesson;
         }
       }
     });
