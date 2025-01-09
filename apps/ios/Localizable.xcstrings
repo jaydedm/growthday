@@ -146,6 +146,18 @@
         }
       }
     },
+    "**Enter your PayPal email address below** (required for us to pay you), and our system will generate your Custom Referral Link." : {
+
+    },
+    "**Promote your Custom Referral Link and get 50% recurring commission** on our GrowthDay Monthly offer ($49/mo) and/or Annual offer ($499/yr). [**Note**: prices vary by location due to sales tax, etc.]" : {
+
+    },
+    "**Share your Custom Referral Link** with people! When they buy via your link, you get paid." : {
+
+    },
+    "**View your results below!** You'll see how many **Clicks** you sent to your link, how many **Leads** you've got (these are the number of people who have created a GrowthDay account via you at any level, including Free Trials), and then **Paid Subscribers** (these are the number of people who purchased and whom you get commissions on). [**Note**: It can take 3-5 days for a \"paid subscriber\" to show up below depending on when/where they purchase.]" : {
+
+    },
     "/" : {
       "localizations" : {
         "de" : {
@@ -2902,7 +2914,11 @@
         }
       }
     },
+    "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our [Referral Partner Agreement](https://www.growthday.com/partners) . For additional information, please visit the [GrowthDay Referral Program FAQs](https://www.growthday.com/referral-faqs). \n\nAll commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay. \n\n**Please note**: You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards." : {
+
+    },
     "By participating in the GrowthDay Referral Program , you agree to the following terms outlined in our [Referral Partner Agreement](https://www.growthday.com/partners) . For additional information, please visit the [GrowthDay Referral Program FAQs](https://www.growthday.com/referral-faqs). \n\nAll commissions less cancels, free trial cancels, and refunds; all commissions subject to the terms of our Referral Program Agreement; all annual subscription commissions on first payment only. Commissions are for our Pro or Mastery plans. There are no commissions on free trials that cancel or fail to lead to a Pro or Mastery annual plan payment, or any other offer, product, or service offered by GrowthDay. \n\nPlease note: You are paid via PayPal on or around the 15th of each month, so a PayPal account is required. If you do not have a PayPal account or fail to enter your PayPal email address in your referral program dashboard, we cannot pay you and you forfeit all referral rewards." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5420,7 +5436,11 @@
         }
       }
     },
+    "Earn 50% Commissions Promoting GrowthDay!" : {
+
+    },
     "Earn 50% Commissions Promoting GrowthDay!!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -5447,6 +5467,9 @@
           }
         }
       }
+    },
+    "Earn 50% Commissions!" : {
+
     },
     "Earn Commissions for Referring Your Friends, Team and Family to GrowthDay!" : {
       "extractionState" : "stale",
@@ -6743,6 +6766,7 @@
       }
     },
     "Get paid for promoting GrowthDay!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -6769,6 +6793,9 @@
           }
         }
       }
+    },
+    "Get Paid for Promoting GrowthDay!" : {
+
     },
     "Get the full experience!" : {
       "localizations" : {
@@ -8476,6 +8503,7 @@
       }
     },
     "Just enter your paypal address below (required for us to pay you), and our system will generate your referral link below!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -11316,6 +11344,7 @@
       }
     },
     "Promote GrowthDay with Your Custom Referral Link via Email and Social Media to Earn 50% Commission" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -11344,6 +11373,7 @@
       }
     },
     "Promote your link and get 50% recurring commission on our mastery monthly offer ($49/mo) and 50% one-time on our annual offer ($499/yr). [Note: prices vary by location due to sales tax, etc)." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -12394,6 +12424,7 @@
 
     },
     "Send people your affiliate link on this page to people. When they buy via your link you get paid." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -12636,6 +12667,7 @@
       }
     },
     "Share your story about why you LOVE GrowthDay and why others should join. You'll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer's link last. We credit the sale on “last click” so the more frequent you can promote, the better!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -13674,6 +13706,9 @@
         }
       }
     },
+    "Tell people why you LOVE GrowthDay and why others should join! You'll receive credit for anyone who clicks your referral link, signs up and then goes on to a paid subscription of GrowthDay, as long as that person did not click or sign up through another referrer's link last. We credit the sale on “last click” so the more frequent you can promote, the better!" : {
+
+    },
     "Test Deeplink" : {
       "localizations" : {
         "en-GB" : {
@@ -13860,7 +13895,11 @@
         }
       }
     },
+    "This link allows us to track and credit you for your referrals." : {
+
+    },
     "This link allows us to track and credit you with people you have referred" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15223,6 +15262,7 @@
       }
     },
     "You can see all your results below! You can see how many Clicks you sent to your link, how many leads you've got (these are the number of people who have created a GrowthDay account via you at any level, including free trials), and then Paid Subscribers (these are the number of people who purchased and whom you get commissions on). Please note: It can take 3-5 days for a \"paid subscriber\" to show up below depending on when/where they purchase." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

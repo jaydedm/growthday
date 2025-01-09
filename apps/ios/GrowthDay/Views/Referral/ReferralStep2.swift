@@ -36,7 +36,7 @@ struct ReferralStep2: View {
             .padding()
             .background(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.gray.opacity(0.5), lineWidth: 1))
             
-            Text("This link allows us to track and credit you with people you have referred")
+            Text("This link allows us to track and credit you for your referrals.")
                 .typography(.body)
             
             Button(action: copyReferralLink) {
