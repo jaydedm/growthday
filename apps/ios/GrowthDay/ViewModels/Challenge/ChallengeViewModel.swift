@@ -115,7 +115,14 @@ class ChallengeViewModel {
         )
 
         let response = await GrowthDayAPI.mutate(request: .create(newProgress, authMode: .amazonCognitoUserPools))
-
+        
+        Analytics.track(
+            event: ChallengeEvent(
+                eventName: "challenge_joined",
+                challengeId: challenge.id
+            )
+        )
+        
         if let response{
             self.challengeProgress = response
         }
@@ -159,6 +166,7 @@ class ChallengeViewModel {
     @MainActor
     func completeChallengeTask(dayId: String, taskId: String) async {
         guard var progress = challengeProgress else { return }
+        guard var challengeId = challenge?.id else { return }
         let originalCoins = progress.coinsEarned ?? 0
         let now = Temporal.DateTime(Date())
 
@@ -169,7 +177,16 @@ class ChallengeViewModel {
 
         // Update the task's completeTime
         day.children?[taskIndex]?.completeTime = now
-
+        
+        Analytics.track(
+            event: ChallengeEvent(
+                eventName: "challenge_task_completed",
+                challengeId: challengeId,
+                challengeTaskId: taskIndex,
+                challengeDayId: dayIndex
+            )
+        )
+        
         // Check if all tasks are completed
         let allTasksCompleted = day.children?.allSatisfy { $0?.completeTime != nil } ?? false
         if allTasksCompleted {
@@ -178,6 +195,14 @@ class ChallengeViewModel {
                 day.coinsEarned = 1
                 progress.coinsEarned = (progress.coinsEarned ?? 0) + 1
             }
+            Analytics.track(
+                event: ChallengeEvent(
+                    eventName: "challenge_day_completed",
+                    challengeId: challengeId,
+                    challengeDayId: dayIndex,
+                    coinsEarned: day.coinsEarned ?? 0
+                )
+            )
         }
 
         // Reassign the updated day back to the progress object
@@ -187,6 +212,13 @@ class ChallengeViewModel {
         let allDaysCompleted = progress.children?.allSatisfy { $0?.completeTime != nil } ?? false
         if allDaysCompleted {
             progress.completeTime = now
+            Analytics.track(
+                event: ChallengeEvent(
+                    eventName: "challenge_completed",
+                    challengeId: challengeId,
+                    coinsEarned: progress.coinsEarned
+                )
+            )
         }
 
         progress.owner = nil

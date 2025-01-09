@@ -7,17 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		03512FB4FEF656602094F31A /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		0E02B5C8B0F3062243E7A7F5 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		16828BD794F2A1191927ED71 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		1A175279C638A7CC885564DB /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		1B0EC679A497196CB74BC220 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		28D587D390C46D4775F88DE6 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		2E7822109E2BB66A8E9309AA /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		2E856B0435F0C7E07613EED0 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		42CB881B35BACFEFD60FBD6D /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		4A1576EBC3809B45AABF57D6 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		4A44758DCA41ED22DD7AEFD2 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		03512FB4FEF656602094F31A /* (null) in Sources */ = {isa = PBXBuildFile; };
+		0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		16828BD794F2A1191927ED71 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		1A175279C638A7CC885564DB /* (null) in Sources */ = {isa = PBXBuildFile; };
+		1B0EC679A497196CB74BC220 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		28D587D390C46D4775F88DE6 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		2E7822109E2BB66A8E9309AA /* (null) in Sources */ = {isa = PBXBuildFile; };
+		2E856B0435F0C7E07613EED0 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		42CB881B35BACFEFD60FBD6D /* (null) in Sources */ = {isa = PBXBuildFile; };
+		4A1576EBC3809B45AABF57D6 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		4C0742742C864489000A792E /* ChecklistSnackbarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742732C864489000A792E /* ChecklistSnackbarModel.swift */; };
 		4C0742762C8644A9000A792E /* ChecklistSnackbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0742752C8644A9000A792E /* ChecklistSnackbar.swift */; };
 		4C0EA2C82C3E33C400C29976 /* GetKeyWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0EA2C72C3E33C400C29976 /* GetKeyWindow.swift */; };
@@ -602,6 +602,7 @@
 		7C4CBF4F2CB00D58008D0F00 /* DailyCallManageable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4CBF3B2CB00D58008D0F00 /* DailyCallManageable.swift */; };
 		7C4F3D1C2CBE87F70063397A /* AttendingMeetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */; };
 		7C4F3D1E2CBE975C0063397A /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F3D1D2CBE975C0063397A /* Calendar.swift */; };
+		7C5AE18E2D2E8B93005FF2F3 /* ChallengeEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5AE18D2D2E8B93005FF2F3 /* ChallengeEvent.swift */; };
 		7C6566BD2CB686AF00F55025 /* DailyCallOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */; };
 		7C6566CD2CB7CCBC00F55025 /* NonScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */; };
 		7C6566CE2CB7CCBC00F55025 /* ScreenSharingGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */; };
@@ -1423,6 +1424,7 @@
 		7C4CBF422CB00D58008D0F00 /* DailyCallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallViewModel.swift; sourceTree = "<group>"; };
 		7C4F3D1B2CBE87F70063397A /* AttendingMeetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendingMeetupView.swift; sourceTree = "<group>"; };
 		7C4F3D1D2CBE975C0063397A /* Calendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calendar.swift; sourceTree = "<group>"; };
+		7C5AE18D2D2E8B93005FF2F3 /* ChallengeEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeEvent.swift; sourceTree = "<group>"; };
 		7C6566BC2CB686AF00F55025 /* DailyCallOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCallOptions.swift; sourceTree = "<group>"; };
 		7C6566CB2CB7CCBC00F55025 /* NonScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NonScreenSharingGridView.swift; sourceTree = "<group>"; };
 		7C6566CC2CB7CCBC00F55025 /* ScreenSharingGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingGridView.swift; sourceTree = "<group>"; };
@@ -2231,6 +2233,7 @@
 				5271E35E2D287F2C00B6BF03 /* Search.swift */,
 				5271E3622D287F9F00B6BF03 /* GrowthLoopEvent.swift */,
 				5271E3642D28801100B6BF03 /* LifeScoreCompleted.swift */,
+				7C5AE18D2D2E8B93005FF2F3 /* ChallengeEvent.swift */,
 			);
 			path = Events;
 			sourceTree = "<group>";
@@ -3199,7 +3202,7 @@
 				7C0C34052C524F6400AAD8B4 /* XCRemoteSwiftPackageReference "SwiftUIMasonry" */,
 				C0782B1C2C5C65E800930C26 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				7C9E667B2C63AA4A0064541C /* XCRemoteSwiftPackageReference "PopupView" */,
-				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */,
+				5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */,
 				7C4CBF202CB008EC008D0F00 /* XCRemoteSwiftPackageReference "daily-client-ios" */,
 				C04519DD2CC895C400E12C48 /* XCRemoteSwiftPackageReference "ios-branch-sdk-spm" */,
 				52BBA5F02CCFD3E80097FE02 /* XCRemoteSwiftPackageReference "braze-swift-sdk" */,
@@ -3523,6 +3526,7 @@
 				525CC9D42D106FD20084E556 /* GrowthCoinTransaction.swift in Sources */,
 				525CC9D52D106FD20084E556 /* ActiveViewSession.swift in Sources */,
 				525CC9D62D106FD20084E556 /* SearchNotesPinnedState.swift in Sources */,
+				7C5AE18E2D2E8B93005FF2F3 /* ChallengeEvent.swift in Sources */,
 				525CC9D72D106FD20084E556 /* TeamMember+Schema.swift in Sources */,
 				525CC9D82D106FD20084E556 /* GetCommunityFeedFeedType.swift in Sources */,
 				525CC9D92D106FD20084E556 /* RecommendedResult.swift in Sources */,
@@ -3926,12 +3930,12 @@
 				7CA74D3B2C3FBB9B00CC8F1E /* JournalQueries.swift in Sources */,
 				C01147062CDEE6A3001E892B /* TrialStartedScreen.swift in Sources */,
 				529745942BE954D3005E7730 /* GrowthDayAPI.swift in Sources */,
-				1A175279C638A7CC885564DB /* BuildFile in Sources */,
+				1A175279C638A7CC885564DB /* (null) in Sources */,
 				52E080322CB5B22C0056B4B8 /* AppEnvironment.swift in Sources */,
-				16828BD794F2A1191927ED71 /* BuildFile in Sources */,
-				03512FB4FEF656602094F31A /* BuildFile in Sources */,
+				16828BD794F2A1191927ED71 /* (null) in Sources */,
+				03512FB4FEF656602094F31A /* (null) in Sources */,
 				52E080282CB4AF140056B4B8 /* AnimationUtils.swift in Sources */,
-				4A1576EBC3809B45AABF57D6 /* BuildFile in Sources */,
+				4A1576EBC3809B45AABF57D6 /* (null) in Sources */,
 				521536882C33040200B4FE0C /* CommentRequests.swift in Sources */,
 				52E0802D2CB597F10056B4B8 /* DashboardBackgroundImage.swift in Sources */,
 				52855F842C6FEFB200492EF3 /* ChangePasswordScreen.swift in Sources */,
@@ -3991,9 +3995,9 @@
 				C01146FA2CDDC20F001E892B /* UpsellValueScreen.swift in Sources */,
 				7CC2AF932C21AE5F00A36F26 /* TextDivider.swift in Sources */,
 				7C2A76872C730F4300A9786C /* ReferralStep3.swift in Sources */,
-				0E02B5C8B0F3062243E7A7F5 /* BuildFile in Sources */,
-				2E7822109E2BB66A8E9309AA /* BuildFile in Sources */,
-				4A44758DCA41ED22DD7AEFD2 /* BuildFile in Sources */,
+				0E02B5C8B0F3062243E7A7F5 /* (null) in Sources */,
+				2E7822109E2BB66A8E9309AA /* (null) in Sources */,
+				4A44758DCA41ED22DD7AEFD2 /* (null) in Sources */,
 				528443822C5C124E00484671 /* NoteDetailToolbar.swift in Sources */,
 				7C2FA0602C80580D009DE413 /* UserPublicProfileView.swift in Sources */,
 				52F899A62BD6F94500A96BD3 /* Course.swift in Sources */,
@@ -4019,8 +4023,8 @@
 				7C4B5EFE2D1ED6AB00820681 /* CourseCertificateView.swift in Sources */,
 				7C4B5EFF2D1ED6AB00820681 /* CertificateList.swift in Sources */,
 				52C60D702C52F4A200B8180E /* AssessmentPromptView.swift in Sources */,
-				1B0EC679A497196CB74BC220 /* BuildFile in Sources */,
-				42CB881B35BACFEFD60FBD6D /* BuildFile in Sources */,
+				1B0EC679A497196CB74BC220 /* (null) in Sources */,
+				42CB881B35BACFEFD60FBD6D /* (null) in Sources */,
 				7C96E3972C6B5239002241F1 /* FeedbackImage.swift in Sources */,
 				7C2FA0372C804DD1009DE413 /* UserProfileBioSection.swift in Sources */,
 				7C1C21002C89FEBC00F55C44 /* ChallengeBottomBar.swift in Sources */,
@@ -4116,11 +4120,11 @@
 				52767D5B2BBF385300E04C96 /* LearnScreen.swift in Sources */,
 				52BA6B8A2CDE5A2600298B07 /* DashboardStreakCard.swift in Sources */,
 				52767D612BBF4C9400E04C96 /* LearnScreenModel.swift in Sources */,
-				2E856B0435F0C7E07613EED0 /* BuildFile in Sources */,
+				2E856B0435F0C7E07613EED0 /* (null) in Sources */,
 				7C2A768D2C7319B600A9786C /* ReferralScreen.swift in Sources */,
 				C017DEBD2CE4817000661952 /* NotificationScreen.swift in Sources */,
-				28D587D390C46D4775F88DE6 /* BuildFile in Sources */,
-				28D587D390C46D4775F88DE6 /* BuildFile in Sources */,
+				28D587D390C46D4775F88DE6 /* (null) in Sources */,
+				28D587D390C46D4775F88DE6 /* (null) in Sources */,
 				7C7235002C23345D00119E3A /* AmplifyConfiguration.swift in Sources */,
 				7C4F3D1E2CBE975C0063397A /* Calendar.swift in Sources */,
 				527574D72BE531900070A930 /* RecentlyPlayedExtension.swift in Sources */,
@@ -4629,7 +4633,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */ = {
+		5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/auth0/JWTDecode.swift";
 			requirement = {
@@ -4754,7 +4758,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		5219E8CE2CA2F8D700FF579B /* JWTDecode */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode.swift" */;
+			package = 5219E8CD2CA2F8D700FF579B /* XCRemoteSwiftPackageReference "JWTDecode" */;
 			productName = JWTDecode;
 		};
 		527405952BB371EB00E1AEE9 /* Rudder */ = {
