@@ -69,22 +69,21 @@ internal fun LifescoreChart(
     val (markerComponent) = getChartMarkerData(x, xToYs, xToDates)
     val lineColor = MaterialTheme.colorScheme.primary.toArgb()
     val xToDateMapKey = ExtraStore.Key<Map<Float, LocalDate>>()
-    val dateTimeFormatter =
 
-        LaunchedEffect(lifescoreData) {
-            withContext(Dispatchers.Default) {
-                modelProducer.runTransaction {
-                    /* Learn more:
-                    https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
-                    lineSeries {
-                        series(x, y)
-                    }
-                    extras {
-                        it[xToDateMapKey] = xToDates
-                    }
+    LaunchedEffect(lifescoreData) {
+        withContext(Dispatchers.Default) {
+            modelProducer.runTransaction {
+                /* Learn more:
+                https://patrykandpatrick.com/vico/wiki/cartesian-charts/layers/line-layer#data. */
+                lineSeries {
+                    series(x, y)
+                }
+                extras {
+                    it[xToDateMapKey] = xToDates
                 }
             }
         }
+    }
 
     Box {
         if (lifescoreLoading) {
@@ -105,6 +104,7 @@ internal fun LifescoreChart(
                                     color = lineColor
                                 )
                             ),
+                            pointConnector = LineCartesianLayer.PointConnector.cubic(),
                             areaFill = LineCartesianLayer.AreaFill.single(
                                 fill = Fill(
                                     color = Color.Transparent.toArgb()
@@ -140,12 +140,11 @@ internal fun LifescoreChart(
                 bottomAxis = HorizontalAxis.rememberBottom(
                     valueFormatter = CartesianValueFormatter { context, x, _ ->
                         val xFloat = x.toFloat()  // Explicitly convert to Float
-                        val currentLocalDate = LocalDate.now()
                         val attachedDate = xToDates[xFloat]
                         val date = if (attachedDate != null) {
                             attachedDate
                         } else {
-                            currentLocalDate
+                            LocalDate.ofEpochDay(x.toLong())
                         }
                         date.format(DateTimeFormatter.ofPattern("MMM d"))
                     },
@@ -307,7 +306,7 @@ fun getChartMarkerData(
         indicator = { indicator },
         label = rememberTextComponent(
             lineCount = 2,
-            color = Color.White,
+            color = Color.Transparent,
             padding = Insets(allDp = 10f),
         ),
         valueFormatter = { _, targets ->
