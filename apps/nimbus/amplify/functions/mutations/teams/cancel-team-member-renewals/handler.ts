@@ -4,10 +4,8 @@ import type { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { assertAuthValidation } from '../../../utils/validations';
 import type { Schema } from '../../../../data/resource';
 import {
-  updateTeam,
   updateTeamMember
 } from '../../../invite-users/teams/handlers/graphql-mutations';
-import { getTeam } from '../../../invite-users/teams/handlers/graphql-queries';
 import { compact } from '../../../../utils/compact';
 
 const logger = new Logger({
@@ -43,23 +41,9 @@ export const handler: Schema['cancelTeamMemberRenewals']['functionHandler'] =
         })
       );
 
-      logger.info('Fetching team details', { teamId });
-      const team = await getTeam({ id: teamId ?? '' }, logger);
-
-      const updatedUsedSeats =
-        (team.usedSeats ?? 0) - (idsToCancel?.length ?? 0);
-      logger.info('Updating team', { teamId, updatedUsedSeats });
-      await updateTeam(
-        {
-          id: teamId ?? '',
-          usedSeats: updatedUsedSeats
-        },
-        team.version ?? 1,
-        logger
-      );
-
       logger.info('Team member renewals canceled successfully', { teamId });
-      return team;
+
+      return { ids };
     } catch (error) {
       logger.error('Error in cancelTeamMemberRenewals', { error });
       throw error;

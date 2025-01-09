@@ -111,7 +111,7 @@ export const teamSchema = {
       ids: a.string().array(),
       teamId: a.string()
     })
-    .returns(a.ref('Team'))
+    .returns(a.customType({ ids: a.string().array() }))
     .handler(a.handler.function(cancelTeamMemberRenewals))
     .authorization((allow) => [allow.authenticated()]),
   purchaseTeamSeats: a
