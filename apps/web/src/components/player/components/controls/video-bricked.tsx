@@ -15,7 +15,8 @@ export function VideoBricked({ showUpsell }: VideoBrickedProps) {
         top: '0',
         width: '100%',
         backgroundColor: 'rgba(0, 0, 0, 0.9)',
-        color: 'white'
+        color: 'white',
+        zIndex: 1000
       }}
     >
       <Box
