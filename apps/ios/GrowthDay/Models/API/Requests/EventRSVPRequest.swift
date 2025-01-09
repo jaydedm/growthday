@@ -67,6 +67,8 @@ extension GraphQLRequest {
                 title
                 updatedAt
                 visibility
+                hostReferralId
+                endTime
                 author {
                   publicProfileId
                   owner
@@ -154,6 +156,8 @@ extension GraphQLRequest {
                     title
                     updatedAt
                     visibility
+                    hostReferralId
+                    endTime
                     author {
                       publicProfileId
                       owner
