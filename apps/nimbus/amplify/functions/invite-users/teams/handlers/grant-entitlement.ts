@@ -1,17 +1,9 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
 import { Handler } from 'aws-lambda';
-import { fetchProductByPriceId } from '../../../../events/common/client/nimbus-client';
-import {
-  createUserAndGrantEntitlement,
-  grantEntitlement
-} from '../../../utils/revenue-cat';
-import { listProductByStore } from '../../../payment/graphql/product';
-import {
-  EnumProductStore,
-  EnumProductSubscriptionGroup
-} from '../../../../strapi-data-sync/functions/sqs/strapi';
-import { coerceArray } from '../../../../utils/coerce-array';
+import { createUserAndGrantEntitlement } from '../../../utils/revenue-cat';
+import { getTeam } from './graphql-queries';
+import { stripeClient } from '../../../utils/stripe';
 
 export type GrantEntitlementInput = {
   user: {
@@ -47,60 +39,53 @@ export const handler: Handler<
   logger.addContext(context);
   logger.info('Received event', { event });
 
-  const { userResult, teamPriceId, user } = event;
+  const { userResult, teamId, user } = event;
 
-  if (!userResult.payload.customUuid || !teamPriceId) {
-    logger.error('Missing customUuid or team price id');
-    throw new Error('Missing customUuid or team price id');
+  if (!userResult.payload.customUuid || !teamId) {
+    logger.error('Missing customUuid or teamId');
+    throw new Error('Missing customUuid or teamId');
   }
 
   const uuid = userResult.payload.customUuid;
 
-  const products = await listProductByStore(logger, {
-    store: EnumProductStore.STRIPE_GROWTHDAYINC,
-    priceId: teamPriceId
-  });
-
-  const product = products[0];
-
-  if (!product) {
-    logger.error('Product not found for price id', { teamPriceId });
-    throw new Error(`Product not found for price id ${teamPriceId}`);
+  // Fetch team details
+  const team = await getTeam({ id: teamId }, logger);
+  if (!team || !team.subscriptionId) {
+    logger.error('Team not found or missing subscription', { teamId });
+    throw new Error(
+      `Team not found or missing subscription for team ${teamId}`
+    );
   }
 
-  for (const entitlement of product.entitlements) {
-    try {
-      await createUserAndGrantEntitlement(
-        uuid,
-        user.email,
-        user.firstName + ' ' + user.lastName,
-        (entitlement as any).identifier,
-        calculateEndTime(product.billingInterval as any)
-      );
-      logger.info(`Granted entitlement to user ${uuid}`, { entitlement });
-    } catch (error) {
-      logger.error(`Failed to grant entitlement `, {
-        entitlement,
-        error
-      });
-      throw error;
-    }
+  // Retrieve the subscription
+  const stripe = await stripeClient();
+  const subscription = await stripe.subscriptions.retrieve(team.subscriptionId);
+  if (!subscription || !subscription.current_period_end) {
+    logger.error('Invalid subscription data', {
+      subscriptionId: team.subscriptionId
+    });
+    throw new Error(`Invalid subscription data for ${team.subscriptionId}`);
+  }
+
+  const expiryTime = subscription.current_period_end * 1000; // Convert to milliseconds
+
+  try {
+    await createUserAndGrantEntitlement(
+      uuid,
+      user.email,
+      user.firstName + ' ' + user.lastName,
+      '01_MASTERY',
+      expiryTime
+    );
+    logger.info(`Granted entitlement to user ${uuid}`, {
+      entitlement: '01_MASTERY'
+    });
+  } catch (error) {
+    logger.error(`Failed to grant entitlement`, {
+      error
+    });
+    throw error;
   }
 
   return { success: true };
 };
-
-function calculateEndTime(period: string): number {
-  const now = new Date();
-
-  switch (period) {
-    case 'MONTH':
-      return new Date(now.setMonth(now.getMonth() + 1)).getTime();
-
-    case 'YEAR':
-      return new Date(now.setFullYear(now.getFullYear() + 1)).getTime();
-
-    default:
-      throw new Error(`Invalid period: ${period}`);
-  }
-}
