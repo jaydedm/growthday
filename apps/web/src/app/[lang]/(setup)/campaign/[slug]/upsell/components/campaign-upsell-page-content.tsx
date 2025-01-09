@@ -22,14 +22,7 @@ import Box from '@mui/material/Box';
 import { bindDialog, usePopupState } from 'material-ui-popup-state/hooks';
 import { Carousel } from '@/components/carousel';
 import { useRouter } from '@/hooks/use-router';
-import {
-  MutableRefObject,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react';
+import { MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { SwiperRef } from 'swiper/react';
 import { OfferingUpsell } from '../../components/offerings/offering-upsell';
 import { OfferingStackUpsell } from '../../api/types';
@@ -103,8 +96,10 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
     marketingData
   });
 
-  const findNextUpsell = useCallback(
-    (upsell: OfferingStackUpsell | null | undefined) => {
+  const findNextUpsell = useStableCallback(
+    (
+      upsell: OfferingStackUpsell | null | undefined
+    ): OfferingStackUpsell | null | undefined => {
       if (!upsell) return null;
 
       const isEntitled = upsell.offering.products.items.some(
@@ -123,8 +118,7 @@ export function CampaignUpsellPageContent({ slug }: CampaignPageContentProps) {
       }
 
       return upsell;
-    },
-    [entitlements]
+    }
   );
 
   useEffect(() => {
