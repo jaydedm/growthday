@@ -5,14 +5,19 @@ import { AttributeType } from '@aws-sdk/client-cognito-identity-provider';
 import { Context, Handler } from 'aws-lambda';
 import { parseFullName, upsertUserProfile } from '../../functions/auth/utils';
 import { appsyncClient } from '../../functions/utils/appsync-client';
-import { createUser, findUserByEmail } from '../../functions/utils/cognito';
-import { createExternalIdentifierQuery } from '../../functions/utils/external-identifiers';
+import {
+  createUser,
+  findUserByEmail,
+  updateUserAttributes
+} from '../../functions/utils/cognito';
+import { upsertExternalIdentifier } from '../../functions/utils/external-identifiers';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
 import { formatPhoneNumber } from '../utils/formatPhoneNumber';
 import { retryWithBackoff } from '../utils/retryWithBackoff';
 
 const USER_POOL_ID = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
+const CDN_URL = process.env.CDN_URL || 'https://d2e4f6qtfbb8d8.cloudfront.net';
 
 export const logger = new Logger({
   logLevel: LOG_LEVEL as LogLevel,
@@ -112,7 +117,11 @@ export const handler: Handler<any, any> = async (
     };
   }
   // Skip test accounts
-  if (email.includes('@yopmail') || email.includes('@mailinator')) {
+  if (
+    email.includes('@yopmail') ||
+    email.includes('@toptal') ||
+    email.includes('@mailinator')
+  ) {
     logger.warn('Skipping test email account', { uuid, email });
     return {
       email,
@@ -147,7 +156,10 @@ export const handler: Handler<any, any> = async (
   }
   if (country.trim().length > 0) {
     address['country'] = country.trim();
+  } else if (iso2.trim().length > 0) {
+    address['country'] = iso2.trim();
   }
+
   let zoneinfo = ianaTimezone.trim();
   if (zoneinfo.length > 0) {
     customUserProps['zoneinfo'] = zoneinfo;
@@ -160,6 +172,8 @@ export const handler: Handler<any, any> = async (
     'custom:uuid': uuid,
     'custom:migrated_user': 'true',
     'custom:profile_completed': 'true',
+    email,
+    email_verified: 'true',
     ...customUserProps
   };
 
@@ -178,7 +192,11 @@ export const handler: Handler<any, any> = async (
 
   if (!existingUser) {
     // User does not exist in Cognito yet.
-    logger.info('User not found for email, creating new user', { uuid, email });
+    logger.info('User not found for email, creating new user', {
+      uuid,
+      email,
+      userAttributes
+    });
     const newUser = await retryWithBackoff(
       () =>
         createUser(
@@ -193,6 +211,9 @@ export const handler: Handler<any, any> = async (
     );
 
     logger.info('New User created.', { newUser });
+
+    // Mark the users as confirmed
+
     if (newUser?.Username) {
       cognitoUserId = newUser?.Username;
     } else {
@@ -205,6 +226,14 @@ export const handler: Handler<any, any> = async (
     logger.info('Existing User found', { existingUser });
     if (existingUser?.Username) {
       cognitoUserId = existingUser?.Username;
+      await retryWithBackoff(
+        () =>
+          updateUserAttributes(
+            { userPoolId: USER_POOL_ID, username: cognitoUserId },
+            userAttributes
+          ),
+        logger
+      );
     } else {
       logger.error('Unable to find Username for user', {
         existingUser
@@ -213,47 +242,61 @@ export const handler: Handler<any, any> = async (
     }
   }
 
+  let badges = {};
+  // If the user is a growthday account then grant the team badge
+  if (email.includes('@growthday.com') || email.includes('@hpxlife.com')) {
+    logger.info('Granting team badge to growthday user', { email });
+
+    badges = {
+      growthday: true
+    };
+  }
+
+  logger.info('created timestamp', { createTimestamp });
+  const createdDate = new Date(Number(createTimestamp)).toISOString();
+  logger.info('created date ', { createdDate });
+
   // Create the initial UserProfile for the user in 3.0
-  const response = await upsertUserProfile(
+  const profilePromise = upsertUserProfile(
     cognitoUserId,
     {
+      badges,
       displayName: name,
       ...(profileImageKey && {
         profileImage: {
-          //UAT: url: `https://d8q7dn1wreqc4.cloudfront.net/${profileImageKey}`
-          url: `https://d2e4f6qtfbb8d8.cloudfront.net/${profileImageKey}` // PROD
+          url: `${CDN_URL}/${profileImageKey}`
         },
         cover: {
-          // url: `https://d8q7dn1wreqc4.cloudfront.net/${backgroundImage}`
-          url: `https://d2e4f6qtfbb8d8.cloudfront.net/${backgroundImage}` // PROD
+          url: `${CDN_URL}/${backgroundImage}`
         }
       })
     },
     appsyncClient,
-    logger
+    logger,
+    createdDate
   );
 
-  logger.info('User Profile upsert complete', { response });
+  const identifierPromises: Promise<void>[] = [
+    upsertExternalIdentifier(cognitoUserId, 'UUID', uuid, logger),
+    upsertExternalIdentifier(cognitoUserId, 'EMAIL', email, logger)
+  ];
 
-  // Create stripe external identifier for user in 3.0
+  // Add Stripe ID upsert if it exists
   const normalizedStripeId = stripeCustomerId.trim();
   if (normalizedStripeId) {
-    logger.info('Stripe Id exists for user, creating external identifier', {
-      normalizedStripeId
-    });
-    await retryWithBackoff(
-      () =>
-        createExternalIdentifierQuery(
-          {
-            owner: cognitoUserId,
-            externalIdentifier: normalizedStripeId,
-            type: 'STRIPE_GROWTHDAYINC'
-          },
-          logger
-        ),
-      logger
+    logger.info('Stripe Id exists for user', { normalizedStripeId });
+    identifierPromises.push(
+      upsertExternalIdentifier(
+        cognitoUserId,
+        'STRIPE_GROWTHDAYINC',
+        normalizedStripeId,
+        logger
+      )
     );
   }
+
+  // Wait for the profile and external identifiers to be created
+  await Promise.all([profilePromise, ...identifierPromises]);
 
   return {
     cognitoUserId,

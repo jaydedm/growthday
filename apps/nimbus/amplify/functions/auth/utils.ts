@@ -304,10 +304,11 @@ export async function upsertUserProfile(
   userId: string,
   input: CreateUserProfileInput,
   appsyncClient: Client<Schema>,
-  logger: Logger
+  logger: Logger,
+  createdAt?: string
 ): Promise<UpsertUserProfileResponse> {
-  logger.info('upsert Input', { userId, input });
-  logger.info(`Starting to upsert user profile for userId: ${userId}`, {
+  logger.info('upsert Input', { userId, input, createdAt });
+  logger.info(`Starting to upsert user profile for userId ${userId}`, {
     input
   });
 
@@ -334,7 +335,8 @@ export async function upsertUserProfile(
         variables: {
           input: {
             owner: userId,
-            ...input
+            ...input,
+            createdAt
           }
         }
       };
@@ -373,7 +375,8 @@ export async function upsertUserProfile(
           input: {
             ...input,
             owner: userId,
-            publicProfileId: uuidv4()
+            publicProfileId: uuidv4(),
+            createdAt
           }
         }
       };

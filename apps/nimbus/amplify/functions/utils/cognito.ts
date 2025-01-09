@@ -1,14 +1,15 @@
 import {
-  CognitoIdentityProviderClient,
-  ListUsersCommand,
-  AdminLinkProviderForUserCommand,
   AdminCreateUserCommand,
+  AdminGetUserCommand,
+  AdminLinkProviderForUserCommand,
   AdminSetUserPasswordCommand,
-  UserType,
   AdminUpdateUserAttributesCommand,
   AttributeType,
-  AdminGetUserCommand
+  CognitoIdentityProviderClient,
+  ListUsersCommand,
+  UserType
 } from '@aws-sdk/client-cognito-identity-provider';
+import { generatePassword } from './generate-password';
 
 const cognitoIdentityProviderClient = new CognitoIdentityProviderClient();
 
@@ -62,6 +63,16 @@ export async function createUser(
   const { User } = await cognitoIdentityProviderClient.send(
     adminCreateUserCommand
   );
+
+  if (User) {
+    // Force set the password so the user is confirmed, even if it's a fake password.
+    setUserPassword({
+      userPoolId,
+      username: User.Username,
+      password: generatePassword()
+    });
+  }
+
   return User;
 }
 

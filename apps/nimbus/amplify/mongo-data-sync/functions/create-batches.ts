@@ -1,5 +1,6 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { Context } from 'aws-lambda';
 import { closeMongoClient, getDocumentCollection } from '../utils/mongo-util';
 
@@ -19,21 +20,19 @@ interface Batch {
 // Environment Variables
 const DATABASE_NAME = process.env.DATABASE_NAME!;
 const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || '1000', 10);
+const limit = parseInt(process.env.LIMIT || '10', 10);
 
 export const handler = async (
   event: any,
   context: Context
 ): Promise<Batches> => {
   logger.info('Handler invoked', { event, context });
-  const limit = 1000;
   logger.info('Limit = ', { limit });
 
-  const connectionUri =
-    'mongodb+srv://growthday-prod:bcmzy80HtQfaVrJE@growthday-prod.vcpyf.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
   // Retrieve the connection URI from SSM Parameter Store
-  //const connectionUri = await getParameter(
-  //  '/amplify/nimbus/function/prod/mongodb/connection-uri'
-  //);
+  const connectionUri = await getParameter(
+    '/amplify/nimbus/function/prod/mongodb/connection-uri'
+  );
 
   if (!connectionUri) {
     logger.error('Connection URI not found');

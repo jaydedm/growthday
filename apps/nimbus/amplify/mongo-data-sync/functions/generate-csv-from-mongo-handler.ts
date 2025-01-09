@@ -1,5 +1,6 @@
 import { Logger } from '@aws-lambda-powertools/logger';
 import { LogLevel } from '@aws-lambda-powertools/logger/types';
+import { getParameter } from '@aws-lambda-powertools/parameters/ssm';
 import { Context } from 'aws-lambda';
 import * as AWS from 'aws-sdk';
 import * as fs from 'fs';
@@ -16,6 +17,7 @@ const S3_CLIENT = new AWS.S3();
 // Environment Variables
 const INPUT_BUCKET_NAME = process.env.INPUT_BUCKET_NAME!;
 const DATABASE_NAME = process.env.DATABASE_NAME!;
+const UUID_FILTER = process.env.UUID_FILTER || '';
 
 // Static list of fields to be included in the CSV
 const CSV_HEADERS = [
@@ -103,12 +105,11 @@ export const handler = async (
   const { file_name } = event;
   const batch_start: number = parseInt(event.batch_start);
   const batch_end: number = parseInt(event.batch_end);
-  const connectionUri =
-    'mongodb+srv://growthday-prod:bcmzy80HtQfaVrJE@growthday-prod.vcpyf.mongodb.net/growthday-datastore?retryWrites=true&w=majority';
+
   // Retrieve the connection URI from SSM Parameter Store
-  //const connectionUri = await getParameter(
-  //  '/amplify/nimbus/function/prod/mongodb/connection-uri'
-  //);
+  const connectionUri = await getParameter(
+    '/amplify/nimbus/function/prod/mongodb/connection-uri'
+  );
   if (!connectionUri) {
     logger.error('Connection URI not found');
     throw Error('ConnectionUri missing');
@@ -135,7 +136,7 @@ export const handler = async (
     writeStream.write(`${CSV_HEADERS.join(',')}\n`);
 
     const cursor = collection
-      .find({})
+      .find({ UUID_FILTER })
       .skip(batch_start)
       .limit(batch_end - batch_start);
     for await (const doc of cursor) {
@@ -145,6 +146,7 @@ export const handler = async (
       if (
         !email ||
         email.includes('@yopmail') ||
+        email.includes('@toptal') ||
         email.includes('@mailinator')
       ) {
         logger.warn('Skipping test email account', { email });

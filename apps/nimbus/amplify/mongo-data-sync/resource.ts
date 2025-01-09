@@ -188,6 +188,7 @@ export class MongoDataSyncStack extends NestedStack {
       './functions/create-batches.ts',
       {
         BATCH_SIZE: '1000000',
+        LIMIT: '1000000',
         DATABASE_NAME: 'GrowthDay'
       }
     );
@@ -204,7 +205,8 @@ export class MongoDataSyncStack extends NestedStack {
       './functions/generate-csv-from-mongo-handler.ts',
       {
         INPUT_BUCKET_NAME: this.s3Bucket.bucketName,
-        DATABASE_NAME: 'GrowthDay'
+        DATABASE_NAME: 'GrowthDay',
+        UUID_FILTER: ''
       }
     );
     this.s3Bucket.grantPut(generateCSVFromMongoFunction);

@@ -8,8 +8,8 @@ import {
   syncBrazeUserAttributes
 } from '../../functions/utils/braze';
 import {
-  createExternalIdentifierQuery,
-  getExternalIdentifierQuery
+  getExternalIdentifierQuery,
+  upsertExternalIdentifier
 } from '../../functions/utils/external-identifiers';
 import {
   getCustomerInfo,
@@ -18,7 +18,6 @@ import {
   updateSubscriberAttributes
 } from '../../functions/utils/revenue-cat';
 import { getEnvVarBySuffix } from '../../utils/get-env-var-by-suffix';
-import { retryWithBackoff } from '../utils/retryWithBackoff';
 
 const LOG_LEVEL = process.env.LOG_LEVEL || 'INFO';
 const USER_POOL_ID = getEnvVarBySuffix(env, 'AUTH_USERPOOL_ID');
@@ -89,6 +88,10 @@ export const handler: Handler<any, any> = async (
     attributes.time_zone = ianaTimezone;
   }
 
+  if (iso2 && iso2.trim().length > 0) {
+    attributes.country = iso2;
+  }
+
   // Retrieve the Braze User
   await syncBrazeUserAttributes(attributes, BRAZE_API_KEY ?? '', logger);
   return {};
@@ -101,22 +104,15 @@ async function migrateFirstPromoterId(
   family_name: any,
   uuid: any
 ) {
-  const externalIdentifiers = await retryWithBackoff(
-    () =>
-      getExternalIdentifierQuery(
-        { owner: cognitoUserId, type: { eq: 'FIRST_PROMOTER' } },
-        logger
-      ),
+  const externalIdentifiers = await getExternalIdentifierQuery(
+    { owner: cognitoUserId, type: { eq: 'FIRST_PROMOTER' } },
     logger
   );
 
-  let firstPromoterId = externalIdentifiers?.[0]?.externalIdentifier;
-
-  // Check if 'firstPromoterId' exists in external identifiers
-  if (!firstPromoterId) {
+  if (!externalIdentifiers) {
     logger.info('firstPromoterId not found in external identifiers');
 
-    // Set First Promoter
+    // Setup First Promoter
     const firstPromoterUser = await setupFirstpromoterAccount(
       {
         email,
@@ -128,25 +124,23 @@ async function migrateFirstPromoterId(
       logger
     );
 
-    firstPromoterId = firstPromoterUser?.id?.toString?.();
+    const firstPromoterId = firstPromoterUser?.id?.toString?.();
 
     if (firstPromoterId) {
-      logger.info('FP: Setting First Promoter ID', { firstPromoterId });
-      await retryWithBackoff(
-        () =>
-          createExternalIdentifierQuery(
-            {
-              externalIdentifier: firstPromoterId!,
-              owner: cognitoUserId,
-              type: 'FIRST_PROMOTER'
-            },
-            logger
-          ),
+      logger.info('Setting First Promoter ID for user', {
+        firstPromoterId
+      });
+      await upsertExternalIdentifier(
+        cognitoUserId,
+        'FIRST_PROMOTER',
+        firstPromoterId,
         logger
       );
     }
+    return firstPromoterId;
+  } else {
+    return externalIdentifiers?.[0]?.externalIdentifier;
   }
-  return firstPromoterId;
 }
 
 async function updateRevenueCat(
