@@ -129,7 +129,7 @@ private fun joinClient(
 
     addListener(listener)
     setupParticipantSubscriptionProfiles(this)
-    setInputsEnabled(camera = true, microphone = true)
+    setInputsEnabled(camera = true, microphone = false)
     setUserName(displayName.takeIf { !it.isNullOrEmpty() } ?: context.getString(R.string.guest))
 
     join(

@@ -26,6 +26,6 @@ data class ParticipantsState(
 
 data class SettingsState(
     val isCamOn: Boolean = true,
-    val isMicOn: Boolean = true,
+    val isMicOn: Boolean = false,
     val isHostLeaving: Boolean = false
 )
